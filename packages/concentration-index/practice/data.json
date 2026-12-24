@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "file": "data/nhanes.csv",
+      "title": "NHANES 2009-2010 and 2011-2012, adults aged 20 or older, one row per person",
+      "source": "S13",
+      "licence": "Public domain, as data of a US federal agency. NCHS asks every user to use the data for statistical reporting and analysis only and to make no attempt to learn the identity of a participant (NCHS Data User Agreement).",
+      "retrieved": "2026-12-24",
+      "rows": 11778,
+      "preparation": "Taken from the table NHANESraw of the R package NHANES 2.1.4, which contains the public-use files DEMO_F, SMQ_F, DEMO_G and SMQ_G of NCHS. Rows: age 20 or older. Columns renamed: SurveyYr to survey, Sex to sex, Poverty to income_ratio, WTINT2YR to sample_weight, SDMVSTRA to stratum, SDMVPSU to cluster. The variable smoker combines Smoke100 (100 cigarettes in life) and SmokeNow (smoking now): 1 for yes in both, 0 for all others with an answer, empty without an answer. Sample weights were rounded to whole numbers. The numbers of adults, smokers, and missing and top-coded incomes were compared with the codebooks of NCHS and agree.",
+      "variables": [
+        { "name": "survey", "description": "Round of the survey: 2009-2010 or 2011-2012" },
+        { "name": "sex", "description": "female or male" },
+        {
+          "name": "income_ratio",
+          "description": "Family income divided by the federal poverty guideline. Values of 5 and more were recorded as 5. Empty if unknown."
+        },
+        {
+          "name": "smoker",
+          "description": "1 = has smoked at least 100 cigarettes and smokes now, 0 = all others, empty = no answer"
+        },
+        {
+          "name": "sample_weight",
+          "description": "Number of people in the population that this person stands for in the round (interview weight for two years)"
+        },
+        { "name": "stratum", "description": "Stratum of the sampling design, for standard errors" },
+        { "name": "cluster", "description": "Sampled area within the stratum, for standard errors" }
+      ]
+    }
+  ]
+}

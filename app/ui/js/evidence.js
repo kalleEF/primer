@@ -9,7 +9,7 @@ import { byId, h, rendered } from "./dom.js";
 const BASIS = {
   full_text: "The passage was checked in the full text.",
   abstract: "Only the abstract was available for the check.",
-  computed: "Calculated for this package from published numbers.",
+  computed: "Calculated for this package from the named source.",
 };
 
 /**
@@ -51,23 +51,22 @@ function createNote(ids) {
   const [first] = places;
   const source = view.sources.find((entry) => entry.id === first.source);
   const others = new Set(places.map((place) => place.source)).size - 1;
-  const label = `${source?.short ?? first.source}${others > 0 ? ` and ${others} more` : ""}`;
-  const basis = claims.some((claim) => claim.basis === "computed")
-    ? "Calculated"
-    : claims.some((claim) => claim.basis === "abstract")
-      ? "Abstract only"
-      : null;
+  const names = `${source?.short ?? first.source}${others > 0 ? ` and ${others} more` : ""}`;
+  // A number of our own must not look as if the source had published it
+  const computed = claims.some((claim) => claim.basis === "computed");
+  const label = computed ? "Own calculation" : names;
+  const place = computed ? `from ${names}` : first.locator;
   return h(
     "button.note",
     {
       type: "button",
-      "aria-label": `Evidence: ${label}, ${first.locator}`,
+      "aria-label": `Evidence: ${label}, ${place}`,
       onclick: (/** @type {Event} */ event) =>
         openCard(ids, /** @type {HTMLElement} */ (event.currentTarget)),
     },
     label,
-    h("span.place", {}, first.locator),
-    basis ? h("span.basis", {}, basis) : null,
+    h("span.place", {}, place),
+    claims.some((claim) => claim.basis === "abstract") ? h("span.basis", {}, "Abstract only") : null,
   );
 }
 

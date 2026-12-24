@@ -14,6 +14,9 @@ import { endOfPart, followSections } from "./package.js";
 /** Pause after the last key before the code is saved, in milliseconds. */
 const SAVE_DELAY = 600;
 
+/** Steps whose result the learner has read since the start of the program, as "package step". @type {Set<string>} */
+const read = new Set();
+
 /** @param {HTMLElement} page */
 export async function practiceView(page) {
   const { manifest } = openPackage();
@@ -41,6 +44,8 @@ class PracticeView {
   }
 
   draw() {
+    /** Worked step in front of the next text. @type {Cell | null} */
+    let before = null;
     const bench = h(
       "div.workbench",
       {},
@@ -48,10 +53,12 @@ class PracticeView {
         if (block.type === "text") {
           const prose = rendered("div.prose", block.html);
           addNotes(prose);
+          before?.holdBack(prose);
           return prose;
         }
         const cell = new Cell(block, this);
         this.cells.set(block.label, cell);
+        before = block.kind === "worked" ? cell : null;
         return cell.element;
       }),
     );
@@ -246,6 +253,8 @@ class Cell {
     this.solution = h("div.solution", { hidden: true });
     /** Whether the code has run in the current R session. */
     this.ran = false;
+    /** Opens the text about the result. @type {() => void} */
+    this.openReading = () => {};
     this.element = h(
       "section.cell",
       { class: step.kind.replace("_", "-"), "data-step": step.label, "aria-label": this.name },
@@ -505,6 +514,41 @@ class Cell {
   setRan(ran) {
     this.ran = ran;
     this.drawActions();
+    if (ran) this.openReading();
+  }
+
+  /**
+   * The text after a worked step, up to the next heading, says what the result means. It opens when the
+   * step has run, so the learner looks at the output first.
+   *
+   * @param {HTMLElement} prose
+   */
+  holdBack(prose) {
+    const key = `${this.view.id} ${this.step.label}`;
+    const parts = [...prose.children];
+    const end = parts.findIndex((part) => part.tagName === "H2");
+    const reading = /** @type {HTMLElement[]} */ (end < 0 ? parts : parts.slice(0, end));
+    if (reading.length === 0 || read.has(key)) return;
+    const showNow = () => {
+      this.openReading();
+      // The button is gone, so the keyboard goes on with the text
+      reading[0].tabIndex = -1;
+      reading[0].focus();
+    };
+    const notice = h(
+      "p.held-back",
+      {},
+      "The text goes on when the step has run. ",
+      h("button.button.small.plain", { type: "button", onclick: showNow }, "Show it now"),
+    );
+    this.openReading = () => {
+      read.add(key);
+      notice.remove();
+      for (const part of reading) part.hidden = false;
+      this.openReading = () => {};
+    };
+    for (const part of reading) part.hidden = true;
+    prose.prepend(notice);
   }
 
   /** @param {T.RunUpdate} update */

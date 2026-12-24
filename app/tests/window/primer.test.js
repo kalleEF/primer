@@ -437,6 +437,9 @@ test("the summary shows goals, confidence and points to revisit", async () => {
 
 test("a step runs in the R of this computer, after the steps before it", async () => {
   await browser.sees("is ready, with data.table", "#r-state");
+  await browser.sees("The text goes on when the step has run.", ".held-back");
+  const question = () => document.querySelector(".workbench .check")?.checkVisibility();
+  assert.equal(await browser.run(question), false, "the question about the plot comes after the plot");
   await browser.click(cell("plot-visits", "[data-action='run']"), "Run");
   await browser.sees("person", cell("load-data", ".output"));
   await browser.sees("[1] 5", cell("mean-by-hand", ".output"));
@@ -444,6 +447,8 @@ test("a step runs in the R of this computer, after the steps before it", async (
     const image = document.querySelector('[data-step="plot-visits"] .output img');
     return image?.naturalWidth > 0 && image.alt.startsWith("Bars for ten people");
   });
+  await browser.until("the question about the plot", question);
+  assert.equal(await browser.run(() => document.querySelector(".held-back")), null);
   await picture("14-practice");
 });
 

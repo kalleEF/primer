@@ -25,6 +25,8 @@ The data set is a source of the type `data` in `sources.json`.
 
 Between the steps, 350 to 1,300 words say what comes next, why, and what the number means. Ask for a prediction before a result that surprises.
 
+The app opens the text after a worked step, up to the next heading, only when the step has run. The learner reads the output first and then compares. Put the meaning of the result there, and everything that the step needs above it. A text that prepares a surprise, such as a question about the next step, also belongs after the step before it.
+
 ## Code that teaches
 
 - Flat scripts from top to bottom with data.table. No functions of your own, no nested expressions that hide a step.

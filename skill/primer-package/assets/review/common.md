@@ -17,6 +17,16 @@ The learner works alone and cannot notice errors in a new topic. The package ope
 
 `package/toy/index.html` is the interactive figure. Its texts, experiments and model are readable in the file. If you can open a page in a browser, play through it.
 
+## How the learner meets the package
+
+The learner uses an app that presents these files, so some things look different from the raw text:
+
+- Answers of check questions are hidden until the learner asks for them. An identifier such as `{C3}` becomes a link to the statement and its source.
+- The quiz shows one question at a time and asks how sure the learner is before it marks the answer. Hints open on request.
+- The practice runs in the learner's own R. The text after a worked step opens only when the step has run. A task compares the results with `tasks.json`, shows the feedback for typical errors, opens hints on request and a solution after the first attempt, and gives the explanation in the end.
+- A tutor with the knowledge of `tutor.md` answers questions at any time.
+- `verification.json` with the open points of the author is shown to the learner and left out here, so that it does not influence you.
+
 ## How to judge
 
 1. Work through your task below in the given order, completely.
@@ -36,6 +46,6 @@ The learner works alone and cannot notice errors in a new topic. The package ope
 A rating of 1 or 2 needs at least one finding that explains it. Judge the text as it stands, not the effort behind it. If you are between two ratings, choose the lower one and say what is missing.
 
 Write in plain British English. Do not change any file except `report.json`.
-{{EARLIER}}
+{{MISSING}}{{EARLIER}}
 ## Your task
 

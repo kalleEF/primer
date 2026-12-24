@@ -9,6 +9,9 @@ method reviewer also receives the texts of the sources from DIR.
 From the second round on, each reviewer finds the earlier findings of the same role with the answers of
 the author, and a list of all changes since then. A reviewer who has approved the current content is
 left out.
+
+While the package waits for important texts, a round shows early what has to be improved. The brief
+names the missing texts, and a further round is needed when they have been read.
 """
 
 from __future__ import annotations
@@ -76,7 +79,22 @@ def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
-def prepare(package: Path, target: Path, reviewer: str, texts: Path | None, earlier: list[Path]) -> None:
+def waiting_for(missing: list[str]) -> str:
+    """Section of the brief about important texts that the author has not read yet."""
+    if not missing:
+        return ""
+    section = (BRIEFS / "missing-texts.md").read_text(encoding="utf-8")
+    return section.replace("{{TEXTS}}", "\n".join(f"- {text}" for text in missing))
+
+
+def prepare(
+    package: Path,
+    target: Path,
+    reviewer: str,
+    texts: Path | None,
+    earlier: list[Path],
+    missing: list[str],
+) -> None:
     """Creates the folder of one reviewer."""
     files, _ = read_files(package)
     for name, content in files.items():
@@ -115,6 +133,7 @@ def prepare(package: Path, target: Path, reviewer: str, texts: Path | None, earl
         "{{REVIEWER}}": reviewer,
         "{{ROLE}}": ROLES[reviewer],
         "{{LEARNER}}": f"{learner['note']} Familiarity with the topic: {learner['level']}.",
+        "{{MISSING}}": waiting_for(missing),
         "{{EARLIER}}": (BRIEFS / "next-round.md").read_text(encoding="utf-8") if before else "",
     }.items():
         brief = brief.replace(name, value)
@@ -173,13 +192,16 @@ def main() -> int:
     options = parser.parse_args()
 
     issues = validate(options.folder, DRAFT)
-    if issues:
-        missing = all(issue.code in LOCK_CODES for issue in issues)
-        print("Important sources are missing:" if missing else "The package breaks rules of the format:")
+    missing = [issue.message for issue in issues if issue.code in LOCK_CODES]
+    if len(missing) < len(issues):
+        print("The package breaks rules of the format:")
         for issue in issues:
             print(f"  {issue}")
         print("The review starts when this is solved.")
         return 1
+    if missing:
+        print("Important texts are missing. This round shows early what has to be improved. The release")
+        print("needs a further round after the texts have been read.")
     reviews_file = options.folder / "reviews.json"
     if reviews_file.exists():
         findings = json.loads(reviews_file.read_text(encoding="utf-8"))["findings"]
@@ -198,7 +220,7 @@ def main() -> int:
     number = int(earlier[-1].name[6:]) + 1 if earlier else 1
     for reviewer in reviewers:
         target = (options.workfolder / f"round-{number}" / reviewer).resolve()
-        prepare(options.folder, target, reviewer, options.texts, earlier)
+        prepare(options.folder, target, reviewer, options.texts, earlier, missing)
         print(f"{reviewer}: {target / 'brief.md'}")
     return 0
 

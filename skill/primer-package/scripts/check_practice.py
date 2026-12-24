@@ -28,56 +28,59 @@ from pathlib import Path
 from practice_format import OWN_DATA, TASK, WORKED, Step, read_sections, read_worksheet
 
 # Runs numbered files in one session. Each file gets its own plots; the last one also the values that
-# a check needs. Printed text goes to the screen.
+# a check needs. Printed text goes to the screen. local() hides the variables of this script, so that
+# the names in the practice are free.
 SESSION_RUNNER = r"""
-folder <- commandArgs(trailingOnly = TRUE)[1]
-files <- sort(list.files(folder, pattern = "\\.R$", full.names = TRUE))
-notes <- file(file.path(folder, "notes.txt"), open = "w", encoding = "UTF-8")
-source <- function(value) print(value)  # data.table stays silent after `:=` below this name
-for (file in files) {
-  name <- sub("\\.R$", "", basename(file))
-  size <- as.numeric(readLines(file.path(folder, paste0(name, ".size"))))
-  cat("\n#### ", name, "\n", sep = "")
-  grDevices::png(
-    file.path(folder, paste0(name, "-%02d.png")),
-    width = size[1], height = size[2], units = "in", res = 150
-  )
-  problem <- tryCatch(
-    withCallingHandlers(
-      {
-        for (part in as.list(parse(file, keep.source = FALSE, encoding = "UTF-8"))) {
-          result <- withVisible(eval(part, envir = globalenv()))
-          if (result$visible) source(result$value)
-        }
-        NULL
-      },
-      warning = function(condition) {
-        writeLines(paste0(name, ": warning: ", conditionMessage(condition)), notes)
-        invokeRestart("muffleWarning")
-      }
-    ),
-    error = function(condition) paste0(name, ": error: ", conditionMessage(condition))
-  )
-  invisible(grDevices::dev.off())
-  if (!is.null(problem)) {
-    writeLines(problem, notes)
-    break
-  }
-}
-checks <- file.path(folder, "checks.txt")
-if (file.exists(checks)) {
-  values <- vapply(readLines(checks, encoding = "UTF-8"), function(line) {
-    tryCatch(
-      {
-        value <- eval(parse(text = line), envir = new.env(parent = globalenv()))
-        if (is.numeric(value) && length(value) == 1L) format(value, digits = 17) else "not one number"
-      },
-      error = function(condition) paste("error:", conditionMessage(condition))
+local({
+  folder <- commandArgs(trailingOnly = TRUE)[1]
+  files <- sort(list.files(folder, pattern = "\\.R$", full.names = TRUE))
+  notes <- file(file.path(folder, "notes.txt"), open = "w", encoding = "UTF-8")
+  source <- function(value) print(value)  # data.table stays silent after `:=` below this name
+  for (file in files) {
+    name <- sub("\\.R$", "", basename(file))
+    size <- as.numeric(readLines(file.path(folder, paste0(name, ".size"))))
+    cat("\n#### ", name, "\n", sep = "")
+    grDevices::png(
+      file.path(folder, paste0(name, "-%02d.png")),
+      width = size[1], height = size[2], units = "in", res = 150
     )
-  }, "", USE.NAMES = FALSE)
-  writeLines(values, file.path(folder, "values.txt"))
-}
-close(notes)
+    problem <- tryCatch(
+      withCallingHandlers(
+        {
+          for (part in as.list(parse(file, keep.source = FALSE, encoding = "UTF-8"))) {
+            result <- withVisible(eval(part, envir = globalenv()))
+            if (result$visible) source(result$value)
+          }
+          NULL
+        },
+        warning = function(condition) {
+          writeLines(paste0(name, ": warning: ", conditionMessage(condition)), notes)
+          invokeRestart("muffleWarning")
+        }
+      ),
+      error = function(condition) paste0(name, ": error: ", conditionMessage(condition))
+    )
+    invisible(grDevices::dev.off())
+    if (!is.null(problem)) {
+      writeLines(problem, notes)
+      break
+    }
+  }
+  checks <- file.path(folder, "checks.txt")
+  if (file.exists(checks)) {
+    values <- vapply(readLines(checks, encoding = "UTF-8"), function(line) {
+      tryCatch(
+        {
+          value <- eval(parse(text = line), envir = new.env(parent = globalenv()))
+          if (is.numeric(value) && length(value) == 1L) format(value, digits = 17) else "not one number"
+        },
+        error = function(condition) paste("error:", conditionMessage(condition))
+      )
+    }, "", USE.NAMES = FALSE)
+    writeLines(values, file.path(folder, "values.txt"))
+  }
+  close(notes)
+})
 """
 
 ROUTE_RUNNER = """

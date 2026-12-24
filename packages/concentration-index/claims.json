@@ -536,16 +536,16 @@
     },
     {
       "id": "C39",
-      "text": "A study of 22 European countries found educational inequalities in cervical and breast cancer screening in countries where screening depends on individual initiative, and none in countries with nationwide population-based programmes.",
+      "text": "In survey data on 96,883 women in 28 European countries, the gradients in cervical cancer screening by income and by education were smaller in countries with a population-based programme for the whole country than in countries where screening is left to women and their physicians.",
       "kind": "fact",
       "support": [
         {
           "source": "S10",
-          "locator": "abstract"
+          "locator": "section Results, Magnitude of inequalities by context level, and Table 2, models 3 and 4"
         }
       ],
-      "basis": "abstract",
-      "note": "Cross-sectional data from 2002, so the comparison cannot show that the programmes caused the difference.",
+      "basis": "full_text",
+      "note": "Cross-sectional data from 2013 to 2015. The survey does not say who was invited, and the authors warn against conclusions about single countries. Where programmes were regional or still being introduced, some income gradients were larger than without a programme.",
       "checked": "2026-12-24"
     },
     {
@@ -555,15 +555,14 @@
       "support": [
         {
           "source": "S11",
-          "locator": "abstract"
+          "locator": "section Results, Inequalities in the probability of visiting a doctor"
         },
         {
           "source": "S9",
           "locator": "section 3.2.1"
         }
       ],
-      "basis": "abstract",
-      "note": "The report was read in the relevant part, the earlier study as an abstract.",
+      "basis": "full_text",
       "checked": "2026-12-24"
     },
     {
@@ -622,6 +621,171 @@
       ],
       "basis": "full_text",
       "note": "Without Chile, where the survey asks about three months.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C45",
+      "text": "NHANES interviews a sample of the US population at home. In the rounds 2009-2010 and 2011-2012, 6,218 and 5,560 adults aged 20 or older were interviewed, 11,778 in total.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "codebooks SMQ_F and SMQ_G, variable SMQ020 (target group: 20 years or older)"
+        }
+      ],
+      "basis": "computed",
+      "note": "Counted in the public-use files. The codebooks show an answer to the first smoking question for 6,218 and 5,559 of these adults; one entry is missing.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C46",
+      "text": "The income ratio divides the income of a family by the federal poverty guideline for its size. A value of 1 is the poverty line. Values of 5 and more were recorded as 5 because of disclosure concerns.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "codebooks DEMO_F and DEMO_G, note on the variable INDFMPIR"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C47",
+      "text": "Current smokers are people who have smoked at least 100 cigarettes in their life and who smoke every day or on some days at the time of the interview.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S16",
+          "locator": "definition in the text on the National Health Interview Survey"
+        },
+        {
+          "source": "S13",
+          "locator": "codebooks SMQ_F and SMQ_G, variables SMQ020 and SMQ040"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C48",
+      "text": "The sample weight of a participant is the number of people in the population whom this participant represents. The weights account for groups that were sampled more often, for people who did not take part, and for known totals of the population.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "Weighting Module, sections Weighting in NHANES and How weights are created"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C49",
+      "text": "With sample weights and tied incomes, the fractional rank of a person is the weighted share of all people with a lower income plus half of the weighted share of the people with the same income.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "section 5, last paragraph (ties in the ranking variable)"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C50",
+      "text": "Among US adults in NHANES 2009-2012, 20.1 per cent smoked. The standard index by income is −0.232 for smokers and 0.058 for non-smokers, the Erreygers index −0.187 and the Wagstaff index −0.291.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "data file of the practice, adults with known income and smoking status"
+        }
+      ],
+      "basis": "computed",
+      "note": "Calculated in the steps of the practice and again with rineq in second_route.R. The weights of the examination, which NCHS offers as an alternative, change every value by less than 0.002.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C51",
+      "text": "In the National Health Interview Survey, 19.3 per cent of US adults aged 18 or older were current smokers in 2010 and 19.0 per cent in 2011.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S16",
+          "locator": "Table, row Overall, and first paragraph of the results"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C52",
+      "text": "When several two-year rounds of NHANES from 2001 onwards are combined, the official advice is to divide the weights by the number of rounds.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "Weighting Module, section Constructing Weights for Combined NHANES Survey Cycles"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C53",
+      "text": "With the default ranking of rineq, the standard index in these data is −0.262 if smokers come first within tied incomes and −0.203 if they come last.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "data file of the practice"
+        }
+      ],
+      "basis": "computed",
+      "note": "Calculated with ci() from rineq 0.3.0 without the argument rank_function, after sorting the rows by smoking status.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C54",
+      "text": "NHANES samples people in clusters. Software that assumes a simple random sample gives standard errors that are generally too small.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "Variance Estimation Module, section NHANES survey design affects variance estimates, warning"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C55",
+      "text": "Among women, the standard index was −0.2289 in 2009-2010 and −0.2299 in 2011-2012, and the Erreygers index −0.175 and −0.149. The standard error of the difference in the Erreygers index is 0.030, with 33 degrees of freedom.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "data file of the practice, women with known income and smoking status"
+        }
+      ],
+      "basis": "computed",
+      "note": "Standard error from a jackknife that leaves out one of the 62 sampled areas at a time (second_route.R). A linearised variance estimate gives the same value.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "C56",
+      "text": "The standard index is −0.229 for women and −0.243 for men, the index of the non-smokers 0.049 and 0.072, and the Erreygers index −0.161 and −0.221. The 95 per cent intervals of the differences in size run from −0.035 to 0.063 for the standard index, from 0.010 to 0.035 for the non-smokers, and from 0.023 to 0.097 for the Erreygers index.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "data file of the practice, adults with known income and smoking status"
+        }
+      ],
+      "basis": "computed",
+      "note": "Intervals from the same jackknife as in C55, with 33 degrees of freedom.",
       "checked": "2026-12-24"
     }
   ]

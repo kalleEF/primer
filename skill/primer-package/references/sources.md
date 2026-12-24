@@ -47,7 +47,7 @@ Keep the texts you have read in the work folder. The support check needs them ag
 
 Ask for the texts once and together, after you have looked for open versions. Give for each one the full reference with its link and say what it is needed for. Continue with the open sources in the meantime. What happens without a text:
 
-- **An important source:** finish everything else, deliver the package in preparation, and say which texts are missing. The app lists them with a request that the learner can copy. As soon as they arrive, read them, check every statement that rests on them, and start the review.
+- **An important source:** finish everything else, run a first review, deliver the package in preparation, and say which texts are missing. The app lists them with a request that the learner can copy. As soon as they arrive, read them, check every statement that rests on them, and start the next round of the review.
 - **Any other source, and its abstract states the point clearly:** use it with `basis: abstract` in the real-world example. The app shows this to the learner.
 - **A source that only deserves a mention:** list it with `read: not_read` as further reading.
 

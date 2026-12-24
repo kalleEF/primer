@@ -14,13 +14,13 @@ The standard is a postgraduate course at a leading research university. A releas
 
 ## Steps
 
-1. **Prepare.** All important sources have been read, `validate_package.py --draft` is clean, your own checks are done. Then:
+1. **Prepare.** Your own checks are done, and `validate_package.py --draft` reports nothing except important texts that are still missing. Then:
 
    ```text
    python review_brief.py FOLDER WORKFOLDER/review --texts WORKFOLDER/texts
    ```
 
-   `--texts` gives the method reviewer the texts of the sources that you have collected.
+   `--texts` gives the method reviewer the texts of the sources that you have collected. While important texts are missing, the briefs name them. Such an early round saves time later. It cannot release the package, because a new round follows when the texts have been read.
 
 2. **Start three agents at the same time**, one for each brief. Give each one only this message, with its own path, so that your view of the package does not influence the result:
 

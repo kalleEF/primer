@@ -2,9 +2,9 @@
 
     python check_style.py FOLDER
 
-The script reads every text that the learner sees and lists dashes used as punctuation, negative
-contrasts ("not X but Y"), long sentences and American spelling. Each hit is a suggestion. A
-sentence that has to state what something is not, such as a warning, may stay.
+The script reads every text that the learner sees, comments in the code included, and lists dashes
+used as punctuation, negative contrasts ("not X but Y"), long sentences and American spelling. Each
+hit is a suggestion. A sentence that has to state what something is not, such as a warning, may stay.
 """
 
 from __future__ import annotations
@@ -61,19 +61,54 @@ def texts_in(value: object, path: str = "") -> list[tuple[str, str]]:
     return []
 
 
-def passages(folder: Path) -> list[tuple[str, str]]:
-    """All texts of the package with a readable position."""
+def visible(page: str) -> str:
+    """The words of an HTML page that the learner sees. Every line keeps its number."""
+
+    def empty(found: re.Match) -> str:
+        return "\n" * found.group().count("\n")
+
+    def sentences(found: re.Match) -> str:
+        # Texts inside a script are strings with a space; code words such as "color" have none
+        strings = re.compile(r"""(["'`])((?:(?!\1).)* (?:(?!\1).)*)\1""")
+        lines = found.group().split("\n")
+        return "\n".join(" ".join(text for _, text in strings.findall(line)) for line in lines)
+
+    page = re.sub(r"<style.*?</style>", empty, page, flags=re.DOTALL)
+    page = re.sub(r"<script.*?</script>", sentences, page, flags=re.DOTALL)
+    page = re.sub(r"""<[^>]*?(?:aria-label|title|alt)="([^"]*)"[^>]*>""", r" \1 ", page)
+    return re.sub(r"<[^>]*>", empty, page)
+
+
+def comments(code: str) -> str:
+    """The comments of an R script. Every line keeps its number."""
+    return "\n".join(line if line.lstrip().startswith("#") else "" for line in code.split("\n"))
+
+
+def passages(folder: Path) -> list[tuple[str, str, bool]]:
+    """All texts of the package with a readable position. The last entry says whether it is prose."""
+
+    def source(name: str) -> str:
+        return (folder / name).read_text(encoding="utf-8")
+
+    def numbered(name: str, content: str, prose: bool) -> list[tuple[str, str, bool]]:
+        return [(f"{name}:{number}", line, prose) for number, line in enumerate(content.split("\n"), 1)]
+
     found = []
-    for name in ("explainer.md", "case.md", "tutor.md"):
-        content = readable((folder / name).read_text(encoding="utf-8"))
-        found += [(f"{name}:{number}", line) for number, line in enumerate(content.split("\n"), 1)]
-    for name in ("package.json", "quiz.json", "claims.json", "verification.json"):
-        content = json.loads((folder / name).read_text(encoding="utf-8"))
-        found += [(f"{name}{place}", readable(text)) for place, text in texts_in(content)]
-    page = (folder / "toy" / "index.html").read_text(encoding="utf-8")
-    found += [(f"toy/index.html:{number}", line) for number, line in enumerate(page.split("\n"), 1)]
-    script = (folder / "toy" / "toy.R").read_text(encoding="utf-8")
-    found += [(f"toy/toy.R:{number}", line) for number, line in enumerate(script.split("\n"), 1)]
+    for name in ("explainer.md", "case.md", "practice/practice.Rmd", "tutor.md"):
+        found += numbered(name, readable(source(name)), True)
+    for name in (
+        "package.json",
+        "quiz.json",
+        "practice/tasks.json",
+        "practice/data.json",
+        "claims.json",
+        "verification.json",
+    ):
+        for place, text in texts_in(json.loads(source(name))):
+            found.append((f"{name}{place}", readable(text), True))
+    found += numbered("toy/index.html", visible(source("toy/index.html")), False)
+    for name in ("toy/toy.R", "practice/practice.Rmd", "practice/solutions.R", "practice/second_route.R"):
+        found += numbered(name, comments(source(name)), False)
     return found
 
 
@@ -83,11 +118,11 @@ def main() -> int:
     options = parser.parse_args()
 
     hits = 0
-    for place, text in passages(options.folder):
+    for place, text, prose in passages(options.folder):
         found = [(name, match.group()) for name, rule in PATTERNS.items() for match in rule.finditer(text)]
         if PLACEHOLDER.search(text):
             found.append(("placeholder", "TODO"))
-        if not place.startswith("toy/"):
+        if prose:
             for sentence in re.split(r"(?<=[.!?])\s+", text):
                 if len(sentence.split()) > LONGEST_SENTENCE:
                     found.append((f"{len(sentence.split())} words", sentence[:70] + "…"))

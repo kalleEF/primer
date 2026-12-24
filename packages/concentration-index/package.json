@@ -1,8 +1,8 @@
 {
   "format": "primer-package",
-  "format_version": 1,
+  "format_version": 2,
   "id": "concentration-index",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "The concentration index",
   "subtitle": "One number for inequality along the income ranking, and what it means when the outcome is yes or no",
   "field": "Health economics and social epidemiology",
@@ -12,12 +12,30 @@
     "level": "rusty",
     "note": "Knows the idea and has a solid foundation in statistics, but the details have faded. Wants to compute and interpret the index, choose a version for yes/no outcomes and spot value judgements in reports."
   },
-  "minutes": { "explainer": 15, "toy": 15, "case": 12, "quiz": 18 },
+  "minutes": {
+    "explainer": 15,
+    "toy": 15,
+    "case": 12,
+    "quiz": 18,
+    "practice": 30
+  },
   "goals": [
-    { "id": "G1", "text": "Calculate the concentration index from a table of income groups and from individual data" },
-    { "id": "G2", "text": "Interpret the sign, the size and a value of zero with the help of the concentration curve" },
-    { "id": "G3", "text": "Choose a version of the index for a yes/no outcome and justify the choice" },
-    { "id": "G4", "text": "Identify the value judgement behind an inequality ranking and test whether the ranking depends on it" }
+    {
+      "id": "G1",
+      "text": "Calculate the concentration index from a table of income groups and from individual data"
+    },
+    {
+      "id": "G2",
+      "text": "Interpret the sign, the size and a value of zero with the help of the concentration curve"
+    },
+    {
+      "id": "G3",
+      "text": "Choose a version of the index for a yes/no outcome and justify the choice"
+    },
+    {
+      "id": "G4",
+      "text": "Identify the value judgement behind an inequality ranking and test whether the ranking depends on it"
+    }
   ],
   "prerequisites": [
     {
@@ -39,7 +57,8 @@
       "Meaning of sign, size and zero",
       "Moving ceiling and missing mirror property of the standard index for yes/no outcomes",
       "Generalised, Erreygers and Wagstaff versions, and the debate about them",
-      "Reading an OECD report on access to care with a critical eye"
+      "Reading an OECD report on access to care with a critical eye",
+      "Calculation from survey data in R, with sample weights, missing values and tied incomes"
     ],
     "excludes": [
       {
@@ -47,8 +66,8 @@
         "reason": "It adds regression models and assumptions of its own and deserves a separate hour."
       },
       {
-        "topic": "Standard errors, weights and complex survey designs",
-        "reason": "The report in part 3 comes with significance tests. Calculating them is a separate skill."
+        "topic": "Calculating standard errors for complex survey designs",
+        "reason": "The report and the practice come with tests and intervals to interpret. Calculating them is a separate skill."
       },
       {
         "topic": "Adjustment for differences in health need",
@@ -68,7 +87,7 @@
     },
     {
       "title": "Standard errors for concentration indices in survey data",
-      "why": "Lets you test differences between groups and years with weights, clusters and tied ranks.",
+      "why": "Lets you calculate the intervals of the practice yourself and test differences between groups and years in any survey.",
       "relation": "next_step"
     },
     {

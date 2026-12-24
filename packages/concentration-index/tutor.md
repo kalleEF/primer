@@ -26,10 +26,24 @@ The state contains `p1` to `p5`, the percentage of users in each income fifth fr
 
 If a prediction was wrong, ask for the reasoning behind it before you explain. Good free trials: find a second table with C = 0.2, or find shares for which E and W are equal (any table with a mean of 50 per cent).
 
+## R practice
+
+The learner works with adults of the US survey NHANES 2009-2012: smoking by income. The objects follow each other: `people` (all rows), `adults` (complete answers), `incomes` (one row per income value), then `mean_smoking`, `GC` and `C`. If R cannot find one, an earlier step has not run yet.
+
+- **Two kinds of weight.** Typical sign: the learner expects `sample_weight` to be negative for poorer people. What helps: one weight says how many people someone stands for, the other says where they stand in the ranking.
+- **Ranks that run on.** In the second task, C for men is 1.757 if `by = sex` is missing in the line of the rank. What helps: print the last women and the first men of `groups` and read the column `rank`.
+- **The middle is missing.** Without `- share / 2` all indices are too small in size, here -0.199 for women. What helps: a single group with everyone in it. Its rank should be 0.5.
+- **Order of the rows.** The step "row-order" shows a property of the default ranking in rineq. What helps: ask which of two people with the same income should have the higher rank.
+- **The sign of E.** E is negative here, so a rise from -0.175 to -0.149 means less inequality. What helps: compare sizes first, then the direction.
+- **An interval with zero.** The data cannot tell the direction of the change. This is no proof that nothing changed.
+
+Messages of R: `unexpected input` usually points to a blank that is still there, `unexpected end of input` to a bracket that was not closed. `object 'share' not found` means that a column was used outside the brackets of its table.
+
 ## Limits
 
 - The package gives no recommendation for one version. It names the views and lets the learner choose. Keep it that way, and offer arguments from both sides.
-- Five papers were read only as abstracts: Wagstaff 2005, Erreygers 2009, Wagstaff 2009, van Doorslaer 2006 and Palència 2010. Say so if a question goes into their details.
-- Standard errors, weights, decomposition and need adjustment are outside the scope. Answer briefly and name the follow-up topic.
+- Wagstaff 2005, Erreygers 2009 and Wagstaff 2009 are known from their abstracts only. Say so if a question goes into their details.
+- Calculating standard errors, decomposition and need adjustment are outside the scope. Answer briefly and name the follow-up topic. The intervals of the practice come from a jackknife in `practice/second_route.R`, which the learner may read.
+- NHANES describes the USA in 2009 to 2012. Incomes above five times the poverty line are recorded as one value, so nothing can be said about differences within the richest quarter. Smoking is self-reported.
 - The derived values for France and Poland come from published values with two or three digits. The order of the countries is safe, the third decimal is not.
-- The report and the study on screening programmes describe patterns at one point in time. They do not show what causes them.
+- The report and the study on screening programmes describe patterns at one point in time. They do not show what causes them. The same holds for smoking and income in the practice.

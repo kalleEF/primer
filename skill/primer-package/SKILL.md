@@ -16,7 +16,7 @@ A public health researcher with a solid foundation in statistics, who works in R
 ## Choose the task
 
 - **New package**: work through the stages below.
-- **Missing texts have arrived**: read them, check every statement that rests on them, then continue with stage 6.
+- **Missing texts have arrived**: read them, check every statement that rests on them, change the texts of the package where the full text says more, then continue with stage 6.
 - **Correction or extension**: see "Changing a package" at the end.
 - **Tutor**: read `references/tutor-rules.md` and the package folder, then teach in the conversation. Name sources in words, because the app is not there to turn identifiers into links.
 
@@ -74,11 +74,11 @@ Read `references/verification.md`. Open every source again at the noted place an
 - Recalculate each number in the texts that you derived yourself.
 - Print the quiz with `scripts/quiz_sheet.py FOLDER`, solve it from the texts alone, and only then compare with `--key`.
 
-Write `verification.json` with concrete counts and open points in plain words. Solve all problems that `scripts/validate_package.py --draft FOLDER` reports. If it reports a missing full text, go to stage 8 and deliver the package in preparation.
+Write `verification.json` with concrete counts and open points in plain words. Solve all problems that `scripts/validate_package.py --draft FOLDER` reports. Only a missing full text may remain: go on with stage 7, because an early round shows what has to be improved while the user looks for the text. The package then stays in preparation until the text has been read and a further round is passed.
 
 ### 7. Independent review
 
-Read `references/review.md`. The user has asked for this step in every package: three separate agents judge the package as learner, as teacher and as expert for the method, without your notes. Prepare their folders with `scripts/review_brief.py`, start the agents together, take their reports over with `scripts/collect_reviews.py`, solve the findings, and repeat until all three approve. Then `scripts/seal_package.py FOLDER` releases the package. Without separate agents, it stays in preparation.
+Read `references/review.md`. The user has asked for this step in every package: three separate agents judge the package as learner, as teacher and as expert for the method, without your notes. Prepare their folders with `scripts/review_brief.py`, start the agents together, take their reports over with `scripts/collect_reviews.py`, solve the findings, and repeat until all three approve. Then `scripts/seal_package.py FOLDER` releases the package, provided that no text is missing. Without separate agents, it stays in preparation.
 
 The ratings and findings are for you. The learner hears that the package has passed, or what is missing.
 

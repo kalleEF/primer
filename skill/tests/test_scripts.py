@@ -409,13 +409,21 @@ class Review(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("correctness of toy is rated too low for a release, but no finding says why", output)
 
-    def test_a_package_without_an_important_source_is_not_reviewed(self) -> None:
+    def test_a_review_before_the_texts_arrive_cannot_release_the_package(self) -> None:
         path = self.folder / "sources.json"
         content = json.loads(path.read_text(encoding="utf-8"))
         content["sources"][3]["key"] = True
         path.write_text(json.dumps(content), encoding="utf-8")
         code, output = run(review_brief, self.folder, self.work)
-        self.assertEqual((code, "Important sources are missing" in output), (1, True))
+        self.assertEqual((code, "Important texts are missing" in output), (0, True))
+        brief = (self.work / "round-1" / "method" / "brief.md").read_text(encoding="utf-8")
+        self.assertIn("- S4 is needed in full text.", brief)
+
+        for reviewer in primer_format.REVIEWERS:
+            self.answer(1, reviewer)
+        code, output = run(collect_reviews, self.folder, self.work / "round-1")
+        self.assertEqual((code, "waits for the missing texts" in output), (0, True))
+        self.assertEqual(run(seal_package, self.folder)[0], 1)
 
 
 class Finishing(unittest.TestCase):
@@ -434,9 +442,15 @@ class Finishing(unittest.TestCase):
             shutil.copytree(EXAMPLE, folder)
             with (folder / "case.md").open("a", encoding="utf-8") as file:
                 file.write("\nThe mean is not just a number — it is a behavior.\n")
+            practice = folder / "practice" / "practice.Rmd"
+            text = practice.read_text(encoding="utf-8")
+            practice.write_text(text.replace("```{r", "One more — here.\n\n```{r", 1), encoding="utf-8")
             _, output = run(check_style, folder)
             for words in ["dash as punctuation", "negative contrast", "American spelling"]:
                 self.assertIn(words, output)
+            self.assertIn("practice/practice.Rmd", output)
+            # Words of the code, such as the property "color", are no texts
+            self.assertNotIn("toy/index.html", output)
 
     def test_unfinished_packages_are_not_sealed(self) -> None:
         with tempfile.TemporaryDirectory() as workspace:

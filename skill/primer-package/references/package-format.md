@@ -232,6 +232,7 @@ output: html_document
 `fig.width` and `fig.height` set the size of a plot in inches, `fig.alt` describes it.
 
 - A worked step depends only on earlier worked steps, a task on worked steps before it. The application runs earlier steps on its own when they are needed.
+- The text after a worked step, up to the next heading, says what the result means. The application opens it when the step has run, so everything that the learner needs beforehand stands above the step.
 - Every chunk begins with a comment, no more than eight lines of code follow each other without one, and lines have at most 100 characters.
 - The code reads data only from `data/`. It does not use the network, start programs, or change files and settings of the computer.
 - `library()` loads only packages that `tasks.json` lists.

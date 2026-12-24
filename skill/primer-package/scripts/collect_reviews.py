@@ -17,7 +17,7 @@ import json
 import sys
 from pathlib import Path
 
-from primer_format import CRITERIA, REVIEWERS, content_checksum, read_files
+from primer_format import CRITERIA, DRAFT, LOCK_CODES, REVIEWERS, content_checksum, read_files, validate
 
 
 def report_problems(report: dict, reviewer: str, content: str, open_findings: set[str]) -> list[str]:
@@ -186,7 +186,9 @@ def main() -> int:
     path.write_text(text, encoding="utf-8", newline="\n")
     found = obstacles(reviews, content)
     if not found:
-        print("All three reviewers have approved the package. It can be sealed.")
+        locked = any(issue.code in LOCK_CODES for issue in validate(options.folder, DRAFT))
+        next_step = "It still waits for the missing texts." if locked else "It can be sealed."
+        print(f"All three reviewers have approved the package. {next_step}")
         return 0
     print(f"{len(found)} points are open:")
     for text in found:

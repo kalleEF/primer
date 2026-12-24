@@ -5,17 +5,17 @@
     {
       "id": "identity",
       "result": "passed",
-      "details": "12 of 12 sources match their registry entry, 11 in Crossref and 1 in PubMed. None is marked as retracted. One source has a correction, which was read and changes nothing that the package uses."
+      "details": "16 of 16 sources match their entry: 12 in Crossref, 2 in PubMed and 2 on the page of the publisher. None is marked as retracted. One source has a correction, which was read and changes nothing that the package uses."
     },
     {
       "id": "support",
       "result": "passed_with_notes",
-      "details": "44 of 44 statements were compared with the source at the stated place. One was completed, because Erreygers and Van Ourti recommend the mirror property and the first version left this out. Four received a better or additional place. Four statements rest on abstracts and are marked."
+      "details": "56 of 56 statements were compared with the source at the stated place. 7 of them are own calculations from published numbers or from the survey data and were repeated in a second way. Two positions in the debate about the versions rest on abstracts and are marked."
     },
     {
       "id": "numbers",
       "result": "passed",
-      "details": "The figure and the R script reproduce 72 reference values, which were calculated separately from the area under the curve with exact fractions. The R package rineq gives the same results in 48 comparisons. Published values were compared with the original tables, and derived values were calculated again. The order of France and Poland holds for all values that round to the published ones."
+      "details": "The figure and the R script of the toy example reproduce 72 reference values, which were calculated separately from the area under the curve with exact fractions. The practice was run in an empty session: 10 results of the tasks agree with a second calculation in the package rineq. The numbers of adults, smokers, missing incomes and top-coded incomes agree with the codebooks of the survey. Two methods, a jackknife and a linearised variance, give the same standard errors. Published values were compared with the original tables, and derived values were calculated again."
     },
     {
       "id": "quiz",
@@ -25,14 +25,13 @@
     {
       "id": "structure",
       "result": "passed",
-      "details": "Both validators accept the package. All parts were opened in the application in the light and the dark theme, and the four experiments were played through."
+      "details": "Both validators accept the package. All parts were opened in the application, the four experiments were played through, and every step and task of the practice was run."
     }
   ],
   "open_points": [
-    "Three papers behind the debate were read only as abstracts, because the published versions are not free: Wagstaff 2005, Erreygers 2009 and Wagstaff 2009. The full texts would show whether the short summary of the debate misses an argument.",
-    "Two applied studies were also read only as abstracts: van Doorslaer 2006 and Palència 2010.",
     "The indices derived for France and Poland and for births in Indonesia come from rounded published values. The order of the countries and the direction of the trends are safe, the last digit is not.",
     "The comparison of versions in the real-world example uses point estimates. The report gives significance only for its own index.",
-    "Writing and checking were done by the same agent in two passes. An independent reader could still find errors."
+    "The survey in the practice leaves out 7 per cent of the adults, mostly because their income is unknown. Their place in the income ranking could change the index a little.",
+    "The documentation of the survey recommends the weights of the examination for the smoking questions of 2011-2012. The practice uses the interview weights, which fit questions asked at home. The choice changes every index by less than 0.002."
   ]
 }
