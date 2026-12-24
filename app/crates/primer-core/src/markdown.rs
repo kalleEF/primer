@@ -638,8 +638,10 @@ fn render_into(
         }
     }
 
-    let options =
+    let mut options =
         Options::ENABLE_TABLES | Options::ENABLE_MATH | Options::ENABLE_HEADING_ATTRIBUTES;
+    // Typographic quotation marks follow English rules, while a reply can be in any language.
+    options.set(Options::ENABLE_SMART_PUNCTUATION, kind != Kind::Reply);
     let mut events: Vec<Event<'_>> = Vec::new();
     let mut heading: Option<Heading> = None;
     for event in Parser::new_ext(&marked.text, options) {
@@ -917,6 +919,18 @@ mod tests {
             "{}",
             out.html
         );
+    }
+
+    #[test]
+    fn quotation_marks_become_typographic() {
+        let html = document("[\"Pro-rich\" isn't praise.]{C1} He said \"no\", see `a \"b\"`.").html;
+        assert!(html.contains(">“Pro-rich” isn’t praise.</span>"), "{html}");
+        assert!(html.contains("He said “no”, see"), "{html}");
+        assert!(
+            html.contains("a &quot;b&quot;") || html.contains("a \"b\""),
+            "{html}"
+        );
+        assert!(!render_reply("Der \"Index\"").contains('“'));
     }
 
     #[test]

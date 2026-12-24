@@ -460,7 +460,7 @@ fn the_teaching_material_is_complete() {
         "#### Extreme values",
         "library(data.table)",
         "- C2: The mean of 2, 4 and 9 is 5. (Source: S1, p. 10; calculated for this package; note: (2 + 4 + 9) / 3 = 5)",
-        "- S2: Example A, Sample B. A methods paper for tests. Journal of Tests. 2020;1(2):3-4. https://doi.org/10.1000/test.2",
+        "- S2: Example A, Sample B. A methods paper for tests. Journal of Tests. 2020;1(2):3–4. doi:10.1000/test.2",
         "(further reading, not checked)",
         "This package contains test data.",
     ] {

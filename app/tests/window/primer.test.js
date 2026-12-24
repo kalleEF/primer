@@ -110,6 +110,13 @@ async function stop() {
   }
 }
 
+/** Sends a question to the tutor as soon as the last reply has ended. */
+async function ask(text) {
+  await browser.until("the end of the last reply", () => document.querySelector("#send").innerText === "Ask");
+  await browser.type("#question-for-tutor", text);
+  await browser.click("#send", "Ask");
+}
+
 before(async () => {
   if (shots) mkdirSync(shots, { recursive: true });
   mkdirSync(origin, { recursive: true });
@@ -199,7 +206,7 @@ test("the explainer links every supported passage to its evidence", async () => 
 
   await browser.click(".note");
   await browser.sees("The arithmetic mean is the sum of all values", "#evidence");
-  await browser.sees("https://doi.org/10.1000/test.1", "#evidence");
+  await browser.sees("doi:10.1000/test.1", "#evidence");
   await browser.sees("The passage was checked in the full text. Checked on 24 December 2026.", "#evidence");
   await picture("04-evidence-card");
   await browser.press("Escape");
@@ -235,8 +242,7 @@ test("the tutor receives what is on screen and has no other tools than the web",
 });
 
 test("the conversation continues and web use is marked", async () => {
-  await browser.type("#question-for-tutor", "Who invented it? [web]");
-  await browser.click("#send");
+  await ask("Who invented it? [web]");
   await browser.sees("This reply used the web", ".message.tutor");
   await browser.sees("example.org/mean", ".web");
   const [first, second] = calls();
@@ -245,8 +251,7 @@ test("the conversation continues and web use is marked", async () => {
 });
 
 test("a lost session continues with the stored messages", async () => {
-  await browser.type("#question-for-tutor", "Go on [lost]");
-  await browser.click("#send");
+  await ask("Go on [lost]");
   await browser.until("three replies", () => document.querySelectorAll(".message.tutor .reply").length === 3);
   const last = calls().at(-1);
   assert.ok(last.args.includes("--session-id"));
@@ -254,19 +259,16 @@ test("a lost session continues with the stored messages", async () => {
 });
 
 test("problems are explained and the question is kept", async () => {
-  await browser.type("#question-for-tutor", "More [tools]");
-  await browser.click("#send");
+  await ask("More [tools]");
   await browser.sees("tools that the tutor must not have (Read, Write)", "#tutor .problem");
   assert.equal(await browser.run(() => document.querySelector("#question-for-tutor").value), "More [tools]");
-  await browser.type("#question-for-tutor", "More [limit]");
-  await browser.click("#send");
+  await ask("More [limit]");
   await browser.sees("You've hit your session limit", "#tutor .problem");
   assert.equal(await browser.run(() => document.querySelectorAll(".message.tutor .reply").length), 3);
 });
 
 test("a reply can be stopped", async () => {
-  await browser.type("#question-for-tutor", "Slowly please [slow]");
-  await browser.click("#send");
+  await ask("Slowly please [slow]");
   await browser.sees("The mean", ".message.tutor:last-of-type");
   await browser.until(
     "some words",
@@ -297,8 +299,7 @@ test("the toy example runs in its own closed area and reports its state", async 
   await browser.sees("The same example in R");
   await picture("07-toy");
   await browser.click("#tutor-switch");
-  await browser.type("#question-for-tutor", "What do I see?");
-  await browser.click("#send");
+  await ask("What do I see?");
   await browser.until("a reply", () => document.querySelector("#send").innerText === "Ask");
   assert.match(
     calls().at(-1).message,

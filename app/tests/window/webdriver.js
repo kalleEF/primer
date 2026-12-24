@@ -58,7 +58,10 @@ export class Browser {
       }
       await new Promise((resolve) => setTimeout(resolve, 60));
     }
-    const text = await this.run(() => document.body.innerText.slice(0, 1500)).catch(() => "(no page)");
+    const text = await this.run(() => {
+      const all = document.body.innerText;
+      return all.length > 3000 ? `${all.slice(0, 1500)}\n[…]\n${all.slice(-1500)}` : all;
+    }).catch(() => "(no page)");
     throw new Error(`Waited too long for: ${description}. Last result: ${last}\nPage:\n${text}`);
   }
 

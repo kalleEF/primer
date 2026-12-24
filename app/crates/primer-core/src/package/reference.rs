@@ -33,11 +33,17 @@ impl Source {
             }
         }
         if let Some(pages) = &self.pages {
-            let _ = write!(out, ":{pages}");
+            let _ = write!(out, ":{}", pages.replace('-', "–"));
         }
         out.push('.');
-        if let Some(address) = self.address() {
-            let _ = write!(out, " {address}");
+        match (&self.doi, &self.url) {
+            (Some(doi), _) => {
+                let _ = write!(out, " doi:{doi}");
+            }
+            (None, Some(url)) => {
+                let _ = write!(out, " {url}");
+            }
+            (None, None) => {}
         }
         out
     }
@@ -64,11 +70,12 @@ impl Source {
         format!("{names} {}", self.year)
     }
 
-    /// Address for the browser. The DOI comes first because it is permanent.
+    /// Address for the browser. The own address comes first, because it leads to the version that
+    /// was read. A DOI often leads to a page with restricted access.
     pub fn address(&self) -> Option<String> {
-        match (&self.doi, &self.url) {
-            (Some(doi), _) => Some(format!("https://doi.org/{doi}")),
-            (None, Some(url)) => Some(url.clone()),
+        match (&self.url, &self.doi) {
+            (Some(url), _) => Some(url.clone()),
+            (None, Some(doi)) => Some(format!("https://doi.org/{doi}")),
             (None, None) => None,
         }
     }
@@ -93,7 +100,7 @@ mod tests {
     fn references_follow_the_vancouver_style() {
         assert_eq!(
             source(&["Erreygers G"], "Correcting the Concentration Index").reference(),
-            "Erreygers G. Correcting the Concentration Index. J Health Econ. 2009;28(2):504-515. https://doi.org/10.1016/j.jhealeco.2008.02.003"
+            "Erreygers G. Correcting the Concentration Index. J Health Econ. 2009;28(2):504–515. doi:10.1016/j.jhealeco.2008.02.003"
         );
         assert!(
             source(&["OECD"], "Health for Everyone?")
