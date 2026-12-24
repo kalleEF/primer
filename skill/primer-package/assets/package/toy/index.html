@@ -6,8 +6,10 @@
 <title>{{TITLE}}: toy example</title>
 <!--
   Template for the toy example of a Primer package. It shows the mean and the median of three
-  numbers. Replace everything marked "Content" and the model. Keep everything marked "Shell": it
-  brings the look of the application, the order predict, try, explain, and the messages.
+  numbers. Keep everything marked "Shell": it brings the look of the application, the order predict,
+  try, explain, and the messages.
+
+  TODO replace everything marked "Content" and the model, and delete this mark.
 -->
 <style>
 /* ---------- Shell: colours and type of the Primer application ---------- */
@@ -49,6 +51,7 @@ button, input { font: inherit; color: inherit; }
 
 .task { padding: 1.1rem 0 0.4rem; max-width: 46rem; min-height: 9.5rem; }
 .task p { margin-top: 0.35rem; }
+.task fieldset { margin-top: 0.8rem; }
 .choices { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 0.7rem; }
 .choices label {
   display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem;
@@ -79,16 +82,21 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .values thead th { color: var(--ink-soft); font-weight: 400; }
 .values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
-.legend { display: flex; gap: 1.4rem; margin-top: 0.9rem; }
-.legend + .figures { margin-top: 0.6rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
+.key.other { border: 2px solid var(--other); background: var(--paper); }
+.live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
+.live strong { font-size: 1.15rem; }
 
-.outcome { max-width: 46rem; margin-top: 1.2rem; padding: 0.9rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
+.outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
 .outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
+.outcome:focus { outline: none; }
 .outcome p + p { margin-top: 0.5rem; }
+.challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
+.challenges .solved strong { color: var(--right); }
 
 /* ---------- Content: parts that only this example needs ---------- */
 .dot { fill: var(--mark); stroke: var(--paper); stroke-width: 2; }
-.dot.other { fill: var(--other); }
+.dot.other { fill: var(--paper); stroke: var(--other); }
 .mean { stroke: var(--ink); stroke-width: 1.5; }
 .slider { display: grid; gap: 0.2rem; margin-top: 0.6rem; }
 .slider input { width: 100%; accent-color: var(--pen); }
@@ -98,10 +106,11 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 <body>
 
 <div class="tabs" role="tablist" aria-label="Experiments"></div>
-<div class="task" id="task" role="tabpanel" aria-live="polite"></div>
+<div class="task" id="task" role="tabpanel"></div>
 
 <!-- ---------- Content: places for the figure and its controls ---------- -->
 <div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
 <div class="figures">
   <div>
     <h3 id="line-title">Three values and their mean</h3>
@@ -113,13 +122,11 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 </div>
 <div class="actions" id="tools"></div>
 
-<!-- ---------- Shell: table and explanation ---------- -->
+<!-- ---------- Shell: table ---------- -->
 <table class="values">
   <thead><tr id="columns"></tr></thead>
   <tbody id="values"></tbody>
 </table>
-
-<div class="outcome" id="outcome" aria-live="polite" hidden></div>
 
 <!-- ---------- Model: only the calculation. The R script contains the same steps. ---------- -->
 <script id="toy-model">
@@ -147,8 +154,9 @@ const INTRODUCTION = {
 };
 
 /* Three to four experiments. Each has one insight, asks for a prediction, changes the figure and then
-   explains the result. `before` and `after` contain `now`, a state of the model. With `other` and
-   `labels: [name of now, name of other]` a second state appears in grey for comparison.
+   explains the result. Use cases that the explainer has not solved. `before` and `after` contain `now`, a
+   state of the model. With `other` and `labels: [name of now, name of other]` a second state appears as an
+   outline for comparison. `hide` lists rows of the table that would give the answer away.
    Numbers in the texts have to match the table of values. */
 const EXPERIMENTS = [
   {
@@ -167,11 +175,25 @@ const EXPERIMENTS = [
   },
 ];
 
+/* Two to three goals for the learner's own trials. `solved` decides, `comment` appears afterwards and names
+   the idea, `example` is one solution, which check_toy.py uses for a test. */
+const CHALLENGES = [
+  {
+    text: "Bring the mean to 5 without changing the median.",
+    solved: (state, values) => Math.abs(values.mean - 5) < 0.0005 && values.median === 2,
+    comment: "One value moves the mean, while the median stays with the middle value.",
+    example: { largest: 12 },
+  },
+];
+
 /* Rows of the table: key in the model, name, meaning, optional format */
 const ROWS = [
   ["mean", "Mean", "Sum divided by the number of values"],
   ["median", "Median", "Middle value"],
 ];
+
+/* Keys of the rows that also stand above the figure */
+const LIVE = ["mean", "median"];
 
 /* Connects the controls. change({...}) sets parts of the state and redraws everything. */
 function buildControls() {
@@ -223,13 +245,17 @@ function draw(name, attributes = {}, text) {
   return node;
 }
 
+const LAST = EXPERIMENTS.length + 1; // tab with the challenges
 let current = 0; // tab: 0 is the introduction
 let view = { now: { ...toyModel.defaults } }; // what the figure shows
 const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
+const solved = CHALLENGES.map(() => false);
 
 const now = () => view.now;
+/* The experiment on screen, or undefined in the introduction and the challenges */
+const experiment = () => EXPERIMENTS[current - 1];
 /* Before the first try of an experiment the controls rest, so that the prediction comes first */
-const locked = () => current > 0 && !progress[current - 1].tried;
+const locked = () => experiment() !== undefined && !progress[current - 1].tried;
 
 /* The learner moves a control */
 function change(part) {
@@ -242,7 +268,8 @@ let running = 0;
 function show(target) {
   const run = ++running;
   const from = view.now, start = performance.now();
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || from.count !== target.now.count || document.hidden;
+  const texts = Object.keys(target.now).some((key) => typeof target.now[key] !== "number" && target.now[key] !== from[key]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || texts || document.hidden;
   view = target;
   if (still) return refresh();
   const step = (time) => {
@@ -259,8 +286,10 @@ function show(target) {
 }
 
 function refresh() {
+  checkChallenges();
   drawFigure(view);
   drawLegend();
+  drawLive();
   drawTable();
   report();
 }
@@ -269,32 +298,42 @@ function number(value) {
   return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";
 }
 
-/* Names both distributions as soon as there are two */
+/* Values that would give the answer away stay hidden until the learner has made a prediction */
+const secret = (key) => locked() && (experiment().hide ?? []).includes(key);
+
+/* Names what the figure shows. A second distribution is drawn as an outline. */
 function drawLegend() {
   const legend = document.getElementById("legend");
-  legend.hidden = !view.other;
-  if (view.other) legend.replaceChildren(
-    element("span", {}, element("span", { class: "key", style: "background: var(--other)" }), view.labels[1]),
-    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), view.labels[0]),
+  const [first, second] = view.labels ?? [];
+  legend.hidden = !first;
+  legend.replaceChildren(
+    ...(view.other ? [element("span", {}, element("span", { class: "key other" }), second)] : []),
+    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), first ?? ""),
   );
+}
+
+/* The main results stand above the figure, so that they can be watched while a control moves */
+function drawLive() {
+  const results = toyModel.compute(view.now);
+  document.getElementById("live").replaceChildren(...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+    element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))));
 }
 
 function drawTable() {
   const [first, second] = view.labels ?? ["Value", ""];
   const both = Boolean(view.other);
   const results = toyModel.compute(view.now), others = both ? toyModel.compute(view.other) : {};
-  const head = (label, key) => element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: `background: var(--${key})` })] : []), label);
   document.getElementById("columns").replaceChildren(
     element("th", { scope: "col" }, "Quantity"),
-    ...(both ? [head(second, "other")] : []),
-    head(first, "mark"),
+    ...(both ? [element("th", { scope: "col", class: "number" }, element("span", { class: "key other" }), second)] : []),
+    element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: "background: var(--mark)" })] : []), first),
     element("th", { scope: "col", class: "meaning", style: "padding-left: 1.6rem" }, "Meaning"),
   );
   document.getElementById("values").replaceChildren(...ROWS.map(([key, name, meaning, format = number]) =>
     element("tr", {},
       element("th", { scope: "row" }, name),
       ...(both ? [element("td", { class: "number" }, format(others[key]))] : []),
-      element("td", { class: "number" }, format(results[key])),
+      element("td", { class: "number" }, secret(key) ? "?" : format(results[key])),
       element("td", { class: "meaning soft", style: "padding-left: 1.6rem" }, meaning),
     ),
   ));
@@ -304,23 +343,27 @@ function openTab(index) {
   current = index;
   drawTabs();
   drawTask();
-  drawOutcome();
-  if (index === 0) show({ now: { ...toyModel.defaults } });
-  else show(progress[index - 1].tried ? EXPERIMENTS[index - 1].after : EXPERIMENTS[index - 1].before);
+  if (experiment()) show(progress[index - 1].tried ? experiment().after : experiment().before);
+  else show({ now: { ...toyModel.defaults } });
+}
+
+/* Opens a tab from a button. The keyboard goes on with the new tab. */
+function goTo(index) {
+  openTab(index);
+  document.querySelector('.tabs [aria-selected="true"]').focus();
 }
 
 function drawTabs() {
-  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((experiment, index) => `${index + 1} ${experiment.title}`)];
+  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((entry, index) => `${index + 1} ${entry.title}`), "Your turn"];
+  const done = (index) => (index === LAST ? solved.every(Boolean) : index > 0 && progress[index - 1].tried);
   document.querySelector(".tabs").replaceChildren(...names.map((name, index) =>
     element("button", {
       type: "button", role: "tab", "aria-selected": String(index === current), "aria-controls": "task",
-      tabindex: index === current ? 0 : -1, class: index > 0 && progress[index - 1].tried ? "tried" : null,
+      tabindex: index === current ? 0 : -1, class: done(index) ? "tried" : null,
       onclick: () => openTab(index),
       onkeydown: (event) => {
         const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-        if (!move) return;
-        openTab((index + move + names.length) % names.length);
-        document.querySelector('.tabs [aria-selected="true"]').focus();
+        if (move) goTo((index + move + names.length) % names.length);
       },
     }, name),
   ));
@@ -328,22 +371,37 @@ function drawTabs() {
 
 function drawTask() {
   const task = document.getElementById("task");
+  // Solved challenges are read out while the learner works on the figure
+  task.setAttribute("aria-live", current === LAST ? "polite" : "off");
   if (current === 0) {
     task.replaceChildren(
       ...INTRODUCTION.text.map((text) => element("p", {}, text)),
-      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => openTab(1) }, "Go to the first experiment")),
+      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => goTo(1) }, "Go to the first experiment")),
     );
-    return;
+  } else if (current === LAST) {
+    task.replaceChildren(
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears by itself."),
+      element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
+        element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          ...(solved[index] ? [element("strong", {}, " ✓ Solved. "), challenge.comment] : [])))),
+    );
+  } else {
+    task.replaceChildren(
+      element("p", {}, experiment().text),
+      progress[current - 1].tried ? outcome(experiment(), progress[current - 1]) : prediction(experiment(), progress[current - 1]),
+    );
   }
-  const experiment = EXPERIMENTS[current - 1], state = progress[current - 1];
-  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null || state.tried, onclick: () => tryIt() }, experiment.button);
-  task.replaceChildren(
-    element("p", {}, experiment.text),
+}
+
+/* Question and options. The button works as soon as an option is chosen. */
+function prediction(entry, state) {
+  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
+  return element("div", {},
     element("fieldset", {},
-      element("legend", { style: "font-weight: 600; margin-top: 0.6rem; padding: 0" }, `Predict first: ${experiment.question}`),
-      element("div", { class: "choices" }, ...experiment.options.map((option, index) =>
+      element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
+      element("div", { class: "choices" }, ...entry.options.map((option, index) =>
         element("label", {}, element("input", {
-          type: "radio", name: `prediction-${current}`, checked: state.prediction === index, disabled: state.tried,
+          type: "radio", name: `prediction-${current}`, checked: state.prediction === index,
           onchange: () => { state.prediction = index; start.disabled = false; report(); },
         }), option),
       )),
@@ -352,35 +410,42 @@ function drawTask() {
   );
 }
 
+/* The answer takes the place of the question, so that it appears where the learner looks */
+function outcome(entry, state) {
+  const right = state.prediction === entry.correct;
+  return element("div", { id: "outcome", class: right ? "outcome" : "outcome missed", tabindex: -1 },
+    element("p", {}, element("strong", {}, `${entry.question} ${entry.options[entry.correct]}.`), right ? " You predicted this." : ` You predicted: ${entry.options[state.prediction]}.`),
+    ...entry.explanation.map((text) => element("p", {}, text)),
+    element("div", { class: "actions" }, element("button", { type: "button", class: "button", onclick: () => goTo(current + 1) }, current + 1 < LAST ? "Next experiment" : "Your turn")),
+  );
+}
+
 function tryIt() {
   progress[current - 1].tried = true;
   drawTabs();
   drawTask();
-  drawOutcome();
-  show(EXPERIMENTS[current - 1].after);
+  document.getElementById("outcome").focus({ preventScroll: true });
+  show(experiment().after);
 }
 
-function drawOutcome() {
-  const box = document.getElementById("outcome");
-  const experiment = EXPERIMENTS[current - 1], state = progress[current - 1];
-  box.hidden = !state?.tried;
-  if (box.hidden) return;
-  const right = state.prediction === experiment.correct;
-  box.classList.toggle("missed", !right);
-  box.replaceChildren(
-    element("p", {}, element("strong", {}, right ? "Your prediction was right. " : `You predicted: ${experiment.options[state.prediction]}. The answer is: ${experiment.options[experiment.correct]}. `)),
-    ...experiment.explanation.map((text) => element("p", {}, text)),
-    element("div", { class: "actions" }, current < EXPERIMENTS.length
-      ? element("button", { type: "button", class: "button", onclick: () => { openTab(current + 1); document.querySelector('.tabs [aria-selected="true"]').focus(); } }, "Next experiment")
-      : element("span", { class: "soft" }, "That was the last experiment. The figure stays open for your own trials.")),
-  );
+/* Compares the figure with every challenge that is still open */
+function checkChallenges() {
+  if (current !== LAST) return;
+  const values = toyModel.compute(view.now);
+  const before = solved.filter(Boolean).length;
+  CHALLENGES.forEach((challenge, index) => { solved[index] ||= challenge.solved(view.now, values); });
+  if (solved.filter(Boolean).length === before) return;
+  drawTabs();
+  drawTask();
 }
 
 /* Tells the application what the learner sees */
 function report() {
-  const experiment = EXPERIMENTS[current - 1], state = progress[current - 1];
-  const note = !experiment ? "Introduction and free exploration"
-    : `Experiment ${current} "${experiment.title}". Prediction: ${state.prediction === null ? "none yet" : experiment.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`;
+  const entry = experiment(), state = progress[current - 1];
+  const numbers = solved.flatMap((done, index) => (done ? [index + 1] : []));
+  const note = entry
+    ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
+    : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
   const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
   if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
   parent.postMessage(message, "*");

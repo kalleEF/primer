@@ -6,8 +6,9 @@
 The script calculates every case of `toy/reference.json` twice: with the model from
 `toy/index.html` in Node, and with `toy/toy.R` in R. Both have to reproduce each value within the
 tolerance. With `--shots` it opens the page under the same restrictions as the application, checks
-its messages, plays through the experiments and looks for errors. A check whose program is missing
-counts as open.
+its messages, plays through the experiments and the challenges, looks for errors, and prints the
+marked answer of each experiment next to the values, so that you can compare them. A check whose
+program is missing counts as open.
 
 Exit code: 0 all requested checks passed, 1 a check failed or stayed open.
 Needs Node and Rscript with data.table; pictures need the Python package playwright and Chrome.
@@ -24,6 +25,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from primer_format import load_json, require_package
 
 MODEL = re.compile(r"<script\b[^>]*\bid\s*=\s*[\"']toy-model[\"'][^>]*>(.*?)</script>", re.DOTALL)
 
@@ -75,6 +78,30 @@ PAGE_RULES = (
     "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; "
     "font-src data:; form-action 'none'; base-uri 'none'; sandbox allow-scripts"
 )
+
+# Collects what the content part of the template shows: all states with their place, the rows that
+# each experiment hides, and the challenges
+PAGE_CONTENT = """() => {
+  const start = toyModel.defaults;
+  const views = EXPERIMENTS.flatMap((entry, index) => [entry.before, entry.after].flatMap((view) =>
+    [view.now, view.other].filter(Boolean).map((state) => [`Experiment ${index + 1}`, state])));
+  const examples = CHALLENGES.map((entry, index) => [`Challenge ${index + 1}`, entry.example]);
+  const results = (view) => toyModel.compute({ ...start, ...view.now });
+  return {
+    states: [["Start", start], ...views, ...examples].map(([name, state]) => [name, { ...start, ...state }]),
+    hidden: EXPERIMENTS.map((entry) => entry.hide ?? []),
+    answers: EXPERIMENTS.map((entry) => ({
+      question: entry.question,
+      answer: entry.options[entry.correct],
+      before: results(entry.before),
+      after: results(entry.after),
+    })),
+    challenges: CHALLENGES.map((entry) => ({
+      example: entry.example,
+      solved_at_start: Boolean(entry.solved({ ...start }, toyModel.compute(start))),
+    })),
+  };
+}"""
 
 
 def compare(expected: dict, values: dict, tolerance: float, where: str) -> list[str]:
@@ -191,7 +218,7 @@ def check_page(page: str, reference: dict, shots: Path) -> list[str]:
                 view.screenshot(path=shots / f"{name}-{theme}.png", full_page=True)
             problems.extend(page_problems(view, reference, name))
             if name == "wide":
-                problems.extend(play_experiments(view, shots))
+                problems.extend(play_experiments(view, reference, shots))
             view.close()
         browser.close()
     return sorted(set(problems), key=problems.index)
@@ -226,35 +253,79 @@ def page_problems(view, reference: dict, name: str) -> list[str]:
     return problems
 
 
-def play_experiments(view, shots: Path) -> list[str]:
-    """Works through the experiments of a page that follows the template.
+def play_experiments(view, reference: dict, shots: Path) -> list[str]:
+    """Works through a page that follows the template: every experiment, then the challenges.
 
-    Numbers with three decimals in the texts have to appear in the table of values, which protects
-    against explanations that no longer fit the model.
+    The states on screen need a reference case, which protects against pictures that nobody has
+    recalculated. Numbers with three decimals in the texts have to appear in the table of values or
+    among the reference values, which protects against explanations that no longer fit the model.
     """
     frame = next(frame for frame in view.frames if frame.url.startswith("http://toy.test"))
     tabs = frame.locator("[role=tab]")
-    if tabs.count() < 2 or frame.locator("#outcome").count() == 0:
+    if tabs.count() < 3 or not frame.evaluate("typeof CHALLENGES === 'object'"):
         return ["The page does not follow the template, so its experiments were not played."]
+
+    problems = []
+    content = frame.evaluate(PAGE_CONTENT)
+    counts = len(content["answers"]), len(content["challenges"])
+    if not (3 <= counts[0] <= 4 and 2 <= counts[1] <= 3):
+        problems.append(f"Found {counts[0]} experiments and {counts[1]} challenges, needed: 3 to 4, 2 to 3.")
+    for number, entry in enumerate(content["answers"], start=1):
+        print(f"Experiment {number}: {entry['question']} {entry['answer']}")
+        for name in ("before", "after"):
+            values = ", ".join(f"{key} {value:.4g}" for key, value in entry[name].items())
+            print(f"  {name}: {values}")
+    recalculated = [case["state"] for case in reference["cases"]]
+    for name, state in content["states"]:
+        if state not in recalculated:
+            problems.append(f"{name}: no case in reference.json has the state {json.dumps(state)}.")
+
+    values = [value for case in reference["cases"] for value in case["values"].values()]
+    known = {f"{abs(value):.3f}" for value in values}
 
     def numbers(selector: str) -> set[str]:
         text = " ".join(frame.locator(selector).all_inner_texts())
-        return set(re.findall(r"−?\d+\.\d{3}\b", text))
+        return set(re.findall(r"\d+\.\d{3}\b", text))
 
-    problems = []
-    for index in range(1, tabs.count()):
+    def picture(name: str) -> None:
+        view.wait_for_timeout(900)  # the figure moves for 600 milliseconds
+        view.screenshot(path=shots / f"{name}.png", full_page=True)
+
+    last = tabs.count() - 1
+    for index in range(1, last):
         tabs.nth(index).click()
-        view.wait_for_timeout(800)
+        picture(f"experiment-{index}-before")
         shown = numbers("table.values")
-        view.screenshot(path=shots / f"experiment-{index}-before.png", full_page=True)
+        secrets = content["hidden"][index - 1]
+        if frame.locator("table.values td", has_text=re.compile(r"^\?$")).count() != len(secrets):
+            problems.append(f"Experiment {index}: the table does not hide {', '.join(secrets)}.")
         frame.locator(".choices input").first.check()
         frame.locator(".task .button.primary").click()
-        view.wait_for_timeout(900)
+        if frame.evaluate("document.activeElement.id") != "outcome":
+            problems.append(f"Experiment {index}: the explanation does not receive the focus.")
+        picture(f"experiment-{index}-after")
         shown |= numbers("table.values")
-        view.screenshot(path=shots / f"experiment-{index}-after.png", full_page=True)
-        for number in sorted(numbers("#task, #outcome") - shown):
+        for number in sorted(numbers("#task") - shown - known):
             problems.append(f"Experiment {index}: {number} is in the text, but not in the table.")
+
+    tabs.nth(last).click()
+    picture("challenges-before")
+    for index, challenge in enumerate(content["challenges"], start=1):
+        if challenge["solved_at_start"]:
+            problems.append(f"Challenge {index} is already solved by the starting values.")
+        frame.evaluate("(state) => change(state)", challenge["example"])
+        if frame.locator(".challenges li").nth(index - 1).get_attribute("class") != "solved":
+            problems.append(f"Challenge {index} is not solved by its example.")
+    picture("challenges-after")
     return problems
+
+
+def check_calculations(folder: Path) -> list[str]:
+    """Compares the page model and the R script with the reference values."""
+    toy = folder / "toy"
+    reference = load_json(toy / "reference.json")
+    page = (toy / "index.html").read_text(encoding="utf-8")
+    return check_model(page, reference) + check_script(toy / "toy.R", reference)
 
 
 def main() -> int:
@@ -262,13 +333,14 @@ def main() -> int:
     parser.add_argument("folder", type=Path, help="package folder")
     parser.add_argument("--shots", type=Path, help="open the page and save pictures in this folder")
     options = parser.parse_args()
+    require_package(options.folder)
 
     toy = options.folder / "toy"
     files = ("index.html", "toy.R", "reference.json")
     if missing := [name for name in files if not (toy / name).is_file()]:
         parser.error(f"missing in {toy}: {', '.join(missing)}")
     page = (toy / "index.html").read_text(encoding="utf-8")
-    reference = json.loads((toy / "reference.json").read_text(encoding="utf-8"))
+    reference = load_json(toy / "reference.json")
     values = sum(len(case["values"]) for case in reference["cases"])
 
     checks = {

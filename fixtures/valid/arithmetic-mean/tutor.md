@@ -10,6 +10,14 @@ This is filler sentence number 1 about other explanations, written only so that 
 
 This is filler sentence number 1 about the toy example, written only so that the test text reaches the required length. This is filler sentence number 2 about the toy example, written only so that the test text reaches the required length. This is filler sentence number 3 about the toy example, written only so that the test text reaches the required length. This is filler sentence number 4 about the toy example, written only so that the test text reaches the required length.
 
+## Real-world example
+
+This is filler sentence number 1 about the real-world example, written only so that the test text reaches the required length. This is filler sentence number 2 about the real-world example, written only so that the test text reaches the required length.
+
+## Quiz
+
+This is filler sentence number 1 about the quiz, written only so that the test text reaches the required length. This is filler sentence number 2 about the quiz, written only so that the test text reaches the required length.
+
 ## R practice
 
 This is filler sentence number 1 about the practice, written only so that the test text reaches the required length. This is filler sentence number 2 about the practice, written only so that the test text reaches the required length. This is filler sentence number 3 about the practice, written only so that the test text reaches the required length.

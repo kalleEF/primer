@@ -7,20 +7,26 @@ Solve the sheet and write down every answer before you look at the key.
 """
 
 import argparse
-import json
 import random
 import sys
 from pathlib import Path
+
+from primer_format import load_json, require_package
+
+
+def shown_options(question: dict) -> list[dict]:
+    """The options in the order of the sheet: the same in every run, independent of the file."""
+    options = list(question["options"])
+    random.Random(question["id"] + question["prompt"]).shuffle(options)
+    return options
 
 
 def question_text(question: dict) -> str:
     """One question as the learner sees it before the first hint."""
     lines = [f"{question['id']}  ({question['type']}, goal {question['goal']})", f"    {question['prompt']}"]
     if question["type"] == "choice":
-        options = list(question["options"])
-        # The same order in every run, but independent of the order in the file
-        random.Random(question["id"] + question["prompt"]).shuffle(options)
-        lines += [f"    [{number}] {option['text']}" for number, option in enumerate(options, start=1)]
+        for number, option in enumerate(shown_options(question), start=1):
+            lines.append(f"    [{number}] {option['text']}")
     elif question["type"] == "number":
         unit = question.get("unit")
         lines.append(f"    Answer with {question['decimals']} decimals{f' in {unit}' if unit else ''}")
@@ -31,9 +37,9 @@ def key_text(question: dict) -> str:
     """The answer key with everything that a comparison needs."""
     lines = [question["id"]]
     if question["type"] == "choice":
-        for option in question["options"]:
+        for number, option in enumerate(shown_options(question), start=1):
             mark = "correct" if option["correct"] else "wrong"
-            lines.append(f"    {mark}: {option['text']} ({option['feedback']})")
+            lines.append(f"    [{number}] {mark}: {option['text']} ({option['feedback']})")
     elif question["type"] == "number":
         lines.append(f"    {question['answer']} (tolerance {question['tolerance']})")
         for slip in question.get("slips", []):
@@ -49,7 +55,7 @@ def key_text(question: dict) -> str:
 
 def sheet(folder: Path, *, key: bool = False) -> str:
     """The complete quiz of a package, without or with the answers."""
-    quiz = json.loads((folder / "quiz.json").read_text(encoding="utf-8"))
+    quiz = load_json(folder / "quiz.json")
     write = key_text if key else question_text
     return "\n\n".join(write(question) for question in quiz["questions"]) + "\n"
 
@@ -59,6 +65,7 @@ def main() -> int:
     parser.add_argument("folder", type=Path, help="package folder")
     parser.add_argument("--key", action="store_true", help="print the answer key instead")
     options = parser.parse_args()
+    require_package(options.folder)
     print(sheet(options.folder, key=options.key))
     return 0
 

@@ -14,21 +14,26 @@ import hashlib
 import json
 import math
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from practice_format import (
     BLANK,
     OWN_DATA,
+    REFUSED_PACKAGES,
     TASK,
     WORKED,
     Worksheet,
     code_problems,
+    draws_a_plot,
     read_sections,
     read_worksheet,
+    safety_problems,
 )
 
 FORMAT_VERSION = 2
+SKILL_VERSION = "1.1.0"
 FILES = [
     "package.json",
     "explainer.md",
@@ -55,6 +60,8 @@ BRIEFING_SECTIONS = [
     "## Misunderstandings",
     "## Other explanations",
     "## Toy example",
+    "## Real-world example",
+    "## Quiz",
     "## R practice",
     "## Limits",
 ]
@@ -103,8 +110,9 @@ CRITERIA = {
     "transfer": Criterion("teaching", WHOLE),
     "self_regulation": Criterion("teaching", WHOLE),
     "tutoring": Criterion("teaching", WHOLE),
-    # The learner cannot notice errors, so facts and evidence have to be flawless.
-    "correctness": Criterion("method", PARTS, required=4),
+    # The learner cannot notice errors, so facts and evidence have to be flawless. The whole package
+    # stands for the texts outside the parts: briefing, prerequisites, follow-ups and open points.
+    "correctness": Criterion("method", PARTS + WHOLE, required=4),
     "evidence": Criterion("method", PARTS, required=4),
     "method_rigour": Criterion("method", PARTS),
     "code_transparency": Criterion("method", ("toy", "practice")),
@@ -144,6 +152,13 @@ class OneOf:
     values: tuple[str, ...]
 
 
+@dataclass(frozen=True)
+class Whole:
+    """A whole number from 0 to a limit. The limits are those of the application."""
+
+    limit: int = 2**32 - 1
+
+
 NUMBER = "number"  # int or float, but not bool
 ANY_OBJECT = "object"
 NUMBER_MAP = "number map"
@@ -152,7 +167,7 @@ TEXT_MAP = "text map"
 SCHEMAS: dict[str, object] = {
     "package.json": {
         "format": str,
-        "format_version": int,
+        "format_version": Whole(),
         "id": str,
         "version": str,
         "title": str,
@@ -161,7 +176,7 @@ SCHEMAS: dict[str, object] = {
         "language": str,
         "created": str,
         "learner": {"level": OneOf(("new", "rusty", "experienced")), "note": str},
-        "minutes": {"explainer": int, "toy": int, "case": int, "quiz": int, "practice": int},
+        "minutes": {name: Whole() for name in PARTS},
         "goals": [{"id": str, "text": str}],
         "prerequisites": [{"term": str, "explanation": str}],
         "scope": {"includes": [str], "excludes": [{"topic": str, "reason": str}]},
@@ -172,6 +187,7 @@ SCHEMAS: dict[str, object] = {
                 "relation": OneOf(("next_step", "background", "alternative")),
             }
         ],
+        "open_points": [str],
     },
     "claims.json": {
         "claims": [
@@ -204,7 +220,7 @@ SCHEMAS: dict[str, object] = {
                 ),
                 "key": bool,
                 "authors": [str],
-                "year": int,
+                "year": Whole(65535),
                 "title": str,
                 "container": Optional_(str),
                 "volume": Optional_(str),
@@ -216,7 +232,7 @@ SCHEMAS: dict[str, object] = {
                 "read": OneOf(("full_text", "part", "abstract", "not_read")),
                 "used_for": str,
                 "identity": {
-                    "status": OneOf(("confirmed",)),
+                    "status": OneOf(("open", "confirmed", "retracted")),
                     "registry": OneOf(("Crossref", "OpenAlex", "DataCite", "PubMed", "Publisher page")),
                     "checked": str,
                 },
@@ -239,10 +255,10 @@ SCHEMAS: dict[str, object] = {
                 "options": Optional_([{"id": str, "text": str, "correct": bool, "feedback": str}]),
                 "answer": Optional_(NUMBER),
                 "tolerance": Optional_(NUMBER),
-                "decimals": Optional_(int),
+                "decimals": Optional_(Whole(255)),
                 "unit": Optional_(str),
                 "slips": Optional_([{"value": NUMBER, "feedback": str}]),
-                "rubric": Optional_([{"id": str, "criterion": str, "points": int}]),
+                "rubric": Optional_([{"id": str, "criterion": str, "points": Whole(255)}]),
                 "model_answer": Optional_(str),
             }
         ]
@@ -253,11 +269,10 @@ SCHEMAS: dict[str, object] = {
         "steps": [
             {
                 "id": OneOf(tuple(VERIFICATION_STEPS)),
-                "result": OneOf(("passed", "passed_with_notes")),
+                "result": OneOf(("open", "passed", "passed_with_notes")),
                 "details": str,
             }
         ],
-        "open_points": [str],
     },
     "practice/tasks.json": {
         "packages": [str],
@@ -290,7 +305,7 @@ SCHEMAS: dict[str, object] = {
                 "source": str,
                 "licence": str,
                 "retrieved": str,
-                "rows": int,
+                "rows": Whole(),
                 "preparation": str,
                 "variables": [{"name": str, "description": str}],
             }
@@ -312,7 +327,7 @@ SCHEMAS: dict[str, object] = {
             {
                 "artifact": OneOf(ARTIFACTS),
                 "criterion": OneOf(tuple(CRITERIA)),
-                "rating": int,
+                "rating": Whole(255),
                 "reason": str,
             }
         ],
@@ -325,6 +340,7 @@ SCHEMAS: dict[str, object] = {
                 "severity": OneOf(("serious", "minor")),
                 "finding": str,
                 "resolution": str,
+                "reply": Optional_(str),
                 "settled": bool,
             }
         ],
@@ -377,9 +393,9 @@ def structure_problem(value: object, schema: object, path: str = "") -> str | No
     if schema == TEXT_MAP:
         valid = isinstance(value, dict) and all(isinstance(text, str) for text in value.values())
         return None if valid else f"{place} should contain named texts"
-    if schema is int:
-        valid = isinstance(value, int) and not isinstance(value, bool) and value >= 0
-        return None if valid else f"{place} should be a whole number"
+    if isinstance(schema, Whole):
+        valid = isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= schema.limit
+        return None if valid else f"{place} should be a whole number up to {schema.limit}"
     return None if isinstance(value, schema) else f"{place} should be of type {schema.__name__}"
 
 
@@ -407,6 +423,16 @@ HEADING_ID = re.compile(r"[ \t]*\{#([^}\s]+)\}$")
 WORD = re.compile(r"[^\W_]+(?:[\u2019'\-.,][^\W_]+)*")
 OPEN_MARK, CLOSE_MARK = "\u2e28", "\u2e29"
 
+# Forms that readers of Markdown understand in different ways. The dialect leaves them out.
+MARK_TYPO = re.compile(r"\{[ \t]*\.?[cC][0-9][^{}\n]*\}")
+TILDE_FENCE = re.compile(r" {0,3}~~~")
+UNDERLINE = re.compile(r" {0,3}(?:=+|-+)[ \t]*")
+REFERENCE = re.compile(r" {0,3}\[[^\]\n]+\]:")
+NESTED_HEADING = re.compile(r"[ \t]*(?:(?:[-*+]|[0-9]{1,9}[.)])[ \t]+|>[ \t]*)+#{1,6}(?:[ \t]|$)")
+AUTOLINK = re.compile(r"<([A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*|[^\s<>@/]+@[^\s<>@/]+)>")
+COMMAND = re.compile(r"\\[A-Za-z]+(?:\{[^{}]*\})?")
+AMOUNT = re.compile(r"[0-9][0-9.,]*[ \n]+[^A-Za-z0-9]?[A-Za-z]{2,}")
+
 
 @dataclass
 class Document:
@@ -422,7 +448,7 @@ class Document:
 
 def count_words(text: str) -> int:
     """Counts words without formulas, identifiers and link targets."""
-    text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL)
+    text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL).replace("\\$", " ")
     text = re.sub(r"\$\$.*?\$\$", " ", text, flags=re.DOTALL)
     text = re.sub(r"\$[^$\n]+\$", " ", text)
     text = re.sub(r"\{[^}\n]*\}", " ", text)
@@ -459,11 +485,11 @@ def read_practice_text(sheet: Worksheet) -> Document:
     return document
 
 
-def fragment_problems(source: str) -> list[tuple[str, str]]:
-    """Checks the text of a quiz question, a hint or similar."""
+def read_fragment(source: str, *, images: bool = False) -> Document:
+    """Reads a hint, an option, an explanation or similar. Only quiz questions contain images."""
     document = Document()
-    read_text(source, document, fragment=True)
-    return document.problems
+    read_text(source, document, fragment=True, images=images)
+    return document
 
 
 def split_blocks(source: str, document: Document) -> list[tuple[str, str]]:
@@ -486,14 +512,14 @@ def split_blocks(source: str, document: Document) -> list[tuple[str, str]]:
 
     def begin(rest: str) -> None:
         nonlocal kind
-        name, _, title = rest.partition(" ")
+        name, *title = rest.split(maxsplit=1)
         if name not in BLOCK_TYPES:
             problem(f'"{name}" is not a block type. Use formal, example, pitfall or check.')
-        elif name != "check" and not title.strip():
+        elif name != "check" and not title:
             problem(f'The block "{name}" needs a title.')
         kind = name if name in BLOCK_TYPES else "unknown"
 
-    for line in source.splitlines(keepends=True):
+    for line in re.findall(r"[^\n]*\n|[^\n]+", source):
         trimmed = line.strip()
         if trimmed.startswith("```"):
             in_fence = not in_fence
@@ -520,12 +546,37 @@ def split_blocks(source: str, document: Document) -> list[tuple[str, str]]:
     return segments
 
 
-def read_text(source: str, document: Document, *, fragment: bool) -> None:
-    """Checks passages, links, images, headings and HTML of a text without blocks."""
+def check_lines(source: str, document: Document) -> None:
+    """Reports lines that readers of Markdown understand in different ways."""
+    in_fence = after_text = False
+    for line in source.split("\n"):
+        trimmed = line.strip()
+        if trimmed.startswith("```"):
+            in_fence, after_text = not in_fence, False
+            continue
+        if in_fence:
+            continue
+        if TILDE_FENCE.match(line):
+            document.problems.append(("block", "Write code between lines with three backticks."))
+        if after_text and UNDERLINE.fullmatch(line):
+            message = f'Leave an empty line above "{trimmed}", and write headings with ##.'
+            document.problems.append(("heading", message))
+        if NESTED_HEADING.match(line):
+            message = f'A heading cannot stand in a list or a quotation: "{trimmed}"'
+            document.problems.append(("heading", message))
+        if REFERENCE.match(line):
+            message = f"Write the address directly after the text, as in [text](https://…): {trimmed[:80]}"
+            document.problems.append(("link", message))
+        after_text = bool(trimmed)
+
+
+def read_text(source: str, document: Document, *, fragment: bool, images: bool = True) -> None:
+    """Checks passages, links, images, formulas, headings and HTML of a text without blocks."""
 
     def problem(code: str, message: str) -> None:
         document.problems.append((code, message))
 
+    check_lines(source, document)
     if OPEN_MARK in source or CLOSE_MARK in source:
         problem("passage", "The characters \u2e28 and \u2e29 are reserved.")
 
@@ -555,9 +606,13 @@ def read_text(source: str, document: Document, *, fragment: bool) -> None:
             position = end
             continue
         if character == "$":
-            end = skip_math(source, position)
-            plain.append(" x " if end > position + 1 else "$")
-            position = end
+            end = formula_end(source, position)
+            body = source[position:end].strip("$") if end else source[position:].split("\n", 1)[0][:20]
+            if end is None or AMOUNT.match(COMMAND.sub(" ", body)):
+                message = "A dollar sign that belongs to no formula needs a backslash, as in \\$5,000"
+                problem("formula", f"{message}: {body[:40]}")
+            plain.append(" x " if end else "$")
+            position = end or position + 1
             continue
         if character == "\n":
             line_start = True
@@ -594,15 +649,19 @@ def read_text(source: str, document: Document, *, fragment: bool) -> None:
             if start is not None and source.startswith("(", position + 1):
                 target = re.match(r"\(\s*<?([^\s)>]*)", source[position + 1 :])[1]
                 if start > 0 and source[start - 1] == "!":
-                    check_image(target, document, fragment)
+                    check_image(target, source[start + 1 : position], document, allowed=images)
                 elif not target.startswith("https://"):
                     problem("link", f"Links must start with https://: {target[:80]}")
         elif character == "{":
-            found = CLAIM_ANYWHERE.match(source, position)
-            if found:
+            if found := CLAIM_ANYWHERE.match(source, position):
                 problem(
                     "passage",
                     f"{found[0]} has to follow directly after a passage in square brackets.",
+                )
+            elif found := MARK_TYPO.match(source, position):
+                problem(
+                    "passage",
+                    f"{found[0]} names no statement. Write identifiers such as {{C3}} or {{C3 C7}}.",
                 )
         plain.append(character)
         position += 1
@@ -610,14 +669,20 @@ def read_text(source: str, document: Document, *, fragment: bool) -> None:
     text = "".join(plain)
     for found in RAW_HTML.finditer(text):
         problem("raw-html", f"HTML is not allowed: {found[0][:60]}")
+    for found in AUTOLINK.finditer(text):
+        if not found[1].startswith("https://"):
+            problem("link", f"Links must start with https://: {found[1][:80]}")
     for found in HEADING.finditer(text):
         check_heading(len(found[1]), found[2], document, fragment)
 
 
-def check_image(target: str, document: Document, fragment: bool) -> None:
-    """Checks the path of an image."""
-    if fragment:
+def check_image(target: str, description: str, document: Document, *, allowed: bool) -> None:
+    """Checks the path and the description of an image."""
+    if not allowed:
         document.problems.append(("image", "This text cannot contain images."))
+    if not description.strip():
+        message = "An image needs a description for people who cannot see it."
+        document.problems.append(("image", message))
     if re.fullmatch(r"figures/[^./\\][^/\\]*\.(?:svg|png)", target):
         document.images.append(target)
     else:
@@ -667,22 +732,28 @@ def skip_code(source: str, start: int) -> int:
     return start + run
 
 
-def skip_math(source: str, start: int) -> int:
-    """Returns the position after a formula, or after the dollar sign if it starts none."""
+def formula_end(source: str, start: int) -> int | None:
+    """Position after the formula that starts with the dollar sign at `start`, or None.
+
+    The next dollar sign decides. It closes the formula unless a space stands before it or a digit
+    after it. A letter or digit before the first sign speaks for an amount, as in US$5,000.
+    """
     if source.startswith("$$", start):
         end = source.find("$$", start + 2)
-        return start + 2 if end < 0 else end + 2
-    if source[start + 1 : start + 2].isspace() or start + 1 >= len(source):
-        return start + 1
+        return None if end < 0 else end + 2
+    following = source[start + 1 : start + 2]
+    if (start > 0 and source[start - 1].isalnum()) or not following or following.isspace():
+        return None
     previous = " "
     for position in range(start + 1, len(source)):
         character = source[position]
         if character == "\n" and re.match(r"[ \t]*\n", source[position + 1 :]):
-            break
-        if character == "$" and previous != "\\" and not previous.isspace():
-            return position + 1
+            return None
+        if character == "$" and previous != "\\":
+            closes = not previous.isspace() and not re.match("[0-9]", source[position + 1 :])
+            return position + 1 if closes else None
         previous = character
-    return start + 1
+    return None
 
 
 # ------------------------------------------------------------------------------------------------
@@ -760,6 +831,47 @@ def read_files(folder: Path) -> tuple[dict[str, bytes], list[Issue]]:
     return files, issues
 
 
+def read_json(text: str) -> object:
+    """Reads JSON as strictly as the application: no field stands twice, and all text is valid."""
+
+    def unique(pairs: list[tuple[str, object]]) -> dict:
+        fields = dict(pairs)
+        if len(fields) < len(pairs):
+            names = [name for name, _ in pairs]
+            twice = next(name for name in names if names.count(name) > 1)
+            raise ValueError(f'The field "{twice}" stands twice in the same object.')
+        return fields
+
+    value = json.loads(text, object_pairs_hook=unique)
+    json.dumps(value, ensure_ascii=False).encode("utf-8")  # fails for half of a character pair
+    return value
+
+
+def load_json(path: Path) -> dict:
+    """Reads a JSON file for a script. A problem ends the script and names file and reason."""
+    try:
+        value = read_json(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        sys.exit(f"{path} does not exist.")
+    except ValueError as error:
+        sys.exit(f"{path} cannot be read: {error}")
+    if not isinstance(value, dict):
+        sys.exit(f"{path} should contain an object.")
+    return value
+
+
+def save_json(path: Path, value: object) -> None:
+    """Writes a JSON file in the form that the package uses."""
+    text = json.dumps(value, indent=2, ensure_ascii=False) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def require_package(folder: Path) -> None:
+    """Ends the script if the folder is no package."""
+    if not (folder / "package.json").is_file():
+        sys.exit(f"{folder} is no package folder: package.json is missing.")
+
+
 def load(folder: Path) -> tuple[Package | None, list[Issue]]:
     """Reads a package. It is None if a file cannot be read or a reference leads nowhere."""
     files, issues = read_files(folder)
@@ -774,7 +886,7 @@ def load(folder: Path) -> tuple[Package | None, list[Issue]]:
     texts: dict[str, str] = {}
     data: dict[str, dict] = {}
     for name, content in files.items():
-        if name.startswith("figures/") or is_data(name):
+        if name.startswith("figures/"):
             continue
         try:
             text = content.decode("utf-8")
@@ -790,8 +902,8 @@ def load(folder: Path) -> tuple[Package | None, list[Issue]]:
         texts[name] = text
         if name in SCHEMAS:
             try:
-                value = json.loads(text)
-            except json.JSONDecodeError as error:
+                value = read_json(text)
+            except ValueError as error:
                 issues.append(Issue("invalid-json", name, str(error)))
                 continue
             problem = structure_problem(value, SCHEMAS[name])
@@ -906,6 +1018,10 @@ def check_references(package: Package) -> list[Issue]:
         part, _, section = question["review"].partition("#")
         if part not in documents or section not in documents[part].sections:
             unknown("quiz.json", f'{identifier} refers to the unknown section "{question["review"]}".')
+    for found in CLAIM_ANYWHERE.finditer(package.texts["tutor.md"]):
+        for claim in re.findall(r"C\d+", found[1]):
+            if claim not in claim_ids:
+                unknown("tutor.md", f"The text refers to the unknown statement {claim}.")
     check_practice_references(package, goal_ids, source_ids, claim_ids, unknown)
     for question in questions:
         message = field_problem(question)
@@ -1025,6 +1141,7 @@ def validate(folder: Path | str, stage: str = SEALED) -> list[Issue]:
         return issues
     report = Report()
     check_manifest(package.data["package.json"], report)
+    check_unfinished(package, report)
     check_texts(package, report)
     check_sources(package.data["sources.json"]["sources"], report)
     check_claims(package, report)
@@ -1107,6 +1224,15 @@ def check_manifest(manifest: dict, report: Report) -> None:
     for follow_up in follow_ups:
         report.length(file, "follow-up title", follow_up["title"], 100)
         report.length(file, "follow-up reason", follow_up["why"], 300)
+    for point in manifest["open_points"]:
+        report.length(file, "open point", point, 600)
+
+
+def check_unfinished(package: Package, report: Report) -> None:
+    """The templates mark every place that needs content with TODO."""
+    for name, text in package.texts.items():
+        if name not in ("reviews.json", "seal.json") and (found := re.search(r"\bTODO\b[^\n]*", text)):
+            report.add("unfinished", name, f"The file still contains a mark: {found[0][:80]}")
 
 
 def check_texts(package: Package, report: Report) -> None:
@@ -1139,7 +1265,12 @@ def check_sources(sources: list[dict], report: Report) -> None:
         )
         report.length(file, f"title of {identifier}", source["title"], 400)
         report.length(file, f"used_for of {identifier}", source["used_for"], 400)
-        report.date(file, f"identity.checked of {identifier}", source["identity"]["checked"])
+        status = source["identity"]["status"]
+        if status == "confirmed":
+            report.date(file, f"identity.checked of {identifier}", source["identity"]["checked"])
+        else:
+            state = "was retracted" if status == "retracted" else "has not been found in a registry yet"
+            report.add("source-identity", file, f"{identifier} {state}.")
         doi, url = source.get("doi"), source.get("url")
         report.require(
             (doi is not None or url is not None)
@@ -1197,6 +1328,7 @@ def check_claims(package: Package, report: Report) -> None:
     claims = package.data["claims.json"]["claims"]
     sources = {source["id"]: source for source in package.data["sources.json"]["sources"]}
     used = package.taught_claims | set(package.case.claims)
+    answers = {claim for question in package.data["quiz.json"]["questions"] for claim in question["claims"]}
     for claim in claims:
         identifier = claim["id"]
         report.length(file, f"text of {identifier}", claim["text"], 500)
@@ -1229,6 +1361,14 @@ def check_claims(package: Package, report: Report) -> None:
             f"{identifier} is a calculated value and needs a note on the calculation.",
         )
         report.require(identifier in used, "unused-claim", file, f"{identifier} is not used in any part.")
+        report.require(
+            not (claim["kind"] in ("definition", "position") or identifier in answers)
+            or any(sources[support["source"]]["key"] for support in claim["support"]),
+            "source-key",
+            file,
+            f"{identifier} is a definition, a position or part of an answer key, so at least one of its "
+            "sources has to be marked as important (key).",
+        )
     positions = [
         {support["source"] for support in claim["support"]} for claim in claims if claim["kind"] == "position"
     ]
@@ -1241,6 +1381,41 @@ def check_claims(package: Package, report: Report) -> None:
         file,
         "A disputed position needs at least one other position that rests on different sources.",
     )
+
+
+NUMBER_IN_TEXT = re.compile(r"[0-9]+(?:\.[0-9]+)?")
+
+
+def gives_away(text: str, value: float, digits: int) -> str | None:
+    """A number in a text that shows the value with at least this many digits."""
+    for found in NUMBER_IN_TEXT.findall(text.replace(",", "")):
+        decimals = len(found.partition(".")[2])
+        rounded = math.floor(abs(value) * 10**decimals + 0.5)
+        shown = found.replace(".", "").lstrip("0")
+        if len(shown) >= digits and shown == str(rounded):
+            return found
+    return None
+
+
+def check_answers(package: Package, report: Report) -> None:
+    """The learner and the tutor can read every statement, so none may contain a result to be found."""
+    claims = {claim["id"]: claim["text"] for claim in package.data["claims.json"]["claims"]}
+    results = [
+        (question["id"], question["answer"], question["claims"])
+        for question in package.data["quiz.json"]["questions"]
+        if "answer" in question
+    ]
+    results += [
+        (f"{task['chunk']}, {check['label']}", check["expected"], task["claims"])
+        for task in package.tasks
+        for check in task["checks"]
+    ]
+    for place, value, named in results:
+        for identifier, text in claims.items():
+            found = gives_away(text, value, 2 if identifier in named else 3)
+            if found and (identifier in named or "," in place):
+                message = f"{identifier} contains {found}, the answer to {place}. Leave the number out."
+                report.add("claim-answer", "claims.json", message)
 
 
 def check_quiz(package: Package, report: Report) -> None:
@@ -1273,14 +1448,21 @@ def check_quiz(package: Package, report: Report) -> None:
             f"{goal['id']} needs at least two core questions and one for refreshers.",
         )
     for question in questions:
+        prompt = f"{question['id']} prompt"
+        document = read_fragment(question["prompt"], images=True)
+        report.length(file, prompt, question["prompt"], 1500)
+        for code, message in document.problems:
+            report.add(code, file, f"{prompt}: {message}")
+        for image in document.images:
+            report.require(image in package.files, "image", file, f"{prompt}: The image {image} is missing.")
         check_question(question, report)
+    check_answers(package, report)
 
 
 def check_question(question: dict, report: Report) -> None:
     file = "quiz.json"
     identifier = question["id"]
     texts = [
-        (f"{identifier} prompt", question["prompt"]),
         (f"{identifier} explanation", question["explanation"]),
         *((f"{identifier} hint", hint) for hint in question["hints"]),
     ]
@@ -1340,7 +1522,7 @@ def check_question(question: dict, report: Report) -> None:
         texts.append((f"{identifier} model answer", question["model_answer"]))
     for name, text in texts:
         report.length(file, name, text, 1500)
-        for code, message in fragment_problems(text):
+        for code, message in read_fragment(text).problems:
             report.add(code, file, f"{name}: {message}")
 
 
@@ -1427,9 +1609,22 @@ def check_practice(package: Package, report: Report) -> None:
         *(("practice/solutions.R", label, solution, files) for label, solution in solutions),
         ("practice/second_route.R", "script", second_route, files),
     ]
+    for name in packages:
+        report.require(
+            name not in REFUSED_PACKAGES,
+            "practice-code",
+            tasks_file,
+            f"The package {name} reaches beyond R.",
+        )
     for file, place, code, allowed in scripts:
         for problem in code_problems(code, packages, allowed):
             report.add("practice-code", file, f"{place}: {problem}")
+    for problem in safety_problems(package.texts["toy/toy.R"], packages, []):
+        report.add("practice-code", "toy/toy.R", problem)
+    for task in package.tasks:
+        for check in task["checks"]:
+            for problem in safety_problems(check["value"], packages, []):
+                report.add("practice-code", tasks_file, f"{task['chunk']}, {check['label']}: {problem}")
 
     for step in steps:
         report.require(
@@ -1437,6 +1632,12 @@ def check_practice(package: Package, report: Report) -> None:
             "practice-task",
             document,
             f"{step.label}: tasks contain blanks (____), all other steps are complete.",
+        )
+        report.require(
+            bool(step.alt.strip()) or not draws_a_plot(step.code),
+            "practice-chunk",
+            document,
+            f"{step.label}: a plot needs a description (fig.alt) for people who cannot see it.",
         )
         report.require(
             step.kind != OWN_DATA or OWN_FILE.search(step.code) is not None,
@@ -1495,7 +1696,7 @@ def check_task(task: dict, report: Report) -> None:
             texts.append((f"feedback of {name} on {slip['value']}", slip["feedback"]))
     for place, text in texts:
         report.length(file, place, text, 1500)
-        for code, message in fragment_problems(text):
+        for code, message in read_fragment(text).problems:
             report.add(code, file, f"{place}: {message}")
 
 
@@ -1540,6 +1741,10 @@ def check_data(package: Package, report: Report) -> None:
         )
 
 
+# Longest text of a reviewer, in characters
+REVIEW_TEXT = 5000
+
+
 def check_reviews(package: Package, report: Report) -> None:
     file = "reviews.json"
     reviews = package.data.get(file)
@@ -1556,8 +1761,8 @@ def check_reviews(package: Package, report: Report) -> None:
     for reviewer in reviews["reviewers"]:
         name = reviewer["id"]
         report.date(file, "completed", reviewer["completed"])
-        report.length(file, f"approach ({name})", reviewer["approach"], 1500)
-        report.length(file, f"verdict ({name})", reviewer["verdict"], 1500)
+        report.length(file, f"approach ({name})", reviewer["approach"], REVIEW_TEXT)
+        report.length(file, f"verdict ({name})", reviewer["verdict"], REVIEW_TEXT)
         report.require(
             reviewer["independent"] and reviewer["approved"],
             "review-reviewer",
@@ -1585,7 +1790,7 @@ def check_reviews(package: Package, report: Report) -> None:
                 f"Found {len(ratings)} ratings of {name} for {artifact}, but {expected} are needed.",
             )
             for rating in ratings:
-                report.length(file, "reason of a rating", rating["reason"], 1000)
+                report.length(file, "reason of a rating", rating["reason"], REVIEW_TEXT)
                 report.require(
                     criterion.required <= rating["rating"] <= 4,
                     "review-rating",
@@ -1596,30 +1801,35 @@ def check_reviews(package: Package, report: Report) -> None:
     for number, finding in enumerate(reviews["findings"], start=1):
         identifier = finding["id"]
         criterion = CRITERIA[finding["criterion"]]
-        report.length(file, f"text of {identifier}", finding["finding"], 1500)
+        report.length(file, f"text of {identifier}", finding["finding"], REVIEW_TEXT)
         report.require(
             identifier == f"F{number}"
             and criterion.reviewer == finding["reviewer"]
-            and finding["artifact"] in criterion.artifacts
-            and bool(finding["resolution"].strip())
-            and finding["settled"],
+            and (finding["settled"] or finding["severity"] == "minor"),
             "review-finding",
             file,
-            f"{identifier}: findings are numbered F1, F2 and so on, fit their reviewer and artifact, "
-            "state a resolution, and are settled by the reviewer.",
+            f"{identifier}: findings are numbered F1, F2 and so on and name a criterion of their reviewer. "
+            "For a release, the reviewer has settled every serious finding.",
         )
 
 
 def check_briefing(text: str, report: Report) -> None:
-    headings = [line.rstrip() for line in text.splitlines() if line.startswith("## ")]
+    headings = [line.rstrip() for line in text.split("\n") if line.startswith("## ")]
     words = count_words(text)
     names = ", ".join(section.removeprefix("## ") for section in BRIEFING_SECTIONS)
     report.require(
-        headings == BRIEFING_SECTIONS and 350 <= words <= 1100,
+        headings == BRIEFING_SECTIONS and 350 <= words <= 1500,
         "tutor-briefing",
         "tutor.md",
-        f"The briefing needs the sections {names} in this order and 350 to 1100 words; it has {words}.",
+        f"The briefing needs the sections {names} in this order and 350 to 1500 words; it has {words}.",
     )
+    for found in MARK_TYPO.finditer(text):
+        report.require(
+            CLAIM_ANYWHERE.fullmatch(found[0]) is not None,
+            "passage",
+            "tutor.md",
+            f"{found[0]} names no statement. Write identifiers such as {{C3}} or {{C3 C7}}.",
+        )
 
 
 def check_verification(verification: dict, report: Report) -> None:
@@ -1628,14 +1838,12 @@ def check_verification(verification: dict, report: Report) -> None:
     steps = verification["steps"]
     report.require(
         [step["id"] for step in steps] == VERIFICATION_STEPS
-        and all(step["details"].strip() for step in steps),
+        and all(step["result"] != "open" and step["details"].strip() for step in steps),
         "verification-steps",
         file,
         "The steps identity, support, numbers, quiz and structure are needed in this order, each "
-        "with details.",
+        "passed and with details.",
     )
-    for point in verification["open_points"]:
-        report.length(file, "open point", point, 600)
 
 
 # ------------------------------------------------------------------------------------------------

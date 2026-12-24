@@ -131,9 +131,9 @@ pub fn instructions(package: &Package) -> String {
         };
         let _ = writeln!(out, "- {}: {}{note}", source.id, source.reference());
     }
-    if !package.verification.open_points.is_empty() {
+    if !package.manifest.open_points.is_empty() {
         out.push_str("\n## Open points of the package\n\n");
-        for point in &package.verification.open_points {
+        for point in &package.manifest.open_points {
             let _ = writeln!(out, "- {point}");
         }
     }

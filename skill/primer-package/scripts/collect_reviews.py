@@ -17,7 +17,16 @@ import json
 import sys
 from pathlib import Path
 
-from primer_format import CRITERIA, DRAFT, LOCK_CODES, REVIEWERS, content_checksum, read_files, validate
+from primer_format import (
+    ARTIFACTS,
+    CRITERIA,
+    DRAFT,
+    LOCK_CODES,
+    REVIEWERS,
+    content_checksum,
+    read_files,
+    validate,
+)
 
 
 def report_problems(report: dict, reviewer: str, content: str, open_findings: set[str]) -> list[str]:
@@ -65,8 +74,10 @@ def report_problems(report: dict, reviewer: str, content: str, open_findings: se
     if missing := open_findings - answered:
         problems.append(f"no decision on earlier findings: {', '.join(sorted(missing))}")
     for number, entry in enumerate(report.get("findings", []), start=1):
-        if (entry["artifact"], entry["criterion"]) not in expected:
-            problems.append(f"finding {number} names an artifact or criterion of another reviewer")
+        # An error can lie where the criterion is not rated, for example in the briefing of the tutor
+        own = entry["criterion"] in CRITERIA and CRITERIA[entry["criterion"]].reviewer == reviewer
+        if not own or entry["artifact"] not in ARTIFACTS:
+            problems.append(f"finding {number} names no artifact or a criterion of another reviewer")
         if entry["severity"] not in ("serious", "minor") or "TODO" in entry["finding"]:
             problems.append(f"finding {number} is not complete")
 

@@ -4,8 +4,8 @@ use super::model::{
     Claims, DataFiles, Manifest, Question, QuestionKind, Quiz, Reference, Reviews, SealFile,
     Sources, Tasks, Verification,
 };
-use super::{Issue, IssueCode, Package, Seal, seal};
-use crate::markdown::render_document;
+use super::{Issue, IssueCode, Package, Seal, seal, strict};
+use crate::markdown::{claims_in, render_document};
 use crate::practice::{Practice, StepKind};
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
@@ -111,6 +111,9 @@ impl Package {
             reviews: json(&files, "reviews.json", &mut issues),
             seal: json(&files, "seal.json", &mut issues),
         };
+        for name in files.keys().filter(|name| Package::is_data(name)) {
+            text(&files, name, &mut issues);
+        }
         let checksums = seal::checksums(&files);
         let seal = seal::compare(&checksums, parsed.seal.as_ref());
 
@@ -308,7 +311,7 @@ fn text(files: &FileMap, name: &str, issues: &mut Vec<Issue>) -> Option<String> 
 
 fn json<T: DeserializeOwned>(files: &FileMap, name: &str, issues: &mut Vec<Issue>) -> Option<T> {
     let text = text(files, name, issues)?;
-    match serde_json::from_str(&text) {
+    match strict::check(&text).and_then(|()| serde_json::from_str(&text)) {
         Ok(value) => Some(value),
         Err(error) => {
             issues.push(Issue::new(IssueCode::InvalidJson, name, error.to_string()));
@@ -411,6 +414,14 @@ fn check_references(package: &Package, issues: &mut Vec<Issue>) {
                     "{id} refers to the unknown section \"{}\".",
                     question.review
                 ),
+            );
+        }
+    }
+    for id in claims_in(&package.tutor) {
+        if !claims.contains(id.as_str()) {
+            unknown(
+                "tutor.md",
+                format!("The text refers to the unknown statement {id}."),
             );
         }
     }

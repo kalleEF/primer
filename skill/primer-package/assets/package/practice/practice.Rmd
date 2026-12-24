@@ -65,10 +65,12 @@ TODO Which columns the learner needs, how they have to be coded, and what to che
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
 # Replace the file and the name of the column by your own
+library(data.table)
 my_file <- "data/example.csv"
 my_value <- "value"
 
 # The complete analysis with your data
 own <- fread(my_file)
-own[, .(mean = mean(get(my_value), na.rm = TRUE))]
+setnames(own, my_value, "value")
+own[, .(mean = mean(value, na.rm = TRUE))]
 ```

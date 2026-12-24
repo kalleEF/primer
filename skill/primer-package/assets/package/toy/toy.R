@@ -2,15 +2,18 @@
 #
 # This script repeats the calculations behind the interactive figure. It runs from top to bottom.
 # Change the numbers in step 1 to try an example of your own.
+#
+# TODO replace the example about mean and median by your concept, and delete this mark.
 
 library(data.table)
 
 # ---- Step 1: enter the data ----------------------------------------------------------------------
 
-# One row for each case of the figure. All numbers are invented.
+# One row for each case of the figure: the starting values, the experiment and one solution of the
+# challenge. All numbers are invented.
 cases <- data.table(
-  case    = c("default", "extreme"),
-  largest = c(        3,        30)
+  case    = c("default", "extreme", "challenge"),
+  largest = c(        3,        30,          12)
 )
 
 # ---- Step 2: calculate ---------------------------------------------------------------------------

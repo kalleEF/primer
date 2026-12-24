@@ -339,7 +339,9 @@ Fields of a reviewer:
 
 The parts are `explainer`, `toy`, `case`, `quiz` and `practice`; `package` stands for the whole. Ratings: 1 harms learning, 2 needs work, 3 meets the standard of a course at a leading university, 4 exemplary, or for `correctness` and `evidence` without any error.
 
-Findings have the fields `id` (`F1`, `F2`, …), `reviewer`, `artifact`, `criterion`, `severity` (`serious` or `minor`), `finding`, `resolution` (what the author changed, or why nothing was changed) and `settled`. For a release, the reviewer has settled every finding.
+Findings have the fields `id` (`F1`, `F2`, …), `reviewer`, `artifact`, `criterion`, `severity` (`serious` or `minor`), `finding`, `resolution` (what the author changed, or why nothing was changed) and `settled`. For a release, the reviewer has settled every finding. A finding names a criterion of its reviewer and any part or `package`, also where this criterion is not rated, because an error can lie in the briefing of the tutor or in a follow-up topic as well.
+
+Texts of the reviewers have at most 5,000 characters.
 
 ## 12. `seal.json`
 

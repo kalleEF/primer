@@ -1,15 +1,20 @@
 //! Rules for authors. The Python validator of the skill applies the same rules, and the shared
 //! examples in `fixtures/` keep both in agreement.
 
-use super::load::{FORMAT_VERSION, read_files};
+use super::load::{FORMAT_VERSION, FileMap, read_files};
 use super::missing::REQUIRED_KINDS;
 use super::model::{
-    Artifact, Basis, Check, ClaimKind, DataFile, Manifest, Perspective, Question, QuestionKind,
-    QuestionSet, ReadDepth, ReviewCriterion, Reviews, Source, SourceKind, StepId, Task,
+    Artifact, Basis, Check, ClaimKind, DataFile, IdentityStatus, Manifest, Perspective, Question,
+    QuestionKind, QuestionSet, ReadDepth, ReviewCriterion, Reviews, Severity, Source, SourceKind,
+    StepId, StepResult, Task,
 };
 use super::{Issue, IssueCode, Package, Seal};
-use crate::markdown::{Problem, Rendered, count_words, render_fragment};
-use crate::practice::code::{self, Allowed};
+use crate::markdown::{
+    Problem, Rendered, count_words, render_fragment, render_prompt, wrong_marks,
+};
+use crate::practice::code::{
+    Allowed, draws_a_plot, is_refused_package, safety_problems, style_problems,
+};
 use crate::practice::{Practice, StepKind, has_blank};
 use jiff::civil::Date;
 use regex::Regex;
@@ -33,14 +38,18 @@ static TOY_MODEL: LazyLock<Regex> = LazyLock::new(|| {
     pattern(r#"(?s)<script\b[^>]*\bid\s*=\s*["']toy-model["'][^>]*>(.*?)</script>"#)
 });
 
+static UNFINISHED: LazyLock<Regex> = LazyLock::new(|| pattern(r"\bTODO\b[^\n]*"));
+static NUMBER_IN_TEXT: LazyLock<Regex> = LazyLock::new(|| pattern(r"[0-9]+(?:\.[0-9]+)?"));
 static R_PACKAGE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^[A-Za-z][A-Za-z0-9.]*$"));
 static OWN_FILE: LazyLock<Regex> = LazyLock::new(|| pattern(r#"(?m)^my_file <- "[^"\n]*"$"#));
 
 /// Headings that the tutor briefing contains, in this order.
-const BRIEFING_SECTIONS: [&str; 5] = [
+const BRIEFING_SECTIONS: [&str; 7] = [
     "## Misunderstandings",
     "## Other explanations",
     "## Toy example",
+    "## Real-world example",
+    "## Quiz",
     "## R practice",
     "## Limits",
 ];
@@ -67,14 +76,18 @@ pub fn validate_folder(folder: &Path, stage: Stage) -> Vec<Issue> {
         Ok(package) => package,
         Err(issues) => return issues,
     };
+    // Reading problems were reported by `Package::load`, so they can be ignored here.
+    let files = read_files(folder, &mut Vec::new());
     let mut report = Report::default();
     check_manifest(&package.manifest, &mut report);
-    check_texts(&package, folder, &mut report);
+    check_unfinished(&files, &mut report);
+    check_texts(&package, &files, &mut report);
     check_sources(&package.sources, &mut report);
     check_claims(&package, &mut report);
-    check_quiz(&package, &mut report);
+    check_quiz(&package, &files, &mut report);
+    report.issues.extend(check_safety(&package));
     check_toy(&package, &mut report);
-    check_practice(&package, folder, &mut report);
+    check_practice(&package, &files, &mut report);
     check_briefing(&package.tutor, &mut report);
     check_verification(&package, &mut report);
     let locked = check_missing_sources(&package, &mut report);
@@ -131,7 +144,8 @@ impl Report {
     }
 
     fn date(&mut self, file: &str, name: &str, text: &str) {
-        let valid = DATE.is_match(text) && text.parse::<Date>().is_ok();
+        let valid =
+            DATE.is_match(text) && !text.starts_with("0000") && text.parse::<Date>().is_ok();
         self.require(
             valid,
             IssueCode::Date,
@@ -243,11 +257,31 @@ fn check_manifest(manifest: &Manifest, report: &mut Report) {
         report.length(FILE, "follow-up title", &follow_up.title, 100);
         report.length(FILE, "follow-up reason", &follow_up.why, 300);
     }
+    for point in &manifest.open_points {
+        report.length(FILE, "open point", point, 600);
+    }
 }
 
-fn check_texts(package: &Package, folder: &Path, report: &mut Report) {
-    // Reading problems were reported by `Package::load`, so they can be ignored here.
-    let files = read_files(folder, &mut Vec::new());
+/// The templates mark every place that needs content with TODO.
+fn check_unfinished(files: &FileMap, report: &mut Report) {
+    for (name, content) in files {
+        let record = matches!(name.as_str(), "reviews.json" | "seal.json");
+        if record || Package::is_figure(name) || Package::is_data(name) {
+            continue;
+        }
+        let text = String::from_utf8_lossy(content);
+        if let Some(found) = UNFINISHED.find(&text) {
+            let start: String = found.as_str().chars().take(80).collect();
+            report.add(
+                IssueCode::Unfinished,
+                name,
+                format!("The file still contains a mark: {start}"),
+            );
+        }
+    }
+}
+
+fn check_texts(package: &Package, files: &FileMap, report: &mut Report) {
     let same = |path: &str| path.to_owned();
     let explainer = package.render_explainer(&same);
     let case = package.render_case(&same);
@@ -296,11 +330,18 @@ fn check_sources(sources: &[Source], report: &mut Report) {
         );
         report.length(FILE, &format!("title of {id}"), &source.title, 400);
         report.length(FILE, &format!("used_for of {id}"), &source.used_for, 400);
-        report.date(
-            FILE,
-            &format!("identity.checked of {id}"),
-            &source.identity.checked,
-        );
+        let mut unconfirmed = |state: &str| {
+            report.add(IssueCode::SourceIdentity, FILE, format!("{id} {state}."));
+        };
+        match source.identity.status {
+            IdentityStatus::Confirmed => report.date(
+                FILE,
+                &format!("identity.checked of {id}"),
+                &source.identity.checked,
+            ),
+            IdentityStatus::Open => unconfirmed("has not been found in a registry yet"),
+            IdentityStatus::Retracted => unconfirmed("was retracted"),
+        }
         let doi = source.doi.as_deref();
         let url = source.url.as_deref();
         report.require(
@@ -353,7 +394,10 @@ fn check_claims(package: &Package, report: &mut Report) {
     let tasks = package.practice.tasks.tasks.iter();
     used.extend(tasks.flat_map(|task| task.claims.iter().cloned()));
     let questions = package.questions.iter();
-    used.extend(questions.flat_map(|question| question.claims.iter().cloned()));
+    let answers: BTreeSet<&str> = questions
+        .flat_map(|question| question.claims.iter().map(String::as_str))
+        .collect();
+    used.extend(answers.iter().map(|&id| id.to_owned()));
 
     for claim in &package.claims {
         let id = &claim.id;
@@ -408,6 +452,19 @@ fn check_claims(package: &Package, report: &mut Report) {
             FILE,
             format!("{id} is not used in any part."),
         );
+        let central = matches!(claim.kind, ClaimKind::Definition | ClaimKind::Position)
+            || answers.contains(id.as_str());
+        let supported = claim.support.iter().any(|support| {
+            package
+                .source(&support.source)
+                .is_some_and(|source| source.key)
+        });
+        report.require(
+            !central || supported,
+            IssueCode::SourceKey,
+            FILE,
+            format!("{id} is a definition, a position or part of an answer key, so at least one of its sources has to be marked as important (key)."),
+        );
     }
 
     let positions: Vec<BTreeSet<&str>> = package
@@ -435,7 +492,57 @@ fn check_claims(package: &Package, report: &mut Report) {
     );
 }
 
-fn check_quiz(package: &Package, report: &mut Report) {
+/// A number in a text that shows the value with at least this many digits.
+fn gives_away(text: &str, value: f64, digits: usize) -> Option<String> {
+    let text = text.replace(',', "");
+    NUMBER_IN_TEXT
+        .find_iter(&text)
+        .map(|found| found.as_str())
+        .find(|number| {
+            let decimals = number.split_once('.').map_or(0, |(_, rest)| rest.len());
+            let factor = 10_f64.powi(i32::try_from(decimals).unwrap_or(0));
+            let rounded = format!("{:.0}", (value.abs() * factor + 0.5).floor());
+            let shown = number.replace('.', "");
+            let shown = shown.trim_start_matches('0');
+            shown.len() >= digits && shown == rounded
+        })
+        .map(str::to_owned)
+}
+
+/// The learner and the tutor can read every statement, so none may contain a result to be found.
+fn check_answers(package: &Package, report: &mut Report) {
+    let mut check = |place: &str, value: f64, named: &[String], everywhere: bool| {
+        for claim in &package.claims {
+            let own = named.contains(&claim.id);
+            if !own && !everywhere {
+                continue;
+            }
+            if let Some(found) = gives_away(&claim.text, value, if own { 2 } else { 3 }) {
+                report.add(
+                    IssueCode::ClaimAnswer,
+                    "claims.json",
+                    format!(
+                        "{} contains {found}, the answer to {place}. Leave the number out.",
+                        claim.id
+                    ),
+                );
+            }
+        }
+    };
+    for question in &package.questions {
+        if let Some(answer) = question.answer {
+            check(&question.id, answer, &question.claims, false);
+        }
+    }
+    for task in &package.practice.tasks.tasks {
+        for result in &task.checks {
+            let place = format!("{}, {}", task.chunk, result.label);
+            check(&place, result.expected, &task.claims, true);
+        }
+    }
+}
+
+fn check_quiz(package: &Package, files: &FileMap, report: &mut Report) {
     const FILE: &str = "quiz.json";
     let count = |set: QuestionSet, kind: Option<QuestionKind>| {
         package
@@ -476,17 +583,27 @@ fn check_quiz(package: &Package, report: &mut Report) {
         );
     }
     for question in &package.questions {
+        let name = format!("{} prompt", question.id);
+        let prompt = render_prompt(&question.prompt, &|path| path.to_owned());
+        report.length(FILE, &name, &question.prompt, 1500);
+        report.problems(FILE, &name, &prompt.problems);
+        for image in &prompt.images {
+            report.require(
+                files.contains_key(image),
+                IssueCode::Image,
+                FILE,
+                format!("{name}: The image {image} is missing."),
+            );
+        }
         check_question(question, report);
     }
+    check_answers(package, report);
 }
 
 fn check_question(question: &Question, report: &mut Report) {
     const FILE: &str = "quiz.json";
     let id = &question.id;
-    let mut texts: Vec<(String, &str)> = vec![
-        (format!("{id} prompt"), &question.prompt),
-        (format!("{id} explanation"), &question.explanation),
-    ];
+    let mut texts: Vec<(String, &str)> = vec![(format!("{id} explanation"), &question.explanation)];
     for hint in &question.hints {
         texts.push((format!("{id} hint"), hint));
     }
@@ -580,16 +697,6 @@ fn check_question(question: &Question, report: &mut Report) {
 
 fn check_toy(package: &Package, report: &mut Report) {
     const PAGE: &str = "toy/index.html";
-    if let Some(found) = TOY_NETWORK.find(&package.toy_page) {
-        report.add(
-            IssueCode::ToyNetwork,
-            PAGE,
-            format!(
-                "The page must not load anything: \"{}\"",
-                found.as_str().trim()
-            ),
-        );
-    }
     let model = TOY_MODEL
         .captures(&package.toy_page)
         .map(|found| found[1].to_owned())
@@ -629,10 +736,15 @@ fn check_toy(package: &Package, report: &mut Report) {
 /// Document of the practice.
 const WORKSHEET: &str = "practice/practice.Rmd";
 
-fn check_practice(package: &Package, folder: &Path, report: &mut Report) {
+fn check_practice(package: &Package, files: &FileMap, report: &mut Report) {
     let practice = &package.practice;
     check_worksheet(practice, report);
     check_practice_code(practice, report);
+    for (file, place, text, _) in code_of(package) {
+        for problem in style_problems(text) {
+            report.add(IssueCode::PracticeCode, file, format!("{place}: {problem}"));
+        }
+    }
     for task in &practice.tasks.tasks {
         check_task(task, report);
     }
@@ -659,7 +771,7 @@ fn check_practice(package: &Package, folder: &Path, report: &mut Report) {
         "practice/second_route.R",
         "The script has to load data.table and create the table results.",
     );
-    check_data(package, folder, report);
+    check_data(package, files, report);
 }
 
 /// Texts of the practice, and the kinds of steps in it.
@@ -702,7 +814,73 @@ fn check_worksheet(practice: &Practice, report: &mut Report) {
     );
 }
 
-/// Rules for all code of the practice.
+/// Code that runs on the learner's computer: file, place and text. The last value says whether the
+/// learner names the data file.
+fn code_of(package: &Package) -> Vec<(&'static str, String, &str, bool)> {
+    let practice = &package.practice;
+    let mut code: Vec<_> = practice
+        .worksheet
+        .steps()
+        .map(|step| {
+            let own_data = step.kind == StepKind::OwnData;
+            (WORKSHEET, step.label.clone(), step.code.as_str(), own_data)
+        })
+        .collect();
+    for (label, solution) in &practice.solutions {
+        code.push(("practice/solutions.R", label.clone(), solution, false));
+    }
+    code.push((
+        "practice/second_route.R",
+        "script".to_owned(),
+        &practice.second_route,
+        false,
+    ));
+    code
+}
+
+/// Rules for everything that runs on the learner's computer. The program applies them as well, so a
+/// package that breaks one stays closed.
+pub(super) fn check_safety(package: &Package) -> Vec<Issue> {
+    let mut report = Report::default();
+    if let Some(found) = TOY_NETWORK.find(&package.toy_page) {
+        report.add(
+            IssueCode::ToyNetwork,
+            "toy/index.html",
+            format!(
+                "The page must not load anything: \"{}\"",
+                found.as_str().trim()
+            ),
+        );
+    }
+    let packages = &package.practice.tasks.packages;
+    for name in packages.iter().filter(|name| is_refused_package(name)) {
+        report.add(
+            IssueCode::PracticeCode,
+            "practice/tasks.json",
+            format!("The package {name} reaches beyond R."),
+        );
+    }
+    let data = package.practice.data.files.iter();
+    let files: Vec<String> = data.map(|file| file.file.clone()).collect();
+    let mut check = |file: &str, place: &str, text: &str, files: Option<&[String]>| {
+        for problem in safety_problems(text, Allowed { packages, files }) {
+            report.add(IssueCode::PracticeCode, file, format!("{place}: {problem}"));
+        }
+    };
+    for (file, place, text, own_data) in code_of(package) {
+        check(file, &place, text, (!own_data).then_some(files.as_slice()));
+    }
+    check("toy/toy.R", "script", &package.toy_script, Some(&[]));
+    for task in &package.practice.tasks.tasks {
+        for result in &task.checks {
+            let place = format!("{}, {}", task.chunk, result.label);
+            check("practice/tasks.json", &place, &result.value, Some(&[]));
+        }
+    }
+    report.issues
+}
+
+/// Rules that make the code of the practice readable.
 fn check_practice_code(practice: &Practice, report: &mut Report) {
     let packages = &practice.tasks.packages;
     report.require(
@@ -712,39 +890,6 @@ fn check_practice_code(practice: &Practice, report: &mut Report) {
         "practice/tasks.json",
         "packages lists names of packages on CRAN, data.table among them.",
     );
-    let files: Vec<String> = practice
-        .data
-        .files
-        .iter()
-        .map(|file| file.file.clone())
-        .collect();
-    let mut check_code = |file: &str, place: &str, text: &str, own_data: bool| {
-        let allowed = Allowed {
-            packages,
-            files: (!own_data).then_some(files.as_slice()),
-        };
-        for problem in code::problems(text, allowed) {
-            report.add(IssueCode::PracticeCode, file, format!("{place}: {problem}"));
-        }
-    };
-    for step in practice.worksheet.steps() {
-        check_code(
-            WORKSHEET,
-            &step.label,
-            &step.code,
-            step.kind == StepKind::OwnData,
-        );
-    }
-    for (label, solution) in &practice.solutions {
-        check_code("practice/solutions.R", label, solution, false);
-    }
-    check_code(
-        "practice/second_route.R",
-        "script",
-        &practice.second_route,
-        false,
-    );
-
     for step in practice.worksheet.steps() {
         report.require(
             has_blank(&step.code) == (step.kind == StepKind::Task),
@@ -752,6 +897,15 @@ fn check_practice_code(practice: &Practice, report: &mut Report) {
             WORKSHEET,
             format!(
                 "{}: tasks contain blanks (____), all other steps are complete.",
+                step.label
+            ),
+        );
+        report.require(
+            !step.alt.trim().is_empty() || !draws_a_plot(&step.code),
+            IssueCode::PracticeChunk,
+            WORKSHEET,
+            format!(
+                "{}: a plot needs a description (fig.alt) for people who cannot see it.",
                 step.label
             ),
         );
@@ -838,10 +992,9 @@ fn check_check(task: &str, check: &Check, report: &mut Report) {
     }
 }
 
-fn check_data(package: &Package, folder: &Path, report: &mut Report) {
+fn check_data(package: &Package, files: &FileMap, report: &mut Report) {
     const FILE: &str = "practice/data.json";
     let described = &package.practice.data.files;
-    let files = read_files(folder, &mut Vec::new());
     let present: BTreeSet<&str> = files
         .keys()
         .filter_map(|name| {
@@ -925,6 +1078,9 @@ fn check_data_file(
     );
 }
 
+/// Longest text of a reviewer, in characters.
+const REVIEW_TEXT: usize = 5000;
+
 fn check_reviews(package: &Package, report: &mut Report) {
     const FILE: &str = "reviews.json";
     let Some(reviews) = &package.reviews else {
@@ -952,9 +1108,14 @@ fn check_reviews(package: &Package, report: &mut Report) {
             FILE,
             &format!("approach ({name})"),
             &reviewer.approach,
-            1500,
+            REVIEW_TEXT,
         );
-        report.length(FILE, &format!("verdict ({name})"), &reviewer.verdict, 1500);
+        report.length(
+            FILE,
+            &format!("verdict ({name})"),
+            &reviewer.verdict,
+            REVIEW_TEXT,
+        );
         report.require(
             reviewer.independent && reviewer.approved,
             IssueCode::ReviewReviewer,
@@ -980,16 +1141,19 @@ fn check_reviews(package: &Package, report: &mut Report) {
 
     for (index, finding) in reviews.findings.iter().enumerate() {
         let id = &finding.id;
-        report.length(FILE, &format!("text of {id}"), &finding.finding, 1500);
+        report.length(
+            FILE,
+            &format!("text of {id}"),
+            &finding.finding,
+            REVIEW_TEXT,
+        );
         report.require(
             *id == format!("F{}", index + 1)
                 && finding.criterion.reviewer() == finding.reviewer
-                && finding.criterion.applies_to(finding.artifact)
-                && !finding.resolution.trim().is_empty()
-                && finding.settled,
+                && (finding.settled || finding.severity == Severity::Minor),
             IssueCode::ReviewFinding,
             FILE,
-            format!("{id}: findings are numbered F1, F2 and so on, fit their reviewer and artifact, state a resolution, and are settled by the reviewer."),
+            format!("{id}: findings are numbered F1, F2 and so on and name a criterion of their reviewer. For a release, the reviewer has settled every serious finding."),
         );
     }
 }
@@ -1018,7 +1182,7 @@ fn check_ratings(
     );
     let required = criterion.required_rating();
     for rating in ratings {
-        report.length(FILE, "reason of a rating", &rating.reason, 1000);
+        report.length(FILE, "reason of a rating", &rating.reason, REVIEW_TEXT);
         report.require(
             (required..=4).contains(&rating.rating),
             IssueCode::ReviewRating,
@@ -1032,6 +1196,13 @@ fn check_ratings(
 }
 
 fn check_briefing(text: &str, report: &mut Report) {
+    for mark in wrong_marks(text) {
+        report.add(
+            IssueCode::Passage,
+            "tutor.md",
+            format!("{mark} names no statement. Write identifiers such as {{C3}} or {{C3 C7}}."),
+        );
+    }
     let headings: Vec<&str> = text
         .lines()
         .map(str::trim_end)
@@ -1039,11 +1210,11 @@ fn check_briefing(text: &str, report: &mut Report) {
         .collect();
     let words = count_words(text);
     report.require(
-        headings == BRIEFING_SECTIONS && (350..=1100).contains(&words),
+        headings == BRIEFING_SECTIONS && (350..=1500).contains(&words),
         IssueCode::TutorBriefing,
         "tutor.md",
         format!(
-            "The briefing needs the sections {} in this order and 350 to 1100 words; it has {words}.",
+            "The briefing needs the sections {} in this order and 350 to 1500 words; it has {words}.",
             BRIEFING_SECTIONS.map(|section| section.trim_start_matches("## ")).join(", ")
         ),
     );
@@ -1055,14 +1226,13 @@ fn check_verification(package: &Package, report: &mut Report) {
     report.date(FILE, "completed", &verification.completed);
     report.require(
         verification.steps.iter().map(|step| step.id).eq(StepId::ORDER)
-            && verification.steps.iter().all(|step| !step.details.trim().is_empty()),
+            && verification.steps.iter().all(|step| {
+                step.result != StepResult::Open && !step.details.trim().is_empty()
+            }),
         IssueCode::VerificationSteps,
         FILE,
-        "The steps identity, support, numbers, quiz and structure are needed in this order, each with details.",
+        "The steps identity, support, numbers, quiz and structure are needed in this order, each passed and with details.",
     );
-    for point in &verification.open_points {
-        report.length(FILE, "open point", point, 600);
-    }
 }
 
 fn check_seal(seal: &Seal, report: &mut Report) {

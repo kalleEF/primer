@@ -1,10 +1,11 @@
 //! Whether a package is open for learning.
 //!
 //! A learner meets only released packages. A package is released when all important sources were
-//! read, the independent review was passed, and no file has changed since.
+//! read, the independent review was passed, and no file has changed since. A package whose code
+//! reaches beyond the practice stays closed as well, because anyone can renew review and seal.
 
 use super::missing::MissingSource;
-use super::validate::review_issues;
+use super::validate::{check_safety, review_issues};
 use super::{Package, Seal};
 use serde::Serialize;
 
@@ -26,6 +27,8 @@ pub enum Release {
     InReview,
     /// A file differs from the released version.
     Changed,
+    /// The package contains code that the program does not run.
+    Unsafe,
 }
 
 impl Release {
@@ -38,6 +41,9 @@ impl Release {
 impl Package {
     /// State of the package from the learner's point of view.
     pub fn release(&self) -> Release {
+        if !check_safety(self).is_empty() {
+            return Release::Unsafe;
+        }
         let sources = self.missing_sources();
         if !sources.is_empty() {
             return Release::MissingSources { sources };

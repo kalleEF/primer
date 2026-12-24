@@ -64,6 +64,8 @@ pub struct Manifest {
     pub scope: Scope,
     /// Topics that could come next.
     pub follow_ups: Vec<FollowUp>,
+    /// Remaining uncertainties in plain words.
+    pub open_points: Vec<String>,
 }
 
 /// Prior knowledge stated in the intake.
@@ -345,7 +347,7 @@ impl ReadDepth {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Identity {
-    /// Status, always `confirmed` in a finished package.
+    /// Result of the check, `confirmed` in a finished package.
     pub status: IdentityStatus,
     /// Registry that confirmed the source.
     pub registry: Registry,
@@ -357,8 +359,12 @@ pub struct Identity {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum IdentityStatus {
+    /// Not looked up yet, or not found.
+    Open,
     /// Title, first author and year match the registry.
     Confirmed,
+    /// The registry says that the source was retracted.
+    Retracted,
 }
 
 /// Registry that confirmed a source.
@@ -502,8 +508,6 @@ pub struct Verification {
     pub checked_by: CheckedBy,
     /// The five steps in fixed order.
     pub steps: Vec<Step>,
-    /// Remaining uncertainties.
-    pub open_points: Vec<String>,
 }
 
 /// Who carried out the support check.
@@ -559,6 +563,8 @@ impl StepId {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum StepResult {
+    /// Not done yet.
+    Open,
     /// Passed.
     Passed,
     /// Passed; the details name a limit.
@@ -862,6 +868,8 @@ impl ReviewCriterion {
             | Self::Responsibility => artifact == Artifact::Package,
             Self::Assessment => matches!(artifact, Artifact::Quiz | Artifact::Practice),
             Self::CodeTransparency => matches!(artifact, Artifact::Toy | Artifact::Practice),
+            // The whole package stands for the texts outside the parts, such as the briefing
+            Self::Correctness => true,
             _ => artifact != Artifact::Package,
         }
     }
@@ -908,6 +916,9 @@ pub struct Finding {
     pub finding: String,
     /// What the author changed, or why nothing was changed.
     pub resolution: String,
+    /// Answer of the reviewer to a resolution that was not enough.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reply: Option<String>,
     /// Whether the reviewer accepts the resolution.
     pub settled: bool,
 }

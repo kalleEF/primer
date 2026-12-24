@@ -31,6 +31,20 @@ static BRACES: LazyLock<Regex> = LazyLock::new(|| pattern(r"\{[^}\n]*\}"));
 static LINK_TARGET: LazyLock<Regex> = LazyLock::new(|| pattern(r"\]\([^)\n]*\)"));
 static WORD: LazyLock<Regex> = LazyLock::new(|| pattern(r"[^\W_]+(?:[\u{2019}'\-.,][^\W_]+)*"));
 
+// Forms that readers of Markdown understand in different ways. The dialect leaves them out.
+static MARK_TYPO: LazyLock<Regex> = LazyLock::new(|| pattern(r"^\{[ \t]*\.?[cC][0-9][^{}\n]*\}"));
+static MARK_ANYWHERE: LazyLock<Regex> =
+    LazyLock::new(|| pattern(r"\{[ \t]*\.?[cC][0-9][^{}\n]*\}"));
+static TILDE_FENCE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^ {0,3}~~~"));
+static UNDERLINE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^ {0,3}(?:=+|-+)[ \t]*$"));
+static REFERENCE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^ {0,3}\[[^\]\n]+\]:"));
+static NESTED_HEADING: LazyLock<Regex> = LazyLock::new(|| {
+    pattern(r"^[ \t]*(?:(?:[-*+]|[0-9]{1,9}[.)])[ \t]+|>[ \t]*)+#{1,6}(?:[ \t]|$)")
+});
+static COMMAND: LazyLock<Regex> = LazyLock::new(|| pattern(r"\\[A-Za-z]+(?:\{[^{}]*\})?"));
+static AMOUNT: LazyLock<Regex> =
+    LazyLock::new(|| pattern(r"^[0-9][0-9.,]*[ \n]+[^A-Za-z0-9]?[A-Za-z]{2,}"));
+
 fn pattern(source: &str) -> Regex {
     Regex::new(source).expect("the pattern is a constant and was tested")
 }
@@ -93,10 +107,19 @@ impl Rendered {
 enum Kind {
     /// Explainer or real-world example: everything.
     Document,
-    /// Text of a quiz question: no headings, blocks, passages or images.
+    /// Hint, option or explanation: no headings, blocks, passages or images.
     Fragment,
+    /// Quiz question: like a fragment, with images.
+    Prompt,
     /// Reply of the tutor: tolerant, identifiers become links to the evidence.
     Reply,
+}
+
+impl Kind {
+    /// Whether the text is a part of a question or a task.
+    fn is_fragment(self) -> bool {
+        matches!(self, Self::Fragment | Self::Prompt)
+    }
 }
 
 /// Renders `explainer.md` or `case.md`.
@@ -165,30 +188,28 @@ fn render_segments(
     }
 }
 
-/// Renders the text of a quiz question, a hint or similar.
+/// Renders a hint, an option, an explanation or similar.
 pub fn render_fragment(source: &str) -> Rendered {
+    render_part(source, Kind::Fragment, &|path| path.to_owned())
+}
+
+/// Renders the text of a quiz question, which can contain images.
+///
+/// `figure_address` turns a path such as `figures/curve.svg` into an address the window can load.
+pub fn render_prompt(source: &str, figure_address: &dyn Fn(&str) -> String) -> Rendered {
+    render_part(source, Kind::Prompt, figure_address)
+}
+
+fn render_part(source: &str, kind: Kind, figure_address: &dyn Fn(&str) -> String) -> Rendered {
     let mut out = Rendered::default();
-    render_into(
-        source,
-        Kind::Fragment,
-        &|path| path.to_owned(),
-        &mut 0,
-        &mut out,
-    );
+    render_into(source, kind, figure_address, &mut 0, &mut out);
     out
 }
 
 /// Renders a reply of the tutor. Identifiers such as `{C3}` become buttons that open the evidence.
 /// The function never fails, because a reply is shown while it is still being written.
 pub fn render_reply(source: &str) -> String {
-    let mut out = Rendered::default();
-    render_into(
-        source,
-        Kind::Reply,
-        &|path| path.to_owned(),
-        &mut 0,
-        &mut out,
-    );
+    let out = render_part(source, Kind::Reply, &|path| path.to_owned());
     CLAIM_ANYWHERE
         .replace_all(&out.html, |found: &regex::Captures<'_>| {
             let ids: Vec<&str> = found[1]
@@ -204,9 +225,35 @@ pub fn render_reply(source: &str) -> String {
         .into_owned()
 }
 
+/// Identifiers of all statements that a text names, for example `{C3 C7}`.
+pub fn claims_in(text: &str) -> Vec<String> {
+    CLAIM_ANYWHERE
+        .captures_iter(text)
+        .flat_map(|found| {
+            found[1]
+                .split([' ', ',', ';'])
+                .map(|id| id.trim_start_matches('.').to_owned())
+                .filter(|id| !id.is_empty())
+                .collect::<Vec<_>>()
+        })
+        .collect()
+}
+
+/// Marks that look like an identifier and name no statement, for example `{c3}`.
+pub fn wrong_marks(text: &str) -> Vec<&str> {
+    MARK_ANYWHERE
+        .find_iter(text)
+        .map(|found| found.as_str())
+        .filter(|mark| {
+            let whole = CLAIM_ANYWHERE.find(mark);
+            whole.is_none_or(|found| found.as_str() != *mark)
+        })
+        .collect()
+}
+
 /// Counts words the same way as the Python validator.
 pub fn count_words(text: &str) -> usize {
-    let text = FENCE.replace_all(text, " ");
+    let text = FENCE.replace_all(text, " ").replace("\\$", " ");
     let text = DISPLAY_MATH.replace_all(&text, " ");
     let text = INLINE_MATH.replace_all(&text, " ");
     let text = BRACES.replace_all(&text, " ");
@@ -434,6 +481,7 @@ fn mark_passages(source: &str, first: usize) -> Marked {
     let mut passages: Vec<Vec<String>> = Vec::new();
     let mut spans: Vec<(usize, usize)> = Vec::new();
     let mut code: Vec<(usize, usize)> = Vec::new();
+    let mut amounts: Vec<String> = Vec::new();
     let mut problems = Vec::new();
     let mut stack: Vec<usize> = Vec::new();
     let mut report = |message: String| {
@@ -467,7 +515,18 @@ fn mark_passages(source: &str, first: usize) -> Marked {
                 continue;
             }
             b'$' => {
-                position = skip_math(source, position);
+                if let Some(end) = formula_end(source, position) {
+                    let body = source[position..end].trim_matches('$');
+                    if AMOUNT.is_match(&COMMAND.replace_all(body, " ")) {
+                        amounts.push(shorten(body, 40));
+                    }
+                    position = end;
+                } else {
+                    // The backslash makes sure that the Markdown parser reads the sign as text
+                    edits.push((position, position, "\\".to_owned()));
+                    amounts.push(line_at(source, position).chars().take(20).collect());
+                    position += 1;
+                }
                 continue;
             }
             b'\n' => {
@@ -514,11 +573,17 @@ fn mark_passages(source: &str, first: usize) -> Marked {
                 }
             }
             b'{' => {
-                if let Some(found) = CLAIM_ANYWHERE.find(&source[position..])
+                let rest = &source[position..];
+                if let Some(found) = CLAIM_ANYWHERE.find(rest)
                     && found.start() == 0
                 {
                     report(format!(
                         "{} has to follow directly after a passage in square brackets.",
+                        found.as_str()
+                    ));
+                } else if let Some(found) = MARK_TYPO.find(rest) {
+                    report(format!(
+                        "{} names no statement. Write identifiers such as {{C3}} or {{C3 C7}}.",
                         found.as_str()
                     ));
                 }
@@ -527,6 +592,13 @@ fn mark_passages(source: &str, first: usize) -> Marked {
         }
         position += source[position..].chars().next().map_or(1, char::len_utf8);
     }
+
+    problems.extend(amounts.into_iter().map(|text| Problem {
+        code: IssueCode::Formula,
+        message: format!(
+            "A dollar sign that belongs to no formula needs a backslash, as in \\$5,000: {text}"
+        ),
+    }));
 
     edits.sort_by_key(|&(start, _, _)| start);
     let mut text = String::with_capacity(source.len() + edits.len() * 8);
@@ -565,31 +637,34 @@ fn skip_code(source: &str, start: usize) -> usize {
     start + run
 }
 
-/// Returns the position after a formula, or after the dollar sign if it does not start one.
-fn skip_math(source: &str, start: usize) -> usize {
-    let rest = &source[start..];
-    if let Some(body) = rest.strip_prefix("$$") {
-        return body.find("$$").map_or(start + 2, |end| start + 2 + end + 2);
+/// Position after the formula that starts with the dollar sign at `start`, or `None` if it starts
+/// none.
+///
+/// The next dollar sign decides. It closes the formula unless a space stands before it or a digit
+/// after it. A letter or digit before the first sign speaks for an amount, as in US$5,000.
+fn formula_end(source: &str, start: usize) -> Option<usize> {
+    let body = &source[start + 1..];
+    if let Some(display) = body.strip_prefix('$') {
+        return display.find("$$").map(|end| start + 2 + end + 2);
     }
-    let body = &rest[1..];
-    if body.starts_with(char::is_whitespace) {
-        return start + 1;
+    let before = source[..start].chars().next_back();
+    if before.is_some_and(char::is_alphanumeric) || body.starts_with(char::is_whitespace) {
+        return None;
     }
     let mut previous = ' ';
     for (offset, character) in body.char_indices() {
-        if character == '\n'
-            && body[offset + 1..]
-                .trim_start_matches([' ', '\t'])
-                .starts_with('\n')
-        {
-            break;
+        let rest = &body[offset + character.len_utf8()..];
+        if character == '\n' && rest.trim_start_matches([' ', '\t']).starts_with('\n') {
+            return None;
         }
-        if character == '$' && previous != '\\' && !previous.is_whitespace() {
-            return start + 1 + offset + 1;
+        if character == '$' && previous != '\\' {
+            let closes =
+                !previous.is_whitespace() && !rest.starts_with(|next: char| next.is_ascii_digit());
+            return closes.then_some(start + 1 + offset + 1);
         }
         previous = character;
     }
-    start + 1
+    None
 }
 
 fn line_at(source: &str, start: usize) -> &str {
@@ -621,6 +696,75 @@ fn starts_new_element(source: &str, start: usize) -> bool {
 // Rendering
 // ---------------------------------------------------------------------------------------------
 
+/// Reports lines that readers of Markdown understand in different ways. The Python validator applies
+/// the same patterns.
+fn check_lines(source: &str, out: &mut Rendered) {
+    let mut in_fence = false;
+    let mut after_text = false;
+    for line in source.split('\n') {
+        let trimmed = line.trim();
+        if trimmed.starts_with("```") {
+            in_fence = !in_fence;
+            after_text = false;
+            continue;
+        }
+        if in_fence {
+            continue;
+        }
+        if TILDE_FENCE.is_match(line) {
+            out.problem(
+                IssueCode::Block,
+                "Write code between lines with three backticks.",
+            );
+        }
+        if after_text && UNDERLINE.is_match(line) {
+            out.problem(
+                IssueCode::Heading,
+                format!("Leave an empty line above \"{trimmed}\", and write headings with ##."),
+            );
+        }
+        if NESTED_HEADING.is_match(line) {
+            out.problem(
+                IssueCode::Heading,
+                format!("A heading cannot stand in a list or a quotation: \"{trimmed}\""),
+            );
+        }
+        if REFERENCE.is_match(line) {
+            out.problem(
+                IssueCode::Link,
+                format!(
+                    "Write the address directly after the text, as in [text](https://…): {}",
+                    shorten(trimmed, 80)
+                ),
+            );
+        }
+        after_text = !trimmed.is_empty();
+    }
+}
+
+/// Puts a backslash before every dollar sign that starts no formula, for example in US$5,000.
+fn escape_dollars(source: &str) -> String {
+    let mut out = String::with_capacity(source.len());
+    let mut position = 0;
+    while let Some(character) = source[position..].chars().next() {
+        let end = match character {
+            '`' => skip_code(source, position),
+            '\\' => {
+                let escaped = source[position + 1..].chars().next();
+                position + 1 + escaped.map_or(0, char::len_utf8)
+            }
+            '$' => formula_end(source, position).unwrap_or_else(|| {
+                out.push('\\');
+                position + 1
+            }),
+            other => position + other.len_utf8(),
+        };
+        out.push_str(&source[position..end]);
+        position = end;
+    }
+    out
+}
+
 /// Collects the title of the heading that is being read.
 struct Heading {
     level: HeadingLevel,
@@ -642,15 +786,16 @@ fn render_into(
     let first = *passage_counter;
     let marked = if kind == Kind::Reply {
         Marked {
-            text: source.to_owned(),
+            text: escape_dollars(source),
             passages: Vec::new(),
             problems: Vec::new(),
         }
     } else {
+        check_lines(source, out);
         mark_passages(source, first)
     };
     *passage_counter += marked.passages.len();
-    if kind == Kind::Fragment && !marked.passages.is_empty() {
+    if kind.is_fragment() && !marked.passages.is_empty() {
         out.problem(
             IssueCode::Passage,
             "This text cannot contain supported passages.",
@@ -669,6 +814,7 @@ fn render_into(
     options.set(Options::ENABLE_SMART_PUNCTUATION, kind != Kind::Reply);
     let mut events: Vec<Event<'_>> = Vec::new();
     let mut heading: Option<Heading> = None;
+    let mut description: Option<String> = None; // of the image that is being read
     for event in Parser::new_ext(&marked.text, options) {
         match event {
             Event::Html(text) | Event::InlineHtml(text) => {
@@ -693,7 +839,7 @@ fn render_into(
                     id: id.map(|id| id.to_string()),
                     title: String::new(),
                 });
-                if kind == Kind::Fragment {
+                if kind.is_fragment() {
                     out.problem(IssueCode::Heading, "This text cannot contain headings.");
                 }
                 let current = heading.as_ref().and_then(|heading| heading.id.clone());
@@ -741,9 +887,10 @@ fn render_into(
                 title,
                 id,
             }) => {
-                if kind != Kind::Document {
+                if matches!(kind, Kind::Fragment | Kind::Reply) {
                     out.problem(IssueCode::Image, "This text cannot contain images.");
                 }
+                description = Some(String::new());
                 let dest_url = if Package::is_figure(&dest_url) {
                     out.images.push(dest_url.to_string());
                     CowStr::from(figure_address(&dest_url))
@@ -764,17 +911,26 @@ fn render_into(
                     id,
                 }));
             }
-            Event::Text(text) => {
-                if let Some(heading) = heading.as_mut() {
-                    heading.title.push_str(&text);
+            Event::End(TagEnd::Image) => {
+                if description
+                    .take()
+                    .is_some_and(|text| text.trim().is_empty())
+                {
+                    out.problem(
+                        IssueCode::Image,
+                        "An image needs a description for people who cannot see it.",
+                    );
                 }
-                events.push(Event::Text(text));
+                events.push(Event::End(TagEnd::Image));
             }
-            Event::Code(text) => {
+            Event::Text(ref text) | Event::Code(ref text) => {
                 if let Some(heading) = heading.as_mut() {
-                    heading.title.push_str(&text);
+                    heading.title.push_str(text);
                 }
-                events.push(Event::Code(text));
+                if let Some(description) = description.as_mut() {
+                    description.push_str(text);
+                }
+                events.push(event);
             }
             other => events.push(other),
         }

@@ -6,6 +6,7 @@ mod model;
 mod reference;
 mod release;
 mod seal;
+mod strict;
 mod validate;
 
 pub(crate) use load::belongs_to_format;
@@ -223,14 +224,18 @@ issue_codes! {
     Heading => "heading",
     /// A supported passage is written incorrectly.
     Passage => "passage",
+    /// A dollar sign starts no formula, or an amount of money was read as one.
+    Formula => "formula",
     /// A block is written incorrectly.
     Block => "block",
     /// A link does not start with `https://`.
     Link => "link",
-    /// An image is missing or lies outside `figures/`.
+    /// An image is missing, has no description or lies outside `figures/`.
     Image => "image",
     /// A text is too short or too long.
     WordCount => "word-count",
+    /// A file still contains a mark of the template.
+    Unfinished => "unfinished",
     /// An identifier is used twice or has the wrong form.
     DuplicateId => "duplicate-id",
     /// Something refers to an identifier that does not exist.
@@ -239,6 +244,10 @@ issue_codes! {
     UnusedClaim => "unused-claim",
     /// A statement has no source or no exact place.
     ClaimSupport => "claim-support",
+    /// A statement contains the answer to a question or a task.
+    ClaimAnswer => "claim-answer",
+    /// A central statement rests only on sources that are not marked as important.
+    SourceKey => "source-key",
     /// A statement rests on a source that was not read.
     UnreadSource => "unread-source",
     /// A disputed position stands alone.
@@ -251,6 +260,8 @@ issue_codes! {
     MissingFullText => "missing-full-text",
     /// A source has no usable address.
     SourceAddress => "source-address",
+    /// A source was not found in a registry, or it was retracted.
+    SourceIdentity => "source-identity",
     /// The numbers of questions are wrong.
     QuestionMix => "question-mix",
     /// A learning goal is not tested often enough.

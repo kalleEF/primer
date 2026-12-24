@@ -285,7 +285,7 @@ pub fn package(package: &Package, history: &History) -> PackageView {
             .collect(),
         sources: package.sources.iter().map(SourceView::new).collect(),
         data: data(package),
-        open_points: package.verification.open_points.clone(),
+        open_points: package.manifest.open_points.clone(),
         released: match &package.seal {
             Seal::Intact { sealed } | Seal::Changed { sealed, .. } => sealed.clone(),
             Seal::Missing => package.verification.completed.clone(),

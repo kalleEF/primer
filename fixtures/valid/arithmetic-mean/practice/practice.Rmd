@@ -66,5 +66,6 @@ my_column <- "visits"
 
 # Mean and median of this column
 own <- fread(my_file)
-own[, .(mean = mean(get(my_column), na.rm = TRUE), median = median(get(my_column), na.rm = TRUE))]
+setnames(own, my_column, "value")
+own[, .(mean = mean(value, na.rm = TRUE), median = median(value, na.rm = TRUE))]
 ```

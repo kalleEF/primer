@@ -1,0 +1,1117 @@
+{
+  "reviewers": [
+    {
+      "id": "learner",
+      "independent": true,
+      "completed": "2026-12-24",
+      "content": "29ae88f48e7e69912e2f06cc057c04919b948a4ef4a0871f64a2372bb26e5168",
+      "approach": "I worked through the package in the order of the learner: package.json, explainer, toy example, case, quiz, practice. I answered all 6 check questions before reading on (2 in the explainer, 1 in the case, 3 in the practice). I opened the toy in a browser, played its 4 experiments with a right and with a wrong prediction, tried 7 sets of my own numbers including 0, 100 and impossible values, and ran its R script. I answered all 15 quiz questions in writing before opening the key, and all agreed with it. I ran the 8 worked steps of the practice, solved the 3 tasks (10 checked values) before opening hints and solutions, and ran the script for own data twice, once without weights and groups. I recalculated the worked numbers of the explainer and the case. I estimated the minutes from word counts at 150 words a minute, plus time for thinking, calculating and running code. Where something seemed to be missing, I searched the files to make sure that it is not explained elsewhere.",
+      "verdict": "Everything I recalculated was right, and afterwards I could calculate the index from groups and from survey data, convert between the versions, and test a ranking by counting the other people. The practice is the strongest part: my guess about women and men was wrong, and the step on the order of the rows showed me a trap I would have walked into. I would not use the package unchanged yet: the explainer leads the learner to a wrong belief about the range of the Erreygers index, its last third asks nothing of the learner although it carries the two hardest goals, and the toy and the case give their answers away before the learner can think. The solutions are changes to wording, order and questions, because the structure, the examples and the choice of content suit this learner.",
+      "approved": false
+    },
+    {
+      "id": "teaching",
+      "independent": true,
+      "completed": "2026-12-24",
+      "content": "29ae88f48e7e69912e2f06cc057c04919b948a4ef4a0871f64a2372bb26e5168",
+      "approach": "I read the brief and every file of the package in full. I answered the 15 quiz questions before I opened the key, then checked 19 options, 30 hints, 11 rubric lines and 15 explanations against the goal of each question. In R I recalculated all answers, the 27 typical slips of the quiz, the 21 slips of the three tasks and the tables of the case. I ran toy.R, all worked steps of the practice, the three solutions, second_route.R and the own-data script, the last one also without weights and groups and with four groups. I played the four experiments in Chrome with the mouse and with the keyboard only, and looked at the figure in light, dark, greyscale and narrow view. I set the four goals against teaching, practice and tests (table in the reason for alignment). I read tutor.md as if I had to teach from it and tried out its advice in the model of the toy. One open article (PMC9324972) served to check which names papers use for the versions. The article on cervical screening (PMC8464130) could not be opened, so I judged that passage by the text and the claims file.",
+      "verdict": "The package rests on solid work: all 15 quiz keys and all 10 task values are correct, the R practice runs without a fault, the language is plain, and the step to the learner's own data works. It is not ready, because five places mislead the learner or leave a goal open. E seems to solve the ceiling problem, the model answer of the last R task overlooks one of the three views that the package teaches and presents an uncertain result as settled, the tutor's first piece of advice does not work, the feedback in Q12 repeats the error that Q3 corrects, and no part asks the learner to choose a version and justify the choice (G3). The teaching also tells too much: the explainer has already answered all four predictions of the toy, and the case does the critical reading for the learner. The structure can stay as it is, and I would expect to approve the package once the findings are dealt with.",
+      "approved": false
+    },
+    {
+      "id": "method",
+      "independent": true,
+      "completed": "2026-12-24",
+      "content": "29ae88f48e7e69912e2f06cc057c04919b948a4ef4a0871f64a2372bb26e5168",
+      "approach": "I checked all 56 entries of claims.json against their sources at the stated place. I read S2, S5, S7, S8, S10 and S14 in sources/, pages 95 to 98 of S1 and chapter 3 of S9 with its annex tables and notes in a browser, the abstracts of S3, S4, S6 and S11 and the correction of S8 at PubMed and PubMed Central, and the documentation and source code of rineq 0.3.0 for S12. For the full text of S11, the four codebooks of S13, both modules of S15 and for S16 I used a page reader that returns extracts, and I confirmed the counts of S13 in the raw table. 54 entries are supported as worded, C42 and C45 are not. Sources I could not open: the full texts of S3, S4 and S6 (C21 and C22 rest on abstracts alone) and the CRAN page of rineq, so I cannot say whether a newer version exists. With my own code I recalculated the 72 reference values of the figure, 95 numbers in the explainer, case, quiz and tutor notes (94 agree), the 10 expected and 21 slip values of tasks.json, the numbers in the texts of the practice, and the standard errors and intervals of C55 and C56 with a jackknife and a linearised estimate. I answered all 15 quiz questions before I opened the key: 15 of 15 agree, and no choice question has a second defensible option. In a copy I ran toy.R, the worked steps of the practice, the three solutions in the place of their tasks, second_route.R and the script for own data with seven variations, knitted the practice, and played all four experiments in a browser. I rebuilt nhanes.csv from S14 (11,778 rows, no difference). I searched PubMed, Crossref and the web for corrections, retractions and missing positions: one correction (S8, already used), no retraction, and six later texts on the versions for yes/no outcomes.",
+      "verdict": "The arithmetic, the interactive figure, the quiz key and the R code are right, and the figure could be used in a course as it is. The package cannot be released yet, because seven findings would mislead a learner who works alone. The R advice for income groups returns an Erreygers index of 0.800 instead of 0.320, the explainer suggests that this index solves the ceiling problem, and the debate leaves out the case for the Wagstaff index and the exchange from 2011 to 2015. The central comparison of the case and the model sentence of the last task present differences as facts that the data cannot support, and Q15 calls a gap of 24 points almost gone. All of this can be repaired with a few sentences, one rewritten quiz question and one more calculation in the practice.",
+      "approved": false
+    }
+  ],
+  "ratings": [
+    {
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "rating": 2,
+      "reason": "The first two sections, the figure, the worked table and both derivation boxes were clear at the first reading, and all numbers I recalculated were right. Seven places were not clear: the range of E, the rank of a single person, 'in a linear pattern', the rise of W without the matching C, the sentence on the three value judgements, W as a mixture of two views, and the four names of the generalised index. The first one leads a learner to a wrong belief."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "clarity",
+      "rating": 2,
+      "reason": "The bars, the curve, the sentence below the curve and the column 'Meaning' explain themselves, and extreme inputs are handled well ('undefined' when nobody uses the service). But in experiments 3 and 4 the unlabelled bars contradict the text until the click, the explanation appears out of sight, and the R script changes to a formula that was never introduced."
+    },
+    {
+      "artifact": "case",
+      "criterion": "clarity",
+      "rating": 2,
+      "reason": "I could follow all tables and confirm the two specialist indices and the eight derived screening values from the published numbers. The last section separates clearly what depends on the version from what does not. The only check question, however, asks for a 'single pair of numbers' and means two rows of a table."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "I understood all 15 questions at the first reading and knew in which unit to answer. The feedback names the likely error, for example 7.2 or 0.072 instead of 0.18 in Q2. One value in the explanation of Q15 cannot be derived from the question, which is a small point (see the finding)."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "clarity",
+      "rating": 2,
+      "reason": "All eight worked steps ran and gave the values in the text. Sample weight and position weight are told apart before they can be confused, and the feedback covers the error I made on purpose, ranks of the men that continue after the last woman. But the sentence that explains the interval in the last task can be read as its opposite."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "level",
+      "rating": 2,
+      "reason": "The start fits well: it builds on the mean of a yes/no variable and a weighted average and repeats no basics. In 'What the experts disagree about' too much comes at once: four positions stand before the three views that give them a meaning, and two of the four required properties stay unnamed."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "One idea per experiment, the same starting table as in the explainer, and controls that stay locked until a prediction is made. The R script explains each step in a comment and ran without changes. At no point was it too much at a time."
+    },
+    {
+      "artifact": "case",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "It applies the weights and versions of the explainer to real data and adds only two ideas: the adjustment for need, which is named in one sentence and not needed for the calculations, and the label 'low' for a negative index. Each table makes one point."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "All numbers can be handled with pen and paper, and the questions rise from a single step (Q6) to transfer (Q9, Q10, Q14). My 15 answers agreed with the key. I hesitated over the ranks in Q4, which is a gap in the explainer, and was tempted by the answer 'None' in Q8, which is a useful temptation after the case."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "level",
+      "rating": 2,
+      "reason": "The statistics fit the learner: missing values, weights and ties are added one at a time to a calculation that is already known. But the code assumes R with data.table, which the prerequisites do not mention and the text does not explain."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "rating": 2,
+      "reason": "The opening question about two countries shows at once why the topic matters, and both check questions made me calculate. After the second one, about 750 of 2,000 words follow without a question, and these carry goals G3 and G4. The opening question is never answered."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "engagement",
+      "rating": 2,
+      "reason": "The explainer had already given the answers to all four predictions with the same numbers, and in experiment 3 the table shows the answer as well. I recalled instead of predicting. The free trials at the end come without a task."
+    },
+    {
+      "artifact": "case",
+      "criterion": "engagement",
+      "rating": 2,
+      "reason": "The example is worth thinking about: France and Poland change places, and 'low' hides that the poorest fifth in Sweden was screened about twice as often as the richest. But the text does every calculation and draws every conclusion itself. It asks one question, after it has given the answer."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "Eight topics from smoking to births with skilled staff, and 9 of 15 questions ask for a decision or an explanation. Q10 turns one change into three headlines. It is not a 4 because the reversal when the other people are counted returns in Q7, Q9, Q10 and Q15 after the explainer, the toy and the case have shown it."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "A real question with a result I did not expect: I guessed that the three views would disagree about women and men, and all three put men first. The same data gave −0.262 or −0.203 depending on the order of the rows, and the press release is a task from real work. It is not a 4 because the learner writes the first line of code only after eight steps that just have to be run."
+    },
+    {
+      "artifact": "package",
+      "criterion": "pace",
+      "rating": 2,
+      "reason": "My estimates, with the stated minutes in brackets: explainer 18 without and 21 with the two derivations (15), toy 10 without and 15 with the R script (15), case 11 (12), the ten core questions of the quiz 20 (18), practice 35 (30). The explainer with its derivations is off by more than a third, and the toy fits only if the learner also reads the R script. The package also ends before the learner has practised reading the size of the index, which is part of goal G2."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "rating": 2,
+      "reason": "#idea and #calculation lead from a line of people to the curve, the formula and a complete table for five groups, which is well built. What is missing for a 3: the rank of a single person is not explained, and there is no example with single people or with groups of unequal size, although G1 and Q4 need the first."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "didactic_quality",
+      "rating": 2,
+      "reason": "Each experiment changes one thing, asks for a prediction and keeps the earlier state in grey, which is a sound sequence. Experiment 4 misses its point on the screen: the curve leaves the diagonal by at most 3.3 points and looks like equality."
+    },
+    {
+      "artifact": "case",
+      "criterion": "didactic_quality",
+      "rating": 2,
+      "reason": "The value for Germany is worked out step by step. After that the text also does the learner's part: Poland's C, all eight values in #screening and the judgement behind 'low in Sweden' are given. There is one check question in twelve minutes, and it comes after the answer."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Q1 to Q4 read and calculate, Q5 to Q7 compare versions, Q8 to Q10 judge rankings. Q11 to Q15 return to all four goals with new cases. Every question has two hints, and every number question ends with the full calculation."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Eight worked steps lead from the raw table to the curve. Three tasks with three, two and three blanks follow, then a complete script for own data. I ran all of it, and every number in the text agrees with the output."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "rating": 2,
+      "reason": "The pitfall on 'pro-rich', deaths against survival in Cambodia and the index of zero resolve typical misunderstandings. The opening question about two countries is never answered, and a learner whose knowledge has faded is not asked to recall or guess anything before the full explanation."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "teaching_practice",
+      "rating": 2,
+      "reason": "The four predictions are a good device, but the explainer has given all four answers with the same numbers. In experiment 3 the table on the screen shows the answer as well."
+    },
+    {
+      "artifact": "case",
+      "criterion": "teaching_practice",
+      "rating": 2,
+      "reason": "Spain and Sweden, with indices of almost equal size and opposite signs, are a strong contrast. Germany and Poland are ranked by C alone, and the contrast between a ranking that holds in every view and one that does not is left out."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Each of the 14 wrong options has its own explanation, 27 typical slips are recognised and correctly calculated, the goals are mixed, and the refresh set asks again with births, smoking and physiotherapy."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Predictions come before the index, the halved weights and the sorted rows. The two kinds of weight get separate names, and the same data with −0.262 and −0.203 show why ties matter. The comparison with a second survey models a habit worth copying."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "rating": 2,
+      "reason": "The symbols and the example with 20 to 60 per cent run through all sections. #versions presents GC, E and W together as answers to both problems, while experiment 3 of the toy says that the ceiling of E depends on the mean as well."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "coherence",
+      "rating": 2,
+      "reason": "The figure shows the same values as toy.R and the explainer. The script calculates with the covariance, a form that the explainer never mentions, and the diagonal has two other names here."
+    },
+    {
+      "artifact": "case",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "GCI is introduced as the generalised index, the weights and symbols are those of the explainer, and the eight derived values follow from the published ones. #limits agrees with the explainer on what depends on the version."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "coherence",
+      "rating": 2,
+      "reason": "Terms and symbols match the explainer. One feedback in Q12 states as a fact what Q3 marks as wrong, that a crossing curve gives an index of zero."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "coherence",
+      "rating": 2,
+      "reason": "The rank rule and the position weight are tied to the explainer, and all numbers agree with tasks.json. The axis label 'Share of smokers' differs from the labels in the explainer and the toy and can be read as the smoking rate."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "The text alternative of the figure gives its reading points, labels stand at the marks, and nothing rests on colour alone. Sentences have 14 words on average, and people are called 'poorer' and 'richer', never 'the poor'."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "rating": 2,
+      "reason": "Tabs, predictions, number fields and curve points can all be reached with the keyboard, and the current distribution has numbers and text alternatives. The distribution it is compared with has neither, and only its colour identifies it."
+    },
+    {
+      "artifact": "case",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "The case works with tables only, with clear column heads and short sentences. People are described by their income ('people with higher incomes'), and 'pro-rich' and 'pro-poor' serve as descriptions, not as judgements."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "accessibility",
+      "rating": 2,
+      "reason": "Prompts are short and need no picture. Two model answers use 'the poor' and 'the poorest' as names for people, and two feedback sentences are hard to understand for readers whose first language is not English."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "rating": 2,
+      "reason": "The plot in #curve has a good text alternative and uses line types instead of colours. The plot for own data has no text alternative, and a third group gets the line type of the diagonal."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "rating": 2,
+      "reason": "All 15 keys are correct, and each choice question has one defensible answer. The rubric of Q10 marks down a correct answer, the first hints of Q7 and Q10 hand over the key step, the three calculations for G1 use the same five weights, and Q14 does not test its goal."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "assessment",
+      "rating": 2,
+      "reason": "All 10 expected values and 21 slips are calculated correctly, and most feedback names the reason for the error. The explanation of 'headline' overlooks the third view, in which inequality fell too, and its model sentence turns an uncertain estimate into 'the same'."
+    },
+    {
+      "artifact": "package",
+      "criterion": "alignment",
+      "rating": 2,
+      "reason": "G1 calculate. Taught: explainer #calculation, case #specialists, practice #ranks and #index. Practised: first check question, women-and-men, own-data. Tested: Q2, Q4, Q11 and women-and-men (apply). Gap: the rank of a single person.\nG2 interpret. Taught: explainer #idea and #reading. Practised: toy 4, check question in practice #groups. Tested: Q1, Q3 and Q12 for sign and zero (understand). Gap: size is neither practised nor tested, and no question shows a curve.\nG3 choose and justify. Taught: explainer #binary to #choosing, toy 1 to 3. Practised: second check question, other-views. Tested: Q5, Q6 and other-views (apply), Q13 (understand), Q7 (judge, one of four points). Gap: no choice with a justification.\nG4 identify and test a judgement. Taught: explainer #debate and #choosing, case #screening and #signs. Practised: check question of the case, women-and-men. Tested: Q8 (understand), Q9 (apply), Q10, Q15 and headline (judge). Mismatch: Q14 is a calculation. Undeclared prerequisite: R with data.table."
+    },
+    {
+      "artifact": "package",
+      "criterion": "focus",
+      "rating": 2,
+      "reason": "Four exclusions with good reasons and five follow-up topics that continue the path. Almost everything serves a goal. The passage on cervical screening programmes in #limits of the case serves none."
+    },
+    {
+      "artifact": "package",
+      "criterion": "transfer",
+      "rating": 2,
+      "reason": "The own-data script works: I ran it as given, without weights and groups, and with four groups, and it agreed with rineq each time. The explainer says what to report. The package does not say when the index is the right tool, and it leaves out the names under which papers report it."
+    },
+    {
+      "artifact": "package",
+      "criterion": "self_regulation",
+      "rating": 2,
+      "reason": "Check questions, predictions, confidence ratings and a place to go back to are all there. After Q4, Q6 and Q8, however, that place does not contain the answer, and the predictions of the toy cannot show a gap because their results are known."
+    },
+    {
+      "artifact": "package",
+      "criterion": "tutoring",
+      "rating": 2,
+      "reason": "Seven misunderstandings, four helpful comparisons such as the seesaw and the guest list, and honest limits. The advice for the first misunderstanding is wrong, and the arguments for each view, the case and the four text questions are not prepared."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "rating": 2,
+      "reason": "All numbers in the text, the tables and the two check questions agree with my calculation, and the three derivations in the formal boxes hold. Four statements are wrong or misleading: the R advice for income groups returns E = 0.800 for the explainer's own table (#choosing), 'Three versions address these problems' does not hold for the ceiling of GC and E (#versions), the authors of the two corrections did not choose differently between the mirror and pure relativity (#debate), and the span from 0.005 to 0.137 leaves out Chile with 0.176 (#reading)."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "index.html and toy.R: all 72 values of reference.json agree with the model in the page, with toy.R (largest difference 2e-16) and with my own route through the area under the curve. I played all four experiments. Every number, answer and explanation is right, including the value of 0.640 for E at its ceiling. All shares at 0 or 100 and inputs outside the range are handled."
+    },
+    {
+      "artifact": "case",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "I compared the 28 published table values and all counts in the text with Annex Tables 3.A.4 and 3.A.8, sections 3.2 to 3.4 and note 3 of the report, and with S10 and S11. All agree. The derived values (0.027 and 0.076 in #specialists, the eight indices for France and Poland in #screening) are right. That the rankings are uncertain is rated under method_rigour."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "rating": 2,
+      "reason": "The key is right. I had the same answer to all 15 questions before I opened it, each of the five choice questions has one defensible option, and the 27 typical slips are correct. Q15 is the exception in content: the prompt and the model answer treat an inequality as almost gone that the source calls large, with a gap of 23.6 points between the poorest and the richest fifth."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "correctness",
+      "rating": 2,
+      "reason": "All 10 expected values, the 21 slips and every number in practice.Rmd and in the explanations agree with my own code. The explanation of the task 'headline' draws a wrong conclusion from them: the index of the non-smokers fell by 17.9 per cent, so the headline does not hold 'for one view only'."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "rating": 2,
+      "reason": "The text cites 30 statements, and I found all of them at the stated places in S1, S2, S5, S7, S8, S9 and S12, and in the abstracts of S3, S4 and S6. The section #debate does not show both sides with their own sources. No argument for W is reported, and the exchange on yes/no outcomes from 2011 to 2015 is missing, including two texts that are free to read."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "evidence",
+      "rating": 3,
+      "reason": "The numbers are invented and marked as such. The rules in the experiments correspond to C3, C6, C8, C9, C11, C12, C15 to C17 and C19, which I confirmed. One statement in experiment 3, that the ceiling of E also depends on the mean, is right but has no entry and no source. With it, this would be a 4."
+    },
+    {
+      "artifact": "case",
+      "criterion": "evidence",
+      "rating": 2,
+      "reason": "C26, C29 to C38 and C40 are supported by the report, S7 and S11 at the stated places. The paragraph 'Causes' (C39) reports S10 without its main condition and without the result on regional programmes, which the author knows and has put in the note to the claim."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "evidence",
+      "rating": 2,
+      "reason": "The index values for Indonesia in Q14 and Q15 agree with the corrected Table A7 of S8, and all other data are invented. The coverage of 'about 91 per cent' in Q15 differs from S8, which publishes 91.6 per cent in section 4.2 and Table A6. C42 derives a value that the source states."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "evidence",
+      "rating": 3,
+      "reason": "The definitions and counts in C27, C28, C46 to C49, C51, C52 and C54 agree with the documentation of rineq, the codebooks, the tutorials, S2 and S16, and C50, C53, C55 and C56 agree with my calculation. C45 leaves out that the survey covers civilians outside institutions only, and the text does not say that smoking is self-reported. With both, this would be a 4."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "rating": 2,
+      "reason": "Conditions such as 'for a yes/no outcome' and groups of equal size stand where they matter, and the judgement behind each version is made explicit (#choosing). Sampling error is never mentioned, not even in the advice for the learner's own analysis. The rule of 75 lacks the condition of its source, and the pitfall box equates use with access."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "Groups of equal size, a yes/no outcome and invented numbers are stated, predictions come before results, and sampling error does not apply to invented shares. For a 4, the table would show the largest possible E next to the largest possible C, because the explanation of experiment 3 relies on it."
+    },
+    {
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "rating": 2,
+      "reason": "Need adjustment, rounding and the single point in time are named. Significance is reported for single countries (C37), but not for the comparison of two: by the intervals in Annex Figure 3.A.10 of the report, the reversal between France and Poland cannot be told from chance. The case does not say so, and tutor.md calls the order safe."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "method_rigour",
+      "rating": 2,
+      "reason": "Q7, Q9, Q10 and Q12 treat ceilings, views and an index of zero with care. The explanation of Q5 uses the different ceilings of C as an argument for E and does not say that E has different ceilings too. Q15 ignores the ceiling that Q7 teaches."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "rating": 2,
+      "reason": "Weights, missing incomes, ties and the survey design are treated well, and the explanation for women and men is a model of careful wording. The last explanation says that relative inequality 'was the same in both periods', although the interval for this change covers 40 per cent of the index in both directions and is not shown. The main result C = -0.232 has no interval either."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "rating": 4,
+      "reason": "toy.R runs from top to bottom in an empty session. Each step has a comment that gives the reason, for example why cov() would give a value that is too large. Names say what they contain, and step 5 repeats the result with 500 individual rows. In index.html the model is separate from the drawing code and has the same steps as the script."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "rating": 3,
+      "reason": "All worked steps, the three solutions, second_route.R and the script for own data run in an empty session and agree with the texts and with tasks.json. The script for own data also runs without weights, without groups and with a count as outcome, as its comments promise. The 0.030 and the 33 degrees of freedom are explained. For a 4, the script that makes nhanes.csv would be included."
+    },
+    {
+      "artifact": "package",
+      "criterion": "depth",
+      "rating": 3,
+      "reason": "The three formal boxes derive the weights, the ceiling and the factor between the two ways of counting. Limits are shown with examples (crossing curve, ceiling, Cambodia), and decomposition, slope index and extended index are named as next topics in package.json. Missing for a 4: how to read the size of GC and E, and why W mixes two views (it is C of the screened minus C of the unscreened)."
+    },
+    {
+      "artifact": "package",
+      "criterion": "responsibility",
+      "rating": 3,
+      "reason": "The data are public-use files without identifiers, and I could trace every column to them. Value judgements are marked as such in #debate and #choosing, and the case says that an index leaves its causes open. The terms of use of the data are given in part only."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "serious",
+      "finding": "Section 'Versions for yes/no outcomes'. The text says that three versions address the two problems, the moving ceiling and the missing mirror, and that E 'ranges from −1 to 1'. This reads as if E had a fixed range. It does not: by the formulas of the explainer, E cannot exceed 4μ(1 − μ), which I noticed only because I calculated it. That is 0.36 at a mean of 10 per cent and 0.23 in the Cambodian example, where E = 0.046 is therefore a fifth of the possible size. Only half a sentence in experiment 3 of the toy says that the ceiling of E depends on the mean. Two feedback texts support the wrong belief: Q5 names different ceilings for C only (those of E would be 0.84 and 0.51), and the first practice task repeats the range. A learner will choose E to get rid of the moving ceiling and will read a small E at a very low or very high coverage as little inequality. This harms goal G3. Solution: say which version solves which problem, for example in two more columns of the table (mirror: GC, E and W; same range at every mean: only W). Give the limit 4μ(1 − μ), repeat the point in 'Choosing a version', and adapt the two feedback texts.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F2",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section 'Calculating it by hand'. R is explained as the position 'from 0 (poorest) to 1 (richest)', and the middle of the range is introduced as a rule for groups only. For five single people this reads as 0, 0.25, 0.5, 0.75 and 1, which gives C = 0.5 in Q4 instead of 0.4. I hesitated between the two. The slips listed for Q4 contain neither 0.5 nor 0.6 (the result with the ranks 0.2 to 1), so the feedback would not explain the error. The full rule comes only in the practice, after the quiz, although goal G1 names individual data. Solution: give one rule for everyone: each person covers a range of 1/n and gets its middle, (i − 0.5)/n. Add both slips to Q4.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F3",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section 'What the experts disagree about', last paragraph. The decisive question asks for 'the same percentage increase for those who are screened'. A screened person has no percentage increase, so I read the sentence twice. I understood it only with the table of the next section: the share of screened people grows by the same percentage in every group. Goal G4 rests on this sentence. Solution: use the wording of that table and add numbers. For example, 20 and 60 per cent screened both grow by a tenth, to 22 and 66, or 80 and 40 per cent unscreened both shrink by a tenth, to 72 and 36.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F4",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section 'Reading sign and size', first paragraph. 'In a linear pattern' is not explained, so a learner can only believe the rule of 75. Nothing says what the rule means for a negative index, which is the case in the practice. 'The report of part 3' is mentioned before the learner has heard of a report. Solution: show the rule with the table above it. The 4th and the richest fifth lie 10 and 20 points above the mean, and these 30 points are 15 per cent of the total of 200, as the rule says. Add that the amount grows evenly with the distance from the middle of the ranking and that the direction turns round for a negative index. Write 'an OECD report that you will meet in the case'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F5",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section 'Choosing a version'. Two steps are missing. First, W is said to mix the two relative views, but not how, and the table has no row for it. One line with the example would show it: 0.200 for the screened plus 0.133 for the unscreened gives 0.333. As it stands, I could not say when W is a sensible choice, although goal G3 asks me to choose and justify. Second, two values of C 'therefore' test how robust a ranking is. I had to work out the rule behind this word myself: if both values put the same population first, all three views agree; if not, the ranking depends on the view. This is the test that goal G4 asks for. Solution: add both sentences, and one on when W is useful.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F6",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Sections 'Relative and absolute versions' and 'Choosing a version', together with the case. The generalised index has four names: GC in the explainer, ACI at the WHO and in Q14, GCI in the case, and CIg in R. The other versions have further names too. Each name is explained where it appears, but the learner has to remember the translation across the explainer, the case, the quiz and the practice. Solution: add a column 'Other names' to the table of versions: RCI and CI for C, ACI, GCI and CIg for GC, CIc for E, CIw for W.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F7",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section 'Versions for yes/no outcomes', last paragraph. The text concludes that W can rise while relative differences shrink, but it gives only E and W for the last step. To see that relative differences shrink, I had to calculate C at a mean of 70 per cent myself (0.114). Solution: replace the sentences by a small table with the means 40, 50 and 70 per cent and the rows C (0.200, 0.160, 0.114), E (0.320 each time) and W (0.333, 0.320, 0.381).",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F8",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "Section 'What the experts disagree about'. Fewer than 190 words contain an impossibility result, the positions of six authors, and 'three views' that are explained only afterwards. 'This family' is not defined. Only two of the four properties are named, so I could not judge the claim that one version is superior because it meets all four. I felt overloaded here, and I read the four positions again after the table of the next section had given them a meaning. Solution: begin with the question which change leaves inequality the same and with the table of the three views. Then place each author in this table. Name all four properties in a few words each, or leave out the number.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F9",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "From 'Versions for yes/no outcomes' to the end. Both check questions stand in the first 60 per cent of the text. After the second one the learner only reads, for about 750 of 2,000 words. These words contain the newest and hardest ideas and carry goals G3 and G4. The opening question, which of two countries is more unequal, is never taken up again. Solution: add a question after the table of versions, for example how large E can become at a mean of 5 per cent (0.19). Add a decision after 'Choosing a version', for example which index stays the same if a campaign halves the share of unscreened people in every group (C of the unscreened). Then answer the opening question: C is smaller in the second country, E is about the same, and W can go either way.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F10",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "All four experiments. The explainer has answered each prediction a few minutes earlier with the same numbers: ten points for everyone with E = 0.320 and W = 0.320, the countries with 20 and 65 per cent (its second check question), the country where only the poorest fifth is left out, and the shares 40, 60, 50, 40 and 50. In experiment 3 the table also shows 'Largest possible C 0.200' before the prediction. I clicked what I had just read, so nothing could surprise me. Solution: either leave these results out of the explainer and let the learner discover them here, or use new cases. One would be a country where nobody in the two poorest fifths and everybody else uses the service (C = 0.4, E = 0.96, W = 1). Hide the limit until the prediction is made. End with an open task, such as building a table with C = 0 and a gap of 40 points between two groups.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F11",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Experiments 3 and 4, before the click. The text describes a country where nobody in the poorest fifth uses the service, or one with the shares 40, 60, 50, 40 and 50. The figure shows five equal bars of 80 or 48 per cent and C = 0.000, without a label. This looks like a fault of the page. The label 'Same mean, equal' appears only after the click and is hard to understand on its own. Solution: label the bars from the start in full words, such as 'A country with the same mean and no differences', or add one sentence to the text.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F12",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "All experiments and the free trials, opened in a browser. The explanation of a result appears below the table, about 900 pixels under the button, and the page does not scroll to it. In a window of 1280 × 720 or 1440 × 900 it is out of sight and nothing points to it, so a learner can miss the most important text. In the free trials the value of C stands about 270 pixels below the bars and outside the smaller window, so the learner cannot watch the index while dragging a bar. Solution: put the explanation directly under the button, and the values of C, E and W next to the bars or directly below them. If the app shows the figure in another way, check the same two points there.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F13",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "The script toy.R, steps 3 and 5. It calculates the generalised index as twice the covariance between share and rank. All other parts use the average of the weighted values. The prerequisites list the covariance, but no text says why both formulas give the same result, so the script looks like a different method. Solution: add one sentence after the formula in the explainer: because the ranks average one half, C also equals twice the covariance between the variable and the rank, divided by the mean. Repeat this as a comment in the script.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F14",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Table of values in the free trials. The mean is shown without decimals. For the shares 13, 30, 40, 50 and 60 the table says 39% instead of 38.6%. By hand, 1 − mean is then 0.61, but the table says 0.614. A learner who checks the formulas in the column 'Meaning' will look for an error. Solution: show the mean with one decimal.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F15",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Whole case. The introduction promises 'You will recalculate', but the text does every step itself: the specialist index for Germany in full, the result for Poland, all eight values in the table of views, and the problem with the label 'low' for Sweden. The only question comes after its answer. A learner can read to the end without calculating or deciding anything. Solution: leave the value for Poland to the learner. Ask which country is more unequal among the unscreened before the table of views. Ask what is wrong with 'low in Sweden' before explaining it. One new calculation would practise goal G4: is the ranking of Germany and Poland for specialists robust? Among people without a visit the sizes are about 0.05 and 0.09, so both views put Poland first, in contrast to France and Poland in screening.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F16",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Check question in 'Who is more unequal in cancer screening?'. It asks for a 'single pair of numbers', but the answer is two rows of the table, which means four numbers. I also considered the two means, 64 and 20 per cent. Solution: ask, for example, 'Which two rows of the table are enough to show that the ranking depends on a value judgement, and why?'",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F17",
+      "reviewer": "learner",
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Q15, explanation. It says that the absolute index fell from 12.9 to 4.3. The question does not give the second value, and its own numbers lead to about 4.6 (5 × 0.91). A learner who checks the sentence will suspect a mistake. Solution: give the relative index of 2017 as 4.7 in the question, or say that the review reports 4.3 and that rounding explains the difference.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F18",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "The prerequisites in package.json name three statistical terms, but neither R nor data.table. The practice asks the learner to follow about 110 lines of data.table code and to complete it. The elements :=, by, keyby and .() are not explained before the tasks; only a comment in the solution says what 'by = sex' does. In the second task the gap after 'rank :=' takes the formula and also 'by = sex', which only someone who knows the syntax will expect. A learner who uses R in another way can get stuck on the code although the statistics are clear. Solution: add R with data.table to the prerequisites, explain these four elements in a few lines before the first step, and say in the comment of the second task that the gap takes the formula and the grouping.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F19",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Two sentences. In the explanation of the third task, 'The data fit no change at all as well as …' can be read as 'the data do not fit any change', the opposite of what is meant. I read it twice, and it is the sentence that explains the interval. Solution: 'The data are compatible with no change, and also with a much larger fall.' In the introduction, 'the first session' is a term that no other text uses. Solution: 'the explainer and the case'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F20",
+      "reviewer": "learner",
+      "artifact": "package",
+      "criterion": "pace",
+      "severity": "minor",
+      "finding": "Stated minutes of the explainer. The text has about 2,000 words, which take 13 minutes at 150 words a minute. The two check questions, the formula, the worked table and the figure add 4 to 5 minutes, and following the two derivations takes another 3 to 4. I come to 18 minutes without and 21 with the derivations, against 15 stated. A learner who plans 15 minutes will feel slow. Solution: state 20 minutes, or mark the two derivation boxes as optional and give them their own minutes.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F21",
+      "reviewer": "learner",
+      "artifact": "package",
+      "criterion": "pace",
+      "severity": "minor",
+      "finding": "Goal G2 includes the size of the index. The explainer offers the rule of 75 and the range from 0.005 to 0.137 for orientation, but no later part uses either of them. In the practice, the result of −0.232 is interpreted by its sign only. At the end I could not say with confidence whether this value is large. Solution: add a question to the step 'The index' in the practice: how much of the smoking would have to move until the index is zero, and in which direction? The rule gives about 17 per cent, from the poorer to the richer half.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F22",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "serious",
+      "finding": "#versions opens with 'Three versions address these problems' and says that E 'ranges from −1 to 1'. Only W removes the moving ceiling. At the mean μ, E cannot exceed 4μ(1 − μ), which is 0.64 at a coverage of 80 per cent and 0.19 at 95 per cent. The learner finds this only in half a sentence of toy experiment 3. Q5 names the ceilings of C but not those of E (0.84 and 0.51), and the model answer of Q7 criticises C for its ceiling and then adds E without a warning. The learner is likely to justify E with the ceiling problem. That is the wrong reason, and giving the right one is what G3 asks for. Solution: give the table of versions two more columns, the largest value at the mean μ (1 − μ, μ(1 − μ), 4μ(1 − μ), 1) and the mirror property (no, yes, yes, yes). One sentence can then explain the factor 4: GC reaches at most 0.25, at a mean of one half. Mention the ceiling of E in Q5, Q7 and tutor.md too.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F23",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "assessment",
+      "severity": "serious",
+      "finding": "tasks.json, explanation of 'headline'. It says that the headline 'holds for one view only' and offers the sentence that inequality 'in relative terms' was the same in both periods. The package teaches three views, and in the third one inequality fell as well: for the non-smokers among women, C goes from 0.054 to 0.044, which is 18 per cent less. The sentence leaves out who is counted, although naming this is a main lesson of the package. It also turns an uncertain estimate into 'the same': second_route.R gives an interval from −0.092 to 0.090 for the change in C, next to an index of −0.229. tutor.md itself warns that such an interval is no proof of no change. The learner may well use this sentence as a pattern for their own reports. Solution: let the learner calculate the change among non-smokers too, state the result for all three views, and write a model answer that names smokers and non-smokers and says that none of the three changes can be told apart from chance. For the non-smokers I ran the same jackknife and got an interval from −0.029 to 0.010.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F24",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "serious",
+      "finding": "tutor.md, first misunderstanding. The tutor is told to let the learner build two tables with the same C, for example 'by moving points between the second and the fourth fifth'. These groups have the weights −0.4 and 0.4, so the move changes C. If 10 points go from the second to the fourth fifth of the start table, C rises from 0.20 to 0.24. The figure would contradict the tutor on the central question of the package, which changes leave an index alone, and a learner who works alone cannot tell who is right. Solution: name a move that works, for example 5 points more in the second and in the fourth fifth and 10 fewer in the third (20, 35, 30, 55, 60). C stays at 0.20, because the two weights cancel and the mean does not change.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F25",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "alignment",
+      "severity": "serious",
+      "finding": "G3 promises that the learner can choose a version and justify the choice. No part asks for this. Q5 states the requirement and asks which index meets it, Q6 and the task other-views are calculations, Q13 asks for an explanation of the mirror property, and Q7 gives one of four points for naming an addition. #choosing has no check question and no example of a justified choice. It excludes W because it 'mixes' two views, without showing what that means. The learner can finish the package without having made or defended a single choice. Solution: add a worked choice to #choosing, with the outcome, the purpose, the version and two sentences as they would stand in a methods section. Add a text question with a new case. Its rubric should accept every version if the view is named, fits the purpose and is compared with the other views. For W one line is enough: it is the sum of the two sizes, 0.200 + 0.133 = 0.333.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F26",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "coherence",
+      "severity": "serious",
+      "finding": "Q12, feedback for the option that all income groups use physiotherapy equally often. It says that a curve that crosses the diagonal 'gives zero as well'. This is wrong, and it is the misunderstanding that Q3 corrects with 'Crossing alone is not enough'. Whoever picks this option has forgotten about crossing curves and now reads the wrong rule. Solution: say that such a curve can give zero as well, if the areas on both sides have the same size.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F27",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "G2 includes the size of the index. #reading gives the rule 'multiply C by 75' with a 'linear pattern' that is never explained, and no other part uses it. The practice finds −0.232 and interprets only the sign. The case compares 0.029 with 0.075 without the rule. Q1, Q3 and Q12 ask for sign and zero. The one option that aims at size, in Q1, says '15 per cent less common', so the sign alone rules it out and the misunderstanding stays hidden. No question shows a curve, although the goal names it. Solution: explain the pattern in half a sentence, apply the rule to −0.232 in the practice (about 17 per cent would have to move from the poorer to the richer half), change the option in Q1 to '15 per cent more common', and add a question with a drawn curve and a text alternative that asks for sign and size.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F28",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "The three prerequisites in package.json do not mention R. The practice is written in data.table from the first step (.(), by, keyby, :=) and never explains this grammar. The first blank of women-and-men needs 'by = sex' inside the brackets. A learner with solid statistics who works in base R or in another program gets stuck on syntax and not on ranks. Solution: name R with data.table as a prerequisite, and explain table[rows, columns, by] in two lines where it is used for the first time.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F29",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "#calculation describes the rank of a person as the position 'from 0 (poorest) to 1 (richest)'. Taken literally, five people have the ranks 0, 0.25, 0.5, 0.75 and 1, and Q4 then gives 0.5 instead of 0.4. That the middle of the range counts is said for groups only. For single people it first appears in a hint to Q4. Groups of unequal size are missing too: every calculation by hand in the explainer, the case and the quiz uses the same five weights, while groups by education, for example, are rarely equal. Solution: add that each of n people covers 1/n of the line and takes its middle, (i − 0.5)/n, with a short example of four people, and show one table with three groups of unequal size.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F30",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "The opening asks which of two countries is more unequal. #relative only says that the question 'needs a decision'. The two countries do not return, and the first check question uses the second one without saying so. The answer would be the best summary of the package: the second country is less unequal by C (0.16 against 0.20), equal in points (E is 0.32 both times) and more unequal among the unscreened (0.16 against 0.13 in size). The opening also does not ask the learner, whose knowledge has faded, for a guess or for what they still remember. Solution: ask for a guess at the start, say in the check question that this is the second country, and give the three answers at the end of #choosing.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F31",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "The explainer has already answered all four predictions, with the same numbers: E stays at 0.320 after ten points (#versions), countries A and B with 20 and 65 per cent (second check question), a C of 0.2 at 80 per cent (#binary), and the shares 40, 60, 50, 40, 50 (#reading). The learner remembers a number instead of predicting, does not find out what they have not understood, and spends 15 minutes mostly on repetition. Solution: use new cases, for example ten more points at a coverage of 50 per cent with the question where W moves, or the largest C at 30 per cent. Close with a task instead of 'your own trials'. tutor.md has a good one that the learner never sees, a second table with C = 0.2.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F32",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "Experiment 3 asks how large C is for a pattern that the text calls the most unequal one at this mean. The table below the question already shows 'Largest possible C' with 0.200. In experiments 3 and 4 the right option is also the only one without 'about' or 'close to'. The prediction tests reading and not understanding. Solution: hide this row until the experiment has run, and give all options the same form.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F33",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "Experiment 4 should show areas that cancel. With 40, 60, 50, 40 and 50 per cent the curve leaves the diagonal by at most 3.3 points, and the grey comparison curve lies exactly on the diagonal. On the screen this looks like equality, while the explanation says 'Look at the curve'. The learner may conclude that an index of zero means a curve close to the diagonal. Solution: use shares that cross visibly, for example 20, 70, 60, 50 and 30 per cent. C is zero as well, and the curve runs 11 points below the diagonal after the poorest fifth and 7 points above it after the fourth.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F34",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "toy.R calculates the index as twice the covariance of share and rank, divided by the mean. The explainer teaches only the weighted average and never mentions the covariance, although package.json lists it as a prerequisite. A learner who opens the script finds another formula and no link to the one they know. The handbook behind claim C4 uses this form too, so the learner will meet it again. Solution: add one sentence to #calculation with C = 2 cov(h, R)/μ, say that both forms give the same number, and refer to it in step 3 of the script.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F35",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "In all four experiments only the colour identifies the second distribution. Its bars carry no numbers, so the shares of country A (10 to 30 per cent) appear nowhere. In experiments 2 to 4 its light grey curve runs on or close to the darker grey diagonal, and neither line has a label. In dark mode the blue and the grey bars have almost the same brightness (contrast 1.2 to 1). Screen readers get no group values for it. The texts call the diagonal 'the straight line' and 'the line of equality', two names that no other part uses. Solution: numbers on all bars, a label at each curve, a dashed line for the comparison, 'Equal spread' at the diagonal as in the explainer, the values of the comparison in the text alternative, and one name for the diagonal.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F36",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "When the button of an experiment is pressed with the keyboard, the focus drops to the page body, and 'Next experiment' is then twelve tab stops away. All four experiments can be played this way, but people who work without a mouse have to pass every number field and curve point to go on. Solution: move the focus to the box with the result. This belongs to the shell of the figure.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F37",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "The introduction promises 'You will recalculate some of its results', but the text does all the work: C for Poland, the eight values and the column 'More unequal' in #screening, and the judgement behind 'low in Sweden'. The only check question comes when the answer is already on the page. Q8 to Q10 ask for the same skill right afterwards, so the learner has watched critical reading and not done it. Solution: turn three places into check questions with hidden answers. Calculate C for Poland. Say which country comes first by C of the screened and by C of the unscreened. Read the wording on Spain and Sweden and name the judgement. A fourth is worth adding: doctor visits are yes/no outcomes too, so why does the report's reason for the GCI not count for them?",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F38",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "#specialists calls the gradient 'steeper in Poland' on the strength of C alone, although the explainer has just taught that such a ranking needs a test. It would pass. Poland also leads in points (4.2 against 1.8 for the weighted average) and among people without a visit (0.092 against 0.050 in size). The case never shows a ranking that holds in every view, so the learner may take all rankings for arbitrary. The first such example comes in the practice. Solution: add this test in two sentences and set it against France and Poland, where the ranking does not hold.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F39",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q10 asks whether the claim holds 'under another view', so one other view is enough. The rubric gives the two points for the calculation only for the absolute view. A learner who shows that C among the unscreened rises from 0.09 to 0.15 has answered the question and gets three of five points. A correct answer that loses points unsettles a learner who works alone. Solution: give the two points for a calculation in either view, and the last point for the conclusion that the sentence has to name its view.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F40",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q7 and Q10: the first hint hands over the key step. In Q7 it asks for the largest value that C can reach, which is the idea that earns two of the four points. In Q10 it asks for the generalised index before and after. No hint helps with the first part of Q10, the view of the sentence, which is worth two points. After one hint the learner only has to calculate and no longer has to find the problem. Solution: begin with a question that points to the idea, for example what a coverage of 95 per cent does to the values that C can take, or by which mean the press release divides. Use the present hints as later steps.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F41",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q2, Q4 and Q11 are the same calculation with the weights −0.8 to 0.8. A learner who remembers these five numbers passes G1 without understanding ranks. Two likely slips get no explanation: the end of the range instead of its middle (0.38 in Q2, 0.6 in Q4, 0.07 in Q11) and the rank in place of the weight (0.59, 0.7 and 0.43). tasks.json recognises both, and tutor.md calls the second one typical. Solution: use four people in Q4 or three groups of unequal size in Q11, and add these slips.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F42",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q14 is assigned to G4 but asks only for the mean behind ACI and RCI. It identifies no judgement and tests no ranking, so a correct answer says nothing about G4. Its answer, 51 per cent, stands in the text of Q15. Solution: assign it to G1 and use numbers from another country, or let it go on to a judgement, for example with the index among births without skilled staff and the question which year is more unequal in which view.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F43",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "The model answers use adjectives as names for people, 'among the poor' in Q7 and 'among the poorest' in Q15, while the explainer and the case write 'poorer people' or 'people with lower incomes'. The learner may take this wording into reports. Two feedback sentences are hard to understand: 'The index is no difference between two groups' (Q1) and 'The division was turned round' (Q14). Solution: 'among people with low incomes', 'in the poorest households', 'The index is not a difference between two groups', 'You divided the wrong way round'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F44",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "#curve labels the vertical axis 'Share of smokers', where the explainer and the toy write '% of all screened people' and '% of all users'. The short label invites a mix-up. The poorest fifth include 34 per cent of all smokers, and the table in #groups has just shown that 35 per cent of the people below the poverty line smoke. Two different quantities look like one. The label of the own-data plot is just as open. The introduction also speaks of 'the first session', a term that the package does not explain. Solution: 'Share of all smokers' and 'Share of all people with the outcome', one sentence that separates the two percentages, and 'the explainer' instead of 'the first session'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F45",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "The plot in the own-data script has no text alternative, while the plot in #curve has a good one. The third group also gets the dotted line type that the diagonal already has, which happens with any three groups, for example by education. The learner can then confuse a curve with the line of equal spread. Solution: add fig.alt for the NHANES version with a comment on how to adapt it, and give the diagonal a style that no group can get, such as a thin grey line with the label 'Equal spread'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F46",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "The package never says when the concentration index is the right tool. It needs groups with a natural order such as income or education, so it does not suit regions or countries of birth. It uses all groups, whereas the gap between the richest and the poorest fifth ignores the middle. The slope index appears only as a follow-up topic. The learner also lacks words that they need for reading. Papers speak of binary or bounded outcomes, and they call E and W corrected or normalised indices. The texts give only the names of WHO and OECD. Solution: a short paragraph 'When to use it' before #choosing, and these names next to the versions in the table.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F47",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "focus",
+      "severity": "minor",
+      "finding": "case.md, #limits, 'Causes'. The first sentence says what the learner needs: an index measures the gradient and leaves its causes open. The sentences on cervical screening programmes in 28 countries serve none of the four goals and are not tested. The text does not say how that study measured its gradients by income and education (claim C39 cites models 3 and 4 of its Table 2), so the learner may take them for concentration indices. Solution: keep the first sentence and cut the study, or add how its gradients were measured and make it a check question on what an index cannot show.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F48",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "self_regulation",
+      "severity": "minor",
+      "finding": "After three questions the learner is sent to a section that does not hold the answer. Q6 points to #binary, but W is defined in #versions. Q8 points to #debate, but the table that links each view to its index stands in #choosing. Q4 points to #calculation, which lacks the rank rule for single people. Someone who works alone rereads the wrong passage and remains unsure. Solution: change 'review' to #versions in Q6 and to #choosing in Q8, and add the rank rule to #calculation.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F49",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "If I had to teach from tutor.md tomorrow, four things would be missing. First, the arguments for each view, although the limits ask the tutor to 'offer arguments from both sides'. Second, two likely misunderstandings: that E removes the ceiling, and that a negative index means low inequality, which is the point of the Swedish example and a wrong option in Q1. Third, a section on the case, such as the toy and the practice have. Fourth, typical incomplete answers to the text questions Q7, Q10, Q13 and Q15, each with a question that leads on. Without them the tutor has to improvise where the package is about judgement. Solution: add one or two lines for each.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F50",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "#choosing, last paragraph, and C27. The text says that ci() from rineq calculates all versions and what to add 'with income groups'. A learner who has just calculated the table by hand will enter that table. For group shares, type CIc then returns a wrong Erreygers index without a warning: 0.800 instead of 0.320 for the explainer's own example, and -0.725 instead of -0.180 for the five poverty groups of the practice (rineq 0.3.0, method direct; the other three methods fail in the same way). The code of ci() divides by the range of the values in the data, here 0.6 - 0.2, instead of the range from 0 to 1. With shares entered in per cent, as in the table, CIw is wrong as well (-0.005 instead of 0.333). The learner cannot notice this. Solution: say that CIc needs one row per person with the codes 0 and 1, that group shares have to be entered between 0 and 1, and that E for a table of groups is 4 times CIg. Add the condition to C27.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F51",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "#versions, first sentence. 'Three versions address these problems' refers to the moving ceiling and the missing mirror. All three versions have the mirror property, but only W removes the ceiling. For a yes/no outcome, the largest GC is μ(1 - μ) and the largest E is 4μ(1 - μ), which is 0.36 at a coverage of 10 per cent, 1 at 50 per cent and 0.64 at 80 per cent. The text gives only a range from -1 to 1 for E. The learner will justify E with a fixed range that it does not have, and this touches goal G3. The only correction is half a sentence in experiment 3 of the figure. Solution: say which version solves which problem, for example with a column 'largest value at this mean' in the table, and add a claim. Contoyannis, Hurley and Walli-Attaei 2022 (doi 10.1186/s12963-022-00299-y, open access) describe that E reaches its maximum when the richest half has everything.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F52",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "serious",
+      "finding": "#debate, #versions and C22. Wagstaff's side rests on the abstract of 2009 and consists of a defence and a concession. No argument for W is reported, while the argument against it appears twice (C19, C23). The discussion of yes/no outcomes went on: Wagstaff 2011 (Health Economics 20:1155-60, doi 10.1002/hec.1752), the answer by Erreygers and Van Ourti (doi 10.1002/hec.1754, free as PMC3304083), Wagstaff's reply (doi 10.1002/hec.1753), Kjellsson and Gerdtham 2013 (Journal of Health Economics 32:659-70, doi 10.1016/j.jhealeco.2012.10.012), and Wagstaff's commentary on S7 (Epidemiology 2015;26:670-2, doi 10.1097/EDE.0000000000000357, free as PMC4521898). In the commentary he proposes W as a way out when the two relative views disagree, and he cites Kjellsson and Gerdtham, who read it as a compromise between them. S2 gives their reason in section 3.2, directly after the passage used for C20: W is C of the screened minus C of the unscreened, 0.200 + 0.133 = 0.333 in the example. The explainer also states as a fact that W can rise 'while relative differences shrink'. This holds for the screened only. When the mean rises from 50 to 70 per cent, C of the screened falls from 0.160 to 0.114, and the size of C of the unscreened rises from 0.160 to 0.267. The heading in #binary calls the missing mirror a problem, although S5 and S7 treat it as a value judgement. The learner is asked to choose a version and hears the case for one side. Solution: add the identity and the positions of 2011 to 2015 with their sources, write 'relative differences among the screened', and bring C19 and C22 up to date.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F53",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "#debate, first paragraph. After the statement that no index can be purely relative and have the mirror property, the text says that something has to give and that the authors of the two corrections 'chose differently'. Both E and W have the mirror property, as #versions says, so both give up pure relativity. The standard index C keeps it and gives up the mirror. The sentence invites the reader to believe that W lacks the mirror. Solution: say that both corrections keep the mirror and give up the purely relative view, that E becomes absolute, and that W mixes the two relative views.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F54",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "#reading, C44. The text gives 0.005 in Denmark to 0.137 in Bulgaria as the span of the index for seeing a specialist in the report. Annex Table 3.A.4 also lists Chile with 0.176. The reason for leaving it out, a question about 3 instead of 12 months, stands only in the note to the claim. A learner who opens the table finds a contradiction. Solution: add 'among the countries that asked about 12 months'. It would also help to say that the value for Denmark does not differ significantly from zero.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F55",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Whole text, mainly #choosing. The explainer never says that an index from a survey has a sampling error. The advice 'For your own analysis' lists the mean, the group values and the views, but no confidence interval. package.json explains why the calculation of standard errors is left out, but the learner also needs to know that they are necessary, because this list will be copied into their own work. Solution: add a confidence interval that respects the survey design to the list, with a pointer to the practice.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F56",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "#reading, C7. The handbook (p. 96) gives the rule of 75 for an index that favours the rich, and the claim keeps this condition. The explainer drops it. The learner's first own result in the practice is negative (-0.232), and there the movement goes from the poorer to the richer half. Solution: add 'for a positive index, and the other way round for a negative one'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F57",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "#reading, pitfall box. 'For screening, pro-rich means better access for richer people.' The index describes who was screened. Access is one possible reason among several, and the case itself says that an index leaves its causes open. Solution: write that richer people are screened more often.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F58",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "index.html, explanation of experiment 3. The statement that the ceiling of E 'also depends on the mean' is right (4 × 0.8 × 0.2 = 0.64), but it has no entry in claims.json, and no other part of the package shows where the number comes from. The learner cannot look it up. Solution: add the claim with a source, give the formula, and show the largest possible E as a row of the table.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F59",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "severity": "serious",
+      "finding": "#screening, #limits, the note to C34 and the last section of tutor.md. The table ranks France and Poland four times by point estimates, and the text treats the reversal as a question of values alone. The report shows 95 per cent intervals for the generalised index in Annex Figure 3.A.10, about 0.016 to 0.033 for France and 0.006 to 0.019 for Poland (read from the figure). If the means are treated as known and the countries as independent, the differences in E and in C of the unscreened are distinguishable from zero (z about 2.2 and 4.1). The difference in C of the screened is -0.026 with an interval from about -0.060 to 0.008, and the difference in W is 0.027 with an interval from about -0.027 to 0.082. The only row with Poland in first place, on which the section rests, may therefore be chance. The text does not say so. #limits mentions significance for single countries only, and tutor.md assures the learner that the order 'is safe', which was tested for rounding only. The practice teaches a stricter standard. Solution: show the intervals and discuss them, and correct tutor.md and C34, or take a pair for which the reversal holds. France and Romania would do. Romania has 4, 6 and 8 per cent with a generalised index of 0.009 (about 0.005 to 0.013). C of the screened is then 0.039 against 0.150 (difference -0.111, about -0.177 to -0.045), and the generalised index puts France first (difference 0.016, about 0.007 to 0.026).",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F60",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "#limits, paragraph 'Causes', C39. S10 is reported with its simplest result only. Its main conclusion has a condition: programmes for the whole country went together with smaller gradients where health care was easy to reach or social protection was strong. Where programmes were regional or still being introduced, some income gradients were larger than without a programme. The note to C39 has the second point, the text has neither, so 'This fits the idea that organised invitations help' goes further than the source. The gradients are odds ratios, a measure with a view of its own, and the case does not say so directly after it has asked readers to name the measure. Solution: add the condition, the result on regional programmes and the words 'measured as odds ratios'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F61",
+      "reviewer": "method",
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "Q15, prompt, model answer and explanation. The question asks how 'inequality has almost disappeared' can be correct, and the model answer says that attended births 'are spread almost evenly'. S8 reports 75.6 per cent in the poorest and 99.2 per cent in the richest fifth for 2017, a gap of 23.6 points, and says in Text A1 that large inequalities remained, mainly because of the poorest fifth. The relative index of 4.7 is small because it cannot exceed 8.4 at a coverage of 91.6 per cent. It uses 56 per cent of this limit, against 52 per cent in 1997 (25.3 of 49.0). Q7 teaches the learner to avoid exactly this conclusion, so the two questions contradict each other. Solution: replace the first headline by a true one, such as 'relative inequality among attended births has fallen by four fifths', give the group values, and let the model answer and the rubric mention the ceiling.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F62",
+      "reviewer": "method",
+      "artifact": "quiz",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Q15 and C42. The coverage in 2017 is given as about 91 per cent, derived from two rounded indices. S8 publishes it as 91.6 per cent (section 4.2 and Table A6), which is about 92. The 51 per cent for 1997 is right. With the published coverage, the index among births without skilled staff is -51 with a rounding range from -50 to -52, so the range from -40 to -67 in the note to C42 is wider than necessary. Solution: use the published coverage, cite section 4.2, and correct prompt, model answer and claim.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F63",
+      "reviewer": "method",
+      "artifact": "quiz",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Q5, explanation. It names the different ceilings of C at a coverage of 30 and 85 per cent (0.70 and 0.15) after recommending E. E has different ceilings there as well, 0.84 and 0.51, and the explanation does not say so. The learner takes away that E is free of this problem. The key itself is right, because the question asks for equal gains only. Solution: add the two ceilings of E, or drop the sentence.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F64",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "tasks.json, task 'headline', first sentence of the explanation. 'The headline holds for one view only' is wrong by the three views of this package. Among women, E fell by 15.0 per cent, and the index of the non-smokers fell by 17.9 per cent, from 0.0540 to 0.0443. Only C of the smokers stayed where it was (+0.4 per cent). The task before has just trained the learner to look from three sides. Here the third side is dropped without a word, and the conclusion on goal G4 becomes wrong. Solution: add C_nonsmokers to by_round, to change and to the checks, and write that the headline holds in absolute terms and among non-smokers and fails among smokers.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F65",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "serious",
+      "finding": "tasks.json, task 'headline', end of the explanation. The model answer to the press office says that relative inequality among women 'was the same in both periods'. The interval for the change in C runs from -0.092 to 0.090 (standard error 0.0445, in the output of second_route.R and in my own calculation). This is 40 per cent of the index in both directions, so the data cannot show that nothing changed. The text names chance for E only, and tutor.md warns against this very conclusion. The fall in smoking from 19.1 to 16.2 per cent is stated as a fact as well, although its interval includes zero (-6.1 to 0.3 points, my calculation). The learner will copy this sentence into reports. Solution: say that the two estimates of C are almost equal, that the survey is too small to exclude a clear rise or fall, and show the interval for C next to that for E.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F66",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "practice.Rmd, #index. The main result C = -0.232 stands without an interval, while the explanations of the tasks report one for each difference. The introduction promises a sentence that could stand in a report. My interval with the survey design is -0.264 to -0.200 (standard error 0.0158, 33 degrees of freedom). Solution: add it to second_route.R and quote it next to C.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F67",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "practice.Rmd, #data and #index, C45. The text speaks of a sample of the US population. NHANES covers civilians outside institutions (documentation in S14, details), so people in prisons, in nursing homes and in the armed forces are missing. That smoking is self-reported stands only in tutor.md, which the learner does not see. The comparison with the National Health Interview Survey cannot reveal under-reporting, because that survey relies on self-reports too. Solution: add one sentence on each limit to #data and one on the shared weakness to #index, and complete C45.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F68",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "data.json, preparation. The step from NHANESraw to nhanes.csv exists in words only. I rebuilt the file from the description and all 11,778 rows agree, so nothing is wrong with the data. A colleague still has to guess that the round labels were changed from 2009_10 to 2009-2010. The documentation in S14 also says that these tables were adapted for teaching and are not suitable for research. data.json should mention this together with the comparison with the codebooks, which makes the use acceptable. Solution: add the short script and one sentence.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F69",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "tutor.md, first misunderstanding. The tutor is told to let the learner build two tables with the same C by moving points between the second and the fourth fifth. This changes C: 10 points from the fourth to the second fifth of the starting example give 0.160 instead of 0.200. A learner who follows the hint sees the opposite of what it is meant to show. Solution: name a table that works, for example 15, 40, 40, 40 and 65 per cent, which also gives 0.200.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F70",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "depth",
+      "severity": "minor",
+      "finding": "Explainer #reading and #versions. The learner gets a way to read the size of C (times 75), but none for GC and E, although the explainer recommends them for the absolute view. After the practice, a learner cannot say whether E = -0.187 is much. Solution: one line is enough. 75 × GC is the number of people per 100 whose yes would have to move to the other half, 6 per 100 in the example, and E is four times GC.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F71",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "responsibility",
+      "severity": "minor",
+      "finding": "data.json, licence, and practice.Rmd, #data. data.json names two conditions of the NCHS Data User Agreement: statistical use only, and no attempt to learn an identity. The agreement has two more: no linking with data that identify people, and no research into the methods that protect the participants (cdc.gov/nchs/policy/data-user-agreement.html). The practice, where the learner loads the file, mentions none of them. Solution: list all four in data.json and add a sentence with the link to #data.",
+      "resolution": "",
+      "settled": false
+    }
+  ]
+}

@@ -3,7 +3,8 @@
     python check_practice.py FOLDER              run everything and compare all results
     python check_practice.py FOLDER --out DIR    also keep printed output, plots and the document
 
-1. All worked steps run in order in an empty session, followed by the step for own data as delivered.
+1. All worked steps run in order in an empty session. The step for own data runs in another one, because
+   the learner takes this script along.
 2. Each task runs in its own session: the worked steps before it, then its solution. The checks of the
    task have to accept the results, and no typical error may count as right.
 3. `second_route.R` runs alone and has to reach the same results.
@@ -17,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 import shutil
 import subprocess
 import sys
@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from practice_format import OWN_DATA, TASK, WORKED, Step, read_sections, read_worksheet
+from primer_format import load_json, require_package
 
 # Runs numbered files in one session. Each file gets its own plots; the last one also the values that
 # a check needs. Printed text goes to the screen. local() hides the variables of this script, so that
@@ -216,20 +217,25 @@ def check_practice(folder: Path, out: Path | None) -> list[str]:
     """Runs all four checks and returns the problems."""
     practice = folder / "practice"
     sheet = read_worksheet((practice / "practice.Rmd").read_text(encoding="utf-8"))
-    tasks = json.loads((practice / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+    tasks = load_json(practice / "tasks.json")["tasks"]
     solutions = dict(read_sections((practice / "solutions.R").read_text(encoding="utf-8")))
     if not shutil.which("Rscript"):
         return ["R is not installed, so the practice was not run."]
     if out:
         out.mkdir(parents=True, exist_ok=True)
 
-    delivered = [step for step in sheet.steps if step.kind in (WORKED, OWN_DATA)]
-    session = run_session(practice, delivered, [], out)
-    printed = [session.printed]
-    problems = [f"Step {note}" for note in session.notes]
+    printed, problems = [], []
+    for kind in (WORKED, OWN_DATA):
+        session = run_session(practice, [step for step in sheet.steps if step.kind == kind], [], out)
+        printed.append(session.printed)
+        problems += [f"Step {note}" for note in session.notes]
 
+    labels = [step.label for step in sheet.steps]
     for task in tasks:
-        position = next(index for index, step in enumerate(sheet.steps) if step.label == task["chunk"])
+        if task["chunk"] not in labels:
+            problems.append(f"practice.Rmd has no chunk with the label {task['chunk']}")
+            continue
+        position = labels.index(task["chunk"])
         before = [step for step in sheet.steps[:position] if step.kind == WORKED]
         cell = sheet.steps[position]
         solution = Step(cell.label, TASK, solutions.get(cell.label, ""), cell.width, cell.height)
@@ -251,6 +257,7 @@ def main() -> int:
     parser.add_argument("folder", type=Path, help="package folder")
     parser.add_argument("--out", type=Path, metavar="DIR", help="keep printed output, plots and the document")
     options = parser.parse_args()
+    require_package(options.folder)
     for name in ("practice.Rmd", "tasks.json", "solutions.R", "second_route.R"):
         if not (options.folder / "practice" / name).exists():
             parser.error(f"practice/{name} is missing in {options.folder}")
