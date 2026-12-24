@@ -203,10 +203,31 @@ export function settingsView(page) {
             "Open the folder",
           ),
         ),
-        h("p.soft", {}, `Primer ${app.start.version}`),
+      ),
+      h(
+        "section",
+        {},
+        h("h2", {}, "About Primer"),
+        h("p", {}, `Version ${app.start.version}. Primer contains free software by others.`),
+        licences(),
       ),
     ),
   );
   check();
   checkR();
+}
+
+/** Licences of all components. The long text is loaded when it is opened. */
+function licences() {
+  const text = h("pre", { tabindex: 0, "aria-label": "Licences of the components" });
+  const box = h("details.licences", {}, h("summary", {}, "Show their licences"), text);
+  box.addEventListener("toggle", async () => {
+    if (text.textContent) return;
+    try {
+      text.textContent = await (await fetch("licences.txt")).text();
+    } catch {
+      text.textContent = "The text could not be loaded.";
+    }
+  });
+  return box;
 }

@@ -1,6 +1,11 @@
 # Primer
 
-Primer teaches one scientific concept at a time. Claude creates a verified learning package, and a Windows program presents it: a short explainer, an interactive toy example with an R script, a real-world example from published research or policy, and a quiz. A tutor in the program answers questions about the page you are reading.
+Primer teaches one scientific concept at a time. Claude creates a learning package, checks every statement against its source, and has the package judged by three independent reviewers. A Windows program presents the released package in two sessions:
+
+1. **About 60 minutes:** a short explainer, an interactive toy example with an R script, a real-world example from published research or policy, and a quiz.
+2. **About 30 minutes:** a practice with real open data in your own R, with worked steps, tasks that the program checks, and a script for your own data.
+
+A tutor in the program answers questions about the page you are reading.
 
 ![The explainer of the first package with its evidence margin](docs/pictures/explainer.png)
 
@@ -8,7 +13,11 @@ Primer teaches one scientific concept at a time. Claude creates a verified learn
 
 1. Download the program from the [latest release](https://github.com/kalleEF/primer/releases/latest). `Primer_…_x64-setup.exe` installs it, `Primer-portable.exe` runs without installation. If there is no release yet, open the newest successful run of the [App workflow](https://github.com/kalleEF/primer/actions/workflows/app.yml?query=branch%3Amain+is%3Asuccess). The section "Artifacts" at the bottom of its page contains both files as `primer-windows`.
 2. Run the setup file. It installs Primer for your user account and needs no administrator rights. Windows may warn at the first start, because the program is not signed. "More info" and then "Run anyway" starts it.
-3. Primer already knows the address of this library. Choose "Fetch the packages". [Git for Windows](https://git-scm.com/downloads/win) has to be installed. It opens a browser window once, in which you sign in to GitHub.
+3. Primer already knows the address of this library. Choose "Fetch the packages". [Git for Windows](https://git-scm.com/downloads/win) has to be installed.
+
+## Connect R
+
+The practice needs [R](https://cran.r-project.org/bin/windows/base/) 4.1 or newer on your computer. Primer finds a normal installation on its own and installs missing R packages when you ask it to. If it does not find R, choose the folder in the settings.
 
 ## Connect the tutor
 
@@ -18,35 +27,37 @@ The tutor uses Claude Code on your computer and draws on the limits of your Clau
 2. Sign in: `claude auth login`
 3. Check the connection in the settings of Primer.
 
-The tutor can search the web and read web pages. It has no tools to change files, and Primer checks this for every reply. All other parts work without the tutor and without an internet connection.
+The tutor can search the web and read web pages. It has no tools to change files, and Primer checks this for every reply. In the practice, it sees the code and output of a step when you ask about it. The step for your own data stays on your computer. All other parts work without the tutor and without an internet connection.
 
 ## Get a new package
 
-Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the final check. The finished package arrives in this repository, and Primer fetches it at its next start. The library page also offers follow-up topics as ready-made requests.
+Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the release. The finished package arrives in this repository, and Primer fetches it at its next start. The library page also offers follow-up topics as ready-made requests.
+
+**Packages in preparation.** A package opens when all important sources have been read and the independent review is passed. If the author cannot reach a text, the library names it. Send it to Claude, for example as a PDF, and Claude completes the package.
 
 ## What is in this repository
 
 | Folder | Content |
 | :-- | :-- |
-| `packages` | Learning packages, each sealed with checksums |
+| `packages` | Learning packages, each sealed with checksums after its release |
 | `app` | The program: rules in `crates/primer-core`, window in `src-tauri`, interface in `ui` |
 | `skill` | The skill for Claude with its instructions, templates and checking scripts |
 | `fixtures` | A small test package and a list of faults that both validators have to find |
 | `docs` | [Concept note](docs/concept-note.md), [specification](docs/spec.md), [package format](docs/package-format.md) |
 
-Your progress stays on your computer in `%LOCALAPPDATA%\io.github.kalleef.primer`, in the open text file `progress.jsonl`.
+Your progress and your code stay on your computer in `%LOCALAPPDATA%\io.github.kalleef.primer`, in open text formats.
 
 ## Development
 
 ```text
 cd app
 npm ci                      tools for the interface and the installer
-cargo test --workspace      rules, library, quiz, tutor connection
+cargo test --workspace      rules, library, quiz, practice, tutor connection
 npm run types               types of the interface
 npx tauri dev               start the program with live changes
 npx tauri build             build the installer (Windows)
 ```
 
-The scripts of the skill are checked with `ruff check skill`, `ruff format --check skill` and `python3 -m unittest discover -s skill/tests`.
+The scripts of the skill are checked with `ruff check skill`, `ruff format --check skill` and `python3 -m unittest discover -s skill/tests`. `check_practice.py` runs the practice of a package in R and needs the packages it names, rmarkdown and Pandoc.
 
-`npm run window` tests the complete program. It needs `tauri-driver` on Linux or the matching Edge driver on Windows, see `.github/workflows/app.yml`. A tag such as `v1.0.0` publishes a release.
+`npm run window` tests the complete program. It needs R with data.table, and `tauri-driver` on Linux or the matching Edge driver on Windows, see `.github/workflows/app.yml`. A tag such as `v1.1.0` publishes a release.

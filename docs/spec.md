@@ -8,44 +8,46 @@ Status: 24 December 2026. Based on `concept-note.md`. The package format has its
    Claude (chat, phone or PC)             GitHub: kalleEF/primer             Windows PC
  ┌──────────────────────────┐          ┌─────────────────────────┐     ┌────────────────────────┐
  │ Skill "primer-package"   │  push    │ packages/<id>/          │ git │ Primer (Rust, Tauri)   │
- │ intake, search, writing, ├─────────►│ app/ docs/ skill/       ├────►│ library, reader, quiz, │
- │ verification, seal       │          │ workflow builds the app │     │ progress, tutor panel  │
- └──────────────────────────┘          └─────────────────────────┘     └───────────┬────────────┘
-                                                                                   │ starts
-                                                                       ┌───────────▼────────────┐
-                                                                       │ Claude Code (claude -p)│
-                                                                       │ signed in with the     │
-                                                                       │ learner's Claude plan  │
-                                                                       └────────────────────────┘
+ │ intake, sources, writing,├─────────►│ app/ docs/ skill/       ├────►│ library, reader, quiz, │
+ │ checks, three reviewers, │          │ workflow builds the app │     │ practice, progress,    │
+ │ release                  │          │                         │     │ tutor panel            │
+ └──────────────────────────┘          └─────────────────────────┘     └─────┬────────────┬─────┘
+                                                                             │ starts     │ starts
+                                                                  ┌──────────▼─────────┐ ┌▼───────────────┐
+                                                                  │ Claude Code        │ │ R of the       │
+                                                                  │ (claude -p) with   │ │ computer, for  │
+                                                                  │ the learner's plan │ │ the practice   │
+                                                                  └────────────────────┘ └────────────────┘
 ```
 
 Repository layout:
 
 | Folder | Content |
 | :-- | :-- |
-| `app/crates/primer-core` | All rules without a user interface: packages, rendering, quiz, progress, library, tutor protocol |
+| `app/crates/primer-core` | All rules without a user interface: packages, release, rendering, quiz, practice, progress, library, tutor protocol |
 | `app/src-tauri` | The Windows program: window, commands, processes |
 | `app/ui` | Interface in HTML, CSS and JavaScript modules, without a build step |
 | `skill/primer-package` | The skill: instructions, templates, checking scripts |
-| `packages` | Sealed packages |
+| `packages` | Released packages, and packages in preparation that wait for a text |
 | `fixtures` | A small valid package and a list of faults for the tests of both validators |
 | `docs` | Concept note, this specification, package format |
 
 ## 2. Skill
 
-The skill works through nine stages. A stage starts when the previous one is complete.
+The skill works through eight stages. A stage starts when the previous one is complete.
 
 | Stage | Result |
 | :-- | :-- |
 | 1. Intake | Prior knowledge, up to three things the learner wants to be able to do, preferred example |
-| 2. Sources | Candidate list for each required source type; identity confirmed by `check_refs.py`; request for closed key sources |
-| 3. Scope | Three to five learning goals, exclusions, follow-up topics; confirmed by the learner in conversation |
-| 4. Statements | `claims.json` with exact locations, written before the prose |
-| 5. Parts | Explainer, toy example with R script, case, quiz, tutor briefing |
-| 6. Support check | A separate agent, or a second pass if none is available, reads each source location and judges each statement |
-| 7. Number and quiz check | `check_toy.py` compares figure, R script and reference values; the quiz is solved without the key |
-| 8. Validation and seal | `validate_package.py`, then `seal_package.py` |
-| 9. Delivery | Push to `packages/<id>/`, or a ZIP file if GitHub is not available |
+| 2. Sources | Candidate list for each required kind of source; identity confirmed by `check_refs.py`, which also lists open versions; one request for all closed key sources |
+| 3. Scope | Three to five learning goals, exclusions, follow-up topics; told to the learner in conversation |
+| 4. Statements | `claims.json` with exact places, written before the prose |
+| 5. Parts | Toy example with R script, explainer, case, R practice with data, quiz, tutor briefing |
+| 6. Own checks | Every statement compared with its source; `check_toy.py` and `check_practice.py` recalculate all numbers; the quiz solved without the key; `validate_package.py` |
+| 7. Independent review | Three separate agents judge the package. `review_brief.py` prepares their folders without the author's notes, `collect_reviews.py` takes their reports over. Rounds follow until all three approve; `seal_package.py` then releases the package. |
+| 8. Delivery | Push to `packages/<id>/`, or a ZIP file if GitHub is not available |
+
+**Review.** The reviewers `learner`, `teaching` and `method` rate 20 criteria, together 62 ratings, on a scale from 1 to 4. `package-format.md` lists the criteria, `skill/primer-package/references/review.md` the procedure and the sources of the standard. While an important text is missing, an early round is possible. The release needs a round after the text has been read.
 
 The skill also offers a tutor mode for conversations in Claude. It follows the same `tutor-rules.md` that the application uses.
 
@@ -57,33 +59,35 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 
 | Module | Responsibility |
 | :-- | :-- |
-| `package` | Data types, loading, validation, seal |
+| `package` | Data types, loading, validation, missing sources, review, seal, release |
 | `markdown` | Conversion of the package dialect into safe HTML |
 | `quiz` | Sessions, marking, selection for refreshers, summary |
+| `practice` | Reader for the R Markdown document, rules for code, tasks and their marking, the learner's code, protocol for R |
 | `progress` | Append-only record of learning events |
 | `library` | Package folders, ZIP import, Git commands |
 | `tutor` | Teaching instructions, command line, stream parser, rubric marking |
 | `settings` | User settings |
 
-**`primer-app`** connects the core to the window. Long operations (Git, tutor) run in the background and report through channels.
+**`primer-app`** connects the core to the window. Long operations (Git, tutor, R) run in the background and report through channels.
 
 ## 4. Screens and behaviour
 
 ### 4.1 Library
 
-- Lists all packages with title, subtitle, completed parts, last quiz result with date, and the state of the seal.
+- Lists all released packages with title, subtitle, completed parts, duration of both sessions, and last quiz result with date.
+- **In preparation** lists packages that are not released, with their title and one sentence on what is outstanding. If a text is missing, the list names it with its reference, a link and its use, and "Copy request" puts a ready-made message for Claude on the clipboard. These packages cannot be opened. Ratings and findings of the review do not appear anywhere in the application.
 - Actions: open, refresh, look for new packages, import a ZIP file.
-- Shows follow-up topics from all packages that are not yet in the library. "Copy request" puts a ready-made request for Claude on the clipboard.
+- Shows follow-up topics from all packages that are not yet in the library. "Copy request" works in the same way.
 - On first start it asks for the GitHub address of the library and offers to fetch it.
 
 ### 4.2 Package
 
-- Navigation: overview, explainer, toy example, real-world example, quiz, evidence. Each part shows whether it is done and its expected duration.
-- **Overview**: learning goals, scope, exclusions with reasons, prerequisites, follow-up topics.
-- **Explainer and real-world example**: reading column with formulas. Sources appear in the margin beside each supported passage. "Show evidence" marks all supported passages, so that unsupported text is visible as such. Pointing at a passage or its margin note highlights both. The note opens the full record: statement, source, exact location, what was read.
+- Navigation: overview, explainer, toy example, real-world example, quiz, R practice, evidence. Each part shows whether it is done and its expected duration.
+- **Overview**: learning goals, the two sessions, scope, exclusions with reasons, prerequisites, follow-up topics.
+- **Explainer and real-world example**: reading column with formulas. Sources appear in the margin beside each supported passage. "Show evidence" marks all supported passages, so that unsupported text is visible as such. Pointing at a passage or its margin note highlights both. The note opens the full record: statement, source, exact location, what was read. Numbers that the package has calculated itself are labelled as own calculation.
 - **Toy example**: the interactive figure, below it the R script with a copy button.
-- **Evidence**: verification steps, open points, all sources with their identity check, all statements, seal.
-- The application notes a part as done when the learner says so. The toy example and the texts end with a button for this purpose.
+- **Evidence**: what remains uncertain, all sources with terms of use of the data, all statements, version and date of the release.
+- The application notes a part as done when the learner says so. The texts, the toy example and the practice end with a button for this purpose.
 
 ### 4.3 Quiz
 
@@ -111,18 +115,28 @@ A session that was interrupted can be continued.
    3. Remaining places go to the questions answered longest ago.
 3. **Result** with the sections to read again.
 
-### 4.5 Tutor panel
+### 4.5 R practice
+
+- Shows the document of the practice as a sequence of texts and code cells. The learner can change any code. Changes are kept, and "Undo my changes" restores the original.
+- **Worked steps.** "Run" or Ctrl+Enter runs a step in the R session. Output, messages, warnings, errors and plots appear below it. Earlier steps that have not run yet, or whose code has changed, run first. If one of them fails, the program says so and leads there.
+- The text after a worked step, up to the next heading, opens when the step has run, so that the learner looks at the result first. It can also be opened at once.
+- **Tasks.** The code contains blanks. "Run and check" runs it and compares the named results with the expected ones. A typical error receives its own explanation. Hints open one after another, the solution after the first check or the last hint. Then the explanation of the result follows.
+- **Own data.** "Choose a file" enters the path of a file into the script. The code and output of this step never reach the tutor.
+- "Save a copy for RStudio" exports the document with the learner's code, the data and the script of the second route.
+- When R or a package is missing, the page says what to do. Packages are installed from CRAN on request.
+
+### 4.6 Tutor panel
 
 - Opens beside every part. Shows the conversation about the current package and keeps it for the next visit.
 - Suggestions depend on the part on screen, for example "Explain this section differently" or "Check my understanding".
-- Selected text can be sent with a question. The tutor also learns which section is visible, which values the toy example shows, and which quiz question is open.
+- Selected text can be sent with a question. The tutor also learns which section is visible, which values the toy example shows, and which quiz question is open. "Ask the tutor" at a step of the practice attaches its code and output.
 - Replies appear while they are written and can be stopped.
 - A reply that used the web carries a mark and a list of the pages.
 - Statement identifiers in a reply become the same evidence links as in the text.
 
-### 4.6 Settings
+### 4.7 Settings
 
-GitHub address and state of the library, path and state of Claude Code, model, web search on or off, appearance (system, light, dark), text size, and the location of the data folder.
+GitHub address and state of the library, path and state of Claude Code, model, web search on or off, folder and state of R, appearance (system, light, dark), text size, and the location of the data folder.
 
 ## 5. Tutor connection
 
@@ -148,11 +162,11 @@ claude -p --system-prompt-file <file> --output-format stream-json --verbose
 
 ### 5.2 Teaching material
 
-The instruction file contains, in this order: the teaching rules (`tutor-rules.md`), the package data, explainer, R script of the toy example, case, quiz questions, statements with sources, open points, and the package's `tutor.md`.
+The instruction file contains, in this order: the teaching rules (`tutor-rules.md`), the package data, explainer, R script of the toy example, case, quiz questions, R practice with its tasks, statements with sources, open points, and the package's `tutor.md`.
 
-The answer key is withheld. For questions that have been answered, the message context adds the learner's answer and the result.
+The answer key and the solutions of the tasks are withheld. For questions that have been answered, the message context adds the learner's answer and the result.
 
-Each message starts with a short situation report: visible part and section, selected text, state of the toy example, open question. The learner's text follows separately.
+Each message starts with a short situation report: visible part and section, selected text, state of the toy example, open question, attached step of the practice. For a task that is still open, the tutor is asked to give hints only. The learner's text follows separately.
 
 ### 5.3 Marking of text answers
 
@@ -169,40 +183,54 @@ A separate call without tools and without a stored conversation receives the que
 
 All parts except the tutor work without a connection.
 
-## 6. Library
+## 6. R connection
 
-- **Location.** Inside the data folder (section 7), `library` for the copy of the repository and `imported` for ZIP files. The folder lies outside OneDrive because synchronisation services can block Git files.
+The practice uses the R installation of the computer, version 4.1 or newer. The program looks for it in the settings, the registry of Windows, the usual folders and the search path.
+
+- **One session.** `Rscript --no-save --no-restore runner.R` starts with the first step and stays open, so all steps share one workspace, as in a console. It ends with the program, on request, or when another practice starts.
+- **Protocol.** The program writes one command per line to the standard input of R. Each report of R is one line on standard output: a marker followed by JSON. Code, printed text and plots pass through files in an exchange folder. The names of the runner are hidden, so the learner finds an empty workspace.
+- **Order.** The program knows which steps have run with which code. Before a step, it runs all earlier worked steps that are missing or have changed. No step depends on a task.
+- **Marking.** After a task, R calculates the expressions of `tasks.json`, and the program compares the values with the expected ones. The learner sees what the check expects if a result is missing.
+- **Stop.** A run can be stopped at any time. R then ends and starts anew with the next run.
+- **Packages.** Missing packages are installed from CRAN into the personal library if the common one is protected.
+
+## 7. Library
+
+- **Location.** Inside the data folder (section 8), `library` for the copy of the repository and `imported` for ZIP files. The folder lies outside OneDrive because synchronisation services can block Git files.
 - **First fetch.** `git clone --depth 1 --filter=blob:none --sparse`, restricted to `packages/`.
 - **Update.** At each start and on request: fetch, then set the copy to the state on GitHub. The copy only serves for reading.
 - **Sign-in.** Handled by Git Credential Manager. The application stores no access data.
 - **ZIP import.** Accepts exactly one package, rejects paths outside the target folder and files that exceed the size limits, and validates before copying.
-- If a package exists in both places, the higher version is used.
+- If a package exists in both places, a released version comes before one in preparation, and then the higher version is used.
 
-## 7. Storage
+## 8. Storage
 
 The data folder is `%LOCALAPPDATA%\io.github.kalleef.primer\`. The program itself is installed in `%LOCALAPPDATA%\Primer\`, so an update or removal leaves the data untouched unless the learner chooses to delete it.
 
 | File | Content |
 | :-- | :-- |
 | `settings.json` | Settings |
-| `progress.jsonl` | One JSON object per line for each learning event: part completed, answer, recall text, session start and end |
+| `progress.jsonl` | One JSON object per line for each learning event: part completed, answer, recall text, solved task, session start and end |
 | `sessions/<package>.quiz.json`, `sessions/<package>.refresher.json` | Interrupted quiz or refresher |
+| `practice/<package>.json` | The learner's code, hints and results of the tasks |
+| `practice/<package>/` | Working folder of R with a copy of the data |
 | `conversations/<package>.json` | Conversation with the tutor |
 | `instructions/<package>.md` | Teaching material that the tutor receives, written before each question |
 | `tutor/` | Empty working folder of the tutor |
 
 Files are written to a temporary file first and then renamed, so an interruption leaves the previous state intact. A damaged line in `progress.jsonl` is skipped and reported.
 
-## 8. Security
+## 9. Security
 
 - Package content counts as untrusted, because a language model has written it.
 - Raw HTML in texts is an error. The renderer escapes all text.
+- Code of the practice runs with the rights of the learner, as in RStudio. The rules of the format therefore exclude functions that reach the network, start programs, change files or settings of the computer, or hide what the code does. Both validators check this, the independent review reads the code, and it runs only when the learner presses the button. The seal shows whether a file has changed since then.
 - The toy example runs in a sandboxed frame with its own origin. It has no access to the network, to the application's commands, or to other packages. Its content security policy allows only its own inline scripts, styles and data images.
 - Files are served only from the package folder and only for known types. Paths are resolved and checked before access.
 - External links open in the default browser and must start with `https://`.
 - The interface may call only the commands listed in the capability file.
 
-## 9. Interface design
+## 10. Interface design
 
 - **Idea.** Paper, ink and highlighter by day, a chalkboard by night. The highlighter has one meaning: this passage is supported by evidence.
 - **Type.** Literata for reading, Fira Sans for controls and numbers, Fira Mono for code. All fonts are included.
@@ -210,30 +238,33 @@ Files are written to a temporary file first and then renamed, so an interruption
 - **Accessibility.** Contrast of at least 4.5 to 1 for text, complete keyboard operation, visible focus, results marked by symbol and text in addition to colour, reduced motion respected, text size adjustable.
 - **Language.** British English. The tutor answers in the language of the question.
 
-## 10. Build and tests
+## 11. Build and tests
 
 | Check | Where |
 | :-- | :-- |
 | Formatting of Rust and interface code, types of the interface | Linux |
 | `cargo clippy` without warnings, unit and integration tests | Windows |
 | Style and tests of the skill scripts, both validators against `fixtures/` | Linux |
-| Validation of all files in `packages/` with both validators, including the seal, and recalculation of every toy example | Linux |
+| Validation of all files in `packages/` with both validators, including review and seal, and recalculation of every toy example and every practice | Linux |
 | Build of the installer and the portable program | Windows |
-| Window test of the installed program: fetch the library, read a package, answer questions, tutor with a stand-in for Claude Code | Windows (WebView2), during development also Linux (WebKit) |
+| Window test of the installed program: fetch the library, read a package, answer questions, run the practice in R, tutor with a stand-in for Claude Code, locked packages | Windows (WebView2), during development also Linux (WebKit) |
 
 The checks run for the main branch, for pull requests and for version tags. A version tag also publishes a release.
 
 The Windows installer works for the current user without administrator rights. The program is not signed.
 
-## 11. Acceptance criteria
+## 12. Acceptance criteria
 
 1. A package that follows the format is accepted by both validators. Each faulty example in `fixtures/` is rejected by both with the same error code.
-2. A change of a single character in a sealed package is reported in the library and in the evidence view.
+2. A package opens only if all important sources have been read, the independent review is passed for the current content, and the seal fits. A change of a single character closes it.
 3. Every supported passage leads to a statement with source and exact location in at most two clicks.
-4. The answer key of an open question never reaches the interface or the tutor.
+4. The answer key of an open question and the solution of an open task never reach the tutor. The interface receives them after an attempt or, for a task, after the last hint.
 5. The tutor process has no tools except web search and web fetch, and the application enforces this for each reply.
-6. All parts except the tutor work without a network connection.
+6. All parts except the tutor work without a network connection. The practice needs R with the named packages.
 7. Progress survives a restart, a new version of a package and the loss of a running session.
 8. The refresher follows the selection rules in section 4.4.
 9. The complete interface can be operated with the keyboard.
 10. The program starts on Windows 11 without administrator rights.
+11. The library names every missing text with its reference, link and use. No rating and no finding of the review appears in the application.
+12. Every step of the practice runs in the R of the computer, and every result is confirmed by a second route.
+13. The code and output of the step for own data never reach the tutor.

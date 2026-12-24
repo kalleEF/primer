@@ -10,7 +10,7 @@ use super::model::{
 use super::{Issue, IssueCode, Package, Seal};
 use crate::markdown::{Problem, Rendered, count_words, render_fragment};
 use crate::practice::code::{self, Allowed};
-use crate::practice::{StepKind, has_blank};
+use crate::practice::{Practice, StepKind, has_blank};
 use jiff::civil::Date;
 use regex::Regex;
 use std::collections::BTreeSet;
@@ -626,108 +626,13 @@ fn check_toy(package: &Package, report: &mut Report) {
     );
 }
 
+/// Document of the practice.
+const WORKSHEET: &str = "practice/practice.Rmd";
+
 fn check_practice(package: &Package, folder: &Path, report: &mut Report) {
-    const DOCUMENT: &str = "practice/practice.Rmd";
-    const TASKS: &str = "practice/tasks.json";
     let practice = &package.practice;
-    let (_, text) = practice.render();
-    report.problems(DOCUMENT, "", &practice.problems);
-    report.problems(DOCUMENT, "", &text.problems);
-    if !practice.worksheet.title.is_empty() {
-        // A missing title is reported as a problem of the header.
-        report.length(DOCUMENT, "title", &practice.worksheet.title, 120);
-    }
-    report.require(
-        (350..=1300).contains(&text.words.main),
-        IssueCode::WordCount,
-        DOCUMENT,
-        format!(
-            "{} words outside the code; allowed are 350 to 1300.",
-            text.words.main
-        ),
-    );
-
-    let steps: Vec<_> = practice.worksheet.steps().collect();
-    let count = |kind| steps.iter().filter(|step| step.kind == kind).count();
-    let last_is_own = steps
-        .last()
-        .is_some_and(|step| step.kind == StepKind::OwnData);
-    report.require(
-        count(StepKind::Worked) >= 3
-            && (2..=5).contains(&count(StepKind::Task))
-            && count(StepKind::OwnData) == 1
-            && last_is_own,
-        IssueCode::PracticeMix,
-        DOCUMENT,
-        format!(
-            "Found {} worked steps, {} tasks and {} steps for own data. Needed: at least 3, 2 to 5, and one at the end.",
-            count(StepKind::Worked),
-            count(StepKind::Task),
-            count(StepKind::OwnData)
-        ),
-    );
-
-    let packages = &practice.tasks.packages;
-    report.require(
-        packages.iter().any(|name| name == "data.table")
-            && packages.iter().all(|name| R_PACKAGE.is_match(name)),
-        IssueCode::PracticeTask,
-        TASKS,
-        "packages lists names of packages on CRAN, data.table among them.",
-    );
-    let files: Vec<String> = practice
-        .data
-        .files
-        .iter()
-        .map(|file| file.file.clone())
-        .collect();
-    let mut check_code = |file: &str, place: &str, text: &str, own_data: bool| {
-        let allowed = Allowed {
-            packages,
-            files: (!own_data).then_some(files.as_slice()),
-        };
-        for problem in code::problems(text, allowed) {
-            report.add(IssueCode::PracticeCode, file, format!("{place}: {problem}"));
-        }
-    };
-    for step in &steps {
-        check_code(
-            DOCUMENT,
-            &step.label,
-            &step.code,
-            step.kind == StepKind::OwnData,
-        );
-    }
-    for (label, solution) in &practice.solutions {
-        check_code("practice/solutions.R", label, solution, false);
-    }
-    check_code(
-        "practice/second_route.R",
-        "script",
-        &practice.second_route,
-        false,
-    );
-
-    for step in &steps {
-        report.require(
-            has_blank(&step.code) == (step.kind == StepKind::Task),
-            IssueCode::PracticeTask,
-            DOCUMENT,
-            format!(
-                "{}: tasks contain blanks (____), all other steps are complete.",
-                step.label
-            ),
-        );
-        report.require(
-            step.kind != StepKind::OwnData || OWN_FILE.is_match(&step.code),
-            IssueCode::PracticeChunk,
-            DOCUMENT,
-            format!(
-                "{}: the step for own data needs the line my_file <- \"path\".",
-                step.label
-            ),
-        );
-    }
+    check_worksheet(practice, report);
+    check_practice_code(practice, report);
     for task in &practice.tasks.tasks {
         check_task(task, report);
     }
@@ -755,6 +660,111 @@ fn check_practice(package: &Package, folder: &Path, report: &mut Report) {
         "The script has to load data.table and create the table results.",
     );
     check_data(package, folder, report);
+}
+
+/// Texts of the practice, and the kinds of steps in it.
+fn check_worksheet(practice: &Practice, report: &mut Report) {
+    let (_, text) = practice.render();
+    report.problems(WORKSHEET, "", &practice.problems);
+    report.problems(WORKSHEET, "", &text.problems);
+    if !practice.worksheet.title.is_empty() {
+        // A missing title is reported as a problem of the header.
+        report.length(WORKSHEET, "title", &practice.worksheet.title, 120);
+    }
+    report.require(
+        (350..=1300).contains(&text.words.main),
+        IssueCode::WordCount,
+        WORKSHEET,
+        format!(
+            "{} words outside the code; allowed are 350 to 1300.",
+            text.words.main
+        ),
+    );
+
+    let steps: Vec<_> = practice.worksheet.steps().collect();
+    let count = |kind| steps.iter().filter(|step| step.kind == kind).count();
+    let last_is_own = steps
+        .last()
+        .is_some_and(|step| step.kind == StepKind::OwnData);
+    report.require(
+        count(StepKind::Worked) >= 3
+            && (2..=5).contains(&count(StepKind::Task))
+            && count(StepKind::OwnData) == 1
+            && last_is_own,
+        IssueCode::PracticeMix,
+        WORKSHEET,
+        format!(
+            "Found {} worked steps, {} tasks and {} steps for own data. Needed: at least 3, 2 to 5, and one at the end.",
+            count(StepKind::Worked),
+            count(StepKind::Task),
+            count(StepKind::OwnData)
+        ),
+    );
+}
+
+/// Rules for all code of the practice.
+fn check_practice_code(practice: &Practice, report: &mut Report) {
+    let packages = &practice.tasks.packages;
+    report.require(
+        packages.iter().any(|name| name == "data.table")
+            && packages.iter().all(|name| R_PACKAGE.is_match(name)),
+        IssueCode::PracticeTask,
+        "practice/tasks.json",
+        "packages lists names of packages on CRAN, data.table among them.",
+    );
+    let files: Vec<String> = practice
+        .data
+        .files
+        .iter()
+        .map(|file| file.file.clone())
+        .collect();
+    let mut check_code = |file: &str, place: &str, text: &str, own_data: bool| {
+        let allowed = Allowed {
+            packages,
+            files: (!own_data).then_some(files.as_slice()),
+        };
+        for problem in code::problems(text, allowed) {
+            report.add(IssueCode::PracticeCode, file, format!("{place}: {problem}"));
+        }
+    };
+    for step in practice.worksheet.steps() {
+        check_code(
+            WORKSHEET,
+            &step.label,
+            &step.code,
+            step.kind == StepKind::OwnData,
+        );
+    }
+    for (label, solution) in &practice.solutions {
+        check_code("practice/solutions.R", label, solution, false);
+    }
+    check_code(
+        "practice/second_route.R",
+        "script",
+        &practice.second_route,
+        false,
+    );
+
+    for step in practice.worksheet.steps() {
+        report.require(
+            has_blank(&step.code) == (step.kind == StepKind::Task),
+            IssueCode::PracticeTask,
+            WORKSHEET,
+            format!(
+                "{}: tasks contain blanks (____), all other steps are complete.",
+                step.label
+            ),
+        );
+        report.require(
+            step.kind != StepKind::OwnData || OWN_FILE.is_match(&step.code),
+            IssueCode::PracticeChunk,
+            WORKSHEET,
+            format!(
+                "{}: the step for own data needs the line my_file <- \"path\".",
+                step.label
+            ),
+        );
+    }
 }
 
 fn check_task(task: &Task, report: &mut Report) {

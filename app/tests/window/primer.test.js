@@ -651,6 +651,10 @@ test("settings are applied and kept", async () => {
   await browser.sees("Claude Code 2.1.358, signed in as learner@example.org", "#connection");
   await browser.sees("was found", "#r-installation");
   await picture("21-settings");
+  await browser.click(".licences summary");
+  await browser.sees("SIL Open Font License", ".licences pre");
+  await browser.sees("tauri 2.", ".licences pre");
+  await browser.click(".licences summary");
   await browser.type("#r_path", "/nowhere");
   await browser.press("Tab");
   await browser.sees("There is no R installation at /nowhere.", "#r-installation");

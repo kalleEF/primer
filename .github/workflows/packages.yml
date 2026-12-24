@@ -1,4 +1,4 @@
-# Checks the rules, the skill scripts and all packages. Runs in a few minutes.
+# Checks the rules, the skill scripts and all packages, with every calculation in R.
 name: Packages
 
 on:
@@ -36,12 +36,25 @@ jobs:
   check:
     name: Rules and packages
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: app
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-pandoc@v2
+      # The packages that the practices name, and rmarkdown to check that RStudio can read them
+      - name: Install the R packages
+        run: |
+          names=$(python3 -c "
+          import json, pathlib
+          tasks = pathlib.Path('packages').glob('*/practice/tasks.json')
+          names = {name for path in tasks for name in json.loads(path.read_text())['packages']}
+          print(','.join(sorted(names | {'data.table', 'rmarkdown'})))")
+          Rscript -e 'install.packages(strsplit(commandArgs(TRUE), ",")[[1]])' "$names"
       - name: Tests of the core
         working-directory: app
         run: cargo test --package primer-core
@@ -55,11 +68,10 @@ jobs:
         run: |
           app/target/debug/primer-check packages/*/
           python3 skill/primer-package/scripts/validate_package.py packages/*/
-      - name: Calculate all toy examples again
+      - name: Calculate all toy examples and practices again
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends r-base-core r-cran-data.table
           for package in packages/*/; do
             echo "$package"
             python3 skill/primer-package/scripts/check_toy.py "$package"
+            python3 skill/primer-package/scripts/check_practice.py "$package"
           done
