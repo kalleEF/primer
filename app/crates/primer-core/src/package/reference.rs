@@ -88,7 +88,7 @@ mod tests {
 
     fn source(authors: &[&str], title: &str) -> Source {
         serde_json::from_value(json!({
-            "id": "S1", "type": "methods", "authors": authors, "year": 2009, "title": title,
+            "id": "S1", "type": "methods", "key": true, "authors": authors, "year": 2009, "title": title,
             "container": "J Health Econ", "volume": "28", "issue": "2", "pages": "504-515",
             "doi": "10.1016/j.jhealeco.2008.02.003", "open": false, "read": "full_text",
             "used_for": "Test", "identity": { "status": "confirmed", "registry": "Crossref", "checked": "2026-12-24" }

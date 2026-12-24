@@ -1,11 +1,17 @@
-//! Checksums that reveal changes to a finished package.
+//! Checksums that reveal changes to a reviewed or released package.
 
 use super::load::FileMap;
 use super::model::SealFile;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
+
+/// Checksum of every file.
+pub(super) type Checksums = BTreeMap<String, String>;
+
+/// Records about the package. They change after the reviewers have judged the content.
+const RECORDS: [&str; 3] = ["verification.json", "reviews.json", "seal.json"];
 
 /// Comparison of a package with its seal.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -59,12 +65,31 @@ pub(super) fn checksum(content: &[u8]) -> String {
         })
 }
 
+/// Checksums of all files of a package.
+pub(super) fn checksums(files: &FileMap) -> Checksums {
+    files
+        .iter()
+        .map(|(name, content)| (name.clone(), checksum(content)))
+        .collect()
+}
+
+/// One checksum for everything that the reviewers judge. It is the checksum of the output that
+/// `sha256sum` gives for these files in the order of their names.
+pub(super) fn content(checksums: &Checksums) -> String {
+    let lines: String = checksums
+        .iter()
+        .filter(|(name, _)| !RECORDS.contains(&name.as_str()))
+        .map(|(name, checksum)| format!("{checksum}  {name}\n"))
+        .collect();
+    checksum(lines.as_bytes())
+}
+
 /// Compares the files of a package with its seal.
-pub(super) fn compare(files: &FileMap, seal: Option<&SealFile>) -> Seal {
+pub(super) fn compare(checksums: &Checksums, seal: Option<&SealFile>) -> Seal {
     let Some(seal) = seal else {
         return Seal::Missing;
     };
-    let present: BTreeSet<&str> = files
+    let present: BTreeSet<&str> = checksums
         .keys()
         .map(String::as_str)
         .filter(|name| *name != "seal.json")
@@ -74,10 +99,10 @@ pub(super) fn compare(files: &FileMap, seal: Option<&SealFile>) -> Seal {
     let mut differences: Vec<SealDifference> = Vec::new();
     for name in present.union(&sealed) {
         match (
-            files.get(*name).filter(|_| present.contains(name)),
+            checksums.get(*name).filter(|_| present.contains(name)),
             seal.files.get(*name),
         ) {
-            (Some(content), Some(expected)) if checksum(content) != expected.to_lowercase() => {
+            (Some(found), Some(expected)) if *found != expected.to_lowercase() => {
                 differences.push(SealDifference::Modified((*name).to_owned()));
             }
             (Some(_), None) => differences.push(SealDifference::Added((*name).to_owned())),
@@ -100,7 +125,6 @@ pub(super) fn compare(files: &FileMap, seal: Option<&SealFile>) -> Seal {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::collections::BTreeMap;
 
     fn seal(files: &[(&str, &[u8])]) -> SealFile {
         SealFile {
@@ -114,11 +138,13 @@ mod tests {
         }
     }
 
-    fn files(entries: &[(&str, &[u8])]) -> FileMap {
-        entries
-            .iter()
-            .map(|(name, text)| ((*name).to_owned(), text.to_vec()))
-            .collect::<BTreeMap<_, _>>()
+    fn files(entries: &[(&str, &[u8])]) -> Checksums {
+        checksums(
+            &entries
+                .iter()
+                .map(|(name, text)| ((*name).to_owned(), text.to_vec()))
+                .collect(),
+        )
     }
 
     #[test]
@@ -156,6 +182,23 @@ mod tests {
                 SealDifference::Added("c.md".into()),
             ]
         );
+    }
+
+    #[test]
+    fn records_do_not_belong_to_the_content() {
+        let content_of = |entries: &[(&str, &[u8])]| content(&files(entries));
+        let before = content_of(&[("a.md", b"one")]);
+        // printf one > a.md; sha256sum a.md | sha256sum
+        assert_eq!(
+            before,
+            "bd97db37603d09a76c49f292d0595c914c11f1b24e3384a3b1b645ae311d5f95"
+        );
+        assert_eq!(
+            before,
+            content_of(&[("a.md", b"one"), ("reviews.json", b"{}")])
+        );
+        assert_ne!(before, content_of(&[("a.md", b"two")]));
+        assert_ne!(before, content_of(&[("b.md", b"one")]));
     }
 
     #[test]

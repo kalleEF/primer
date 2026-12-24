@@ -12,6 +12,7 @@ use primer_core::storage;
 use primer_core::tutor::command::{self, Abilities, REMOVED_VARIABLES, Session};
 use primer_core::tutor::{
     self, Author, Failure, MarkingError, Message, Situation, StreamEvent, StreamReader, WebUse,
+    Work,
 };
 use serde::Serialize;
 use serde_json::Value;
@@ -192,7 +193,7 @@ pub async fn ask(
     let id = &package.manifest.id;
     let version = &package.manifest.version;
     let running = state
-        .begin_reply(id)
+        .begin(&reply_name(id))
         .ok_or_else(|| Problem::new(Kind::Tutor, "The tutor is still answering."))?;
 
     let mut conversation = state.conversation(id);
@@ -200,13 +201,16 @@ pub async fn ask(
         .question
         .as_deref()
         .and_then(|question| open_session(state, package, question));
-    let message = tutor::message(package, &situation, quiz.as_ref(), &text);
+    let workbook = state.workbook(id);
+    let work = Work {
+        quiz: quiz.as_ref(),
+        practice: Some(&workbook),
+    };
+    let message = tutor::message(package, &situation, work, &text);
     let question = Message {
         author: Author::Learner,
         text,
-        selection: situation
-            .selection
-            .filter(|selection| !selection.trim().is_empty()),
+        selection: about(package, &situation),
         web: Vec::new(),
         at: jiff::Timestamp::now(),
     };
@@ -264,6 +268,29 @@ pub async fn ask(
         state.save_conversation(id, &conversation)?;
     }
     Ok(reply)
+}
+
+/// What a question refers to: the selected passage or the attached step.
+fn about(package: &Package, situation: &Situation) -> Option<String> {
+    let selection = situation
+        .selection
+        .clone()
+        .filter(|selection| !selection.trim().is_empty());
+    selection.or_else(|| {
+        let step = situation.step.as_ref()?;
+        let title = package.practice.task(&step.label).map(|task| &task.title);
+        Some(format!("R step: {}", title.unwrap_or(&step.label)))
+    })
+}
+
+/// Name under which a reply about a package is registered.
+fn reply_name(package: &str) -> String {
+    format!("tutor/{package}")
+}
+
+/// Stops the running reply about a package.
+pub fn stop(state: &AppState, package: &str) {
+    state.stop(&reply_name(package));
 }
 
 /// The session in which a question is on screen.

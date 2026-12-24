@@ -8,11 +8,15 @@
 
 use crate::error::{Kind, Problem, Result};
 use crate::git;
+use crate::practice;
 use crate::state::AppState;
 use crate::tutor::{self, Status, Update};
-use crate::views::{self, LibraryView, MessageView, PackageView, SessionView};
+use crate::views::{
+    self, LibraryView, MessageView, PackageView, PracticeView, SessionView, TaskView,
+};
 use primer_core::library::import_zip;
 use primer_core::package::Part;
+use primer_core::practice::{Step, StepKind};
 use primer_core::progress::{self, EventKind};
 use primer_core::quiz::{
     self, Answer, AnswerError, Confidence, CriterionResult, Marker, Marking, Mode, Session,
@@ -21,9 +25,10 @@ use primer_core::settings::Settings;
 use primer_core::tutor::{Conversation, Situation};
 use primer_core::{Package, library as core_library};
 use serde::Serialize;
+use std::path::PathBuf;
 use tauri::ipc::Channel;
 use tauri::{AppHandle, State, WebviewWindow};
-use tauri_plugin_dialog::DialogExt;
+use tauri_plugin_dialog::{DialogExt, FilePath};
 use tauri_plugin_opener::OpenerExt;
 
 type App<'a> = State<'a, AppState>;
@@ -85,6 +90,19 @@ pub async fn update_library(state: App<'_>) -> Result<LibraryUpdate> {
     })
 }
 
+/// Waits for the choice in a dialog. The result is `None` after "Cancel".
+async fn chosen(
+    receiver: tokio::sync::oneshot::Receiver<Option<FilePath>>,
+) -> Result<Option<PathBuf>> {
+    match receiver.await.ok().flatten() {
+        Some(file) => file
+            .into_path()
+            .map(Some)
+            .map_err(|error| Problem::new(Kind::Input, error)),
+        None => Ok(None),
+    }
+}
+
 /// Lets the learner choose a ZIP file and imports it. The result is `None` after "Cancel".
 #[tauri::command]
 pub async fn import_package(app: AppHandle, state: App<'_>) -> Result<Option<LibraryView>> {
@@ -96,12 +114,9 @@ pub async fn import_package(app: AppHandle, state: App<'_>) -> Result<Option<Lib
         .pick_file(move |file| {
             let _ = sender.send(file);
         });
-    let Some(file) = receiver.await.ok().flatten() else {
+    let Some(path) = chosen(receiver).await? else {
         return Ok(None);
     };
-    let path = file
-        .into_path()
-        .map_err(|error| Problem::new(Kind::Input, error))?;
     import_zip(&path, &state.data.imported()).map_err(|error| match error {
         core_library::ImportError::Io(error) => error.into(),
         other => Problem::new(Kind::Package, other),
@@ -283,6 +298,185 @@ pub fn save_recall(state: App<'_>, id: String, text: String) -> Result<()> {
     }
 }
 
+/// Returns the R practice with the learner's code.
+#[tauri::command]
+pub fn open_practice(state: App<'_>, id: String) -> Result<PracticeView> {
+    let package = state.package(&id)?;
+    Ok(views::practice(&package, &state.workbook(&id)))
+}
+
+fn step<'a>(package: &'a Package, label: &str) -> Result<&'a Step> {
+    package
+        .practice
+        .worksheet
+        .step(label)
+        .ok_or_else(|| Problem::new(Kind::Input, "This step does not exist."))
+}
+
+/// Stores the learner's code of a step.
+#[tauri::command]
+pub fn save_code(state: App<'_>, id: String, label: String, code: String) -> Result<()> {
+    let package = state.package(&id)?;
+    let mut workbook = state.workbook(&id);
+    workbook.write(step(&package, &label)?, &code);
+    state.save_workbook(&id, &workbook)
+}
+
+/// Starts R for a package and returns its version and the packages that the practice needs.
+#[tauri::command]
+pub async fn practice_status(state: App<'_>, id: String) -> Result<practice::Status> {
+    let package = state.package(&id)?;
+    practice::status(&state, &package).await
+}
+
+/// Installs the packages that the practice needs and that are missing.
+#[tauri::command]
+pub async fn install_packages(
+    state: App<'_>,
+    id: String,
+    updates: Channel<practice::Update>,
+) -> Result<practice::Status> {
+    let package = state.package(&id)?;
+    let report = move |update| {
+        let _ = updates.send(update);
+    };
+    practice::install(&state, &package, report).await
+}
+
+/// Result of a run with the new state of the task.
+#[derive(Debug, Serialize)]
+pub struct StepResult {
+    #[serde(flatten)]
+    outcome: practice::Outcome,
+    task: Option<TaskView>,
+}
+
+/// Stores the code of a step and runs it. The channel receives the output.
+#[tauri::command]
+pub async fn run_step(
+    state: App<'_>,
+    id: String,
+    label: String,
+    code: String,
+    updates: Channel<practice::Update>,
+) -> Result<StepResult> {
+    let package = state.package(&id)?;
+    let step = step(&package, &label)?;
+    let mut workbook = state.workbook(&id);
+    workbook.write(step, &code);
+    state.save_workbook(&id, &workbook)?;
+    let report = move |update| {
+        let _ = updates.send(update);
+    };
+    let outcome = practice::run(&state, &package, &label, report).await?;
+    Ok(StepResult {
+        outcome,
+        task: views::task(&package, step, &state.workbook(&id)),
+    })
+}
+
+/// Stops the running code. R starts again with the next step.
+#[tauri::command]
+pub fn stop_step(state: App<'_>) {
+    state.stop(practice::PRACTICE);
+}
+
+/// Ends the R session, so that the next step starts with an empty workspace.
+#[tauri::command]
+pub async fn restart_r(state: App<'_>) -> Result<()> {
+    state.stop(practice::PRACTICE);
+    practice::end(&mut *state.practice.lock().await).await;
+    Ok(())
+}
+
+/// Changes the state of a task and returns its view.
+fn change_task(
+    state: &AppState,
+    id: &str,
+    label: &str,
+    change: impl FnOnce(&mut primer_core::practice::Attempt, usize, bool) -> Result<()>,
+) -> Result<TaskView> {
+    let package = state.package(id)?;
+    let step = step(&package, label)?;
+    let unknown = || Problem::new(Kind::Input, "This task does not exist.");
+    let hints = package
+        .practice
+        .task(label)
+        .ok_or_else(unknown)?
+        .hints
+        .len();
+    let mut workbook = state.workbook(id);
+    let allowed = workbook.may_see_solution(label, hints);
+    change(workbook.attempt_mut(label), hints, allowed)?;
+    state.save_workbook(id, &workbook)?;
+    views::task(&package, step, &workbook).ok_or_else(unknown)
+}
+
+/// Opens the next hint of a task.
+#[tauri::command]
+pub fn open_task_hint(state: App<'_>, id: String, label: String) -> Result<TaskView> {
+    change_task(&state, &id, &label, |attempt, hints, _| {
+        attempt.hints = (attempt.hints + 1).min(hints);
+        Ok(())
+    })
+}
+
+/// Opens the solution of a task. The learner has to try the task first.
+#[tauri::command]
+pub fn open_solution(state: App<'_>, id: String, label: String) -> Result<TaskView> {
+    change_task(&state, &id, &label, |attempt, _, allowed| {
+        if !allowed {
+            return Err(Problem::new(
+                Kind::Input,
+                "Try the task first or open all hints.",
+            ));
+        }
+        attempt.solution = true;
+        Ok(())
+    })
+}
+
+/// Lets the learner choose a folder and saves the practice with the learner's code there. The
+/// result is the new folder, or `None` after "Cancel".
+#[tauri::command]
+pub async fn save_practice(app: AppHandle, state: App<'_>, id: String) -> Result<Option<String>> {
+    let package = state.package(&id)?;
+    let (sender, receiver) = tokio::sync::oneshot::channel();
+    app.dialog()
+        .file()
+        .set_title("Folder for the copy of the practice")
+        .pick_folder(move |folder| {
+            let _ = sender.send(folder);
+        });
+    let Some(parent) = chosen(receiver).await? else {
+        return Ok(None);
+    };
+    let folder = practice::save_copy(&package, &state.workbook(&id), &parent)?;
+    let text = folder.display().to_string();
+    let _ = app.opener().open_path(text.clone(), None::<&str>);
+    Ok(Some(text))
+}
+
+/// Lets the learner choose a data file and returns its path as R expects it.
+#[tauri::command]
+pub async fn choose_data_file(app: AppHandle) -> Result<Option<String>> {
+    let (sender, receiver) = tokio::sync::oneshot::channel();
+    app.dialog()
+        .file()
+        .set_title("Choose your data file")
+        .pick_file(move |file| {
+            let _ = sender.send(file);
+        });
+    let path = chosen(receiver).await?;
+    Ok(path.map(|path| path.display().to_string().replace('\\', "/")))
+}
+
+/// Finds R and returns its version, for the settings.
+#[tauri::command]
+pub async fn r_status(state: App<'_>) -> Result<practice::Status> {
+    practice::installation(&state).await
+}
+
 /// Checks the connection to Claude Code.
 #[tauri::command]
 pub async fn tutor_status(state: App<'_>) -> Result<Status> {
@@ -314,6 +508,14 @@ pub async fn ask_tutor(
         return Err(Problem::new(Kind::Input, "Please write a question first."));
     }
     let package = state.package(&id)?;
+    if let Some(attached) = &situation.step
+        && step(&package, &attached.label)?.kind == StepKind::OwnData
+    {
+        return Err(Problem::new(
+            Kind::Input,
+            "The step with your own data stays on this computer and is not sent to the tutor.",
+        ));
+    }
     let report = move |update| {
         let _ = updates.send(update);
     };
@@ -324,7 +526,7 @@ pub async fn ask_tutor(
 /// Stops the running reply.
 #[tauri::command]
 pub fn stop_tutor(state: App<'_>, id: String) {
-    state.stop_reply(&id);
+    tutor::stop(&state, &id);
 }
 
 /// Deletes the conversation about a package.

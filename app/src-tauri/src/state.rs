@@ -1,8 +1,10 @@
 //! Everything the program keeps in memory while it runs.
 
 use crate::error::{Kind, Problem, Result};
+use crate::practice;
 use primer_core::Package;
 use primer_core::library::{self, Entry};
+use primer_core::practice::Workbook;
 use primer_core::progress::{Event, EventKind, History, Record};
 use primer_core::quiz::{Mode, Session};
 use primer_core::settings::Settings;
@@ -20,11 +22,13 @@ pub struct AppState {
     pub data: DataFolder,
     /// Prevents two updates of the library at the same time.
     pub updating: tokio::sync::Mutex<()>,
+    /// The R process of the practice.
+    pub practice: tokio::sync::Mutex<Option<practice::Session>>,
     settings: RwLock<Settings>,
     library: RwLock<Vec<Entry>>,
     record: Mutex<Record>,
-    /// Running replies of the tutor, by package. A notification stops the reply.
-    replies: Mutex<HashMap<String, Arc<Notify>>>,
+    /// Running work that the learner can stop: replies of the tutor and code in R.
+    running: Mutex<HashMap<String, Arc<Notify>>>,
 }
 
 /// Folder with the learner's data. `PRIMER_DATA` replaces it for tests.
@@ -47,9 +51,10 @@ impl AppState {
             record: Mutex::new(Record::new(data.progress())),
             data,
             updating: tokio::sync::Mutex::new(()),
+            practice: tokio::sync::Mutex::new(None),
             settings: RwLock::new(settings.cleaned()),
             library: RwLock::new(Vec::new()),
-            replies: Mutex::new(HashMap::new()),
+            running: Mutex::new(HashMap::new()),
         };
         state.scan();
         state
@@ -66,14 +71,18 @@ impl AppState {
         read(&self.library.read().unwrap_or_else(PoisonError::into_inner))
     }
 
-    /// Finds a package.
+    /// Finds a package. A package that waits for an important source cannot be used.
     pub fn package(&self, id: &str) -> Result<Package> {
         self.with_library(
             |entries| match entries.iter().find(|entry| entry.id == id) {
                 Some(Entry {
                     package: Ok(package),
                     ..
-                }) => Ok(package.as_ref().clone()),
+                }) if package.missing_sources().is_empty() => Ok(package.as_ref().clone()),
+                Some(Entry { package: Ok(_), .. }) => Err(Problem::new(
+                    Kind::Locked,
+                    "This package is locked, because important sources are missing.",
+                )),
                 Some(Entry {
                     package: Err(issues),
                     ..
@@ -173,45 +182,58 @@ impl AppState {
         )?)
     }
 
-    fn replies(&self) -> MutexGuard<'_, HashMap<String, Arc<Notify>>> {
-        self.replies.lock().unwrap_or_else(PoisonError::into_inner)
+    /// Code and tasks of the practice. A damaged file counts as empty.
+    pub fn workbook(&self, package: &str) -> Workbook {
+        storage::read_json(&self.data.workbook(package))
+            .ok()
+            .flatten()
+            .unwrap_or_default()
     }
 
-    /// Registers a reply. The result is `None` if another one about the package is running.
-    pub fn begin_reply(&self, package: &str) -> Option<ReplyGuard<'_>> {
-        let mut replies = self.replies();
-        if replies.contains_key(package) {
+    /// Stores code and tasks of the practice.
+    pub fn save_workbook(&self, package: &str, workbook: &Workbook) -> Result<()> {
+        Ok(storage::write_json(&self.data.workbook(package), workbook)?)
+    }
+
+    fn running(&self) -> MutexGuard<'_, HashMap<String, Arc<Notify>>> {
+        self.running.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Registers work under a name. The result is `None` if work with this name is still running.
+    pub fn begin(&self, name: &str) -> Option<RunGuard<'_>> {
+        let mut running = self.running();
+        if running.contains_key(name) {
             return None;
         }
         let stop = Arc::new(Notify::new());
-        replies.insert(package.to_owned(), Arc::clone(&stop));
-        Some(ReplyGuard {
+        running.insert(name.to_owned(), Arc::clone(&stop));
+        Some(RunGuard {
             state: self,
-            package: package.to_owned(),
+            name: name.to_owned(),
             stop,
         })
     }
 
-    /// Stops the running reply about a package.
-    pub fn stop_reply(&self, package: &str) {
-        if let Some(stop) = self.replies().get(package) {
-            // `notify_one` keeps the notification until the reply waits for it.
+    /// Stops the work with this name.
+    pub fn stop(&self, name: &str) {
+        if let Some(stop) = self.running().get(name) {
+            // `notify_one` keeps the notification until the work waits for it.
             stop.notify_one();
         }
     }
 }
 
-/// A running reply. It is taken off the list when it ends, whatever the reason.
-pub struct ReplyGuard<'a> {
+/// Running work. It is taken off the list when it ends, whatever the reason.
+pub struct RunGuard<'a> {
     state: &'a AppState,
-    package: String,
-    /// Receives a notification when the learner stops the reply.
+    name: String,
+    /// Receives a notification when the learner stops the work.
     pub stop: Arc<Notify>,
 }
 
-impl Drop for ReplyGuard<'_> {
+impl Drop for RunGuard<'_> {
     fn drop(&mut self) {
-        self.state.replies().remove(&self.package);
+        self.state.running().remove(&self.name);
     }
 }
 
@@ -220,14 +242,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn only_one_reply_per_package_runs() {
+    fn only_one_piece_of_work_with_a_name_runs() {
         let folder = std::env::temp_dir().join(format!("primer-test-{}", uuid::Uuid::new_v4()));
         let state = AppState::open(folder);
-        let first = state.begin_reply("a");
+        let first = state.begin("a");
         assert!(first.is_some());
-        assert!(state.begin_reply("a").is_none());
-        assert!(state.begin_reply("b").is_some());
+        assert!(state.begin("a").is_none());
+        assert!(state.begin("b").is_some());
         drop(first);
-        assert!(state.begin_reply("a").is_some());
+        assert!(state.begin("a").is_some());
     }
 }

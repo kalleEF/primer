@@ -1,17 +1,23 @@
 //! Reading a package from its folder.
 
 use super::model::{
-    Claims, Manifest, Question, QuestionKind, Quiz, Reference, SealFile, Sources, Verification,
+    Claims, DataFiles, Manifest, Question, QuestionKind, Quiz, Reference, Reviews, SealFile,
+    Sources, Tasks, Verification,
 };
 use super::{Issue, IssueCode, Package, Seal, seal};
 use crate::markdown::render_document;
+use crate::practice::{Practice, StepKind};
+use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
+/// Version of the package format that this program reads.
+pub const FORMAT_VERSION: u32 = 2;
+
 /// Files that every package contains.
-pub const FILES: [&str; 11] = [
+pub const FILES: [&str; 16] = [
     "package.json",
     "explainer.md",
     "toy/index.html",
@@ -19,11 +25,19 @@ pub const FILES: [&str; 11] = [
     "toy/reference.json",
     "case.md",
     "quiz.json",
+    "practice/practice.Rmd",
+    "practice/tasks.json",
+    "practice/solutions.R",
+    "practice/second_route.R",
+    "practice/data.json",
     "sources.json",
     "claims.json",
     "tutor.md",
     "verification.json",
 ];
+
+/// Folders of a package. The empty name stands for the package itself.
+const FOLDERS: [&str; 5] = ["", "toy", "figures", "practice", "practice/data"];
 
 /// Files that operating systems create on their own. They are ignored everywhere.
 pub const IGNORED_FILES: [&str; 3] = ["desktop.ini", "Thumbs.db", ".DS_Store"];
@@ -49,8 +63,16 @@ struct Parsed {
     claims: Option<Claims>,
     sources: Option<Sources>,
     quiz: Option<Quiz>,
+    practice: Option<Practice>,
     verification: Option<Verification>,
+    reviews: Option<Reviews>,
     seal: Option<SealFile>,
+}
+
+/// The only field of `package.json` that every version of the format has.
+#[derive(Deserialize)]
+struct Header {
+    format_version: u32,
 }
 
 impl Package {
@@ -60,6 +82,9 @@ impl Package {
     pub fn load(folder: &Path) -> Result<Self, Vec<Issue>> {
         let mut issues = Vec::new();
         let files = read_files(folder, &mut issues);
+        if let Some(issue) = check_version(&files) {
+            return Err(vec![issue]);
+        }
         for name in FILES {
             if !files.contains_key(name) && !issues.iter().any(|issue| issue.file == name) {
                 issues.push(Issue::new(
@@ -81,12 +106,15 @@ impl Package {
             claims: json(&files, "claims.json", &mut issues),
             sources: json(&files, "sources.json", &mut issues),
             quiz: json(&files, "quiz.json", &mut issues),
+            practice: practice(&files, &mut issues),
             verification: json(&files, "verification.json", &mut issues),
+            reviews: json(&files, "reviews.json", &mut issues),
             seal: json(&files, "seal.json", &mut issues),
         };
-        let seal = seal::compare(&files, parsed.seal.as_ref());
+        let checksums = seal::checksums(&files);
+        let seal = seal::compare(&checksums, parsed.seal.as_ref());
 
-        let Some(package) = assemble(folder, parsed, seal) else {
+        let Some(package) = assemble(folder, parsed, seal, seal::content(&checksums)) else {
             return Err(issues);
         };
         if issues.is_empty() {
@@ -99,6 +127,39 @@ impl Package {
             Err(issues)
         }
     }
+}
+
+/// Packages of another version have other files and fields. A single message says so, because all
+/// further messages would only confuse.
+fn check_version(files: &FileMap) -> Option<Issue> {
+    let header: Header = serde_json::from_slice(files.get("package.json")?).ok()?;
+    let message = match header.format_version {
+        FORMAT_VERSION => return None,
+        newer if newer > FORMAT_VERSION => "This package needs a newer version of Primer.",
+        _ => {
+            "This package was made for an older version of Primer. Ask Claude to bring it up to date."
+        }
+    };
+    Some(Issue::new(
+        IssueCode::ManifestFormat,
+        "package.json",
+        message,
+    ))
+}
+
+fn practice(files: &FileMap, issues: &mut Vec<Issue>) -> Option<Practice> {
+    let source = text(files, "practice/practice.Rmd", issues);
+    let tasks: Option<Tasks> = json(files, "practice/tasks.json", issues);
+    let solutions = text(files, "practice/solutions.R", issues);
+    let second_route = text(files, "practice/second_route.R", issues);
+    let data: Option<DataFiles> = json(files, "practice/data.json", issues);
+    Some(Practice::new(
+        source?,
+        tasks?,
+        &solutions?,
+        second_route?,
+        data?,
+    ))
 }
 
 /// The identifier names files and folders, so it is checked before anything uses it.
@@ -116,7 +177,7 @@ fn check_id(id: &str, folder: &Path, issues: &mut Vec<Issue>) {
     }
 }
 
-fn assemble(folder: &Path, parsed: Parsed, seal: Seal) -> Option<Package> {
+fn assemble(folder: &Path, parsed: Parsed, seal: Seal, content: String) -> Option<Package> {
     Some(Package {
         folder: folder.to_owned(),
         manifest: parsed.manifest?,
@@ -129,7 +190,10 @@ fn assemble(folder: &Path, parsed: Parsed, seal: Seal) -> Option<Package> {
         claims: parsed.claims?.claims,
         sources: parsed.sources?.sources,
         questions: parsed.quiz?.questions,
+        practice: parsed.practice?,
         verification: parsed.verification?,
+        reviews: parsed.reviews,
+        content,
         seal,
     })
 }
@@ -138,7 +202,7 @@ fn assemble(folder: &Path, parsed: Parsed, seal: Seal) -> Option<Package> {
 pub(super) fn read_files(folder: &Path, issues: &mut Vec<Issue>) -> FileMap {
     let mut files = FileMap::new();
     let mut total = 0;
-    for directory in ["", "toy", "figures"] {
+    for directory in FOLDERS {
         let path = if directory.is_empty() {
             folder.to_owned()
         } else {
@@ -161,7 +225,7 @@ pub(super) fn read_files(folder: &Path, issues: &mut Vec<Issue>) -> FileMap {
             let Ok(metadata) = fs::symlink_metadata(entry.path()) else {
                 continue;
             };
-            if metadata.is_dir() && matches!(name.as_str(), "toy" | "figures") {
+            if metadata.is_dir() && FOLDERS.contains(&name.as_str()) {
                 continue;
             }
             if !metadata.is_file() || !belongs_to_format(&name) {
@@ -205,7 +269,10 @@ pub(super) fn read_files(folder: &Path, issues: &mut Vec<Issue>) -> FileMap {
 
 /// Whether a path belongs to the package format.
 pub(crate) fn belongs_to_format(name: &str) -> bool {
-    FILES.contains(&name) || name == "seal.json" || Package::is_figure(name)
+    FILES.contains(&name)
+        || matches!(name, "reviews.json" | "seal.json")
+        || Package::is_figure(name)
+        || Package::is_data(name)
 }
 
 fn text(files: &FileMap, name: &str, issues: &mut Vec<Issue>) -> Option<String> {
@@ -347,6 +414,7 @@ fn check_references(package: &Package, issues: &mut Vec<Issue>) {
             );
         }
     }
+    check_practice(package, &goals, &sources, &claims, &mut unknown);
     for question in &package.questions {
         if let Err(message) = check_fields(question) {
             issues.push(Issue::new(
@@ -354,6 +422,81 @@ fn check_references(package: &Package, issues: &mut Vec<Issue>) {
                 "quiz.json",
                 format!("{}: {message}", question.id),
             ));
+        }
+    }
+}
+
+/// Checks what the parts of the practice refer to. Tasks, cells and solutions belong together.
+fn check_practice(
+    package: &Package,
+    goals: &BTreeSet<&str>,
+    sources: &BTreeSet<&str>,
+    claims: &BTreeSet<&str>,
+    unknown: &mut impl FnMut(&str, String),
+) {
+    const TASKS: &str = "practice/tasks.json";
+    let practice = &package.practice;
+    for id in practice
+        .render()
+        .1
+        .claims
+        .iter()
+        .filter(|id| !claims.contains(id.as_str()))
+    {
+        unknown(
+            "practice/practice.Rmd",
+            format!("The text refers to the unknown statement {id}."),
+        );
+    }
+    let cells: Vec<&str> = practice
+        .worksheet
+        .steps()
+        .filter(|step| step.kind == StepKind::Task)
+        .map(|step| step.label.as_str())
+        .collect();
+    let tasks: Vec<&str> = practice
+        .tasks
+        .tasks
+        .iter()
+        .map(|task| task.chunk.as_str())
+        .collect();
+    if cells != tasks {
+        unknown(
+            TASKS,
+            format!(
+                "The tasks ({}) have to match the tasks in practice.Rmd ({}).",
+                tasks.join(", "),
+                cells.join(", ")
+            ),
+        );
+    }
+    for task in &practice.tasks.tasks {
+        if !goals.contains(task.goal.as_str()) {
+            unknown(
+                TASKS,
+                format!("{} refers to the unknown goal {}.", task.chunk, task.goal),
+            );
+        }
+        for claim in task
+            .claims
+            .iter()
+            .filter(|claim| !claims.contains(claim.as_str()))
+        {
+            unknown(
+                TASKS,
+                format!("{} refers to the unknown statement {claim}.", task.chunk),
+            );
+        }
+    }
+    for file in &practice.data.files {
+        if !sources.contains(file.source.as_str()) {
+            unknown(
+                "practice/data.json",
+                format!(
+                    "{} refers to the unknown source {}.",
+                    file.file, file.source
+                ),
+            );
         }
     }
 }

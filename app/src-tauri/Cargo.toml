@@ -15,6 +15,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 primer-core = { path = "../crates/primer-core" }
+base64 = "0.23"
 fastrand.workspace = true
 jiff.workspace = true
 percent-encoding = "2"
@@ -27,6 +28,9 @@ tauri-plugin-single-instance = "2"
 tauri-plugin-window-state = "2"
 tokio = { version = "1", features = ["io-util", "macros", "process", "sync", "time"] }
 uuid.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
 
 [lints]
 workspace = true

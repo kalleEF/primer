@@ -1,7 +1,7 @@
 """Seals a finished package: python seal_package.py FOLDER
 
-The script validates the package first. It refuses to seal a package that breaks a rule or still
-contains a TODO from the templates.
+The script validates the package first. It refuses to seal a package that breaks a rule, waits for an
+important source, lacks the independent review, or still contains a TODO from the templates.
 """
 
 import argparse
@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-from primer_format import checksums, read_files, validate
+from primer_format import REVIEWED, checksums, read_files, validate
 
 
 def main() -> int:
@@ -20,7 +20,7 @@ def main() -> int:
     parser.add_argument("--date", default=datetime.date.today().isoformat(), help="date of the seal")
     options = parser.parse_args()
 
-    issues = validate(options.folder, with_seal=False)
+    issues = validate(options.folder, REVIEWED)
     if issues:
         print(f"Not sealed. {len(issues)} problems:")
         for issue in issues:

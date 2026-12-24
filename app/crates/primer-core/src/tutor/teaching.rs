@@ -2,6 +2,7 @@
 
 use super::{Author, Message};
 use crate::package::{Basis, Package, Part, Question, ReadDepth};
+use crate::practice::{Step, StepKind, Workbook};
 use crate::quiz::{Answer, Session};
 use serde::Deserialize;
 use std::fmt::Write as _;
@@ -11,6 +12,9 @@ const RULES: &str = include_str!("../../../../../skill/primer-package/references
 
 /// Longest selection that is passed on, in characters.
 const SELECTION_LIMIT: usize = 4000;
+
+/// Longest code and output of an attached step, in characters.
+const STEP_LIMIT: usize = 8000;
 
 /// Number of earlier messages that a new session receives.
 const REPEATED_MESSAGES: usize = 12;
@@ -29,6 +33,29 @@ pub struct Situation {
     pub toy: Option<serde_json::Value>,
     /// Question on screen.
     pub question: Option<String>,
+    /// Step of the R practice that the learner has attached.
+    pub step: Option<AttachedStep>,
+}
+
+/// Code cell with its output. The learner decides for each question whether to attach one.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AttachedStep {
+    /// Label of the cell.
+    pub label: String,
+    /// Code as it is on screen.
+    pub code: String,
+    /// Text that R has printed.
+    pub output: String,
+}
+
+/// What the learner has done so far, as far as the tutor needs to know it.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Work<'a> {
+    /// Quiz or refresher with the question on screen.
+    pub quiz: Option<&'a Session>,
+    /// Code and tasks of the R practice.
+    pub practice: Option<&'a Workbook>,
 }
 
 /// Writes the instructions for the tutor: rules, package data, texts, statements, sources and
@@ -67,6 +94,8 @@ pub fn instructions(package: &Package) -> String {
     for question in &package.questions {
         write_question(&mut out, question);
     }
+
+    write_practice(&mut out, package);
 
     out.push_str("\n## Checked statements\n\n");
     for claim in &package.claims {
@@ -112,6 +141,36 @@ pub fn instructions(package: &Package) -> String {
     out
 }
 
+/// Writes the R practice: document, data, hints. The solutions are left out.
+fn write_practice(out: &mut String, package: &Package) {
+    let practice = &package.practice;
+    // The header is for knitr and says nothing that the tutor needs.
+    let document = practice
+        .source
+        .strip_prefix("---\n")
+        .and_then(|text| text.split_once("\n---\n"))
+        .map_or(practice.source.as_str(), |(_, text)| text);
+    section(out, "Part 5: R practice", document);
+    out.push_str("\n### Data\n\n");
+    for file in &practice.data.files {
+        let _ = writeln!(
+            out,
+            "`{}`: {} ({} rows, source {}). {}",
+            file.file, file.title, file.rows, file.source, file.preparation
+        );
+        for variable in &file.variables {
+            let _ = writeln!(out, "- `{}`: {}", variable.name, variable.description);
+        }
+    }
+    out.push_str("\n### Tasks\n\nThe solutions are withheld on purpose.\n\n");
+    for task in &practice.tasks.tasks {
+        let _ = writeln!(out, "- {} (goal {}): {}", task.chunk, task.goal, task.title);
+        for hint in &task.hints {
+            let _ = writeln!(out, "  - Prepared hint: {hint}");
+        }
+    }
+}
+
 fn section(out: &mut String, title: &str, text: &str) {
     let _ = write!(out, "\n## {title}\n\n{}\n", demote_headings(text.trim()));
 }
@@ -149,12 +208,7 @@ fn write_question(out: &mut String, question: &Question) {
 }
 
 /// Combines the learner's text with the situation report.
-pub fn message(
-    package: &Package,
-    situation: &Situation,
-    session: Option<&Session>,
-    text: &str,
-) -> String {
+pub fn message(package: &Package, situation: &Situation, work: Work<'_>, text: &str) -> String {
     let mut out = String::from("<situation>\n");
     if let Some(part) = situation.part {
         let name = match part {
@@ -162,6 +216,7 @@ pub fn message(
             Part::Toy => "toy example",
             Part::Case => "real-world example",
             Part::Quiz => "quiz",
+            Part::Practice => "R practice",
         };
         let _ = writeln!(out, "Part on screen: {name}");
     }
@@ -189,7 +244,13 @@ pub fn message(
         .as_deref()
         .and_then(|id| package.question(id))
     {
-        write_question_state(&mut out, question, session);
+        write_question_state(&mut out, question, work.quiz);
+    }
+    if let Some(attached) = &situation.step
+        && let Some(step) = package.practice.worksheet.step(&attached.label)
+        && step.kind != StepKind::OwnData
+    {
+        write_step(&mut out, package, step, attached, work.practice);
     }
     if out == "<situation>\n" {
         out.push_str("Overview of the package\n");
@@ -251,6 +312,49 @@ fn write_question_state(out: &mut String, question: &Question, session: Option<&
     }
     if let Some(answer) = question.answer {
         let _ = writeln!(out, "Correct number: {answer}");
+    }
+}
+
+/// Passes on an attached step. For an open task, the tutor is reminded to give hints only.
+fn write_step(
+    out: &mut String,
+    package: &Package,
+    step: &Step,
+    attached: &AttachedStep,
+    workbook: Option<&Workbook>,
+) {
+    let shorten = |text: &str| text.trim_end().chars().take(STEP_LIMIT).collect::<String>();
+    let task = package.practice.task(&step.label);
+    let title = task.map_or(step.label.as_str(), |task| task.title.as_str());
+    let _ = writeln!(
+        out,
+        "Attached step of the R practice: {title} (chunk {})",
+        step.label
+    );
+    let solved = workbook.is_some_and(|book| book.attempt(&step.label).solved.is_some());
+    if let Some(task) = task {
+        if solved {
+            let _ = writeln!(
+                out,
+                "This task has been solved and may be discussed freely.\nExplanation in the package: {}",
+                task.explanation
+            );
+        } else {
+            out.push_str(
+                "This task is still open. Give hints and do not write the code that completes it.\n",
+            );
+        }
+    }
+    let _ = writeln!(
+        out,
+        "Code of the learner:\n```r\n{}\n```",
+        shorten(&attached.code)
+    );
+    let output = shorten(&attached.output);
+    if output.is_empty() {
+        out.push_str("The learner has not run this step, or it printed nothing.\n");
+    } else {
+        let _ = writeln!(out, "Output of R:\n```text\n{output}\n```");
     }
 }
 

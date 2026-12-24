@@ -188,7 +188,7 @@
    ]
   },
   {
-   "name": "another format",
+   "name": "a format from the future",
    "expect": [
     "manifest-format"
    ],
@@ -198,7 +198,7 @@
      "set": [
       "format_version"
      ],
-     "value": 2
+     "value": 3
     }
    ]
   },
@@ -1184,6 +1184,920 @@
    ]
   },
   {
+   "name": "the previous format",
+   "expect": [
+    "manifest-format"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "format_version"
+     ],
+     "value": 1
+    },
+    {
+     "file": "practice/tasks.json",
+     "delete": true
+    }
+   ]
+  },
+  {
+   "name": "a practice that is too long",
+   "expect": [
+    "minutes"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "minutes",
+      "practice"
+     ],
+     "value": 60
+    }
+   ]
+  },
+  {
+   "name": "a key source of which only the abstract was read",
+   "expect": [
+    "missing-full-text"
+   ],
+   "edits": [
+    {
+     "file": "sources.json",
+     "set": [
+      "sources",
+      3,
+      "key"
+     ],
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "a key source that was not read",
+   "expect": [
+    "missing-full-text"
+   ],
+   "edits": [
+    {
+     "file": "sources.json",
+     "set": [
+      "sources",
+      4,
+      "key"
+     ],
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "an answer key that rests on an abstract",
+   "expect": [
+    "missing-full-text"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      6,
+      "claims"
+     ],
+     "value": [
+      "C7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a passage of the explainer that rests on an abstract",
+   "expect": [
+    "missing-full-text"
+   ],
+   "edits": [
+    {
+     "file": "explainer.md",
+     "find": "]{C1}",
+     "replace": "]{C1 C7}"
+    }
+   ]
+  },
+  {
+   "name": "a position that rests on an abstract",
+   "expect": [
+    "missing-full-text"
+   ],
+   "edits": [
+    {
+     "file": "claims.json",
+     "set": [
+      "claims",
+      6,
+      "kind"
+     ],
+     "value": "position"
+    }
+   ]
+  },
+  {
+   "name": "a passage of the practice that rests on an abstract",
+   "expect": [
+    "missing-full-text"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "]{.C1}",
+     "replace": "]{.C1 .C7}"
+    }
+   ]
+  },
+  {
+   "name": "a statement that claims a full text which was not read",
+   "expect": [
+    "unread-source"
+   ],
+   "edits": [
+    {
+     "file": "claims.json",
+     "set": [
+      "claims",
+      6,
+      "basis"
+     ],
+     "value": "full_text"
+    }
+   ]
+  },
+  {
+   "name": "a locked package needs neither review nor seal",
+   "expect": [
+    "missing-full-text"
+   ],
+   "edits": [
+    {
+     "file": "sources.json",
+     "set": [
+      "sources",
+      3,
+      "key"
+     ],
+     "value": true
+    },
+    {
+     "file": "reviews.json",
+     "delete": true
+    },
+    {
+     "file": "seal.json",
+     "delete": true
+    }
+   ],
+   "stage": "sealed"
+  },
+  {
+   "name": "a practice without title",
+   "expect": [
+    "practice-chunk"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "title: \"The mean in practice\"",
+     "replace": "author: Test"
+    }
+   ]
+  },
+  {
+   "name": "a chunk without label",
+   "expect": [
+    "practice-chunk"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "{r mean-by-hand}",
+     "replace": "{r}"
+    }
+   ]
+  },
+  {
+   "name": "a chunk with an unsuitable option",
+   "expect": [
+    "practice-chunk"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "fig.height=3",
+     "replace": "echo=FALSE"
+    }
+   ]
+  },
+  {
+   "name": "a task that would run while knitting",
+   "expect": [
+    "practice-chunk"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "{r group-means, exercise=TRUE, eval=FALSE}",
+     "replace": "{r group-means, exercise=TRUE}"
+    }
+   ]
+  },
+  {
+   "name": "code inside a text of the practice",
+   "expect": [
+    "practice-chunk"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "Compare the two groups.",
+     "replace": "Compare the `r 2` groups."
+    }
+   ]
+  },
+  {
+   "name": "a practice without a step for own data",
+   "expect": [
+    "practice-mix"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "{r own-data, own_data=TRUE, eval=FALSE}",
+     "replace": "{r own-data}"
+    }
+   ]
+  },
+  {
+   "name": "an identifier that Pandoc cannot read",
+   "expect": [
+    "passage"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "]{.C1}",
+     "replace": "]{C1}"
+    }
+   ]
+  },
+  {
+   "name": "a block that Pandoc cannot read",
+   "expect": [
+    "block"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "::: check\nWhich person deserves a closer look?\n+++",
+     "replace": "::: pitfall Extreme values\nWhich person deserves a closer look?"
+    }
+   ]
+  },
+  {
+   "name": "an image in the practice",
+   "expect": [
+    "image"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "Compare the two groups.",
+     "replace": "![Line](figures/line.svg)"
+    }
+   ]
+  },
+  {
+   "name": "a practice that is too short",
+   "expect": [
+    "word-count"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": ", written only so that the test text reaches the required length",
+     "replace": ""
+    }
+   ]
+  },
+  {
+   "name": "a task without a blank",
+   "expect": [
+    "practice-task"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "mean = ____",
+     "replace": "mean = mean(visits)"
+    }
+   ]
+  },
+  {
+   "name": "a worked step with a blank",
+   "expect": [
+    "practice-task"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "sum(visits) / .N",
+     "replace": "____ / .N"
+    }
+   ]
+  },
+  {
+   "name": "a package that is not on CRAN by its name",
+   "expect": [
+    "practice-task"
+   ],
+   "edits": [
+    {
+     "file": "practice/tasks.json",
+     "set": [
+      "packages"
+     ],
+     "value": [
+      "data.table",
+      "github/other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tasks in another order",
+   "expect": [
+    "unknown-reference"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "{r group-means,",
+     "replace": "{r groups,"
+    }
+   ]
+  },
+  {
+   "name": "a task with an unknown goal",
+   "expect": [
+    "unknown-reference"
+   ],
+   "edits": [
+    {
+     "file": "practice/tasks.json",
+     "set": [
+      "tasks",
+      0,
+      "goal"
+     ],
+     "value": "G9"
+    }
+   ]
+  },
+  {
+   "name": "a task without hints",
+   "expect": [
+    "hints"
+   ],
+   "edits": [
+    {
+     "file": "practice/tasks.json",
+     "set": [
+      "tasks",
+      0,
+      "hints"
+     ],
+     "value": []
+    }
+   ]
+  },
+  {
+   "name": "a check without tolerance",
+   "expect": [
+    "practice-check"
+   ],
+   "edits": [
+    {
+     "file": "practice/tasks.json",
+     "set": [
+      "tasks",
+      0,
+      "checks",
+      0,
+      "tolerance"
+     ],
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "a typical error close to the expected value",
+   "expect": [
+    "practice-check"
+   ],
+   "edits": [
+    {
+     "file": "practice/tasks.json",
+     "set": [
+      "tasks",
+      0,
+      "checks",
+      0,
+      "slips",
+      0,
+      "value"
+     ],
+     "value": 2.0015
+    }
+   ]
+  },
+  {
+   "name": "a task without checks",
+   "expect": [
+    "practice-check"
+   ],
+   "edits": [
+    {
+     "file": "practice/tasks.json",
+     "set": [
+      "tasks",
+      1,
+      "checks"
+     ],
+     "value": []
+    }
+   ]
+  },
+  {
+   "name": "code that starts another program",
+   "expect": [
+    "practice-code"
+   ],
+   "edits": [
+    {
+     "file": "practice/second_route.R",
+     "append": "system(\"dir\")\n"
+    }
+   ]
+  },
+  {
+   "name": "code that reads another file",
+   "expect": [
+    "practice-code"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "fread(\"data/visits.csv\")",
+     "replace": "fread(\"C:/visits.csv\")"
+    }
+   ]
+  },
+  {
+   "name": "code that loads an unlisted package",
+   "expect": [
+    "practice-code"
+   ],
+   "edits": [
+    {
+     "file": "practice/solutions.R",
+     "find": "by_group <- people",
+     "replace": "library(survey)\nby_group <- people"
+    }
+   ]
+  },
+  {
+   "name": "code without a comment at its start",
+   "expect": [
+    "practice-code"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "# Sorted bars let an extreme value stand out\n",
+     "replace": ""
+    }
+   ]
+  },
+  {
+   "name": "a long stretch without a comment",
+   "expect": [
+    "practice-code"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "mean_by_hand\n```",
+     "replace": "mean_by_hand\nmean_by_hand + 1\nmean_by_hand + 1\nmean_by_hand + 1\nmean_by_hand + 1\nmean_by_hand + 1\nmean_by_hand + 1\nmean_by_hand + 1\n```"
+    }
+   ]
+  },
+  {
+   "name": "a very long line of code",
+   "expect": [
+    "practice-code"
+   ],
+   "edits": [
+    {
+     "file": "practice/solutions.R",
+     "find": "mean_without\n",
+     "replace": "mean_without + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0\n"
+    }
+   ]
+  },
+  {
+   "name": "a missing solution",
+   "expect": [
+    "practice-solution"
+   ],
+   "edits": [
+    {
+     "file": "practice/solutions.R",
+     "find": "## ---- without-extreme ----",
+     "replace": "# Without the extreme value"
+    }
+   ]
+  },
+  {
+   "name": "a solution with a blank",
+   "expect": [
+    "practice-solution"
+   ],
+   "edits": [
+    {
+     "file": "practice/solutions.R",
+     "find": "visits <= 20",
+     "replace": "____"
+    }
+   ]
+  },
+  {
+   "name": "a second route without results",
+   "expect": [
+    "practice-solution"
+   ],
+   "edits": [
+    {
+     "file": "practice/second_route.R",
+     "find": "results",
+     "replace": "values"
+    }
+   ]
+  },
+  {
+   "name": "a wrong number of rows",
+   "expect": [
+    "practice-data"
+   ],
+   "edits": [
+    {
+     "file": "practice/data.json",
+     "set": [
+      "files",
+      0,
+      "rows"
+     ],
+     "value": 11
+    }
+   ]
+  },
+  {
+   "name": "a column that is not described",
+   "expect": [
+    "practice-data"
+   ],
+   "edits": [
+    {
+     "file": "practice/data.json",
+     "unset": [
+      "files",
+      0,
+      "variables",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a data file without entry",
+   "expect": [
+    "practice-data"
+   ],
+   "edits": [
+    {
+     "file": "practice/data/more.csv",
+     "write": "a\n1\n"
+    }
+   ]
+  },
+  {
+   "name": "data from a source that is not open",
+   "expect": [
+    "practice-data"
+   ],
+   "edits": [
+    {
+     "file": "sources.json",
+     "set": [
+      "sources",
+      5,
+      "open"
+     ],
+     "value": false
+    }
+   ]
+  },
+  {
+   "name": "data without a licence",
+   "expect": [
+    "text-length"
+   ],
+   "edits": [
+    {
+     "file": "practice/data.json",
+     "set": [
+      "files",
+      0,
+      "licence"
+     ],
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "a data file in another format",
+   "expect": [
+    "unexpected-file"
+   ],
+   "edits": [
+    {
+     "file": "practice/data/visits.rds",
+     "write": "x"
+    }
+   ]
+  },
+  {
+   "name": "no review",
+   "expect": [
+    "review-reviewer"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "delete": true
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a reviewer who knew the notes of the author",
+   "expect": [
+    "review-reviewer"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "set": [
+      "reviewers",
+      0,
+      "independent"
+     ],
+     "value": false
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a missing rating",
+   "expect": [
+    "review-rating"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "unset": [
+      "ratings",
+      3
+     ]
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a rating below the standard",
+   "expect": [
+    "review-rating"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "set": [
+      "ratings",
+      0,
+      "rating"
+     ],
+     "value": 2
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a rating of code where there is none",
+   "expect": [
+    "review-rating"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "set": [
+      "ratings",
+      58,
+      "artifact"
+     ],
+     "value": "case"
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a finding that the reviewer has not settled",
+   "expect": [
+    "review-finding"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "set": [
+      "findings",
+      0,
+      "settled"
+     ],
+     "value": false
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a finding without resolution",
+   "expect": [
+    "review-finding"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "set": [
+      "findings",
+      1,
+      "resolution"
+     ],
+     "value": ""
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a finding outside the competence of its reviewer",
+   "expect": [
+    "review-finding"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "set": [
+      "findings",
+      0,
+      "criterion"
+     ],
+     "value": "correctness"
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "only two reviewers",
+   "expect": [
+    "review-reviewer"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "unset": [
+      "reviewers",
+      2
+     ]
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a reviewer who has not approved the package",
+   "expect": [
+    "review-reviewer"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "set": [
+      "reviewers",
+      1,
+      "approved"
+     ],
+     "value": false
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a reviewer without a verdict",
+   "expect": [
+    "text-length"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "set": [
+      "reviewers",
+      2,
+      "verdict"
+     ],
+     "value": " "
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a change after the review",
+   "expect": [
+    "review-outdated"
+   ],
+   "edits": [
+    {
+     "file": "explainer.md",
+     "append": "\n"
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a record that changed after the review",
+   "expect": [],
+   "edits": [
+    {
+     "file": "verification.json",
+     "set": [
+      "open_points"
+     ],
+     "value": [
+      "Test entry."
+     ]
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "correctness with a small doubt",
+   "expect": [
+    "review-rating"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "set": [
+      "ratings",
+      46,
+      "rating"
+     ],
+     "value": 3
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
+   "name": "a finding about an artifact that its criterion does not cover",
+   "expect": [
+    "review-finding"
+   ],
+   "edits": [
+    {
+     "file": "reviews.json",
+     "set": [
+      "findings",
+      1,
+      "artifact"
+     ],
+     "value": "quiz"
+    }
+   ],
+   "stage": "reviewed"
+  },
+  {
    "name": "no seal",
    "expect": [
     "seal-missing"
@@ -1194,11 +2108,12 @@
      "delete": true
     }
    ],
-   "seal": true
+   "stage": "sealed"
   },
   {
    "name": "one changed character",
    "expect": [
+    "review-outdated",
     "seal-mismatch"
    ],
    "edits": [
@@ -1208,11 +2123,12 @@
      "replace": "sentence number 7 "
     }
    ],
-   "seal": true
+   "stage": "sealed"
   },
   {
    "name": "a file added after sealing",
    "expect": [
+    "review-outdated",
     "seal-mismatch"
    ],
    "edits": [
@@ -1221,13 +2137,13 @@
      "write": "<svg/>"
     }
    ],
-   "seal": true
+   "stage": "sealed"
   },
   {
    "name": "nothing changed",
    "expect": [],
    "edits": [],
-   "seal": true
+   "stage": "sealed"
   }
  ]
 }

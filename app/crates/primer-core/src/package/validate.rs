@@ -1,13 +1,16 @@
 //! Rules for authors. The Python validator of the skill applies the same rules, and the shared
 //! examples in `fixtures/` keep both in agreement.
 
-use super::load::read_files;
+use super::load::{FORMAT_VERSION, read_files};
+use super::missing::REQUIRED_KINDS;
 use super::model::{
-    Basis, ClaimKind, Manifest, Question, QuestionKind, QuestionSet, ReadDepth, Source, SourceKind,
-    StepId,
+    Artifact, Basis, Check, ClaimKind, DataFile, Manifest, Perspective, Question, QuestionKind,
+    QuestionSet, ReadDepth, ReviewCriterion, Reviews, Source, SourceKind, StepId, Task,
 };
 use super::{Issue, IssueCode, Package, Seal};
 use crate::markdown::{Problem, Rendered, count_words, render_fragment};
+use crate::practice::code::{self, Allowed};
+use crate::practice::{StepKind, has_blank};
 use jiff::civil::Date;
 use regex::Regex;
 use std::collections::BTreeSet;
@@ -30,11 +33,14 @@ static TOY_MODEL: LazyLock<Regex> = LazyLock::new(|| {
     pattern(r#"(?s)<script\b[^>]*\bid\s*=\s*["']toy-model["'][^>]*>(.*?)</script>"#)
 });
 
+static R_PACKAGE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^[A-Za-z][A-Za-z0-9.]*$"));
+
 /// Headings that the tutor briefing contains, in this order.
-const BRIEFING_SECTIONS: [&str; 4] = [
+const BRIEFING_SECTIONS: [&str; 5] = [
     "## Misunderstandings",
     "## Other explanations",
     "## Toy example",
+    "## R practice",
     "## Limits",
 ];
 
@@ -42,8 +48,20 @@ fn pattern(source: &str) -> Regex {
     Regex::new(source).expect("the pattern is a constant and was tested")
 }
 
-/// Checks a package folder against all rules. `with_seal` also compares the checksums.
-pub fn validate_folder(folder: &Path, with_seal: bool) -> Vec<Issue> {
+/// How far a package has come.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Stage {
+    /// Review and seal may be missing.
+    Draft,
+    /// The seal may be missing.
+    Reviewed,
+    /// Complete.
+    Sealed,
+}
+
+/// Checks a package folder against all rules. A package that waits for an important source counts as
+/// a draft at every stage.
+pub fn validate_folder(folder: &Path, stage: Stage) -> Vec<Issue> {
     let package = match Package::load(folder) {
         Ok(package) => package,
         Err(issues) => return issues,
@@ -55,11 +73,23 @@ pub fn validate_folder(folder: &Path, with_seal: bool) -> Vec<Issue> {
     check_claims(&package, &mut report);
     check_quiz(&package, &mut report);
     check_toy(&package, &mut report);
+    check_practice(&package, folder, &mut report);
     check_briefing(&package.tutor, &mut report);
     check_verification(&package, &mut report);
-    if with_seal {
+    let locked = check_missing_sources(&package, &mut report);
+    if stage >= Stage::Reviewed && !locked {
+        check_reviews(&package, &mut report);
+    }
+    if stage == Stage::Sealed && !locked {
         check_seal(&package.seal, &mut report);
     }
+    report.issues
+}
+
+/// Problems with the independent review. The list is empty if the package has passed it.
+pub(super) fn review_issues(package: &Package) -> Vec<Issue> {
+    let mut report = Report::default();
+    check_reviews(package, &mut report);
     report.issues
 }
 
@@ -124,10 +154,10 @@ impl Report {
 fn check_manifest(manifest: &Manifest, report: &mut Report) {
     const FILE: &str = "package.json";
     report.require(
-        manifest.format == "primer-package" && manifest.format_version == 1,
+        manifest.format == "primer-package" && manifest.format_version == FORMAT_VERSION,
         IssueCode::ManifestFormat,
         FILE,
-        "format must be \"primer-package\" and format_version must be 1.",
+        format!("format must be \"primer-package\" and format_version must be {FORMAT_VERSION}."),
     );
     report.require(
         VERSION.is_match(&manifest.version),
@@ -145,12 +175,21 @@ fn check_manifest(manifest: &Manifest, report: &mut Report) {
     let minutes = manifest.minutes;
     let each = [minutes.explainer, minutes.toy, minutes.case, minutes.quiz];
     report.require(
-        (40..=80).contains(&minutes.total()) && each.iter().all(|&part| part > 0),
+        (40..=80).contains(&minutes.first_session()) && each.iter().all(|&part| part > 0),
         IssueCode::Minutes,
         FILE,
         format!(
-            "The parts take {} minutes; 40 to 80 are allowed.",
-            minutes.total()
+            "The parts from the explainer to the quiz take {} minutes; 40 to 80 are allowed.",
+            minutes.first_session()
+        ),
+    );
+    report.require(
+        (15..=45).contains(&minutes.practice),
+        IssueCode::Minutes,
+        FILE,
+        format!(
+            "The practice takes {} minutes; 15 to 45 are allowed.",
+            minutes.practice
         ),
     );
     report.require(
@@ -276,33 +315,31 @@ fn check_sources(sources: &[Source], report: &mut Report) {
             ),
         );
     }
-    let read = |kinds: &[SourceKind]| {
-        sources
-            .iter()
-            .any(|source| source.read != ReadDepth::NotRead && kinds.contains(&source.kind))
-    };
-    for (kinds, name) in [
-        (
-            &[SourceKind::Textbook, SourceKind::Handbook][..],
-            "textbook or handbook",
-        ),
-        (&[SourceKind::Methods][..], "methods paper"),
-        (
-            &[SourceKind::Teaching, SourceKind::Software][..],
-            "teaching resource or software documentation",
-        ),
-        (
-            &[SourceKind::Application, SourceKind::Policy][..],
-            "application or policy document",
-        ),
-    ] {
+}
+
+/// Reports important sources that are missing and returns whether there are any.
+fn check_missing_sources(package: &Package, report: &mut Report) -> bool {
+    const FILE: &str = "sources.json";
+    let missing = package.missing_sources();
+    for source in &missing {
+        if let Some(id) = &source.id {
+            let reasons = source.reasons.join(" ");
+            report.add(
+                IssueCode::MissingFullText,
+                FILE,
+                format!("{id} is needed in full text. {reasons}"),
+            );
+        }
+    }
+    for (kinds, name) in REQUIRED_KINDS {
         report.require(
-            read(kinds),
+            package.has_read(kinds),
             IssueCode::SourceMix,
             FILE,
             format!("The package has no {name} that was read."),
         );
     }
+    !missing.is_empty()
 }
 
 fn check_claims(package: &Package, report: &mut Report) {
@@ -311,12 +348,11 @@ fn check_claims(package: &Package, report: &mut Report) {
     let same = |path: &str| path.to_owned();
     used.extend(package.render_explainer(&same).claims);
     used.extend(package.render_case(&same).claims);
-    used.extend(
-        package
-            .questions
-            .iter()
-            .flat_map(|question| question.claims.iter().cloned()),
-    );
+    used.extend(package.practice.render().1.claims);
+    let tasks = package.practice.tasks.tasks.iter();
+    used.extend(tasks.flat_map(|task| task.claims.iter().cloned()));
+    let questions = package.questions.iter();
+    used.extend(questions.flat_map(|question| question.claims.iter().cloned()));
 
     for claim in &package.claims {
         let id = &claim.id;
@@ -344,6 +380,17 @@ fn check_claims(package: &Package, report: &mut Report) {
                 );
             }
         }
+        report.require(
+            claim.basis == Basis::Abstract
+                || claim.support.iter().any(|support| {
+                    package
+                        .source(&support.source)
+                        .is_some_and(|source| source.read.reached_the_text())
+                }),
+            IssueCode::UnreadSource,
+            FILE,
+            format!("{id} does not rest on an abstract according to its basis, but none of its sources was read in full text."),
+        );
         report.require(
             claim.basis != Basis::Computed
                 || claim
@@ -578,6 +625,392 @@ fn check_toy(package: &Package, report: &mut Report) {
     );
 }
 
+fn check_practice(package: &Package, folder: &Path, report: &mut Report) {
+    const DOCUMENT: &str = "practice/practice.Rmd";
+    const TASKS: &str = "practice/tasks.json";
+    let practice = &package.practice;
+    let (_, text) = practice.render();
+    report.problems(DOCUMENT, "", &practice.problems);
+    report.problems(DOCUMENT, "", &text.problems);
+    if !practice.worksheet.title.is_empty() {
+        // A missing title is reported as a problem of the header.
+        report.length(DOCUMENT, "title", &practice.worksheet.title, 120);
+    }
+    report.require(
+        (350..=1300).contains(&text.words.main),
+        IssueCode::WordCount,
+        DOCUMENT,
+        format!(
+            "{} words outside the code; allowed are 350 to 1300.",
+            text.words.main
+        ),
+    );
+
+    let steps: Vec<_> = practice.worksheet.steps().collect();
+    let count = |kind| steps.iter().filter(|step| step.kind == kind).count();
+    let last_is_own = steps
+        .last()
+        .is_some_and(|step| step.kind == StepKind::OwnData);
+    report.require(
+        count(StepKind::Worked) >= 3
+            && (2..=5).contains(&count(StepKind::Task))
+            && count(StepKind::OwnData) == 1
+            && last_is_own,
+        IssueCode::PracticeMix,
+        DOCUMENT,
+        format!(
+            "Found {} worked steps, {} tasks and {} steps for own data. Needed: at least 3, 2 to 5, and one at the end.",
+            count(StepKind::Worked),
+            count(StepKind::Task),
+            count(StepKind::OwnData)
+        ),
+    );
+
+    let packages = &practice.tasks.packages;
+    report.require(
+        packages.iter().any(|name| name == "data.table")
+            && packages.iter().all(|name| R_PACKAGE.is_match(name)),
+        IssueCode::PracticeTask,
+        TASKS,
+        "packages lists names of packages on CRAN, data.table among them.",
+    );
+    let files: Vec<String> = practice
+        .data
+        .files
+        .iter()
+        .map(|file| file.file.clone())
+        .collect();
+    let mut check_code = |file: &str, place: &str, text: &str, own_data: bool| {
+        let allowed = Allowed {
+            packages,
+            files: (!own_data).then_some(files.as_slice()),
+        };
+        for problem in code::problems(text, allowed) {
+            report.add(IssueCode::PracticeCode, file, format!("{place}: {problem}"));
+        }
+    };
+    for step in &steps {
+        check_code(
+            DOCUMENT,
+            &step.label,
+            &step.code,
+            step.kind == StepKind::OwnData,
+        );
+    }
+    for (label, solution) in &practice.solutions {
+        check_code("practice/solutions.R", label, solution, false);
+    }
+    check_code(
+        "practice/second_route.R",
+        "script",
+        &practice.second_route,
+        false,
+    );
+
+    for step in &steps {
+        report.require(
+            has_blank(&step.code) == (step.kind == StepKind::Task),
+            IssueCode::PracticeTask,
+            DOCUMENT,
+            format!(
+                "{}: tasks contain blanks (____), all other steps are complete.",
+                step.label
+            ),
+        );
+    }
+    for task in &practice.tasks.tasks {
+        check_task(task, report);
+    }
+    let labels = |entries: &[(String, String)]| -> Vec<String> {
+        entries.iter().map(|(label, _)| label.clone()).collect()
+    };
+    let chunks: Vec<String> = practice
+        .tasks
+        .tasks
+        .iter()
+        .map(|task| task.chunk.clone())
+        .collect();
+    report.require(
+        labels(&practice.solutions) == chunks
+            && practice.solutions.iter().all(|(_, code)| !code.is_empty() && !has_blank(code)),
+        IssueCode::PracticeSolution,
+        "practice/solutions.R",
+        "One complete solution is needed under \"## ---- label ----\" for each task, in the order of the tasks.",
+    );
+    report.require(
+        practice.second_route.contains("library(data.table)")
+            && practice.second_route.contains("results"),
+        IssueCode::PracticeSolution,
+        "practice/second_route.R",
+        "The script has to load data.table and create the table results.",
+    );
+    check_data(package, folder, report);
+}
+
+fn check_task(task: &Task, report: &mut Report) {
+    const FILE: &str = "practice/tasks.json";
+    let name = &task.chunk;
+    report.length(FILE, &format!("title of {name}"), &task.title, 80);
+    report.require(
+        (1..=3).contains(&task.hints.len()),
+        IssueCode::Hints,
+        FILE,
+        format!("{name} needs one to three hints."),
+    );
+    report.require(
+        (1..=4).contains(&task.checks.len()),
+        IssueCode::PracticeCheck,
+        FILE,
+        format!("{name} needs one to four checks."),
+    );
+    let mut texts: Vec<(String, &str)> =
+        vec![(format!("explanation of {name}"), &task.explanation)];
+    texts.extend(
+        task.hints
+            .iter()
+            .map(|hint| (format!("hint of {name}"), hint.as_str())),
+    );
+    for check in &task.checks {
+        check_check(name, check, report);
+        let slips = check.slips.iter().flatten();
+        texts.extend(slips.map(|slip| {
+            (
+                format!("feedback of {name} on {}", slip.value),
+                slip.feedback.as_str(),
+            )
+        }));
+    }
+    for (name, text) in texts {
+        report.length(FILE, &name, text, 1500);
+        report.problems(FILE, &name, &render_fragment(text).problems);
+    }
+}
+
+fn check_check(task: &str, check: &Check, report: &mut Report) {
+    const FILE: &str = "practice/tasks.json";
+    let name = format!("{task}, {}", check.label);
+    report.length(
+        FILE,
+        &format!("label of a check of {task}"),
+        &check.label,
+        60,
+    );
+    report.length(FILE, &format!("needs of {name}"), &check.needs, 200);
+    report.length(FILE, &format!("value of {name}"), &check.value, 300);
+    report.require(
+        !check.value.contains('\n') && check.expected.is_finite() && check.tolerance > 0.0,
+        IssueCode::PracticeCheck,
+        FILE,
+        format!(
+            "{name}: the expression has to fit in one line, and the tolerance has to be above zero."
+        ),
+    );
+    for slip in check.slips.iter().flatten() {
+        report.require(
+            (slip.value - check.expected).abs() > 2.0 * check.tolerance,
+            IssueCode::PracticeCheck,
+            FILE,
+            format!(
+                "{name}: the typical error {} is too close to the expected value.",
+                slip.value
+            ),
+        );
+    }
+}
+
+fn check_data(package: &Package, folder: &Path, report: &mut Report) {
+    const FILE: &str = "practice/data.json";
+    let described = &package.practice.data.files;
+    let files = read_files(folder, &mut Vec::new());
+    let present: BTreeSet<&str> = files
+        .keys()
+        .filter_map(|name| {
+            name.strip_prefix("practice/")
+                .filter(|_| Package::is_data(name))
+        })
+        .collect();
+    let named: BTreeSet<&str> = described.iter().map(|file| file.file.as_str()).collect();
+    report.require(
+        !named.is_empty() && named == present && named.len() == described.len(),
+        IssueCode::PracticeData,
+        FILE,
+        "Every file in practice/data/ needs exactly one entry, and at least one file is needed.",
+    );
+    for file in described {
+        check_data_file(
+            package,
+            file,
+            files.get(&format!("practice/{}", file.file)),
+            report,
+        );
+    }
+}
+
+fn check_data_file(
+    package: &Package,
+    file: &DataFile,
+    content: Option<&Vec<u8>>,
+    report: &mut Report,
+) {
+    const FILE: &str = "practice/data.json";
+    let name = &file.file;
+    report.length(FILE, &format!("title of {name}"), &file.title, 200);
+    report.length(FILE, &format!("licence of {name}"), &file.licence, 300);
+    report.length(
+        FILE,
+        &format!("preparation of {name}"),
+        &file.preparation,
+        1500,
+    );
+    report.date(FILE, &format!("retrieved of {name}"), &file.retrieved);
+    for variable in &file.variables {
+        report.length(
+            FILE,
+            &format!("description of {}", variable.name),
+            &variable.description,
+            300,
+        );
+    }
+    report.require(
+        package.source(&file.source).is_some_and(|source| {
+            source.kind == SourceKind::Data && source.open && source.read != ReadDepth::NotRead
+        }),
+        IssueCode::PracticeData,
+        FILE,
+        format!("{name} needs an open source of the type data whose documentation was read."),
+    );
+    let Some(text) = content.and_then(|content| std::str::from_utf8(content).ok()) else {
+        return;
+    };
+    let mut lines = text.lines();
+    let header: Vec<&str> = lines
+        .next()
+        .unwrap_or("")
+        .split(',')
+        .map(|column| column.trim_matches('"'))
+        .collect();
+    let rows = lines.filter(|line| !line.is_empty()).count();
+    report.require(
+        header
+            .iter()
+            .copied()
+            .eq(file.variables.iter().map(|variable| variable.name.as_str()))
+            && rows == file.rows,
+        IssueCode::PracticeData,
+        FILE,
+        format!(
+            "{name} has {rows} rows and the columns {}. The entry has to state the same.",
+            header.join(", ")
+        ),
+    );
+}
+
+fn check_reviews(package: &Package, report: &mut Report) {
+    const FILE: &str = "reviews.json";
+    let Some(reviews) = &package.reviews else {
+        report.add(
+            IssueCode::ReviewReviewer,
+            FILE,
+            "The independent review is missing.",
+        );
+        return;
+    };
+    report.require(
+        reviews
+            .reviewers
+            .iter()
+            .map(|reviewer| reviewer.id)
+            .eq(Perspective::ALL),
+        IssueCode::ReviewReviewer,
+        FILE,
+        "Three reviewers are needed in this order: learner, teaching, method.",
+    );
+    for reviewer in &reviews.reviewers {
+        let name = format!("{:?}", reviewer.id).to_lowercase();
+        report.date(FILE, "completed", &reviewer.completed);
+        report.length(
+            FILE,
+            &format!("approach ({name})"),
+            &reviewer.approach,
+            1500,
+        );
+        report.length(FILE, &format!("verdict ({name})"), &reviewer.verdict, 1500);
+        report.require(
+            reviewer.independent && reviewer.approved,
+            IssueCode::ReviewReviewer,
+            FILE,
+            format!("The reviewer \"{name}\" has to be independent and to approve the package."),
+        );
+        report.require(
+            reviewer.content == package.content,
+            IssueCode::ReviewOutdated,
+            FILE,
+            format!(
+                "The content has changed since the reviewer \"{name}\" judged it. Its checksum is {}.",
+                package.content
+            ),
+        );
+    }
+
+    for artifact in Artifact::ALL {
+        for criterion in ReviewCriterion::ALL {
+            check_ratings(reviews, artifact, criterion, report);
+        }
+    }
+
+    for (index, finding) in reviews.findings.iter().enumerate() {
+        let id = &finding.id;
+        report.length(FILE, &format!("text of {id}"), &finding.finding, 1500);
+        report.require(
+            *id == format!("F{}", index + 1)
+                && finding.criterion.reviewer() == finding.reviewer
+                && finding.criterion.applies_to(finding.artifact)
+                && !finding.resolution.trim().is_empty()
+                && finding.settled,
+            IssueCode::ReviewFinding,
+            FILE,
+            format!("{id}: findings are numbered F1, F2 and so on, fit their reviewer and artifact, state a resolution, and are settled by the reviewer."),
+        );
+    }
+}
+
+fn check_ratings(
+    reviews: &Reviews,
+    artifact: Artifact,
+    criterion: ReviewCriterion,
+    report: &mut Report,
+) {
+    const FILE: &str = "reviews.json";
+    let ratings: Vec<_> = reviews
+        .ratings
+        .iter()
+        .filter(|rating| rating.artifact == artifact && rating.criterion == criterion)
+        .collect();
+    let expected = usize::from(criterion.applies_to(artifact));
+    report.require(
+        ratings.len() == expected,
+        IssueCode::ReviewRating,
+        FILE,
+        format!(
+            "Found {} ratings of {criterion:?} for {artifact:?}, but {expected} are needed.",
+            ratings.len()
+        ),
+    );
+    let required = criterion.required_rating();
+    for rating in ratings {
+        report.length(FILE, "reason of a rating", &rating.reason, 1000);
+        report.require(
+            (required..=4).contains(&rating.rating),
+            IssueCode::ReviewRating,
+            FILE,
+            format!(
+                "{criterion:?} of {artifact:?} is rated {}; a release needs at least {required} of 4.",
+                rating.rating
+            ),
+        );
+    }
+}
+
 fn check_briefing(text: &str, report: &mut Report) {
     let headings: Vec<&str> = text
         .lines()
@@ -586,11 +1019,11 @@ fn check_briefing(text: &str, report: &mut Report) {
         .collect();
     let words = count_words(text);
     report.require(
-        headings == BRIEFING_SECTIONS && (300..=900).contains(&words),
+        headings == BRIEFING_SECTIONS && (350..=1100).contains(&words),
         IssueCode::TutorBriefing,
         "tutor.md",
         format!(
-            "The briefing needs the sections {} in this order and 300 to 900 words; it has {words}.",
+            "The briefing needs the sections {} in this order and 350 to 1100 words; it has {words}.",
             BRIEFING_SECTIONS.map(|section| section.trim_start_matches("## ")).join(", ")
         ),
     );

@@ -6,6 +6,7 @@
 mod commands;
 mod error;
 mod git;
+mod practice;
 mod process;
 mod protocol;
 mod state;
@@ -13,7 +14,7 @@ mod tutor;
 mod views;
 
 use state::AppState;
-use tauri::Manager;
+use tauri::{Manager, RunEvent};
 use tauri_plugin_window_state::StateFlags;
 
 fn main() {
@@ -57,6 +58,18 @@ fn main() {
             commands::reveal_rubric,
             commands::mark_own_text,
             commands::save_recall,
+            commands::open_practice,
+            commands::save_code,
+            commands::practice_status,
+            commands::install_packages,
+            commands::run_step,
+            commands::stop_step,
+            commands::restart_r,
+            commands::open_task_hint,
+            commands::open_solution,
+            commands::save_practice,
+            commands::choose_data_file,
+            commands::r_status,
             commands::tutor_status,
             commands::conversation,
             commands::ask_tutor,
@@ -66,6 +79,16 @@ fn main() {
             commands::open_link,
             commands::open_data_folder,
         ])
-        .run(tauri::generate_context!())
-        .expect("the window system has to be available");
+        .build(tauri::generate_context!())
+        .expect("the window system has to be available")
+        .run(|app, event| {
+            // R would otherwise go on working after the window has closed.
+            if let RunEvent::Exit = event {
+                let state = app.state::<AppState>();
+                state.stop(practice::PRACTICE);
+                tauri::async_runtime::block_on(async {
+                    practice::end(&mut *state.practice.lock().await).await;
+                });
+            }
+        });
 }

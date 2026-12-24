@@ -1,4 +1,4 @@
-"""Rules of the Primer package format (version 1).
+"""Rules of the Primer package format (version 2).
 
 The module reads a package folder and checks it against `references/package-format.md`. The
 application contains the same rules in Rust. Both use the same problem codes, and the examples in
@@ -17,6 +17,18 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from practice_format import (
+    BLANK,
+    OWN_DATA,
+    TASK,
+    WORKED,
+    Worksheet,
+    code_problems,
+    read_sections,
+    read_worksheet,
+)
+
+FORMAT_VERSION = 2
 FILES = [
     "package.json",
     "explainer.md",
@@ -25,17 +37,80 @@ FILES = [
     "toy/reference.json",
     "case.md",
     "quiz.json",
+    "practice/practice.Rmd",
+    "practice/tasks.json",
+    "practice/solutions.R",
+    "practice/second_route.R",
+    "practice/data.json",
     "sources.json",
     "claims.json",
     "tutor.md",
     "verification.json",
 ]
+FOLDERS = {"", "toy", "figures", "practice", "practice/data"}
 IGNORED_FILES = {"desktop.ini", "Thumbs.db", ".DS_Store"}
 MAX_FILE_BYTES = 1024 * 1024
 MAX_PACKAGE_BYTES = 5 * 1024 * 1024
-BRIEFING_SECTIONS = ["## Misunderstandings", "## Other explanations", "## Toy example", "## Limits"]
+BRIEFING_SECTIONS = [
+    "## Misunderstandings",
+    "## Other explanations",
+    "## Toy example",
+    "## R practice",
+    "## Limits",
+]
 VERIFICATION_STEPS = ["identity", "support", "numbers", "quiz", "structure"]
 BLOCK_TYPES = {"formal", "example", "pitfall", "check"}
+
+# Issues that only say that an important source is missing. Such a package is locked and otherwise fine.
+LOCK_CODES = {"missing-full-text", "source-mix"}
+
+REQUIRED_KINDS = [
+    ({"textbook", "handbook"}, "textbook or handbook"),
+    ({"methods"}, "methods paper"),
+    ({"teaching", "software"}, "teaching resource or software documentation"),
+    ({"application", "policy"}, "application or policy document"),
+]
+
+# Records about the package. They change after the reviewers have judged the content.
+RECORDS = {"verification.json", "reviews.json", "seal.json"}
+
+
+@dataclass(frozen=True)
+class Criterion:
+    """A criterion of the independent review. `references/review.md` explains the ratings."""
+
+    reviewer: str
+    artifacts: tuple[str, ...]
+    required: int = 3
+
+
+REVIEWERS = ("learner", "teaching", "method")
+PARTS = ("explainer", "toy", "case", "quiz", "practice")
+WHOLE = ("package",)
+ARTIFACTS = PARTS + WHOLE
+CRITERIA = {
+    "clarity": Criterion("learner", PARTS),
+    "level": Criterion("learner", PARTS),
+    "engagement": Criterion("learner", PARTS),
+    "pace": Criterion("learner", WHOLE),
+    "didactic_quality": Criterion("teaching", PARTS),
+    "teaching_practice": Criterion("teaching", PARTS),
+    "coherence": Criterion("teaching", PARTS),
+    "accessibility": Criterion("teaching", PARTS),
+    "assessment": Criterion("teaching", ("quiz", "practice")),
+    "alignment": Criterion("teaching", WHOLE),
+    "focus": Criterion("teaching", WHOLE),
+    "transfer": Criterion("teaching", WHOLE),
+    "self_regulation": Criterion("teaching", WHOLE),
+    "tutoring": Criterion("teaching", WHOLE),
+    # The learner cannot notice errors, so facts and evidence have to be flawless.
+    "correctness": Criterion("method", PARTS, required=4),
+    "evidence": Criterion("method", PARTS, required=4),
+    "method_rigour": Criterion("method", PARTS),
+    "code_transparency": Criterion("method", ("toy", "practice")),
+    "depth": Criterion("method", WHOLE),
+    "responsibility": Criterion("method", WHOLE),
+}
 
 
 @dataclass(frozen=True)
@@ -86,7 +161,7 @@ SCHEMAS: dict[str, object] = {
         "language": str,
         "created": str,
         "learner": {"level": OneOf(("new", "rusty", "experienced")), "note": str},
-        "minutes": {"explainer": int, "toy": int, "case": int, "quiz": int},
+        "minutes": {"explainer": int, "toy": int, "case": int, "quiz": int, "practice": int},
         "goals": [{"id": str, "text": str}],
         "prerequisites": [{"term": str, "explanation": str}],
         "scope": {"includes": [str], "excludes": [{"topic": str, "reason": str}]},
@@ -124,8 +199,10 @@ SCHEMAS: dict[str, object] = {
                         "application",
                         "policy",
                         "software",
+                        "data",
                     )
                 ),
+                "key": bool,
                 "authors": [str],
                 "year": int,
                 "title": str,
@@ -181,6 +258,76 @@ SCHEMAS: dict[str, object] = {
             }
         ],
         "open_points": [str],
+    },
+    "practice/tasks.json": {
+        "packages": [str],
+        "tasks": [
+            {
+                "chunk": str,
+                "title": str,
+                "goal": str,
+                "hints": [str],
+                "checks": [
+                    {
+                        "label": str,
+                        "value": str,
+                        "needs": str,
+                        "expected": NUMBER,
+                        "tolerance": NUMBER,
+                        "slips": Optional_([{"value": NUMBER, "feedback": str}]),
+                    }
+                ],
+                "explanation": str,
+                "claims": [str],
+            }
+        ],
+    },
+    "practice/data.json": {
+        "files": [
+            {
+                "file": str,
+                "title": str,
+                "source": str,
+                "licence": str,
+                "retrieved": str,
+                "rows": int,
+                "preparation": str,
+                "variables": [{"name": str, "description": str}],
+            }
+        ]
+    },
+    "reviews.json": {
+        "reviewers": [
+            {
+                "id": OneOf(REVIEWERS),
+                "independent": bool,
+                "completed": str,
+                "content": str,
+                "approach": str,
+                "verdict": str,
+                "approved": bool,
+            }
+        ],
+        "ratings": [
+            {
+                "artifact": OneOf(ARTIFACTS),
+                "criterion": OneOf(tuple(CRITERIA)),
+                "rating": int,
+                "reason": str,
+            }
+        ],
+        "findings": [
+            {
+                "id": str,
+                "reviewer": OneOf(REVIEWERS),
+                "artifact": OneOf(ARTIFACTS),
+                "criterion": OneOf(tuple(CRITERIA)),
+                "severity": OneOf(("serious", "minor")),
+                "finding": str,
+                "resolution": str,
+                "settled": bool,
+            }
+        ],
     },
     "toy/reference.json": {
         "tolerance": NUMBER,
@@ -245,8 +392,11 @@ def is_number(value: object) -> bool:
 # Text dialect
 # ------------------------------------------------------------------------------------------------
 
-CLAIM_LIST = re.compile(r"\{(C[1-9]\d*(?: C[1-9]\d*)*)\}")
-CLAIM_ANYWHERE = re.compile(r"\{(C[1-9]\d*(?:[ ,;]+C[1-9]\d*)*)\}")
+# Pandoc needs a dot before each identifier, so both forms are read.
+CLAIM_LIST = re.compile(r"\{(\.?C[1-9]\d*(?: \.?C[1-9]\d*)*)\}")
+CLAIM_ANYWHERE = re.compile(r"\{(\.?C[1-9]\d*(?:[ ,;]+\.?C[1-9]\d*)*)\}")
+UNDOTTED = re.compile(r"\]\{(?:C\d|[^}\n]* C\d)")
+OTHER_BLOCK = re.compile(r"^\s*:::+\s*(formal|example|pitfall)\b", re.MULTILINE)
 RAW_HTML = re.compile(
     r"<(?:[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?|/[A-Za-z][A-Za-z0-9-]*\s*|!--.*?--|![A-Za-z][^>]*|\?.*?\?)>",
     re.DOTALL,
@@ -280,15 +430,32 @@ def count_words(text: str) -> int:
     return len(WORD.findall(text))
 
 
-def read_document(source: str) -> Document:
-    """Reads `explainer.md` or `case.md`."""
+def read_document(*sources: str) -> Document:
+    """Reads `explainer.md` or `case.md`, or all texts between the code cells of a practice."""
     document = Document()
-    for kind, text in split_blocks(source, document):
-        if kind == "formal":
-            document.words_formal += count_words(text)
-        else:
-            document.words_main += count_words(text)
-        read_text(text, document, fragment=False)
+    for source in sources:
+        for kind, text in split_blocks(source, document):
+            if kind == "formal":
+                document.words_formal += count_words(text)
+            else:
+                document.words_main += count_words(text)
+            read_text(text, document, fragment=False)
+    return document
+
+
+def read_practice_text(sheet: Worksheet) -> Document:
+    """Reads the texts of the practice, which Pandoc has to understand as well."""
+    document = read_document(*sheet.texts)
+    for text in sheet.texts:
+        for found in UNDOTTED.finditer(text):
+            message = f"In practice.Rmd, a dot precedes each identifier, as in {{.C3}}: {found[0]}"
+            document.problems.append(("passage", message))
+        for found in OTHER_BLOCK.finditer(text):
+            message = f"practice.Rmd can only contain blocks of the type check: {found[1]}"
+            document.problems.append(("block", message))
+    for image in document.images:
+        message = f"practice.Rmd cannot contain images; its code draws the plots: {image}"
+        document.problems.append(("image", message))
     return document
 
 
@@ -418,7 +585,8 @@ def read_text(source: str, document: Document, *, fragment: bool) -> None:
                     if fragment:
                         problem("passage", "This text cannot contain supported passages.")
                     spans.append((start, found.end()))
-                    for claim in found[1].split(" "):
+                    for name in found[1].split(" "):
+                        claim = name.removeprefix(".")
                         if claim not in document.claims:
                             document.claims.append(claim)
                 position = found.end()
@@ -532,15 +700,38 @@ class Package:
     data: dict[str, dict]
     explainer: Document
     case: Document
+    worksheet: Worksheet
+    practice: Document
+
+    @property
+    def tasks(self) -> list[dict]:
+        """Tasks of the practice."""
+        return self.data["practice/tasks.json"]["tasks"]
+
+    @property
+    def taught_claims(self) -> set[str]:
+        """Statements that the learner is supposed to take away."""
+        return {
+            *self.explainer.claims,
+            *self.practice.claims,
+            *(claim for task in self.tasks for claim in task["claims"]),
+            *(claim for question in self.data["quiz.json"]["questions"] for claim in question["claims"]),
+        }
 
 
 def belongs_to_format(name: str) -> bool:
     """Whether a path belongs to the package format."""
     return (
         name in FILES
-        or name == "seal.json"
+        or name in {"reviews.json", "seal.json"}
         or re.fullmatch(r"figures/[^./\\][^/\\]*\.(?:svg|png)", name) is not None
+        or is_data(name)
     )
+
+
+def is_data(name: str) -> bool:
+    """Whether a path leads to a data file of the practice."""
+    return re.fullmatch(r"practice/data/[^./\\][^/\\]*\.csv", name) is not None
 
 
 def read_files(folder: Path) -> tuple[dict[str, bytes], list[Issue]]:
@@ -550,10 +741,10 @@ def read_files(folder: Path) -> tuple[dict[str, bytes], list[Issue]]:
     total = 0
     for path in sorted(folder.rglob("*")):
         name = path.relative_to(folder).as_posix()
-        if path.name in IGNORED_FILES or (path.is_dir() and name in {"toy", "figures"}):
+        if path.name in IGNORED_FILES or (path.is_dir() and name in FOLDERS):
             continue
         parent = name.rpartition("/")[0]
-        if parent not in {"", "toy", "figures"}:
+        if parent not in FOLDERS:
             continue  # the unexpected folder itself is reported
         if path.is_symlink() or not path.is_file() or not belongs_to_format(name):
             issues.append(Issue("unexpected-file", name, "This file is not part of the package format."))
@@ -572,6 +763,9 @@ def read_files(folder: Path) -> tuple[dict[str, bytes], list[Issue]]:
 def load(folder: Path) -> tuple[Package | None, list[Issue]]:
     """Reads a package. It is None if a file cannot be read or a reference leads nowhere."""
     files, issues = read_files(folder)
+    version_issue = check_version(files)
+    if version_issue:
+        return None, [version_issue]
     reported = {issue.file for issue in issues}
     for name in FILES:
         if name not in files and name not in reported:
@@ -580,7 +774,7 @@ def load(folder: Path) -> tuple[Package | None, list[Issue]]:
     texts: dict[str, str] = {}
     data: dict[str, dict] = {}
     for name, content in files.items():
-        if name.startswith("figures/"):
+        if name.startswith("figures/") or is_data(name):
             continue
         try:
             text = content.decode("utf-8")
@@ -608,6 +802,7 @@ def load(folder: Path) -> tuple[Package | None, list[Issue]]:
     if issues:
         return None, issues
 
+    worksheet = read_worksheet(texts["practice/practice.Rmd"])
     package = Package(
         folder,
         files,
@@ -615,9 +810,27 @@ def load(folder: Path) -> tuple[Package | None, list[Issue]]:
         data,
         read_document(texts["explainer.md"]),
         read_document(texts["case.md"]),
+        worksheet,
+        read_practice_text(worksheet),
     )
     issues = check_id(package) + check_references(package)
     return (None, issues) if issues else (package, [])
+
+
+def check_version(files: dict[str, bytes]) -> Issue | None:
+    """Packages of another version have other files and fields, so one message has to be enough."""
+    try:
+        version = json.loads(files["package.json"].decode("utf-8"))["format_version"]
+    except (KeyError, TypeError, ValueError):
+        return None
+    if version == FORMAT_VERSION or not isinstance(version, int) or version < 0:
+        return None
+    message = (
+        "This package needs a newer version of Primer."
+        if version > FORMAT_VERSION
+        else "This package was made for an older version of Primer. Ask Claude to bring it up to date."
+    )
+    return Issue("manifest-format", "package.json", message)
 
 
 def is_valid_id(identifier: str) -> bool:
@@ -693,11 +906,39 @@ def check_references(package: Package) -> list[Issue]:
         part, _, section = question["review"].partition("#")
         if part not in documents or section not in documents[part].sections:
             unknown("quiz.json", f'{identifier} refers to the unknown section "{question["review"]}".')
+    check_practice_references(package, goal_ids, source_ids, claim_ids, unknown)
     for question in questions:
         message = field_problem(question)
         if message:
             issues.append(Issue("question-fields", "quiz.json", f"{question['id']}: {message}"))
     return issues
+
+
+def check_practice_references(package: Package, goals: set, sources: set, claims: set, unknown) -> None:
+    """Checks what the parts of the practice refer to. Tasks and cells belong together."""
+    file = "practice/tasks.json"
+    for claim in package.practice.claims:
+        if claim not in claims:
+            unknown("practice/practice.Rmd", f"The text refers to the unknown statement {claim}.")
+    cells = [step.label for step in package.worksheet.steps if step.kind == TASK]
+    tasks = [task["chunk"] for task in package.tasks]
+    if cells != tasks:
+        unknown(
+            file,
+            f"The tasks ({', '.join(tasks)}) have to match the tasks in practice.Rmd ({', '.join(cells)}).",
+        )
+    for task in package.tasks:
+        if task["goal"] not in goals:
+            unknown(file, f"{task['chunk']} refers to the unknown goal {task['goal']}.")
+        for claim in task["claims"]:
+            if claim not in claims:
+                unknown(file, f"{task['chunk']} refers to the unknown statement {claim}.")
+    for entry in package.data["practice/data.json"]["files"]:
+        if entry["source"] not in sources:
+            unknown(
+                "practice/data.json",
+                f"{entry['file']} refers to the unknown source {entry['source']}.",
+            )
 
 
 def field_problem(question: dict) -> str | None:
@@ -770,8 +1011,15 @@ class Report:
         self.require(valid, "date", file, f'{name} is not a valid date: "{text}"')
 
 
-def validate(folder: Path | str, *, with_seal: bool = True) -> list[Issue]:
-    """Checks a package folder against all rules."""
+DRAFT, REVIEWED, SEALED = "draft", "reviewed", "sealed"
+
+
+def validate(folder: Path | str, stage: str = SEALED) -> list[Issue]:
+    """Checks a package folder against all rules.
+
+    A draft needs no review and no seal. A reviewed package needs the review, a sealed one both. A
+    package that waits for an important source counts as a draft at every stage.
+    """
     package, issues = load(Path(folder))
     if package is None:
         return issues
@@ -782,9 +1030,13 @@ def validate(folder: Path | str, *, with_seal: bool = True) -> list[Issue]:
     check_claims(package, report)
     check_quiz(package, report)
     check_toy(package, report)
+    check_practice(package, report)
     check_briefing(package.texts["tutor.md"], report)
     check_verification(package.data["verification.json"], report)
-    if with_seal:
+    locked = check_missing_sources(package, report)
+    if stage != DRAFT and not locked:
+        check_reviews(package, report)
+    if stage == SEALED and not locked:
         check_seal(package, report)
     return report.issues
 
@@ -792,10 +1044,10 @@ def validate(folder: Path | str, *, with_seal: bool = True) -> list[Issue]:
 def check_manifest(manifest: dict, report: Report) -> None:
     file = "package.json"
     report.require(
-        manifest["format"] == "primer-package" and manifest["format_version"] == 1,
+        manifest["format"] == "primer-package" and manifest["format_version"] == FORMAT_VERSION,
         "manifest-format",
         file,
-        'format must be "primer-package" and format_version must be 1.',
+        f'format must be "primer-package" and format_version must be {FORMAT_VERSION}.',
     )
     report.require(
         VERSION.fullmatch(manifest["version"]) is not None,
@@ -809,12 +1061,19 @@ def check_manifest(manifest: dict, report: Report) -> None:
     report.length(file, "language", manifest["language"], 20)
     report.length(file, "learner.note", manifest["learner"]["note"], 300)
     report.date(file, "created", manifest["created"])
-    minutes = list(manifest["minutes"].values())
+    practice = manifest["minutes"]["practice"]
+    minutes = [value for part, value in manifest["minutes"].items() if part != "practice"]
     report.require(
         40 <= sum(minutes) <= 80 and all(part > 0 for part in minutes),
         "minutes",
         file,
-        f"The parts take {sum(minutes)} minutes; 40 to 80 are allowed.",
+        f"The parts from the explainer to the quiz take {sum(minutes)} minutes; 40 to 80 are allowed.",
+    )
+    report.require(
+        15 <= practice <= 45,
+        "minutes",
+        file,
+        f"The practice takes {practice} minutes; 15 to 45 are allowed.",
     )
     goals = manifest["goals"]
     report.require(
@@ -890,23 +1149,54 @@ def check_sources(sources: list[dict], report: Report) -> None:
             file,
             f"{identifier} needs a DOI such as 10.1000/xyz or an address that starts with https://.",
         )
+
+
+def reached_the_text(source: dict) -> bool:
+    """Whether the text itself was read, at least where the package relies on it."""
+    return source["read"] in ("full_text", "part")
+
+
+def missing_sources(package: Package) -> list[tuple[dict, list[str]]]:
+    """Important sources that have not been read in full text, each with the reasons."""
+    taught = package.taught_claims
+    missing = []
+    for source in package.data["sources.json"]["sources"]:
+        if reached_the_text(source):
+            continue
+        reasons = [source["used_for"]] if source["key"] else []
+        statements = [
+            claim["id"]
+            for claim in package.data["claims.json"]["claims"]
+            if claim["basis"] == "abstract"
+            and any(support["source"] == source["id"] for support in claim["support"])
+            and (claim["kind"] in ("definition", "position") or claim["id"] in taught)
+        ]
+        if statements:
+            reasons.append(f"Statements that rest on its abstract: {', '.join(statements)}")
+        if reasons:
+            missing.append((source, reasons))
+    return missing
+
+
+def check_missing_sources(package: Package, report: Report) -> bool:
+    """Reports important sources that are missing and returns whether there are any."""
+    file = "sources.json"
+    before = len(report.issues)
+    for source, reasons in missing_sources(package):
+        message = f"{source['id']} is needed in full text. {' '.join(reasons)}"
+        report.add("missing-full-text", file, message)
+    sources = package.data["sources.json"]["sources"]
     read = {source["type"] for source in sources if source["read"] != "not_read"}
-    for kinds, name in [
-        ({"textbook", "handbook"}, "textbook or handbook"),
-        ({"methods"}, "methods paper"),
-        ({"teaching", "software"}, "teaching resource or software documentation"),
-        ({"application", "policy"}, "application or policy document"),
-    ]:
+    for kinds, name in REQUIRED_KINDS:
         report.require(bool(read & kinds), "source-mix", file, f"The package has no {name} that was read.")
+    return len(report.issues) > before
 
 
 def check_claims(package: Package, report: Report) -> None:
     file = "claims.json"
     claims = package.data["claims.json"]["claims"]
-    reading = {source["id"]: source["read"] for source in package.data["sources.json"]["sources"]}
-    used = set(package.explainer.claims) | set(package.case.claims)
-    for question in package.data["quiz.json"]["questions"]:
-        used.update(question["claims"])
+    sources = {source["id"]: source for source in package.data["sources.json"]["sources"]}
+    used = package.taught_claims | set(package.case.claims)
     for claim in claims:
         identifier = claim["id"]
         report.length(file, f"text of {identifier}", claim["text"], 500)
@@ -919,11 +1209,19 @@ def check_claims(package: Package, report: Report) -> None:
         )
         for support in claim["support"]:
             report.require(
-                reading[support["source"]] != "not_read",
+                sources[support["source"]]["read"] != "not_read",
                 "unread-source",
                 file,
                 f"{identifier} rests on {support['source']}, which was not read.",
             )
+        report.require(
+            claim["basis"] == "abstract"
+            or any(reached_the_text(sources[support["source"]]) for support in claim["support"]),
+            "unread-source",
+            file,
+            f"{identifier} does not rest on an abstract according to its basis, but none of its sources "
+            "was read in full text.",
+        )
         report.require(
             claim["basis"] != "computed" or bool(claim.get("note", "").strip()),
             "computed-note",
@@ -1084,15 +1382,241 @@ def check_toy(package: Package, report: Report) -> None:
     )
 
 
+R_PACKAGE = re.compile(r"[A-Za-z][A-Za-z0-9.]*")
+
+
+def check_practice(package: Package, report: Report) -> None:
+    document, tasks_file = "practice/practice.Rmd", "practice/tasks.json"
+    sheet, text = package.worksheet, package.practice
+    for problem in sheet.problems:
+        report.add("practice-chunk", document, problem)
+    for code, message in text.problems:
+        report.add(code, document, message)
+    if sheet.title:  # a missing title is a problem of the header
+        report.length(document, "title", sheet.title, 120)
+    report.require(
+        350 <= text.words_main <= 1300,
+        "word-count",
+        document,
+        f"{text.words_main} words outside the code; allowed are 350 to 1300.",
+    )
+
+    steps = sheet.steps
+    count = {kind: sum(step.kind == kind for step in steps) for kind in (WORKED, TASK, OWN_DATA)}
+    report.require(
+        count[WORKED] >= 3
+        and 2 <= count[TASK] <= 5
+        and count[OWN_DATA] == 1
+        and steps[-1].kind == OWN_DATA,
+        "practice-mix",
+        document,
+        f"Found {count[WORKED]} worked steps, {count[TASK]} tasks and {count[OWN_DATA]} steps for own "
+        "data. Needed: at least 3, 2 to 5, and one at the end.",
+    )
+
+    packages = package.data[tasks_file]["packages"]
+    report.require(
+        "data.table" in packages and all(R_PACKAGE.fullmatch(name) for name in packages),
+        "practice-task",
+        tasks_file,
+        "packages lists names of packages on CRAN, data.table among them.",
+    )
+    files = [entry["file"] for entry in package.data["practice/data.json"]["files"]]
+    solutions = read_sections(package.texts["practice/solutions.R"])
+    second_route = package.texts["practice/second_route.R"]
+    scripts = [
+        *((document, step.label, step.code, None if step.kind == OWN_DATA else files) for step in steps),
+        *(("practice/solutions.R", label, solution, files) for label, solution in solutions),
+        ("practice/second_route.R", "script", second_route, files),
+    ]
+    for file, place, code, allowed in scripts:
+        for problem in code_problems(code, packages, allowed):
+            report.add("practice-code", file, f"{place}: {problem}")
+
+    for step in steps:
+        report.require(
+            (BLANK in step.code) == (step.kind == TASK),
+            "practice-task",
+            document,
+            f"{step.label}: tasks contain blanks (____), all other steps are complete.",
+        )
+    for task in package.tasks:
+        check_task(task, report)
+    report.require(
+        [label for label, _ in solutions] == [task["chunk"] for task in package.tasks]
+        and all(code and BLANK not in code for _, code in solutions),
+        "practice-solution",
+        "practice/solutions.R",
+        'One complete solution is needed under "## ---- label ----" for each task, in the order of the '
+        "tasks.",
+    )
+    report.require(
+        "library(data.table)" in second_route and "results" in second_route,
+        "practice-solution",
+        "practice/second_route.R",
+        "The script has to load data.table and create the table results.",
+    )
+    check_data(package, report)
+
+
+def check_task(task: dict, report: Report) -> None:
+    file = "practice/tasks.json"
+    name = task["chunk"]
+    report.length(file, f"title of {name}", task["title"], 80)
+    report.require(1 <= len(task["hints"]) <= 3, "hints", file, f"{name} needs one to three hints.")
+    report.require(
+        1 <= len(task["checks"]) <= 4, "practice-check", file, f"{name} needs one to four checks."
+    )
+    texts = [
+        (f"explanation of {name}", task["explanation"]),
+        *((f"hint of {name}", hint) for hint in task["hints"]),
+    ]
+    for check in task["checks"]:
+        place = f"{name}, {check['label']}"
+        expected, tolerance = check["expected"], check["tolerance"]
+        report.length(file, f"label of a check of {name}", check["label"], 60)
+        report.length(file, f"needs of {place}", check["needs"], 200)
+        report.length(file, f"value of {place}", check["value"], 300)
+        report.require(
+            "\n" not in check["value"] and tolerance > 0,
+            "practice-check",
+            file,
+            f"{place}: the expression has to fit in one line, and the tolerance has to be above zero.",
+        )
+        for slip in check.get("slips", []):
+            report.require(
+                abs(slip["value"] - expected) > 2 * tolerance,
+                "practice-check",
+                file,
+                f"{place}: the typical error {slip['value']} is too close to the expected value.",
+            )
+            texts.append((f"feedback of {name} on {slip['value']}", slip["feedback"]))
+    for place, text in texts:
+        report.length(file, place, text, 1500)
+        for code, message in fragment_problems(text):
+            report.add(code, file, f"{place}: {message}")
+
+
+def check_data(package: Package, report: Report) -> None:
+    file = "practice/data.json"
+    entries = package.data[file]["files"]
+    present = {name.removeprefix("practice/") for name in package.files if is_data(name)}
+    named = [entry["file"] for entry in entries]
+    report.require(
+        bool(named) and set(named) == present and len(set(named)) == len(named),
+        "practice-data",
+        file,
+        "Every file in practice/data/ needs exactly one entry, and at least one file is needed.",
+    )
+    sources = {source["id"]: source for source in package.data["sources.json"]["sources"]}
+    for entry in entries:
+        name = entry["file"]
+        report.length(file, f"title of {name}", entry["title"], 200)
+        report.length(file, f"licence of {name}", entry["licence"], 300)
+        report.length(file, f"preparation of {name}", entry["preparation"], 1500)
+        report.date(file, f"retrieved of {name}", entry["retrieved"])
+        for variable in entry["variables"]:
+            report.length(file, f"description of {variable['name']}", variable["description"], 300)
+        source = sources[entry["source"]]
+        report.require(
+            source["type"] == "data" and source["open"] and source["read"] != "not_read",
+            "practice-data",
+            file,
+            f"{name} needs an open source of the type data whose documentation was read.",
+        )
+        content = package.files.get(f"practice/{name}")
+        if content is None:
+            continue
+        header, *lines = content.decode("utf-8").split("\n")
+        columns = [column.strip('"') for column in header.split(",")]
+        rows = sum(line != "" for line in lines)
+        report.require(
+            columns == [variable["name"] for variable in entry["variables"]] and rows == entry["rows"],
+            "practice-data",
+            file,
+            f"{name} has {rows} rows and the columns {', '.join(columns)}. The entry has to state the same.",
+        )
+
+
+def check_reviews(package: Package, report: Report) -> None:
+    file = "reviews.json"
+    reviews = package.data.get(file)
+    if reviews is None:
+        report.add("review-reviewer", file, "The independent review is missing.")
+        return
+    report.require(
+        tuple(reviewer["id"] for reviewer in reviews["reviewers"]) == REVIEWERS,
+        "review-reviewer",
+        file,
+        "Three reviewers are needed in this order: learner, teaching, method.",
+    )
+    content = content_checksum(package.files)
+    for reviewer in reviews["reviewers"]:
+        name = reviewer["id"]
+        report.date(file, "completed", reviewer["completed"])
+        report.length(file, f"approach ({name})", reviewer["approach"], 1500)
+        report.length(file, f"verdict ({name})", reviewer["verdict"], 1500)
+        report.require(
+            reviewer["independent"] and reviewer["approved"],
+            "review-reviewer",
+            file,
+            f'The reviewer "{name}" has to be independent and to approve the package.',
+        )
+        report.require(
+            reviewer["content"] == content,
+            "review-outdated",
+            file,
+            f'The content has changed since the reviewer "{name}" judged it. Its checksum is {content}.',
+        )
+    for artifact in ARTIFACTS:
+        for name, criterion in CRITERIA.items():
+            ratings = [
+                rating
+                for rating in reviews["ratings"]
+                if rating["artifact"] == artifact and rating["criterion"] == name
+            ]
+            expected = int(artifact in criterion.artifacts)
+            report.require(
+                len(ratings) == expected,
+                "review-rating",
+                file,
+                f"Found {len(ratings)} ratings of {name} for {artifact}, but {expected} are needed.",
+            )
+            for rating in ratings:
+                report.length(file, "reason of a rating", rating["reason"], 1000)
+                report.require(
+                    criterion.required <= rating["rating"] <= 4,
+                    "review-rating",
+                    file,
+                    f"{name} of {artifact} is rated {rating['rating']}; a release needs at least "
+                    f"{criterion.required} of 4.",
+                )
+    for number, finding in enumerate(reviews["findings"], start=1):
+        identifier = finding["id"]
+        criterion = CRITERIA[finding["criterion"]]
+        report.length(file, f"text of {identifier}", finding["finding"], 1500)
+        report.require(
+            identifier == f"F{number}"
+            and criterion.reviewer == finding["reviewer"]
+            and finding["artifact"] in criterion.artifacts
+            and bool(finding["resolution"].strip())
+            and finding["settled"],
+            "review-finding",
+            file,
+            f"{identifier}: findings are numbered F1, F2 and so on, fit their reviewer and artifact, "
+            "state a resolution, and are settled by the reviewer.",
+        )
+
+
 def check_briefing(text: str, report: Report) -> None:
     headings = [line.rstrip() for line in text.splitlines() if line.startswith("## ")]
     words = count_words(text)
     names = ", ".join(section.removeprefix("## ") for section in BRIEFING_SECTIONS)
     report.require(
-        headings == BRIEFING_SECTIONS and 300 <= words <= 900,
+        headings == BRIEFING_SECTIONS and 350 <= words <= 1100,
         "tutor-briefing",
         "tutor.md",
-        f"The briefing needs the sections {names} in this order and 300 to 900 words; it has {words}.",
+        f"The briefing needs the sections {names} in this order and 350 to 1100 words; it has {words}.",
     )
 
 
@@ -1124,6 +1648,16 @@ def checksums(files: dict[str, bytes]) -> dict[str, str]:
         for name, content in sorted(files.items())
         if name != "seal.json"
     }
+
+
+def content_checksum(files: dict[str, bytes]) -> str:
+    """One checksum for everything that the reviewers judge.
+
+    It is the checksum of the output that `sha256sum` gives for these files in the order of their
+    names.
+    """
+    lines = [f"{checksum}  {name}\n" for name, checksum in checksums(files).items() if name not in RECORDS]
+    return hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
 
 
 def check_seal(package: Package, report: Report) -> None:

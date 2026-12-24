@@ -1,0 +1,67 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "group-means",
+      "title": "Compare the groups",
+      "goal": "G1",
+      "hints": [
+        "The function `mean()` calculates the mean of a column.",
+        "Write the name of the column between the parentheses."
+      ],
+      "checks": [
+        {
+          "label": "Mean of group A",
+          "value": "by_group[group == \"A\", mean]",
+          "needs": "a table `by_group` with the columns `group` and `mean`",
+          "expected": 2,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": 5,
+              "feedback": "This is the mean of all people. Calculate it for each group."
+            }
+          ]
+        },
+        {
+          "label": "Mean of group B",
+          "value": "by_group[group == \"B\", mean]",
+          "needs": "a table `by_group` with the columns `group` and `mean`",
+          "expected": 8,
+          "tolerance": 0.001
+        }
+      ],
+      "explanation": "Group B has a higher mean because of one person with 30 visits.",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "chunk": "without-extreme",
+      "title": "Leave out the extreme value",
+      "goal": "G2",
+      "hints": [
+        "The first place inside the brackets selects rows."
+      ],
+      "checks": [
+        {
+          "label": "Mean without the extreme value",
+          "value": "mean_without",
+          "needs": "a number `mean_without`",
+          "expected": 2.2222222,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": 5,
+              "feedback": "This is still the mean of all people."
+            }
+          ]
+        }
+      ],
+      "explanation": "The mean falls from 5 to 2.2 when a single person is left out.",
+      "claims": []
+    }
+  ]
+}

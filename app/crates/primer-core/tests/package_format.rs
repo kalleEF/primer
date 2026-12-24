@@ -1,9 +1,9 @@
 //! Tests of the Rust validator with the shared examples in `fixtures/`.
 
-use primer_core::package::{Seal, validate_folder};
+use primer_core::package::{Release, Seal, Stage, validate_folder};
 use primer_core::{IssueCode, Package};
 use serde::Deserialize;
-use serde_json::Value;
+use serde_json::{Value, json};
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -20,8 +20,19 @@ struct Fault {
     name: String,
     expect: Vec<String>,
     edits: Vec<Edit>,
-    #[serde(default)]
-    seal: bool,
+    stage: Option<String>,
+}
+
+impl Fault {
+    /// Stage up to which the package is checked.
+    fn stage(&self) -> Stage {
+        match self.stage.as_deref() {
+            None => Stage::Draft,
+            Some("reviewed") => Stage::Reviewed,
+            Some("sealed") => Stage::Sealed,
+            Some(other) => panic!("unknown stage {other}"),
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -124,9 +135,47 @@ fn apply(folder: &Path, edit: &Edit) {
 #[test]
 fn the_example_is_valid() {
     let folder = fixtures().join(shared().base);
-    assert_eq!(validate_folder(&folder, true), []);
+    assert_eq!(validate_folder(&folder, Stage::Sealed), []);
     let package = Package::load(&folder).expect("the example can be read");
     assert!(matches!(package.seal, Seal::Intact { .. }));
+    assert!(package.release().is_open());
+}
+
+/// State of the example after one change.
+fn release_after(edits: &[Edit]) -> Release {
+    let workspace = tempfile::tempdir().expect("temporary folder");
+    let folder = workspace.path().join("arithmetic-mean");
+    copy_folder(&fixtures().join(shared().base), &folder);
+    for edit in edits {
+        apply(&folder, edit);
+    }
+    Package::load(&folder)
+        .expect("the package can be read")
+        .release()
+}
+
+fn edits(value: Value) -> Vec<Edit> {
+    serde_json::from_value(value).expect("valid edits")
+}
+
+#[test]
+fn only_a_released_package_is_open() {
+    let not_read = edits(json!([
+        {"file": "sources.json", "set": ["sources", 3, "key"], "value": true}
+    ]));
+    let Release::MissingSources { sources } = release_after(&not_read) else {
+        panic!("the source has to be missing");
+    };
+    assert_eq!(sources.len(), 1);
+
+    let not_reviewed = edits(json!([
+        {"file": "reviews.json", "delete": true},
+        {"file": "seal.json", "delete": true}
+    ]));
+    assert_eq!(release_after(&not_reviewed), Release::InReview);
+
+    let changed = edits(json!([{"file": "explainer.md", "append": "\n"}]));
+    assert_eq!(release_after(&changed), Release::Changed);
 }
 
 #[test]
@@ -141,7 +190,7 @@ fn every_fault_leads_to_the_expected_codes() {
         for edit in &fault.edits {
             apply(&folder, edit);
         }
-        let issues = validate_folder(&folder, fault.seal);
+        let issues = validate_folder(&folder, fault.stage());
         let found: BTreeSet<&str> = issues.iter().map(|issue| issue.code.as_str()).collect();
         let expected: BTreeSet<&str> = fault.expect.iter().map(String::as_str).collect();
         if found != expected {

@@ -7,9 +7,10 @@ use crate::state::AppState;
 use primer_core::library::Origin;
 use primer_core::markdown::{Section, render_fragment, render_reply};
 use primer_core::package::{
-    Basis, ClaimKind, Goal, Identity, Manifest, Part, ReadDepth, Seal, Source, SourceKind,
-    Verification, validate_folder,
+    Basis, ClaimKind, Goal, Identity, Manifest, MissingSource, Part, ReadDepth, Reviews, Seal,
+    Source, SourceKind, Stage, Variable, Verification, review_issues, validate_folder,
 };
+use primer_core::practice::{Block, Step, StepKind, Workbook};
 use primer_core::progress::{History, SessionRecord};
 use primer_core::quiz::{self, Mode, QuestionView, Session, Summary};
 use primer_core::tutor::{Author, Message, WebUse};
@@ -42,8 +43,10 @@ pub struct PackageCard {
     pub subtitle: String,
     /// Field of the concept.
     pub field: String,
-    /// Expected duration in minutes.
+    /// Expected duration of the first session in minutes.
     pub minutes: u32,
+    /// Expected duration of the R practice in minutes.
+    pub practice_minutes: u32,
     /// Origin of the package.
     pub origin: Origin,
     /// Whether the files match their checksums.
@@ -56,6 +59,10 @@ pub struct PackageCard {
     pub last_activity: Option<jiff::Timestamp>,
     /// Reasons why the package cannot be read.
     pub issues: Vec<Issue>,
+    /// Important sources that are missing. The package is locked until this list is empty.
+    pub missing: Vec<MissingSource>,
+    /// Whether the independent review is complete and passed.
+    pub reviewed: bool,
 }
 
 /// Idea for a new package.
@@ -90,13 +97,20 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
                     field: package
                         .map(|package| package.manifest.field.clone())
                         .unwrap_or_default(),
-                    minutes: package.map_or(0, |package| package.manifest.minutes.total()),
+                    minutes: package.map_or(0, |package| package.manifest.minutes.first_session()),
+                    practice_minutes: package
+                        .map_or(0, |package| package.manifest.minutes.practice),
                     origin: entry.origin,
                     seal: package.map(|package| package.seal.clone()),
                     parts: history.parts.keys().copied().collect(),
                     last_session: history.sessions.last().cloned(),
                     last_activity: history.last_activity,
                     issues: entry.package.as_ref().err().cloned().unwrap_or_default(),
+                    missing: package
+                        .map(|package| package.missing_sources())
+                        .unwrap_or_default(),
+                    reviewed: package
+                        .is_none_or(|package| review_issues(package.reviews.as_ref()).is_empty()),
                 }
             })
             .collect();
@@ -145,8 +159,12 @@ pub struct PackageView {
     pub claims: Vec<ClaimView>,
     /// Sources.
     pub sources: Vec<SourceView>,
+    /// Data of the R practice.
+    pub data: Vec<DataView>,
     /// Record of the verification.
     pub verification: Verification,
+    /// Ratings and findings of the independent reviewers.
+    pub reviews: Option<Reviews>,
     /// Comparison with the checksums.
     pub seal: Seal,
     /// Violations of the rules for authors.
@@ -282,12 +300,173 @@ pub fn package(package: &Package, history: &History) -> PackageView {
             })
             .collect(),
         sources: package.sources.iter().map(SourceView::new).collect(),
+        data: data(package),
         verification: package.verification.clone(),
+        reviews: package.reviews.clone(),
         seal: package.seal.clone(),
-        issues: validate_folder(&package.folder, false),
+        issues: validate_folder(&package.folder, Stage::Reviewed),
         parts: history.parts.keys().copied().collect(),
         sessions: history.sessions.clone(),
     }
+}
+
+/// Data file of the practice.
+#[derive(Debug, Clone, Serialize)]
+pub struct DataView {
+    /// Path as the code uses it.
+    pub file: String,
+    /// Name of the data set and what the rows are.
+    pub title: String,
+    /// Identifier of the source.
+    pub source: String,
+    /// Terms under which the data may be passed on.
+    pub licence: String,
+    /// Number of rows.
+    pub rows: usize,
+    /// How the file was made from the original.
+    pub preparation: String,
+    /// Columns.
+    pub variables: Vec<Variable>,
+}
+
+fn data(package: &Package) -> Vec<DataView> {
+    let files = package.practice.data.files.iter();
+    files
+        .map(|file| DataView {
+            file: file.file.clone(),
+            title: file.title.clone(),
+            source: file.source.clone(),
+            licence: file.licence.clone(),
+            rows: file.rows,
+            preparation: file.preparation.clone(),
+            variables: file.variables.clone(),
+        })
+        .collect()
+}
+
+/// The R practice with the learner's code.
+#[derive(Debug, Clone, Serialize)]
+pub struct PracticeView {
+    /// Text and code cells in order.
+    pub blocks: Vec<BlockView>,
+    /// Sections of the text.
+    pub sections: Vec<Section>,
+}
+
+/// Part of the practice.
+#[derive(Debug, Clone, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum BlockView {
+    /// Text.
+    Text {
+        /// HTML.
+        html: String,
+    },
+    /// Code cell.
+    Step(StepView),
+}
+
+/// Code cell with the learner's code.
+#[derive(Debug, Clone, Serialize)]
+pub struct StepView {
+    /// Label.
+    pub label: String,
+    /// Kind of cell.
+    pub kind: StepKind,
+    /// Code of the package.
+    pub original: String,
+    /// Code of the learner, or of the package if nothing was changed.
+    pub code: String,
+    /// Whether the package has new code since the learner changed the cell.
+    pub outdated: bool,
+    /// Description of the plot.
+    pub alt: String,
+    /// State of a task.
+    pub task: Option<TaskView>,
+}
+
+/// State of a task. The solution is part of it only after the learner has opened it.
+#[derive(Debug, Clone, Serialize)]
+pub struct TaskView {
+    /// Position among the tasks, starting with 1.
+    pub number: usize,
+    /// Title.
+    pub title: String,
+    /// Learning goal that the task practises.
+    pub goal: String,
+    /// Hints that were opened, as HTML.
+    pub hints: Vec<String>,
+    /// Number of hints.
+    pub hints_available: usize,
+    /// Whether the solution may be opened.
+    pub may_see_solution: bool,
+    /// Solution, once it was opened.
+    pub solution: Option<String>,
+    /// Whether the task is solved.
+    pub solved: bool,
+    /// What the result means, once the task is solved or the solution was opened, as HTML.
+    pub explanation: Option<String>,
+    /// Statements that the explanation rests on.
+    pub claims: Vec<String>,
+}
+
+/// Creates the view of the practice.
+pub fn practice(package: &Package, workbook: &Workbook) -> PracticeView {
+    let (html, rendered) = package.practice.render();
+    let mut texts = html.into_iter();
+    let blocks = package.practice.worksheet.blocks.iter();
+    PracticeView {
+        blocks: blocks
+            .map(|block| match block {
+                Block::Text(_) => BlockView::Text {
+                    html: texts.next().unwrap_or_default(),
+                },
+                Block::Step(step) => BlockView::Step(StepView {
+                    label: step.label.clone(),
+                    kind: step.kind,
+                    original: step.code.clone(),
+                    code: workbook.text(step).to_owned(),
+                    outdated: workbook.is_outdated(step),
+                    alt: step.alt.clone(),
+                    task: task(package, step, workbook),
+                }),
+            })
+            .collect(),
+        sections: rendered.sections,
+    }
+}
+
+/// Creates the view of a task, or `None` for other steps.
+pub fn task(package: &Package, step: &Step, workbook: &Workbook) -> Option<TaskView> {
+    let tasks = &package.practice.tasks.tasks;
+    let position = tasks.iter().position(|task| task.chunk == step.label)?;
+    let task = &tasks[position];
+    let attempt = workbook.attempt(&step.label);
+    let solved = attempt.solved.is_some();
+    let goals = &package.manifest.goals;
+    Some(TaskView {
+        number: position + 1,
+        title: task.title.clone(),
+        goal: goals
+            .iter()
+            .find(|goal| goal.id == task.goal)
+            .map(|goal| goal.text.clone())
+            .unwrap_or_default(),
+        hints: task
+            .hints
+            .iter()
+            .take(attempt.hints)
+            .map(|hint| render_fragment(hint).html)
+            .collect(),
+        hints_available: task.hints.len(),
+        may_see_solution: workbook.may_see_solution(&step.label, task.hints.len()),
+        solution: (attempt.solution || solved)
+            .then(|| package.practice.solution(&step.label).map(str::to_owned))
+            .flatten(),
+        solved,
+        explanation: (attempt.solution || solved).then(|| render_fragment(&task.explanation).html),
+        claims: task.claims.clone(),
+    })
 }
 
 /// Quiz or refresher.

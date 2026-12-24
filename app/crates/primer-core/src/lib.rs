@@ -8,6 +8,7 @@
 pub mod library;
 pub mod markdown;
 pub mod package;
+pub mod practice;
 pub mod progress;
 pub mod quiz;
 pub mod settings;

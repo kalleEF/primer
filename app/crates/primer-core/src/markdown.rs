@@ -16,9 +16,11 @@ use std::sync::LazyLock;
 const OPEN: char = '\u{2E28}';
 const CLOSE: char = '\u{2E29}';
 
-static CLAIM_LIST: LazyLock<Regex> = LazyLock::new(|| pattern(r"^\{(C[1-9]\d*(?: C[1-9]\d*)*)\}"));
+// Pandoc needs a dot before each identifier, so both forms are read.
+static CLAIM_LIST: LazyLock<Regex> =
+    LazyLock::new(|| pattern(r"^\{(\.?C[1-9]\d*(?: \.?C[1-9]\d*)*)\}"));
 static CLAIM_ANYWHERE: LazyLock<Regex> =
-    LazyLock::new(|| pattern(r"\{(C[1-9]\d*(?:[ ,;]+C[1-9]\d*)*)\}"));
+    LazyLock::new(|| pattern(r"\{(\.?C[1-9]\d*(?:[ ,;]+\.?C[1-9]\d*)*)\}"));
 static OPEN_MARK: LazyLock<Regex> = LazyLock::new(|| pattern("\u{2E28}(\\d+)\u{2E28}"));
 static CLOSE_MARK: LazyLock<Regex> = LazyLock::new(|| pattern("\u{2E29}(\\d+)\u{2E29}"));
 static SECTION_ID: LazyLock<Regex> = LazyLock::new(|| pattern(r"^[a-z0-9]+(?:-[a-z0-9]+)*$"));
@@ -102,18 +104,40 @@ enum Kind {
 /// `figure_address` turns a path such as `figures/curve.svg` into an address the window can load.
 pub fn render_document(source: &str, figure_address: &dyn Fn(&str) -> String) -> Rendered {
     let mut out = Rendered::default();
+    render_segments(source, figure_address, &mut 0, &mut out);
+    out
+}
+
+/// Renders texts that belong together, such as the texts between the code cells of a practice.
+/// Returns the HTML of each text. Everything else, such as sections and statements, is collected
+/// for all of them.
+pub fn render_series<'a>(
+    sources: impl IntoIterator<Item = &'a str>,
+    figure_address: &dyn Fn(&str) -> String,
+) -> (Vec<String>, Rendered) {
+    let mut out = Rendered::default();
     let mut passages = 0;
-    for segment in split_blocks(source, &mut out) {
+    let html = sources
+        .into_iter()
+        .map(|source| {
+            render_segments(source, figure_address, &mut passages, &mut out);
+            std::mem::take(&mut out.html)
+        })
+        .collect();
+    (html, out)
+}
+
+fn render_segments(
+    source: &str,
+    figure_address: &dyn Fn(&str) -> String,
+    passages: &mut usize,
+    out: &mut Rendered,
+) {
+    for segment in split_blocks(source, out) {
         match segment {
             Segment::Text(text) => {
                 out.words.main += count_words(&text);
-                render_into(
-                    &text,
-                    Kind::Document,
-                    figure_address,
-                    &mut passages,
-                    &mut out,
-                );
+                render_into(&text, Kind::Document, figure_address, passages, out);
             }
             Segment::Block {
                 kind,
@@ -133,13 +157,12 @@ pub fn render_document(source: &str, figure_address: &dyn Fn(&str) -> String) ->
                     &body,
                     answer.as_deref(),
                     figure_address,
-                    &mut passages,
-                    &mut out,
+                    passages,
+                    out,
                 );
             }
         }
     }
-    out
 }
 
 /// Renders the text of a quiz question, a hint or similar.
@@ -170,6 +193,7 @@ pub fn render_reply(source: &str) -> String {
         .replace_all(&out.html, |found: &regex::Captures<'_>| {
             let ids: Vec<&str> = found[1]
                 .split([' ', ',', ';'])
+                .map(|id| id.trim_start_matches('.'))
                 .filter(|id| !id.is_empty())
                 .collect();
             format!(
@@ -477,7 +501,8 @@ fn mark_passages(source: &str, first: usize) -> Marked {
                         edits.push((open, open + 1, format!("{OPEN}{number}{OPEN}")));
                         edits.push((position, end, format!("{CLOSE}{number}{CLOSE}")));
                         spans.push((open, end));
-                        passages.push(found[1].split(' ').map(str::to_owned).collect());
+                        let ids = found[1].split(' ').map(|id| id.trim_start_matches('.'));
+                        passages.push(ids.map(str::to_owned).collect());
                     } else {
                         report(format!(
                             "The passage that ends with {} has no opening bracket in the same paragraph, list item or table cell.",
@@ -1101,6 +1126,33 @@ mod tests {
                     .contains(&format!(r#"data-passage="{number}" data-claims="{id}""#))
             );
         }
+    }
+
+    #[test]
+    fn identifiers_may_carry_the_dot_of_pandoc() {
+        let out = document("[a]{.C1} and [b]{.C2 .C3}\n");
+        assert_eq!(out.problems, []);
+        assert_eq!(out.claims, ["C1", "C2", "C3"]);
+        assert!(out.html.contains(r#"data-claims="C2 C3""#));
+        assert!(render_reply("See {.C4}.").contains(r#"data-claims="C4">C4<"#));
+    }
+
+    #[test]
+    fn a_series_shares_sections_and_passage_numbers() {
+        let texts = [
+            "## A {#a}\n\n[x]{C1}\n",
+            "## B {#b}\n\n[y]{C2}\n",
+            "## C {#a}\n",
+        ];
+        let (html, out) = render_series(texts, &|path| path.to_owned());
+        assert_eq!(html.len(), 3);
+        assert!(html[1].contains(r#"data-passage="1" data-claims="C2""#));
+        assert_eq!(out.sections.len(), 2);
+        assert_eq!(
+            codes(&out),
+            [IssueCode::Heading],
+            "the identifier a is used twice"
+        );
     }
 
     #[test]

@@ -69,6 +69,17 @@ pub enum EventKind {
         /// Number of hints that were opened.
         hints: usize,
     },
+    /// A task of the R practice was solved.
+    TaskSolved {
+        /// Label of the task.
+        task: String,
+        /// Number of checks, the successful one included.
+        checks: u32,
+        /// Number of hints that were opened.
+        hints: usize,
+        /// Whether the solution was opened before.
+        solution: bool,
+    },
     /// A quiz or refresher was completed.
     SessionFinished {
         /// Identifier of the session.
@@ -231,7 +242,9 @@ impl History {
                         history.parts.insert(Part::Quiz, event.at);
                     }
                 }
-                EventKind::SessionStarted { .. } | EventKind::Recalled { .. } => {}
+                EventKind::SessionStarted { .. }
+                | EventKind::Recalled { .. }
+                | EventKind::TaskSolved { .. } => {}
             }
         }
         history

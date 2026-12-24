@@ -30,15 +30,22 @@ pub struct Entry {
 }
 
 impl Entry {
-    fn version(&self) -> (u64, u64, u64) {
-        self.package
-            .as_ref()
-            .map_or((0, 0, 0), |package| version_key(&package.manifest.version))
+    /// A released package is more useful than a newer one in preparation.
+    fn rank(&self) -> (bool, (u64, u64, u64)) {
+        self.package.as_ref().map_or_else(
+            |_| <_>::default(),
+            |package| {
+                (
+                    package.release().is_open(),
+                    version_key(&package.manifest.version),
+                )
+            },
+        )
     }
 }
 
-/// Reads all packages, sorted by title. If a package exists in both places, the higher version
-/// is used; with equal versions, the one from GitHub.
+/// Reads all packages, sorted by title. If a package exists in both places, a released one is
+/// preferred, then the higher version; with equal versions, the one from GitHub is used.
 pub fn scan(library: &Path, imported: &Path) -> Vec<Entry> {
     let mut entries: BTreeMap<String, Entry> = BTreeMap::new();
     for (folder, origin) in [
@@ -53,7 +60,7 @@ pub fn scan(library: &Path, imported: &Path) -> Vec<Entry> {
                 package,
             };
             match entries.get(&id) {
-                Some(known) if known.version() >= entry.version() => {}
+                Some(known) if known.rank() >= entry.rank() => {}
                 _ => {
                     entries.insert(id, entry);
                 }

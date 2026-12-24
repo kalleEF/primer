@@ -2,12 +2,13 @@
 
 use jiff::Timestamp;
 use primer_core::Package;
-use primer_core::package::QuestionKind;
+use primer_core::package::{QuestionKind, ReadDepth};
+use primer_core::practice::Workbook;
 use primer_core::progress::{self, Event, EventKind, History};
 use primer_core::quiz::{
     self, Answer, AnswerError, Confidence, CriterionResult, Marker, Marking, Mode, Session, Verdict,
 };
-use primer_core::tutor::{Situation, instructions, message};
+use primer_core::tutor::{AttachedStep, Situation, Work, instructions, message};
 use std::path::Path;
 use uuid::Uuid;
 
@@ -463,9 +464,137 @@ fn the_teaching_material_is_complete() {
         "- S2: Example A, Sample B. A methods paper for tests. Journal of Tests. 2020;1(2):3–4. doi:10.1000/test.2",
         "(further reading, not checked)",
         "This package contains test data.",
+        "## Part 5: R practice",
+        "mean_by_hand <- people[, sum(visits) / .N]",
+        "- `visits`: Visits to a doctor in one year",
+        "- group-means (goal G1): Compare the groups",
+        "  - Prepared hint: The function `mean()` calculates the mean of a column.",
     ] {
         assert!(text.contains(part), "missing: {part}");
     }
+    for secret in ["people[visits <= 20", "2.22", "Group B has a higher mean"] {
+        assert!(!text.contains(secret), "part of a solution: {secret}");
+    }
+}
+
+#[test]
+fn an_attached_step_reaches_the_tutor() {
+    let package = package();
+    let attach = |label: &str| Situation {
+        part: Some(primer_core::package::Part::Practice),
+        step: Some(AttachedStep {
+            label: label.into(),
+            code: "by_group <- people[, .(mean = sum(visits)), keyby = group]".into(),
+            output: "   group mean\n1:     A   10".into(),
+        }),
+        ..Situation::default()
+    };
+    let mut workbook = Workbook::default();
+    let send = |situation: &Situation, workbook: &Workbook| {
+        let work = Work {
+            quiz: None,
+            practice: Some(workbook),
+        };
+        message(&package, situation, work, "What is wrong?")
+    };
+
+    let open = send(&attach("group-means"), &workbook);
+    assert!(open.contains("Part on screen: R practice\n"));
+    assert!(
+        open.contains("Attached step of the R practice: Compare the groups (chunk group-means)")
+    );
+    assert!(open.contains("This task is still open. Give hints"));
+    assert!(open.contains("```r\nby_group <- people"));
+    assert!(open.contains("```text\n   group mean\n1:     A   10\n```"));
+    assert!(!open.contains("Group B has a higher mean"));
+
+    workbook.attempt_mut("group-means").solved = Some(jiff::Timestamp::UNIX_EPOCH);
+    let solved = send(&attach("group-means"), &workbook);
+    assert!(solved.contains("may be discussed freely"));
+    assert!(solved.contains("Group B has a higher mean"));
+
+    // The step for own data can contain records of patients and stays on the computer.
+    let private = send(&attach("own-data"), &workbook);
+    assert!(
+        !private.contains("Attached step") && !private.contains("sum(visits)"),
+        "{private}"
+    );
+}
+
+#[test]
+fn a_package_without_an_important_source_is_locked() {
+    let mut package = package();
+    assert_eq!(package.missing_sources(), []);
+
+    // An abstract is enough for a study that is only mentioned in the real-world example.
+    let study = package
+        .sources
+        .iter()
+        .position(|source| source.id == "S4")
+        .expect("known");
+    package.sources[study].key = true;
+    let missing = package.missing_sources();
+    assert_eq!(missing.len(), 1);
+    assert_eq!(missing[0].id.as_deref(), Some("S4"));
+    assert!(
+        missing[0]
+            .reference
+            .starts_with("Example A, Sample B. An application for tests.")
+    );
+    assert_eq!(missing[0].reasons, ["Test entry."]);
+
+    package.sources[study].key = false;
+    package.questions[0].claims = vec!["C7".into()];
+    let missing = package.missing_sources();
+    assert_eq!(
+        missing[0].reasons,
+        ["Statements that rest on its abstract: C7"]
+    );
+
+    package.sources[study].read = ReadDepth::Part;
+    assert_eq!(package.missing_sources(), []);
+    package.sources.retain(|source| source.id != "S2");
+    let missing = package.missing_sources();
+    assert_eq!(missing.len(), 1);
+    assert_eq!(missing[0].reference, "A methods paper");
+}
+
+#[test]
+fn the_document_carries_the_code_of_the_learner() {
+    let package = package();
+    let practice = &package.practice;
+    let step = |label: &str| practice.worksheet.step(label).expect("known");
+    let mut workbook = Workbook::default();
+    assert_eq!(practice.document_of(&workbook), practice.source);
+
+    workbook.write(
+        step("group-means"),
+        "# Mine\nby_group <- people[, .(mean = mean(visits)), by = group]",
+    );
+    workbook.write(step("load-data"), "# Mine too\npeople <- 1");
+    let document = practice.document_of(&workbook);
+    assert!(document.contains("```{r group-means, exercise=TRUE}\n# Mine\n"));
+    assert!(document.contains("```{r load-data}\n# Mine too\npeople <- 1\n```"));
+    assert!(document.contains("```{r without-extreme, exercise=TRUE, eval=FALSE}"));
+}
+
+#[test]
+fn every_task_has_a_solution_and_hints() {
+    let package = package();
+    let practice = &package.practice;
+    assert_eq!(practice.tasks.tasks.len(), 2);
+    for task in &practice.tasks.tasks {
+        assert!(
+            practice
+                .solution(&task.chunk)
+                .is_some_and(|code| code.starts_with("# "))
+        );
+        assert!(practice.task(&task.chunk).is_some());
+    }
+    let (html, rendered) = practice.render();
+    assert_eq!(html.len(), practice.worksheet.texts().count());
+    assert_eq!(rendered.problems, []);
+    assert_eq!(rendered.claims, ["C1"]);
 }
 
 #[test]
@@ -478,7 +607,11 @@ fn the_situation_tells_the_tutor_what_is_open() {
         selection: Some("  a passage  ".into()),
         ..Situation::default()
     };
-    let open = message(&package, &situation, Some(&session), " Why? ");
+    let work = Work {
+        quiz: Some(&session),
+        practice: None,
+    };
+    let open = message(&package, &situation, work, " Why? ");
     assert!(open.contains("Part on screen: quiz\n"));
     assert!(open.contains("Selected text: \"a passage\"\n"));
     assert!(open.contains("Q1 is still open. Give hints and do not reveal the answer."));
@@ -493,7 +626,11 @@ fn the_situation_tells_the_tutor_what_is_open() {
             Confidence::Certain,
         )
         .expect("markable");
-    let answered = message(&package, &situation, Some(&session), "Why?");
+    let work = Work {
+        quiz: Some(&session),
+        practice: None,
+    };
+    let answered = message(&package, &situation, work, "Why?");
     assert!(answered.contains("Learner's answer: 4\nResult: not correct"));
     assert!(answered.contains("Correct option: 5"));
 }

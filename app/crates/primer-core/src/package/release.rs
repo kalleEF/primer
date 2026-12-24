@@ -1,0 +1,53 @@
+//! Whether a package is open for learning.
+//!
+//! A learner meets only released packages. A package is released when all important sources were
+//! read, the independent review was passed, and no file has changed since.
+
+use super::missing::MissingSource;
+use super::validate::review_issues;
+use super::{Package, Seal};
+use serde::Serialize;
+
+/// State of a package from the learner's point of view.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "state", rename_all = "snake_case")]
+pub enum Release {
+    /// Open for learning.
+    Open {
+        /// Date of the release.
+        since: String,
+    },
+    /// Important sources are missing.
+    MissingSources {
+        /// The sources.
+        sources: Vec<MissingSource>,
+    },
+    /// The independent review is not complete or was not passed.
+    InReview,
+    /// A file differs from the released version.
+    Changed,
+}
+
+impl Release {
+    /// Whether the package is open for learning.
+    pub fn is_open(&self) -> bool {
+        matches!(self, Self::Open { .. })
+    }
+}
+
+impl Package {
+    /// State of the package from the learner's point of view.
+    pub fn release(&self) -> Release {
+        let sources = self.missing_sources();
+        if !sources.is_empty() {
+            return Release::MissingSources { sources };
+        }
+        match &self.seal {
+            Seal::Intact { sealed } if review_issues(self).is_empty() => Release::Open {
+                since: sealed.clone(),
+            },
+            Seal::Changed { .. } => Release::Changed,
+            Seal::Intact { .. } | Seal::Missing => Release::InReview,
+        }
+    }
+}

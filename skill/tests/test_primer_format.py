@@ -66,7 +66,7 @@ class SharedExamples(unittest.TestCase):
                 shutil.copytree(self.base, folder)
                 for edit in fault["edits"]:
                     apply(folder, edit)
-                issues = primer_format.validate(folder, with_seal=fault.get("seal", False))
+                issues = primer_format.validate(folder, fault.get("stage", primer_format.DRAFT))
                 self.assertEqual(
                     sorted({issue.code for issue in issues}),
                     fault["expect"],

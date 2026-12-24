@@ -45,6 +45,21 @@ impl DataFolder {
             .join(format!("{package}.{mode}.json"))
     }
 
+    /// Code and tasks of the R practice of a package.
+    pub fn workbook(&self, package: &str) -> PathBuf {
+        self.root.join("practice").join(format!("{package}.json"))
+    }
+
+    /// Working folder of R, with a copy of the data.
+    pub fn practice(&self, package: &str) -> PathBuf {
+        self.root.join("practice").join(package)
+    }
+
+    /// Folder for the exchange with R. It is deleted when the R session ends.
+    pub fn exchange(&self) -> PathBuf {
+        self.root.join("practice").join(".exchange")
+    }
+
     /// Conversation with the tutor about a package.
     pub fn conversation(&self, package: &str) -> PathBuf {
         self.root

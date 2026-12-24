@@ -1,18 +1,23 @@
 //! Packages: data types, reading, validation and seal.
 
 mod load;
+mod missing;
 mod model;
 mod reference;
+mod release;
 mod seal;
 mod validate;
 
 pub(crate) use load::belongs_to_format;
-pub use load::{FILES, IGNORED_FILES, MAX_FILE_BYTES, MAX_PACKAGE_BYTES};
+pub use load::{FILES, FORMAT_VERSION, IGNORED_FILES, MAX_FILE_BYTES, MAX_PACKAGE_BYTES};
+pub use missing::MissingSource;
 pub use model::*;
+pub use release::Release;
 pub use seal::{Seal, SealDifference};
-pub use validate::validate_folder;
+pub use validate::{Stage, validate_folder};
 
 use crate::markdown::Rendered;
+use crate::practice::Practice;
 use serde::Serialize;
 use std::fmt;
 use std::path::PathBuf;
@@ -42,8 +47,14 @@ pub struct Package {
     pub sources: Vec<Source>,
     /// `quiz.json`
     pub questions: Vec<Question>,
+    /// Folder `practice/`
+    pub practice: Practice,
     /// `verification.json`
     pub verification: Verification,
+    /// `reviews.json`. It is missing while the package waits for sources.
+    pub reviews: Option<Reviews>,
+    /// Checksum of everything that the reviewers judge.
+    pub content: String,
     /// Comparison of the files with their checksums.
     pub seal: Seal,
 }
@@ -70,6 +81,16 @@ impl Package {
                 && [".svg", ".png"]
                     .iter()
                     .any(|ending| name.len() > ending.len() && name.ends_with(ending))
+        })
+    }
+
+    /// Whether a path leads to a data file: a `.csv` file directly in `practice/data/`.
+    pub fn is_data(path: &str) -> bool {
+        path.strip_prefix("practice/data/").is_some_and(|name| {
+            !name.starts_with('.')
+                && !name.contains(['/', '\\'])
+                && name.len() > ".csv".len()
+                && name.ends_with(".csv")
         })
     }
 
@@ -122,6 +143,12 @@ pub struct Issue {
 }
 
 impl Issue {
+    /// Whether the issue only says that an important source is missing. Such a package is locked and
+    /// otherwise fine.
+    pub fn is_lock(&self) -> bool {
+        matches!(self.code, IssueCode::MissingFullText | IssueCode::SourceMix)
+    }
+
     /// Creates an issue.
     pub fn new(code: IssueCode, file: impl Into<String>, message: impl Into<String>) -> Self {
         Self {
@@ -219,6 +246,8 @@ issue_codes! {
     ComputedNote => "computed-note",
     /// A required type of source is missing.
     SourceMix => "source-mix",
+    /// An important source was not read in full text.
+    MissingFullText => "missing-full-text",
     /// A source has no usable address.
     SourceAddress => "source-address",
     /// The numbers of questions are wrong.
@@ -241,10 +270,32 @@ issue_codes! {
     ToyModel => "toy-model",
     /// The reference values are incomplete.
     ReferenceCases => "reference-cases",
+    /// The document of the practice breaks the rules for chunks.
+    PracticeChunk => "practice-chunk",
+    /// The practice has the wrong number of steps or tasks.
+    PracticeMix => "practice-mix",
+    /// A task does not fit its chunk, or its fields are wrong.
+    PracticeTask => "practice-task",
+    /// The expected value, tolerance or typical errors of a check are wrong.
+    PracticeCheck => "practice-check",
+    /// The code of the practice is hard to follow or reaches beyond its folder.
+    PracticeCode => "practice-code",
+    /// The solutions or the second route are incomplete.
+    PracticeSolution => "practice-solution",
+    /// The description of the data does not fit the files.
+    PracticeData => "practice-data",
     /// The tutor briefing lacks a section or has the wrong length.
     TutorBriefing => "tutor-briefing",
     /// The verification steps are incomplete.
     VerificationSteps => "verification-steps",
+    /// A reviewer is missing, was not independent or has not approved the package.
+    ReviewReviewer => "review-reviewer",
+    /// The content has changed since a reviewer judged it.
+    ReviewOutdated => "review-outdated",
+    /// A rating is missing, appears twice or is too low.
+    ReviewRating => "review-rating",
+    /// A finding is incomplete or not settled.
+    ReviewFinding => "review-finding",
     /// The seal is missing.
     SealMissing => "seal-missing",
     /// A file differs from its checksum.

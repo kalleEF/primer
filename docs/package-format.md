@@ -1,4 +1,4 @@
-# Package format, version 1
+# Package format, version 2
 
 A package is a folder with fixed file names. The skill writes it, two validators check it (Python in the skill, Rust in the application), and the application presents it. Both validators run against the same example packages in `fixtures/`, which keeps them in agreement.
 
@@ -14,10 +14,18 @@ concentration-index/          folder name = package id
 │   └── reference.json        expected values for both versions
 ├── case.md                   part 3, real-world example
 ├── quiz.json                 part 4
+├── practice/
+│   ├── practice.Rmd          part 5, worked steps and tasks in R
+│   ├── tasks.json            packages, hints and checks of the tasks
+│   ├── solutions.R           one solution for each task
+│   ├── second_route.R        the expected values, calculated in another way
+│   ├── data.json             origin and variables of the data
+│   └── data/                 the data (.csv)
 ├── sources.json              every source, with its identity check
 ├── claims.json               every checked statement, with its place in the source
 ├── tutor.md                  briefing for the tutor
 ├── verification.json         record of the checks and open points
+├── reviews.json              ratings and findings of the independent reviewers
 ├── figures/                  optional images (.svg, .png)
 └── seal.json                 checksums, written last
 ```
@@ -29,18 +37,20 @@ General rules:
 - Dates are written as `YYYY-MM-DD`.
 - Unknown fields in a JSON file are an error, because they usually are spelling mistakes.
 
+**Locked packages.** A package is locked while an important source is missing (section 5). The application shows it in the library with the list of missing texts and does not open it. A locked package needs neither `reviews.json` nor a seal, because both follow after the sources have been read. All other rules apply.
+
 ## 2. `package.json`
 
 | Field | Rule |
 | :-- | :-- |
-| `format`, `format_version` | `"primer-package"`, `1` |
+| `format`, `format_version` | `"primer-package"`, `2` |
 | `id` | Lower-case letters, digits and single hyphens, at most 60 characters, equal to the folder name |
 | `version` | `MAJOR.MINOR.PATCH`. Corrections raise PATCH, new or changed questions raise MINOR. |
 | `title`, `subtitle`, `field` | At most 80, 160 and 80 characters |
 | `language` | Language tag such as `en-GB` |
 | `created` | Date |
 | `learner` | `level` is `new`, `rusty` or `experienced`; `note` is one sentence |
-| `minutes` | `explainer`, `toy`, `case`, `quiz` as whole numbers, 40 to 80 in total |
+| `minutes` | `explainer`, `toy`, `case`, `quiz` as whole numbers, 40 to 80 in total; `practice` with 15 to 45 |
 | `goals` | Three to five entries with `id` (`G1`, `G2`, …) and `text`. Each text starts with a verb that can be observed, such as "calculate" or "explain". |
 | `prerequisites` | Up to six entries with `term` and `explanation` |
 | `scope` | `includes` is a list of topics; `excludes` is a list of entries with `topic` and `reason` |
@@ -112,7 +122,8 @@ A package with a `position` contains at least two positions that rest on differe
 | Field | Rule |
 | :-- | :-- |
 | `id` | `S1`, `S2`, … without duplicates |
-| `type` | `textbook`, `handbook`, `methods`, `teaching`, `application`, `policy` or `software` |
+| `type` | `textbook`, `handbook`, `methods`, `teaching`, `application`, `policy`, `software` or `data` |
+| `key` | `true` if the package cannot do without the source, such as the original paper of a method that it teaches |
 | `authors` | List in the form `O'Donnell O`. Organisations are written out. |
 | `year`, `title` | As in the registry |
 | `container`, `volume`, `issue`, `pages` | Journal or publisher and position; optional |
@@ -123,7 +134,15 @@ A package with a `position` contains at least two positions that rest on differe
 | `identity` | `status` is `confirmed`; `registry` names where (`Crossref`, `OpenAlex`, `DataCite`, `PubMed` or `Publisher page`); `checked` is the date |
 | `notice` | Optional: corrections or other notices |
 
-Sources with `read: "not_read"` are further reading and support no statement. A package contains at least one textbook or handbook, one methods paper, one teaching resource or software documentation, and one application or policy document, all of them read.
+A source that is no key source and has `read: "not_read"` is further reading. Sources that were not read support no statement.
+
+**Missing sources.** An important source is missing, and the package is therefore locked, in each of these cases:
+
+- A key source was not read in full text (`read` is `abstract` or `not_read`). `part` is enough, since it means that the relevant parts of the full text were read.
+- A statement rests on an abstract although it is a definition or a position, is used in the explainer or in the practice, or supports an answer key.
+- One of the required kinds of sources was not read: a textbook or handbook, a methods paper, a teaching resource or software documentation, and an application or policy document.
+
+A statement in the real-world example may rest on an abstract. The application marks it.
 
 ## 6. `quiz.json`
 
@@ -179,16 +198,94 @@ The page and the application exchange messages with `postMessage`:
 
 `state` lists the entries that differ from `defaults`, or all of them. One case has the name `default`, and all cases have the same quantities. The interactive figure and the R script both have to reproduce every value within the tolerance.
 
-## 8. `tutor.md`
+## 8. R practice
 
-Four sections, 300 to 900 words in total:
+The practice is a second session with real open data. The learner works through it in the application, which runs the code in the R installation of the computer. It follows the way from raw data to an interpreted result, and it ends with a step for the learner's own data.
+
+### `practice/practice.Rmd`
+
+An R Markdown document that also works in RStudio. It starts with a header that names the title:
+
+```yaml
+---
+title: "The concentration index in practice"
+output: html_document
+---
+```
+
+**Text.** The same dialect as in section 3, with three differences, so that Pandoc can read the file as well. A dot precedes each identifier of a statement (`[text]{.C3}`), `check` is the only block type, and inline R code is not allowed. 350 to 1,300 words.
+
+**Code.** Every chunk starts with a label in lower-case letters, digits and hyphens. There are three kinds:
+
+| Kind | Header | Purpose |
+| :-- | :-- | :-- |
+| Worked step | `{r prepare-data}` | Complete code that the learner runs, reads and changes. At least three. |
+| Task | `{r women-and-men, exercise=TRUE, eval=FALSE}` | Code with blanks (`____`) that the learner completes. Two to five. |
+| Own data | `{r own-data, own_data=TRUE, eval=FALSE}` | The complete analysis with places for a file path and names of variables. Exactly one, at the end. |
+
+`fig.width` and `fig.height` set the size of a plot in inches, `fig.alt` describes it.
+
+- A worked step depends only on earlier worked steps, a task on worked steps before it. The application runs earlier steps on its own when they are needed.
+- Every chunk begins with a comment, no more than eight lines of code follow each other without one, and lines have at most 100 characters.
+- The code reads data only from `data/`. It does not use the network, start programs, or change files and settings of the computer.
+- `library()` loads only packages that `tasks.json` lists.
+
+### `practice/tasks.json`
+
+`packages` lists the R packages from CRAN that the practice needs, `data.table` among them. `tasks` contains one entry for each task, in the order of the document:
+
+| Field | Rule |
+| :-- | :-- |
+| `chunk` | Label of the chunk |
+| `title` | At most 80 characters |
+| `goal` | Identifier of a learning goal |
+| `hints` | One to three, from gentle to strong. None states the answer. |
+| `checks` | One to four results that the application compares |
+| `explanation` | Shown after the task has been solved: what the result means |
+| `claims` | Statements that the explanation rests on; may be empty |
+
+Fields of a check:
+
+| Field | Rule |
+| :-- | :-- |
+| `label` | Name of the result, such as "C for women" |
+| `value` | R expression in one line that returns the number, such as `by_sex[sex == "female", C]` |
+| `needs` | What the expression expects, in plain words, such as "a table `by_sex` with the columns `sex` and `C`" |
+| `expected`, `tolerance` | Correct number and largest accepted difference |
+| `slips` | Optional list of typical wrong results with `value` and `feedback` |
+
+### `practice/solutions.R` and `practice/second_route.R`
+
+`solutions.R` contains the complete code for each task under a line of the form `## ---- women-and-men ----`, in the order of the document. The application shows a solution on request once the learner has tried the task.
+
+`second_route.R` calculates all expected values in a different way, for example with a specialised package or another formula. It runs on its own and leaves a `data.table` named `results` with the columns `task`, `check` (the label) and `value`.
+
+### `practice/data.json`
+
+The data are open: everyone may use and pass them on. `files` contains one entry for each file in `practice/data/`:
+
+| Field | Rule |
+| :-- | :-- |
+| `file` | Path such as `data/nhanes.csv` |
+| `title` | Name of the data set and what the rows are |
+| `source` | Identifier of a source of the type `data` |
+| `licence` | Terms under which the data may be passed on |
+| `retrieved` | Date |
+| `rows` | Number of rows without the header |
+| `preparation` | How the file was made from the original: selected rows and columns, new names, removed values |
+| `variables` | `name` and `description` of every column, in the order of the file |
+
+## 9. `tutor.md`
+
+Five sections, 350 to 1,100 words in total:
 
 1. `## Misunderstandings` lists typical wrong ideas, a question that reveals each one, and a response that helps.
 2. `## Other explanations` offers alternatives to the explainer's wording.
 3. `## Toy example` explains the state variables and what to look for.
-4. `## Limits` names what the package leaves open and where the tutor should refer to a follow-up topic.
+4. `## R practice` names typical errors in the tasks and what the messages of R mean.
+5. `## Limits` names what the package leaves open and where the tutor should refer to a follow-up topic.
 
-## 9. `verification.json`
+## 10. `verification.json`
 
 | Field | Rule |
 | :-- | :-- |
@@ -199,7 +296,30 @@ Four sections, 300 to 900 words in total:
 
 A failed step blocks the seal.
 
-## 10. `seal.json`
+## 11. `reviews.json`
+
+Two reviewers judge the finished package. They work separately, have not taken part in writing it, and know neither the author's notes nor each other's report.
+
+| Field | Rule |
+| :-- | :-- |
+| `reviewers` | Two entries with `id` (`teaching` and `method`), `independent` (`true`), `completed` (date) and `approach` (what the reviewer did) |
+| `ratings` | One entry for each artifact and criterion of the table below, with `artifact` (`explainer`, `toy`, `case`, `quiz`, `practice`), `criterion`, `rating` and `reason` |
+| `findings` | Entries with `id` (`F1`, `F2`, …), `reviewer`, `artifact`, `criterion`, `severity` (`serious` or `minor`), `finding`, `resolved` and `resolution` |
+
+| Criterion | Reviewer | Artifacts |
+| :-- | :-- | :-- |
+| `didactic_quality` | teaching | all |
+| `coherence` | teaching | all |
+| `teaching_practice` | teaching | all |
+| `clarity` | teaching | all |
+| `engagement` | teaching | all |
+| `correctness` | method | all |
+| `method_rigour` | method | all |
+| `code_transparency` | method | `toy`, `practice` |
+
+Ratings: 1 misleads or fails, 2 needs work, 3 good, 4 excellent. A finished package has no rating below 3 and no serious finding that is unresolved. `resolution` states what was changed, or for an open minor finding why it stays. The ratings describe the package after all changes.
+
+## 12. `seal.json`
 
 ```json
 {

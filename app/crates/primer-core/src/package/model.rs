@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
-/// The four parts a learner works through.
+/// The five parts a learner works through.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Part {
@@ -15,6 +15,19 @@ pub enum Part {
     Case,
     /// Part 4, the quiz.
     Quiz,
+    /// Part 5, the second session in R.
+    Practice,
+}
+
+impl Part {
+    /// All parts in the order in which they are meant to be worked through.
+    pub const ORDER: [Self; 5] = [
+        Self::Explainer,
+        Self::Toy,
+        Self::Case,
+        Self::Quiz,
+        Self::Practice,
+    ];
 }
 
 /// Contents of `package.json`.
@@ -23,7 +36,7 @@ pub enum Part {
 pub struct Manifest {
     /// Always `primer-package`.
     pub format: String,
-    /// Always `1` in this version of the format.
+    /// Always `2` in this version of the format.
     pub format_version: u32,
     /// Identifier, equal to the folder name.
     pub id: String,
@@ -87,11 +100,13 @@ pub struct Minutes {
     pub case: u32,
     /// Minutes for the quiz.
     pub quiz: u32,
+    /// Minutes for the practice, which is a session of its own.
+    pub practice: u32,
 }
 
 impl Minutes {
-    /// Duration of the whole package.
-    pub fn total(self) -> u32 {
+    /// Duration of the first session, from the explainer to the quiz.
+    pub fn first_session(self) -> u32 {
         self.explainer + self.toy + self.case + self.quiz
     }
 }
@@ -244,6 +259,8 @@ pub struct Source {
     /// Type of source.
     #[serde(rename = "type")]
     pub kind: SourceKind,
+    /// Whether the package cannot do without the source.
+    pub key: bool,
     /// Authors in the form `O'Donnell O`.
     pub authors: Vec<String>,
     /// Year of publication.
@@ -299,6 +316,8 @@ pub enum SourceKind {
     Policy,
     /// Software documentation.
     Software,
+    /// Data set.
+    Data,
 }
 
 /// How much of a source was read.
@@ -311,8 +330,15 @@ pub enum ReadDepth {
     Part,
     /// The abstract.
     Abstract,
-    /// Nothing; the source is further reading.
+    /// Nothing. The source is missing if it is a key source, and further reading otherwise.
     NotRead,
+}
+
+impl ReadDepth {
+    /// Whether the text itself was read, at least where the package relies on it.
+    pub fn reached_the_text(self) -> bool {
+        matches!(self, Self::FullText | Self::Part)
+    }
 }
 
 /// Result of the identity check.
@@ -559,6 +585,341 @@ pub struct ReferenceCase {
     pub state: serde_json::Map<String, serde_json::Value>,
     /// Expected results.
     pub values: BTreeMap<String, f64>,
+}
+
+/// Contents of `practice/tasks.json`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Tasks {
+    /// R packages from CRAN that the practice needs.
+    pub packages: Vec<String>,
+    /// All tasks in the order of the document.
+    pub tasks: Vec<Task>,
+}
+
+/// A task of the practice.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Task {
+    /// Label of the chunk that the learner completes.
+    pub chunk: String,
+    /// Title.
+    pub title: String,
+    /// Learning goal that the task practises.
+    pub goal: String,
+    /// Hints from gentle to strong.
+    pub hints: Vec<String>,
+    /// Results that are compared.
+    pub checks: Vec<Check>,
+    /// What the result means, shown after the task has been solved.
+    pub explanation: String,
+    /// Statements that the explanation rests on.
+    pub claims: Vec<String>,
+}
+
+/// A result of a task that is compared with the correct number.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Check {
+    /// Name of the result.
+    pub label: String,
+    /// R expression that returns the number.
+    pub value: String,
+    /// What the expression expects, in plain words.
+    pub needs: String,
+    /// Correct number.
+    pub expected: f64,
+    /// Largest accepted difference.
+    pub tolerance: f64,
+    /// Typical wrong results with feedback.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub slips: Option<Vec<Slip>>,
+}
+
+/// Contents of `practice/data.json`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DataFiles {
+    /// All data files.
+    pub files: Vec<DataFile>,
+}
+
+/// Origin and content of a data file.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DataFile {
+    /// Path as the code uses it, for example `data/nhanes.csv`.
+    pub file: String,
+    /// Name of the data set and what the rows are.
+    pub title: String,
+    /// Identifier of the source.
+    pub source: String,
+    /// Terms under which the data may be passed on.
+    pub licence: String,
+    /// Date on which the data were retrieved.
+    pub retrieved: String,
+    /// Number of rows without the header.
+    pub rows: usize,
+    /// How the file was made from the original.
+    pub preparation: String,
+    /// All columns in the order of the file.
+    pub variables: Vec<Variable>,
+}
+
+/// Column of a data file.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Variable {
+    /// Name of the column.
+    pub name: String,
+    /// Meaning, unit and codes.
+    pub description: String,
+}
+
+/// Contents of `reviews.json`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Reviews {
+    /// The three reviewers.
+    pub reviewers: Vec<Reviewer>,
+    /// One rating for each artifact and criterion.
+    pub ratings: Vec<Rating>,
+    /// Everything the reviewers objected to.
+    pub findings: Vec<Finding>,
+}
+
+/// A reviewer that has not taken part in writing the package.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Reviewer {
+    /// Perspective of the reviewer.
+    pub id: Perspective,
+    /// Whether the reviewer worked without knowledge of the writing process and the other reports.
+    pub independent: bool,
+    /// Date on which the review was completed.
+    pub completed: String,
+    /// Checksum of the content that the reviewer has judged.
+    pub content: String,
+    /// What the reviewer did.
+    pub approach: String,
+    /// Judgement in a few sentences.
+    pub verdict: String,
+    /// Whether the reviewer would use the package unchanged in a course at a leading university.
+    pub approved: bool,
+}
+
+/// Perspective of a reviewer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Perspective {
+    /// Works through the package like the learner it was written for.
+    Learner,
+    /// Judges the teaching.
+    Teaching,
+    /// Checks statements, numbers and code.
+    Method,
+}
+
+impl Perspective {
+    /// All perspectives.
+    pub const ALL: [Self; 3] = [Self::Learner, Self::Teaching, Self::Method];
+}
+
+/// What a rating is about.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Artifact {
+    /// Part 1.
+    Explainer,
+    /// Part 2.
+    Toy,
+    /// Part 3.
+    Case,
+    /// Part 4.
+    Quiz,
+    /// Part 5.
+    Practice,
+    /// The package as a whole.
+    Package,
+}
+
+impl Artifact {
+    /// The parts and the whole.
+    pub const ALL: [Self; 6] = [
+        Self::Explainer,
+        Self::Toy,
+        Self::Case,
+        Self::Quiz,
+        Self::Practice,
+        Self::Package,
+    ];
+}
+
+/// Criterion of the review. The skill explains what each rating means.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ReviewCriterion {
+    /// Every sentence can be understood at the first reading.
+    Clarity,
+    /// Fits the prior knowledge and does not overload.
+    Level,
+    /// Keeps the learner thinking and interested.
+    Engagement,
+    /// The stated times are realistic.
+    Pace,
+    /// Builds understanding step by step.
+    DidacticQuality,
+    /// Follows teaching practice that is supported by research.
+    TeachingPractice,
+    /// One thread, one vocabulary, one set of symbols.
+    Coherence,
+    /// Can be used by everyone and speaks of people with respect.
+    Accessibility,
+    /// Questions, wrong options, hints and feedback.
+    Assessment,
+    /// Goals, teaching and tests belong together.
+    Alignment,
+    /// Bounded scope and sensible follow-up topics.
+    Focus,
+    /// The learner can use the concept in their own work.
+    Transfer,
+    /// Occasions to predict, recall and judge one's own certainty.
+    SelfRegulation,
+    /// The briefing prepares the tutor well.
+    Tutoring,
+    /// Statements and numbers are right.
+    Correctness,
+    /// Suitable, current sources with exact places, and a fair account of disagreement.
+    Evidence,
+    /// Assumptions, conditions and uncertainty are treated properly.
+    MethodRigour,
+    /// The code can be understood and reproduced.
+    CodeTransparency,
+    /// Explains why the method works and where it fails.
+    Depth,
+    /// Responsible use of data and careful causal language.
+    Responsibility,
+}
+
+impl ReviewCriterion {
+    /// All criteria.
+    pub const ALL: [Self; 20] = [
+        Self::Clarity,
+        Self::Level,
+        Self::Engagement,
+        Self::Pace,
+        Self::DidacticQuality,
+        Self::TeachingPractice,
+        Self::Coherence,
+        Self::Accessibility,
+        Self::Assessment,
+        Self::Alignment,
+        Self::Focus,
+        Self::Transfer,
+        Self::SelfRegulation,
+        Self::Tutoring,
+        Self::Correctness,
+        Self::Evidence,
+        Self::MethodRigour,
+        Self::CodeTransparency,
+        Self::Depth,
+        Self::Responsibility,
+    ];
+
+    /// Reviewer who judges the criterion.
+    pub fn reviewer(self) -> Perspective {
+        match self {
+            Self::Clarity | Self::Level | Self::Engagement | Self::Pace => Perspective::Learner,
+            Self::DidacticQuality
+            | Self::TeachingPractice
+            | Self::Coherence
+            | Self::Accessibility
+            | Self::Assessment
+            | Self::Alignment
+            | Self::Focus
+            | Self::Transfer
+            | Self::SelfRegulation
+            | Self::Tutoring => Perspective::Teaching,
+            Self::Correctness
+            | Self::Evidence
+            | Self::MethodRigour
+            | Self::CodeTransparency
+            | Self::Depth
+            | Self::Responsibility => Perspective::Method,
+        }
+    }
+
+    /// Whether the criterion is rated for an artifact.
+    pub fn applies_to(self, artifact: Artifact) -> bool {
+        match self {
+            Self::Pace
+            | Self::Alignment
+            | Self::Focus
+            | Self::Transfer
+            | Self::SelfRegulation
+            | Self::Tutoring
+            | Self::Depth
+            | Self::Responsibility => artifact == Artifact::Package,
+            Self::Assessment => matches!(artifact, Artifact::Quiz | Artifact::Practice),
+            Self::CodeTransparency => matches!(artifact, Artifact::Toy | Artifact::Practice),
+            _ => artifact != Artifact::Package,
+        }
+    }
+
+    /// Lowest rating with which a package may be released. The learner cannot notice errors, so
+    /// facts and evidence have to be flawless.
+    pub fn required_rating(self) -> u8 {
+        match self {
+            Self::Correctness | Self::Evidence => 4,
+            _ => 3,
+        }
+    }
+}
+
+/// Rating of an artifact.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Rating {
+    /// The artifact.
+    pub artifact: Artifact,
+    /// The criterion.
+    pub criterion: ReviewCriterion,
+    /// 1 harms learning, 2 needs work, 3 meets the standard, 4 exemplary.
+    pub rating: u8,
+    /// Evidence for the rating.
+    pub reason: String,
+}
+
+/// Objection of a reviewer.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Finding {
+    /// `F1`, `F2`, …
+    pub id: String,
+    /// Who raised it.
+    pub reviewer: Perspective,
+    /// The artifact.
+    pub artifact: Artifact,
+    /// The criterion.
+    pub criterion: ReviewCriterion,
+    /// Weight.
+    pub severity: Severity,
+    /// The objection.
+    pub finding: String,
+    /// What the author changed, or why nothing was changed.
+    pub resolution: String,
+    /// Whether the reviewer accepts the resolution.
+    pub settled: bool,
+}
+
+/// Weight of a finding.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Severity {
+    /// Misleads the learner or blocks a learning goal.
+    Serious,
+    /// An improvement.
+    Minor,
 }
 
 /// Contents of `seal.json`.

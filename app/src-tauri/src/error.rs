@@ -13,6 +13,8 @@ pub enum Kind {
     Storage,
     /// The package does not exist or cannot be read.
     Package,
+    /// The package waits for an important source.
+    Locked,
     /// Git is missing.
     GitMissing,
     /// Git reported a problem.
@@ -27,6 +29,12 @@ pub enum Kind {
     TutorLimit,
     /// Any other problem with the tutor.
     Tutor,
+    /// R is missing.
+    RMissing,
+    /// R is too old.
+    ROutdated,
+    /// Any other problem with R.
+    R,
 }
 
 /// Problem with an explanation for the learner.

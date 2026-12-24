@@ -1,0 +1,70 @@
+---
+title: "The mean in practice"
+output: html_document
+---
+
+## The data {#data}
+
+The table contains ten invented people in two groups and their visits to a doctor in one year. This is filler sentence number 1 about the data, written only so that the test text reaches the required length. This is filler sentence number 2 about the data, written only so that the test text reaches the required length. This is filler sentence number 3 about the data, written only so that the test text reaches the required length. This is filler sentence number 4 about the data, written only so that the test text reaches the required length. This is filler sentence number 5 about the data, written only so that the test text reaches the required length. This is filler sentence number 6 about the data, written only so that the test text reaches the required length. This is filler sentence number 7 about the data, written only so that the test text reaches the required length.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# One row per person with the number of visits to a doctor in one year
+people <- fread("data/visits.csv")
+people
+```
+
+## Mean by hand {#by-hand}
+
+[The mean is the sum of all values divided by their number.]{.C1} This is filler sentence number 1 about the calculation, written only so that the test text reaches the required length. This is filler sentence number 2 about the calculation, written only so that the test text reaches the required length. This is filler sentence number 3 about the calculation, written only so that the test text reaches the required length. This is filler sentence number 4 about the calculation, written only so that the test text reaches the required length. This is filler sentence number 5 about the calculation, written only so that the test text reaches the required length. This is filler sentence number 6 about the calculation, written only so that the test text reaches the required length.
+
+```{r mean-by-hand}
+# The mean is the sum of all values divided by their number
+mean_by_hand <- people[, sum(visits) / .N]
+mean_by_hand
+```
+
+```{r plot-visits, fig.height=3, fig.alt="Bars for ten people, sorted, the last one far longer than the others"}
+# Sorted bars let an extreme value stand out
+barplot(sort(people$visits), xlab = "People", ylab = "Visits")
+```
+
+::: check
+Which person deserves a closer look?
++++
+The person with 30 visits, because this value is far away from all others.
+:::
+
+## Tasks {#tasks}
+
+Compare the two groups. This is filler sentence number 1 about the tasks, written only so that the test text reaches the required length. This is filler sentence number 2 about the tasks, written only so that the test text reaches the required length. This is filler sentence number 3 about the tasks, written only so that the test text reaches the required length. This is filler sentence number 4 about the tasks, written only so that the test text reaches the required length. This is filler sentence number 5 about the tasks, written only so that the test text reaches the required length. This is filler sentence number 6 about the tasks, written only so that the test text reaches the required length.
+
+```{r group-means, exercise=TRUE, eval=FALSE}
+# Calculate the mean number of visits in each group
+by_group <- people[, .(mean = ____), keyby = group]
+by_group
+```
+
+Leave out the extreme value and calculate the mean again.
+
+```{r without-extreme, exercise=TRUE, eval=FALSE}
+# Keep people with at most 20 visits
+mean_without <- people[____, mean(visits)]
+mean_without
+```
+
+## Your own data {#own-data}
+
+This is filler sentence number 1 about the own data, written only so that the test text reaches the required length. This is filler sentence number 2 about the own data, written only so that the test text reaches the required length.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# Enter the path of your file and the name of the column
+my_file <- "C:/path/to/your/file.csv"
+my_column <- "value"
+
+# Mean and median of this column
+own <- fread(my_file)
+own[, .(mean = mean(get(my_column), na.rm = TRUE), median = median(get(my_column), na.rm = TRUE))]
+```
