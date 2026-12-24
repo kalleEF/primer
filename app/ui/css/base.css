@@ -1,0 +1,533 @@
+/* Paper, ink and highlighter by day, a chalkboard by night.
+   The highlighter colour has one meaning: this passage is supported by evidence. */
+
+@font-face {
+  font-family: "Literata";
+  src: url("../vendor/fonts/literata-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("../vendor/fonts/literata-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("../vendor/fonts/literata-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0,
+    U+2113;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("../vendor/fonts/literata-latin-ext-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0,
+    U+2113;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("../vendor/fonts/literata-greek-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("../vendor/fonts/fira-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("../vendor/fonts/fira-sans-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("../vendor/fonts/fira-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("../vendor/fonts/fira-sans-latin-ext-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0,
+    U+2113;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("../vendor/fonts/fira-sans-latin-ext-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0,
+    U+2113;
+}
+@font-face {
+  font-family: "Fira Mono";
+  src: url("../vendor/fonts/fira-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Fira Mono";
+  src: url("../vendor/fonts/fira-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500 700;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --desk: #e4e9f0;
+  --ink: #1b2c4f;
+  --ink-soft: #51607c;
+  --rule: #c9d3e1;
+  --rule-strong: #8e9cb4;
+  --pen: #2446c8;
+  --pen-strong: #1a35a0;
+  --on-pen: #ffffff;
+  --pen-soft: #e8edfb;
+  --marker: #ffe45e;
+  --marker-soft: #fff6c4;
+  --margin-line: #e5a7a1;
+  --right: #1a7350;
+  --right-soft: #e2f2ea;
+  --wrong: #ae241c;
+  --wrong-soft: #fbe8e6;
+  --shadow: 0 10px 30px rgb(27 44 79 / 0.2);
+
+  --reading: "Literata", "Georgia", serif;
+  --interface: "Fira Sans", "Segoe UI", system-ui, sans-serif;
+  --code: "Fira Mono", "Cascadia Mono", "Consolas", monospace;
+
+  --text-size: 1;
+  font-size: calc(16px * var(--text-size));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20312b;
+  --desk: #17251f;
+  --ink: #eef3ed;
+  --ink-soft: #b5c4bb;
+  --rule: #41574e;
+  --rule-strong: #7d9488;
+  --pen: #a8c6ff;
+  --pen-strong: #c9dcff;
+  --on-pen: #17251f;
+  --pen-soft: #2c4048;
+  --marker: #6a6128;
+  --marker-soft: #3f4329;
+  --margin-line: #a9645e;
+  --right: #86dab3;
+  --right-soft: #264b3c;
+  --wrong: #ffb1a8;
+  --wrong-soft: #51312d;
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 0.97rem/1.5 var(--interface);
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: var(--pen);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--pen-strong);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+#page:focus {
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--paper);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Buttons and fields */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 2.5rem;
+  padding: 0.45rem 1.05rem;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--pen);
+  color: var(--pen);
+}
+
+.button.primary {
+  border-color: var(--pen);
+  background: var(--pen);
+  color: var(--on-pen);
+}
+
+.button.primary:hover {
+  border-color: var(--pen-strong);
+  background: var(--pen-strong);
+  color: var(--on-pen);
+}
+
+.button.small {
+  min-height: 2rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.button.plain {
+  padding-inline: 0.4rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--pen);
+}
+
+.button.plain:hover {
+  text-decoration: underline;
+}
+
+.button:disabled {
+  border-color: var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.field > label,
+.field > legend {
+  font-weight: 600;
+}
+
+.field .help {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+input[type="text"],
+input[type="url"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+textarea {
+  min-height: 7rem;
+  resize: vertical;
+  font-family: var(--reading);
+  line-height: 1.55;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: var(--pen);
+  outline-offset: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Contents: tabs of a register that join the sheet */
+
+#contents {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1.5rem 0 1rem 1.25rem;
+  overflow-y: auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 1rem 1.75rem 0;
+  color: var(--ink);
+  font: 650 1.35rem/1 var(--reading);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--pen);
+}
+
+.brand svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+#contents h2 {
+  margin: 0 1rem 0.75rem 0.75rem;
+  font: 600 1.1rem/1.3 var(--reading);
+}
+
+.tabs {
+  display: grid;
+  gap: 2px;
+}
+
+.tab {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.6rem;
+  border-radius: 8px 0 0 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tab:hover {
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  color: var(--ink);
+}
+
+.tab[aria-current="page"] {
+  background: var(--paper);
+  font-weight: 600;
+}
+
+.tab .time {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.tick {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 50%;
+}
+
+.tick.done {
+  border-color: var(--right);
+  background: var(--right)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.3 7 11l5-6'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
+}
+
+:root[data-theme="dark"] .tick.done {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2317251f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.3 7 11l5-6'/%3E%3C/svg%3E");
+}
+
+.contents-end {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+/* The sheet */
+
+#desk {
+  container: desk / inline-size;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.sheet {
+  position: relative;
+  max-width: 66rem;
+  min-height: 100%;
+  padding: 3.25rem 3.5rem 5rem;
+  background: var(--paper);
+}
+
+.sheet > * {
+  max-width: 41rem;
+}
+
+.sheet h1 {
+  font: 620 2.3rem/1.15 var(--reading);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.sheet h2 {
+  font: 620 1.5rem/1.25 var(--reading);
+}
+
+.lead {
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+  font: 400 1.15rem/1.5 var(--reading);
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+@container desk (max-width: 48rem) {
+  .sheet {
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .sheet h1 {
+    font-size: 1.9rem;
+  }
+}
+
+/* Short messages */
+
+#notice {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 15;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 26rem;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.problem {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--wrong);
+  background: var(--wrong-soft);
+}
+
+.problem code {
+  overflow-wrap: anywhere;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--code);
+}
+
+code {
+  font-size: 0.92em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .tab,
+  .supported {
+    transition:
+      background-color 120ms,
+      border-color 120ms,
+      color 120ms;
+  }
+}
+
+@media (max-width: 60rem) {
+  body {
+    grid-template-columns: 12.5rem minmax(0, 1fr) auto;
+  }
+
+  .tab .time {
+    display: none;
+  }
+}

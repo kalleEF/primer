@@ -1,0 +1,114 @@
+# Builds the Windows program and tests it on a real Windows computer.
+name: App
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+    paths:
+      - "app/**"
+      - "skill/primer-package/references/tutor-rules.md"
+      - ".github/workflows/app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  style:
+    name: Style and types
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app
+      - run: npm ci
+      - run: npm run types
+      - run: npm run format
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --package primer-core --all-targets -- -D warnings
+
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app
+      - run: npm ci
+      - name: Lints
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --workspace
+      - name: Build the installer
+        run: npx tauri build
+      - name: Test the finished program
+        shell: pwsh
+        env:
+          PRIMER_APP: ${{ github.workspace }}\app\target\release\primer.exe
+          PRIMER_SHOTS: ${{ github.workspace }}\app\target\shots
+        run: |
+          cargo install tauri-driver --locked --version 2.2.0
+          $env:PRIMER_NATIVE_DRIVER = Join-Path $env:EDGEWEBDRIVER "msedgedriver.exe"
+          & $env:PRIMER_NATIVE_DRIVER --version
+          npm run window
+      - name: Collect the results
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force target/results | Out-Null
+          Copy-Item target/release/primer.exe target/results/Primer-portable.exe -ErrorAction SilentlyContinue
+          Copy-Item target/release/bundle/nsis/*.exe target/results/ -ErrorAction SilentlyContinue
+          Get-ChildItem target/results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: primer-windows
+          path: app/target/results
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: app/target/shots
+          retention-days: 7
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [style, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: primer-windows
+          path: results
+      - name: Publish
+        working-directory: results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum *.exe > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Primer $GITHUB_REF_NAME" \
+            --notes "Run the setup file to install Primer for your user account. Windows may warn at the first start, because the program is not signed." \
+            *.exe SHA256SUMS.txt

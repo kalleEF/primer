@@ -1,0 +1,43 @@
+# Checks the rules, the skill scripts and all packages. Runs in about two minutes.
+name: Packages
+
+on:
+  push:
+    paths:
+      - "packages/**"
+      - "skill/**"
+      - "fixtures/**"
+      - "app/crates/**"
+      - "app/Cargo.*"
+      - ".github/workflows/packages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Rules and packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app
+      - name: Tests of the core
+        working-directory: app
+        run: cargo test --package primer-core
+      - name: Tests of the skill scripts
+        run: python3 -m unittest discover --start-directory skill/tests
+      - name: Validate all packages with both validators
+        run: |
+          shopt -s nullglob
+          packages=(packages/*/)
+          if [ ${#packages[@]} -eq 0 ]; then echo "No packages yet."; exit 0; fi
+          app/target/debug/primer-check "${packages[@]}"
+          python3 skill/primer-package/scripts/validate_package.py "${packages[@]}"

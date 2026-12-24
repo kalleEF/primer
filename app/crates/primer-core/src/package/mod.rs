@@ -2,6 +2,7 @@
 
 mod load;
 mod model;
+mod reference;
 mod seal;
 mod validate;
 
@@ -59,6 +60,17 @@ impl Package {
                         .bytes()
                         .all(|byte| byte.is_ascii_lowercase() || byte.is_ascii_digit())
             })
+    }
+
+    /// Whether a path leads to a figure: an `.svg` or `.png` file directly in `figures/`.
+    pub fn is_figure(path: &str) -> bool {
+        path.strip_prefix("figures/").is_some_and(|name| {
+            !name.starts_with('.')
+                && !name.contains(['/', '\\'])
+                && [".svg", ".png"]
+                    .iter()
+                    .any(|ending| name.len() > ending.len() && name.ends_with(ending))
+        })
     }
 
     /// Finds a question by its identifier.

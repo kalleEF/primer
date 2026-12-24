@@ -146,6 +146,17 @@ pub struct Outcome {
     pub at: Timestamp,
 }
 
+/// Text answer that has not been marked yet.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Draft {
+    /// Text in the learner's own words.
+    pub text: String,
+    /// Confidence before the result was shown.
+    pub confidence: Confidence,
+    /// Whether the learner has opened the rubric. From then on the text is fixed.
+    pub revealed: bool,
+}
+
 /// Question within a session.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Item {
@@ -155,6 +166,9 @@ pub struct Item {
     pub options: Vec<String>,
     /// Number of hints the learner has opened.
     pub hints: usize,
+    /// Text answer that waits for its marking.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub draft: Option<Draft>,
     /// Result, once the question has been answered.
     pub outcome: Option<Outcome>,
 }
@@ -200,6 +214,9 @@ pub enum AnswerError {
     /// The marking does not match the rubric.
     #[error("The marking does not match the rubric.")]
     WrongMarking,
+    /// The rubric has been opened.
+    #[error("The rubric is open, so the answer can no longer be changed.")]
+    Revealed,
 }
 
 impl Session {
@@ -225,6 +242,7 @@ impl Session {
                     question: question.id.clone(),
                     options,
                     hints: 0,
+                    draft: None,
                     outcome: None,
                 }
             })
@@ -267,22 +285,77 @@ impl Session {
         Ok(item.hints)
     }
 
-    /// Marks an answer and stores the result. Text answers need the marking of the tutor or the
-    /// learner.
+    /// Marks the answer to a choice or number question and stores the result.
     pub fn answer(
         &mut self,
         package: &Package,
         question: &str,
         answer: Answer,
         confidence: Confidence,
-        marking: Option<Marking>,
     ) -> Result<&Outcome, AnswerError> {
         let definition = package
             .question(question)
             .ok_or(AnswerError::UnknownQuestion)?;
         let item = self.open_item(question)?;
-        let mut outcome = mark(definition, answer, marking)?;
-        outcome.confidence = confidence;
+        let outcome = mark(definition, answer, confidence)?;
+        Ok(item.outcome.insert(outcome))
+    }
+
+    /// Stores a text answer until it is marked. With `reveal`, the learner is going to mark it
+    /// and may see the rubric; the text is fixed from then on.
+    pub fn draft(
+        &mut self,
+        package: &Package,
+        question: &str,
+        text: &str,
+        confidence: Confidence,
+        reveal: bool,
+    ) -> Result<(), AnswerError> {
+        let definition = package
+            .question(question)
+            .ok_or(AnswerError::UnknownQuestion)?;
+        if definition.kind != QuestionKind::Text {
+            return Err(AnswerError::WrongType);
+        }
+        let item = self.open_item(question)?;
+        let text = text.trim();
+        if text.is_empty() {
+            return Err(AnswerError::Empty);
+        }
+        if item.draft.as_ref().is_some_and(|draft| draft.revealed) {
+            return Err(AnswerError::Revealed);
+        }
+        item.draft = Some(Draft {
+            text: text.to_owned(),
+            confidence,
+            revealed: reveal,
+        });
+        Ok(())
+    }
+
+    /// Completes a stored text answer with its marking.
+    pub fn mark_draft(
+        &mut self,
+        package: &Package,
+        question: &str,
+        marking: Marking,
+    ) -> Result<&Outcome, AnswerError> {
+        let definition = package
+            .question(question)
+            .ok_or(AnswerError::UnknownQuestion)?;
+        let item = self.open_item(question)?;
+        let draft = item.draft.as_ref().ok_or(AnswerError::Empty)?;
+        let score = rubric_score(definition, &marking)?;
+        let outcome = Outcome {
+            answer: Answer::Text(draft.text.clone()),
+            confidence: draft.confidence,
+            score,
+            correct: score >= TEXT_CORRECT_FROM,
+            slip: None,
+            marking: Some(marking),
+            at: Timestamp::now(),
+        };
+        item.draft = None;
         Ok(item.outcome.insert(outcome))
     }
 
@@ -385,59 +458,42 @@ pub fn refresher_questions(
 // Marking
 // ---------------------------------------------------------------------------------------------
 
-/// Marks an answer. The confidence is filled in by the caller.
+/// Marks the answer to a choice or number question.
 fn mark(
     question: &Question,
     answer: Answer,
-    marking: Option<Marking>,
+    confidence: Confidence,
 ) -> Result<Outcome, AnswerError> {
-    let mut outcome = Outcome {
-        answer,
-        confidence: Confidence::Guessing,
-        score: 0.0,
-        correct: false,
-        slip: None,
-        marking: None,
-        at: Timestamp::now(),
-    };
-    match (&outcome.answer, question.kind) {
+    let mut slip = None;
+    let correct = match (&answer, question.kind) {
         (Answer::Choice(chosen), QuestionKind::Choice) => {
-            let option = question
-                .options
-                .iter()
-                .flatten()
-                .find(|option| option.id == *chosen)
-                .ok_or(AnswerError::UnknownOption)?;
-            outcome.correct = option.correct;
-            outcome.score = if option.correct { 1.0 } else { 0.0 };
+            let mut options = question.options.iter().flatten();
+            let option = options.find(|option| option.id == *chosen);
+            option.ok_or(AnswerError::UnknownOption)?.correct
         }
         (Answer::Number(input), QuestionKind::Number) => {
             let value =
                 parse_number(input, question.unit.as_deref()).ok_or(AnswerError::NotANumber)?;
             let expected = question.answer.ok_or(AnswerError::WrongType)?;
             let tolerance = question.tolerance.ok_or(AnswerError::WrongType)?;
-            outcome.correct = within(value, expected, tolerance);
-            outcome.score = if outcome.correct { 1.0 } else { 0.0 };
-            if !outcome.correct {
-                outcome.slip = question
-                    .slips
-                    .iter()
-                    .flatten()
-                    .position(|slip| within(value, slip.value, tolerance));
+            let correct = within(value, expected, tolerance);
+            if !correct {
+                let mut slips = question.slips.iter().flatten();
+                slip = slips.position(|slip| within(value, slip.value, tolerance));
             }
-        }
-        (Answer::Text(text), QuestionKind::Text) => {
-            if text.trim().is_empty() {
-                return Err(AnswerError::Empty);
-            }
-            let marking = marking.ok_or(AnswerError::WrongMarking)?;
-            outcome.score = rubric_score(question, &marking)?;
-            outcome.correct = outcome.score >= TEXT_CORRECT_FROM;
-            outcome.marking = Some(marking);
+            correct
         }
         _ => return Err(AnswerError::WrongType),
-    }
-    Ok(outcome)
+    };
+    Ok(Outcome {
+        answer,
+        confidence,
+        score: if correct { 1.0 } else { 0.0 },
+        correct,
+        slip,
+        marking: None,
+        at: Timestamp::now(),
+    })
 }
 
 /// Compares numbers with a tolerance. A tiny margin absorbs binary rounding, so that 0.15 counts
@@ -565,8 +621,21 @@ pub struct QuestionView {
     pub hints: Vec<String>,
     /// Number of hints that exist.
     pub hints_available: usize,
+    /// Text answer that waits for its marking.
+    pub draft: Option<Draft>,
+    /// Rubric and model answer, once the learner has decided to mark the text.
+    pub self_marking: Option<SelfMarking>,
     /// Result, once the question has been answered.
     pub feedback: Option<Feedback>,
+}
+
+/// What learners need to mark their own text.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct SelfMarking {
+    /// Criteria as HTML, with their points.
+    pub rubric: Vec<RubricView>,
+    /// Example of a complete answer, as HTML.
+    pub model_answer: String,
 }
 
 /// Option of a choice question.
@@ -674,6 +743,15 @@ pub fn view(package: &Package, item: &Item) -> Option<QuestionView> {
             .map(|hint| html(hint))
             .collect(),
         hints_available: question.hints.len(),
+        draft: item.draft.clone(),
+        self_marking: item
+            .draft
+            .as_ref()
+            .filter(|draft| draft.revealed)
+            .map(|_| SelfMarking {
+                rubric: rubric_view(question),
+                model_answer: html(question.model_answer.as_deref().unwrap_or_default()),
+            }),
         feedback: item
             .outcome
             .as_ref()
@@ -710,8 +788,7 @@ fn feedback(package: &Package, question: &Question, outcome: &Outcome) -> Feedba
     }
 }
 
-/// Rubric and model answer, for learners who mark their own text without the tutor.
-pub fn rubric_view(question: &Question) -> Vec<RubricView> {
+fn rubric_view(question: &Question) -> Vec<RubricView> {
     question
         .rubric
         .iter()

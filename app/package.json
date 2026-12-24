@@ -1,0 +1,16 @@
+{
+  "name": "primer-app-checks",
+  "private": true,
+  "type": "module",
+  "description": "Checks of the interface: types, formatting and window tests",
+  "scripts": {
+    "types": "tsc --project ui/jsconfig.json",
+    "format": "prettier --check ui",
+    "window": "node --test --test-concurrency=1 tests/window/primer.test.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "prettier": "^3.8.0",
+    "typescript": "^5.9.0"
+  }
+}

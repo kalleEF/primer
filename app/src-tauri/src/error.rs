@@ -1,0 +1,61 @@
+//! Errors as the interface receives them.
+
+use serde::Serialize;
+use std::fmt::Display;
+
+/// Kind of problem. The interface chooses its advice from it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Kind {
+    /// The input cannot be used as it is.
+    Input,
+    /// Files cannot be read or written.
+    Storage,
+    /// The package does not exist or cannot be read.
+    Package,
+    /// Git is missing.
+    GitMissing,
+    /// Git reported a problem.
+    Git,
+    /// Claude Code is missing.
+    TutorMissing,
+    /// Claude Code is not signed in.
+    TutorSignIn,
+    /// Claude Code lacks a required option.
+    TutorOutdated,
+    /// The usage limit of the Claude plan was reached.
+    TutorLimit,
+    /// Any other problem with the tutor.
+    Tutor,
+}
+
+/// Problem with an explanation for the learner.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Problem {
+    /// Kind of problem.
+    pub kind: Kind,
+    /// Explanation.
+    pub message: String,
+}
+
+impl Problem {
+    /// Creates a problem.
+    pub fn new(kind: Kind, message: impl Display) -> Self {
+        Self {
+            kind,
+            message: message.to_string(),
+        }
+    }
+}
+
+impl From<std::io::Error> for Problem {
+    fn from(error: std::io::Error) -> Self {
+        Self::new(
+            Kind::Storage,
+            format!("Reading or writing a file failed: {error}"),
+        )
+    }
+}
+
+/// Result of a command.
+pub type Result<T> = std::result::Result<T, Problem>;

@@ -1,0 +1,176 @@
+// @ts-check
+/** Notes in the margin and the card with the complete evidence. */
+
+import { announce, openPackage, readableDate } from "./app.js";
+import { byId, h, rendered } from "./dom.js";
+
+/** @import * as T from "./types.js" */
+
+const BASIS = {
+  full_text: "The passage was checked in the full text.",
+  abstract: "Only the abstract was available for the check.",
+  computed: "Calculated for this package from published numbers.",
+};
+
+/**
+ * Adds a note to every supported passage and keeps the notes from overlapping.
+ *
+ * @param {HTMLElement} prose
+ */
+export function addNotes(prose) {
+  for (const element of prose.querySelectorAll(".supported")) {
+    const passage = /** @type {HTMLElement} */ (element);
+    const ids = (passage.dataset.claims ?? "").split(" ").filter(Boolean);
+    const note = createNote(ids);
+    if (!note) continue;
+    passage.after(note);
+    const light = (/** @type {boolean} */ on) => () => {
+      passage.classList.toggle("lit", on);
+      note.classList.toggle("lit", on);
+    };
+    for (const target of [passage, note]) {
+      target.addEventListener("pointerenter", light(true));
+      target.addEventListener("pointerleave", light(false));
+    }
+    note.addEventListener("focus", light(true));
+    note.addEventListener("blur", light(false));
+  }
+
+  const arrange = () => arrangeNotes(prose);
+  new ResizeObserver(arrange).observe(prose);
+  prose.addEventListener("toggle", arrange, true);
+  document.fonts.ready.then(arrange);
+}
+
+/** @param {string[]} ids */
+function createNote(ids) {
+  const view = openPackage();
+  const claims = ids.flatMap((id) => view.claims.find((claim) => claim.id === id) ?? []);
+  const places = claims.flatMap((claim) => claim.support);
+  if (places.length === 0) return null;
+  const [first] = places;
+  const source = view.sources.find((entry) => entry.id === first.source);
+  const others = new Set(places.map((place) => place.source)).size - 1;
+  const label = `${source?.short ?? first.source}${others > 0 ? ` and ${others} more` : ""}`;
+  const basis = claims.some((claim) => claim.basis === "computed")
+    ? "Calculated"
+    : claims.some((claim) => claim.basis === "abstract")
+      ? "Abstract only"
+      : null;
+  return h(
+    "button.note",
+    {
+      type: "button",
+      "aria-label": `Evidence: ${label}, ${first.locator}`,
+      onclick: (/** @type {Event} */ event) =>
+        openCard(ids, /** @type {HTMLElement} */ (event.currentTarget)),
+    },
+    label,
+    h("span.place", {}, first.locator),
+    basis ? h("span.basis", {}, basis) : null,
+  );
+}
+
+/**
+ * Notes start beside their passage. If two passages are close, the later note moves down.
+ *
+ * @param {HTMLElement} prose
+ */
+function arrangeNotes(prose) {
+  const notes = [...prose.querySelectorAll(".note")]
+    .map((note) => /** @type {HTMLElement} */ (note))
+    .filter((note) => note.checkVisibility());
+  for (const note of notes) note.style.translate = "";
+  if (notes.length === 0 || getComputedStyle(notes[0]).position !== "absolute") return;
+  let end = Number.NEGATIVE_INFINITY;
+  const boxes = notes.map((note) => note.getBoundingClientRect());
+  notes.forEach((note, index) => {
+    const { top, height } = boxes[index];
+    const shift = Math.max(0, end + 4 - top);
+    if (shift > 0) note.style.translate = `0 ${shift}px`;
+    end = top + shift + height;
+  });
+}
+
+/**
+ * Opens the card with the complete evidence for one or more statements.
+ *
+ * @param {string[]} ids
+ * @param {HTMLElement} anchor
+ */
+export function openCard(ids, anchor) {
+  const view = openPackage();
+  const claims = ids.flatMap((id) => view.claims.find((claim) => claim.id === id) ?? []);
+  if (claims.length === 0) return;
+  const card = byId("evidence");
+  card.replaceChildren(...claims.map((claim) => describe(claim, view.sources, card)));
+  card.showPopover();
+
+  const place = anchor.getBoundingClientRect();
+  const { width, height } = card.getBoundingClientRect();
+  const left = Math.min(Math.max(16, place.left - 24), innerWidth - width - 16);
+  const below = place.bottom + 8;
+  const top = below + height + 16 <= innerHeight ? below : Math.max(16, place.top - height - 8);
+  card.style.left = `${left}px`;
+  card.style.top = `${top}px`;
+}
+
+/**
+ * @param {T.Claim} claim
+ * @param {T.Source[]} sources
+ * @param {HTMLElement} card
+ */
+function describe(claim, sources, card) {
+  const statement = rendered("div.statement", claim.text);
+  return h(
+    "article",
+    {},
+    statement,
+    claim.support.map((place) => {
+      const source = sources.find((entry) => entry.id === place.source);
+      if (!source) return null;
+      return h(
+        "div.support",
+        {},
+        h("strong", {}, `${source.short}, ${place.locator}`),
+        h("span.reference", {}, source.reference),
+        source.address
+          ? h(
+              "a",
+              { href: source.address },
+              source.open ? "Open the source" : "Open the source (access may be restricted)",
+            )
+          : null,
+      );
+    }),
+    claim.note ? rendered("div.remark", claim.note) : null,
+    h("p.soft", {}, `${BASIS[claim.basis]} Checked on ${readableDate(claim.checked)}.`),
+    h(
+      "div.actions",
+      {},
+      h(
+        "button.button.small",
+        {
+          type: "button",
+          onclick: () => {
+            card.hidePopover();
+            announce("ask", { selection: statement.innerText.trim() });
+          },
+        },
+        "Ask the tutor",
+      ),
+    ),
+  );
+}
+
+/**
+ * Opens the card when an identifier such as C3 is pressed in a reply, a result or a list.
+ *
+ * @param {HTMLElement} root
+ */
+export function connectCites(root) {
+  root.addEventListener("click", (event) => {
+    const cite = /** @type {HTMLElement} */ (event.target).closest(".cite");
+    if (cite instanceof HTMLElement) openCard((cite.dataset.claims ?? "").split(" "), cite);
+  });
+}

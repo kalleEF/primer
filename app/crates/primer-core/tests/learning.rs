@@ -124,7 +124,6 @@ fn choice_and_number_answers_are_marked() {
             "Q1",
             Answer::Choice("b".into()),
             Confidence::Certain,
-            None,
         )
         .expect("markable");
     assert!(right.correct && close(right.score, 1.0));
@@ -135,7 +134,6 @@ fn choice_and_number_answers_are_marked() {
             "Q2",
             Answer::Number("33".into()),
             Confidence::FairlySure,
-            None,
         )
         .expect("markable");
     assert!(!slip.correct);
@@ -152,7 +150,6 @@ fn choice_and_number_answers_are_marked() {
             "Q5",
             Answer::Number("9,0 points".into()),
             Confidence::Unsure,
-            None,
         )
         .expect("markable");
     assert!(with_unit.correct);
@@ -162,28 +159,59 @@ fn choice_and_number_answers_are_marked() {
 fn text_answers_follow_the_weights_of_the_rubric() {
     let package = package();
     let mut session = start(&package);
+    let mut answer = |question: &str, verdicts: &[Verdict]| {
+        session
+            .draft(
+                &package,
+                question,
+                " My answer. ",
+                Confidence::Unsure,
+                false,
+            )
+            .expect("storable");
+        session
+            .mark_draft(&package, question, marking(verdicts))
+            .expect("markable")
+            .clone()
+    };
     // Q3 has criteria with two and one point: (2 * 1 + 1 * 0.5) / 3.
-    let outcome = session
-        .answer(
-            &package,
-            "Q3",
-            Answer::Text("Each value counts fully.".into()),
-            Confidence::Unsure,
-            Some(marking(&[Verdict::Met, Verdict::Partly])),
-        )
-        .expect("markable");
+    let outcome = answer("Q3", &[Verdict::Met, Verdict::Partly]);
     assert!(close(outcome.score, 2.5 / 3.0) && outcome.correct);
+    assert_eq!(outcome.answer, Answer::Text("My answer.".into()));
+    assert_eq!(outcome.confidence, Confidence::Unsure);
+
+    let outcome = answer("Q6", &[Verdict::Met, Verdict::Missing]);
+    assert!(close(outcome.score, 0.5) && !outcome.correct);
+}
+
+#[test]
+fn the_text_is_fixed_once_the_rubric_is_open() {
+    let package = package();
+    let mut session = start(&package);
+    let sure = Confidence::Certain;
+    let view = |session: &Session| quiz::view(&package, &session.items[2]).expect("view");
+
+    session
+        .draft(&package, "Q3", "First.", sure, false)
+        .expect("storable");
+    session
+        .draft(&package, "Q3", "Second.", sure, false)
+        .expect("still open");
+    assert_eq!(view(&session).self_marking, None);
+
+    session
+        .draft(&package, "Q3", "Third.", sure, true)
+        .expect("storable");
+    let shown = view(&session).self_marking.expect("rubric is open");
+    assert_eq!(shown.rubric.len(), 2);
+    assert!(shown.model_answer.contains("Each value enters the sum"));
+    let late = session.draft(&package, "Q3", "Fourth.", sure, false);
+    assert_eq!(late, Err(AnswerError::Revealed));
 
     let outcome = session
-        .answer(
-            &package,
-            "Q6",
-            Answer::Text("Skewed data.".into()),
-            Confidence::Unsure,
-            Some(marking(&[Verdict::Met, Verdict::Missing])),
-        )
+        .mark_draft(&package, "Q3", marking(&[Verdict::Met, Verdict::Met]))
         .expect("markable");
-    assert!(close(outcome.score, 0.5) && !outcome.correct);
+    assert_eq!(outcome.answer, Answer::Text("Third.".into()));
 }
 
 #[test]
@@ -193,58 +221,52 @@ fn unusable_answers_are_rejected_and_change_nothing() {
     let before = session.clone();
     let sure = Confidence::Certain;
     let cases = [
-        (
-            "Q1",
-            Answer::Choice("z".into()),
-            None,
-            AnswerError::UnknownOption,
-        ),
-        (
-            "Q1",
-            Answer::Number("5".into()),
-            None,
-            AnswerError::WrongType,
-        ),
-        (
-            "Q2",
-            Answer::Number("many".into()),
-            None,
-            AnswerError::NotANumber,
-        ),
-        ("Q3", Answer::Text("  ".into()), None, AnswerError::Empty),
-        (
-            "Q3",
-            Answer::Text("text".into()),
-            None,
-            AnswerError::WrongMarking,
-        ),
-        (
-            "Q3",
-            Answer::Text("text".into()),
-            Some(marking(&[Verdict::Met])),
-            AnswerError::WrongMarking,
-        ),
+        ("Q1", Answer::Choice("z".into()), AnswerError::UnknownOption),
+        ("Q1", Answer::Number("5".into()), AnswerError::WrongType),
+        ("Q2", Answer::Number("many".into()), AnswerError::NotANumber),
+        ("Q3", Answer::Text("text".into()), AnswerError::WrongType),
         (
             "Q9",
             Answer::Number("15".into()),
-            None,
             AnswerError::UnknownQuestion,
         ),
     ];
-    for (question, answer, marking, expected) in cases {
+    for (question, answer, expected) in cases {
         assert_eq!(
-            session.answer(&package, question, answer, sure, marking),
+            session.answer(&package, question, answer, sure),
             Err(expected)
         );
     }
+    assert_eq!(
+        session.draft(&package, "Q3", "  ", sure, false),
+        Err(AnswerError::Empty)
+    );
+    assert_eq!(
+        session.draft(&package, "Q1", "text", sure, false),
+        Err(AnswerError::WrongType)
+    );
+    let complete = marking(&[Verdict::Met, Verdict::Met]);
+    assert_eq!(
+        session.mark_draft(&package, "Q3", complete),
+        Err(AnswerError::Empty)
+    );
     assert_eq!(session, before);
+
+    session
+        .draft(&package, "Q3", "text", sure, false)
+        .expect("storable");
+    let incomplete = marking(&[Verdict::Met]);
+    assert_eq!(
+        session.mark_draft(&package, "Q3", incomplete),
+        Err(AnswerError::WrongMarking)
+    );
 
     let answer = Answer::Choice("a".into());
     session
-        .answer(&package, "Q1", answer.clone(), sure, None)
+        .answer(&package, "Q1", answer.clone(), sure)
         .expect("markable");
     assert_eq!(
-        session.answer(&package, "Q1", answer, sure, None),
+        session.answer(&package, "Q1", answer, sure),
         Err(AnswerError::AlreadyAnswered)
     );
     assert_eq!(
@@ -282,7 +304,6 @@ fn the_summary_puts_confident_errors_first() {
                 question,
                 Answer::Choice(option.into()),
                 confidence,
-                None,
             )
             .expect("markable");
     };
@@ -408,7 +429,6 @@ fn an_answer_becomes_an_event() {
             "Q1",
             Answer::Choice("b".into()),
             Confidence::Certain,
-            None,
         )
         .expect("markable")
         .clone();
@@ -471,7 +491,6 @@ fn the_situation_tells_the_tutor_what_is_open() {
             "Q1",
             Answer::Choice("a".into()),
             Confidence::Certain,
-            None,
         )
         .expect("markable");
     let answered = message(&package, &situation, Some(&session), "Why?");

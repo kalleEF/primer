@@ -224,6 +224,15 @@ mod tests {
     }
 
     #[test]
+    fn the_real_help_text_is_understood() {
+        let help = include_str!("../../../../tests/window/claude-help.txt");
+        assert_eq!(
+            Abilities::from_help(help),
+            Ok(Abilities { safe_mode: true })
+        );
+    }
+
+    #[test]
     fn tutor_gets_only_web_tools() {
         let abilities = Abilities { safe_mode: true };
         let id = Uuid::nil();

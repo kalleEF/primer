@@ -1,0 +1,82 @@
+// @ts-check
+/** All commands of the program. The Rust functions are in `src-tauri/src/commands.rs`. */
+
+/** @import * as T from "./types.js" */
+
+// @ts-ignore Tauri provides this object.
+const { invoke, Channel } = window.__TAURI__.core;
+
+export const api = {
+  /** @returns {Promise<T.Start>} */
+  start: () => invoke("start"),
+  /** @returns {Promise<void>} */
+  showWindow: () => invoke("show_window"),
+
+  /** @returns {Promise<T.Library>} */
+  library: () => invoke("library"),
+  /** @returns {Promise<{ changed: boolean, library: T.Library }>} */
+  updateLibrary: () => invoke("update_library"),
+  /** @returns {Promise<T.Library | null>} */
+  importPackage: () => invoke("import_package"),
+
+  /** @param {string} id @returns {Promise<T.PackageView>} */
+  openPackage: (id) => invoke("open_package", { id }),
+  /** @param {string} id @param {T.Part} part @param {boolean} done @returns {Promise<T.Part[]>} */
+  markPart: (id, part, done) => invoke("mark_part", { id, part, done }),
+
+  /** @param {string} id @param {T.Mode} mode @param {boolean} fresh @returns {Promise<T.Session>} */
+  openSession: (id, mode, fresh) => invoke("open_session", { id, mode, fresh }),
+  /** @param {string} id @param {T.Mode} mode @param {string} question @returns {Promise<T.Session>} */
+  openHint: (id, mode, question) => invoke("open_hint", { id, mode, question }),
+  /**
+   * @param {string} id @param {T.Mode} mode @param {string} question @param {T.Answer} answer
+   * @param {T.Confidence} confidence @returns {Promise<T.Session>}
+   */
+  answer: (id, mode, question, answer, confidence) =>
+    invoke("answer", { id, mode, question, answer, confidence }),
+  /**
+   * @param {string} id @param {T.Mode} mode @param {string} question @param {string} text
+   * @param {T.Confidence} confidence @returns {Promise<T.Session>}
+   */
+  answerText: (id, mode, question, text, confidence) =>
+    invoke("answer_text", { id, mode, question, text, confidence }),
+  /**
+   * @param {string} id @param {T.Mode} mode @param {string} question @param {string} text
+   * @param {T.Confidence} confidence @returns {Promise<T.Session>}
+   */
+  revealRubric: (id, mode, question, text, confidence) =>
+    invoke("reveal_rubric", { id, mode, question, text, confidence }),
+  /**
+   * @param {string} id @param {T.Mode} mode @param {string} question
+   * @param {{ id: string, verdict: T.Verdict }[]} criteria @returns {Promise<T.Session>}
+   */
+  markOwnText: (id, mode, question, criteria) => invoke("mark_own_text", { id, mode, question, criteria }),
+  /** @param {string} id @param {string} text @returns {Promise<void>} */
+  saveRecall: (id, text) => invoke("save_recall", { id, text }),
+
+  /** @returns {Promise<{ path: string, version: string, account: string }>} */
+  tutorStatus: () => invoke("tutor_status"),
+  /** @param {string} id @returns {Promise<T.Message[]>} */
+  conversation: (id) => invoke("conversation", { id }),
+  /**
+   * @param {string} id @param {T.Situation} situation @param {string} text
+   * @param {(update: { html: string, web: T.WebUse[] }) => void} onUpdate
+   * @returns {Promise<T.Message>}
+   */
+  askTutor: (id, situation, text, onUpdate) => {
+    const updates = new Channel();
+    updates.onmessage = onUpdate;
+    return invoke("ask_tutor", { id, situation, text, updates });
+  },
+  /** @param {string} id @returns {Promise<void>} */
+  stopTutor: (id) => invoke("stop_tutor", { id }),
+  /** @param {string} id @returns {Promise<void>} */
+  clearConversation: (id) => invoke("clear_conversation", { id }),
+
+  /** @param {T.Settings} settings @returns {Promise<T.Settings>} */
+  saveSettings: (settings) => invoke("save_settings", { settings }),
+  /** @param {string} address @returns {Promise<void>} */
+  openLink: (address) => invoke("open_link", { address }),
+  /** @returns {Promise<void>} */
+  openDataFolder: () => invoke("open_data_folder"),
+};

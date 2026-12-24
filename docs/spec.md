@@ -204,8 +204,8 @@ Files are written to a temporary file first and then renamed, so an interruption
 ## 9. Interface design
 
 - **Idea.** Paper, ink and highlighter by day, a chalkboard by night. The highlighter has one meaning: this passage is supported by evidence.
-- **Type.** Literata for reading, Atkinson Hyperlegible Next for controls and numbers. Both fonts are included.
-- **Colours.** Paper `#FFFFFF`, desk `#E9EDF2`, ink `#1B2C4F`, ballpoint blue `#2446C8`, highlighter `#FFE45E`, right `#1C7A55`, wrong `#B3261E`. Chalkboard `#1F302B`, chalk `#EDF2EC`.
+- **Type.** Literata for reading, Fira Sans for controls and numbers, Fira Mono for code. All fonts are included.
+- **Colours.** Paper `#FFFFFF`, desk `#E4E9F0`, ink `#1B2C4F`, ballpoint blue `#2446C8`, highlighter `#FFE45E`, right `#1A7350`, wrong `#AE241C`. Chalkboard `#20312B`, chalk `#EEF3ED`.
 - **Accessibility.** Contrast of at least 4.5 to 1 for text, complete keyboard operation, visible focus, results marked by symbol and text in addition to colour, reduced motion respected, text size adjustable.
 - **Language.** British English. The tutor answers in the language of the question.
 

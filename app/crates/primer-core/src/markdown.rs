@@ -4,7 +4,7 @@
 //! `:::pitfall`, and supported passages such as `[text]{C3}`. Raw HTML never reaches the output.
 //! `docs/package-format.md` describes the rules.
 
-use crate::package::IssueCode;
+use crate::package::{IssueCode, Package};
 use pulldown_cmark::{CowStr, Event, HeadingLevel, Options, Parser, Tag, TagEnd, html};
 use regex::Regex;
 use serde::Serialize;
@@ -717,7 +717,7 @@ fn render_into(
                 if kind != Kind::Document {
                     out.problem(IssueCode::Image, "This text cannot contain images.");
                 }
-                let dest_url = if is_figure(&dest_url) {
+                let dest_url = if Package::is_figure(&dest_url) {
                     out.images.push(dest_url.to_string());
                     CowStr::from(figure_address(&dest_url))
                 } else {
@@ -834,15 +834,6 @@ fn math(formula: &str, display: bool) -> Event<'static> {
         r#"<span class="{class}">{}</span>"#,
         escape(formula.trim())
     )))
-}
-
-fn is_figure(path: &str) -> bool {
-    path.strip_prefix("figures/").is_some_and(|name| {
-        !name.is_empty()
-            && !name.contains(['/', '\\'])
-            && !name.starts_with('.')
-            && [".svg", ".png"].iter().any(|ending| name.ends_with(ending))
-    })
 }
 
 /// Escapes text for HTML content and attributes.

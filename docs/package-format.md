@@ -162,7 +162,7 @@ The page and the application exchange messages with `postMessage`:
 | Direction | Message | Purpose |
 | :-- | :-- | :-- |
 | Page to application | `{source: "primer-toy", type: "state", state, values}` | Tells the tutor what the learner sees |
-| Page to application | `{source: "primer-toy", type: "height", height}` | Adjusts the frame |
+| Page to application | `{source: "primer-toy", type: "height", height}` | Adjusts the frame. `height` is the height of the content, measured at the body element. |
 | Application to page | `{source: "primer", type: "theme", theme}` | `light` or `dark` |
 
 `toy/toy.R` runs from top to bottom with `data.table`, comments every step, and leaves a `data.table` named `results` with the columns `case`, `quantity` and `value`.

@@ -25,7 +25,7 @@ function update() {
   const values = toyModel.compute(state);
   document.getElementById("mean").textContent = values.mean.toFixed(2);
   parent.postMessage({ source: "primer-toy", type: "state", state, values }, "*");
-  parent.postMessage({ source: "primer-toy", type: "height", height: document.documentElement.scrollHeight }, "*");
+  parent.postMessage({ source: "primer-toy", type: "height", height: document.body.offsetHeight + 32 }, "*");
 }
 slider.addEventListener("input", update);
 addEventListener("message", (event) => {

@@ -1,7 +1,7 @@
 //! Texts that turn Claude into the tutor of a package.
 
 use super::{Author, Message};
-use crate::package::{Basis, Package, Part, Question, ReadDepth, Source};
+use crate::package::{Basis, Package, Part, Question, ReadDepth};
 use crate::quiz::{Answer, Session};
 use serde::Deserialize;
 use std::fmt::Write as _;
@@ -95,7 +95,12 @@ pub fn instructions(package: &Package) -> String {
 
     out.push_str("\n## Sources\n\n");
     for source in &package.sources {
-        let _ = writeln!(out, "- {}: {}", source.id, citation(source));
+        let note = if source.read == ReadDepth::NotRead {
+            " (further reading, not checked)"
+        } else {
+            ""
+        };
+        let _ = writeln!(out, "- {}: {}{note}", source.id, source.reference());
     }
     if !package.verification.open_points.is_empty() {
         out.push_str("\n## Open points of the package\n\n");
@@ -141,51 +146,6 @@ fn write_question(out: &mut String, question: &Question) {
     for hint in &question.hints {
         let _ = writeln!(out, "  - Prepared hint: {hint}");
     }
-}
-
-/// Reference in Vancouver style.
-fn citation(source: &Source) -> String {
-    let mut out = String::new();
-    let shown = source
-        .authors
-        .iter()
-        .take(6)
-        .cloned()
-        .collect::<Vec<_>>()
-        .join(", ");
-    let _ = write!(
-        out,
-        "{shown}{}. {}.",
-        if source.authors.len() > 6 {
-            ", et al"
-        } else {
-            ""
-        },
-        source.title
-    );
-    if let Some(container) = &source.container {
-        let _ = write!(out, " {container}.");
-    }
-    let _ = write!(out, " {}", source.year);
-    if let Some(volume) = &source.volume {
-        let _ = write!(out, ";{volume}");
-        if let Some(issue) = &source.issue {
-            let _ = write!(out, "({issue})");
-        }
-    }
-    if let Some(pages) = &source.pages {
-        let _ = write!(out, ":{pages}");
-    }
-    out.push('.');
-    if let Some(doi) = &source.doi {
-        let _ = write!(out, " https://doi.org/{doi}");
-    } else if let Some(url) = &source.url {
-        let _ = write!(out, " {url}");
-    }
-    if source.read == ReadDepth::NotRead {
-        out.push_str(" (further reading, not checked)");
-    }
-    out
 }
 
 /// Combines the learner's text with the situation report.

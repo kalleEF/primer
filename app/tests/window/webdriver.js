@@ -1,0 +1,118 @@
+/** A small client for the W3C WebDriver protocol. It needs nothing but Node. */
+
+const ELEMENT = "element-6066-11e4-a52e-4f735466cecf";
+
+const KEYS = { Enter: "\uE007", Escape: "\uE00C", Tab: "\uE004" };
+
+export class Browser {
+  /** @param {string} address Address of the driver. */
+  constructor(address) {
+    this.address = address;
+    this.session = null;
+  }
+
+  async request(method, path, body) {
+    const response = await fetch(`${this.address}${path}`, {
+      method,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: { "content-type": "application/json" },
+    });
+    const { value } = await response.json();
+    if (!response.ok) throw new Error(`${value?.error}: ${value?.message}`);
+    return value;
+  }
+
+  async open(application) {
+    const value = await this.request("POST", "/session", {
+      capabilities: { alwaysMatch: { "tauri:options": { application } } },
+    });
+    this.session = value.sessionId;
+  }
+
+  async close() {
+    if (this.session) await this.command("DELETE", "");
+    this.session = null;
+  }
+
+  command(method, path, body) {
+    return this.request(method, `/session/${this.session}${path}`, body);
+  }
+
+  /** Runs a function in the page and returns its result. */
+  run(script, ...args) {
+    return this.command("POST", "/execute/sync", {
+      script: `return (${script}).apply(null, arguments)`,
+      args,
+    });
+  }
+
+  /** Repeats a check in the page until it returns something true. */
+  async until(description, script, ...args) {
+    const end = Date.now() + 15000;
+    let last;
+    while (Date.now() < end) {
+      try {
+        last = await this.run(script, ...args);
+        if (last) return last;
+      } catch (error) {
+        last = error;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 60));
+    }
+    const text = await this.run(() => document.body.innerText.slice(0, 1500)).catch(() => "(no page)");
+    throw new Error(`Waited too long for: ${description}. Last result: ${last}\nPage:\n${text}`);
+  }
+
+  /** Waits until a visible element contains a text. */
+  sees(text, selector = "body") {
+    return this.until(
+      `"${text}" in ${selector}`,
+      (text, selector) =>
+        [...document.querySelectorAll(selector)].some((element) => element.innerText?.includes(text)),
+      text,
+      selector,
+    );
+  }
+
+  /** Finds the first visible element with a selector and, if given, a text. */
+  async find(selector, text) {
+    const element = await this.until(
+      `${selector}${text ? ` with "${text}"` : ""}`,
+      (selector, text) =>
+        [...document.querySelectorAll(selector)].find(
+          (element) => element.checkVisibility() && (!text || element.innerText.trim().startsWith(text)),
+        ) ?? null,
+      selector,
+      text ?? null,
+    );
+    return element[ELEMENT];
+  }
+
+  async click(selector, text) {
+    const id = await this.find(selector, text);
+    await this.run((element) => element.scrollIntoView({ block: "center" }), { [ELEMENT]: id });
+    await this.command("POST", `/element/${id}/click`, {});
+  }
+
+  async type(selector, text) {
+    const id = await this.find(selector);
+    await this.command("POST", `/element/${id}/clear`, {});
+    await this.command("POST", `/element/${id}/value`, { text });
+  }
+
+  /** Presses keys one after another without choosing an element first. */
+  async press(...keys) {
+    const actions = keys.flatMap((key) => {
+      const value = KEYS[key] ?? key;
+      return [
+        { type: "keyDown", value },
+        { type: "keyUp", value },
+      ];
+    });
+    await this.command("POST", "/actions", { actions: [{ type: "key", id: "keyboard", actions }] });
+  }
+
+  async screenshot() {
+    return Buffer.from(await this.command("GET", "/screenshot"), "base64");
+  }
+}

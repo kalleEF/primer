@@ -1,5 +1,6 @@
 //! Location of the learner's data and safe writing of files.
 
+use crate::quiz::Mode;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use std::fs;
@@ -33,9 +34,15 @@ impl DataFolder {
         self.root.join("progress.jsonl")
     }
 
-    /// Interrupted session of a package.
-    pub fn session(&self, package: &str) -> PathBuf {
-        self.root.join("sessions").join(format!("{package}.json"))
+    /// Latest quiz or refresher of a package.
+    pub fn session(&self, package: &str, mode: Mode) -> PathBuf {
+        let mode = match mode {
+            Mode::Quiz => "quiz",
+            Mode::Refresh => "refresher",
+        };
+        self.root
+            .join("sessions")
+            .join(format!("{package}.{mode}.json"))
     }
 
     /// Conversation with the tutor about a package.
@@ -58,6 +65,11 @@ impl DataFolder {
     /// Empty working folder of the tutor.
     pub fn tutor(&self) -> PathBuf {
         self.root.join("tutor")
+    }
+
+    /// Instructions that are passed to the tutor.
+    pub fn instructions(&self, name: &str) -> PathBuf {
+        self.root.join("instructions").join(format!("{name}.md"))
     }
 }
 

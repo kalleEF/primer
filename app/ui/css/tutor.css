@@ -1,0 +1,207 @@
+/* Tutor panel */
+
+#tutor {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: clamp(20rem, 27vw, 27rem);
+  min-height: 0;
+  border-left: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.tutor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem 0.75rem 1.25rem;
+}
+
+.tutor-head h2 {
+  font: 620 1.25rem/1.3 var(--reading);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 0.5rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.message.learner {
+  align-self: flex-end;
+  max-width: 90%;
+  padding: 0.6rem 0.95rem;
+  border-radius: 12px 12px 2px 12px;
+  background: var(--pen-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message .about {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 0.4rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--marker);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.message.tutor {
+  font: 400 1.02rem/1.6 var(--reading);
+  overflow-wrap: anywhere;
+}
+
+.message.tutor .reply > * + * {
+  margin-top: 0.75em;
+}
+
+.message.tutor ul,
+.message.tutor ol {
+  display: grid;
+  gap: 0.3em;
+  padding-left: 1.3em;
+}
+
+.message.tutor ul {
+  list-style: disc;
+}
+
+.message.tutor ol {
+  list-style: decimal;
+}
+
+.message.tutor pre {
+  overflow-x: auto;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.message.tutor .table {
+  overflow-x: auto;
+}
+
+.message.tutor table {
+  border-collapse: collapse;
+  font: 400 0.92rem/1.4 var(--interface);
+}
+
+.message.tutor th,
+.message.tutor td {
+  padding: 0.35em 0.8em 0.35em 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.reply-heading {
+  font-weight: 600;
+}
+
+.web {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 6px;
+  font: 400 0.92rem/1.45 var(--interface);
+}
+
+.web ul {
+  margin-top: 0.25rem;
+}
+
+.waiting {
+  color: var(--ink-soft);
+}
+
+.tutor-start {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.composer {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.composer textarea {
+  min-height: 4.75rem;
+  max-height: 14rem;
+}
+
+.chosen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.4rem 0.4rem 0.4rem 0.8rem;
+  border-left: 3px solid var(--marker);
+  background: var(--marker-soft);
+}
+
+.chosen p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.92rem;
+}
+
+.composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.composer-foot .soft {
+  font-size: 0.88rem;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--pen-soft);
+  color: var(--pen);
+}
+
+.icon-button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+@media (max-width: 68rem) {
+  #tutor {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 10;
+    width: min(26rem, 92vw);
+    box-shadow: var(--shadow);
+  }
+}

@@ -1,0 +1,32 @@
+[package]
+name = "primer-app"
+description = "Primer: learn scientific concepts with verified packages and a tutor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "primer"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+primer-core = { path = "../crates/primer-core" }
+fastrand.workspace = true
+jiff.workspace = true
+percent-encoding = "2"
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+tokio = { version = "1", features = ["io-util", "macros", "process", "sync", "time"] }
+uuid.workspace = true
+
+[lints]
+workspace = true

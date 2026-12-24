@@ -205,15 +205,7 @@ pub(super) fn read_files(folder: &Path, issues: &mut Vec<Issue>) -> FileMap {
 
 /// Whether a path belongs to the package format.
 pub(crate) fn belongs_to_format(name: &str) -> bool {
-    FILES.contains(&name)
-        || name == "seal.json"
-        || name.strip_prefix("figures/").is_some_and(|figure| {
-            !figure.starts_with('.')
-                && !figure.contains(['/', '\\'])
-                && Path::new(figure)
-                    .extension()
-                    .is_some_and(|ending| ending == "svg" || ending == "png")
-        })
+    FILES.contains(&name) || name == "seal.json" || Package::is_figure(name)
 }
 
 fn text(files: &FileMap, name: &str, issues: &mut Vec<Issue>) -> Option<String> {

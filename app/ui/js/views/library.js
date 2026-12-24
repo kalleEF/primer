@@ -1,0 +1,263 @@
+// @ts-check
+/** The list of packages, ideas for new ones and the first fetch. */
+
+import { api } from "../api.js";
+import { address, app, copy, go, notify, PARTS, points, problemBox, readableDate } from "../app.js";
+import { h } from "../dom.js";
+
+/** @import * as T from "../types.js" */
+
+/** Whether this start of the program has already looked for new packages. */
+let looked = false;
+
+/** @param {HTMLElement} page */
+export async function libraryView(page) {
+  const library = await api.library();
+  if (!library.fetched && library.packages.length === 0) {
+    welcome(page);
+    return;
+  }
+  draw(page, library);
+  if (library.fetched && !looked) {
+    looked = true;
+    // The library is usable at once; the search for new packages runs beside it.
+    update(page, true);
+  }
+}
+
+/**
+ * @param {HTMLElement} page
+ * @param {T.Library} library
+ */
+function draw(page, library) {
+  page.replaceChildren(
+    h(
+      "div.page-head",
+      {},
+      h("h1", {}, "Library"),
+      h(
+        "div.actions",
+        {},
+        h(
+          "button.button",
+          { type: "button", id: "update", onclick: () => update(page, false) },
+          "Look for new packages",
+        ),
+        h("button.button.plain", { type: "button", onclick: () => importZip(page) }, "Import a ZIP file"),
+      ),
+    ),
+    h("div", { id: "library-problem" }),
+  );
+  if (library.damaged_events > 0) {
+    page.append(
+      h(
+        "p.problem",
+        {},
+        `${library.damaged_events} lines of your progress record cannot be read. All other results are still available.`,
+      ),
+    );
+  }
+  page.append(
+    library.packages.length > 0
+      ? h("ul.packages", {}, library.packages.map(card))
+      : h("p.lead", {}, "The library is still empty. Ask Claude for your first package."),
+  );
+  if (library.topics.length > 0) {
+    page.append(
+      h(
+        "section.block-of-page",
+        {},
+        h("h2", {}, "Ideas for new packages"),
+        h("ul.topics", {}, library.topics.map(topic)),
+      ),
+    );
+  }
+}
+
+/** @param {T.PackageCard} entry */
+function card(entry) {
+  if (entry.issues.length > 0) {
+    return h(
+      "li.package",
+      {},
+      h(
+        "div",
+        {},
+        h("h2", {}, entry.title),
+        h("p.facts", {}, "This package cannot be opened."),
+        h(
+          "ul.bullets.soft",
+          {},
+          entry.issues.slice(0, 3).map((issue) => h("li", {}, `${issue.file}: ${issue.message}`)),
+        ),
+      ),
+    );
+  }
+  const started = entry.last_activity !== null;
+  const last = entry.last_session;
+  return h(
+    "li.package",
+    { "data-package": entry.id },
+    h(
+      "div",
+      {},
+      h("h2", {}, h("a", { href: address("package", entry.id) }, entry.title)),
+      h("p.subtitle", {}, entry.subtitle),
+      h("p.facts", {}, `${entry.field}, about ${entry.minutes} minutes`),
+      started
+        ? h(
+            "ul.parts",
+            { "aria-label": "Progress" },
+            Object.entries(PARTS).map(([part, name]) => {
+              const done = entry.parts.includes(/** @type {T.Part} */ (part));
+              return h(
+                "li",
+                {},
+                h("span.tick", { class: done ? "done" : "" }),
+                h("span", {}, done ? `${name} done` : `${name} open`),
+              );
+            }),
+          )
+        : null,
+      last
+        ? h(
+            "p.facts",
+            {},
+            `${last.mode === "quiz" ? "Quiz" : "Refresher"} on ${readableDate(last.at)}: ${points(last.score)} of ${last.total} points`,
+          )
+        : null,
+      entry.seal?.state === "changed"
+        ? h(
+            "p.facts",
+            {},
+            "Files of this package were changed after the final check. ",
+            h("a", { href: address("package", entry.id, "evidence") }, "Show details"),
+          )
+        : null,
+    ),
+    h(
+      "div.actions",
+      {},
+      h(
+        "button.button.primary",
+        { type: "button", onclick: () => go("package", entry.id) },
+        started ? "Continue" : "Start",
+      ),
+      entry.parts.includes("quiz")
+        ? h(
+            "button.button",
+            { type: "button", onclick: () => go("package", entry.id, "refresher") },
+            "Refresh",
+          )
+        : null,
+    ),
+  );
+}
+
+/** @param {T.Topic} idea */
+function topic(idea) {
+  const request = `Please create a Primer package on "${idea.title}". ${idea.why} It follows my package "${idea.from}".`;
+  return h(
+    "li.topic",
+    {},
+    h("div", {}, h("strong", {}, idea.title), h("p.soft", {}, `${idea.why} Suggested by ${idea.from}.`)),
+    h(
+      "button.button.small",
+      {
+        type: "button",
+        onclick: () => copy(request, "Copied. Paste the request into a conversation with Claude."),
+      },
+      "Copy request",
+    ),
+  );
+}
+
+/** @param {HTMLElement} page */
+function welcome(page) {
+  const field = /** @type {HTMLInputElement} */ (
+    h("input", { type: "url", id: "repository", value: app.start.settings.repository, spellcheck: "false" })
+  );
+  const problem = h("div");
+  const button = h("button.button.primary", { type: "submit" }, "Fetch the packages");
+  page.replaceChildren(
+    h("h1", {}, "Learn a concept, check yourself, come back later"),
+    h(
+      "p.lead",
+      {},
+      "Primer shows learning packages that Claude has prepared and checked for you. Your library lives in a private repository on GitHub.",
+    ),
+    h(
+      "form.first-steps",
+      {
+        onsubmit: async (/** @type {Event} */ event) => {
+          event.preventDefault();
+          button.setAttribute("disabled", "");
+          button.textContent = "Fetching…";
+          problem.replaceChildren();
+          try {
+            app.start.settings = await api.saveSettings({ ...app.start.settings, repository: field.value });
+            const { library } = await api.updateLibrary();
+            looked = true;
+            draw(page, library);
+          } catch (error) {
+            problem.replaceChildren(problemBox(error));
+          } finally {
+            button.removeAttribute("disabled");
+            button.textContent = "Fetch the packages";
+          }
+        },
+      },
+      h(
+        "div.field",
+        {},
+        h("label", { for: "repository" }, "Address of your library"),
+        field,
+        h("p.help", {}, "The first time, Git opens a window in which you sign in to GitHub."),
+      ),
+      h(
+        "div.actions",
+        {},
+        button,
+        h("button.button.plain", { type: "button", onclick: () => importZip(page) }, "Import a ZIP file"),
+      ),
+      problem,
+      h("div", { id: "library-problem" }),
+    ),
+  );
+}
+
+/**
+ * @param {HTMLElement} page
+ * @param {boolean} quiet Whether the program started the search on its own.
+ */
+async function update(page, quiet) {
+  const button = page.querySelector("#update");
+  button?.setAttribute("disabled", "");
+  if (button) button.textContent = "Looking for new packages…";
+  try {
+    const { changed, library } = await api.updateLibrary();
+    // The learner may have opened another page in the meantime.
+    if (page.querySelector("#update")) draw(page, library);
+    if (changed) notify("The library is up to date and has new content.");
+    else if (!quiet) notify("The library is up to date.");
+  } catch (error) {
+    // Without a connection, the library stays usable. A quiet search therefore stays quiet.
+    if (!quiet) page.querySelector("#library-problem")?.replaceChildren(problemBox(error));
+    if (button) button.textContent = "Look for new packages";
+    button?.removeAttribute("disabled");
+  }
+}
+
+/** @param {HTMLElement} page */
+async function importZip(page) {
+  const problem = page.querySelector("#library-problem");
+  problem?.replaceChildren();
+  try {
+    const library = await api.importPackage();
+    if (!library) return;
+    draw(page, library);
+    notify("The package was imported.");
+  } catch (error) {
+    problem?.replaceChildren(problemBox(error));
+  }
+}
