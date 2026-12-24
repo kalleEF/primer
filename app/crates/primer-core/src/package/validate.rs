@@ -2,7 +2,7 @@
 //! examples in `fixtures/` keep both in agreement.
 
 use super::load::{FORMAT_VERSION, FileMap, read_files};
-use super::missing::REQUIRED_KINDS;
+use super::missing::MissingSource;
 use super::model::{
     Artifact, Basis, Check, ClaimKind, DataFile, IdentityStatus, Manifest, Perspective, Question,
     QuestionKind, QuestionSet, ReadDepth, ReviewCriterion, Reviews, Severity, Source, SourceKind,
@@ -362,23 +362,20 @@ fn check_sources(sources: &[Source], report: &mut Report) {
 /// Reports important sources that are missing and returns whether there are any.
 fn check_missing_sources(package: &Package, report: &mut Report) -> bool {
     const FILE: &str = "sources.json";
-    let missing = package.missing_sources();
-    for source in &missing {
-        if let Some(id) = &source.id {
-            let reasons = source.reasons.join(" ");
-            report.add(
-                IssueCode::MissingFullText,
-                FILE,
-                format!("{id} is needed in full text. {reasons}"),
-            );
-        }
-    }
-    for (kinds, name) in REQUIRED_KINDS {
-        report.require(
-            package.has_read(kinds),
+    for name in package.missing_kinds() {
+        report.add(
             IssueCode::SourceMix,
             FILE,
             format!("The package has no {name} that was read."),
+        );
+    }
+    let missing = package.missing_sources();
+    for MissingSource { id, reasons, .. } in &missing {
+        let reasons = reasons.join(" ");
+        report.add(
+            IssueCode::MissingFullText,
+            FILE,
+            format!("{id} is needed in full text. {reasons}"),
         );
     }
     !missing.is_empty()

@@ -2,7 +2,7 @@
 
 use jiff::Timestamp;
 use primer_core::Package;
-use primer_core::package::{QuestionKind, ReadDepth};
+use primer_core::package::{QuestionKind, ReadDepth, Release};
 use primer_core::practice::Workbook;
 use primer_core::progress::{self, Event, EventKind, History};
 use primer_core::quiz::{
@@ -535,7 +535,7 @@ fn a_package_without_an_important_source_is_locked() {
     package.sources[study].key = true;
     let missing = package.missing_sources();
     assert_eq!(missing.len(), 1);
-    assert_eq!(missing[0].id.as_deref(), Some("S4"));
+    assert_eq!(missing[0].id, "S4");
     assert!(
         missing[0]
             .reference
@@ -546,17 +546,23 @@ fn a_package_without_an_important_source_is_locked() {
     package.sources[study].key = false;
     package.questions[0].claims = vec!["C7".into()];
     let missing = package.missing_sources();
-    assert_eq!(
-        missing[0].reasons,
-        ["Statements that rest on its abstract: C7"]
+    assert_eq!(missing[0].reasons.len(), 2);
+    assert!(
+        missing[0].reasons[1].starts_with("This statement rests on its abstract so far: "),
+        "{:?}",
+        missing[0].reasons
     );
 
     package.sources[study].read = ReadDepth::Part;
     assert_eq!(package.missing_sources(), []);
-    package.sources.retain(|source| source.id != "S2");
-    let missing = package.missing_sources();
-    assert_eq!(missing.len(), 1);
-    assert_eq!(missing[0].reference, "A methods paper");
+}
+
+#[test]
+fn a_package_needs_every_kind_of_source() {
+    let mut package = package();
+    assert!(package.release().is_open());
+    package.sources.retain(|source| source.id != "S2"); // the only methods paper
+    assert_eq!(package.release(), Release::InReview);
 }
 
 #[test]

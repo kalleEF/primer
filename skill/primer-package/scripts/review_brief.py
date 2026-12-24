@@ -1,41 +1,50 @@
 """Prepares the independent review of a package.
 
-    python review_brief.py FOLDER WORKFOLDER [--texts DIR]
+    python review_brief.py FOLDER WORKFOLDER [--texts DIR] [--results DIR] [--wishes FILE] [--zip]
 
-The script creates one folder for each reviewer in WORKFOLDER/round-N: a brief, a copy of the package
-without the records of the author, the quiz without and with its key, and a prepared report. The
-method reviewer also receives the texts of the sources from DIR.
+The script creates WORKFOLDER/round-N with one folder for each reviewer: a brief, a copy of the package
+without the records of the author, the quiz without and with its key, and a prepared report.
 
-From the second round on, each reviewer finds the earlier findings of the same role with the answers of
-the author, and a list of all changes since then. A reviewer who has approved the current content is
-left out.
+    --texts DIR     texts of the sources, for the method reviewer
+    --results DIR   pictures and printed output of check_toy.py and check_practice.py
+    --wishes FILE   what the learner has asked for, as a short text
+    --zip           also pack each folder, for reviews in separate conversations
 
-While the package waits for important texts, a round shows early what has to be improved. The brief
-names the missing texts, and a further round is needed when they have been read.
+A reviewer who has approved the current content is left out. If little has changed since a reviewer
+approved an earlier version, the brief asks for the changes only; `--full` prevents that. Everybody else
+judges the complete package and finds the open findings of the role with the answers of the author.
+
+While important texts are missing, only the reviewers `learner` and `teaching` are prepared. The method
+reviewer compares every statement with its source and starts when the texts are there.
 """
 
 from __future__ import annotations
 
 import argparse
 import difflib
-import json
+import re
 import shutil
 import sys
 from pathlib import Path
 
 from primer_format import (
-    CRITERIA,
     DRAFT,
     LOCK_CODES,
     RECORDS,
     REVIEWERS,
     content_checksum,
+    load_json,
     read_files,
+    read_json,
+    require_package,
+    save_json,
     validate,
 )
 from quiz_sheet import sheet
+from review_report import form, rating_form, work_form
 
 BRIEFS = Path(__file__).resolve().parents[1] / "assets" / "review"
+SMALL_CHANGE = 300  # words that may differ for a look at the changes only
 
 ROLES = {
     "learner": "You work through the package exactly as the learner would and report what that is like.",
@@ -44,184 +53,236 @@ ROLES = {
 }
 
 
-def rounds(workfolder: Path) -> list[Path]:
-    """Folders of all earlier rounds in their order."""
-    folders = [path for path in workfolder.glob("round-*") if path.name[6:].isdigit()]
-    return sorted(folders, key=lambda path: int(path.name[6:]))
+# ------------------------------------------------------------------------------------------------
+# Earlier rounds
+# ------------------------------------------------------------------------------------------------
 
 
-def changes(before: Path, after: Path) -> str:
-    """All changes between two copies of a package."""
+def collected_rounds(workfolder: Path) -> list[Path]:
+    """Rounds whose reports are part of the package, in their order. Broken-off rounds do not count."""
+    folders = [path for path in workfolder.glob("round-*") if (path / "round.json").exists()]
+    finished = [path for path in folders if load_json(path / "round.json")["collected"]]
+    return sorted(finished, key=lambda path: int(path.name[6:]))
+
+
+def next_number(workfolder: Path) -> int:
+    """The first number that no folder uses."""
+    numbers = [int(path.name[6:]) for path in workfolder.glob("round-*") if path.name[6:].isdigit()]
+    return max(numbers, default=0) + 1
+
+
+def last_round(workfolder: Path, reviewer: str) -> Path | None:
+    """The latest collected round in which this role has delivered a report."""
+    rounds = [path for path in collected_rounds(workfolder) if (path / reviewer / "report.json").exists()]
+    return rounds[-1] if rounds else None
+
+
+# ------------------------------------------------------------------------------------------------
+# Changes
+# ------------------------------------------------------------------------------------------------
+
+
+def text_of(path: Path) -> str:
+    return path.read_bytes().decode("utf-8", errors="replace") if path.is_file() else ""
+
+
+def changed_files(before: Path, after: Path) -> list[str]:
+    """Files that differ between two copies of a package."""
+    paths = [path for root in (before, after) for path in root.rglob("*") if path.is_file()]
+    names = {path.relative_to(before if before in path.parents else after).as_posix() for path in paths}
+    return sorted(name for name in names if text_of(before / name) != text_of(after / name))
+
+
+def difference(before: Path, after: Path, names: list[str]) -> str:
+    """All changes in the usual notation: a minus marks the old line, a plus the new one."""
     lines: list[str] = []
-    names = {path.relative_to(root).as_posix() for root in (before, after) for path in root.rglob("*")}
-    for name in sorted(names):
-        old, new = before / name, after / name
-        if old.is_dir() or new.is_dir():
-            continue
-        texts = []
-        for path in (old, new):
-            content = path.read_bytes() if path.exists() else b""
-            texts.append(content.decode("utf-8", errors="replace").splitlines())
-        lines += difflib.unified_diff(texts[0], texts[1], f"before/{name}", f"after/{name}", lineterm="")
+    for name in names:
+        texts = [text_of(root / name).splitlines() for root in (before, after)]
+        lines += difflib.unified_diff(*texts, f"before/{name}", f"after/{name}", lineterm="")
     return "\n".join(lines) + "\n"
 
 
-def last_report(earlier: list[Path], reviewer: str) -> tuple[Path, dict] | None:
-    """The latest folder in which this role has delivered a report."""
-    for folder in reversed(earlier):
-        path = folder / reviewer / "report.json"
-        if path.exists():
-            return folder / reviewer, json.loads(path.read_text(encoding="utf-8"))
-    return None
+def changed_words(before: Path, after: Path, names: list[str]) -> int:
+    """How many words were added or removed."""
+    count = 0
+    for name in names:
+        old, new = (re.findall(r"\S+", text_of(root / name)) for root in (before, after))
+        blocks = difflib.SequenceMatcher(None, old, new, autojunk=False).get_matching_blocks()
+        kept = sum(block.size for block in blocks)
+        count += len(old) + len(new) - 2 * kept
+    return count
 
 
-def write_json(path: Path, value: object) -> None:
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+# ------------------------------------------------------------------------------------------------
+# Folder of a reviewer
+# ------------------------------------------------------------------------------------------------
 
 
-def waiting_for(missing: list[str]) -> str:
-    """Section of the brief about important texts that the author has not read yet."""
-    if not missing:
-        return ""
-    section = (BRIEFS / "missing-texts.md").read_text(encoding="utf-8")
-    return section.replace("{{TEXTS}}", "\n".join(f"- {text}" for text in missing))
+def section(name: str, **values: str) -> str:
+    """A part of the brief with its values filled in."""
+    text = (BRIEFS / f"{name}.md").read_text(encoding="utf-8")
+    for key, value in values.items():
+        text = text.replace(f"{{{{{key.upper()}}}}}", value)
+    return text
+
+
+def open_findings(package: Path, reviewer: str) -> list[dict]:
+    """The unsettled findings of a role, prepared for a decision."""
+    path = package / "reviews.json"
+    findings = load_json(path)["findings"] if path.exists() else []
+    names = ("id", "artifact", "criterion", "severity", "finding", "reply", "resolution")
+    return [
+        {**{name: finding.get(name, "") for name in names}, "settled": None, "comment": ""}
+        for finding in findings
+        if finding["reviewer"] == reviewer and not finding["settled"]
+    ]
 
 
 def prepare(
-    package: Path,
-    target: Path,
-    reviewer: str,
-    texts: Path | None,
-    earlier: list[Path],
-    missing: list[str],
-) -> None:
-    """Creates the folder of one reviewer."""
+    package: Path, round_: Path, reviewer: str, options: argparse.Namespace, missing: list[str]
+) -> list[str]:
+    """Creates the folder of one reviewer. Returns the changed files if only these are to be judged."""
+    target = round_ / reviewer
     files, _ = read_files(package)
-    for name, content in files.items():
-        if name not in RECORDS:
-            path = target / "package" / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(content)
+    data = {name: read_json(content.decode("utf-8")) for name, content in files.items() if is_json(name)}
+    shutil.copytree(round_ / "content", target / "package")
     (target / "quiz.md").write_text(sheet(package), encoding="utf-8", newline="\n")
     (target / "quiz-key.md").write_text(sheet(package, key=True), encoding="utf-8", newline="\n")
-    if texts and reviewer == "method":
-        shutil.copytree(texts, target / "sources")
+    if options.texts and reviewer == "method":
+        shutil.copytree(options.texts, target / "sources")
+    if options.results:
+        shutil.copytree(options.results, target / "results")
 
-    reviews_file = package / "reviews.json"
-    known = json.loads(reviews_file.read_text(encoding="utf-8")) if reviews_file.exists() else {}
-    open_findings = [
-        {
-            **{name: finding[name] for name in ("id", "artifact", "criterion", "finding", "resolution")},
-            "settled": None,
-            "comment": "",
-        }
-        for finding in known.get("findings", [])
-        if finding["reviewer"] == reviewer and not finding["settled"]
-    ]
-    before = last_report(earlier, reviewer)
-    if before:
-        folder, report = before
-        write_json(target / "earlier-ratings.json", report["ratings"])
-        difference = changes(folder / "package", target / "package")
-        (target / "changes.diff").write_text(difference, encoding="utf-8", newline="\n")
+    findings = open_findings(package, reviewer)
+    work, ratings = work_form(reviewer, data), rating_form(reviewer)
+    task, context, only = section(reviewer), "", []
+    if before := last_round(options.workfolder, reviewer):
+        report = load_json(before / reviewer / "report.json")
+        names = changed_files(before / "content", round_ / "content")
+        text = difference(before / "content", round_ / "content", names)
+        (target / "changes.diff").write_text(text, encoding="utf-8", newline="\n")
+        few = changed_words(before / "content", round_ / "content", names) <= SMALL_CHANGE
+        if report["approved"] and few and not options.full:
+            only = names
+            work = {"changes": [{"file": name, "checked": "TODO what you checked"} for name in names]}
+            ratings = report["ratings"]
+            task = section("changes")
+        else:
+            save_json(target / "earlier-ratings.json", {"ratings": report["ratings"]})
+            context += section("next-round")
+    if findings:
+        context += section("earlier-findings")
+    if missing:
+        context += section("missing-texts", texts="\n".join(f"- {text}" for text in missing))
 
-    manifest = json.loads(files["package.json"].decode("utf-8"))
-    learner = manifest["learner"]
-    brief = (BRIEFS / "common.md").read_text(encoding="utf-8")
-    for name, value in {
-        "{{TITLE}}": manifest["title"],
-        "{{REVIEWER}}": reviewer,
-        "{{ROLE}}": ROLES[reviewer],
-        "{{LEARNER}}": f"{learner['note']} Familiarity with the topic: {learner['level']}.",
-        "{{MISSING}}": waiting_for(missing),
-        "{{EARLIER}}": (BRIEFS / "next-round.md").read_text(encoding="utf-8") if before else "",
-    }.items():
-        brief = brief.replace(name, value)
-    brief += (BRIEFS / f"{reviewer}.md").read_text(encoding="utf-8")
-    (target / "brief.md").write_text(brief, encoding="utf-8", newline="\n")
-
-    write_json(
-        target / "report.json",
-        {
-            "reviewer": reviewer,
-            "content": content_checksum(files),
-            "completed": "TODO date as YYYY-MM-DD",
-            "independent": None,
-            "approach": "TODO what you did, with counts",
-            "verdict": "TODO your judgement in two to five sentences",
-            "approved": None,
-            "ratings": [
-                {"artifact": artifact, "criterion": name, "rating": None, "reason": "TODO evidence"}
-                for name, criterion in CRITERIA.items()
-                if criterion.reviewer == reviewer
-                for artifact in criterion.artifacts
-            ],
-            "earlier": open_findings,
-            "findings": [
-                {
-                    "artifact": "TODO explainer, toy, case, quiz, practice or package",
-                    "criterion": "TODO one of your criteria",
-                    "severity": "TODO serious or minor",
-                    "finding": "TODO where, what, why it matters, what would solve it",
-                }
-            ],
-        },
+    learner = data["package.json"]["learner"]
+    wishes = options.wishes.read_text(encoding="utf-8").strip() if options.wishes else ""
+    brief = section(
+        "common",
+        title=data["package.json"]["title"],
+        reviewer=reviewer,
+        role=ROLES[reviewer],
+        learner=f"{learner['note']} Familiarity with the topic: {learner['level']}.",
+        wishes=f"\nThis is what the learner has asked for:\n\n{wishes}\n" if wishes else "",
+        context=context,
     )
+    (target / "brief.md").write_text(brief + task, encoding="utf-8", newline="\n")
+    save_json(target / "report.json", form(reviewer, content_checksum(files), work, ratings, findings))
+    return only
 
 
-def waiting(package: Path) -> list[str]:
+def is_json(name: str) -> bool:
+    return name.endswith(".json") and name not in RECORDS
+
+
+def waiting(package: Path, content: str) -> list[str]:
     """Reviewers who have not approved the current content."""
-    files, _ = read_files(package)
-    content = content_checksum(files)
-    if "reviews.json" not in files:
+    path = package / "reviews.json"
+    if not path.exists():
         return list(REVIEWERS)
-    reviews = json.loads(files["reviews.json"].decode("utf-8"))
     done = {
         reviewer["id"]
-        for reviewer in reviews["reviewers"]
+        for reviewer in load_json(path)["reviewers"]
         if reviewer["content"] == content and reviewer["approved"]
     }
     return [reviewer for reviewer in REVIEWERS if reviewer not in done]
 
 
-def main() -> int:
+# ------------------------------------------------------------------------------------------------
+# Command
+# ------------------------------------------------------------------------------------------------
+
+
+def read_options() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Prepare the independent review of a Primer package.")
     parser.add_argument("folder", type=Path, help="package folder")
     parser.add_argument("workfolder", type=Path, help="folder for the review, outside the package")
-    parser.add_argument("--texts", type=Path, help="folder with the texts of the sources")
+    parser.add_argument("--texts", type=Path, metavar="DIR", help="texts of the sources")
+    parser.add_argument("--results", type=Path, metavar="DIR", help="pictures and output of your checks")
+    parser.add_argument("--wishes", type=Path, metavar="FILE", help="what the learner has asked for")
+    parser.add_argument("--full", action="store_true", help="judge everything, even after a small change")
+    parser.add_argument("--zip", action="store_true", help="also pack the folder of each reviewer")
     options = parser.parse_args()
+    require_package(options.folder)
+    for folder in filter(None, (options.texts, options.results)):
+        if not folder.is_dir():
+            parser.error(f"{folder} is no folder")
+    if options.wishes and not options.wishes.is_file():
+        parser.error(f"{options.wishes} does not exist")
+    if options.workfolder.resolve().is_relative_to(options.folder.resolve()):
+        parser.error("the work folder has to lie outside the package")
+    return options
 
+
+def main() -> int:
+    options = read_options()
     issues = validate(options.folder, DRAFT)
     missing = [issue.message for issue in issues if issue.code in LOCK_CODES]
     if len(missing) < len(issues):
-        print("The package breaks rules of the format:")
+        print("The review starts when these problems are solved:")
         for issue in issues:
             print(f"  {issue}")
-        print("The review starts when this is solved.")
         return 1
-    if missing:
-        print("Important texts are missing. This round shows early what has to be improved. The release")
-        print("needs a further round after the texts have been read.")
-    reviews_file = options.folder / "reviews.json"
-    if reviews_file.exists():
-        findings = json.loads(reviews_file.read_text(encoding="utf-8"))["findings"]
-        silent = [
-            entry["id"] for entry in findings if not entry["settled"] and not entry["resolution"].strip()
-        ]
-        if silent:
-            print(f"Answer these findings in reviews.json first (field resolution): {', '.join(silent)}")
-            return 1
+    reviews = options.folder / "reviews.json"
+    findings = load_json(reviews)["findings"] if reviews.exists() else []
+    if silent := [
+        entry["id"] for entry in findings if not entry["settled"] and not entry["resolution"].strip()
+    ]:
+        print(f"Answer these findings in reviews.json first (field resolution): {', '.join(silent)}")
+        return 1
 
-    reviewers = waiting(options.folder)
+    files, _ = read_files(options.folder)
+    content = content_checksum(files)
+    reviewers = waiting(options.folder, content)
+    if missing:
+        reviewers = [name for name in reviewers if name != "method"]
     if not reviewers:
-        print("All reviewers have approved the current content.")
+        print("All reviewers have approved the current content." if not missing else "Waiting for texts:")
+        print("\n".join(f"  {text}" for text in missing))
         return 0
-    earlier = rounds(options.workfolder)
-    number = int(earlier[-1].name[6:]) + 1 if earlier else 1
+
+    round_ = options.workfolder.resolve() / f"round-{next_number(options.workfolder)}"
+    for name, data in files.items():
+        if name not in RECORDS:
+            path = round_ / "content" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+    changes_only = {}
     for reviewer in reviewers:
-        target = (options.workfolder / f"round-{number}" / reviewer).resolve()
-        prepare(options.folder, target, reviewer, options.texts, earlier, missing)
-        print(f"{reviewer}: {target / 'brief.md'}")
+        only = prepare(options.folder, round_, reviewer, options, missing)
+        if only:
+            changes_only[reviewer] = only
+        if options.zip:
+            shutil.make_archive(str(round_ / reviewer), "zip", round_, reviewer)
+        extent = f"changes in {', '.join(only)}" if only else "complete package"
+        print(f"{reviewer} ({extent}): {round_ / reviewer / 'brief.md'}")
+    save_json(
+        round_ / "round.json",
+        {"content": content, "reviewers": reviewers, "changes_only": changes_only, "collected": False},
+    )
+    if missing:
+        print("Important texts are missing, so the method reviewer waits. This round shows early what has")
+        print("to be improved, and every reviewer looks at the package again when the texts are there.")
     return 0
 
 

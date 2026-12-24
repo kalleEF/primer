@@ -2,12 +2,14 @@
 
 Ratings alone do not show that somebody has done the work. Each role therefore also delivers something
 that can be checked: the learner answers every question and task, the teaching reviewer locates every
-goal, and the method reviewer states the result for every statement.
+goal, and the method reviewer states the result for every statement. A reviewer who only looks at
+changes says for each changed file what was checked.
 """
 
 from __future__ import annotations
 
 import datetime
+import re
 from collections import Counter
 from collections.abc import Iterator
 
@@ -44,6 +46,7 @@ EARLIER = {
     "criterion": str,
     "severity": str,
     "finding": str,
+    "reply": str,
     "resolution": str,
     "settled": bool,
     "comment": str,
@@ -155,10 +158,13 @@ def entries(report: dict, name: str, schema: dict, place: str) -> Iterator[tuple
         yield (None, problem) if problem else (item, "")
 
 
-def problems(report: dict, reviewer: str, content: str, known: list[dict], data: dict) -> Iterator[str]:
+def problems(
+    report: dict, reviewer: str, content: str, known: list[dict], data: dict, changed: list[str]
+) -> Iterator[str]:
     """Everything that is missing or wrong in a report.
 
-    `known` contains the open findings of this role, `data` the JSON files of the package.
+    `known` contains the open findings of this role, `data` the JSON files of the package, and `changed`
+    the files that a reviewer who only looks at changes has to check.
     """
     if report.get("reviewer") != reviewer:
         yield f"the report belongs to {report.get('reviewer')}"
@@ -187,22 +193,26 @@ def problems(report: dict, reviewer: str, content: str, known: list[dict], data:
         if problem := text_problem(entry["finding"], "finding", place):
             yield problem
     unsettled = []
-    answered = set()
-    for entry, problem in entries(report, "earlier", EARLIER, "earlier"):
+    open_findings = {finding["id"]: finding for finding in known}
+    decided = set()
+    for entry, problem in entries(report, "earlier", EARLIER, "earlier finding"):
         if entry is None:
             yield problem
-            continue
-        answered.add(entry["id"])
-        if not entry["settled"]:
-            unsettled.append(entry)
-            if problem := text_problem(entry["comment"], "comment", f"the comment on {entry['id']}"):
-                yield problem
-    if missing := sorted({finding["id"] for finding in known} - answered):
+        elif entry["id"] not in open_findings:
+            yield f"{entry['id']} is no open finding of this reviewer"
+        else:
+            decided.add(entry["id"])
+            if not entry["settled"]:
+                unsettled.append(open_findings[entry["id"]])
+                place = f"the comment on {entry['id']}"
+                if problem := text_problem(entry["comment"], "comment", place):
+                    yield problem
+    if missing := [name for name in open_findings if name not in decided]:
         yield f"no decision on earlier findings: {', '.join(missing)}"
 
     objections = findings + unsettled
     yield from rating_problems(report, reviewer, objections)
-    yield from work_problems(report, reviewer, findings, data)
+    yield from work_problems(report, reviewer, findings, data, changed)
     if not isinstance(report.get("approved"), bool):
         yield "approved has to be true or false"
     elif report["approved"] and any(entry["severity"] == "serious" for entry in objections):
@@ -239,37 +249,65 @@ def rating_problems(report: dict, reviewer: str, objections: list[dict]) -> Iter
             yield f"{times} ratings have the same reason: {reason[:60]}"
 
 
-def work_problems(report: dict, reviewer: str, findings: list[dict], data: dict) -> Iterator[str]:
+def work_problems(
+    report: dict, reviewer: str, findings: list[dict], data: dict, changed: list[str]
+) -> Iterator[str]:
     """The part of the report that shows the work itself."""
+    expected = {"changes"} if changed else set(work_form(reviewer, data))
     work = report.get("work")
-    if not isinstance(work, dict):
-        yield "work is missing"
-        return
-    if "changes" in work:
-        for entry, problem in entries(work, "changes", CHANGE, "work, change"):
-            place = f"work: the check of {entry['file']}" if entry else ""
-            yield from filter(None, [problem or text_problem(entry["checked"], "reason", place)])
-    if reviewer == "learner" and "answers" in work:
+    if not isinstance(work, dict) or set(work) != expected:
+        yield f"work needs the fields {', '.join(sorted(expected))}"
+    elif changed:
+        yield from change_problems(work, changed)
+    elif reviewer == "learner":
         yield from answer_problems(work, data)
-    if reviewer == "teaching" and "goals" in work:
-        for entry, problem in entries(work, "goals", GOAL, "work, goal"):
-            unfinished = entry and any(
-                "TODO" in entry[name] or not entry[name].strip() for name in ("taught", "practised", "tested")
-            )
-            yield from filter(
-                None, [problem or (f"work: {entry['goal']} is not filled in" * bool(unfinished))]
-            )
-    if reviewer == "method" and "statements" in work:
-        yield from statement_problems(report, work, findings)
-    if missing := sorted(set(work_form(reviewer, data)) - set(work)) if "changes" not in work else []:
-        yield f"work lacks {', '.join(missing)}"
+    elif reviewer == "teaching":
+        yield from goal_problems(work, data)
+    else:
+        yield from statement_problems(report, work, findings, data)
+
+
+def change_problems(work: dict, changed: list[str]) -> Iterator[str]:
+    """What was checked in each changed file."""
+    checked = set()
+    for entry, problem in entries(work, "changes", CHANGE, "work, change"):
+        if entry is None:
+            yield problem
+            continue
+        checked.add(entry["file"])
+        if problem := text_problem(entry["checked"], "reason", f"work: the check of {entry['file']}"):
+            yield problem
+    if missing := [name for name in changed if name not in checked]:
+        yield f"work: no entry for {', '.join(missing)}"
+
+
+def goal_problems(work: dict, data: dict) -> Iterator[str]:
+    """Where each learning goal is taught, practised and tested."""
+    located = set()
+    for entry, problem in entries(work, "goals", GOAL, "work, goal"):
+        if entry is None:
+            yield problem
+            continue
+        located.add(entry["goal"])
+        if any("TODO" in entry[name] or not entry[name].strip() for name in GOAL):
+            yield f"work: the places for {entry['goal']} are not filled in"
+    goals = [goal["id"] for goal in data["package.json"]["goals"]]
+    if missing := [name for name in goals if name not in located]:
+        yield f"work: no entry for {', '.join(missing)}"
 
 
 def answer_problems(work: dict, data: dict) -> Iterator[str]:
     """The learner's own answers and estimated times."""
-    minutes = work.get("minutes") or {}
-    if set(minutes) != set(PARTS) or not all(is_number(value) and value > 0 for value in minutes.values()):
+    minutes = work["minutes"]
+    if not (
+        isinstance(minutes, dict)
+        and set(minutes) == set(PARTS)
+        and all(is_number(value) and value > 0 for value in minutes.values())
+    ):
         yield "work: minutes need your estimate for each part"
+    if not isinstance(work["answers"], list):
+        yield "work: answers is no list"
+        return
     questions = {question["id"]: question for question in data["quiz.json"]["questions"]}
     expected = [entry["id"] for entry in work_form("learner", data)["answers"]]
     given = {entry.get("id"): entry for entry in work["answers"] if isinstance(entry, dict)}
@@ -300,7 +338,7 @@ def is_right(question: dict, answer: float) -> bool:
     return abs(answer - question["answer"]) <= question["tolerance"]
 
 
-def statement_problems(report: dict, work: dict, findings: list[dict]) -> Iterator[str]:
+def statement_problems(report: dict, work: dict, findings: list[dict], data: dict) -> Iterator[str]:
     """The result for every statement. A statement that has to change needs a finding."""
     places: Counter = Counter()
     unopened = []
@@ -313,29 +351,28 @@ def statement_problems(report: dict, work: dict, findings: list[dict]) -> Iterat
         places[entry["place"].strip()] += 1
         if problem := text_problem(entry["place"], "place", f"work: the place for {entry['id']}"):
             yield problem
-        named = any(entry["id"] in finding["finding"] for finding in findings)
-        if entry["result"] == "change" and not named:
+        name = re.compile(rf"\b{re.escape(entry['id'])}\b")
+        if entry["result"] == "change" and not any(name.search(found["finding"]) for found in findings):
             yield f"{entry['id']} has to change, but no finding names it"
         if entry["result"] == "not_opened":
             unopened.append(entry["id"])
-    if len(set(seen)) != len(seen):
-        yield "work: a statement appears twice"
+    expected = [claim["id"] for claim in data["claims.json"]["claims"]]
+    if missing := [name for name in expected if name not in seen]:
+        yield f"work: no result for {', '.join(missing)}"
     if unopened and report.get("approved") is True:
         yield f"approved is true although these statements were not compared: {', '.join(unopened)}"
     for place, times in places.items():
         if times > 2 * TIMES_THE_SAME:
             yield f"{times} statements have the same place: {place[:60]}"
-    calculations = work.get("calculations")
-    if calculations is not None and (problem := text_problem(calculations, "approach", "work: calculations")):
+    if problem := text_problem(work["calculations"], "approach", "work: calculations"):
         yield problem
 
 
 def remarks(report: dict, data: dict) -> list[str]:
     """What the work of a reviewer tells the author beyond ratings and findings."""
-    work = report["work"]
-    lines = []
+    work, lines = report["work"], []
     questions = {question["id"]: question for question in data["quiz.json"]["questions"]}
-    for entry in work.get("answers", []):
+    for entry in work.get("answers", []):  # a look at the changes only has no answers
         question = questions.get(entry["id"])
         if question and question["type"] != "text" and not is_right(question, entry["answer"]):
             lines.append(f"The learner answered {entry['id']} differently: {entry['comment']}")
@@ -345,5 +382,5 @@ def remarks(report: dict, data: dict) -> list[str]:
         lines.append(f"Minutes estimated by the learner (and stated): {pairs}")
     unopened = [entry["id"] for entry in work.get("statements", []) if entry["result"] == "not_opened"]
     if unopened:
-        lines.append(f"Not compared with the source, so provide the texts: {', '.join(unopened)}")
+        lines.append(f"Not compared with the source. Provide the texts for {', '.join(unopened)}")
     return lines

@@ -1,12 +1,12 @@
 //! Important sources that have not been read. A package that lacks one is locked.
 
-use super::model::{Basis, ClaimKind, ReadDepth, SourceKind};
+use super::model::{Basis, Claim, ClaimKind, ReadDepth, SourceKind};
 use super::{Package, Source};
 use serde::Serialize;
 use std::collections::BTreeSet;
 
 /// Kinds of sources that every package needs.
-pub(super) const REQUIRED_KINDS: [(&[SourceKind], &str); 4] = [
+const REQUIRED_KINDS: [(&[SourceKind], &str); 4] = [
     (
         &[SourceKind::Textbook, SourceKind::Handbook],
         "textbook or handbook",
@@ -25,9 +25,9 @@ pub(super) const REQUIRED_KINDS: [(&[SourceKind], &str); 4] = [
 /// An important source that is missing.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct MissingSource {
-    /// Identifier, or `None` if a whole kind of source is missing.
-    pub id: Option<String>,
-    /// Full reference, or the kind of source that is needed.
+    /// Identifier.
+    pub id: String,
+    /// Full reference.
     pub reference: String,
     /// Address for the browser.
     pub address: Option<String>,
@@ -39,53 +39,46 @@ impl Package {
     /// Important sources that have not been read in full text. The package is locked until this
     /// list is empty.
     pub fn missing_sources(&self) -> Vec<MissingSource> {
-        let mut missing: Vec<MissingSource> = self
-            .sources
+        self.sources
             .iter()
             .filter(|source| !source.read.reached_the_text())
             .filter_map(|source| {
-                let mut reasons = Vec::new();
-                if source.key {
-                    reasons.push(source.used_for.clone());
-                }
                 let statements = self.weak_statements(source);
-                if !statements.is_empty() {
-                    reasons.push(format!(
-                        "Statements that rest on its abstract: {}",
-                        statements.join(", ")
-                    ));
-                }
-                (!reasons.is_empty()).then(|| MissingSource {
-                    id: Some(source.id.clone()),
+                let reasons = std::iter::once(source.used_for.clone())
+                    .chain(statements.iter().map(|claim| {
+                        format!(
+                            "This statement rests on its abstract so far: {}",
+                            claim.text
+                        )
+                    }))
+                    .collect();
+                (source.key || !statements.is_empty()).then(|| MissingSource {
+                    id: source.id.clone(),
                     reference: source.reference(),
                     address: source.address(),
                     reasons,
                 })
             })
-            .collect();
-        for (kinds, name) in REQUIRED_KINDS {
-            if !self.has_read(kinds) {
-                missing.push(MissingSource {
-                    id: None,
-                    reference: format!("A {name}"),
-                    address: None,
-                    reasons: vec!["Every package needs a source of this kind.".to_owned()],
-                });
-            }
-        }
-        missing
+            .collect()
     }
 
-    /// Whether at least one source of these kinds was read.
-    pub(super) fn has_read(&self, kinds: &[SourceKind]) -> bool {
-        self.sources
+    /// Kinds of sources that every package needs and of which this one has read none.
+    pub(super) fn missing_kinds(&self) -> Vec<&'static str> {
+        let read = |kinds: &[SourceKind]| {
+            self.sources
+                .iter()
+                .any(|source| source.read != ReadDepth::NotRead && kinds.contains(&source.kind))
+        };
+        REQUIRED_KINDS
             .iter()
-            .any(|source| source.read != ReadDepth::NotRead && kinds.contains(&source.kind))
+            .filter(|(kinds, _)| !read(kinds))
+            .map(|&(_, name)| name)
+            .collect()
     }
 
     /// Statements that need the full text of a source and have only its abstract: definitions,
     /// positions, and everything in the explainer, the practice or an answer key.
-    fn weak_statements(&self, source: &Source) -> Vec<&str> {
+    fn weak_statements(&self, source: &Source) -> Vec<&Claim> {
         let taught = self.taught_statements();
         self.claims
             .iter()
@@ -98,7 +91,6 @@ impl Package {
                     && (matches!(claim.kind, ClaimKind::Definition | ClaimKind::Position)
                         || taught.contains(&claim.id))
             })
-            .map(|claim| claim.id.as_str())
             .collect()
     }
 

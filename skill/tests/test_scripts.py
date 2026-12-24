@@ -8,6 +8,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from collections.abc import Callable
+from contextlib import AbstractContextManager
 from pathlib import Path
 from unittest import mock
 
@@ -37,6 +39,16 @@ def run(script, *arguments: object) -> tuple[int, str]:
     ):
         code = script.main()
     return code, output.getvalue()
+
+
+def accepted_calculations(practice: tuple[str, ...] = ()) -> AbstractContextManager:
+    """Seals without Node and R. The checks of the calculations have tests of their own."""
+    toy = mock.patch.object(seal_package, "check_calculations", return_value=[])
+    script = mock.patch.object(seal_package, "check_practice", return_value=list(practice))
+    context = contextlib.ExitStack()
+    context.enter_context(toy)
+    context.enter_context(script)
+    return context
 
 
 def source(**changes: object) -> dict:
@@ -257,12 +269,24 @@ class Templates(unittest.TestCase):
             folder = Path(workspace) / "slope-index-ein-grossenmass"
             self.assertEqual(code, 0)
             codes = {issue.code for issue in primer_format.validate(folder, primer_format.DRAFT)}
-            self.assertEqual(
-                codes,
-                {"goals", "follow-ups", "word-count", "source-mix", "question-mix", "tutor-briefing"},
-            )
+            expected = {
+                *("date", "minutes", "source-identity", "source-mix", "verification-steps"),
+                *("goals", "follow-ups", "word-count", "question-mix", "tutor-briefing", "unfinished"),
+            }
+            self.assertEqual(codes, expected)
             for path in filter(Path.is_file, folder.rglob("*")):
                 self.assertNotIn("{{", path.read_text(encoding="utf-8").replace("{{ ", ""), path.name)
+
+    def test_any_title_leaves_the_files_readable(self) -> None:
+        title = 'The "healthy worker" effect <in C:\\cohorts> & more'
+        with tempfile.TemporaryDirectory() as workspace:
+            _, output = run(new_package, workspace, title)
+            folder = Path(workspace) / "the-healthy-worker-effect-in-c-cohorts-more"
+            self.assertIn(f"package format {primer_format.FORMAT_VERSION}", output)
+            package, _ = primer_format.load(folder)
+            self.assertEqual(package.data["package.json"]["title"], title)
+            page = (folder / "toy" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("&lt;in C:", page)
 
     @unittest.skipUnless(shutil.which("node"), "Node is not installed")
     def test_the_toy_template_works(self) -> None:
@@ -306,6 +330,11 @@ class PracticeRun(unittest.TestCase):
         found = self.problems_after("practice.Rmd", "sum(visits) / .N", "sum(visit) / .N")
         self.assertIn("02-mean-by-hand: error: object 'visit' not found", found)
 
+    def test_the_script_for_own_data_has_to_run_alone(self) -> None:
+        own = "the name of the column\nlibrary(data.table)\n"
+        found = self.problems_after("practice.Rmd", own, "the name of the column\n")
+        self.assertIn('own-data: error: could not find function "fread"', found)
+
     def test_the_practice_may_use_any_name(self) -> None:
         # These names also occur in the script that runs the steps
         code = "result <- people[, sum(visits) / .N]\nproblem <- result + 0\nmean_by_hand <- problem + 0"
@@ -336,99 +365,283 @@ class Review(unittest.TestCase):
         for record in ("reviews.json", "seal.json"):
             (self.folder / record).unlink()
 
-    def answer(self, round_: int, reviewer: str, findings: list | None = None, **ratings: int) -> None:
-        """Fills in a prepared report. Ratings below the standard are given by criterion."""
+    def report(self, round_: int, reviewer: str, change: Callable[[dict], None] | None = None) -> None:
+        """Fills in a prepared report completely. `change` alters it before it is saved."""
         path = self.work / f"round-{round_}" / reviewer / "report.json"
         report = json.loads(path.read_text(encoding="utf-8"))
         report.update(
             completed="2026-12-24",
             independent=True,
-            approach="Read everything.",
-            verdict="Good.",
-            approved=not findings,
-            findings=findings or [],
+            approach="Read every part in the order of the learner, and compared it with the criteria. " * 2,
+            verdict="The package teaches the mean step by step, and its numbers agree in all parts of it.",
+            approved=True,
+            findings=[],
         )
-        for rating in report["ratings"]:
-            rating.update(rating=ratings.get(rating["criterion"], 4), reason="Seen in the text.")
+        for number, rating in enumerate(report["ratings"]):
+            if rating["rating"] is None:
+                rating.update(
+                    rating=4, reason=f"Evidence number {number}: seen in the first section of this part."
+                )
         for finding in report["earlier"]:
             finding["settled"] = True
+        self.do_the_work(report["work"])
+        if change:
+            change(report)
         path.write_text(json.dumps(report), encoding="utf-8")
+
+    def do_the_work(self, work: dict) -> None:
+        """Fills in the part of the report that shows what a reviewer has done."""
+        quiz = json.loads((self.folder / "quiz.json").read_text(encoding="utf-8"))
+        questions = {question["id"]: question for question in quiz["questions"]}
+        for part in work.get("minutes", {}):
+            work["minutes"][part] = 12
+        for entry in work.get("answers", []):
+            question = questions.get(entry["id"], {"type": "code"})
+            if question["type"] == "choice":
+                options = quiz_sheet.shown_options(question)
+                entry["answer"] = next(n for n, option in enumerate(options, 1) if option["correct"])
+            else:
+                entry["answer"] = question.get("answer", "in my own words")
+        for entry in work.get("goals", []):
+            entry.update(taught="idea", practised="first experiment", tested="Q1 (apply)")
+        for number, entry in enumerate(work.get("statements", [])):
+            entry.update(result="supported", place=f"section {number}, second sentence")
+        if "calculations" in work:
+            work["calculations"] = "Recalculated all means and medians of the texts with own code. " * 3
+        for entry in work.get("changes", []):
+            entry["checked"] = "Read the passage in its place; the number agrees with the quiz."
+
+    def start(self, *options: object) -> tuple[int, str]:
+        return run(review_brief, self.folder, self.work, *options)
+
+    def collect(self, round_: int) -> tuple[int, str]:
+        return run(collect_reviews, self.folder, self.work / f"round-{round_}")
 
     def reviews(self) -> dict:
         return json.loads((self.folder / "reviews.json").read_text(encoding="utf-8"))
 
+    def answer(self, identifier: str, text: str) -> None:
+        """The answer of the author to a finding."""
+        reviews = self.reviews()
+        for finding in reviews["findings"]:
+            if finding["id"] == identifier:
+                finding["resolution"] = text
+        (self.folder / "reviews.json").write_text(json.dumps(reviews), encoding="utf-8")
+
+    def append(self, file: str, text: str) -> None:
+        with (self.folder / file).open("a", encoding="utf-8") as stream:
+            stream.write(text)
+
+    @staticmethod
+    def raising(severity: str, criterion: str = "clarity") -> Callable[[dict], None]:
+        """A report with one finding."""
+
+        def change(report: dict) -> None:
+            text = "The first section uses a symbol before it is explained, so the learner has to guess."
+            finding = {"artifact": "explainer", "criterion": criterion, "severity": severity, "finding": text}
+            report["findings"] = [finding]
+            report["approved"] = severity == "minor"
+
+        return change
+
+    def assert_refused(self, change: Callable[[dict], None], message: str, reviewer: str = "method") -> None:
+        """A report with this change is not accepted, for the reason given."""
+        if not self.work.exists():
+            self.start()
+        for name in primer_format.REVIEWERS:
+            self.report(1, name, change if name == reviewer else None)
+        code, output = self.collect(1)
+        self.assertEqual(code, 1)
+        self.assertIn(message, output)
+        self.assertFalse((self.folder / "reviews.json").exists())
+
     def test_a_package_is_released_after_two_rounds(self) -> None:
-        self.assertEqual(run(review_brief, self.folder, self.work)[0], 0)
+        self.assertEqual(self.start()[0], 0)
         folder = self.work / "round-1" / "learner"
-        self.assertIn("exactly as the learner would", (folder / "brief.md").read_text(encoding="utf-8"))
+        brief = (folder / "brief.md").read_text(encoding="utf-8")
+        self.assertIn("exactly as the learner would", brief)
+        self.assertNotIn("{{", brief)
         self.assertFalse((folder / "package" / "verification.json").exists(), "a record of the author")
         self.assertNotIn("Because:", (folder / "quiz.md").read_text(encoding="utf-8"))
 
-        code, output = run(collect_reviews, self.folder, self.work / "round-1")
+        code, output = self.collect(1)
         self.assertEqual(code, 1)
         self.assertIn("The report of the reviewer learner cannot be used", output)
         self.assertFalse((self.folder / "reviews.json").exists())
 
-        finding = {
-            "artifact": "explainer",
-            "criterion": "clarity",
-            "severity": "serious",
-            "finding": "The first section uses a symbol before it is explained.",
-        }
-        self.answer(1, "learner", [finding])
-        self.answer(1, "teaching")
-        self.answer(1, "method")
-        code, output = run(collect_reviews, self.folder, self.work / "round-1")
+        self.report(1, "learner", self.raising("serious"))
+        self.report(1, "teaching")
+        self.report(1, "method")
+        code, output = self.collect(1)
         self.assertEqual(code, 1)
         self.assertIn("F1 (learner, explainer, serious)", output)
         self.assertEqual(run(seal_package, self.folder)[0], 1)
+        with self.assertRaises(SystemExit):
+            self.collect(1)  # The same findings must not appear twice
 
         # The next round waits for the answer of the author
-        code, output = run(review_brief, self.folder, self.work)
+        code, output = self.start()
         self.assertEqual((code, "F1" in output), (1, True))
-        reviews = self.reviews()
-        reviews["findings"][0]["resolution"] = "The symbol is explained now."
-        (self.folder / "reviews.json").write_text(json.dumps(reviews), encoding="utf-8")
-        with (self.folder / "explainer.md").open("a", encoding="utf-8") as file:
-            file.write("One more sentence.\n")
+        self.answer("F1", "The symbol is explained now.")
+        self.append("explainer.md", "One more sentence.\n")
 
-        # Every reviewer has to see the changed content
-        self.assertEqual(run(review_brief, self.folder, self.work)[0], 0)
+        # Who has not approved judges everything again. The others look at the small change.
+        code, output = self.start()
+        self.assertEqual(code, 0)
+        self.assertIn("learner (complete package)", output)
+        self.assertIn("teaching (changes in explainer.md)", output)
         folder = self.work / "round-2" / "learner"
         self.assertIn("+One more sentence.", (folder / "changes.diff").read_text(encoding="utf-8"))
-        self.assertIn("The round before", (folder / "brief.md").read_text(encoding="utf-8"))
+        brief = (folder / "brief.md").read_text(encoding="utf-8")
+        self.assertIn("The round before", brief)
+        self.assertIn("Findings that are still open", brief)
         for reviewer in primer_format.REVIEWERS:
-            self.answer(2, reviewer)
-        code, output = run(collect_reviews, self.folder, self.work / "round-2")
-        self.assertEqual((code, "approved" in output), (0, True))
+            self.report(2, reviewer)
+        code, output = self.collect(2)
+        self.assertEqual((code, "It can be sealed" in output), (0, True), output)
         self.assertTrue(self.reviews()["findings"][0]["settled"])
-        self.assertEqual(run(seal_package, self.folder)[0], 0)
+        with accepted_calculations():
+            self.assertEqual(run(seal_package, self.folder)[0], 0)
         self.assertEqual(primer_format.validate(self.folder), [])
-        self.assertIn("All reviewers have approved", run(review_brief, self.folder, self.work)[1])
+        self.assertIn("All reviewers have approved", self.start()[1])
+
+    def test_minor_findings_leave_the_approval_valid(self) -> None:
+        self.start()
+        self.report(1, "learner", self.raising("minor"))
+        self.report(1, "teaching")
+        self.report(1, "method")
+        code, output = self.collect(1)
+        self.assertEqual((code, "1 minor findings are open" in output), (0, True), output)
+        with accepted_calculations():
+            self.assertEqual(run(seal_package, self.folder)[0], 0)
+
+    def test_a_second_look_stands_in_its_own_field(self) -> None:
+        self.start()
+        self.report(1, "learner", self.raising("serious"))
+        self.report(1, "teaching")
+        self.report(1, "method")
+        self.collect(1)
+        self.answer("F1", "The user has decided to keep the text.")
+
+        def not_yet(report: dict) -> None:
+            report["earlier"][0].update(settled=False, comment="The symbol still lacks its meaning.")
+            report["approved"] = False
+
+        self.start()
+        self.report(2, "learner", not_yet)
+        code, output = self.collect(2)
+        self.assertEqual((code, "Second look: The symbol still lacks" in output), (1, True), output)
+        finding = self.reviews()["findings"][0]
+        self.assertEqual((finding["resolution"], finding["settled"]), ("", False))
+        self.assertNotIn("Second look", finding["finding"])
+
+    def test_a_round_that_was_broken_off_does_not_count(self) -> None:
+        self.start()
+        self.start()
+        self.assertFalse((self.work / "round-2" / "learner" / "earlier-ratings.json").exists())
+        for reviewer in primer_format.REVIEWERS:
+            self.report(2, reviewer)
+        self.assertEqual(self.collect(2)[0], 0)
+
+    def test_the_work_folder_may_be_gone(self) -> None:
+        self.start()
+        self.report(1, "learner", self.raising("serious"))
+        self.report(1, "teaching")
+        self.report(1, "method")
+        self.collect(1)
+        self.answer("F1", "The symbol is explained now.")
+        shutil.rmtree(self.work)
+        self.start()
+        folder = self.work / "round-1" / "learner"
+        self.assertIn("Findings that are still open", (folder / "brief.md").read_text(encoding="utf-8"))
+        self.assertFalse((folder / "changes.diff").exists())
+
+    def test_a_reviewer_receives_texts_results_and_wishes(self) -> None:
+        extra = self.work.parent / "extra"
+        extra.mkdir()
+        (extra / "toy-start.png").write_bytes(b"picture")
+        wishes = self.work.parent / "wishes.md"
+        wishes.write_text("Code with data.table, please.\n", encoding="utf-8")
+        self.start("--texts", extra, "--results", extra, "--wishes", wishes, "--zip")
+        for reviewer in primer_format.REVIEWERS:
+            folder = self.work / "round-1" / reviewer
+            self.assertTrue((folder / "results" / "toy-start.png").exists())
+            self.assertEqual((folder / "sources").exists(), reviewer == "method")
+            self.assertIn("data.table, please", (folder / "brief.md").read_text(encoding="utf-8"))
+            self.assertTrue(folder.with_suffix(".zip").exists())
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.start("--texts", self.work.parent / "nowhere")
+        self.assertFalse((self.work / "round-2").exists())
+
+    def test_empty_reports_are_refused(self) -> None:
+        def short(report: dict) -> None:
+            report["ratings"][0]["reason"] = "ok"
+
+        def repeated(report: dict) -> None:
+            for rating in report["ratings"]:
+                rating["reason"] = "Everything in this part is right and well explained."
+
+        def without_work(report: dict) -> None:
+            report["work"] = {}
+
+        self.assert_refused(short, "the reason for correctness of explainer has 2 characters")
+        self.assert_refused(repeated, "ratings have the same reason")
+        self.assert_refused(without_work, "work needs the fields calculations, statements")
 
     def test_a_low_rating_needs_a_finding_and_blocks_the_approval(self) -> None:
-        run(review_brief, self.folder, self.work)
-        self.answer(1, "learner")
-        self.answer(1, "teaching")
-        self.answer(1, "method", correctness=3)
-        code, output = run(collect_reviews, self.folder, self.work / "round-1")
-        self.assertEqual(code, 1)
-        self.assertIn("correctness of toy is rated too low for a release, but no finding says why", output)
+        def low(report: dict) -> None:
+            report["ratings"][1]["rating"] = 3
+
+        self.assert_refused(low, "correctness of toy is rated too low for a release, but no finding says why")
+        self.assert_refused(low, "approved is true although correctness of toy is rated too low")
+
+    def test_the_answers_of_the_learner_are_compared_with_the_key(self) -> None:
+        def wrong(report: dict) -> None:
+            report["work"]["answers"][1]["answer"] = 99
+
+        def explained(report: dict) -> None:
+            wrong(report)
+            report["work"]["answers"][1]["comment"] = "I divided by the largest value."
+
+        self.assert_refused(wrong, "your answer to Q2 differs from the key", "learner")
+        for reviewer in primer_format.REVIEWERS:
+            self.report(1, reviewer, explained if reviewer == "learner" else None)
+        code, output = self.collect(1)
+        self.assertEqual((code, "answered Q2 differently: I divided" in output), (0, True), output)
+
+    def test_every_statement_and_goal_needs_a_result(self) -> None:
+        def unopened(report: dict) -> None:
+            report["work"]["statements"][0]["result"] = "not_opened"
+
+        def wrong(report: dict) -> None:
+            report["work"]["statements"][0]["result"] = "change"
+
+        def forgotten(report: dict) -> None:
+            del report["work"]["statements"][0]
+
+        def gap(report: dict) -> None:
+            report["work"]["goals"][0]["tested"] = ""
+
+        self.assert_refused(unopened, "approved is true although these statements were not compared: C1")
+        self.assert_refused(wrong, "C1 has to change, but no finding names it")
+        self.assert_refused(forgotten, "no result for C1")
+        self.assert_refused(gap, "the places for G1 are not filled in", "teaching")
 
     def test_a_review_before_the_texts_arrive_cannot_release_the_package(self) -> None:
         path = self.folder / "sources.json"
         content = json.loads(path.read_text(encoding="utf-8"))
         content["sources"][3]["key"] = True
         path.write_text(json.dumps(content), encoding="utf-8")
-        code, output = run(review_brief, self.folder, self.work)
-        self.assertEqual((code, "Important texts are missing" in output), (0, True))
-        brief = (self.work / "round-1" / "method" / "brief.md").read_text(encoding="utf-8")
+        code, output = self.start()
+        self.assertEqual((code, "the method reviewer waits" in output), (0, True))
+        self.assertFalse((self.work / "round-1" / "method").exists())
+        brief = (self.work / "round-1" / "learner" / "brief.md").read_text(encoding="utf-8")
         self.assertIn("- S4 is needed in full text.", brief)
 
-        for reviewer in primer_format.REVIEWERS:
-            self.answer(1, reviewer)
-        code, output = run(collect_reviews, self.folder, self.work / "round-1")
-        self.assertEqual((code, "waits for the missing texts" in output), (0, True))
+        for reviewer in ("learner", "teaching"):
+            self.report(1, reviewer)
+        code, output = self.collect(1)
+        self.assertEqual((code, "method: no report yet" in output), (1, True))
         self.assertEqual(run(seal_package, self.folder)[0], 1)
 
 
@@ -459,17 +672,25 @@ class Finishing(unittest.TestCase):
             self.assertNotIn("toy/index.html", output)
 
     def test_unfinished_packages_are_not_sealed(self) -> None:
-        with tempfile.TemporaryDirectory() as workspace:
-            folder = Path(workspace) / "arithmetic-mean"
-            shutil.copytree(EXAMPLE, folder)
+        with tempfile.TemporaryDirectory() as workspace, accepted_calculations():
+            folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "arithmetic-mean"))
             self.assertEqual(run(seal_package, folder)[0], 0)
             path = folder / "verification.json"
             record = json.loads(path.read_text(encoding="utf-8"))
-            record["open_points"] = ["TODO finish"]
+            record["steps"][2]["result"] = "open"
             path.write_text(json.dumps(record), encoding="utf-8")
             code, output = run(seal_package, folder)
             self.assertEqual(code, 1)
             self.assertIn("verification.json", output)
+
+    def test_broken_calculations_are_not_sealed(self) -> None:
+        with tempfile.TemporaryDirectory() as workspace:
+            folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "arithmetic-mean"))
+            (folder / "seal.json").unlink()
+            with accepted_calculations(("group-means: the solution gives 9, expected is 8",)):
+                code, output = run(seal_package, folder)
+            self.assertEqual((code, "the solution gives 9" in output), (1, True))
+            self.assertFalse((folder / "seal.json").exists())
 
 
 class Documents(unittest.TestCase):

@@ -48,8 +48,9 @@ impl Package {
         if !sources.is_empty() {
             return Release::MissingSources { sources };
         }
+        let complete = self.missing_kinds().is_empty() && review_issues(self).is_empty();
         match &self.seal {
-            Seal::Intact { sealed } if review_issues(self).is_empty() => Release::Open {
+            Seal::Intact { sealed } if complete => Release::Open {
                 since: sealed.clone(),
             },
             Seal::Changed { .. } => Release::Changed,

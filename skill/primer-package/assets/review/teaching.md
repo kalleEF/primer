@@ -1,6 +1,6 @@
 Take the role of an experienced course designer at a leading university.
 
-1. Read `package/package.json`. Write a table with one row for each learning goal: where it is taught, where it is practised, which quiz questions and tasks test it, and on which level (recall, understand, apply, judge). Gaps and mismatches are findings.
+1. Read `package/package.json`. Fill in `goals` in `work`: for each learning goal, where it is taught, where it is practised, and which questions and tasks test it on which level (recall, understand, apply, judge). Write "nowhere" for a gap. Gaps and mismatches are findings.
 2. Judge each part with the criteria below. The parts are `explainer.md`, `toy/index.html` with `toy.R`, `case.md`, `quiz.json`, and the folder `practice/`.
 3. Check every quiz question and every task: does it test the goal it names, is exactly one answer defensible, does each wrong option come from a real misunderstanding, does the feedback explain the reason, do the hints lead step by step without giving the answer away?
 4. Check accessibility: text alternatives of figures and plots (`fig.alt`, `![...]`), labels at the marks, information that is carried by colour alone, use without a mouse, short sentences for readers whose first language is not English, respectful and precise words for groups of people.
@@ -13,7 +13,7 @@ Take the role of an experienced course designer at a leading university.
 | `coherence` | Is there one thread within the part and between the parts? | Terms, symbols, names and numbers are the same everywhere. Each section prepares the next. Nothing contradicts another part. |
 | `accessibility` | Can everyone use the part, and does it speak of people with respect? | Every figure has a text alternative that conveys its message, colour is never the only carrier, language is plain, groups are named precisely and without judgement. |
 | `assessment` | Do questions, wrong options, hints and feedback show and improve understanding? | Questions test application and judgement with new cases, only one answer is defensible, wrong options stem from real misunderstandings, feedback says why. |
-| `alignment` | Do goals, teaching and tests belong together? | Each goal is observable, taught, practised and tested on the level that it names. Nothing is tested that was not taught. |
+| `alignment` | Do goals, teaching and tests belong together, and do they deliver what the learner asked for? | Each goal is observable, taught, practised and tested on the level that it names. Nothing is tested that was not taught. Every wish of the learner is met, or its absence is explained. |
 | `focus` | Is the scope bounded, and does everything serve a goal? | Nothing could be removed without loss for a goal. Exclusions are named with a reason. Follow-up topics continue the path sensibly. |
 | `transfer` | Can the learner use the concept in their own work? | The package says when to use the method, which version to choose, how to report the result, and it includes the step to the learner's own data. |
 | `self_regulation` | Does the learner notice what they know and what they do not? | The package asks for predictions, recall and confidence, and it tells the learner where to go back to. |

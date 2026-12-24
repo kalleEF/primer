@@ -68,8 +68,8 @@ BRIEFING_SECTIONS = [
 VERIFICATION_STEPS = ["identity", "support", "numbers", "quiz", "structure"]
 BLOCK_TYPES = {"formal", "example", "pitfall", "check"}
 
-# Issues that only say that an important source is missing. Such a package is locked and otherwise fine.
-LOCK_CODES = {"missing-full-text", "source-mix"}
+# Issues that only say that an important text is missing. Such a package is locked and otherwise fine.
+LOCK_CODES = {"missing-full-text"}
 
 REQUIRED_KINDS = [
     ({"textbook", "handbook"}, "textbook or handbook"),
@@ -1294,33 +1294,30 @@ def missing_sources(package: Package) -> list[tuple[dict, list[str]]]:
     for source in package.data["sources.json"]["sources"]:
         if reached_the_text(source):
             continue
-        reasons = [source["used_for"]] if source["key"] else []
         statements = [
-            claim["id"]
+            f"This statement rests on its abstract so far: {claim['text']}"
             for claim in package.data["claims.json"]["claims"]
             if claim["basis"] == "abstract"
             and any(support["source"] == source["id"] for support in claim["support"])
             and (claim["kind"] in ("definition", "position") or claim["id"] in taught)
         ]
-        if statements:
-            reasons.append(f"Statements that rest on its abstract: {', '.join(statements)}")
-        if reasons:
-            missing.append((source, reasons))
+        if source["key"] or statements:
+            missing.append((source, [source["used_for"], *statements]))
     return missing
 
 
 def check_missing_sources(package: Package, report: Report) -> bool:
     """Reports important sources that are missing and returns whether there are any."""
     file = "sources.json"
-    before = len(report.issues)
-    for source, reasons in missing_sources(package):
-        message = f"{source['id']} is needed in full text. {' '.join(reasons)}"
-        report.add("missing-full-text", file, message)
     sources = package.data["sources.json"]["sources"]
     read = {source["type"] for source in sources if source["read"] != "not_read"}
     for kinds, name in REQUIRED_KINDS:
         report.require(bool(read & kinds), "source-mix", file, f"The package has no {name} that was read.")
-    return len(report.issues) > before
+    missing = missing_sources(package)
+    for source, reasons in missing:
+        message = f"{source['id']} is needed in full text. {' '.join(reasons)}"
+        report.add("missing-full-text", file, message)
+    return bool(missing)
 
 
 def check_claims(package: Package, report: Report) -> None:
