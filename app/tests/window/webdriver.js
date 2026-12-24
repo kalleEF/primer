@@ -70,13 +70,9 @@ export class Browser {
     }
     const text = await this.run(() => {
       const all = document.body.innerText;
-      return all.length > 3000
-        ? `${all.slice(0, 1500)}\n[…]\n${all.slice(-1500)}`
-        : all;
+      return all.length > 3000 ? `${all.slice(0, 1500)}\n[…]\n${all.slice(-1500)}` : all;
     }).catch(() => "(no page)");
-    throw new Error(
-      `Waited too long for: ${description}. Last result: ${last}\nPage:\n${text}`,
-    );
+    throw new Error(`Waited too long for: ${description}. Last result: ${last}\nPage:\n${text}`);
   }
 
   /** Waits until a visible element contains a text. */
@@ -84,9 +80,7 @@ export class Browser {
     return this.until(
       `"${text}" in ${selector}`,
       (text, selector) =>
-        [...document.querySelectorAll(selector)].some((element) =>
-          element.innerText?.includes(text),
-        ),
+        [...document.querySelectorAll(selector)].some((element) => element.innerText?.includes(text)),
       text,
       selector,
     );
@@ -98,9 +92,7 @@ export class Browser {
       `${selector}${text ? ` with "${text}"` : ""}`,
       (selector, text) =>
         [...document.querySelectorAll(selector)].find(
-          (element) =>
-            element.checkVisibility() &&
-            (!text || element.innerText.trim().startsWith(text)),
+          (element) => element.checkVisibility() && (!text || element.innerText.trim().startsWith(text)),
         ) ?? null,
       selector,
       text ?? null,
@@ -108,12 +100,18 @@ export class Browser {
     return element[ELEMENT];
   }
 
+  /** Clicks an element. If the page draws it again in this moment, the new one is clicked. */
   async click(selector, text) {
-    const id = await this.find(selector, text);
-    await this.run((element) => element.scrollIntoView({ block: "center" }), {
-      [ELEMENT]: id,
-    });
-    await this.command("POST", `/element/${id}/click`, {});
+    for (let attempt = 1; ; attempt += 1) {
+      const id = await this.find(selector, text);
+      try {
+        await this.run((element) => element.scrollIntoView({ block: "center" }), { [ELEMENT]: id });
+        await this.command("POST", `/element/${id}/click`, {});
+        return;
+      } catch (error) {
+        if (attempt === 5 || !String(error).includes("stale element reference")) throw error;
+      }
+    }
   }
 
   async type(selector, text) {

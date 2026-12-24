@@ -319,7 +319,19 @@ class Cell {
     this.head.hidden = parts.length === 0;
   }
 
+  /** Draws the buttons again. The keyboard focus stays on the button that has it. */
   drawActions() {
+    const focused = document.activeElement;
+    const action = this.actions.contains(focused) ? focused?.getAttribute("data-action") : null;
+    this.fillActions();
+    if (!action) return;
+    const next = ["run", action]
+      .map((name) => this.actions.querySelector(`[data-action="${name}"]:not(:disabled)`))
+      .findLast((button) => button !== null);
+    if (next instanceof HTMLElement) next.focus({ preventScroll: true });
+  }
+
+  fillActions() {
     const { view, step } = this;
     const { kind, task } = step;
     const active = view.running === this;
@@ -327,7 +339,7 @@ class Cell {
       active
         ? h(
             "button.button.small",
-            { type: "button", "data-run": true, onclick: () => api.stopStep() },
+            { type: "button", "data-action": "run", onclick: () => api.stopStep() },
             "Stop",
           )
         : h(
@@ -335,7 +347,7 @@ class Cell {
             {
               type: "button",
               class: this.ran || task?.solved ? "" : "primary",
-              "data-run": true,
+              "data-action": "run",
               onclick: () => view.run(this),
             },
             task ? "Run and check" : this.ran ? "Run again" : "Run",
@@ -347,12 +359,16 @@ class Cell {
       this.actions,
       run,
       kind === "own_data"
-        ? h("button.button.small", { type: "button", onclick: () => this.chooseFile() }, "Choose a file")
+        ? h(
+            "button.button.small",
+            { type: "button", "data-action": "file", onclick: () => this.chooseFile() },
+            "Choose a file",
+          )
         : null,
       task && !task.solved && task.hints.length < task.hints_available
         ? h(
             "button.button.small.plain",
-            { type: "button", "data-hint": true, onclick: () => this.change(api.openTaskHint) },
+            { type: "button", "data-action": "hint", onclick: () => this.change(api.openTaskHint) },
             task.hints.length === 0 ? "Show a hint" : "Show the next hint",
           )
         : null,
@@ -360,7 +376,7 @@ class Cell {
         ? task.may_see_solution
           ? h(
               "button.button.small.plain",
-              { type: "button", "data-solution": true, onclick: () => this.change(api.openSolution) },
+              { type: "button", "data-action": "solution", onclick: () => this.change(api.openSolution) },
               "Show the solution",
             )
           : h("span.soft", {}, "The solution opens after your first check.")
@@ -370,7 +386,7 @@ class Cell {
             "button.button.small.plain",
             {
               type: "button",
-              "data-reset": true,
+              "data-action": "reset",
               onclick: () => {
                 this.editor.text = step.original;
               },
@@ -382,7 +398,7 @@ class Cell {
         ? null
         : h(
             "button.button.small.plain.to-the-right",
-            { type: "button", "data-ask": true, onclick: () => this.askTutor() },
+            { type: "button", "data-action": "ask", onclick: () => this.askTutor() },
             "Ask the tutor",
           ),
     );
