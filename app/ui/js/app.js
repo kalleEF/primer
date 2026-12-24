@@ -129,9 +129,10 @@ const ADVICE = {
       {},
       "Open PowerShell, run ",
       h("code", {}, "irm https://claude.ai/install.ps1 | iex"),
-      " and restart Primer. If Claude Code is installed in an unusual place, enter its path in the ",
-      h("a", { href: address("settings") }, "settings"),
-      ".",
+      " and try again. If Claude Code is installed in an unusual place, enter its path ",
+      location.hash === address("settings")
+        ? "below."
+        : h("span", {}, "in the ", h("a", { href: address("settings") }, "settings"), "."),
     ),
   tutor_sign_in: () =>
     h(
