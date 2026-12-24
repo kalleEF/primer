@@ -315,9 +315,9 @@ def differences(source: dict, record: Record) -> list[str]:
             found.append(f"{name} in the registry: {getattr(record, name)}")
     if source.get("pages") and record.pages and not same_pages(source["pages"], record.pages):
         found.append(f"pages in the registry: {record.pages}")
-    if source.get("container") and record.container:
-        if not same_title(source["container"], record.container):
-            found.append(f"note, container in the registry: {record.container}")
+    container = source.get("container")
+    if container and record.container and not same_title(container, record.container):
+        found.append(f"note, container in the registry: {record.container}")
     return found
 
 
@@ -336,10 +336,10 @@ def check_source(source: dict, web: Web) -> tuple[bool, str, list[str], list[str
         return False, "", ["no registry knows this DOI"], []
     notices = without_repeats(record.notices + notices_elsewhere(source["doi"], web))
     found = differences(source, record)
-    if problems(found) and (second := pubmed_record(source["doi"], web)):
-        if not problems(differences(source, second)):
-            incomplete = [f"note, {record.registry} differs: {text}" for text in problems(found)]
-            return True, second.registry, incomplete, notices
+    second = pubmed_record(source["doi"], web) if problems(found) else None
+    if second and not problems(differences(source, second)):
+        incomplete = [f"note, {record.registry} differs: {text}" for text in problems(found)]
+        return True, second.registry, incomplete, notices
     return not problems(found), record.registry, found, notices
 
 

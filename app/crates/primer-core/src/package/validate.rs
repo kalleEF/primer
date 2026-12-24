@@ -158,7 +158,7 @@ fn check_manifest(manifest: &Manifest, report: &mut Report) {
         IssueCode::Goals,
         FILE,
         format!(
-            "There are {} learning goals; three to five are allowed.",
+            "Number of learning goals: {}. Three to five are allowed.",
             manifest.goals.len()
         ),
     );
@@ -195,7 +195,7 @@ fn check_manifest(manifest: &Manifest, report: &mut Report) {
         IssueCode::FollowUps,
         FILE,
         format!(
-            "There are {} follow-up topics; two to six are allowed.",
+            "Number of follow-up topics: {}. Two to six are allowed.",
             manifest.follow_ups.len()
         ),
     );

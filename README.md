@@ -47,4 +47,6 @@ npx tauri dev               start the program with live changes
 npx tauri build             build the installer (Windows)
 ```
 
+The scripts of the skill are checked with `ruff check skill`, `ruff format --check skill` and `python3 -m unittest discover -s skill/tests`.
+
 `npm run window` tests the complete program. It needs `tauri-driver` on Linux or the matching Edge driver on Windows, see `.github/workflows/app.yml`. A tag such as `v1.0.0` publishes a release.

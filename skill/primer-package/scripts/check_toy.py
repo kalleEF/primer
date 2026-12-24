@@ -25,7 +25,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-MODEL = re.compile(r"<script\b[^>]*\bid\s*=\s*[\"']toy-model[\"'][^>]*>(.*?)</script>", re.S)
+MODEL = re.compile(r"<script\b[^>]*\bid\s*=\s*[\"']toy-model[\"'][^>]*>(.*?)</script>", re.DOTALL)
 
 # Runs the model without access to files, network or the page. Each case is calculated twice from a
 # frozen state, which reveals side effects and hidden randomness.
@@ -59,7 +59,8 @@ data.table::fwrite(exported, arguments[2])
 
 # Host page that behaves like the application: it frames the toy example and records its messages
 HOST_PAGE = """<!doctype html><title>host</title>
-<iframe id="toy" sandbox="allow-scripts" src="http://toy.test/" style="border:0;width:100%;height:600px"></iframe>
+<iframe id="toy" sandbox="allow-scripts" src="http://toy.test/"
+  style="border:0;width:100%;height:600px"></iframe>
 <script>
   window.received = [];
   addEventListener("message", (event) => {
@@ -84,9 +85,7 @@ def compare(expected: dict, values: dict, tolerance: float, where: str) -> list[
         if not isinstance(value, (int, float)) or isinstance(value, bool):
             problems.append(f"{where}, case {expected['case']}: {quantity} is missing")
         elif not abs(value - target) <= tolerance:
-            problems.append(
-                f"{where}, case {expected['case']}: {quantity} is {value}, reference {target}"
-            )
+            problems.append(f"{where}, case {expected['case']}: {quantity} is {value}, reference {target}")
     return problems
 
 
@@ -105,11 +104,12 @@ def check_model(page: str, reference: dict) -> list[str]:
         text=True,
         encoding="utf-8",
         timeout=60,
+        check=False,
     )
     if run.returncode != 0:
         return [f"The page model failed: {run.stderr.strip()[-600:]}"]
     problems = []
-    for case, values in zip(reference["cases"], json.loads(run.stdout)):
+    for case, values in zip(reference["cases"], json.loads(run.stdout), strict=True):
         problems += compare(case, values, reference["tolerance"], "Page")
     return problems
 
@@ -128,6 +128,7 @@ def check_script(script: Path, reference: dict) -> list[str]:
             text=True,
             encoding="utf-8",
             timeout=300,
+            check=False,
         )
         if run.returncode != 0:
             return [f"The R script failed: {run.stderr.strip()[-600:]}"]
@@ -188,9 +189,9 @@ def check_page(page: str, reference: dict, shots: Path) -> list[str]:
                 )
                 view.wait_for_timeout(300)
                 view.screenshot(path=shots / f"{name}-{theme}.png", full_page=True)
-            problems += page_problems(view, reference, name)
+            problems.extend(page_problems(view, reference, name))
             if name == "wide":
-                problems += play_experiments(view, shots)
+                problems.extend(play_experiments(view, shots))
             view.close()
         browser.close()
     return sorted(set(problems), key=problems.index)
@@ -263,6 +264,9 @@ def main() -> int:
     options = parser.parse_args()
 
     toy = options.folder / "toy"
+    files = ("index.html", "toy.R", "reference.json")
+    if missing := [name for name in files if not (toy / name).is_file()]:
+        parser.error(f"missing in {toy}: {', '.join(missing)}")
     page = (toy / "index.html").read_text(encoding="utf-8")
     reference = json.loads((toy / "reference.json").read_text(encoding="utf-8"))
     values = sum(len(case["values"]) for case in reference["cases"])

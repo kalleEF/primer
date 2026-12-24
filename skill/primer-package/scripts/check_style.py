@@ -20,15 +20,16 @@ LONGEST_SENTENCE = 35  # words
 PATTERNS = {
     "dash as punctuation": re.compile(r"—| – "),
     "negative contrast": re.compile(
-        r"\bnot (?:just|only|merely|simply)\b|\b(?:is|are|was|were|does|do)(?:n't| not)\b[^.;:]{1,70}[,;] (?:but|it|they)\b"
+        r"\bnot (?:just|only|merely|simply)\b"
+        r"|\b(?:is|are|was|were|does|do)(?:n't| not)\b[^.;:]{1,70}[,;] (?:but|it|they)\b"
         r"|\bnot [^.;:,]{1,50},? but\b|\brather than\b|\binstead of\b",
-        re.I,
+        re.IGNORECASE,
     ),
     "American spelling": re.compile(
         r"\b(?:color|behavior|center|favor|labor|neighbor|fiber|liter|meter|defense|judgment|"
         r"model(?:ed|ing)|label(?:ed|ing)|travel(?:ed|ing)|cancel(?:ed|ing)|analyz\w+|gray|"
         r"utiliz\w+|summariz\w+|generaliz\w+|standardiz\w+|normaliz\w+)\b",
-        re.I,
+        re.IGNORECASE,
     ),
 }
 PLACEHOLDER = re.compile(r"\bTODO\b")
@@ -36,9 +37,9 @@ PLACEHOLDER = re.compile(r"\bTODO\b")
 
 def readable(text: str) -> str:
     """Drops code, formulas, links and the notation for supported passages."""
-    text = re.sub(r"```.*?```", lambda found: "\n" * found.group().count("\n"), text, flags=re.S)
+    text = re.sub(r"```.*?```", lambda found: "\n" * found.group().count("\n"), text, flags=re.DOTALL)
     text = re.sub(r"`[^`]*`", "", text)
-    text = re.sub(r"\$\$.*?\$\$", lambda found: "\n" * found.group().count("\n"), text, flags=re.S)
+    text = re.sub(r"\$\$.*?\$\$", lambda found: "\n" * found.group().count("\n"), text, flags=re.DOTALL)
     text = re.sub(r"\$[^$\n]*\$", "X", text)
     text = re.sub(r"\]\([^)]*\)", "]", text)
     text = re.sub(r"\{#[^}]*\}|\]\{[^}]*\}", "", text)

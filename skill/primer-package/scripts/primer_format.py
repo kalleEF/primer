@@ -140,9 +140,7 @@ SCHEMAS: dict[str, object] = {
                 "used_for": str,
                 "identity": {
                     "status": OneOf(("confirmed",)),
-                    "registry": OneOf(
-                        ("Crossref", "OpenAlex", "DataCite", "PubMed", "Publisher page")
-                    ),
+                    "registry": OneOf(("Crossref", "OpenAlex", "DataCite", "PubMed", "Publisher page")),
                     "checked": str,
                 },
                 "notice": Optional_(str),
@@ -200,15 +198,15 @@ def structure_problem(value: object, schema: object, path: str = "") -> str | No
             return f"{place} should be an object"
         for name in value:
             if name not in schema:
-                return f"{place} has the unknown field \"{name}\""
+                return f'{place} has the unknown field "{name}"'
         for name, inner in schema.items():
             optional = isinstance(inner, Optional_)
             if name not in value:
                 if optional:
                     continue
-                return f"{place} lacks the field \"{name}\""
-            inner = inner.schema if optional else inner
-            problem = structure_problem(value[name], inner, f"{path}.{name}".lstrip("."))
+                return f'{place} lacks the field "{name}"'
+            wanted = inner.schema if optional else inner
+            problem = structure_problem(value[name], wanted, f"{path}.{name}".lstrip("."))
             if problem:
                 return problem
         return None
@@ -455,9 +453,7 @@ def check_image(target: str, document: Document, fragment: bool) -> None:
     if re.fullmatch(r"figures/[^./\\][^/\\]*\.(?:svg|png)", target):
         document.images.append(target)
     else:
-        document.problems.append(
-            ("image", f"Images must lie in figures/ as .svg or .png: {target[:80]}")
-        )
+        document.problems.append(("image", f"Images must lie in figures/ as .svg or .png: {target[:80]}"))
 
 
 def check_heading(level: int, text: str, document: Document, fragment: bool) -> None:
@@ -472,17 +468,13 @@ def check_heading(level: int, text: str, document: Document, fragment: bool) -> 
     found = HEADING_ID.search(text)
     title = HEADING_ID.sub("", text)
     if level == 1:
-        problem(
-            f'Start with second-level headings; the application shows the title: "{title}"'
-        )
+        problem(f'Start with second-level headings; the application shows the title: "{title}"')
     elif level == 2 and not found:
         problem(f'The heading "{title}" needs an identifier such as {{#binary}}.')
     elif level == 2:
         identifier = found[1]
         if not SECTION_ID.fullmatch(identifier):
-            problem(
-                f'Section identifiers use lower-case letters, digits and hyphens: "{identifier}"'
-            )
+            problem(f'Section identifiers use lower-case letters, digits and hyphens: "{identifier}"')
         elif identifier in document.sections:
             problem(f'The section identifier "{identifier}" is used twice.')
         else:
@@ -564,9 +556,7 @@ def read_files(folder: Path) -> tuple[dict[str, bytes], list[Issue]]:
         if parent not in {"", "toy", "figures"}:
             continue  # the unexpected folder itself is reported
         if path.is_symlink() or not path.is_file() or not belongs_to_format(name):
-            issues.append(
-                Issue("unexpected-file", name, "This file is not part of the package format.")
-            )
+            issues.append(Issue("unexpected-file", name, "This file is not part of the package format."))
             continue
         size = path.stat().st_size
         total += size
@@ -598,9 +588,7 @@ def load(folder: Path) -> tuple[Package | None, list[Issue]]:
             issues.append(Issue("encoding", name, "The file is not UTF-8."))
             continue
         if text.startswith("\ufeff"):
-            issues.append(
-                Issue("encoding", name, "Save the file as UTF-8 without a byte order mark.")
-            )
+            issues.append(Issue("encoding", name, "Save the file as UTF-8 without a byte order mark."))
             continue
         if "\r" in text:
             issues.append(Issue("encoding", name, "Use LF line endings."))
@@ -704,9 +692,7 @@ def check_references(package: Package) -> list[Issue]:
                 unknown("quiz.json", f"{identifier} refers to the unknown statement {claim}.")
         part, _, section = question["review"].partition("#")
         if part not in documents or section not in documents[part].sections:
-            unknown(
-                "quiz.json", f'{identifier} refers to the unknown section "{question["review"]}".'
-            )
+            unknown("quiz.json", f'{identifier} refers to the unknown section "{question["review"]}".')
     for question in questions:
         message = field_problem(question)
         if message:
@@ -752,9 +738,7 @@ TOY_NETWORK = re.compile(
     r"\burl\(\s*[\"']?(?:https?:)?//",
     re.IGNORECASE,
 )
-TOY_MODEL = re.compile(
-    r"<script\b[^>]*\bid\s*=\s*[\"']toy-model[\"'][^>]*>(.*?)</script>", re.DOTALL
-)
+TOY_MODEL = re.compile(r"<script\b[^>]*\bid\s*=\s*[\"']toy-model[\"'][^>]*>(.*?)</script>", re.DOTALL)
 
 
 class Report:
@@ -837,7 +821,7 @@ def check_manifest(manifest: dict, report: Report) -> None:
         3 <= len(goals) <= 5,
         "goals",
         file,
-        f"There are {len(goals)} learning goals; three to five are allowed.",
+        f"Number of learning goals: {len(goals)}. Three to five are allowed.",
     )
     for goal in goals:
         report.length(file, f"goal {goal['id']}", goal["text"], 240)
@@ -850,9 +834,7 @@ def check_manifest(manifest: dict, report: Report) -> None:
     for prerequisite in manifest["prerequisites"]:
         report.length(file, "prerequisite term", prerequisite["term"], 80)
         report.length(file, "prerequisite explanation", prerequisite["explanation"], 400)
-    report.require(
-        bool(manifest["scope"]["includes"]), "text-length", file, "scope.includes is empty."
-    )
+    report.require(bool(manifest["scope"]["includes"]), "text-length", file, "scope.includes is empty.")
     for exclusion in manifest["scope"]["excludes"]:
         report.length(file, "excluded topic", exclusion["topic"], 120)
         report.length(file, "reason for exclusion", exclusion["reason"], 300)
@@ -861,7 +843,7 @@ def check_manifest(manifest: dict, report: Report) -> None:
         2 <= len(follow_ups) <= 6,
         "follow-ups",
         file,
-        f"There are {len(follow_ups)} follow-up topics; two to six are allowed.",
+        f"Number of follow-up topics: {len(follow_ups)}. Two to six are allowed.",
     )
     for follow_up in follow_ups:
         report.length(file, "follow-up title", follow_up["title"], 100)
@@ -876,9 +858,7 @@ def check_texts(package: Package, report: Report) -> None:
         for code, message in document.problems:
             report.add(code, file, message)
         for image in document.images:
-            report.require(
-                image in package.files, "image", file, f"The image {image} is missing."
-            )
+            report.require(image in package.files, "image", file, f"The image {image} is missing.")
         report.require(
             low <= document.words_main <= high and document.words_formal <= 700,
             "word-count",
@@ -917,17 +897,13 @@ def check_sources(sources: list[dict], report: Report) -> None:
         ({"teaching", "software"}, "teaching resource or software documentation"),
         ({"application", "policy"}, "application or policy document"),
     ]:
-        report.require(
-            bool(read & kinds), "source-mix", file, f"The package has no {name} that was read."
-        )
+        report.require(bool(read & kinds), "source-mix", file, f"The package has no {name} that was read.")
 
 
 def check_claims(package: Package, report: Report) -> None:
     file = "claims.json"
     claims = package.data["claims.json"]["claims"]
-    reading = {
-        source["id"]: source["read"] for source in package.data["sources.json"]["sources"]
-    }
+    reading = {source["id"]: source["read"] for source in package.data["sources.json"]["sources"]}
     used = set(package.explainer.claims) | set(package.case.claims)
     for question in package.data["quiz.json"]["questions"]:
         used.update(question["claims"])
@@ -936,8 +912,7 @@ def check_claims(package: Package, report: Report) -> None:
         report.length(file, f"text of {identifier}", claim["text"], 500)
         report.date(file, f"checked of {identifier}", claim["checked"])
         report.require(
-            bool(claim["support"])
-            and all(support["locator"].strip() for support in claim["support"]),
+            bool(claim["support"]) and all(support["locator"].strip() for support in claim["support"]),
             "claim-support",
             file,
             f"{identifier} needs a source with an exact place.",
@@ -955,18 +930,12 @@ def check_claims(package: Package, report: Report) -> None:
             file,
             f"{identifier} is a calculated value and needs a note on the calculation.",
         )
-        report.require(
-            identifier in used, "unused-claim", file, f"{identifier} is not used in any part."
-        )
+        report.require(identifier in used, "unused-claim", file, f"{identifier} is not used in any part.")
     positions = [
-        {support["source"] for support in claim["support"]}
-        for claim in claims
-        if claim["kind"] == "position"
+        {support["source"] for support in claim["support"]} for claim in claims if claim["kind"] == "position"
     ]
     opposed = any(
-        first.isdisjoint(second)
-        for index, first in enumerate(positions)
-        for second in positions[index + 1 :]
+        first.isdisjoint(second) for index, first in enumerate(positions) for second in positions[index + 1 :]
     )
     report.require(
         not positions or opposed,
@@ -982,8 +951,7 @@ def check_quiz(package: Package, report: Report) -> None:
     core = [question for question in questions if question["set"] == "core"]
     refresh = [question for question in questions if question["set"] == "refresh"]
     kinds = {
-        kind: sum(question["type"] == kind for question in core)
-        for kind in ("choice", "number", "text")
+        kind: sum(question["type"] == kind for question in core) for kind in ("choice", "number", "text")
     }
     report.require(
         8 <= len(core) <= 12
@@ -1018,9 +986,7 @@ def check_question(question: dict, report: Report) -> None:
         (f"{identifier} explanation", question["explanation"]),
         *((f"{identifier} hint", hint) for hint in question["hints"]),
     ]
-    report.require(
-        1 <= len(question["hints"]) <= 3, "hints", file, f"{identifier} needs one to three hints."
-    )
+    report.require(1 <= len(question["hints"]) <= 3, "hints", file, f"{identifier} needs one to three hints.")
     report.require(
         bool(question["claims"]),
         "claim-support",
@@ -1048,9 +1014,7 @@ def check_question(question: dict, report: Report) -> None:
         # Rounds halves away from zero, as people do.
         rounded = math.copysign(math.floor(abs(answer) * factor + 0.5) / factor, answer)
         report.require(
-            tolerance > 0
-            and decimals <= 6
-            and abs(rounded - answer) <= tolerance * (1 + 1e-9),
+            tolerance > 0 and decimals <= 6 and abs(rounded - answer) <= tolerance * (1 + 1e-9),
             "number-answer",
             file,
             f"{identifier}: the tolerance has to accept the answer rounded to {decimals} decimals.",
@@ -1074,9 +1038,7 @@ def check_question(question: dict, report: Report) -> None:
             f"{identifier} needs two to four criteria with the ids r1, r2 and so on, each worth 1 "
             "or 2 points.",
         )
-        texts.extend(
-            (f"{identifier} criterion {entry['id']}", entry["criterion"]) for entry in rubric
-        )
+        texts.extend((f"{identifier} criterion {entry['id']}", entry["criterion"]) for entry in rubric)
         texts.append((f"{identifier} model answer", question["model_answer"]))
     for name, text in texts:
         report.length(file, name, text, 1500)

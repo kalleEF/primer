@@ -216,7 +216,7 @@ Files are written to a temporary file first and then renamed, so an interruption
 | :-- | :-- |
 | Formatting of Rust and interface code, types of the interface | Linux |
 | `cargo clippy` without warnings, unit and integration tests | Windows |
-| Python tests of the skill scripts, both validators against `fixtures/` | Linux |
+| Style and tests of the skill scripts, both validators against `fixtures/` | Linux |
 | Validation of all files in `packages/` with both validators, including the seal, and recalculation of every toy example | Linux |
 | Build of the installer and the portable program | Windows |
 | Window test of the installed program: fetch the library, read a package, answer questions, tutor with a stand-in for Claude Code | Windows (WebView2), during development also Linux (WebKit) |

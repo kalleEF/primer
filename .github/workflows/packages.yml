@@ -10,6 +10,7 @@ on:
       - "docs/package-format.md"
       - "app/crates/**"
       - "app/Cargo.*"
+      - "ruff.toml"
       - ".github/workflows/packages.yml"
   workflow_dispatch:
 
@@ -33,6 +34,10 @@ jobs:
       - name: Tests of the core
         working-directory: app
         run: cargo test --package primer-core
+      - name: Style of the skill scripts
+        run: |
+          pipx run --spec ruff==0.16.9 ruff check skill
+          pipx run --spec ruff==0.16.9 ruff format --check skill
       - name: Tests of the skill scripts
         run: python3 -m unittest discover --start-directory skill/tests
       - name: Validate all packages with both validators

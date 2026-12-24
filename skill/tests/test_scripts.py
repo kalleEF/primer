@@ -93,8 +93,8 @@ class References(unittest.TestCase):
         self.assertEqual(self.check(source()), (True, "Crossref", [], []))
 
     def test_small_differences_in_form_are_accepted(self) -> None:
-        entry = source(title="Explaining the Differences in Income-Related Health Inequalities", pages="609-28")
-        self.assertTrue(self.check(entry)[0])
+        title = "Explaining the Differences in Income-Related Health Inequalities"
+        self.assertTrue(self.check(source(title=title, pages="609-28"))[0])
 
     def test_wrong_details_are_reported(self) -> None:
         for changes, words in [
@@ -212,6 +212,15 @@ class ToyModel(unittest.TestCase):
         page = self.page.replace("median: 2", "median: process.pid")
         self.assertIn("process is not defined", check_toy.check_model(page, self.reference)[0])
 
+    def test_a_missing_file_is_named(self) -> None:
+        with tempfile.TemporaryDirectory() as workspace:
+            folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "copy"))
+            (folder / "toy" / "toy.R").unlink()
+            message = io.StringIO()
+            with contextlib.redirect_stderr(message), self.assertRaises(SystemExit):
+                run(check_toy, folder)
+            self.assertIn("toy.R", message.getvalue())
+
 
 class Templates(unittest.TestCase):
     """A new package starts with a complete structure."""
@@ -233,7 +242,9 @@ class Templates(unittest.TestCase):
     def test_the_toy_template_works(self) -> None:
         toy = SKILL / "assets" / "package" / "toy"
         reference = json.loads((toy / "reference.json").read_text(encoding="utf-8"))
-        self.assertEqual(check_toy.check_model((toy / "index.html").read_text(encoding="utf-8"), reference), [])
+        self.assertEqual(
+            check_toy.check_model((toy / "index.html").read_text(encoding="utf-8"), reference), []
+        )
 
 
 class Finishing(unittest.TestCase):
