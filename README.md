@@ -8,7 +8,7 @@ Primer teaches one scientific concept at a time. Claude creates a verified learn
 
 1. Open the [latest release](https://github.com/kalleEF/primer/releases/latest) and download `Primer_…_x64-setup.exe`. The file `Primer-portable.exe` runs without installation.
 2. Run the setup file. It installs Primer for your user account and needs no administrator rights. Windows may warn at the first start, because the program is not signed. "More info" and then "Run anyway" starts it.
-3. Enter `https://github.com/kalleEF/primer` as the address of your library. Git has to be installed. It opens a browser window once to sign in to GitHub.
+3. Primer already knows the address of this library. Choose "Fetch the packages". [Git for Windows](https://git-scm.com/downloads/win) has to be installed. It opens a browser window once, in which you sign in to GitHub.
 
 ## Connect the tutor
 

@@ -21,7 +21,7 @@ A public health researcher with a solid foundation in statistics, who works in R
 
 ## Before the first stage
 
-Find the repository `kalleEF/primer`. Attach or clone it if the session allows that, and read the titles and follow-up topics in `packages/*/package.json`. An existing package on the topic should be opened or extended. If there is no access, work in a normal folder and deliver a ZIP file.
+Find the repository `kalleEF/primer`. Attach or clone it if the session allows that, and read the titles and follow-up topics in `packages/*/package.json`. An existing package on the topic should be opened or extended. `packages/concentration-index` shows what a finished package looks like. Use the scripts and templates from `skill/primer-package` in the repository if they are newer than the ones here, because they belong to the current version of the app. If there is no access, work in a normal folder and deliver a ZIP file.
 
 Set up a task list with the nine stages. Keep notes, downloaded texts and calculations in a work folder outside the package.
 
