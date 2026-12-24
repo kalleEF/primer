@@ -2,11 +2,12 @@
 /** Start, addresses and the contents on the left. */
 
 import { api } from "./api.js";
-import { address, announce, app, asProblem, listen, notify, PARTS, problemBox } from "./app.js";
+import { address, announce, app, asProblem, listen, notify, nowhere, PARTS, problemBox } from "./app.js";
 import { byId, h } from "./dom.js";
 import { connectTutor, drawContext, toggleTutor, tutorIsOpen } from "./tutor.js";
 import { libraryView } from "./views/library.js";
 import { documentView, evidenceView, overviewView, sendTheme, toyView } from "./views/package.js";
+import { practiceView } from "./views/practice.js";
 import { quizView } from "./views/quiz.js";
 import { settingsView } from "./views/settings.js";
 
@@ -32,7 +33,7 @@ async function show() {
   const own = ++current;
   // Each view gets a new element. Leftover handlers of the previous view lose their target.
   const sheet = h("div", { style: "max-width: none" });
-  app.situation = { part: null, section: null, selection: null, toy: null, question: null };
+  app.situation = nowhere();
   try {
     if (view === "package" && id) {
       if (app.package?.manifest.id !== id || part === undefined || part === "evidence") {
@@ -75,6 +76,8 @@ async function showPart(sheet, part, section) {
       return toyView(sheet);
     case "quiz":
       return quizView(sheet, "quiz");
+    case "practice":
+      return practiceView(sheet);
     case "refresher":
       return quizView(sheet, "refresh");
     case "evidence":

@@ -27,7 +27,7 @@ use tokio::sync::Notify;
 use tokio::time::timeout;
 
 /// Longest time that R may take to start.
-const START_LIMIT: Duration = Duration::from_secs(60);
+const START_LIMIT: Duration = Duration::from_mins(1);
 
 /// Number of characters that are kept from the messages of the process itself.
 const ERROR_TAIL: usize = 2000;
@@ -297,13 +297,14 @@ fn locate(stated: &str) -> Result<PathBuf> {
     let missing = |message: String| Problem::new(Kind::RMissing, message);
     if !stated.is_empty() {
         let path = Path::new(stated);
-        let folder = if path.is_dir() {
-            path.to_owned()
+        let folder = if path.is_file() {
+            path.parent()
         } else {
-            path.parent().map(Path::to_owned).unwrap_or_default()
+            Some(path)
         };
-        return [folder.join(name), folder.join("bin").join(name)]
+        return folder
             .into_iter()
+            .flat_map(|folder| [folder.join(name), folder.join("bin").join(name)])
             .find(|candidate| candidate.is_file())
             .ok_or_else(|| missing(format!("There is no R installation at {stated}.")));
     }
@@ -509,14 +510,14 @@ pub async fn run(
 
     let judgement = match practice.task(label) {
         Some(task) => {
-            let expressions: String = task
+            let expressions: Vec<&str> = task
                 .checks
                 .iter()
-                .map(|check| format!("{}\n", check.value))
+                .map(|check| check.value.as_str())
                 .collect();
             fs::write(
                 session.exchange.join(format!("{label}.values")),
-                expressions,
+                format!("{}\n", expressions.join("\n")),
             )?;
             session.send(&Command::Values(label)).await?;
             let Some(values) = read_values(session).await else {
@@ -544,13 +545,13 @@ pub const PRACTICE: &str = "practice";
 async fn follow(
     session: &mut Session,
     stop: &Notify,
-    step: &str,
+    label: &str,
     report: &(impl Fn(Update) + Send),
 ) -> std::result::Result<bool, End> {
     loop {
         let output = |kind, text| {
             report(Update::Output {
-                step: step.to_owned(),
+                step: label.to_owned(),
                 kind,
                 text,
             });
@@ -563,7 +564,7 @@ async fn follow(
             Report::Plot { file } => {
                 if let Some(image) = session.plot(&file) {
                     report(Update::Plot {
-                        step: step.to_owned(),
+                        step: label.to_owned(),
                         image,
                     });
                 }
@@ -584,18 +585,18 @@ async fn read_values(session: &mut Session) -> Option<Vec<Calculated>> {
 
 /// Counts a check and records the first success.
 fn note_check(state: &AppState, package: &Package, label: &str, passed: bool) -> Result<()> {
-    let id = &package.manifest.id;
-    // The learner may have changed other steps during the run, so the workbook is read again.
-    let mut workbook = state.workbook(id);
-    let attempt = workbook.attempt_mut(label);
-    attempt.checks += 1;
-    let first = passed && attempt.solved.is_none();
+    let mut first = false;
+    let workbook = state.change_workbook(&package.manifest.id, |workbook| {
+        let attempt = workbook.attempt_mut(label);
+        attempt.checks += 1;
+        first = passed && attempt.solved.is_none();
+        if first {
+            attempt.solved = Some(jiff::Timestamp::now());
+        }
+        Ok(())
+    })?;
     if first {
-        attempt.solved = Some(jiff::Timestamp::now());
-    }
-    let attempt = attempt.clone();
-    state.save_workbook(id, &workbook)?;
-    if first {
+        let attempt = workbook.attempt(label);
         state.note(
             package,
             EventKind::TaskSolved {
@@ -701,6 +702,7 @@ mod tests {
         let root = std::env::temp_dir().join(format!("primer-r-{}", uuid::Uuid::new_v4()));
         let program = root.join("bin").join(program_name(cfg!(windows)));
         storage::write_file(&program, b"").expect("writable");
+        storage::write_file(&root.join("bin/R.exe"), b"").expect("writable");
         let text = |path: &Path| path.display().to_string();
         assert_eq!(locate(&text(&root)).expect("found"), program);
         assert_eq!(locate(&text(&program)).expect("found"), program);
@@ -708,7 +710,7 @@ mod tests {
             locate(&text(&root.join("bin/R.exe"))).expect("found"),
             program
         );
-        assert!(locate(&text(&root.join("elsewhere/R.exe"))).is_err());
+        assert!(locate(&text(&root.join("elsewhere"))).is_err());
         fs::remove_dir_all(root).expect("removable");
     }
 }

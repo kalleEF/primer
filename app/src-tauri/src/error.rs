@@ -13,7 +13,7 @@ pub enum Kind {
     Storage,
     /// The package does not exist or cannot be read.
     Package,
-    /// The package waits for an important source.
+    /// The package is not released.
     Locked,
     /// Git is missing.
     GitMissing,

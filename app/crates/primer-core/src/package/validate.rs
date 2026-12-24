@@ -34,6 +34,7 @@ static TOY_MODEL: LazyLock<Regex> = LazyLock::new(|| {
 });
 
 static R_PACKAGE: LazyLock<Regex> = LazyLock::new(|| pattern(r"^[A-Za-z][A-Za-z0-9.]*$"));
+static OWN_FILE: LazyLock<Regex> = LazyLock::new(|| pattern(r#"(?m)^my_file <- "[^"\n]*"$"#));
 
 /// Headings that the tutor briefing contains, in this order.
 const BRIEFING_SECTIONS: [&str; 5] = [
@@ -714,6 +715,15 @@ fn check_practice(package: &Package, folder: &Path, report: &mut Report) {
             DOCUMENT,
             format!(
                 "{}: tasks contain blanks (____), all other steps are complete.",
+                step.label
+            ),
+        );
+        report.require(
+            step.kind != StepKind::OwnData || OWN_FILE.is_match(&step.code),
+            IssueCode::PracticeChunk,
+            DOCUMENT,
+            format!(
+                "{}: the step for own data needs the line my_file <- \"path\".",
                 step.label
             ),
         );

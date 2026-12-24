@@ -4,7 +4,7 @@
  * and `primer-core` are the reference. Fields described as HTML come from the renderer of the
  * core, which escapes all text, and are safe to insert.
  *
- * @typedef {"explainer" | "toy" | "case" | "quiz"} Part
+ * @typedef {"explainer" | "toy" | "case" | "quiz" | "practice"} Part
  * @typedef {"quiz" | "refresh"} Mode
  * @typedef {"guessing" | "unsure" | "fairly_sure" | "certain"} Confidence
  * @typedef {"met" | "partly" | "missing"} Verdict
@@ -13,21 +13,25 @@
  * @typedef {{ code: string, file: string, message: string }} Issue
  *
  * @typedef {{
- *   repository: string, claude_path: string, model: string, web_search: boolean,
+ *   repository: string, claude_path: string, r_path: string, model: string, web_search: boolean,
  *   theme: "system" | "light" | "dark", text_size: number
  * }} Settings
  * @typedef {{ settings: Settings, version: string, data_folder: string }} Start
  *
- * @typedef {{ kind: "modified" | "added" | "removed", file: string }} SealDifference
- * @typedef {{ state: "intact", sealed: string }
- *   | { state: "changed", sealed: string, differences: SealDifference[] }
- *   | { state: "missing" }} Seal
+ * @typedef {{
+ *   id: string | null, reference: string, address: string | null, reasons: string[]
+ * }} MissingSource
+ * @typedef {{ state: "open", since: string }
+ *   | { state: "missing_sources", sources: MissingSource[] }
+ *   | { state: "in_review" }
+ *   | { state: "changed" }} Release
  *
  * @typedef {{ at: string, mode: Mode, score: number, total: number }} SessionRecord
  * @typedef {{
  *   id: string, title: string, subtitle: string, field: string, minutes: number,
- *   origin: "git_hub" | "imported", seal: Seal | null, parts: Part[],
- *   last_session: SessionRecord | null, last_activity: string | null, issues: Issue[]
+ *   practice_minutes: number, origin: "git_hub" | "imported", release: Release | null,
+ *   parts: Part[], last_session: SessionRecord | null, last_activity: string | null,
+ *   issues: Issue[]
  * }} PackageCard
  * @typedef {{ title: string, why: string, from: string }} Topic
  * @typedef {{
@@ -50,19 +54,45 @@
  * @typedef {{
  *   id: string, short: string, kind: string, reference: string, address: string | null,
  *   open: boolean, read: "full_text" | "part" | "abstract" | "not_read", used_for: string,
- *   identity: { status: string, registry: string, checked: string }, notice: string | null
+ *   notice: string | null
  * }} Source
  * @typedef {{
- *   completed: string, checked_by: "separate_agent" | "second_pass",
- *   steps: { id: string, result: "passed" | "passed_with_notes", details: string }[],
- *   open_points: string[]
- * }} Verification
+ *   file: string, title: string, source: string, licence: string, rows: number,
+ *   preparation: string, variables: { name: string, description: string }[]
+ * }} DataFile
  * @typedef {{
  *   manifest: Manifest, explainer: DocumentView, case: DocumentView,
  *   toy: { address: string, script: string }, claims: Claim[], sources: Source[],
- *   verification: Verification, seal: Seal, issues: Issue[], parts: Part[],
+ *   data: DataFile[], open_points: string[], released: string, parts: Part[],
  *   sessions: SessionRecord[]
  * }} PackageView
+ *
+ * @typedef {{
+ *   number: number, title: string, goal: string, hints: string[], hints_available: number,
+ *   may_see_solution: boolean, solution: string | null, solved: boolean,
+ *   explanation: string | null, claims: string[]
+ * }} Task
+ * @typedef {{
+ *   label: string, kind: "worked" | "task" | "own_data", original: string, code: string,
+ *   outdated: boolean, alt: string, task: Task | null
+ * }} Step
+ * @typedef {{
+ *   blocks: ({ type: "text", html: string } | ({ type: "step" } & Step))[],
+ *   sections: { id: string, title: string }[]
+ * }} Practice
+ * @typedef {{
+ *   path: string, version: string, packages: { name: string, version: string | null }[]
+ * }} RStatus
+ * @typedef {"text" | "message" | "warning" | "error"} OutputKind
+ * @typedef {{ type: "started", step: string }
+ *   | { type: "output", step: string, kind: OutputKind, text: string }
+ *   | { type: "plot", step: string, image: string }
+ *   | { type: "finished", step: string, ok: boolean }} RunUpdate
+ * @typedef {{
+ *   ok: boolean, stopped: boolean, blocked_by: string | null,
+ *   judgement: { passed: boolean, checks: { passed: boolean, message: string }[] } | null,
+ *   task: Task | null
+ * }} RunResult
  *
  * @typedef {{ part: Part, section: string, title: string }} Review
  * @typedef {{ id: string, verdict: Verdict, reason: string, evidence: string }} CriterionResult
@@ -100,9 +130,10 @@
  * @typedef {{
  *   author: "learner" | "tutor", text: string, selection: string | null, web: WebUse[], at: string
  * }} Message
+ * @typedef {{ label: string, code: string, output: string }} AttachedStep
  * @typedef {{
  *   part: Part | null, section: string | null, selection: string | null, toy: unknown,
- *   question: string | null
+ *   question: string | null, step: AttachedStep | null
  * }} Situation
  */
 

@@ -54,6 +54,44 @@ export const api = {
   /** @param {string} id @param {string} text @returns {Promise<void>} */
   saveRecall: (id, text) => invoke("save_recall", { id, text }),
 
+  /** @param {string} id @returns {Promise<T.Practice>} */
+  openPractice: (id) => invoke("open_practice", { id }),
+  /** @param {string} id @param {string} label @param {string} code @returns {Promise<void>} */
+  saveCode: (id, label, code) => invoke("save_code", { id, label, code }),
+  /** @param {string} id @returns {Promise<T.RStatus>} */
+  practiceStatus: (id) => invoke("practice_status", { id }),
+  /**
+   * @param {string} id @param {(update: T.RunUpdate) => void} onUpdate @returns {Promise<T.RStatus>}
+   */
+  installPackages: (id, onUpdate) => {
+    const updates = new Channel();
+    updates.onmessage = onUpdate;
+    return invoke("install_packages", { id, updates });
+  },
+  /**
+   * @param {string} id @param {string} label @param {string} code
+   * @param {(update: T.RunUpdate) => void} onUpdate @returns {Promise<T.RunResult>}
+   */
+  runStep: (id, label, code, onUpdate) => {
+    const updates = new Channel();
+    updates.onmessage = onUpdate;
+    return invoke("run_step", { id, label, code, updates });
+  },
+  /** @returns {Promise<void>} */
+  stopStep: () => invoke("stop_step"),
+  /** @returns {Promise<void>} */
+  restartR: () => invoke("restart_r"),
+  /** @param {string} id @param {string} label @returns {Promise<T.Task>} */
+  openTaskHint: (id, label) => invoke("open_task_hint", { id, label }),
+  /** @param {string} id @param {string} label @returns {Promise<T.Task>} */
+  openSolution: (id, label) => invoke("open_solution", { id, label }),
+  /** @param {string} id @returns {Promise<string | null>} */
+  savePractice: (id) => invoke("save_practice", { id }),
+  /** @returns {Promise<string | null>} */
+  chooseDataFile: () => invoke("choose_data_file"),
+  /** @returns {Promise<T.RStatus>} */
+  rStatus: () => invoke("r_status"),
+
   /** @returns {Promise<{ path: string, version: string, account: string }>} */
   tutorStatus: () => invoke("tutor_status"),
   /** @param {string} id @returns {Promise<T.Message[]>} */

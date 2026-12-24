@@ -1383,6 +1383,7 @@ def check_toy(package: Package, report: Report) -> None:
 
 
 R_PACKAGE = re.compile(r"[A-Za-z][A-Za-z0-9.]*")
+OWN_FILE = re.compile(r'^my_file <- "[^"\n]*"$', re.MULTILINE)
 
 
 def check_practice(package: Package, report: Report) -> None:
@@ -1439,6 +1440,12 @@ def check_practice(package: Package, report: Report) -> None:
             "practice-task",
             document,
             f"{step.label}: tasks contain blanks (____), all other steps are complete.",
+        )
+        report.require(
+            step.kind != OWN_DATA or OWN_FILE.search(step.code) is not None,
+            "practice-chunk",
+            document,
+            f'{step.label}: the step for own data needs the line my_file <- "path".',
         )
     for task in package.tasks:
         check_task(task, report)

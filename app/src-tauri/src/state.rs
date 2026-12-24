@@ -27,6 +27,8 @@ pub struct AppState {
     settings: RwLock<Settings>,
     library: RwLock<Vec<Entry>>,
     record: Mutex<Record>,
+    /// Prevents two changes of a workbook at the same time.
+    changing: Mutex<()>,
     /// Running work that the learner can stop: replies of the tutor and code in R.
     running: Mutex<HashMap<String, Arc<Notify>>>,
 }
@@ -54,6 +56,7 @@ impl AppState {
             practice: tokio::sync::Mutex::new(None),
             settings: RwLock::new(settings.cleaned()),
             library: RwLock::new(Vec::new()),
+            changing: Mutex::new(()),
             running: Mutex::new(HashMap::new()),
         };
         state.scan();
@@ -71,17 +74,17 @@ impl AppState {
         read(&self.library.read().unwrap_or_else(PoisonError::into_inner))
     }
 
-    /// Finds a package. A package that waits for an important source cannot be used.
+    /// Finds a package. Only a released package can be used.
     pub fn package(&self, id: &str) -> Result<Package> {
         self.with_library(
             |entries| match entries.iter().find(|entry| entry.id == id) {
                 Some(Entry {
                     package: Ok(package),
                     ..
-                }) if package.missing_sources().is_empty() => Ok(package.as_ref().clone()),
+                }) if package.release().is_open() => Ok(package.as_ref().clone()),
                 Some(Entry { package: Ok(_), .. }) => Err(Problem::new(
                     Kind::Locked,
-                    "This package is locked, because important sources are missing.",
+                    "This package is still in preparation. It opens once it is released.",
                 )),
                 Some(Entry {
                     package: Err(issues),
@@ -190,9 +193,18 @@ impl AppState {
             .unwrap_or_default()
     }
 
-    /// Stores code and tasks of the practice.
-    pub fn save_workbook(&self, package: &str, workbook: &Workbook) -> Result<()> {
-        Ok(storage::write_json(&self.data.workbook(package), workbook)?)
+    /// Changes code and tasks of the practice and stores them. The result is the new state.
+    pub fn change_workbook(
+        &self,
+        package: &str,
+        change: impl FnOnce(&mut Workbook) -> Result<()>,
+    ) -> Result<Workbook> {
+        // Code is saved while a step runs, so both changes have to wait for each other.
+        let _changing = self.changing.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut workbook = self.workbook(package);
+        change(&mut workbook)?;
+        storage::write_json(&self.data.workbook(package), &workbook)?;
+        Ok(workbook)
     }
 
     fn running(&self) -> MutexGuard<'_, HashMap<String, Arc<Notify>>> {

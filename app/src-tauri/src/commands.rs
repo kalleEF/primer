@@ -16,7 +16,7 @@ use crate::views::{
 };
 use primer_core::library::import_zip;
 use primer_core::package::Part;
-use primer_core::practice::{Step, StepKind};
+use primer_core::practice::{Attempt, Step, StepKind};
 use primer_core::progress::{self, EventKind};
 use primer_core::quiz::{
     self, Answer, AnswerError, Confidence, CriterionResult, Marker, Marking, Mode, Session,
@@ -317,9 +317,12 @@ fn step<'a>(package: &'a Package, label: &str) -> Result<&'a Step> {
 #[tauri::command]
 pub fn save_code(state: App<'_>, id: String, label: String, code: String) -> Result<()> {
     let package = state.package(&id)?;
-    let mut workbook = state.workbook(&id);
-    workbook.write(step(&package, &label)?, &code);
-    state.save_workbook(&id, &workbook)
+    let step = step(&package, &label)?;
+    state.change_workbook(&id, |workbook| {
+        workbook.write(step, &code);
+        Ok(())
+    })?;
+    Ok(())
 }
 
 /// Starts R for a package and returns its version and the packages that the practice needs.
@@ -362,9 +365,10 @@ pub async fn run_step(
 ) -> Result<StepResult> {
     let package = state.package(&id)?;
     let step = step(&package, &label)?;
-    let mut workbook = state.workbook(&id);
-    workbook.write(step, &code);
-    state.save_workbook(&id, &workbook)?;
+    state.change_workbook(&id, |workbook| {
+        workbook.write(step, &code);
+        Ok(())
+    })?;
     let report = move |update| {
         let _ = updates.send(update);
     };
@@ -384,17 +388,17 @@ pub fn stop_step(state: App<'_>) {
 /// Ends the R session, so that the next step starts with an empty workspace.
 #[tauri::command]
 pub async fn restart_r(state: App<'_>) -> Result<()> {
-    state.stop(practice::PRACTICE);
-    practice::end(&mut *state.practice.lock().await).await;
+    end_r(&state).await;
     Ok(())
 }
 
-/// Changes the state of a task and returns its view.
+/// Changes the state of a task and returns its view. The change receives the number of hints and
+/// whether the solution may be opened.
 fn change_task(
     state: &AppState,
     id: &str,
     label: &str,
-    change: impl FnOnce(&mut primer_core::practice::Attempt, usize, bool) -> Result<()>,
+    change: impl FnOnce(&mut Attempt, usize, bool) -> Result<()>,
 ) -> Result<TaskView> {
     let package = state.package(id)?;
     let step = step(&package, label)?;
@@ -405,10 +409,10 @@ fn change_task(
         .ok_or_else(unknown)?
         .hints
         .len();
-    let mut workbook = state.workbook(id);
-    let allowed = workbook.may_see_solution(label, hints);
-    change(workbook.attempt_mut(label), hints, allowed)?;
-    state.save_workbook(id, &workbook)?;
+    let workbook = state.change_workbook(id, |workbook| {
+        let allowed = workbook.may_see_solution(label, hints);
+        change(workbook.attempt_mut(label), hints, allowed)
+    })?;
     views::task(&package, step, &workbook).ok_or_else(unknown)
 }
 
@@ -538,8 +542,19 @@ pub fn clear_conversation(state: App<'_>, id: String) -> Result<()> {
 
 /// Stores the settings.
 #[tauri::command]
-pub fn save_settings(state: App<'_>, settings: Settings) -> Result<Settings> {
-    state.save_settings(settings)
+pub async fn save_settings(state: App<'_>, settings: Settings) -> Result<Settings> {
+    let before = state.settings().r_path;
+    let settings = state.save_settings(settings)?;
+    if settings.r_path != before {
+        // The next step has to start the other installation.
+        end_r(&state).await;
+    }
+    Ok(settings)
+}
+
+async fn end_r(state: &AppState) {
+    state.stop(practice::PRACTICE);
+    practice::end(&mut *state.practice.lock().await).await;
 }
 
 /// Opens an address in the browser. Only encrypted addresses are allowed.

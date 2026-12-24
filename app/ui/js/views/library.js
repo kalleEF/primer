@@ -57,11 +57,27 @@ function draw(page, library) {
       ),
     );
   }
-  page.append(
-    library.packages.length > 0
-      ? h("ul.packages", {}, library.packages.map(card))
-      : h("p.lead", {}, "The library is still empty. Ask Claude for your first package."),
-  );
+  const open = library.packages.filter((entry) => entry.release?.state === "open");
+  const waiting = library.packages.filter((entry) => entry.release?.state !== "open");
+  if (open.length > 0) page.append(h("ul.packages", {}, open.map(card)));
+  else if (waiting.length === 0) {
+    page.append(h("p.lead", {}, "The library is still empty. Ask Claude for your first package."));
+  }
+  if (waiting.length > 0) {
+    page.append(
+      h(
+        "section.block-of-page",
+        { style: "max-width: none" },
+        h("h2", {}, "In preparation"),
+        h(
+          "p.soft",
+          {},
+          "A package opens once all important sources were read and three independent reviewers have approved it.",
+        ),
+        h("ul.packages.in-preparation", {}, waiting.map(waitingCard)),
+      ),
+    );
+  }
   if (library.topics.length > 0) {
     page.append(
       h(
@@ -74,25 +90,108 @@ function draw(page, library) {
   }
 }
 
-/** @param {T.PackageCard} entry */
-function card(entry) {
-  if (entry.issues.length > 0) {
-    return h(
-      "li.package",
+/** Package that is not open for learning, with the reason. @param {T.PackageCard} entry */
+function waitingCard(entry) {
+  const { release } = entry;
+  return h(
+    "li.package",
+    { "data-package": entry.id },
+    h(
+      "div",
       {},
-      h(
-        "div",
-        {},
-        h("h2", {}, entry.title),
-        h("p.facts", {}, "This package cannot be opened."),
-        h(
-          "ul.bullets.soft",
+      h("h3", {}, entry.title),
+      entry.subtitle ? h("p.subtitle", {}, entry.subtitle) : null,
+      release === null ? unreadable(entry.issues) : null,
+      release?.state === "missing_sources" ? missingSources(release.sources) : null,
+      release?.state === "in_review"
+        ? h("p.facts", {}, "The review is not finished yet. There is nothing you need to do.")
+        : null,
+      release?.state === "changed"
+        ? h(
+            "p.facts",
+            {},
+            entry.origin === "git_hub"
+              ? "Its files differ from the released version. Look for new packages to restore them."
+              : "Its files differ from the released version. Import the ZIP file again to restore them.",
+          )
+        : null,
+    ),
+    release?.state === "missing_sources"
+      ? h(
+          "div.actions",
           {},
-          entry.issues.slice(0, 3).map((issue) => h("li", {}, `${issue.file}: ${issue.message}`)),
+          h(
+            "button.button.small",
+            {
+              type: "button",
+              onclick: () =>
+                copy(
+                  requestFor(entry.title, release.sources),
+                  "Copied. Paste the request into a conversation with Claude and attach the files.",
+                ),
+            },
+            "Copy request",
+          ),
+        )
+      : null,
+  );
+}
+
+/** @param {T.Issue[]} issues */
+function unreadable(issues) {
+  return h(
+    "div",
+    {},
+    h("p.facts", {}, "Primer cannot read this package."),
+    h(
+      "ul.bullets.soft",
+      {},
+      issues.slice(0, 3).map((issue) => h("li", {}, `${issue.file}: ${issue.message}`)),
+    ),
+  );
+}
+
+/** @param {T.MissingSource[]} sources */
+function missingSources(sources) {
+  return h(
+    "div",
+    {},
+    h(
+      "p.facts",
+      {},
+      sources.length === 1
+        ? "One important text is missing. If you have access to it, send it to Claude."
+        : `${sources.length} important texts are missing. If you have access to them, send them to Claude.`,
+    ),
+    h(
+      "ul.missing",
+      {},
+      sources.map((source) =>
+        h(
+          "li",
+          {},
+          h("p", {}, source.reference),
+          h("p.soft", {}, source.reasons.join(" ")),
+          source.address ? h("a", { href: source.address }, "Open the page of the source") : null,
         ),
       ),
-    );
-  }
+    ),
+  );
+}
+
+/**
+ * Request that the learner takes into a conversation with Claude.
+ *
+ * @param {string} title
+ * @param {T.MissingSource[]} sources
+ */
+function requestFor(title, sources) {
+  const texts = sources.map((source) => `- ${source.reference}`).join("\n");
+  return `Please finish my Primer package "${title}". I attach the texts that are missing:\n${texts}`;
+}
+
+/** @param {T.PackageCard} entry */
+function card(entry) {
   const started = entry.last_activity !== null;
   const last = entry.last_session;
   return h(
@@ -103,7 +202,11 @@ function card(entry) {
       {},
       h("h2", {}, h("a", { href: address("package", entry.id) }, entry.title)),
       h("p.subtitle", {}, entry.subtitle),
-      h("p.facts", {}, `${entry.field}, about ${entry.minutes} minutes`),
+      h(
+        "p.facts",
+        {},
+        `${entry.field}. About ${entry.minutes} minutes, and ${entry.practice_minutes} for the R practice.`,
+      ),
       started
         ? h(
             "ul.parts",
@@ -124,14 +227,6 @@ function card(entry) {
             "p.facts",
             {},
             `${last.mode === "quiz" ? "Quiz" : "Refresher"} on ${readableDate(last.at)}: ${points(last.score)} of ${last.total} points`,
-          )
-        : null,
-      entry.seal?.state === "changed"
-        ? h(
-            "p.facts",
-            {},
-            "Files of this package were changed after the final check. ",
-            h("a", { href: address("package", entry.id, "evidence") }, "Show details"),
           )
         : null,
     ),
@@ -184,7 +279,7 @@ function welcome(page) {
     h(
       "p.lead",
       {},
-      "Primer shows learning packages that Claude has prepared and checked for you. Your library lives in a private repository on GitHub.",
+      "Primer shows learning packages that Claude has prepared and that independent reviewers have approved. They come from your library on GitHub.",
     ),
     h(
       "form.first-steps",
@@ -212,7 +307,7 @@ function welcome(page) {
         {},
         h("label", { for: "repository" }, "Address of your library"),
         field,
-        h("p.help", {}, "The first time, Git opens a window in which you sign in to GitHub."),
+        h("p.help", {}, "If the library is private, Git opens a window in which you sign in to GitHub."),
       ),
       h(
         "div.actions",

@@ -12,16 +12,30 @@ export const app = {
   package: null,
   /** What the learner has on screen. The tutor receives it with every question. */
   /** @type {T.Situation} */
-  situation: { part: null, section: null, selection: null, toy: null, question: null },
+  situation: nowhere(),
 };
 
-/** Names of the parts as they appear in the interface. */
+/** Situation before the learner has opened a part. @returns {T.Situation} */
+export function nowhere() {
+  return { part: null, section: null, selection: null, toy: null, question: null, step: null };
+}
+
+/** Names of the parts as they appear in the interface, in the order of learning. */
 export const PARTS = /** @type {const} */ ({
   explainer: "Explainer",
   toy: "Toy example",
   case: "Real-world example",
   quiz: "Quiz",
+  practice: "R practice",
 });
+
+/** Order in which the parts are meant to be worked through. */
+export const ORDER = /** @type {T.Part[]} */ (Object.keys(PARTS));
+
+/** Name of a part within a sentence. @param {T.Part} part */
+export function partInSentence(part) {
+  return part === "practice" ? "R practice" : PARTS[part].toLowerCase();
+}
 
 const events = new EventTarget();
 
@@ -130,9 +144,7 @@ const ADVICE = {
       "Open PowerShell, run ",
       h("code", {}, "irm https://claude.ai/install.ps1 | iex"),
       " and try again. If Claude Code is installed in an unusual place, enter its path ",
-      location.hash === address("settings")
-        ? "below."
-        : h("span", {}, "in the ", h("a", { href: address("settings") }, "settings"), "."),
+      settingsLink(),
     ),
   tutor_sign_in: () =>
     h(
@@ -144,7 +156,32 @@ const ADVICE = {
     ),
   tutor_outdated: () =>
     h("p", {}, "Open PowerShell, run ", h("code", {}, "claude update"), " and try again."),
+  r_missing: () =>
+    h(
+      "p",
+      {},
+      "Install R for Windows from ",
+      h("a", { href: "https://cran.r-project.org/bin/windows/base/" }, "cran.r-project.org"),
+      " and try again. If R is installed in an unusual place, enter its folder ",
+      settingsLink(),
+    ),
+  r_outdated: () =>
+    h(
+      "p",
+      {},
+      "Install the current version from ",
+      h("a", { href: "https://cran.r-project.org/bin/windows/base/" }, "cran.r-project.org"),
+      ". It can stay beside your older one. To choose between them, enter the folder ",
+      settingsLink(),
+    ),
 };
+
+/** Leads to the settings, or points down if they are open already. */
+function settingsLink() {
+  return location.hash === address("settings")
+    ? "below."
+    : h("span", {}, "in the ", h("a", { href: address("settings") }, "settings"), ".");
+}
 
 const DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 

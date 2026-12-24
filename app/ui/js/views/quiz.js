@@ -3,7 +3,7 @@
 
 import { api } from "../api.js";
 import { announce, app, asProblem, go, openPackage, points, problemBox } from "../app.js";
-import { byId, h, rendered, symbol } from "../dom.js";
+import { byId, fill, h, rendered, symbol } from "../dom.js";
 import { connectCites } from "../evidence.js";
 
 /** @import * as T from "../types.js" */
@@ -138,7 +138,6 @@ class SessionView {
             type: "button",
             onclick: () =>
               announce("ask", {
-                selection: null,
                 text: `This is what I remember without looking:\n\n${text.value.trim()}\n\nWhat is missing or wrong, measured against the learning goals?`,
               }),
           },
@@ -593,11 +592,7 @@ class SessionView {
           { type: "button", id: "next", onclick: () => this.advance() },
           last ? "Show the summary" : "Next question",
         ),
-        h(
-          "button.button",
-          { type: "button", onclick: () => announce("ask", { selection: null }) },
-          "Discuss with the tutor",
-        ),
+        h("button.button", { type: "button", onclick: () => announce("ask", {}) }, "Discuss with the tutor"),
       ),
     );
     body.append(result);
@@ -654,7 +649,8 @@ class SessionView {
     const { table } = summary;
     const cell = (/** @type {number} */ count, /** @type {string} */ text, alert = false) =>
       h("td", { class: alert && count > 0 ? "alert" : "" }, h("strong", {}, count), text);
-    this.page.replaceChildren(
+    fill(
+      this.page,
       h("h1", {}, `${this.title}: summary`),
       h("p.score", {}, `You reached ${points(summary.score)} of ${summary.total} points.`),
       h(
@@ -727,6 +723,27 @@ class SessionView {
             ),
           )
         : h("p.block-of-page", {}, "All answers were right, and you were sure of them."),
+      this.session.mode === "quiz" && !openPackage().parts.includes("practice")
+        ? h(
+            "section.block-of-page",
+            { id: "second-session" },
+            h("h2", {}, "Second session: R practice"),
+            h(
+              "p",
+              {},
+              `In about ${openPackage().manifest.minutes.practice} minutes, you apply the concept to real data in R. After a break of a day or more, you will remember it better.`,
+            ),
+            h(
+              "div.actions",
+              { style: "margin-top: 1rem" },
+              h(
+                "button.button.primary",
+                { type: "button", onclick: () => go("package", this.id, "practice") },
+                "Go to the R practice",
+              ),
+            ),
+          )
+        : null,
       h(
         "div.actions.block-of-page",
         {},

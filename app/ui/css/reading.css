@@ -8,21 +8,6 @@
   margin-top: 2.25rem;
 }
 
-/* The correction margin of an exercise book: a line down the whole sheet, and the notes beside it. */
-.sheet:has(.reading)::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(3.5rem + 40rem + 1.125rem);
-  border-left: 1.5px solid var(--margin-line);
-}
-
-/* The heading stays on its side of the line. */
-.sheet:has(.reading) :is(h1, .lead) {
-  max-width: 40rem;
-}
-
 .prose {
   position: relative;
   max-width: var(--column);
@@ -142,18 +127,19 @@
   outline: 1.5px solid var(--ink);
 }
 
+/* A note stands in the text. With enough space, the notes of a reading page move into the margin. */
 .note {
-  position: absolute;
-  left: calc(var(--column) + var(--gutter));
-  width: 13.5rem;
-  margin: 0;
-  padding: 0.15rem 0.5rem;
-  border: 0;
+  display: inline;
+  margin: 0 0 0 0.2em;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--rule);
   border-radius: 4px;
   background: transparent;
   color: var(--ink-soft);
-  font: 400 0.85rem/1.35 var(--interface);
+  font: 400 0.74rem/1.2 var(--interface);
   text-align: left;
+  vertical-align: 0.18em;
+  white-space: nowrap;
   cursor: pointer;
   /* A selected passage goes to the tutor without the notes. */
   -webkit-user-select: none;
@@ -166,41 +152,47 @@
   color: var(--ink);
 }
 
-.note .place {
-  display: block;
-}
-
+.note .place,
 .note .basis {
-  display: block;
-  font-style: italic;
+  display: none;
 }
 
-/* Too narrow for a margin: the notes move into the text. */
-@container desk (max-width: 63rem) {
-  .reading {
-    --column: 41rem;
-  }
-
+@container desk (min-width: 63.01rem) {
+  /* The correction margin of an exercise book: a line down the whole sheet, the notes beside it. */
   .sheet:has(.reading)::before {
-    display: none;
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(3.5rem + 40rem + 1.125rem);
+    border-left: 1.5px solid var(--margin-line);
   }
 
-  .note {
-    position: static;
-    display: inline;
-    width: auto;
-    margin-left: 0.2em;
-    padding: 0.05em 0.4em;
-    border: 1px solid var(--rule);
-    font-size: 0.74rem;
-    line-height: 1.2;
-    vertical-align: 0.18em;
-    white-space: nowrap;
+  /* The heading stays on its side of the line. */
+  .sheet:has(.reading) :is(h1, .lead) {
+    max-width: 40rem;
   }
 
-  .note .place,
+  .reading .note {
+    position: absolute;
+    left: calc(var(--column) + var(--gutter));
+    width: 13.5rem;
+    margin: 0;
+    padding: 0.15rem 0.5rem;
+    border: 0;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    vertical-align: baseline;
+    white-space: normal;
+  }
+
+  .reading .note .place,
+  .reading .note .basis {
+    display: block;
+  }
+
   .note .basis {
-    display: none;
+    font-style: italic;
   }
 }
 
@@ -391,14 +383,6 @@
   font-size: 0.88rem;
   line-height: 1.6;
   tab-size: 2;
-}
-
-.script .comment {
-  color: var(--right);
-}
-
-.script .text {
-  color: var(--wrong);
 }
 
 .script .word {

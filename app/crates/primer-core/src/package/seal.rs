@@ -76,12 +76,12 @@ pub(super) fn checksums(files: &FileMap) -> Checksums {
 /// One checksum for everything that the reviewers judge. It is the checksum of the output that
 /// `sha256sum` gives for these files in the order of their names.
 pub(super) fn content(checksums: &Checksums) -> String {
-    let lines: String = checksums
+    let lines: Vec<String> = checksums
         .iter()
         .filter(|(name, _)| !RECORDS.contains(&name.as_str()))
         .map(|(name, checksum)| format!("{checksum}  {name}\n"))
         .collect();
-    checksum(lines.as_bytes())
+    checksum(lines.concat().as_bytes())
 }
 
 /// Compares the files of a package with its seal.

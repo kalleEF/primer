@@ -1423,6 +1423,19 @@
    ]
   },
   {
+   "name": "own data without a place for the file",
+   "expect": [
+    "practice-chunk"
+   ],
+   "edits": [
+    {
+     "file": "practice/practice.Rmd",
+     "find": "my_file <- \"C:/path/to/your/file.csv\"",
+     "replace": "my_file <- file.path(\"C:\", \"file.csv\")"
+    }
+   ]
+  },
+  {
    "name": "a practice without a step for own data",
    "expect": [
     "practice-mix"

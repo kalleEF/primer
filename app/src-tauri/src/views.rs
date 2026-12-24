@@ -7,8 +7,7 @@ use crate::state::AppState;
 use primer_core::library::Origin;
 use primer_core::markdown::{Section, render_fragment, render_reply};
 use primer_core::package::{
-    Basis, ClaimKind, Goal, Identity, Manifest, MissingSource, Part, ReadDepth, Reviews, Seal,
-    Source, SourceKind, Stage, Variable, Verification, review_issues, validate_folder,
+    Basis, ClaimKind, Goal, Manifest, Part, ReadDepth, Release, Seal, Source, SourceKind, Variable,
 };
 use primer_core::practice::{Block, Step, StepKind, Workbook};
 use primer_core::progress::{History, SessionRecord};
@@ -49,8 +48,8 @@ pub struct PackageCard {
     pub practice_minutes: u32,
     /// Origin of the package.
     pub origin: Origin,
-    /// Whether the files match their checksums.
-    pub seal: Option<Seal>,
+    /// Whether the package is open for learning, or `None` if it cannot be read.
+    pub release: Option<Release>,
     /// Parts that are done.
     pub parts: BTreeSet<Part>,
     /// Latest quiz or refresher.
@@ -59,10 +58,6 @@ pub struct PackageCard {
     pub last_activity: Option<jiff::Timestamp>,
     /// Reasons why the package cannot be read.
     pub issues: Vec<Issue>,
-    /// Important sources that are missing. The package is locked until this list is empty.
-    pub missing: Vec<MissingSource>,
-    /// Whether the independent review is complete and passed.
-    pub reviewed: bool,
 }
 
 /// Idea for a new package.
@@ -101,16 +96,11 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
                     practice_minutes: package
                         .map_or(0, |package| package.manifest.minutes.practice),
                     origin: entry.origin,
-                    seal: package.map(|package| package.seal.clone()),
+                    release: package.map(|package| package.release()),
                     parts: history.parts.keys().copied().collect(),
                     last_session: history.sessions.last().cloned(),
                     last_activity: history.last_activity,
                     issues: entry.package.as_ref().err().cloned().unwrap_or_default(),
-                    missing: package
-                        .map(|package| package.missing_sources())
-                        .unwrap_or_default(),
-                    reviewed: package
-                        .is_none_or(|package| review_issues(package.reviews.as_ref()).is_empty()),
                 }
             })
             .collect();
@@ -123,6 +113,7 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
         for package in entries
             .iter()
             .filter_map(|entry| entry.package.as_ref().ok())
+            .filter(|package| package.release().is_open())
         {
             for topic in &package.manifest.follow_ups {
                 let key = topic.title.to_lowercase();
@@ -161,14 +152,10 @@ pub struct PackageView {
     pub sources: Vec<SourceView>,
     /// Data of the R practice.
     pub data: Vec<DataView>,
-    /// Record of the verification.
-    pub verification: Verification,
-    /// Ratings and findings of the independent reviewers.
-    pub reviews: Option<Reviews>,
-    /// Comparison with the checksums.
-    pub seal: Seal,
-    /// Violations of the rules for authors.
-    pub issues: Vec<Issue>,
+    /// What remains uncertain.
+    pub open_points: Vec<String>,
+    /// Date of the release.
+    pub released: String,
     /// Parts that are done.
     pub parts: BTreeSet<Part>,
     /// Completed quizzes and refreshers.
@@ -240,8 +227,6 @@ pub struct SourceView {
     pub read: ReadDepth,
     /// Role in the package.
     pub used_for: String,
-    /// Result of the identity check.
-    pub identity: Identity,
     /// Corrections or other notices.
     pub notice: Option<String>,
 }
@@ -257,7 +242,6 @@ impl SourceView {
             open: source.open,
             read: source.read,
             used_for: source.used_for.clone(),
-            identity: source.identity.clone(),
             notice: source.notice.clone(),
         }
     }
@@ -301,10 +285,11 @@ pub fn package(package: &Package, history: &History) -> PackageView {
             .collect(),
         sources: package.sources.iter().map(SourceView::new).collect(),
         data: data(package),
-        verification: package.verification.clone(),
-        reviews: package.reviews.clone(),
-        seal: package.seal.clone(),
-        issues: validate_folder(&package.folder, Stage::Reviewed),
+        open_points: package.verification.open_points.clone(),
+        released: match &package.seal {
+            Seal::Intact { sealed } | Seal::Changed { sealed, .. } => sealed.clone(),
+            Seal::Missing => package.verification.completed.clone(),
+        },
         parts: history.parts.keys().copied().collect(),
         sessions: history.sessions.clone(),
     }
@@ -363,7 +348,7 @@ pub enum BlockView {
         html: String,
     },
     /// Code cell.
-    Step(StepView),
+    Step(Box<StepView>),
 }
 
 /// Code cell with the learner's code.
@@ -421,7 +406,7 @@ pub fn practice(package: &Package, workbook: &Workbook) -> PracticeView {
                 Block::Text(_) => BlockView::Text {
                     html: texts.next().unwrap_or_default(),
                 },
-                Block::Step(step) => BlockView::Step(StepView {
+                Block::Step(step) => BlockView::Step(Box::new(StepView {
                     label: step.label.clone(),
                     kind: step.kind,
                     original: step.code.clone(),
@@ -429,7 +414,7 @@ pub fn practice(package: &Package, workbook: &Workbook) -> PracticeView {
                     outdated: workbook.is_outdated(step),
                     alt: step.alt.clone(),
                     task: task(package, step, workbook),
-                }),
+                })),
             })
             .collect(),
         sections: rendered.sections,

@@ -2,21 +2,32 @@
 /** Overview, texts, toy example and evidence of a package. */
 
 import { api } from "../api.js";
-import { announce, app, copy, go, openPackage, PARTS, points, problemBox, readableDate } from "../app.js";
+import {
+  announce,
+  app,
+  copy,
+  go,
+  openPackage,
+  ORDER,
+  partInSentence,
+  PARTS,
+  points,
+  problemBox,
+  readableDate,
+} from "../app.js";
 import { byId, fill, h, rendered } from "../dom.js";
 import { addNotes, connectCites } from "../evidence.js";
 import { codeBlock } from "../highlight.js";
 
 /** @import * as T from "../types.js" */
 
-/** Order in which the parts are meant to be worked through. */
-const ORDER = /** @type {T.Part[]} */ (["explainer", "toy", "case", "quiz"]);
-
 /** @param {HTMLElement} page */
 export function overviewView(page) {
   const view = openPackage();
   const { manifest } = view;
   const next = ORDER.find((part) => !view.parts.includes(part));
+  const { practice, ...first } = manifest.minutes;
+  const minutes = Object.values(first).reduce((sum, value) => sum + value, 0);
   fill(
     page,
     h("h1", {}, manifest.title),
@@ -39,8 +50,8 @@ export function overviewView(page) {
             "button.button.primary",
             { type: "button", onclick: () => go("package", manifest.id, next) },
             view.parts.length === 0
-              ? `Start with the ${PARTS[next].toLowerCase()}`
-              : `Continue with the ${PARTS[next].toLowerCase()}`,
+              ? `Start with the ${partInSentence(next)}`
+              : `Continue with the ${partInSentence(next)}`,
           )
         : h(
             "button.button.primary",
@@ -50,7 +61,7 @@ export function overviewView(page) {
       h(
         "span.soft",
         {},
-        `About ${ORDER.reduce((sum, part) => sum + manifest.minutes[part], 0)} minutes in total`,
+        `First session: about ${minutes} minutes. Second session, R practice: about ${practice} minutes.`,
       ),
     ),
     manifest.prerequisites.length > 0
@@ -175,7 +186,7 @@ function connectLinks(root) {
  * @param {HTMLElement} prose
  * @param {{ id: string, title: string }[]} sections
  */
-function followSections(prose, sections) {
+export function followSections(prose, sections) {
   const desk = byId("desk");
   const update = () => {
     if (!prose.isConnected) {
@@ -193,11 +204,12 @@ function followSections(prose, sections) {
   update();
 }
 
-/** @param {T.Part} part */
-function endOfPart(part) {
+/** Button that marks a part as done and leads to the next one. @param {T.Part} part */
+export function endOfPart(part) {
   const view = openPackage();
   const id = view.manifest.id;
-  const next = ORDER[ORDER.indexOf(part) + 1];
+  const next = ORDER.at(ORDER.indexOf(part) + 1);
+  const target = next ? partInSentence(next) : "overview";
   const done = view.parts.includes(part);
   const problem = h("div");
   return h(
@@ -216,13 +228,14 @@ function endOfPart(part) {
                 view.parts = await api.markPart(id, part, true);
                 announce("parts");
               }
-              go("package", id, next);
+              if (next) go("package", id, next);
+              else go("package", id);
             } catch (error) {
               problem.replaceChildren(problemBox(error));
             }
           },
         },
-        done ? `Go to the ${PARTS[next].toLowerCase()}` : `Done, go to the ${PARTS[next].toLowerCase()}`,
+        done ? `Go to the ${target}` : `Done, go to the ${target}`,
       ),
       done
         ? h(
@@ -303,14 +316,6 @@ export function sendTheme(frame) {
   frame.contentWindow?.postMessage({ source: "primer", type: "theme", theme }, "*");
 }
 
-const STEPS = /** @type {Record<string, string>} */ ({
-  identity: "Sources exist and match their registry entry",
-  support: "Statements are supported by their sources",
-  numbers: "Numbers were calculated a second time",
-  quiz: "Questions were solved without the answer key",
-  structure: "All files follow the format",
-});
-
 const READ = {
   full_text: "read in full",
   part: "relevant parts read",
@@ -326,11 +331,12 @@ const KINDS = /** @type {Record<string, string>} */ ({
   application: "Study",
   policy: "Policy document",
   software: "Software documentation",
+  data: "Data set",
 });
 
-/** @param {HTMLElement} page */
+/** Where the content comes from and what remains uncertain. @param {HTMLElement} page */
 export function evidenceView(page) {
-  const { verification, seal, sources, claims, issues, manifest } = openPackage();
+  const { sources, claims, data, open_points, released, manifest } = openPackage();
   const list = h(
     "ul.statements",
     {},
@@ -349,73 +355,28 @@ export function evidenceView(page) {
     ),
   );
   connectCites(list);
+  const dataOf = (/** @type {string} */ id) => data.filter((entry) => entry.source === id);
   fill(
     page,
     h("h1", {}, "Evidence"),
     h(
       "p.lead",
       {},
-      `How version ${manifest.version} of this package was checked on ${readableDate(verification.completed)}.`,
+      "Every definition, published number and position in this package rests on a source that was read. Here you find all of them.",
     ),
-    sealBox(seal),
+    h("p.soft", {}, `Version ${manifest.version}, released on ${readableDate(released)}.`),
     h(
       "section.block-of-page",
       {},
-      h("h2", {}, "Checks"),
-      h(
-        "ul.checks",
-        {},
-        verification.steps.map((step) =>
-          h(
-            "li",
-            {},
-            h("span.tick.done"),
-            h(
-              "div",
-              {},
-              h(
-                "strong",
-                {},
-                STEPS[step.id] ?? step.id,
-                step.result === "passed_with_notes" ? " (with notes)" : "",
-              ),
-              h("span.soft", {}, step.details),
-            ),
-          ),
-        ),
-      ),
-      h(
-        "p.soft",
-        { style: "margin-top: 1rem" },
-        verification.checked_by === "separate_agent"
-          ? "The support check was carried out by a separate agent that had not seen the writing process."
-          : "The support check was carried out in a separate second pass.",
-      ),
-    ),
-    h(
-      "section.block-of-page",
-      {},
-      h("h2", {}, "What remains open"),
-      verification.open_points.length > 0
+      h("h2", {}, "What remains uncertain"),
+      open_points.length > 0
         ? h(
             "ul.bullets",
             {},
-            verification.open_points.map((point) => h("li", {}, point)),
+            open_points.map((point) => h("li", {}, point)),
           )
-        : h("p", {}, "No open points were recorded."),
+        : h("p", {}, "No open points are known."),
     ),
-    issues.length > 0
-      ? h(
-          "section.block-of-page",
-          {},
-          h("h2", {}, "Deviations from the package format"),
-          h(
-            "ul.bullets",
-            {},
-            issues.map((issue) => h("li", {}, `${issue.file}: ${issue.message}`)),
-          ),
-        )
-      : null,
     h(
       "section.block-of-page",
       { style: "max-width: none" },
@@ -435,8 +396,9 @@ export function evidenceView(page) {
               h(
                 "p.soft",
                 {},
-                `${KINDS[source.kind] ?? source.kind}, ${READ[source.read]}. ${source.used_for} Identity confirmed by ${source.identity.registry} on ${readableDate(source.identity.checked)}.`,
+                `${KINDS[source.kind] ?? source.kind}, ${READ[source.read]}. ${source.used_for}`,
                 source.notice ? ` Notice: ${source.notice}` : "",
+                dataOf(source.id).map((entry) => ` Terms of use: ${entry.licence}`),
               ),
               source.address
                 ? h(
@@ -451,35 +413,5 @@ export function evidenceView(page) {
       ),
     ),
     h("section.block-of-page", { style: "max-width: none" }, h("h2", {}, "Statements"), list),
-  );
-}
-
-/** @param {T.Seal} seal */
-function sealBox(seal) {
-  if (seal.state === "intact") {
-    return h(
-      "div.state.good.block-of-page",
-      {},
-      h("strong", {}, "Unchanged since the final check"),
-      h("span", {}, `All files match the checksums from ${readableDate(seal.sealed)}.`),
-    );
-  }
-  if (seal.state === "missing") {
-    return h(
-      "div.problem.block-of-page",
-      {},
-      h("strong", {}, "This package has no seal, so later changes cannot be noticed."),
-    );
-  }
-  const words = { modified: "was changed", added: "was added", removed: "was removed" };
-  return h(
-    "div.problem.block-of-page",
-    {},
-    h("strong", {}, `Files were changed after the final check on ${readableDate(seal.sealed)}`),
-    h(
-      "ul.bullets",
-      {},
-      seal.differences.map((entry) => h("li", {}, `${entry.file} ${words[entry.kind]}`)),
-    ),
   );
 }

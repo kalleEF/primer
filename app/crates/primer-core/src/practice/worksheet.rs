@@ -181,7 +181,9 @@ impl Reader {
             for line in lines.by_ref().take_while(|line| line.trim_end() != "---") {
                 if let Some(found) = TITLE.captures(line) {
                     let title = found.get(1).or_else(|| found.get(2));
-                    self.worksheet.title = title.map_or("", |title| title.as_str()).to_owned();
+                    self.worksheet.title = title
+                        .map(|title| title.as_str().to_owned())
+                        .unwrap_or_default();
                 }
             }
         }
@@ -274,10 +276,10 @@ impl Reader {
                 .and_then(|text| text.strip_suffix('"'));
             match (name, value, size, text) {
                 ("exercise", "TRUE", ..) if step.kind == StepKind::Worked => {
-                    step.kind = StepKind::Task
+                    step.kind = StepKind::Task;
                 }
                 ("own_data", "TRUE", ..) if step.kind == StepKind::Worked => {
-                    step.kind = StepKind::OwnData
+                    step.kind = StepKind::OwnData;
                 }
                 ("eval", "FALSE", ..) => runs = false,
                 ("fig.width", _, Some(size), _) => step.width = size,

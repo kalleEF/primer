@@ -296,7 +296,7 @@ pub mod git {
     }
 
     /// Commands for an update. The copy only serves for reading, so it simply takes over the
-    /// state on GitHub.
+    /// state on GitHub. This also restores packages whose files have changed.
     pub fn update(address: &str, folder: &Path) -> Vec<Vec<String>> {
         let folder = folder.to_string_lossy().into_owned();
         vec![
@@ -305,6 +305,9 @@ pub mod git {
                 "-C", &folder, "fetch", "--quiet", "--depth", "1", "origin", "HEAD",
             ]),
             words(&["-C", &folder, "reset", "--quiet", "--hard", "FETCH_HEAD"]),
+            words(&[
+                "-C", &folder, "clean", "--quiet", "--force", "-d", "--", "packages",
+            ]),
         ]
     }
 

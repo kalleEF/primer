@@ -154,7 +154,7 @@ function describe(claim, sources, card) {
           type: "button",
           onclick: () => {
             card.hidePopover();
-            announce("ask", { selection: statement.innerText.trim() });
+            announce("ask", { about: statement.innerText.trim() });
           },
         },
         "Ask the tutor",

@@ -24,7 +24,9 @@ export class Browser {
 
   /** @param {object} wishes Capabilities that lead to the window of the program. */
   async open(wishes) {
-    const value = await this.request("POST", "/session", { capabilities: { alwaysMatch: wishes } });
+    const value = await this.request("POST", "/session", {
+      capabilities: { alwaysMatch: wishes },
+    });
     this.session = value.sessionId;
   }
 
@@ -45,6 +47,14 @@ export class Browser {
     });
   }
 
+  /** Runs an asynchronous function in the page and returns its result. */
+  runAsync(script, ...args) {
+    return this.command("POST", "/execute/async", {
+      script: `const done = arguments[arguments.length - 1]; (${script}).apply(null, [...arguments].slice(0, -1)).then(done, (error) => done(String(error)))`,
+      args,
+    });
+  }
+
   /** Repeats a check in the page until it returns something true. */
   async until(description, script, ...args) {
     const end = Date.now() + 15000;
@@ -60,9 +70,13 @@ export class Browser {
     }
     const text = await this.run(() => {
       const all = document.body.innerText;
-      return all.length > 3000 ? `${all.slice(0, 1500)}\n[…]\n${all.slice(-1500)}` : all;
+      return all.length > 3000
+        ? `${all.slice(0, 1500)}\n[…]\n${all.slice(-1500)}`
+        : all;
     }).catch(() => "(no page)");
-    throw new Error(`Waited too long for: ${description}. Last result: ${last}\nPage:\n${text}`);
+    throw new Error(
+      `Waited too long for: ${description}. Last result: ${last}\nPage:\n${text}`,
+    );
   }
 
   /** Waits until a visible element contains a text. */
@@ -70,7 +84,9 @@ export class Browser {
     return this.until(
       `"${text}" in ${selector}`,
       (text, selector) =>
-        [...document.querySelectorAll(selector)].some((element) => element.innerText?.includes(text)),
+        [...document.querySelectorAll(selector)].some((element) =>
+          element.innerText?.includes(text),
+        ),
       text,
       selector,
     );
@@ -82,7 +98,9 @@ export class Browser {
       `${selector}${text ? ` with "${text}"` : ""}`,
       (selector, text) =>
         [...document.querySelectorAll(selector)].find(
-          (element) => element.checkVisibility() && (!text || element.innerText.trim().startsWith(text)),
+          (element) =>
+            element.checkVisibility() &&
+            (!text || element.innerText.trim().startsWith(text)),
         ) ?? null,
       selector,
       text ?? null,
@@ -92,7 +110,9 @@ export class Browser {
 
   async click(selector, text) {
     const id = await this.find(selector, text);
-    await this.run((element) => element.scrollIntoView({ block: "center" }), { [ELEMENT]: id });
+    await this.run((element) => element.scrollIntoView({ block: "center" }), {
+      [ELEMENT]: id,
+    });
     await this.command("POST", `/element/${id}/click`, {});
   }
 
@@ -111,7 +131,9 @@ export class Browser {
         { type: "keyUp", value },
       ];
     });
-    await this.command("POST", "/actions", { actions: [{ type: "key", id: "keyboard", actions }] });
+    await this.command("POST", "/actions", {
+      actions: [{ type: "key", id: "keyboard", actions }],
+    });
   }
 
   async screenshot() {

@@ -1,5 +1,5 @@
 // @ts-check
-/** The tutor panel: conversation, suggestions and questions about a selected passage. */
+/** The tutor panel: conversation, suggestions and questions about a passage or a step in R. */
 
 import { api } from "./api.js";
 import { app, asProblem, listen, notify, PARTS, problemBox } from "./app.js";
@@ -30,11 +30,22 @@ const SUGGESTIONS = /** @type {Record<string, string[]>} */ ({
     "Check my understanding of this example.",
   ],
   quiz: ["Give me a hint without the answer.", "Which section helps with this question?"],
+  practice: [
+    "Explain the code of this section line by line.",
+    "What should I look for in the output?",
+    "Give me a hint for the next task.",
+  ],
   answered: ["Explain why the other answers are wrong.", "Give me a similar question."],
 });
 
-/** @type {{ id: string | null, messages: T.Message[], selection: string | null, running: boolean }} */
-const state = { id: null, messages: [], selection: null, running: false };
+/**
+ * What a question refers to: a selected passage, or a step of the practice with its output.
+ *
+ * @typedef {{ text: string, step: T.AttachedStep | null }} Subject
+ */
+
+/** @type {{ id: string | null, messages: T.Message[], subject: Subject | null, running: boolean }} */
+const state = { id: null, messages: [], subject: null, running: false };
 
 const messages = h("div.messages", { role: "log", "aria-label": "Conversation" });
 const chosen = h("div");
@@ -227,19 +238,23 @@ function shorten(url) {
   return text.length > 60 ? `${text.slice(0, 57)}…` : text;
 }
 
-/** @param {string | null} selection */
-function choose(selection) {
-  state.selection = selection;
+/** @param {Subject | null} subject */
+function choose(subject) {
+  state.subject = subject;
   chosen.replaceChildren(
-    ...(selection
+    ...(subject
       ? [
           h(
             "div.chosen",
             {},
-            h("p", {}, selection),
+            h("p", {}, subject.text, subject.step ? " (code and output are attached)" : ""),
             h(
               "button.icon-button",
-              { type: "button", "aria-label": "Remove the selected passage", onclick: () => choose(null) },
+              {
+                type: "button",
+                "aria-label": subject.step ? "Remove the attached step" : "Remove the selected passage",
+                onclick: () => choose(null),
+              },
               symbol("close"),
             ),
           ),
@@ -251,8 +266,14 @@ function choose(selection) {
 /** @param {string} text */
 async function ask(text) {
   const question = text.trim();
-  const { id, selection } = state;
+  const { id, subject } = state;
   if (!id || question === "" || state.running) return;
+  const about = subject?.text ?? null;
+  const situation = {
+    ...app.situation,
+    selection: subject && !subject.step ? subject.text : null,
+    step: subject?.step ?? null,
+  };
   state.running = true;
   send.textContent = "Stop";
   input.value = "";
@@ -261,13 +282,13 @@ async function ask(text) {
   messages.querySelector(".suggestions")?.remove();
   messages.querySelector(".problem")?.remove();
 
-  const own = bubble({ author: "learner", text: question, selection, web: [], at: "" });
+  const own = bubble({ author: "learner", text: question, selection: about, web: [], at: "" });
   const reply = h("div.message.tutor", {}, h("p.waiting", {}, "The tutor is thinking…"));
   messages.append(own, reply);
   messages.scrollTop = messages.scrollHeight;
 
   try {
-    const answer = await api.askTutor(id, { ...app.situation, selection }, question, (update) => {
+    const answer = await api.askTutor(id, situation, question, (update) => {
       const follow = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80;
       const box = webBox(update.web);
       reply.replaceChildren(
@@ -282,7 +303,7 @@ async function ask(text) {
       const learner = /** @type {T.Message} */ ({
         author: "learner",
         text: question,
-        selection,
+        selection: about,
         web: [],
         at: answer.at,
       });
@@ -292,12 +313,12 @@ async function ask(text) {
       // Stopped before the first word: the question goes back into the field.
       own.remove();
       reply.remove();
-      restore(question, selection);
+      restore(question, subject);
     }
   } catch (error) {
     own.remove();
     reply.replaceWith(problemBox(error));
-    restore(question, selection);
+    restore(question, subject);
   } finally {
     state.running = false;
     send.textContent = "Ask";
@@ -309,11 +330,11 @@ async function ask(text) {
 
 /**
  * @param {string} question
- * @param {string | null} selection
+ * @param {Subject | null} subject
  */
-function restore(question, selection) {
+function restore(question, subject) {
   if (input.value === "") input.value = question;
-  if (state.selection === null) choose(selection);
+  if (state.subject === null) choose(subject);
 }
 
 async function clear() {
@@ -333,7 +354,11 @@ document.addEventListener("selectionchange", () => {
   const text = selection?.toString().trim() ?? "";
   const node = selection?.anchorNode;
   const element = node instanceof Element ? node : node?.parentElement;
-  const suitable = text.length >= 3 && element?.closest(".prose, .prompt, .explanation, .script, .reply");
+  const suitable =
+    text.length >= 3 &&
+    element?.closest(".prose, .prompt, .explanation, .script, .output, .reply") &&
+    // The learner's own data stay on this computer.
+    !element.closest(".cell.own-data");
   if (!suitable || !selection || selection.rangeCount === 0) {
     askSelection.hidden = true;
     return;
@@ -348,7 +373,7 @@ document.addEventListener("selectionchange", () => {
 // The selection has to survive the click.
 askSelection.addEventListener("pointerdown", (event) => event.preventDefault());
 askSelection.addEventListener("click", () => {
-  choose(selected);
+  choose({ text: selected, step: null });
   getSelection()?.removeAllRanges();
   toggleTutor(true);
 });
@@ -356,8 +381,12 @@ byId("desk").addEventListener("scroll", () => {
   askSelection.hidden = true;
 });
 
-listen("ask", (/** @type {{ selection: string | null, text?: string }} */ request) => {
-  if (request.selection) choose(request.selection);
+/**
+ * Other views ask here: `about` is a passage or the name of a step, `step` its code and output, and
+ * `text` a question that is asked at once.
+ */
+listen("ask", (/** @type {{ about?: string, step?: T.AttachedStep, text?: string }} */ request) => {
+  if (request.about) choose({ text: request.about, step: request.step ?? null });
   toggleTutor(true);
   if (request.text) ask(request.text);
 });

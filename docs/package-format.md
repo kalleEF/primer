@@ -25,7 +25,7 @@ concentration-index/          folder name = package id
 ├── claims.json               every checked statement, with its place in the source
 ├── tutor.md                  briefing for the tutor
 ├── verification.json         record of the checks and open points
-├── reviews.json              ratings and findings of the independent reviewers
+├── reviews.json              independent review: verdicts, ratings and findings
 ├── figures/                  optional images (.svg, .png)
 └── seal.json                 checksums, written last
 ```
@@ -37,7 +37,13 @@ General rules:
 - Dates are written as `YYYY-MM-DD`.
 - Unknown fields in a JSON file are an error, because they usually are spelling mistakes.
 
-**Locked packages.** A package is locked while an important source is missing (section 5). The application shows it in the library with the list of missing texts and does not open it. A locked package needs neither `reviews.json` nor a seal, because both follow after the sources have been read. All other rules apply.
+**Release.** The application opens a package only after its release. Three conditions apply:
+
+1. No important source is missing (section 5).
+2. The independent review is passed, and it is about the current content (section 11).
+3. The seal fits the files (section 12).
+
+Until then, the library lists the package under "In preparation" and names the missing texts. It shows neither ratings nor findings, because they are made for the author. A package that waits for a source needs neither `reviews.json` nor a seal, since both follow after the sources have been read. All other rules apply to it.
 
 ## 2. `package.json`
 
@@ -221,7 +227,7 @@ output: html_document
 | :-- | :-- | :-- |
 | Worked step | `{r prepare-data}` | Complete code that the learner runs, reads and changes. At least three. |
 | Task | `{r women-and-men, exercise=TRUE, eval=FALSE}` | Code with blanks (`____`) that the learner completes. Two to five. |
-| Own data | `{r own-data, own_data=TRUE, eval=FALSE}` | The complete analysis with places for a file path and names of variables. Exactly one, at the end. |
+| Own data | `{r own-data, own_data=TRUE, eval=FALSE}` | The complete analysis with places for a file path and names of variables. Exactly one, at the end. It contains the line `my_file <- "..."`, in which the application enters the file that the learner chooses. |
 
 `fig.width` and `fig.height` set the size of a plot in inches, `fig.alt` describes it.
 
@@ -298,26 +304,41 @@ A failed step blocks the seal.
 
 ## 11. `reviews.json`
 
-Two reviewers judge the finished package. They work separately, have not taken part in writing it, and know neither the author's notes nor each other's report.
+Three reviewers judge the complete package: one works through it as the learner, one judges the teaching, one checks method and code. They work separately, have not taken part in writing the package, and know neither the author's notes nor each other's report. `review.md` in the skill explains their work and the meaning of each rating.
 
 | Field | Rule |
 | :-- | :-- |
-| `reviewers` | Two entries with `id` (`teaching` and `method`), `independent` (`true`), `completed` (date) and `approach` (what the reviewer did) |
-| `ratings` | One entry for each artifact and criterion of the table below, with `artifact` (`explainer`, `toy`, `case`, `quiz`, `practice`), `criterion`, `rating` and `reason` |
-| `findings` | Entries with `id` (`F1`, `F2`, …), `reviewer`, `artifact`, `criterion`, `severity` (`serious` or `minor`), `finding`, `resolved` and `resolution` |
+| `reviewers` | Three entries in the order `learner`, `teaching`, `method` |
+| `ratings` | One entry for each criterion and artifact of the table below, with `artifact`, `criterion`, `rating` and `reason` |
+| `findings` | Every objection, also those that were resolved |
 
-| Criterion | Reviewer | Artifacts |
-| :-- | :-- | :-- |
-| `didactic_quality` | teaching | all |
-| `coherence` | teaching | all |
-| `teaching_practice` | teaching | all |
-| `clarity` | teaching | all |
-| `engagement` | teaching | all |
-| `correctness` | method | all |
-| `method_rigour` | method | all |
-| `code_transparency` | method | `toy`, `practice` |
+Fields of a reviewer:
 
-Ratings: 1 misleads or fails, 2 needs work, 3 good, 4 excellent. A finished package has no rating below 3 and no serious finding that is unresolved. `resolution` states what was changed, or for an open minor finding why it stays. The ratings describe the package after all changes.
+| Field | Rule |
+| :-- | :-- |
+| `independent` | `true` |
+| `completed` | Date |
+| `content` | Checksum of the content that the reviewer has judged |
+| `approach`, `verdict` | What the reviewer did, and the judgement in a few sentences |
+| `approved` | `true`: the reviewer would use the package unchanged in a course at a leading university |
+
+`content` is one SHA-256 checksum for all files except the three records `verification.json`, `reviews.json` and `seal.json`. It is the checksum of the lines `checksum  path` in the order of the paths, as `sha256sum` prints them. A change of the content therefore ends the validity of a review.
+
+| Criterion | Reviewer | Artifacts | Lowest rating for a release |
+| :-- | :-- | :-- | :-- |
+| `clarity`, `level`, `engagement` | learner | every part | 3 |
+| `pace` | learner | `package` | 3 |
+| `didactic_quality`, `teaching_practice`, `coherence`, `accessibility` | teaching | every part | 3 |
+| `assessment` | teaching | `quiz`, `practice` | 3 |
+| `alignment`, `focus`, `transfer`, `self_regulation`, `tutoring` | teaching | `package` | 3 |
+| `correctness`, `evidence` | method | every part | 4 |
+| `method_rigour` | method | every part | 3 |
+| `code_transparency` | method | `toy`, `practice` | 3 |
+| `depth`, `responsibility` | method | `package` | 3 |
+
+The parts are `explainer`, `toy`, `case`, `quiz` and `practice`; `package` stands for the whole. Ratings: 1 harms learning, 2 needs work, 3 meets the standard of a course at a leading university, 4 exemplary, or for `correctness` and `evidence` without any error.
+
+Findings have the fields `id` (`F1`, `F2`, …), `reviewer`, `artifact`, `criterion`, `severity` (`serious` or `minor`), `finding`, `resolution` (what the author changed, or why nothing was changed) and `settled`. For a release, the reviewer has settled every finding.
 
 ## 12. `seal.json`
 

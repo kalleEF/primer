@@ -89,8 +89,9 @@ impl Package {
         path.strip_prefix("practice/data/").is_some_and(|name| {
             !name.starts_with('.')
                 && !name.contains(['/', '\\'])
-                && name.len() > ".csv".len()
-                && name.ends_with(".csv")
+                && name
+                    .strip_suffix(".csv")
+                    .is_some_and(|stem| !stem.is_empty())
         })
     }
 

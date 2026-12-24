@@ -27,10 +27,11 @@ export function settingsView(page) {
 
   /**
    * @param {string} label
-   * @param {"repository" | "claude_path" | "model"} name
+   * @param {"repository" | "claude_path" | "r_path" | "model"} name
    * @param {string} help
+   * @param {() => void} [after] Runs once the new value is saved.
    */
-  const textField = (label, name, help) => {
+  const textField = (label, name, help, after) => {
     const input = /** @type {HTMLInputElement} */ (
       h("input", {
         type: "text",
@@ -42,11 +43,30 @@ export function settingsView(page) {
           if (await save({ [name]: input.value })) {
             input.value = app.start.settings[name];
             notify("Saved.");
+            after?.();
           }
         },
       })
     );
     return h("div.field", {}, h("label", { for: name }, label), input, h("p.help", {}, help));
+  };
+
+  const installation = h("div", { id: "r-installation" });
+  const checkR = async () => {
+    installation.replaceChildren(h("p.soft", {}, "Looking for R…"));
+    try {
+      const status = await api.rStatus();
+      installation.replaceChildren(
+        h(
+          "div.state.good",
+          {},
+          h("strong", {}, `R ${status.version} was found`),
+          h("span.soft.path", {}, status.path),
+        ),
+      );
+    } catch (error) {
+      installation.replaceChildren(problemBox(error));
+    }
   };
 
   const connection = h("div", { id: "connection" }, h("p.soft", {}, "Checking the connection…"));
@@ -115,7 +135,20 @@ export function settingsView(page) {
           "model",
           "Leave empty for the default model of Claude Code. Examples: sonnet, opus.",
         ),
-        textField("Path of Claude Code", "claude_path", "Leave empty to let Primer search for it."),
+        textField("Path of Claude Code", "claude_path", "Leave empty to let Primer search for it.", check),
+      ),
+      h(
+        "section",
+        {},
+        h("h2", {}, "R"),
+        installation,
+        h("div.actions", {}, h("button.button.small", { type: "button", onclick: checkR }, "Check again")),
+        textField(
+          "Folder of R",
+          "r_path",
+          "Leave empty to use the version that Primer finds. Example: C:\\Program Files\\R\\R-4.5.2",
+          checkR,
+        ),
       ),
       h(
         "section",
@@ -159,7 +192,7 @@ export function settingsView(page) {
         "section",
         {},
         h("h2", {}, "Your data"),
-        h("p", {}, "Progress, conversations and settings are stored only on this computer:"),
+        h("p", {}, "Progress, code, conversations and settings are stored only on this computer:"),
         h("p.soft.path", {}, app.start.data_folder),
         h(
           "div.actions",
@@ -175,4 +208,5 @@ export function settingsView(page) {
     ),
   );
   check();
+  checkR();
 }
