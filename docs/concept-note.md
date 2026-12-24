@@ -36,7 +36,7 @@ Each part of a package has one job. The table links the job to published evidenc
 | A short intake sets the level of each package | Support that helps beginners can hinder experienced learners | The expertise reversal effect [10]. |
 | The tutor gives hints before solutions and closes each explanation with a check question | Keeps the thinking with the learner | In a field experiment with nearly a thousand pupils, unrestricted access to GPT-4 lowered later unaided results by 17 per cent. A version with safeguards largely avoided this [11]. A randomised trial found that a carefully designed AI tutor led to more learning in less time than an active-learning class [12]. |
 
-Two limits deserve attention. Most of these studies took place with pupils and students, so transfer to an experienced researcher is an assumption. The two tutor studies tested specific designs, and Primer's tutor is a different one.
+Two limits deserve attention. Many of these studies worked with pupils or students, so transfer to an experienced researcher is an assumption. The two tutor studies tested specific designs, and Primer's tutor is a different one.
 
 ## 4. The learning package
 

@@ -28,7 +28,7 @@ Repository layout:
 | `app/ui` | Interface in HTML, CSS and JavaScript modules, without a build step |
 | `skill/primer-package` | The skill: instructions, templates, checking scripts |
 | `packages` | Sealed packages |
-| `fixtures` | Small valid and faulty packages for the tests of both validators |
+| `fixtures` | A small valid package and a list of faults for the tests of both validators |
 | `docs` | Concept note, this specification, package format |
 
 ## 2. Skill
@@ -96,7 +96,7 @@ Marking:
 
 - **Choice**: correct option.
 - **Number**: absolute difference to the answer at most `tolerance`. Decimal comma and decimal point are accepted, as are a percent sign when the unit is `%` and a Unicode minus sign. If the value matches an entry in `slips`, its feedback appears.
-- **Text**: the tutor judges each rubric criterion as met, partly met or missing. Points are the full value, half the value or zero. Without a tutor connection, the learner compares the answer with the rubric and the model answer and marks each criterion.
+- **Text**: the tutor judges each rubric criterion as met, partly met or missing. Points are the full value, half the value or zero. An answer counts as correct from three quarters of the points. Without a tutor connection, the learner compares the answer with the rubric and the model answer and marks each criterion. The text can no longer be changed once the rubric is open.
 
 Each question counts one point in the total. Text questions count the share of rubric points.
 
@@ -148,7 +148,7 @@ claude -p --system-prompt-file <file> --output-format stream-json --verbose
 
 ### 5.2 Teaching material
 
-The instruction file contains, in this order: the teaching rules (`tutor-rules.md`), the package data, explainer, case, statements with sources, description of the toy example, quiz questions, and the package's `tutor.md`.
+The instruction file contains, in this order: the teaching rules (`tutor-rules.md`), the package data, explainer, R script of the toy example, case, quiz questions, statements with sources, open points, and the package's `tutor.md`.
 
 The answer key is withheld. For questions that have been answered, the message context adds the learner's answer and the result.
 
@@ -171,7 +171,7 @@ All parts except the tutor work without a connection.
 
 ## 6. Library
 
-- **Location.** `%LOCALAPPDATA%\Primer\library` for the copy of the repository and `%LOCALAPPDATA%\Primer\imported` for ZIP files. The folder lies outside OneDrive because synchronisation services can block Git files.
+- **Location.** Inside the data folder (section 7), `library` for the copy of the repository and `imported` for ZIP files. The folder lies outside OneDrive because synchronisation services can block Git files.
 - **First fetch.** `git clone --depth 1 --filter=blob:none --sparse`, restricted to `packages/`.
 - **Update.** At each start and on request: fetch, then set the copy to the state on GitHub. The copy only serves for reading.
 - **Sign-in.** Handled by Git Credential Manager. The application stores no access data.
@@ -180,14 +180,15 @@ All parts except the tutor work without a connection.
 
 ## 7. Storage
 
-`%LOCALAPPDATA%\Primer\`
+The data folder is `%LOCALAPPDATA%\io.github.kalleef.primer\`. The program itself is installed in `%LOCALAPPDATA%\Primer\`, so an update or removal leaves the data untouched unless the learner chooses to delete it.
 
 | File | Content |
 | :-- | :-- |
 | `settings.json` | Settings |
 | `progress.jsonl` | One JSON object per line for each learning event: part completed, answer, recall text, session start and end |
-| `sessions/<package>.json` | Interrupted quiz session |
+| `sessions/<package>.quiz.json`, `sessions/<package>.refresher.json` | Interrupted quiz or refresher |
 | `conversations/<package>.json` | Conversation with the tutor |
+| `instructions/<package>.md` | Teaching material that the tutor receives, written before each question |
 | `tutor/` | Empty working folder of the tutor |
 
 Files are written to a temporary file first and then renamed, so an interruption leaves the previous state intact. A damaged line in `progress.jsonl` is skipped and reported.
@@ -213,11 +214,12 @@ Files are written to a temporary file first and then renamed, so an interruption
 
 | Check | Where |
 | :-- | :-- |
-| `cargo fmt`, `cargo clippy` without warnings, unit and integration tests of the core | Linux and Windows |
+| Formatting of Rust and interface code, types of the interface | Linux |
+| `cargo clippy` without warnings, unit and integration tests | Windows |
 | Python tests of the skill scripts, both validators against `fixtures/` | Linux |
-| Validation of all files in `packages/` with both validators, including the seal | Linux |
-| Interface test: start the program, open a package, answer questions, tutor with a simulated Claude Code | Linux (WebKit) and Windows (WebView2) |
+| Validation of all files in `packages/` with both validators, including the seal, and recalculation of every toy example | Linux |
 | Build of the installer and the portable program | Windows |
+| Window test of the installed program: fetch the library, read a package, answer questions, tutor with a stand-in for Claude Code | Windows (WebView2), during development also Linux (WebKit) |
 
 The Windows installer works for the current user without administrator rights. The program is not signed.
 
