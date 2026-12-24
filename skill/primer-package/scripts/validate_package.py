@@ -27,7 +27,7 @@ def main() -> int:
         print(f"{folder}: {state}")
         for issue in issues:
             print(f"  {issue}")
-        failed = failed or bool(issues) and not locked
+        failed = failed or (bool(issues) and not locked)
     return int(failed)
 
 

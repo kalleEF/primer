@@ -1405,10 +1405,7 @@ def check_practice(package: Package, report: Report) -> None:
     steps = sheet.steps
     count = {kind: sum(step.kind == kind for step in steps) for kind in (WORKED, TASK, OWN_DATA)}
     report.require(
-        count[WORKED] >= 3
-        and 2 <= count[TASK] <= 5
-        and count[OWN_DATA] == 1
-        and steps[-1].kind == OWN_DATA,
+        count[WORKED] >= 3 and 2 <= count[TASK] <= 5 and count[OWN_DATA] == 1 and steps[-1].kind == OWN_DATA,
         "practice-mix",
         document,
         f"Found {count[WORKED]} worked steps, {count[TASK]} tasks and {count[OWN_DATA]} steps for own "
@@ -1471,9 +1468,7 @@ def check_task(task: dict, report: Report) -> None:
     name = task["chunk"]
     report.length(file, f"title of {name}", task["title"], 80)
     report.require(1 <= len(task["hints"]) <= 3, "hints", file, f"{name} needs one to three hints.")
-    report.require(
-        1 <= len(task["checks"]) <= 4, "practice-check", file, f"{name} needs one to four checks."
-    )
+    report.require(1 <= len(task["checks"]) <= 4, "practice-check", file, f"{name} needs one to four checks.")
     texts = [
         (f"explanation of {name}", task["explanation"]),
         *((f"hint of {name}", hint) for hint in task["hints"]),

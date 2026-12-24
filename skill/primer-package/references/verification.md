@@ -1,6 +1,6 @@
 # Verification
 
-The check looks for errors. Approach it as a sceptical reviewer who gets credit for each one found.
+These are your own checks, before the independent review. They look for errors. Approach them as a sceptical reviewer who gets credit for each one found, because every error that reaches the reviewers costs another round.
 
 ## 1. Identity
 
@@ -22,13 +22,14 @@ Frequent errors: a condition was dropped, an association became a cause, a findi
 
 Then read the texts once from the other side: is there an unmarked sentence that states a fact? Give it a statement or rephrase it.
 
-**Who checks.** A separate agent that sees only `claims.json`, the sources and this page works independently of the writing. Use one if the user has asked for it or agrees. Otherwise carry out a second pass: open the sources again, go through the statements in a different order, and judge from the source text instead of your memory. Record `separate_agent` or `second_pass` truthfully.
+**Second pass.** Open the sources again, go through the statements in a different order, and judge from the source text instead of your memory. The independent reviewer for method repeats this check later without your notes. Record `second_pass`, or `separate_agent` if another agent has done it.
 
 ## 3. Numbers
 
 - `check_toy.py` has to pass for the page and the R script. Name the third route that produced the reference values.
 - Compare each published number with the original table, digit by digit, including sign and unit.
 - Recalculate derived numbers with a short script and test how much rounding of the published values could change the conclusion.
+- `check_practice.py` has to pass. Compare each number in the texts of the practice with its output, and the counts of the data with the published codebook.
 
 ## 4. Quiz
 
@@ -36,11 +37,11 @@ Blind test as described in `quiz.md`. Record how many questions were changed.
 
 ## 5. Structure
 
-`validate_package.py` reports no problems. Look at the pictures of the toy example. If the app is available, open the package there once, read it as the learner would, and follow a few evidence notes.
+`validate_package.py --draft` reports no problems. Look at the pictures of the toy example and at the plots of the practice. If the app is available, open the package there once, read it as the learner would, and follow a few evidence notes.
 
 ## The record
 
-`verification.json` tells the learner how far to trust the package.
+`verification.json` documents the work in the repository. The app shows the learner only the open points.
 
 - `details` contains facts: "29 of 29 statements were compared with the source. Four were reworded, one was removed."
 - `passed_with_notes` applies when something limits the check, for example statements that rest on an abstract.

@@ -30,9 +30,7 @@ FORBIDDEN = re.compile(
 )
 LIBRARY = re.compile(r"(?:^|[^\w.])(?:library|require)\(\s*([A-Za-z][\w.]*)")
 NAMESPACE = re.compile(r"([A-Za-z][\w.]*):::?")
-FILE = re.compile(
-    r"(?:^|[^\w.])(?:fread|read\.\w+|readLines|scan|file)\(\s*(?:file\s*=\s*)?\"([^\"]*)\""
-)
+FILE = re.compile(r"(?:^|[^\w.])(?:fread|read\.\w+|readLines|scan|file)\(\s*(?:file\s*=\s*)?\"([^\"]*)\"")
 
 
 # ------------------------------------------------------------------------------------------------

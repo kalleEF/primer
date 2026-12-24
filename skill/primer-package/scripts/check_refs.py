@@ -7,7 +7,8 @@
 Crossref confirms title, authors, year and position. OpenAlex and DataCite step in for DOIs that
 Crossref does not know, and PubMed gives a second opinion when an entry in Crossref is incomplete.
 OpenAlex and PubMed also report retractions and corrections. Sources without a DOI have to be
-confirmed by hand on the page of the publisher.
+confirmed by hand on the page of the publisher. For a source whose text has not been read, the script
+lists open versions, such as manuscripts in a repository.
 
 Exit code: 0 everything confirmed, 1 at least one problem or open item, 2 registries not reachable.
 Only the Python standard library is needed.
@@ -234,6 +235,19 @@ def notices_elsewhere(doi: str, web: Web) -> list[str]:
     return notices
 
 
+def open_versions(doi: str, web: Web) -> list[str]:
+    """Free copies that OpenAlex knows, for example manuscripts in a repository."""
+    work = web.json(f"{OPENALEX}/doi:{urllib.parse.quote(doi, safe='')}?select=locations") or {}
+    found = []
+    for location in work.get("locations") or []:
+        address = location.get("pdf_url") or location.get("landing_page_url")
+        if location.get("is_oa") and address:
+            place = (location.get("source") or {}).get("display_name") or "unknown place"
+            version = re.sub(r"([a-z])([A-Z])", r"\1 \2", location.get("version") or "version unknown")
+            found.append(f"{address} ({place}, {version.lower()})")
+    return found
+
+
 def without_repeats(notices: list[str]) -> list[str]:
     """Drops a notice whose DOI an earlier notice already names."""
     kept: list[str] = []
@@ -372,6 +386,12 @@ def check_file(path: Path, web: Web, *, write: bool) -> int:
             print(f"      {text}")
         for notice in notices:
             print(f"      notice: {notice}")
+        if source.get("doi") and source.get("read") in ("abstract", "not_read"):
+            versions = open_versions(source["doi"], web)
+            for version in versions:
+                print(f"      open version: {version}")
+            if not versions and source.get("key"):
+                print("      no open version known: ask the learner for the text")
         open_items += int(retracted or not confirmed)
         if write and confirmed and not retracted:
             source["identity"] = {"status": "confirmed", "registry": registry, "checked": today}

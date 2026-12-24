@@ -25,7 +25,7 @@ Short, complete sentences with one idea each. Active verbs. British English. Say
 
 ## Marking the evidence
 
-A passage in square brackets with `{C3}` tells the learner that a source supports exactly this. The app shows the source beside it and can highlight all such passages, so unsupported text becomes visible.
+A passage in square brackets with `{C3}` tells the learner that a source supports exactly this. In the R practice, a dot precedes the identifier: `{.C3}`. The app shows the source beside it and can highlight all such passages, so unsupported text becomes visible.
 
 - **Mark** definitions, properties, published numbers, historical facts, recommendations and positions.
 - **Leave unmarked** your own calculations with invented numbers, instructions, transitions, and the learner's own reasoning steps.

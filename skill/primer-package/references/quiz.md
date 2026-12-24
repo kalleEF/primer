@@ -10,7 +10,7 @@ Ask yourself what a person does who has reached the goal, and let the learner do
 
 ## Types
 
-**Choice.** Three to five options, exactly one correct. Each wrong option comes from a misunderstanding that exists, and its feedback names it. Keep options similar in length and form, so that wording gives nothing away. Avoid "all of the above", double negation and trick details.
+**Choice.** Three to five options, exactly one correct. Phrase the question positively. Each wrong option comes from a misunderstanding that exists, and its feedback names it and explains the reason. Keep options similar in length and form, so that wording gives nothing away. Avoid "all of the above", "none of the above", double negation and trick details.
 
 **Number.** The prompt contains every input. The calculation takes less than three minutes with paper and calculator. The tolerance covers reasonable rounding on the way, which is usually one to two units of the last requested decimal. Calculate the results of typical errors and list them as `slips` with helpful feedback.
 

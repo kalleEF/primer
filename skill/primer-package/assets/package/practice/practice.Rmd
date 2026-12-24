@@ -1,0 +1,74 @@
+---
+title: "{{TITLE}} in practice"
+output: html_document
+---
+
+TODO Two or three sentences: the question that the learner answers with these data, and what the practice adds to the first session.
+
+## The data {#data}
+
+TODO Who was asked, when, how many people. What one row means. One property of the data that matters for the method.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# One row per person
+people <- fread("data/example.csv")
+people
+```
+
+## Step by step {#by-hand}
+
+TODO Which part of the formula comes next, in words. [A passage that rests on a checked statement carries a dot before the identifier.]{.C1}
+
+```{r calculate}
+# TODO say what the step does and why
+mean_by_hand <- people[, sum(value) / .N]
+mean_by_hand
+```
+
+TODO What the number means.
+
+::: check
+TODO A question that the learner answers before running the next step.
++++
+TODO The answer with its reason.
+:::
+
+```{r look, fig.height=3, fig.alt="TODO what the plot shows and what stands out"}
+# TODO why this picture answers the question
+barplot(sort(people$value), xlab = "People", ylab = "Value")
+```
+
+## Tasks {#tasks}
+
+TODO The first task and why it is worth solving.
+
+```{r first-task, exercise=TRUE, eval=FALSE}
+# TODO the step that the learner completes
+by_group <- people[, .(mean = ____), keyby = group]
+by_group
+```
+
+TODO The second task. It asks for a judgement or a variation.
+
+```{r second-task, exercise=TRUE, eval=FALSE}
+# TODO the step that the learner completes
+mean_without <- people[____, mean(value)]
+mean_without
+```
+
+## Your own data {#own-data}
+
+TODO Which columns the learner needs, how they have to be coded, and what to check before trusting the result.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# Replace the file and the name of the column by your own
+my_file <- "data/example.csv"
+my_value <- "value"
+
+# The complete analysis with your data
+own <- fread(my_file)
+own[, .(mean = mean(get(my_value), na.rm = TRUE))]
+```

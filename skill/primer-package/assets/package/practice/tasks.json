@@ -1,0 +1,47 @@
+{
+  "packages": ["data.table"],
+  "tasks": [
+    {
+      "chunk": "first-task",
+      "title": "TODO what the learner finds out",
+      "goal": "G1",
+      "hints": ["TODO the relevant idea", "TODO the function or the first step"],
+      "checks": [
+        {
+          "label": "TODO name of the first result",
+          "value": "by_group[group == \"A\", mean]",
+          "needs": "a table `by_group` with the columns `group` and `mean`",
+          "expected": 2,
+          "tolerance": 0.001,
+          "slips": [{ "value": 7, "feedback": "TODO the step that leads to this result" }]
+        },
+        {
+          "label": "TODO name of the second result",
+          "value": "by_group[group == \"B\", mean]",
+          "needs": "a table `by_group` with the columns `group` and `mean`",
+          "expected": 12,
+          "tolerance": 0.001
+        }
+      ],
+      "explanation": "TODO what the result means",
+      "claims": []
+    },
+    {
+      "chunk": "second-task",
+      "title": "TODO what the learner finds out",
+      "goal": "G1",
+      "hints": ["TODO the relevant idea"],
+      "checks": [
+        {
+          "label": "TODO name of the result",
+          "value": "mean_without",
+          "needs": "a number `mean_without`",
+          "expected": 2.4,
+          "tolerance": 0.001
+        }
+      ],
+      "explanation": "TODO what the result means",
+      "claims": []
+    }
+  ]
+}

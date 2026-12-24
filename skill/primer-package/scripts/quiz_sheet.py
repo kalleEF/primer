@@ -13,37 +13,45 @@ import sys
 from pathlib import Path
 
 
-def print_question(question: dict) -> None:
+def question_text(question: dict) -> str:
     """One question as the learner sees it before the first hint."""
-    print(f"{question['id']}  ({question['type']}, goal {question['goal']})")
-    print(f"    {question['prompt']}")
+    lines = [f"{question['id']}  ({question['type']}, goal {question['goal']})", f"    {question['prompt']}"]
     if question["type"] == "choice":
         options = list(question["options"])
         # The same order in every run, but independent of the order in the file
         random.Random(question["id"] + question["prompt"]).shuffle(options)
-        for number, option in enumerate(options, start=1):
-            print(f"    [{number}] {option['text']}")
+        lines += [f"    [{number}] {option['text']}" for number, option in enumerate(options, start=1)]
     elif question["type"] == "number":
         unit = question.get("unit")
-        print(f"    Answer with {question['decimals']} decimals{f' in {unit}' if unit else ''}")
-    print()
+        lines.append(f"    Answer with {question['decimals']} decimals{f' in {unit}' if unit else ''}")
+    return "\n".join(lines)
 
 
-def print_key(question: dict) -> None:
+def key_text(question: dict) -> str:
     """The answer key with everything that a comparison needs."""
-    print(question["id"])
+    lines = [question["id"]]
     if question["type"] == "choice":
-        correct = next(option for option in question["options"] if option["correct"])
-        print(f"    {correct['text']}")
+        for option in question["options"]:
+            mark = "correct" if option["correct"] else "wrong"
+            lines.append(f"    {mark}: {option['text']} ({option['feedback']})")
     elif question["type"] == "number":
-        print(f"    {question['answer']} (tolerance {question['tolerance']})")
+        lines.append(f"    {question['answer']} (tolerance {question['tolerance']})")
         for slip in question.get("slips", []):
-            print(f"    typical slip {slip['value']}: {slip['feedback']}")
+            lines.append(f"    typical slip {slip['value']}: {slip['feedback']}")
     else:
         for criterion in question["rubric"]:
-            print(f"    {criterion['points']} points: {criterion['criterion']}")
-        print(f"    Model answer: {question['model_answer']}")
-    print(f"    Because: {question['explanation']}\n")
+            lines.append(f"    {criterion['points']} points: {criterion['criterion']}")
+        lines.append(f"    Model answer: {question['model_answer']}")
+    lines += [f"    Hint: {hint}" for hint in question["hints"]]
+    lines.append(f"    Because: {question['explanation']}")
+    return "\n".join(lines)
+
+
+def sheet(folder: Path, *, key: bool = False) -> str:
+    """The complete quiz of a package, without or with the answers."""
+    quiz = json.loads((folder / "quiz.json").read_text(encoding="utf-8"))
+    write = key_text if key else question_text
+    return "\n\n".join(write(question) for question in quiz["questions"]) + "\n"
 
 
 def main() -> int:
@@ -51,12 +59,7 @@ def main() -> int:
     parser.add_argument("folder", type=Path, help="package folder")
     parser.add_argument("--key", action="store_true", help="print the answer key instead")
     options = parser.parse_args()
-    quiz = json.loads((options.folder / "quiz.json").read_text(encoding="utf-8"))
-    for question in quiz["questions"]:
-        if options.key:
-            print_key(question)
-        else:
-            print_question(question)
+    print(sheet(options.folder, key=options.key))
     return 0
 
 

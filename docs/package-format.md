@@ -227,7 +227,7 @@ output: html_document
 | :-- | :-- | :-- |
 | Worked step | `{r prepare-data}` | Complete code that the learner runs, reads and changes. At least three. |
 | Task | `{r women-and-men, exercise=TRUE, eval=FALSE}` | Code with blanks (`____`) that the learner completes. Two to five. |
-| Own data | `{r own-data, own_data=TRUE, eval=FALSE}` | The complete analysis with places for a file path and names of variables. Exactly one, at the end. It contains the line `my_file <- "..."`, in which the application enters the file that the learner chooses. |
+| Own data | `{r own-data, own_data=TRUE, eval=FALSE}` | The complete analysis with places for a file path and names of variables. Exactly one, at the end. It contains the line `my_file <- "..."`, in which the application enters the file that the learner chooses. As delivered, it uses a file of the practice, so that it runs at once. |
 
 `fig.width` and `fig.height` set the size of a plot in inches, `fig.alt` describes it.
 

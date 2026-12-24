@@ -10,6 +10,10 @@
 
 TODO What each state variable means, what each experiment is meant to show, and what to ask while the learner explores.
 
+## R practice
+
+- **TODO typical error in a task.** What the learner sees, for example a message of R or an unexpected number. What helps: TODO.
+
 ## Limits
 
 - TODO what the package leaves open, and which follow-up topic covers it.

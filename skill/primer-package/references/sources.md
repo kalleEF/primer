@@ -8,8 +8,22 @@
 | Methods paper | `methods` | Reasoning, assumptions, limits | The original paper and the most cited later discussion |
 | Teaching resource | `teaching`, `software` | Proven explanations, worked examples | Tutorial papers, university notes, documentation of R packages or Stata commands |
 | Application | `application`, `policy` | Use in practice | Peer-reviewed studies, reports, guidelines, decisions |
+| Data | `data` | Data of the R practice | See `r-practice.md` |
 
-Each kind has to be present with at least one source that was read. 6 to 12 sources in total keep a package focused. A source earns its place by a role that no other source fills.
+Each of the first four kinds has to be present with at least one source that was read. 6 to 12 sources in total keep a package focused. A source earns its place by a role that no other source fills.
+
+## Important sources
+
+Set `key` to `true` for every source without which the package would not be trustworthy:
+
+- the original paper of a method that the package teaches,
+- the source behind a definition,
+- the writing of each side of a disputed point,
+- the source on which an answer key rests.
+
+An important source has to be read in its full text, at least in the relevant parts. The learner cannot notice what an abstract leaves out. As long as one is missing, the package stays in preparation, and the app names the missing text. The validator also locks a package in which a definition, a position, or a statement of the explainer, the practice or an answer key rests on an abstract.
+
+Mark a source as important because of its role. Taking the mark away to unlock a package would defeat its purpose. If the package can do without the source, remove the content that needs it.
 
 ## Order of work
 
@@ -22,7 +36,7 @@ Each kind has to be present with at least one source that was read. 6 to 12 sour
 
 Record in `read` what you have opened: `full_text`, `part`, `abstract` or `not_read`.
 
-- **Open versions.** OpenAlex lists them under `open_access`. PubMed Central delivers complete articles through its E-utilities (`efetch.fcgi?db=pmc&id=...`), which is more reliable than a rendered page.
+- **Open versions.** `check_refs.py` lists the free copies of every source that you have not read yet, for example manuscripts in the repository of a university. PubMed Central delivers complete articles through its E-utilities (`efetch.fcgi?db=pmc&id=...`), which is more reliable than a rendered page.
 - **Versions differ.** Page numbers of a working paper do not match the published article. Name sections or equation numbers, and state the version if it is not the published one.
 - **Numbers need the original.** A tool that summarises web pages is fine for orientation. Read figures from tables in the raw page or file, for example through a browser tool that returns the table itself.
 - **Quote the source that says it.** If a paper reports a finding of another paper, open the other one or name both.
@@ -31,11 +45,11 @@ Keep the texts you have read in the work folder. The support check needs them ag
 
 ## Closed sources
 
-Ask for PDFs once and together. Say for each file what it would add. Continue with open sources in the meantime. What happens without the PDF:
+Ask for the texts once and together, after you have looked for open versions. Give for each one the full reference with its link and say what it is needed for. Continue with the open sources in the meantime. What happens without a text:
 
-- The abstract states the point clearly: use it with `basis: abstract`. The app shows this to the learner.
-- The point needs the full text: find an open source for it, or leave the statement out.
-- The source is important for the field: list it with `read: not_read` as further reading.
+- **An important source:** finish everything else, deliver the package in preparation, and say which texts are missing. The app lists them with a request that the learner can copy. As soon as they arrive, read them, check every statement that rests on them, and start the review.
+- **Any other source, and its abstract states the point clearly:** use it with `basis: abstract` in the real-world example. The app shows this to the learner.
+- **A source that only deserves a mention:** list it with `read: not_read` as further reading.
 
 ## Copyright
 
