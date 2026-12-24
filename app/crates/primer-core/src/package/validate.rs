@@ -30,6 +30,7 @@ static TOY_NETWORK: LazyLock<Regex> = LazyLock::new(|| {
     pattern(concat!(
         r"(?i)<script\b[^>]*\ssrc\s*=|<(?:link|iframe|object|embed|base)\b|@import\b|\bfetch\s*\(|",
         r"\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bimportScripts\b|\bimport\s*\(|\bsendBeacon\b|",
+        r"RTCPeerConnection\b|\bWebTransport\b|",
         r#"<(?:img|audio|video|source)\b[^>]*\ssrc\s*=\s*["']?(?:https?:)?//|"#,
         r#"\burl\(\s*["']?(?:https?:)?//"#,
     ))

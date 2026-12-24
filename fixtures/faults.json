@@ -98,6 +98,7 @@
     {"name": "a rubric with one criterion", "expect": ["rubric"], "edits": [{"file": "quiz.json", "unset": ["questions", 2, "rubric", 1]}]},
     {"name": "no hints", "expect": ["hints"], "edits": [{"file": "quiz.json", "set": ["questions", 0, "hints"], "value": []}]},
     {"name": "a script from the network", "expect": ["toy-network"], "edits": [{"file": "toy/index.html", "find": "<script id=\"toy-model\">", "replace": "<script src=\"https://example.org/x.js\"></script>\n<script id=\"toy-model\">"}]},
+    {"name": "a direct connection to another computer", "expect": ["toy-network"], "edits": [{"file": "toy/index.html", "find": "update();\n</script>", "replace": "update();\nnew webkitRTCPeerConnection();\n</script>"}]},
     {"name": "a request to the network", "expect": ["toy-network"], "edits": [{"file": "toy/index.html", "find": "update();\n</script>", "replace": "update();\nfetch(\"data.json\");\n</script>"}]},
     {"name": "no calculation script", "expect": ["toy-model"], "edits": [{"file": "toy/index.html", "find": "globalThis.toyModel", "replace": "const other"}]},
     {"name": "an R script without data.table", "expect": ["practice-code", "toy-model"], "edits": [{"file": "toy/toy.R", "find": "library(data.table)", "replace": "library(dplyr)"}]},

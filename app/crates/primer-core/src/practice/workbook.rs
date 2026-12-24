@@ -5,19 +5,23 @@ use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
-/// Code and results of the learner for one package.
+/// Code and results of the learner for one package. Missing fields take their default value, so the
+/// file stays readable when the program gets new ones.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Workbook {
     /// Code cells that the learner has changed, by label.
-    #[serde(default)]
     pub code: BTreeMap<String, Change>,
     /// Tasks that the learner has tried, by label.
-    #[serde(default)]
     pub tasks: BTreeMap<String, Attempt>,
+    /// Content of an imported package whose code the learner has allowed to run.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub trusted: Option<String>,
 }
 
 /// Changed code of a cell.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Change {
     /// Code of the learner.
     pub text: String,
@@ -27,6 +31,7 @@ pub struct Change {
 
 /// Work on a task.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Attempt {
     /// Number of checks.
     pub checks: u32,
@@ -134,5 +139,8 @@ mod tests {
             serde_json::from_str::<Workbook>(&text).expect("readable"),
             book
         );
+        let older: Workbook =
+            serde_json::from_str(r#"{"tasks": {"a": {"checks": 1}}}"#).expect("readable");
+        assert_eq!(older.attempt("a").checks, 1);
     }
 }

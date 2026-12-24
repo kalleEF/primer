@@ -4,7 +4,7 @@
 //! therefore has no field for it.
 
 use crate::markdown::render_fragment;
-use crate::package::{Package, Part, Question, QuestionKind, QuestionSet};
+use crate::package::{Package, Part, Question, QuestionKind, QuestionSet, checksum};
 use crate::progress::History;
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
@@ -146,15 +146,26 @@ pub struct Outcome {
     pub at: Timestamp,
 }
 
-/// Text answer that has not been marked yet.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+/// Input that has not been submitted, or a text answer that waits for its marking.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Draft {
-    /// Text in the learner's own words.
+    /// Identifier of the chosen option, or number or text as typed.
     pub text: String,
-    /// Confidence before the result was shown.
-    pub confidence: Confidence,
+    /// Confidence, once the learner has chosen one.
+    pub confidence: Option<Confidence>,
     /// Whether the learner has opened the rubric. From then on the text is fixed.
     pub revealed: bool,
+}
+
+/// Free recall at the start of a refresher.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Recall {
+    /// What the learner remembers.
+    pub text: String,
+    /// Whether the learner has compared it with the goals. From then on the text is fixed.
+    pub compared: bool,
 }
 
 /// Question within a session.
@@ -162,11 +173,15 @@ pub struct Draft {
 pub struct Item {
     /// Identifier of the question.
     pub question: String,
+    /// Checksum of everything that decides about the answer. It shows whether a new version of the
+    /// package has changed the question.
+    #[serde(default)]
+    pub form: String,
     /// Options in the order in which they are shown.
     pub options: Vec<String>,
     /// Number of hints the learner has opened.
     pub hints: usize,
-    /// Text answer that waits for its marking.
+    /// Input that has not been submitted or marked yet.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub draft: Option<Draft>,
     /// Result, once the question has been answered.
@@ -186,6 +201,9 @@ pub struct Session {
     pub mode: Mode,
     /// Start of the session.
     pub started: Timestamp,
+    /// Free recall of a refresher.
+    #[serde(default)]
+    pub recall: Recall,
     /// Questions in order.
     pub items: Vec<Item>,
 }
@@ -208,8 +226,11 @@ pub enum AnswerError {
     /// The input is not a number.
     #[error("Please enter a number, for example 0.25 or 0,25.")]
     NotANumber,
-    /// The text is empty.
-    #[error("Please write an answer first.")]
+    /// The input can be a whole number with a separator for thousands or a decimal number.
+    #[error("Your input can mean {0} or {1}. Please enter one of them.")]
+    Ambiguous(String, String),
+    /// Text or confidence is missing.
+    #[error("Please write an answer and say how sure you are.")]
     Empty,
     /// The marking does not match the rubric.
     #[error("The marking does not match the rubric.")]
@@ -240,6 +261,7 @@ impl Session {
                 rng.shuffle(&mut options);
                 Item {
                     question: question.id.clone(),
+                    form: form(question),
                     options,
                     hints: 0,
                     draft: None,
@@ -253,6 +275,7 @@ impl Session {
             version: package.manifest.version.clone(),
             mode,
             started: Timestamp::now(),
+            recall: Recall::default(),
             items,
         }
     }
@@ -262,15 +285,16 @@ impl Session {
         self.items.iter().all(|item| item.outcome.is_some())
     }
 
-    /// Whether the session still fits the package: same version, all questions present.
+    /// Whether the session still fits the package. A new version that leaves the questions as they
+    /// are does not interrupt it.
     pub fn fits(&self, package: &Package) -> bool {
         self.package == package.manifest.id
-            && self.version == package.manifest.version
             && !self.items.is_empty()
-            && self
-                .items
-                .iter()
-                .all(|item| package.question(&item.question).is_some())
+            && self.items.iter().all(|item| {
+                package
+                    .question(&item.question)
+                    .is_some_and(|question| form(question) == item.form)
+            })
     }
 
     /// Opens the next hint of an unanswered question and returns the number of open hints.
@@ -298,12 +322,39 @@ impl Session {
             .ok_or(AnswerError::UnknownQuestion)?;
         let item = self.open_item(question)?;
         let outcome = mark(definition, answer, confidence)?;
+        item.draft = None;
         Ok(item.outcome.insert(outcome))
+    }
+
+    /// Keeps what the learner has entered so far.
+    pub fn keep_draft(
+        &mut self,
+        question: &str,
+        text: String,
+        confidence: Option<Confidence>,
+    ) -> Result<(), AnswerError> {
+        let item = self.open_item(question)?;
+        if item.draft.as_ref().is_some_and(|draft| draft.revealed) {
+            return Err(AnswerError::Revealed);
+        }
+        item.draft = Some(Draft {
+            text,
+            confidence,
+            revealed: false,
+        });
+        Ok(())
+    }
+
+    /// Keeps what the learner remembers. After the comparison with the goals, the text is fixed.
+    pub fn keep_recall(&mut self, text: String, compared: bool) {
+        if !self.recall.compared {
+            self.recall = Recall { text, compared };
+        }
     }
 
     /// Stores a text answer until it is marked. With `reveal`, the learner is going to mark it
     /// and may see the rubric; the text is fixed from then on.
-    pub fn draft(
+    pub fn submit_text(
         &mut self,
         package: &Package,
         question: &str,
@@ -327,7 +378,7 @@ impl Session {
         }
         item.draft = Some(Draft {
             text: text.to_owned(),
-            confidence,
+            confidence: Some(confidence),
             revealed: reveal,
         });
         Ok(())
@@ -345,10 +396,11 @@ impl Session {
             .ok_or(AnswerError::UnknownQuestion)?;
         let item = self.open_item(question)?;
         let draft = item.draft.as_ref().ok_or(AnswerError::Empty)?;
+        let confidence = draft.confidence.ok_or(AnswerError::Empty)?;
         let score = rubric_score(definition, &marking)?;
         let outcome = Outcome {
             answer: Answer::Text(draft.text.clone()),
-            confidence: draft.confidence,
+            confidence,
             score,
             correct: score >= TEXT_CORRECT_FROM,
             slip: None,
@@ -371,6 +423,24 @@ impl Session {
             Ok(item)
         }
     }
+}
+
+/// Checksum of everything that decides about the answer to a question. Explanations, feedback and
+/// hints may change without ending a session.
+fn form(question: &Question) -> String {
+    let options: Vec<_> = question
+        .options
+        .iter()
+        .flatten()
+        .map(|option| (&option.id, &option.text, option.correct))
+        .collect();
+    let decisive = (
+        &question.prompt,
+        options,
+        (question.answer, question.tolerance, &question.unit),
+        &question.rubric,
+    );
+    checksum(&serde_json::to_vec(&decisive).unwrap_or_default())
 }
 
 /// Questions of the first quiz, in the order chosen by the author.
@@ -472,8 +542,7 @@ fn mark(
             option.ok_or(AnswerError::UnknownOption)?.correct
         }
         (Answer::Number(input), QuestionKind::Number) => {
-            let value =
-                parse_number(input, question.unit.as_deref()).ok_or(AnswerError::NotANumber)?;
+            let value = parse_number(input, question.unit.as_deref(), question.decimals)?;
             let expected = question.answer.ok_or(AnswerError::WrongType)?;
             let tolerance = question.tolerance.ok_or(AnswerError::WrongType)?;
             let correct = within(value, expected, tolerance);
@@ -525,51 +594,69 @@ fn rubric_score(question: &Question, marking: &Marking) -> Result<f64, AnswerErr
 }
 
 /// Reads a number as people type it: decimal comma or point, Unicode minus, spaces, a percent
-/// sign, the unit, or a simple fraction such as `2/3`.
+/// sign, the unit, a simple fraction such as `2/3`, or a full stop at the end.
 ///
-/// If the question has no percent unit, `17 %` is read as `0.17`.
-pub fn parse_number(input: &str, unit: Option<&str>) -> Option<f64> {
-    let mut text: String = input
-        .trim()
-        .chars()
-        .filter(|character| !character.is_whitespace())
-        .map(|character| {
-            if matches!(character, '\u{2212}' | '\u{2013}') {
-                '-'
-            } else {
-                character
-            }
-        })
-        .collect();
-    let compact_unit: String = unit
-        .unwrap_or("")
-        .chars()
-        .filter(|character| !character.is_whitespace())
-        .collect();
-    if compact_unit != "%"
-        && !compact_unit.is_empty()
-        && let Some(position) = text.to_lowercase().rfind(&compact_unit.to_lowercase())
-        && text.is_char_boundary(position)
-        && position > 0
-    {
-        text.truncate(position);
+/// If the question has no unit, `17 %` is read as `0.17`. `5,000` can be five thousand or five, so
+/// the learner is asked, unless the question wants three decimals.
+pub fn parse_number(
+    input: &str,
+    unit: Option<&str>,
+    decimals: Option<u8>,
+) -> Result<f64, AnswerError> {
+    let compact = |text: &str| -> String {
+        text.chars()
+            .filter(|character| !character.is_whitespace())
+            .map(|character| match character {
+                '\u{2212}' | '\u{2013}' => '-',
+                other => other,
+            })
+            .collect()
+    };
+    let unit = compact(unit.unwrap_or("")).to_lowercase();
+    let mut text = compact(input).to_lowercase();
+    if let Some(rest) = text.strip_suffix('.') {
+        text.truncate(rest.len());
     }
-    let percent = text.ends_with('%');
-    if percent {
-        text.pop();
+    let mut percent = false;
+    if let Some(rest) = text.strip_suffix('%') {
+        text.truncate(rest.len());
+        percent = unit.is_empty();
+    } else if let Some(rest) = text.strip_suffix(&unit) {
+        text.truncate(rest.len());
+    }
+    if let Some((whole, fraction)) = text.split('/').find_map(two_readings)
+        && decimals != Some(3)
+    {
+        let places = usize::from(decimals.unwrap_or(2));
+        return Err(AnswerError::Ambiguous(
+            whole.to_string(),
+            format!("{fraction:.places$}"),
+        ));
     }
     let value = match text.split_once('/') {
-        Some((above, below)) => {
-            let below = plain_number(below)?;
-            (below != 0.0).then_some(plain_number(above)? / below)?
-        }
-        None => plain_number(&text)?,
+        Some((above, below)) => plain_number(above)
+            .zip(plain_number(below).filter(|below| *below != 0.0))
+            .map(|(above, below)| above / below),
+        None => plain_number(&text),
     };
-    Some(if percent && compact_unit != "%" {
-        value / 100.0
-    } else {
-        value
-    })
+    value
+        .map(|value| if percent { value / 100.0 } else { value })
+        .ok_or(AnswerError::NotANumber)
+}
+
+/// Recognises inputs such as `5,000` or `1.234` and returns both readings.
+fn two_readings(text: &str) -> Option<(f64, f64)> {
+    let digits = |text: &str| text.bytes().all(|byte| byte.is_ascii_digit());
+    let (before, after) = text.split_once([',', '.'])?;
+    let whole = before.trim_start_matches(['+', '-']);
+    let grouped = (1..=3).contains(&whole.len())
+        && !whole.starts_with('0')
+        && after.len() == 3
+        && digits(whole)
+        && digits(after);
+    grouped
+        .then(|| plain_number(&format!("{before}{after}")).zip(plain_number(text)))
+        .flatten()
 }
 
 fn plain_number(text: &str) -> Option<f64> {
@@ -961,6 +1048,7 @@ mod tests {
 
     #[test]
     fn numbers_are_read_as_people_type_them() {
+        let parse_number = |input: &str| parse_number(input, None, None).ok();
         let cases = [
             ("0.25", 0.25),
             ("0,25", 0.25),
@@ -975,29 +1063,54 @@ mod tests {
             ("2/3", 2.0 / 3.0),
             ("17%", 0.17),
             ("17 %", 0.17),
+            ("0.18.", 0.18),
+            ("0,125", 0.125),
+            ("12.", 12.0),
         ];
         for (input, expected) in cases {
-            let value =
-                parse_number(input, None).unwrap_or_else(|| panic!("{input} should be a number"));
+            let value = parse_number(input).unwrap_or_else(|| panic!("{input} should be a number"));
             assert!(
                 (value - expected).abs() < 1e-12,
                 "{input} was read as {value}"
             );
         }
-        for input in ["", "abc", "1/0", "12abc", "--2", "%"] {
-            assert_eq!(parse_number(input, None), None, "{input}");
+        for input in ["", ".", "abc", "1/0", "12abc", "--2", "%", "3 people"] {
+            assert_eq!(parse_number(input), None, "{input}");
         }
     }
 
     #[test]
     fn units_are_ignored() {
-        assert_eq!(parse_number("12 %", Some("%")), Some(12.0));
-        assert_eq!(parse_number("12", Some("%")), Some(12.0));
+        let points = Some("percentage points");
+        for (input, unit) in [
+            ("3 %", Some("%")),
+            ("3", Some("%")),
+            ("3 percentage points", points),
+            ("3 Percentage Points.", points),
+            ("3 %", points),
+            ("3", points),
+        ] {
+            assert_eq!(parse_number(input, unit, None), Ok(3.0), "{input}");
+        }
+    }
+
+    #[test]
+    fn a_separator_with_two_meanings_is_questioned() {
+        let ambiguous = |whole: &str, fraction: &str| {
+            Err(AnswerError::Ambiguous(whole.into(), fraction.into()))
+        };
+        assert_eq!(parse_number("5,000", None, Some(0)), ambiguous("5000", "5"));
         assert_eq!(
-            parse_number("3 percentage points", Some("percentage points")),
-            Some(3.0)
+            parse_number("-1.234", None, Some(2)),
+            ambiguous("-1234", "-1.23")
         );
-        assert_eq!(parse_number("3", Some("percentage points")), Some(3.0));
+        assert_eq!(
+            parse_number("5,000/2", None, None),
+            ambiguous("5000", "5.00")
+        );
+        assert_eq!(parse_number("1.234", None, Some(3)), Ok(1.234));
+        assert_eq!(parse_number("12,34", None, Some(0)), Ok(12.34));
+        assert_eq!(parse_number("5000", None, Some(0)), Ok(5000.0));
     }
 
     #[test]

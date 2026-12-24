@@ -1,5 +1,6 @@
 //! Comparison of the learner's results with the expected ones.
 
+use crate::markdown::render_fragment;
 use crate::package::{Check, Task};
 use serde::{Deserialize, Serialize};
 
@@ -27,8 +28,12 @@ pub struct Judgement {
 pub struct CheckResult {
     /// Whether the result is right.
     pub passed: bool,
-    /// Explanation for the learner.
-    pub message: String,
+    /// What the check has found.
+    pub result: String,
+    /// What helps the learner, as HTML.
+    pub advice: Option<String>,
+    /// Expression whose value was compared.
+    pub expression: String,
 }
 
 /// Compares the calculated numbers with the expected ones.
@@ -46,40 +51,41 @@ pub fn judge(task: &Task, calculated: &[Calculated]) -> Judgement {
 }
 
 fn compare(check: &Check, calculated: Option<&Calculated>) -> CheckResult {
-    let label = &check.label;
+    let Check {
+        label, tolerance, ..
+    } = check;
+    let answer = |passed, result, advice: Option<&str>| CheckResult {
+        passed,
+        result,
+        advice: advice.map(|text| render_fragment(text).html),
+        expression: check.value.clone(),
+    };
     let value = match calculated {
         Some(Calculated::Value(value)) if value.is_finite() => *value,
-        Some(Calculated::Problem(problem)) => {
-            return CheckResult {
-                passed: false,
-                message: format!(
-                    "{label}: the check needs {}. R says: {problem}",
-                    check.needs
-                ),
+        other => {
+            let reason = match other {
+                Some(Calculated::Problem(problem)) => format!(" R says: {problem}"),
+                _ => String::new(),
             };
-        }
-        _ => {
-            return CheckResult {
-                passed: false,
-                message: format!("{label}: the check needs {}.", check.needs),
-            };
+            return answer(
+                false,
+                format!("{label} could not be calculated.{reason}"),
+                Some(&format!("The check needs {}.", check.needs)),
+            );
         }
     };
-    let close = |target: f64| (value - target).abs() <= check.tolerance;
-    let shown = number(value, check.tolerance);
+    let close = |target: f64| (value - target).abs() <= *tolerance;
+    let shown = number(value, *tolerance);
     if close(check.expected) {
-        return CheckResult {
-            passed: true,
-            message: format!("{label} is {shown}."),
-        };
+        return answer(true, format!("{label} is {shown}."), None);
     }
-    let slip = check.slips.iter().flatten().find(|slip| close(slip.value));
-    CheckResult {
-        passed: false,
-        message: match slip {
-            Some(slip) => format!("{label} is {shown}. {}", slip.feedback),
-            None => format!("{label} is {shown}. This is not the expected value."),
-        },
+    match check.slips.iter().flatten().find(|slip| close(slip.value)) {
+        Some(slip) => answer(false, format!("{label} is {shown}."), Some(&slip.feedback)),
+        None => answer(
+            false,
+            format!("{label} is {shown}. This is not the expected value."),
+            None,
+        ),
     }
 }
 
@@ -118,8 +124,9 @@ mod tests {
             &[Calculated::Value(-0.22893), Calculated::Value(12.4)],
         );
         assert!(judgement.passed);
-        assert_eq!(judgement.checks[0].message, "C for women is −0.2289.");
-        assert_eq!(judgement.checks[1].message, "Mean is 12.4.");
+        assert_eq!(judgement.checks[0].result, "C for women is −0.2289.");
+        assert_eq!(judgement.checks[1].result, "Mean is 12.4.");
+        assert_eq!(judgement.checks[1].expression, "m");
     }
 
     #[test]
@@ -129,12 +136,13 @@ mod tests {
             &[Calculated::Value(-0.2152), Calculated::Value(20.0)],
         );
         assert!(!judgement.passed);
+        assert_eq!(judgement.checks[0].result, "C for women is −0.2152.");
         assert_eq!(
-            judgement.checks[0].message,
-            "C for women is −0.2152. The weights are missing."
+            judgement.checks[0].advice.as_deref(),
+            Some("<p>The weights are missing.</p>\n")
         );
         assert_eq!(
-            judgement.checks[1].message,
+            judgement.checks[1].result,
             "Mean is 20.0. This is not the expected value."
         );
     }
@@ -144,13 +152,14 @@ mod tests {
         let problem = Calculated::Problem("object 'x' not found".into());
         let judgement = judge(&task(), &[problem]);
         assert_eq!(
-            judgement.checks[0].message,
-            "C for women: the check needs a table `x`. R says: object 'x' not found"
+            judgement.checks[0].result,
+            "C for women could not be calculated. R says: object 'x' not found"
         );
         assert_eq!(
-            judgement.checks[1].message,
-            "Mean: the check needs a number `m`."
+            judgement.checks[0].advice.as_deref(),
+            Some("<p>The check needs a table <code>x</code>.</p>\n")
         );
+        assert_eq!(judgement.checks[1].result, "Mean could not be calculated.");
     }
 
     #[test]

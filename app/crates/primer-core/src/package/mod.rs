@@ -14,14 +14,15 @@ pub use load::{FILES, FORMAT_VERSION, IGNORED_FILES, MAX_FILE_BYTES, MAX_PACKAGE
 pub use missing::MissingSource;
 pub use model::*;
 pub use release::Release;
+pub(crate) use seal::checksum;
 pub use seal::{Seal, SealDifference};
 pub use validate::{Stage, validate_folder};
 
 use crate::markdown::Rendered;
 use crate::practice::Practice;
 use serde::Serialize;
-use std::fmt;
 use std::path::PathBuf;
+use std::{fmt, fs, io};
 
 /// A package that was read completely and whose references fit together.
 #[derive(Debug, Clone)]
@@ -58,6 +59,8 @@ pub struct Package {
     pub content: String,
     /// Comparison of the files with their checksums.
     pub seal: Seal,
+    /// Checksum of every file at the time of reading.
+    checksums: seal::Checksums,
 }
 
 impl Package {
@@ -94,6 +97,19 @@ impl Package {
                     .strip_suffix(".csv")
                     .is_some_and(|stem| !stem.is_empty())
         })
+    }
+
+    /// Reads a file of the package. A file that has changed since the package was read is an error,
+    /// so nothing is shown or calculated that the release does not cover.
+    pub fn read(&self, name: &str) -> io::Result<Vec<u8>> {
+        let content = fs::read(self.folder.join(name))?;
+        if self.checksums.get(name) == Some(&checksum(&content)) {
+            return Ok(content);
+        }
+        Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!("{name} has changed. Look for new packages to restore it."),
+        ))
     }
 
     /// Finds a question by its identifier.
@@ -145,10 +161,10 @@ pub struct Issue {
 }
 
 impl Issue {
-    /// Whether the issue only says that an important source is missing. Such a package is locked and
+    /// Whether the issue only says that an important text is missing. Such a package is locked and
     /// otherwise fine.
     pub fn is_lock(&self) -> bool {
-        matches!(self.code, IssueCode::MissingFullText | IssueCode::SourceMix)
+        self.code == IssueCode::MissingFullText
     }
 
     /// Creates an issue.

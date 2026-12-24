@@ -117,7 +117,7 @@ impl Package {
         let checksums = seal::checksums(&files);
         let seal = seal::compare(&checksums, parsed.seal.as_ref());
 
-        let Some(package) = assemble(folder, parsed, seal, seal::content(&checksums)) else {
+        let Some(package) = assemble(folder, parsed, seal, checksums) else {
             return Err(issues);
         };
         if issues.is_empty() {
@@ -180,7 +180,12 @@ fn check_id(id: &str, folder: &Path, issues: &mut Vec<Issue>) {
     }
 }
 
-fn assemble(folder: &Path, parsed: Parsed, seal: Seal, content: String) -> Option<Package> {
+fn assemble(
+    folder: &Path,
+    parsed: Parsed,
+    seal: Seal,
+    checksums: seal::Checksums,
+) -> Option<Package> {
     Some(Package {
         folder: folder.to_owned(),
         manifest: parsed.manifest?,
@@ -196,8 +201,9 @@ fn assemble(folder: &Path, parsed: Parsed, seal: Seal, content: String) -> Optio
         practice: parsed.practice?,
         verification: parsed.verification?,
         reviews: parsed.reviews,
-        content,
+        content: seal::content(&checksums),
         seal,
+        checksums,
     })
 }
 

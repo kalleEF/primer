@@ -47,6 +47,7 @@ pub struct Message {
 
 /// Conversation about one package.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Conversation {
     /// Version of the package the tutor was instructed with.
     pub version: String,
@@ -54,9 +55,23 @@ pub struct Conversation {
     pub session: Option<Uuid>,
     /// All messages in order.
     pub messages: Vec<Message>,
+    /// Number of messages at the beginning that the tutor no longer knows.
+    pub forgotten: usize,
 }
 
 impl Conversation {
+    /// Lets the tutor forget everything so far, because a new quiz or refresher asks questions whose
+    /// answers the tutor has discussed. The learner still sees the messages.
+    pub fn forget(&mut self) {
+        self.session = None;
+        self.forgotten = self.messages.len();
+    }
+
+    /// Messages that a new session has to know.
+    pub fn known(&self) -> &[Message] {
+        &self.messages[self.forgotten.min(self.messages.len())..]
+    }
+
     /// Session to continue, if it was started with the same version of the package.
     pub fn resumable(&self, version: &str) -> Option<Uuid> {
         self.session.filter(|_| self.version == version)

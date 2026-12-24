@@ -1,11 +1,14 @@
 //! Location of the learner's data and safe writing of files.
 
+use crate::library::Shelves;
 use crate::quiz::Mode;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
+use std::thread;
+use std::time::Duration;
 
 /// Folder with all data of the application.
 #[derive(Debug, Clone)]
@@ -67,14 +70,18 @@ impl DataFolder {
             .join(format!("{package}.json"))
     }
 
-    /// Copy of the repository on GitHub.
-    pub fn library(&self) -> PathBuf {
-        self.root.join("library")
+    /// Folders in which packages lie.
+    pub fn shelves(&self) -> Shelves {
+        Shelves {
+            library: self.root.join("library"),
+            kept: self.root.join("kept"),
+            imported: self.root.join("imported"),
+        }
     }
 
-    /// Packages imported from ZIP files.
-    pub fn imported(&self) -> PathBuf {
-        self.root.join("imported")
+    /// Place for the first fetch of the library until it is complete.
+    pub fn first_fetch(&self) -> PathBuf {
+        self.root.join(".library-new")
     }
 
     /// Empty working folder of the tutor.
@@ -114,12 +121,29 @@ pub fn read_json<T: DeserializeOwned>(path: &Path) -> io::Result<Option<T>> {
     }
 }
 
-/// Deletes a file. A missing file is fine.
-pub fn remove_file(path: &Path) -> io::Result<()> {
-    match fs::remove_file(path) {
-        Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error),
-        _ => Ok(()),
+/// Renames an unreadable file, so that nothing overwrites it. The result is its new place.
+pub fn set_aside(path: &Path) -> io::Result<PathBuf> {
+    let name = path.file_stem().unwrap_or_default().to_string_lossy();
+    let place = (1..)
+        .map(|number| path.with_file_name(format!("{name}.unreadable-{number}.json")))
+        .find(|place| !place.exists())
+        .unwrap_or_else(|| path.to_owned());
+    fs::rename(path, &place)?;
+    Ok(place)
+}
+
+/// Renames a folder. On Windows, a virus scanner can hold new files for a moment, so a refusal is
+/// not final.
+pub fn move_folder(from: &Path, to: &Path) -> io::Result<()> {
+    for _ in 0..20 {
+        match fs::rename(from, to) {
+            Err(error) if error.kind() == io::ErrorKind::PermissionDenied => {
+                thread::sleep(Duration::from_millis(100));
+            }
+            result => return result,
+        }
     }
+    fs::rename(from, to)
 }
 
 #[cfg(test)]
@@ -143,8 +167,6 @@ mod tests {
                 .count(),
             1
         );
-        remove_file(&path).expect("removable");
-        remove_file(&path).expect("missing is fine");
     }
 
     #[test]
@@ -153,5 +175,11 @@ mod tests {
         let path = folder.path().join("b.json");
         fs::write(&path, "{").expect("writable");
         assert!(read_json::<Vec<u8>>(&path).is_err());
+
+        let place = set_aside(&path).expect("can be renamed");
+        assert!(place.ends_with("b.unreadable-1.json") && !path.exists());
+        fs::write(&path, "[").expect("writable");
+        let place = set_aside(&path).expect("can be renamed");
+        assert!(place.ends_with("b.unreadable-2.json"));
     }
 }

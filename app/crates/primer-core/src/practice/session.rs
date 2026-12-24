@@ -3,7 +3,7 @@
 use super::tasks::Calculated;
 use super::worksheet::{StepKind, Worksheet};
 use serde::Deserialize;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 /// Script that R runs. It carries out the commands of [`Command`] and answers with [`Report`].
@@ -27,7 +27,12 @@ pub enum Report {
         /// Folder of the installation.
         home: String,
     },
-    /// Printed text.
+    /// Printed text up to this position in its file comes before the next report.
+    Printed {
+        /// Number of bytes.
+        size: u64,
+    },
+    /// Text of a program that R has started, or text that the code printed past the file.
     Text {
         /// The text.
         text: String,
@@ -66,6 +71,8 @@ pub enum Report {
     Done {
         /// Whether the code ran without an error.
         ok: bool,
+        /// Whether the code changed something in the common workspace that was there before.
+        touched: bool,
     },
 }
 
@@ -89,13 +96,24 @@ pub enum Command<'a> {
         width: f64,
         /// Height of plots in inches.
         height: f64,
+        /// Whether the objects of the cell stay out of the common workspace.
+        own_area: bool,
+        /// Whether the code is the one of the package. The learner's own code may do more.
+        delivered: bool,
+        /// Name of the file for printed text.
+        text: &'a str,
     },
-    /// Calculates the expressions in the value file of a cell.
+    /// Calculates the expressions in the value file of the cell that ran last.
     Values(&'a str),
     /// Asks for the versions of packages.
     Packages(&'a [String]),
     /// Installs packages from CRAN.
-    Install(&'a [String]),
+    Install {
+        /// Names of the packages.
+        packages: &'a [String],
+        /// Name of the file for printed text.
+        text: &'a str,
+    },
 }
 
 impl Command<'_> {
@@ -106,10 +124,19 @@ impl Command<'_> {
                 cell,
                 width,
                 height,
-            } => format!("run {cell} {width} {height}\n"),
+                own_area,
+                delivered,
+                text,
+            } => {
+                let area = if *own_area { "own" } else { "shared" };
+                let origin = if *delivered { "delivered" } else { "changed" };
+                format!("run {cell} {width} {height} {area} {origin} {text}\n")
+            }
             Self::Values(cell) => format!("values {cell}\n"),
             Self::Packages(names) => format!("packages {}\n", names.join(",")),
-            Self::Install(names) => format!("install {}\n", names.join(",")),
+            Self::Install { packages, text } => {
+                format!("install {} {text}\n", packages.join(","))
+            }
         }
     }
 }
@@ -152,25 +179,66 @@ pub fn newest_first(mut installations: Vec<PathBuf>) -> Vec<PathBuf> {
     installations
 }
 
-/// Steps that have run in the current R session, with the code they had.
+/// What has run in the current R session.
+///
+/// Worked steps share a workspace. Tasks and the step for own data have a separate one, so their
+/// objects do not get in the way. Such a step can still change a table of an earlier step, because
+/// `:=` works in place. R reports this, and the worked steps then run again before anything uses them.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Trace {
-    steps: Vec<(String, String)>,
+    /// Worked steps whose results are in the workspace, in order.
+    steps: Vec<Ran>,
+    /// Label and code of the steps whose output the learner has on screen.
+    shown: BTreeSet<(String, String)>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Ran {
+    label: String,
+    code: String,
+    /// Whether the step changed results of earlier steps.
+    touched: bool,
 }
 
 impl Trace {
-    /// Notes that a worked step has run. Results of later steps may rest on an older state now, so
-    /// these steps count as not run.
-    pub fn note(&mut self, worksheet: &Worksheet, label: &str, code: &str) {
-        self.forget_from(worksheet, label);
-        self.steps.push((label.to_owned(), code.to_owned()));
+    /// Notes that a step has run without an error.
+    pub fn note(&mut self, worksheet: &Worksheet, label: &str, code: &str, touched: bool) {
+        self.shown.insert((label.to_owned(), code.to_owned()));
+        if worksheet
+            .step(label)
+            .is_some_and(|step| step.kind == StepKind::Worked)
+        {
+            // Results of later steps may rest on an older state now
+            self.forget_from(worksheet, label);
+            self.steps.push(Ran {
+                label: label.to_owned(),
+                code: code.to_owned(),
+                touched,
+            });
+        } else if touched {
+            self.steps.clear();
+        }
     }
 
-    /// Forgets a step and all later ones.
-    pub fn forget_from(&mut self, worksheet: &Worksheet, label: &str) {
-        let position = |label: &str| worksheet.steps().position(|step| step.label == label);
-        let limit = position(label);
-        self.steps.retain(|(known, _)| position(known) < limit);
+    /// Notes that a step has failed. What it did before the error is unknown.
+    pub fn note_failure(&mut self, worksheet: &Worksheet, label: &str, touched: bool) {
+        if touched {
+            self.steps.clear();
+        } else {
+            self.forget_from(worksheet, label);
+        }
+    }
+
+    /// Whether the output of a step with this code is on screen already.
+    pub fn is_shown(&self, label: &str, code: &str) -> bool {
+        self.shown.contains(&(label.to_owned(), code.to_owned()))
+    }
+
+    /// Forgets a worked step and all later ones.
+    fn forget_from(&mut self, worksheet: &Worksheet, label: &str) {
+        let limit = position(worksheet, label);
+        self.steps
+            .retain(|ran| position(worksheet, &ran.label) < limit);
     }
 
     /// Steps that have to run, in order: all worked steps before the wanted one, starting with the
@@ -181,16 +249,24 @@ impl Trace {
         code: &dyn Fn(&str) -> String,
         wanted: &str,
     ) -> Vec<String> {
+        // If this step or a later one has changed earlier results, the wanted step would find them
+        // in another state than the first time
+        let limit = position(worksheet, wanted);
+        let spoiled = self
+            .steps
+            .iter()
+            .any(|ran| ran.touched && position(worksheet, &ran.label) >= limit);
         let mut plan: Vec<String> = Vec::new();
         for step in worksheet
             .steps()
             .take_while(|step| step.label != wanted)
             .filter(|step| step.kind == StepKind::Worked)
         {
-            let known = self
-                .steps
-                .iter()
-                .any(|(label, ran)| *label == step.label && *ran == code(&step.label));
+            let known = !spoiled
+                && self
+                    .steps
+                    .iter()
+                    .any(|ran| ran.label == step.label && ran.code == code(&step.label));
             if !plan.is_empty() || !known {
                 plan.push(step.label.clone());
             }
@@ -198,6 +274,10 @@ impl Trace {
         plan.push(wanted.to_owned());
         plan
     }
+}
+
+fn position(worksheet: &Worksheet, label: &str) -> Option<usize> {
+    worksheet.steps().position(|step| step.label == label)
 }
 
 #[cfg(test)]
@@ -229,9 +309,20 @@ mod tests {
             }
         );
         assert_eq!(
-            read_report(r#"@primer {"type":"text","text":"\u00e4 \"q\"\n"}"#),
-            Report::Text {
+            read_report(r#"@primer {"type":"message","text":"\u00e4 \"q\"\n"}"#),
+            Report::Message {
                 text: "ä \"q\"\n".into()
+            }
+        );
+        assert_eq!(
+            read_report(r#"@primer {"type":"printed","size":12}"#),
+            Report::Printed { size: 12 }
+        );
+        assert_eq!(
+            read_report(r#"@primer {"type":"done","ok":true,"touched":false}"#),
+            Report::Done {
+                ok: true,
+                touched: false
             }
         );
         assert_eq!(
@@ -255,12 +346,19 @@ mod tests {
             cell: "load-data",
             width: 7.0,
             height: 4.3,
+            own_area: true,
+            delivered: false,
+            text: "printed-1.txt",
         };
-        assert_eq!(run.line(), "run load-data 7 4.3\n");
         assert_eq!(
-            Command::Install(&names).line(),
-            "install data.table,rineq\n"
+            run.line(),
+            "run load-data 7 4.3 own changed printed-1.txt\n"
         );
+        let install = Command::Install {
+            packages: &names,
+            text: "printed-2.txt",
+        };
+        assert_eq!(install.line(), "install data.table,rineq printed-2.txt\n");
     }
 
     #[test]
@@ -277,8 +375,8 @@ mod tests {
         let original = |label: &str| sheet.step(label).expect("known").code.clone();
         let mut trace = Trace::default();
         assert_eq!(trace.plan(&sheet, &original, "c"), ["a", "b", "c"]);
-        trace.note(&sheet, "a", &original("a"));
-        trace.note(&sheet, "b", &original("b"));
+        trace.note(&sheet, "a", &original("a"), false);
+        trace.note(&sheet, "b", &original("b"), false);
         assert_eq!(trace.plan(&sheet, &original, "t"), ["t"]);
         assert_eq!(trace.plan(&sheet, &original, "own"), ["c", "own"]);
         assert_eq!(trace.plan(&sheet, &original, "a"), ["a"]);
@@ -294,7 +392,43 @@ mod tests {
         assert_eq!(trace.plan(&sheet, &changed, "t"), ["a", "b", "t"]);
 
         // Running the first step again makes the second one outdated.
-        trace.note(&sheet, "a", &original("a"));
+        trace.note(&sheet, "a", &original("a"), false);
         assert_eq!(trace.plan(&sheet, &original, "t"), ["b", "t"]);
+        assert!(trace.is_shown("b", &original("b")) && !trace.is_shown("b", "b <- 2"));
+    }
+
+    #[test]
+    fn a_changed_workspace_is_built_again() {
+        let sheet = sheet();
+        let original = |label: &str| sheet.step(label).expect("known").code.clone();
+        let fresh = || {
+            let mut trace = Trace::default();
+            trace.note(&sheet, "a", &original("a"), false);
+            trace.note(&sheet, "b", &original("b"), false);
+            trace
+        };
+
+        // A task leaves the workspace alone, or it changes a table in place.
+        let mut trace = fresh();
+        trace.note(&sheet, "t", "x", false);
+        assert_eq!(trace.plan(&sheet, &original, "t"), ["t"]);
+        trace.note(&sheet, "t", "x", true);
+        assert_eq!(trace.plan(&sheet, &original, "t"), ["a", "b", "t"]);
+
+        // A worked step that has changed an earlier table must not work on it twice.
+        let mut trace = fresh();
+        trace.note(&sheet, "c", &original("c"), true);
+        assert_eq!(trace.plan(&sheet, &original, "own"), ["own"]);
+        assert_eq!(trace.plan(&sheet, &original, "c"), ["a", "b", "c"]);
+        assert_eq!(trace.plan(&sheet, &original, "t"), ["a", "b", "t"]);
+
+        let mut trace = fresh();
+        trace.note_failure(&sheet, "t", false);
+        assert_eq!(trace.plan(&sheet, &original, "c"), ["c"]);
+        trace.note_failure(&sheet, "t", true);
+        assert_eq!(trace.plan(&sheet, &original, "c"), ["a", "b", "c"]);
+        let mut trace = fresh();
+        trace.note_failure(&sheet, "b", false);
+        assert_eq!(trace.plan(&sheet, &original, "c"), ["b", "c"]);
     }
 }

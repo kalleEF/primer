@@ -4,11 +4,13 @@
 //! around it that can be decided without a process.
 
 pub mod code;
+mod printed;
 mod session;
 mod tasks;
 mod workbook;
 mod worksheet;
 
+pub use printed::{Piece, Printed};
 pub use session::{
     Command, RUNNER, Report, Trace, installation_folders, is_supported, newest_first, program_name,
     read_report,

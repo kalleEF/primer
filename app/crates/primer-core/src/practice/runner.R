@@ -2,22 +2,29 @@
 #
 # Primer starts this script once and keeps it running, so all cells share one R session, as in a
 # console. Every line on standard input is a command. Every result is one line on standard output:
-# a marker followed by JSON. The script needs base R only and hides its own functions, so the
-# learner finds an empty workspace.
+# a marker followed by JSON. What the code prints goes to a file, which Primer reads while the code
+# is still running. The script needs base R only.
 #
 # The script starts in the exchange folder, which receives code, plots and printed text. The file
 # folder.txt names the working folder of the learner. Reading the path from a file avoids trouble
 # with spaces and special characters on the command line.
 #
 # Commands
-#   run CELL WIDTH HEIGHT   run the file CELL.R of the exchange folder, size of plots in inches
-#   values CELL             calculate the expressions in CELL.values, one per line
-#   packages A,B            report the installed versions
-#   install A,B             install packages from CRAN
+#   run CELL WIDTH HEIGHT AREA ORIGIN TEXT
+#                      run the file CELL.R of the exchange folder; size of plots in inches; AREA is
+#                      "shared" (the common workspace) or "own" (a separate one); ORIGIN is
+#                      "delivered" or "changed" by the learner; printed text goes to the file TEXT
+#   values CELL        calculate the expressions in CELL.values, one per line, after a run
+#   packages A,B       report the installed versions
+#   install A,B TEXT   install packages from CRAN; printed text goes to the file TEXT
+#
+# The functions below look up all names in base R. The learner can therefore define an own function
+# called `file` or `paste0` without breaking them.
 
-local({
+local(envir = new.env(parent = baseenv()), {
   exchange <- normalizePath(getwd(), winslash = "/")
   setwd(readLines("folder.txt", n = 1L, encoding = "UTF-8", warn = FALSE))
+  folder <- normalizePath(getwd(), winslash = "/")
   screen <- stdout()
 
   # ---- Reports to Primer -------------------------------------------------------------------------
@@ -47,67 +54,58 @@ local({
     paste0("\"", paste(characters, collapse = ""), "\"")
   }
 
+  # Reports have to reach Primer directly while printed text goes to the file
   send <- function(type, ...) {
-    cat("@primer ", json(list(type = type, ...)), "\n", sep = "", file = screen)
+    line <- paste0("@primer ", json(list(type = type, ...)), "\n")
+    if (redirected()) {
+      sink()
+      on.exit(sink(printed))
+    }
+    cat(line, file = screen)
     flush(screen)
   }
 
   # ---- Printed text ------------------------------------------------------------------------------
 
-  text_file <- file.path(exchange, "printed.txt")
-  text_limit <- 200000  # bytes per cell; more would only slow the window down
-  printed <- NULL       # connection that receives everything the code prints
-  reported <- 0         # number of bytes that were passed on
+  printed <- NULL    # connection that receives everything the code prints
+  text_file <- NULL  # its file
 
-  open_text <- function() {
+  redirected <- function() !is.null(printed) && sink.number() > 0L
+
+  open_text <- function(name) {
+    text_file <<- file.path(exchange, name)
     printed <<- file(text_file, open = "w", encoding = "UTF-8")
-    reported <<- 0
     sink(printed)
   }
 
-  # Passes on what was printed since the last call
+  # Tells Primer how much text belongs in front of the next report
   report_text <- function() {
+    if (is.null(printed)) return(invisible())
     flush(printed)
-    size <- file.size(text_file)
-    if (is.na(size) || size <= reported || reported >= text_limit) return(invisible())
-    reader <- file(text_file, open = "rb")
-    on.exit(close(reader))
-    seek(reader, reported)
-    bytes <- readBin(reader, "raw", n = min(size, text_limit) - reported)
-    text <- rawToChar(bytes[bytes != as.raw(0)])
-    Encoding(text) <- "UTF-8"
-    text <- gsub("\r\n", "\n", text, fixed = TRUE)
-    text <- gsub("\033\\[[0-9;]*[A-Za-z]", "", text)
-    outside_sink(send("text", text = text))
-    if (size > text_limit) outside_sink(send("message", text = "The rest of the output was cut."))
-    reported <<- size
-    invisible()
-  }
-
-  # Reports have to reach Primer directly while printed text goes to the file
-  outside_sink <- function(report) {
-    sink()
-    on.exit(sink(printed))
-    force(report)
+    send("printed", size = file.size(text_file))
   }
 
   close_text <- function() {
     report_text()
     while (sink.number() > 0L) sink()
     close(printed)
-    unlink(text_file)
+    printed <<- NULL
   }
 
   # ---- Plots -------------------------------------------------------------------------------------
+
+  open_png <- grDevices::png  # stays usable while code is running
 
   # Opens a device when the code draws the first time. Files are named after the cell.
   prepare_plots <- function(cell, width, height) {
     unlink(plot_files(cell))
     count <- 0L
+    # A percent sign in the path would count as a place for the page number
+    place <- gsub("%", "%%", exchange, fixed = TRUE)
     options(device = function(...) {
       count <<- count + 1L
-      grDevices::png(
-        filename = file.path(exchange, sprintf("%s.plot%02d-%%02d.png", cell, count)),
+      open_png(
+        filename = paste0(place, "/", cell, sprintf(".plot%02d", count), "-%02d.png"),
         width = width, height = height, units = "in", res = 192,
         type = if (capabilities("cairo")) "cairo" else getOption("bitmapType")
       )
@@ -125,7 +123,138 @@ local({
     for (file in plot_files(cell)) if (file.size(file) > 0) send("plot", file = basename(file))
   }
 
+  # ---- Second barrier ----------------------------------------------------------------------------
+
+  # The rules for packages forbid code that starts programs, uses the network or writes files. No list
+  # of names is complete, so the functions behind them refuse their work while code is running.
+
+  no_programs <- "A practice starts no other programs."
+  no_network <- "A practice uses no network. Its data lie on this computer."
+  no_files <- paste(
+    "The code of a practice writes only in its own folder. To save a result elsewhere, use the step for",
+    "your own data or a copy for RStudio."
+  )
+  originals <- list()  # functions before they were replaced, by package and name
+
+  # Replaces functions of a package by what `guard` makes of them
+  replace <- function(package, names, guard) {
+    space <- if (package == "base") baseenv() else asNamespace(package)
+    attached <- paste0("package:", package)
+    places <- c(space, if (attached %in% search()) as.environment(attached))
+    for (name in names[vapply(names, exists, NA, envir = space, inherits = FALSE)]) {
+      key <- paste0(package, "::", name)
+      if (is.null(originals[[key]])) originals[[key]] <<- get(name, envir = space)
+      guarded <- guard(originals[[key]])
+      for (place in places) bind(place, name, guarded)
+    }
+  }
+
+  bind <- function(place, name, value) {
+    locked <- bindingIsLocked(name, place)
+    if (locked) unlockBinding(name, place)
+    assign(name, value, envir = place)
+    if (locked) lockBinding(name, place)
+  }
+
+  refusal <- function(reason) {
+    function(original) function(...) stop(reason, call. = FALSE)
+  }
+
+  # Whether files lie in the folder of the practice or among the temporary files of R
+  is_inside <- function(paths) {
+    places <- normalizePath(c(folder, exchange, tempdir()), winslash = "/")
+    within <- function(path) any(startsWith(paste0(resolve(path), "/"), paste0(places, "/")))
+    all(vapply(paths, within, NA))
+  }
+
+  # Complete path of a file that may not exist yet. Only what exists can be resolved by R.
+  resolve <- function(path) {
+    path <- path.expand(path)
+    if (!grepl("^([/\\\\]|[A-Za-z]:)", path)) path <- file.path(getwd(), path)
+    new <- character()
+    while (!file.exists(path) && dirname(path) != path) {
+      new <- c(basename(path), new)
+      path <- dirname(path)
+    }
+    if (".." %in% new) return("")
+    paste(c(normalizePath(path, winslash = "/", mustWork = FALSE), new), collapse = "/")
+  }
+
+  # A connection that is not opened at once can be used for writing later
+  connection_guard <- function(strict) {
+    function(original) {
+      force(original)
+      function(description = "", open = "", ...) {
+        if (grepl("^(https?|ftps?)://", description)) stop(no_network, call. = FALSE)
+        reads <- startsWith(open, "r") && !grepl("+", open, fixed = TRUE)
+        private <- !reads || startsWith(description, "clipboard")
+        if (strict && private && nzchar(description) && !is_inside(description)) {
+          stop(no_files, call. = FALSE)
+        }
+        original(description, open, ...)
+      }
+    }
+  }
+
+  # Other texts among the arguments, such as "cairo", count as names in the folder and do no harm
+  path_guard <- function(original) {
+    force(original)
+    function(...) {
+      texts <- unlist(Filter(is.character, list(...)))
+      if (!is_inside(texts)) stop(no_files, call. = FALSE)
+      original(...)
+    }
+  }
+
+  fwrite_guard <- function(original) {
+    force(original)
+    function(x, file = "", ...) {
+      if (nzchar(file) && !is_inside(file)) stop(no_files, call. = FALSE)
+      original(x, file, ...)
+    }
+  }
+
+  # `strict` holds for code as the package delivers it. Learners may write files with their own code.
+  strict_now <- FALSE
+
+  raise_barrier <- function(strict) {
+    strict_now <<- strict
+    programs <- c("system", "system2", "shell", "shell.exec", "pipe")
+    network <- c("url", "socketConnection", "serverSocket", "curlGetHeaders")
+    replace("base", programs, refusal(no_programs))
+    replace("base", network, refusal(no_network))
+    replace("utils", c("download.file", "url.show", "make.socket", "nsl"), refusal(no_network))
+    replace("base", "closeAllConnections", refusal("This would cut the line between R and Primer."))
+    replace("base", c("file", "gzfile", "bzfile", "xzfile"), connection_guard(strict))
+    if (!strict) return(invisible())
+    replace("base", guard = path_guard, names = c(
+      "unlink", "file.remove", "file.rename", "file.copy", "file.create", "file.append",
+      "file.symlink", "file.link", "dir.create", "Sys.chmod"
+    ))
+    replace("grDevices", guard = path_guard, names = c(
+      "pdf", "png", "jpeg", "tiff", "bmp", "svg", "cairo_pdf", "cairo_ps", "postscript", "xfig"
+    ))
+    if (isNamespaceLoaded("data.table")) guard_data_table()
+  }
+
+  # The package is usually loaded by the first cell, when the barrier is already in place
+  guard_data_table <- function(...) {
+    if (strict_now) replace("data.table", "fwrite", fwrite_guard)
+  }
+  setHook(packageEvent("data.table", "onLoad"), guard_data_table)
+
+  lower_barrier <- function() {
+    strict_now <<- FALSE
+    for (key in names(originals)) {
+      parts <- strsplit(key, "::", fixed = TRUE)[[1]]
+      replace(parts[1], parts[2], guard = identity)
+    }
+    originals <<- list()
+  }
+
   # ---- Running code ------------------------------------------------------------------------------
+
+  area <- globalenv()  # place of the objects of the last cell
 
   # A table is not printed after `d[, x := 1]`. data.table recognises this situation in a console and
   # when a function called `source` prints the value, so the name of this function matters.
@@ -134,17 +263,17 @@ local({
   run_expression <- function(expression) {
     withCallingHandlers(
       {
-        result <- withVisible(eval(expression, envir = globalenv()))
+        result <- withVisible(eval(expression, envir = area))
         if (result$visible) source(result$value)
       },
       message = function(condition) {
         report_text()
-        outside_sink(send("message", text = sub("\n$", "", conditionMessage(condition))))
+        send("message", text = sub("\n$", "", conditionMessage(condition)))
         tryInvokeRestart("muffleMessage")
       },
       warning = function(condition) {
         report_text()
-        outside_sink(send("warning", text = describe("Warning", condition)))
+        send("warning", text = describe("Warning", condition))
         tryInvokeRestart("muffleWarning")
       }
     )
@@ -165,25 +294,41 @@ local({
     parse(text = lines, keep.source = FALSE, encoding = "UTF-8")
   }
 
-  run <- function(cell, width, height) {
+  # The content of the common workspace. An index that data.table adds while it reads does not count.
+  workspace <- function() {
+    names <- setdiff(ls(globalenv(), all.names = TRUE), ".Random.seed")
+    content <- lapply(names, function(name) {
+      value <- get(name, envir = globalenv())
+      if (inherits(value, "data.table")) attr(value, "index") <- NULL
+      serialize(value, NULL, xdr = FALSE)
+    })
+    names(content) <- names
+    content
+  }
+
+  run <- function(cell, width, height, own_area, delivered, text) {
     code <- tryCatch(read_code(paste0(cell, ".R")), error = identity)
     if (inherits(code, "error")) {
       message <- sub("^<text>:([0-9]+):[0-9]+:", "Error in line \\1:", conditionMessage(code))
       send("error", text = message)
-      return(send("done", ok = FALSE))
+      return(send("done", ok = FALSE, touched = FALSE))
     }
+    area <<- if (own_area) new.env(parent = globalenv()) else globalenv()
+    before <- workspace()
     prepare_plots(cell, width, height)
-    open_text()
+    open_text(text)
+    raise_barrier(strict = delivered)
     problem <- NULL
     for (expression in as.list(code)) {
       problem <- tryCatch(run_expression(expression), error = identity)
       if (!is.null(problem)) break
-      report_text()
     }
+    lower_barrier()
     close_text()
     if (!is.null(problem)) send("error", text = describe("Error", problem))
     report_plots(cell)
-    send("done", ok = is.null(problem))
+    touched <- !identical(before, workspace()[names(before)])
+    send("done", ok = is.null(problem), touched = touched)
   }
 
   # ---- Values for the check of a task ------------------------------------------------------------
@@ -191,7 +336,7 @@ local({
   calculate <- function(line) {
     tryCatch(
       {
-        value <- suppressWarnings(eval(parse(text = line), envir = new.env(parent = globalenv())))
+        value <- suppressWarnings(eval(parse(text = line), envir = new.env(parent = area)))
         if (!is.numeric(value) || length(value) != 1L) stop("The result is not a single number.")
         if (!is.finite(value)) stop("The result is missing or infinite.")
         list(value = as.numeric(value))
@@ -203,7 +348,10 @@ local({
   values <- function(cell) {
     file <- file.path(exchange, paste0(cell, ".values"))
     lines <- readLines(file, encoding = "UTF-8", warn = FALSE)
-    send("values", values = unname(lapply(lines, calculate)))
+    raise_barrier(strict = TRUE)
+    results <- lapply(lines, calculate)
+    lower_barrier()
+    send("values", values = unname(results))
   }
 
   # ---- Packages ----------------------------------------------------------------------------------
@@ -215,19 +363,28 @@ local({
     send("packages", versions = sapply(names, version, simplify = FALSE))
   }
 
-  install <- function(names) {
-    open_text()
+  # file.access() is not reliable on Windows, so a folder is created for a test, as R does itself
+  is_writable <- function(library) {
+    test <- file.path(library, paste0("_test_", Sys.getpid()))
+    created <- dir.exists(library) && dir.create(test, showWarnings = FALSE)
+    unlink(test, recursive = TRUE)
+    created
+  }
+
+  install <- function(names, text) {
+    open_text(text)
+    area <<- globalenv()
     problem <- tryCatch(
       {
-        folder <- .libPaths()[1]
-        if (file.access(folder, 2) != 0L) {
+        library <- .libPaths()[1]
+        if (!is_writable(library)) {
           # The common library is protected, so the personal one is used, as RStudio does
-          folder <- strsplit(Sys.getenv("R_LIBS_USER"), .Platform$path.sep, fixed = TRUE)[[1]][1]
-          dir.create(folder, recursive = TRUE, showWarnings = FALSE)
-          .libPaths(c(folder, .libPaths()))
+          library <- strsplit(Sys.getenv("R_LIBS_USER"), .Platform$path.sep, fixed = TRUE)[[1]][1]
+          dir.create(library, recursive = TRUE, showWarnings = FALSE)
+          .libPaths(c(library, .libPaths()))
         }
         run_expression(bquote(utils::install.packages(
-          .(names), lib = .(folder), repos = "https://cloud.r-project.org", quiet = TRUE
+          .(names), lib = .(library), repos = "https://cloud.r-project.org", quiet = TRUE
         )))
       },
       error = identity
@@ -235,7 +392,7 @@ local({
     close_text()
     if (!is.null(problem)) send("error", text = describe("Error", problem))
     packages(names)
-    send("done", ok = is.null(problem))
+    send("done", ok = is.null(problem), touched = FALSE)
   }
 
   # ---- Commands ----------------------------------------------------------------------------------
@@ -246,17 +403,31 @@ local({
   }
   send("ready", version = paste(R.version$major, R.version$minor, sep = "."), home = R.home())
 
+  # A failure of this script itself must not end the session
+  protect <- function(work) {
+    tryCatch(work, error = function(condition) {
+      lower_barrier()
+      while (sink.number() > 0L) sink()
+      printed <<- NULL
+      send("error", text = paste("Primer could not follow this code.", conditionMessage(condition)))
+      send("done", ok = FALSE, touched = TRUE)
+    })
+  }
+
   input <- file("stdin", open = "r")
   repeat {
     line <- readLines(input, n = 1L, warn = FALSE)
     if (length(line) == 0L) break
     words <- strsplit(line, " ", fixed = TRUE)[[1]]
     list_of <- function(text) strsplit(text, ",", fixed = TRUE)[[1]]
-    switch(words[1],
-      run = run(words[2], as.numeric(words[3]), as.numeric(words[4])),
+    protect(switch(words[1],
+      run = run(
+        words[2], as.numeric(words[3]), as.numeric(words[4]),
+        own_area = words[5] == "own", delivered = words[6] == "delivered", text = words[7]
+      ),
       values = values(words[2]),
       packages = packages(list_of(words[2])),
-      install = install(list_of(words[2]))
-    )
+      install = install(list_of(words[2]), words[3])
+    ))
   }
 })

@@ -1,7 +1,11 @@
 //! The library: packages on disk, ZIP import and Git commands.
 
-use crate::package::{IGNORED_FILES, Issue, MAX_FILE_BYTES, MAX_PACKAGE_BYTES, Manifest, Package};
+use crate::package::{
+    IGNORED_FILES, Issue, MAX_FILE_BYTES, MAX_PACKAGE_BYTES, Manifest, Package, Release,
+};
+use crate::storage;
 use serde::Serialize;
+use std::cmp::Reverse;
 use std::collections::BTreeMap;
 use std::fs::{self, File};
 use std::io::{self, Read};
@@ -12,13 +16,24 @@ use thiserror::Error;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Origin {
-    /// The copy of the repository on GitHub.
+    /// The repository on GitHub.
     GitHub,
     /// A ZIP file.
     Imported,
 }
 
-/// A folder of the library.
+/// Folders in which packages lie.
+#[derive(Debug, Clone)]
+pub struct Shelves {
+    /// Copy of the repository.
+    pub library: PathBuf,
+    /// Released versions that the repository has replaced by a version in preparation.
+    pub kept: PathBuf,
+    /// Packages from ZIP files.
+    pub imported: PathBuf,
+}
+
+/// A package of the library.
 #[derive(Debug, Clone)]
 pub struct Entry {
     /// Name of the folder, which is the package identifier.
@@ -27,47 +42,77 @@ pub struct Entry {
     pub origin: Origin,
     /// The package, or the reasons why it cannot be read.
     pub package: Result<Box<Package>, Vec<Issue>>,
+    /// Newer version that is not open yet.
+    pub upcoming: Option<Upcoming>,
+}
+
+/// Newer version of a package that is not open yet.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Upcoming {
+    /// Version, or `None` if the package cannot be read.
+    pub version: Option<String>,
+    /// Why it is closed, or `None` if the package cannot be read.
+    pub release: Option<Release>,
+    /// Reasons why the package cannot be read.
+    pub issues: Vec<Issue>,
 }
 
 impl Entry {
-    /// A released package is more useful than a newer one in preparation.
-    fn rank(&self) -> (bool, (u64, u64, u64)) {
-        self.package.as_ref().map_or_else(
-            |_| <_>::default(),
-            |package| {
-                (
-                    package.release().is_open(),
-                    version_key(&package.manifest.version),
-                )
-            },
-        )
+    fn load(folder: &Path, id: &str, origin: Origin) -> Self {
+        Self {
+            id: id.to_owned(),
+            origin,
+            package: Package::load(&folder.join(id)).map(Box::new),
+            upcoming: None,
+        }
+    }
+
+    fn is_open(&self) -> bool {
+        self.package
+            .as_ref()
+            .is_ok_and(|package| package.release().is_open())
+    }
+
+    fn version(&self) -> (u64, u64, u64) {
+        self.package
+            .as_ref()
+            .map_or((0, 0, 0), |package| version_key(&package.manifest.version))
+    }
+
+    /// Whether the version is newer than an open one. A package on GitHub that cannot be read counts
+    /// as newer, because it usually belongs to a later version of the program.
+    fn is_newer_than(&self, open: &Self) -> bool {
+        match self.package {
+            Ok(_) => self.version() > open.version(),
+            Err(_) => self.origin == Origin::GitHub,
+        }
+    }
+
+    fn announce(&self) -> Upcoming {
+        let package = self.package.as_ref();
+        Upcoming {
+            version: package.ok().map(|known| known.manifest.version.clone()),
+            release: package.ok().map(|known| known.release()),
+            issues: package.err().cloned().unwrap_or_default(),
+        }
     }
 }
 
-/// Reads all packages, sorted by title. If a package exists in both places, a released one is
-/// preferred, then the higher version; with equal versions, the one from GitHub is used.
-pub fn scan(library: &Path, imported: &Path) -> Vec<Entry> {
-    let mut entries: BTreeMap<String, Entry> = BTreeMap::new();
+/// Reads all packages, sorted by title. If a package exists more than once, a released version is
+/// preferred, then the higher number, then the one from GitHub.
+pub fn scan(shelves: &Shelves) -> Vec<Entry> {
+    let mut found: BTreeMap<String, Vec<Entry>> = BTreeMap::new();
     for (folder, origin) in [
-        (library.join("packages"), Origin::GitHub),
-        (imported.to_owned(), Origin::Imported),
+        (shelves.library.join("packages"), Origin::GitHub),
+        (shelves.kept.clone(), Origin::GitHub),
+        (shelves.imported.clone(), Origin::Imported),
     ] {
         for id in package_folders(&folder) {
-            let package = Package::load(&folder.join(&id)).map(Box::new);
-            let entry = Entry {
-                id: id.clone(),
-                origin,
-                package,
-            };
-            match entries.get(&id) {
-                Some(known) if known.rank() >= entry.rank() => {}
-                _ => {
-                    entries.insert(id, entry);
-                }
-            }
+            let entry = Entry::load(&folder, &id, origin);
+            found.entry(id).or_default().push(entry);
         }
     }
-    let mut entries: Vec<Entry> = entries.into_values().collect();
+    let mut entries: Vec<Entry> = found.into_values().filter_map(choose).collect();
     entries.sort_by_key(|entry| {
         entry.package.as_ref().map_or_else(
             |_| entry.id.clone(),
@@ -75,6 +120,76 @@ pub fn scan(library: &Path, imported: &Path) -> Vec<Entry> {
         )
     });
     entries
+}
+
+/// Chooses among several versions of a package. A newer one that is still closed is announced.
+fn choose(mut versions: Vec<Entry>) -> Option<Entry> {
+    // The sort is stable, so equal versions keep the order of the shelves.
+    versions.sort_by_key(|entry| Reverse((entry.is_open(), entry.version())));
+    let mut versions = versions.into_iter();
+    let mut chosen = versions.next()?;
+    if chosen.is_open() {
+        chosen.upcoming = versions
+            .find(|other| other.is_newer_than(&chosen))
+            .map(|other| other.announce());
+    }
+    Some(chosen)
+}
+
+/// Copies every released package of the library to the shelf of kept versions. This happens before
+/// the library takes over a new state from GitHub, which may contain a version in preparation.
+pub fn keep_released(shelves: &Shelves) -> io::Result<()> {
+    let folder = shelves.library.join("packages");
+    for id in package_folders(&folder) {
+        if let Ok(package) = Package::load(&folder.join(&id))
+            && package.release().is_open()
+        {
+            fs::create_dir_all(&shelves.kept)?;
+            let workspace = tempfile::Builder::new()
+                .prefix(".keep-")
+                .tempdir_in(&shelves.kept)?;
+            let copy = workspace.path().join(&id);
+            copy_folder(&package.folder, &copy)?;
+            replace_folder(&copy, &shelves.kept.join(&id), workspace.path())?;
+        }
+    }
+    Ok(())
+}
+
+/// Removes kept versions that are no longer needed: the library has a released version again, or the
+/// package has left the repository.
+pub fn drop_superseded(shelves: &Shelves) -> io::Result<()> {
+    let folder = shelves.library.join("packages");
+    for id in package_folders(&shelves.kept) {
+        let current = Entry::load(&folder, &id, Origin::GitHub);
+        if current.is_open() || !folder.join(&id).exists() {
+            fs::remove_dir_all(shelves.kept.join(&id))?;
+        }
+    }
+    Ok(())
+}
+
+fn copy_folder(from: &Path, to: &Path) -> io::Result<()> {
+    fs::create_dir_all(to)?;
+    for entry in fs::read_dir(from)? {
+        let entry = entry?;
+        let target = to.join(entry.file_name());
+        if entry.file_type()?.is_dir() {
+            copy_folder(&entry.path(), &target)?;
+        } else {
+            fs::copy(entry.path(), target)?;
+        }
+    }
+    Ok(())
+}
+
+/// Puts a folder in the place of another one. The earlier one moves to a temporary folder first, so
+/// the place is never half filled.
+fn replace_folder(new: &Path, target: &Path, workspace: &Path) -> io::Result<()> {
+    if target.exists() {
+        storage::move_folder(target, &workspace.join("previous"))?;
+    }
+    storage::move_folder(new, target)
 }
 
 fn package_folders(folder: &Path) -> Vec<String> {
@@ -162,11 +277,7 @@ pub fn import_zip(archive: &Path, imported: &Path) -> Result<String, ImportError
     }
     Package::load(&staged).map_err(ImportError::Invalid)?;
 
-    let target = imported.join(&id);
-    if target.exists() {
-        fs::rename(&target, workspace.path().join("previous"))?;
-    }
-    fs::rename(&staged, &target)?;
+    replace_folder(&staged, &imported.join(&id), workspace.path())?;
     Ok(id)
 }
 
@@ -274,7 +385,7 @@ pub mod git {
 
     /// Commands for the first fetch. Only the folder `packages/` is loaded, without its history.
     pub fn first_fetch(address: &str, folder: &Path) -> Vec<Vec<String>> {
-        let folder = folder.to_string_lossy().into_owned();
+        let place = folder.to_string_lossy();
         vec![
             words(&[
                 "clone",
@@ -289,31 +400,57 @@ pub mod git {
                 "core.longpaths=true",
                 "--",
                 address,
-                &folder,
+                &place,
             ]),
-            words(&["-C", &folder, "sparse-checkout", "set", "packages"]),
+            packages_only(folder),
         ]
     }
 
-    /// Commands for an update. The copy only serves for reading, so it simply takes over the
-    /// state on GitHub. This also restores packages whose files have changed.
-    pub fn update(address: &str, folder: &Path) -> Vec<Vec<String>> {
-        let folder = folder.to_string_lossy().into_owned();
+    /// Commands that load the state on GitHub without changing any file.
+    pub fn fetch(address: &str, folder: &Path) -> Vec<Vec<String>> {
         vec![
-            words(&["-C", &folder, "remote", "set-url", "origin", address]),
-            words(&[
-                "-C", &folder, "fetch", "--quiet", "--depth", "1", "origin", "HEAD",
-            ]),
-            words(&["-C", &folder, "reset", "--quiet", "--hard", "FETCH_HEAD"]),
-            words(&[
-                "-C", &folder, "clean", "--quiet", "--force", "-d", "--", "packages",
-            ]),
+            within(folder, &["remote", "set-url", "origin", address]),
+            within(
+                folder,
+                &["fetch", "--quiet", "--depth", "1", "origin", "HEAD"],
+            ),
         ]
     }
 
-    /// Command that prints the current state, used to notice whether an update brought changes.
+    /// Commands that take over the loaded state. The copy only serves for reading, so nothing in it
+    /// is worth keeping. This also restores packages whose files have changed.
+    pub fn take_over(folder: &Path) -> Vec<Vec<String>> {
+        vec![
+            packages_only(folder),
+            within(folder, &["reset", "--quiet", "--hard", "FETCH_HEAD"]),
+            within(
+                folder,
+                &["clean", "--quiet", "--force", "-d", "--", "packages"],
+            ),
+        ]
+    }
+
+    /// Command that prints the state of the files. It fails if an earlier fetch was interrupted.
     pub fn current_state(folder: &Path) -> Vec<String> {
-        words(&["-C", &folder.to_string_lossy(), "rev-parse", "HEAD"])
+        within(
+            folder,
+            &["rev-parse", "--verify", "--quiet", "HEAD^{commit}"],
+        )
+    }
+
+    /// Command that prints the state that was loaded last.
+    pub fn loaded_state(folder: &Path) -> Vec<String> {
+        within(folder, &["rev-parse", "FETCH_HEAD"])
+    }
+
+    fn packages_only(folder: &Path) -> Vec<String> {
+        within(folder, &["sparse-checkout", "set", "packages"])
+    }
+
+    fn within(folder: &Path, list: &[&str]) -> Vec<String> {
+        let mut command = words(&["-C", &folder.to_string_lossy()]);
+        command.extend(words(list));
+        command
     }
 
     /// Places where Git for Windows is usually installed, in addition to the search path.

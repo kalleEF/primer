@@ -1090,6 +1090,7 @@ VERSION = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)")
 TOY_NETWORK = re.compile(
     r"<script\b[^>]*\ssrc\s*=|<(?:link|iframe|object|embed|base)\b|@import\b|\bfetch\s*\(|"
     r"\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bimportScripts\b|\bimport\s*\(|\bsendBeacon\b|"
+    r"RTCPeerConnection\b|\bWebTransport\b|"
     r"<(?:img|audio|video|source)\b[^>]*\ssrc\s*=\s*[\"']?(?:https?:)?//|"
     r"\burl\(\s*[\"']?(?:https?:)?//",
     re.IGNORECASE,

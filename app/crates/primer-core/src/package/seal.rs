@@ -56,7 +56,7 @@ impl std::fmt::Display for SealDifference {
 }
 
 /// Checksum in lower-case hexadecimal notation.
-pub(super) fn checksum(content: &[u8]) -> String {
+pub(crate) fn checksum(content: &[u8]) -> String {
     Sha256::digest(content)
         .iter()
         .fold(String::with_capacity(64), |mut text, byte| {

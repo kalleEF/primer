@@ -323,7 +323,6 @@ fn write_step(
     attached: &AttachedStep,
     workbook: Option<&Workbook>,
 ) {
-    let shorten = |text: &str| text.trim_end().chars().take(STEP_LIMIT).collect::<String>();
     let task = package.practice.task(&step.label);
     let title = task.map_or(step.label.as_str(), |task| task.title.as_str());
     let _ = writeln!(
@@ -331,12 +330,21 @@ fn write_step(
         "Attached step of the R practice: {title} (chunk {})",
         step.label
     );
-    let solved = workbook.is_some_and(|book| book.attempt(&step.label).solved.is_some());
+    let attempt = workbook.map(|book| book.attempt(&step.label));
+    let state = attempt.and_then(|attempt| {
+        if attempt.solved.is_some() {
+            Some("The learner has solved this task")
+        } else if attempt.solution {
+            Some("The learner has opened the solution of this task")
+        } else {
+            None
+        }
+    });
     if let Some(task) = task {
-        if solved {
+        if let Some(state) = state {
             let _ = writeln!(
                 out,
-                "This task has been solved and may be discussed freely.\nExplanation in the package: {}",
+                "{state}, so it may be discussed freely.\nExplanation in the package: {}",
                 task.explanation
             );
         } else {
@@ -356,6 +364,22 @@ fn write_step(
     } else {
         let _ = writeln!(out, "Output of R:\n```text\n{output}\n```");
     }
+}
+
+/// Keeps the beginning and the end of a long text. An error message, for example, stands at the end.
+fn shorten(text: &str) -> String {
+    let text = text.trim_end();
+    let length = text.chars().count();
+    if length <= STEP_LIMIT {
+        return text.to_owned();
+    }
+    let half = STEP_LIMIT / 2;
+    let start: String = text.chars().take(half).collect();
+    let end: String = text.chars().skip(length - half).collect();
+    format!(
+        "{start}\n[… {} characters left out …]\n{end}",
+        length - 2 * half
+    )
 }
 
 /// Starts a new session with the last messages, for the case that the earlier session is gone.

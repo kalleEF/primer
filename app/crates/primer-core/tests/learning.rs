@@ -162,7 +162,7 @@ fn text_answers_follow_the_weights_of_the_rubric() {
     let mut session = start(&package);
     let mut answer = |question: &str, verdicts: &[Verdict]| {
         session
-            .draft(
+            .submit_text(
                 &package,
                 question,
                 " My answer. ",
@@ -193,20 +193,20 @@ fn the_text_is_fixed_once_the_rubric_is_open() {
     let view = |session: &Session| quiz::view(&package, &session.items[2]).expect("view");
 
     session
-        .draft(&package, "Q3", "First.", sure, false)
+        .submit_text(&package, "Q3", "First.", sure, false)
         .expect("storable");
     session
-        .draft(&package, "Q3", "Second.", sure, false)
+        .submit_text(&package, "Q3", "Second.", sure, false)
         .expect("still open");
     assert_eq!(view(&session).self_marking, None);
 
     session
-        .draft(&package, "Q3", "Third.", sure, true)
+        .submit_text(&package, "Q3", "Third.", sure, true)
         .expect("storable");
     let shown = view(&session).self_marking.expect("rubric is open");
     assert_eq!(shown.rubric.len(), 2);
     assert!(shown.model_answer.contains("Each value enters the sum"));
-    let late = session.draft(&package, "Q3", "Fourth.", sure, false);
+    let late = session.submit_text(&package, "Q3", "Fourth.", sure, false);
     assert_eq!(late, Err(AnswerError::Revealed));
 
     let outcome = session
@@ -239,11 +239,11 @@ fn unusable_answers_are_rejected_and_change_nothing() {
         );
     }
     assert_eq!(
-        session.draft(&package, "Q3", "  ", sure, false),
+        session.submit_text(&package, "Q3", "  ", sure, false),
         Err(AnswerError::Empty)
     );
     assert_eq!(
-        session.draft(&package, "Q1", "text", sure, false),
+        session.submit_text(&package, "Q1", "text", sure, false),
         Err(AnswerError::WrongType)
     );
     let complete = marking(&[Verdict::Met, Verdict::Met]);
@@ -254,7 +254,7 @@ fn unusable_answers_are_rejected_and_change_nothing() {
     assert_eq!(session, before);
 
     session
-        .draft(&package, "Q3", "text", sure, false)
+        .submit_text(&package, "Q3", "text", sure, false)
         .expect("storable");
     let incomplete = marking(&[Verdict::Met]);
     assert_eq!(
@@ -274,6 +274,61 @@ fn unusable_answers_are_rejected_and_change_nothing() {
         session.open_hint(&package, "Q1"),
         Err(AnswerError::AlreadyAnswered)
     );
+}
+
+#[test]
+fn input_that_was_not_submitted_is_kept() {
+    let package = package();
+    let mut session = start(&package);
+    let keep = |session: &mut Session, question: &str, text: &str, confidence| {
+        session.keep_draft(question, text.into(), confidence)
+    };
+    keep(&mut session, "Q1", "b", None).expect("open question");
+    keep(
+        &mut session,
+        "Q3",
+        "The mean uses",
+        Some(Confidence::Unsure),
+    )
+    .expect("open question");
+    session.keep_recall("Sum by number".into(), false);
+
+    // The program starts again
+    let text = serde_json::to_string(&session).expect("JSON");
+    let mut session: Session = serde_json::from_str(&text).expect("readable");
+    let view = |session: &Session, index: usize| {
+        quiz::view(&package, &session.items[index])
+            .expect("view")
+            .draft
+    };
+    assert_eq!(view(&session, 0).expect("kept").text, "b");
+    let draft = view(&session, 2).expect("kept");
+    assert_eq!(draft.confidence, Some(Confidence::Unsure));
+    assert_eq!(session.recall.text, "Sum by number");
+
+    // An answer replaces the draft, and the comparison fixes the recall
+    let answer = Answer::Choice("b".into());
+    session
+        .answer(&package, "Q1", answer, Confidence::Certain)
+        .expect("markable");
+    assert_eq!(view(&session, 0), None);
+    let late = keep(&mut session, "Q1", "a", None);
+    assert_eq!(late, Err(AnswerError::AlreadyAnswered));
+    session.keep_recall("Sum by number.".into(), true);
+    session.keep_recall("Looked up".into(), false);
+    assert_eq!(session.recall.text, "Sum by number.");
+}
+
+#[test]
+fn a_new_version_ends_a_session_only_if_it_changes_a_question() {
+    let mut package = package();
+    let session = start(&package);
+    package.manifest.version = "1.0.1".into();
+    package.questions[0].explanation = "Corrected.".into();
+    package.questions[0].hints.clear();
+    assert!(session.fits(&package));
+    package.questions[0].prompt.push('!');
+    assert!(!session.fits(&package));
 }
 
 #[test]
@@ -440,14 +495,6 @@ fn an_answer_becomes_an_event() {
             .last_answer("Q1")
             .is_some_and(|answer| answer.correct)
     );
-}
-
-#[test]
-fn a_session_does_not_fit_another_version() {
-    let mut package = package();
-    let session = start(&package);
-    package.manifest.version = "1.1.0".into();
-    assert!(!session.fits(&package));
 }
 
 #[test]
