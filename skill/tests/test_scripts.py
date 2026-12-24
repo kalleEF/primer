@@ -306,6 +306,12 @@ class PracticeRun(unittest.TestCase):
         found = self.problems_after("practice.Rmd", "sum(visits) / .N", "sum(visit) / .N")
         self.assertIn("02-mean-by-hand: error: object 'visit' not found", found)
 
+    def test_the_practice_may_use_any_name(self) -> None:
+        # These names also occur in the script that runs the steps
+        code = "result <- people[, sum(visits) / .N]\nproblem <- result + 0\nmean_by_hand <- problem + 0"
+        found = self.problems_after("practice.Rmd", "mean_by_hand <- people[, sum(visits) / .N]", code)
+        self.assertEqual(found, "")
+
     def test_a_wrong_solution_is_reported(self) -> None:
         found = self.problems_after("solutions.R", "visits <= 20", "visits <= 30")
         self.assertIn("without-extreme, Mean without the extreme value: the solution gives 5", found)
