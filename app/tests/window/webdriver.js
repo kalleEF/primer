@@ -22,10 +22,9 @@ export class Browser {
     return value;
   }
 
-  async open(application) {
-    const value = await this.request("POST", "/session", {
-      capabilities: { alwaysMatch: { "tauri:options": { application } } },
-    });
+  /** @param {object} wishes Capabilities that lead to the window of the program. */
+  async open(wishes) {
+    const value = await this.request("POST", "/session", { capabilities: { alwaysMatch: wishes } });
     this.session = value.sessionId;
   }
 

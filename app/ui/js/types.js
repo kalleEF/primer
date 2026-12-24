@@ -16,7 +16,7 @@
  *   repository: string, claude_path: string, model: string, web_search: boolean,
  *   theme: "system" | "light" | "dark", text_size: number
  * }} Settings
- * @typedef {{ settings: Settings, version: string, data_folder: string, toy_origin: string }} Start
+ * @typedef {{ settings: Settings, version: string, data_folder: string }} Start
  *
  * @typedef {{ kind: "modified" | "added" | "removed", file: string }} SealDifference
  * @typedef {{ state: "intact", sealed: string }

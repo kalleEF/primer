@@ -7,10 +7,10 @@
 )]
 
 use crate::error::{Kind, Problem, Result};
+use crate::git;
 use crate::state::AppState;
 use crate::tutor::{self, Status, Update};
 use crate::views::{self, LibraryView, MessageView, PackageView, SessionView};
-use crate::{git, protocol};
 use primer_core::library::import_zip;
 use primer_core::package::Part;
 use primer_core::progress::{self, EventKind};
@@ -40,7 +40,6 @@ pub struct Start {
     settings: Settings,
     version: &'static str,
     data_folder: String,
-    toy_origin: String,
 }
 
 /// Returns settings and version.
@@ -50,7 +49,6 @@ pub fn start(state: App<'_>) -> Start {
         settings: state.settings(),
         version: env!("CARGO_PKG_VERSION"),
         data_folder: state.data.root().display().to_string(),
-        toy_origin: protocol::address("", ""),
     }
 }
 

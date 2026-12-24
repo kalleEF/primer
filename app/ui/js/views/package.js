@@ -259,7 +259,8 @@ export function toyView(page) {
     const message = event.data;
     if (event.source !== frame.contentWindow || message?.source !== "primer-toy") return;
     if (message.type === "state") {
-      app.situation.toy = { state: message.state, values: message.values };
+      const { state, values, compared, note } = message;
+      app.situation.toy = { state, values, compared, note };
     } else if (message.type === "height" && Number.isFinite(message.height)) {
       frame.style.height = `${Math.min(Math.max(message.height, 200), 6000)}px`;
     }

@@ -6,11 +6,16 @@
  *
  *   PRIMER_APP=<program> node --test tests/window
  *
+ * On Linux, tauri-driver starts the program. On Windows, the tests start it and connect the Edge
+ * driver (PRIMER_NATIVE_DRIVER) to port 9222. The workflow opens this port with a policy, because
+ * WebView2 ignores the usual environment variables in programs with administrator rights.
+ *
  * With PRIMER_SHOTS=<folder>, the tests save pictures of the window.
  */
 
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
+import { once } from "node:events";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -28,7 +33,10 @@ const data = join(work, "data");
 const log = join(work, "claude.jsonl");
 const shots = process.env.PRIMER_SHOTS;
 const browser = new Browser("http://127.0.0.1:4444");
+const debugPort = "http://127.0.0.1:9222/json/version";
+let environment;
 let driver;
+let program;
 
 const git = (...args) =>
   execFileSync("git", ["-C", origin, "-c", "user.name=Test", "-c", "user.email=test@example.org", ...args], {
@@ -66,9 +74,40 @@ const events = () =>
     .split("\n")
     .map((line) => JSON.parse(line));
 
+/** Waits until an address answers, or until it no longer does. */
+async function wait(address, answers = true) {
+  for (let attempt = 0; attempt < 200; attempt += 1) {
+    const reached = await fetch(address).then(
+      () => true,
+      () => false,
+    );
+    if (reached === answers) return;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error(`${address} ${answers ? "does not answer" : "still answers"}`);
+}
+
 async function start() {
-  await browser.open(application);
+  if (windows) {
+    program = spawn(application, { env: environment, stdio: "inherit" });
+    await wait(debugPort);
+    await browser.open({
+      browserName: "webview2",
+      "ms:edgeOptions": { debuggerAddress: "127.0.0.1:9222" },
+    });
+  } else {
+    await browser.open({ "tauri:options": { application } });
+  }
   await browser.until("the interface", () => document.querySelector("#contents .brand") !== null);
+}
+
+async function stop() {
+  await browser.close();
+  if (program?.exitCode === null) {
+    program.kill();
+    await once(program, "exit");
+    await wait(debugPort, false);
+  }
 }
 
 before(async () => {
@@ -94,27 +133,23 @@ before(async () => {
       theme: "light",
     }),
   );
-  const args = ["--port", "4444", "--native-port", "4445"];
-  if (process.env.PRIMER_NATIVE_DRIVER) args.push("--native-driver", process.env.PRIMER_NATIVE_DRIVER);
-  driver = spawn("tauri-driver", args, {
-    env: {
-      ...process.env,
-      PRIMER_DATA: data,
-      FAKE_CLAUDE_LOG: log,
-      GIT_CONFIG_GLOBAL: config,
-      ANTHROPIC_API_KEY: "must-not-be-used",
-    },
-    stdio: "inherit",
-  });
-  for (let attempt = 0; attempt < 100; attempt += 1) {
-    if (await browser.request("GET", "/status").catch(() => null)) break;
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  }
+  environment = {
+    ...process.env,
+    PRIMER_DATA: data,
+    FAKE_CLAUDE_LOG: log,
+    GIT_CONFIG_GLOBAL: config,
+    ANTHROPIC_API_KEY: "must-not-be-used",
+  };
+  const [command, ...args] = windows
+    ? [process.env.PRIMER_NATIVE_DRIVER, "--port=4444"]
+    : ["tauri-driver", "--port", "4444", "--native-port", "4445"];
+  driver = spawn(command, args, { env: environment, stdio: "inherit" });
+  await wait(`${browser.address}/status`);
   await start();
 });
 
 after(async () => {
-  await browser.close().catch(() => {});
+  await stop().catch(() => {});
   driver?.kill();
   rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 });
@@ -346,7 +381,7 @@ test("without the tutor, the learner marks the text", async () => {
 });
 
 test("an interrupted quiz continues after a restart", async () => {
-  await browser.close();
+  await stop();
   await start();
   await browser.sees("Explainer done", ".package");
   await browser.click(".package button", "Continue");

@@ -31,7 +31,7 @@ pub struct AppState {
 pub fn data_folder(app: &AppHandle) -> tauri::Result<PathBuf> {
     match std::env::var_os("PRIMER_DATA") {
         Some(folder) if !folder.is_empty() => Ok(PathBuf::from(folder)),
-        _ => Ok(app.path().local_data_dir()?.join("Primer")),
+        _ => app.path().app_local_data_dir(),
     }
 }
 

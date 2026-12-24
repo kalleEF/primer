@@ -7,6 +7,7 @@ on:
     tags: ["v*"]
     paths:
       - "app/**"
+      - "fixtures/**"
       - "skill/primer-package/references/tutor-rules.md"
       - ".github/workflows/app.yml"
   workflow_dispatch:
@@ -32,17 +33,26 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: app
       - run: npm ci
       - run: npm run types
       - run: npm run format
       - run: cargo fmt --all -- --check
-      - run: cargo clippy --package primer-core --all-targets -- -D warnings
 
-  windows:
-    name: Windows
+  rules:
+    name: Lints and tests on Windows
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app
+          cache-on-failure: true
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+
+  program:
+    name: Installer and window tests
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
@@ -53,58 +63,71 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: app
+          cache-on-failure: true
       - run: npm ci
-      - name: Lints
-        run: cargo clippy --workspace --all-targets -- -D warnings
-      - name: Tests
-        run: cargo test --workspace
       - name: Build the installer
         run: npx tauri build
-      - name: Test the finished program
-        shell: pwsh
-        env:
-          PRIMER_APP: ${{ github.workspace }}\app\target\release\primer.exe
-          PRIMER_SHOTS: ${{ github.workspace }}\app\target\shots
-        run: |
-          cargo install tauri-driver --locked --version 2.2.0
-          $env:PRIMER_NATIVE_DRIVER = Join-Path $env:EDGEWEBDRIVER "msedgedriver.exe"
-          & $env:PRIMER_NATIVE_DRIVER --version
-          npm run window
-      - name: Collect the results
-        if: always()
+      - name: Collect the programs
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force target/results | Out-Null
-          Copy-Item target/release/primer.exe target/results/Primer-portable.exe -ErrorAction SilentlyContinue
-          Copy-Item target/release/bundle/nsis/*.exe target/results/ -ErrorAction SilentlyContinue
+          Copy-Item target/release/primer.exe target/results/Primer-portable.exe
+          Copy-Item target/release/bundle/nsis/*-setup.exe target/results/
           Get-ChildItem target/results
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: primer-windows
           path: app/target/results
-          retention-days: 14
+          retention-days: 30
+      - name: Install the program
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem target/results/*-setup.exe
+          Start-Process $setup -ArgumentList "/S" -Wait
+          $program = Join-Path $env:LOCALAPPDATA "Primer\primer.exe"
+          Get-ChildItem (Split-Path $program)
+          "PRIMER_APP=$program" >> $env:GITHUB_ENV
+      # The tests control the window through this port. WebView2 ignores the usual environment
+      # variable here, because GitHub runs all programs with administrator rights.
+      - name: Open the port for the window tests
+        shell: pwsh
+        run: |
+          $policy = "HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+          New-Item -Path $policy -Force | Out-Null
+          New-ItemProperty -Path $policy -Name "primer.exe" -Value "--remote-debugging-port=9222" -Force | Out-Null
+          $client = "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+          "WebView2 $((Get-ItemProperty $client).pv)"
+          & (Join-Path $env:EDGEWEBDRIVER "msedgedriver.exe") --version
+      - name: Test the installed program
+        shell: pwsh
+        env:
+          PRIMER_SHOTS: ${{ github.workspace }}\app\target\shots
+        run: |
+          $env:PRIMER_NATIVE_DRIVER = Join-Path $env:EDGEWEBDRIVER "msedgedriver.exe"
+          npm run window
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pictures
           path: app/target/shots
-          retention-days: 7
+          retention-days: 14
 
   release:
     name: Release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [style, windows]
+    needs: [style, rules, program]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    defaults:
+      run:
+        working-directory: results
     steps:
       - uses: actions/download-artifact@v5
         with:
           name: primer-windows
           path: results
       - name: Publish
-        working-directory: results
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
