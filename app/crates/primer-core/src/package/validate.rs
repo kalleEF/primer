@@ -300,7 +300,7 @@ fn check_sources(sources: &[Source], report: &mut Report) {
             read(kinds),
             IssueCode::SourceMix,
             FILE,
-            format!("A {name} that was read is missing."),
+            format!("The package has no {name} that was read."),
         );
     }
 }

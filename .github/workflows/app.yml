@@ -95,16 +95,21 @@ jobs:
           $policy = "HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
           New-Item -Path $policy -Force | Out-Null
           New-ItemProperty -Path $policy -Name "primer.exe" -Value "--remote-debugging-port=9222" -Force | Out-Null
-          $client = "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
-          "WebView2 $((Get-ItemProperty $client).pv)"
-          & (Join-Path $env:EDGEWEBDRIVER "msedgedriver.exe") --version
-      - name: Test the installed program
+      # The driver has to have the same version as WebView2, which updates itself.
+      - name: Fetch the matching driver
         shell: pwsh
+        run: |
+          $client = "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+          $version = (Get-ItemProperty $client).pv
+          Invoke-WebRequest "https://msedgedriver.microsoft.com/$version/edgedriver_win64.zip" -OutFile target/driver.zip
+          Expand-Archive target/driver.zip -DestinationPath target/driver -Force
+          $driver = (Get-ChildItem target/driver -Recurse -Filter msedgedriver.exe).FullName
+          & $driver --version
+          "PRIMER_NATIVE_DRIVER=$driver" >> $env:GITHUB_ENV
+      - name: Test the installed program
         env:
           PRIMER_SHOTS: ${{ github.workspace }}\app\target\shots
-        run: |
-          $env:PRIMER_NATIVE_DRIVER = Join-Path $env:EDGEWEBDRIVER "msedgedriver.exe"
-          npm run window
+        run: npm run window
       - uses: actions/upload-artifact@v4
         if: always()
         with:

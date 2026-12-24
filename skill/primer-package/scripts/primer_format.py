@@ -918,7 +918,7 @@ def check_sources(sources: list[dict], report: Report) -> None:
         ({"application", "policy"}, "application or policy document"),
     ]:
         report.require(
-            bool(read & kinds), "source-mix", file, f"A {name} that was read is missing."
+            bool(read & kinds), "source-mix", file, f"The package has no {name} that was read."
         )
 
 
