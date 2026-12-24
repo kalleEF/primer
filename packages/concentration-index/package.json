@@ -1,0 +1,90 @@
+{
+  "format": "primer-package",
+  "format_version": 1,
+  "id": "concentration-index",
+  "version": "1.0.0",
+  "title": "The concentration index",
+  "subtitle": "One number for inequality along the income ranking, and what it means when the outcome is yes or no",
+  "field": "Health economics and social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-24",
+  "learner": {
+    "level": "rusty",
+    "note": "Knows the idea and has a solid foundation in statistics, but the details have faded. Wants to compute and interpret the index, choose a version for yes/no outcomes and spot value judgements in reports."
+  },
+  "minutes": { "explainer": 15, "toy": 15, "case": 12, "quiz": 18 },
+  "goals": [
+    { "id": "G1", "text": "Calculate the concentration index from a table of income groups and from individual data" },
+    { "id": "G2", "text": "Interpret the sign, the size and a value of zero with the help of the concentration curve" },
+    { "id": "G3", "text": "Choose a version of the index for a yes/no outcome and justify the choice" },
+    { "id": "G4", "text": "Identify the value judgement behind an inequality ranking and test whether the ranking depends on it" }
+  ],
+  "prerequisites": [
+    {
+      "term": "Mean of a yes/no variable",
+      "explanation": "If yes is coded as 1 and no as 0, the mean is the share of people with a yes."
+    },
+    {
+      "term": "Covariance",
+      "explanation": "The average product of the deviations of two variables from their means. It is positive if high values of one variable tend to come with high values of the other."
+    },
+    {
+      "term": "Income fifth",
+      "explanation": "One of five groups of equal size after sorting people by income. Reports also call it a quintile group."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Concentration curve and concentration index for groups and for individual people",
+      "Meaning of sign, size and zero",
+      "Moving ceiling and missing mirror property of the standard index for yes/no outcomes",
+      "Generalised, Erreygers and Wagstaff versions, and the debate about them",
+      "Reading an OECD report on access to care with a critical eye"
+    ],
+    "excludes": [
+      {
+        "topic": "Decomposition into contributing factors",
+        "reason": "It adds regression models and assumptions of its own and deserves a separate hour."
+      },
+      {
+        "topic": "Standard errors, weights and complex survey designs",
+        "reason": "The report in part 3 comes with significance tests. Calculating them is a separate skill."
+      },
+      {
+        "topic": "Adjustment for differences in health need",
+        "reason": "The example uses adjusted numbers. How the adjustment works is a topic of its own."
+      },
+      {
+        "topic": "Weights that emphasise the poorest or the extremes",
+        "reason": "The extended and symmetric versions build on the standard index and change its value judgement in another way."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Decomposing the concentration index",
+      "why": "Shows how much factors such as education, region or insurance contribute to the measured inequality, and which assumptions this needs.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Standard errors for concentration indices in survey data",
+      "why": "Lets you test differences between groups and years with weights, clusters and tied ranks.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Need standardisation and horizontal inequity in health care",
+      "why": "Separates unequal use from unequal need, which is the step before the doctor visits in the OECD report.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Slope and relative index of inequality",
+      "why": "The regression-based relatives of the concentration index, common in epidemiology and monitoring.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Extended concentration index and aversion to inequality",
+      "why": "Lets you decide how much weight the poorest groups receive, and makes this decision visible.",
+      "relation": "next_step"
+    }
+  ]
+}
