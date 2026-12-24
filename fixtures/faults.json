@@ -1,0 +1,1233 @@
+{
+ "base": "valid/arithmetic-mean",
+ "faults": [
+  {
+   "name": "a required file is missing",
+   "expect": [
+    "missing-file"
+   ],
+   "edits": [
+    {
+     "file": "tutor.md",
+     "delete": true
+    }
+   ]
+  },
+  {
+   "name": "an additional file",
+   "expect": [
+    "unexpected-file"
+   ],
+   "edits": [
+    {
+     "file": "notes.txt",
+     "write": "x"
+    }
+   ]
+  },
+  {
+   "name": "a script among the figures",
+   "expect": [
+    "unexpected-file"
+   ],
+   "edits": [
+    {
+     "file": "figures/run.js",
+     "write": "x"
+    }
+   ]
+  },
+  {
+   "name": "an additional folder",
+   "expect": [
+    "unexpected-file"
+   ],
+   "edits": [
+    {
+     "file": "extra/file.md",
+     "write": "x"
+    }
+   ]
+  },
+  {
+   "name": "files of the operating system are ignored",
+   "expect": [],
+   "edits": [
+    {
+     "file": "desktop.ini",
+     "write": "x"
+    },
+    {
+     "file": "figures/Thumbs.db",
+     "write": "x"
+    }
+   ]
+  },
+  {
+   "name": "a file that is too large",
+   "expect": [
+    "file-size"
+   ],
+   "edits": [
+    {
+     "file": "figures/big.svg",
+     "repeat": "x",
+     "times": 1048577
+    }
+   ]
+  },
+  {
+   "name": "windows line endings",
+   "expect": [
+    "encoding"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "find": "\n",
+     "replace": "\r\n"
+    }
+   ]
+  },
+  {
+   "name": "a byte order mark",
+   "expect": [
+    "encoding"
+   ],
+   "edits": [
+    {
+     "file": "tutor.md",
+     "hex": "efbbbf4869"
+    }
+   ]
+  },
+  {
+   "name": "a file that is not UTF-8",
+   "expect": [
+    "encoding"
+   ],
+   "edits": [
+    {
+     "file": "tutor.md",
+     "hex": "ff4869"
+    }
+   ]
+  },
+  {
+   "name": "broken JSON",
+   "expect": [
+    "invalid-json"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "write": "{"
+    }
+   ]
+  },
+  {
+   "name": "an unknown field",
+   "expect": [
+    "invalid-json"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "titel"
+     ],
+     "value": "x"
+    }
+   ]
+  },
+  {
+   "name": "a missing field",
+   "expect": [
+    "invalid-json"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "unset": [
+      "title"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a wrong type",
+   "expect": [
+    "invalid-json"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "minutes",
+      "toy"
+     ],
+     "value": "15"
+    }
+   ]
+  },
+  {
+   "name": "a value outside the list",
+   "expect": [
+    "invalid-json"
+   ],
+   "edits": [
+    {
+     "file": "sources.json",
+     "set": [
+      "sources",
+      0,
+      "type"
+     ],
+     "value": "blog"
+    }
+   ]
+  },
+  {
+   "name": "another format",
+   "expect": [
+    "manifest-format"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "format_version"
+     ],
+     "value": 2
+    }
+   ]
+  },
+  {
+   "name": "an id that differs from the folder",
+   "expect": [
+    "manifest-id"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "id"
+     ],
+     "value": "geometric-mean"
+    }
+   ]
+  },
+  {
+   "name": "an id that leaves the folder",
+   "expect": [
+    "manifest-id"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "id"
+     ],
+     "value": "../arithmetic-mean"
+    }
+   ]
+  },
+  {
+   "name": "an invalid version",
+   "expect": [
+    "manifest-version"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "version"
+     ],
+     "value": "1.0"
+    }
+   ]
+  },
+  {
+   "name": "an empty title",
+   "expect": [
+    "text-length"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "title"
+     ],
+     "value": " "
+    }
+   ]
+  },
+  {
+   "name": "a long subtitle",
+   "expect": [
+    "text-length"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "subtitle"
+     ],
+     "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ]
+  },
+  {
+   "name": "an invalid date",
+   "expect": [
+    "date"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "created"
+     ],
+     "value": "2026-02-30"
+    }
+   ]
+  },
+  {
+   "name": "a date in another notation",
+   "expect": [
+    "date"
+   ],
+   "edits": [
+    {
+     "file": "verification.json",
+     "set": [
+      "completed"
+     ],
+     "value": "24.12.2026"
+    }
+   ]
+  },
+  {
+   "name": "too many minutes",
+   "expect": [
+    "minutes"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "minutes",
+      "quiz"
+     ],
+     "value": 60
+    }
+   ]
+  },
+  {
+   "name": "too few goals",
+   "expect": [
+    "goals"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "goals"
+     ],
+     "value": [
+      {
+       "id": "G1",
+       "text": "Calculate."
+      },
+      {
+       "id": "G2",
+       "text": "Explain."
+      }
+     ]
+    },
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      5,
+      "goal"
+     ],
+     "value": "G1"
+    },
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      6,
+      "goal"
+     ],
+     "value": "G1"
+    },
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      10,
+      "goal"
+     ],
+     "value": "G1"
+    }
+   ]
+  },
+  {
+   "name": "one follow-up topic",
+   "expect": [
+    "follow-ups"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "unset": [
+      "follow_ups",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "too many prerequisites",
+   "expect": [
+    "prerequisites"
+   ],
+   "edits": [
+    {
+     "file": "package.json",
+     "set": [
+      "prerequisites"
+     ],
+     "value": [
+      {
+       "term": "x",
+       "explanation": "y"
+      },
+      {
+       "term": "x",
+       "explanation": "y"
+      },
+      {
+       "term": "x",
+       "explanation": "y"
+      },
+      {
+       "term": "x",
+       "explanation": "y"
+      },
+      {
+       "term": "x",
+       "explanation": "y"
+      },
+      {
+       "term": "x",
+       "explanation": "y"
+      },
+      {
+       "term": "x",
+       "explanation": "y"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HTML in a text",
+   "expect": [
+    "raw-html"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\nHello <b>world</b>.\n"
+    }
+   ]
+  },
+  {
+   "name": "a script in a text",
+   "expect": [
+    "raw-html"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n<script>alert(1)</script>\n"
+    }
+   ]
+  },
+  {
+   "name": "a comparison is not HTML",
+   "expect": [],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\nHere 1 < 2 and `<b>` is code and $a<b>c$ is a formula.\n"
+    }
+   ]
+  },
+  {
+   "name": "a first-level heading",
+   "expect": [
+    "heading"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n# Title\n"
+    }
+   ]
+  },
+  {
+   "name": "a heading without identifier",
+   "expect": [
+    "heading"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n## Another section\n"
+    }
+   ]
+  },
+  {
+   "name": "a section identifier used twice",
+   "expect": [
+    "heading"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n## Again {#reading}\n"
+    }
+   ]
+  },
+  {
+   "name": "a passage across paragraphs",
+   "expect": [
+    "passage"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n[One.\n\nTwo.]{C1}\n"
+    }
+   ]
+  },
+  {
+   "name": "an identifier without a passage",
+   "expect": [
+    "passage"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\nA number {C1} alone.\n"
+    }
+   ]
+  },
+  {
+   "name": "a passage in a question",
+   "expect": [
+    "passage"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      0,
+      "prompt"
+     ],
+     "value": "What is [the mean]{C1}?"
+    }
+   ]
+  },
+  {
+   "name": "an unknown block",
+   "expect": [
+    "block"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n:::tip Title\nText\n:::\n"
+    }
+   ]
+  },
+  {
+   "name": "an open block",
+   "expect": [
+    "block"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n:::pitfall Title\nText\n"
+    }
+   ]
+  },
+  {
+   "name": "a check without answer",
+   "expect": [
+    "block"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n:::check\nWhy?\n:::\n"
+    }
+   ]
+  },
+  {
+   "name": "a link without encryption",
+   "expect": [
+    "link"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\nSee [this](http://example.org).\n"
+    }
+   ]
+  },
+  {
+   "name": "a link with a script",
+   "expect": [
+    "link"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\nSee [this](javascript:alert).\n"
+    }
+   ]
+  },
+  {
+   "name": "a missing image",
+   "expect": [
+    "image"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n![x](figures/missing.svg)\n"
+    }
+   ]
+  },
+  {
+   "name": "an image from the network",
+   "expect": [
+    "image"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n![x](https://example.org/x.png)\n"
+    }
+   ]
+  },
+  {
+   "name": "a text that is too short",
+   "expect": [
+    "word-count"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "write": "## A {#reading}\n\n[Short.]{C7}\n"
+    }
+   ]
+  },
+  {
+   "name": "an identifier used twice",
+   "expect": [
+    "duplicate-id"
+   ],
+   "edits": [
+    {
+     "file": "sources.json",
+     "set": [
+      "sources",
+      4,
+      "id"
+     ],
+     "value": "S4"
+    }
+   ]
+  },
+  {
+   "name": "an identifier in the wrong form",
+   "expect": [
+    "duplicate-id"
+   ],
+   "edits": [
+    {
+     "file": "sources.json",
+     "set": [
+      "sources",
+      4,
+      "id"
+     ],
+     "value": "Source5"
+    }
+   ]
+  },
+  {
+   "name": "an unknown statement",
+   "expect": [
+    "unknown-reference"
+   ],
+   "edits": [
+    {
+     "file": "case.md",
+     "append": "\n[Text.]{C99}\n"
+    }
+   ]
+  },
+  {
+   "name": "an unknown source",
+   "expect": [
+    "unknown-reference"
+   ],
+   "edits": [
+    {
+     "file": "claims.json",
+     "set": [
+      "claims",
+      0,
+      "support",
+      0,
+      "source"
+     ],
+     "value": "S9"
+    }
+   ]
+  },
+  {
+   "name": "an unknown section",
+   "expect": [
+    "unknown-reference"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      0,
+      "review"
+     ],
+     "value": "explainer#nowhere"
+    }
+   ]
+  },
+  {
+   "name": "an unknown goal",
+   "expect": [
+    "unknown-reference"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      0,
+      "goal"
+     ],
+     "value": "G9"
+    }
+   ]
+  },
+  {
+   "name": "a statement that nobody uses",
+   "expect": [
+    "unused-claim"
+   ],
+   "edits": [
+    {
+     "file": "explainer.md",
+     "find": "[Their mean is $15 / 3 = 5$.]{C2}",
+     "replace": "Their mean is $15 / 3 = 5$."
+    },
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      0,
+      "claims"
+     ],
+     "value": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a statement without an exact place",
+   "expect": [
+    "claim-support"
+   ],
+   "edits": [
+    {
+     "file": "claims.json",
+     "set": [
+      "claims",
+      0,
+      "support",
+      0,
+      "locator"
+     ],
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "a question without a statement",
+   "expect": [
+    "claim-support"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      0,
+      "claims"
+     ],
+     "value": []
+    }
+   ]
+  },
+  {
+   "name": "a statement that rests on an unread source",
+   "expect": [
+    "unread-source"
+   ],
+   "edits": [
+    {
+     "file": "claims.json",
+     "set": [
+      "claims",
+      0,
+      "support",
+      0,
+      "source"
+     ],
+     "value": "S5"
+    }
+   ]
+  },
+  {
+   "name": "a position without an opponent",
+   "expect": [
+    "position-pair"
+   ],
+   "edits": [
+    {
+     "file": "claims.json",
+     "set": [
+      "claims",
+      5,
+      "kind"
+     ],
+     "value": "fact"
+    }
+   ]
+  },
+  {
+   "name": "opposing positions from the same source",
+   "expect": [
+    "position-pair"
+   ],
+   "edits": [
+    {
+     "file": "claims.json",
+     "set": [
+      "claims",
+      5,
+      "support",
+      0,
+      "source"
+     ],
+     "value": "S2"
+    }
+   ]
+  },
+  {
+   "name": "a calculation without a note",
+   "expect": [
+    "computed-note"
+   ],
+   "edits": [
+    {
+     "file": "claims.json",
+     "unset": [
+      "claims",
+      1,
+      "note"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "no methods paper",
+   "expect": [
+    "source-mix"
+   ],
+   "edits": [
+    {
+     "file": "sources.json",
+     "set": [
+      "sources",
+      1,
+      "type"
+     ],
+     "value": "application"
+    }
+   ]
+  },
+  {
+   "name": "a source without address",
+   "expect": [
+    "source-address"
+   ],
+   "edits": [
+    {
+     "file": "sources.json",
+     "unset": [
+      "sources",
+      2,
+      "url"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a DOI with the resolver address",
+   "expect": [
+    "source-address"
+   ],
+   "edits": [
+    {
+     "file": "sources.json",
+     "set": [
+      "sources",
+      0,
+      "doi"
+     ],
+     "value": "https://doi.org/10.1000/test.1"
+    }
+   ]
+  },
+  {
+   "name": "too few core questions",
+   "expect": [
+    "question-mix"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      7,
+      "set"
+     ],
+     "value": "refresh"
+    }
+   ]
+  },
+  {
+   "name": "a goal that is hardly tested",
+   "expect": [
+    "goal-coverage"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      6,
+      "goal"
+     ],
+     "value": "G2"
+    }
+   ]
+  },
+  {
+   "name": "fields of another type",
+   "expect": [
+    "question-fields"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      0,
+      "answer"
+     ],
+     "value": 5
+    }
+   ]
+  },
+  {
+   "name": "two correct options",
+   "expect": [
+    "choice-options"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      0,
+      "options",
+      0,
+      "correct"
+     ],
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "a tolerance that rejects the rounded answer",
+   "expect": [
+    "number-answer"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      1,
+      "answer"
+     ],
+     "value": 11.04
+    },
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      1,
+      "tolerance"
+     ],
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "name": "a typical error that counts as correct",
+   "expect": [
+    "number-answer"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      1,
+      "slips",
+      0,
+      "value"
+     ],
+     "value": 11.01
+    }
+   ]
+  },
+  {
+   "name": "a rubric with one criterion",
+   "expect": [
+    "rubric"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "unset": [
+      "questions",
+      2,
+      "rubric",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "no hints",
+   "expect": [
+    "hints"
+   ],
+   "edits": [
+    {
+     "file": "quiz.json",
+     "set": [
+      "questions",
+      0,
+      "hints"
+     ],
+     "value": []
+    }
+   ]
+  },
+  {
+   "name": "a script from the network",
+   "expect": [
+    "toy-network"
+   ],
+   "edits": [
+    {
+     "file": "toy/index.html",
+     "find": "<script id=\"toy-model\">",
+     "replace": "<script src=\"https://example.org/x.js\"></script>\n<script id=\"toy-model\">"
+    }
+   ]
+  },
+  {
+   "name": "a request to the network",
+   "expect": [
+    "toy-network"
+   ],
+   "edits": [
+    {
+     "file": "toy/index.html",
+     "find": "update();\n</script>",
+     "replace": "update();\nfetch(\"data.json\");\n</script>"
+    }
+   ]
+  },
+  {
+   "name": "no calculation script",
+   "expect": [
+    "toy-model"
+   ],
+   "edits": [
+    {
+     "file": "toy/index.html",
+     "find": "globalThis.toyModel",
+     "replace": "const other"
+    }
+   ]
+  },
+  {
+   "name": "an R script without data.table",
+   "expect": [
+    "toy-model"
+   ],
+   "edits": [
+    {
+     "file": "toy/toy.R",
+     "find": "library(data.table)",
+     "replace": "library(dplyr)"
+    }
+   ]
+  },
+  {
+   "name": "no default case",
+   "expect": [
+    "reference-cases"
+   ],
+   "edits": [
+    {
+     "file": "toy/reference.json",
+     "set": [
+      "cases",
+      0,
+      "case"
+     ],
+     "value": "first"
+    }
+   ]
+  },
+  {
+   "name": "different values in the cases",
+   "expect": [
+    "reference-cases"
+   ],
+   "edits": [
+    {
+     "file": "toy/reference.json",
+     "unset": [
+      "cases",
+      1,
+      "values",
+      "median"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a briefing with other sections",
+   "expect": [
+    "tutor-briefing"
+   ],
+   "edits": [
+    {
+     "file": "tutor.md",
+     "find": "## Limits",
+     "replace": "## Other"
+    }
+   ]
+  },
+  {
+   "name": "a missing verification step",
+   "expect": [
+    "verification-steps"
+   ],
+   "edits": [
+    {
+     "file": "verification.json",
+     "unset": [
+      "steps",
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "no seal",
+   "expect": [
+    "seal-missing"
+   ],
+   "edits": [
+    {
+     "file": "seal.json",
+     "delete": true
+    }
+   ],
+   "seal": true
+  },
+  {
+   "name": "one changed character",
+   "expect": [
+    "seal-mismatch"
+   ],
+   "edits": [
+    {
+     "file": "explainer.md",
+     "find": "sentence number 1 ",
+     "replace": "sentence number 7 "
+    }
+   ],
+   "seal": true
+  },
+  {
+   "name": "a file added after sealing",
+   "expect": [
+    "seal-mismatch"
+   ],
+   "edits": [
+    {
+     "file": "figures/new.svg",
+     "write": "<svg/>"
+    }
+   ],
+   "seal": true
+  },
+  {
+   "name": "nothing changed",
+   "expect": [],
+   "edits": [],
+   "seal": true
+  }
+ ]
+}

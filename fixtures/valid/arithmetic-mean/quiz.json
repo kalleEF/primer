@@ -1,0 +1,377 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "What is the mean of 2, 4 and 9?",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#idea",
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "4",
+          "correct": false,
+          "feedback": "This is the median."
+        },
+        {
+          "id": "b",
+          "text": "5",
+          "correct": true,
+          "feedback": "Right: 15 divided by 3."
+        },
+        {
+          "id": "c",
+          "text": "15",
+          "correct": false,
+          "feedback": "This is the sum."
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "Calculate the mean of 1, 2 and 30.",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#extreme",
+      "claims": [
+        "C4"
+      ],
+      "answer": 11,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 2,
+          "feedback": "This is the median."
+        },
+        {
+          "value": 33,
+          "feedback": "This is the sum."
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "Explain why one extreme value shifts the mean.",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#extreme",
+      "claims": [
+        "C3"
+      ],
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Every value enters the sum with its full size.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "The number of values stays the same.",
+          "points": 1
+        }
+      ],
+      "model_answer": "Each value enters the sum with its full size, while the number of values does not change."
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Which set has the larger difference between mean and median?",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#extreme",
+      "claims": [
+        "C3"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "1, 2, 30",
+          "correct": true,
+          "feedback": "Right."
+        },
+        {
+          "id": "b",
+          "text": "1, 2, 3",
+          "correct": false,
+          "feedback": "Both are 2."
+        },
+        {
+          "id": "c",
+          "text": "5, 5, 5",
+          "correct": false,
+          "feedback": "Both are 5."
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "By how much does the mean of 1, 2 and 3 change when 3 becomes 30?",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#extreme",
+      "claims": [
+        "C4"
+      ],
+      "answer": 9,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "unit": "points"
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "When does the median describe a group better?",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#use",
+      "claims": [
+        "C5",
+        "C6"
+      ],
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names skewed data.",
+          "points": 1
+        },
+        {
+          "id": "r2",
+          "criterion": "Names the influence of extreme values.",
+          "points": 1
+        }
+      ],
+      "model_answer": "With skewed data, because extreme values move the mean and leave the median almost unchanged."
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "The survey reports a mean of 2,500 and a median of 2,100. What does this suggest?",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "case#reading",
+      "claims": [
+        "C7"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Some high incomes",
+          "correct": true,
+          "feedback": "Right."
+        },
+        {
+          "id": "b",
+          "text": "Some very low incomes",
+          "correct": false,
+          "feedback": "They would pull the mean down."
+        },
+        {
+          "id": "c",
+          "text": "An error",
+          "correct": false,
+          "feedback": "Both numbers can be correct."
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Which formula gives the mean?",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#idea",
+      "claims": [
+        "C1"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\sum x_i$",
+          "correct": false,
+          "feedback": "This is the sum."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{1}{n}\\sum x_i$",
+          "correct": true,
+          "feedback": "Right."
+        },
+        {
+          "id": "c",
+          "text": "$n \\sum x_i$",
+          "correct": false,
+          "feedback": "This multiplies by $n$."
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "Calculate the mean of 10 and 20.",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#idea",
+      "claims": [
+        "C1"
+      ],
+      "answer": 15,
+      "tolerance": 0.05,
+      "decimals": 0
+    },
+    {
+      "id": "Q10",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "One value of ten is doubled. What happens to the mean?",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#extreme",
+      "claims": [
+        "C3"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "It rises",
+          "correct": true,
+          "feedback": "Right."
+        },
+        {
+          "id": "b",
+          "text": "It stays the same",
+          "correct": false,
+          "feedback": "This holds for the median."
+        },
+        {
+          "id": "c",
+          "text": "It doubles",
+          "correct": false,
+          "feedback": "Only one value changed."
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "Name a situation in which the mean is the better choice.",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#use",
+      "claims": [
+        "C6"
+      ],
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names a situation in which totals matter.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains the link between mean and total.",
+          "points": 1
+        }
+      ],
+      "model_answer": "Planning a budget, because the mean multiplied by the number of people gives the total."
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "What is the mean of 7, 7 and 7?",
+      "hints": [
+        "Look at the definition again.",
+        "Start with the sum."
+      ],
+      "explanation": "The definition leads directly to the result.",
+      "review": "explainer#idea",
+      "claims": [
+        "C1"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "7",
+          "correct": true,
+          "feedback": "Right."
+        },
+        {
+          "id": "b",
+          "text": "21",
+          "correct": false,
+          "feedback": "This is the sum."
+        },
+        {
+          "id": "c",
+          "text": "0",
+          "correct": false,
+          "feedback": "The deviations are 0, the mean is not."
+        }
+      ]
+    }
+  ]
+}

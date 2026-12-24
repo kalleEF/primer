@@ -1,0 +1,497 @@
+//! Tests of quizzes, refreshers and the tutor's teaching material with a complete package.
+
+use jiff::Timestamp;
+use primer_core::Package;
+use primer_core::package::QuestionKind;
+use primer_core::progress::{self, Event, EventKind, History};
+use primer_core::quiz::{
+    self, Answer, AnswerError, Confidence, CriterionResult, Marker, Marking, Mode, Session, Verdict,
+};
+use primer_core::tutor::{Situation, instructions, message};
+use std::path::Path;
+use uuid::Uuid;
+
+fn package() -> Package {
+    let folder =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../fixtures/valid/arithmetic-mean");
+    Package::load(&folder).expect("the example is valid")
+}
+
+fn rng() -> fastrand::Rng {
+    fastrand::Rng::with_seed(7)
+}
+
+fn start(package: &Package) -> Session {
+    Session::start(
+        package,
+        Mode::Quiz,
+        &quiz::quiz_questions(package),
+        &mut rng(),
+    )
+}
+
+fn marking(verdicts: &[Verdict]) -> Marking {
+    Marking {
+        by: Marker::Tutor,
+        criteria: verdicts
+            .iter()
+            .enumerate()
+            .map(|(index, &verdict)| CriterionResult {
+                id: format!("r{}", index + 1),
+                verdict,
+                reason: String::new(),
+                evidence: String::new(),
+            })
+            .collect(),
+        advice: String::new(),
+    }
+}
+
+fn close(left: f64, right: f64) -> bool {
+    (left - right).abs() < 1e-12
+}
+
+#[test]
+fn the_quiz_contains_the_core_questions_in_order() {
+    let package = package();
+    let session = start(&package);
+    let ids: Vec<&str> = session
+        .items
+        .iter()
+        .map(|item| item.question.as_str())
+        .collect();
+    assert_eq!(ids, ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8"]);
+    assert!(session.fits(&package));
+    let mut options = session.items[0].options.clone();
+    options.sort();
+    assert_eq!(options, ["a", "b", "c"]);
+}
+
+#[test]
+fn the_key_of_an_open_question_is_never_shown() {
+    let package = package();
+    let session = start(&package);
+    let teaching = instructions(&package);
+    for item in &session.items {
+        let question = package.question(&item.question).expect("known question");
+        let view = serde_json::to_string(&quiz::view(&package, item).expect("view")).expect("JSON");
+        let mut secrets: Vec<&str> = vec![&question.explanation];
+        secrets.extend(
+            question
+                .options
+                .iter()
+                .flatten()
+                .map(|option| option.feedback.as_str()),
+        );
+        secrets.extend(
+            question
+                .slips
+                .iter()
+                .flatten()
+                .map(|slip| slip.feedback.as_str()),
+        );
+        secrets.extend(
+            question
+                .rubric
+                .iter()
+                .flatten()
+                .map(|entry| entry.criterion.as_str()),
+        );
+        secrets.extend(question.model_answer.as_deref());
+        for secret in secrets.into_iter().filter(|secret| secret.len() > 10) {
+            assert!(!view.contains(secret), "{} shows \"{secret}\"", question.id);
+            assert!(
+                !teaching.contains(secret),
+                "the tutor knows \"{secret}\" of {}",
+                question.id
+            );
+        }
+        assert!(
+            !view.contains("\"correct\"") && !view.contains("\"answer\""),
+            "{view}"
+        );
+        assert!(view.contains("\"feedback\":null"));
+    }
+}
+
+#[test]
+fn choice_and_number_answers_are_marked() {
+    let package = package();
+    let mut session = start(&package);
+    let right = session
+        .answer(
+            &package,
+            "Q1",
+            Answer::Choice("b".into()),
+            Confidence::Certain,
+            None,
+        )
+        .expect("markable");
+    assert!(right.correct && close(right.score, 1.0));
+
+    let slip = session
+        .answer(
+            &package,
+            "Q2",
+            Answer::Number("33".into()),
+            Confidence::FairlySure,
+            None,
+        )
+        .expect("markable");
+    assert!(!slip.correct);
+    assert_eq!(slip.slip, Some(1));
+    let view = quiz::view(&package, &session.items[1]).expect("view");
+    let feedback = view.feedback.expect("answered");
+    assert_eq!(feedback.slip.as_deref(), Some("<p>This is the sum.</p>\n"));
+    assert_eq!(feedback.expected.as_deref(), Some("11.0"));
+    assert_eq!(feedback.review.title, "Extreme values");
+
+    let with_unit = session
+        .answer(
+            &package,
+            "Q5",
+            Answer::Number("9,0 points".into()),
+            Confidence::Unsure,
+            None,
+        )
+        .expect("markable");
+    assert!(with_unit.correct);
+}
+
+#[test]
+fn text_answers_follow_the_weights_of_the_rubric() {
+    let package = package();
+    let mut session = start(&package);
+    // Q3 has criteria with two and one point: (2 * 1 + 1 * 0.5) / 3.
+    let outcome = session
+        .answer(
+            &package,
+            "Q3",
+            Answer::Text("Each value counts fully.".into()),
+            Confidence::Unsure,
+            Some(marking(&[Verdict::Met, Verdict::Partly])),
+        )
+        .expect("markable");
+    assert!(close(outcome.score, 2.5 / 3.0) && outcome.correct);
+
+    let outcome = session
+        .answer(
+            &package,
+            "Q6",
+            Answer::Text("Skewed data.".into()),
+            Confidence::Unsure,
+            Some(marking(&[Verdict::Met, Verdict::Missing])),
+        )
+        .expect("markable");
+    assert!(close(outcome.score, 0.5) && !outcome.correct);
+}
+
+#[test]
+fn unusable_answers_are_rejected_and_change_nothing() {
+    let package = package();
+    let mut session = start(&package);
+    let before = session.clone();
+    let sure = Confidence::Certain;
+    let cases = [
+        (
+            "Q1",
+            Answer::Choice("z".into()),
+            None,
+            AnswerError::UnknownOption,
+        ),
+        (
+            "Q1",
+            Answer::Number("5".into()),
+            None,
+            AnswerError::WrongType,
+        ),
+        (
+            "Q2",
+            Answer::Number("many".into()),
+            None,
+            AnswerError::NotANumber,
+        ),
+        ("Q3", Answer::Text("  ".into()), None, AnswerError::Empty),
+        (
+            "Q3",
+            Answer::Text("text".into()),
+            None,
+            AnswerError::WrongMarking,
+        ),
+        (
+            "Q3",
+            Answer::Text("text".into()),
+            Some(marking(&[Verdict::Met])),
+            AnswerError::WrongMarking,
+        ),
+        (
+            "Q9",
+            Answer::Number("15".into()),
+            None,
+            AnswerError::UnknownQuestion,
+        ),
+    ];
+    for (question, answer, marking, expected) in cases {
+        assert_eq!(
+            session.answer(&package, question, answer, sure, marking),
+            Err(expected)
+        );
+    }
+    assert_eq!(session, before);
+
+    let answer = Answer::Choice("a".into());
+    session
+        .answer(&package, "Q1", answer.clone(), sure, None)
+        .expect("markable");
+    assert_eq!(
+        session.answer(&package, "Q1", answer, sure, None),
+        Err(AnswerError::AlreadyAnswered)
+    );
+    assert_eq!(
+        session.open_hint(&package, "Q1"),
+        Err(AnswerError::AlreadyAnswered)
+    );
+}
+
+#[test]
+fn hints_open_one_by_one() {
+    let package = package();
+    let mut session = start(&package);
+    assert_eq!(
+        quiz::view(&package, &session.items[0])
+            .expect("view")
+            .hints
+            .len(),
+        0
+    );
+    assert_eq!(session.open_hint(&package, "Q1"), Ok(1));
+    assert_eq!(session.open_hint(&package, "Q1"), Ok(2));
+    assert_eq!(session.open_hint(&package, "Q1"), Ok(2));
+    let view = quiz::view(&package, &session.items[0]).expect("view");
+    assert_eq!((view.hints.len(), view.hints_available), (2, 2));
+}
+
+#[test]
+fn the_summary_puts_confident_errors_first() {
+    let package = package();
+    let mut session = start(&package);
+    let mut choose = |question: &str, option: &str, confidence| {
+        session
+            .answer(
+                &package,
+                question,
+                Answer::Choice(option.into()),
+                confidence,
+                None,
+            )
+            .expect("markable");
+    };
+    choose("Q1", "b", Confidence::Unsure); // right, unsure
+    choose("Q4", "b", Confidence::Guessing); // wrong, unsure
+    choose("Q7", "b", Confidence::Certain); // wrong, sure
+    choose("Q8", "b", Confidence::Certain); // right, sure
+    let summary = quiz::summarise(&package, &session);
+    assert!(close(summary.score, 2.0));
+    assert_eq!(summary.total, 4);
+    let table = summary.table;
+    assert_eq!(
+        (
+            table.sure_right,
+            table.sure_wrong,
+            table.unsure_right,
+            table.unsure_wrong
+        ),
+        (1, 1, 1, 1)
+    );
+    let order: Vec<&str> = summary
+        .revisit
+        .iter()
+        .map(|point| point.question.as_str())
+        .collect();
+    assert_eq!(order, ["Q7", "Q4", "Q1"]);
+    assert_eq!(summary.goals.len(), 3);
+    assert!(close(summary.goals[0].score, 2.0) && summary.goals[0].total == 2);
+}
+
+fn answered(second: i64, question: &str, correct: bool, confidence: Confidence) -> Event {
+    Event {
+        at: Timestamp::from_second(second).expect("valid time"),
+        package: "arithmetic-mean".into(),
+        version: "1.0.0".into(),
+        kind: EventKind::Answered {
+            session: Uuid::nil(),
+            mode: Mode::Quiz,
+            question: question.into(),
+            answer: Answer::Text(String::new()),
+            confidence,
+            correct,
+            score: f64::from(u8::from(correct)),
+            hints: 0,
+        },
+    }
+}
+
+fn refresher(package: &Package, events: &[Event]) -> Vec<String> {
+    let mut ids =
+        quiz::refresher_questions(package, &History::of(events, "arithmetic-mean"), &mut rng());
+    ids.sort_by_key(|id| id[1..].parse::<u32>().expect("number"));
+    ids
+}
+
+#[test]
+fn the_refresher_repeats_weak_points_and_adds_reserve_questions() {
+    let package = package();
+    let sure = Confidence::Certain;
+    let unsure = Confidence::Unsure;
+    let events = [
+        answered(1, "Q1", true, unsure),
+        answered(2, "Q2", false, unsure),
+        answered(3, "Q3", true, unsure),
+        answered(4, "Q4", false, sure),
+        answered(5, "Q5", true, sure),
+        answered(6, "Q6", true, sure),
+        answered(7, "Q7", true, sure),
+        answered(8, "Q8", true, sure),
+    ];
+    // Repeats: Q4 (wrong, sure), Q2 (wrong), Q1 (oldest of the right but unsure answers).
+    // Q4 tests G2, Q1 and Q2 test G1. The first reserve question therefore tests G3 (Q11), and
+    // the next one is the first remaining reserve question (Q9).
+    assert_eq!(
+        refresher(&package, &events),
+        ["Q1", "Q2", "Q4", "Q9", "Q11"]
+    );
+}
+
+#[test]
+fn the_refresher_works_without_earlier_answers() {
+    let package = package();
+    // All four reserve questions, then the first question that was never answered.
+    assert_eq!(refresher(&package, &[]), ["Q1", "Q9", "Q10", "Q11", "Q12"]);
+}
+
+#[test]
+fn the_refresher_ends_with_the_questions_answered_longest_ago() {
+    let package = package();
+    let sure = Confidence::Certain;
+    let events: Vec<Event> = (1..=12)
+        .map(|number| {
+            // Q12 was answered first, Q1 last.
+            answered(100 - number, &format!("Q{number}"), true, sure)
+        })
+        .collect();
+    assert_eq!(
+        refresher(&package, &events),
+        ["Q8", "Q9", "Q10", "Q11", "Q12"]
+    );
+}
+
+#[test]
+fn only_the_latest_answer_counts() {
+    let package = package();
+    let sure = Confidence::Certain;
+    let mut events = vec![answered(1, "Q4", false, sure)];
+    events.extend((1..=8).map(|number| answered(10 + number, &format!("Q{number}"), true, sure)));
+    // Q4 is no weak point any more, so only reserve questions and the oldest answer remain.
+    assert_eq!(
+        refresher(&package, &events),
+        ["Q1", "Q9", "Q10", "Q11", "Q12"]
+    );
+}
+
+#[test]
+fn an_answer_becomes_an_event() {
+    let package = package();
+    let mut session = start(&package);
+    let outcome = session
+        .answer(
+            &package,
+            "Q1",
+            Answer::Choice("b".into()),
+            Confidence::Certain,
+            None,
+        )
+        .expect("markable")
+        .clone();
+    let event = progress::answered(&session, "Q1", &outcome, 1);
+    let history = History::of(&[event], "arithmetic-mean");
+    assert!(
+        history
+            .last_answer("Q1")
+            .is_some_and(|answer| answer.correct)
+    );
+}
+
+#[test]
+fn a_session_does_not_fit_another_version() {
+    let mut package = package();
+    let session = start(&package);
+    package.manifest.version = "1.1.0".into();
+    assert!(!session.fits(&package));
+}
+
+#[test]
+fn the_teaching_material_is_complete() {
+    let package = package();
+    let text = instructions(&package);
+    for part in [
+        "You are the tutor for one Primer package",
+        "# Package: Arithmetic mean",
+        "- G1: Calculate the mean",
+        "#### Extreme values",
+        "library(data.table)",
+        "- C2: The mean of 2, 4 and 9 is 5. (Source: S1, p. 10; calculated for this package; note: (2 + 4 + 9) / 3 = 5)",
+        "- S2: Example A, Sample B. A methods paper for tests. Journal of Tests. 2020;1(2):3-4. https://doi.org/10.1000/test.2",
+        "(further reading, not checked)",
+        "This package contains test data.",
+    ] {
+        assert!(text.contains(part), "missing: {part}");
+    }
+}
+
+#[test]
+fn the_situation_tells_the_tutor_what_is_open() {
+    let package = package();
+    let mut session = start(&package);
+    let situation = Situation {
+        part: Some(primer_core::package::Part::Quiz),
+        question: Some("Q1".into()),
+        selection: Some("  a passage  ".into()),
+        ..Situation::default()
+    };
+    let open = message(&package, &situation, Some(&session), " Why? ");
+    assert!(open.contains("Part on screen: quiz\n"));
+    assert!(open.contains("Selected text: \"a passage\"\n"));
+    assert!(open.contains("Q1 is still open. Give hints and do not reveal the answer."));
+    assert!(!open.contains("Correct option"));
+    assert!(open.ends_with("</situation>\n\nWhy?"));
+
+    session
+        .answer(
+            &package,
+            "Q1",
+            Answer::Choice("a".into()),
+            Confidence::Certain,
+            None,
+        )
+        .expect("markable");
+    let answered = message(&package, &situation, Some(&session), "Why?");
+    assert!(answered.contains("Learner's answer: 4\nResult: not correct"));
+    assert!(answered.contains("Correct option: 5"));
+}
+
+#[test]
+fn every_question_type_occurs_in_the_example() {
+    let package = package();
+    for kind in [
+        QuestionKind::Choice,
+        QuestionKind::Number,
+        QuestionKind::Text,
+    ] {
+        assert!(
+            package
+                .questions
+                .iter()
+                .any(|question| question.kind == kind)
+        );
+    }
+}

@@ -1,0 +1,32 @@
+name: Checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    name: Rules and packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Lints
+        run: cargo clippy --package primer-core --all-targets -- -D warnings
+      - name: Tests of the core
+        run: cargo test --package primer-core
+      - name: Tests of the skill scripts
+        working-directory: .
+        run: python3 -m unittest discover --start-directory skill/tests

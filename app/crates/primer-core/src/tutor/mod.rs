@@ -1,0 +1,64 @@
+//! The tutor: teaching instructions, command line, reply stream and marking.
+//!
+//! The tutor is Claude, reached through Claude Code. This module prepares everything that is sent
+//! and interprets everything that comes back. Starting the process is the task of the program.
+
+pub mod command;
+mod marking;
+mod stream;
+mod teaching;
+
+pub use marking::{
+    MarkingError, marking_instructions, marking_message, marking_schema, read_marking,
+};
+pub use stream::{Failure, StreamEvent, StreamReader, WebUse};
+pub use teaching::{Situation, instructions, message, resumed_message};
+
+use jiff::Timestamp;
+use serde::{Deserialize, Serialize};
+use uuid::Uuid;
+
+/// Who wrote a message.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Author {
+    /// The learner.
+    Learner,
+    /// The tutor.
+    Tutor,
+}
+
+/// A message in the tutor panel.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Message {
+    /// Who wrote it.
+    pub author: Author,
+    /// Text in Markdown.
+    pub text: String,
+    /// Passage that the learner had selected.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub selection: Option<String>,
+    /// Searches and pages that the reply used.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub web: Vec<WebUse>,
+    /// Time of the message.
+    pub at: Timestamp,
+}
+
+/// Conversation about one package.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Conversation {
+    /// Version of the package the tutor was instructed with.
+    pub version: String,
+    /// Session of Claude Code that can be continued.
+    pub session: Option<Uuid>,
+    /// All messages in order.
+    pub messages: Vec<Message>,
+}
+
+impl Conversation {
+    /// Session to continue, if it was started with the same version of the package.
+    pub fn resumable(&self, version: &str) -> Option<Uuid> {
+        self.session.filter(|_| self.version == version)
+    }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Arithmetic mean: toy example</title>
+<style>body { font-family: system-ui, sans-serif; margin: 1rem; }</style>
+</head>
+<body>
+<p>Mean: <output id="mean"></output></p>
+<label>Largest value <input id="largest" type="range" min="3" max="30" value="3"></label>
+<script id="toy-model">
+globalThis.toyModel = {
+  defaults: { largest: 3 },
+  compute(state) {
+    const values = [1, 2, state.largest];
+    const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+    return { mean, median: 2 };
+  },
+};
+</script>
+<script>
+const slider = document.getElementById("largest");
+function update() {
+  const state = { largest: Number(slider.value) };
+  const values = toyModel.compute(state);
+  document.getElementById("mean").textContent = values.mean.toFixed(2);
+  parent.postMessage({ source: "primer-toy", type: "state", state, values }, "*");
+  parent.postMessage({ source: "primer-toy", type: "height", height: document.documentElement.scrollHeight }, "*");
+}
+slider.addEventListener("input", update);
+addEventListener("message", (event) => {
+  if (event.data?.source === "primer" && event.data.type === "theme") {
+    document.documentElement.style.colorScheme = event.data.theme;
+  }
+});
+update();
+</script>
+</body>
+</html>
