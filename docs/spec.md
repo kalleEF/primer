@@ -221,6 +221,8 @@ Files are written to a temporary file first and then renamed, so an interruption
 | Build of the installer and the portable program | Windows |
 | Window test of the installed program: fetch the library, read a package, answer questions, tutor with a stand-in for Claude Code | Windows (WebView2), during development also Linux (WebKit) |
 
+The checks run for the main branch, for pull requests and for version tags. A version tag also publishes a release.
+
 The Windows installer works for the current user without administrator rights. The program is not signed.
 
 ## 11. Acceptance criteria

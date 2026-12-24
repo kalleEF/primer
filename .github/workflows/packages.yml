@@ -3,6 +3,17 @@ name: Packages
 
 on:
   push:
+    branches: [main]
+    paths:
+      - "packages/**"
+      - "skill/**"
+      - "fixtures/**"
+      - "docs/package-format.md"
+      - "app/crates/**"
+      - "app/Cargo.*"
+      - "ruff.toml"
+      - ".github/workflows/packages.yml"
+  pull_request:
     paths:
       - "packages/**"
       - "skill/**"

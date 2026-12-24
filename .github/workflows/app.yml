@@ -1,10 +1,18 @@
 # Builds the Windows program and tests it on a real Windows computer.
 name: App
 
+# A private repository has a monthly allowance of minutes, and Windows uses it up faster than Linux.
+# Other branches are therefore tested in pull requests or by hand.
 on:
   push:
-    branches: ["**"]
+    branches: [main]
     tags: ["v*"]
+    paths:
+      - "app/**"
+      - "fixtures/**"
+      - "skill/primer-package/references/tutor-rules.md"
+      - ".github/workflows/app.yml"
+  pull_request:
     paths:
       - "app/**"
       - "fixtures/**"
