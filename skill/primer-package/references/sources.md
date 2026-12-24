@@ -1,0 +1,46 @@
+# Sources
+
+## What a package needs
+
+| Kind | Type in `sources.json` | Role | Where to look |
+| :-- | :-- | :-- | :-- |
+| Textbook or handbook | `textbook`, `handbook` | Definitions, standard notation | Open handbooks of the World Bank, WHO or OECD, NCBI Bookshelf, textbooks the learner owns |
+| Methods paper | `methods` | Reasoning, assumptions, limits | The original paper and the most cited later discussion |
+| Teaching resource | `teaching`, `software` | Proven explanations, worked examples | Tutorial papers, university notes, documentation of R packages or Stata commands |
+| Application | `application`, `policy` | Use in practice | Peer-reviewed studies, reports, guidelines, decisions |
+
+Each kind has to be present with at least one source that was read. 6 to 12 sources in total keep a package focused. A source earns its place by a role that no other source fills.
+
+## Order of work
+
+1. **Start with one handbook chapter and read it completely.** It gives the notation and names the original papers.
+2. **Look up every reference.** `check_refs.py --find "title words author"` returns the registered details. Identifiers written from recall are often wrong: in the first project, 5 of 14 were. Copy the DOI from the registry.
+3. **Look for disagreement.** Comments and replies are linked in PubMed under "Comment in". Read both sides, then add at least one statement for each position.
+4. **Confirm.** `check_refs.py sources.json --write` compares title, authors, year and position with the registry, reports retractions and corrections, and stores the result. Resolve each difference. For a web page without a DOI, open the page of the publisher, compare the details by hand, and enter `Publisher page` as the registry.
+
+## Reading
+
+Record in `read` what you have opened: `full_text`, `part`, `abstract` or `not_read`.
+
+- **Open versions.** OpenAlex lists them under `open_access`. PubMed Central delivers complete articles through its E-utilities (`efetch.fcgi?db=pmc&id=...`), which is more reliable than a rendered page.
+- **Versions differ.** Page numbers of a working paper do not match the published article. Name sections or equation numbers, and state the version if it is not the published one.
+- **Numbers need the original.** A tool that summarises web pages is fine for orientation. Read figures from tables in the raw page or file, for example through a browser tool that returns the table itself.
+- **Quote the source that says it.** If a paper reports a finding of another paper, open the other one or name both.
+
+Keep the texts you have read in the work folder. The support check needs them again.
+
+## Closed sources
+
+Ask for PDFs once and together. Say for each file what it would add. Continue with open sources in the meantime. What happens without the PDF:
+
+- The abstract states the point clearly: use it with `basis: abstract`. The app shows this to the learner.
+- The point needs the full text: find an open source for it, or leave the statement out.
+- The source is important for the field: list it with `read: not_read` as further reading.
+
+## Copyright
+
+Write everything in your own words. Use at most one short phrase per source as a quotation. Take single numbers from published tables with their place, and link to the original for the rest. Figures of others stay out, draw your own.
+
+## Disagreement
+
+Where experts disagree, the package shows the positions side by side and explains what the disagreement is about, often a value judgement or an assumption that data cannot settle. Such statements have the kind `position`, name who holds the view, and rest on that side's own writing. The package takes no side. It tells the learner which question to ask in order to choose.

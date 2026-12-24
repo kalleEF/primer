@@ -1,11 +1,13 @@
 """Seals a finished package: python seal_package.py FOLDER
 
-The script validates the package first and refuses to seal it if a rule is broken.
+The script validates the package first. It refuses to seal a package that breaks a rule or still
+contains a TODO from the templates.
 """
 
 import argparse
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +28,11 @@ def main() -> int:
         return 1
 
     files, _ = read_files(options.folder)
+    unfinished = [name for name, content in files.items() if re.search(rb"\bTODO\b", content)]
+    if unfinished:
+        print(f"Not sealed. TODO left in: {', '.join(sorted(unfinished))}")
+        return 1
+
     seal = {
         "format": "primer-seal",
         "algorithm": "sha256",

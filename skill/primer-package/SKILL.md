@@ -1,0 +1,105 @@
+---
+name: primer-package
+description: Turns a scientific concept into a verified learning package for the Primer app, with an explainer, an interactive toy example with R script, a real-world example from published research or policy, and a quiz. Every statement is checked against textbooks, methods papers and other named sources. Use it whenever the user wants to learn, properly understand, be taught, or refresh a statistical, epidemiological, economic or other scientific concept or method, says "Primer", "learning package" or "teach me", pastes a request copied from the Primer app, asks to correct or extend an existing package, or wants a tutor for one. Leave it aside for quick factual questions, pure literature searches, and work on the user's own manuscripts.
+---
+
+# Primer package
+
+A Primer package teaches one concept in about 60 minutes. It is a folder that the Primer app on the user's Windows PC shows as four parts: explainer, toy example, real-world example, quiz. A tutor in the app then discusses the package with the learner.
+
+The learner cannot notice errors in a topic that is new to them. Everything here follows from this: statements come before prose, each statement has a place in a source that you have opened, numbers are calculated by independent routes, and what remains uncertain is written down for the learner to see.
+
+## The learner
+
+A public health researcher with a solid foundation in statistics, who works in R with data.table and wants to learn from every example. Good material for this learner is concise and critical, explains each step and each symbol, uses British English, and states directly what is the case. Dashes as punctuation and "not X but Y" constructions stay out. A preference in the current conversation outranks these notes.
+
+## Choose the task
+
+- **New package**: work through the nine stages below.
+- **Correction or extension**: see "Changing a package" at the end.
+- **Tutor**: read `references/tutor-rules.md` and the package folder, then teach in the conversation. Name sources in words, because the app is not there to turn identifiers into links.
+
+## Before the first stage
+
+Find the repository `kalleEF/primer`. Attach or clone it if the session allows that, and read the titles and follow-up topics in `packages/*/package.json`. An existing package on the topic should be opened or extended. If there is no access, work in a normal folder and deliver a ZIP file.
+
+Set up a task list with the nine stages. Keep notes, downloaded texts and calculations in a work folder outside the package.
+
+## The nine stages
+
+### 1. Intake
+
+Look the concept up briefly, so that your questions offer real options. Then ask in one round, and skip what the request already answers:
+
+1. How familiar is the concept? New, rusty, or experienced with gaps.
+2. What should be possible afterwards? Offer three or four concrete abilities, several may be chosen.
+3. Which real example? Offer two to four studies or documents whose existence you have confirmed.
+
+The learner decides through conversation and does not want to review documents. Decide details yourself and mention them in a sentence.
+
+### 2. Sources
+
+Read `references/sources.md`. Collect 6 to 12 sources that cover the four required kinds, confirm each with `scripts/check_refs.py`, and read them. If a key source is closed, ask for the PDF, once, for all of them together, and go on with the open ones.
+
+### 3. Scope
+
+Write three to five learning goals, the exclusions with reasons, and two to six follow-up topics. A good test for a goal: could a quiz question show that it was reached? Move everything that serves no goal to the follow-up topics. Tell the learner the goals and the most important exclusion in a few lines. Wait for an answer only if you deviate from what they asked for.
+
+Create the folder with `scripts/new_package.py packages "Title"`. Every place that needs content is marked with TODO. `references/package-format.md` defines all fields.
+
+### 4. Statements
+
+Fill `claims.json` before you write any prose. Go through the sources with the goals in mind and note each statement the package will rest on, in your own words, with the exact place. 20 to 35 statements are typical. This order matters, because prose written first tends to be decorated with references afterwards.
+
+### 5. Parts
+
+Write in this order, since each part builds on the one before:
+
+1. Toy example: model, reference values, R script, then the page. Read `references/toy-example.md`.
+2. Explainer, with the numbers of the toy example as the running example. Read `references/writing.md`.
+3. Real-world example.
+4. Quiz. Read `references/quiz.md`.
+5. Tutor briefing in `tutor.md`: the misunderstandings you met in the literature, second explanations, limits.
+
+Run `scripts/check_style.py` on the folder and look at each suggestion.
+
+### 6. Support check
+
+Read `references/verification.md`. Open every source again at the noted place and judge whether it supports the statement as it is worded. Use a separate agent if the user wants one and the session offers it, since fresh eyes find more. Otherwise do it yourself in a second pass, in a different order. Record who checked.
+
+### 7. Numbers and quiz
+
+- `scripts/check_toy.py FOLDER --shots WORKFOLDER` compares page, R script and reference values, and plays through the experiments. Look at every picture.
+- Recalculate each number in the texts that you derived yourself.
+- Print the quiz with `scripts/quiz_sheet.py FOLDER`, solve it from the texts alone, and only then compare with `--key`.
+
+### 8. Record and seal
+
+Write `verification.json` with concrete counts and open points in plain words. Run `scripts/validate_package.py --no-seal FOLDER`, solve all problems, then `scripts/seal_package.py FOLDER`. The seal is a checksum of every file. Any later edit needs a new one.
+
+### 9. Delivery
+
+Commit the folder to `packages/<id>/` on the main branch and push. The app fetches it at its next start or on "Look for new packages". Without repository access, send a ZIP file of the folder, which the app imports.
+
+Close with a short message: what the learner can do after the package, how long it takes, what stayed uncertain, and which closed sources would improve it. The app shows the rest.
+
+## Changing a package
+
+Read the package and the reason for the change. Correct the statement in `claims.json` first, then every text that rests on it, then the quiz. Repeat the checks that the change touches. Raise the last digit of the version for corrections and the middle digit for new or changed questions, describe the change in `verification.json` under the step it belongs to, seal again and push. The texts themselves describe the current state only.
+
+The tutor explains a package and never edits it. When the learner reports a possible error, treat it as a finding: check the source, then correct the package here.
+
+## Files of this skill
+
+| File | Use |
+| :-- | :-- |
+| `references/sources.md` | Finding, confirming and reading sources |
+| `references/writing.md` | Explainer and real-world example |
+| `references/toy-example.md` | Model, page and R script |
+| `references/quiz.md` | Questions, hints, rubrics |
+| `references/verification.md` | Support check, record, open points |
+| `references/package-format.md` | All files and fields |
+| `references/tutor-rules.md` | How the tutor teaches |
+| `assets/package/` | Templates, used by `new_package.py` |
+
+The scripts need Python 3.10 or later. `check_toy.py` also uses Node, R with data.table, and playwright with Chrome for the pictures. If one of these is missing, install it or name the open check in the record.

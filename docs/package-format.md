@@ -156,12 +156,13 @@ Additional fields:
 - The script element with the id `toy-model` contains only the calculation. It sets `globalThis.toyModel = { defaults, compute }`. `defaults` is an object with the starting state. `compute(state)` returns an object of named numbers and has no side effects.
 - A second script draws the figure and connects the controls.
 - The page contains three to four guided experiments. Each asks for a prediction first.
+- The template of the skill (`skill/primer-package/assets/package/toy/`) brings the look of the application and the order of the experiments. `check_toy.py` plays through pages that follow it.
 
 The page and the application exchange messages with `postMessage`:
 
 | Direction | Message | Purpose |
 | :-- | :-- | :-- |
-| Page to application | `{source: "primer-toy", type: "state", state, values}` | Tells the tutor what the learner sees |
+| Page to application | `{source: "primer-toy", type: "state", state, values, compared, note}` | Tells the tutor what the learner sees. `compared` (optional) is a second distribution with `label`, `state` and `values`. `note` (optional) names the experiment and the prediction. |
 | Page to application | `{source: "primer-toy", type: "height", height}` | Adjusts the frame. `height` is the height of the content, measured at the body element. |
 | Application to page | `{source: "primer", type: "theme", theme}` | `light` or `dark` |
 
@@ -176,7 +177,7 @@ The page and the application exchange messages with `postMessage`:
 }
 ```
 
-The interactive figure and the R script both have to reproduce every value within the tolerance.
+`state` lists the entries that differ from `defaults`, or all of them. One case has the name `default`, and all cases have the same quantities. The interactive figure and the R script both have to reproduce every value within the tolerance.
 
 ## 8. `tutor.md`
 

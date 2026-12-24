@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}: toy example</title>
+<!--
+  Template for the toy example of a Primer package. It shows the mean and the median of three
+  numbers. Replace everything marked "Content" and the model. Keep everything marked "Shell": it
+  brings the look of the application, the order predict, try, explain, and the messages.
+-->
+<style>
+/* ---------- Shell: colours and type of the Primer application ---------- */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --desk: #e4e9f0; --ink: #1b2c4f; --ink-soft: #51607c;
+  --rule: #c9d3e1; --rule-strong: #8e9cb4;
+  --pen: #2446c8; --on-pen: #ffffff; --pen-soft: #e8edfb;
+  --mark: #2446c8; --other: #8e9cb4;
+  --right: #1a7350; --right-soft: #e2f2ea;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20312b; --desk: #17251f; --ink: #eef3ed; --ink-soft: #b5c4bb;
+  --rule: #41574e; --rule-strong: #7d9488;
+  --pen: #a8c6ff; --on-pen: #17251f; --pen-soft: #2c4048;
+  --mark: #6e9bf5; --other: #7d9488;
+  --right: #86dab3; --right-soft: #264b3c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2px; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.5 "Segoe UI", "Fira Sans", system-ui, sans-serif;
+}
+[hidden] { display: none !important; }
+h2, h3, p, ol, fieldset { margin: 0; padding: 0; border: 0; }
+h2 { font-size: 1.15rem; line-height: 1.3; }
+h3 { font-size: 1rem; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; border-bottom: 1px solid var(--rule); }
+.tabs button {
+  padding: 0.4rem 0 0.5rem; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--ink-soft); cursor: pointer;
+}
+.tabs button[aria-selected="true"] { border-color: var(--pen); color: var(--ink); font-weight: 600; }
+.tabs .tried::after { content: " ✓"; color: var(--right); }
+
+.task { padding: 1.1rem 0 0.4rem; max-width: 46rem; min-height: 9.5rem; }
+.task p { margin-top: 0.35rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 0.7rem; }
+.choices label {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer;
+}
+.choices label:has(input:checked) { border-color: var(--pen); background: var(--pen-soft); }
+.choices input { accent-color: var(--pen); margin: 0; }
+.button {
+  padding: 0.45rem 0.95rem; border: 1px solid var(--rule-strong); border-radius: 6px;
+  background: var(--paper); cursor: pointer;
+}
+.button.primary { border-color: var(--pen); background: var(--pen); color: var(--on-pen); font-weight: 600; }
+.button:disabled { opacity: 0.5; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; }
+.soft { color: var(--ink-soft); }
+
+.figures { display: flex; flex-wrap: wrap; gap: 1.4rem 2.4rem; margin-top: 1rem; }
+.figures > div { flex: 1 1 19rem; min-width: 0; max-width: 27rem; }
+svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; overflow: visible; }
+svg text { fill: var(--ink-soft); font-size: 13px; }
+svg .strong { fill: var(--ink); font-weight: 600; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--rule-strong); stroke-width: 1; }
+
+.values { width: 100%; max-width: 56rem; margin-top: 1.3rem; border-collapse: collapse; }
+.values th, .values td { padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.values th { font-weight: 600; }
+.values thead th { color: var(--ink-soft); font-weight: 400; }
+.values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
+.legend { display: flex; gap: 1.4rem; margin-top: 0.9rem; }
+.legend + .figures { margin-top: 0.6rem; }
+
+.outcome { max-width: 46rem; margin-top: 1.2rem; padding: 0.9rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
+.outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
+.outcome p + p { margin-top: 0.5rem; }
+
+/* ---------- Content: parts that only this example needs ---------- */
+.dot { fill: var(--mark); stroke: var(--paper); stroke-width: 2; }
+.dot.other { fill: var(--other); }
+.mean { stroke: var(--ink); stroke-width: 1.5; }
+.slider { display: grid; gap: 0.2rem; margin-top: 0.6rem; }
+.slider input { width: 100%; accent-color: var(--pen); }
+@media (max-width: 40rem) { .values .meaning { display: none; } .values .number { width: auto; } }
+</style>
+</head>
+<body>
+
+<div class="tabs" role="tablist" aria-label="Experiments"></div>
+<div class="task" id="task" role="tabpanel" aria-live="polite"></div>
+
+<!-- ---------- Content: places for the figure and its controls ---------- -->
+<div class="legend" id="legend"></div>
+<div class="figures">
+  <div>
+    <h3 id="line-title">Three values and their mean</h3>
+    <svg id="line" viewBox="0 0 400 90" role="group" aria-labelledby="line-title"></svg>
+    <label class="slider" for="largest"><span>Largest value: <output id="largest-value"></output></span>
+      <input id="largest" type="range" min="3" max="30" step="1">
+    </label>
+  </div>
+</div>
+<div class="actions" id="tools"></div>
+
+<!-- ---------- Shell: table and explanation ---------- -->
+<table class="values">
+  <thead><tr id="columns"></tr></thead>
+  <tbody id="values"></tbody>
+</table>
+
+<div class="outcome" id="outcome" aria-live="polite" hidden></div>
+
+<!-- ---------- Model: only the calculation. The R script contains the same steps. ---------- -->
+<script id="toy-model">
+globalThis.toyModel = {
+  // Starting state. Every entry is a number or a short text.
+  defaults: { largest: 3 },
+
+  // Takes a state and returns named numbers. No other effects, no random numbers, no access to the page.
+  compute(state) {
+    const values = [1, 2, state.largest];
+    return {
+      mean: values.reduce((sum, value) => sum + value, 0) / values.length,
+      median: 2,
+    };
+  },
+};
+</script>
+
+<!-- ---------- Content: experiments, figure and controls of this example ---------- -->
+<script>
+/* Explains the figure before the first experiment. The learner can also explore freely here. */
+const INTRODUCTION = {
+  title: "The figure",
+  text: ["Three values on a line: 1, 2 and a third one that you can move. The vertical line marks their mean."],
+};
+
+/* Three to four experiments. Each has one insight, asks for a prediction, changes the figure and then
+   explains the result. `before` and `after` contain `now`, a state of the model. With `other` and
+   `labels: [name of now, name of other]` a second state appears in grey for comparison.
+   Numbers in the texts have to match the table of values. */
+const EXPERIMENTS = [
+  {
+    title: "One extreme value",
+    text: "The largest value moves from 3 to 30. The other two stay at 1 and 2.",
+    question: "What happens to the median?",
+    options: ["It rises to 11", "It stays at 2", "It rises to 15"],
+    correct: 1,
+    button: "Move the value to 30",
+    before: { now: { largest: 3 } },
+    after: { now: { largest: 30 }, other: { largest: 3 }, labels: ["After", "Before"] },
+    explanation: [
+      "The median is the middle value, and 2 is still in the middle.",
+      "The mean uses the size of every value. It rises from 2.000 to 11.000.",
+    ],
+  },
+];
+
+/* Rows of the table: key in the model, name, meaning, optional format */
+const ROWS = [
+  ["mean", "Mean", "Sum divided by the number of values"],
+  ["median", "Median", "Middle value"],
+];
+
+/* Connects the controls. change({...}) sets parts of the state and redraws everything. */
+function buildControls() {
+  document.getElementById("largest").addEventListener("input", (event) => change({ largest: Number(event.target.value) }));
+  document.getElementById("tools").replaceChildren(
+    element("button", { type: "button", class: "button", onclick: () => show({ now: { ...toyModel.defaults } }) }, "Start values"),
+  );
+}
+
+/* Draws one view: `view.now`, and `view.other` if there is a comparison. The shell calls this function
+   for every step of a transition. locked() is true until the learner has made a prediction. */
+function drawFigure(view) {
+  const x = (value) => 20 + (value / 30) * 360;
+  const mean = toyModel.compute(view.now).mean;
+  const parts = [draw("line", { class: "axis", x1: x(0), x2: x(30), y1: 60, y2: 60 })];
+  for (const tick of [0, 10, 20, 30]) parts.push(draw("text", { x: x(tick), y: 82, "text-anchor": "middle" }, `${tick}`));
+  if (view.other) parts.push(draw("circle", { class: "dot other", cx: x(view.other.largest), cy: 60, r: 7 }));
+  for (const value of [1, 2, view.now.largest]) parts.push(draw("circle", { class: "dot", cx: x(value), cy: 60, r: 7 }));
+  parts.push(draw("line", { class: "mean", x1: x(mean), x2: x(mean), y1: 26, y2: 72 }));
+  parts.push(draw("text", { class: "strong", x: x(mean), y: 18, "text-anchor": "middle" }, `Mean ${mean.toFixed(1)}`));
+  document.getElementById("line").replaceChildren(...parts);
+  const slider = document.getElementById("largest");
+  slider.value = view.now.largest;
+  slider.disabled = locked();
+  document.getElementById("largest-value").textContent = view.now.largest.toFixed(0);
+  for (const button of document.querySelectorAll("#tools button")) button.hidden = locked();
+}
+</script>
+
+<!-- ---------- Shell: tabs, predictions, table, transition and messages. Keep as it is. ---------- -->
+<script>
+/* Creates an HTML element. Attributes starting with "on" become listeners. */
+function element(name, attributes = {}, ...children) {
+  const node = document.createElement(name);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value === true) node.setAttribute(key, "");
+    else if (value !== false && value !== null) node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+/* Creates an SVG element */
+function draw(name, attributes = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+let current = 0; // tab: 0 is the introduction
+let view = { now: { ...toyModel.defaults } }; // what the figure shows
+const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
+
+const now = () => view.now;
+/* Before the first try of an experiment the controls rest, so that the prediction comes first */
+const locked = () => current > 0 && !progress[current - 1].tried;
+
+/* The learner moves a control */
+function change(part) {
+  view = { ...view, now: { ...view.now, ...part } };
+  refresh();
+}
+
+/* Moves smoothly to another view. Only numbers are animated. */
+let running = 0;
+function show(target) {
+  const run = ++running;
+  const from = view.now, start = performance.now();
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || from.count !== target.now.count || document.hidden;
+  view = target;
+  if (still) return refresh();
+  const step = (time) => {
+    if (run !== running) return;
+    const part = Math.min(1, Math.max(0, (time - start) / 600));
+    if (part === 1) return refresh();
+    const eased = part * part * (3 - 2 * part);
+    const between = Object.fromEntries(Object.entries(target.now).map(([key, value]) =>
+      [key, typeof value === "number" ? from[key] + (value - from[key]) * eased : value]));
+    drawFigure({ ...target, now: between });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function refresh() {
+  drawFigure(view);
+  drawLegend();
+  drawTable();
+  report();
+}
+
+function number(value) {
+  return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";
+}
+
+/* Names both distributions as soon as there are two */
+function drawLegend() {
+  const legend = document.getElementById("legend");
+  legend.hidden = !view.other;
+  if (view.other) legend.replaceChildren(
+    element("span", {}, element("span", { class: "key", style: "background: var(--other)" }), view.labels[1]),
+    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), view.labels[0]),
+  );
+}
+
+function drawTable() {
+  const [first, second] = view.labels ?? ["Value", ""];
+  const both = Boolean(view.other);
+  const results = toyModel.compute(view.now), others = both ? toyModel.compute(view.other) : {};
+  const head = (label, key) => element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: `background: var(--${key})` })] : []), label);
+  document.getElementById("columns").replaceChildren(
+    element("th", { scope: "col" }, "Quantity"),
+    ...(both ? [head(second, "other")] : []),
+    head(first, "mark"),
+    element("th", { scope: "col", class: "meaning", style: "padding-left: 1.6rem" }, "Meaning"),
+  );
+  document.getElementById("values").replaceChildren(...ROWS.map(([key, name, meaning, format = number]) =>
+    element("tr", {},
+      element("th", { scope: "row" }, name),
+      ...(both ? [element("td", { class: "number" }, format(others[key]))] : []),
+      element("td", { class: "number" }, format(results[key])),
+      element("td", { class: "meaning soft", style: "padding-left: 1.6rem" }, meaning),
+    ),
+  ));
+}
+
+function openTab(index) {
+  current = index;
+  drawTabs();
+  drawTask();
+  drawOutcome();
+  if (index === 0) show({ now: { ...toyModel.defaults } });
+  else show(progress[index - 1].tried ? EXPERIMENTS[index - 1].after : EXPERIMENTS[index - 1].before);
+}
+
+function drawTabs() {
+  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((experiment, index) => `${index + 1} ${experiment.title}`)];
+  document.querySelector(".tabs").replaceChildren(...names.map((name, index) =>
+    element("button", {
+      type: "button", role: "tab", "aria-selected": String(index === current), "aria-controls": "task",
+      tabindex: index === current ? 0 : -1, class: index > 0 && progress[index - 1].tried ? "tried" : null,
+      onclick: () => openTab(index),
+      onkeydown: (event) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (!move) return;
+        openTab((index + move + names.length) % names.length);
+        document.querySelector('.tabs [aria-selected="true"]').focus();
+      },
+    }, name),
+  ));
+}
+
+function drawTask() {
+  const task = document.getElementById("task");
+  if (current === 0) {
+    task.replaceChildren(
+      ...INTRODUCTION.text.map((text) => element("p", {}, text)),
+      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => openTab(1) }, "Go to the first experiment")),
+    );
+    return;
+  }
+  const experiment = EXPERIMENTS[current - 1], state = progress[current - 1];
+  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null || state.tried, onclick: () => tryIt() }, experiment.button);
+  task.replaceChildren(
+    element("p", {}, experiment.text),
+    element("fieldset", {},
+      element("legend", { style: "font-weight: 600; margin-top: 0.6rem; padding: 0" }, `Predict first: ${experiment.question}`),
+      element("div", { class: "choices" }, ...experiment.options.map((option, index) =>
+        element("label", {}, element("input", {
+          type: "radio", name: `prediction-${current}`, checked: state.prediction === index, disabled: state.tried,
+          onchange: () => { state.prediction = index; start.disabled = false; report(); },
+        }), option),
+      )),
+    ),
+    element("div", { class: "actions" }, start),
+  );
+}
+
+function tryIt() {
+  progress[current - 1].tried = true;
+  drawTabs();
+  drawTask();
+  drawOutcome();
+  show(EXPERIMENTS[current - 1].after);
+}
+
+function drawOutcome() {
+  const box = document.getElementById("outcome");
+  const experiment = EXPERIMENTS[current - 1], state = progress[current - 1];
+  box.hidden = !state?.tried;
+  if (box.hidden) return;
+  const right = state.prediction === experiment.correct;
+  box.classList.toggle("missed", !right);
+  box.replaceChildren(
+    element("p", {}, element("strong", {}, right ? "Your prediction was right. " : `You predicted: ${experiment.options[state.prediction]}. The answer is: ${experiment.options[experiment.correct]}. `)),
+    ...experiment.explanation.map((text) => element("p", {}, text)),
+    element("div", { class: "actions" }, current < EXPERIMENTS.length
+      ? element("button", { type: "button", class: "button", onclick: () => { openTab(current + 1); document.querySelector('.tabs [aria-selected="true"]').focus(); } }, "Next experiment")
+      : element("span", { class: "soft" }, "That was the last experiment. The figure stays open for your own trials.")),
+  );
+}
+
+/* Tells the application what the learner sees */
+function report() {
+  const experiment = EXPERIMENTS[current - 1], state = progress[current - 1];
+  const note = !experiment ? "Introduction and free exploration"
+    : `Experiment ${current} "${experiment.title}". Prediction: ${state.prediction === null ? "none yet" : experiment.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`;
+  const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
+  if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
+  parent.postMessage(message, "*");
+  parent.postMessage({ source: "primer-toy", type: "height", height: document.body.offsetHeight + 8 }, "*");
+}
+
+addEventListener("message", (event) => {
+  if (event.data?.source === "primer" && event.data.type === "theme") document.documentElement.dataset.theme = event.data.theme;
+});
+addEventListener("resize", report);
+buildControls();
+openTab(0);
+</script>
+</body>
+</html>
