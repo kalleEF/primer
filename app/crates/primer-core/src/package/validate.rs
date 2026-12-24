@@ -339,7 +339,7 @@ fn check_sources(sources: &[Source], report: &mut Report) {
                 &format!("identity.checked of {id}"),
                 &source.identity.checked,
             ),
-            IdentityStatus::Open => unconfirmed("has not been found in a registry yet"),
+            IdentityStatus::Open => unconfirmed("has not been confirmed yet"),
             IdentityStatus::Retracted => unconfirmed("was retracted"),
         }
         let doi = source.doi.as_deref();
@@ -1233,21 +1233,20 @@ fn check_verification(package: &Package, report: &mut Report) {
 }
 
 fn check_seal(seal: &Seal, report: &mut Report) {
-    match seal {
-        Seal::Intact { .. } => {}
-        Seal::Missing => report.add(
-            IssueCode::SealMissing,
-            "seal.json",
-            "The package is not sealed.",
-        ),
-        Seal::Changed { differences, .. } => {
-            for difference in differences {
-                report.add(
-                    IssueCode::SealMismatch,
-                    "seal.json",
-                    format!("{difference}."),
-                );
-            }
+    const FILE: &str = "seal.json";
+    let (sealed, differences) = match seal {
+        Seal::Missing => {
+            report.add(IssueCode::SealMissing, FILE, "The package is not sealed.");
+            return;
         }
+        Seal::Intact { sealed } => (sealed, &[][..]),
+        Seal::Changed {
+            sealed,
+            differences,
+        } => (sealed, &differences[..]),
+    };
+    report.date(FILE, "sealed", sealed);
+    for difference in differences {
+        report.add(IssueCode::SealMismatch, FILE, format!("{difference}."));
     }
 }

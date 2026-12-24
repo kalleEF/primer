@@ -6,21 +6,24 @@ The quiz shows the learner what they can do, and its feedback teaches. Ten core 
 
 Draw a table of goals and types first. Every goal appears in at least two core questions and one refresh question. The core set has at least three `choice`, two `number` and two `text` questions. Begin with an easier question and end with one that connects several ideas.
 
-Ask yourself what a person does who has reached the goal, and let the learner do that: calculate from a new small table, choose a method for a described study, judge a sentence from a report. Use new numbers and settings. A question that repeats a sentence of the explainer tests recognition.
+Ask yourself what a person does who has reached the goal, and let the learner do that: calculate from a new small table, choose a method for a described study and defend the choice, judge a sentence from a report. The verb of the goal decides. A question that only asks for a number tests no judgement.
+
+Use new numbers and settings. A question that repeats a sentence of the explainer tests recognition, and the same calculation three times tests one skill once: vary the number of groups, their sizes and the direction. A prompt may show an image from `figures/`, for example a curve that the learner has to read.
 
 ## Types
 
 **Choice.** Three to five options, exactly one correct. Phrase the question positively. Each wrong option comes from a misunderstanding that exists, and its feedback names it and explains the reason. Keep options similar in length and form, so that wording gives nothing away. Avoid "all of the above", "none of the above", double negation and trick details.
 
-**Number.** The prompt contains every input. The calculation takes less than three minutes with paper and calculator. The tolerance covers reasonable rounding on the way, which is usually one to two units of the last requested decimal. Calculate the results of typical errors and list them as `slips` with helpful feedback.
+**Number.** The prompt contains every input. The calculation takes less than three minutes with paper and calculator. The tolerance covers reasonable rounding on the way, which is usually one to two units of the last requested decimal. Go through the calculation and ask at each step what else someone could do: the end of a range where its middle counts, the rank where the weight counts, a mean over groups of unequal size. Calculate each of these results and list them as `slips` with helpful feedback.
 
-**Text.** Ask for a reason, a comparison or a judgement in two to four sentences. The rubric has two to four criteria. Each names one idea that can be judged without the others, in the form "States that ..." or "Explains why ...". Give 2 points to the central idea. The model answer earns full points and is no longer than you expect from the learner.
+**Text.** Ask for a reason, a comparison or a judgement in two to four sentences. The rubric has two to four criteria. Each names one idea that can be judged without the others, in the form "States that ..." or "Explains why ...". Give 2 points to the central idea. If several answers are defensible, the rubric accepts each of them. The model answer earns full points and is no longer than you expect from the learner.
 
 ## Hints, explanations, places
 
-- One to three hints, from gentle to strong: the relevant idea, the first step, a parallel case with other numbers. The answer never appears.
+- One to three hints. The first is a question that points to the idea, the second names it, the third shows the first step or a parallel case with other numbers. The answer never appears, and the first hint leaves the central idea to the learner.
 - The explanation says why the answer is correct, for calculations line by line. It is shown to those who were right as well, so it should add something for them.
-- `review` names the section that helps most. `claims` lists the statements on which the answer key rests.
+- Feedback is teaching text: it has to be right without the context, with every condition. A wrong option deserves the same care as the right one.
+- `review` names the section that contains the answer. Open it and look. `claims` lists the statements on which the answer key rests. None of them may contain the answer to a calculation.
 
 ## Refresh set
 
@@ -28,4 +31,4 @@ Refresh questions come months later. They need no memory of the package's exampl
 
 ## Blind test
 
-Print the sheet with `quiz_sheet.py`, answer all questions from the texts alone, and note doubts. Then compare with `--key`. A difference, or a second defensible answer, means that the question changes. Also check that no question gives away the answer to another one.
+Print the sheet with `quiz_sheet.py`, answer all questions from the texts alone, and note doubts. Then compare with `--key`. A difference, or a second defensible answer, means that the question changes. Also check that no question gives away the answer to another one, and that no two questions contradict each other.

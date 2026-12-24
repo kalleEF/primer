@@ -265,7 +265,6 @@ SCHEMAS: dict[str, object] = {
     },
     "verification.json": {
         "completed": str,
-        "checked_by": OneOf(("separate_agent", "second_pass")),
         "steps": [
             {
                 "id": OneOf(tuple(VERIFICATION_STEPS)),
@@ -1269,7 +1268,7 @@ def check_sources(sources: list[dict], report: Report) -> None:
         if status == "confirmed":
             report.date(file, f"identity.checked of {identifier}", source["identity"]["checked"])
         else:
-            state = "was retracted" if status == "retracted" else "has not been found in a registry yet"
+            state = "was retracted" if status == "retracted" else "has not been confirmed yet"
             report.add("source-identity", file, f"{identifier} {state}.")
         doi, url = source.get("doi"), source.get("url")
         report.require(
@@ -1872,6 +1871,7 @@ def check_seal(package: Package, report: Report) -> None:
     if seal is None:
         report.add("seal-missing", "seal.json", "The package is not sealed.")
         return
+    report.date("seal.json", "sealed", seal["sealed"])
     actual, expected = checksums(package.files), seal["files"]
     for name in sorted(actual.keys() | expected.keys()):
         if name not in expected:

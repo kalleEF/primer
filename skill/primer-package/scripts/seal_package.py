@@ -14,7 +14,15 @@ from pathlib import Path
 
 from check_practice import check_practice
 from check_toy import check_calculations
-from primer_format import REVIEWED, checksums, read_files, require_package, save_json, validate
+from primer_format import (
+    REVIEWED,
+    checksums,
+    load_json,
+    read_files,
+    require_package,
+    save_json,
+    validate,
+)
 
 
 def main() -> int:
@@ -23,6 +31,16 @@ def main() -> int:
     options = parser.parse_args()
     folder = options.folder
     require_package(folder)
+
+    files, _ = read_files(folder)
+    current = checksums(files)
+    record = folder / "seal.json"
+    if record.exists():
+        before = load_json(record).get("files", {})
+        if before != current and before.get("package.json") == current.get("package.json"):
+            print("Not sealed. The folder contains the seal of a version with the same number. Raise the")
+            print("version in package.json, or delete seal.json if that version was never delivered.")
+            return 1
 
     if issues := validate(folder, REVIEWED):
         print(f"Not sealed. {len(issues)} problems:")
@@ -36,15 +54,14 @@ def main() -> int:
         return 1
 
     date = datetime.date.today().isoformat()
-    files, _ = read_files(folder)
-    seal = {"format": "primer-seal", "algorithm": "sha256", "sealed": date, "files": checksums(files)}
-    save_json(folder / "seal.json", seal)
+    save_json(record, {"format": "primer-seal", "algorithm": "sha256", "sealed": date, "files": current})
     if remaining := validate(folder):
         print("The seal does not match the files. This should not happen:")
         for issue in remaining:
             print(f"  {issue}")
         return 1
-    print(f"Sealed {len(seal['files'])} files on {date}.")
+    version = load_json(folder / "package.json")["version"]
+    print(f"Sealed version {version} with {len(current)} files on {date}.")
     return 0
 
 

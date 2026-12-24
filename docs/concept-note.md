@@ -1,6 +1,6 @@
 # Primer: concept note
 
-Status: 24 December 2026. This note explains what Primer is for, how it should help the learner, and which rules keep its content trustworthy. The technical specification in `spec.md` builds on it.
+Status: 25 December 2026. This note explains what Primer is for, how it should help the learner, and which rules keep its content trustworthy. The technical specification in `spec.md` builds on it.
 
 ## 1. Purpose
 
@@ -32,7 +32,8 @@ Each part of a package has one job. The table links the job to published evidenc
 | Each answer gets an explanation that names the reason and points to the section | Informative feedback supports learning | A meta-analysis found a medium average effect of feedback (d = 0.48), with large variation that depends on how much information the feedback carries [5]. |
 | The learner rates their confidence before seeing the result | Shows where certainty and knowledge diverge | Errors made with high confidence were the most likely to be corrected after feedback [6]. Feedback also doubled the retention of correct answers given with low confidence [7]. |
 | Explanations contain a worked example with real steps | Worked examples support the first phase of skill acquisition | Review and theory of example-based learning [8]. |
-| Quiz questions ask for explanations in the learner's own words, and the toy example asks for a prediction before each experiment | Explaining to oneself deepens understanding | Prompts for self-explanation improved learning outcomes in a meta-analysis (g = 0.55) [9]. |
+| Quiz questions ask for explanations in the learner's own words | Explaining to oneself deepens understanding | Prompts for self-explanation improved learning outcomes in a meta-analysis (g = 0.55) [9]. |
+| The toy example asks for a prediction before each experiment | A prediction shows what one has understood, and the result can correct it | In a university course in physics, students who watched demonstrations passively understood no more than students who had not seen them. Those who first predicted the outcome understood significantly more [16]. |
 | The R practice leads from worked steps over tasks with blanks to a script for the learner's own data | Support fades step by step, and the concept meets a real problem | A review of cognitive load theory describes worked examples, completion problems and guidance that fades as expertise grows [14]. Principles shared by several instructional theories include real problems, demonstration, application and integration into the learner's world [15]. |
 | A short intake sets the level of each package | Support that helps beginners can hinder experienced learners | The expertise reversal effect [10]. |
 | The tutor gives hints before solutions and closes each explanation with a check question | Keeps the thinking with the learner | In a field experiment with nearly a thousand pupils, unrestricted access to GPT-4 lowered later unaided results by 17 per cent. A version with safeguards largely avoided this [11]. A randomised trial found that a carefully designed AI tutor led to more learning in less time than an active-learning class [12]. |
@@ -45,10 +46,10 @@ A package covers one concept and takes two sessions: about 60 minutes for the fi
 
 | Part | Job | Content | Time |
 | :-- | :-- | :-- | :-- |
-| Explainer | Build a correct mental model | Intuition, definition, worked example by hand, interpretation, typical mistakes, points of disagreement. Formal derivations sit in sections that open on request. | 15 min |
-| Toy example | Let the learner experiment | An interactive figure with a few controls, three to four guided experiments in the order predict, try, explain, and a fully commented R script (data.table, top to bottom) that reproduces the same numbers. | 15 min |
-| Real-world example | Show how the concept works in practice | A published study or policy document: the question, the data, the published numbers, how to read them, what they support and what they leave open. | 12 min |
-| Quiz | Test progress | Multiple choice, calculations, explanations in the learner's own words, and a confidence rating for each answer. Ten questions at first, five more reserved for refreshers. | 18 min |
+| Explainer | Build a correct mental model | Intuition, definition, worked example by hand, interpretation, typical mistakes, points of disagreement. Formal derivations sit in sections that open on request. | 15 to 20 min |
+| Toy example | Let the learner experiment | An interactive figure with a few controls, three to four guided experiments in the order predict, try, explain, two or three challenges for free exploration, and a fully commented R script (data.table, top to bottom) that reproduces the same numbers. | 10 to 15 min |
+| Real-world example | Show how the concept works in practice | A published study or policy document: the question, the data, the published numbers, how to read them, what they support and what they leave open. The learner calculates and judges part of it. | 12 to 15 min |
+| Quiz | Test progress | Multiple choice, calculations, explanations in the learner's own words, and a confidence rating for each answer. Ten questions at first, five more reserved for refreshers. | 18 to 20 min |
 | R practice | Bring the concept into the learner's work | Real open data, from the raw table to an interpreted result: worked steps, tasks with blanks that the application checks, and the complete analysis as a script for the learner's own data. | 30 min, second session |
 
 The practice runs in the R installation of the learner's computer. It is an R Markdown document, so it also opens in RStudio.
@@ -70,13 +71,13 @@ Where experts disagree, the package presents each position with its own source a
 
 ### 5.2 Verification
 
-Language models can produce references that look right and do not exist. In a 2023 study, 18 per cent of the references generated by GPT-4 were fabricated [13]. The preparation of this project gave its own example: of 14 paper identifiers written down from recall, 5 were wrong. Verification therefore follows fixed steps, and each step leaves a record that the learner can open in the application.
+Language models can produce references that look right and do not exist. In a 2023 study, 18 per cent of the references generated by GPT-4 were fabricated [13]. The preparation of this project gave its own example: of 14 paper identifiers written down from recall, 5 were wrong. Verification therefore follows fixed steps. The learner can open the source of every checked statement in the application.
 
 1. **Identity.** A registry (Crossref, OpenAlex, DataCite or PubMed) confirms that each reference exists and matches in title, first author and year. The same check reports retractions and corrections.
 2. **Support.** Each factual statement becomes an entry in a list with its source and the exact place in that source. A separate check reads the source and decides whether it supports the statement. Statements without support are removed or reworded until they have it.
 3. **Numbers.** The toy example is computed twice, in the interactive figure and in R. Every result of the R practice is computed a second time by another route. The results have to agree. Figures from publications are compared with the original table.
 4. **Quiz.** Each question is solved without sight of the answer key. Differences lead to a correction of the question or the key.
-5. **Structure.** Two validators check the format and all references inside the package.
+5. **Structure.** Two validators check the format, all references inside the package, and the rules for its code.
 
 What remains uncertain after these steps is written down as an open point and shown to the learner.
 
@@ -90,17 +91,32 @@ The author of a text reads what was meant. Three reviewers who have not taken pa
 | Teaching | Is this a well-designed course? | Didactic quality, teaching practice, coherence, accessibility, assessment, alignment, focus, transfer, self-regulation, tutoring |
 | Method | Is everything right and well founded? | Correctness, evidence, method rigour, code transparency, depth, responsibility |
 
-The standard is a postgraduate course at a leading research university. The criteria follow published guidance of the teaching centres at Yale, Columbia, Cornell and Harvard and research on learning, which `skill/primer-package/references/review.md` lists. Correctness and evidence have to be without fault. Every objection must be settled by the reviewer who raised it. Any change of the content requires a new look.
+The yardstick is the best teaching of a leading research university. Correctness and evidence have to be without fault, and every serious objection has to be settled before the release. Any change of the content requires a new look.
+
+Ratings alone would not show that somebody has done the work. The learner therefore answers every question and task in writing, the teaching reviewer locates where each goal is taught, practised and tested, and the reviewer for method states for every statement what the source says.
+
+Eight criteria were named by the learner for whom Primer is made: didactic quality, coherence, correctness, good teaching practice, method rigour, clarity, engagement and code transparency. Published guidance of leading universities and research on learning suggested the others.
+
+| Criterion | Basis |
+| :-- | :-- |
+| Alignment, assessment | Start from the desired results, then decide on the evidence, then plan the teaching [17]. Align questions with the goals, use distractors that stem from misconceptions, phrase stems positively, avoid "all of the above" [18]. Objectives, teaching and assessment belong together [19]. Rules for multiple-choice items from textbooks and research [20]. |
+| Didactic quality, level, self-regulation | State objectives, find out what learners know, divide material into units, show the reasoning, let learners practise in varied contexts, and explain in the feedback how and why to change [21]. New information passes through a working memory of limited capacity [14]. Teachers are advised to give learners prompts and structures with which they can monitor their learning [22]. |
+| Teaching practice, transfer | Learning is promoted by real problems, activated prior knowledge, demonstration, application and integration into the learner's world [15]. Principles for combining words and pictures [23]. A framework describes how far a new situation lies from the training [24]. |
+| Engagement | Learning is expected to grow from passive to active to constructive to interactive work with the material [25]. In a randomised comparison, students learned more in active classes and felt that they had learned less [26]. The learner reviewer therefore judges what can be done afterwards. |
+| Feedback in quiz and practice | Feedback has a strong influence that can be positive or negative, depending on its type and the way it is given [27]. |
+| Accessibility | Digital material should follow the Web Content Accessibility Guidelines [28]. |
+| Code transparency | Organised data, documented steps and a structure that others can run again [29, 30]. |
+| Responsibility | Say openly whether a question is causal, since this reduces ambiguity in the question and excess in the interpretation [31]. |
 
 ### 5.4 Release
 
 The application opens a package only after its release. Three conditions apply: no important text is missing, the review is passed for exactly this content, and the checksums stored in the seal fit the files. Until then, the library lists the package as being in preparation.
 
-The learner sees what matters for learning: which packages are ready, which text is still needed, and what remains uncertain about the content. Ratings and objections belong to the work of the author and stay out of the application.
+The learner sees what matters for learning: which packages are ready, which text is still needed, and what remains uncertain about the content. While a new version is being prepared, the released one stays available. Ratings and objections belong to the work of the author and stay out of the application.
 
 ### 5.5 Sources behind a paywall
 
-A package cannot do without some sources, such as the original paper of a method that it teaches. If such a text is closed, the skill asks for the PDF, and the package stays in preparation until the text has been read. The library names the text, says what it is needed for, and offers a ready-made message for the request. Closed texts of minor importance are listed as further reading. In the real-world example, a statement may rest on an abstract and then carries a visible note.
+A package cannot do without some sources, such as the original paper of a method that it teaches. If such a text is closed, the skill looks for a free version, then asks for the PDF, and the package stays closed until the text has been read. The library names the text, says what it is needed for, and offers a ready-made message for the request. Closed texts of minor importance are listed as further reading. In the real-world example, a statement may rest on an abstract and then carries a visible note.
 
 ## 6. The tutor
 
@@ -136,8 +152,9 @@ The tutor is Claude, reached through Claude Code on the learner's PC. It receive
 | :-- | :-- |
 | A statement is misread or oversimplified although its source exists | Separate support check with exact locations, open points shown to the learner, tutor instructed to quote the evidence |
 | A package is correct and teaches badly | Independent review of teaching and of the experience as a learner, release only after approval |
+| A review is done superficially | Reports with work that a script can check, and a look at each report by the author |
 | An important source cannot be read | The package stays closed and names the missing text |
-| Code in the practice harms the computer or its files | Rules for code that two validators check, a separate working folder, R runs only on request |
+| Code in the practice harms the computer or its files | Rules for code that two validators check, functions that are blocked while the code runs, a separate working folder, R runs only on request |
 | The learner relies on the tutor and thinks less | Hints before solutions, check questions, refreshers that start without help |
 | Packages grow too large | Three to five learning goals, word limits, follow-up list |
 | Claude Code changes its interface | The connection sits in one small module with its own tests, and all other parts work without it |
@@ -151,7 +168,7 @@ Reminders and automatic schedules, several users, editing packages inside the ap
 
 ## References
 
-All references were confirmed in Crossref on 24 December 2026. None is marked as retracted. The statements above rest on the abstracts, except for reference 14, which was read in the relevant sections.
+References 1 to 16, 19, 20, 23 to 27 and 29 to 31 were confirmed in Crossref on 24 and 25 December 2026. None is marked as retracted. The statements above rest on the abstracts, except for reference 14, which was read in the relevant sections. The pages of the universities (17, 18, 21, 22, 28) were read on 24 December 2026.
 
 1. Adesope OO, Trevisan DA, Sundararajan N. Rethinking the use of tests: a meta-analysis of practice testing. *Review of Educational Research* 2017;87(3):659–701. doi:10.3102/0034654316689306 (a correction was published in 2017, doi:10.3102/0034654317700823)
 2. Roediger HL, Karpicke JD. Test-enhanced learning. *Psychological Science* 2006;17(3):249–255. doi:10.1111/j.1467-9280.2006.01693.x
@@ -168,3 +185,19 @@ All references were confirmed in Crossref on 24 December 2026. None is marked as
 13. Walters WH, Wilder EI. Fabrication and errors in the bibliographic citations generated by ChatGPT. *Scientific Reports* 2023;13:14045. doi:10.1038/s41598-023-41032-5
 14. Sweller J, van Merriënboer JJG, Paas F. Cognitive architecture and instructional design: 20 years later. *Educational Psychology Review* 2019;31(2):261–292. doi:10.1007/s10648-019-09465-5
 15. Merrill MD. First principles of instruction. *Educational Technology Research and Development* 2002;50(3):43–59. doi:10.1007/BF02505024
+16. Crouch C, Fagen AP, Callan JP, Mazur E. Classroom demonstrations: learning tools or entertainment? *American Journal of Physics* 2004;72(6):835–838. doi:10.1119/1.1707018
+17. Poorvu Center for Teaching and Learning, Yale University. Teaching and Learning Frameworks. https://poorvucenter.yale.edu/BackwardDesign
+18. Poorvu Center for Teaching and Learning, Yale University. Designing Assessment Questions. https://poorvucenter.yale.edu/MultipleChoiceQuestions
+19. Biggs J. Enhancing teaching through constructive alignment. *Higher Education* 1996;32(3):347–364. doi:10.1007/BF00138871
+20. Haladyna TM, Downing SM, Rodriguez MC. A review of multiple-choice item-writing guidelines for classroom assessment. *Applied Measurement in Education* 2002;15(3):309–333. doi:10.1207/S15324818AME1503_5
+21. Harvard Initiative for Learning and Teaching. Simple Principles from the Science of Learning: Implications for the Art of Teaching. https://hilt.harvard.edu/resource/event-handoutworksheet-simple-principles-science-learning-implications-art-teaching
+22. Columbia Center for Teaching and Learning. Metacognition Resource. Columbia University, 2018. https://ctl.columbia.edu/resources-and-technology/resources/metacognition/
+23. Mayer RE. Applying the science of learning: evidence-based principles for the design of multimedia instruction. *American Psychologist* 2008;63(8):760–769. doi:10.1037/0003-066X.63.8.760
+24. Barnett SM, Ceci SJ. When and where do we apply what we learn? A taxonomy for far transfer. *Psychological Bulletin* 2002;128(4):612–637. doi:10.1037/0033-2909.128.4.612
+25. Chi MTH, Wylie R. The ICAP framework: linking cognitive engagement to active learning outcomes. *Educational Psychologist* 2014;49(4):219–243. doi:10.1080/00461520.2014.965823
+26. Deslauriers L, McCarty LS, Miller K, Callaghan K, Kestin G. Measuring actual learning versus feeling of learning in response to being actively engaged in the classroom. *Proceedings of the National Academy of Sciences* 2019;116(39):19251–19257. doi:10.1073/pnas.1821936116
+27. Hattie J, Timperley H. The power of feedback. *Review of Educational Research* 2007;77(1):81–112. doi:10.3102/003465430298487
+28. Center for Teaching Innovation, Cornell University. Accessibility & Accommodations. https://teaching.cornell.edu/teaching-resources/building-inclusive-classrooms/accessibility-accommodations
+29. Wilson G, Bryan J, Cranston K, Kitzes J, Nederbragt L, Teal TK. Good enough practices in scientific computing. *PLOS Computational Biology* 2017;13(6):e1005510. doi:10.1371/journal.pcbi.1005510
+30. Sandve GK, Nekrutenko A, Taylor J, Hovig E. Ten simple rules for reproducible computational research. *PLOS Computational Biology* 2013;9(10):e1003285. doi:10.1371/journal.pcbi.1003285
+31. Hernán MA. The C-word: scientific euphemisms do not improve causal inference from observational data. *American Journal of Public Health* 2018;108(5):616–619. doi:10.2105/AJPH.2018.304337

@@ -8,10 +8,12 @@ Crossref confirms title, authors, year and position. OpenAlex and DataCite step 
 Crossref does not know, and PubMed gives a second opinion when an entry in Crossref is incomplete.
 OpenAlex and PubMed also report retractions and corrections. Sources without a DOI have to be
 confirmed by hand on the page of the publisher. For a source whose text has not been read, the script
-lists open versions, such as manuscripts in a repository.
+lists places where an open version may be found, such as a manuscript in a repository.
+
+`--write` stores bad news as well: a source that no registry confirms becomes `open`, a retracted one
+`retracted`. An earlier result stays if a registry did not answer.
 
 Exit code: 0 everything confirmed, 1 at least one problem or open item, 2 registries not reachable.
-Only the Python standard library is needed.
 """
 
 from __future__ import annotations
@@ -32,6 +34,8 @@ import xml.etree.ElementTree as ElementTree
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from primer_format import load_json, save_json
+
 CROSSREF = "https://api.crossref.org/works"
 DATACITE = "https://api.datacite.org/dois"
 OPENALEX = "https://api.openalex.org/works"
@@ -44,6 +48,9 @@ PUBMED_NOTICES = {
     "ErratumIn": "correction",
     "CorrectedandRepublishedIn": "corrected and republished",
 }
+
+
+UNKNOWN = "no registry knows this DOI"
 
 
 class Unreachable(Exception):
@@ -150,15 +157,19 @@ def datacite_record(reply: dict) -> Record:
 
 
 def openalex_record(work: dict) -> Record:
-    """Reads one item from OpenAlex, which stores authors as `Given Family`."""
+    """Reads one item from OpenAlex, which stores authors as `Given Family` or `Family, Given`."""
     people = [entry["author"].get("display_name") or "" for entry in work.get("authorships", [])]
+    families = [
+        person.split(",")[0] if "," in person else person.split()[-1] if person.split() else ""
+        for person in people
+    ]
     biblio = work.get("biblio") or {}
     first, last = biblio.get("first_page") or "", biblio.get("last_page") or ""
     source = (work.get("primary_location") or {}).get("source") or {}
     return Record(
         registry="OpenAlex",
         title=work.get("title") or "",
-        authors=[person.split()[-1] if person else "" for person in people],
+        authors=families,
         years={work["publication_year"]} if work.get("publication_year") else set(),
         container=source.get("display_name") or "",
         volume=biblio.get("volume") or "",
@@ -197,27 +208,24 @@ def pubmed_record(doi: str, web: Web) -> Record | None:
     )
 
 
-def look_up(doi: str, web: Web) -> Record | None:
-    """Finds a DOI in the first registry that knows it.
-
-    An unreachable registry is skipped as long as another one has the answer.
-    """
+def look_up(doi: str, web: Web) -> tuple[Record | None, list[str]]:
+    """Finds a DOI in the first registry that knows it, and names the registries without an answer."""
     quoted = urllib.parse.quote(doi, safe="")
     readers = [
-        (f"{CROSSREF}/{quoted}", lambda reply: crossref_record(reply["message"])),
-        (f"{OPENALEX}/doi:{quoted}", openalex_record),
-        (f"{DATACITE}/{quoted}", datacite_record),
+        ("Crossref", f"{CROSSREF}/{quoted}", lambda reply: crossref_record(reply["message"])),
+        ("OpenAlex", f"{OPENALEX}/doi:{quoted}", openalex_record),
+        ("DataCite", f"{DATACITE}/{quoted}", datacite_record),
     ]
-    failures = []
-    for url, read in readers:
+    silent = []
+    for name, url, read in readers:
         try:
             if reply := web.json(url):
-                return read(reply)
-        except Unreachable as problem:
-            failures.append(problem)
-    if len(failures) == len(readers):
-        raise failures[0]
-    return None
+                return read(reply), silent
+        except Unreachable:
+            silent.append(name)
+    if len(silent) == len(readers):
+        raise Unreachable(", ".join(silent))
+    return None, silent
 
 
 def notices_elsewhere(doi: str, web: Web) -> list[str]:
@@ -236,7 +244,7 @@ def notices_elsewhere(doi: str, web: Web) -> list[str]:
 
 
 def open_versions(doi: str, web: Web) -> list[str]:
-    """Free copies that OpenAlex knows, for example manuscripts in a repository."""
+    """Places that OpenAlex lists as open, for example a repository. Some of them offer no file."""
     work = web.json(f"{OPENALEX}/doi:{urllib.parse.quote(doi, safe='')}?select=locations") or {}
     found = []
     for location in work.get("locations") or []:
@@ -340,21 +348,39 @@ def differences(source: dict, record: Record) -> list[str]:
 # ------------------------------------------------------------------------------------------------
 
 
-def check_source(source: dict, web: Web) -> tuple[bool, str, list[str], list[str]]:
-    """Checks one source. Returns: confirmed, registry, differences, notices."""
+@dataclass
+class Result:
+    """What the registries say about a source."""
+
+    status: str  # confirmed, open or retracted
+    registry: str = ""
+    remarks: list[str] = field(default_factory=list)
+    notices: list[str] = field(default_factory=list)
+    silent: list[str] = field(default_factory=list)  # registries that did not answer
+
+
+def check_source(source: dict, web: Web) -> Result:
+    """Compares one source with its registry record."""
+    if missing := [name for name in ("title", "authors", "year") if not source.get(name)]:
+        return Result("open", remarks=[f"the entry lacks {', '.join(missing)}"])
     if not source.get("doi"):
         page = source.get("url", "no address")
-        return False, "", [f"no DOI, confirm by hand on the page of the publisher: {page}"], []
-    record = look_up(source["doi"], web)
+        return Result("open", remarks=[f"no DOI, confirm by hand on the page of the publisher: {page}"])
+    record, silent = look_up(source["doi"], web)
     if record is None:
-        return False, "", ["no registry knows this DOI"], []
+        text = f"not found, but {', '.join(silent)} did not answer" if silent else UNKNOWN
+        return Result("open", remarks=[text], silent=silent)
     notices = without_repeats(record.notices + notices_elsewhere(source["doi"], web))
+    status = "retracted" if any(notice.startswith("retract") for notice in notices) else "confirmed"
     found = differences(source, record)
-    second = pubmed_record(source["doi"], web) if problems(found) else None
-    if second and not problems(differences(source, second)):
-        incomplete = [f"note, {record.registry} differs: {text}" for text in problems(found)]
-        return True, second.registry, incomplete, notices
-    return not problems(found), record.registry, found, notices
+    if problems(found):
+        second = pubmed_record(source["doi"], web)
+        if second is None or problems(differences(source, second)):
+            status = "retracted" if status == "retracted" else "open"
+        else:
+            found = [f"note, {record.registry} differs: {text}" for text in problems(found)]
+            record = second
+    return Result(status, record.registry, found, notices)
 
 
 def problems(found: list[str]) -> list[str]:
@@ -371,38 +397,48 @@ def confirmed_by_hand(source: dict) -> bool:
 
 def check_file(path: Path, web: Web, *, write: bool) -> int:
     """Checks all sources of a file and prints one block for each."""
-    content = json.loads(path.read_text(encoding="utf-8"))
+    content = load_json(path)
     today = datetime.date.today().isoformat()
-    open_items = 0
-    for source in content["sources"]:
+    confirmed = 0
+    for source in content.get("sources", []):
+        name = f"{(source.get('authors') or ['?'])[0]} {source.get('year', '?')}: {source.get('title', '?')}"
         if confirmed_by_hand(source):
-            print(f"{source['id']}  confirmed by hand on {source['identity']['checked']}")
+            print(f"{source.get('id')}  confirmed by hand on {source['identity']['checked']}  {name}")
+            confirmed += 1
             continue
-        confirmed, registry, found, notices = check_source(source, web)
-        retracted = any(notice.startswith("retract") for notice in notices)
-        status = "RETRACTED" if retracted else f"confirmed in {registry}" if confirmed else "OPEN"
-        print(f"{source['id']}  {status}  {source['authors'][0]} {source['year']}: {source['title']}")
-        for text in found:
+        result = check_source(source, web)
+        confirmed += result.status == "confirmed"
+        state = f"confirmed in {result.registry}" if result.status == "confirmed" else result.status.upper()
+        print(f"{source.get('id')}  {state}  {name}")
+        for text in result.remarks:
             print(f"      {text}")
-        for notice in notices:
+        for notice in result.notices:
             print(f"      notice: {notice}")
         if source.get("doi") and source.get("read") in ("abstract", "not_read"):
             versions = open_versions(source["doi"], web)
             for version in versions:
-                print(f"      open version: {version}")
+                print(f"      possible open version: {version}")
             if not versions and source.get("key"):
                 print("      no open version known: ask the learner for the text")
-        open_items += int(retracted or not confirmed)
-        if write and confirmed and not retracted:
-            source["identity"] = {"status": "confirmed", "registry": registry, "checked": today}
-            if notices and not source.get("notice"):
-                source["notice"] = "; ".join(notices)
+        if write and not result.silent:
+            store(source, result, today)
     if write:
-        text = json.dumps(content, indent=2, ensure_ascii=False) + "\n"
-        path.write_text(text, encoding="utf-8", newline="\n")
-    total = len(content["sources"])
-    print(f"\n{total - open_items} of {total} sources confirmed.")
-    return int(open_items > 0)
+        save_json(path, content)
+    total = len(content.get("sources", []))
+    print(f"\n{confirmed} of {total} sources confirmed.")
+    return int(confirmed < total)
+
+
+def store(source: dict, result: Result, today: str) -> None:
+    """Writes a result into the entry of the source."""
+    earlier = source.get("identity") or {}
+    source["identity"] = {
+        "status": result.status,
+        "registry": result.registry or earlier.get("registry") or "Crossref",
+        "checked": "" if result.status == "open" else today,
+    }
+    if result.notices and not source.get("notice"):
+        source["notice"] = "; ".join(result.notices)
 
 
 def find(words: str, web: Web) -> int:
@@ -443,7 +479,7 @@ def main() -> int:
             return find(options.find, Web())
         return check_file(options.file, Web(), write=options.write)
     except Unreachable as problem:
-        print(f"Registries not reachable: {problem}. Confirm the sources with a web search instead.")
+        print(f"No answer from {problem}. Nothing was stored. Confirm the sources with a web search instead.")
         return 2
 
 

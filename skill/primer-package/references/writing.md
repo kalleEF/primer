@@ -1,17 +1,21 @@
-# Explainer and real-world example
+# Explainer, real-world example, figures and briefing
 
 ## How to explain
 
 Each rule has a reason that helps to decide in cases the rule does not cover.
 
+- **Start with a decision.** Open with a question from the learner's work that cannot be answered without the concept, ask for a guess, and answer it at the end with everything that was learned.
 - **Concrete before abstract.** Start with a situation or a small set of numbers. The formula then names something the learner has already seen.
-- **One running example.** Use the numbers of the toy example throughout. New numbers cost attention that the concept needs.
+- **One running example.** Use the start of the toy example throughout. New numbers cost attention that the concept needs.
 - **Show every step.** In a worked example, each line follows from the line above by one operation. State what is done and why.
-- **Meaning with every symbol.** Explain a symbol in the sentence in which it first appears. Keep one name for one thing.
-- **Interpretation is part of the calculation.** Each result ends in a sentence that a colleague outside the field would understand.
-- **Let the learner act.** Put a `check` block after each main idea, two to four in total. Its question needs the idea just explained.
+- **Meaning with every symbol.** Explain a symbol in the sentence in which it first appears. Keep one name for one thing. If the literature uses several names, list them once in a table.
+- **Rules hold for a stated case.** Give a rule for single people and for groups if the learner will meet both. A rule of thumb needs its condition, and the direction for negative values.
+- **Interpretation is part of the calculation.** Each result ends in a sentence that a colleague outside the field would understand, on its direction and on its size.
+- **Name what each version solves.** If a method has versions, a table shows for each one what it corrects, what it leaves, and which values it can take. Show one justified choice in two sentences, as they would stand in a methods section.
+- **Say when to use it.** Name the conditions under which the method fits, and the neighbouring method for the other cases.
+- **Let the learner act.** Put a `check` block after each main idea, three to five in total, also in the last third, where the ideas are hardest. Its question needs the idea just explained.
 - **Mistakes are teaching material.** A `pitfall` describes a situation, the consequence, and the way out.
-- **Close the circle.** The last section answers the goals in three to five sentences.
+- **Close the circle.** The last section answers the opening question and the goals in a few sentences.
 
 | Level | Adaptation |
 | :-- | :-- |
@@ -23,6 +27,8 @@ Each rule has a reason that helps to decide in cases the rule does not cover.
 
 Short, complete sentences with one idea each. Active verbs. British English. Say what is the case; a sentence that first rejects something nobody claimed can go. Commas, colons and full stops do the work of dashes. Headings name content, for example "Why the ceiling moves". Words such as "simply", "obviously" and "of course" discourage a learner who does not find it simple.
 
+Speak of people as people: "people with low incomes" says more than "the poor". An amount in dollars is written `US\$5,000`, because a dollar sign alone starts a formula.
+
 ## Marking the evidence
 
 A passage in square brackets with `{C3}` tells the learner that a source supports exactly this. In the R practice, a dot precedes the identifier: `{.C3}`. The app shows the source beside it and can highlight all such passages, so unsupported text becomes visible.
@@ -30,12 +36,14 @@ A passage in square brackets with `{C3}` tells the learner that a source support
 - **Mark** definitions, properties, published numbers, historical facts, recommendations and positions.
 - **Leave unmarked** your own calculations with invented numbers, instructions, transitions, and the learner's own reasoning steps.
 - Mark the shortest passage that carries the statement, usually a clause or a sentence.
-- The passage may be simpler than the statement in `claims.json`, never stronger. If the source says "can", the text says "can".
+- The passage may be simpler than the statement in `claims.json`, never stronger. If the source says "can", the text says "can". A condition in the statement also stands in the passage.
 - A statement you calculated from published numbers has the basis `computed`. Its note states the calculation, and the text says that the package calculated it.
 
 ## Explainer
 
-900 to 1,800 words. A structure that works for most methods: the problem, the idea in words, the definition, a worked example, reading the result, where it goes wrong, how to choose between versions, in short. Derivations go into `formal` blocks that open on request.
+900 to 1,800 words. A structure that works for most methods: the question, the idea in words, the definition, a worked example, reading the result, where it goes wrong, the versions and how to choose, when to use it, in short. Derivations go into `formal` blocks that open on request.
+
+Say that a result from a sample needs a measure of its uncertainty, even if the package leaves its calculation out.
 
 ## Real-world example
 
@@ -43,7 +51,25 @@ A passage in square brackets with `{C3}` tells the learner that a source support
 
 1. **Question and data.** Who asked, about whom, measured how, and why it mattered.
 2. **Published numbers.** A small table with the few values that carry the example. Name the table in the original.
-3. **How to read them.** Apply the concept step by step. Include one calculation from published numbers that the learner can repeat, and say how far rounding limits it.
+3. **How to read them.** Work through one result step by step. Then let the learner calculate and judge the next ones: put the question into a `check` block before the text gives the answer, two to four times.
 4. **What they support and what stays open.** Separate what the numbers show, what the authors conclude, and what would need other evidence. For a policy document, describe the recommendation or decision itself. A claim that a study caused a decision needs a source that says so.
 
-Choose an example in which the concept changes the conclusion. An example in which every method gives the same answer teaches less.
+Choose an example in which the concept changes the conclusion, and set it against a comparison that holds in every view. Before you rank countries or groups, look for published intervals. A difference that chance could explain cannot carry the example. Say how far rounding of the published values limits a calculation.
+
+## Figures
+
+The app shows images from `figures/` across the full width of the text on a white background, by day and by night. Draw an SVG with a width of 640 units, texts of at least 14 units, dark ink `#1b2c4f`, grey `#51607c` for axes, and blue `#2446c8` for what matters. Label lines and bars directly. The difference between two lines needs a second sign besides colour, such as a dash. The description between the square brackets states the message with its main numbers.
+
+## Tutor briefing
+
+`tutor.md` prepares someone who has to teach the package tomorrow with nothing else. The tutor in the app receives it together with all texts and statements. Write what these do not contain:
+
+- **Misunderstandings** that you met in the literature or that the reviewers had, each with a question that reveals it and an answer that helps.
+- **Other explanations**: a different picture or example for each main idea. For a disputed point, the best arguments of each side.
+- **Toy example**: what each state variable means, and tasks the tutor can set. Calculate every task yourself, because the figure will contradict a wrong instruction in front of the learner.
+- **Real-world example**: what the learner calculates, where the reading is contested, what the numbers cannot show.
+- **Quiz**: for each question in own words, a typical incomplete answer and the question that leads on.
+- **R practice**: typical errors in each task, and what the messages of R mean.
+- **Limits**: what the package leaves out, and which follow-up topic fits.
+
+The reviewers check facts in the briefing like all others.

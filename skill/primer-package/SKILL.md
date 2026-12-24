@@ -1,13 +1,17 @@
 ---
 name: primer-package
-description: Turns a scientific concept into a verified learning package for the Primer app, with an explainer, an interactive toy example, a real-world example from published research or policy, a quiz, and an R practice with real data. Every statement is checked against textbooks, methods papers and other named sources, and three independent reviewers approve the package before it opens. Use it whenever the user wants to learn, properly understand, be taught, or refresh a statistical, epidemiological, economic or other scientific concept or method, says "Primer", "learning package" or "teach me", pastes a request copied from the Primer app, sends texts that a package waits for, asks to correct or extend an existing package, or wants a tutor for one. Leave it aside for quick factual questions, pure literature searches, and work on the user's own manuscripts.
+description: Turns a scientific concept into a verified learning package for the Primer app, with an explainer, an interactive toy example, a real-world example from published research or policy, a quiz, and an R practice with real data. Every statement is checked against named sources, and three independent reviewers approve the package before it opens. Use it when the user wants to learn or refresh a statistical, epidemiological, economic or other scientific concept or method thoroughly, says "Primer", "learning package" or "teach me", pastes a request copied from the Primer app, sends texts that a package waits for, reports an error in a package or wants one extended, or wants a tutor for one. If a wish to learn does not name a package, it first offers a short explanation as the quick alternative. Leave it aside for quick factual questions, questions about the user's own analysis, literature searches, and work on manuscripts.
 ---
 
 # Primer package
 
+Version 1.1.0 of the skill, for package format 2.
+
 A Primer package teaches one concept in two sessions: about 60 minutes for explainer, toy example, real-world example and quiz, and about 30 minutes for an R practice with real data. It is a folder that the Primer app on the user's Windows PC presents. A tutor in the app discusses the package with the learner.
 
 The learner cannot notice errors in a topic that is new to them. Everything here follows from this: statements come before prose, each statement has a place in a source that you have opened, numbers are calculated by independent routes, what remains uncertain is written down for the learner to see, and people who did not write the package decide whether it opens.
+
+The yardstick is the best teaching of a leading research university: material that experts would hand to their own doctoral students.
 
 ## The learner
 
@@ -15,16 +19,22 @@ A public health researcher with a solid foundation in statistics, who works in R
 
 ## Choose the task
 
+- **A wish to learn that names no package**: ask whether a short explanation in the conversation is enough, or whether it should become a package. Building one is a long process with several agents; the result is about 90 minutes of checked material that can be refreshed later.
 - **New package**: work through the stages below.
+- **Refreshing**: if a package on the topic exists, the app offers its refresh questions at any time. Without the app, teach from the package as a tutor and ask the refresh questions of `quiz.json` one by one.
 - **Missing texts have arrived**: read them, check every statement that rests on them, change the texts of the package where the full text says more, then continue with stage 6.
 - **Correction or extension**: see "Changing a package" at the end.
-- **Tutor**: read `references/tutor-rules.md` and the package folder, then teach in the conversation. Name sources in words, because the app is not there to turn identifiers into links.
+- **Tutor**: read `references/tutor-rules.md` and the package folder, then teach in the conversation. There is no situation report, so ask where the learner is, and treat every question and task as open until the learner has answered it. Name sources in words, because the app is not there to turn identifiers into links.
+
+A package needs a numerical model for the toy example and data for the practice. For a concept that cannot be calculated, such as a theory, look for a quantity that shows its core. If there is none, say so and explain the concept in the conversation.
 
 ## Before the first stage
 
-Find the repository `kalleEF/primer`. Attach or clone it if the session allows that, and read the titles and follow-up topics in `packages/*/package.json`. An existing package on the topic should be opened or extended. `packages/concentration-index` shows what a finished package looks like. Use the scripts and templates from `skill/primer-package` in the repository if they are newer than the ones here, because they belong to the current version of the app. If there is no access, work in a normal folder and deliver a ZIP file.
+Find the repository `kalleEF/primer`. Attach or clone it if the session allows that. It contains the current version of this skill in `skill/primer-package`: if `SKILL.md` there names a higher version than the one above, follow the instructions, references, scripts and templates of the repository instead of this copy, because they belong to the current app. Read the titles and follow-up topics in `packages/*/package.json`. An existing package on the topic should be opened or extended. A released package there, one with a `seal.json`, shows what the result looks like.
 
-Set up a task list with the stages. Keep notes, downloaded texts, data and calculations in a work folder outside the package.
+If there is no access, work in a normal folder and deliver a ZIP file.
+
+Set up a task list with the stages. Keep notes, downloaded texts, data and calculations in a work folder outside the package. Texts of others never enter the repository.
 
 ## Stages
 
@@ -36,32 +46,32 @@ Look the concept up briefly, so that your questions offer real options. Then ask
 2. What should be possible afterwards? Offer three or four concrete abilities, several may be chosen.
 3. Which real example? Offer two to four studies or documents whose existence you have confirmed.
 
-The learner decides through conversation and does not want to review documents. Decide details yourself, such as the data of the R practice, and mention them in a sentence.
+The learner decides through conversation and does not want to review documents. Decide details yourself, such as the data of the R practice, and mention them in a sentence. Write the wishes of the learner into `wishes.md` in the work folder. The reviewers check later whether the package meets them.
 
 ### 2. Sources
 
-Read `references/sources.md`. Collect 6 to 12 sources that cover the four required kinds, confirm each with `scripts/check_refs.py`, and read them. Mark the important ones with `key`. If one of them is closed and has no open version, ask for the text, once, for all of them together, and go on with the others.
+Create the folder with `scripts/new_package.py packages "Title"`. Every place that needs content is marked with TODO, and the validator reports each mark that is left. `references/package-format.md` defines all fields.
+
+Read `references/sources.md`. Collect the sources that cover the four required kinds, usually 8 to 20, enter them in `sources.json`, confirm each with `scripts/check_refs.py`, and read them. Mark the important ones with `key`. If one of them is closed and has no open version, ask for the text, once, for all of them together, and go on with the others.
 
 ### 3. Scope
 
-Write three to five learning goals, the exclusions with reasons, and two to six follow-up topics. A good test for a goal: could a quiz question or a task in R show that it was reached? Move everything that serves no goal to the follow-up topics. Tell the learner the goals and the most important exclusion in a few lines. Wait for an answer only if you deviate from what they asked for.
-
-Create the folder with `scripts/new_package.py packages "Title"`. Every place that needs content is marked with TODO. `references/package-format.md` defines all fields.
+Write three to five learning goals, the exclusions with reasons, and two to six follow-up topics. A good test for a goal: could a quiz question or a task in R show that it was reached? A goal that says "choose" or "judge" needs a question in which the learner chooses or judges. Move everything that serves no goal to the follow-up topics. Name R and data.table among the prerequisites. Tell the learner the goals and the most important exclusion in a few lines. Wait for an answer only if you deviate from what they asked for.
 
 ### 4. Statements
 
-Fill `claims.json` before you write any prose. Go through the sources with the goals in mind and note each statement the package will rest on, in your own words, with the exact place. 20 to 35 statements are typical. This order matters, because prose written first tends to be decorated with references afterwards.
+Fill `claims.json` before you write any prose. Go through the sources with the goals in mind and note each statement the package will rest on, in your own words, with the exact place. 25 to 60 statements are usual. This order matters, because prose written first tends to be decorated with references afterwards. No statement contains a result that the learner is supposed to find, since learner and tutor can read all of them.
 
 ### 5. Parts
 
 Write in this order, since each part builds on the one before:
 
 1. Toy example: model, reference values, R script, then the page. Read `references/toy-example.md`.
-2. Explainer, with the numbers of the toy example as the running example. Read `references/writing.md`.
+2. Explainer, with the start of the toy example as the running example. Read `references/writing.md`.
 3. Real-world example.
 4. R practice: data, steps, tasks, second route. Read `references/r-practice.md`.
 5. Quiz. Read `references/quiz.md`. Quiz and tasks together cover every goal on the level that it names.
-6. Tutor briefing in `tutor.md`: the misunderstandings you met in the literature, second explanations, typical errors in R, limits.
+6. Tutor briefing in `tutor.md`, described at the end of `references/writing.md`.
 
 Run `scripts/check_style.py` on the folder and look at each suggestion.
 
@@ -69,30 +79,30 @@ Run `scripts/check_style.py` on the folder and look at each suggestion.
 
 Read `references/verification.md`. Open every source again at the noted place and judge whether it supports the statement as it is worded. Then check numbers, code and quiz:
 
-- `scripts/check_toy.py FOLDER --shots WORKFOLDER` compares page, R script and reference values, and plays through the experiments. Look at every picture.
-- `scripts/check_practice.py FOLDER --out WORKFOLDER` runs every step, solution and check in R. Read the output and look at every plot.
+- `scripts/check_toy.py FOLDER --shots WORKFOLDER/results` compares page, R script and reference values, and plays through experiments and challenges. Look at every picture.
+- `scripts/check_practice.py FOLDER --out WORKFOLDER/results` runs every step, solution and check in R, and the script for own data alone. Read the output and look at every plot.
 - Recalculate each number in the texts that you derived yourself.
 - Print the quiz with `scripts/quiz_sheet.py FOLDER`, solve it from the texts alone, and only then compare with `--key`.
 
-Write `verification.json` with concrete counts and open points in plain words. Solve all problems that `scripts/validate_package.py --draft FOLDER` reports. Only a missing full text may remain: go on with stage 7, because an early round shows what has to be improved while the user looks for the text. The package then stays in preparation until the text has been read and a further round is passed.
+Fill in `verification.json` with concrete counts and `open_points` in `package.json` in plain words. Solve all problems that `scripts/validate_package.py --draft FOLDER` reports. Only a missing full text may remain: go on with stage 7, because an early round shows what has to be improved while the user looks for the text. The package then stays closed until the text has been read and a further round is passed.
 
 ### 7. Independent review
 
-Read `references/review.md`. The user has asked for this step in every package: three separate agents judge the package as learner, as teacher and as expert for the method, without your notes. Prepare their folders with `scripts/review_brief.py`, start the agents together, take their reports over with `scripts/collect_reviews.py`, solve the findings, and repeat until all three approve. Then `scripts/seal_package.py FOLDER` releases the package, provided that no text is missing. Without separate agents, it stays in preparation.
+Read `references/review.md`. The user has asked for this step in every package: three separate agents judge the package as learner, as teacher and as expert for the method, without your notes. Prepare their folders with `scripts/review_brief.py`, start the agents together, read their reports, take them over with `scripts/collect_reviews.py`, solve the findings, and repeat until all three approve. Then `scripts/seal_package.py FOLDER` repeats all calculations and releases the package, provided that no text is missing. Without separate agents, `review.md` describes how the user can start the reviewers.
 
 The ratings and findings are for you. The learner hears that the package has passed, or what is missing.
 
 ### 8. Delivery
 
-Commit the folder to `packages/<id>/` on the main branch and push. The app fetches it at its next start or on "Look for new packages". Without repository access, send a ZIP file of the folder, which the app imports.
+Commit the folder to `packages/<id>/` on a branch and push it. The workflow "Packages" on GitHub repeats every check, with the validator of the app as well. Merge into `main` when it has passed: the app fetches from there at its next start or on "Look for new packages". Without repository access, send a ZIP file of the folder, which the app imports.
 
-A package in preparation is delivered the same way if it waits for texts: the app lists it as closed and names them. Never replace a released package by one that waits; keep the new version on a branch until it is released.
+A package that waits for texts is delivered the same way: the app lists it as closed and names them. Never replace a released package on `main` by one that waits; keep the new version on its branch until it is released.
 
 Close with a short message: what the learner can do after the package, how long both sessions take, and what stayed uncertain. If texts are missing, name each one with its link and what it is needed for. The app shows the rest.
 
 ## Changing a package
 
-A released version never changes. Read the package and the reason for the change. Correct the statement in `claims.json` first, then every text that rests on it, then quiz and tasks. Repeat the checks that the change touches. Raise the last digit of the version for corrections and the middle digit for new or changed questions and tasks, and describe the change in `verification.json` under the step it belongs to. Then the new version goes through the independent review and is sealed again. The texts themselves describe the current state only.
+A released version never changes. Read the package and the reason for the change. Correct the statement in `claims.json` first, then every text that rests on it, then quiz and tasks. Repeat the checks of stage 6. Raise the last digit of the version for corrections and the middle digit for new or changed questions and tasks. Then the new version goes through the independent review and is sealed again. The texts themselves describe the current state only.
 
 The tutor explains a package and never edits it. When the learner reports a possible error, treat it as a finding: check the source, then correct the package here.
 
@@ -101,15 +111,15 @@ The tutor explains a package and never edits it. When the learner reports a poss
 | File | Use |
 | :-- | :-- |
 | `references/sources.md` | Finding, confirming and reading sources; important sources |
-| `references/writing.md` | Explainer and real-world example |
+| `references/writing.md` | Explainer, real-world example, figures, tutor briefing |
 | `references/toy-example.md` | Model, page and R script |
 | `references/r-practice.md` | Data, steps and tasks of the R practice |
 | `references/quiz.md` | Questions, hints, rubrics |
 | `references/verification.md` | Your own checks, record, open points |
-| `references/review.md` | Independent review, its criteria and the release |
+| `references/review.md` | Independent review and release |
 | `references/package-format.md` | All files and fields |
 | `references/tutor-rules.md` | How the tutor teaches |
 | `assets/package/` | Templates, used by `new_package.py` |
 | `assets/review/` | Instructions for the reviewers, used by `review_brief.py` |
 
-The scripts need Python 3.10 or later. `check_toy.py` also uses Node, R with data.table, and playwright with Chrome for the pictures. `check_practice.py` uses R with the packages of the practice, rmarkdown and Pandoc. If one of these is missing, install it or name the open check in the record.
+The scripts need Python 3.10 or later. `check_toy.py` also uses Node, R with data.table, and playwright with Chrome for the pictures. `check_practice.py` uses R with the packages of the practice, rmarkdown and Pandoc. `seal_package.py` needs all of them except playwright. If one of these is missing, install it or name the open check in the record.

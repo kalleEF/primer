@@ -6,7 +6,7 @@ A package is a folder with fixed file names. The skill writes it, two validators
 
 ```text
 concentration-index/          folder name = package id
-├── package.json              title, goals, scope, follow-up topics
+├── package.json              title, goals, scope, follow-up topics, open points
 ├── explainer.md              part 1
 ├── toy/
 │   ├── index.html            part 2, interactive figure
@@ -24,7 +24,7 @@ concentration-index/          folder name = package id
 ├── sources.json              every source, with its identity check
 ├── claims.json               every checked statement, with its place in the source
 ├── tutor.md                  briefing for the tutor
-├── verification.json         record of the checks and open points
+├── verification.json         record of the author's checks
 ├── reviews.json              independent review: verdicts, ratings and findings
 ├── figures/                  optional images (.svg, .png)
 └── seal.json                 checksums, written last
@@ -32,10 +32,11 @@ concentration-index/          folder name = package id
 
 General rules:
 
-- UTF-8, line endings LF, no other files or folders.
+- UTF-8 without a byte order mark and line endings LF, the data files included. No other files or folders.
 - At most 1 MB per file and 5 MB in total.
 - Dates are written as `YYYY-MM-DD`.
-- Unknown fields in a JSON file are an error, because they usually are spelling mistakes.
+- In a JSON file, unknown fields, repeated fields and `null` are errors, because they usually are mistakes. A field without content is left out.
+- The word `TODO` marks unfinished places. No finished file contains it.
 
 **Release.** The application opens a package only after its release. Three conditions apply:
 
@@ -43,7 +44,7 @@ General rules:
 2. The independent review is passed, and it is about the current content (section 11).
 3. The seal fits the files (section 12).
 
-Until then, the library lists the package under "In preparation" and names the missing texts. It shows neither ratings nor findings, because they are made for the author. A package that waits for a source needs neither `reviews.json` nor a seal, since both follow after the sources have been read. All other rules apply to it.
+Until then, the library lists the package under "In preparation" and names the missing texts. It shows neither ratings nor findings, because they are made for the author. A package that waits for a text needs neither `reviews.json` nor a seal, since both follow after the text has been read. All other rules apply to it. A package whose code breaks the safety rules of section 8 stays closed in every case.
 
 ## 2. `package.json`
 
@@ -61,12 +62,13 @@ Until then, the library lists the package under "In preparation" and names the m
 | `prerequisites` | Up to six entries with `term` and `explanation` |
 | `scope` | `includes` is a list of topics; `excludes` is a list of entries with `topic` and `reason` |
 | `follow_ups` | Two to six entries with `title`, `why` and `relation` (`next_step`, `background` or `alternative`) |
+| `open_points` | List of what stays uncertain, in plain words for the learner; may be empty |
 
 ## 3. Text files: `explainer.md`, `case.md`
 
-CommonMark with tables, plus the additions below. Raw HTML is an error.
+CommonMark with tables, plus the additions below. Some notations are errors, because this application, Pandoc and the validators would read them differently: raw HTML, headings underlined with `===` or `---`, headings inside a list or quotation, links and images in reference style (`[text][1]`), and code between `~~~`.
 
-**Formulas.** `$…$` inside a line, `$$…$$` as a block, in LaTeX notation that KaTeX supports.
+**Formulas.** `$…$` inside a line, `$$…$$` as a block, in LaTeX notation that KaTeX supports. The rules of Pandoc apply: the opening sign is followed directly by a character, the closing sign follows directly on a character, and no digit stands after it. A dollar sign that belongs to no formula is written `\$`, as in `US\$5,000`.
 
 **Sections.** Every second-level heading carries an identifier: `## Binary outcomes {#binary}`. Quiz questions refer to these identifiers.
 
@@ -76,7 +78,7 @@ CommonMark with tables, plus the additions below. Raw HTML is an error.
 [The index lies between −1 and 1.]{C3} Most published values are far closer to zero.
 ```
 
-The notation follows the bracketed spans of Pandoc and Quarto. Several identifiers are separated by spaces: `{C3 C7}`. A passage stays within one paragraph, list item or table cell. It contains neither another passage nor a code span, and it may contain formulas.
+The notation follows the bracketed spans of Pandoc and Quarto. Several identifiers are separated by spaces: `{C3 C7}`. A passage stays within one paragraph, list item or table cell. It contains neither another passage nor a code span, and it may contain formulas. A mark that names no statement, such as `{c3}` or `{C03}`, is an error.
 
 **Blocks.** A block starts with `:::` and a type and ends with `:::` on its own line. Blocks are not nested.
 
@@ -87,9 +89,9 @@ The notation follows the bracketed spans of Pandoc and Quarto. Several identifie
 | `:::pitfall Title` | Typical mistake | Open |
 | `:::check` | Short question; a line with only `+++` separates question and answer | Answer hidden until requested |
 
-**Images.** `![description](figures/name.svg)`. Only files from `figures/`.
+**Images.** `![description](figures/name.svg)`. Only files from `figures/`. The description says what the image shows, for people who cannot see it.
 
-**Links.** Only `https://`.
+**Links.** Only `https://`, also between angle brackets.
 
 **Length.** Explainer: 900 to 1,800 words outside `formal` blocks, at most 700 words inside them. Case: 450 to 1,100 words.
 
@@ -121,7 +123,11 @@ The notation follows the bracketed spans of Pandoc and Quarto. Several identifie
 | `note` | Optional condition or limit |
 | `checked` | Date of the support check |
 
-A package with a `position` contains at least two positions that rest on different sources. Every statement is used in at least one part.
+A package with a `position` contains at least two positions that rest on different sources. Every statement is used in the explainer, the case, the practice, a task or a question.
+
+A definition, a position and every statement behind an answer key rest on at least one source that is marked as important (`key`).
+
+Learner and tutor can read every statement at any time. Therefore no statement contains an answer that the learner is supposed to find: no answer with two or more digits in a statement that the question or task itself names, and no result of a task with three or more digits in any statement.
 
 ## 5. `sources.json`
 
@@ -129,24 +135,25 @@ A package with a `position` contains at least two positions that rest on differe
 | :-- | :-- |
 | `id` | `S1`, `S2`, … without duplicates |
 | `type` | `textbook`, `handbook`, `methods`, `teaching`, `application`, `policy`, `software` or `data` |
-| `key` | `true` if the package cannot do without the source, such as the original paper of a method that it teaches |
+| `key` | `true` if the package cannot do without the source: the original paper of a method that it teaches, unless a later text by the same author with the same reasoning was read in full, and every source that carries a definition, a position or an answer key |
 | `authors` | List in the form `O'Donnell O`. Organisations are written out. |
 | `year`, `title` | As in the registry |
 | `container`, `volume`, `issue`, `pages` | Journal or publisher and position; optional |
 | `doi`, `url` | At least one of the two. `doi` without the resolver address. |
 | `open` | `true` if everyone can read the full text free of charge at `url` or `doi` |
 | `read` | What the check has read: `full_text`, `part`, `abstract` or `not_read` |
-| `used_for` | One sentence on the role of the source |
-| `identity` | `status` is `confirmed`; `registry` names where (`Crossref`, `OpenAlex`, `DataCite`, `PubMed` or `Publisher page`); `checked` is the date |
+| `used_for` | One sentence on the role of the source. The learner reads it if the text is missing. |
+| `identity` | `status` is `confirmed` in a finished package, before that `open` or `retracted`; `registry` names where (`Crossref`, `OpenAlex`, `DataCite`, `PubMed` or `Publisher page`); `checked` is the date |
 | `notice` | Optional: corrections or other notices |
 
 A source that is no key source and has `read: "not_read"` is further reading. Sources that were not read support no statement.
 
-**Missing sources.** An important source is missing, and the package is therefore locked, in each of these cases:
+**Kinds of sources.** At least one source of each of these kinds was read: a textbook or handbook, a methods paper, a teaching resource or software documentation, and an application or policy document.
+
+**Missing texts.** An important text is missing, and the package is therefore closed, in both of these cases:
 
 - A key source was not read in full text (`read` is `abstract` or `not_read`). `part` is enough, since it means that the relevant parts of the full text were read.
 - A statement rests on an abstract although it is a definition or a position, is used in the explainer or in the practice, or supports an answer key.
-- One of the required kinds of sources was not read: a textbook or handbook, a methods paper, a teaching resource or software documentation, and an application or policy document.
 
 A statement in the real-world example may rest on an abstract. The application marks it.
 
@@ -162,7 +169,7 @@ Fields of every question:
 | `set` | `core` or `refresh` |
 | `type` | `choice`, `number` or `text` |
 | `goal` | Identifier of a learning goal |
-| `prompt` | Text with formulas; no supported passages |
+| `prompt` | Text with formulas and, if the question needs one, an image from `figures/`; no supported passages |
 | `hints` | One to three hints, from gentle to strong. None states the answer. |
 | `explanation` | Shown after the answer: why the correct answer is correct |
 | `review` | Section to read again, such as `explainer#binary` or `case#reading` |
@@ -180,7 +187,7 @@ Additional fields:
 
 - The script element with the id `toy-model` contains only the calculation. It sets `globalThis.toyModel = { defaults, compute }`. `defaults` is an object with the starting state. `compute(state)` returns an object of named numbers and has no side effects.
 - A second script draws the figure and connects the controls.
-- The page contains three to four guided experiments. Each asks for a prediction first.
+- The page contains three to four guided experiments, each of which asks for a prediction first, and two to three challenges, in which the learner reaches a goal by changing the figure.
 - The template of the skill (`skill/primer-package/assets/package/toy/`) brings the look of the application and the order of the experiments. `check_toy.py` plays through pages that follow it.
 
 The page and the application exchange messages with `postMessage`:
@@ -229,13 +236,21 @@ output: html_document
 | Task | `{r women-and-men, exercise=TRUE, eval=FALSE}` | Code with blanks (`____`) that the learner completes. Two to five. |
 | Own data | `{r own-data, own_data=TRUE, eval=FALSE}` | The complete analysis with places for a file path and names of variables. Exactly one, at the end. It contains the line `my_file <- "..."`, in which the application enters the file that the learner chooses. As delivered, it uses a file of the practice, so that it runs at once. |
 
-`fig.width` and `fig.height` set the size of a plot in inches, `fig.alt` describes it.
+`fig.width` and `fig.height` set the size of a plot in inches. `fig.alt` describes the plot for people who cannot see it; every chunk that draws one needs it.
 
 - A worked step depends only on earlier worked steps, a task on worked steps before it. The application runs earlier steps on its own when they are needed.
 - The text after a worked step, up to the next heading, says what the result means. The application opens it when the step has run, so everything that the learner needs beforehand stands above the step.
 - Every chunk begins with a comment, no more than eight lines of code follow each other without one, and lines have at most 100 characters.
-- The code reads data only from `data/`. It does not use the network, start programs, or change files and settings of the computer.
+- The step for own data runs alone in an empty session, because the learner takes this script along. It loads its packages itself.
 - `library()` loads only packages that `tasks.json` lists.
+
+**What code may not do.** The code of a package runs with the rights of the learner. It therefore stays with the data of the practice: it uses no network, starts no programs, changes neither files nor settings, opens no graphics device, and does not hide what it does.
+
+- `refused.txt` in the scripts of the skill and in the application lists the names of functions and packages that no code may contain, also not as a text in quotation marks. Examples are `system`, `download.file`, `fwrite`, `eval` and `get`.
+- Functions that read data, such as `fread()`, name their file directly and in quotation marks, and the file stands in `data.json`. In the step for own data, `my_file` takes this place.
+- Addresses, raw strings such as `r"(…)"` and the argument `cmd` are errors.
+
+The same rules apply to `toy/toy.R` and to the expressions in `tasks.json`. They catch mistakes and simple tricks. Since no list is complete, the application also blocks these functions while it runs the code, and it asks before it runs the code of an imported package for the first time.
 
 ### `practice/tasks.json`
 
@@ -284,28 +299,30 @@ The data are open: everyone may use and pass them on. `files` contains one entry
 
 ## 9. `tutor.md`
 
-Five sections, 350 to 1,100 words in total:
+Seven sections, 350 to 1,500 words in total:
 
 1. `## Misunderstandings` lists typical wrong ideas, a question that reveals each one, and a response that helps.
 2. `## Other explanations` offers alternatives to the explainer's wording.
 3. `## Toy example` explains the state variables and what to look for.
-4. `## R practice` names typical errors in the tasks and what the messages of R mean.
-5. `## Limits` names what the package leaves open and where the tutor should refer to a follow-up topic.
+4. `## Real-world example` says what the learner calculates, where the reading is contested, and what the numbers cannot show.
+5. `## Quiz` names typical incomplete answers to the questions in own words, and the question that leads on.
+6. `## R practice` names typical errors in the tasks and what the messages of R mean.
+7. `## Limits` names what the package leaves open and where the tutor should refer to a follow-up topic.
+
+Identifiers such as `{C3}` lead the tutor to a statement. Unknown identifiers are errors, as in the other texts.
 
 ## 10. `verification.json`
 
 | Field | Rule |
 | :-- | :-- |
 | `completed` | Date |
-| `checked_by` | `separate_agent` or `second_pass` |
-| `steps` | Five entries in the order `identity`, `support`, `numbers`, `quiz`, `structure`, each with `id`, `result` (`passed` or `passed_with_notes`) and `details` |
-| `open_points` | List of remaining uncertainties in plain words; may be empty |
+| `steps` | Five entries in the order `identity`, `support`, `numbers`, `quiz`, `structure`, each with `id`, `result` (`passed` or `passed_with_notes`, before the check `open`) and `details` |
 
-A failed step blocks the seal.
+An open step blocks the review. The record is a list for the author; the learner reads the open points in `package.json`.
 
 ## 11. `reviews.json`
 
-Three reviewers judge the complete package: one works through it as the learner, one judges the teaching, one checks method and code. They work separately, have not taken part in writing the package, and know neither the author's notes nor each other's report. `review.md` in the skill explains their work and the meaning of each rating.
+Three reviewers judge the complete package: one works through it as the learner, one judges the teaching, one checks method and code. They work separately, have not taken part in writing the package, and know neither the author's notes nor the reports of the other roles. `review.md` in the skill explains their work and the meaning of each rating.
 
 | Field | Rule |
 | :-- | :-- |
@@ -321,7 +338,7 @@ Fields of a reviewer:
 | `completed` | Date |
 | `content` | Checksum of the content that the reviewer has judged |
 | `approach`, `verdict` | What the reviewer did, and the judgement in a few sentences |
-| `approved` | `true`: the reviewer would use the package unchanged in a course at a leading university |
+| `approved` | `true`: every rating reaches the level for a release, and no serious finding is open |
 
 `content` is one SHA-256 checksum for all files except the three records `verification.json`, `reviews.json` and `seal.json`. It is the checksum of the lines `checksum  path` in the order of the paths, as `sha256sum` prints them. A change of the content therefore ends the validity of a review.
 
@@ -332,14 +349,28 @@ Fields of a reviewer:
 | `didactic_quality`, `teaching_practice`, `coherence`, `accessibility` | teaching | every part | 3 |
 | `assessment` | teaching | `quiz`, `practice` | 3 |
 | `alignment`, `focus`, `transfer`, `self_regulation`, `tutoring` | teaching | `package` | 3 |
-| `correctness`, `evidence` | method | every part | 4 |
+| `correctness` | method | every part, `package` | 4 |
+| `evidence` | method | every part | 4 |
 | `method_rigour` | method | every part | 3 |
 | `code_transparency` | method | `toy`, `practice` | 3 |
 | `depth`, `responsibility` | method | `package` | 3 |
 
-The parts are `explainer`, `toy`, `case`, `quiz` and `practice`; `package` stands for the whole. Ratings: 1 harms learning, 2 needs work, 3 meets the standard of a course at a leading university, 4 exemplary, or for `correctness` and `evidence` without any error.
+The parts are `explainer`, `toy`, `case`, `quiz` and `practice`; `package` stands for the whole and for everything outside the parts: goals, prerequisites, scope, follow-up topics, open points and the briefing in `tutor.md`. Ratings: 1 harms learning, 2 needs work, 3 meets the standard of a course at a leading university, 4 exemplary, or for `correctness` and `evidence` without any error.
 
-Findings have the fields `id` (`F1`, `F2`, …), `reviewer`, `artifact`, `criterion`, `severity` (`serious` or `minor`), `finding`, `resolution` (what the author changed, or why nothing was changed) and `settled`. For a release, the reviewer has settled every finding. A finding names a criterion of its reviewer and any part or `package`, also where this criterion is not rated, because an error can lie in the briefing of the tutor or in a follow-up topic as well.
+Fields of a finding:
+
+| Field | Rule |
+| :-- | :-- |
+| `id` | `F1`, `F2`, … in the order of their arrival |
+| `reviewer`, `criterion` | A criterion of the table and its reviewer |
+| `artifact` | Any part or `package`, also where this criterion is not rated |
+| `severity` | `serious` if it misleads the learner, leaves a question without one defensible answer, blocks a learning goal or makes the code fail; otherwise `minor` |
+| `finding` | The objection |
+| `resolution` | Answer of the author: what was changed, why nothing was changed, or that the user has decided the point |
+| `reply` | Optional: what a reviewer still found missing at a second look |
+| `settled` | `true` if a reviewer accepts the answer |
+
+For a release, every serious finding is settled. Minor findings may stay open.
 
 Texts of the reviewers have at most 5,000 characters.
 
@@ -354,4 +385,4 @@ Texts of the reviewers have at most 5,000 characters.
 }
 ```
 
-`files` lists every file of the package except `seal.json`, with paths in forward-slash notation. The application compares the list and the checksums with the folder. A difference is reported to the learner and the package stays readable.
+`files` lists every file of the package except `seal.json`, with paths in forward-slash notation. The application compares the list and the checksums with the folder. A package with a difference stays closed until the released files are back.

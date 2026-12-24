@@ -186,6 +186,7 @@
     {"name": "a record that changed after the review", "expect": [], "edits": [{"file": "verification.json", "set": ["steps", 0, "details"], "value": "Test entry after the review."}], "stage": "reviewed"},
     {"name": "correctness with a small doubt", "expect": ["review-rating"], "edits": [{"file": "reviews.json", "set": ["ratings", 46, "rating"], "value": 3}], "stage": "reviewed"},
     {"name": "no seal", "expect": ["seal-missing"], "edits": [{"file": "seal.json", "delete": true}], "stage": "sealed"},
+    {"name": "a seal with another form of date", "expect": ["date"], "edits": [{"file": "seal.json", "set": ["sealed"], "value": "31.12.2026"}], "stage": "sealed"},
     {"name": "one changed character", "expect": ["review-outdated", "seal-mismatch"], "edits": [{"file": "explainer.md", "find": "sentence number 1 ", "replace": "sentence number 7 "}], "stage": "sealed"},
     {"name": "a file added after sealing", "expect": ["review-outdated", "seal-mismatch"], "edits": [{"file": "figures/new.svg", "write": "<svg/>"}], "stage": "sealed"},
     {"name": "nothing changed", "expect": [], "edits": [], "stage": "sealed"}

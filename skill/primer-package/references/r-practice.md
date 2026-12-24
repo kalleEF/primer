@@ -4,10 +4,10 @@ The practice is the second session. The learner applies the concept to real data
 
 ## Data
 
-1. **Open to everyone.** Use data that anyone may use and pass on, such as works of the US government, CC0, CC BY or the Open Government Licence. Read the terms on the page of the publisher and write them into `licence`. Data about persons have to be an official public-use file.
+1. **Open to everyone.** Use data that anyone may use and pass on, such as works of the US government, CC0, CC BY or the Open Government Licence. Read the terms on the page of the publisher and write all conditions into `licence`. If they bind the user, the text names them where the file is loaded. Data about persons have to be an official public-use file.
 2. **Close to the learner's work.** Real people, regions or countries, and a question that the learner could meet at work. Good places: NHANES and NHIS of the CDC, Eurostat, OECD, WHO Global Health Observatory, World Bank, GENESIS of Destatis, data packages on CRAN.
-3. **Known limits.** Find out how the data were collected: sampling design, weights, self-reports, missing values. Some data packages contain a version made for teaching, for example with drawn or duplicated rows. Say in the text what follows from this, and choose a version that supports the lesson honestly.
-4. **A small file.** Keep the rows and columns that the practice needs, at most 1 MB. Give columns plain names and codes in words. Keep missing values, because handling them belongs to the lesson. `preparation` describes the way from the original to the file so that a colleague could repeat it. Compare counts with the published codebook.
+3. **Known limits.** Find out how the data were collected: target population, sampling design, weights, self-reports, missing values. Some data packages contain a version made for teaching, for example with drawn or duplicated rows. The text says who is not covered and what follows from each limit.
+4. **A small file.** Keep the rows and columns that the practice needs, at most 1 MB, in UTF-8. Give columns plain names and codes in words. Keep missing values, because handling them belongs to the lesson. `preparation` describes every change from the original to the file, new names of values included, so that a colleague can repeat it. Compare counts with the published codebook.
 
 The data set is a source of the type `data` in `sources.json`.
 
@@ -21,37 +21,45 @@ The data set is a source of the type `data` in `sources.json`.
 | Check | The same number from an established package or a second formula |
 | Look at it | A plot that answers the question, with `fig.alt` that states its message |
 | Tasks | Two to five, from completing a step to a judgement or a variation |
-| Own data | The complete analysis as one script. As delivered it uses the data of the practice, so it runs at once. |
+| Own data | The complete analysis as one script. As delivered it uses the data of the practice, so it runs at once. It loads its packages itself, because the learner takes it along. |
 
-Between the steps, 350 to 1,300 words say what comes next, why, and what the number means. Ask for a prediction before a result that surprises.
+Between the steps, 350 to 1,300 words say what comes next, why, and what the number means: its sign, its size and its uncertainty. Ask for a prediction before a result that surprises.
 
 The app opens the text after a worked step, up to the next heading, only when the step has run. The learner reads the output first and then compares. Put the meaning of the result there, and everything that the step needs above it. A text that prepares a surprise, such as a question about the next step, also belongs after the step before it.
+
+**Honest results.** A main result from a survey needs an interval, or a sentence that says why it is missing. A difference that chance could explain is no difference that was shown, and it is no proof of equality either. If the explainer teaches several versions or views, the practice reports all of them before it draws a conclusion.
 
 ## Code that teaches
 
 - Flat scripts from top to bottom with data.table. No functions of your own, no nested expressions that hide a step.
 - Each step starts with a comment that gives the reason in terms of the concept. The code already says what happens.
+- Explain the grammar where it first appears, for example `table[rows, columns, by]`, `:=` and `.()` in two lines.
 - Names follow the concept: `rank`, `weight`, `share_smokers`. A number in the code gets a name or a comment.
 - Print what the learner has to see, in a size that fits on the screen. Round for display only.
 - Where an error would stay unnoticed, let the code check itself, for example that weights add up to one.
-- Every package in `library()` has a reason. Plain R graphics are enough for most plots.
+- Every package in `library()` has a reason. Plain R graphics are enough for most plots. Lines differ in more than colour, and a reference line has a style that no group can get.
+- The app supports R from version 4.1. Avoid functions that are newer. Code with random numbers starts with `set.seed()`.
+
+**Rules for safe code.** The code runs on the learner's computer, so it stays with the data of the practice. It reads the files from `data.json`, named directly in quotation marks, and writes nothing. It uses no network, no other programs, no settings of the computer, and no functions such as `eval` or `get` that hide what happens. `scripts/refused.txt` lists all names that the validators and the app refuse. To use a column whose name the learner enters, rename it: `setnames(own, my_column, "value")`.
 
 ## Tasks
 
-A task has one to three blanks (`____`), and each asks for an idea. The code around them fixes the names that the checks need. The order goes from support to independence: complete a step, transfer it to another group or variable, then judge a result or choose a version.
+A task has one to three blanks (`____`), and each asks for an idea. If a blank also takes the grouping or another part of the grammar, a comment says so. The code around the blanks fixes the names that the checks need. The order goes from support to independence: complete a step, transfer it to another group or variable, then judge a result or choose a version.
 
-- **Checks** compare numbers. Take the expected value from the solution with full precision. The tolerance covers rounding and excludes every typical error.
+- **Checks** compare numbers. Take the expected value from the solution with full precision: enter 0, run `check_practice.py`, and copy the value from its message. The tolerance covers rounding and excludes every typical error.
 - **Slips** are the results of typical errors. Make the error yourself, note the number, and write feedback that explains it.
 - **Hints** lead from the idea to the function to the first part of the code. None contains the solution.
-- **Explanation** says what the result means and what it does not show.
+- **Explanation** says what the result means and what it does not show. A sentence that could stand in a report is worth more than a rule, so write it as carefully as the learner would have to.
+
+Results of tasks belong into the explanation, which opens after the solution. A statement in `claims.json` must not contain them, because learner and tutor can read it at any time.
 
 ## Second route
 
-`second_route.R` calculates every expected value in another way: with a specialised package, from a formula in another source, or with base R from the raw data. It shares no code with the solutions.
+`second_route.R` calculates every expected value in another way: with a specialised package, from a formula in another source, or with base R from the raw data. It shares no code with the solutions. It is also the place for intervals and other numbers that the texts quote.
 
 ## Check
 
-`check_practice.py FOLDER --out WORKFOLDER` runs all steps in an empty session, each task with its solution, the second route, and the conversion that RStudio uses. Then read `printed.txt` and look at every plot:
+`check_practice.py FOLDER --out WORKFOLDER/results` runs all steps in an empty session, the script for own data alone, each task with its solution, the second route, and the conversion that RStudio uses. Then read `printed.txt` and look at every plot:
 
 - Does each number in the texts appear in the output?
 - Would the learner see what matters in the first ten lines of an output?

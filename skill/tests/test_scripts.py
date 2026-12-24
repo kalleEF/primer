@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -101,16 +102,16 @@ class FakeWeb:
 class References(unittest.TestCase):
     """Comparison of sources with registry records."""
 
-    def check(self, entry: dict, **answers: object) -> tuple[bool, str, list[str], list[str]]:
+    def check(self, entry: dict, **answers: object) -> check_refs.Result:
         table = {"api.crossref.org": {"message": CROSSREF_ITEM}, **answers}
         return check_refs.check_source(entry, FakeWeb(table))
 
     def test_a_correct_source_is_confirmed(self) -> None:
-        self.assertEqual(self.check(source()), (True, "Crossref", [], []))
+        self.assertEqual(self.check(source()), check_refs.Result("confirmed", "Crossref"))
 
     def test_small_differences_in_form_are_accepted(self) -> None:
         title = "Explaining the Differences in Income-Related Health Inequalities"
-        self.assertTrue(self.check(source(title=title, pages="609-28"))[0])
+        self.assertEqual(self.check(source(title=title, pages="609-28")).status, "confirmed")
 
     def test_wrong_details_are_reported(self) -> None:
         for changes, words in [
@@ -122,19 +123,22 @@ class References(unittest.TestCase):
             ({"pages": "1-5"}, "pages"),
         ]:
             with self.subTest(words):
-                confirmed, _, found, _ = self.check(source(**changes))
-                self.assertFalse(confirmed)
-                self.assertIn(words, " ".join(found))
+                result = self.check(source(**changes))
+                self.assertEqual(result.status, "open")
+                self.assertIn(words, " ".join(result.remarks))
 
     def test_a_neighbouring_year_is_a_remark(self) -> None:
-        confirmed, _, found, _ = self.check(source(year=2005))
-        self.assertTrue(confirmed)
-        self.assertTrue(found[0].startswith("note, year"))
+        result = self.check(source(year=2005))
+        self.assertEqual(result.status, "confirmed")
+        self.assertTrue(result.remarks[0].startswith("note, year"))
 
     def test_an_invented_doi_is_reported(self) -> None:
-        confirmed, _, found, _ = check_refs.check_source(source(), FakeWeb({}))
-        self.assertFalse(confirmed)
-        self.assertEqual(found, ["no registry knows this DOI"])
+        result = check_refs.check_source(source(), FakeWeb({}))
+        self.assertEqual((result.status, result.remarks), ("open", ["no registry knows this DOI"]))
+
+    def test_an_incomplete_entry_is_reported(self) -> None:
+        result = check_refs.check_source({"id": "S1", "title": "A title"}, FakeWeb({}))
+        self.assertEqual(result.remarks, ["the entry lacks authors, year"])
 
     def test_an_unreachable_registry_is_replaced(self) -> None:
         work = {
@@ -142,12 +146,16 @@ class References(unittest.TestCase):
             "publication_year": 2004,
             "authorships": [
                 {"author": {"display_name": "Eddy van Doorslaer"}},
-                {"author": {"display_name": "Xander Koolman"}},
+                {"author": {"display_name": "Koolman, Xander"}},
             ],
         }
         web = FakeWeb({"api.crossref.org": check_refs.Unreachable("down"), "api.openalex.org": work})
-        confirmed, registry, _, _ = check_refs.check_source(source(), web)
-        self.assertEqual((confirmed, registry), (True, "OpenAlex"))
+        self.assertEqual(check_refs.check_source(source(), web), check_refs.Result("confirmed", "OpenAlex"))
+
+    def test_a_registry_without_an_answer_is_named(self) -> None:
+        web = FakeWeb({"api.datacite.org": check_refs.Unreachable("blocked")})
+        result = check_refs.check_source(source(), web)
+        self.assertEqual(result.remarks, ["not found, but DataCite did not answer"])
 
     def test_pubmed_gives_a_second_opinion(self) -> None:
         incomplete = {"message": {**CROSSREF_ITEM, "author": CROSSREF_ITEM["author"][:1]}}
@@ -174,9 +182,9 @@ class References(unittest.TestCase):
                 "efetch.fcgi": b"<none/>",
             }
         )
-        confirmed, registry, found, _ = check_refs.check_source(source(), web)
-        self.assertEqual((confirmed, registry), (True, "PubMed"))
-        self.assertIn("Crossref differs", found[0])
+        result = check_refs.check_source(source(), web)
+        self.assertEqual((result.status, result.registry), ("confirmed", "PubMed"))
+        self.assertIn("Crossref differs", result.remarks[0])
 
     def test_notices_are_collected_once(self) -> None:
         item = {**CROSSREF_ITEM, "updated-by": [{"type": "correction", "DOI": "10.1000/fix"}]}
@@ -191,16 +199,29 @@ class References(unittest.TestCase):
                 "efetch.fcgi": article,
             }
         )
-        self.assertEqual(check_refs.check_source(source(), web)[3], ["correction: doi 10.1000/fix"])
+        self.assertEqual(check_refs.check_source(source(), web).notices, ["correction: doi 10.1000/fix"])
 
-    def test_a_retracted_source_stays_open(self) -> None:
-        item = {**CROSSREF_ITEM, "updated-by": [{"type": "retraction", "DOI": "10.1000/gone"}]}
+    def stored(self, entry: dict, web: FakeWeb) -> dict:
+        """The entry after `--write`."""
         with tempfile.TemporaryDirectory() as workspace, contextlib.redirect_stdout(io.StringIO()):
             path = Path(workspace) / "sources.json"
-            path.write_text(json.dumps({"sources": [source()]}), encoding="utf-8")
-            web = FakeWeb({"api.crossref.org": {"message": item}})
+            path.write_text(json.dumps({"sources": [entry]}), encoding="utf-8")
             self.assertEqual(check_refs.check_file(path, web, write=True), 1)
-            self.assertNotIn("identity", json.loads(path.read_text(encoding="utf-8"))["sources"][0])
+            return json.loads(path.read_text(encoding="utf-8"))["sources"][0]
+
+    def test_bad_news_replaces_an_earlier_result(self) -> None:
+        confirmed = {"status": "confirmed", "registry": "Crossref", "checked": "2026-12-01"}
+        item = {**CROSSREF_ITEM, "updated-by": [{"type": "retraction", "DOI": "10.1000/gone"}]}
+        entry = self.stored(source(identity=confirmed), FakeWeb({"api.crossref.org": {"message": item}}))
+        self.assertEqual(entry["identity"]["status"], "retracted")
+        self.assertEqual(entry["notice"], "retraction: doi 10.1000/gone")
+
+        entry = self.stored(source(identity=confirmed), FakeWeb({}))
+        self.assertEqual(entry["identity"]["status"], "open")
+
+        # Without an answer from every registry, the earlier result stays
+        web = FakeWeb({"api.datacite.org": check_refs.Unreachable("blocked")})
+        self.assertEqual(self.stored(source(identity=confirmed), web)["identity"], confirmed)
 
     def test_open_versions_are_listed_for_unread_sources(self) -> None:
         locations = [
@@ -222,7 +243,7 @@ class References(unittest.TestCase):
             path = Path(workspace) / "sources.json"
             path.write_text(json.dumps({"sources": [source(read="abstract")]}), encoding="utf-8")
             check_refs.check_file(path, web, write=False)
-        self.assertIn(f"open version: {expected}", output.getvalue())
+        self.assertIn(f"possible open version: {expected}", output.getvalue())
 
 
 @unittest.skipUnless(shutil.which("node"), "Node is not installed")
@@ -679,9 +700,18 @@ class Finishing(unittest.TestCase):
             record = json.loads(path.read_text(encoding="utf-8"))
             record["steps"][2]["result"] = "open"
             path.write_text(json.dumps(record), encoding="utf-8")
+            (folder / "seal.json").unlink()
             code, output = run(seal_package, folder)
             self.assertEqual(code, 1)
             self.assertIn("verification.json", output)
+
+    def test_a_changed_package_needs_a_new_version(self) -> None:
+        with tempfile.TemporaryDirectory() as workspace, accepted_calculations():
+            folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "arithmetic-mean"))
+            with (folder / "case.md").open("a", encoding="utf-8") as file:
+                file.write("One more sentence.\n")
+            code, output = run(seal_package, folder)
+            self.assertEqual((code, "Raise the" in output), (1, True), output)
 
     def test_broken_calculations_are_not_sealed(self) -> None:
         with tempfile.TemporaryDirectory() as workspace:
@@ -694,11 +724,29 @@ class Finishing(unittest.TestCase):
 
 
 class Documents(unittest.TestCase):
-    """The skill carries its own copy of the format description."""
+    """The skill is complete on its own, so some files exist twice."""
 
-    def test_both_copies_agree(self) -> None:
-        original = (ROOT / "docs" / "package-format.md").read_bytes()
-        self.assertEqual((SKILL / "references" / "package-format.md").read_bytes(), original)
+    def test_the_copies_agree(self) -> None:
+        practice = ROOT / "app" / "crates" / "primer-core" / "src" / "practice"
+        for copy, original in [
+            (SKILL / "references" / "package-format.md", ROOT / "docs" / "package-format.md"),
+            (SKILL / "scripts" / "refused.txt", practice / "refused.txt"),
+        ]:
+            with self.subTest(copy.name):
+                self.assertEqual(copy.read_bytes(), original.read_bytes())
+
+    def test_the_instructions_name_the_current_version(self) -> None:
+        text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        version, number = primer_format.SKILL_VERSION, primer_format.FORMAT_VERSION
+        self.assertIn(f"Version {version} of the skill, for package format {number}.", text)
+        description = next(line for line in text.split("\n") if line.startswith("description: "))
+        self.assertLessEqual(len(description.removeprefix("description: ")), 1024)
+
+    def test_the_instructions_name_only_files_that_exist(self) -> None:
+        for document in [SKILL / "SKILL.md", *(SKILL / "references").glob("*.md")]:
+            for name in re.findall(r"`((?:scripts|references|assets)/[\w./-]+)", document.read_text("utf-8")):
+                with self.subTest(document.name, file=name):
+                    self.assertTrue((SKILL / name).exists())
 
 
 if __name__ == "__main__":

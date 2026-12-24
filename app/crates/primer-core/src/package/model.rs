@@ -504,20 +504,8 @@ pub struct Criterion {
 pub struct Verification {
     /// Date of completion.
     pub completed: String,
-    /// Who carried out the support check.
-    pub checked_by: CheckedBy,
     /// The five steps in fixed order.
     pub steps: Vec<Step>,
-}
-
-/// Who carried out the support check.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum CheckedBy {
-    /// An agent that had not seen the writing process.
-    SeparateAgent,
-    /// The author in a separate second pass.
-    SecondPass,
 }
 
 /// One verification step.

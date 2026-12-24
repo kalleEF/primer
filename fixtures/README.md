@@ -16,4 +16,4 @@ Every problem code appears at least once.
 | `hex` | Write bytes given in hexadecimal notation |
 | `repeat`, `times` | Write a text many times |
 
-With `"seal": true`, the checksums are compared as well.
+`stage` says how far the package is: `draft` (the default) needs neither review nor seal, `reviewed` needs the review, and `sealed` needs both.

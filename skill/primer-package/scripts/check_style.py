@@ -4,16 +4,18 @@
 
 The script reads every text that the learner sees, comments in the code included, and lists dashes
 used as punctuation, negative contrasts ("not X but Y"), long sentences and American spelling. Each
-hit is a suggestion. A sentence that has to state what something is not, such as a warning, may stay.
+hit is a suggestion. A sentence that has to state what something is not, such as a warning, may stay,
+and so may a name such as World Health Organization or a program that runs on a computer.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
+
+from primer_format import load_json, require_package
 
 LONGEST_SENTENCE = 35  # words
 
@@ -28,7 +30,8 @@ PATTERNS = {
     "American spelling": re.compile(
         r"\b(?:color|behavior|center|favor|labor|neighbor|fiber|liter|meter|defense|judgment|"
         r"model(?:ed|ing)|label(?:ed|ing)|travel(?:ed|ing)|cancel(?:ed|ing)|analyz\w+|gray|"
-        r"utiliz\w+|summariz\w+|generaliz\w+|standardiz\w+|normaliz\w+)\b",
+        r"programs?|pediatric|tumor|anemia|hemoglobin|leukemia|diarrhea|"
+        r"(?!(?:re|down|over|under)?siz|priz|seiz)\w{3,}iz(?:e|es|ed|ing|ations?))\b",
         re.IGNORECASE,
     ),
 }
@@ -102,9 +105,8 @@ def passages(folder: Path) -> list[tuple[str, str, bool]]:
         "practice/tasks.json",
         "practice/data.json",
         "claims.json",
-        "verification.json",
     ):
-        for place, text in texts_in(json.loads(source(name))):
+        for place, text in texts_in(load_json(folder / name)):
             found.append((f"{name}{place}", readable(text), True))
     found += numbered("toy/index.html", visible(source("toy/index.html")), False)
     for name in ("toy/toy.R", "practice/practice.Rmd", "practice/solutions.R", "practice/second_route.R"):
@@ -116,6 +118,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Find wording that deserves a second look.")
     parser.add_argument("folder", type=Path, help="package folder")
     options = parser.parse_args()
+    require_package(options.folder)
 
     hits = 0
     for place, text, prose in passages(options.folder):
