@@ -179,6 +179,21 @@ fn only_a_released_package_is_open() {
 }
 
 #[test]
+fn a_damaged_record_does_not_show_what_reviewers_wrote() {
+    let workspace = tempfile::tempdir().expect("temporary folder");
+    let folder = workspace.path().join("arithmetic-mean");
+    copy_folder(&fixtures().join(shared().base), &folder);
+    let record = folder.join("reviews.json");
+    fs::write(&record, r#"{"reviewers": "Confuses rank and weight"}"#).expect("writable");
+    let issues = Package::load(&folder).expect_err("the record is damaged");
+    assert_eq!(issues.len(), 1);
+    assert_eq!(
+        issues[0].message,
+        "The record of the checks cannot be read."
+    );
+}
+
+#[test]
 fn every_fault_leads_to_the_expected_codes() {
     let shared = shared();
     let base = fixtures().join(&shared.base);

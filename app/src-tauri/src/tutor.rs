@@ -11,7 +11,7 @@ use primer_core::settings::Settings;
 use primer_core::storage;
 use primer_core::tutor::command::{self, Abilities, REMOVED_VARIABLES, Session};
 use primer_core::tutor::{
-    self, Author, Failure, MarkingError, Message, Situation, StreamEvent, StreamReader, WebUse,
+    self, Author, Conversation, Failure, Message, Situation, StreamEvent, StreamReader, WebUse,
     Work,
 };
 use serde::Serialize;
@@ -163,13 +163,12 @@ fn start(
     std::fs::create_dir_all(&folder)?;
     let mut command = process::command(&program.path, arguments);
     prepare(&mut command);
-    let mut child = command
+    command
         .current_dir(folder)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|error| start_problem(&error))?;
+        .stderr(Stdio::piped());
+    let mut child = process::spawn(&mut command).map_err(|error| start_problem(&error))?;
     if let Some(mut input) = child.stdin.take() {
         // Writing runs beside the reading of the reply, so neither side can block the other. If
         // the program ends early, its own message explains the reason better than this error.
@@ -196,12 +195,12 @@ pub async fn ask(
         .begin(&reply_name(id))
         .ok_or_else(|| Problem::new(Kind::Tutor, "The tutor is still answering."))?;
 
-    let mut conversation = state.conversation(id);
-    let quiz = situation
-        .question
-        .as_deref()
-        .and_then(|question| open_session(state, package, question));
-    let workbook = state.workbook(id);
+    let conversation = state.conversation(id)?;
+    let quiz = match &situation.question {
+        Some(question) => open_session(state, package, question)?,
+        None => None,
+    };
+    let workbook = state.workbook(id)?;
     let work = Work {
         quiz: quiz.as_ref(),
         practice: Some(&workbook),
@@ -215,10 +214,54 @@ pub async fn ask(
         at: jiff::Timestamp::now(),
     };
 
+    let (session, reader) = answer(
+        state,
+        package,
+        &conversation,
+        &message,
+        &running.stop,
+        &report,
+    )
+    .await
+    .map_err(Trouble::into_problem)?;
+    let reply = Message {
+        author: Author::Tutor,
+        text: reader.text().trim().to_owned(),
+        selection: None,
+        web: reader.web().to_vec(),
+        at: jiff::Timestamp::now(),
+    };
+    if !reply.text.is_empty() {
+        state.change_conversation(id, |current| {
+            current.complete(
+                &conversation,
+                Some(session),
+                version,
+                [question, reply.clone()],
+            );
+        })?;
+    }
+    Ok(reply)
+}
+
+/// Continues the session of a conversation, or starts a new one that receives the last messages.
+async fn answer(
+    state: &AppState,
+    package: &Package,
+    conversation: &Conversation,
+    message: &str,
+    stop: &Notify,
+    report: &(impl Fn(Update) + Send),
+) -> std::result::Result<(Uuid, StreamReader), Trouble> {
+    let id = &package.manifest.id;
     let settings = state.settings();
-    let program = locate(&settings).await?;
+    let program = tokio::select! {
+        () = stop.notified() => return Ok((Uuid::nil(), StreamReader::chat())),
+        program = locate(&settings) => program?,
+    };
     let instructions = state.data.instructions(id);
-    storage::write_file(&instructions, tutor::instructions(package).as_bytes())?;
+    storage::write_file(&instructions, tutor::instructions(package).as_bytes())
+        .map_err(Problem::from)?;
     let arguments = |session| {
         command::chat(
             program.abilities,
@@ -229,45 +272,19 @@ pub async fn ask(
         )
     };
 
-    let mut session = conversation.resumable(version);
-    let mut result = None;
-    if let Some(known) = session {
-        let child = start(
-            state,
-            &program,
-            &arguments(Session::Resume(known)),
-            &message,
-        )?;
-        match follow(child, &running.stop, &report).await {
-            Err(Trouble::SessionLost) => session = None,
-            other => result = Some(other),
+    if let Some(known) = conversation.resumable(&package.manifest.version) {
+        let child = start(state, &program, &arguments(Session::Resume(known)), message)?;
+        match follow(child, StreamReader::chat(), stop, report).await {
+            // The session no longer exists, so a new one follows
+            Err(Trouble::SessionLost) => {}
+            other => return Ok((known, other?.0)),
         }
     }
-    let result = if let Some(result) = result {
-        result
-    } else {
-        let new = Uuid::new_v4();
-        session = Some(new);
-        let message = tutor::resumed_message(&conversation.messages, &message);
-        let child = start(state, &program, &arguments(Session::New(new)), &message)?;
-        follow(child, &running.stop, &report).await
-    };
-
-    let reader = result.map_err(Trouble::into_problem)?;
-    let reply = Message {
-        author: Author::Tutor,
-        text: reader.text().trim().to_owned(),
-        selection: None,
-        web: reader.web().to_vec(),
-        at: jiff::Timestamp::now(),
-    };
-    if !reply.text.is_empty() {
-        conversation.session = session;
-        conversation.version.clone_from(version);
-        conversation.messages.extend([question, reply.clone()]);
-        state.save_conversation(id, &conversation)?;
-    }
-    Ok(reply)
+    let new = Uuid::new_v4();
+    let message = tutor::resumed_message(conversation.known(), message);
+    let child = start(state, &program, &arguments(Session::New(new)), &message)?;
+    let (reader, _) = follow(child, StreamReader::chat(), stop, report).await?;
+    Ok((new, reader))
 }
 
 /// What a question refers to: the selected passage or the attached step.
@@ -288,9 +305,19 @@ fn reply_name(package: &str) -> String {
     format!("tutor/{package}")
 }
 
+/// Name under which the marking of an answer is registered.
+fn marking_name(package: &str) -> String {
+    format!("marking/{package}")
+}
+
 /// Stops the running reply about a package.
 pub fn stop(state: &AppState, package: &str) {
     state.stop(&reply_name(package));
+}
+
+/// Stops the running marking of an answer.
+pub fn stop_marking(state: &AppState, package: &str) {
+    state.stop(&marking_name(package));
 }
 
 /// The session in which a question is on screen.
@@ -298,12 +325,19 @@ fn open_session(
     state: &AppState,
     package: &Package,
     question: &str,
-) -> Option<primer_core::quiz::Session> {
-    [Mode::Refresh, Mode::Quiz]
-        .into_iter()
-        .filter_map(|mode| state.session(package, mode))
-        .filter(|session| session.items.iter().any(|item| item.question == question))
-        .max_by_key(|session| session.started)
+) -> Result<Option<primer_core::quiz::Session>> {
+    let mut latest: Option<primer_core::quiz::Session> = None;
+    for mode in [Mode::Refresh, Mode::Quiz] {
+        if let Some(session) = state.session(package, mode)?
+            && session.items.iter().any(|item| item.question == question)
+            && latest
+                .as_ref()
+                .is_none_or(|known| known.started < session.started)
+        {
+            latest = Some(session);
+        }
+    }
+    Ok(latest)
 }
 
 /// Reason why a reply ended early.
@@ -312,6 +346,12 @@ enum Trouble {
     SessionLost,
     /// Anything the learner should know about.
     Problem(Problem),
+}
+
+impl From<Problem> for Trouble {
+    fn from(problem: Problem) -> Self {
+        Self::Problem(problem)
+    }
 }
 
 impl Trouble {
@@ -340,12 +380,14 @@ impl Trouble {
     }
 }
 
-/// Reads a reply until it is complete, fails or is stopped. A stopped reply keeps its text.
+/// Reads a reply until it is complete, fails or is stopped. A stopped reply keeps its text. The
+/// result also tells whether the reply is complete.
 async fn follow(
     mut child: Child,
+    mut reader: StreamReader,
     stop: &Notify,
     report: &(impl Fn(Update) + Send),
-) -> std::result::Result<StreamReader, Trouble> {
+) -> std::result::Result<(StreamReader, bool), Trouble> {
     let missing = || {
         Trouble::Problem(Problem::new(
             Kind::Tutor,
@@ -361,14 +403,13 @@ async fn follow(
     });
 
     let mut lines = BufReader::new(output).lines();
-    let mut reader = StreamReader::default();
     let mut last_update: Option<Instant> = None;
     let mut complete = false;
     loop {
         let line = tokio::select! {
             () = stop.notified() => {
                 process::end(&mut child).await;
-                return Ok(reader);
+                return Ok((reader, false));
             }
             line = lines.next_line() => line,
         };
@@ -403,7 +444,7 @@ async fn follow(
     }
     let _ = child.wait().await;
     if complete {
-        return Ok(reader);
+        return Ok((reader, true));
     }
     let message = errors.await.unwrap_or_default();
     Err(Trouble::failed(Failure::from_message(&message), &message))
@@ -416,36 +457,39 @@ fn update(reader: &StreamReader) -> Update {
     }
 }
 
-/// Lets the tutor mark a text answer.
-pub async fn mark(state: &AppState, question: &Question, answer: &str) -> Result<Marking> {
+/// Lets the tutor mark a text answer. The result is `None` if the learner has stopped it.
+pub async fn mark(
+    state: &AppState,
+    package: &Package,
+    question: &Question,
+    answer: &str,
+) -> Result<Option<Marking>> {
+    let running = state
+        .begin(&marking_name(&package.manifest.id))
+        .ok_or_else(|| Problem::new(Kind::Tutor, "The tutor is still marking an answer."))?;
     let settings = state.settings();
-    let program = locate(&settings).await?;
+    let program = tokio::select! {
+        () = running.stop.notified() => return Ok(None),
+        program = locate(&settings) => program?,
+    };
     let instructions = state.data.instructions("marking");
     storage::write_file(&instructions, tutor::marking_instructions().as_bytes())?;
     let schema = tutor::marking_schema(question);
-    let arguments = command::marking(program.abilities, &instructions, &schema, &settings.model);
     let child = start(
         state,
         &program,
-        &arguments,
+        &command::marking(program.abilities, &instructions, &schema, &settings.model),
         &tutor::marking_message(question, answer),
     )?;
-    let output = timeout(MARKING_LIMIT, child.wait_with_output())
+    let reply = follow(child, StreamReader::marking(), &running.stop, &|_| {});
+    let (reader, complete) = timeout(MARKING_LIMIT, reply)
         .await
         .map_err(|_| Problem::new(Kind::Tutor, "The tutor did not finish the marking in time."))?
-        .map_err(|error| start_problem(&error))?;
-    let text = String::from_utf8_lossy(&output.stdout);
-    tutor::read_marking(question, &text).map_err(|error| match error {
-        MarkingError::Failed { reason, message } => {
-            Trouble::failed(reason, &message).into_problem()
-        }
-        MarkingError::Unreadable => {
-            let message = String::from_utf8_lossy(&output.stderr);
-            if message.trim().is_empty() {
-                Problem::new(Kind::Tutor, error)
-            } else {
-                Trouble::failed(Failure::from_message(&message), &message).into_problem()
-            }
-        }
-    })
+        .map_err(Trouble::into_problem)?;
+    if !complete {
+        return Ok(None);
+    }
+    tutor::read_marking(question, reader.structured())
+        .map(Some)
+        .map_err(|error| Problem::new(Kind::Tutor, error))
 }

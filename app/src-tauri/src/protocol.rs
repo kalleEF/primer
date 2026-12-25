@@ -7,7 +7,6 @@ use crate::state::AppState;
 use percent_encoding::percent_decode_str;
 use primer_core::Package;
 use std::borrow::Cow;
-use std::fs;
 use tauri::http::{Request, Response, StatusCode, header};
 use tauri::{AppHandle, Manager};
 
@@ -15,8 +14,8 @@ use tauri::{AppHandle, Manager};
 pub const SCHEME: &str = "package";
 
 const PAGE_RULES: &str = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; \
-                          img-src data:; font-src data:; form-action 'none'; base-uri 'none'; \
-                          sandbox allow-scripts";
+                          img-src data:; font-src data:; webrtc 'block'; form-action 'none'; \
+                          base-uri 'none'; sandbox allow-scripts";
 const FIGURE_RULES: &str = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox";
 
 /// Address of a file in a package. Windows does not support own schemes in its web view, so Tauri
@@ -44,13 +43,13 @@ pub fn respond(app: &AppHandle, request: &Request<Vec<u8>>) -> Response<Cow<'sta
 fn file(app: &AppHandle, path: &str) -> Option<Response<Cow<'static, [u8]>>> {
     let (package, name) = path.trim_start_matches('/').split_once('/')?;
     let (kind, rules) = kind(name)?;
-    let folder = app
+    // The file has to be the one that was checked when the library was read
+    let content = app
         .state::<AppState>()
         .package(package)
         .ok()?
-        .folder
-        .clone();
-    let content = fs::read(folder.join(name)).ok()?;
+        .read(name)
+        .ok()?;
     Response::builder()
         .header(header::CONTENT_TYPE, kind)
         .header(header::CONTENT_SECURITY_POLICY, rules)

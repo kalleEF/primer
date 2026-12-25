@@ -55,7 +55,7 @@ impl Package {
                 (source.key || !statements.is_empty()).then(|| MissingSource {
                     id: source.id.clone(),
                     reference: source.reference(),
-                    address: source.address(),
+                    address: source.publisher_address(),
                     reasons,
                 })
             })

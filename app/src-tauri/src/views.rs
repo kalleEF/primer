@@ -4,15 +4,15 @@
 use crate::error::Result;
 use crate::protocol::address;
 use crate::state::AppState;
-use primer_core::library::Origin;
+use primer_core::library::{Origin, Upcoming, git};
 use primer_core::markdown::{Section, render_fragment, render_reply};
 use primer_core::package::{
     Basis, ClaimKind, Goal, Manifest, Part, ReadDepth, Release, Seal, Source, SourceKind, Variable,
 };
 use primer_core::practice::{Block, Step, StepKind, Workbook};
 use primer_core::progress::{History, SessionRecord};
-use primer_core::quiz::{self, Mode, QuestionView, Session, Summary};
-use primer_core::tutor::{Author, Message, WebUse};
+use primer_core::quiz::{self, Mode, QuestionView, Recall, Session, Summary};
+use primer_core::tutor::{Author, Conversation, Message, WebUse};
 use primer_core::{Issue, Package};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
@@ -58,6 +58,8 @@ pub struct PackageCard {
     pub last_activity: Option<jiff::Timestamp>,
     /// Reasons why the package cannot be read.
     pub issues: Vec<Issue>,
+    /// Newer version that is not open yet.
+    pub upcoming: Option<Upcoming>,
 }
 
 /// Idea for a new package.
@@ -101,6 +103,7 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
                     last_session: history.sessions.last().cloned(),
                     last_activity: history.last_activity,
                     issues: entry.package.as_ref().err().cloned().unwrap_or_default(),
+                    upcoming: entry.upcoming.clone(),
                 }
             })
             .collect();
@@ -127,7 +130,7 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
             }
         }
         LibraryView {
-            fetched: primer_core::library::git::is_copy(&state.data.library()),
+            fetched: git::is_copy(&state.data.shelves().library),
             packages,
             topics: topics.into_values().collect(),
             damaged_events,
@@ -463,6 +466,8 @@ pub struct SessionView {
     pub mode: Mode,
     /// All questions. Open questions carry no answer key.
     pub questions: Vec<QuestionView>,
+    /// Free recall of a refresher.
+    pub recall: Recall,
     /// Learning goals, for the comparison after free recall.
     pub goals: Vec<Goal>,
     /// Summary, once all questions have been answered.
@@ -471,18 +476,39 @@ pub struct SessionView {
 
 /// Creates the view of a session.
 pub fn session(package: &Package, session: &Session) -> SessionView {
+    let figure = |path: &str| address(&package.manifest.id, path);
     SessionView {
         id: session.id,
         mode: session.mode,
         questions: session
             .items
             .iter()
-            .filter_map(|item| quiz::view(package, item))
+            .filter_map(|item| quiz::view(package, item, &figure))
             .collect(),
+        recall: session.recall.clone(),
         goals: package.manifest.goals.clone(),
         summary: session
             .is_finished()
-            .then(|| quiz::summarise(package, session)),
+            .then(|| quiz::summarise(package, session, &figure)),
+    }
+}
+
+/// Conversation in the tutor panel.
+#[derive(Debug, Clone, Serialize)]
+pub struct ConversationView {
+    /// All messages in order.
+    pub messages: Vec<MessageView>,
+    /// Number of messages at the beginning that the tutor no longer knows.
+    pub forgotten: usize,
+}
+
+impl ConversationView {
+    /// Creates the view of a conversation.
+    pub fn new(conversation: &Conversation) -> Self {
+        Self {
+            messages: conversation.messages.iter().map(MessageView::new).collect(),
+            forgotten: conversation.forgotten,
+        }
     }
 }
 

@@ -5,6 +5,7 @@ use primer_core::library::{self, Entry, ImportError, Origin, Shelves};
 use primer_core::package::Release;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
+use std::fmt::Write as _;
 use std::fs::{self, File};
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -75,7 +76,10 @@ fn release(target: &Path, version: &str) {
     change_json(&folder.join("seal.json"), |seal| {
         for (name, checksum) in seal["files"].as_object_mut().expect("object") {
             let digest = Sha256::digest(fs::read(folder.join(name)).expect("readable"));
-            let text: String = digest.iter().map(|byte| format!("{byte:02x}")).collect();
+            let mut text = String::new();
+            for byte in digest {
+                write!(text, "{byte:02x}").expect("a string takes everything");
+            }
             *checksum = text.into();
         }
     });

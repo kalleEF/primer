@@ -301,7 +301,7 @@ impl Session {
         stop: &Notify,
         text: &str,
         label: &str,
-        report: &(impl Fn(Update) + Send),
+        report: &(impl Fn(Update) + Send + Sync),
     ) -> std::result::Result<Done, End> {
         let output = |kind, text: String| {
             if !text.is_empty() {
@@ -614,7 +614,7 @@ pub async fn run(
     state: &AppState,
     package: &Package,
     label: &str,
-    report: impl Fn(Update) + Send,
+    report: impl Fn(Update) + Send + Sync,
 ) -> Result<Outcome> {
     let step = package
         .practice
@@ -648,15 +648,15 @@ pub async fn run(
 }
 
 /// Everything that a run needs.
-struct Work<'a, Send_> {
+struct Work<'a, Show> {
     state: &'a AppState,
     package: &'a Package,
     workbook: &'a Workbook,
     stop: &'a Notify,
-    report: &'a Send_,
+    report: &'a Show,
 }
 
-impl<Send_: Fn(Update) + Send> Work<'_, Send_> {
+impl<Show: Fn(Update) + Send + Sync> Work<'_, Show> {
     fn sheet(&self) -> &Worksheet {
         &self.package.practice.worksheet
     }
@@ -718,9 +718,6 @@ impl<Send_: Fn(Update) + Send> Work<'_, Send_> {
         let code = self.workbook.text(step);
         let private = step.kind == StepKind::OwnData;
         let package = &self.package.manifest.id;
-        if private {
-            self.state.with_private(package, |known| known.start(code));
-        }
         let silent = !wanted && session.trace.is_shown(label, code);
         let held_back = Mutex::new(Vec::new());
         let report = |update: Update| {
@@ -850,7 +847,7 @@ fn note_check(state: &AppState, package: &Package, label: &str, passed: bool) ->
 pub async fn install(
     state: &AppState,
     package: &Package,
-    report: impl Fn(Update) + Send,
+    report: impl Fn(Update) + Send + Sync,
 ) -> Result<Status> {
     let current = status(state, package).await?;
     let missing: Vec<String> = current

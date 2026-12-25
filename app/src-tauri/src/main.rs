@@ -14,8 +14,12 @@ mod tutor;
 mod views;
 
 use state::AppState;
+use std::time::Duration;
 use tauri::{Manager, RunEvent};
 use tauri_plugin_window_state::StateFlags;
+
+/// Longest time that other programs get to end after the window has closed.
+const PATIENCE: Duration = Duration::from_secs(2);
 
 fn main() {
     // The interface shows the window once it is ready, so the plugin must not do it earlier.
@@ -46,6 +50,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             commands::start,
             commands::show_window,
+            commands::take_notices,
             commands::library,
             commands::update_library,
             commands::import_package,
@@ -53,13 +58,16 @@ fn main() {
             commands::mark_part,
             commands::open_session,
             commands::open_hint,
+            commands::save_draft,
             commands::answer,
             commands::answer_text,
+            commands::stop_marking,
             commands::reveal_rubric,
             commands::mark_own_text,
             commands::save_recall,
             commands::open_practice,
             commands::save_code,
+            commands::trust_package,
             commands::practice_status,
             commands::install_packages,
             commands::run_step,
@@ -82,13 +90,52 @@ fn main() {
         .build(tauri::generate_context!())
         .expect("the window system has to be available")
         .run(|app, event| {
-            // R would otherwise go on working after the window has closed.
             if let RunEvent::Exit = event {
-                let state = app.state::<AppState>();
-                state.stop(practice::PRACTICE);
-                tauri::async_runtime::block_on(async {
-                    practice::end(&mut *state.practice.lock().await).await;
-                });
+                end_everything(&app.state::<AppState>());
             }
         });
+}
+
+/// R and the tutor would otherwise go on working after the window has closed. The program does not
+/// wait long for them: Windows ends whatever is left, because it all belongs to one group.
+fn end_everything(state: &AppState) {
+    state.stop_everything();
+    let end = async {
+        practice::end(&mut *state.practice.lock().await).await;
+        while !state.is_idle() {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+    };
+    let _ = tauri::async_runtime::block_on(async { tokio::time::timeout(PATIENCE, end).await });
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeSet;
+
+    /// A command that is missing in one of the lists would be refused only in the finished program.
+    #[test]
+    fn every_command_is_declared_and_allowed() {
+        let handled: BTreeSet<String> = include_str!("main.rs")
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix("commands::")?.strip_suffix(','))
+            .map(str::to_owned)
+            .collect();
+        let declared: BTreeSet<String> = include_str!("../build.rs")
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix('"')?.strip_suffix("\","))
+            .map(str::to_owned)
+            .collect();
+        let allowed: BTreeSet<String> = include_str!("../capabilities/main.json")
+            .lines()
+            .filter_map(|line| {
+                let name = line.trim().trim_end_matches(',').trim_matches('"');
+                name.strip_prefix("allow-")
+            })
+            .map(|name| name.replace('-', "_"))
+            .collect();
+        assert!(handled.len() > 30);
+        assert_eq!(handled, declared);
+        assert_eq!(handled, allowed);
+    }
 }

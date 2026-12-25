@@ -10,7 +10,7 @@ const SHORTEST: usize = 8;
 /// Number of bytes that are kept from other steps. Without them, the check only gets stricter.
 const KEPT: usize = 4_000_000;
 
-/// Text of the step for own data, and text that is known to come from elsewhere.
+/// Output of the step for own data, and output that is known to come from elsewhere.
 #[derive(Debug, Clone, Default)]
 pub struct Private {
     own: String,
@@ -18,18 +18,12 @@ pub struct Private {
 }
 
 impl Private {
-    /// A new run of the step replaces its earlier code and output.
-    pub fn start(&mut self, code: &str) {
-        code.clone_into(&mut self.own);
-        self.own.push('\n');
-    }
-
-    /// Output of the step.
+    /// Adds output of the step.
     pub fn add(&mut self, output: &str) {
         self.own.push_str(output);
     }
 
-    /// Output of another step. It may contain the same lines, for example the heading of a table.
+    /// Adds output of another step. It may contain the same lines, such as the heading of a table.
     pub fn add_elsewhere(&mut self, output: &str) {
         if self.elsewhere.len() > KEPT {
             self.elsewhere.clear();
@@ -37,14 +31,14 @@ impl Private {
         self.elsewhere.push_str(output);
     }
 
-    /// Whether a text contains a piece of the step. `delivered` is the document of the package, whose
-    /// code the step contains as well.
-    pub fn is_in(&self, text: &str, delivered: &str) -> bool {
+    /// Whether a text contains a line of the step. `code` is its code as the learner has written it,
+    /// and `delivered` the document of the package, which contains the original code as well.
+    pub fn is_in(&self, text: &str, code: &str, delivered: &str) -> bool {
         text.lines()
             .map(str::trim)
             .filter(|line| line.chars().count() >= SHORTEST)
             .any(|line| {
-                self.own.contains(line)
+                (self.own.contains(line) || code.contains(line))
                     && !self.elsewhere.contains(line)
                     && !delivered.contains(line)
             })
@@ -59,10 +53,10 @@ mod tests {
     fn records_of_people_are_recognised() {
         let mut private = Private::default();
         let delivered = "own <- fread(my_file)\nown[, .(mean = mean(value))]";
-        private.start("my_file <- \"C:/patients.csv\"\nown <- fread(my_file)");
+        let code = "my_file <- \"C:/patients.csv\"\nown <- fread(my_file)";
         private.add("        name   age\n1: Erika Muster 47\n");
         private.add_elsewhere("        name   age\n1: Invented   12\n");
-        let found = |text: &str| private.is_in(text, delivered);
+        let found = |text: &str| private.is_in(text, code, delivered);
 
         assert!(found("1: Erika Muster 47"));
         assert!(found("The text above.\n\n  Erika Muster 47\nand below"));
@@ -71,14 +65,5 @@ mod tests {
         assert!(!found("        name   age"), "also printed by another step");
         assert!(!found("a passage of the explainer"));
         assert!(!found("47"), "too short to say anything");
-    }
-
-    #[test]
-    fn a_new_run_replaces_the_last_one() {
-        let mut private = Private::default();
-        private.start("# first");
-        private.add("Erika Muster\n");
-        private.start("# second");
-        assert!(!private.is_in("Erika Muster", ""));
     }
 }

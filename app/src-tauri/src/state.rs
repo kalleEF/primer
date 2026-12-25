@@ -4,7 +4,7 @@ use crate::error::{Kind, Problem, Result};
 use crate::practice;
 use primer_core::Package;
 use primer_core::library::{self, Entry, Origin};
-use primer_core::practice::{Private, Workbook};
+use primer_core::practice::{Private, StepKind, Workbook};
 use primer_core::progress::{Event, EventKind, History, Record};
 use primer_core::quiz::{Mode, Session};
 use primer_core::settings::Settings;
@@ -26,12 +26,12 @@ pub struct AppState {
     pub updating: tokio::sync::Mutex<()>,
     /// The R process of the practice.
     pub practice: tokio::sync::Mutex<Option<practice::Session>>,
-    /// Code and output of the step for own data, by package.
+    /// Output of the step for own data, by package.
     private: Mutex<HashMap<String, Private>>,
     settings: RwLock<Settings>,
     library: RwLock<Vec<Entry>>,
     record: Mutex<Record>,
-    /// Prevents two changes of a workbook at the same time.
+    /// Prevents two changes of a workbook or a conversation at the same time.
     changing: Mutex<()>,
     /// Running work that the learner can stop: replies of the tutor and code in R.
     running: Mutex<HashMap<String, Arc<Notify>>>,
@@ -168,6 +168,22 @@ impl AppState {
         work(private.entry(package.to_owned()).or_default())
     }
 
+    /// Whether a text contains code or output of the step for own data.
+    pub fn contains_own_data(&self, package: &Package, text: &str) -> Result<bool> {
+        let id = &package.manifest.id;
+        let workbook = self.workbook(id)?;
+        let code: String = package
+            .practice
+            .worksheet
+            .steps()
+            .filter(|step| step.kind == StepKind::OwnData)
+            .map(|step| workbook.text(step))
+            .collect();
+        Ok(self.with_private(id, |private| {
+            private.is_in(text, &code, &package.practice.source)
+        }))
+    }
+
     /// Current settings.
     pub fn settings(&self) -> Settings {
         self.settings
@@ -240,12 +256,21 @@ impl AppState {
         )
     }
 
-    /// Stores a conversation.
-    pub fn save_conversation(&self, package: &str, conversation: &Conversation) -> Result<()> {
-        Ok(storage::write_json(
-            &self.data.conversation(package),
-            conversation,
-        )?)
+    /// Changes a conversation and stores it, unless the change has no effect.
+    pub fn change_conversation(
+        &self,
+        package: &str,
+        change: impl FnOnce(&mut Conversation),
+    ) -> Result<()> {
+        // A quiz can start while the tutor is writing, so both changes have to wait for each other.
+        let _changing = self.changing.lock().unwrap_or_else(PoisonError::into_inner);
+        let before = self.conversation(package)?;
+        let mut conversation = before.clone();
+        change(&mut conversation);
+        if conversation != before {
+            storage::write_json(&self.data.conversation(package), &conversation)?;
+        }
+        Ok(())
     }
 
     /// Code and tasks of the practice.

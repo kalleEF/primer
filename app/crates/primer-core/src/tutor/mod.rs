@@ -67,6 +67,26 @@ impl Conversation {
         self.forgotten = self.messages.len();
     }
 
+    /// Adds a question with its reply. `asked_in` is the state in which the learner has asked. If the
+    /// conversation was cleared or forgotten since then, the tutor forgets this exchange as well.
+    pub fn complete(
+        &mut self,
+        asked_in: &Self,
+        session: Option<Uuid>,
+        version: &str,
+        exchange: [Message; 2],
+    ) {
+        let unchanged =
+            (self.messages.len(), self.forgotten) == (asked_in.messages.len(), asked_in.forgotten);
+        self.messages.extend(exchange);
+        if unchanged {
+            self.session = session;
+            version.clone_into(&mut self.version);
+        } else {
+            self.forget();
+        }
+    }
+
     /// Messages that a new session has to know.
     pub fn known(&self) -> &[Message] {
         &self.messages[self.forgotten.min(self.messages.len())..]

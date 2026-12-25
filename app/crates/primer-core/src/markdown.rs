@@ -573,19 +573,8 @@ fn mark_passages(source: &str, first: usize) -> Marked {
                 }
             }
             b'{' => {
-                let rest = &source[position..];
-                if let Some(found) = CLAIM_ANYWHERE.find(rest)
-                    && found.start() == 0
-                {
-                    report(format!(
-                        "{} has to follow directly after a passage in square brackets.",
-                        found.as_str()
-                    ));
-                } else if let Some(found) = MARK_TYPO.find(rest) {
-                    report(format!(
-                        "{} names no statement. Write identifiers such as {{C3}} or {{C3 C7}}.",
-                        found.as_str()
-                    ));
+                if let Some(message) = loose_mark(&source[position..]) {
+                    report(message);
                 }
             }
             _ => {}
@@ -600,6 +589,32 @@ fn mark_passages(source: &str, first: usize) -> Marked {
         ),
     }));
 
+    Marked {
+        text: replace_ranges(source, edits),
+        passages,
+        problems,
+    }
+}
+
+/// Explains what is wrong with a mark that no passage precedes. The text starts with a brace.
+fn loose_mark(rest: &str) -> Option<String> {
+    if let Some(found) = CLAIM_ANYWHERE.find(rest)
+        && found.start() == 0
+    {
+        return Some(format!(
+            "{} has to follow directly after a passage in square brackets.",
+            found.as_str()
+        ));
+    }
+    let found = MARK_TYPO.find(rest)?;
+    Some(format!(
+        "{} names no statement. Write identifiers such as {{C3}} or {{C3 C7}}.",
+        found.as_str()
+    ))
+}
+
+/// Replaces parts of a text. Each edit names start, end and replacement; edits never overlap.
+fn replace_ranges(source: &str, mut edits: Vec<(usize, usize, String)>) -> String {
     edits.sort_by_key(|&(start, _, _)| start);
     let mut text = String::with_capacity(source.len() + edits.len() * 8);
     let mut copied = 0;
@@ -609,11 +624,7 @@ fn mark_passages(source: &str, first: usize) -> Marked {
         copied = end;
     }
     text.push_str(&source[copied..]);
-    Marked {
-        text,
-        passages,
-        problems,
-    }
+    text
 }
 
 /// Returns the position after a code span or fence, or after the backticks if nothing closes it.

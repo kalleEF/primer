@@ -73,11 +73,15 @@ impl Source {
     /// Address for the browser. The own address comes first, because it leads to the version that
     /// was read. A DOI often leads to a page with restricted access.
     pub fn address(&self) -> Option<String> {
-        match (&self.url, &self.doi) {
-            (Some(url), _) => Some(url.clone()),
-            (None, Some(doi)) => Some(format!("https://doi.org/{doi}")),
-            (None, None) => None,
-        }
+        self.url.clone().or_else(|| self.publisher_address())
+    }
+
+    /// Address of the published version, or the own address if there is no DOI.
+    pub fn publisher_address(&self) -> Option<String> {
+        self.doi
+            .as_ref()
+            .map(|doi| format!("https://doi.org/{doi}"))
+            .or_else(|| self.url.clone())
     }
 }
 
@@ -113,6 +117,19 @@ mod tests {
                 .reference()
                 .starts_with("A A, B B, C C, D D, E E, F F, et al. T.")
         );
+    }
+
+    #[test]
+    fn a_missing_text_is_the_published_version() {
+        let mut source = source(&["Erreygers G"], "T");
+        let doi = "https://doi.org/10.1016/j.jhealeco.2008.02.003";
+        assert_eq!(source.address().as_deref(), Some(doi));
+        source.url = Some("https://example.org/draft.pdf".into());
+        assert_eq!(
+            source.address().as_deref(),
+            Some("https://example.org/draft.pdf")
+        );
+        assert_eq!(source.publisher_address().as_deref(), Some(doi));
     }
 
     #[test]

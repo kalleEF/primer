@@ -8,7 +8,7 @@ use primer_core::progress::{self, Event, EventKind, History};
 use primer_core::quiz::{
     self, Answer, AnswerError, Confidence, CriterionResult, Marker, Marking, Mode, Session, Verdict,
 };
-use primer_core::tutor::{AttachedStep, Situation, Work, instructions, message};
+use primer_core::tutor::{self, AttachedStep, Situation, Work, instructions, message};
 use std::path::Path;
 use uuid::Uuid;
 
@@ -16,6 +16,11 @@ fn package() -> Package {
     let folder =
         Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../fixtures/valid/arithmetic-mean");
     Package::load(&folder).expect("the example is valid")
+}
+
+/// Leaves the addresses of pictures as they are.
+fn same(path: &str) -> String {
+    path.to_owned()
 }
 
 fn rng() -> fastrand::Rng {
@@ -75,7 +80,8 @@ fn the_key_of_an_open_question_is_never_shown() {
     let teaching = instructions(&package);
     for item in &session.items {
         let question = package.question(&item.question).expect("known question");
-        let view = serde_json::to_string(&quiz::view(&package, item).expect("view")).expect("JSON");
+        let view =
+            serde_json::to_string(&quiz::view(&package, item, &same).expect("view")).expect("JSON");
         let mut secrets: Vec<&str> = vec![&question.explanation];
         secrets.extend(
             question
@@ -116,6 +122,21 @@ fn the_key_of_an_open_question_is_never_shown() {
 }
 
 #[test]
+fn pictures_in_questions_get_an_address() {
+    let mut package = package();
+    package.questions[0].prompt = "![A curve](figures/curve.svg)\n\nWhat does it show?".into();
+    let session = start(&package);
+    let address = |path: &str| format!("package://localhost/test/{path}");
+    let view = quiz::view(&package, &session.items[0], &address).expect("view");
+    assert!(
+        view.prompt
+            .contains(r#"src="package://localhost/test/figures/curve.svg""#),
+        "{}",
+        view.prompt
+    );
+}
+
+#[test]
 fn choice_and_number_answers_are_marked() {
     let package = package();
     let mut session = start(&package);
@@ -139,7 +160,7 @@ fn choice_and_number_answers_are_marked() {
         .expect("markable");
     assert!(!slip.correct);
     assert_eq!(slip.slip, Some(1));
-    let view = quiz::view(&package, &session.items[1]).expect("view");
+    let view = quiz::view(&package, &session.items[1], &same).expect("view");
     let feedback = view.feedback.expect("answered");
     assert_eq!(feedback.slip.as_deref(), Some("<p>This is the sum.</p>\n"));
     assert_eq!(feedback.expected.as_deref(), Some("11.0"));
@@ -190,7 +211,7 @@ fn the_text_is_fixed_once_the_rubric_is_open() {
     let package = package();
     let mut session = start(&package);
     let sure = Confidence::Certain;
-    let view = |session: &Session| quiz::view(&package, &session.items[2]).expect("view");
+    let view = |session: &Session| quiz::view(&package, &session.items[2], &same).expect("view");
 
     session
         .submit_text(&package, "Q3", "First.", sure, false)
@@ -297,7 +318,7 @@ fn input_that_was_not_submitted_is_kept() {
     let text = serde_json::to_string(&session).expect("JSON");
     let mut session: Session = serde_json::from_str(&text).expect("readable");
     let view = |session: &Session, index: usize| {
-        quiz::view(&package, &session.items[index])
+        quiz::view(&package, &session.items[index], &same)
             .expect("view")
             .draft
     };
@@ -336,7 +357,7 @@ fn hints_open_one_by_one() {
     let package = package();
     let mut session = start(&package);
     assert_eq!(
-        quiz::view(&package, &session.items[0])
+        quiz::view(&package, &session.items[0], &same)
             .expect("view")
             .hints
             .len(),
@@ -345,7 +366,7 @@ fn hints_open_one_by_one() {
     assert_eq!(session.open_hint(&package, "Q1"), Ok(1));
     assert_eq!(session.open_hint(&package, "Q1"), Ok(2));
     assert_eq!(session.open_hint(&package, "Q1"), Ok(2));
-    let view = quiz::view(&package, &session.items[0]).expect("view");
+    let view = quiz::view(&package, &session.items[0], &same).expect("view");
     assert_eq!((view.hints.len(), view.hints_available), (2, 2));
 }
 
@@ -367,7 +388,7 @@ fn the_summary_puts_confident_errors_first() {
     choose("Q4", "b", Confidence::Guessing); // wrong, unsure
     choose("Q7", "b", Confidence::Certain); // wrong, sure
     choose("Q8", "b", Confidence::Certain); // right, sure
-    let summary = quiz::summarise(&package, &session);
+    let summary = quiz::summarise(&package, &session, &same);
     assert!(close(summary.score, 2.0));
     assert_eq!(summary.total, 4);
     let table = summary.table;
@@ -582,27 +603,48 @@ fn an_attached_step_reaches_the_tutor() {
 
 #[test]
 fn a_new_quiz_starts_without_the_answers_of_the_last_one() {
-    let entry = |text: &str| primer_core::tutor::Message {
-        author: primer_core::tutor::Author::Tutor,
+    let entry = |author, text: &str| tutor::Message {
+        author,
         text: text.into(),
         selection: None,
         web: Vec::new(),
         at: Timestamp::UNIX_EPOCH,
     };
-    let mut conversation = primer_core::tutor::Conversation {
-        version: "1.0.0".into(),
-        session: Some(Uuid::nil()),
-        messages: vec![entry("The answer to Q2 is 11.")],
-        ..Default::default()
+    let exchange = |reply: &str| {
+        [
+            entry(tutor::Author::Learner, "Why?"),
+            entry(tutor::Author::Tutor, reply),
+        ]
     };
+    let session = Some(Uuid::nil());
+    let mut conversation = tutor::Conversation::default();
+    let empty = conversation.clone();
+    conversation.complete(
+        &empty,
+        session,
+        "1.0.0",
+        exchange("The answer to Q2 is 11."),
+    );
+    assert_eq!(conversation.resumable("1.0.0"), session);
+    assert_eq!(conversation.resumable("1.1.0"), None);
+
+    let asked_in = conversation.clone();
     conversation.forget();
     assert_eq!(conversation.resumable("1.0.0"), None);
     assert!(conversation.known().is_empty());
-    conversation.messages.push(entry("Think of the sum."));
-    assert_eq!(conversation.known().len(), 1);
+
+    // A reply that was asked for before the new quiz may contain an answer as well.
+    conversation.complete(&asked_in, session, "1.0.0", exchange("Yes, 11."));
+    assert_eq!(conversation.resumable("1.0.0"), None);
+    assert!(conversation.known().is_empty());
+
+    let asked_in = conversation.clone();
+    conversation.complete(&asked_in, session, "1.0.0", exchange("Think of the sum."));
+    assert_eq!(conversation.resumable("1.0.0"), session);
+    assert_eq!(conversation.known().len(), 2);
     assert_eq!(
         conversation.messages.len(),
-        2,
+        6,
         "the learner sees everything"
     );
 }

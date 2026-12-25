@@ -12,7 +12,8 @@ use crate::practice;
 use crate::state::AppState;
 use crate::tutor::{self, Status, Update};
 use crate::views::{
-    self, LibraryView, MessageView, PackageView, PracticeView, SessionView, TaskView,
+    self, ConversationView, LibraryView, MessageView, PackageView, PracticeView, SessionView,
+    TaskView,
 };
 use primer_core::library::import_zip;
 use primer_core::package::Part;
@@ -64,6 +65,13 @@ pub fn show_window(window: WebviewWindow) {
     let _ = window.set_focus();
 }
 
+/// Returns messages that no command could deliver, for example about a damaged file. Each appears
+/// once.
+#[tauri::command]
+pub fn take_notices(state: App<'_>) -> Vec<String> {
+    state.take_notices()
+}
+
 /// Returns the library.
 #[tauri::command]
 pub fn library(state: App<'_>) -> Result<LibraryView> {
@@ -81,9 +89,6 @@ pub struct LibraryUpdate {
 #[tauri::command]
 pub async fn update_library(state: App<'_>) -> Result<LibraryUpdate> {
     let changed = git::update(&state).await?;
-    if changed {
-        state.scan();
-    }
     Ok(LibraryUpdate {
         changed,
         library: views::library(&state)?,
@@ -117,7 +122,7 @@ pub async fn import_package(app: AppHandle, state: App<'_>) -> Result<Option<Lib
     let Some(path) = chosen(receiver).await? else {
         return Ok(None);
     };
-    import_zip(&path, &state.data.imported()).map_err(|error| match error {
+    import_zip(&path, &state.data.shelves().imported).map_err(|error| match error {
         core_library::ImportError::Io(error) => error.into(),
         other => Problem::new(Kind::Package, other),
     })?;
@@ -141,11 +146,11 @@ pub fn mark_part(state: App<'_>, id: String, part: Part, done: bool) -> Result<V
 }
 
 /// Continues the latest quiz or refresher, or starts a new one. With `fresh`, it always starts a
-/// new one.
+/// new one. The tutor then forgets the conversation, because it may contain answers.
 #[tauri::command]
 pub fn open_session(state: App<'_>, id: String, mode: Mode, fresh: bool) -> Result<SessionView> {
     let package = state.package(&id)?;
-    if !fresh && let Some(session) = state.session(&package, mode) {
+    if !fresh && let Some(session) = state.session(&package, mode)? {
         return Ok(views::session(&package, &session));
     }
     let mut rng = fastrand::Rng::new();
@@ -162,12 +167,13 @@ pub fn open_session(state: App<'_>, id: String, mode: Mode, fresh: bool) -> Resu
             mode,
         },
     )?;
+    state.change_conversation(&id, Conversation::forget)?;
     Ok(views::session(&package, &session))
 }
 
 fn running(state: &AppState, package: &Package, mode: Mode) -> Result<Session> {
     state
-        .session(package, mode)
+        .session(package, mode)?
         .ok_or_else(|| Problem::new(Kind::Input, "This session no longer exists."))
 }
 
@@ -179,6 +185,22 @@ pub fn open_hint(state: App<'_>, id: String, mode: Mode, question: String) -> Re
     session.open_hint(&package, &question)?;
     state.save_session(&session)?;
     Ok(views::session(&package, &session))
+}
+
+/// Keeps what the learner has entered so far, so that a look at another page does not lose it.
+#[tauri::command]
+pub fn save_draft(
+    state: App<'_>,
+    id: String,
+    mode: Mode,
+    question: String,
+    text: String,
+    confidence: Option<Confidence>,
+) -> Result<()> {
+    let package = state.package(&id)?;
+    let mut session = running(&state, &package, mode)?;
+    session.keep_draft(&question, text, confidence)?;
+    state.save_session(&session)
 }
 
 /// Marks the answer to a choice or number question.
@@ -197,7 +219,8 @@ pub fn answer(
     complete(&state, &package, &session, &question)
 }
 
-/// Lets the tutor mark a text answer. The text stays stored if the tutor cannot be reached.
+/// Lets the tutor mark a text answer. The text stays stored if the tutor cannot be reached or the
+/// learner stops the marking.
 #[tauri::command]
 pub async fn answer_text(
     state: App<'_>,
@@ -209,17 +232,26 @@ pub async fn answer_text(
 ) -> Result<SessionView> {
     let package = state.package(&id)?;
     let mut session = running(&state, &package, mode)?;
-    session.draft(&package, &question, &text, confidence, false)?;
+    session.submit_text(&package, &question, &text, confidence, false)?;
     state.save_session(&session)?;
     let definition = package
         .question(&question)
         .ok_or(AnswerError::UnknownQuestion)?;
-    let marking = tutor::mark(&state, definition, &text).await?;
+    let marking = tutor::mark(&state, &package, definition, &text).await?;
 
     // The learner may have continued elsewhere in the meantime, so the session is read again.
     let mut session = running(&state, &package, mode)?;
+    let Some(marking) = marking else {
+        return Ok(views::session(&package, &session));
+    };
     session.mark_draft(&package, &question, marking)?;
     complete(&state, &package, &session, &question)
+}
+
+/// Stops the running marking of an answer.
+#[tauri::command]
+pub fn stop_marking(state: App<'_>, id: String) {
+    tutor::stop_marking(&state, &id);
 }
 
 /// Shows rubric and model answer, so that the learner can mark the text. The text is fixed then.
@@ -234,7 +266,7 @@ pub fn reveal_rubric(
 ) -> Result<SessionView> {
     let package = state.package(&id)?;
     let mut session = running(&state, &package, mode)?;
-    session.draft(&package, &question, &text, confidence, true)?;
+    session.submit_text(&package, &question, &text, confidence, true)?;
     state.save_session(&session)?;
     Ok(views::session(&package, &session))
 }
@@ -286,23 +318,32 @@ fn complete(
     Ok(view)
 }
 
-/// Stores what the learner remembers at the start of a refresher.
+/// Keeps what the learner remembers at the start of a refresher. With `compared`, the learner sees
+/// the goals from now on, and the text goes into the record.
 #[tauri::command]
-pub fn save_recall(state: App<'_>, id: String, text: String) -> Result<()> {
+pub fn save_recall(
+    state: App<'_>,
+    id: String,
+    text: String,
+    compared: bool,
+) -> Result<SessionView> {
     let package = state.package(&id)?;
-    let text = text.trim().to_owned();
-    if text.is_empty() {
-        Ok(())
-    } else {
-        state.note(&package, EventKind::Recalled { text })
+    let mut session = running(&state, &package, Mode::Refresh)?;
+    let first = compared && !session.recall.compared;
+    session.keep_recall(text, compared);
+    state.save_session(&session)?;
+    let text = session.recall.text.trim().to_owned();
+    if first && !text.is_empty() {
+        state.note(&package, EventKind::Recalled { text })?;
     }
+    Ok(views::session(&package, &session))
 }
 
 /// Returns the R practice with the learner's code.
 #[tauri::command]
 pub fn open_practice(state: App<'_>, id: String) -> Result<PracticeView> {
     let package = state.package(&id)?;
-    Ok(views::practice(&package, &state.workbook(&id)))
+    Ok(views::practice(&package, &state.workbook(&id)?))
 }
 
 fn step<'a>(package: &'a Package, label: &str) -> Result<&'a Step> {
@@ -320,6 +361,17 @@ pub fn save_code(state: App<'_>, id: String, label: String, code: String) -> Res
     let step = step(&package, &label)?;
     state.change_workbook(&id, |workbook| {
         workbook.write(step, &code);
+        Ok(())
+    })?;
+    Ok(())
+}
+
+/// Allows the code of an imported package. A changed package has to be allowed again.
+#[tauri::command]
+pub fn trust_package(state: App<'_>, id: String) -> Result<()> {
+    let package = state.package(&id)?;
+    state.change_workbook(&id, |workbook| {
+        workbook.trusted = Some(package.content.clone());
         Ok(())
     })?;
     Ok(())
@@ -375,7 +427,7 @@ pub async fn run_step(
     let outcome = practice::run(&state, &package, &label, report).await?;
     Ok(StepResult {
         outcome,
-        task: views::task(&package, step, &state.workbook(&id)),
+        task: views::task(&package, step, &state.workbook(&id)?),
     })
 }
 
@@ -455,7 +507,7 @@ pub async fn save_practice(app: AppHandle, state: App<'_>, id: String) -> Result
     let Some(parent) = chosen(receiver).await? else {
         return Ok(None);
     };
-    let folder = practice::save_copy(&package, &state.workbook(&id), &parent)?;
+    let folder = practice::save_copy(&package, &state.workbook(&id)?, &parent)?;
     let text = folder.display().to_string();
     let _ = app.opener().open_path(text.clone(), None::<&str>);
     Ok(Some(text))
@@ -489,14 +541,9 @@ pub async fn tutor_status(state: App<'_>) -> Result<Status> {
 
 /// Returns the conversation about a package.
 #[tauri::command]
-pub fn conversation(state: App<'_>, id: String) -> Result<Vec<MessageView>> {
+pub fn conversation(state: App<'_>, id: String) -> Result<ConversationView> {
     state.package(&id)?;
-    Ok(state
-        .conversation(&id)
-        .messages
-        .iter()
-        .map(MessageView::new)
-        .collect())
+    Ok(ConversationView::new(&state.conversation(&id)?))
 }
 
 /// Sends a message to the tutor. The channel receives the growing reply.
@@ -512,12 +559,18 @@ pub async fn ask_tutor(
         return Err(Problem::new(Kind::Input, "Please write a question first."));
     }
     let package = state.package(&id)?;
-    if let Some(attached) = &situation.step
-        && step(&package, &attached.label)?.kind == StepKind::OwnData
-    {
+    let own_step = match &situation.step {
+        Some(attached) => step(&package, &attached.label)?.kind == StepKind::OwnData,
+        None => false,
+    };
+    let own_lines = match &situation.selection {
+        Some(selection) => state.contains_own_data(&package, selection)?,
+        None => false,
+    };
+    if own_step || own_lines {
         return Err(Problem::new(
             Kind::Input,
-            "The step with your own data stays on this computer and is not sent to the tutor.",
+            "The step with your own data stays on this computer, so its code and output are not sent to the tutor.",
         ));
     }
     let report = move |update| {
@@ -537,7 +590,7 @@ pub fn stop_tutor(state: App<'_>, id: String) {
 #[tauri::command]
 pub fn clear_conversation(state: App<'_>, id: String) -> Result<()> {
     state.package(&id)?;
-    state.save_conversation(&id, &Conversation::default())
+    state.change_conversation(&id, |conversation| *conversation = Conversation::default())
 }
 
 /// Stores the settings.

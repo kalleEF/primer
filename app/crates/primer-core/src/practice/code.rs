@@ -6,6 +6,7 @@
 
 use regex::Regex;
 use std::collections::BTreeMap;
+use std::fmt::Write as _;
 use std::sync::LazyLock;
 
 /// Longest line in characters.
@@ -276,7 +277,7 @@ fn split(code: &str) -> (String, Vec<String>) {
                     escaped = next == '\\' && !escaped;
                     text.push(next);
                 }
-                out.push_str(&format!("\"{}\"", strings.len()));
+                let _ = write!(out, "\"{}\"", strings.len());
                 out.extend(text.chars().filter(|&next| next == '\n'));
                 strings.push(text);
             }

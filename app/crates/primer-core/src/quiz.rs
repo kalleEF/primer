@@ -3,7 +3,7 @@
 //! The answer key stays in this module until a question has been answered. [`QuestionView`]
 //! therefore has no field for it.
 
-use crate::markdown::render_fragment;
+use crate::markdown::{render_fragment, render_prompt};
 use crate::package::{Package, Part, Question, QuestionKind, QuestionSet, checksum};
 use crate::progress::History;
 use jiff::Timestamp;
@@ -790,8 +790,13 @@ pub struct Review {
     pub title: String,
 }
 
-/// Creates the view of a question.
-pub fn view(package: &Package, item: &Item) -> Option<QuestionView> {
+/// Creates the view of a question. `figure_address` turns the path of a picture into an address that
+/// the window can load.
+pub fn view(
+    package: &Package,
+    item: &Item,
+    figure_address: &dyn Fn(&str) -> String,
+) -> Option<QuestionView> {
     let question = package.question(&item.question)?;
     let html = |text: &str| render_fragment(text).html;
     let options = item
@@ -819,7 +824,7 @@ pub fn view(package: &Package, item: &Item) -> Option<QuestionView> {
             .find(|goal| goal.id == question.goal)
             .map(|goal| goal.text.clone())
             .unwrap_or_default(),
-        prompt: html(&question.prompt),
+        prompt: render_prompt(&question.prompt, figure_address).html,
         options,
         unit: question.unit.clone(),
         decimals: question.decimals,
@@ -981,8 +986,12 @@ pub struct Revisit {
     pub review: Review,
 }
 
-/// Summarises the answered questions of a session.
-pub fn summarise(package: &Package, session: &Session) -> Summary {
+/// Summarises the answered questions of a session. `figure_address` works as in [`view`].
+pub fn summarise(
+    package: &Package,
+    session: &Session,
+    figure_address: &dyn Fn(&str) -> String,
+) -> Summary {
     let answered: Vec<(&Question, &Outcome)> = session
         .items
         .iter()
@@ -1024,7 +1033,7 @@ pub fn summarise(package: &Package, session: &Session) -> Summary {
         .filter(|(_, outcome)| !(outcome.correct && outcome.confidence.is_sure()))
         .map(|(question, outcome)| Revisit {
             question: question.id.clone(),
-            prompt: render_fragment(&question.prompt).html,
+            prompt: render_prompt(&question.prompt, figure_address).html,
             sure: outcome.confidence.is_sure(),
             correct: outcome.correct,
             review: review(package, question),

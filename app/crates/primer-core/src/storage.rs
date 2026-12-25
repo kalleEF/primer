@@ -124,12 +124,15 @@ pub fn read_json<T: DeserializeOwned>(path: &Path) -> io::Result<Option<T>> {
 /// Renames an unreadable file, so that nothing overwrites it. The result is its new place.
 pub fn set_aside(path: &Path) -> io::Result<PathBuf> {
     let name = path.file_stem().unwrap_or_default().to_string_lossy();
-    let place = (1..)
-        .map(|number| path.with_file_name(format!("{name}.unreadable-{number}.json")))
-        .find(|place| !place.exists())
-        .unwrap_or_else(|| path.to_owned());
-    fs::rename(path, &place)?;
-    Ok(place)
+    let mut number = 1;
+    loop {
+        let place = path.with_file_name(format!("{name}.unreadable-{number}.json"));
+        if !place.exists() {
+            fs::rename(path, &place)?;
+            return Ok(place);
+        }
+        number += 1;
+    }
 }
 
 /// Renames a folder. On Windows, a virus scanner can hold new files for a moment, so a refusal is

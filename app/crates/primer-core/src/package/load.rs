@@ -320,7 +320,14 @@ fn json<T: DeserializeOwned>(files: &FileMap, name: &str, issues: &mut Vec<Issue
     match strict::check(&text).and_then(|()| serde_json::from_str(&text)) {
         Ok(value) => Some(value),
         Err(error) => {
-            issues.push(Issue::new(IssueCode::InvalidJson, name, error.to_string()));
+            // A message of the parser can quote the file, and the learner does not see what
+            // reviewers have written.
+            let message = if matches!(name, "reviews.json" | "verification.json") {
+                "The record of the checks cannot be read.".to_owned()
+            } else {
+                error.to_string()
+            };
+            issues.push(Issue::new(IssueCode::InvalidJson, name, message));
             None
         }
     }
