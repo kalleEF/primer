@@ -42,7 +42,7 @@ Two limits deserve attention. Many of these studies worked with pupils or studen
 
 ## 4. The learning package
 
-A package covers one concept and takes two sessions: about 60 minutes for the first four parts, and about 30 minutes for the R practice on another day. Three to five learning goals define its scope. Whatever goes beyond them becomes a suggested follow-up topic.
+A package covers one concept and takes two sessions: about 60 minutes for the first four parts, and about 30 minutes for the R practice on another day. The first six packages take 74 to 80 and 40 to 45 minutes. Three to five learning goals define its scope. Whatever goes beyond them becomes a suggested follow-up topic.
 
 | Part | Job | Content | Time |
 | :-- | :-- | :-- | :-- |
