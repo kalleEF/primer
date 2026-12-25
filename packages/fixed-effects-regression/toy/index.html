@@ -74,6 +74,8 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .values th { font-weight: 600; }
 .values thead th { color: var(--ink-soft); font-weight: 400; }
 .values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Names of cases may need two lines in a narrow window */
+.values thead .number { white-space: normal; }
 .key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
 .key.other { border: 2px solid var(--other); background: var(--paper); }
@@ -254,7 +256,7 @@ const EXPERIMENTS = [
     hide: ["twoway"],
     button: "Let the years pass",
     before: { now: state({}) },
-    after: { now: state({ trend: -2 }), other: state({}), labels: ["Safer cars", "The same cars"] },
+    after: { now: state({ trend: -2 }), other: state({}), labels: ["Safer cars", "The old cars"] },
     explanation: [
       "It reports −3.20. The lanes grow with the years, and the cars become safer with the years, so the lanes get credit for the cars. With fixed effects for towns and years, the slope is −2.00 again: choose \"The means of each town and each year\" under the figure and look at the right side.",
       "The year effects work here because the cars become safer everywhere alike. Town A, which builds nothing, shows how much a year changes on its own.",
@@ -269,7 +271,7 @@ const EXPERIMENTS = [
     hide: ["within"],
     button: "Start the campaign",
     before: { now: state({ removed: "both" }) },
-    after: { now: state({ removed: "both", extra: -1 }), other: state({ removed: "both" }), labels: ["With the campaign", "Without it"] },
+    after: { now: state({ removed: "both", extra: -1 }), other: state({ removed: "both" }), labels: ["With the campaign", "Without the campaign"] },
     explanation: [
       "It reports −3.00. The campaign is neither constant within a town nor the same in all towns, so neither set of fixed effects removes it. The estimate describes lanes and campaign together.",
       "No number in the table gives this away, and the points fit the line perfectly. Only knowledge about the towns helps: ask what else changed when the lanes were built.",
