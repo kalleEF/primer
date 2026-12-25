@@ -9,7 +9,7 @@
       "title": "Three more indices for the same data",
       "goal": "G3",
       "hints": [
-        "Each smoker less is a non-smoker more. What does this mean for the direction of the concentration, and by which mean does the index of the non-smokers divide?",
+        "One smoker fewer means one non-smoker more. What does this mean for the direction of the concentration, and by which mean does the index of the non-smokers divide?",
         "The explainer has a table with all versions. E starts from GC, and W starts from C.",
         "The share of the non-smokers is 1 - mean_smoking. W divides C by the largest size that C can reach at this mean."
       ],
@@ -32,6 +32,14 @@
             {
               "value": 0.04665829,
               "feedback": "This is the generalised index of the non-smokers. Divide it by their share, 1 - mean_smoking, to get C."
+            },
+            {
+              "value": 1.2323861,
+              "feedback": "This is 1 - C. The mean of the non-smokers is 1 minus the mean of the smokers, and this rule does not hold for the index: -GC / (1 - mean_smoking)."
+            },
+            {
+              "value": 0.29076583,
+              "feedback": "C was divided by 1 - mean_smoking. C already contains a division by the mean, so start from GC: -GC / (1 - mean_smoking)."
             }
           ]
         },
@@ -74,7 +82,7 @@
           ]
         }
       ],
-      "explanation": "All numbers describe the same people. C has the size 0.232 for smokers and only 0.058 for non-smokers, although each smoker less is a non-smoker more. E and W have the same size for both ways of counting. Is this much? In points, GC times 75 is 3.5, so 3 or 4 of 100 adults would have to pass their smoking on to the richer half. Compared with what is possible at a mean of 20 per cent, E has reached 29 per cent of its limit of 0.64, and this share is W. Which number leads the report of the city? It asks who carries the burden, so C of the smokers fits best: about 17 per cent of all smoking would have to move to the richer half. A target for the gap in percentage points would call for E, and a question about who is spared for C of the non-smokers. Name the view next to the number, and add the share of smokers.",
+      "explanation": "All numbers describe the same people. C has the size 0.232 for smokers and only 0.058 for non-smokers, although one smoker fewer means one non-smoker more. E and W have the same size for both ways of counting. Is this a lot? In points, GC times 75 is 3.5, so 3 or 4 of 100 adults would have to pass their smoking on to the richer half. Compared with what is possible at a mean of 20 per cent, E has reached 29 per cent of its largest size, 0.64, and this share is W. The question below the task asks which of the numbers fits a purpose.",
       "claims": [
         "C7",
         "C9",
@@ -90,7 +98,7 @@
       "title": "Women and men in three views",
       "goal": "G1",
       "hints": [
-        "The steps \"ranks\" and \"index\" above contain both formulas. The difference is that everything now happens within each sex.",
+        "The steps \"ranks\" and \"index\" above contain both formulas. The difference is that everything now happens within each sex. This table has no column position_weight, so write 2 * rank - 1 in its place.",
         "The table lists all women first and then all men. What has to happen to the cumulative share when the first man appears?",
         "The generalised index adds up share, smoking and position weight, multiplied with each other. The position weight is calculated from the rank."
       ],
@@ -148,7 +156,7 @@
           "tolerance": 0.0005
         }
       ],
-      "explanation": "The estimates put men first in all three views, so the order does not depend on the value judgement. The size of the gap does. By C, the index is 6 per cent larger for men, by E 37 per cent, and by C of the non-smokers 47 per cent. The reason is that more men smoke, 23 against 18 per cent. How certain is this? The 95 per cent intervals respect the survey design. For the difference in E they run from 0.023 to 0.097, and for C of the non-smokers from 0.010 to 0.035. For C of the smokers they run from -0.035 to 0.063, so this difference could be chance. A careful sentence for a report: \"Smoking is concentrated among poorer adults of both sexes. In absolute terms, and relative to the adults who do not smoke, inequality is larger for men. Relative to the smokers, the data leave the comparison open.\"",
+      "explanation": "The estimates put men first in all three views, so the order does not depend on the value judgement. The size of the gap does. By C, the index is 6 per cent larger for men, by E 37 per cent, and by C of the non-smokers 47 per cent. The reason is that more men smoke, 23 against 18 per cent.\n\nThe 95 per cent intervals of these differences respect the survey design: 0.023 to 0.097 for E, 0.010 to 0.035 for C of the non-smokers, and -0.035 to 0.063 for C of the smokers, which could be chance.\n\n**A report with all five points.** \"Among US adults in NHANES 2009 to 2012, 23 per cent of men and 18 per cent of women smoked. We ranked women among women and men among men, by family income relative to the poverty guideline, without adjustment for age. For planning, the number of people counts, so we take an absolute view: inequality stays the same if smoking falls by the same number of points in every income group. We report the Erreygers index, -0.221 for men and -0.161 for women, next to the share of smokers, because its largest possible size depends on this share. Smoking is concentrated among poorer adults of both sexes, and more strongly among men. Neither curve crosses the diagonal. The difference in size is 0.060 (95 per cent interval 0.023 to 0.097). The order is the same if non-smokers are counted. If smokers are counted, the interval of the difference includes zero.\"\n\nA table with the share of smokers in each income group belongs to it.",
       "claims": [
         "C26",
         "C56"
@@ -159,7 +167,7 @@
       "title": "A headline under test",
       "goal": "G4",
       "hints": [
-        "You wrote the three formulas in the first task. Here, each round has its own mean and its own GC.",
+        "C is already a column of rounds. You wrote the formulas of the other two in the first task. Here, each round has its own mean and its own GC.",
         "A change in per cent asks how large the change is compared with the old value. Which of the two values is the old one?",
         "A parallel case: an index moves from -0.20 to -0.15. The change is 100 * (-0.15 / -0.20 - 1) = -25 per cent, and the difference is -0.15 - (-0.20) = 0.05."
       ],
@@ -182,6 +190,14 @@
             {
               "value": 0.04366965,
               "feedback": "This is the generalised index of the non-smokers. Divide it by their share, 1 - mean."
+            },
+            {
+              "value": 0.05837972,
+              "feedback": "This is the value for all adults from the first task. R found the objects C, C_nonsmokers and E of that task. Write the formulas with the columns GC and mean of this table."
+            },
+            {
+              "value": 1.22885505,
+              "feedback": "This is 1 - C. The mean of the non-smokers is 1 minus the mean of the smokers, and this rule does not hold for the index: -GC / (1 - mean)."
             }
           ]
         },
@@ -199,6 +215,10 @@
             {
               "value": -0.037141,
               "feedback": "This is the generalised index. The Erreygers index is four times as large."
+            },
+            {
+              "value": -0.18663316,
+              "feedback": "This is the value for all adults from the first task. R found the objects C, C_nonsmokers and E of that task. Write the formulas with the columns GC and mean of this table."
             }
           ]
         },
@@ -207,7 +227,7 @@
           "value": "changes[view == \"E\", percent]",
           "needs": "a table `changes` with the columns `view` and `percent`",
           "expected": -14.95008534,
-          "tolerance": 0.05,
+          "tolerance": 0.06,
           "slips": [
             {
               "value": -0.14950085,
@@ -224,6 +244,10 @@
             {
               "value": 14.95008534,
               "feedback": "This is the size of the fall. Compare the second round with the first, so that the sign shows the direction: 100 * (second / first - 1)."
+            },
+            {
+              "value": 0,
+              "feedback": "Both rounds have the same value. This happens if the blank contains the names C, C_nonsmokers and E, because R then takes the objects of the first task. Write the formulas with the columns GC and mean."
             }
           ]
         },
@@ -237,11 +261,15 @@
             {
               "value": -0.0261146,
               "feedback": "This is the first round minus the second. Take the second round minus the first, so that the sign shows the direction of the change."
+            },
+            {
+              "value": 0,
+              "feedback": "Both rounds have the same value. This happens if the blank contains the names C, C_nonsmokers and E, because R then takes the objects of the first task. Write the formulas with the columns GC and mean."
             }
           ]
         }
       ],
-      "explanation": "E is 15 per cent smaller in the second round, and C of the non-smokers 18 per cent. C of the smokers is almost the same in both rounds, -0.229 and -0.230. E and the index of the non-smokers follow the share of smokers, which was 19 per cent in the first sample and 16 per cent in the second. All three intervals include zero: -0.092 to 0.090 for C, -0.029 to 0.010 for the non-smokers and -0.036 to 0.088 for E. The survey is too small to say whether inequality among women fell, rose or stayed as it was, and similar values of C are no proof that nothing changed. The question below the task asks what follows for the press release.",
+      "explanation": "E is 15 per cent smaller in the second round, and C of the non-smokers 18 per cent. E is negative, so its difference of 0.026 is positive: it has moved towards zero. C of the smokers is almost the same in both rounds, -0.229 and -0.230. E and the index of the non-smokers follow the share of smokers, which was 19 per cent in the first sample and 16 per cent in the second. All three intervals include zero: -0.092 to 0.090 for C, -0.029 to 0.010 for the non-smokers and -0.036 to 0.088 for E. The survey is too small to say whether inequality among women fell, rose or stayed as it was, and similar values of C are no proof that nothing changed. The question below the task asks what follows for the press release.",
       "claims": [
         "C9",
         "C12",

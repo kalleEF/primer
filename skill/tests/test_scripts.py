@@ -526,7 +526,7 @@ class Review(unittest.TestCase):
         self.assertEqual(primer_format.validate(self.folder), [])
         self.assertIn("All reviewers have approved", self.start()[1])
 
-    def test_a_large_change_or_an_unread_statement_needs_the_complete_task(self) -> None:
+    def test_a_large_change_needs_the_complete_task(self) -> None:
         def unread(report: dict) -> None:
             report["work"]["statements"][0]["result"] = "not_opened"
             report["approved"] = False
@@ -537,12 +537,17 @@ class Review(unittest.TestCase):
         self.collect(1)
         self.append("explainer.md", "One more sentence.\n")
         output = self.start()[1]
-        self.assertIn("method (complete package)", output)
         self.assertIn("teaching (changes in explainer.md)", output)
+        # A statement that nobody has compared with its source joins the look at the changes
+        name = primer_format.load_json(self.folder / "claims.json")["claims"][0]["id"]
+        self.assertIn(f"method (changes in explainer.md, claims.json, {name})", output)
         brief = (self.work / "round-2" / "method" / "brief.md").read_text(encoding="utf-8")
-        self.assertIn("The round before", brief)
+        self.assertIn(f"could not open the source of {name}", brief)
+
         self.assertIn("teaching (complete package)", self.start("--full")[1])
-        with mock.patch.object(review_brief, "SMALL_CHANGE", 2):
+        brief = (self.work / "round-3" / "method" / "brief.md").read_text(encoding="utf-8")
+        self.assertIn("The round before", brief)
+        with mock.patch.object(review_brief, "SMALL_CHANGE", 0):
             self.assertIn("teaching (complete package)", self.start()[1])
 
     def test_minor_findings_leave_the_approval_valid(self) -> None:

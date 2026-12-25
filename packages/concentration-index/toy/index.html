@@ -9,9 +9,9 @@
 :root {
   color-scheme: light;
   --paper: #ffffff; --desk: #e4e9f0; --ink: #1b2c4f; --ink-soft: #51607c;
-  --rule: #c9d3e1; --rule-strong: #8e9cb4;
+  --rule: #c9d3e1; --rule-strong: #74829b;
   --pen: #2446c8; --on-pen: #ffffff; --pen-soft: #e8edfb;
-  --mark: #2446c8; --other: #8e9cb4;
+  --mark: #2446c8; --other: #74829b;
   --right: #1a7350; --right-soft: #e2f2ea;
 }
 :root[data-theme="dark"] {
@@ -173,8 +173,8 @@ const shares = (p1, p2, p3, p4, p5, count = "users") => ({ p1, p2, p3, p4, p5, c
 const INTRODUCTION = {
   title: "The figure",
   text: [
-    "Five income groups of equal size, from the poorest to the richest fifth. Each bar shows how many per cent of the group use a service, for example a screening test. The numbers are invented.",
-    "The curve adds the groups up, poorest first, and shows how many of all users they contain. Equal use in all groups would put it on the diagonal. Drag a bar or type a number, and watch the curve and the indices.",
+    "Five income groups of equal size, from the poorest to the richest fifth. Each bar shows the percentage of the group that uses a service, for example a screening test. The numbers are invented.",
+    "The curve adds the groups up, poorest first, and shows how many of all users they contain. Equal use in all groups would put it on the diagonal. Drag a bar, or type a number and press Enter, and watch the curve and the indices. Point at a dot of the curve to read its values.",
   ],
 };
 
@@ -182,20 +182,6 @@ const INTRODUCTION = {
    `before` and `after` are states of the model. `other` shows a second distribution as an outline.
    `hide` keeps results secret until the learner has made a prediction. */
 const EXPERIMENTS = [
-  {
-    title: "Twenty more points",
-    text: "A campaign raises the share in every group by 20 percentage points. The gaps between the groups stay as they are.",
-    question: "Which index rises?",
-    options: ["The standard index C", "The Erreygers index E", "The Wagstaff index W", "None of the three"],
-    correct: 2,
-    button: "Add 20 points to every group",
-    before: { now: shares(30, 40, 50, 60, 70) },
-    after: { now: shares(50, 60, 70, 80, 90), other: shares(30, 40, 50, 60, 70), labels: ["After", "Before"] },
-    explanation: [
-      "W rises from 0.320 to 0.381. E stays at 0.320, because the gaps in points are the same. C falls from 0.160 to 0.114, because it divides by the mean.",
-      "W adds up both ways of counting. Among the users, the relative differences shrink. Among the people without the service they grow, from 0.160 to 0.267 in size, because few are left and most of them belong to the two poorest fifths. Equal gains raise W if the mean moves away from 50 per cent, as here, and lower it on the way towards 50 per cent. Some experts reject W for this behaviour, others see a fair compromise.",
-    ],
-  },
   {
     title: "Count the non-users",
     text: "Two countries with the same gaps: 20 points lie between the poorest and the richest fifth. In country A 15 per cent use the service, in country B 70 per cent. Among the users, country A is more unequal, with a C of 0.267 against 0.057. Now count the people without the service.",
@@ -215,6 +201,21 @@ const EXPERIMENTS = [
     ],
   },
   {
+    title: "Twenty more points",
+    text: "We start with the second country of the explainer, with 30 to 70 per cent. A campaign raises the share in every group by 20 percentage points. The gaps between the groups stay as they are.",
+    question: "Which index rises?",
+    options: ["The standard index C", "The Erreygers index E", "The Wagstaff index W", "None of the three"],
+    correct: 2,
+    button: "Add 20 points to every group",
+    before: { now: shares(30, 40, 50, 60, 70) },
+    after: { now: shares(50, 60, 70, 80, 90), other: shares(30, 40, 50, 60, 70), labels: ["After", "Before"] },
+    explanation: [
+      "W rises from 0.320 to 0.381. E stays at 0.320, because the gaps in points are the same. C falls from 0.160 to 0.114, because it divides by the mean.",
+      "W is the sum of both ways of counting: 0.160 + 0.160 = 0.320 before, 0.114 + 0.267 = 0.381 after. Among the users, the relative differences shrink. Among the people without the service they grow: before, 70 per cent of the poorest and 30 per cent of the richest fifth went without it, now 50 and 10. Press \"Count the non-users\" to see their index.",
+      "The reason lies in the formula: W is GC divided by mean × (1 − mean). Equal gains leave GC as it is, and mean × (1 − mean) is largest at a mean of 50 per cent. So W rises when the mean moves away from 50 per cent, as here, and falls on the way towards it. Some experts reject W for this behaviour, others see a fair compromise.",
+    ],
+  },
+  {
     title: "The ceiling",
     text: "In a third country, nobody in the two poorest fifths uses the service and everyone else does. No pattern with the same mean could favour richer people more. Answer before you look at the indices.",
     question: "How large is C?",
@@ -227,6 +228,7 @@ const EXPERIMENTS = [
     explanation: [
       "C cannot be larger at a mean of 60 per cent, because its ceiling is 1 − 0.6 = 0.4.",
       "E shows 0.960 and has reached its own ceiling: 4 × 0.6 × 0.4 = 0.96. Only W shows 1.000. The same country looks moderate by C and extreme by W, so a value needs its ceiling next to it.",
+      "Set the second fifth to 100: four of five people have the service, C falls to 0.200, and W is 1.000 again. Then set the second and the third fifth to 0: only two of five have it, and W still shows 1.000. W does not tell how many people a service reaches. If a group is served in part, W lies a little lower, because the figure spreads the users evenly within the group.",
     ],
   },
   {
@@ -250,9 +252,9 @@ const EXPERIMENTS = [
 const CHALLENGES = [
   {
     text: "Keep C at 0.200, with other shares than at the start.",
-    solved: (state, values) => Math.abs(values.C - 0.2) < 0.0005
+    solved: (state, values) => number(values.C) === "0.200"
       && GROUPS.some((name, group) => counted(state, group) !== toyModel.defaults[`p${group + 1}`]),
-    comment: "Many distributions share one index. C stays the same if all shares change by the same percentage, or if the weights cancel the changes.",
+    comment: "Many distributions share one index. C stays the same if the weighted average and the mean change by the same percentage, for example when all shares do. After equal gains in points, only the weighted average stays, so E stays the same and C falls.",
     example: { p1: 10, p2: 15, p3: 20, p4: 25, p5: 30, count: "users" },
   },
   {
@@ -263,8 +265,8 @@ const CHALLENGES = [
   },
   {
     text: "Make E and W equal, with a value above 0.100.",
-    solved: (state, values) => values.E > 0.1 && Math.abs(values.E - values.W) < 0.0005,
-    comment: "This happens at a mean of 50 per cent, where users and non-users have the same C in size. In a comparison, the version can change the ranking as soon as the means differ. If all places have the same mean, every version gives the same ranking.",
+    solved: (state, values) => values.E > 0.1 && number(values.E) === number(values.W),
+    comment: "This happens at a mean of 50 per cent, where users and non-users have the same C in size. Close to it, the first three decimals agree as well. In a comparison, the version can change the ranking as soon as the means differ. If all places have the same mean, every version gives the same ranking.",
     example: { p1: 40, p2: 45, p3: 50, p4: 55, p5: 60, count: "users" },
   },
 ];
@@ -279,8 +281,8 @@ const ROWS = [
   ["GC", "Generalised index GC", "C × mean, differences in points"],
   ["E", "Erreygers index E", "4 × GC for a yes/no outcome"],
   ["W", "Wagstaff index W", "C ÷ (1 − mean)"],
-  ["limit", "Largest possible C", "1 − mean"],
-  ["limit_E", "Largest possible E", "4 × mean × (1 − mean)"],
+  ["limit", "Largest possible size of C", "1 − mean"],
+  ["limit_E", "Largest possible size of E", "4 × mean × (1 − mean)"],
 ];
 
 /* Keys of the rows that also stand above the figure */
@@ -438,7 +440,7 @@ function buildControls() {
   );
   document.getElementById("tools").replaceChildren(
     element("button", { type: "button", class: "button", id: "switch", onclick: switchCount }),
-    element("button", { type: "button", class: "button", onclick: () => show({ now: { ...toyModel.defaults } }) }, "Start values"),
+    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
   );
 }
 
@@ -487,6 +489,7 @@ function draw(name, attributes = {}, text) {
 
 const LAST = EXPERIMENTS.length + 1; // tab with the challenges
 let current = 0; // tab: 0 is the introduction
+let held = false; // true while the learner holds a bar or a slider
 let view = { now: { ...toyModel.defaults } }; // what the figure shows
 const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
 const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
@@ -536,6 +539,17 @@ function refresh() {
   report();
   clearTimeout(pause);
   pause = setTimeout(rest, 1000);
+}
+
+/* A held control is not at rest: a tick would move the figure away under the pointer. Letting go
+   starts the second again. */
+addEventListener("pointerdown", () => { held = true; }, true);
+for (const end of ["pointerup", "pointercancel"]) {
+  addEventListener(end, () => {
+    held = false;
+    clearTimeout(pause);
+    pause = setTimeout(rest, 1000);
+  }, true);
 }
 
 /* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
@@ -602,6 +616,11 @@ function openTab(index) {
   else show({ now: { ...toyModel.defaults } });
 }
 
+/* The button below the figure leads back to what the text above describes */
+function restart() {
+  show(experiment() ? experiment().after : { now: { ...toyModel.defaults } });
+}
+
 /* Opens a tab from a button. The keyboard goes on with the new tab. */
 function goTo(index) {
   openTab(index);
@@ -626,6 +645,7 @@ function drawTabs() {
 
 function drawTask() {
   const task = document.getElementById("task");
+  document.getElementById("restart").textContent = experiment() ? "Back to the experiment" : "Start values";
   // Solved challenges are read out while the learner works on the figure
   task.setAttribute("aria-live", current === LAST ? "polite" : "off");
   if (current === 0) {
@@ -686,6 +706,7 @@ function tryIt() {
 /* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
    compared with the figure. A value on the way to another one therefore does not count. */
 function rest() {
+  if (held) return;
   const results = toyModel.compute(view.now);
   const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
   document.getElementById("spoken").textContent = nameOfView()

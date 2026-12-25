@@ -13,12 +13,12 @@ library(data.table)
 countries <- rbindlist(list(
   # Starting values of the figure
   data.table(case = "default",      p1 = 20, p2 = 30, p3 = 40, p4 = 50, p5 = 60),
-  # Experiment 1: before and after a campaign that adds 20 points everywhere
-  data.table(case = "before",       p1 = 30, p2 = 40, p3 = 50, p4 = 60, p5 = 70),
-  data.table(case = "after",        p1 = 50, p2 = 60, p3 = 70, p4 = 80, p5 = 90),
-  # Experiment 2: two countries with the same gaps
+  # Experiment 1: two countries with the same gaps, counted by users and by non-users
   data.table(case = "country_a",    p1 =  5, p2 = 10, p3 = 15, p4 = 20, p5 = 25),
   data.table(case = "country_b",    p1 = 60, p2 = 65, p3 = 70, p4 = 75, p5 = 80),
+  # Experiment 2: before and after a campaign that adds 20 points everywhere
+  data.table(case = "before",       p1 = 30, p2 = 40, p3 = 50, p4 = 60, p5 = 70),
+  data.table(case = "after",        p1 = 50, p2 = 60, p3 = 70, p4 = 80, p5 = 90),
   # Experiment 3: nobody in the two poorest fifths, everyone else
   data.table(case = "ceiling",      p1 =  0, p2 =  0, p3 = 100, p4 = 100, p5 = 100),
   # Experiment 4: a curve that crosses the diagonal
@@ -50,23 +50,26 @@ shares <- melt(
   id.vars = c("case", "rank"),
   measure.vars = c("users", "non_users"),
   variable.name = "counted",
-  value.name = "share"
+  value.name = "outcome"
 )
 
 # ---- Step 3: calculate the indices ---------------------------------------------------------------
 
-# The weight of each group is -0.8, -0.4, 0, 0.4 or 0.8
-shares[, weight := 2 * rank - 1]
+# The weight of each position is -0.8, -0.4, 0, 0.4 or 0.8
+shares[, position_weight := 2 * rank - 1]
 
 # The mean over the five groups. It equals the population mean because the groups have equal size.
 # The generalised index GC is the average of the weighted shares. It measures differences in points.
-indices <- shares[, .(mean = mean(share), GC = mean(share * weight)), by = .(case, counted)]
+indices <- shares[
+  , .(mean = mean(outcome), GC = mean(outcome * position_weight)),
+  by = .(case, counted)
+]
 
-# Software often uses another form with the same result: twice the covariance between share and
+# Software often uses another form with the same result: twice the covariance between outcome and
 # rank. The mean rank is 0.5. The function cov() would divide by 4 rather than 5 groups and give a
 # value that is too large, so the covariance is written out here.
 by_covariance <- shares[
-  , .(GC = 2 * mean((share - mean(share)) * (rank - 0.5))),
+  , .(GC = 2 * mean((outcome - mean(outcome)) * (rank - 0.5))),
   by = .(case, counted)
 ]
 stopifnot(all.equal(indices$GC, by_covariance$GC)) # stops the script if the two forms differ

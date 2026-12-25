@@ -5,36 +5,36 @@
       "set": "core",
       "type": "choice",
       "goal": "G2",
-      "prompt": "People are ranked by income, starting with the poorest. The concentration index for daily smoking is −0.15. What does this say?",
+      "prompt": "People are ranked by income, starting with the poorest. 25 per cent smoke every day, and the concentration index C for daily smoking is −0.20. What does this say?",
       "options": [
         {
           "id": "a",
-          "text": "Smoking is concentrated among poorer people",
+          "text": "Smoking is concentrated among poorer people, and about 15 per cent of all smoking would have to move to the richer half to reach zero",
           "correct": true,
-          "feedback": "The poorer half has negative weights. A negative index means that poorer people have more than their share of all smokers, so the curve runs above the diagonal."
+          "feedback": "The poorer half has negative weights, so a negative index means that poorer people have more than their share of all smokers. The size follows from the rule of 75: 0.20 × 75 = 15 per cent of all smoking."
         },
         {
           "id": "b",
-          "text": "Smoking is concentrated among richer people",
+          "text": "Smoking is concentrated among poorer people, and about 15 of 100 people would have to stop smoking to reach zero",
           "correct": false,
-          "feedback": "That would give a positive index. Negative weights belong to the poorer half, so many smokers there pull the index below zero."
+          "feedback": "The direction is right. The rule of 75 gives a share of all smoking. Counted in people, it is the generalised index times 75, here 0.20 × 0.25 × 75, so about 4 of 100. And smoking would have to move from one half to the other."
         },
         {
           "id": "c",
-          "text": "Smoking is 15 per cent more common among poorer people",
+          "text": "Smoking is concentrated among poorer people, and it is 20 per cent more common in the poorer half than in the richer half",
           "correct": false,
-          "feedback": "The index is not a difference between two groups. It sums up the whole ranking. For a picture of the size, multiply it by 75: about 11 per cent of all smoking would have to move from the poorer to the richer half to reach zero."
+          "feedback": "The direction is right. The index sums up the whole ranking, and its size has no simple translation into a ratio of two halves."
         },
         {
           "id": "d",
-          "text": "Inequality in smoking is low, because the index is negative",
+          "text": "Smoking is concentrated among richer people, and about 15 per cent of all smoking would have to move to the poorer half to reach zero",
           "correct": false,
-          "feedback": "The sign shows the direction, and the distance from zero shows the size. An index of 0.15 would be just as far from zero."
+          "feedback": "The size is right, and the direction is turned round. The poorer half has the negative weights, so more smokers there pull the index below zero."
         }
       ],
       "hints": [
         "Think of the walk along the line of people, from the poorest to the richest, that collects all smokers.",
-        "Which half of the ranking has negative weights?"
+        "Which half of the ranking has negative weights? And what does C × 75 describe?"
       ],
       "explanation": "The weights are negative in the poorer half. If more smokers are found there, the weighted average falls below zero. Some reports call negative values pro-poor. For smoking, this word misleads, because smoking is a burden.",
       "review": "explainer#reading",
@@ -42,6 +42,7 @@
         "C1",
         "C3",
         "C7",
+        "C9",
         "C43"
       ]
     },
@@ -73,7 +74,7 @@
         },
         {
           "value": 0.225,
-          "feedback": "This comes from cov() in R, which divides by n − 1. With only five groups, the result is too large. Multiply it by 4/5."
+          "feedback": "This value has two common causes. If you spread the ranks from 0 to 1: each group covers a fifth of the line and has its middle as rank, so 0.1, 0.3, 0.5, 0.7 and 0.9. If you used cov() in R: it divides by n − 1, so multiply the result by 4/5."
         },
         {
           "value": 0.38,
@@ -107,13 +108,13 @@
           "id": "a",
           "text": "−0.28",
           "correct": true,
-          "feedback": "The curve runs above the diagonal, so C is negative. Its largest distance from the diagonal is 22 points, and the size of C is somewhat larger than this distance."
+          "feedback": "The curve runs above the diagonal, so C is negative. Its largest distance from the diagonal is 22 points. A triangle of this height would give 0.22, and the curve encloses a little more."
         },
         {
           "id": "b",
-          "text": "−0.05",
+          "text": "0.17",
           "correct": false,
-          "feedback": "The sign is right. With this value, the curve would run close to the diagonal. Here, the poorest 40 per cent of adults include 62 per cent of all people with the disease."
+          "feedback": "This follows if the cumulative shares are taken for the values of the groups. The 62 at the second point counts both of the poorest groups together."
         },
         {
           "id": "c",
@@ -130,10 +131,10 @@
       ],
       "hints": [
         "On which side of the diagonal does the curve run, and what follows for the sign?",
-        "The index is twice the area between the curve and the diagonal. Compare this area with a triangle over the whole diagonal that touches the point furthest away.",
-        "This point lies 22 points above the diagonal. Twice the area of the triangle is therefore 0.22, and the curve encloses a little more."
+        "The curve shows cumulative shares. By how much does it rise from one point to the next? These steps are the shares of the five fifths.",
+        "The steps are 36, 26, 18, 12 and 8 per cent of all people with the disease. Multiply them by the weights −0.8, −0.4, 0, 0.4 and 0.8, and add up. The average and the division by the mean are already contained in such shares."
       ],
-      "explanation": "You can also calculate the value. The fifths have 36, 26, 18, 12 and 8 per cent of all people with the disease. Multiplied by the weights −0.8, −0.4, 0, 0.4 and 0.8, these shares add up to −0.28. By the rule of 75, about 21 per cent would have to move from the poorer to the richer half to reach zero.",
+      "explanation": "You can also calculate the value. The fifths have 36, 26, 18, 12 and 8 per cent of all people with the disease. Multiplied by the weights −0.8, −0.4, 0, 0.4 and 0.8, these shares add up to −0.28. They already refer to all people with the disease, so neither an average nor a division by the mean is needed. By the rule of 75, about 21 per cent would have to move from the poorer to the richer half to reach zero.",
       "review": "explainer#idea",
       "claims": [
         "C2",
@@ -195,40 +196,40 @@
     {
       "id": "Q5",
       "set": "core",
-      "type": "choice",
+      "type": "number",
       "goal": "G2",
-      "prompt": "The concentration curve for physiotherapy runs below the diagonal among the poorer half of the population and above it among the richer half. What can you say about the index?",
-      "options": [
+      "prompt": "The concentration curve for physiotherapy crosses the diagonal. Among the poorer half of the population, it runs below the diagonal and leaves an area of 0.04. Among the richer half, it runs above the diagonal and leaves an area of 0.01. How large is C?",
+      "answer": 0.06,
+      "tolerance": 0.002,
+      "decimals": 2,
+      "slips": [
         {
-          "id": "a",
-          "text": "Its sign depends on which of the two areas is larger",
-          "correct": true,
-          "feedback": "The index adds the area below the diagonal and subtracts the area above it."
+          "value": 0.1,
+          "feedback": "Both areas were added up. An area above the diagonal counts with the opposite sign, so take the difference."
         },
         {
-          "id": "b",
-          "text": "It is positive, because the curve starts below the diagonal",
-          "correct": false,
-          "feedback": "The start of the curve decides nothing on its own. The area above the diagonal counts with the opposite sign."
+          "value": 0.03,
+          "feedback": "The difference is right. C is twice the area, so double it."
         },
         {
-          "id": "c",
-          "text": "It is zero, because the curve crosses the diagonal",
-          "correct": false,
-          "feedback": "Crossing alone is not enough. The index is zero only if both areas have the same size."
+          "value": 0.08,
+          "feedback": "The second area is missing. It lies above the diagonal and counts with the opposite sign."
         },
         {
-          "id": "d",
-          "text": "It cannot be calculated, because the curve crosses the diagonal",
-          "correct": false,
-          "feedback": "The calculation works for every curve. The result hides that the pattern changes along the ranking."
+          "value": 0.05,
+          "feedback": "The areas were added up, and the doubling is missing. Take the difference and double it."
+        },
+        {
+          "value": -0.06,
+          "feedback": "The size is right. The larger area lies below the diagonal, and there the index is positive."
         }
       ],
       "hints": [
-        "The index is twice an area. What happens to areas on different sides of the diagonal?",
-        "Areas below the diagonal count as positive, areas above it as negative."
+        "What does the index do with an area above the diagonal?",
+        "C is twice the area between the curve and the diagonal. Areas on different sides have different signs.",
+        "A parallel case: 0.03 below and 0.05 above the diagonal give 2 × (0.03 − 0.05) = −0.04."
       ],
-      "explanation": "The two areas work against each other, so their difference decides. This is why a value near zero needs a look at the curve: large differences can hide behind it.",
+      "explanation": "2 × (0.04 − 0.01) = 0.06. The area below the diagonal alone would give 0.08, and the area above it takes 0.02 away. So 0.06 hides that the pattern turns round along the ranking. With equal areas, the index would be zero. This is why a small value needs a look at the curve.",
       "review": "explainer#reading",
       "claims": [
         "C3",
@@ -285,7 +286,7 @@
       "set": "core",
       "type": "number",
       "goal": "G3",
-      "prompt": "In a region, 70 per cent of older adults had an eye test within two years, and the standard index C is 0.12. Calculate the Wagstaff index W.",
+      "prompt": "In a region, 70 per cent of older adults had an eye test within two years, and the standard index C is 0.12. The team finds 0.12 small and wants to know how close the region is to the most unequal pattern at this coverage. Choose the version that shows this and calculate it.",
       "answer": 0.4,
       "tolerance": 0.005,
       "decimals": 2,
@@ -300,11 +301,11 @@
         },
         {
           "value": 0.084,
-          "feedback": "This is the generalised index, C times the mean."
+          "feedback": "This is the generalised index, C times the mean. It shows how large the differences in points are and leaves out what is possible."
         },
         {
           "value": 0.336,
-          "feedback": "This is the Erreygers index, four times C times the mean."
+          "feedback": "This is the Erreygers index, four times C times the mean. It describes differences in points, and its own largest size is 0.84 at this coverage."
         },
         {
           "value": 0.036,
@@ -312,10 +313,10 @@
         }
       ],
       "hints": [
-        "W shows how much of its possible range C has used.",
+        "Which version compares C with the largest value that it can have?",
         "What is the largest value that C can reach at a mean of 0.70?"
       ],
-      "explanation": "At a mean of 0.70, C cannot exceed 1 − 0.70 = 0.30. W = 0.12 / 0.30 = 0.40. A value of 0.12 looks small, yet it is 40 per cent of what is possible at this mean.",
+      "explanation": "At a mean of 0.70, C cannot exceed 1 − 0.70 = 0.30. W = 0.12 / 0.30 = 0.40. The Wagstaff index answers the question of the team: a value of 0.12 looks small, yet it is 40 per cent of what is possible at this mean.",
       "review": "explainer#versions",
       "claims": [
         "C11",
@@ -327,82 +328,43 @@
       "set": "core",
       "type": "choice",
       "goal": "G4",
-      "prompt": "A report ranks countries by the generalised concentration index of blood pressure checks. Which judgement does this choice contain?",
+      "prompt": "A report ranks countries by the standard concentration index of the adults who had no blood pressure check. Which judgement does this choice contain?",
       "options": [
         {
           "id": "a",
-          "text": "Inequality stays the same if every group gains the same number of percentage points",
+          "text": "Inequality stays the same if the share without a check falls by the same percentage in every group",
           "correct": true,
-          "feedback": "The generalised index is an absolute measure. Whoever uses it for a ranking accepts this view."
+          "feedback": "The index divides by the share of people without a check. If all groups and this mean shrink by the same factor, it keeps its value. Whoever ranks by it accepts this view."
         },
         {
           "id": "b",
-          "text": "Inequality stays the same if checks grow by the same percentage in every group",
+          "text": "Inequality stays the same if the share without a check falls by the same number of points in every group",
           "correct": false,
-          "feedback": "This is the relative view behind the standard index C of the people who were checked."
+          "feedback": "This is the absolute view behind the generalised index and E. The index of the report divides by a mean that becomes smaller, so it grows in size."
         },
         {
           "id": "c",
-          "text": "Inequality matters only if people with low incomes are at a disadvantage",
+          "text": "Inequality stays the same if the share with a check grows by the same percentage in every group",
           "correct": false,
-          "feedback": "The index shows both directions through its sign. This judgement appears when a report calls negative values low inequality."
+          "feedback": "This is the relative view of the people who were checked. Their index divides by another mean and can lead to another ranking."
         },
         {
           "id": "d",
           "text": "None, because the ranking is the same for people with and without a check",
           "correct": false,
-          "feedback": "The mirror property settles one question, whether people with or without a check are counted. The decision for differences in points remains."
+          "feedback": "The standard index has no mirror property. If the people with a check are counted, its size changes, and the ranking can turn round."
         }
       ],
       "hints": [
         "What change in all groups leaves this index at the same value?",
-        "Compare the effect of adding 5 points everywhere with the effect of adding 5 per cent everywhere."
+        "The index divides by the share of people without a check. What happens to the group values and to this mean if each group value falls by a tenth, and what if each falls by 5 points?"
       ],
-      "explanation": "Every index leaves some change without effect, and this is its judgement. For the generalised index, it is an equal gain in points. The mirror property is an advantage, and it comes together with an absolute view of inequality.",
+      "explanation": "Every index leaves some change without effect, and this is its judgement. For a standard index, it is an equal percentage change among the people it counts, here those who go without. The index of the people with a check would rest on another judgement and could rank the countries the other way round.",
       "review": "explainer#views",
       "claims": [
-        "C9",
-        "C17",
-        "C25"
-      ]
-    },
-    {
-      "id": "Q9",
-      "set": "core",
-      "type": "number",
-      "goal": "G4",
-      "prompt": "Flu vaccination: country P has a coverage of 50 per cent and a generalised index of 0.020. Country Q has a coverage of 80 per cent and a generalised index of 0.018. Among the vaccinated, P is more unequal, with C = 0.040 against 0.023. To test this ranking, calculate the size of C among the unvaccinated in country Q, without its sign.",
-      "answer": 0.09,
-      "tolerance": 0.003,
-      "decimals": 2,
-      "slips": [
-        {
-          "value": 0.0225,
-          "feedback": "This is C among the vaccinated in Q. For the unvaccinated, divide by their share, 1 minus the coverage."
-        },
-        {
-          "value": 0.072,
-          "feedback": "This is the Erreygers index, four times the generalised index."
-        },
-        {
-          "value": 0.04,
-          "feedback": "This is the value for country P. For Q, divide 0.018 by the share of the unvaccinated in Q."
-        },
-        {
-          "value": 0.1125,
-          "feedback": "The generalised index was divided by the coverage and by the share of the unvaccinated. This gives the Wagstaff index. Divide only by the share of the people you count."
-        }
-      ],
-      "hints": [
-        "By which mean does the standard index divide if you count the unvaccinated?",
-        "The generalised index has the same size for the vaccinated and the unvaccinated.",
-        "A parallel case: with a generalised index of 0.030 and a coverage of 90 per cent, the size among the unvaccinated is 0.030 / 0.10 = 0.30."
-      ],
-      "explanation": "In Q, 20 per cent are unvaccinated, so the size is 0.018 / 0.20 = 0.09. In P, it is 0.020 / 0.50 = 0.04. Among the unvaccinated, Q is more unequal, so the ranking depends on who is counted.",
-      "review": "case#screening",
-      "claims": [
+        "C8",
         "C12",
-        "C17"
+        "C25"
       ]
     },
     {
@@ -410,11 +372,11 @@
       "set": "core",
       "type": "text",
       "goal": "G3",
-      "prompt": "A health ministry compares four regions with a survey. The outcome is whether a child had the health check before school, and the coverage lies between 45 and 92 per cent. The aim of the ministry: \"No child should miss the check because the family has a low income.\" Choose a version of the index and justify it in three to five sentences, as you would in a methods section. Name its view, your reason, one limit in this comparison, and how you would test the ranking.",
+      "prompt": "A health ministry compares four regions with a survey. The outcome is whether a child had the health check before school, and the coverage lies between 45 and 92 per cent. The aim of the ministry: \"No child should miss the check because the family has a low income.\" Choose a version of the index and justify it in three to five sentences, as you would in a methods section. Say which change leaves your index the same, why this fits the aim, which weakness your index has in this comparison, and how you would test the ranking.",
       "rubric": [
         {
           "id": "r1",
-          "criterion": "Names a version and the change that leaves inequality the same in its view, for example equal gains in percentage points for E, or an equal percentage fall in the share of children without the check for their standard index C. For W, a mixture of both relative views is accepted as well",
+          "criterion": "Names a version and its view. The view can be described by the change that leaves inequality the same, for example equal gains in percentage points for E, or an equal percentage fall in the share of children without the check for their standard index C. It can also be named, for example as absolute, as relative to the children with or without the check, or for W as a mixture of both relative views",
           "points": 2
         },
         {
@@ -424,28 +386,29 @@
         },
         {
           "id": "r3",
-          "criterion": "Names a limit of the chosen version in this comparison, for example that its largest possible size changes with the coverage, that the result depends on who is counted, or that the version mixes two views",
+          "criterion": "Names a weakness of the chosen version in this comparison, for example that its largest possible size changes with the coverage, that the result depends on who is counted, or that the version mixes two views",
           "points": 1
         },
         {
           "id": "r4",
-          "criterion": "Adds a test or further information, such as the index in another view, the coverage or the values of the income groups",
+          "criterion": "Adds a test or further information, such as the index in another view, the coverage, the values of the income groups, or a confidence interval that respects the survey design",
           "points": 1
         }
       ],
       "model_answer": "We use the standard index of the children without the check, because the aim is about those who miss out. This index stays the same if their share falls by the same percentage in every income group. Its largest possible size is 1 minus the share of children without the check. This is the coverage, which differs between the regions, so we report it as well. We test the ranking with the index of the children who had the check.",
       "hints": [
-        "Who or what does the ministry care about: the children who benefit, the children who miss out, or the gap in percentage points?",
+        "Who or what does the ministry care about: the children who benefit, the children who miss out, or the differences in percentage points along the ranking?",
         "Which version stays the same under the change that you regard as neutral? The table in the section on views links each version to such a change.",
         "A parallel case, on places in rehabilitation: \"We ask how a scarce service is shared, so we use the standard index of the people who receive it. It stays the same if places grow by the same percentage in every income group. Its largest size falls as more people are served, so we add their share, and we test the ranking with the Erreygers index.\""
       ],
-      "explanation": "Several choices can be defended. The index of the children without the check looks at those who miss out. E looks at the gap in percentage points. The index of the children with the check looks at how the benefit is shared, and W at how much of the possible inequality has occurred. What counts is that the text names the view, fits it to the aim, and tests the ranking.",
+      "explanation": "Several choices can be defended. The index of the children without the check looks at those who miss out. E looks at the differences in percentage points along the ranking. The index of the children with the check looks at how the benefit is shared, and W at how much of the possible inequality has occurred. What counts is that the text names the view, fits it to the aim, and tests the ranking.",
       "review": "explainer#choosing",
       "claims": [
         "C20",
         "C25",
         "C26",
-        "C58"
+        "C58",
+        "C67"
       ]
     },
     {
@@ -457,7 +420,7 @@
       "rubric": [
         {
           "id": "r1",
-          "criterion": "Names the view of the sentence: inequality relative to the people who are screened, measured with the standard index C",
+          "criterion": "Names the view of the sentence: inequality relative to the people who are screened, measured with the standard index C. One point if the answer says relative without naming the people",
           "points": 2
         },
         {
@@ -475,7 +438,7 @@
       "hints": [
         "By which mean does the index in the press release divide, and what happened to this mean?",
         "C and the coverage are enough to calculate the index of every other view.",
-        "A parallel case: C = 0.30 at a coverage of 50 per cent gives a generalised index of 0.15, and 0.15 / 0.50 = 0.30 among the unscreened."
+        "A parallel case: C = 0.30 at a coverage of 40 per cent gives a generalised index of 0.12, and 0.12 / 0.60 = 0.20 among the unscreened."
       ],
       "explanation": "One change in the data supports three headlines: halved, unchanged and increased. All three calculations are correct. They differ in the change that leaves inequality the same.",
       "review": "case#screening",
@@ -514,7 +477,7 @@
         },
         {
           "value": -0.2222,
-          "feedback": "You treated the groups as equally large. The shares 0.1, 0.5 and 0.4 decide about the ranks and about the averages."
+          "feedback": "You treated the groups as equally large. The shares 0.1, 0.5 and 0.4 determine the ranks and the averages."
         },
         {
           "value": -1.65,
@@ -554,38 +517,38 @@
       "set": "refresh",
       "type": "choice",
       "goal": "G2",
-      "prompt": "A survey reports a concentration index of 0.00 for the use of physiotherapy. Which conclusion is justified?",
+      "prompt": "A survey reports a concentration index of 0.00 for the use of physiotherapy in five income groups of equal size. Which shares, from the poorest to the richest fifth, fit this result?",
       "options": [
         {
           "id": "a",
-          "text": "The groups may still differ, so the curve or the group values are needed",
-          "correct": true,
-          "feedback": "A curve that crosses the diagonal can give zero, because the areas on both sides can cancel."
+          "text": "20, 30, 40, 50 and 60 per cent",
+          "correct": false,
+          "feedback": "The shares rise with income, so all of them pull in the same direction. C is 0.20."
         },
         {
           "id": "b",
-          "text": "People in all income groups use physiotherapy equally often",
+          "text": "10, 40, 40, 40 and 40 per cent",
           "correct": false,
-          "feedback": "This is one of two explanations. A curve that crosses the diagonal can give zero as well, if the areas on both sides have the same size."
+          "feedback": "Four equal groups are not enough. The low share of the poorest fifth has no counterpart on the other side, so C is 0.14."
         },
         {
           "id": "c",
-          "text": "People in all income groups have the same need for physiotherapy",
-          "correct": false,
-          "feedback": "The index describes use. It contains no information about need, unless the data were adjusted for it."
+          "text": "20, 35, 50, 35 and 20 per cent",
+          "correct": true,
+          "feedback": "The weighted shares −16, −14, 0, 14 and 16 add up to zero. The groups differ by up to 30 points, and the differences cancel."
         },
         {
           "id": "d",
-          "text": "Income has no influence on the use of physiotherapy",
+          "text": "Only equal shares, such as 32 per cent in every group",
           "correct": false,
-          "feedback": "The index describes a pattern along the ranking. It can hide opposite patterns, and it says nothing about causes."
+          "feedback": "Equal shares give zero as well. The word \"only\" is the problem: a pattern that rises and falls again can give zero too."
         }
       ],
       "hints": [
-        "The index sums up a whole curve in one number. What gets lost?",
-        "Imagine a curve that crosses the diagonal in the middle."
+        "Multiply the shares by the weights −0.8, −0.4, 0, 0.4 and 0.8. When do they cancel?",
+        "What would the curve look like if the middle group used the service most often?"
       ],
-      "explanation": "Zero means that the areas above and below the diagonal have the same size. Equal use is one way to get there. Opposite patterns in different parts of the ranking are another.",
+      "explanation": "Zero means that the areas above and below the diagonal have the same size. Equal use is one way to get there. Opposite patterns in different parts of the ranking are another, so look at the group values or the curve before you call the use equal.",
       "review": "explainer#reading",
       "claims": [
         "C6"
@@ -606,9 +569,9 @@
         },
         {
           "id": "b",
-          "text": "The countries differ in the number of inhabitants, so C cannot be compared",
+          "text": "C has to be multiplied by 75 first, which makes different coverages comparable",
           "correct": false,
-          "feedback": "The index works with shares of the population, so the number of inhabitants plays no role."
+          "feedback": "The rule of 75 translates a value into the share that would have to move. It treats both countries alike and leaves the ceiling where it is."
         },
         {
           "id": "c",
@@ -660,7 +623,7 @@
         "By what does the standard index divide in each case?"
       ],
       "explanation": "The generalised, Erreygers and Wagstaff versions have the property for yes/no outcomes. The price is that none of them can be a purely relative measure.",
-      "review": "explainer#versions",
+      "review": "explainer#binary",
       "claims": [
         "C12",
         "C17",
@@ -699,8 +662,8 @@
         "The relative index is the absolute index divided by the mean. Solve this for the mean, which is the coverage.",
         "The absolute index has the same size for both ways of counting. Divide it by the share of births without skilled staff."
       ],
-      "explanation": "The coverage is 9.8 / 13.1 = 0.75, so about 25 per cent of births had no skilled staff. The absolute index has the same size for both ways of counting, so the relative index among these births is 9.8 / 0.252 = 39. Ten years earlier it was about 26. Among attended births, inequality fell in this time, and among the others it rose. Whenever a report gives both indices, you can calculate every other view yourself.",
-      "review": "explainer#binary",
+      "explanation": "The coverage is 9.8 / 13.1 = 0.75, so about 25 per cent of births had no skilled staff. The absolute index has the same size for both ways of counting, so the relative index among these births is 9.8 / 0.252 = 39. Whenever a report gives both indices, you can calculate every other view yourself.",
+      "review": "explainer#versions",
       "claims": [
         "C10",
         "C12",
@@ -713,7 +676,7 @@
       "set": "refresh",
       "type": "text",
       "goal": "G4",
-      "prompt": "In Indonesia, the share of births attended by skilled staff rose from 51.0 per cent in 1997 to 91.6 per cent in 2017. The gap between the richest and the poorest fifth fell from 67 to 24 percentage points. The relative concentration index of the attended births, multiplied by 100, fell from 25.3 to 4.7. Report A writes: \"Relative inequality has fallen by four fifths.\" Report B uses the same data and writes: \"Relative inequality has almost doubled.\" Explain how both can be correct, support it with a calculation, and write a fair version in one or two sentences.",
+      "prompt": "Births attended by skilled staff in Indonesia:\n\n| | 1997 | 2017 |\n| :-- | --: | --: |\n| Coverage, % | 51.0 | 91.6 |\n| Gap between the richest and the poorest fifth, points | 67 | 24 |\n| Relative concentration index of the attended births, × 100 | 25.3 | 4.7 |\n\nReport A writes: \"Relative inequality has fallen by four fifths.\" Report B uses the same data and writes: \"Relative inequality has almost doubled.\"\n\nExplain how both can be correct, support it with a calculation, and write a fair version in one or two sentences.",
       "rubric": [
         {
           "id": "r1",

@@ -405,16 +405,16 @@
     },
     {
       "id": "C30",
-      "text": "For doctor visits and hospital stays, the report adjusts for differences in health need and uses the standard index. For preventive services it uses unadjusted shares and the generalised index.",
+      "text": "For doctor visits and hospital stays, the report adjusts for differences in health need and uses the standard index. Need is measured by age, sex, self-rated health and limitations in daily activities. For preventive services it uses unadjusted shares and the generalised index.",
       "kind": "fact",
       "support": [
         {
           "source": "S9",
-          "locator": "Box 3.1 and section 3.3"
+          "locator": "Table 3.1, Box 3.1 and section 3.3"
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C31",
@@ -523,16 +523,16 @@
     },
     {
       "id": "C40",
-      "text": "In need-adjusted data, people with higher incomes are more likely to see a specialist. A study of OECD countries for the year 2000 found this in all countries with data, and the OECD report found it in 29 of 32 countries.",
+      "text": "In need-adjusted data, people with higher incomes are more likely to see a specialist. The OECD report found this in 29 of 32 countries with data. An older study found it for the year 2000 in all OECD countries with data.",
       "kind": "fact",
       "support": [
         {
-          "source": "S11",
-          "locator": "section Results, Inequalities in the probability of visiting a doctor"
-        },
-        {
           "source": "S9",
           "locator": "section 3.2.1"
+        },
+        {
+          "source": "S11",
+          "locator": "section Results, Inequalities in the probability of visiting a doctor"
         }
       ],
       "basis": "full_text",
@@ -581,20 +581,6 @@
       ],
       "basis": "full_text",
       "checked": "2026-12-24"
-    },
-    {
-      "id": "C44",
-      "text": "Among the countries that asked about 12 months, the index for the probability of seeing a specialist, adjusted for need, lies between 0.005 in Denmark and 0.137 in Bulgaria.",
-      "kind": "number",
-      "support": [
-        {
-          "source": "S9",
-          "locator": "Annex Table 3.A.4"
-        }
-      ],
-      "basis": "full_text",
-      "note": "The value for Denmark does not differ significantly from zero. Chile, with 0.176, asked about three months.",
-      "checked": "2026-12-25"
     },
     {
       "id": "C45",
@@ -677,7 +663,7 @@
         }
       ],
       "basis": "computed",
-      "note": "Calculated in the steps of the practice and again with rineq in second_route.R. The interval comes from a jackknife that respects the survey design. The weights of the examination, which NCHS offers as an alternative, change the index by less than 0.002.",
+      "note": "Calculated in the steps of the practice and again with rineq in second_route.R. The interval comes from a jackknife that respects the survey design. The practice uses the interview weights, as the survey advises for questions asked at home. The weights of the examination are meant for analyses with laboratory or examination values and would change the index by less than 0.002.",
       "checked": "2026-12-25"
     },
     {
@@ -695,16 +681,16 @@
     },
     {
       "id": "C52",
-      "text": "When several two-year rounds of NHANES from 2001 onwards are combined, the official advice is to divide the weights by the number of rounds. The survey names exceptions with other factors, such as the file for 2017 to March 2020 and combinations that include 1999-2000.",
+      "text": "When several two-year rounds of NHANES from 2001 onwards are combined, the official advice is to divide the weights by the number of rounds. The survey names exceptions with other factors, such as the file for 2017 to March 2020 and combinations that include 1999-2000. For the number of people with a characteristic, it advises to multiply the percentage by the size of the population. Missing answers make the sum of the weights too small.",
       "kind": "fact",
       "support": [
         {
           "source": "S15",
-          "locator": "Weighting Module, section Constructing Weights for Combined NHANES Survey Cycles"
+          "locator": "Weighting Module, section When and How to Construct Weights When Combining Survey Cycles; Sample Code Module, section Population counts"
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C53",
@@ -790,7 +776,7 @@
         },
         {
           "source": "S4",
-          "locator": "draft of 2006, equation 45, p. 18"
+          "locator": "draft of 2006, equation 45, p. 19"
         },
         {
           "source": "S19",
@@ -893,7 +879,7 @@
     },
     {
       "id": "C65",
-      "text": "The standard index needs an outcome on a ratio scale: zero stands for complete absence, and there are no negative values. Answers in ordered categories, such as self-rated health, cannot be used directly, because the differences between the categories have no fixed size. Values of the generalised index can be compared only if the outcome has the same unit.",
+      "text": "The standard index needs an outcome on a ratio scale: zero stands for complete absence, and there are no negative values. Answers in ordered categories, such as self-rated health, cannot be used directly, because the differences between the categories have no fixed size. Researchers cut them into yes and no, or give them values from a scale with fixed distances. Values of the generalised index can be compared only if the outcome has the same unit.",
       "kind": "fact",
       "support": [
         {
@@ -906,7 +892,7 @@
         },
         {
           "source": "S2",
-          "locator": "section 2, on variables with a ratio scale"
+          "locator": "section 3.1"
         }
       ],
       "basis": "full_text",
@@ -923,7 +909,7 @@
         }
       ],
       "basis": "full_text",
-      "note": "His argument looks at changes that leave inequality the same in one view. In the figures of Q11 and Q17, the relative inequality of both groups changes, in opposite directions.",
+      "note": "His argument looks at changes that leave inequality the same in one view. In two examples of the quiz, the relative inequality of both groups changes, in opposite directions.",
       "checked": "2026-12-25"
     },
     {
@@ -937,6 +923,172 @@
         }
       ],
       "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C68",
+      "text": "Ataguba (2022) shows a weakness of both corrected versions. If only the richest people are reached, the Erreygers index rises until this is half of the people and falls afterwards. The Wagstaff index stays at 1, however many people that are. Erreygers had criticised this and expected a rise. Wagstaff called the 1 reasonable in 2009. In 2011, he explained that no distribution could be more unequal at the same coverage, with some sympathy for the view that reaching more people is less unequal.",
+      "kind": "position",
+      "support": [
+        {
+          "source": "S20",
+          "locator": "sections 3 (3.1 for the criticism by Erreygers and Wagstaff's answer of 2009), 4 and 5"
+        },
+        {
+          "source": "S4",
+          "locator": "section 6, p. 10 (criticism by Erreygers)"
+        },
+        {
+          "source": "S17",
+          "locator": "point 5, quotation from Wagstaff (2011)"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25",
+      "note": "Wagstaff's paper of 2011 (doi 10.1002/hec.1752) is behind a paywall. Its sentence is known from the comment of his critics, who quote it in full."
+    },
+    {
+      "id": "C69",
+      "text": "The concentration curve is the counterpart of the Lorenz curve for two variables. If the outcome is also the variable that ranks the people, the concentration index is the Gini coefficient.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "section 2"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25",
+      "note": "The paper names Kakwani (1977) for the index and Wagstaff and colleagues (1991) for its use in health research."
+    },
+    {
+      "id": "C70",
+      "text": "All versions of the index follow the transfer principle: if health moves from people with a higher to people with a lower socioeconomic position, the index falls. As long as it is positive, this counts as less inequality. This is a judgement as well. Such a transfer is hard to defend if the richer person is the sicker one, and people may reject policies that make some groups worse off for more equality.",
+      "kind": "interpretation",
+      "support": [
+        {
+          "source": "S19",
+          "locator": "section Transfers"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C71",
+      "text": "In the OECD report, screened for colorectal cancer means that a person aged 50 to 74 had a test for blood in the stool within the past 2 years or a colonoscopy within the past 10 years. The data come from national health surveys, so people report their examinations themselves.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "Table 3.1 and section 3.2"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C72",
+      "text": "In Box 1.1, the report explains its measures. It uses concentration indices for access to care, so that its results can be compared with the literature of this field. It looks mainly at absolute inequality, because reducing it can be seen as the more realistic aim. It calls absolute and relative measures equally valid, and says that every comparison of inequality needs a value judgement.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "chapter 1, section 1.1.4 and Box 1.1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C73",
+      "text": "The limits of the standard index depend on the mean. Erreygers and Van Ourti write that this makes it harder to compare populations with different means, and Wagstaff offers his version as a way out. According to Contoyannis and colleagues, whoever uses the standard index accepts that relative inequality is smaller at a larger mean. Whoever sees the largest possible inequality as equally bad at every mean should use the Wagstaff index.",
+      "kind": "position",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "section 1, introduction"
+        },
+        {
+          "source": "S18",
+          "locator": "section on attainments and shortfalls, third paragraph, and Conclusions"
+        },
+        {
+          "source": "S19",
+          "locator": "section Health measures and the CI-based indices"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C74",
+      "text": "The index can differ between two measures of living standards, because people change their ranks. The handbook advises comparing the results with a second measure if there is one, and naming this uncertainty if there is none.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "pp. 105-106"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C75",
+      "text": "Papers and software call both the Erreygers and the Wagstaff version corrected or normalised. Contoyannis and colleagues find the word corrected inaccurate, because both versions have properties and judgements of their own.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "sections 6.2 and 7"
+        },
+        {
+          "source": "S20",
+          "locator": "abstract"
+        },
+        {
+          "source": "S19",
+          "locator": "section Indices for bounded health variables"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C76",
+      "text": "Summarising a ranking such as income in a few groups can bias the index. In the data of the practice, C is −0.232 if every income value has a rank of its own, and about −0.22 with five groups of equal size.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S19",
+          "locator": "section The concentration index-based indices"
+        },
+        {
+          "source": "S13",
+          "locator": "data file of the practice, adults with known income and smoking status"
+        }
+      ],
+      "basis": "computed",
+      "note": "The numbers are own calculations with sample weights. With five groups, the result depends on where people with the same income are divided: in 2,000 random divisions, 95 per cent of the values lie between −0.218 and −0.225. The bias goes towards zero if the outcome changes along the ranking in the same direction within the groups as between them.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C77",
+      "text": "Among US adults in NHANES 2009-2012, smoking falls with age, from 25 per cent at ages 20 to 29 to 6 per cent from 70 on. An adjustment for age changes C for smoking by less than 0.01.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "public-use data of both rounds, variables on age, income and smoking"
+        },
+        {
+          "source": "S14",
+          "locator": "table NHANESraw"
+        }
+      ],
+      "basis": "computed",
+      "note": "Own calculation with sample weights from the full table, because the file of the practice contains no age. Indirect standardisation in six age groups gives −0.225, a regression that contains income as well −0.236, compared with −0.232 without an adjustment.",
       "checked": "2026-12-25"
     }
   ]

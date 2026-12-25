@@ -45,7 +45,7 @@ from quiz_sheet import sheet
 from review_report import form, rating_form, work_form
 
 BRIEFS = Path(__file__).resolve().parents[1] / "assets" / "review"
-SMALL_CHANGE = 1200  # words that may differ for a look at the changes only, about 3 per cent of a package
+SMALL_CHANGE = 0.1  # added and removed words, as a share of all words, for a look at the changes only
 
 ROLES = {
     "learner": "You work through the package exactly as the learner would and report what that is like.",
@@ -103,11 +103,15 @@ def difference(before: Path, after: Path, names: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def words_of(path: Path) -> list[str]:
+    return re.findall(r"\S+", text_of(path))
+
+
 def changed_words(before: Path, after: Path, names: list[str]) -> int:
     """How many words were added or removed."""
     count = 0
     for name in names:
-        old, new = (re.findall(r"\S+", text_of(root / name)) for root in (before, after))
+        old, new = words_of(before / name), words_of(after / name)
         blocks = difflib.SequenceMatcher(None, old, new, autojunk=False).get_matching_blocks()
         kept = sum(block.size for block in blocks)
         count += len(old) + len(new) - 2 * kept
@@ -163,14 +167,17 @@ def prepare(
         names = changed_files(before / "content", round_ / "content")
         text = difference(before / "content", round_ / "content", names)
         (target / "changes.diff").write_text(text, encoding="utf-8", newline="\n")
-        few = changed_words(before / "content", round_ / "content", names) <= SMALL_CHANGE
-        # A statement that nobody has compared with its source needs the complete task
-        unread = any(entry["result"] == "not_opened" for entry in report["work"].get("statements", []))
-        if few and not unread and not options.full:
-            only = names
-            work = {"changes": [{"file": name, "checked": "TODO what you checked"} for name in names]}
+        words = sum(len(words_of(path)) for path in (round_ / "content").rglob("*") if path.is_file())
+        few = changed_words(before / "content", round_ / "content", names) <= SMALL_CHANGE * words
+        if few and not options.full:
+            statements = report["work"].get("statements", [])
+            unread = [entry["id"] for entry in statements if entry["result"] == "not_opened"]
+            only = names + [f"claims.json, {name}" for name in unread]
+            work = {"changes": [{"file": name, "checked": "TODO what you checked"} for name in only]}
             ratings = report["ratings"]
             task = section("changes")
+            if unread:
+                task += section("unread", statements=", ".join(unread))
         else:
             save_json(target / "earlier-ratings.json", {"ratings": report["ratings"]})
             context += section("next-round")
