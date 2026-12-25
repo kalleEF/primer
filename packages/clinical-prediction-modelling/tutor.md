@@ -19,6 +19,7 @@
 
 - **Weather forecast.** "Rain with 30 per cent" is well calibrated if it rains on 30 of 100 such days. Whoever announces the yearly average every day is calibrated as well, and useless.
 - **Bathroom scales.** Scales that show five kilograms too much still tell who is heavier. Turning the zero back is the new intercept. If heavy people weigh too much and light ones too little, the spring is wrong: the slope.
+- **Exchange rate.** The odds of the threshold turn unneeded calls into patients who are reached: at 20 per cent, four calls buy one patient.
 - **Old exam papers.** Whoever learns the answers by heart does very well in the old paper and badly in the next one. This is overfitting. The bootstrap is a set of slightly different papers.
 
 ## Toy example
@@ -41,7 +42,7 @@ Help for the first task under "Your turn": "Where do the readmitted patients hav
 - **What the learner calculates.** 77 of 100 pairs against 75. 191 men above 15 per cent with QRISK2, 206 above 20 per cent with Framingham, with 27 events each {C50}. Five cases × 4 = 20 unneeded treatments.
 - **Why the 27 are few.** Half of the patients were observed for less than 5.75 years {C40}. The article calculates the net benefit with a method that allows for it. Do not work it out from the table.
 - **Where the reading is open to debate.** Treatment during the study may have prevented events, and then every score looks too high. The authors developed neither score. Their records (THIN) come from another database than those of QRISK2, but both hold British practices. So this is no test in another country.
-- **What the numbers cannot show.** Whether statins help, and which threshold is right. These need trials, prices and a judgement.
+- **What the numbers cannot show.** Whether statins help, and which threshold is right.
 - **Why NICE changed the threshold.** Learners often answer "because the score became better". Ask what 10 per cent says about unneeded treatments: nine for one {C23}. The reasons named are effect, safety and price {C42}.
 
 ## Quiz
@@ -60,9 +61,8 @@ The objects follow each other: `old`, `new`, `model`, the columns `risk`, `log_o
 - **C of 0.57 in the first task.** Outcome and risk have changed places. Below 0.5, high values go along with fewer deaths, for example because 0 and 1 are exchanged.
 - **Risks below 0 or above 1.** These are log odds. `type = "response"` asks for risks.
 - **The expected deaths are exactly 1,980.** The intercept was estimated for this.
-- **A slope of 1.** In its own data, a logistic model always has this slope.
 - **Why does the plot leave the diagonal if the slope is 0.95?** All odds are too high by the same factor. This is 0.4 points at a risk of 2 per cent and 5.7 at 50.
-- **0.79 after the bootstrap, 0.75 in new people.** Ask how precise a C from 26 deaths can be: 0.76 to 0.94 in the study itself. In other people of the same survey, it is 0.76, so the later years explain only 0.01.
+- **0.79 after the bootstrap, 0.75 in new people.** Ask how precise a C from 26 deaths can be: 0.76 to 0.94 in the study. In other people of the same survey, it is 0.76, so the later years explain only 0.01.
 - **Other numbers in the small study.** `set.seed(42)` has to run directly before the draw. Without it, everybody gets other people.
 - **Own data.** Part 1 tests a published model, part 2 develops one. The learner writes the published formula into the line for `log_odds`. You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. "Fitted probabilities 0 or 1": too many predictors for too few outcomes, or a category without any outcome. A corrected slope far below 0.9 is a result and no error.
 

@@ -29,7 +29,7 @@ C cannot explain the last rows. It uses ranks only, and the number of men above 
 
 ## Size {#size}
 
-[In men, Framingham predicted about 5 percentage points too much, nearly the same at every age. In women, its risks did not follow how the risk rises with age. QRISK2 agreed well with the observed risks, except in the tenth of people with the highest ones.]{C38} The guideline had set the threshold at 20 per cent.
+[In men, Framingham predicted about 5 percentage points too much, nearly the same at every age. In women, its risks rose with age in another way than the observed ones. QRISK2 agreed well with the observed risks, except in the tenth of people with the highest ones.]{C38} The guideline had set the threshold at 20 per cent.
 
 :::check
 Figure 1 of the open article shows the calibration plots. On which side of the diagonal do you expect the points of Framingham for men, and where do those of QRISK2 leave it?
@@ -46,7 +46,7 @@ Table 5 also gives other thresholds for men. [From 15 per cent on, QRISK2 select
 
 They worked with a threshold of about 15 per cent without knowing it, because their risks were 5 points too high. The guideline had weighed benefit and harm at 20 per cent, and the formula undid this decision.
 
-The 27 are the events seen during the study, and half of the patients were observed for less than six years. So do not put these numbers into the formula for the net benefit.
+The 27 are the events seen during the study, which lasted less than six years for half of the patients. So do not put them into the formula for the net benefit.
 :::
 
 ## Use {#use}
@@ -58,16 +58,16 @@ At 20 per cent, how many unnecessary treatments count as much as one case that i
 
 +++
 
-The odds of the threshold are 0.2 / 0.8 = 1/4, so four unnecessary treatments count as much as one case. Five cases are worth 20 unnecessary treatments avoided among 1,000 men.
+The odds of the threshold are 0.2 / 0.8 = 1/4, so four unnecessary treatments count as much as one case. Five cases are worth 20 unnecessary treatments avoided.
 :::
 
-[The authors conclude that Framingham should be adapted to the British population before further use.]{C51} This is the update of the explainer.
+[The authors conclude that Framingham should be adapted to the British population before further use.]{C51}
 
 ## What the institute decided {#decision}
 
-[In July 2014, NICE recommended QRISK2. It also lowered the threshold for a statin from 20 to 10 per cent.]{C41} [It judged statins to be safe and effective at this risk as well, and cost-effective since their price had fallen.]{C42}
+[In July 2014, NICE recommended QRISK2 and lowered the threshold for a statin from 20 to 10 per cent.]{C41} [It judged statins to be safe and effective at this risk as well, and cost-effective since their price had fallen.]{C42}
 
-[For the choice of the score, the full guideline cites the test by Collins and Altman: the risks of QRISK2 fitted better, while those of Framingham were about 5 points too high. Collins had been co-opted to the group.]{C57}
+[For the choice of the score, the full guideline cites the test by Collins and Altman: the risks of QRISK2 fitted better, while those of Framingham were about 5 points too high. It also rates the risk of bias of this test as high, and Collins had been co-opted to the group that wrote it.]{C57}
 
 The lower threshold was disputed. [In June 2014, nine doctors and researchers, among them the president of the Royal College of Physicians, had asked NICE to wait. They feared that five million healthy people would become patients, and that side effects were not known well enough.]{C53}
 
@@ -86,7 +86,7 @@ The institute chose a formula that had been developed anew, and no updated Frami
 
 +++
 
-For a new formula: the records of very many British patients, and [predictors that Framingham lacks, such as the deprivation of the area and renal disease]{C52}. They matter if a score should not overlook people in poor areas. For an update: the order was almost as good. A new average would have helped most in men. In women, the coefficient of age would have had to change as well.
+For a new formula: the records of very many British patients, and [predictors that Framingham lacks, such as the deprivation of the area and renal disease]{C52}. They matter if a score should not overlook people in poor areas. For an update: the order was almost as good. A new average would have helped most in men. In women, the effect of age would have had to be estimated again, as a curve.
 :::
 
 Go back to your first choice. Which of your questions did the article answer, and which not?
@@ -94,6 +94,6 @@ Go back to your first choice. Which of your questions did the article answer, an
 ## What stays open {#open}
 
 - **Missing values.** [The ratio of total to HDL cholesterol was unknown for 78 per cent of the patients and had to be imputed.]{C40}
-- **Follow-up.** [Half of the patients were observed for less than 5.75 years, and 14 per cent for ten years or more.]{C40} The method allows for this, but the ten-year risks rest on a minority.
+- **Follow-up.** [Half of the patients were observed for less than 5.75 years, and 14 per cent for ten years or more.]{C40} So the ten-year risks rest on a minority.
 - **Treatment.** [Patients who took statins at the start were left out.]{C40} Some others will have started later. If this prevented events, every formula would seem to predict too much.
-- **Other places.** [The European SCORE2 was recalibrated to four regions. In a country with low risk, a certain smoker of 50 years has a ten-year risk of 5.9 per cent. In one with very high risk, the same man has 14.0 per cent.]{C44}
+- **Other places.** [The European SCORE2 was recalibrated to four regions. In a country with low risk, a certain smoker of 50 years has a ten-year risk of 5.9 per cent, in one with very high risk 14.0 per cent.]{C44}

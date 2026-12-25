@@ -166,7 +166,7 @@ lines(lowess(100 * new$risk, 100 * new$died, iter = 0), lwd = 2)
 
 1,980 people died, and the model expected 2,324: O/E is 0.85 (95% confidence interval 0.82 to 0.89). The slope of 0.95 (0.90 to 1.00) is close to 1. In the plot, all risks above 10 per cent are too high. Between the two periods, mortality has fallen, and the model does not know it.
 
-Does the growing distance from the diagonal contradict the slope? If all log odds are too high by the same step, here 0.23 (the next step calculates it), a risk of 2 per cent is too high by 0.4 points and one of 50 per cent by 5.7. So a wrong average alone bends the points away from the diagonal. The point at 21 per cent lies lower than this explains. Come back to it after the task on age groups.
+Does the growing distance from the diagonal contradict the slope? If all log odds are too high by the same step, here 0.23 (the next step calculates it), a risk of 2 per cent is too high by 0.4 points and one of 50 per cent by 5.7. So a wrong average alone bends the points away from the diagonal. The point at 21 per cent lies lower than this explains. The task on age groups gives a part of the reason.
 
 ## A new intercept {#correct}
 
@@ -322,7 +322,7 @@ c(C = c_small, slope = slope_small)
 
 ## Your own data {#own-data}
 
-The script needs one row per person and a yes/no outcome that is known for everybody. If people were observed for different times, you need a survival model. Part 1 tests a published model in your data, updates it, and gives the numbers for a report. [For a precise calibration curve, at least 200 people with and 200 without the outcome have been suggested.]{.C59} Part 2 develops a model of your own. Delete the part that you do not need.
+The script needs one row per person and a yes/no outcome that is known for everybody. If people were observed for different times, you need a survival model. Part 1 tests a published model in your data, updates it, and gives the numbers for a report. [As a rule of thumb for a calibration curve, at least 200 people with and 200 without the outcome have been suggested. Newer guidance calculates the number for each model, for example with the R package pmvalsampsize.]{.C59} Part 2 develops a model of your own. Delete the part that you do not need.
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.alt="Calibration plot for your own data: ten groups of people, their observed share with the outcome against the predicted risk, a smooth curve, and the diagonal on which both agree."}
 # Tables, the C statistic, and four digits in the output
@@ -340,16 +340,10 @@ my_predictors <- c("age", "sex", "systolic", "hba1c")
 # The risks from which an intervention could be worthwhile in your setting
 my_thresholds <- c(0.10, 0.20, 0.30)
 
-# Net benefit per 1,000 people at one threshold: interventions that were needed, minus unneeded
-# ones, which count with the odds of the threshold
-benefit <- function(risk, outcome, limit) {
-  1000 * mean((risk >= limit) * (outcome - (1 - outcome) * limit / (1 - limit)))
-}
-
 # The script uses these names itself. stopifnot() ends the script with the text in quotation marks
 # if its condition is not met.
 taken <- c("outcome", "log_odds", "risk", "corrected", "corrected_both", "tenth", "score", "final",
-  "limit")
+  "limit", "value")
 stopifnot("Rename the predictor: the script uses this name itself." = !my_predictors %in% taken)
 
 # Read the columns and give the outcome a fixed name. na.strings turns empty cells and NA into
@@ -427,12 +421,16 @@ c(new_intercept_adds = coef(my_shift)[["(Intercept)"]])
 # slope contains both numbers, and fitted() returns its risks.
 own[, corrected_both := fitted(my_spread)]
 
-# Use: net benefit at each threshold, compared with an intervention for everyone (a risk of 1). For
-# nobody, it is 0. lapply() repeats the line for each threshold, and rbindlist() joins the results.
-rbindlist(lapply(my_thresholds, function(limit) own[, .(threshold = limit,
-  published = benefit(risk, outcome, limit), new_intercept = benefit(corrected, outcome, limit),
-  intercept_and_slope = benefit(corrected_both, outcome, limit),
-  everyone = benefit(1, outcome, limit))]))
+# Use: net benefit per 1,000 people at each threshold, compared with an intervention for everyone.
+# For nobody, it is 0. `value` is what an intervention brings: 1 for a person with the outcome, and
+# minus the odds of the threshold for one without it.
+for (limit in my_thresholds) {
+  own[, value := outcome - (1 - outcome) * limit / (1 - limit)]
+  print(own[, .(threshold = limit, published = 1000 * mean((risk >= limit) * value),
+    new_intercept = 1000 * mean((corrected >= limit) * value),
+    intercept_and_slope = 1000 * mean((corrected_both >= limit) * value),
+    everyone = 1000 * mean(value))])
+}
 
 # ---- Part 2: develop a model of your own ----
 
@@ -497,8 +495,11 @@ c(coef(my_final), my_factor * coef(my_model)[-1])
 
 # Use of the final model. In the data of its development, the values are a little too good.
 own[, final := fitted(my_final)]
-rbindlist(lapply(my_thresholds, function(limit) own[, .(threshold = limit,
-  final_model = benefit(final, outcome, limit), everyone = benefit(1, outcome, limit))]))
+for (limit in my_thresholds) {
+  own[, value := outcome - (1 - outcome) * limit / (1 - limit)]
+  print(own[, .(threshold = limit, final_model = 1000 * mean((final >= limit) * value),
+    everyone = 1000 * mean(value))])
+}
 ```
 
-[Develop your model with all years and places. If your data have several of them, you can leave out one after the other, develop in the rest, and test in the one that was left out (internal-external cross-validation).]{.C58} Data that arrive later are the real test.
+[Develop your model with all years and places. If your data have several of them, you can leave out one after the other, develop in the rest, and test in the one that was left out (internal-external cross-validation).]{.C58} Data that arrive later are the real test, as the surveys from 1999 on were for the model above.
