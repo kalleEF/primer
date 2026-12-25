@@ -22,8 +22,6 @@ use tokio::sync::Notify;
 pub struct AppState {
     /// Folder with the learner's data.
     pub data: DataFolder,
-    /// Prevents two updates of the library at the same time.
-    pub updating: tokio::sync::Mutex<()>,
     /// The R process of the practice.
     pub practice: tokio::sync::Mutex<Option<practice::Session>>,
     /// Output of the step for own data, by package.
@@ -33,7 +31,7 @@ pub struct AppState {
     record: Mutex<Record>,
     /// Prevents two changes of a session, a conversation or a workbook at the same time.
     changing: Mutex<()>,
-    /// Running work that the learner can stop: replies of the tutor and code in R.
+    /// Running work that can be stopped: replies of the tutor, code in R, and the update of the library.
     running: Mutex<HashMap<String, Arc<Notify>>>,
     /// Messages that the learner has not seen yet.
     notices: Mutex<Vec<String>>,
@@ -54,7 +52,6 @@ impl AppState {
         let state = Self {
             record: Mutex::new(Record::new(data.progress())),
             data,
-            updating: tokio::sync::Mutex::new(()),
             practice: tokio::sync::Mutex::new(None),
             private: Mutex::new(HashMap::new()),
             settings: RwLock::new(Settings::default()),

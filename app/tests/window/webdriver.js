@@ -2,7 +2,13 @@
 
 const ELEMENT = "element-6066-11e4-a52e-4f735466cecf";
 
-const KEYS = { Enter: "\uE007", Escape: "\uE00C", Tab: "\uE004" };
+const KEYS = {
+  Enter: "\uE007",
+  Escape: "\uE00C",
+  Tab: "\uE004",
+  ArrowUp: "\uE013",
+  ArrowDown: "\uE015",
+};
 
 export class Browser {
   /** @param {string} address Address of the driver. */
@@ -114,10 +120,11 @@ export class Browser {
     }
   }
 
+  /** Replaces the content of a field. */
   async type(selector, text) {
     const id = await this.find(selector);
     await this.command("POST", `/element/${id}/clear`, {});
-    await this.command("POST", `/element/${id}/value`, { text });
+    await this.command("POST", `/element/${id}/value`, { text: text.replaceAll("\n", KEYS.Enter) });
   }
 
   /** Presses keys one after another without choosing an element first. */

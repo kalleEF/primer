@@ -104,6 +104,9 @@
   --interface: "Fira Sans", "Segoe UI", system-ui, sans-serif;
   --code: "Fira Mono", "Cascadia Mono", "Consolas", monospace;
 
+  /* Width of the tutor panel */
+  --tutor: clamp(20rem, 27vw, 27rem);
+
   --text-size: 1;
   font-size: calc(16px * var(--text-size));
 }
@@ -440,7 +443,8 @@ select:focus-visible {
   background: var(--paper);
 }
 
-.sheet > * {
+/* Lines of about 75 characters are easy to read. Figures and tables may be wider. */
+.view > * {
   max-width: 41rem;
 }
 
@@ -489,6 +493,11 @@ select:focus-visible {
   display: grid;
   gap: 0.5rem;
   max-width: 26rem;
+}
+
+/* Messages never cover the field for questions */
+body:has(> #tutor:not([hidden])) > #notice {
+  right: calc(var(--tutor) + 1.5rem);
 }
 
 .notice {

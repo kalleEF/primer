@@ -67,7 +67,7 @@ const KEPT = {
 };
 
 /** Each view gets a new element. Leftover handlers of the previous view lose their target. */
-const newSheet = () => h("div", { style: "max-width: none" });
+const newSheet = () => h("div.view");
 
 async function show() {
   positions.set(onScreen, desk.scrollTop);
@@ -96,7 +96,9 @@ async function show() {
     }
   } catch (error) {
     if (own !== current) return;
-    page.replaceChildren(h("h1", {}, "This page cannot be shown"), problemBox(error));
+    const sheet = newSheet();
+    sheet.append(h("h1", {}, "This page cannot be shown"), problemBox(error));
+    page.replaceChildren(sheet);
   }
   if (own !== current) return;
   onScreen = location.hash;
