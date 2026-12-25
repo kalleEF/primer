@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "1f2186414d58d33255e7f37a7b2632bf7d5dd71fa0b0be818256190b3698a463",
-      "approach": "I worked on a copy, in the order of the learner. Explainer: opening guess and all 4 checks answered before I opened the answers, figure rendered. Toy: played in Chrome with all 4 predictions before the button and all 3 challenges solved (the first after three tries, with 33 and 60 per cent), extreme and empty inputs tried; toy.R run without a warning, 90 of 90 values equal to reference.json. Case: 4 checks answered first. Quiz: 16 questions answered before the key; the 13 closed answers agree with it, and I scored the 3 texts with the rubrics. Practice: all 12 worked steps run in R 4.3.3, 3 tasks solved before hints and solutions (6 of 6 checks met), then everything once more as one flat script in a fresh session (15.5 seconds, no warning, no error). second_route.R run (46 seconds, the intervals of the texts appear in it), the typical errors of the third task recalculated, and the script for own data run unchanged and with six variants (yes/no outcome, exposure in words, rare categories). I looked at 10 pictures of the app and at the plot. Only after that I read changes.diff, the earlier ratings and the 35 earlier findings, and checked each of them in the current version. Times are estimates: counted words at 150 a minute, plus thinking, calculation, code and output. Two statements in my findings rest on my knowledge of the literature and are marked, because this role uses no web.",
-      "verdict": "The package teaches what it promises: afterwards I could calculate the three averages by hand, write the four steps in R without a template and name what the data cannot show, and all 35 findings of the last round are settled. I do not approve it yet because of one sentence in the explainer. The rule that the odds ratio 'serves the comparison with other logistic models' contradicts the lesson of the same section and sends a user of logistic regression into the comparison that 8.0 and 4.8 warn against; a few words repair it, and nothing else has to change before a learner sees the package. The 15 minor findings are sentences that I read twice, a field in experiment 3 that contradicts its text, a wrong count of coefficients, the order of the case, and two places with too little to think about. For the method reviewer: please look at the sentence on the odds ratio, at the advice on causes of the exposure, and at the comparison of the gaps of 0.9, 0.8 and 0.2 points with the effects in the case.",
+      "content": "17317e058d9d6b4ee97c0669a333bd6421c80297915cf3bb64790fbea9ca41b2",
+      "approach": "I read changes.diff in full (13 files, 74 hunks), then each changed passage in its place and the 16 open findings. I answered the four changed quiz questions (1, 3, 9 and 13) before I opened the key, and read the other 12 with the key to see whether a change should have reached them. I ran the practice as one script, second_route.R, toy.R and the script for own data, once with the data of the practice and once with a made-up survey of 1,200 people that has empty cells and a rare category. I compared the model of the page with the 11 reference cases, played experiments 3 and 4 in a browser up to the result, and looked at five pictures. About 30 numbers in changed passages were recalculated, and all of them agree. For question 9, I tried with the data of the practice what its interval leaves out (400 repetitions for each of three procedures). I rebuilt the version before the changes to compare the amount of text. I opened no web page, so I compared statements with claims.json and not with the sources.",
+      "verdict": "All 16 open findings are solved, and the explainer, the case and the practice are clearer than before. One change brings a new serious problem: question 9 of the quiz now has two true options, and the key rejects one of them although its own feedback confirms it. I therefore do not approve this version; a new wording of this question solves it. The ten minor findings are small gaps that the changes brought or left. For the other roles: the rule on comparing odds ratios has no link to a source, claim C35 speaks of selection bias where the case speaks of people who drop out, and I could not check the sections and pages of the textbook (S1) or the article by VanderWeele (S18).",
       "approved": false
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "1f2186414d58d33255e7f37a7b2632bf7d5dd71fa0b0be818256190b3698a463",
-      "approach": "I read package.json, the explainer, the toy (page and toy.R), the case, the quiz without its key, the practice with tasks, solutions, script for own data and second route, tutor.md and the 45 claims in full. I formed my judgement before I opened changes.diff, earlier-ratings.json and the earlier findings. I answered all 16 questions before I looked at the key, and all 16 answers agree. I recalculated every number of the town, of the FDA example, of the quiz (with its 22 typical errors) and of the further tasks in the briefing. In a browser, I played the 4 experiments and the 3 open tasks of the toy, experiment 1 with the keyboard alone, and compared the page and toy.R with the reference (90 values in 10 cases, no difference). I ran the practice as one flat script with my own solutions (6 checked values), reproduced all 26 typical errors of the tasks, ran the second route for the intervals, and ran the script for own data in 6 variants. Then I read the diff (2,050 lines) and checked the answers to the 43 earlier findings one by one. I looked at 9 of the author's pictures and at my own pictures of experiments 3 and 4. I tried every correction that I propose with a number.",
-      "verdict": "The package can be used: it leads from one decision of a town through four steps, three averages and four conditions to a methods section and a script for own data, with predictions, contrasts and decreasing support in the right order. All 43 earlier findings are settled, the three serious ones included, and every question and task has one defensible answer. No new finding is serious; 19 are minor. The first two that I would correct are in the toy and came with the last changes: in experiment 3, a field contradicts the text, and in experiment 4, 'nothing is confounded' stands beside differences of −20.0 and −40.0. One point belongs to the role for correctness as well: the explanation of the last task counts 18 coefficients, and R shows 19.",
-      "approved": true
+      "content": "17317e058d9d6b4ee97c0669a333bd6421c80297915cf3bb64790fbea9ca41b2",
+      "approach": "I read changes.diff and the 19 open findings first, then each changed passage of the 13 files in its place. In a copy, I ran the practice as a flat script with the solutions in place, the script for own data in 3 versions, second_route.R and toy.R, calculated the 99 reference values of the toy with the model of the page, and played experiments 3 and 4 in a browser. For Q9, I simulated which uncertainty the described interval leaves out (1,000 repetitions for each of 4 procedures). I tested the two new comments on positivity with data, and ran the code that I propose as a solution. I looked at 4 pictures, 3 of the toy and 1 of the app. changes.diff shows the key of the changed questions, so my answers to them were not blind. Not checked: the original sources, because this folder contains none, and the parts without changes, for which I rely on the earlier round.",
+      "verdict": "The changes solve the 19 open findings, and most of them make the package better: the weights and the product now come with the numbers of the town, experiment 3 shows the truth beside the report, and the practice starts with recall. I do not approve this version for one reason: the new question Q9 marks a true statement as wrong, so it has two defensible answers, and one replaced option solves this. Of the 14 minor findings, three matter most, because they state something that does not hold: the −6.0 with 20 per cent of visits in experiment 3, 'other confounders' that change odds ratios 'without any bias' in the explainer, and the command for two confounders that leaves empty cells out of its output. For the other roles: 'Empty cells and NA count as missing' in the script for own data does not hold for quoted empty cells (\"\"), which fwrite() and write.csv() produce, and the case turns the 'selection bias' of C35 into people who drop out.",
+      "approved": false
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "1f2186414d58d33255e7f37a7b2632bf7d5dd71fa0b0be818256190b3698a463",
-      "approach": "I solved the quiz before opening the key; all 13 marked answers agree with mine. I checked all 45 statements against 13 sources that I opened: S7, S8 and the data table S12 in the folder, S1 (free versions of 2019 and 2024), S3, S5, S9, S10, S11, S14, S15, S16 (publisher's page) and S17 on the web. I ran toy.R, all 12 worked steps, the 3 solutions, the script for own data alone in an empty session, and second_route.R in a copy: no message, and all results agree with reference.json and tasks.json. I ran the script for own data with 10 further settings and files. I recalculated the numbers with my own code in Python, R and Node, including 90 toy values, 6 expected values, 26 slips of the tasks, 22 slips of the quiz and a bootstrap of 2,000 samples. I repeated the preparation of the data file from S12, searched for corrections and newer guidance, and looked at pictures of the app. Limits: S2, S4 and S6 could be read as abstracts only. The version of S1 of 19 August 2026 was not opened, because its address leads to a host outside my search results. The PubMed page of S16 did not open, so I read the abstract at the publisher. I judged the figure from its code and the pictures and did not open it in a browser. The form of this report shows the earlier findings from the start; I opened changes.diff and earlier-ratings.json after I had written down my own findings.",
-      "verdict": "Not approved, because of one serious finding: the script for own data reads blank cells in columns with words as an answer, reports no missing values, and turns missing yes/no outcomes and exposures into 'no'. The correction is one argument, which I tested. The rest is strong: every calculated number in the explainer, case, toy example and quiz is right, all 29 earlier findings are settled, and the 13 minor findings can be solved with a sentence or a source each. C6, C23 and C35 need a changed wording, note or place. Every statement has at least one source that I could open; for a complete check I would still need the full texts of S2, S4 and S6 and the version of S1 that the page numbers refer to.",
+      "content": "17317e058d9d6b4ee97c0669a333bd6421c80297915cf3bb64790fbea9ca41b2",
+      "approach": "I read changes.diff (13 files) and the 14 open findings first, then every changed passage with the text around it. The diff shows the keys of the four changed quiz questions, so I answered these questions again from quiz.md and tested each option on its own. With my own base R code, I recalculated all changed numbers of the explainer, the case, the practice and the tasks. I ran the whole practice with its three solutions, the script for own data and second_route.R in empty sessions, each without a message; all 491 printed numbers agree with results/practice/printed.txt. I compared the 99 reference values of the toy example in R and in JavaScript. I ran the script for own data with eleven more versions of the data file, and tested its comments on rare categories and empty cells with files made for this purpose. I compared C50 with the text of S18, C26 with the abstract of S8, and the advice on odds ratios with S7. On the web, from addresses that a search had shown, I checked C23 (S3), C30 and C35 (S9), and C51 and the sections and pages of chapter 13 (S1, version of 2019). One more page with notes on this book did not help. I could not open the version of 2026 of S1, and I judged the toy example by its code, its model in Node and the pictures, without a browser.",
+      "verdict": "Not approved yet, because two serious points stand in changed passages. The script for own data still counts unknown outcomes as 'no' if an empty cell stands in quotation marks, as fwrite() and write.csv() save an empty text, and the new version of Q9 marks an answer as wrong that is true. Thirteen of the 14 earlier findings are settled, all changed numbers agree with my calculation, and the new sources support the new statements. Eight minor points are quick to solve, among them the advice on comparing odds ratios, which does not hold for the odds ratio of g-computation itself. For the reviewer of the teaching: the last table of the case compares the dietary study with randomised trials, and these now stand in an optional part.",
       "approved": false
     }
   ],
@@ -32,44 +32,44 @@
     {
       "artifact": "explainer",
       "criterion": "clarity",
-      "rating": 2,
-      "reason": "Nearly everything can be followed at the first reading. The figure has its key in the sentence before it, the interval, the weights and the two predictions for each person are explained before they are used, and I got -12 points, an odds ratio of 4.8 and 33 per cent from the text alone. One sentence does harm: under 'Which measure fits?', the odds ratio 'serves the comparison with other logistic models', directly after 8.0 and 4.8 for the same patients. I could not reconcile the two, and nothing later limits the sentence. Two smaller places cost a second reading: 'can have the same effect' in 'A second opinion', and exchangeability, consistency and positivity in the formula box, three sections before they are explained. Missing for a 3: a limit to the sentence on the odds ratio."
+      "rating": 3,
+      "reason": "Everything can be followed at the first reading, and the sentence that did harm is gone: odds ratios are now to be compared only between models with the same confounders. The headers of the first table say which group was admitted, the table on coefficients carries the numbers of the town (−5, and −5 − 10 × 0.4 = −9), which I could recalculate, and the box on the g-formula says when to read its last paragraph. The interval, the weights and the two predictions for each person are explained before they are used, and −12 points, an odds ratio of 4.8 and 33 per cent follow from the text alone. One place is still weaker: the rule on odds ratios does not name their kind, although 8.0 and 4.8 in the paragraph above rest on the same confounder."
     },
     {
       "artifact": "toy",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Heading, block labels, average lines and the dashed outlines with their key can be read without guessing in all six tabs. Numbers that would give the answer away are replaced by question marks, and a note says which town the figure shows before the button is pressed. The hatched block in experiment 3 is explained below the figure. Inputs out of range fall back to the last value, and 'no data' appears where a group is empty. One contradiction remains: in experiment 3, the text says that visits do nothing in good health, and the field shows a risk of 5 per cent with visits."
+      "reason": "Heading, block labels, average lines and the dashed outlines with their key can be read without guessing. Numbers that would give the answer away are replaced by question marks, and a note says which town the figure shows before the button is pressed. The contradiction in experiment 3 is gone: the field shows 10 per cent, as the text says, and the outline above the hatched block (10 against 5.6 per cent) shows the error at a glance. The new label has a weakness. 'The truth' also stands above the observed risks of a town in which 20 per cent of the people in good health were visited (27.5, 18.0 and 9.5 in place of 35.0, 16.7 and 18.3). A sentence in brackets explains the outline, so the figure can be used."
     },
     {
       "artifact": "case",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "People, period, worlds and units stand before the numbers, a note on unrounded risks explains why 2.1 / 2.5 is not 0.86, and the four steps are named one by one for the study. All four checks can be answered from the text: 39 and 3 to 4 deaths, positivity, and 36.0, 9.9 and 26.1. Two places are weaker. I did not know what to conclude from gaps that 'are not small beside' the effects, and the sample sentence for the newspaper claims to name both worlds and leaves out the usual diet."
+      "reason": "People, period, worlds and units stand before the numbers, now with the size and the mean age of each cohort in the table. A note on unrounded risks explains why 2.1 / 2.5 is not 0.86, and the four steps are named one by one for the study. The gaps of 0.9, 0.8 and 0.2 points now come with a conclusion, and the sample sentence for the newspaper names both worlds. All four checks can be answered from the text: 39 and 3 to 4 deaths, positivity, the sentence, and 36.0, 9.9 and 26.1. Two small places remain: HPFS and NHS are no longer spelled out, and the sample sentence leaves out the assumption on people who drop out, which is new in the list above it."
     },
     {
       "artifact": "quiz",
       "criterion": "clarity",
-      "rating": 3,
-      "reason": "All 16 questions can be understood from the package, and each has one defensible answer: my 13 closed answers agree with the key, and my three texts reach 3 to 4 of 4, 5 of 5 and 4 of 4 points with the rubrics. The table of question 1 now has four different headers, and question 10 says that it expects an interval and a check. The one option that I read twice is the right one of question 3, 'because nobody changes the world'."
+      "rating": 2,
+      "reason": "Fifteen of the 16 questions have one defensible answer. The new headers in the table of question 1 and the new words in question 3 can be read at once, and I had −9.5 and the right options of 3, 9 and 13 before I opened the key. Question 9 is the exception. The right option says that the interval leaves out the uncertainty of the model, and a rejected option says this of the uncertainty of the outcome. Both are true. With the yes/no outcome of the practice, the standard error is 0.19 points if the model is fitted once and 2.56 with all steps, and it is again 2.56 if only the outcomes are drawn anew. The feedback of the rejected option confirms that this uncertainty is missing. Missing for a 3: a question 9 with one true option."
     },
     {
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Each block has a comment on its purpose, the grammar of data.table stands before its first use, and cut(), copy(), floor(), update() and fifelse() are explained where they appear. The plot can be read: all labels on the axes, a title that separates points and lines, a legend. The numbers of the text appear in my output or in second_route.R. Four small flaws remain: 'They are older' points to the wrong group, the text counts 18 coefficients where R shows 19, 'all people who smoke' comes after the averages were limited to 1,629 people, and 'any table' is said of a script that stops at a rare category."
+      "reason": "Each block has a comment on its purpose, the grammar of data.table stands before its first use, and cut(), copy(), floor(), update(), numeric() and fifelse() are explained where they appear. The four flaws of the earlier round are gone: the older people are named, 19 coefficients, 804 and 183 women are right, 'all 1,629 people' fits the section before, and the comment on empty cells includes rare categories. I ran everything, and the numbers of the text appear in my output or in second_route.R. Three new gaps are small: a count is asked for as step 0 and has no code in the hints or the solution, the question on the direction gets a number and no reason, and the limit for surveys stands below the script."
     },
     {
       "artifact": "explainer",
       "criterion": "level",
       "rating": 3,
-      "reason": "The text starts from percentages in a table and from regression, both known. It lets the learner calculate the effect in the visited people before it calls it ATT, and the formula and changing exposures stand in optional boxes. One new idea comes at a time up to the end; 'A second opinion' is down to weighting and one sentence on doubly robust methods. Only the advice on variables asks for more than the learner has: it reports that some authors add the causes of the exposure and does not say what to do."
+      "reason": "The text starts from percentages in a table and from regression, both known. It lets the learner calculate the effect in the visited people before it calls it ATT, and the formula, the weights of the town and changing exposures stand in optional boxes. The new box on weights can be checked by hand: 120 people count 5 times and stand for 600. The advice on variables now says what to do with a variable that influences only the exposure. It does not say what to do if one is unsure about this, which is the usual case in an own analysis."
     },
     {
       "artifact": "toy",
       "criterion": "level",
       "rating": 3,
-      "reason": "The town, its 1,000 people and its risks are those of the explainer, and each experiment changes one thing: who is visited, over whom the average runs, which model, which outcome. The labels 'With a product' and 'Without a product' connect the switch to regression. Everything can be followed by hand: I had -3.0, -8.6 and 0.18 before I pressed the buttons. Experiment 3 has the densest text (a third town, a supposed effect, the true difference and another model in four sentences) and stays manageable."
+      "reason": "The town, its 1,000 people and its risks are those of the explainer, and each experiment changes one thing: who is visited, over whom the average runs, which model, which outcome. The labels 'With a product' and 'Without a product' connect the switch to regression. Everything can be followed by hand: −3.0, −8.6, −40 and 0.18 need no more than a pencil. Experiment 3 has the densest text (a third town, a supposed effect, the true difference and another model in four sentences) and stays manageable."
     },
     {
       "artifact": "case",
@@ -81,97 +81,97 @@
       "artifact": "quiz",
       "criterion": "level",
       "rating": 3,
-      "reason": "The 11 questions of the first session go from calculation (1 and 4) over the choice of population, measure and variables (2, 5, 16, 6 and 7) to writing (8 and 10). Question 3 needs the idea behind step 2 and cannot be answered by recall. The wrong options are errors from daily work, such as taking a ratio for a number of cases. Hints lead to the next thought and leave the answer open. The weights of question 15 are now explained in the explainer."
+      "reason": "The 11 questions of the first session go from calculation (1 and 4) over the choice of population, measure and variables (2, 5, 16, 6 and 7) to writing (8 and 10). Question 3 needs the idea behind step 2 and cannot be answered by recall. Question 9 now asks for the gap in a procedure that an article could describe, in place of a list that can be recalled. Most wrong options are errors from daily work, such as taking a ratio for a number of cases. Hints lead to the next thought and leave the answer open. The weights of question 15 are explained in the explainer, now also with the numbers of the town."
     },
     {
       "artifact": "practice",
       "criterion": "level",
       "rating": 3,
-      "reason": "Worked steps of 2 to 14 lines of code suit somebody who uses regression and is still learning to code. The tasks climb: one difference and two conditions, then two blanks, then all four steps without a template, with three hints and feedback for ten typical errors. I estimate 8 minutes for the last one, mostly for the long formula, which can be copied. The script for own data is a jump (70 lines of code), but only its first lines have to change: a yes/no outcome and an exposure in words worked at once."
+      "reason": "Worked steps of 2 to 14 lines of code suit somebody who uses regression and is still learning to code. The tasks climb: one difference and two conditions, then two blanks, then all four steps without a template, with three hints and feedback for ten typical errors. I estimate 8 to 10 minutes for the last one, mostly for the long formula, which can be copied, and for the new count, which can also be read from the table of the section on positivity. The script for own data is a jump (72 lines of code), but only its first lines have to change: a yes/no outcome and an exposure in words worked with one line more."
     },
     {
       "artifact": "explainer",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The first paragraph asks for a decision, the table turns the result round, and the last section answers the councillor with 48, 42 and 90 admissions. Four checks in about 2,000 words ask for a calculation, a prediction, the correction of a report and a way out of an empty cell. The odds ratio of 4.8 is asked for before it is shown. The methods paragraph and the five questions lead to the learner's own work. After the last check come two short sections (about 190 words) and the close without a question, which is short enough."
+      "reason": "The first paragraph asks for a decision, the table turns the result round, and the last section answers the councillor with 48 and 42 admissions. Four checks in about 2,000 words ask for a calculation, a prediction, the correction of a report and a way out of an empty cell. The odds ratio of 4.8 is asked for before it is shown. The methods paragraph and the five questions lead to the learner's own work. After the last check come two short sections (about 180 words), closed boxes and the close without a question, which is short enough."
     },
     {
       "artifact": "toy",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "Every experiment asks for a prediction before the controls open, and three challenges let the learner build a situation; the first took me three tries. Experiment 3 is the strongest: I had to think about what the model borrows, and -8.6 against a true -6.0 stays in mind. Experiment 4 is the weak one: the explainer has asked the same question a few minutes before, so I answered from memory. Missing for a 4: a new question in experiment 4."
+      "reason": "Every experiment asks for a prediction before the controls open, and three challenges let the learner build a situation. Experiment 3 is the strongest: one has to think about what the model borrows, and −8.6 against a true −6.0 stays in mind. Experiment 4 no longer repeats the question of the explainer. It asks which of the two measures stays the same, so the learner compares the difference and the odds ratio with the same numbers. Missing for a 4: the rule behind experiment 4 has been read a few minutes before (differences are averages, odds ratios are not), and its question allows two readings."
     },
     {
       "artifact": "case",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "Advice on food and deaths in cohorts are close to the learner's work, and the text questions the study where others would praise it. Four checks in about 1,000 words ask for a calculation, a condition, a transfer to a hospital with another mix, and a better sentence for a newspaper. The last one is the best, and it stands behind the part that may wait."
+      "reason": "Advice on food and deaths in cohorts are close to the learner's work, and the text questions the study where others would praise it. Four checks in about 1,050 words ask for a calculation, a condition, a better sentence for a newspaper, and a transfer to a hospital with another mix. The sentence for the newspaper is the best of them. It now stands at the end of the first study, where everybody meets it, and no longer behind the part that is optional."
     },
     {
       "artifact": "quiz",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The situations change from question to question: falls, an insurer, blood pressure, a trial, a city, school meals, a new drug, green neighbourhoods, night work. Two questions of the first session ask for sentences that the learner can use at work, a letter to authors and a methods section. Each wrong option and each typical error has feedback that says where the thought went wrong. Question 1 repeats the calculation of the explainer with new numbers, which is right for a start."
+      "reason": "The situations change from question to question: falls, an insurer, blood pressure, a trial, a city, school meals, a new drug, green neighbourhoods, an article with a bootstrap, night work. Two questions of the first session ask for sentences that the learner can use at work, a letter to authors and a methods section, and question 9 now lets the learner judge a procedure. Each wrong option and each typical error has feedback that says where the thought went wrong, apart from the one option of question 9. Question 1 repeats the calculation of the explainer with new numbers, which is right for a start."
     },
     {
       "artifact": "practice",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "A real question with a surprise: the difference grows after adjustment, and the learner predicts the direction first. In the third task, the learner writes all four steps alone, and the last check asks for sentences of a results section. Between the check on the coefficient and the first task, six worked steps follow each other without a question (about 380 words and 43 lines of code). There I only ran code and read. The step without age is where a prediction would fit best."
+      "reason": "A real question with a surprise: the difference grows after adjustment, and the learner predicts the direction first. The practice now starts with the four steps from memory, asks for the direction before the step without age, and asks before the bootstrap which steps have to be repeated. The longest stretch without a question is down from six worked steps to four (copies, average, fit, older people). In the third task, the learner counts and writes all four steps alone, and the last check asks for sentences of a results section. Missing for a 4: the new questions stand as the last sentence of a paragraph and not as checks, so a quick reader passes over them."
     },
     {
       "artifact": "package",
       "criterion": "pace",
       "rating": 3,
-      "reason": "My estimates against the stated minutes: explainer 25 and 25, toy 17 and 16, case 11 and 12 (with the second part 14 and 17), quiz 29 and 27 for the 11 questions of the first session, practice 51 and 45. All differ by less than a third (0 to 18 per cent). They rest on counted words (about 1,970, 1,060, 790, 1,840 and 2,370, with answers, explanations and code comments) and on time for thinking, code and output. The package ends when the goals are reached. The first session of about 80 minutes is longer than the hour that the learner asked for; the open points say so, give a reason and name what can wait."
+      "reason": "My estimates against the stated minutes: explainer 25 and 25, toy 17 and 16, case 12 and 12 (with the second part 15 and 17), quiz 29 and 27 for the 11 questions of the first session, practice 54 and 45. All differ by a fifth or less. The amount of text has hardly changed since the last round: 11 words more in the explainer and one closed box, 35 more in the case, 22 in the first session of the quiz, and about 130 in the practice with its comments and explanations. The new questions of the practice add about three minutes. The package ends when the goals are reached. The first session of about 80 minutes is longer than the hour that the learner asked for; the open points say so clearly now, give a reason and name what can wait."
     },
     {
       "artifact": "explainer",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The text starts from the decision of the council and a guess, lets 26 against 18 per cent turn round in a table, gives the four steps with both worlds calculated (170 and 260 admissions), and only then asks the learner to calculate alone (the 400 visited people, −12 points). The formula comes after the numbers and is optional. What is missing for a 4: the row on the linear model with a product in 'What the coefficient says' is stated and never calculated, although Q4 asks for it."
+      "reason": "The text starts from the decision of the council, lets 26 against 18 per cent turn round in a table, gives the four steps with both worlds calculated (170 and 260 admissions), and only then asks the learner to calculate alone (the 400 visited people, −12 points). The formula comes after the numbers and is optional. The gap of the last round is closed: the row on a linear model with a product now contains the town (−5 in good health, −5 − 10 × 0.4 = −9 for all), and the sentence below explains both numbers, so Q4 is prepared. What is missing for a 4: 'Which measure fits?' packs three rules into short sentences without an example, and the reason that it gives for the rule on odds ratios is hard to follow."
     },
     {
       "artifact": "toy",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "An introduction to the figure, four experiments with one new idea each (lots, population, empty cell, odds ratio) and three open tasks without guidance. The controls rest until a prediction is made; I confirmed this in the browser. Open task 1 now accepts 62 pairs of whole numbers, so it rewards thinking. toy.R starts with one row per person and the four steps. Weaker: in experiment 3, the learner has to keep the true value in mind, because the figure does not draw it."
+      "reason": "An introduction to the figure, four experiments with one new idea each (lots, population, empty cell, odds ratio) and three open tasks without guidance. The controls rest until a prediction is made. Experiment 3 now draws the true risk of 10 per cent above the hatched 5.6, so the learner sees the error and no longer has to remember the truth. Experiment 4 asks which of two numbers stays the same, which sets the difference directly against the odds ratio. What is missing for a 4: in experiment 3, the name 'The truth' also stands for observed numbers that this town does not have."
     },
     {
       "artifact": "case",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The part goes from a question of public interest to a table, to a calculation (39 deaths among 1,000 men), to the four steps in a study over 20 years, to two checks of the assumptions with a judgement of their size, and to a second example. The last check asks for a sentence of one's own. For a 4, the second example would need real data: the advice of the FDA is real, the numbers that the learner calculates with are invented, as the text says openly."
+      "reason": "The part goes from a question of public interest to a table, to a calculation (39 deaths among 1,000 men), to the four steps in a study over 20 years, and to two checks of the assumptions with a judgement of their size. The new sentences say why gaps of 0.9 points do not carry over to the effects and which effect needs most care. The sentence for a newspaper now belongs to the main part, so nobody who leaves out the optional part misses it. For a 4, the second example would need real data: the advice of the FDA is real, the numbers that the learner calculates with are invented, as the text says openly."
     },
     {
       "artifact": "quiz",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The order leads from a calculation with a new table (Q1) through the population (Q2) and typical slips (Q3 to Q5) to the conditions (Q6 to Q8) and a methods section (Q10). Hints go from a question to the set-up to a parallel case, for example in Q1 and Q4. Q4 is the one jump: it asks for an average effect from a formula with a product, and the first calculated example of this stands in the practice, which comes later."
+      "reason": "The order leads from a calculation with a new table (Q1) through the population (Q2) and typical slips (Q3 to Q5) to the conditions (Q6 to Q8), an interval that leaves something out (Q9) and a methods section (Q10). Hints go from a question to the set-up to a parallel case, for example in Q1 and Q4. The jump of Q4 is gone, because the explainer now calculates the average effect from a product with the town. The two hints of Q9 lead to the step that the authors did not repeat, without naming it. For a 4, the feedback of Q9 would have to agree with its marking, see the finding on assessment."
     },
     {
       "artifact": "practice",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "A complete example with headings named after the four steps comes first, then three blanks in the first task, two in the second, and only the names of the steps in the last one, so the support decreases as it should. I ran everything as a flat script from top to bottom, and the text agrees with the output. Weaker: between the two copies and the interval, six worked steps follow each other in which the learner only runs and reads."
+      "reason": "A complete example with headings named after the four steps comes first, then three blanks in the first task, two in the second, and only the names of the steps in the last one, so the support decreases as it should. I ran everything as a flat script from top to bottom, and the text agrees with the output. The long stretch of running and reading is now broken by two questions, before the model without age and before the bootstrap. Weaker: 'The first model gives these people 3.4 kg' is one half of a contrast whose other half stands in the output, and no code calculates it."
     },
     {
       "artifact": "explainer",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Prior knowledge from public health is used (age-standardised rates, confounding). Contrasts carry the ideas: three averages in one table, and an odds ratio of 8.0 in both halves against 4.8 for all. Typical misreadings are named and resolved: half the odds as half the risk, the average person, a number for people without data. Figure and text show the same numbers. 'A second opinion' describes the weights without an example, although the town would give one in a sentence."
+      "reason": "Prior knowledge from public health is used (age-standardised rates, confounding). Contrasts carry the ideas: three averages in one table, and an odds ratio of 8.0 in both halves against 4.8 for all. Typical misreadings are named and resolved: half the odds as half the risk, the average person, a number for people without data. The weights of 'A second opinion' now have an example with the town in a closed box. I recalculated it (5, 1.43, 1.25 and 3.33, averages of 17 and 26 per cent), and it shows that both routes lead to the same two worlds. For a 4, the opening would ask for a guess again: 'Make a guess' was taken out, and 'Would you agree?' alone is easily read over."
     },
     {
       "artifact": "toy",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Each experiment asks for a prediction, repeats it in the answer and gives the reason. Two states stand side by side as blocks, outlines and columns of the table. The wrong options are real expectations, for example the same effect for the others as for the visited. In experiment 3, the comparison is not the helpful one: −8.9 against −8.6 looks as if the empty cell changed nothing, and the true −6.0 stands in the text only."
+      "reason": "Each experiment asks for a prediction, repeats it in the answer and gives the reason. Two states stand side by side as blocks, outlines and columns of the table. The wrong options are real expectations: in experiment 4, that the odds ratio behaves like the difference. The comparison in experiment 3 is the helpful one now, −6.0 beside −8.6. It needs two corrections: with the model on screen, 20 per cent of visits give −6.5 and not the −6.0 of the text, and the observed half compares this town with another one."
     },
     {
       "artifact": "case",
       "criterion": "teaching_practice",
       "rating": 4,
-      "reason": "Nearly equal ratios (0.85 and 0.86) stand beside 39 and 3 or 4 prevented deaths among 1,000, which shows in one step why a report needs both risks. Cohort and trial are compared condition by condition, and the four steps are recalled and matched with a harder method. Four checks in about 900 words let the learner calculate, judge and write, and the last one corrects a typical headline with people, period, interval and conditions. I would show this part to colleagues as a model of critical reading."
+      "reason": "Nearly equal ratios (0.85 and 0.86) stand beside 39 and 3 or 4 prevented deaths among 1,000, which shows in one step why a report needs both risks. Cohort and trial are compared condition by condition, and the four steps are recalled and matched with a harder method. Four checks let the learner calculate, judge and write. The one with the headline has moved to the main part, and its example now also names the usual diet as the other world and the condition that diet was measured well. I would show this part to colleagues as a model of critical reading."
     },
     {
       "artifact": "quiz",
@@ -183,229 +183,229 @@
       "artifact": "practice",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Strong contrasts come from one data set: the model without age (3.0 in place of 3.5 kg), people over 64 (0.5 kg), and a second method (3.4 kg). The comparison with the textbook lets the learner check the own result. Feedback names the cause of each of the 26 typical errors. Only the first check asks for a prediction, although the step without age and the bootstrap suit one as well, and the session starts without recall."
+      "reason": "Strong contrasts come from one data set: the model without age (3.0 in place of 3.5 kg), people over 64 (0.5 kg, against 3.4 kg with the first model), and a second method (3.4 kg). The session now starts with the four steps from memory and asks for two predictions, as the last round suggested. The comparison with the textbook lets the learner check the own result, and feedback names the cause of each typical error. Weaker: the two predictions get no answer in words, so a learner who expected a larger effect without age does not find out why it is smaller."
     },
     {
       "artifact": "explainer",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "One town carries the text from the first line to the methods paragraph, and the opening question now gets its answer with all three averages: 48, 42 and 90 admissions, which I recalculated. Each section prepares the next, and all numbers agree with the toy, the quiz and the briefing. The abbreviations ATE, ATT and ATU are introduced in 'Whose effect?' and return in no other section and no other part that the learner sees."
+      "reason": "One town carries the text from the first line to the methods paragraph, and the opening question gets its answer with 48 and 42 admissions; the 90 for everyone stand in the box with both worlds. ATE, ATT and ATU now return in the first task of the practice and in the comments of the script. The new numbers (−5, −10, 0.4, −9 and the four weights) agree with the first table, the toy and the briefing. One new sentence does not fit the rest: 'other confounders change them without any bias' contradicts the definition of a confounder in 'Why a model?'."
     },
     {
       "artifact": "toy",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Town, words and numbers are those of the explainer, and page, toy.R and reference agree in all 90 values. Two details have disagreed since the last changes: in experiment 3, a field shows a risk of 5 per cent where the text supposes 10, and in experiment 4, the text calls nothing confounded beside a figure with −20.0 and −40.0. I stay with a 3, because neither detail changes a result, a marked answer or the message of the experiment; both need a correction of one line."
+      "reason": "Town, words and numbers are those of the explainer. The model of the page and toy.R agree with the reference in all 99 values of the 11 cases. The two disagreements of the last round are gone: the field shows the 10 per cent that the text supposes, and 'both worlds contain the same people' has taken the place of 'nothing is confounded'. A new detail does not fit: the text calls −6.0 the result with 20 per cent of visits, and the page shows −6.5 if the learner sets this. I stay with a 3, because the reported −8.6, the marked answer and the message of the experiment are right, and one clause solves it."
     },
     {
       "artifact": "case",
       "criterion": "coherence",
-      "rating": 4,
-      "reason": "The four steps and the four conditions of the explainer return under the same names, 'six goals' and 'usual diet' are used throughout, and the drug is called invented in both parts. I compared every number of the part with the claims C13 and C30 to C38, the explainer and the briefing and found no difference. The sentence on the check with injuries fits the table of the explainer, which says that the data cannot show missing confounders."
+      "rating": 3,
+      "reason": "The four steps and the four conditions of the explainer return under the same names, 'six goals' and 'usual diet' are used throughout, and the changed numbers agree with C30 to C33 (cohorts, gaps of 0.9, 0.8 and 0.2 points, 32 to 49 deaths from the interval). I lower the rating from 4 to 3 for one effect of the change: the second part is now called optional, and the closing table 'What carries each result' stands behind it without a mark, although its column on trials and the words 'the guidance' need that part."
     },
     {
       "artifact": "quiz",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "The questions use the terms of the explainer (two worlds, simple comparison, averaged over), all 16 pointers lead to a section that exists and fits, and the numbers agree between question, options, feedback and explanation; I recalculated all of them. Two wordings disturb: the table of Q1 has two names for the same kind of share, and the right option of Q3 uses 'world' in an idiom with another meaning."
+      "reason": "The questions use the terms of the explainer (two worlds, simple comparison, averaged over), and the changed ones point to sections that exist and fit. Q1 has parallel headings now ('Fell, with course' and 'Fell, without course'), and the right option of Q3 says plainly that everybody keeps their own exposure. The feedback of Q13 names the same examples as its new source C51. One slip is new: the explanation of Q9 speaks of 'all four steps' and lists others than the explainer, with drawing people as the first and without the copies."
     },
     {
       "artifact": "practice",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Sections carry the names of the four steps, objects have telling names (everyone, nobody, effect), and text, printed output, tasks.json and second route agree. The two ways of forming an interval are now explained in both places. One new number does not agree with the output: the explanation of the last task counts 18 coefficients, and coef() shows 19."
+      "reason": "Sections carry the names of the four steps, objects have telling names (everyone, nobody, effect), and text, printed output, tasks.json and second route agree. The new numbers of the last explanation are right: 19 coefficients, 804 women, 183 of whom had stopped, 10 and 2 women with more than 40 cigarettes, and 18.6 points without them, which I reproduced with glm() and with second_route.R. One file was left behind by the change: solutions.R has no line for the new step 0 of the last task."
     },
     {
       "artifact": "explainer",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The figure has a text alternative with its numbers and its message, a sentence before it explains height, width and line, and the blocks carry the words 'good' and 'poor'. Sentences are short, and people are named by what matters here, without judgement. In the first table, two columns have the same name ('Admitted'), so a reader who hears the table cannot tell them apart."
+      "reason": "The figure has a text alternative with its numbers and its message, a sentence before it explains height, width and line, and the blocks carry the words 'good' and 'poor'. The two columns with risks in the first table now have different names ('Visited: admitted', 'Not visited: admitted'), so a reader who hears the table can tell them apart. Sentences are short, and people are named by what matters here, without judgement. For a 4, the two new sentences on odds ratios would have to be clear for readers whose first language is another one: 'They' can stand for the confounders or for the odds ratios."
     },
     {
       "artifact": "toy",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "I went through experiment 1 with the keyboard alone, and the focus moves to the answer. A description in words follows each state of the figure, left and right block are named in both designs, guessed values are hatched, and the fields are grouped with a legend. So nothing depends on colour or on the mouse. One flaw: in experiment 3, the description reads out a risk for '0 people', which the text calls unobserved."
+      "reason": "A description in words follows each state of the figure, left and right block are named in both designs, guessed values are hatched, and the fields are grouped with a legend, so nothing depends on colour or on the mouse. The earlier round went through experiment 1 with the keyboard alone. One flaw is left from then: in experiment 3, the description still reads out a risk for '0 people in good health', now 10 per cent, which the text calls unobserved. It also does not mention the dashed outline, which carries the message of this experiment since the change; the table gives the two results."
     },
     {
       "artifact": "case",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "There is no figure, the tables are short with clear headings, and groups are named by sex, age and study. The answer to the last check gives a precise description of the people. The first paragraph asks much of a reader whose first language is not English: one sentence of 44 words holds three cohorts, three abbreviations and six numbers."
+      "reason": "There is no figure, the tables are short with clear headings, and groups are named by sex, age and study. The sentence of 44 words is gone. Numbers of people and ages now stand in the first column of the table, where the reader needs them, and the picture of the app shows that the table stays readable. The shortening went one step too far: HPFS, NHS and NHS II stand without the names of the cohorts, and in British English NHS is the National Health Service."
     },
     {
       "artifact": "quiz",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "Questions are short, come from everyday public health, and need neither colour nor pictures. People are described with respect (older people who took part, patients under 75). In the picture of the app, the table of Q1 is readable now. Its headings 'Share with a fall' and 'Falls among them' differ for the same kind of number, which slows a reader down."
+      "reason": "Questions are short, come from everyday public health, and need neither colour nor pictures. People are described with respect (older people who took part, patients under 75). The table of Q1 now has headings that differ in the group only, so a reader sees at once which shares belong together. For a 4, Q9 would have to be easier to take in: one sentence of 27 words holds drawing, averaging and the standard deviation, and the learner has to keep all of it in mind to find the missing step."
     },
     {
       "artifact": "practice",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The plot has a text alternative with numbers and message, separates the groups by symbol and line type, and shows the label −4 to which the text refers. The column on race has a clear and respectful note. Comments explain even small signs such as ! and |. Three functions come without a word, although the learner asked for full comments: numeric(), formula() and exp()."
+      "reason": "The plot has a text alternative with numbers and message, separates the groups by symbol and line type, and shows the label −4 to which the text refers. The column on race has a clear and respectful note. numeric(), formula() and exp() now have their half line, and 'stopped although this was unlikely' says directly what the idiom hid. Comments explain even small signs such as ! and |. For a 4, four functions in the script for own data need a word as well: sapply(), setdiff(), intersect() and rank()."
     },
     {
       "artifact": "quiz",
       "criterion": "assessment",
-      "rating": 3,
-      "reason": "Each of the 16 questions has one defensible answer; I answered all of them before I saw the key. All 40 options have their own reason, the wrong ones stem from real misunderstandings, and the right option is the longest in only 2 of 10 questions. Q8, Q10, Q14 and Q15 test judgement and planning, and the keys for the points match what the questions ask. For a 4, Q9 would have to test more than recall of one sentence, and the right option of Q3 needs a clear wording."
+      "rating": 2,
+      "reason": "Q9 is new in this round and has two defensible answers. Its option 'The uncertainty of the outcome, because predictions contain no observed values' is marked as wrong and is true. A simulation with the data of the practice shows that nearly all of the uncertainty that the described interval leaves out comes from the outcome (2.4 of 2.5 points), and the feedback of this option says that it is missing as well. The idea of the new question is good, because it tests judgement in place of recall and gives G4 a core question. The other changed questions (Q1, Q3, Q13) have one defensible answer each and are clearer than before, and for the unchanged ones I rely on the earlier round, which found the same. All 40 options have their own feedback, and Q8, Q10, Q14 and Q15 test judgement and planning. What is missing for a 3: one option of Q9 has to be replaced before a learner sees it."
     },
     {
       "artifact": "practice",
       "criterion": "assessment",
       "rating": 3,
-      "reason": "Three tasks with six checked values, each with one defensible answer. My own solutions agree with the expected values and the second route, and I reproduced all 26 typical errors; each feedback names the real cause. Task 1 now tests the choice of the population, and the last one the four steps without a template. No task lets the learner check a condition, although the last one uses the very group in which the one-sided cells lie."
+      "reason": "Three tasks with six checked values, each with one defensible answer. In my run, the solutions and the second route give the expected values. Task 1 tests the choice of the population, and the last one the four steps without a template. It now also lets the learner check a condition: step 0 counts the women with more than 40 cigarettes a day, the group with the one-sided cells, and the explanation says what follows. This count is neither checked nor shown in the solution or the hints, so a learner who cannot write it gets two numbers and no code."
     },
     {
       "artifact": "package",
       "criterion": "alignment",
       "rating": 3,
-      "reason": "All four goals can be observed, and each is taught, practised and tested. G2 now has a rule for the choice of the measure and a core question for it (Q16). G3 is tested up to judgement (Q8, Q13), and in R it is only shown. The wishes are met: flat and commented code with data.table, short sentences, no dashes as punctuation, open points. The longer time (80 and 45 minutes in place of 60 and 30) is explained with a reason, and the parts that can wait are named."
+      "reason": "All four goals can be observed, and each is taught, practised and tested. G2 has a rule for the choice of the measure and a core question for it (Q16). G3 is tested up to judgement (Q8, Q13), and in R the learner now counts a thin group in the last task. G4 has gained a core question on the judgement of an analysis (Q9), which needs one better option. The wishes are met: flat and commented code with data.table, short sentences, no dashes as punctuation in the changed texts either, and open points. The longer time (80 and 45 minutes in place of 60 and 30) is explained with a reason, and the parts that can wait are named."
     },
     {
       "artifact": "package",
       "criterion": "focus",
       "rating": 3,
-      "reason": "The scope is one exposure at one point in time, with four exclusions and their reasons, and six follow-up topics that continue the path. Boxes that go further are closed and marked with minutes, and I found no section without a goal. One limit is missing from the list: exposures with several levels or on a scale. The script refuses them, and only the briefing of the tutor names this."
+      "reason": "The scope is one exposure at one point in time, with five exclusions and their reasons, and six follow-up topics that continue the path. The limit that was missing is there now: exposures with several levels, with the way forward (one world for each level). Boxes that go further are closed and marked with minutes, and the second part of the case is marked as optional. What is missing for a 4: sampled areas and survey weights are a limit of the script, and the list of exclusions does not name them, although surveys are common data in public health research."
     },
     {
       "artifact": "package",
       "criterion": "transfer",
       "rating": 3,
-      "reason": "The explainer says when the coefficient is enough, which average and which measure answer which question, and ends with a methods paragraph and five questions. The practice adds a results paragraph and a script for own data. I ran the script as delivered, with a yes/no outcome and no product, with two products, with numbers only, with categories only, and with a text exposure, where it stops with a clear message. It leaves out the average over the unexposed, which a ministry needs."
+      "reason": "The explainer says when the coefficient is enough, which average and which measure answer which question, and ends with a methods paragraph and five questions. The practice adds a results paragraph and a script for own data, which now gives the effects in the exposed and in the unexposed. I ran it as delivered (3.44 and 3.55 kg), with a yes/no outcome without a product, and with missing cells. Weaker: the new command for two confounders leaves an empty cell out of its output where a 0 would help, and for surveys the text no longer names a way."
     },
     {
       "artifact": "package",
       "criterion": "self_regulation",
       "rating": 3,
-      "reason": "The package asks for a guess at the start, a prediction before each experiment, answers to 11 check questions and confidence before each quiz answer. All 16 questions name the section to go back to, five wait for a later session, and the open points say what stays uncertain. The practice now says what to do after a break. Weaker: the second session does not ask what the learner still remembers of the four steps."
+      "reason": "The package asks a question at the start, for a prediction before each experiment, for answers to 11 check questions and for confidence before each quiz answer. All 16 questions name the section to go back to, five wait for a later session, and the open points say what stays uncertain. The second session now starts with the four steps from memory. Weaker: the two new predictions in the practice have no answer in words with which the learner could compare their own."
     },
     {
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 3,
-      "reason": "tutor.md names eleven misunderstandings, each with a question or prompt and a response, six explanations that differ from the text, the numbers of all experiments, typical errors of the practice and clear limits. I recalculated its further tasks for the toy (0.0, −7.5, +5.0, −1.6 and −25.8), and they are right. With nothing else in hand, I would miss one of the four conditions: the defined exposure is not mentioned, although Q8, Q13, the case and the practice ask about it."
+      "reason": "tutor.md names twelve misunderstandings, each with a question or prompt and a response, six explanations that differ from the text, the numbers of all experiments, typical errors of the practice and clear limits. The defined exposure, which was missing, now comes first, with C51 and the ways of stopping. The numbers on experiments 3 and 4 agree with the changed page. Weaker: the entry on confounders knows the order in time and not the new rule of the explainer on variables that influence only the exposure, and the question on the body mass index is the first hint of Q13, which belongs to a later session."
     },
     {
       "artifact": "explainer",
       "criterion": "correctness",
       "rating": 3,
-      "reason": "All numbers, the g-formula with its derivation, the table on coefficients and the figure agree with my own calculation. One sentence lacks a condition: in the box 'The average person', the claim that both predictions agree in a linear model without curves fails if the model contains a product of two confounders (0.25 against 0.34 in my example with two yes/no confounders). With this condition, I would give 4."
+      "reason": "The changed numbers are right: the row with the product, the weights 5, 1.43, 1.25 and 3.33 with 17 and 26 per cent, and the 48 and 42 admissions. The box on the average person now names both conditions; with a product of two confounders I get 0.32 against 0.36, and with a product of exposure and confounder no gap. One changed sentence goes too far: that odds ratios can be compared only between models with the same confounders holds for the coefficient and not for the odds ratio of g-computation (0.61 in three models whose coefficients are 0.61, 0.56 and 0.50). With this limit, I would give 4."
     },
     {
       "artifact": "toy",
       "criterion": "correctness",
       "rating": 3,
-      "reason": "The model, 90 reference values in R and JavaScript, 20,000 random states, all numbers in the texts and the three tasks under 'Your turn' are right; I tested the tasks with right and wrong states. In experiment 3, the figure contradicts its own text: visits are said to do nothing in good health, which is a risk of 10 per cent, and the field next to the figure shows 5."
+      "reason": "The model, all 99 reference values in R and JavaScript, and the numbers in the changed texts of experiments 3 and 4 are right, and the field for the risk with visits now agrees with the text. The new comparison in experiment 3 is called 'The truth', although three of its nine rows and the outlines in the two observed columns belong to another town: 27.5, 18.0 and 9.5 in place of 35.0, 16.7 and 18.3. With a fitting name, I would give 4."
     },
     {
       "artifact": "case",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "I compared every number with Table 4, the abstract and the Results of the article and with Table 1 of the guidance, and recalculated 39, 3 to 4, 36.0, 9.9 and 26.1. The eight goals, the six on foods and the invented drug are now described as in the sources. The list of assumptions follows the Discussion of the article and is incomplete against its Methods; I treat this under evidence."
+      "reason": "I recalculated the changed numbers (gaps of 0.9, 0.8 and 0.2 points, 39 deaths with 32 to 49) and compared sizes, ages and risks of the cohorts with the article. The sentence on the gaps is now right: an error that both worlds share cancels in part, so it does not carry over one to one. The list of assumptions agrees with the Methods, and the last answer describes the people as the study chose them. The numbers of the second part are unchanged."
     },
     {
       "artifact": "quiz",
       "criterion": "correctness",
-      "rating": 4,
-      "reason": "I solved all 16 questions before opening the key. The 13 marked answers agree with mine, each choice question has one defensible option, and I recalculated all numbers, tolerances and the 22 slips with their feedback. Q3 holds exactly: in my test, the mean predictions with the own exposure equal the observed shares to 12 decimals. The feedback texts criticised before (Q1, Q13, Q15) are now right."
+      "rating": 2,
+      "reason": "Q1, Q3 and Q13 are right after their changes, and 12 questions are unchanged. The new version of Q9 has two defensible options: the interval leaves out the uncertainty of the coefficients (marked as right) and with it the chance in the outcomes (marked as wrong). In my test, the procedure of the question gives a standard error of 0.2 points, the complete bootstrap 2.4, and new outcomes for the same people alone 2.5. The feedback of the option says itself that this part is missing."
     },
     {
       "artifact": "practice",
       "criterion": "correctness",
       "rating": 2,
-      "reason": "All printed numbers, 6 expected values, 26 slips and all intervals agree with my own calculation. The script for own data is wrong for a common kind of file: blank cells in columns with words are read as an answer, the count of missing values shows 0, and the proposed line for yes/no columns turns missing outcomes into 'no' (serious finding). Smaller: 18 in place of 19 coefficients and 830 in place of 804 women in the last task."
+      "reason": "All changed numbers agree with my own calculation: 3.4 kg for people over 64 under the first model, 19 coefficients, 804 and 183 women, 10 and 2 women with more than 40 cigarettes, 18.6 points without them, and 3.55 kg for the unexposed. Blank cells without quotation marks now count as missing. An empty text in quotation marks does not, against the new comment: the script then reports 0 missing outcomes in place of 63 and 25.9 in place of 27.1 per cent, without a message (serious finding)."
     },
     {
       "artifact": "package",
       "criterion": "correctness",
       "rating": 3,
-      "reason": "Goals, prerequisites, scope and follow-up topics contain no wrong statement, and all numbers in tutor.md agree with my calculation, among them 5.1, -1.6, -25.8 and 3.68. The first open point is not exact: the versions of the textbook differ by 14 pages in chapter 13 and not by a few, and sources.json says that the book replaces the article of 1986 for exposures that change over time, although these chapters were not read."
+      "reason": "The first open point is now exact: seven places of chapter 13 lie 14 pages lower in the version of 2019. The entry of S1 is corrected, the new item on exposures with several levels is right, and the changed passages of tutor.md agree with the package. One sentence of tutor.md is not right, and the new comment in the practice repeats it: samples that miss a rare category run through, and the message on new levels has another cause. With this corrected, I would give 4."
     },
     {
       "artifact": "explainer",
       "criterion": "evidence",
       "rating": 3,
-      "reason": "I found 26 of the 28 statements that the explainer uses at the stated place. C6 says 'or' where the cited article says 'and', C23 names two sections that do not contain the reasons, the second position on the choice of variables (C26) rests on a side remark in S8 and leaves out its later version, and the sentence that many readers take the odds ratio for a risk ratio has no source. The dispute on conditional and marginal odds ratios is now presented fairly."
+      "reason": "The four points raised before are solved: C6 has its note, C23 names the right section of S3, C26 keeps to the abstract of S8, and the sentence on risk ratios claims less. C50 reports S18 correctly, and the explainer shortens it: the article discards only a variable that is known to act through the exposure alone, calls such knowledge hard to have, and otherwise keeps causes of the exposure. The locator of C50 also names a section that the article does not have."
     },
     {
       "artifact": "toy",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The town is recognisable as an example, assumptions about it are introduced with 'Suppose that', and every explanation follows from numbers that I recalculated. The general sentences agree with sources of the package: randomisation balances on average (C37), g-computation balances what is in the model (C16), the odds ratio for all lies closer to 1 (C12, C14), and an empty cell is filled by extrapolation (C18)."
+      "reason": "The town stays recognisable as an example, and assumptions about it are introduced with 'Suppose that'. The changed explanations follow from numbers that I recalculated. Their general sentences agree with sources of the package: the odds ratio for all lies closer to 1 (C12, C14), g-computation averages the risks first (C2), and an empty cell is filled by extrapolation (C18)."
     },
     {
       "artifact": "case",
       "criterion": "evidence",
-      "rating": 3,
-      "reason": "C13, C30 to C34 and C36 to C38 are supported at the stated places, and the contradiction of 12.6 and 12.9 per cent is named openly. One sentence reports the source incompletely: the case counts three assumptions, while the Methods of the article list no selection bias as well (C35)."
+      "rating": 4,
+      "reason": "I found both additions in the article: the exclusion of people with diabetes, cardiovascular disease or cancer in the Methods and Table 2 (C30), and the assumption of no selection bias, with people who drop out or return incomplete questionnaires, in the Methods (C35). Observed risks, risks under the usual diet, the negative control and the cautious reading of the authors agree as well. The contradiction of 12.6 and 12.9 per cent stays named in the open points."
     },
     {
       "artifact": "quiz",
       "criterion": "evidence",
-      "rating": 3,
-      "reason": "The answer keys rest on statements that I found in the sources, with one gap: the reason behind the key of Q13, that different ways of losing weight have different consequences for survival, has no source, and the linked C16 only says that an exposure has to be defined. S1 uses the same example in sections 3.4 and 3.5. Q15 now agrees with C21."
+      "rating": 4,
+      "reason": "The gap of Q13 is closed. C51 cites section 3.4 of S1, and in the version of 2019 this section names exercise, diet, smoking and surgery as ways to a body weight, with different consequences for mortality. The key of Q9 rests on C20, which says that the bootstrap repeats the complete procedure. The statements behind the other questions are unchanged."
     },
     {
       "artifact": "practice",
       "criterion": "evidence",
       "rating": 3,
-      "reason": "The data, the model and the results are those of the textbook (C40 to C43), C44 and C46 are reproducible with my own code, and the limit of 10 kg is now called arbitrary. The advice on sampled households and survey weights after the last script has no source, although it decides the result for anybody who analyses a health survey."
+      "reason": "The advice on sampled households and survey weights, which had no source, is gone, and the text names the limit of the script. The statement on people over 64 rests on numbers that I reproduced. What is missing for 4: C41 gives the right pages for the result of the textbook and a wrong section. In the version of 2019, the result and its interval close section 13.3 and do not stand in 13.4."
     },
     {
       "artifact": "explainer",
       "criterion": "method_rigour",
       "rating": 4,
-      "reason": "The table under 'What has to hold' connects each condition with the town and says whether data can show it. The condition 'if health is the only confounder' stands at the 90 admissions and again at the 48 in the summary. The interval is limited to chance, the effect in the visited is separated from the empty cell, and a strong difference between two methods is called a warning. I found no result that goes beyond its design."
+      "reason": "The changed passages keep their limits. 'If health is the only confounder' stands at the 48 admissions in the summary, the interval covers chance only, and the effect in the visited is separated from the empty cell. The new box shows with numbers that weighting and g-computation answer the same question, and a strong difference between them is called a warning. I found no result that goes beyond its design."
     },
     {
       "artifact": "toy",
       "criterion": "method_rigour",
       "rating": 3,
-      "reason": "Experiment 3 now asks for the reported number against a known truth, which shows the danger of extrapolation better than before, and the introduction says that chance is left out. The value of 5 per cent in the field weakens this lesson, because it makes the result of the model look nearly right."
+      "reason": "Experiment 3 now sets the reported number beside the true one, and the field no longer contradicts the text, so the danger of extrapolation is clear. Experiment 4 asks for both measures at once, which shows better than before that only one of them stays the same. The observed rows under 'The truth' differ from those of the report, which blurs the sentence that the data look the same either way."
     },
     {
       "artifact": "case",
       "criterion": "method_rigour",
       "rating": 3,
-      "reason": "Positivity, the fit of the models with the size of the gaps, the negative control and the defined exposure are discussed, and the last check gives a sentence with people, worlds, period, interval and conditions. Missing is who these people were: the study excluded everybody with diabetes, cardiovascular disease or cancer at the start."
+      "reason": "The text now says whom the study took, lists all assumptions, and no longer sets the gaps of the models directly against the effects. The last answer gives the two worlds, the period, the interval and the kind of people. Its conditions are not complete: the one on people who drop out, new in the list above, is missing, although the answer says that the conditions are named."
     },
     {
       "artifact": "quiz",
       "criterion": "method_rigour",
       "rating": 4,
-      "reason": "Q1 names its assumption, Q7, Q8 and Q13 ask for conditions, Q9 limits the interval to chance, Q11 limits the answer to confounders that are in the model and described well, and Q14 asks for the reason why an effect does not carry over. Units, signs and decimals are stated in all number questions, and tolerances fit the rounding."
+      "reason": "Q1 names its assumption, Q7, Q8 and Q13 ask for conditions, Q11 limits the answer to confounders that are in the model and described well, and Q14 asks for the reason why an effect does not carry over. The new Q9 connects an interval with the steps that were repeated, which asks for more than a list of steps, and its explanation limits the interval to chance. Its second true option is rated under correctness."
     },
     {
       "artifact": "practice",
       "criterion": "method_rigour",
       "rating": 3,
-      "reason": "Missing outcomes, selection, self-report, empty combinations, fit in older people, an omitted confounder and the vague exposure each have a place, which is more than most tutorials offer. Two sentences go further than the data: the model sentence for a report speaks of 100 people who smoke in general, without condition or interval, and the first model 'would mislead' about older people, although the interval runs from -2.2 to 3.2 kg."
+      "reason": "The sentence for a report now speaks of people like those in the study and names its condition, 'could mislead' fits the wide interval, and the last task starts with the count of a thin group and says for whom the answer holds. In the script for own data, the line for two confounders at once does not show an empty cell, although it stands there for this purpose."
     },
     {
       "artifact": "toy",
       "criterion": "code_transparency",
       "rating": 4,
-      "reason": "toy.R runs from top to bottom in an empty session without a message. It starts with one row per person and the four steps, so a learner sees the method before the tables for all cases. Each block has a comment with the reason, functions such as dcast(), fcase() and melt() are explained, the numbers 600 and 400 are named, and all 90 values agree with reference.json. The JavaScript model is commented in the same way and loads nothing from outside."
+      "reason": "toy.R runs from top to bottom in an empty session without a message. The new case follows the pattern of the others, and all 99 values agree with reference.json. The script starts with one row per person and the four steps, each block has a comment with its reason, and functions such as dcast(), fcase() and melt() are explained. In the page, the changed line that draws the outlines is shorter and clearer than before."
     },
     {
       "artifact": "practice",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "All steps, the three solutions, the script for own data alone and second_route.R run without a message, and names and comments let a colleague follow each line. The lines that made the data file reproduce it exactly. Two comments in the script for own data, on the number of missing values and on who leaves the analysis, do not hold for columns with words; see the serious finding under correctness."
+      "reason": "All steps, the three solutions, the script for own data and second_route.R run without a message. New comments explain numeric(), exp() and the three averages ATE, ATT and ATU, and the new column for the unexposed fits the text. What is missing for 4: the solution of the last task has no code for the new step 0, and two new comments in the script for own data promise something that the code does not do."
     },
     {
       "artifact": "package",
       "criterion": "depth",
-      "rating": 3,
-      "reason": "The reasoning goes from one table to the same people in two worlds, to regression, odds ratios, the bootstrap and the formula, and the box now shows at which step each condition is needed. Limits have examples: the empty cell, people over 64, the model without age. Weighting, doubly robust methods and the g-formula over time are named. Missing for 4: the explainer does not say that a model without products forces the averages over everyone, exposed and unexposed to be equal."
+      "rating": 4,
+      "reason": "The gap named before is closed: the explainer says that a linear model without products assumes equal averages. New are the weights of the town with numbers and the reason why the gaps of a model do not carry over to an effect. The reasoning goes from one table to the same people in two worlds, to regression, odds ratios, the bootstrap and the formula, and each limit has an example. The advice on comparing odds ratios is rated under correctness and not counted twice."
     },
     {
       "artifact": "package",
       "criterion": "responsibility",
-      "rating": 3,
-      "reason": "The data are public-use data of the NCHS, the terms (statistics only, no identification, S11 and its user agreement) are stated, no direct identifiers are in the file, and the MIT licence of causaldata allows the copy. I found no long quotation, and the comment on race is careful. Effects are mostly worded with their condition; the sentence that tasks.json offers for a report lacks it."
+      "rating": 4,
+      "reason": "The sentence that tasks.json offers for a report now names the people and the condition, which was the open point before, and the text on surveys names a limit in place of advice without a source. Unchanged are the public-use data of the NCHS with their terms, a file without direct identifiers, the licence that allows the copy, and the careful comment on race. I found no long quotation in the changed passages."
     }
   ],
   "findings": [
@@ -1487,7 +1487,7 @@
       "severity": "serious",
       "finding": "Place: section 'What the coefficient says', paragraph 'Which measure fits?', last sentence: 'The odds ratio serves the comparison with other logistic models'. Problem: this is the only rule in the package for when to use an odds ratio, and it recommends what the paragraph above has just ruled out. With the numbers of the text: for the same patients and the same risks, a logistic model with the biomarker gives 8.0 and one without it 4.8 (I fitted both). Whoever compares these two models by their odds ratios concludes that the drug works better in one study. The odds ratio from g-computation (4.8) cannot be set beside the coefficients of adjusted models either. I read the sentence twice and could not reconcile it with 'both are right'. Why it matters: the learner works with logistic regression and will put odds ratios next to published ones that rest on other confounders. Goal G2 asks for the measure that fits a question. Toy and quiz say that a report should name the kind of odds ratio, and nowhere that models with other confounders cannot be compared. The sentence has no source, and the title of source S7 ('Making apples from oranges', on different covariate sets) names this very problem. I call it serious because it is a rule for daily work that is wrong as a general rule, and the learner cannot notice this. The paragraph is new in this round. Solution: limit the sentence, for example 'Odds ratios can be compared only between models with the same confounders, and many readers take them for risk ratios.' As far as I know the literature, samples from different populations are a second limit; I could not check this here.",
       "resolution": "Changed. The sentence now reads: 'Compare odds ratios only between models with the same confounders, since other confounders change them without any bias. They are easily taken for risk ratios.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F109",
@@ -1497,7 +1497,7 @@
       "severity": "minor",
       "finding": "Place: section 'A second opinion', the sentence 'A few people with very large weights can have the same effect.' Problem: in a text about effects, 'the same effect' reads first as the effect of the exposure. Meant is that such weights can also drive the two results apart. Why it matters: I read it twice, and the right option of question 15 builds on this sentence. Solution: 'A few people with very large weights can also drive the two results apart.'",
       "resolution": "Changed as proposed.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F110",
@@ -1507,7 +1507,7 @@
       "severity": "minor",
       "finding": "Place: box 'The g-formula', last paragraph. Problem: exchangeability, consistency and positivity carry the derivation, and they are explained three sections later, in 'What has to hold'. The first line of the box points to 'the conditions below' without a name. Why it matters: whoever opens the box where it stands meets three terms without a meaning and cannot follow the only derivation of the package. Solution: start the paragraph with 'The three conditions are explained in \"What has to hold\". Read this paragraph afterwards.', or put it into a box below that table.",
       "resolution": "Changed. The last paragraph of the box starts with the advice to read it after 'What has to hold'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F111",
@@ -1517,7 +1517,7 @@
       "severity": "minor",
       "finding": "Place: section 'Why a model?', the clause 'and some authors add the causes of the exposure'. Problem: it puts a second position beside the result of the simulation study and gives no advice. Take a variable that influences only who gets visited, such as the distance to the nurses' office: I do not know whether it belongs in the model. Why it matters: this is the first decision in an own analysis (goal G4). Solution: say what to do, for example 'A variable that influences only the exposure can stay out, because it adds noise and no protection. If you are unsure whether it also influences the outcome, put it in.' I know this advice from the literature on the choice of confounders and could not check it here, so it needs a source. Without one, leave the clause out.",
       "resolution": "Changed. The text now gives the advice of VanderWeele (2019), which I read in full (S18, C50): a variable that influences only the exposure stays out, because it can make bias from missing confounders worse. C26 keeps the result of the simulation study only.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F112",
@@ -1527,7 +1527,7 @@
       "severity": "minor",
       "finding": "Place: experiment 3, field 'Risk with visits, %' for good health. Problem: the text says 'Suppose that visits do nothing for them', so their risk with visits is 10 per cent. After the button, the field shows 5, and the hidden description of the figure also says 5 per cent. Why it matters: whoever looks for the truth in the fields finds 5. With 5, the true difference would be -9.0, and -8.6 would look like a smaller benefit than the true one, which turns the message round. Solution: set this field to 10 in the state after the button. I tried it: the result stays -8.6, because nobody is in this group. The page could even use this: 'Change this field, and the result stays the same.'",
       "resolution": "Changed. The state after the button now has a risk with visits of 10 per cent, and the comparison is the truth: −6.0 points and 10 per cent (dashed), the result if 20 per cent of the people in good health had been visited. The outline above the hatched block shows the error.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F113",
@@ -1537,7 +1537,7 @@
       "severity": "minor",
       "finding": "Place: experiment 4, 'How large is the odds ratio for all 1,000 people?'. Problem: the second check of the explainer, which is new in this round, has asked the same and given the answer. I chose 'Closer to 1' from memory. Why it matters: a prediction without doubt teaches little, and what is new here, the same -40 points in both groups and for all, comes only in the explanation. Solution: ask for the contrast, for example 'Which of the two numbers stays the same for all 1,000 people: the difference of -40 points, the odds ratio of 0.11, both, or none?'",
       "resolution": "Changed. The question asks which of the two numbers stays the same for all 1,000 people.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F114",
@@ -1547,7 +1547,7 @@
       "severity": "minor",
       "finding": "Place: last check, the sample sentence on 1,000 male health professionals. Problem: the answer says that the sentence names 'the two worlds'. It names one, the six goals. The other one, the usual diet in which some goals are already reached, is missing. It also lists two of the three assumptions of the authors and leaves out that diet was measured without error. Why it matters: this is the model for the learner's own reports, and naming the comparison is the first lesson of the package. Solution: 'had kept to six dietary goals in place of their usual diet, an estimated 39 fewer of them (32 to 49) would have died within 20 years, provided that diet was measured well, the models are right and no important confounder is missing.'",
       "resolution": "Changed as proposed, with the usual diet and the third assumption.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F115",
@@ -1557,7 +1557,7 @@
       "severity": "minor",
       "finding": "Place: 'Is it an effect?', first bullet, last sentence: gaps of 0.9, 0.8 and 0.2 points 'are not small beside effects of 3.9, 2.6 and 0.35'. Problem: the sentence compares an error in the level of one world with a difference between two worlds, and stops there. The same models predict both worlds, so a part of the gap can cancel. If the models were 4 per cent too high in both worlds, 3.9 points would become about 3.8 and not 3.0. Why it matters: I took the sentence to mean that a quarter of the effect may be error, and I would read such a check in my own study in the same way. Solution: add what follows, for example 'Such a gap does not carry over one to one, because the same models predict both worlds. It says that the models are rough, so a small effect such as 0.35 needs most care.'",
       "resolution": "Changed. The text says that the gaps do not carry over one to one, that they show how rough the models are, and that the effect of 0.35 needs most care.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F116",
@@ -1567,7 +1567,7 @@
       "severity": "minor",
       "finding": "Place: order of the sections. Problem: the introduction says that the second part can wait, and the stated 12 minutes leave it out. The last section, 'What carries each result', stands behind it and needs it: one of its columns is about trials and speaks of 'the guidance'. The check on the newspaper sentence belongs to the first study and comes last. Why it matters: whoever follows the advice stops before the best exercise of the case, which trains goal G4, or reads a column without its background. The heading of the second part does not say that it is optional either. Solution: move the newspaper check to the end of 'Is it an effect?', and add '(optional, 5 minutes)' to the heading 'What an authority asks of trials', as the boxes of the explainer do.",
       "resolution": "Changed. The check on the newspaper stands at the end of 'Is it an effect?', and the heading of the second part begins with 'Optional, 5 minutes'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F117",
@@ -1577,7 +1577,7 @@
       "severity": "minor",
       "finding": "Place: question 3, right option: 'The simple comparison again, because nobody changes the world'. Problem: 'to change the world' is a common phrase with another meaning, so the option can be taken for a joke. What it means, that each person keeps the exposure that was observed, has to be worked out. The wording is new in this round. Why it matters: the learner should choose by the idea and not stumble over the words. Solution: 'The simple comparison again, because everybody keeps their own exposure'.",
       "resolution": "Changed: '... because everybody keeps their own exposure'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F118",
@@ -1587,7 +1587,7 @@
       "severity": "minor",
       "finding": "Place: explanation of the first task, second paragraph: 'those who had stopped would have gained 0.9 kg, the others 1.9 kg. They are older, so they would have gained less in either world.' Problem: 'They' points to the group named last, 'the others', which gained more. Why it matters: read in this way, the sentence contradicts the numbers before it, and I had to go back. Solution: 'The people who had stopped are older, so they would have gained less in either world.'",
       "resolution": "Changed in both places: 'The people who had stopped are older', and 'The first model gives these people 3.4 kg. So it serves a question about all 1,629 people, and could mislead in a question about older ones.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F119",
@@ -1597,7 +1597,7 @@
       "severity": "minor",
       "finding": "Place: explanation of the third task, 'The model for them has 18 coefficients'. Problem: length(coef(model_women)) gives 19, because R counts the constant. The sentence before it names 830 women, of whom 191 had stopped, while the model has learned from the 804 with a second weight, of whom 183 had stopped. Why it matters: a learner who compares the number with the output looks for an error in the own code. Solution: '19 coefficients with the constant', and 'learns from 804 women, of whom 183 had stopped'.",
       "resolution": "Changed. The explanation says 19 coefficients with the constant, learned from the 804 women with a known second weight, of whom 183 had stopped.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F120",
@@ -1607,7 +1607,7 @@
       "severity": "minor",
       "finding": "Place: text after the step with model_age: 'So the first model serves a question about all people who smoke, and would mislead in a question about older ones.' Problem: the section 'Who is missing?' has just limited the averages to these 1,629 people. The text also does not say what the first model gives for the 92 people over 64. It is 3.4 kg (I calculated it), against 0.5 kg from the second model. Why it matters: with an interval from -2.2 to 3.2 kg alone, the learner cannot see why the first model would mislead. Solution: 'a question about all 1,629 people', and 'For the people over 64, the first model would give 3.4 kg.'",
       "resolution": "Changed in both places: 'The people who had stopped are older', and 'The first model gives these people 3.4 kg. So it serves a question about all 1,629 people, and could mislead in a question about older ones.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F121",
@@ -1617,7 +1617,7 @@
       "severity": "minor",
       "finding": "Place: 'Your own data', first sentence, 'The script works for any table with one row per person'. Problem: it stops if a category is rare and one of its people has no outcome. I added a region with five people, two with and three without the exposure, one of them without a second weight. The table of the script shows no empty cell, and the loop ends at repetition 329 with 'factor region has new levels island'. Why it matters: such categories are common in surveys, the learner is still learning to code, and no comment prepares for the message. I call it minor because the script runs with the data of the practice, the message names the category, and tutor.md knows the answer. Solution: extend the comment on empty cells: 'Combine categories with few people as well. Otherwise a sample can miss one of them, and R stops with \"new levels\".'",
       "resolution": "Changed. The comment on empty cells includes rare categories and quotes the message 'new levels'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F122",
@@ -1627,7 +1627,7 @@
       "severity": "minor",
       "finding": "Place: from 'Steps 2 and 3' to 'How certain is it?'. Problem: six worked steps follow each other without a question (about 380 words and 43 lines of code). The best chance for a prediction is given away: 'What if age were missing?' shows 3.0 kg at once, although the first check has prepared the direction. Why it matters: attention drops in the middle of the practice, shortly before the first task. Solution: one check before the step without age, for example 'Will the effect come out larger or smaller than 3.5 kg? Think of the check on age.'",
       "resolution": "Changed. The practice starts with the four steps from memory. Before the step without age, it asks for the direction, and before the bootstrap, which steps have to be repeated.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F123",
@@ -1637,7 +1637,7 @@
       "severity": "minor",
       "finding": "Place: package.json, last open point: 'about 80 minutes and the practice about 45, more than an hour and half an hour'. Problem: this reads first as 'more than an hour and a half'. Meant are the two times that were planned, one hour and half an hour. Why it matters: it is the sentence that explains the length to the learner. Solution: 'This is longer than the planned 60 and 30 minutes, because every main idea comes with a question or a calculation.'",
       "resolution": "Changed as proposed.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F124",
@@ -1647,7 +1647,7 @@
       "severity": "minor",
       "finding": "Experiment 3, after the button: the text supposes that visits do nothing for people in good health, so their risk with visits is 10 per cent and the true difference −6.0. The field 'Risk with visits, %' for good health shows 5, and the description for screen readers says '0 people in good health with a risk of 5 per cent'. With the 5 of the field, the true difference would be −9.0, and the reported −8.6 would look nearly right, which is the opposite of the lesson. The last change added the supposition to the text and left the state as it was. Solution: add withGood: 10 to `after.now` of this experiment. I tried it with the model of the page: −8.6 and 5.6 per cent stay the same, because nobody in this group is visited. In the description in words, leave out groups without people.",
       "resolution": "Changed. The state after the button now has a risk with visits of 10 per cent, and the comparison is the truth: −6.0 points and 10 per cent (dashed), the result if 20 per cent of the people in good health had been visited. The outline above the hatched block shows the error.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F125",
@@ -1657,7 +1657,7 @@
       "severity": "minor",
       "finding": "Experiment 4, explanation: 'although nothing is confounded'. The nurses still choose whom they visit (20 and 70 per cent), and the figure beside the text shows a simple difference of −20.0 and −40.0 by g-computation. The simple comparison is confounded here, and a learner who is about to separate confounding from the behaviour of the odds ratio can mix them up again. The sentence itself compares only odds ratios that are free of confounding, so this is minor. The earlier wording was clear, because it spoke of both worlds; the last change cut this part. Solution: 'although both worlds have the same mix of health'. Or let this town draw lots (visitGood and visitPoor 40): I tried it, both differences are then −40.0, and the odds ratios stay at 0.11 and 0.18.",
       "resolution": "Changed: '... although both worlds contain the same people'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F126",
@@ -1667,7 +1667,7 @@
       "severity": "minor",
       "finding": "Experiment 3, comparison: outlines and table set the town with the empty cell (−8.6) beside the first town with the same model (−8.9). This looks as if the empty cell changed nothing. The truth, −6.0 points and a risk of 10 per cent, stands in the text only, so the figure does not show the error that the experiment is about. Solution: take the truth as the comparison, state({ withGood: 10 }), with a label such as 'The truth'. It gives −6.0, and an outline at 10 per cent above the hatched block of 5.6 per cent makes the error visible. For this, the rule that leaves out the outline behind a hatched block has to change, and the outlines belong on the right half only, because the left half of this state shows visits in good health. One more sentence could ask the learner to switch to the model with a product, which gives no result here.",
       "resolution": "Changed. The state after the button now has a risk with visits of 10 per cent, and the comparison is the truth: −6.0 points and 10 per cent (dashed), the result if 20 per cent of the people in good health had been visited. The outline above the hatched block shows the error.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F127",
@@ -1677,7 +1677,7 @@
       "severity": "minor",
       "finding": "'What the coefficient says', second row of the first table: that the coefficient of a model with a product belongs to people whose confounder is 0, and that g-computation gives an average, is stated and never calculated. Q4 asks for exactly this calculation, and the first example (2.56 + 20 × 0.0467) comes in the practice, after the quiz. Solution: one line below the table with the town. In percentage points and with poor health as 1, the linear model is 10 − 5 × visited + 40 × poor − 10 × visited × poor. Its coefficient −5 is the difference in good health, and the average is −5 − 10 × 0.4 = −9, the result of the four steps. I checked this with lm().",
       "resolution": "Changed. The second row of the table contains −5 and −5 − 10 × 0.4 = −9, and a sentence below explains −10 and 0.4.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F128",
@@ -1687,7 +1687,7 @@
       "severity": "minor",
       "finding": "'A second opinion': weighting is described without a number, while most ideas of the explainer come with the town. Q15 and the practice build on it. Solution: one or two sentences with the town. In good health, 20 per cent were visited, so each visited person counts 1 / 0.2 = 5 times, and the 120 stand for all 600. In poor health, each counts 1 / 0.7 = 1.43 times, and the 280 stand for all 400. The weighted average is 17 per cent, as in the world with visits for everyone; the others give 26 per cent (weights 1.25 and 3.33). I calculated this. The learner then sees that both routes lead to the same two worlds.",
       "resolution": "Changed. A closed box calculates the weights 5, 1.43, 1.25 and 3.33 and arrives at 17 and 26 per cent.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F129",
@@ -1697,7 +1697,7 @@
       "severity": "minor",
       "finding": "First table in 'Two worlds': two columns have the same name, 'Admitted'. Whoever hears the table with a screen reader cannot tell them apart, and everybody else has to count columns. The table of Q1 had the same problem and was changed. Solution: 'Admitted, if visited' and 'Admitted, if not visited'.",
       "resolution": "Changed: 'Visited: admitted' and 'Not visited: admitted'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F130",
@@ -1707,7 +1707,7 @@
       "severity": "minor",
       "finding": "'Dietary goals and deaths', first paragraph: the sentence on the three cohorts has 44 words, six numbers and three abbreviations. The reader needs the numbers only beside the results, and the names of the cohorts are hard to keep apart. Solution: name the three cohorts in the sentence, and put the number of people and the mean age into the first column of the table, for example 'Men (HPFS), 32,685 people, aged 57'.",
       "resolution": "Changed. The sentence names the cohorts, and the first column of the table contains the number of people and their age.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F131",
@@ -1717,7 +1717,7 @@
       "severity": "minor",
       "finding": "Q9 belongs to goal G4, to judge an analysis in a report or article, and asks what happens in a bootstrap sample. The right option restates the sentence of 'How certain is the result?' and spells out the four steps, so recall is enough. In the core questions, nothing else under G4 tests judgement; Q15 comes with the refresher, and Q8 is filed under G3. Solution: turn the third option into the question: the authors fitted the model once and averaged its predictions in 1,000 samples of people; what does their interval leave out? The right answer is the uncertainty of the coefficients.",
       "resolution": "Changed. Q9 describes authors who fitted the model once and averaged its predictions in 1,000 samples, and asks what their interval leaves out.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F132",
@@ -1727,7 +1727,7 @@
       "severity": "minor",
       "finding": "Q3, right option: 'because nobody changes the world'. In English, this phrase means that nobody improves or alters the world. That each person stays in the world that was observed is hard to read out of it, above all for readers whose first language is another one, and this is the right option of a core question. The earlier wording was clear and was shortened for its length. Solution: 'because everyone stays in their own world'. The option then has 70 characters, and the others have 60 to 71.",
       "resolution": "Changed: '... because everybody keeps their own exposure'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F133",
@@ -1737,7 +1737,7 @@
       "severity": "minor",
       "finding": "Q1, table: the second column is called 'Share with a fall' and the fourth 'Falls among them', although both contain shares. 'Falls among them' can be read as a number of falls, and the learner has to find out that the two belong together. Solution: parallel headings that differ in the group only, for example 'Fell, with course' and 'Fell, without course'.",
       "resolution": "Changed: 'Fell, with course' and 'Fell, without course'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F134",
@@ -1747,7 +1747,7 @@
       "severity": "minor",
       "finding": "Goal G3 says 'check the conditions'. In R, this is shown ('Both groups at every level?', 'Does the model fit?', 'What if age were missing?') and never done by the learner; no task carries G3. The last task would suit it: all four one-sided combinations that the practice found are women with more than 40 cigarettes a day, and this task analyses the women without a word about them. Of these 12 women, 10 went on smoking and 2 had stopped, and no age group has both. Solution: a step 0 in this task: count the women with and without the exposure by age and cigarettes, and say what follows. The explanation can add that the 818 women with up to 40 cigarettes give 47.8 and 29.6 per cent, again a difference of 18.2 points; I calculated this.",
       "resolution": "Changed. The last task starts with a step 0: count the women with more than 40 cigarettes a day in both groups. The explanation gives 10 and 2, and the result without them (18.6 points). second_route.R contains this calculation.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F135",
@@ -1757,7 +1757,7 @@
       "severity": "minor",
       "finding": "The practice is a session of its own, perhaps days after the explainer, and it starts without recall: the four steps stand ready as headings. From 'Steps 2 and 3' to the interval, six worked steps then follow each other without a question, so the learner runs and reads for a long time. Solution: a first check ('Write down the four steps from memory') and two predictions. Before 'What if age were missing?': will the effect become larger or smaller? The learner can work it out by then, because people who had stopped are older and older people gain less. Before the bootstrap: which of the steps belong inside the loop?",
       "resolution": "Changed. The practice starts with the four steps from memory. Before the step without age, it asks for the direction, and before the bootstrap, which steps have to be repeated.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F136",
@@ -1767,7 +1767,7 @@
       "severity": "minor",
       "finding": "'Your own data', three gaps. The script gives the average over everyone and over the exposed, and leaves out the unexposed, although the ministry of the first task, Q14 and the explainer ask for them. One more entry in step 4, mean((world_1 - world_0)[!was_exposed]), is enough; I tried it, and it gives 3.55 kg with the data of the practice. The check of positivity looks at one confounder at a time: with these data, it shows no empty cell, although the practice itself found four one-sided combinations. A comment with an example for a combination would help. And this part does not say that it stands outside the 45 minutes; only the open points do.",
       "resolution": "Changed. The script gives the effects in the exposed and in the unexposed, a comment shows the table for two confounders at once, and the text says that this part takes about 10 minutes more.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F137",
@@ -1777,7 +1777,7 @@
       "severity": "minor",
       "finding": "Explanation of the last task: 'The model for them has 18 coefficients.' R shows 19, because the constant counts as well, and a learner who looks at coef() will doubt the model or the text. The width of the interval also depends on the 804 women with a known second weight, 183 of whom had stopped, because the model learns from them; 830 and 191 are all women. Solution: '19 coefficients with the constant', and name 804 and 183 as the basis of the model.",
       "resolution": "Changed. The explanation says 19 coefficients with the constant, learned from the 804 women with a known second weight, of whom 183 had stopped.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F138",
@@ -1787,7 +1787,7 @@
       "severity": "minor",
       "finding": "Comments: the learner wants code that is commented in full and is still learning to code. Three functions come without a word: numeric(repetitions) and formula(model) in the bootstrap, and exp() around the coefficient in the second task. Solution: half a line for each: numeric() makes room for the 500 results, formula() takes the formula of step 1, and exp() turns a log odds ratio into an odds ratio.",
       "resolution": "Changed. Comments explain numeric(), the formula of the first model and exp().",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F139",
@@ -1797,7 +1797,7 @@
       "severity": "minor",
       "finding": "Scope: exposures with several levels or on a scale, such as cigarettes per day, are missing from the exclusions. The package covers yes/no exposures only, the script for own data stops at anything else, and the limit is named only in tutor.md, which the learner does not see. In public health research, such exposures are common, so the learner will meet this limit first at work. Solution: one more entry in `excludes` with the reason and a way forward: the same four steps, with one world for each level.",
       "resolution": "Changed. The scope excludes exposures with several levels, with the way forward: one world for each level.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F140",
@@ -1807,7 +1807,7 @@
       "severity": "minor",
       "finding": "tutor.md: none of the eleven misunderstandings concerns the defined exposure (consistency), one of the four conditions. Q8, Q13, the last table of the case and the practice (stopping at once or step by step) ask about it, and it is the condition that a user of regression is least likely to know. Solution: an entry such as 'Any number can be an exposure' with the question 'How would you bring somebody to this value, and would another way have the same result?', and with body mass index and the ways of stopping as examples. The line on experiment 4 should also say that the simple difference is −20.0 there, because the nurses still choose.",
       "resolution": "Changed. The briefing begins with 'Any number can be an exposure'. The line on the simple difference in experiment 4 is left out, because the briefing has reached its limit of words.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F141",
@@ -1817,7 +1817,7 @@
       "severity": "minor",
       "finding": "ATE, ATT and ATU are introduced in the table of 'Whose effect?' and never come back: the toy, the case, the quiz, the practice and its script do without them. At work, the learner meets these names in articles and as arguments of R functions, and a name that is used once is soon lost. Solution: one clause in the explanation of the first task (the clinic needs the ATT, the ministry the ATU), and the abbreviations in the comment of step 4 in the script for own data.",
       "resolution": "Changed. The explanation of the first task names ATT for the clinic and ATU for the ministry, and the comments of the script name all three.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F142",
@@ -1827,7 +1827,7 @@
       "severity": "minor",
       "finding": "Three phrases can be misread, above all by readers whose first language is not English. Explainer, below the figure: that 26 per cent appears twice 'is chance'; the word has a technical meaning in this text, so 'a coincidence' is clearer. Explanation of the first task: 'They are older' follows 'the others 1.9 kg' and seems to mean them; 'Those who had stopped are older' is clear. Practice, 'A second opinion': 'stopped against the odds' is an idiom in a package about odds; 'stopped although this was unlikely' says it directly.",
       "resolution": "Changed in all three places.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F143",
@@ -1836,8 +1836,9 @@
       "criterion": "correctness",
       "severity": "serious",
       "finding": "practice.Rmd, 'Your own data', line `own <- fread(my_file, select = c(my_exposure, my_outcome, my_confounders))`: a blank cell in a column with words is read as an empty text and not as missing (tested with data.table 1.18.6.1; the help page of fread() says otherwise). Three things then go wrong without any message. First, the count of missing values shows 0 for this column, and these people stay in the analysis, although the comment says that they leave it. Second, a confounder such as education gets an extra category without a name. Third, the line that the script proposes for words, `as.numeric(exposure == \"yes\")`, turns a missing exposure or outcome into 0. I wrote the outcome of the second task as yes, no and blank into a CSV file and followed the comments: all 63 people with an unknown second weight counted as people without a large gain, the script reported 0 missing outcomes, and the risk if everyone had stopped was 25.9 in place of 27.1 per cent. With a larger loss to follow-up, the error grows in the same way. Blank cells are what spreadsheets write for missing values, and this script is the part that goes into real research, so a wrong result can end up in a paper without a warning. Solution: add `na.strings = c(\"\", \"NA\")` to fread() and the comment 'Blank cells and NA count as missing'. I tested this: 63 missing outcomes, 27.1 per cent, and unchanged results for the file of the practice.",
-      "resolution": "Changed as proposed: na.strings = c(\"\", \"NA\") and a comment. I repeated the test with yes, no and empty cells: 63 missing outcomes and 27.1 per cent.",
-      "settled": false
+      "resolution": "Changed. After reading the file, a loop turns every empty text into a missing value, and the line for words uses fcase(), so any other word becomes missing. I repeated the test with files that fwrite() and write.csv() had saved: 63 missing outcomes and 210 people with a gain of 10 kg or more, as in the original data.",
+      "settled": false,
+      "reply": "Solved for blank cells without quotation marks: I repeated the test and get 63 missing outcomes and 27.1 per cent. Not solved for an empty text in quotation marks, as fwrite() and write.csv() save it. For such a file, the script again reports 0 missing outcomes and 25.9 per cent, although its new comment says that empty cells count as missing. The details and a tested repair stand in my first finding."
     },
     {
       "id": "F144",
@@ -1847,7 +1848,7 @@
       "severity": "minor",
       "finding": "tasks.json, task own-steps, second paragraph of the explanation: 'The model for them has 18 coefficients' and 830 women, of whom 191 had stopped. R counts 19 coefficients, because coef() contains the constant, and the model rests on the 804 women with a known second weight, of whom 183 had stopped; 830 and 191 belong to the averages. A learner who checks with length(coef(model_women)) or nobs(model_women) finds other numbers. Solution: 'because the model rests on 804 women with a known second weight, of whom 183 had stopped. It has 19 coefficients, with the constant.'",
       "resolution": "Changed. The explanation says 19 coefficients with the constant, learned from the 804 women with a known second weight, of whom 183 had stopped.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F145",
@@ -1857,7 +1858,7 @@
       "severity": "minor",
       "finding": "tasks.json, task large-gain, last paragraph of the explanation: the sentence offered for a report speaks of 100 people who smoke. The two risks are averages over 1,629 people who took part again after about ten years, without survey weights, as the practice itself says under 'Who is missing?'. The sentence names neither this group nor a condition nor an interval, and the learner will copy the pattern; the last check of the case shows how to do it properly. In the same way, practice.Rmd, 'Does the model fit?', says that the first model 'would mislead' about older people, beside an effect that is called very uncertain (-2.2 to 3.2 kg). Solution: 'Among 100 people like those in the study, an estimated 27 would have gained 10 kg or more within about ten years if all had stopped, and 9 if none had, provided that the nine characteristics cover all confounding', and 'could mislead'.",
       "resolution": "Changed. The sentence speaks of people like those in the study and names the condition, and the text says 'could mislead'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F146",
@@ -1867,7 +1868,7 @@
       "severity": "minor",
       "finding": "practice.Rmd, 'Your own data', paragraph after the script: the advice to draw whole areas or households and to use survey weights in the model and in all averages has no source. Health surveys are a common case for this script, so the advice will be used. Solution: name a source, for example Bieler and colleagues 2010, American Journal of Epidemiology 171:618-623, on model-adjusted risks from complex survey data (I read its abstract only). Add that for a yes/no outcome with weights, my_family <- \"quasibinomial\" avoids a warning about numbers that are not whole; the estimates are the same (tested).",
       "resolution": "Changed. Without a source that I could read in full, the advice is gone. The text says what the script assumes, and that a survey with sampled areas, households or weights needs methods for its design.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F147",
@@ -1877,7 +1878,7 @@
       "severity": "minor",
       "finding": "explainer.md, box 'The average person', last sentence: 'In a linear model without curves, both agree.' This also needs a model without products of two confounders. With two yes/no confounders that go together and their product in the model, I get 0.25 for the average person and 0.34 for the population. The learner may use the shortcut in such a model. Solution: 'In a linear model without curves and without products of confounders, both agree.'",
       "resolution": "Changed as proposed.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F148",
@@ -1887,7 +1888,7 @@
       "severity": "minor",
       "finding": "claims.json, C6, linked in 'Whose effect?' and in Q2 and Q14: the text says that the three averages agree if one of two conditions holds. The cited article (S5, Background) names both conditions in one sentence and joins them with 'and'. The text is right, because the formulas in the Methods of S5 weight the same differences with different mixes of confounders, so equal differences or equal mixes are enough. But a learner who follows the link reads something else and cannot tell which version is right. Solution: a note in C6, for example 'The article names both conditions together. Its formulas show that each alone is enough.'",
       "resolution": "Changed. C6 has the note.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F149",
@@ -1897,7 +1898,7 @@
       "severity": "minor",
       "finding": "explainer.md, 'Why a model?', with C26: the clause that some authors add the causes of the exposure rests on one remark in the Introduction of S8, gives no reason, and shows an earlier state of this position. Its own sources are VanderWeele and Shpitser 2011 (Biometrics 67:1406-1413) and VanderWeele 2019 (European Journal of Epidemiology 34:211-219, doi 10.1007/s10654-019-00494-6). The later article leaves out known instruments, that is variables that influence the outcome only through the exposure. S8 itself found no less bias and less power with all variables. Without this, the learner may add variables that only widen the interval. Solution: '... and some authors add the causes of the exposure, apart from those that influence the outcome only through it', with the article of 2019 as a source.",
       "resolution": "Changed. The text now gives the advice of VanderWeele (2019), which I read in full (S18, C50): a variable that influences only the exposure stays out, because it can make bias from missing confounders worse. C26 keeps the result of the simulation study only.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F150",
@@ -1907,7 +1908,7 @@
       "severity": "minor",
       "finding": "Two places where a learner does not find the support. claims.json, C23, names the sections of S3 on the example and on standard regression; the reasons (a part of the effect is blocked, a collider path can open, leaving the variable out confounds) stand in the section 'Assumptions'. explainer.md, 'Which measure fits?', says that many readers take the odds ratio for a risk ratio and gives no source. Solution: correct the locator of C23. For the second place, cite a study of such misreadings, for example Holcomb and colleagues 2001 (doi 10.1016/S0029-7844(01)01488-0, of which I could not read the figures), or write 'and is easily taken for a risk ratio'.",
       "resolution": "Changed. The locator of C23 includes the section on the assumptions, and the sentence on risk ratios reads 'They are easily taken for risk ratios'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F151",
@@ -1917,7 +1918,7 @@
       "severity": "minor",
       "finding": "explainer.md, 'Whose effect?' and 'What the coefficient says': the text does not say that the model can settle this question in advance. A linear model without a product of the exposure with a confounder gives everybody the same difference, so the averages over everyone, the exposed and the unexposed are equal by construction (3.37 kg three times in my test with the data of the practice). A learner who compares them may take this as evidence that the effect is the same for all. The practice touches the point only in the explanation of the first task. Solution: one sentence in 'Whose effect?', for example 'A linear model without products assumes this equality. To find a difference, the model needs products of the exposure with the confounders that may change the effect.'",
       "resolution": "Changed. A sentence below the table says that a linear model without products assumes this equality.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F152",
@@ -1927,7 +1928,7 @@
       "severity": "minor",
       "finding": "case.md, 'Is it an effect?', first sentence, and C35: the text counts three assumptions. The Methods of the article, where the assumptions are stated, also list no selection bias, meaning people who drop out or return incomplete questionnaires. The Discussion names the shorter list. Over 20 years, losses are a real threat, and goal G3 asks the learner to look for such conditions in other reports. Solution: 'The authors name their assumptions: no unmeasured confounding, no selection bias through people who drop out, no measurement error, and correct models', without the number, and the same in C35.",
       "resolution": "Changed in the text and in C35.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F153",
@@ -1937,7 +1938,7 @@
       "severity": "minor",
       "finding": "case.md, sentence with the three cohorts and the answer of the last check: the study took only people without diabetes, cardiovascular disease or cancer at the start (S9, Table 2), and the package does not say so. The last answer claims to name the people, and the package teaches that an effect belongs to its population. Both the risk of death and the benefit can differ in people who are already ill. Solution: add 'without diabetes, cardiovascular disease or cancer at the start' to C30, to the sentence with the cohorts and to the answer of the last check.",
       "resolution": "Changed in C30, in the sentence with the cohorts and in the answer ('healthy men').",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F154",
@@ -1947,7 +1948,7 @@
       "severity": "minor",
       "finding": "toy/index.html, experiment 3 'An empty cell', state `now` in `after`: the text says that visits do nothing for people in good health, so their risk with visits is 10 per cent and the true difference is -6.0 points. The field 'Risk with visits, %' for good health shows 5 at the same time (visible in results/toy/experiment-3-after.png). With 5 per cent, the true difference would be -9.0, and the -8.6 of the model would look nearly right, which is the opposite of the lesson. The finding is minor, because the text states the truth. The same state stands in reference.json. Solution: state({ model: \"shared\", visitGood: 0, withGood: 10 }). I tested it: no result changes, because nobody in this group is visited.",
       "resolution": "Changed. The state after the button now has a risk with visits of 10 per cent, and the comparison is the truth: −6.0 points and 10 per cent (dashed), the result if 20 per cent of the people in good health had been visited. The outline above the hatched block shows the error.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F155",
@@ -1957,7 +1958,7 @@
       "severity": "minor",
       "finding": "quiz.json, Q13, feedback to the right option: that exercise, surgery and illness lower weight with different consequences for survival is the reason behind the answer key, and it has no source. The linked C16 only says that an exposure has to be defined. Solution: a statement of its own, linked to Q13, with S1, sections 3.4 and 3.5, which use obesity and body mass index as the example, or with Hernán and Taubman 2008 (International Journal of Obesity 32 Suppl 3:S8-S14, doi 10.1038/ijo.2008.82).",
       "resolution": "Changed. C51 rests on section 3.4 of S1 and is linked to Q13. The feedback names exercise, surgery and smoking, which the textbook names as well.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F156",
@@ -1967,6 +1968,366 @@
       "severity": "minor",
       "finding": "package.json, first open point: 'Page numbers can differ by a few pages' between the versions of the textbook. In the version of 2019, chapter 13 begins on p. 161 and Fine Point 13.1 stands on p. 162; the package cites the same places as pp. 175 and 176. This is a shift of 14 pages, so p. 176 of the older version lies in chapter 14. For chapter 13, most locators in claims.json give a page without its section, and the margin names the year 2020. In sources.json, S1, the last sentence says that the book replaces the article of 1986 for exposures that change over time; the chapters on this were not read, and chapter 13 replaces it for one point in time. Solution: give the section with each page, for example 'section 13.3, p. 178', write 'by about 14 pages', and correct the sentence in S1.",
       "resolution": "Changed. Each page of chapter 13 has its section, the open point says that the page numbers are 14 lower in the version of 2019, and the entry of S1 speaks of an exposure at one point in time.",
+      "settled": true
+    },
+    {
+      "id": "F157",
+      "reviewer": "learner",
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "severity": "serious",
+      "finding": "Place: question 9 (the model was fitted once), option 'The uncertainty of the outcome, because predictions contain no observed values', which the key rejects. Problem: this option is true, so the question has two answers. The 1,000 samples use the predictions of one fixed model, no observed outcome enters any of them, and so the chance in the outcomes is missing from the interval. I tried it with the yes/no outcome of the practice (gain of 10 kg or more, 400 repetitions each). The standard error of the risk difference is 0.19 points if the model is fitted once and 2.56 with all steps. It is again 2.56 if the people stay the same and only their outcomes are drawn anew. So the outcome accounts for practically everything that is left out, and it is the reason why the coefficients are uncertain. The feedback of the option says so itself: this uncertainty would enter through a new model in each sample, which is the missing step. One can object that the predictions of a correct bootstrap contain no observed values either, so the reason in the option is weak. The learner would have to see this alone, because neither the hints nor the feedback say it. Why it matters: I chose the right option and could not rule this one out. Whoever understands where the uncertainty comes from can choose it, is told that the answer is wrong, and then reads in the feedback that it is right. The question belongs to the first session and is marked together with how sure the learner is. Solution: ask for the mistake, so that only one option can be true. For example 'What is the mistake?' with 'The model has to be fitted again in each sample' (right), 'The observed outcomes have to be averaged in place of the predictions', 'Each person may be drawn only once in a sample', and 'There is none, because 1,000 samples are enough'. A new option alone is risky as long as the question asks what the interval leaves out: an unmeasured confounder would be a true answer to this as well, as the explanation says.",
+      "resolution": "Changed. The question asks what the authors should have repeated in each sample as well. The options are the fit of the model (right), the average of the observed outcomes, the exposure drawn at random, and nothing, so only one of them can be true. The explanation says that the chance in the outcomes enters through the new model.",
+      "settled": false
+    },
+    {
+      "id": "F158",
+      "reviewer": "learner",
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Place: question 9, first sentence of the explanation. Problem: 'All four steps' is followed by four items, and they are not the four steps. 'Draw people' is counted, and the two copies are missing. The explainer names model, copy, predict, and average and compare, and the practice asks the learner to write these down from memory. Why it matters: whoever compares the own list with this sentence finds a mistake where there is none. Solution: 'Each sample draws people and repeats all four steps with them: model, copy, predict, average and compare.' This also removes 'belong into', which should be 'belong in'.",
+      "resolution": "Changed: 'Each sample draws people and then repeats all four steps with them: model, copy, predict, average and compare.'",
+      "settled": false
+    },
+    {
+      "id": "F159",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Place: experiment 3 after the button, label 'The truth' in the key and in the head of the table. Problem: the comparison is a town in which 20 per cent of the people in good health were visited. For the two worlds, it shows the truth (20.0, 26.0, −6.0). For what was observed, it shows another town: 27.5, 18.0 and 9.5 stand under 'The truth', while the town of the text has 35.0, 16.7 and 18.3. In the figure, the observed column of the visited gets a dashed block for people in good health, and the text says that nobody of them was visited. Why it matters: the explanation says that the data look the same whether visits help these people or not, and the table beside it shows different data for truth and report. I had to find out from the sentence in brackets that the label is meant for the right half only. I call it minor because this sentence is there and the numbers of both worlds are right. Solution: name the comparison by what it is, for example 'If 20% in good health were visited', and keep the word truth for the explanation. Or set visitGood to 1 in the comparison: the difference stays −6.0, and the observed values become 34.5, 16.7 and 17.8, close to those of this town (calculated with the model of the page).",
+      "resolution": "Changed. The comparison is now the same town with the true risks (a third setting of the model that serves as a comparison only). The observed rows are equal on both sides (35.0, 16.7, 18.3), and only the two worlds differ (−6.0 against −8.6). The text says: '(dashed: the true risks, which nobody in this town can observe)'. toy.R and the reference values contain this case.",
+      "settled": false
+    },
+    {
+      "id": "F160",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Place: experiment 4, 'Which of the two numbers stays the same for all 1,000 people?'. Problem: the question can be read in two ways. Meant is the number for the whole town. It can also mean a number that is the same for each of the 1,000 people, and then 'Both of them' is right, because both groups have −40 points and 0.11. Why it matters: a learner who reads it in the second way is told that the prediction was wrong, although the thought was right. Solution: 'Now take all 1,000 people together. Which of the two numbers is the same as in the groups?'",
+      "resolution": "Changed as proposed: 'Now take all 1,000 people together. Which of the two numbers is the same as in the groups?'",
+      "settled": false
+    },
+    {
+      "id": "F161",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Place: 'Which measure fits?', the new rule 'Compare odds ratios only between models with the same confounders'. Problem: the same confounders are necessary and not enough. In the example above it, 8.0 and 4.8 rest on the same biomarker and cannot be compared, because one is conditional and the other marginal. Read literally, the rule allows exactly this comparison. Why it matters: the most likely use at work is an own odds ratio from g-computation beside a published coefficient with the same confounders. The practice shows this difference (3.7 and 4.0), but the rule is what one remembers. The sentence also has no link to a source, so it stays unmarked when the learner highlights what is backed. Solution: 'Compare odds ratios only if they are of the same kind and come from models with the same confounders: an odds ratio changes with the list of confounders, even if nothing is biased.' C12 and source S7 seem to fit; the reviewer for the content should confirm this.",
+      "resolution": "Changed, with the new statement C52 from section 3 of S7: conditional odds ratios are compared only between models with the same variables, marginal ones if the populations are alike and each model covers the confounding. The sentence on risk ratios is gone, because the check below treats this mistake.",
+      "settled": false
+    },
+    {
+      "id": "F162",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "Place: 'Why a model?', last sentence on the choice of variables, and the same topic in tutor.md ('More confounders are always better'). Problem: the text says that a variable which influences only the exposure stays out. It does not say what to do if one is unsure about this. Claim C50 has both halves: adjust for variables that influence the exposure, the outcome or both, and leave out a variable that is known to act only through the exposure. The word 'known' and the first half are missing in the text. Why it matters: in an own analysis (goal G4), one rarely knows that a variable has no other link to the outcome. With the sentence as it stands, I would leave out every variable for which I see no such link, and could lose a confounder. Solution: add 'If you are not sure, keep it in.' In tutor.md, add the rule on variables that influence only the exposure, with C50, because the briefing knows only two of the three rules.",
+      "resolution": "Changed: 'If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure, keep it.' The briefing gives the same rule with C50.",
+      "settled": false
+    },
+    {
+      "id": "F163",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Place: 'Dietary goals and deaths', sentence on the three cohorts, and first column of the table. Problem: HPFS, NHS and NHS II are no longer spelled out. The names of the studies were removed in this round. The Nurses' Health Study is now named only in claim C30 and in an open point, and the full name behind HPFS stands nowhere in the package. Why it matters: 'nurses (NHS)' in a British text reads first as the National Health Service, and HPFS cannot be guessed. The learner also needs the names to find the cohorts in the article. Solution: 'men in the Health Professionals Follow-up Study (HPFS), nurses in the Nurses' Health Study (NHS), and younger nurses in its second cohort (NHS II)'.",
+      "resolution": "Changed. The sentence gives the full names of the three studies with their abbreviations.",
+      "settled": false
+    },
+    {
+      "id": "F164",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Place: check on the newspaper, sample sentence and the sentence after it. Problem: the list of assumptions above has four entries since this round, and the sample sentence names three. The one on people who drop out is missing, while the answer says that the sentence names 'the conditions'. Why it matters: the check now stands directly below the list, so the learner compares the two and does not know whether the fourth may be left out. Solution: add 'that those who dropped out were like the others', or write 'and the main conditions' and say in half a sentence that a newspaper has no room for all four.",
+      "resolution": "Changed. The sentence names all four assumptions, the one on people who dropped out included.",
+      "settled": false
+    },
+    {
+      "id": "F165",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Place: third task, 'Count first, as before', and step 0 in the template. Problem: the learner is asked to count the women with more than 40 cigarettes a day in both groups. solutions.R has no step 0, none of the three hints mentions it, and no check compares the result. The explanation gives 10 and 2 without the code. Why it matters: the learner is still learning to code and opens the solution to compare. The practice itself says 'Before you trust a model, count', and this is the only step without code. Solution: add to the solution '# Step 0: women with more than 40 cigarettes a day' and women[cigarettes > 40, .N, keyby = stopped], which gives 10 and 2 in my run, and a half sentence in the first hint.",
+      "resolution": "Changed. solutions.R contains step 0 with a comment (10 and 2), and the first hint names the step in which the counting stands.",
+      "settled": false
+    },
+    {
+      "id": "F166",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Place: 'What if age were missing?' and the first paragraph of the practice. Problem: two of the new questions get no proper answer. After 'larger or smaller than 3.5 kg?', the text gives 3.0 kg and no reason. The reason stands in the first check, far above: the people who had stopped are older, and this hides a part of the effect. The request to write down the four steps stands in the middle of the notes on time, so that 'this takes about 25 minutes' seems to refer to it, and no word says where to compare. Why it matters: whoever predicted 'larger' learns that this was wrong and not why. Solution: after the number, 'Smaller, because the higher age of the people who had stopped hides a part of the effect again.' Put the request on the four steps at the end of the paragraph, with 'Compare them with the headings below.'",
+      "resolution": "Changed. The text gives the reason for the smaller effect, says after the interval that all four steps are repeated and why, and asks for the four steps at the end of the introduction, with a pointer to the headings.",
+      "settled": false
+    },
+    {
+      "id": "F167",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Place: 'Your own data', paragraph below the script, and the exclusions in package.json. Problem: before this round, the paragraph said how to adapt the script to sampled areas, households and weights. Now it says that such surveys need other methods, so it decides whether the script can be used at all. It stands below a script of about 130 lines. The first paragraph of the section lists what a table needs and does not mention this. The scope in package.json is silent as well, while tutor.md names clusters and survey weights as not covered. Why it matters: surveys of this kind are everyday data in public health. The learner would enter the own file, read the results, and find out only then that the script does not suit them. Solution: move the limit into the first paragraph of the section, for example 'The script works for tables with one row per person, all drawn independently and with the same weight', and add surveys with sampled areas or weights to the exclusions.",
+      "resolution": "Changed. The limit stands in the first paragraph of the section, with two ways forward (a bootstrap that draws whole areas, the R package survey), and in the exclusions of the scope.",
+      "settled": false
+    },
+    {
+      "id": "F168",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "serious",
+      "finding": "Q9, option 'The uncertainty of the outcome, because predictions contain no observed values': it is marked as wrong and is true, so the question has two defensible answers. The interval of these authors does leave out the chance variation of the outcome, and for this very reason: each sample averages predictions, so no observed outcome enters. The feedback of the option concedes it ('Its uncertainty would enter through a new model in each sample, which is the missing step'). Both options describe one gap, because the coefficients are uncertain through the outcome. I checked this with the data of the practice (risk difference for a gain of 10 kg or more, 1,000 repetitions): the standard error is 0.2 points if the model is fitted once, as in Q9, and 2.5 points with all steps. If the same people stay and only their outcomes are drawn again, it is 2.4 points, so nearly all of the missing part comes from the outcome. Weighting with weights fitted once gives 2.6 points in the same shortcut, because its averages do contain observed outcomes. A learner who has thought this through says how sure they are and is then told that the answer is wrong, and tutor.md has no entry for this question. Solution: replace this option by one with a false claim, for example 'Nothing, because the regression output already gives standard errors of the coefficients', with the feedback 'They stand in the output, and this interval never uses them.' The question and the other three options can stay.",
+      "resolution": "Changed. The question asks what the authors should have repeated in each sample as well. The options are the fit of the model (right), the average of the observed outcomes, the exposure drawn at random, and nothing, so only one of them can be true. The explanation says that the chance in the outcomes enters through the new model.",
+      "settled": false
+    },
+    {
+      "id": "F169",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Experiment 3, answer: 'the truth is −6.0 (dashed: the result if 20 per cent of the people in good health had been visited)'. With the model of this experiment, this is not the result. I set 'Visited, %' to 20 in the page, as the sentence suggests: g-computation reports −6.5 points and a risk of 7.1 per cent in good health, beside 'The truth' with −6.0. The dashed values come from the model with a product, and the text does not say so. The learner sees a contradiction, or concludes that a few visits would have cured the model without a product. Two things go wrong here: the empty cell, and one odds ratio for two groups that have 1.00 and 0.54. Solution: '(dashed: the true risks, which nobody in this town can observe)'. If the 20 per cent are to stay, add 'and a model with a product'.",
+      "resolution": "Changed. The comparison is now the same town with the true risks (a third setting of the model that serves as a comparison only). The observed rows are equal on both sides (35.0, 16.7, 18.3), and only the two worlds differ (−6.0 against −8.6). The text says: '(dashed: the true risks, which nobody in this town can observe)'. toy.R and the reference values contain this case.",
+      "settled": false
+    },
+    {
+      "id": "F170",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "Experiment 3, figure and table after the button: the name 'The truth' also stands for numbers that are no truth. In the observed half, dashed outlines show 120 visited people in good health, whom this town does not have. In the table, the first three rows give 27.5, 18.0 and 9.5 under 'The truth' and 35.0, 16.7 and 18.3 under 'The report', although the second set is what the town has observed. It looks as if the report had the observed risks wrong, while its only error is the hatched block. Solution: in this experiment, draw the outlines in the right half only, as F126 suggested, and leave the first three rows of the comparison empty.",
+      "resolution": "Changed. The comparison is now the same town with the true risks (a third setting of the model that serves as a comparison only). The observed rows are equal on both sides (35.0, 16.7, 18.3), and only the two worlds differ (−6.0 against −8.6). The text says: '(dashed: the true risks, which nobody in this town can observe)'. toy.R and the reference values contain this case.",
+      "settled": false
+    },
+    {
+      "id": "F171",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "Experiment 3, description in words (worlds-text): after the button it reads 'Visited: 0 people in good health with a risk of 10 per cent'. The text above says that nobody has observed this risk, so somebody who listens to the figure gets a number that the figure does not show. F124 asked to leave out groups without people, and the answer does not mention it. The dashed outlines are missing from the description in all experiments, so the error of this one, 5.6 against 10 per cent, is not described. Solution: skip blocks with a count of 0, and add a clause for the comparison, such as 'The truth: 10 per cent for these 600 people.'",
+      "resolution": "Changed. The description leaves out groups without people, and it reads the comparison after the current state in every experiment.",
+      "settled": false
+    },
+    {
+      "id": "F172",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "'Which measure fits?': 'Compare odds ratios only between models with the same confounders, since other confounders change them without any bias.' One section earlier ('Why a model?'), a confounder is a variable that influences the outcome and goes along with the exposure. To leave out such a variable does cause bias, so the sentence contradicts the definition, at the place where the learner is separating confounding from the behaviour of the odds ratio. Meant is that any further cause of the outcome changes the odds ratio, even where nothing is confounded, as in the example of the FDA. In 'They are easily taken for risk ratios', 'They' then follows 'other confounders'. Solution: 'Compare odds ratios only between models with the same variables: a further cause of the outcome changes them, even if nothing is confounded. Many readers take an odds ratio for a risk ratio.'",
+      "resolution": "Changed, with the new statement C52 from section 3 of S7: conditional odds ratios are compared only between models with the same variables, marginal ones if the populations are alike and each model covers the confounding. The sentence on risk ratios is gone, because the check below treats this mistake.",
+      "settled": false
+    },
+    {
+      "id": "F173",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "'Your own data', comment on positivity, two new sentences. First, own[, .N, keyby = .(sex, education, exposure)] does not show an empty cell: data.table returns only combinations that occur, so the row is missing. I tried it with sex and cigarettes for people under 45: the line for exposed women with more than 40 cigarettes is absent, and the learner would have to notice this among 15 rows. This step exists to find such cells. Solution: table(paste(own$sex, own$education), own$exposure), which prints the 0. Second, a repetition that misses a rare category does not end with 'new levels'. With three people in one of three categories, 25 of 400 samples missed them, and none stopped. The message came when only people without a known outcome were drawn from the category, and with two categories in all, the message is another one ('contrasts'). The advice to combine rare categories is right. Solution: 'because a repetition can lose them and stop with a message on \"new levels\" or \"contrasts\"', and the same in tutor.md.",
+      "resolution": "Changed as proposed, with the pattern of the step on positivity: one row per combination, with the number of people without and with the exposure. An empty cell shows a 0. Changed in both places: the message comes if nobody of a rare category has a known outcome in one of the samples.",
+      "settled": false
+    },
+    {
+      "id": "F174",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "The two new questions get no answer in words. 'Will the effect come out larger or smaller than 3.5 kg?' is followed by 'The effect would be 3.0', without the reason, so a learner who expected more does not find out why. 'Which of the four steps have to be repeated?' is answered by comments in the code only, although Q9 is about the same point. Solution, after the step without age: 'It is smaller, because the people who had stopped were older, and older people gain less. Without age in the model, this hides a part of the effect, as in the simple comparison.' After the interval: 'All four steps are repeated, because the model and the averages would differ with other people.' The call to write down the four steps stands in the middle of the paragraph on the schedule; it is easier to notice at its end.",
+      "resolution": "Changed. The text gives the reason for the smaller effect, says after the interval that all four steps are repeated and why, and asks for the four steps at the end of the introduction, with a pointer to the headings.",
+      "settled": false
+    },
+    {
+      "id": "F175",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Last task, new step 0: solutions.R was not changed, so the solution that the learner opens has no line for the count, and none of the three hints mentions it. The explanation gives 10 and 2 without code. The learner is still learning to code and is left alone with this step. Solution: in solutions.R, the line women[cigarettes > 40, .N, keyby = stopped] with a comment (I ran it, it gives 10 and 2), and in the first hint a pointer to 'Both groups at every level?'.",
+      "resolution": "Changed. solutions.R contains step 0 with a comment (10 and 2), and the first hint names the step in which the counting stands.",
+      "settled": false
+    },
+    {
+      "id": "F176",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "'Does the model fit?', last paragraph: 'The first model gives these people 3.4 kg.' No code of the package calculates this number, and the printed table shows the second model only. It is right (I get 3.44), but it is the half of the contrast that carries the lesson, and every step is meant to be followed directly. Solution: one more column in the last line of the chunk, first_model = mean(gain_stopped - gain_smoking). I ran it: the table then shows 3.5 and 3.7 kg for people up to 64, and 3.4 and 0.5 kg for the older ones, side by side.",
+      "resolution": "Changed. The step prints a column first_model beside the effect of the second model: 3.5 and 3.7 kg up to 64 years, 3.4 and 0.5 kg above.",
+      "settled": false
+    },
+    {
+      "id": "F177",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "'Your own data', last paragraph: 'A survey with sampled areas, households or weights needs methods for its design.' The earlier version said what to do. Now the learner reads that the script does not fit and gets no name to look for, although surveys with weights are common data in public health research. The exclusions in the scope, which the learner sees at the start, do not name this limit either; tutor.md does. Solution: name the way in half a sentence, for example a bootstrap that draws whole areas or households, and the R package survey for weights, or add the limit to `excludes` with this pointer.",
+      "resolution": "Changed. The limit stands in the first paragraph of the section, with two ways forward (a bootstrap that draws whole areas, the R package survey), and in the exclusions of the scope.",
+      "settled": false
+    },
+    {
+      "id": "F178",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "'Your own data', comments: F138 has closed three gaps, and four functions of the same kind still come without a word: sapply(own, is.numeric), setdiff(), intersect() and rank(). The learner wants code that is commented in full and has to adapt this very script. Solution: half a line for each: sapply() asks every column whether it contains numbers, setdiff() keeps the names that stand in the first list only, intersect() those that stand in both, and rank() puts the predictions in order, so that cut() can form five equal groups.",
+      "resolution": "Changed. Comments explain sapply(), setdiff(), intersect() and rank().",
+      "settled": false
+    },
+    {
+      "id": "F179",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Q9, explanation: 'All four steps belong into each sample: draw people, fit the model, predict both worlds, average and compare.' These are not the four steps of the package, which are model, copy, predict, and average and compare: drawing comes in addition, and the copies are missing. The names of the steps are the frame that the explainer, the case and the practice share, and the practice asks for them from memory. The English is 'belong in'. Solution: 'In each sample, draw people and then repeat all four steps: model, copy, predict, average and compare.'",
+      "resolution": "Changed: 'Each sample draws people and then repeats all four steps with them: model, copy, predict, average and compare.'",
+      "settled": false
+    },
+    {
+      "id": "F180",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "'Dietary goals and deaths', first paragraph: with the long sentence, the names of the cohorts have gone. 'Nurses (NHS)' now stands without an explanation, and readers of British English know NHS as the National Health Service, so they can take these women for its staff. HPFS cannot be guessed, and the learner needs the full names to find or recognise the studies. In 'They used three US cohorts', 'They' follows a question about the six goals. Solution: 'The authors used three US cohorts: the Health Professionals Follow-up Study (HPFS, men), the Nurses' Health Study (NHS) and the Nurses' Health Study II (NHS II, younger women).' The numbers can stay in the table.",
+      "resolution": "Changed. The sentence gives the full names of the three studies with their abbreviations.",
+      "settled": false
+    },
+    {
+      "id": "F181",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "'What carries each result' stands behind the part that is now called optional, without a mark of its own. Its second column is about trials, and 'the guidance' in the last row is introduced in the optional part only. Whoever leaves out that part, as the introduction allows, ends with a comparison of which one half is unknown. Solution: make the column understandable alone, for example 'should do little harm: the FDA asks for methods that need hardly more assumptions than a comparison without covariates', or make the table a part of the optional section.",
+      "resolution": "Changed. The last cell names the FDA in place of 'the guidance', so the column can be read without the optional part.",
+      "settled": false
+    },
+    {
+      "id": "F182",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "tutor.md, two entries. 'More confounders are always better' tells the tutor to ask for the order in time. This does not catch the case that the explainer has just added: a variable that influences only the exposure comes before it and still stays out (C50). With the briefing alone, the tutor would let it in. 'Any number can be an exposure' asks 'How would you bring somebody to a body mass index of 22?', which is the first hint of Q13, a question for a later session. A tutor who asks this in the first session gives Q13 away, although the briefing wants questions discussed only after they have been answered. Solution: add 'A variable that influences only the exposure stays out {C50}', and ask the question with the diet of the case, where many diets reach the same goals. Keep the body mass index for the time after Q13.",
+      "resolution": "Changed: 'If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure, keep it.' The briefing gives the same rule with C50. The first misunderstanding now uses the six dietary goals, and body weight is kept for the time after Q13.",
+      "settled": false
+    },
+    {
+      "id": "F183",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "The rest of F143. practice.Rmd, 'Your own data', the line with fread() and its new comment 'Empty cells and NA count as missing': this holds only for a blank cell without quotation marks. In a column with words, an empty text in quotation marks (\"\") stays a text, also with na.strings = c(\"\", \"NA\") (tested with data.table 1.18.6.1). Such files are common for somebody who works in R: fread() and read.csv() turn a blank cell in a column with words into an empty text by default, and fwrite() and write.csv() then save it with quotation marks. I wrote the outcome of the second task as yes, no and blank, read and saved the file once with these defaults, and followed the comments of the script. It reports 0 missing outcomes in place of 63, counts the 63 people as 'no', and gives a risk of 25.9 in place of 27.1 per cent if everyone had stopped, without a message. These are the wrong numbers of F143. With a quarter of the outcomes blank, the difference falls from 19.0 to 15.1 points. Blank answers on a confounder become a category without a name. The learner relies on the comment and on the count of missing values, so the error can end up in a paper. Solution: add after setnames() the line for (name in names(own)[sapply(own, is.character)]) set(own, i = which(own[[name]] == \"\"), j = name, value = NA). In addition, propose own[, exposure := fcase(exposure == \"yes\", 1, exposure == \"no\", 0)] for words, so that an answer such as 'unknown' becomes missing and not 0. I tested both: 63 missing outcomes and 27.1 per cent, and the first one leaves the output for the file of the practice unchanged.",
+      "resolution": "Changed. After reading the file, a loop turns every empty text into a missing value, and the line for words uses fcase(), so any other word becomes missing. I repeated the test with files that fwrite() and write.csv() had saved: 63 missing outcomes and 210 people with a gain of 10 kg or more, as in the original data.",
+      "settled": false
+    },
+    {
+      "id": "F184",
+      "reviewer": "method",
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "quiz.json, Q9 (new version), option c on the uncertainty of the outcome: it is marked as wrong, and it is true. The authors fit the model once and then average predictions only, so the chance in the outcomes enters none of their 1,000 samples. The feedback says so itself: this uncertainty would enter through the missing step. Options a and c name the same gap from two sides, and a learner who has understood the procedure can choose c and is marked down. My test with the model of the second practice task: the standard error of the difference is 0.2 points with the procedure of the question and 2.4 with the complete bootstrap. If I keep all people and draw only their outcomes anew, I get 2.5. What the interval leaves out is the chance in the outcomes. Solution: ask for the step, for example 'What should they have repeated in each sample as well?', with the options: the fit of the model (right); the average of the observed outcomes (this gives the simple comparison); the exposure, drawn at random for each person (a permutation test); nothing, because 1,000 samples are enough. The explanation should also name the four steps as the explainer does. It now counts the drawing of people as one of them and leaves out the copies, and 'belong into each sample' should be 'belong in each sample'.",
+      "resolution": "Changed. The question asks what the authors should have repeated in each sample as well. The options are the fit of the model (right), the average of the observed outcomes, the exposure drawn at random, and nothing, so only one of them can be true. The explanation says that the chance in the outcomes enters through the new model.",
+      "settled": false
+    },
+    {
+      "id": "F185",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "explainer.md, 'Which measure fits?', new sentence that odds ratios should be compared only between models with the same confounders: this holds for the coefficient of a logistic model and not for the odds ratio of g-computation. S7 names the comparison with studies that measured other covariates as a reason to calculate the marginal odds ratio (section on the marginal log odds ratio by regression adjustment, third paragraph). My example is a trial with two independent causes of the outcome: models with none, one and both of them have coefficients of 0.61, 0.56 and 0.50, and g-computation gives 0.61 with each of them. The learner misses an advantage of the very method that the package teaches, for example for a comparison with a published result. The reason in the sentence is not exact either: a further confounder also changes the odds ratio because it removes bias. Solution: 'Compare the coefficients of logistic models only if the models contain the same variables, because a further cause of the outcome changes them even without confounding. Odds ratios from g-computation can be compared if each model covers the confounding and the averages run over the same people', with C12 and C14 or a statement of its own from S7.",
+      "resolution": "Changed, with the new statement C52 from section 3 of S7: conditional odds ratios are compared only between models with the same variables, marginal ones if the populations are alike and each model covers the confounding. The sentence on risk ratios is gone, because the check below treats this mistake.",
+      "settled": false
+    },
+    {
+      "id": "F186",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "explainer.md, 'Why a model?', last sentence, linked to C50: a variable that influences only the exposure stays out. S18 ties this to knowledge. The variable has to be known to act on the outcome through the exposure alone, the article says that this is hard to know and that the case may be rare, and its main rule keeps causes of the exposure in the model. C50 reports both parts, the explainer neither. A learner who is unsure about a variable may therefore leave out a confounder and bring the confounding back. Solution: 'If you know that a variable acts on the outcome only through the exposure, leave it out as well, because it can make bias from missing confounders worse. If you are not sure, keep it.' Two more places: the item 'More confounders are always better' in tutor.md should give the same rule with C50. The locator of C50 names a section on the disjunctive cause criterion, which S18 does not have; the passage stands in the section on the principles of confounder selection and in the conclusion.",
+      "resolution": "Changed: 'If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure, keep it.' The briefing gives the same rule with C50. The locator of C50 names the section on the principles of confounder selection and the conclusion.",
+      "settled": false
+    },
+    {
+      "id": "F187",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "toy/index.html, experiment 3 after the button, name of the comparison 'The truth': its numbers come from a town in which 20 per cent of the people in good health are visited. For the two worlds, they are the truth (20.0, 26.0 and -6.0). For the observed groups, they are not: the table gives 27.5, 18.0 and a simple difference of 9.5 as the truth, while the third town has 35.0, 16.7 and 18.3, whatever visits do there. The dashed outlines in the two observed columns show the other town as well. This contradicts the second paragraph beside it, which says that the data look the same whether visits help these people or not. The page also sends the name with these numbers to the tutor. The finding is minor, because the brackets in the first paragraph explain the dashed lines. Solution: name the comparison after what it is, for example labels: [\"The report\", \"20 per cent visited\"], and leave the word truth to the text, or show the comparison for the two worlds only.",
+      "resolution": "Changed. The comparison is now the same town with the true risks (a third setting of the model that serves as a comparison only). The observed rows are equal on both sides (35.0, 16.7, 18.3), and only the two worlds differ (−6.0 against −8.6). The text says: '(dashed: the true risks, which nobody in this town can observe)'. toy.R and the reference values contain this case.",
+      "settled": false
+    },
+    {
+      "id": "F188",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "case.md, answer of the check on the newspaper: the text above now lists four assumptions, and the model answer names three of them. The one on people who drop out is missing, although the answer ends with the remark that the sentence names the conditions. Over 20 years, this condition matters, and the learner will take the sentence as a pattern for own reports (goals G3 and G4). Solution: '..., provided that diet was measured well, the models are right, no important confounder is missing and the people who dropped out do not distort the result', or 'the most important conditions' in the last sentence.",
+      "resolution": "Changed. The sentence names all four assumptions, the one on people who dropped out included.",
+      "settled": false
+    },
+    {
+      "id": "F189",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "practice.Rmd, 'Your own data', comment on positivity, new line for two confounders at once, own[, .N, keyby = .(sex, education, exposure)]: data.table lists only combinations that occur, so an empty cell is a missing row and no zero. I took the women with a college degree who had stopped out of the data. The line then prints 19 rows, the smallest number is 12, and nothing points to the gap. The tables for one confounder show an empty cell as 0, so the learner will look for a 0 here as well. It is the only check of combinations in the script, and an empty cell that is overlooked means extrapolation without a warning. Solution: the pattern of the step 'Both groups at every level?', own[, .(without = sum(exposure == 0), with = sum(exposure == 1)), keyby = .(sex, education)]. It shows 48 and 0 for this group (tested).",
+      "resolution": "Changed as proposed, with the pattern of the step on positivity: one row per combination, with the number of people without and with the exposure. An empty cell shows a 0.",
+      "settled": false
+    },
+    {
+      "id": "F190",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "practice.Rmd, task on the four steps without a template: step 0 is new and asks for the number of women with more than 40 cigarettes a day in each group, and solutions.R does not contain it. The explanation in tasks.json gives the result, 10 and 2, without the code. The learner is still learning to code, and without a template, somebody who does not manage the count cannot see how it is done. Solution: add to solutions.R, before step 1, the comment '# Step 0: women with more than 40 cigarettes a day, without (0) and with (1) the exposure' and the line women[cigarettes > 40, .N, keyby = stopped] (tested: 10 and 2). The new comment on exp() in the task before is missing in solutions.R as well.",
+      "resolution": "Changed. solutions.R contains step 0 with a comment (10 and 2), and the first hint names the step in which the counting stands. The comment on exp() stands in solutions.R as well.",
+      "settled": false
+    },
+    {
+      "id": "F191",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "tutor.md, item 'Own data', and the new comment on rare categories in practice.Rmd: both say that the message on new levels appears because a sample misses a rare category. In my test, such a sample does not stop the script: with two people in a category and both outcomes known, 43 of 300 samples contained nobody of it, and all ran through, because the model and the predictions use the same sample. The message comes if the people of this category in a sample all have an unknown outcome: the model leaves them out, and predict() then meets a category that it does not know. The advice to combine rare categories stays right, but the tutor would give the learner a wrong reason for the message. Solution, in both places: 'in some repetitions, nobody in such a category has a known outcome, and predict() then stops with \"new levels\"'.",
+      "resolution": "Changed in both places: the message comes if nobody of a rare category has a known outcome in one of the samples.",
+      "settled": false
+    },
+    {
+      "id": "F192",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "claims.json, C41, linked in the practice: the locator names sections 13.1, 13.4 and 13.5 of S1. In the version of 2019, the averages of 5.2 and 1.7 kg and the interval of 2.6 to 4.5 kg close section 13.3, above the heading of 13.4 on the same page (p. 165, which is p. 179 in the count of the package). The page is right, but the sections were added for readers of another version, and these readers now look in the wrong one. I could not open the version of 2026. Solution: after a look into that version, write 'sections 13.1, 13.3 and 13.5'.",
+      "resolution": "Changed: sections 13.1, 13.3 and 13.5. My notes from the version of 2026 have the two averages and the interval on p. 179, before the comparison with weighting, which fits section 13.3.",
       "settled": false
     }
   ]

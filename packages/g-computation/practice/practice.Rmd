@@ -3,7 +3,9 @@ title: "G-computation in practice"
 output: html_document
 ---
 
-How much weight do people gain because they stop smoking? You will answer with the four steps, look at the model, and calculate an interval. Three tasks follow: for whom, with which measure, and the four steps on your own. Can you still name the four steps? Write them down first. Up to the first task, this takes about 25 minutes, which is a good place for a break. If you close R there, run the steps once more afterwards.
+How much weight do people gain because they stop smoking? You will answer with the four steps, look at the model, and calculate an interval. Three tasks follow: for whom, with which measure, and the four steps on your own. Up to the first task, this takes about 25 minutes, which is a good place for a break. If you close R there, run the steps again.
+
+Before you start, write down the four steps from memory. Compare them with the headings below.
 
 ## The data {#data}
 
@@ -129,7 +131,7 @@ people[, gain_smoking := predict(model, newdata = nobody)]
 people[1:5, .(stopped, age, cigarettes, gain, gain_stopped, gain_smoking)]
 ```
 
-Each person now has a value in both worlds. The observed gain of the first person, −10 kg, shows how far a single person can lie from the prediction. The averages are what counts.
+Each person now has a value in both worlds. The observed gain of the first person, −10 kg, shows how far a single person can lie from the prediction.
 
 ## Step 4: average and compare {#average}
 
@@ -176,21 +178,23 @@ lines(by_age[stopped == 0, .(middle, predicted)], lty = 2)
 legend("bottomleft", legend = c("Had stopped", "Went on smoking"), pch = c(17, 1), lty = c(1, 2))
 ```
 
-Up to 64 years, the lines follow the points, and people who had stopped gained more. In the oldest group, both observed means are close to −4 kg, and the model still expects a difference of more than 2 kg. In this model, the effect depends on the number of cigarettes only.
+Up to 64 years, the lines follow the points. In the oldest group, both observed means are close to −4 kg, and the model still expects a difference of more than 2 kg. In this model, the effect depends on the number of cigarettes only.
 
 ```{r older}
 # Let the effect change with age as well, in a curve. update() changes a formula: the dots keep
 # what is there, and the plus signs add terms.
 model_age <- update(model, . ~ . + stopped:age + stopped:I(age^2))
 
-# Steps 2 to 4 again, for everyone and for people up to 64 and over 64 years
+# Steps 2 to 4 again, for everyone and for people up to 64 and over 64 years, there beside the
+# effect from the first model
 people[, difference_age := predict(model_age, newdata = everyone) -
   predict(model_age, newdata = nobody)]
 people[, mean(difference_age)]
-people[, .(n = .N, effect = mean(difference_age)), keyby = .(over_64 = age > 64)]
+people[, .(n = .N, effect = mean(difference_age), first_model = mean(gain_stopped - gain_smoking)),
+  keyby = .(over_64 = age > 64)]
 ```
 
-[The average hardly changes: 3.5 kg again. In the 92 people over 64, the effect is only 0.5 kg, and with an interval from −2.2 to 3.2 kg it is very uncertain.]{.C46} (The file `second_route.R` contains the bootstrap for this interval.) The first model gives these people 3.4 kg. So it serves a question about all 1,629 people, and could mislead in a question about older ones. A good fit supports the shape of a model. It says nothing about a confounder that nobody measured.
+[The average hardly changes: 3.5 kg again. In the 92 people over 64, the effect is only 0.5 kg, and with an interval from −2.2 to 3.2 kg it is very uncertain.]{.C46} (The bootstrap for it stands in `second_route.R`.) The first model gives these people 3.4 kg. So it serves a question about all 1,629 people, and could mislead in a question about older ones. A good fit supports the shape of a model. It says nothing about a confounder that nobody measured.
 
 ## What if age were missing? {#hidden}
 
@@ -204,7 +208,7 @@ model_hidden <- update(model, . ~ . - age - I(age^2) - years_smoked - I(years_sm
 mean(predict(model_hidden, newdata = everyone)) - mean(predict(model_hidden, newdata = nobody))
 ```
 
-The effect would be 3.0 in place of 3.5 kg, and no line of the output warns you. (Without age alone, it would be 3.3 kg.) Only knowledge of the field can say what is missing.
+The effect would be 3.0 in place of 3.5 kg. It is smaller, because the higher age of the people who had stopped hides a part of it again. No line of the output warns you. Only knowledge of the field can say what is missing.
 
 ## How certain is it? {#bootstrap}
 
@@ -241,7 +245,7 @@ standard_error <- sd(results)
 c(effect = effect, lower = effect - 1.96 * standard_error, upper = effect + 1.96 * standard_error)
 ```
 
-The 95 per cent interval runs from 2.6 to 4.5 kg, [as in the textbook]{.C41}. It describes chance. A missing confounder or a vague exposure would not widen it. [Here, "stopped" covers people who stopped at once and others who did so step by step]{.C45}.
+All four steps are repeated, because the model and the averages would differ with other people. The 95 per cent interval runs from 2.6 to 4.5 kg, [as in the textbook]{.C41}. It describes chance. A missing confounder or a vague exposure would not widen it. [Here, "stopped" covers people who stopped at once and others who did so step by step]{.C45}.
 
 ## Your turn: for whom? {#att}
 
@@ -259,7 +263,7 @@ c(clinic = effect_clinic, ministry = effect_ministry, everyone = effect)
 
 ## Your turn: a yes/no outcome {#risk}
 
-Readers often ask for the risk of a large gain. Take 10 kg as an example; the limit is arbitrary.
+Readers often ask for the risk of a large gain, here 10 kg (an arbitrary limit).
 
 ```{r large-gain, exercise=TRUE, eval=FALSE}
 # 1 for a gain of 10 kg or more, 0 for less. People without a second weight stay NA.
@@ -346,7 +350,9 @@ A possible answer: "If all 1,629 people had stopped smoking, their mean gain of 
 
 ## Your own data {#own-data}
 
-This part takes about 10 minutes more. The script works for tables with one row per person, an exposure of 1 or 0, and an outcome that is a number or 1 and 0. Its intervals are the middle 95 per cent of the repetitions. This also suits ratios and small risks, whose results can lie unevenly around the estimate.
+This takes about 10 minutes more. The script works for tables with one row per person, an exposure of 1 or 0, and an outcome that is a number or 1 and 0. It treats people as independent and gives each the same weight. A survey with sampled areas, households or weights needs more: a bootstrap that draws whole areas, or the R package `survey`.
+
+The intervals are the middle 95 per cent of the repetitions, which also suits ratios and small risks.
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
 # Tables, and four digits in the output
@@ -366,12 +372,19 @@ my_products <- "cigarettes"
 # "gaussian" for an outcome in numbers, "binomial" for an outcome of 1 and 0
 my_family <- "gaussian"
 
-# Read the columns and give exposure and outcome fixed names. Empty cells and NA count as missing.
+# Read the columns and give exposure and outcome fixed names. na.strings turns empty cells and NA
+# into missing values.
 own <- fread(my_file, na.strings = c("", "NA"), select = c(my_exposure, my_outcome, my_confounders))
 setnames(own, c(my_exposure, my_outcome), c("exposure", "outcome"))
 
-# Words such as "yes" have to become 1 and 0 here, for example with
-# own[, exposure := as.numeric(exposure == "yes")]
+# Some software saves a missing word as a text without letters, "". It has to become NA as well.
+# sapply() asks every column whether it contains words, and set() changes the cells in rows `i`.
+for (name in names(own)[sapply(own, is.character)]) {
+  set(own, i = which(own[[name]] == ""), j = name, value = NA)
+}
+
+# Words such as "yes" have to become 1 and 0 here. Any other word becomes a missing value, with
+# own[, exposure := fcase(exposure == "yes", 1, exposure == "no", 0)]
 # stopifnot() ends the script with the text in quotation marks if its condition is not met.
 stopifnot("The exposure has to be 1 or 0." = own$exposure %in% c(0, 1, NA))
 stopifnot("binomial needs an outcome of 1 and 0." =
@@ -381,7 +394,8 @@ stopifnot("binomial needs an outcome of 1 and 0." =
 # 999, have to become NA here, for example with own[age > 120, age := NA].
 # Categories that are stored as numbers have to become text here. Otherwise, the model takes the
 # codes 1, 2, 3 for amounts. An example: own[, education := as.character(education)].
-# .SDcols names columns, .SD is the table that consists of them, and lapply() treats each of them.
+# sapply() asks every column whether it contains numbers. .SDcols names columns, .SD is the table
+# that consists of them, and lapply() treats each of them.
 numerical <- names(own)[sapply(own, is.numeric)]
 own[, lapply(.SD, range, na.rm = TRUE), .SDcols = numerical]
 
@@ -391,10 +405,12 @@ colSums(is.na(own))
 own <- own[complete.cases(own[, !"outcome"])]
 
 # Positivity: people without (0) and with (1) the exposure in each category, and the range of each
-# number. An empty cell needs a decision: combine categories, or limit the question. Do the same
-# with rare categories, because a repetition can miss them and end with "new levels". For two
-# confounders at once: own[, .N, keyby = .(sex, education, exposure)].
-# own[[name]] is the column whose name is stored in `name`.
+# number. An empty cell needs a decision: combine categories, or limit the question. Combine rare
+# categories as well: if nobody of a category has a known outcome in one of the repetitions,
+# predict() stops with a message on "new levels". For two confounders at once:
+# own[, .(without = sum(exposure == 0), with = sum(exposure == 1)), keyby = .(sex, education)]
+# setdiff() keeps the confounders that are no numbers, intersect() those that are. own[[name]] is
+# the column whose name is stored in `name`.
 for (name in setdiff(my_confounders, numerical)) {
   print(table(own[[name]], own$exposure, dnn = c(name, "exposure")))
 }
@@ -459,7 +475,8 @@ data.table(
   upper = unlist(my_results[number > 0, lapply(.SD, quantile, 0.975), .SDcols = measures])
 )
 
-# Does the model fit? Observed and predicted means in both groups, by fifths of the prediction
+# Does the model fit? Observed and predicted means in both groups, by fifths of the prediction.
+# rank() gives each prediction its place, and cut() divides the places into five equal groups.
 own_known <- own[!is.na(outcome)]
 own_known[, predicted := fitted(glm(my_formula, family = my_family, data = own_known))]
 own_known[, fifth := cut(rank(predicted), 5, labels = FALSE)]
@@ -479,7 +496,5 @@ my_weighted <- own_known[, .(mean = sum(ipw * outcome) / sum(ipw)), keyby = expo
 my_weighted
 my_weighted[exposure == 1, mean] - my_weighted[exposure == 0, mean]
 ```
-
-The script treats people as independent and gives each of them the same weight. A survey with sampled areas, households or weights needs methods for its design.
 
 [The R package marginaleffects shortens steps 2 to 4 to one line, and calculates the standard error with a formula, the delta method.]{.C44} For the first model above, this line is `avg_comparisons(model, variables = "stopped", newdata = people)`.

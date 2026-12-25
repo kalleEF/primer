@@ -34,13 +34,17 @@ odds_ratio <- (risk_stopped / (1 - risk_stopped)) / (risk_smoking / (1 - risk_sm
 c(stopped = risk_stopped, smoking = risk_smoking, difference = risk_difference,
   ratio = risk_ratio, odds_ratio = odds_ratio)
 
-# For comparison: the odds ratio among people with the same confounders
+# For comparison: the odds ratio among people with the same confounders. exp() turns a log odds
+# ratio into an odds ratio.
 exp(coef(model_large)["stopped"])
 
 ## ---- own-steps ----
 # A table with the women only, and 1 for a gain of 5 kg or more. Use this table in all steps.
 women <- people[sex == "female"]
 women[, five := as.numeric(gain >= 5)]
+
+# Step 0: women with more than 40 cigarettes a day, without (0) and with (1) the exposure
+women[cigarettes > 40, .N, keyby = stopped]
 
 # Step 1: the model, without `sex`
 model_women <- glm(five ~ stopped + cigarettes + I(cigarettes^2) + race + age + I(age^2) +

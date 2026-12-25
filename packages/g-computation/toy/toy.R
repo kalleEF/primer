@@ -48,19 +48,20 @@ c(everyone = risk_everyone, nobody = risk_nobody, difference = risk_everyone - r
 # with_good, with_poor:   risk of admission with visits
 # who:                    people over whom the predictions are averaged
 # model:                  "own" takes the observed risk of each group, "shared" fits a logistic
-#                         model without a product, so with one odds ratio for both groups
+#                         model without a product, so with one odds ratio for both groups, and
+#                         "truth" takes the risks as they are, also where nobody was observed
 cases <- data.table(
   case = c("default", "lots", "benefit in poor health, visited", "benefit in poor health, others",
-           "one odds ratio", "empty cell", "benefit in poor health, all",
+           "one odds ratio", "empty cell", "truth behind the empty cell",
            "errors with medicines", "hidden effect", "same effect", "useless visits"),
-  visit_good = c(20, 40, 20, 20, 20,  0, 20, 20, 50, 20, 20),
+  visit_good = c(20, 40, 20, 20, 20,  0,  0, 20, 50, 20, 20),
   visit_poor = c(70, 40, 70, 70, 70, 70, 70, 70, 75, 70, 70),
   no_good    = c(10, 10, 10, 10, 10, 10, 10, 50, 10, 10, 10),
   no_poor    = c(50, 50, 50, 50, 50, 50, 50, 90, 50, 50, 50),
   with_good  = c( 5,  5, 10, 10,  5, 10, 10, 10,  5,  5, 10),
   with_poor  = c(35, 35, 35, 35, 35, 35, 35, 50, 35, 45, 50),
   who   = c("all", "all", "visited", "others", "all", "all", "all", "all", "all", "all", "all"),
-  model = c("own", "own", "own", "own", "shared", "shared", "own", "own", "own", "own", "own")
+  model = c("own", "own", "own", "own", "shared", "shared", "truth", "own", "own", "own", "own")
 )
 
 # Four rows per case: good and poor health, each with and without visits. The town has 600 people
@@ -90,7 +91,7 @@ simple[, crude_diff := crude_with - crude_without]
 
 # ---- Step 6: model and prediction ----------------------------------------------------------------
 
-# Model "own": the observed risk of each cell is the prediction
+# Models "own" and "truth": the risk of each cell in the table is the prediction
 cells[, predicted := observed]
 
 # Model "shared": the table contains numbers of people, so the model gets the admitted and the

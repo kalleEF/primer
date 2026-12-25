@@ -80,13 +80,13 @@ The rest of this box uses three conditions that "What has to hold" explains, so 
 
 One confounder with two levels fits into a table. [The practice adjusts for nine, among them age, weight and years of smoking. They form millions of combinations, and most contain nobody.]{C9} A regression fills the gaps: it assumes a shape, such as a curve for age, and learns from similar people.
 
-Which variables belong in it? Needed are the confounders: they influence the outcome and go along with the exposure. Other causes of the outcome make the result more precise. [In a simulation study, models with all causes of the outcome did best.]{C26} Leave out what the exposure itself changes, such as health after the visits. [A variable that influences only the exposure stays out as well, because it can make bias from missing confounders worse.]{C50}
+Which variables belong in it? The confounders: they influence the outcome and go along with the exposure. Other causes of the outcome help as well: [in a simulation study, models with all of them did best.]{C26} Leave out what the exposure itself changes, such as health after the visits. [If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure, keep it.]{C50}
 
 [Texts use several names for the method: g-computation, (parametric) g-formula, and marginal or regression standardisation.]{C10}
 
 ## What the coefficient says {#coefficient}
 
-When is the coefficient of the regression enough?
+When is the coefficient enough?
 
 | Model | Coefficient of the exposure | G-computation |
 | :-- | :-- | :-- |
@@ -94,7 +94,7 @@ When is the coefficient of the regression enough?
 | Linear, with a product of exposure and confounder | difference for people whose confounder is 0 (good health: −5) | [average difference in the population]{C11} (−5 − 10 × 0.4 = −9) |
 | Logistic | log odds ratio among people with the same confounders | two risks, and from them any measure for the population |
 
-In the second row, −10 is the additional difference in poor health, and 0.4 the share of these people. The last row hides a surprise. [The FDA, the US authority for medicines, explains it with an invented drug that has the same odds ratio in both halves of a population:]{C13}
+In the second row, −10 is the additional difference in poor health, and 0.4 the share of these people. [The FDA, the US authority for medicines, explains the last row with an invented drug that has the same odds ratio in both halves of a population:]{C13}
 
 | | Success with the drug | With placebo | Odds ratio | Difference |
 | :-- | --: | --: | --: | --: |
@@ -104,12 +104,12 @@ In the second row, −10 is the additional difference in poor health, and 0.4 th
 :::check
 For everyone, average the risks of both halves: 52.5 per cent with the drug, 18.7 with placebo. Is the odds ratio 8.0 again, higher or lower?
 +++
-Lower: (52.5 / 47.5) / (18.7 / 81.3) = 4.8, although nothing is confounded. G-computation averages risks and forms the odds afterwards. With the drug, the odds of the average risk are 1.1, while the odds of the two halves, 4.0 and 0.33, are 2.2 on average. The difference behaves as expected: 33.8 points, the average of 46.7 and 21.0.
+Lower: (52.5 / 47.5) / (18.7 / 81.3) = 4.8, although nothing is confounded. G-computation averages risks and forms the odds afterwards. With the drug, the odds of the average risk are 1.1, while the odds of the two halves, 4.0 and 0.33, are 2.2 on average. The difference is 33.8 points, the average of 46.7 and 21.0.
 :::
 
-[Odds ratios and hazard ratios have this property, and they are called non-collapsible. Risk differences and risk ratios are collapsible.]{C12} So one study can report 8.0 and another 4.8, and both are right. [The first is conditional, among similar people, the second marginal, for the population. Experts disagree on which of them a study should report.]{C14}
+[Odds ratios and hazard ratios have this property, and they are called non-collapsible. Risk differences and risk ratios are collapsible.]{C12} So one study can report 8.0, another 4.8, and both are right. [The first is conditional, among similar people, the second marginal, for the population. Experts disagree on which of them a study should report.]{C14}
 
-**Which measure fits?** [The difference says how many cases a programme would prevent, the risk ratio how many times higher or lower the risk is.]{C48} A decision on a programme needs the difference. Compare odds ratios only between models with the same confounders, since other confounders change them without any bias. They are easily taken for risk ratios.
+**Which measure fits?** [The difference says how many cases a programme would prevent, the risk ratio how many times higher or lower the risk is.]{C48} A decision on a programme needs the difference. [Compare conditional odds ratios only between models with the same variables: a further cause of the outcome changes them without any confounding. Marginal ones can be compared if the populations are alike and each model covers the confounding.]{C52}
 
 :::check
 A logistic model of the home visits gives an odds ratio of 0.5. The report says: "Visits halve the risk of admission." What is wrong, and what would you calculate?
@@ -150,7 +150,7 @@ A regression gives no standard error for the average of the predictions. [The us
 
 ## A second opinion {#neighbours}
 
-[Inverse probability weighting answers the same question with another model: it describes who gets the exposure. Each person then counts with a weight, 1 divided by the probability of the exposure that they really had, so rare cases count more. If the two results differ strongly, this is a warning that a model may be wrong.]{C21} A few people with very large weights can also drive the two results apart. [Doubly robust methods combine the two models and need only one of them to be right.]{C22}
+[Inverse probability weighting answers the same question with another model: it describes who gets the exposure. Each person then counts with a weight, 1 divided by the probability of the exposure that they really had, so rare cases count more. If the two results differ strongly, this is a warning that a model may be wrong]{C21}, or that a few people have very large weights. [Doubly robust methods combine the two models and need only one of them to be right.]{C22}
 
 :::formal Weights in our town (optional, 1 minute)
 In good health, 20 per cent were visited. Each of these 120 people counts 1 / 0.2 = 5 times, so together they stand for all 600. In poor health, 70 per cent were visited. Each of these 280 counts 1 / 0.7 = 1.43 times, and they stand for all 400. The weighted average of the visited is 17 per cent, as in the world with visits for everyone. The others have weights of 1.25 and 3.33 and arrive at 26 per cent.

@@ -2,7 +2,7 @@ How many deaths would be prevented if everyone followed advice on healthy food? 
 
 ## Dietary goals and deaths {#diet}
 
-[The American Heart Association set eight dietary goals for 2020. Chiu and colleagues studied the six about foods: plenty of fruit and vegetables, whole grains, fish, and nuts, seeds and legumes, few sugar-sweetened drinks, and little processed meat. The goals on salt and saturated fat were left out.]{C31} How many deaths would these six prevent? [They used three US cohorts: men in health professions (HPFS), nurses (NHS) and younger nurses (NHS II). Nobody had diabetes, cardiovascular disease or cancer at the start.]{C30}
+[The American Heart Association set eight dietary goals for 2020. Chiu and colleagues studied the six about foods: plenty of fruit and vegetables, whole grains, fish, and nuts, seeds and legumes, few sugar-sweetened drinks, and little processed meat. The goals on salt and saturated fat were left out.]{C31} How many deaths would these six prevent? [The authors used three US cohorts: the Health Professionals Follow-up Study (HPFS, men), the Nurses' Health Study (NHS) and the Nurses' Health Study II (NHS II, younger women). Nobody had diabetes, cardiovascular disease or cancer at the start.]{C30}
 
 [In one world, everyone reaches the six goals for 20 years. In the other, everyone eats as usual]{C31}, so some of the goals are reached there as well.
 
@@ -43,7 +43,7 @@ Positivity. Nobody has lived in the world with these goals for 20 years. The mod
 :::check
 A newspaper writes: "Healthy eating saves 39 in 1,000 lives." Write a sentence that the study supports.
 +++
-For example: "If 1,000 healthy men in health professions, aged 57 on average, had kept to six dietary goals in place of their usual diet, an estimated 39 fewer of them (32 to 49) would have died within 20 years, provided that diet was measured well, the models are right and no important confounder is missing." The sentence names the people, the two worlds, the period, the interval and the conditions.
+For example: "If 1,000 healthy men in health professions, aged 57 on average, had kept to six dietary goals in place of their usual diet, an estimated 39 fewer of them (32 to 49) would have died within 20 years, provided that diet was measured well, the models are right, no important confounder is missing and the people who dropped out do not distort the result." The sentence names the people, the two worlds, the period, the interval and the four assumptions.
 :::
 
 ## Optional, 5 minutes: what an authority asks of trials {#trial}
@@ -67,4 +67,4 @@ This assumes the same rates in each group as in the example. The average is lowe
 | Confounding | adjusted for what was measured | prevented by randomisation |
 | Positivity | nobody kept to the six goals for 20 years | given by the design |
 | Defined exposure | many diets reach the same goals | fixed by the protocol |
-| A wrong model | biases the result | [should do little harm: the guidance asks for methods that need hardly more assumptions than a comparison without covariates]{C38} |
+| A wrong model | biases the result | [should do little harm: the FDA asks for methods that need hardly more assumptions than a comparison without covariates]{C38} |

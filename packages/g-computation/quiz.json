@@ -410,38 +410,38 @@
       "set": "core",
       "type": "choice",
       "goal": "G4",
-      "prompt": "An article reports a risk difference from g-computation. The authors fitted their model once. Then they drew 1,000 bootstrap samples of people, averaged the two predictions of this model in each sample, and took the standard deviation of the 1,000 differences. What does their interval leave out?",
+      "prompt": "An article reports a risk difference from g-computation. The authors fitted their model once. Then they drew 1,000 bootstrap samples of people, averaged the two predictions of this model in each sample, and took the standard deviation of the 1,000 differences. What should they have repeated in each sample as well?",
       "options": [
         {
           "id": "a",
-          "text": "The uncertainty of the model, whose coefficients would differ with other people",
+          "text": "The fit of the model, because other people would give other coefficients",
           "correct": true,
-          "feedback": "The model was fitted only once, so its coefficients count as if they were known. The interval is too narrow."
+          "feedback": "With a single fit, the coefficients count as if they were known. The interval is too narrow."
         },
         {
           "id": "b",
-          "text": "The differences between people, because each sample contains the same people",
+          "text": "The average of the observed outcomes, because predictions are no data",
           "correct": false,
-          "feedback": "A bootstrap sample is drawn with replacement, so some people come several times and others not at all."
+          "feedback": "The averages of the observed outcomes in both groups are the simple comparison, with its confounding. The observed outcomes enter through the model."
         },
         {
           "id": "c",
-          "text": "The uncertainty of the outcome, because predictions contain no observed values",
+          "text": "The exposure, because chance has to decide who gets it in each sample",
           "correct": false,
-          "feedback": "The outcome is part of step 1. Its uncertainty would enter through a new model in each sample, which is the missing step."
+          "feedback": "This would be a permutation test. It shows what the data look like without any effect, and gives no interval for the effect."
         },
         {
           "id": "d",
-          "text": "Nothing of importance, because 1,000 samples are enough for a standard error",
+          "text": "Nothing, because 1,000 samples are enough for a standard error",
           "correct": false,
-          "feedback": "The number of samples is sufficient. What matters is the number of steps that each of them repeats."
+          "feedback": "The number of samples is sufficient. What matters is which steps each of them repeats."
         }
       ],
       "hints": [
         "Which of the four steps would give another result with other people?",
         "Which of these steps did the authors repeat in each sample?"
       ],
-      "explanation": "All four steps belong into each sample: draw people, fit the model, predict both worlds, average and compare. If values were imputed or variables were chosen with the data, these steps have to be repeated as well. The interval describes chance. It leaves out unmeasured confounding.",
+      "explanation": "Each sample draws people and then repeats all four steps with them: model, copy, predict, average and compare. The chance in the outcomes enters through the new model. With one fixed model, the 1,000 results hardly differ. If values were imputed or variables were chosen with the data, these steps are repeated as well. The interval describes chance. It leaves out unmeasured confounding.",
       "review": "explainer#uncertainty",
       "claims": [
         "C20"

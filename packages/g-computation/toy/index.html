@@ -159,7 +159,8 @@ svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
 globalThis.toyModel = {
   // All numbers in per cent. visit: share of the group that is visited. no and with: risk of admission
   // without and with visits. who: people over whom the predictions are averaged. model: "own" takes
-  // the four observed risks, "shared" fits a logistic model with one odds ratio for both groups.
+  // the four observed risks, "shared" fits a logistic model with one odds ratio for both groups. "truth"
+  // takes the risks as they are, also where nobody was observed. It serves as a comparison only.
   defaults: { visitGood: 20, visitPoor: 70, noGood: 10, noPoor: 50, withGood: 5, withPoor: 35, who: "all", model: "own" },
 
   // The four cells of the table, with the number of people and the observed risk
@@ -212,7 +213,8 @@ globalThis.toyModel = {
     const cells = this.cells(state);
     const observed = (cell) => (cell.people > 0 ? cell.risk : NaN);
     const own = (visit, poor) => observed(Object.values(cells).find((cell) => cell.visit === visit && cell.poor === poor));
-    const risk = state.model === "shared" ? this.fit(cells) : own;
+    const truth = (visit, poor) => Object.values(cells).find((cell) => cell.visit === visit && cell.poor === poor).risk;
+    const risk = { own: () => own, shared: () => this.fit(cells), truth: () => truth }[state.model]();
     const weights = {
       all: [600, 400],
       visited: [cells.visitedGood.people, cells.visitedPoor.people],
@@ -314,9 +316,9 @@ const EXPERIMENTS = [
     hide: ["risk_with", "diff", "or_all", "or_good", "or_poor"],
     button: "Visit nobody in good health",
     before: { now: state({ model: "shared" }) },
-    after: { now: state({ model: "shared", visitGood: 0, withGood: 10 }), other: state({ withGood: 10 }), labels: ["The report", "The truth"] },
+    after: { now: state({ model: "shared", visitGood: 0, withGood: 10 }), other: state({ model: "truth", visitGood: 0, withGood: 10 }), labels: ["The report", "The truth"] },
     explanation: [
-      "It reports −8.6 points, while the truth is −6.0 (dashed: the result if 20 per cent of the people in good health had been visited). The model takes the odds ratio of the people in poor health, 0.54, and applies it to people of whom nobody was visited. This gives them a risk of 5.6 per cent with visits (hatched).",
+      "It reports −8.6 points, while the truth is −6.0 (dashed: the true risks, which nobody in this town can observe). The model takes the odds ratio of the people in poor health, 0.54, and applies it to people of whom nobody was visited. This gives them a risk of 5.6 per cent with visits (hatched).",
       "The data look the same whether visits help these people or not, and no message warns you. Count the people in each cell before you trust the average.",
     ],
   },
@@ -324,7 +326,7 @@ const EXPERIMENTS = [
     title: "The odds ratio for all",
     still: "Until you press the button, the figure shows admissions, as before.",
     text: "Another outcome: errors with medicines. Visits lower this risk from 50 to 10 per cent in good health and from 90 to 50 per cent in poor health. In both groups, the difference is −40 points and the odds ratio is 0.11.",
-    question: "Which of the two numbers stays the same for all 1,000 people?",
+    question: "Now take all 1,000 people together. Which of the two numbers is the same as in the groups?",
     options: ["Only the difference of −40 points", "Only the odds ratio of 0.11", "Both of them"],
     correct: 0,
     button: "Change the outcome",
@@ -478,8 +480,10 @@ function drawFigure(view) {
   document.getElementById("worlds").replaceChildren(...parts, ...labels);
 
   // The figure in words, for readers who do not see it
-  document.getElementById("worlds-text").textContent = now.map((column) =>
-    `${column.name}: ${column.blocks.map((block, health) => `${plain(block.count)} people in ${health === 0 ? "good" : "poor"} health with a risk of ${known(100 * block.risk, plain)} per cent${block.guess ? " without any observation" : ""}`).join(", ")}, average ${one(column.average)} per cent.`).join(" ");
+  const people = (block, health) => `${plain(block.count)} people in ${health === 0 ? "good" : "poor"} health with a risk of ${known(100 * block.risk, plain)} per cent${block.guess ? " without any observation" : ""}`;
+  const inText = (list) => list.map((column) =>
+    `${column.name}: ${column.blocks.map((block, health) => (block.count > 0 ? people(block, health) : "")).filter(Boolean).join(", ")}, average ${one(column.average)} per cent.`).join(" ");
+  document.getElementById("worlds-text").textContent = other ? `${view.labels[0]}. ${inText(now)} For comparison, dashed: ${view.labels[1]}. ${inText(other)}` : inText(now);
   const guessed = now.some((column) => column.blocks.some((block) => block.guess && block.share > 0));
   document.getElementById("note").textContent = [
     locked() ? (EXPERIMENTS[current - 1]?.still ?? "") : "",
