@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "file": "data/smokers.csv",
+      "title": "NHEFS, 1,629 people who smoked at the first visit, one row per person",
+      "source": "S11",
+      "licence": "Public domain (US federal agency), copied from the R package causaldata 0.1.4 (MIT licence), which contains the excerpt of the textbook by Hernán and Robins. For statistics only: nobody may try to identify participants.",
+      "retrieved": "2026-12-25",
+      "rows": 1629,
+      "preparation": "Table nhefs of the R package causaldata 0.1.4, 11 of its 67 columns, all rows in their order. Renamed: qsmk to stopped, smokeintensity to cigarettes, smokeyrs to years_smoked, wt71 to weight, wt82_71 to gain, active to activity. Codes turned into words: sex (0 male, 1 female), race (0 white, 1 black or other), education (1 up to 8th grade, 2 some high school, 3 high school, 4 some college, 5 college degree), exercise (0 much, 1 moderate, 2 little or none) and active (0 very active, 1 moderately active, 2 inactive). gain was rounded to six decimals. The script stands at the end of practice/second_route.R.",
+      "variables": [
+        { "name": "stopped", "description": "Exposure: 1 if the person had stopped smoking by the second visit, otherwise 0" },
+        { "name": "sex", "description": "female or male" },
+        { "name": "race", "description": "white, or black or other, as recorded by the study" },
+        { "name": "age", "description": "Age in years at the first visit" },
+        { "name": "education", "description": "Highest education at the first visit, in five levels" },
+        { "name": "cigarettes", "description": "Cigarettes per day at the first visit" },
+        { "name": "years_smoked", "description": "Years of smoking at the first visit" },
+        { "name": "exercise", "description": "Exercise in leisure time at the first visit: much, moderate, little or none" },
+        { "name": "activity", "description": "Activity on a usual day at the first visit: very active, moderately active, inactive" },
+        { "name": "weight", "description": "Body weight at the first visit, kg" },
+        { "name": "gain", "description": "Outcome: weight at the second visit minus weight at the first, kg. Empty if the second weight is unknown." }
+      ]
+    }
+  ]
+}

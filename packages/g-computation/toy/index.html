@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-computation: toy example</title>
+<style>
+/* ---------- Shell: colours and type of the Primer application ---------- */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --desk: #e4e9f0; --ink: #1b2c4f; --ink-soft: #51607c;
+  --rule: #c9d3e1; --rule-strong: #74829b;
+  --pen: #2446c8; --on-pen: #ffffff; --pen-soft: #e8edfb;
+  --mark: #2446c8; --other: #74829b;
+  --right: #1a7350; --right-soft: #e2f2ea;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20312b; --desk: #17251f; --ink: #eef3ed; --ink-soft: #b5c4bb;
+  --rule: #41574e; --rule-strong: #7d9488;
+  --pen: #a8c6ff; --on-pen: #17251f; --pen-soft: #2c4048;
+  --mark: #6e9bf5; --other: #7d9488;
+  --right: #86dab3; --right-soft: #264b3c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2px; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.5 "Segoe UI", "Fira Sans", system-ui, sans-serif;
+}
+[hidden] { display: none !important; }
+h2, h3, p, ol, fieldset { margin: 0; padding: 0; border: 0; }
+h2 { font-size: 1.15rem; line-height: 1.3; }
+h3 { font-size: 1rem; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; border-bottom: 1px solid var(--rule); }
+.tabs button {
+  padding: 0.4rem 0 0.5rem; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--ink-soft); cursor: pointer;
+}
+.tabs button[aria-selected="true"] { border-color: var(--pen); color: var(--ink); font-weight: 600; }
+.tabs .tried::after { content: " ✓"; color: var(--right); }
+
+.task { padding: 1.1rem 0 0.4rem; max-width: 46rem; min-height: 9.5rem; }
+.task p { margin-top: 0.35rem; }
+.task fieldset { margin-top: 0.8rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 0.7rem; }
+.choices label {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer;
+}
+.choices label:has(input:checked) { border-color: var(--pen); background: var(--pen-soft); }
+.choices input { accent-color: var(--pen); margin: 0; }
+.button {
+  padding: 0.45rem 0.95rem; border: 1px solid var(--rule-strong); border-radius: 6px;
+  background: var(--paper); cursor: pointer;
+}
+.button.primary { border-color: var(--pen); background: var(--pen); color: var(--on-pen); font-weight: 600; }
+.button:disabled { opacity: 0.5; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; }
+.soft { color: var(--ink-soft); }
+
+.figures { display: flex; flex-wrap: wrap; gap: 1.4rem 2.4rem; margin-top: 1rem; }
+.figures > div { flex: 1 1 19rem; min-width: 0; max-width: 27rem; }
+svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; overflow: visible; }
+svg text { fill: var(--ink-soft); font-size: 13px; }
+svg .strong { fill: var(--ink); font-weight: 600; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--rule-strong); stroke-width: 1; }
+
+.values { width: 100%; max-width: 56rem; margin-top: 1.3rem; border-collapse: collapse; }
+.values th, .values td { padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.values th { font-weight: 600; }
+.values thead th { color: var(--ink-soft); font-weight: 400; }
+.values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
+.key.other { border: 2px solid var(--other); background: var(--paper); }
+.live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
+.live strong { font-size: 1.15rem; }
+
+.outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
+.outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
+.outcome:focus { outline: none; }
+.outcome p + p { margin-top: 0.5rem; }
+.challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
+.challenges .solved strong { color: var(--right); }
+/* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
+.challenges .comment { min-height: 3.1rem; }
+/* Only for screen readers */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Content: parts that only this example needs ---------- */
+.figures > div { flex: 1 1 100%; max-width: none; }
+.figures { min-width: 0; }
+.wide { overflow-x: auto; }
+.wide svg { min-width: 41rem; max-width: 58rem; }
+.block { stroke: var(--paper); stroke-width: 1.5; }
+.block.poor { fill: var(--mark); }
+.block.good { fill: color-mix(in srgb, var(--mark) 38%, var(--paper)); }
+/* A risk that rests on no observation of its own group is hatched */
+.block.guess { fill: url(#hatch); stroke: var(--mark); stroke-width: 2; }
+.hatch { stroke: var(--mark); stroke-width: 2; }
+.average { stroke: var(--ink); stroke-width: 2.5; }
+svg .on { fill: var(--paper); font-weight: 600; }
+.before { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 5 4; }
+/* A frame in the colour of the paper keeps a number readable where a line crosses it */
+svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+.choice, .group { margin-top: 1rem; min-width: 0; }
+.group { border: 0; margin: 0; padding: 0; }
+.choice label { max-width: 100%; }
+.choice legend, .group legend { font-weight: 600; padding: 0; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 2.4rem; margin-top: 1rem; max-width: 58rem; }
+.inputs { display: grid; grid-template-columns: repeat(3, minmax(4.6rem, 1fr)); gap: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.inputs label { display: grid; gap: 0.15rem; align-content: end; font-size: 0.9rem; color: var(--ink-soft); }
+.inputs input { width: 100%; padding: 0.3rem 0.5rem; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--paper); color: var(--ink); }
+/* The key of the legend shows how the figure draws both states */
+.key.other { width: 1.1rem; border: 1.5px dashed var(--ink-soft); background: none; }
+.legend .key:not(.other), .values thead .key:not(.other) { display: none; }
+.legend > span:first-child:not(:last-child)::before { content: "Dashed line: "; }
+.legend > span:last-child:not(:first-child)::before { content: "Blocks: "; }
+@media (max-width: 40rem) { .values .meaning { display: none; } .values .number { width: auto; } }
+</style>
+</head>
+<body>
+
+<div class="tabs" role="tablist" aria-label="Experiments"></div>
+<div class="task" id="task" role="tabpanel"></div>
+
+<!-- ---------- Content: places for the figure and its controls ---------- -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3 id="worlds-title">Height: risk. Width: share of people in good and in poor health</h3>
+    <div class="wide"><svg id="worlds" viewBox="0 0 790 336" role="img" aria-labelledby="worlds-title worlds-text"></svg></div>
+    <p class="unseen" id="worlds-text"></p>
+    <p class="soft" id="note"></p>
+  </div>
+</div>
+<fieldset class="choice"><legend>Whose average?</legend><div class="choices" id="who"></div></fieldset>
+<fieldset class="choice"><legend>Which model?</legend><div class="choices" id="model"></div></fieldset>
+<div class="controls">
+  <fieldset class="group"><legend>Good health, 600 people</legend><div class="inputs" id="good"></div></fieldset>
+  <fieldset class="group"><legend>Poor health, 400 people</legend><div class="inputs" id="poor"></div></fieldset>
+</div>
+<div class="actions" id="tools"></div>
+
+<!-- ---------- Shell: results for screen readers, and the table ---------- -->
+<p class="unseen" id="spoken" role="status"></p>
+<table class="values">
+  <thead><tr id="columns"></tr></thead>
+  <tbody id="values"></tbody>
+</table>
+
+<!-- ---------- Model: only the calculation. The R script contains the same steps. ---------- -->
+<script id="toy-model">
+globalThis.toyModel = {
+  // All numbers in per cent. visit: share of the group that is visited. no and with: risk of admission
+  // without and with visits. who: people over whom the predictions are averaged. model: "own" takes
+  // the four observed risks, "shared" fits a logistic model with one odds ratio for both groups. "truth"
+  // takes the risks as they are, also where nobody was observed. It serves as a comparison only.
+  defaults: { visitGood: 20, visitPoor: 70, noGood: 10, noPoor: 50, withGood: 5, withPoor: 35, who: "all", model: "own" },
+
+  // The four cells of the table, with the number of people and the observed risk
+  cells(state) {
+    const good = 6 * state.visitGood, poor = 4 * state.visitPoor;
+    return {
+      visitedGood: { visit: 1, poor: 0, people: good, risk: state.withGood / 100 },
+      visitedPoor: { visit: 1, poor: 1, people: poor, risk: state.withPoor / 100 },
+      otherGood: { visit: 0, poor: 0, people: 600 - good, risk: state.noGood / 100 },
+      otherPoor: { visit: 0, poor: 1, people: 400 - poor, risk: state.noPoor / 100 },
+    };
+  },
+
+  // Logistic model: log odds = b0 + b1 * visit + b2 * poor. Newton's method finds the maximum of the
+  // likelihood. The result is the predicted risk for each of the four combinations.
+  fit(cells) {
+    const list = Object.values(cells).filter((cell) => cell.people > 0);
+    const b = [0, 0, 0];
+    const risk = (visit, poor) => 1 / (1 + Math.exp(-(b[0] + b[1] * visit + b[2] * poor)));
+    for (let round = 0; round < 60; round += 1) {
+      // Rows of the linear system: matrix of second derivatives, then the gradient
+      const rows = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+      for (const cell of list) {
+        const x = [1, cell.visit, cell.poor], p = risk(cell.visit, cell.poor);
+        for (let i = 0; i < 3; i += 1) {
+          for (let j = 0; j < 3; j += 1) rows[i][j] += cell.people * p * (1 - p) * x[i] * x[j];
+          rows[i][3] += cell.people * (cell.risk - p) * x[i];
+        }
+      }
+      // Gaussian elimination with the largest pivot
+      for (let i = 0; i < 3; i += 1) {
+        const pivot = [0, 1, 2].slice(i).sort((a, c) => Math.abs(rows[c][i]) - Math.abs(rows[a][i]))[0];
+        [rows[i], rows[pivot]] = [rows[pivot], rows[i]];
+        if (Math.abs(rows[i][i]) < 1e-12) return () => NaN;
+        for (let k = 0; k < 3; k += 1) {
+          if (k === i) continue;
+          const factor = rows[k][i] / rows[i][i];
+          for (let j = i; j < 4; j += 1) rows[k][j] -= factor * rows[i][j];
+        }
+      }
+      const step = rows.map((row, i) => row[3] / row[i]);
+      step.forEach((value, i) => { b[i] += value; });
+      if (Math.max(...step.map(Math.abs)) < 1e-14) break;
+    }
+    return risk;
+  },
+
+  // Predicted risks, and the people who receive each prediction
+  detail(state) {
+    const cells = this.cells(state);
+    const observed = (cell) => (cell.people > 0 ? cell.risk : NaN);
+    const own = (visit, poor) => observed(Object.values(cells).find((cell) => cell.visit === visit && cell.poor === poor));
+    const truth = (visit, poor) => Object.values(cells).find((cell) => cell.visit === visit && cell.poor === poor).risk;
+    const risk = { own: () => own, shared: () => this.fit(cells), truth: () => truth }[state.model]();
+    const weights = {
+      all: [600, 400],
+      visited: [cells.visitedGood.people, cells.visitedPoor.people],
+      others: [cells.otherGood.people, cells.otherPoor.people],
+    }[state.who];
+    // Average risk in per cent. A group without people needs no prediction.
+    const average = (parts) => {
+      const used = parts.filter(([people]) => people > 0), people = used.reduce((sum, [count]) => sum + count, 0);
+      return people > 0 ? (100 * used.reduce((sum, [count, value]) => sum + count * value, 0)) / people : NaN;
+    };
+    const { visitedGood, visitedPoor, otherGood, otherPoor } = cells;
+    return {
+      cells, weights,
+      predicted: { with: [risk(1, 0), risk(1, 1)], without: [risk(0, 0), risk(0, 1)] },
+      crude: {
+        with: average([[visitedGood.people, visitedGood.risk], [visitedPoor.people, visitedPoor.risk]]),
+        without: average([[otherGood.people, otherGood.risk], [otherPoor.people, otherPoor.risk]]),
+      },
+      world: {
+        with: average([[weights[0], risk(1, 0)], [weights[1], risk(1, 1)]]),
+        without: average([[weights[0], risk(0, 0)], [weights[1], risk(0, 1)]]),
+      },
+    };
+  },
+
+  // Takes a state and returns named numbers. No other effects, no random numbers, no access to the page.
+  compute(state) {
+    const { predicted, crude, world } = this.detail(state);
+    const odds = (risk) => risk / (1 - risk);
+    const ratio = (exposed, unexposed) => odds(exposed) / odds(unexposed);
+    return {
+      crude_with: crude.with, crude_without: crude.without, crude_diff: crude.with - crude.without,
+      risk_with: world.with, risk_without: world.without, diff: world.with - world.without,
+      or_good: ratio(predicted.with[0], predicted.without[0]),
+      or_poor: ratio(predicted.with[1], predicted.without[1]),
+      or_all: ratio(world.with / 100, world.without / 100),
+    };
+  },
+};
+</script>
+
+<!-- ---------- Content: experiments, figure and controls of this example ---------- -->
+<script>
+const WHO = { all: "All 1,000 people", visited: "The people who were visited", others: "The others" };
+const MODELS = { own: "With a product: each group has its own effect", shared: "Without a product: one odds ratio for both groups" };
+const FIELDS = {
+  good: { visitGood: "Visited, %", noGood: "Risk without visits, %", withGood: "Risk with visits, %" },
+  poor: { visitPoor: "Visited, %", noPoor: "Risk without visits, %", withPoor: "Risk with visits, %" },
+};
+const START = toyModel.defaults;
+const state = (part) => ({ ...START, ...part });
+
+/* Explains the figure before the first experiment. The learner can also explore freely here. */
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "Left: what the town has observed. The visited people do worse, because most of them were in poor health (the right block of each column). Right: the same people in two worlds, once with visits for everyone and once for nobody. Both worlds have the same mix of health.",
+    "The horizontal lines are the averages. The figure leaves out chance, for which the practice calculates an interval. Change who is visited or how visits work, then start with the experiments.",
+  ],
+};
+
+const EXPERIMENTS = [
+  {
+    title: "Drawing lots",
+    still: "Until you press the button, the figure shows the first town.",
+    text: "The next town draws lots: 40 per cent of the people get visits, in good and in poor health alike. In both groups, the risks with and without visits are the same as before.",
+    question: "Which of the two differences changes, the simple one between visited and others, or the one from g-computation?",
+    options: ["Only the simple one", "Only the one from g-computation", "Both of them"],
+    correct: 0,
+    button: "Draw lots",
+    before: { now: state({}) },
+    after: { now: state({ visitGood: 40, visitPoor: 40 }), other: state({}), labels: ["Lots", "Choice of the nurses"] },
+    explanation: [
+      "The simple difference goes from 8.0 to −9.0 points. With lots, the visited and the others have the same mix of health, so the comparison is fair. G-computation gives −9.0 points in both towns, because it compares the same 1,000 people with themselves.",
+      "On average, lots balance everything, also what nobody has measured. G-computation balances only what is in the model.",
+    ],
+  },
+  {
+    title: "Whose effect?",
+    text: "Back to the nurses' choice. Suppose that visits do nothing for people in good health: their risk is 10 per cent with and without them. In poor health, visits still lower the risk from 50 to 35 per cent. For the 400 visited people, this makes −10.5 points. Now the council wants to extend the visits to the 600 others.",
+    question: "What difference can the council expect for the others?",
+    options: ["The same one, −10.5 points", "A smaller benefit", "A larger benefit"],
+    correct: 1,
+    button: "Average over the others",
+    before: { now: state({ withGood: 10, who: "visited" }) },
+    after: { now: state({ withGood: 10, who: "others" }), other: state({ withGood: 10, who: "visited" }), labels: ["The others", "The visited"] },
+    explanation: [
+      "It is −3.0 points. Only 120 of the 600 others are in poor health, and only they benefit. The past success of the programme says little about an extension.",
+      "Visits do the same for the same kind of person in both groups. The averages differ, because the groups consist of different people. An effect needs a population, and the question names it.",
+    ],
+  },
+  {
+    title: "An empty cell",
+    text: "In a third town, the nurses visit nobody in good health, so nobody has observed their risk with visits. Suppose that visits do nothing for them. The true difference for all 1,000 people is then −6.0 points. A logistic model without a product describes the three groups that were observed.",
+    still: "Until you press the button, the figure shows the first town with this model. Without a product, its predictions miss the observed risks slightly.",
+    question: "What does g-computation report for all?",
+    options: ["−6.0 points, the true difference", "A larger benefit than the true one", "No result, because one risk is missing"],
+    correct: 1,
+    hide: ["risk_with", "diff", "or_all", "or_good", "or_poor"],
+    button: "Visit nobody in good health",
+    before: { now: state({ model: "shared" }) },
+    after: { now: state({ model: "shared", visitGood: 0, withGood: 10 }), other: state({ model: "truth", visitGood: 0, withGood: 10 }), labels: ["The report", "The truth"] },
+    explanation: [
+      "It reports −8.6 points, while the truth is −6.0 (dashed: the true risks; nobody in this town can observe the 10 per cent above the hatched block). The model takes the odds ratio of the people in poor health, 0.54, and applies it to people of whom nobody was visited. This gives them a risk of 5.6 per cent with visits (hatched).",
+      "The data look the same whether visits help these people or not, and no message warns you. Count the people in each cell before you trust the average.",
+    ],
+  },
+  {
+    title: "The odds ratio for all",
+    still: "Until you press the button, the figure shows admissions, as before.",
+    text: "Another outcome: errors with medicines. Visits lower this risk from 50 to 10 per cent in good health and from 90 to 50 per cent in poor health. In both groups, the difference is −40 points and the odds ratio is 0.11.",
+    question: "Now take all 1,000 people together. Which of the two numbers is the same as in the groups?",
+    options: ["Only the difference of −40 points", "Only the odds ratio of 0.11", "Both of them"],
+    correct: 0,
+    button: "Change the outcome",
+    before: { now: state({}) },
+    after: { now: state({ noGood: 50, noPoor: 90, withGood: 10, withPoor: 50 }), other: state({}), labels: ["Errors with medicines", "Admissions"] },
+    explanation: [
+      "The difference is −40 points for all as well. The odds ratio for all is 0.18, closer to 1 than in either group, although both worlds contain the same people: g-computation averages the risks first and forms the odds afterwards.",
+      "The coefficient of a logistic model compares people with the same health. G-computation compares the whole population. Both odds ratios can be right, so a report says which one it shows.",
+    ],
+  },
+];
+
+const same = (now, keys) => keys.every((key) => Math.abs(now[key] - START[key]) < 1e-9);
+const effects = (now) => [now.withGood - now.noGood, now.withPoor - now.noPoor];
+const CHALLENGES = [
+  {
+    text: "Change only the two shares of visited people, until the simple comparison shows almost no difference (less than 0.15 points), while g-computation still gives −9.0 for all. A hint: both observed averages have to be equal.",
+    solved: (now, values) => same(now, ["noGood", "noPoor", "withGood", "withPoor"]) && now.who === "all" && now.model === "own" && Math.abs(values.crude_diff) < 0.15 && Math.abs(values.diff + 9) < 0.05,
+    comment: "Confounding can hide an effect as well as turn it round. How far a simple comparison is off depends on who received the exposure.",
+    example: state({ visitGood: 50, visitPoor: 75 }),
+  },
+  {
+    text: "Choose risks with visits so that g-computation gives the same difference for all, for the visited and for the others. It must not be 0.",
+    solved: (now, values) => now.model === "own" && Math.abs(effects(now)[0] - effects(now)[1]) < 1e-9 && Math.abs(values.diff) > 0.05,
+    comment: "If the risk difference is the same at every level of health, it is the same in every population. Otherwise, a report has to name the people over whom it averages.",
+    example: state({ withPoor: 45 }),
+  },
+  {
+    text: "Make the visits useless in both groups, and keep a simple difference of at least 15 points.",
+    solved: (now, values) => effects(now).every((effect) => Math.abs(effect) < 1e-9) && Math.abs(values.crude_diff) >= 15,
+    comment: "All of the simple difference comes from who was visited. This is confounding in its pure form.",
+    example: state({ withGood: 10, withPoor: 50 }),
+  },
+];
+
+/* The state in words. A tick says with which state a challenge was solved. */
+const inWords = (now) => `visited ${plain(now.visitGood)} and ${plain(now.visitPoor)}%, risk without visits ${plain(now.noGood)} and ${plain(now.noPoor)}%, with visits ${plain(now.withGood)} and ${plain(now.withPoor)}%`;
+
+const plain = (value) => String(Number(value.toFixed(1)));
+const known = (value, text) => (Number.isFinite(value) ? text(value) : "no data");
+const one = (value) => known(value, (number) => number.toFixed(1).replace(/^-(0\.0)$/, "$1").replace("-", "−"));
+const two = (value) => known(value, (number) => number.toFixed(2));
+
+/* Rows of the table: key in the model, name, meaning, optional format */
+const ROWS = [
+  ["crude_with", "Observed risk of the visited, %", "Average of the people who were visited", one],
+  ["crude_without", "Observed risk of the others, %", "Average of the people who were not visited", one],
+  ["crude_diff", "Simple difference, points", "The first minus the second. It also contains the different mix of health", one],
+  ["risk_with", "Risk if all of them were visited, %", "Average of the predictions with visits, over the chosen people", one],
+  ["risk_without", "Risk if none of them were visited, %", "Average of the predictions without visits, over the same people", one],
+  ["diff", "Difference by g-computation, points", "The first of these two minus the second", one],
+  ["or_good", "Odds ratio in good health", "Odds with visits divided by odds without them, among people in good health", two],
+  ["or_poor", "Odds ratio in poor health", "The same among people in poor health", two],
+  ["or_all", "Odds ratio by g-computation", "The same with the two average risks", two],
+];
+
+/* Keys of the rows that also stand above the figure, for each tab */
+const WATCHED = [["crude_diff", "diff"], ["crude_diff", "diff"], ["risk_with", "risk_without", "diff"], ["risk_with", "diff"], ["or_good", "or_poor", "or_all", "diff"], ["crude_diff", "diff"]];
+const LIVE = { includes: (key) => WATCHED[current].includes(key) };
+
+/* The learner changes something. If the comparison is the truth, it belongs to the same town, so it changes
+   as well. */
+function choose(part) {
+  if (view.other?.model === "truth") view = { ...view, other: { ...view.now, ...part, model: "truth" } };
+  change(part);
+}
+
+function buildControls() {
+  for (const [name, options] of [["who", WHO], ["model", MODELS]]) {
+    document.getElementById(name).replaceChildren(...Object.entries(options).map(([value, label]) =>
+      element("label", {}, element("input", { type: "radio", name, value, id: `${name}-${value}`, onchange: () => choose({ [name]: value }) }), label)));
+  }
+  for (const [group, fields] of Object.entries(FIELDS)) {
+    document.getElementById(group).replaceChildren(...Object.entries(fields).map(([key, label]) =>
+      element("label", {}, label, element("input", {
+        id: `field-${key}`, type: "number", min: key.startsWith("visit") ? 0 : 1, max: key.startsWith("visit") ? 100 : 99, step: 1,
+        oninput: (event) => {
+          const value = Number(event.target.value);
+          if (event.target.value !== "" && value >= Number(event.target.min) && value <= Number(event.target.max)) choose({ [key]: value });
+        },
+        onblur: () => refresh(),
+      }))));
+  }
+  document.getElementById("tools").replaceChildren(
+    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
+  );
+}
+
+/* The four columns of the figure: two observed groups, then the same people in two worlds. Each has two
+   blocks, good and poor health, with the share of people, their number, the risk and whether it is a guess. */
+function columns(now) {
+  const { cells, weights, predicted, crude, world } = toyModel.detail(now);
+  const { visitedGood, visitedPoor, otherGood, otherPoor } = cells;
+  const blocks = (people, risks, guess = [false, false]) => {
+    const total = people[0] + people[1];
+    return people.map((count, index) => ({ count, share: total > 0 ? count / total : 0, risk: risks[index], guess: guess[index] }));
+  };
+  return [
+    { name: "Visited", average: crude.with, blocks: blocks([visitedGood.people, visitedPoor.people], [visitedGood.risk, visitedPoor.risk]) },
+    { name: "Not visited", average: crude.without, blocks: blocks([otherGood.people, otherPoor.people], [otherGood.risk, otherPoor.risk]) },
+    { name: now.who === "all" ? "Visits for everyone" : "Visits for all of them", average: world.with, blocks: blocks(weights, predicted.with, [visitedGood.people === 0, visitedPoor.people === 0]) },
+    { name: now.who === "all" ? "Visits for nobody" : "Visits for none of them", average: world.without, blocks: blocks(weights, predicted.without, [otherGood.people === 0, otherPoor.people === 0]) },
+  ];
+}
+
+/* Draws one view: `view.now`, and `view.other` if there is a comparison. */
+function drawFigure(view) {
+  const now = columns(view.now), other = view.other ? columns(view.other) : null;
+  const start = [8, 188, 432, 612], width = 162, bottom = 262, height = 206;
+  // The axis ends at 60 per cent unless a risk is higher
+  const risks = [...now, ...(other ?? [])].flatMap((column) => column.blocks.map((block) => block.risk)).filter(Number.isFinite);
+  const top = Math.max(...risks) > 0.6 ? 1 : 0.6;
+  const y = (risk) => bottom - (risk / top) * height;
+  // The pattern of a block without observations
+  const pattern = draw("pattern", { id: "hatch", width: 7, height: 7, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+  pattern.append(draw("line", { class: "hatch", x1: 0, x2: 0, y1: 0, y2: 7 }));
+  const parts = [pattern], labels = [];
+  const heading = { all: "The same 1,000 people twice", visited: "The visited people twice", others: "The others twice" }[view.now.who];
+  parts.push(draw("text", { class: "strong", x: 179, y: 16, "text-anchor": "middle" }, "Observed"));
+  parts.push(draw("text", { class: "strong", x: 603, y: 16, "text-anchor": "middle" }, heading));
+  now.forEach((column, index) => {
+    const x = start[index];
+    parts.push(draw("text", { x: x + width / 2, y: 38, "text-anchor": "middle" }, column.name));
+    parts.push(draw("line", { class: "axis", x1: x, x2: x + width, y1: bottom, y2: bottom }));
+    let left = x;
+    column.blocks.forEach((block, health) => {
+      const wide = block.share * width, name = health === 0 ? "good" : "poor";
+      if (wide > 0 && Number.isFinite(block.risk)) {
+        parts.push(draw("rect", { class: `block ${block.guess ? "guess" : name}`, x: left, y: y(block.risk), width: wide, height: bottom - y(block.risk) }));
+      }
+      if (wide > 24) {
+        // The risk stands inside the block, or above it if the block is too low or too narrow
+        const text = Number.isFinite(block.risk) ? `${plain(100 * block.risk)}%` : "?";
+        const inside = Number.isFinite(block.risk) && bottom - y(block.risk) >= 16 && wide >= 38;
+        const style = inside && health === 1 && !block.guess ? "on" : "strong framed";
+        labels.push(draw("text", { class: style, x: left + wide / 2, y: (inside || !Number.isFinite(block.risk) ? bottom : y(block.risk)) - 5, "text-anchor": "middle" }, text));
+        parts.push(draw("text", { x: left + wide / 2, y: bottom + 18, "text-anchor": "middle" }, name));
+        parts.push(draw("text", { x: left + wide / 2, y: bottom + 35, "text-anchor": "middle" }, plain(block.count)));
+      }
+      left += wide;
+    });
+    if (other) {
+      // Dashed outlines of the comparison
+      let edge = x;
+      for (const block of other[index].blocks) {
+        const wide = block.share * width;
+        if (wide > 0 && Number.isFinite(block.risk)) parts.push(draw("rect", { class: "before", x: edge + 1, y: y(block.risk), width: Math.max(0, wide - 2), height: bottom - y(block.risk) }));
+        edge += wide;
+      }
+    }
+    if (Number.isFinite(column.average)) {
+      parts.push(draw("line", { class: "average", x1: x - 6, x2: x + width + 6, y1: y(column.average / 100), y2: y(column.average / 100) }));
+    }
+  });
+  const values = toyModel.compute(view.now), hidden = secret("diff");
+  labels.push(draw("text", { class: "strong", x: 179, y: 326, "text-anchor": "middle" }, `Averages ${one(values.crude_with)} and ${one(values.crude_without)}%, difference ${one(values.crude_diff)}`));
+  labels.push(draw("text", { class: "strong", x: 603, y: 326, "text-anchor": "middle" }, hidden ? "Result after your prediction" : `Averages ${one(values.risk_with)} and ${one(values.risk_without)}%, difference ${one(values.diff)}`));
+  document.getElementById("worlds").replaceChildren(...parts, ...labels);
+
+  // The figure in words, for readers who do not see it
+  const people = (block, health) => `${plain(block.count)} people in ${health === 0 ? "good" : "poor"} health with a risk of ${known(100 * block.risk, plain)} per cent${block.guess ? " without any observation" : ""}`;
+  const inText = (list) => list.map((column) =>
+    `${column.name}: ${column.blocks.map((block, health) => (block.count > 0 ? people(block, health) : "")).filter(Boolean).join(", ")}, average ${one(column.average)} per cent.`).join(" ");
+  document.getElementById("worlds-text").textContent = other ? `${view.labels[0]}. ${inText(now)} For comparison, dashed: ${view.labels[1]}. ${inText(other)}` : inText(now);
+  const guessed = now.some((column) => column.blocks.some((block) => block.guess && block.share > 0));
+  document.getElementById("note").textContent = [
+    locked() ? (EXPERIMENTS[current - 1]?.still ?? "") : "",
+    "Left block: good health. Right block: poor health. Horizontal lines: averages.",
+    guessed ? (view.now.model === "shared" ? "Hatched: nobody was observed here, the number comes from the model." : "Question mark: nobody was observed here, and each group needs its own data.") : "",
+  ].filter(Boolean).join(" ");
+
+  for (const [name, options] of [["who", WHO], ["model", MODELS]]) {
+    for (const value of Object.keys(options)) {
+      const input = document.getElementById(`${name}-${value}`);
+      input.checked = view.now[name] === value;
+      input.disabled = locked();
+    }
+  }
+  for (const fields of Object.values(FIELDS)) {
+    for (const key of Object.keys(fields)) {
+      const input = document.getElementById(`field-${key}`);
+      if (document.activeElement !== input || locked()) input.value = Number(view.now[key].toFixed(1));
+      input.disabled = locked();
+    }
+  }
+  for (const button of document.querySelectorAll("#tools button")) button.hidden = locked();
+}
+</script>
+
+<!-- ---------- Shell: tabs, predictions, table, transition and messages. Keep as it is. ---------- -->
+<script>
+/* Creates an HTML element. Attributes starting with "on" become listeners. */
+function element(name, attributes = {}, ...children) {
+  const node = document.createElement(name);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value === true) node.setAttribute(key, "");
+    else if (value !== false && value !== null) node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+/* Creates an SVG element */
+function draw(name, attributes = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+const LAST = EXPERIMENTS.length + 1; // tab with the challenges
+let current = 0; // tab: 0 is the introduction
+let held = false; // true while the learner holds a bar or a slider
+let view = { now: { ...toyModel.defaults } }; // what the figure shows
+const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
+const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
+
+const now = () => view.now;
+/* The experiment on screen, or undefined in the introduction and the challenges */
+const experiment = () => EXPERIMENTS[current - 1];
+/* Before the first try of an experiment the controls rest, so that the prediction comes first */
+const locked = () => experiment() !== undefined && !progress[current - 1].tried;
+
+/* The learner moves a control */
+function change(part) {
+  view = { ...view, now: { ...view.now, ...part } };
+  refresh();
+}
+
+/* Moves smoothly to another view. Only numbers are animated. */
+let movement = null;
+function show(target) {
+  const run = (movement = {});
+  const from = view.now, start = performance.now();
+  const texts = Object.keys(target.now).some((key) => typeof target.now[key] !== "number" && target.now[key] !== from[key]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || texts || document.hidden;
+  view = target;
+  if (still) return refresh();
+  const step = (time) => {
+    if (run !== movement) return;
+    const part = Math.min(1, Math.max(0, (time - start) / 600));
+    if (part === 1) return refresh();
+    const eased = part * part * (3 - 2 * part);
+    const between = Object.fromEntries(Object.entries(target.now).map(([key, value]) =>
+      [key, typeof value === "number" ? from[key] + (value - from[key]) * eased : value]));
+    drawFigure({ ...target, now: between });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Shows the view as it is and ends a movement */
+let pause = 0;
+function refresh() {
+  movement = null;
+  drawFigure(view);
+  drawLegend();
+  drawLive();
+  drawTable();
+  report();
+  clearTimeout(pause);
+  pause = setTimeout(rest, 1000);
+}
+
+/* A held control is not at rest: a tick would move the figure away under the pointer. Letting go
+   starts the second again. */
+addEventListener("pointerdown", () => { held = true; }, true);
+for (const end of ["pointerup", "pointercancel"]) {
+  addEventListener(end, () => {
+    held = false;
+    clearTimeout(pause);
+    pause = setTimeout(rest, 1000);
+  }, true);
+}
+
+/* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
+document.addEventListener("focusin", (event) => {
+  if (movement && event.target.matches("input")) refresh();
+});
+
+function number(value) {
+  return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";
+}
+
+/* Values that would give the answer away stay hidden until the learner has made a prediction */
+const secret = (key) => locked() && (experiment().hide ?? []).includes(key);
+
+/* Names what the figure shows. A second distribution is drawn as an outline. */
+function drawLegend() {
+  const legend = document.getElementById("legend");
+  const [first, second] = view.labels ?? [];
+  legend.hidden = !first;
+  legend.replaceChildren(
+    ...(view.other ? [element("span", {}, element("span", { class: "key other" }), second)] : []),
+    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), first ?? ""),
+  );
+}
+
+/* With a comparison, the results belong to one of two states, so its name stands in front of them */
+const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
+
+/* The main results stand above the figure, so that they can be watched while a control moves */
+function drawLive() {
+  const results = toyModel.compute(view.now);
+  document.getElementById("live").replaceChildren(
+    ...(view.other ? [element("span", {}, nameOfView())] : []),
+    ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+      element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
+  );
+}
+
+function drawTable() {
+  const [first, second] = view.labels ?? ["Value", ""];
+  const both = Boolean(view.other);
+  const results = toyModel.compute(view.now), others = both ? toyModel.compute(view.other) : {};
+  document.getElementById("columns").replaceChildren(
+    element("th", { scope: "col" }, "Quantity"),
+    ...(both ? [element("th", { scope: "col", class: "number" }, element("span", { class: "key other" }), second)] : []),
+    element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: "background: var(--mark)" })] : []), first),
+    element("th", { scope: "col", class: "meaning", style: "padding-left: 1.6rem" }, "Meaning"),
+  );
+  document.getElementById("values").replaceChildren(...ROWS.map(([key, name, meaning, format = number]) =>
+    element("tr", {},
+      element("th", { scope: "row" }, name),
+      ...(both ? [element("td", { class: "number" }, format(others[key]))] : []),
+      element("td", { class: "number" }, secret(key) ? "?" : format(results[key])),
+      element("td", { class: "meaning soft", style: "padding-left: 1.6rem" }, meaning),
+    ),
+  ));
+}
+
+function openTab(index) {
+  current = index;
+  drawTabs();
+  drawTask();
+  if (experiment()) show(progress[index - 1].tried ? experiment().after : experiment().before);
+  else show({ now: { ...toyModel.defaults } });
+}
+
+/* The button below the figure leads back to what the text above describes */
+function restart() {
+  show(experiment() ? experiment().after : { now: { ...toyModel.defaults } });
+}
+
+/* Opens a tab from a button. The keyboard goes on with the new tab. */
+function goTo(index) {
+  openTab(index);
+  document.querySelector('.tabs [aria-selected="true"]').focus();
+}
+
+function drawTabs() {
+  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((entry, index) => `${index + 1} ${entry.title}`), "Your turn"];
+  const done = (index) => (index === LAST ? solved.every(Boolean) : index > 0 && progress[index - 1].tried);
+  document.querySelector(".tabs").replaceChildren(...names.map((name, index) =>
+    element("button", {
+      type: "button", role: "tab", "aria-selected": String(index === current), "aria-controls": "task",
+      tabindex: index === current ? 0 : -1, class: done(index) ? "tried" : null,
+      onclick: () => openTab(index),
+      onkeydown: (event) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (move) goTo((index + move + names.length) % names.length);
+      },
+    }, name),
+  ));
+}
+
+function drawTask() {
+  const task = document.getElementById("task");
+  document.getElementById("restart").textContent = experiment() ? "Back to the experiment" : "Start values";
+  // Solved challenges are read out while the learner works on the figure
+  task.setAttribute("aria-live", current === LAST ? "polite" : "off");
+  if (current === 0) {
+    task.replaceChildren(
+      ...INTRODUCTION.text.map((text) => element("p", {}, text)),
+      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => goTo(1) }, "Go to the first experiment")),
+    );
+  } else if (current === LAST) {
+    task.replaceChildren(
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
+      element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
+        element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
+    );
+  } else {
+    task.replaceChildren(
+      element("p", {}, experiment().text),
+      progress[current - 1].tried ? outcome(experiment(), progress[current - 1]) : prediction(experiment(), progress[current - 1]),
+    );
+  }
+}
+
+/* Question and options. The button works as soon as an option is chosen. */
+function prediction(entry, state) {
+  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
+  return element("div", {},
+    element("fieldset", {},
+      element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
+      element("div", { class: "choices" }, ...entry.options.map((option, index) =>
+        element("label", {}, element("input", {
+          type: "radio", name: `prediction-${current}`, checked: state.prediction === index,
+          onchange: () => { state.prediction = index; start.disabled = false; report(); },
+        }), option),
+      )),
+    ),
+    element("div", { class: "actions" }, start),
+  );
+}
+
+/* The answer takes the place of the question, so that it appears where the learner looks */
+function outcome(entry, state) {
+  const right = state.prediction === entry.correct;
+  return element("div", { id: "outcome", class: right ? "outcome" : "outcome missed", tabindex: -1 },
+    element("p", {}, element("strong", {}, `${entry.question} ${entry.options[entry.correct]}.`), right ? " You predicted this." : ` You predicted: ${entry.options[state.prediction]}.`),
+    ...entry.explanation.map((text) => element("p", {}, text)),
+    element("div", { class: "actions" }, element("button", { type: "button", class: "button", onclick: () => goTo(current + 1) }, current + 1 < LAST ? "Next experiment" : "Your turn")),
+  );
+}
+
+function tryIt() {
+  progress[current - 1].tried = true;
+  drawTabs();
+  drawTask();
+  document.getElementById("outcome").focus({ preventScroll: true });
+  show(experiment().after);
+}
+
+/* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
+   compared with the figure. A value on the way to another one therefore does not count. */
+function rest() {
+  if (held) return;
+  const results = toyModel.compute(view.now);
+  const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
+  document.getElementById("spoken").textContent = nameOfView()
+    + rows.map(([key, name, , format = number]) => `${name} ${format(results[key])}`).join(", ");
+  if (current !== LAST) return;
+  const found = CHALLENGES.map((challenge, index) => !solved[index] && challenge.solved(view.now, results));
+  if (!found.includes(true)) return;
+  found.forEach((reached, index) => { if (reached) solved[index] = inWords(view.now); });
+  drawTabs();
+  drawTask();
+  report();
+}
+
+/* Tells the application what the learner sees */
+function report() {
+  const entry = experiment(), state = progress[current - 1];
+  const numbers = solved.flatMap((done, index) => (done ? [index + 1] : []));
+  const note = entry
+    ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
+    : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
+  const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
+  if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
+  parent.postMessage(message, "*");
+  parent.postMessage({ source: "primer-toy", type: "height", height: document.body.offsetHeight + 8 }, "*");
+}
+
+addEventListener("message", (event) => {
+  if (event.data?.source === "primer" && event.data.type === "theme") document.documentElement.dataset.theme = event.data.theme;
+});
+addEventListener("resize", report);
+buildControls();
+openTab(0);
+</script>
+</body>
+</html>

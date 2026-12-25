@@ -1,0 +1,219 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "effect-exposed",
+      "title": "The average for a clinic and for a ministry",
+      "goal": "G2",
+      "hints": [
+        "Each person has two predictions, one per world. The effect for a person is the prediction with stopping minus the prediction without.",
+        "Whom does the decision of the clinic concern, and whom the campaign? Both groups can be recognised by the column `stopped`.",
+        "The rows stand in front of the comma, for example people[age > 60, mean(difference)] for people over 60."
+      ],
+      "checks": [
+        {
+          "label": "Average for the clinic",
+          "value": "effect_clinic",
+          "needs": "a number `effect_clinic`",
+          "expected": 3.43659381,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 3.518574,
+              "feedback": "This is the average over everyone. The clinic asks about people who had stopped: write the condition in front of the comma."
+            },
+            {
+              "value": 3.547789,
+              "feedback": "These are the people who went on smoking. The clinic asks about those who had stopped."
+            },
+            {
+              "value": 4.359042,
+              "feedback": "This is the mean gain in one world only. An effect compares both worlds: subtract the prediction without stopping."
+            },
+            {
+              "value": -3.436594,
+              "feedback": "The size is right, and the sign is turned round. Take the world with stopping minus the world without."
+            },
+            {
+              "value": 3.427662,
+              "feedback": "You have used the observed gain for the first world. This is another way to the same effect, for the people with a second weight. For this task, take both predictions."
+            }
+          ]
+        },
+        {
+          "label": "Average for the ministry",
+          "value": "effect_ministry",
+          "needs": "a number `effect_ministry`",
+          "expected": 3.547789482,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 3.518574,
+              "feedback": "This is the average over everyone. The campaign can only reach people who still smoke."
+            },
+            {
+              "value": 3.436594,
+              "feedback": "These are the people who had stopped. The campaign is for those who still smoke."
+            },
+            {
+              "value": 5.470993,
+              "feedback": "This is the mean gain in one world only. An effect compares both worlds: subtract the prediction without stopping."
+            },
+            {
+              "value": -3.547789,
+              "feedback": "The size is right, and the sign is turned round. Take the world with stopping minus the world without."
+            }
+          ]
+        }
+      ],
+      "explanation": "For the people who had stopped, the effect is 3.4 kg (95 per cent interval 2.5 to 4.4), and for the others it would be 3.5 kg (2.6 to 4.5). The averages hardly differ here, because this model lets the effect depend on the number of cigarettes only, and both groups smoked similar numbers.\n\nThe predicted gains differ much more. Without stopping, those who had stopped would have gained 0.9 kg, the others 1.9 kg. The people who had stopped are older, so they would have gained less in either world. The comparison of worlds keeps this out of the effect.\n\nThe clinic needs the effect in the treated (ATT), the ministry the one in the untreated (ATU). The question decides which average to report, also if the numbers are close: another data set could give two very different answers.",
+      "claims": [
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "chunk": "large-gain",
+      "title": "Risks in place of means",
+      "goal": "G2",
+      "hints": [
+        "A risk lies between 0 and 1. Which of the two kinds of prediction has this property for each person?",
+        "Average probabilities. The average of log odds, turned into a probability afterwards, would belong to an average person and to nobody in particular.",
+        "The odds of a risk are risk / (1 - risk). The odds ratio divides the odds with stopping by the odds without. Use the two averaged risks."
+      ],
+      "checks": [
+        {
+          "label": "Risk if everyone had stopped",
+          "value": "risk_stopped",
+          "needs": "a number `risk_stopped`",
+          "expected": 0.270910714,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -1.163695,
+              "feedback": "This is an average of log odds, and a risk cannot be negative. Ask predict() for probabilities."
+            },
+            {
+              "value": 0.237997,
+              "feedback": "The average was taken on the scale of log odds and then turned into a probability. This describes an average person. Predict probabilities first, then average."
+            }
+          ]
+        },
+        {
+          "label": "Odds ratio for the population",
+          "value": "odds_ratio",
+          "needs": "a number `odds_ratio`",
+          "expected": 3.68365958,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 4.007639,
+              "feedback": "This is the coefficient of the model: the odds ratio among people with the same confounders. For the population, calculate it from the two averaged risks."
+            },
+            {
+              "value": 2.956627,
+              "feedback": "This is the ratio of the risks. Turn each risk into odds first: risk / (1 - risk)."
+            },
+            {
+              "value": 0.271469,
+              "feedback": "The ratio is turned round. Put the world with stopping on top."
+            },
+            {
+              "value": 0.748584,
+              "feedback": "The two risks are still averages of log odds. Solve the first blank, then this one."
+            },
+            {
+              "value": 0.270703,
+              "feedback": "This is the difference of the odds. An odds ratio divides them."
+            }
+          ]
+        }
+      ],
+      "explanation": "If everyone had stopped, 27.1 per cent would have gained 10 kg or more, and if nobody had, 9.2 per cent. The difference is 17.9 points (95 per cent interval 13.2 to 23.0), and the risk ratio is 3.0 (2.3 to 3.8).\n\nBoth odds ratios are right. 4.0 compares people with the same confounders, 3.7 compares the two worlds of the whole population. The first is larger, although both come from the same model. Neither is the risk ratio: whoever reads 4.0 as \"four times the risk\" overstates it.\n\nFor a report, the two risks are the best start: \"Among 100 people like those in the study, an estimated 27 would have gained 10 kg or more within about ten years if all had stopped smoking, and 9 if none had, provided that the nine characteristics cover all confounding.\"",
+      "claims": [
+        "C2",
+        "C12",
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "chunk": "own-steps",
+      "title": "The four steps on your own",
+      "goal": "G1",
+      "hints": [
+        "Which of the code above can you reuse for each step? The counting stands in \"Both groups at every level?\", the model in the last task, the copies in \"Steps 2 and 3\".",
+        "Replace `people` by `women` everywhere: in the model, in copy(), and in the averages. The model has the outcome `five` and no `sex`.",
+        "Step 1 starts with glm(five ~ stopped + cigarettes + I(cigarettes^2) + race + age, family = binomial, data = women), with the other confounders added. Step 2: copy(women)[, stopped := 1]."
+      ],
+      "checks": [
+        {
+          "label": "Women, all of them stopped",
+          "value": "women_stopped",
+          "needs": "a number `women_stopped`",
+          "expected": 0.47630313,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.140995,
+              "feedback": "This is an average of log odds. Ask predict() for type = \"response\"."
+            },
+            {
+              "value": 0.468714,
+              "feedback": "The squares of cigarettes, age, years of smoking and weight are missing in the model."
+            },
+            {
+              "value": 0.466457,
+              "feedback": "This is the average over women and men. Use the table `women` in all steps."
+            },
+            {
+              "value": 0.470163,
+              "feedback": "The model was fitted for women and men together. This is another reasonable model. For this task, use the table `women` in all steps."
+            },
+            {
+              "value": 0.471907,
+              "feedback": "This is a linear model of the yes/no outcome. The result is close. For this task, use glm() with family = binomial."
+            },
+            {
+              "value": 0.478798,
+              "feedback": "The average leaves out the women without a second weight. Predict for all 830 women."
+            },
+            {
+              "value": 0.500287,
+              "feedback": "The model contains a product of stopped and cigarettes. Leave it out, as in the last task."
+            },
+            {
+              "value": 0.442623,
+              "feedback": "This is the observed share among women who had stopped. Predict for all women in the world in which all of them stop."
+            }
+          ]
+        },
+        {
+          "label": "Women, none of them stopped",
+          "value": "women_smoking",
+          "needs": "a number `women_smoking`",
+          "expected": 0.294598714,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.977775,
+              "feedback": "This is an average of log odds. Ask predict() for type = \"response\"."
+            },
+            {
+              "value": 0.304348,
+              "feedback": "This is the observed share among women who went on smoking. Predict for all women in the world in which none of them stops."
+            }
+          ]
+        }
+      ],
+      "explanation": "If all women had stopped smoking, 47.6 per cent would have gained 5 kg or more, and if none had, 29.5 per cent. The difference is 18.2 points (95 per cent interval 9.9 to 26.4).\n\nThe interval is wide: the model learns 19 coefficients (with the constant) from the 804 women with a known second weight, of whom 183 had stopped. With fewer women, a simpler model would be the better choice. Of the 12 women with more than 40 cigarettes a day, 10 went on smoking and 2 had stopped, so the model fills in much for them. Without these 12, the difference is 18.6 points, and the answer holds for women with up to 40 cigarettes.\n\nYou now have the pattern for your own work: one table, one model, two copies, two predictions, two averages. The script below adds the intervals.",
+      "claims": [
+        "C2",
+        "C8"
+      ]
+    }
+  ]
+}

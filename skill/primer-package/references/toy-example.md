@@ -22,7 +22,7 @@ The toy example lets the learner form a prediction, test it, and see why it was 
 | :-- | :-- |
 | `toyModel` | `defaults` and `compute(state)`. States are flat objects of numbers and short texts. |
 | `INTRODUCTION` | How to read the figure, in two short paragraphs |
-| `EXPERIMENTS` | Title, situation, question, options, `correct`, button, `before`, `after`, explanation, and in `hide` the values that would give the answer away before the prediction |
+| `EXPERIMENTS` | Title, situation, question, options, `correct`, button, `before`, `after`, explanation, and in `hide` the values that would give the answer away before the prediction. If the text describes a case that the figure does not show yet, `still` says what it shows until then, and `labels` in `before` names it. |
 | `CHALLENGES` | Task, `solved(state, values)`, an example that solves it, and a comment that names the idea |
 | `inWords` | The state in words, for the ticks of the challenges |
 | `ROWS` | Rows of the table of values |
@@ -35,6 +35,8 @@ Figures use the colour variables: `--mark` for the current state, `--other` for 
 **Good challenges.** The statement contains every condition that `solved` tests. The comment is true in general and not only for the figure at that moment, because it closes the toy example and is remembered as a rule.
 
 **Good explanations.** 40 to 80 words: what happened, why, what it means in practice. Numbers appear exactly as in the table. The page has no evidence marks. A fact in its texts therefore also stands in the explainer, where the learner finds its source.
+
+**Notes under the figure.** The learner can reach every setting, so a note has to be true in all of them, or it names its reason only where the reason holds. Test it with some hundred random settings, among them zero and the ends of each range.
 
 **Visible changes.** Choose states in which the effect can be seen without reading a number. A crossing that departs by three points looks like no crossing.
 

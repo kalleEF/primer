@@ -12,11 +12,11 @@ Use new numbers and settings. A question that repeats a sentence of the explaine
 
 ## Types
 
-**Choice.** Three to five options, exactly one correct. Phrase the question positively. Each wrong option comes from a misunderstanding that exists, and its feedback names it and explains the reason. Keep options similar in length and form, so that wording gives nothing away. Avoid "all of the above", "none of the above", double negation and trick details.
+**Choice.** Three to five options, exactly one correct. Phrase the question positively. Each wrong option comes from a misunderstanding that exists, and its feedback names it and explains the reason. Keep options similar in length and form, so that wording gives nothing away: the right one is not the longest, and it is not the only one with a reason. An option that is true but does not answer the question invites an argument, so replace it. Avoid "all of the above", "none of the above", double negation and trick details.
 
 **Number.** The prompt contains every input. The calculation takes less than three minutes with paper and calculator. The tolerance covers reasonable rounding on the way, which is usually one to two units of the last requested decimal. Go through the calculation and ask at each step what else someone could do: the end of a range where its middle counts, the rank where the weight counts, a mean over groups of unequal size. Calculate each of these results and list them as `slips` with helpful feedback.
 
-**Text.** Ask for a reason, a comparison or a judgement in two to four sentences. The rubric has two to four criteria. Each names one idea that can be judged without the others, in the form "States that ..." or "Explains why ...". Give 2 points to the central idea. If several answers are defensible, the rubric accepts each of them. The model answer earns full points and is no longer than you expect from the learner.
+**Text.** Ask for a reason, a comparison or a judgement in two to four sentences. The rubric has two to four criteria. Each names one idea that can be judged without the others, in the form "States that ..." or "Explains why ...". The prompt asks for everything that earns points, and it does not hint that something is missing. Give 2 points to the central idea. If several answers are defensible, the rubric accepts each of them. The model answer earns full points and is no longer than you expect from the learner.
 
 ## Hints, explanations, places
 

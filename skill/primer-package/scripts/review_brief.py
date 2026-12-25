@@ -26,6 +26,7 @@ import difflib
 import re
 import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 
 from primer_format import (
@@ -107,11 +108,16 @@ def words_of(path: Path) -> list[str]:
     return re.findall(r"\S+", text_of(path))
 
 
+def paragraphs_of(path: Path) -> Counter[str]:
+    return Counter(part.strip() for part in re.split(r"\n\s*\n", text_of(path)) if part.strip())
+
+
 def changed_words(before: Path, after: Path, names: list[str]) -> int:
-    """How many words were added or removed."""
+    """How many words were added or removed. A paragraph that has only moved does not count."""
     count = 0
     for name in names:
-        old, new = words_of(before / name), words_of(after / name)
+        first, second = paragraphs_of(before / name), paragraphs_of(after / name)
+        old, new = (" ".join(part.elements()).split() for part in (first - second, second - first))
         blocks = difflib.SequenceMatcher(None, old, new, autojunk=False).get_matching_blocks()
         kept = sum(block.size for block in blocks)
         count += len(old) + len(new) - 2 * kept

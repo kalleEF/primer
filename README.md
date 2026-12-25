@@ -2,8 +2,8 @@
 
 Primer teaches one scientific concept at a time. Claude creates a learning package, checks every statement against its source, and has the package judged by three independent reviewers. A Windows program presents the released package in two sessions:
 
-1. **About 60 minutes:** a short explainer, an interactive toy example with an R script, a real-world example from published research or policy, and a quiz.
-2. **About 30 minutes:** a practice with real open data in your own R, with worked steps, tasks that the program checks, and a script for your own data.
+1. **60 to 80 minutes:** a short explainer, an interactive toy example with an R script, a real-world example from published research or policy, and a quiz.
+2. **About 45 minutes, on another day:** a practice with real open data in your own R, with worked steps, tasks that the program checks, and a script for your own data.
 
 A tutor in the program answers questions about the page you are reading.
 
@@ -55,7 +55,7 @@ Copyright 2026 Karl Emmert-Fees.
 
 - **Program and skill:** [MIT licence](LICENSE). You may use, change and pass on the code if you keep the copyright notice.
 - **Learning packages in `packages` and texts in `docs`:** [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). You may use, change and pass them on if you name the author, the title and this repository, and say what you have changed.
-- **Data of the practices:** the terms in `practice/data.json` of each package apply.
+- **Data of the practices:** the terms in `practice/data.json` of each package apply. The [GNU General Public License](LICENSES/GPL-3.0.txt) covers data files that were taken from an R package under this licence, for example the road data of the package on fixed effects regression.
 - **Components of others in the program:** their licences are listed in `app/ui/licences.txt` and in the settings of Primer.
 
 ## Development

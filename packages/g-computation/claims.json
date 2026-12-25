@@ -1,0 +1,730 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "text": "The average causal effect in a population compares two hypothetical worlds: one in which everyone receives the exposure, and one in which nobody does.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S8",
+          "locator": "Introduction, first paragraph"
+        },
+        {
+          "source": "S1",
+          "locator": "section 13.5, p. 181"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C2",
+      "text": "G-computation for an exposure at one point in time has these steps: fit a model of the outcome with exposure and confounders, use it to predict the outcome of every person once with and once without the exposure, average the predictions, and compare the two averages.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.3, p. 178, four steps"
+        },
+        {
+          "source": "S2",
+          "locator": "section on the implementation of G-computation"
+        },
+        {
+          "source": "S10",
+          "locator": "p. 7, steps of the estimator"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C3",
+      "text": "G-computation is a form of standardisation. The standard is the distribution of the confounders in the study population itself.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "sections 13.1 and 13.3, pp. 176 and 178"
+        },
+        {
+          "source": "S2",
+          "locator": "Discussion, relation to standardisation"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C4",
+      "text": "The effect can be averaged over the whole population, over the exposed people (effect in the treated) or over the unexposed people (effect in the untreated). For the effect in the exposed, the distribution of the confounders among the exposed is the standard.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "Background and Methods"
+        },
+        {
+          "source": "S1",
+          "locator": "section 13.1, p. 176, margin"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C5",
+      "text": "The effect in the exposed suits the evaluation of a programme among those who received it. The effect in the unexposed suits the question what an extension to those who did not receive it would bring.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "Background, first paragraphs"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C6",
+      "text": "The three averages agree if exposed and unexposed people have the same distribution of the confounders, or if the confounders do not modify the effect. The effect in everyone is a weighted average of the other two.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "Background and Methods"
+        }
+      ],
+      "basis": "full_text",
+      "note": "The article names both conditions together. Its formulas show that each of them is enough.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C7",
+      "text": "Under the conditions of exchangeability, positivity and consistency, the mean outcome with exposure a is the sum of the means E[Y | A = a, L = l] over all levels l of the confounders, each weighted with the share of the population at this level. This is the g-formula for one point in time.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "sections 13.1 and 13.5, pp. 176 and 181"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C8",
+      "text": "With many confounders, there is no need to estimate the share of each combination. Averaging the predictions over the people of the study gives the same weighting.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.3, p. 178"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C9",
+      "text": "In the example of the textbook, nine confounders form millions of combinations, and only 403 people who had stopped smoking had a known weight at the second visit. A regression model is therefore needed for the mean outcome in each combination.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.2, p. 177"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C10",
+      "text": "G-computation and g-formula are used as synonyms. With parametric models, the method is called the parametric g-formula. Other texts call it marginal standardisation or regression standardisation.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.5, p. 181"
+        },
+        {
+          "source": "S4",
+          "locator": "abstract"
+        },
+        {
+          "source": "S16",
+          "locator": "title and abstract"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C11",
+      "text": "In a linear model without product terms, the coefficient of the exposure equals the result of g-computation. With a product of exposure and a confounder, the regression gives one estimate per subgroup, and g-computation gives one weighted estimate for the population.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "sections on the results and Discussion"
+        },
+        {
+          "source": "S7",
+          "locator": "section 7, first paragraph (linear regression)"
+        },
+        {
+          "source": "S10",
+          "locator": "p. 4 (coefficient of a linear model)"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C12",
+      "text": "An effect measure is collapsible if the effect for the whole population is an average of the effects in its subgroups. Odds ratios and hazard ratios are not collapsible, risk differences and risk ratios are. The property is distinct from confounding and appears in randomised trials of any size.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Fine Point 4.3 (chapter 4)"
+        },
+        {
+          "source": "S10",
+          "locator": "p. 5"
+        },
+        {
+          "source": "S7",
+          "locator": "section 1.1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C13",
+      "text": "In a hypothetical example of the FDA, a drug has an odds ratio of 8.0 in each half of a population: 80.0 against 33.3 per cent success with a biomarker, 25.0 against 4.0 per cent without it. For everyone together, success is 52.5 against 18.7 per cent, and the odds ratio is 4.8.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S10",
+          "locator": "pp. 5-6, Table 1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C14",
+      "text": "If the exposure has an effect and the covariates predict the outcome, the marginal odds ratio lies closer to 1 than the conditional odds ratio. Adjusted and conditional are different things: a marginal odds ratio can be adjusted as well. Which of the two a study should report is disputed: conditional effects are said to carry over better to other populations, marginal ones can be averaged over any chosen population.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S7",
+          "locator": "sections 1.1, 1.5, 2.3 and 7"
+        }
+      ],
+      "basis": "full_text",
+      "note": "The statement assumes that the conditional odds ratio is the same at every level of the covariates.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C15",
+      "text": "A prediction with every confounder set to its mean describes one stratum. With yes/no confounders, this stratum contains no real person. Averaging the predictions of all people refers to the whole population.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "abstract"
+        },
+        {
+          "source": "S8",
+          "locator": "Discussion"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C16",
+      "text": "The result of g-computation can be read as an effect if several conditions hold: no unmeasured confounding (exchangeability), positivity, a well-defined exposure (consistency), correct measurement, correct models, and no influence of one person's exposure on another's outcome.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.5, p. 182"
+        },
+        {
+          "source": "S6",
+          "locator": "first paragraphs"
+        },
+        {
+          "source": "S8",
+          "locator": "Methods, assumptions"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C17",
+      "text": "Positivity means that exposed and unexposed people occur at every combination of the confounders in the population.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "Definitions"
+        },
+        {
+          "source": "S6",
+          "locator": "abstract and first section"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C18",
+      "text": "If a combination does not occur, g-computation can still give a number, because the model extrapolates. This number is right only if the extrapolation is right. Methods that model the exposure run into trouble at the same place.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "p. 176, Fine Point 13.1"
+        },
+        {
+          "source": "S8",
+          "locator": "Methods, assumptions, and Discussion"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C19",
+      "text": "Ways of dealing with missing combinations are a restriction of the population, which changes the question, and careful interpolation if neighbouring values are observed. A model can also extrapolate, and this is valid only if it is correct.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "section on positivity violations"
+        },
+        {
+          "source": "S6",
+          "locator": "sections on dealing with nonpositivity"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C20",
+      "text": "For the standard error, the bootstrap draws people with replacement from the study, repeats the complete procedure in each sample, about 1,000 times, and takes the standard deviation of the results. Formulas exist as well, for example the delta method.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "p. 180, Technical Point 13.1"
+        },
+        {
+          "source": "S10",
+          "locator": "p. 6"
+        },
+        {
+          "source": "S14",
+          "locator": "page on g-computation"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C21",
+      "text": "Inverse probability weighting estimates the same effect with another model: it describes who is exposed, given the confounders, and needs no model of the outcome. Each person counts with a weight that is the inverse of the probability of the own exposure. A large difference between both estimates is a sign that at least one of the models is wrong.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "sections 13.4 and 13.5, pp. 179-181"
+        },
+        {
+          "source": "S8",
+          "locator": "Methods, inverse probability weighting"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C22",
+      "text": "Doubly robust methods combine a model of the outcome and a model of the exposure. They are consistent if one of the two is correct.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.5, p. 181"
+        },
+        {
+          "source": "S8",
+          "locator": "Introduction"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C23",
+      "text": "Ordinary regression cannot handle a confounder that changes over time and is itself influenced by earlier exposure. Adjusting for it removes a part of the effect and can open a new source of bias; leaving it out leaves confounding.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "sections on the example, on standard regression and on the assumptions"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C25",
+      "text": "James Robins generalised standardisation to exposures that change over time in 1986.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.5, p. 181"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C26",
+      "text": "In a simulation study with a yes/no exposure and outcome, models with all variables that cause the outcome had the lowest bias and variance, above all for g-computation.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S8",
+          "locator": "abstract"
+        }
+      ],
+      "basis": "full_text",
+      "note": "The authors limit this result to situations in which the models are correct and positivity holds.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C27",
+      "text": "An analysis of observational data becomes sharper if it describes the randomised trial that it tries to emulate.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.5, p. 181"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C30",
+      "text": "Chiu and colleagues estimated the risk of death within 20 years for 165,411 people from three US cohorts: men in health professions (HPFS, from 1990, 32,685 people, mean age 57) and female nurses in the Nurses' Health Study (NHS, from 1986, 60,635 people, 52 years) and the Nurses' Health Study II (NHS II, from 1995, 72,091 people, 40 years). People with diabetes, cardiovascular disease or cancer at the start were left out. 13,241 people died.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "abstract, Methods, Results and Table 3"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C31",
+      "text": "The American Heart Association set eight dietary goals for 2020. The study used the six on foods, without sodium and saturated fat: at least 4.5 servings of fruit and vegetables and 3 of whole grains a day, at least 2 of fish and 4 of nuts, seeds and legumes a week, at most 3 of sugar-sweetened drinks and 2 of processed meat a week. The comparison is the usual diet. The parametric g-formula contains models for death and for the confounders that change, and a simulation.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "Tables 1 and 2, and Methods, dietary goals and statistical analysis"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C32",
+      "text": "Risk of death within 20 years with and without the intervention: 21.9 and 25.8 per cent in HPFS (difference −3.9, 95 per cent interval −4.9 to −3.2; ratio 0.85), 10.0 and 12.6 in NHS (−2.6, −3.1 to −1.8; 0.79), 2.1 and 2.5 in NHS II (−0.35, −0.56 to −0.09; 0.86).",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "Table 4 and abstract"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C33",
+      "text": "The observed risks were 24.9, 11.8 and 2.3 per cent. The authors compare them with the estimates without intervention and see no sign of a grossly wrong model.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "Results, baseline characteristics, and Discussion"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C34",
+      "text": "Nobody met all goals throughout the follow-up. On average over the periods, 47 to 49 per cent of the people would have had to change their diet to stay on the goals.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "Results (baseline characteristics) and Table 4, last column"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C35",
+      "text": "The authors name the assumptions of no unmeasured confounding, no selection bias, no measurement error and no wrong model. As a check, they looked at deaths from injuries and poisoning, which diet should not influence, and found differences close to zero. They call this reassuring and no proof.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "Methods, Results and Discussion"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C36",
+      "text": "The guidance of the FDA from May 2023 covers randomised trials only. It describes g-computation as one way to estimate an effect for the whole trial population with a non-linear model, and it asks sponsors to state in advance whether they estimate a conditional or an unconditional effect.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S10",
+          "locator": "pp. 1, 6 and 7"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C37",
+      "text": "In randomised trials, adjustment for covariates that predict the outcome serves precision, because randomisation already prevents confounding.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S10",
+          "locator": "pp. 1-3"
+        },
+        {
+          "source": "S7",
+          "locator": "section 3, first paragraph"
+        },
+        {
+          "source": "S8",
+          "locator": "Introduction, first paragraph"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C38",
+      "text": "For an effect in the whole trial population with a non-linear model, the guidance asks for a method with valid inference under approximately the same minimal assumptions as an analysis without covariates, and it mentions estimators that are robust to a wrong model. For intervals, it names the bootstrap and formulas for the standard error.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S10",
+          "locator": "pp. 6 and 7"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C40",
+      "text": "NHEFS followed people who had been examined between 1971 and 1975. The excerpt of the textbook contains 1,629 people who smoked, aged 25 to 74 at the start, who were visited again about ten years later.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.1, p. 175"
+        },
+        {
+          "source": "S11",
+          "locator": "documentation of the study"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C41",
+      "text": "In the textbook, people who had stopped smoking gained 2.5 kg more than the others. After standardisation, the mean gain would be 5.2 kg if everybody had stopped and 1.7 kg if nobody had, a difference of 3.5 kg (95 per cent interval 2.6 to 4.5).",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "sections 13.1, 13.3 and 13.5, pp. 175 and 179-181"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C42",
+      "text": "The model of the textbook contains stopping, sex, race, age, education, number of cigarettes, years of smoking, two measures of physical activity, and weight, with squares for the four numerical variables and a product of stopping and the number of cigarettes.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.2, p. 177"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C43",
+      "text": "Weight at the second visit is known for 1,566 of the 1,629 people. The model is estimated with them, and the predictions are averaged over all 1,629.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "sections 13.1 to 13.4, pp. 175-179"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C44",
+      "text": "The function avg_comparisons() of the R package marginaleffects carries out g-computation in one line and calculates the standard error with the delta method. For the model of the practice, it gives 3.52 kg, averaged over all 1,629 people.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S14",
+          "locator": "page on g-computation"
+        }
+      ],
+      "basis": "full_text",
+      "note": "Own check with version 1.0.0: avg_comparisons(model, variables = \"stopped\", newdata = people).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C45",
+      "text": "The textbook names its example as one with a vague exposure: people can stop smoking in different ways, for example at once or step by step.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 13.5, p. 182"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C46",
+      "text": "In the data of the practice, a model in which the effect can change with age in a curve gives an average effect of 3.5 kg for everyone. For the 92 people over 64, it gives 0.5 kg (95 per cent interval −2.2 to 3.2), and for the others 3.7 kg (2.7 to 4.6).",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S11",
+          "locator": "data file of the practice"
+        }
+      ],
+      "basis": "computed",
+      "note": "Calculated in practice/second_route.R, with 1,000 bootstrap samples. The difference between both groups is 3.2 kg, with a standard error of 1.4.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C47",
+      "text": "The excerpt of the textbook contains only people who answered again about ten years later and whose main characteristics at the first visit were known. Answering came after stopping, so this selection can distort the result. Stopping was reported by the people themselves.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 12.1 and Fine Point 12.1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C48",
+      "text": "The risk difference serves to count the cases that are due to an exposure. The risk ratio says how many times higher the risk is with it. The aim of the analysis decides which of them fits.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 1.3, pp. 7-8"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C50",
+      "text": "VanderWeele recommends to adjust for variables that influence the exposure, the outcome or both, and to leave out a variable that is known to influence the outcome only through the exposure. Adjusting for such a variable can make the bias from an unmeasured confounder larger.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S18",
+          "locator": "Principles of confounder selection, and Conclusion"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C52",
+      "text": "A conditional odds ratio changes when another variable that predicts the outcome enters the model, even if nothing is confounded. Conditional odds ratios from models with different covariates therefore describe different things. Marginal odds ratios allow a comparison with a study that measured other covariates.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S7",
+          "locator": "sections 1.1, 1.4 and 3"
+        }
+      ],
+      "basis": "full_text",
+      "note": "Each of the two analyses has to cover the confounding. A marginal odds ratio also depends on the mix of the covariates in its population, so the populations have to be alike.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C51",
+      "text": "The textbook explains the condition of consistency with obesity. A certain body weight can come about in many ways, among them exercise, diet, smoking and surgery, and each can have other consequences for survival. Questions about the effect of a body weight are therefore vague.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "section 3.4, pp. 31-34 (version of 2019)"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C49",
+      "text": "TARGET, a reporting guideline of 2025, is meant for observational studies that emulate a target trial. It asks for the target population and the assumptions, and for absolute and relative effect measures.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S17",
+          "locator": "checklist, items 3, 6 and 13"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    }
+  ]
+}
