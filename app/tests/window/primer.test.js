@@ -367,7 +367,8 @@ test("the tutor receives code and output of a step on request, but never the lea
   const { message } = calls().at(-1);
   assert.match(message, /Part on screen: R practice/);
   assert.match(message, /keyby = group/);
-  assert.match(message, / {3}group mean\n1:\s+A\s+2/, "the output keeps its columns");
+  // Newer versions of data.table add a row with the types of the columns
+  assert.match(message, / +group +mean\n(?: +<char> +<num>\n)?1: +A +2/, "the output keeps its columns");
   await closeTutor();
 
   await browser.type(cell("own-data", "textarea"), "own <- data.table(secret = 4711); own");
