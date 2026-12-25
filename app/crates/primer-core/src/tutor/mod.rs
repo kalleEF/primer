@@ -57,6 +57,9 @@ pub struct Conversation {
     pub messages: Vec<Message>,
     /// Number of messages at the beginning that the tutor no longer knows.
     pub forgotten: usize,
+    /// How often the conversation was forgotten or cleared. An exchange that was running at that
+    /// moment recognises it by this number, also if there were no messages yet.
+    pub resets: u32,
 }
 
 impl Conversation {
@@ -65,6 +68,15 @@ impl Conversation {
     pub fn forget(&mut self) {
         self.session = None;
         self.forgotten = self.messages.len();
+        self.resets = self.resets.wrapping_add(1);
+    }
+
+    /// Deletes all messages.
+    pub fn clear(&mut self) {
+        *self = Self {
+            resets: self.resets.wrapping_add(1),
+            ..Self::default()
+        };
     }
 
     /// Adds a question with its reply. `asked_in` is the state in which the learner has asked. If the
@@ -76,10 +88,8 @@ impl Conversation {
         version: &str,
         exchange: [Message; 2],
     ) {
-        let unchanged =
-            (self.messages.len(), self.forgotten) == (asked_in.messages.len(), asked_in.forgotten);
         self.messages.extend(exchange);
-        if unchanged {
+        if self.resets == asked_in.resets {
             self.session = session;
             version.clone_into(&mut self.version);
         } else {

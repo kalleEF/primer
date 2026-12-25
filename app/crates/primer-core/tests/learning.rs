@@ -647,6 +647,17 @@ fn a_new_quiz_starts_without_the_answers_of_the_last_one() {
         6,
         "the learner sees everything"
     );
+
+    // The tutor is still answering the very first question when a quiz starts, or when the learner
+    // deletes the conversation.
+    for reset in [tutor::Conversation::forget, tutor::Conversation::clear] {
+        let asked_in = tutor::Conversation::default();
+        let mut conversation = asked_in.clone();
+        reset(&mut conversation);
+        conversation.complete(&asked_in, session, "1.0.0", exchange("It is 11."));
+        assert_eq!(conversation.resumable("1.0.0"), None);
+        assert!(conversation.known().is_empty());
+    }
 }
 
 #[test]

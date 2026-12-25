@@ -542,8 +542,8 @@ class Review(unittest.TestCase):
         brief = (self.work / "round-2" / "method" / "brief.md").read_text(encoding="utf-8")
         self.assertIn("The round before", brief)
         self.assertIn("teaching (complete package)", self.start("--full")[1])
-        self.append("explainer.md", "One more sentence. " * 120 + "\n")
-        self.assertIn("teaching (complete package)", self.start()[1])
+        with mock.patch.object(review_brief, "SMALL_CHANGE", 2):
+            self.assertIn("teaching (complete package)", self.start()[1])
 
     def test_minor_findings_leave_the_approval_valid(self) -> None:
         self.start()

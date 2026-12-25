@@ -606,7 +606,7 @@ pub fn stop_tutor(state: App<'_>, id: String) {
 #[tauri::command]
 pub fn clear_conversation(state: App<'_>, id: String) -> Result<()> {
     state.package(&id)?;
-    state.change_conversation(&id, |conversation| *conversation = Conversation::default())
+    state.change_conversation(&id, Conversation::clear)
 }
 
 /// Stores the settings.

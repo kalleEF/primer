@@ -356,11 +356,13 @@ test("a refresher can be repeated at once", async () => {
 test("after a new quiz, the tutor no longer knows the answers of the last one", async () => {
   await open("explainer");
   await browser.click("#tutor-switch");
-  await ask("What was the answer?");
-  await browser.sees("What happens to the mean", ".message.tutor");
+  // The quiz starts while the tutor is still writing the first reply
+  await ask("What was the answer? [slow]");
+  await browser.sees("The mean adds up", ".message.tutor");
   await browser.runAsync(async (id) => {
     await window.__TAURI__.core.invoke("open_session", { id, mode: "quiz", fresh: true });
   }, ID);
+  await browser.sees("What happens to the mean", ".message.tutor");
   await ask("And now?");
   await browser.until("two replies", () => document.querySelectorAll(".message.tutor .reply").length === 2);
   const last = calls().at(-1);

@@ -45,7 +45,7 @@ from quiz_sheet import sheet
 from review_report import form, rating_form, work_form
 
 BRIEFS = Path(__file__).resolve().parents[1] / "assets" / "review"
-SMALL_CHANGE = 300  # words that may differ for a look at the changes only
+SMALL_CHANGE = 1200  # words that may differ for a look at the changes only, about 3 per cent of a package
 
 ROLES = {
     "learner": "You work through the package exactly as the learner would and report what that is like.",
