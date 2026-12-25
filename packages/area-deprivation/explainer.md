@@ -133,7 +133,7 @@ What share of all income deprived people lives in the most deprived fifth?
 +++
 The fifths have the same size, so the percentages can be added like numbers of people: 47.9 + 28.9 + 18.5 + 12.5 + 7.3 = 115.1. The most deprived fifth contributes 47.9 / 115.1 = 42 per cent.
 
-The team reaches about two fifths of the people with low incomes, as far as benefits measure them. The other three fifths live elsewhere, and about half of the people invited are not income deprived.
+The team reaches about two fifths of the people with low incomes, as far as benefits measure them. The other three fifths live elsewhere, and about half of those invited are not income deprived.
 :::
 
 [Deprived people and others live in every fifth, so the index is unsuitable for selecting individuals.]{C27} The mix also hides who is affected. Two invented districts of 100 adults:
@@ -149,7 +149,7 @@ B has more low incomes and more smokers. Is it possible that nobody with a low i
 Yes. The 10 smokers in A can all be among the 80 adults without a low income, and the 20 in B among the other 60.
 :::
 
-[The ecological fallacy is to conclude that an association between areas must also exist among individuals.]{C28} It may, and data on areas cannot show it. [Smaller areas are more alike inside, and the coarser the areas, the more health inequalities are underestimated, a part of the modifiable areal unit problem (MAUP).]{C29} [Within large cities, the GISD cannot tell neighbourhoods apart.]{C39} [Postcodes do not help: their values come from the municipality.]{C64}
+[The ecological fallacy is to conclude that an association between areas must also exist among individuals.]{C28} It may exist, and data on areas cannot show it. [Smaller areas are more alike inside, and the coarser the areas, the more health inequalities are underestimated, a part of the modifiable areal unit problem (MAUP).]{C29} [Within large cities, the GISD cannot tell neighbourhoods apart.]{C39} [Postcodes do not help: their values come from the municipality.]{C64}
 
 :::pitfall The district becomes a personal income
 A survey without incomes uses the GISD fifth of the home district. The paper says: "People with low incomes smoke more." Write what was measured: "people living in the most deprived fifth of districts".
