@@ -6,13 +6,14 @@ changes <- roads[, .(
 ), by = state]
 
 # A line through the 48 changes. Its intercept takes up what changed in all states.
+# coef() returns all coefficients, and [["tax"]] takes the single number with this name.
 line <- lm(rate ~ tax, data = changes)
 slope <- coef(line)[["tax"]]
 slope
 
 ## ---- realistic-change ----
-# A typical change of the tax within a state: the deviations from the mean of the state
-typical <- sd(roads$tax_within)
+# A typical change of the tax, in dollars, after both sets of effects are taken out
+typical <- sd(roads$tax_left)
 
 # Change in deaths per 10,000 residents that goes along with it
 effect <- coef(both)[["beer_tax"]] * typical
@@ -23,7 +24,8 @@ deaths_in_state <- effect * 500
 deaths_in_state
 
 ## ---- economy ----
-# Both variables change over time within the states, so they belong in front of the bar
+# The effects for states take out the area, the effects for years the national price of petrol.
+# Unemployment and income change differently in each state, so they belong in front of the bar.
 economy <- feols(rate ~ beer_tax + unemployment + log(income) | state + year, data = roads,
   cluster = ~state)
 economy
@@ -33,10 +35,19 @@ confint(economy)
 tax_slope <- coef(economy)[["beer_tax"]]
 
 ## ---- both-comparisons ----
-# One slope for the deviation from the mean of the state, one for this mean
-split_model <- feols(rate ~ tax_within + tax_mean, data = roads, cluster = ~state)
+# 1. The mean of unemployment in each state, as a new column
+roads[, unemployment_mean := mean(unemployment), by = state]
+
+# 2. The deviation from this mean, as a new column
+roads[, unemployment_within := unemployment - unemployment_mean]
+
+# 3. One slope for the deviation, one for the mean
+split_model <- feols(rate ~ unemployment_within + unemployment_mean, data = roads,
+  cluster = ~state)
 split_model
+confint(split_model)
 
 # The first number of coef() is the intercept, the slopes follow in your order
 within_slope <- coef(split_model)[[2]]
 between_slope <- coef(split_model)[[3]]
+c(within = within_slope, between = between_slope)

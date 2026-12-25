@@ -7,7 +7,7 @@
       "support": [
         {
           "source": "S3",
-          "locator": "pp. 1053-1056"
+          "locator": "pp. 1053 and 1057-1058"
         },
         {
           "source": "S4",
@@ -15,7 +15,7 @@
         },
         {
           "source": "S1",
-          "locator": "ch. 8, estimation"
+          "locator": "Fixed Effects Regression"
         }
       ],
       "basis": "full_text",
@@ -28,7 +28,7 @@
       "support": [
         {
           "source": "S1",
-          "locator": "ch. 8, estimation"
+          "locator": "Fixed Effects Regression"
         },
         {
           "source": "S4",
@@ -36,10 +36,11 @@
         },
         {
           "source": "S3",
-          "locator": "p. 1058"
+          "locator": "pp. 1053 and 1059"
         }
       ],
       "basis": "full_text",
+      "note": "Their influence on the outcome has to stay the same as well (C10).",
       "checked": "2026-12-25"
     },
     {
@@ -49,7 +50,7 @@
       "support": [
         {
           "source": "S1",
-          "locator": "ch. 8, estimation"
+          "locator": "Fixed Effects Regression"
         },
         {
           "source": "S2",
@@ -61,16 +62,20 @@
     },
     {
       "id": "C4",
-      "text": "The estimate is an effect only under strict exogeneity: given the fixed effect of the unit, the exposure of every year is unrelated to the other influences on the outcome in all years. Confounders that change over time and an influence of past outcomes on the exposure break this condition.",
+      "text": "The estimate is an effect only under strict exogeneity: given the fixed effect of the unit, the exposure of every year is unrelated to the other influences on the outcome in all years. This rules out unmeasured confounders that change over time, an influence of past outcomes on the exposure, and an influence of past exposure on later outcomes that the model leaves out.",
       "kind": "fact",
       "support": [
         {
           "source": "S1",
-          "locator": "ch. 8, estimation and caveats"
+          "locator": "Fixed Effects Regression"
         },
         {
           "source": "S4",
           "locator": "sections 2, 3.1 and 3.4"
+        },
+        {
+          "source": "S16",
+          "locator": "pp. 470-473"
         }
       ],
       "basis": "full_text",
@@ -78,26 +83,25 @@
     },
     {
       "id": "C5",
-      "text": "A model that gives one slope to both comparisons mixes the slope within units and the slope between units in a weighted average, which has little meaning if the two differ.",
+      "text": "A model that gives one slope to both comparisons mixes the slope within units and the slope between units in a weighted average, which has little meaning if the two differ. In the simple regression, the weights are the shares of the variation of the exposure between and within the units.",
       "kind": "fact",
       "support": [
         {
           "source": "S3",
-          "locator": "pp. 1057-1058"
+          "locator": "pp. 1057-1058, with note 6"
         }
       ],
       "basis": "full_text",
-      "note": "In the simple regression, the weights are the shares of the squared deviations of the exposure between and within the units. This follows from splitting both sums of the slope, as the example shows.",
       "checked": "2026-12-25"
     },
     {
       "id": "C6",
-      "text": "Units whose exposure does not change during the study add no information to a fixed effects estimate.",
+      "text": "In a model with fixed effects for units alone, units whose exposure does not change during the study add no information to the estimate.",
       "kind": "fact",
       "support": [
         {
           "source": "S5",
-          "locator": "pp. 829-835, checklist"
+          "locator": "p. 829"
         },
         {
           "source": "S4",
@@ -105,7 +109,7 @@
         }
       ],
       "basis": "full_text",
-      "note": "With year effects, such units still help to estimate what a year does.",
+      "note": "With year effects, such units help to estimate what a year does.",
       "checked": "2026-12-25"
     },
     {
@@ -140,7 +144,7 @@
         },
         {
           "source": "S1",
-          "locator": "ch. 8, caveats"
+          "locator": "Do Not Use Fixed Effects For These Things"
         }
       ],
       "basis": "full_text",
@@ -148,16 +152,20 @@
     },
     {
       "id": "C9",
-      "text": "Random measurement errors in the exposure pull a fixed effects estimate towards zero more strongly than the estimate of a simple regression. An error that is the same in every year of a unit is removed.",
+      "text": "Random measurement errors in the exposure pull a fixed effects estimate towards zero more strongly than the estimate of a simple regression if the exposure is more stable over time than the errors. An error that is the same in every year of a unit is removed.",
       "kind": "fact",
       "support": [
+        {
+          "source": "S19",
+          "locator": "section 2.4, p. 113"
+        },
         {
           "source": "S4",
           "locator": "section 3.3"
         }
       ],
       "basis": "full_text",
-      "note": "Subtracting the means takes away much of the true variation and leaves the random errors.",
+      "note": "Subtracting the means takes away much of the true variation and leaves the random errors. Most exposures differ more between units than they change within them.",
       "checked": "2026-12-25"
     },
     {
@@ -188,7 +196,7 @@
     },
     {
       "id": "C12",
-      "text": "If units start with a measure at different times, the two-way fixed effects estimate also uses units that started earlier as a comparison for later ones. It is biased if the effect changes over time.",
+      "text": "If a policy starts at different times in different units, the two-way fixed effects estimate also uses units that started earlier as a comparison for later ones. It is biased if the effect changes over time.",
       "kind": "fact",
       "support": [
         {
@@ -201,12 +209,12 @@
     },
     {
       "id": "C13",
-      "text": "The exposure often varies far less within units than overall. A change by one overall standard deviation can then lie outside of what units go through, so the effect is better described for a change that is typical within units.",
+      "text": "The exposure often varies far less within units than overall. A change by one overall standard deviation can then lie outside of what units go through, so the effect is better described for a change that is typical after the fixed effects of the model have been taken out of the exposure.",
       "kind": "fact",
       "support": [
         {
           "source": "S5",
-          "locator": "pp. 829-835"
+          "locator": "pp. 830 and 833 (checklist)"
         }
       ],
       "basis": "full_text",
@@ -227,7 +235,7 @@
     },
     {
       "id": "C15",
-      "text": "Clustered standard errors need many clusters. With few, for which different authors name limits between about 20 and 50, they are too small on average as well. The wild cluster bootstrap is one way out.",
+      "text": "Clustered standard errors need many clusters. With few, for which different authors name limits between about 20 and 50, they are too small on average as well. Newer work trusts no fixed number, because a few clusters that dominate the information have the same consequence. The wild cluster bootstrap is one way out.",
       "kind": "fact",
       "support": [
         {
@@ -236,7 +244,11 @@
         },
         {
           "source": "S1",
-          "locator": "ch. 8, estimation"
+          "locator": "Fixed Effects Regression"
+        },
+        {
+          "source": "S18",
+          "locator": "section 4.3, pp. 23-26, and section 5.3, p. 34"
         }
       ],
       "basis": "full_text",
@@ -262,15 +274,11 @@
       "support": [
         {
           "source": "S3",
-          "locator": "p. 1059"
+          "locator": "pp. 1058 and 1060"
         },
         {
           "source": "S4",
           "locator": "section 3.2"
-        },
-        {
-          "source": "S1",
-          "locator": "ch. 8, estimation"
         }
       ],
       "basis": "full_text",
@@ -278,7 +286,7 @@
     },
     {
       "id": "C18",
-      "text": "In a linear model, the within-between model gives the same within slope as fixed effects, and a slope between units in addition.",
+      "text": "In a linear model, the within-between model gives the same within slope as fixed effects, and a slope between units in addition. With several variables that change over time, this holds if each of them is split into its mean and the deviation from it.",
       "kind": "fact",
       "support": [
         {
@@ -287,7 +295,7 @@
         }
       ],
       "basis": "full_text",
-      "note": "In non-linear models, for example for a yes/no outcome, both are only similar (pp. 1066-1067).",
+      "note": "The source shows the case of one exposure. The condition for several variables was tested with the road data. In non-linear models, for example for a yes/no outcome, both models are only similar (pp. 1066-1067).",
       "checked": "2026-12-25"
     },
     {
@@ -297,7 +305,7 @@
       "support": [
         {
           "source": "S3",
-          "locator": "pp. 1057, 1062 and 1070"
+          "locator": "pp. 1057, 1062 and 1069-1070"
         }
       ],
       "basis": "full_text",
@@ -331,7 +339,7 @@
     },
     {
       "id": "C22",
-      "text": "With two groups, two periods and a measure that only one group gets in the second period, the regression with effects for group and period equals the difference in differences: the change in the group with the measure minus the change in the other.",
+      "text": "With two groups, two periods and a policy that only one group gets in the second period, the regression with effects for group and period equals the difference in differences: the change in the group with the policy minus the change in the other.",
       "kind": "fact",
       "support": [
         {
@@ -357,7 +365,7 @@
     },
     {
       "id": "C32",
-      "text": "The two-way estimate is an effect only if, without the measure, all groups would have changed in the same way over time (common or parallel trends).",
+      "text": "The two-way estimate is an effect if, without the policy, all groups would have changed in the same way over time (common or parallel trends), and if the effect does not change over time.",
       "kind": "fact",
       "support": [
         {
@@ -366,6 +374,7 @@
         }
       ],
       "basis": "full_text",
+      "note": "This is sufficient. Strictly, a weighted average of the differences in trend has to be zero.",
       "checked": "2026-12-25"
     },
     {
@@ -383,7 +392,7 @@
     },
     {
       "id": "C25",
-      "text": "Finland, ordinary regression with age, sex and education, compared with people who were always employed: people who become unemployed at least once −0.097 (standard error 0.024), always unemployed people −0.263 (0.027). Additional difference in the years of unemployment that follow a job: 0.028 (0.037).",
+      "text": "Finland, ordinary regression with age, sex, education and years, compared with people who were always employed: people who become unemployed at least once −0.097 (standard error 0.024), always unemployed people −0.263 (0.027). Additional difference in the years of unemployment that follow a job: 0.028 (0.037).",
       "kind": "number",
       "support": [
         {
@@ -409,12 +418,12 @@
     },
     {
       "id": "C27",
-      "text": "Böckerman and Ilmakunnas conclude that people in poor health are selected into unemployment, and that unemployment itself has no clear effect on self-assessed health in their data.",
+      "text": "Böckerman and Ilmakunnas conclude that people in poor health are selected into unemployment, and that unemployment itself has no clear effect on self-assessed health in their data. One exception: when they compare matched people, six months or more of unemployment go along with worse health. This depends on the method and on the measure of health.",
       "kind": "interpretation",
       "support": [
         {
           "source": "S11",
-          "locator": "pp. 176-177"
+          "locator": "pp. 175-177"
         }
       ],
       "basis": "full_text",
@@ -422,7 +431,7 @@
     },
     {
       "id": "C28",
-      "text": "Tøge followed 6,200 people from 28 European countries with 16,913 observations from 2008 to 2011. All of them became unemployed at least once. People who had been absent or disabled for three months or more in the year before were left out. Health was rated in five steps, with 5 for very good.",
+      "text": "Tøge followed 6,200 people from 27 European countries with 16,913 observations from 2008 to 2011. All of them became unemployed at least once. People who had been absent or disabled for three months or more in the year before were left out. Health was rated in five steps, with 5 for very good.",
       "kind": "fact",
       "support": [
         {
@@ -431,6 +440,7 @@
         }
       ],
       "basis": "full_text",
+      "note": "The survey covers 28 countries. People from Croatia were observed only once and are left out of the analysis.",
       "checked": "2026-12-25"
     },
     {
@@ -448,12 +458,12 @@
     },
     {
       "id": "C30",
-      "text": "Tøge writes that cross-sectional estimates are several times larger than longitudinal ones, and reads this as a sign that the gap in health mostly comes from people in poor health who become unemployed.",
+      "text": "Tøge writes that a cross-sectional estimate is several times larger than a longitudinal one, and reads this as a sign that the gap in health mostly comes from people in poor health who become unemployed. The comparison comes from an earlier article on the same surveys.",
       "kind": "interpretation",
       "support": [
         {
           "source": "S12",
-          "locator": "Discussion, second paragraph"
+          "locator": "Discussion, second paragraph, with reference 23"
         }
       ],
       "basis": "full_text",
@@ -461,7 +471,7 @@
     },
     {
       "id": "C31",
-      "text": "Limits that the authors name: self-rated health is a crude measure, about 28 per cent of people in a repeated interview gave another answer to the same question, people who leave the panel may differ, and the European study covers four years only.",
+      "text": "Limits that the authors name: self-rated health is a crude measure, about 28 per cent of people gave another answer when the same question was asked twice, people who leave the panel may differ, and the European study covers four years only.",
       "kind": "fact",
       "support": [
         {
@@ -477,13 +487,106 @@
       "checked": "2026-12-25"
     },
     {
+      "id": "C46",
+      "text": "If units receive different amounts of an exposure, common trends are not enough to read the two-way slope as an effect. Units with a large amount may react differently from units with a small one, and the comparison between amounts then contains this difference. A stronger assumption on the trends rules it out.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S17",
+          "locator": "sections 3.3 and 3.4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C47",
+      "text": "A random effects model treats the intercepts of the units as random draws from a distribution, usually a normal distribution whose variance is estimated. With one slope for an exposure, its estimate is an average of the slopes within and between units, and the more precise one has more weight.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 1057 (note 4) and 1060"
+        }
+      ],
+      "basis": "full_text",
+      "note": "The usual form assumes that the intercepts are unrelated to the exposure (p. 1060).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C48",
+      "text": "Collischon and Eberl prefer fixed effects models in most cases, because they need a weaker assumption about unmeasured characteristics than models that also compare units with each other.",
+      "kind": "position",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "sections 2 and 4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C49",
+      "text": "Bell, Fairbrother and Jones recommend the within-between model as a starting point for all analyses of such data, because it contains the fixed effects model and the random effects model with one slope as special cases.",
+      "kind": "position",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 1051 and 1069"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C50",
+      "text": "A meta-analysis of 327 results from 65 articles between 1990 and 2021 finds a small negative relationship between unemployment and health on average (partial correlation −0.03). It is stronger for mental health than for other domains, and weaker in studies that deal with confounding more thoroughly.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S20",
+          "locator": "pp. 1, 7, 10, 19, 22 and 28"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C51",
+      "text": "Both models of Böckerman and Ilmakunnas contain age and effects for the years. The ordinary regression contains sex and education as well. The years in a job that follow unemployment have a term of their own.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S11",
+          "locator": "Table II, p. 167"
+        }
+      ],
+      "basis": "full_text",
+      "note": "The article calls its standard errors robust and does not mention that several years come from the same person.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C52",
+      "text": "Tøge's model has an intercept for each person and one for each period, and contains age. The standard errors are clustered by country.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Statistical analyses, and Table 3"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
       "id": "C40",
-      "text": "A review for the US Community Guide counted eleven studies on alcohol prices or taxes and crashes. Most US studies in the review followed states or people over time and used fixed or random effects. The authors see strong evidence that higher alcohol taxes reduce drinking and its harms.",
+      "text": "A review for the US Community Guide counted eleven studies on alcohol prices or taxes and crashes. Most US studies in the review followed states over time and used fixed or random effects. The authors see strong evidence that higher alcohol taxes reduce drinking and its harms.",
       "kind": "fact",
       "support": [
         {
           "source": "S15",
-          "locator": "pp. 222-223 and 226"
+          "locator": "pp. 221-223 and 226"
         }
       ],
       "basis": "full_text",
@@ -491,7 +594,7 @@
     },
     {
       "id": "C41",
-      "text": "The data set Fatalities has one row for each of 48 US states (without Alaska and Hawaii) and each year from 1982 to 1988. The deaths come from the reporting system of the US Department of Transportation. The beer tax is given per case.",
+      "text": "The data set Fatalities has one row for each of 48 US states (without Alaska and Hawaii) and each year from 1982 to 1988. The deaths come from the reporting system of the US Department of Transportation. The beer tax is given per case. The help page names the online material of the textbook by Stock and Watson (2007) as its source and refers to an article by Ruhm (1996).",
       "kind": "fact",
       "support": [
         {
@@ -536,6 +639,19 @@
         {
           "source": "S2",
           "locator": "sections 10.3 and 10.4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C53",
+      "text": "In the R package nlme, the function lme() fits random effects models. The argument random = ~ 1 | state gives each state its own intercept.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S22",
+          "locator": "help page lme"
         }
       ],
       "basis": "full_text",

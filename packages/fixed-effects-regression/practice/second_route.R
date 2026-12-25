@@ -1,8 +1,8 @@
 # Second route: calculates every expected value of tasks.json in a different way, and the standard
 # errors and intervals that the texts quote.
 #
-# It uses matrices in base R: indicator variables for states and years instead of deviations, and
-# clustered standard errors with the formula of Cameron and Miller (2015, equations 10 to 12).
+# It uses matrices in base R, with indicator variables for states and years, and clustered standard
+# errors with the formula of Cameron and Miller (2015, equations 10 to 12).
 # The end of this file shows how the data file was made.
 library(data.table)
 
@@ -48,8 +48,11 @@ rest <- change_rate - mean(change_rate) - two_years * (change_tax - mean(change_
 se_two_years <- sqrt(sum(rest^2) / 46 / sum((change_tax - mean(change_tax))^2))
 two_years + c(-1, 1) * qt(0.975, 46) * se_two_years
 
-# Task realistic-change: the spread within the states from the residuals of a regression on states
-typical <- sd(resid(lm(roads$beer_tax ~ state)))
+# What is left of the tax after the effects for states and years: residuals of a regression on both
+left <- resid(lm(roads$beer_tax ~ state + year))
+
+# Task realistic-change: its spread times the slope
+typical <- sd(left)
 effect <- both[["slope"]] * typical
 c(typical = typical, effect = effect, deaths = effect * 5e6 / 1e4)
 
@@ -57,21 +60,71 @@ c(typical = typical, effect = effect, deaths = effect * 5e6 / 1e4)
 both[c("lower", "upper")] * typical
 mean(rate) * 5e6 / 1e4
 
+# Shares of the states in the sum of the squares, and the part of the 30 states whose tax fell to 81
+# per cent of its value
+shares <- tapply(left^2, state, sum) / sum(left^2)
+round(head(sort(shares, decreasing = TRUE), 3), 3)
+same <- round(tax[, "1988"] / tax[, "1982"], 2) == 0.81
+c(states = sum(same), share = sum(shares[same]))
+
+# The slope in these 30 states and in the 18 others. Each group gets its own effects for the years.
+in_30 <- same[as.character(state)]
+by_group <- function(rows) {
+  # The effects for states and years are taken out first, then the slope and its interval follow as
+  # above, with one cluster per state
+  x <- resid(lm(roads$beer_tax[rows] ~ droplevels(state[rows]) + year[rows]))
+  y <- resid(lm(rate[rows] ~ droplevels(state[rows]) + year[rows]))
+  b <- sum(x * y) / sum(x^2)
+  # Products of x and the residuals, added up within each state, then the standard error
+  scores <- rowsum(x * (y - b * x), droplevels(state[rows]))
+  g <- nrow(scores)
+  n <- sum(rows)
+  se <- sqrt(sum(scores^2) / sum(x^2)^2 * g / (g - 1) * (n - 1) / (n - 8))
+  c(slope = b, lower = b - qt(0.975, g - 1) * se, upper = b + qt(0.975, g - 1) * se)
+}
+rbind(in_30 = by_group(in_30), in_18 = by_group(!in_30))
+
 # Task economy
 terms <- cbind(tax = roads$beer_tax, roads$unemployment, log(roads$income))
 economy <- fit(cbind(terms, model.matrix(~ 0 + state + year)), rate, 3 + 6 + 1)["tax", ]
 economy
 
-# Task both-comparisons: the slope between the states from 48 means
+# How the tax goes along with unemployment and income, given states and years
+fit(cbind(tax = roads$beer_tax, model.matrix(~ 0 + state + year)), roads$unemployment, 8)["tax", 1]
+fit(cbind(tax = roads$beer_tax, model.matrix(~ 0 + state + year)), log(roads$income), 8)["tax", 1]
+
+# Random effects with one slope: an average of the slopes within and between the states. For given
+# variances, the estimate is a regression on values from which only a part of the mean is
+# subtracted. optimize() finds this part, theta.
 mean_tax <- rowMeans(tax)
 mean_rate <- rowMeans(death)
-between <- cov(mean_tax, mean_rate) / var(mean_tax)
+tax_of_state <- mean_tax[as.character(state)]
+rate_of_state <- mean_rate[as.character(state)]
+partial <- function(theta) {
+  lm(I(rate - theta * rate_of_state) ~ I(rep(1 - theta, 336)) + I(roads$beer_tax -
+    theta * tax_of_state) - 1)
+}
+# Restricted log likelihood of the model, up to a constant, for seven years per state
+minus_likelihood <- function(theta) {
+  model <- partial(theta)
+  x <- model.matrix(model)
+  (336 - 2) / 2 * log(sum(resid(model)^2)) - 48 * log(1 - theta) +
+    determinant(crossprod(x))$modulus / 2
+}
+theta <- optimize(minus_likelihood, c(0, 0.999), tol = 1e-9)$minimum
+c(theta = theta, slope = coef(partial(theta))[[2]])
 
-# Share of the variation of the tax that lies within the states
-sum(resid(lm(roads$beer_tax ~ state))^2) / sum((roads$beer_tax - mean(roads$beer_tax))^2)
+# Task both-comparisons: the slope between the states from 48 means, the slope within them from
+# indicator variables
+unemployed <- tapply(roads$unemployment, list(state, year), sum)
+between <- cov(rowMeans(unemployed), mean_rate) / var(rowMeans(unemployed))
+within <- coef(lm(rate ~ roads$unemployment + state))[[2]]
+
+# Their intervals: both variables in one model, with clusters by state
+mean_of_state <- rowMeans(unemployed)[as.character(state)]
+fit(cbind(1, within = roads$unemployment - mean_of_state, between = mean_of_state), rate, 3)
 
 # Expected values of all tasks
-within <- states_only[["slope"]]
 results <- data.table(
   task = c("two-years", "realistic-change", "realistic-change", "economy", "both-comparisons",
     "both-comparisons"),

@@ -214,9 +214,9 @@ globalThis.toyModel = {
 const REMOVED = { town: "The mean of each town", both: "The means of each town and each year" };
 const RECORD = { exact: "Exactly", errors: "With random errors of 1 or 2 km" };
 const FIELDS = {
-  base: { baseA: ["Town A", 0, 60], baseB: ["Town B", 0, 60], baseC: ["Town C", 0, 60] },
-  build: { buildA: ["Town A", 0, 3], buildB: ["Town B", -1, 3], buildC: ["Town C", -2, 3] },
-  besides: { trend: ["In all towns, per year", -5, 5], extra: ["With each new kilometre", -5, 5] },
+  base: { baseA: ["Town A (0 to 60)", 0, 60], baseB: ["Town B (0 to 60)", 0, 60], baseC: ["Town C (0 to 60)", 0, 60] },
+  build: { buildA: ["Town A (0 to 3)", 0, 3], buildB: ["Town B (−1 to 3)", -1, 3], buildC: ["Town C (−2 to 3)", -2, 3] },
+  besides: { trend: ["In all towns, per year (−5 to 5)", -5, 5], extra: ["With each new kilometre (−5 to 5)", -5, 5] },
 };
 const START = toyModel.defaults;
 const state = (part) => ({ ...START, ...part });
@@ -256,7 +256,7 @@ const EXPERIMENTS = [
     before: { now: state({}) },
     after: { now: state({ trend: -2 }), other: state({}), labels: ["Safer cars", "The same cars"] },
     explanation: [
-      "It reports −3.20. The lanes grow with the years, and the cars become safer with the years, so the lanes get credit for the cars. With fixed effects for towns and years, the slope is −2.00 again: choose the second button under the figure and look at the right side.",
+      "It reports −3.20. The lanes grow with the years, and the cars become safer with the years, so the lanes get credit for the cars. With fixed effects for towns and years, the slope is −2.00 again: choose \"The means of each town and each year\" under the figure and look at the right side.",
       "The year effects work here because the cars become safer everywhere alike. Town A, which builds nothing, shows how much a year changes on its own.",
     ],
   },
@@ -300,7 +300,7 @@ const CHALLENGES = [
     example: state({ baseC: 24 }),
   },
   {
-    text: "Every year brings 3 more injured cyclists in all towns. Choose the new kilometres so that the model with town effects alone still gives −2. At least one town has to change. A hint: a town can also remove lanes.",
+    text: "Set the change in all towns to 3 per year. Then choose the new kilometres so that the slope within the towns (town effects) is still −2. At least one town has to change. A hint: B and C can also remove lanes.",
     solved: (now, values) => now.trend === 3 && now.extra === 0 && now.record === "exact" && ["buildA", "buildB", "buildC"].some((key) => now[key] !== 0) && Math.abs(values.within + 2) < 0.005,
     comment: "What changes over time distorts the estimate only if the exposure moves along with it. If as many kilometres go as come, the years and the lanes are unrelated.",
     example: state({ trend: 3, buildB: 1, buildC: -1 }),
@@ -325,8 +325,8 @@ const inWords = (now) => `injured without lanes ${plain(now.baseA)}, ${plain(now
 const ROWS = [
   ["pooled", "Slope through all points", "Simple regression with nine observations", two],
   ["between", "Slope between the towns", "Line through the means of the three towns", two],
-  ["within", "Slope with town effects", "The mean of each town is taken out", two],
-  ["twoway", "Slope with town and year effects", "The mean of each year is taken out as well", two],
+  ["within", "Slope within the towns (town effects)", "The mean of each town is taken out", two],
+  ["twoway", "Slope within the towns (town and year effects)", "The mean of each year is taken out as well", two],
   ["share", "Variation within towns, %", "Share of the squared deviations of the kilometres that lies within the towns", one],
 ];
 
@@ -367,6 +367,13 @@ function shown(now) {
   };
 }
 
+/* With town and year effects, A and C fall on the same points if B builds the average of both */
+const covered = (view) => {
+  const of = (town) => view.deviations.filter((row) => row.town === town);
+  const same = of("A").every((row) => of("C").some((point) => Math.hypot(point.x - row.x, point.y - row.y) < 0.05));
+  return same && of("A").some((row) => Math.abs(row.x) > 0.05);
+};
+
 /* One sign for each town: circle, square, triangle */
 function sign(town, x, y) {
   if (town === "A") return draw("circle", { class: "point", cx: x, cy: y, r: 6.5 });
@@ -376,7 +383,8 @@ function sign(town, x, y) {
 
 /* Draws one view: `view.now`, and `view.other` if there is a comparison. */
 function drawFigure(view) {
-  const now = shown(view.now), other = view.other ? shown(view.other) : null, both = other ? [now, other] : [now];
+  // Both states of a comparison show the same kind of deviations on the right
+  const now = shown(view.now), other = view.other ? shown({ ...view.other, removed: view.now.removed }) : null, both = other ? [now, other] : [now];
   const parts = [], labels = [], top = 56, bottom = 292;
   const most = (values, step, least) => Math.max(least, Math.ceil(Math.max(...values) / step) * step);
   const words = (text, x, y, options = {}) => draw("text", { x, y, "text-anchor": "middle", ...options }, text);
@@ -450,6 +458,7 @@ function drawFigure(view) {
   }).join(" ")} Slope through all points ${two(now.values.pooled)}, slope on the right ${hidden ? "after your prediction" : two(now.slope)}.`;
   document.getElementById("note").textContent = [
     "Circle: town A. Square: B. Triangle: C.",
+    covered(now) ? "On the right, points of A and C lie on top of each other: A builds less per year than the average town, C as much more, and B builds the average." : "",
     view.now.record === "errors" ? "The points use the recorded kilometres." : "",
     Number.isFinite(now.slope) ? "" : "Without variation in the lanes, there is no slope to calculate.",
   ].filter(Boolean).join(" ");

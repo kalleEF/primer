@@ -13,11 +13,11 @@
     "note": "Uses regression models in public health research and works with repeated observations of people, regions or countries."
   },
   "minutes": {
-    "explainer": 23,
+    "explainer": 25,
     "toy": 15,
     "case": 12,
-    "quiz": 27,
-    "practice": 40
+    "quiz": 23,
+    "practice": 45
   },
   "goals": [
     {
@@ -44,7 +44,7 @@
     },
     {
       "term": "Exposure, outcome, confounder",
-      "explanation": "The exposure is the possible cause, the outcome what may follow. A confounder influences the outcome and goes along with the exposure."
+      "explanation": "The exposure is the possible cause, the outcome what may follow. A confounder influences the outcome, goes along with the exposure, and is no consequence of it."
     },
     {
       "term": "Panel data",
@@ -67,10 +67,10 @@
     "includes": [
       "The comparison within units, calculated by hand, and the model behind it",
       "Why a simple regression can show the opposite sign",
-      "Fixed effects for years, and the link to the difference in differences",
+      "Fixed effects for years, common trends, and the link to the difference in differences",
       "Confounders that go and problems that stay: changes over time, reverse causality, measurement error",
       "Realistic changes, units that carry the result, and clustered standard errors",
-      "Random effects and the within-between model",
+      "Random effects, the within-between model, and how to choose",
       "Two studies on unemployment and health, and an analysis of beer taxes and road deaths in R"
     ],
     "excludes": [
@@ -79,8 +79,8 @@
         "reason": "Fixed effects work differently in logistic and Poisson models, and units without a change in the outcome can drop out. This needs a package of its own."
       },
       {
-        "topic": "Measures that start at different times",
-        "reason": "The package names the problem. The newer estimators are the first follow-up topic."
+        "topic": "Policies that start at different times or come in different amounts",
+        "reason": "The package names the problems. The newer estimators are the first follow-up topic."
       },
       {
         "topic": "Effects of the past",
@@ -88,13 +88,13 @@
       },
       {
         "topic": "Slopes that differ between units",
-        "reason": "Multilevel models with random slopes, and models with an own trend for each unit, build on this package."
+        "reason": "Multilevel models with random slopes, and models with a separate trend for each unit, build on this package."
       }
     ]
   },
   "follow_ups": [
     {
-      "title": "Difference in differences when measures start at different times",
+      "title": "Difference in differences when policies start at different times",
       "why": "Most policies start in one region after the other. The newer methods show how to avoid misleading comparisons.",
       "relation": "next_step"
     },
@@ -110,7 +110,7 @@
     },
     {
       "title": "Interrupted time series",
-      "why": "An alternative when a measure starts everywhere on the same day and no comparison group exists.",
+      "why": "An alternative when a policy starts everywhere on the same day and no comparison group exists.",
       "relation": "alternative"
     },
     {
@@ -125,11 +125,11 @@
     }
   ],
   "open_points": [
-    "The article on difference in differences (Goodman-Bacon 2021) was read as working paper 25018 of the NBER, and the guide on clustered standard errors (Cameron and Miller 2015) as the accepted manuscript. Page numbers refer to these versions.",
-    "In the electronic copy of the Finnish study, the minus signs of the table are lost. They were taken from the working paper of the same authors, which has the same numbers, and they agree with the text of the article.",
-    "The European study gives a standard error of 0.010 in its Table 3 and of 0.012 in the abstract. The package uses 0.010. With 0.012, the result of the comparison with Finland stays the same.",
-    "In the practice, clustered standard errors rest on 48 states. This is at the lower end of what authors call enough, so the intervals may be slightly too narrow.",
-    "More than half of the information in the practice comes from states whose beer tax probably changed only through inflation: its real value fell by the same share in 30 states. A causal reading of the result stays open.",
-    "The first session takes about 77 minutes and the practice about 40, more than an hour and half an hour, because every main idea comes with a question or a calculation. The closed box of the explainer and the script for your own data can wait."
+    "Three texts were read in earlier versions, and their page numbers refer to these: the article on difference in differences (working paper 25018 of the NBER, 2018), the first guide on clustered standard errors (accepted manuscript) and the second one (working paper 1456 of Queen's University). The article on exposures in different amounts was read as the version on arXiv of December 2025.",
+    "In the electronic copy of the Finnish study, the minus signs of the table are lost. They were taken from the working paper of the same authors, whose coefficients are the same, and they agree with the text of the article.",
+    "The European study gives a standard error of 0.010 in its Table 3 and of 0.012 in the abstract. The package uses 0.010.",
+    "In the practice, clustered standard errors rest on 48 states. This is just below the strictest limit that authors name (50), and three states hold more than half of the information. The intervals may therefore be too narrow.",
+    "The negative slope of the practice comes from 30 states whose beer tax probably changed only through inflation: its real value fell by the same share in all of them. That inflation is the reason was concluded from the numbers; no source was found that says so. A causal reading of the result stays open.",
+    "The first session takes about 75 minutes and the practice about 45, more than an hour and half an hour, because every main idea comes with a question or a calculation. A good place for a break is after the toy example (40 minutes). The closed boxes of the explainer and the script for your own data can wait."
   ]
 }
