@@ -30,6 +30,8 @@ The yardstick is the best teaching of a leading research university. A release n
    You are an independent reviewer. Read <path>/brief.md and carry it out completely. Work only in this folder. Your result is the finished report.json in this folder.
    ```
 
+   Opening a web page can need the permission of the user, and an agent that waits for it stands still. Put the texts that you have into `--texts`, with a `README.txt` that lists the addresses of the others. If pages need permission in your session, add for the reviewer `method`: "Search first, and open only addresses that stand in README.txt or in a search result. Never build an address from a DOI. If a page is refused, record it and go on."
+
 3. **Read the reports.** The next script sees whether a report is complete. Whether the reviewer has worked carefully, you have to judge: a good report names places, numbers and sources, and its reasons differ from part to part. If a report could have been written without opening the package, start a new agent.
 
 4. **Collect.** `python collect_reviews.py FOLDER WORK/review/round-1` checks the reports, writes `reviews.json` and lists what is open. If a report is incomplete, send its agent the messages of the script. Do not change the package before the reports are collected.

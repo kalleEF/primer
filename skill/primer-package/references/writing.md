@@ -45,6 +45,8 @@ A passage in square brackets with `{C3}` tells the learner that a source support
 
 Say that a result from a sample needs a measure of its uncertainty, even if the package leaves its calculation out.
 
+If a text sends the learner back to an earlier figure or question, the answer has to stand where they come back. If you shorten a text, read it once more for conditions that went with the cut words.
+
 ## Real-world example
 
 450 to 1,100 words about one study or document:
@@ -52,7 +54,7 @@ Say that a result from a sample needs a measure of its uncertainty, even if the 
 1. **Question and data.** Who asked, about whom, measured how, and why it mattered.
 2. **Published numbers.** A small table with the few values that carry the example. Name the table in the original.
 3. **How to read them.** Work through one result step by step. Then let the learner calculate and judge the next ones: put the question into a `check` block before the text gives the answer, two to four times.
-4. **What they support and what stays open.** Separate what the numbers show, what the authors conclude, and what would need other evidence. For a policy document, describe the recommendation or decision itself. A claim that a study caused a decision needs a source that says so.
+4. **What they support and what stays open.** Separate what the numbers show, what the authors conclude, and what would need other evidence. For a policy document, describe the recommendation or decision itself. A claim that a study caused a decision needs a source that says so. So does the claim that nobody knows its part: read the full guideline with its evidence tables, because press releases and summaries rarely name studies.
 
 Choose an example in which the concept changes the conclusion, and set it against a comparison that holds in every view. Before you rank countries or groups, look for published intervals. A difference that chance could explain cannot carry the example. Say how far rounding of the published values limits a calculation.
 
