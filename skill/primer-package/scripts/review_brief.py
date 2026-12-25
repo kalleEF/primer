@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import json
 import re
 import shutil
 import sys
@@ -95,12 +96,40 @@ def changed_files(before: Path, after: Path) -> list[str]:
     return sorted(name for name in names if text_of(before / name) != text_of(after / name))
 
 
+def in_the_same_order(before: Path, after: Path) -> tuple[str, str, list[str]]:
+    """Both versions of a file, and a note for each list whose order has changed. The entries of a JSON file
+    stand in the order of the new version, so that a question that has only moved is no change."""
+    old, new = text_of(before), text_of(after)
+    if after.suffix != ".json" or not old or not new:
+        return old, new, []
+    first, second = read_json(old), read_json(new)
+    notes = []
+    for name, entries in second.items():
+        earlier = first.get(name)
+        if not (has_identifiers(entries) and has_identifiers(earlier)):
+            continue
+        place = {entry["id"]: position for position, entry in enumerate(entries)}
+        kept = [entry["id"] for entry in earlier if entry["id"] in place]
+        if kept != sorted(kept, key=place.__getitem__):
+            notes.append(f"The order of {name} has changed. It is now {', '.join(place)}.")
+            earlier.sort(key=lambda entry: place.get(entry["id"], len(place)))
+    if notes:
+        old, new = (json.dumps(version, indent=2, ensure_ascii=False) for version in (first, second))
+    return old, new, notes
+
+
+def has_identifiers(entries: object) -> bool:
+    """Whether this is a list of entries with a name each, such as the questions of the quiz."""
+    return isinstance(entries, list) and all(isinstance(entry, dict) and "id" in entry for entry in entries)
+
+
 def difference(before: Path, after: Path, names: list[str]) -> str:
     """All changes in the usual notation: a minus marks the old line, a plus the new one."""
     lines: list[str] = []
     for name in names:
-        texts = [text_of(root / name).splitlines() for root in (before, after)]
-        lines += difflib.unified_diff(*texts, f"before/{name}", f"after/{name}", lineterm="")
+        old, new, notes = in_the_same_order(before / name, after / name)
+        texts = [text.splitlines() for text in (old, new)]
+        lines += [*notes, *difflib.unified_diff(*texts, f"before/{name}", f"after/{name}", lineterm="")]
     return "\n".join(lines) + "\n"
 
 
@@ -108,15 +137,16 @@ def words_of(path: Path) -> list[str]:
     return re.findall(r"\S+", text_of(path))
 
 
-def paragraphs_of(path: Path) -> Counter[str]:
-    return Counter(part.strip() for part in re.split(r"\n\s*\n", text_of(path)) if part.strip())
+def paragraphs_of(text: str) -> Counter[str]:
+    return Counter(part.strip() for part in re.split(r"\n\s*\n", text) if part.strip())
 
 
 def changed_words(before: Path, after: Path, names: list[str]) -> int:
-    """How many words were added or removed. A paragraph that has only moved does not count."""
+    """How many words were added or removed. A paragraph or a question that has only moved does not count."""
     count = 0
     for name in names:
-        first, second = paragraphs_of(before / name), paragraphs_of(after / name)
+        old_text, new_text, _ = in_the_same_order(before / name, after / name)
+        first, second = paragraphs_of(old_text), paragraphs_of(new_text)
         old, new = (" ".join(part.elements()).split() for part in (first - second, second - first))
         blocks = difflib.SequenceMatcher(None, old, new, autojunk=False).get_matching_blocks()
         kept = sum(block.size for block in blocks)

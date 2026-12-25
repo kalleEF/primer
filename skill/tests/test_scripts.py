@@ -561,6 +561,20 @@ class Review(unittest.TestCase):
                 (root / "text.md").write_text(text, encoding="utf-8")
             self.assertEqual(review_brief.changed_words(before, after, ["text.md"]), 2)
 
+    def test_a_moved_question_is_no_change(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            before, after = Path(folder, "before"), Path(folder, "after")
+            questions = [{"id": f"Q{n}", "prompt": f"Question number {n}"} for n in range(1, 5)]
+            changed = [{**questions[3], "prompt": "Question number five"}, *questions[:3]]
+            for root, entries in [(before, questions), (after, changed)]:
+                root.mkdir()
+                primer_format.save_json(root / "quiz.json", {"questions": entries})
+            self.assertEqual(review_brief.changed_words(before, after, ["quiz.json"]), 2)
+            lines = review_brief.difference(before, after, ["quiz.json"]).splitlines()
+            self.assertEqual(lines[0], "The order of questions has changed. It is now Q4, Q1, Q2, Q3.")
+            marked = [line for line in lines[3:] if line.startswith(("+", "-"))]
+            self.assertEqual([line[0] for line in marked], ["-", "+"], marked)
+
     def test_minor_findings_leave_the_approval_valid(self) -> None:
         self.start()
         self.report(1, "learner", self.raising("minor"))
