@@ -26,7 +26,7 @@ Which of these invented districts is the most deprived? The three indicators dis
 1. **Choose indicators** that measure a lack of resources. [Allik and colleagues advise leaving out features of groups that are often deprived, such as single parents, because they are not deprivation as such.]{C5} [The data should be current, reliable and collected in the same way for all areas.]{C84} A value should also mean the same everywhere: [in eastern Germany, few employees lack vocational training for historical reasons]{C51}, whatever the deprivation.
 2. **Align the direction.** Much unemployment means more deprivation, a high income less. So income is turned round.
 3. **Put the indicators on one scale.** Percentages and euros cannot be added. Here, each indicator runs from 0 for the least to 1 for the most deprived district (min-max).
-4. **Weight and add.** Here, each indicator counts one third.
+4. **Weight and add.** Each counts one third.
 
 :::example The score of the big city
 1. Unemployment runs from 2 to 12 per cent. With 8 per cent, the big city has covered (8 − 2) / (12 − 2) = 0.6 of the way.
@@ -55,7 +55,7 @@ For extreme values, take logarithms, cap them, or use ranks.
 
 ## Weights are decisions {#weights}
 
-[Weights are value judgements, whichever method produces them, and equal weights are weights too.]{C9} Indices group their indicators into domains. Three ways are common:
+[Weights are value judgements, whichever method produces them, and equal weights are weights too.]{C9} Indices group their indicators into domains. Three ways of weighting are common:
 
 - **Equal weights.** [A domain with many indicators then counts more than one with few.]{C37}
 - **Weights from theory.** [The weights of the English domains go back to the literature on poverty and to the robustness of the indicators.]{C55}

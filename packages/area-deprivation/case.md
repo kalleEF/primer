@@ -40,7 +40,7 @@ Study A compares districts: "On a straight line through the 400 districts, the l
 Study C supports a sentence on incomes: "The life expectancy of men with less than 60 per cent of the median income is 8.6 years lower than that of men with at least 150 per cent." This number is less certain, because it rests on a sample. [In such a survey, people in poor health stop taking part more often, so their deaths can be missed.]{C81}
 :::
 
-So only study C answers the question of the first line, for men with low incomes. Studies A and B answer another one: how much lower is it in deprived districts?
+So only study C answers the question of the first line, for men with low incomes. Studies A and B answer another one: how much lower is life expectancy in deprived districts?
 
 [The authors of study A set this limit as well: their results describe places and allow no conclusions about individuals or causes.]{C47}
 
