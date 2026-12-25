@@ -36,6 +36,8 @@ Figures use the colour variables: `--mark` for the current state, `--other` for 
 
 **Good explanations.** 40 to 80 words: what happened, why, what it means in practice. Numbers appear exactly as in the table. The page has no evidence marks. A fact in its texts therefore also stands in the explainer, where the learner finds its source.
 
+**Notes under the figure.** The learner can reach every setting, so a note has to be true in all of them, or it names its reason only where the reason holds. Test it with some hundred random settings, among them zero and the ends of each range.
+
 **Visible changes.** Choose states in which the effect can be seen without reading a number. A crossing that departs by three points looks like no crossing.
 
 ## R script

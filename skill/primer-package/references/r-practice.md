@@ -23,6 +23,10 @@ The data set is a source of the type `data` in `sources.json`.
 | Tasks | Two to five, from completing a step to a judgement or a variation |
 | Own data | The complete analysis as one script. As delivered it uses the data of the practice, so it runs at once. It loads its packages itself, because the learner takes it along. |
 
+A step uses objects from earlier steps only, never from a task, because the learner may skip one.
+
+**The script for own data** meets tables that nobody has seen. The text before it names its limits, such as one row per person or complete follow-up. `stopifnot()` explains frequent errors in plain words. Run it with ten or more tables of your own: missing values and empty texts (`fread()` keeps a quoted "" as a text), words and TRUE/FALSE, a category with one person, a unit or a time with one row, names that the script uses itself, a variable that never changes, very few and very many rows.
+
 Between the steps, 350 to 1,300 words say what comes next, why, and what the number means: its sign, its size and its uncertainty. Ask for a prediction before a result that surprises.
 
 The app opens the text after a worked step, up to the next heading, only when the step has run. The learner reads the output first and then compares. Put the meaning of the result there, and everything that the step needs above it. A text that prepares a surprise, such as a question about the next step, also belongs after the step before it.
@@ -33,7 +37,7 @@ The app opens the text after a worked step, up to the next heading, only when th
 
 - Flat scripts from top to bottom with data.table. No functions of your own, no nested expressions that hide a step.
 - Each step starts with a comment that gives the reason in terms of the concept. The code already says what happens.
-- Explain the grammar where it first appears, for example `table[rows, columns, by]`, `:=` and `.()` in two lines.
+- Explain the grammar where it first appears, for example `table[rows, columns, by]`, `:=` and `.()` in two lines. A function gets a comment at its first use, also in the script for own data.
 - Names follow the concept: `rank`, `weight`, `share_smokers`. A number in the code gets a name or a comment.
 - Print what the learner has to see, in a size that fits on the screen. Round for display only.
 - Where an error would stay unnoticed, let the code check itself, for example that weights add up to one.
