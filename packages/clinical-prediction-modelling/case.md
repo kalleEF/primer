@@ -93,7 +93,7 @@ Go back to your first choice. Which of your questions did the article answer, an
 
 ## What stays open {#open}
 
-- **Missing values.** [The ratio of total to HDL cholesterol was unknown for 78 per cent of the patients and had to be imputed.]{C40} [The guideline rates the risk of bias of this test as high. It gives no reason, but its criteria ask whether more than half of the values of a factor were imputed.]{C57}
+- **Missing values.** [The ratio of total to HDL cholesterol was unknown for 78 per cent of the patients and had to be imputed.]{C40}
 - **Follow-up.** [Half of the patients were observed for less than 5.75 years, and 14 per cent for ten years or more.]{C40} The method allows for this, but the risks of later years rest on a minority.
 - **Treatment.** [Patients who took statins at the start were left out.]{C40} Others will have started later. If this prevented events, every formula would seem to predict too much.
 - **Other places.** [The European SCORE2 was recalibrated to four regions. In a country with low risk, a certain man of 50 who smokes has a ten-year risk of 5.9 per cent, in one with very high risk 14.0.]{C44}

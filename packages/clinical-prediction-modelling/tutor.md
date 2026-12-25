@@ -41,7 +41,7 @@ Help for the first task under "Your turn": "Where do the readmitted patients hav
 
 - **What the learner calculates.** 77 of 100 pairs against 75. 191 men above 15 per cent with QRISK2, 206 above 20 per cent with Framingham, with 27 events each {C50}. Five cases × 4 = 20 treatments.
 - **Why the 27 are few.** Half of the patients were observed for less than 5.75 years {C40}. The article calculates the net benefit with a method that allows for it.
-- **Where the reading is open to debate.** Treatment during the study may have prevented events, and then every score looks too high. The guideline rates the risk of bias as high and gives no reason. Ask what it means if 78 per cent of the values of a factor that both scores use are imputed. The records come from British practices, as those of QRISK2. So this is no test for other countries.
+- **Where the reading is open to debate.** Treatment during the study may have prevented events, and then every score looks too high. Ask what it means if 78 per cent of the values of a factor that both scores use are imputed. The records (THIN) come from another database than those of QRISK2, but both hold British practices. So this is no test for other countries.
 - **What the numbers cannot show.** Whether statins help, and which threshold is right.
 - **Why NICE changed the threshold.** Learners often answer "because the score became better". Ask what 10 per cent says about unneeded treatments: nine for one {C23}. The reasons named are effect, safety and price {C42}.
 
