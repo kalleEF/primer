@@ -104,7 +104,7 @@
           ]
         }
       ],
-      "explanation": "The new intercept repairs the average. In people aged 40 to 49, however, 162 died and 121 are expected: O/E is 1.34 (95% confidence interval 1.15 to 1.56). At 60 to 69, the risks are still a little too high, 0.92 (0.85 to 0.99).\n\nTwo things come together at 40 to 49. The model was too low for this group from the start, with an O/E of 1.19 in the first survey, because it treats age as a straight line on the log odds. And between the surveys, mortality fell less at this age (from 4.6 to 4.4 per cent) than at 60 to 69 (from 23.1 to 17.9).\n\nAn update that is right for all people together can be wrong for a group. A new coefficient for age hardly helps here: O/E is 1.25. A curve does. With the square of age, estimated in the later surveys, O/E is 1.01 (calculated in second_route.R). The script for your own data contains such a square. For the decision at 20 per cent, the error in the youngest group matters little, because their risks lie far below the threshold. (Read again: \"What helps\" in \"Why models disappoint in new people\".)",
+      "explanation": "The new intercept brings O/E closer to 1 in the three older groups. At 60 to 69, the risks are still a little too high, 0.92 (95% confidence interval 0.85 to 0.99). At 40 to 49, however, O/E goes from 1.08 to 1.34 (1.15 to 1.56): 162 died and 121 are expected. The step that helped the others has made this group worse, because it lowered all odds by a fifth, also where they were almost right.\n\nTwo things come together at 40 to 49. The model was too low for this group from the start, with an O/E of 1.19 in the first survey, because it treats age as a straight line on the log odds. And between the surveys, mortality fell less at this age (from 4.6 to 4.4 per cent) than at 60 to 69 (from 23.1 to 17.9).\n\nAn update that is right for all people together can be wrong for a group. A new coefficient for age hardly helps here: O/E is 1.25. A curve does. With the square of age, estimated in the later surveys, O/E is 1.01 (calculated in second_route.R). The script for your own data contains such a square. For the decision at 20 per cent, the error in the youngest group matters little, because their risks lie far below the threshold. (Read again: \"What helps\" in \"Why models disappoint in new people\".)",
       "claims": [
         "C19",
         "C32"
@@ -195,6 +195,10 @@
               "feedback": "The regression used the risks themselves. Turn them into log odds with qlogis()."
             },
             {
+              "value": 0.079572,
+              "feedback": "predict() has returned log odds, and qlogis() was applied to them. Add type = \"response\" to predict()."
+            },
+            {
               "value": 0.951618,
               "feedback": "These are the risks of the first model, the one with four predictors. Use `small_model` for the prediction."
             },
@@ -205,7 +209,7 @@
           ]
         }
       ],
-      "explanation": "C falls from 0.85 to 0.75 (95% confidence interval 0.74 to 0.76), below the model with four predictors and 8,070 people. The bootstrap had said 0.79. It corrects for chance, and these people also come from other years. The slope is 0.56 (0.52 to 0.59): the risks are far too extreme. In the tenth of people with the lowest risks, 0.3 per cent were predicted and 3.8 per cent died. In the highest tenth, 59 per cent were predicted and 44 per cent died. With 26 deaths for nine predictors, the model has learnt chance.\n\nWas this bad luck? In 400 other samples of 150 people, C fell in 98 per cent of them, and the slope was below 1 in 99 per cent (calculated in second_route.R).\n\nWhat does it mean for the use? The table `everything` holds 12,214 people without any missing value. For a threshold of 20 per cent, the net benefit is 39 per 1,000 of them, hardly less than the 41 of the first model, because the errors are small around this risk. For a threshold of 5 per cent, it is 98, less than a visit to everyone with 102, while the first model reaches 108. (Read again: \"Why models disappoint in new people\".)",
+      "explanation": "C falls from 0.85 to 0.75 (95% confidence interval 0.74 to 0.76), below the model with four predictors and 8,070 people. The bootstrap had said 0.79. With 26 deaths, this number is itself uncertain: the interval of the apparent C goes from 0.76 to 0.94. In the other 7,546 people of the first survey, C is 0.76 (second_route.R), so the later years explain only the last 0.01. The slope is 0.56 (0.52 to 0.59): the risks are far too extreme. In the tenth of people with the lowest risks, 0.3 per cent were predicted and 3.8 per cent died. In the highest tenth, 59 per cent were predicted and 44 per cent died. With 26 deaths for nine predictors, the model has learnt chance.\n\nWas this bad luck? In 400 other samples of 150 people, C fell in 98 per cent of them, and the slope was below 1 in 99 per cent (calculated in second_route.R).\n\nWhat does it mean for the use? The table `everything` holds 12,214 people without any missing value. For a threshold of 20 per cent, the net benefit is 39 per 1,000 of them, hardly less than the 41 of the first model, because the errors are small around this risk. For a threshold of 5 per cent, it is 98, less than a visit to everyone with 102, while the first model reaches 108. (Read again: \"Why models disappoint in new people\".)",
       "claims": [
         "C11",
         "C12"

@@ -161,39 +161,6 @@
       ]
     },
     {
-      "id": "Q5",
-      "set": "core",
-      "type": "number",
-      "goal": "G2",
-      "prompt": "A screening programme uses a model. In three groups with predicted risks of 2, 8 and 20 per cent, there are 3,000, 1,500 and 500 people. 30, 96 and 84 of them get the disease. Calculate O/E for all people together.",
-      "answer": 0.75,
-      "tolerance": 0.006,
-      "decimals": 2,
-      "slips": [
-        {
-          "value": 1.333,
-          "feedback": "This is the expected number divided by the observed one. O/E has the observed number on top."
-        },
-        {
-          "value": 0.713,
-          "feedback": "This is the plain mean of the three ratios. Add up the observed and the expected numbers of all groups first."
-        },
-        {
-          "value": 0.42,
-          "feedback": "The mean of the three risks, 10 per cent, was used for everybody. The groups differ in size, so calculate the expected number in each group."
-        }
-      ],
-      "hints": [
-        "How many people does the model expect to get the disease in each group?",
-        "In the first group, 2 per cent of 3,000 people are 60. Do the same for the others, then add up."
-      ],
-      "explanation": "Expected: 0.02 × 3,000 + 0.08 × 1,500 + 0.20 × 500 = 60 + 120 + 100 = 280. Observed: 30 + 96 + 84 = 210. O/E = 210 / 280 = 0.75.\n\nThe model predicts a third more cases than there are (280 / 210 = 1.33). A programme that plans its staff with this model would employ too many people.",
-      "review": "explainer#size",
-      "claims": [
-        "C7"
-      ]
-    },
-    {
       "id": "Q6",
       "set": "core",
       "type": "choice",
@@ -222,7 +189,7 @@
           "id": "d",
           "text": "The same C, because the model leaves out little",
           "correct": false,
-          "feedback": "Many predictors make the result in the own data look better. For new patients, they add chance."
+          "feedback": "Many predictors make the result in the data of the development look better. For new patients, they add chance."
         }
       ],
       "hints": [
@@ -241,16 +208,16 @@
       "set": "core",
       "type": "text",
       "goal": "G3",
-      "prompt": "A model predicts who will need care at home within two years. It was developed in a city with 20,000 people. In 900 people from rural districts, C is 0.78 (0.79 in the city), O/E is 0.60 and the calibration slope 1.0. A colleague wants to develop a new model from the 900 rural people. Answer in two to four sentences: what do you advise, why, and what would you check afterwards?",
+      "prompt": "A model predicts who will need care at home within two years. It has 15 predictors and was developed with 20,000 people in a city. Now it is applied to 900 people from rural districts. It expects 100 of them to need care, and 60 do. C is 0.78 (0.79 in the city) and the calibration slope 1.0. A colleague wants to develop a new model with the same predictors from the rural people. Answer in two to four sentences: what do you advise, why, and what would you check afterwards?",
       "rubric": [
         {
           "id": "r1",
-          "criterion": "Advises to keep the model and to update its average with a new intercept (recalibration), because the order and the spread are right and only the average risk is too high",
+          "criterion": "Advises to keep the model and to update its average with a new intercept (recalibration), because the order and the spread are right and only the average risk is too high (O/E 60 / 100 = 0.6)",
           "points": 2
         },
         {
           "id": "r2",
-          "criterion": "Explains that a new model from only 900 people would be less reliable, because it would learn chance (overfitting) and give up what the 20,000 people have taught",
+          "criterion": "Explains that a new model would be less reliable: with 60 cases for 15 predictors, it would learn chance (overfitting), and it would give up what the 20,000 people have taught",
           "points": 1
         },
         {
@@ -259,17 +226,60 @@
           "points": 1
         }
       ],
-      "model_answer": "Keep the model. It sorts rural people as well as people in the city, and the spread of its risks is right. Only the average is too high, and a new intercept corrects this. A new model from 900 people would learn chance and throw away the information of 20,000. I would then check O/E in further rural people and ask why fewer of them need care.",
+      "model_answer": "Keep the model. It sorts rural people as well as people in the city, and the spread of its risks is right. Only the average is too high, with an O/E of 0.6, and a new intercept corrects this. A new model with 15 predictors from 60 cases would learn chance and throw away the information of 20,000 people. I would then check O/E in further rural people and ask why fewer of them need care.",
       "hints": [
-        "What do C, O/E and slope each say about the model in the rural districts?",
+        "What is O/E here? What do C, O/E and slope each say about the model in the rural districts?",
         "Which part of the model has to change, if only the average is wrong?"
       ],
-      "explanation": "C and slope say that order and spread have survived the move to the country. O/E of 0.60 says that the model expects far too many cases. One new number, the intercept, solves this, and 900 people are enough to estimate it. A question remains: do fewer rural people need care, or do fewer of them get it? This decides which average is the right one.",
+      "explanation": "C and slope say that order and spread have survived the move to the country. O/E is 60 / 100 = 0.6, so the model expects far too many cases. One new number, the intercept, solves this. With 60 cases, one number can be estimated fairly well, while 15 coefficients would pick up chance. A question remains: do fewer rural people need care, or do fewer of them get it? This decides which average is the right one.",
       "review": "explainer#new",
       "claims": [
         "C19",
         "C11",
         "C15"
+      ]
+    },
+    {
+      "id": "Q17",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "On the day of admission, a ward wants to know who will need care at home after discharge. The only published model uses the length of the stay and the blood values of the last day. The files hold 5,000 former patients, 900 of them with care after discharge. Which step fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Develop a model with what is known on the day of admission",
+          "correct": true,
+          "feedback": "Yes. The published model needs what nobody knows on this day, so no update can save it. The 900 outcomes are a good basis, and a calculation of the sample size shows for how many predictors."
+        },
+        {
+          "id": "b",
+          "text": "Replace the intercept of the published model with these files",
+          "correct": false,
+          "feedback": "This repairs the average. The model would still need values that exist only at the end of the stay."
+        },
+        {
+          "id": "c",
+          "text": "Multiply the coefficients of the published model by its slope",
+          "correct": false,
+          "feedback": "This repairs the spread. The ward would still have to wait for the last day."
+        },
+        {
+          "id": "d",
+          "text": "Use the published model with average values for what is missing",
+          "correct": false,
+          "feedback": "With the same value for everybody, two predictors no longer tell one patient from another, and nobody has tested the rest of the model alone."
+        }
+      ],
+      "hints": [
+        "What does the ward know on the day of admission?",
+        "Which of the updates changes the information that the model needs?"
+      ],
+      "explanation": "A model may use only what is known at the moment of the decision. If the existing ones need more, an update does not help. Then a new model is the right step: with predictors of the first day, a planned size, the bootstrap, and a test in later patients. In all other cases, test and update first.",
+      "review": "explainer#new",
+      "claims": [
+        "C27",
+        "C19"
       ]
     },
     {
@@ -367,12 +377,12 @@
       "rubric": [
         {
           "id": "r1",
-          "criterion": "Asks for the calibration in patients like the own ones (O/E, slope or plot), because an AUC says nothing about the size of the risks",
+          "criterion": "Asks for the calibration in patients like those of the hospital (O/E, slope or plot), because an AUC says nothing about the size of the risks",
           "points": 1
         },
         {
           "id": "r2",
-          "criterion": "Asks for the net benefit at the threshold of the own decision, compared with an intervention for everyone and for nobody (or with the present practice)",
+          "criterion": "Asks for the net benefit at the threshold of the hospital's decision, compared with an intervention for everyone and for nobody (or with the present practice)",
           "points": 2
         },
         {
@@ -545,7 +555,7 @@
         "How many patients with the outcome are left for the development after the split?",
         "Which method uses all patients for both tasks?"
       ],
-      "explanation": "The split leaves about 53 patients with the outcome for the development and 27 for the test. The model gets worse, and the test is so imprecise that the 95 per cent interval around 0.73 goes from about 0.62 to 0.84. The bootstrap repeats the whole development many times and uses all patients. A real test would need other people, for example from later years.",
+      "explanation": "The split leaves about 53 patients with the outcome for the development and 27 for the test. The model gets worse, and the test is so imprecise that the 95 per cent interval around 0.73 goes from about 0.62 to 0.84 (formula of Hanley and McNeil). The bootstrap repeats the whole development many times and uses all patients. A real test would need other people, for example from later years.",
       "review": "explainer#new",
       "claims": [
         "C13",
@@ -557,7 +567,7 @@
       "set": "refresh",
       "type": "choice",
       "goal": "G3",
-      "prompt": "A model for falls was developed in nursing homes of another country, where C was 0.77. Among your 4,000 residents, 700 fell. Here, C is 0.58, although your residents differ as much in age and health as those of the study. O/E is 0.95 and the calibration slope 0.4. Which step fits best?",
+      "prompt": "A model for falls with 12 predictors was developed in nursing homes of another country, where C was 0.77. Among your 4,000 residents, 700 fell. Here, C is 0.58, although your residents differ as much in age and health as those of the study. O/E is 0.95 and the calibration slope 0.4. Which step fits best?",
       "options": [
         {
           "id": "a",

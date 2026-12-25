@@ -146,6 +146,12 @@ optimism <- mean(repeats[, 1] - repeats[, 2])
 c(optimism = optimism, corrected = order_of(drop(wide(few) %*% small$b), few$died)[["value"]] -
   optimism)
 
+# Order and slope in all other people of the first survey: chance alone, without other years
+remaining <- complete[!rownames(complete) %in% rownames(few), ]
+remaining_log_odds <- drop(wide(remaining) %*% small$b)
+c(people = nrow(remaining), order_of(remaining_log_odds, remaining$died),
+  slope = logistic(cbind(1, remaining_log_odds), remaining$died)$b[2])
+
 # Its log odds for the people of the second period, then order and slope
 everything <- new[rowSums(is.na(new)) == 0, ]
 small_log_odds <- drop(wide(everything) %*% small$b)

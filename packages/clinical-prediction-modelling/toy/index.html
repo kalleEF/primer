@@ -135,7 +135,7 @@ svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
     <h3 id="panel-title">Size of the risks, and use of the calls</h3>
     <div class="wide"><svg id="panel" viewBox="0 0 790 372" role="img" aria-labelledby="panel-title panel-text"></svg></div>
     <p class="unseen" id="panel-text"></p>
-    <p class="soft" id="note"></p>
+    <p class="soft" id="note" aria-live="polite"></p>
   </div>
 </div>
 <fieldset class="choice"><legend>Is the model updated?</legend><div class="choices" id="update"></div></fieldset>
@@ -253,7 +253,7 @@ const EXPERIMENTS = [
     explanation: [
       "Only 31. With so many predictors for so few patients, the model has also learnt chance, and its risks are too extreme. In the lowest group, 11 per cent come back where 5 were predicted. O/E is 1.00, while the slope is only 0.42. C is 0.61, compared with 0.76 for the model of the university hospital.",
       "The average alone would have hidden the problem. The slope and the plot show it, and the net benefit is 8.8 in place of 50.0.",
-      "Now try both updates below the figure. A new intercept changes nothing, because the average is right. A new intercept and slope correct the spread: 100 calls in place of 300, and a net benefit of 13.8. The order stays poor, with a C of 0.61.",
+      "Now try both updates below the figure. Which of them changes the net benefit, and does one of them change C? With intercept and slope, the third group falls to 19.9 per cent, just below the threshold.",
     ],
   },
   {
@@ -268,7 +268,7 @@ const EXPERIMENTS = [
     explanation: [
       "C stays at 0.74. All risks move down, and the order of the patients remains. The third group falls below the threshold, with a risk of 15 per cent. So 100 patients are called, 200 fewer than before, and the net benefit rises from 0.0 to 12.5.",
       "A new intercept repairs the average. The spread stays as it is, here with a slope of 0.89, and the model does not sort better. For this, it needs better predictors or more data.",
-      "All patients here are invented. With 1,000 real ones, the gain would be uncertain: the 95 per cent interval around 12.5 goes from 1 to 24.",
+      "All patients here are invented. With 1,000 real ones, the gain of 12.5 would be uncertain: its 95 per cent interval goes from 0 to 25.",
     ],
   },
   {
@@ -297,7 +297,7 @@ const EXPERIMENTS = [
     after: { now: state({ threshold: 4 }), other: state({}), labels: ["Messages from 4 per cent", "Calls from 20 per cent"] },
     explanation: [
       "Nothing: both have a net benefit of 114.6. Even the lowest predicted risk, 5 per cent, lies above the threshold, so the model selects everyone.",
-      "A model helps if some of its risks lie above the threshold and some below. The less an unneeded intervention costs, the less there is to select.",
+      "A model can help only if some of its risks lie above the threshold and some below. Whether it does, the net benefit shows. The less an unneeded intervention costs, the less there is to select.",
     ],
   },
 ];
@@ -350,18 +350,30 @@ const ROWS = [
 const WATCHED = [["c", "oe", "slope", "net"], ["c", "oe", "slope", "net"], ["c", "oe", "net"], ["c", "oe", "slope"], ["net", "everyone"], ["c", "oe", "net", "everyone"]];
 const LIVE = { includes: (key) => WATCHED[current].includes(key) };
 
+let typing, refusal = {}; // the pause after an entry, and why an entry was refused in which state
+
 function buildControls() {
   document.getElementById("update").replaceChildren(...Object.entries(UPDATE).map(([value, label]) =>
     element("label", {}, element("input", { type: "radio", name: "update", value, id: `update-${value}`, onchange: () => change({ update: value }) }), label)));
-  // A number field. `read` turns the entry into a part of the state.
-  const field = (key, label, min, max, read) => element("label", {}, label, element("input", {
-    id: `field-${key}`, type: "number", min, max, step: 1,
-    oninput: (event) => {
-      const value = Number(event.target.value);
-      if (event.target.value !== "" && Number.isInteger(value) && value >= min && value <= Number(event.target.max)) change(read(value));
-    },
-    onblur: () => refresh(),
-  }));
+  // A number field. `read` turns the entry into a part of the state. An entry counts after a short
+  // pause or when the field is left, so that 150 does not count as 1 and 15 on the way.
+  const field = (key, label, min, max, read) => {
+    const take = (input) => {
+      clearTimeout(typing);
+      const value = Number(input.value), most = Number(input.max);
+      const possible = input.value !== "" && Number.isInteger(value) && value >= min && value <= most;
+      const range = `enter a whole number from ${min} to ${whole(most)}.`;
+      if (!possible && input.value !== "") refusal = { now: view.now, text: key.startsWith("r") ? `Not possible: the group has ${whole(most)} patients, so ${range}` : `Not possible: ${range}` };
+      if (possible) change(read(value));
+      else refresh();
+    };
+    return element("label", {}, label, element("input", {
+      id: `field-${key}`, type: "number", min, max, step: 1,
+      oninput: (event) => { clearTimeout(typing); typing = setTimeout(() => take(event.target), 700); },
+      onchange: (event) => take(event.target),
+      onblur: () => refresh(),
+    }));
+  };
   // A group cannot have more readmitted patients than patients
   document.getElementById("patients").replaceChildren(...PATIENTS.map((key, index) =>
     field(key, RISKS[index], 0, 1000, (value) => ({ [key]: value, [READMITTED[index]]: Math.min(now()[READMITTED[index]], value) }))));
@@ -434,10 +446,10 @@ function drawFigure(view) {
   // The figure in words, for readers who do not see it
   const failed = !Number.isFinite(now.values.net);
   document.getElementById("panel-text").textContent = `${now.groups.map((group) => `Predicted risk ${one(group.x)} per cent: ${plain(group.n)} patients, ${one(group.y)} per cent readmitted, ${group.called ? "called" : "not called"}.`).join(" ")} The model calls ${whole(now.model.calls)} of 1,000 patients, ${whole(now.model.gain)} of them are readmitted. Net benefit ${secret("net") ? "after your prediction" : one(now.values.net)}, for calling everyone ${secret("everyone") ? "after your prediction" : one(now.values.everyone)}.`;
-  document.getElementById("note").textContent = !failed ? `Blue circles: full means called, empty means not called.${view.other ? " Grey circles show the comparison." : ""}`
+  document.getElementById("note").textContent = refusal.now === view.now ? refusal.text : (!failed ? `Blue circles: full means called, empty means not called.${view.other ? " Grey circles and dashed frames show the comparison." : ""}`
     : PATIENTS.every((key) => !view.now[key]) ? "There are no patients. Enter some in the fields below."
       : view.now.update === "average" ? "A new intercept needs patients who are readmitted and patients who are not."
-        : "With these numbers, the spread cannot be estimated. Change them, or choose another update.";
+        : "With these numbers, the spread cannot be estimated. Change them, or choose another update.");
 
   for (const value of Object.keys(UPDATE)) {
     const input = document.getElementById(`update-${value}`);

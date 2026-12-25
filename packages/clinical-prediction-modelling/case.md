@@ -4,7 +4,7 @@ General practices in England estimate how likely it is that a patient has a hear
 
 Which one would you choose, and what would you want to know?
 
-[Gary Collins and Douglas Altman applied both formulas to the records of two million patients from 364 British practices, 1994 to 2008: QRISK2 at ages 30 to 84, Framingham at 35 to 74. 93,564 patients had a first heart attack, stroke or similar event.]{C34} This is an external validation: nothing was fitted again.
+[Gary Collins and Douglas Altman applied both formulas to the records of two million patients from 364 British practices, 1994 to 2008: QRISK2 at ages 30 to 84, Framingham at 35 to 74. 93,564 patients had a first heart attack, stroke or similar event.]{C34} This is an external validation.
 
 ## Order {#order}
 
@@ -29,14 +29,14 @@ C cannot explain the last rows. It uses ranks only, and the number of men above 
 
 ## Size {#size}
 
-[In men, Framingham predicted a risk that was about 5 percentage points too high, at almost every age. QRISK2 agreed well with the observed risks, except in the tenth of people with the highest ones.]{C38} The guideline had set the threshold at 20 per cent. For a practice with Framingham, this number meant something else.
+[In men, Framingham predicted about 5 percentage points too much, nearly the same at every age. In women, its risks did not follow how the risk rises with age. QRISK2 agreed well with the observed risks, except in the tenth of people with the highest ones.]{C38} The guideline had set the threshold at 20 per cent.
 
 :::check
-Figure 1 of the open article shows the calibration plots. Before you look: on which side of the diagonal do the points of Framingham lie for men, and where do those of QRISK2 leave it?
+Figure 1 of the open article shows the calibration plots. On which side of the diagonal do you expect the points of Framingham for men, and where do those of QRISK2 leave it?
 
 +++
 
-Framingham: below it, because the observed risk is lower than the predicted one. The average is wrong, as in your hospital. QRISK2: only in the highest tenth.
+Framingham: below it, because the observed risk is lower than the predicted one. QRISK2: only in the highest tenth.
 :::
 
 :::check
@@ -65,12 +65,14 @@ The odds of the threshold are 0.2 / 0.8 = 1/4, so four unnecessary treatments co
 
 ## What the institute decided {#decision}
 
-[In July 2014, NICE recommended QRISK2. It also lowered the threshold for a statin from 20 to 10 per cent.]{C41} [It judged statins to be safe and effective at this risk as well, and cost-effective since their price had fallen. A summary for general practice adds new evidence on the scores.]{C42} Neither text names a study of the scores, so it stays open what part the test by Collins and Altman played.
+[In July 2014, NICE recommended QRISK2. It also lowered the threshold for a statin from 20 to 10 per cent.]{C41} [It judged statins to be safe and effective at this risk as well, and cost-effective since their price had fallen.]{C42}
 
-The step was disputed. [In June 2014, nine doctors and researchers, among them the president of the Royal College of Physicians, had asked NICE to wait. They feared that five million healthy people would become patients, and that side effects were not known well enough.]{C53}
+[For the choice of the score, the full guideline cites the test by Collins and Altman: the risks of QRISK2 fitted better, while those of Framingham were about 5 points too high. Collins had been co-opted to the group.]{C57}
+
+The lower threshold was disputed. [In June 2014, nine doctors and researchers, among them the president of the Royal College of Physicians, had asked NICE to wait. They feared that five million healthy people would become patients, and that side effects were not known well enough.]{C53}
 
 :::check
-More people could now be offered a statin. Did the threshold fall because the formula had improved?
+Did the threshold fall because the formula had improved?
 
 +++
 
@@ -84,12 +86,14 @@ The institute chose a formula that had been developed anew, and no updated Frami
 
 +++
 
-For a new formula: the records of very many British patients, and [predictors that Framingham lacks, such as the deprivation of the area and ethnicity]{C52}. They matter if a score should not overlook people in poor areas. For an update: the order was almost as good, so a new average would have repaired the largest error.
+For a new formula: the records of very many British patients, and [predictors that Framingham lacks, such as the deprivation of the area and renal disease]{C52}. They matter if a score should not overlook people in poor areas. For an update: the order was almost as good. A new average would have helped most in men. In women, the coefficient of age would have had to change as well.
 :::
+
+Go back to your first choice. Which of your questions did the article answer, and which not?
 
 ## What stays open {#open}
 
 - **Missing values.** [The ratio of total to HDL cholesterol was unknown for 78 per cent of the patients and had to be imputed.]{C40}
-- **Follow-up.** [Half of the patients were observed for less than 5.75 years, and 14 per cent for ten years or more.]{C40} The method of the authors allows for this, but the ten-year risks rest on a minority.
+- **Follow-up.** [Half of the patients were observed for less than 5.75 years, and 14 per cent for ten years or more.]{C40} The method allows for this, but the ten-year risks rest on a minority.
 - **Treatment.** [Patients who took statins at the start were left out.]{C40} Some others will have started later. If this prevented events, every formula would seem to predict too much.
-- **Other places.** [The European SCORE2 was recalibrated to four regions. In a country with low risk, a certain smoker of 50 years has a ten-year risk of 5.9 per cent. In one with very high risk, the same man has 14.0 per cent.]{C44} This is an update on the scale of a continent.
+- **Other places.** [The European SCORE2 was recalibrated to four regions. In a country with low risk, a certain smoker of 50 years has a ten-year risk of 5.9 per cent. In one with very high risk, the same man has 14.0 per cent.]{C44}

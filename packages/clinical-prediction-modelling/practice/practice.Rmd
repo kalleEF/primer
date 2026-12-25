@@ -59,7 +59,7 @@ old <- old[complete == TRUE]
 new <- new[complete == TRUE]
 ```
 
-People without complete values died far more often: 31 against 19 per cent in the first period. So your model describes people who could be examined completely, and these were healthier. [For a paper, you would impute the missing values.]{.C29}
+People without complete values died far more often: 31 against 19 per cent in the first period. So your model describes people who could be examined completely, and these were healthier. [For a paper, you would impute the missing values.]{.C29} A part of the gaps in HbA1c is different: BioAge had removed very high values, and imputation cannot bring them back. So for a paper, start from the original files.
 
 ## Develop the model {#develop}
 
@@ -166,7 +166,7 @@ lines(lowess(100 * new$risk, 100 * new$died, iter = 0), lwd = 2)
 
 1,980 people died, and the model expected 2,324: O/E is 0.85 (95% confidence interval 0.82 to 0.89). The slope of 0.95 (0.90 to 1.00) is close to 1. In the plot, all risks above 10 per cent are too high. Between the two periods, mortality has fallen, and the model does not know it.
 
-Does the growing distance from the diagonal contradict the slope? If all log odds are too high by the same step, here 0.23, a risk of 2 per cent is too high by 0.4 points and one of 50 per cent by 5.7. So a wrong average alone bends the points away from the diagonal.
+Does the growing distance from the diagonal contradict the slope? If all log odds are too high by the same step, here 0.23 (the next step calculates it), a risk of 2 per cent is too high by 0.4 points and one of 50 per cent by 5.7. So a wrong average alone bends the points away from the diagonal. The point at 21 per cent lies lower than this explains. Come back to it after the task on age groups.
 
 ## A new intercept {#correct}
 
@@ -240,12 +240,12 @@ Write three or four sentences for a report on the model. Say where it was develo
 
 +++
 
-"We developed a logistic model for death within ten years from age, sex, systolic blood pressure and HbA1c in 8,070 participants of a US survey (1988 to 1994) and tested it in 12,699 participants of later surveys (1999 to 2008). It sorted them almost as well as before (C 0.77, 95% confidence interval 0.76 to 0.78) and overestimated the number of deaths (observed/expected 0.85, 0.82 to 0.89; calibration slope 0.95, 0.90 to 1.00). With a new intercept and a threshold of 20 per cent, its net benefit was 51 per 1,000 people, compared with 48 before and −55 for visiting everyone. People with missing values were left out, no survey weights were used, and the corrected risks are still too low for people in their forties."
+"We developed a logistic model for death within ten years from age, sex, systolic blood pressure and HbA1c in 8,070 participants of a US survey (1988 to 1994) and tested it in 12,699 participants of later surveys (1999 to 2008). It sorted them almost as well as before (C 0.77, 95% confidence interval 0.76 to 0.78) and overestimated the number of deaths (observed/expected 0.85, 0.82 to 0.89; calibration slope 0.95, 0.90 to 1.00). With a new intercept and a threshold of 20 per cent, its net benefit was 51 per 1,000 people, compared with 48 before and −55 for visiting everyone. People with missing values were left out, the analysis ignored weights and clusters of the survey, so its intervals are probably too narrow, and the corrected risks are still too low for people in their forties."
 :::
 
 ## A small study {#small}
 
-The second part. Most models are not developed with 8,000 people. Draw 150 of them and use nine predictors.
+The second part. If R was closed since the first one, run the steps above again. Most models are not developed with 8,000 people. Draw 150 of them and use nine predictors.
 
 ```{r small-study}
 # set.seed() makes the draw repeatable. na.omit() keeps people without any missing value, and
@@ -259,12 +259,14 @@ small_model <- glm(died ~ age + sex + systolic + hba1c + bmi + cholesterol + hdl
   albumin, family = binomial, data = few)
 few[, small_risk := predict(small_model, newdata = few, type = "response")]
 
-# Deaths, and the apparent C statistic
+# Deaths, and the apparent C statistic with its interval
 few[, .(people = .N, died = sum(died))]
-concordance(died ~ small_risk, data = few)$concordance
+c_few <- concordance(died ~ small_risk, data = few)
+coef(c_few)
+coef(c_few) + c(-1.96, 1.96) * sqrt(vcov(c_few))
 ```
 
-C is 0.85, better than the 0.79 of the large study. Would you publish this model?
+C is 0.85, better than the 0.79 of the large study, with a wide interval (0.76 to 0.94). Would you publish this model?
 
 ## Correct for optimism {#optimism}
 
@@ -300,7 +302,7 @@ c(optimism = optimism, C_corrected = concordance(died ~ small_risk, data = few)$
   optimism)
 ```
 
-In their own samples, the new models reach 0.89 on average, in all 150 people 0.83. The optimism is 0.06, so C falls to 0.79. The slope, always 1 in the own data, is 0.68: the risks are far too extreme. No new patient was needed to see this.
+In their own samples, the new models reach 0.89 on average, in all 150 people 0.83. The optimism is 0.06, so C falls to 0.79. The slope, always 1 in the data of the development, is 0.68: the risks are far too extreme. No new patient was needed to see this.
 
 ## Task: the small study in new people {#task-small}
 
@@ -320,7 +322,7 @@ c(C = c_small, slope = slope_small)
 
 ## Your own data {#own-data}
 
-The script needs one row per person and a yes/no outcome that is known for everybody. If people were observed for different times, you need a survival model. Part 1 tests a published model in your data, updates it, and gives the numbers for a report. Part 2 develops a model of your own. Delete the part that you do not need.
+The script needs one row per person and a yes/no outcome that is known for everybody. If people were observed for different times, you need a survival model. Part 1 tests a published model in your data, updates it, and gives the numbers for a report. [For a precise calibration curve, at least 200 people with and 200 without the outcome have been suggested.]{.C59} Part 2 develops a model of your own. Delete the part that you do not need.
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.alt="Calibration plot for your own data: ten groups of people, their observed share with the outcome against the predicted risk, a smooth curve, and the diagonal on which both agree."}
 # Tables, the C statistic, and four digits in the output
@@ -335,13 +337,19 @@ my_outcome <- "died"
 # Predictors that are known at the moment of the prediction
 my_predictors <- c("age", "sex", "systolic", "hba1c")
 
-# The risk from which an intervention is worthwhile, and its odds as the weight of an unneeded one
-my_threshold <- 0.20
-my_weight <- my_threshold / (1 - my_threshold)
+# The risks from which an intervention could be worthwhile in your setting
+my_thresholds <- c(0.10, 0.20, 0.30)
+
+# Net benefit per 1,000 people at one threshold: interventions that were needed, minus unneeded
+# ones, which count with the odds of the threshold
+benefit <- function(risk, outcome, limit) {
+  1000 * mean((risk >= limit) * (outcome - (1 - outcome) * limit / (1 - limit)))
+}
 
 # The script uses these names itself. stopifnot() ends the script with the text in quotation marks
 # if its condition is not met.
-taken <- c("outcome", "log_odds", "risk", "corrected", "tenth", "score")
+taken <- c("outcome", "log_odds", "risk", "corrected", "corrected_both", "tenth", "score", "final",
+  "limit")
 stopifnot("Rename the predictor: the script uses this name itself." = !my_predictors %in% taken)
 
 # Read the columns and give the outcome a fixed name. na.strings turns empty cells and NA into
@@ -382,8 +390,9 @@ stopifnot("Each predictor needs at least two different values." =
 # ---- Part 1: test and update a published model ----
 
 # The published formula with the names of your columns: the intercept, then each coefficient times
-# its variable. (sex == "women") counts as 1 for women and as 0 for men.
-own[, log_odds := -9.2395 + 0.09087 * age - 0.5441 * (sex == "women") + 0.00905 * systolic +
+# its variable. (sex == "women") counts as 1 for women and as 0 for men. This example is the model
+# of the step "Develop the model", rounded. Replace all of it.
+own[, log_odds := -9.2395 + 0.09086 * age - 0.5441 * (sex == "women") + 0.00905 * systolic +
   0.2032 * hba1c]
 own[, risk := plogis(log_odds)]
 
@@ -409,19 +418,21 @@ plot(my_tenths$predicted, my_tenths$observed, pch = 19, las = 1, xlim = c(0, my_
 abline(a = 0, b = 1, lty = 2)
 lines(lowess(own$risk, own$outcome, iter = 0), lwd = 2)
 
-# Update: a new intercept, by which all log odds move
+# Update of the average: a new intercept, by which all log odds move
 my_shift <- glm(outcome ~ 1 + offset(log_odds), family = binomial, data = own)
 own[, corrected := plogis(log_odds + coef(my_shift)[["(Intercept)"]])]
 c(new_intercept_adds = coef(my_shift)[["(Intercept)"]])
 
-# Use: net benefit per 1,000 people, compared with an intervention for everyone. For nobody, it
-# is 0.
-own[, .(
-  published = 1000 * mean((risk >= my_threshold) * (outcome - (1 - outcome) * my_weight)),
-  with_new_intercept = 1000 * mean((corrected >= my_threshold) *
-    (outcome - (1 - outcome) * my_weight)),
-  everyone = 1000 * mean(outcome - (1 - outcome) * my_weight)
-)]
+# Update of average and spread, for a slope that is clearly different from 1. The regression of the
+# slope contains both numbers, and fitted() returns its risks.
+own[, corrected_both := fitted(my_spread)]
+
+# Use: net benefit at each threshold, compared with an intervention for everyone (a risk of 1). For
+# nobody, it is 0. lapply() repeats the line for each threshold, and rbindlist() joins the results.
+rbindlist(lapply(my_thresholds, function(limit) own[, .(threshold = limit,
+  published = benefit(risk, outcome, limit), new_intercept = benefit(corrected, outcome, limit),
+  intercept_and_slope = benefit(corrected_both, outcome, limit),
+  everyone = benefit(1, outcome, limit))]))
 
 # ---- Part 2: develop a model of your own ----
 
@@ -468,7 +479,7 @@ for (r in 1:my_repetitions) {
   ))
 }
 
-# C in the own data, the optimism, and the corrected values
+# C in the data of the development, the optimism, and the corrected values
 own[, risk := fitted(my_model)]
 my_c_own <- concordance(outcome ~ risk, data = own)$concordance
 my_optimism <- repeats[, mean(own_sample - all_people)]
@@ -483,6 +494,11 @@ my_factor <- min(my_slope, 1)
 own[, score := my_factor * (predict(my_model) - coef(my_model)[["(Intercept)"]])]
 my_final <- glm(outcome ~ 1 + offset(score), family = binomial, data = own)
 c(coef(my_final), my_factor * coef(my_model)[-1])
+
+# Use of the final model. In the data of its development, the values are a little too good.
+own[, final := fitted(my_final)]
+rbindlist(lapply(my_thresholds, function(limit) own[, .(threshold = limit,
+  final_model = benefit(final, outcome, limit), everyone = benefit(1, outcome, limit))]))
 ```
 
-If your own cohort has later years or another place, keep them for a test, as you did above.
+[Develop your model with all years and places. If your data have several of them, you can leave out one after the other, develop in the rest, and test in the one that was left out (internal-external cross-validation).]{.C58} Data that arrive later are the real test.

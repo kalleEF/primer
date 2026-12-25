@@ -4,22 +4,22 @@
 - **A high C statistic means that the risks are right.** Ask what happens to C if all risks are divided by ten. Nothing, because C uses ranks {C4}. The first task under "Your turn" helps: C is 0.94, and the calls do harm {C26}.
 - **A line that is flatter than the diagonal means a slope below 1.** Ask on which side of the diagonal the points lie. If all lie on one side, the average is wrong. If they cross it, the spread is. Nobody can read the slope from the steepness, because it compares log odds: 0.87 in the hospital of the explainer, where the line is half as steep as the diagonal {C8}.
 - **A predicted risk of 30 per cent was wrong, because the patient stayed healthy.** Ask what the learner expects among 100 patients with this risk. One person cannot show whether a risk is right, a group can {C6}.
-- **There is a limit above which C is good.** From 30 to 84 years, age alone sorts many pairs. On a ward with similar patients, a good model has a lower C {C5}.
+- **There is a limit above which C is good.** Ask which C age alone would reach: 0.76 in the practice, against 0.77 for the model. On a ward with similar patients, a good model has a lower C {C5}.
 - **A lower C in new people always means overfitting.** Ask for the slope. Far below 1, the model has learnt chance or people react differently. If it is about 1 and the patients resemble each other, there was less to sort {C16}. Experiment 3 helps.
 - **A validated model is validated for good.** Ask where and when. Average risks differ between places and change over time {C17 C18}.
 - **When may I develop a new model?** If none fits the decision, needs only predictors that are known in time, or sorts well enough, and if there are enough outcomes {C19 C27}. A poor O/E alone is no reason.
 - **A random split is the honest test.** Ask what the two halves have in common: hospital, years, staff. In a small study, the development loses people as well {C14}. Q14 helps.
 - **A new intercept repairs a model.** Ask: "What can still be wrong when O/E is exactly 1?" It repairs the average. The order stays, and single groups can still be wrong {C19 C32}, such as people in their forties in the practice.
+- **Why not simply halve all risks?** Ask what happens to a risk of 60 per cent if O/E is 2. A factor for the odds keeps every risk below 100 per cent.
 - **The best threshold is found in the data.** Ask: "How many unneeded calls would you accept for one that is needed?" The answer comes from people who know benefit and harm {C23 C25}.
 - **Net benefit shows that the calls work.** Ask: "What would the table look like if a call never helped anybody?" Exactly the same. Whether a call prevents a readmission is a question for a trial.
 - **Machine learning needs other rules.** Ask which of the three steps would be superfluous. None {C30}. The more complex a model, the more outcomes it needs {C11}.
 
 ## Other explanations
 
-- **Weather forecast.** "Rain with 30 per cent" is well calibrated if it rains on 30 of 100 such days. Someone who announces the average of the year every day is calibrated as well, and useless.
+- **Weather forecast.** "Rain with 30 per cent" is well calibrated if it rains on 30 of 100 such days. Whoever announces the yearly average every day is calibrated as well, and useless.
 - **Bathroom scales.** Scales that show five kilograms too much still tell who is heavier. Turning the zero back is the new intercept. If heavy people weigh too much and light ones too little, the spring is wrong: the slope.
 - **Old exam papers.** Whoever learns the answers by heart does very well in the old paper and badly in the next one. This is overfitting. The bootstrap is a set of slightly different papers.
-- **Exchange rate.** The odds of the threshold turn unneeded calls into the currency of patients who are reached. At 20 per cent, four calls buy one patient.
 
 ## Toy example
 
@@ -48,7 +48,7 @@ Help for the first task under "Your turn": "Where do the readmitted patients hav
 
 - **Families who moved.** "No doctor yet" and "letter to the old address" follow from the move, so they say how it acts. Ask what could lead both to a move and to a missed appointment.
 - **C by hand.** If the tie is lost: "Which of them would you pick, if both have 30 per cent?" A coin decides, so it counts one half.
-- **Rural districts.** To the idea of estimating all coefficients again: what can 900 people tell about each of them, and what does the slope of 1.0 say?
+- **Rural districts.** To the idea of estimating all coefficients again: what can 60 cases tell about 15 of them, and what does the slope of 1.0 say?
 - **Net benefit of the examination.** Typical is to forget that the 90 are among the 500. Ask for the false positives first.
 - **Melanoma.** If the learner wants to move the threshold: "Who loses if you do that?"
 - **The offer with an AUC of 0.86.** If the answer only asks for "more data": which of order, size and use does the company show?
@@ -59,11 +59,10 @@ The objects follow each other: `old`, `new`, `model`, the columns `risk`, `log_o
 
 - **C of 0.57 in the first task.** Outcome and risk have changed places. Below 0.5, high values go along with fewer deaths, for example because 0 and 1 are exchanged.
 - **Risks below 0 or above 1.** These are log odds. `type = "response"` asks for risks.
-- **C did not change after the new intercept.** Right. Ask why.
 - **The expected deaths are exactly 1,980.** The intercept was estimated for this.
 - **A slope of 1.** In its own data, a logistic model always has this slope.
-- **Why does the plot leave the diagonal if the slope is 0.95?** All odds are too high by the same factor. This is half a point at a risk of 2 per cent and almost 6 points at 50.
-- **0.79 after the bootstrap, 0.75 in new people.** The bootstrap corrects for chance. The later people also come from other years.
+- **Why does the plot leave the diagonal if the slope is 0.95?** All odds are too high by the same factor. This is 0.4 points at a risk of 2 per cent and 5.7 at 50.
+- **0.79 after the bootstrap, 0.75 in new people.** Ask how precise a C from 26 deaths can be: 0.76 to 0.94 in the study itself. In other people of the same survey, it is 0.76, so the later years explain only 0.01.
 - **Other numbers in the small study.** `set.seed(42)` has to run directly before the draw. Without it, everybody gets other people.
 - **Own data.** Part 1 tests a published model, part 2 develops one. The learner writes the published formula into the line for `log_odds`. You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. "Fitted probabilities 0 or 1": too many predictors for too few outcomes, or a category without any outcome. A corrected slope far below 0.9 is a result and no error.
 

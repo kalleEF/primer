@@ -39,6 +39,9 @@ groups[, log_odds := qlogis(predicted)]
 spread <- glm(cbind(readmitted, others) ~ log_odds, family = binomial, data = groups)
 coef(spread)[["log_odds"]]
 
+# Its 95 per cent interval: 1.96 standard errors in both directions
+confint.default(spread)["log_odds", ]
+
 # ---- Step 4: a new intercept ---------------------------------------------------------------------
 
 # offset() takes the log odds as they are, so only the intercept is estimated. It says how far all
@@ -55,6 +58,12 @@ threshold <- 0.20
 weight <- threshold / (1 - threshold)
 groups[predicted >= threshold, sum(readmitted) - sum(others) * weight]
 groups[updated >= threshold, sum(readmitted) - sum(others) * weight]
+
+# How sure is a gain? In the second experiment, the new intercept saves 200 calls. 30 of these
+# patients come back and are lost (-1 each), 170 calls were unneeded (+0.25 each), and nothing
+# changes for the other 800. The gain per 1,000 patients, with its 95 per cent interval:
+change <- rep(c(-1, weight, 0), times = c(30, 170, 800))
+1000 * (mean(change) + c(gain = 0, lower = -1.96, upper = 1.96) * sd(change) / sqrt(1000))
 
 # ---- Step 6: all settings of the figure (optional) -----------------------------------------------
 
