@@ -126,10 +126,10 @@ Three other versions have the mirror property: the same size with the opposite s
 | :-- | :-- | --: | :-- | :-- | :-- |
 | Standard, C | see above | 0.200 | no | 1 − μ | relative index, RCI, CI |
 | Generalised, GC | C × μ | 0.080 | yes | μ(1 − μ) | absolute index, ACI, GCI, CIg |
-| Erreygers, E | 4 × GC / width of the outcome's scale (1 for shares, 100 for per cent) | 0.320 | yes | 4μ(1 − μ) | CIc |
+| Erreygers, E | [4 × GC / width of the outcome's scale (1 for shares, 100 for per cent)]{C15} | 0.320 | yes | 4μ(1 − μ) | CIc |
 | Wagstaff, W | C / (1 − μ) | 0.333 | yes | 1 | CIw |
 
-[For shares, E is 4 × GC.]{C15} [It reaches 1 only at a mean of 50 per cent.]{C58} [W divides C by its largest possible value, so it can reach −1 and 1 at every mean.]{C16} [Papers call both E and W "corrected" or "normalised", so look for the formula.]{C75}
+[E reaches 1 only at a mean of 50 per cent.]{C58} [W divides C by its largest possible value, so it can reach −1 and 1 at every mean.]{C16} [Papers call both E and W "corrected" or "normalised", so look for the formula.]{C75}
 
 [Each version has its own scale, so never compare values of different versions.]{C61} E has no unit: 0.320 is not 32 points.
 
@@ -156,12 +156,12 @@ The relative view of the vaccinated: their C stays the same. The gap has grown f
 - [Erreygers requires four properties: the index reacts if health moves from a richer to a poorer person, ignores equal gains, is the same in shares and in per cent, and has the mirror property. E meets all four.]{C21}
 - [If the two relative views disagree, Wagstaff suggests W for its fixed ceiling and mirror property.]{C60} [W reacts to equal gains. To his critics he replies that this matters only if the aim is absolute inequality.]{C22}
 - [Erreygers and Van Ourti find W hard to justify, because it can rise while relative differences among the screened shrink and absolute ones stay the same.]{C23}
-- [In 2022, Ataguba named a weakness of E and W: they can hide that a service reaches more and more poor people. If it spreads from the richest downwards, each index always has its largest size from the table above. C falls, E rises until half of the people are reached, and W stays at 1. Wagstaff had defended this 1 against Erreygers, because no pattern could be more unequal at the same coverage.]{C68}
+- [In 2022, Ataguba named a weakness of E and W: they can hide that a service reaches poorer and poorer people. If it spreads from the richest downwards, each index always has its largest size from the table of the versions. C falls, E rises until half of the people are reached, and W stays at 1. Wagstaff had defended this 1 against Erreygers, because no pattern could be more unequal at the same coverage.]{C68}
 - [Kjellsson, Gerdtham and Petrie see no single best measure and advise showing all three views.]{C24}
 
 ## Choosing a version {#choosing}
 
-**Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, so compare only indices with the same ranking and the same groups.
+**Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, and groups hide the differences inside them. So compare only indices with the same ranking and groups.
 
 **Which view fits the purpose?**
 

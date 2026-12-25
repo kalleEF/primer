@@ -18,7 +18,7 @@ Which steps lead from the values to C? Say them from memory. The survey adds mis
 
 [The weighted sample stands for civilians who live outside institutions.]{.C48} Smoking is self-reported.
 
-The [terms of use](https://www.cdc.gov/nchs/policy/data-user-agreement.html) allow statistics only. Nobody may try to identify a participant, for example by linking data.
+The [terms of use](https://www.cdc.gov/nchs/policy/data-user-agreement.html) allow statistics only. Nobody may try to identify a participant.
 
 ```{r load-data}
 # data.table reads and summarises tables
@@ -58,7 +58,7 @@ adults <- people[!is.na(income_ratio) & !is.na(smoker)]
 1 - sum(adults$sample_weight) / sum(people$sample_weight)
 ```
 
-The analysis leaves out 7 per cent of the population. They smoke about as often as the rest (20.0 and 20.1 per cent), but their place in the ranking is unknown.
+The analysis leaves out 7 per cent of the population. They smoke about as often as the rest (20.0 and 20.1 per cent), but their rank is unknown.
 
 ## The groups first {#groups}
 
@@ -188,7 +188,7 @@ last <- ci(smokers_last$income_ratio, smokers_last$smoker,
 c(smokers_first = first$concentration_index, smokers_last = last$concentration_index)
 ```
 
-[The same data give −0.262 or −0.203, depending on the order of the rows.]{.C53} Set `rank_function = rank_gwt` whenever incomes are tied.
+[The same data give −0.262 or −0.203, depending on the order of the rows.]{.C53} Smokers who come first count as poorer than others with the same income. Set `rank_function = rank_gwt` whenever incomes are tied.
 
 ## The curve {#curve}
 
@@ -220,7 +220,7 @@ The poorest fifth of adults include 34 per cent of all smokers. The table of gro
 
 ## Tasks {#tasks}
 
-Compare women and men in three views: C if smokers are counted, C if non-smokers are counted, and E. Women are ranked among women, men among men. Will the three views agree?
+Compare women and men in three views: C of the smokers, C of the non-smokers, and E. Women are ranked among women, men among men. Will the three views agree?
 
 ```{r women-and-men, exercise=TRUE, eval=FALSE}
 # One row per income value for each sex
@@ -287,7 +287,7 @@ The 15 per cent come from E, so the draft takes the absolute view without saying
 
 The script repeats the analysis for any table with one row per person. It needs a ranking that rises from poor to rich, an outcome, a sample weight and a group. If you cut ordered answers into yes and no, test whether another cut changes your result.
 
-Before you report a result, compare the number of rows and the mean with a published source, as above. Add intervals that fit your survey, with the pattern in `second_route.R`. The function `confint()` of rineq [knows nothing about sampled areas: here it gives −0.250 to −0.214, while the design leads to −0.264 to −0.200.]{.C64}
+Before you report a result, compare the number of rows and the mean with a published source. Add intervals that fit your survey, with the pattern in `second_route.R`. The function `confint()` of rineq [knows nothing about sampled areas: here it gives −0.250 to −0.214, while the design leads to −0.264 to −0.200.]{.C64}
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.width=5, fig.height=5, fig.alt="One concentration curve per group and a thin grey diagonal of equal spread."}
 # Tables, and a second calculation as a check
