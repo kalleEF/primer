@@ -130,7 +130,7 @@ svg .strong { fill: var(--ink); font-weight: 600; }
     <svg id="scores" viewBox="0 0 400 268" role="img" aria-labelledby="scores-title scores-text"></svg>
     <p class="unseen" id="scores-text"></p>
     <div class="parts"><span><i class="one"></i>Unemployment</span><span><i class="two"></i>No certificate</span><span><i class="three"></i>Low income</span></div>
-    <label class="sort" for="times"><span>Unemployment counts <output id="times-value"></output></span>
+    <label class="sort" for="times"><span>Weight of unemployment: <output id="times-value"></output></span>
       <input id="times" type="range" min="0" max="6" step="0.25">
     </label>
   </div>
@@ -213,7 +213,7 @@ const EXPERIMENTS = [
     correct: 0,
     button: "Count unemployment four times",
     before: { now: rates(12, 8, 4, 6, 2) },
-    after: { now: rates(12, 8, 4, 6, 2, 4), other: rates(12, 8, 4, 6, 2), labels: ["Counts four times", "Counts once"] },
+    after: { now: rates(12, 8, 4, 6, 2, 4), other: rates(12, 8, 4, 6, 2), labels: ["Four times", "Once"] },
     explanation: [
       "The big city rises from 0.467 to 0.533 and moves up to rank 2. The rural district falls from 0.733 to 0.467, because low incomes and missing certificates now count less, and its unemployment is low.",
       "Both rankings describe the same data. Whoever sets the weights decides which problem comes first, so a report names the weights and tests others.",
@@ -283,15 +283,17 @@ const CHALLENGES = [
     example: rates(11, 7, 3, 5, 1),
   },
   {
-    text: "Let the most deprived district contain at least half of all unemployed people.",
+    text: "Let the most deprived district contain at least half of all unemployed people. If the big city stays behind, look at the weight as well.",
     solved: (state, values) => Number(values.reach.toFixed(1)) >= 50,
     comment: "This works if the most deprived district is large, or if its unemployment is far higher than elsewhere. Help for places reaches most people only if the problem is concentrated.",
     example: rates(12, 24, 4, 6, 2, 4),
   },
 ];
 
-const share = (value) => `${value.toFixed(1)}%`;
-/* How often unemployment counts, in words */
+/* The share stays open until the learner has predicted it in experiment 4 */
+const shareIsOpen = () => !progress[3].tried && current !== LAST;
+const share = (value) => (shareIsOpen() ? "open" : `${value.toFixed(1)}%`);
+/* The weight of unemployment, in words */
 const often = (times) => (times === 0 ? "not at all" : times === 1 ? "once, like the others" : `${String(Number(times.toFixed(2)))} times`);
 
 /* The state in words. A tick says with which state a challenge was solved. */
@@ -299,12 +301,12 @@ const inWords = (state) => `${KEYS.map((key) => Number(state[key].toFixed(1))).s
 
 /* Rows of the table: key in the model, name, meaning, optional format */
 const ROWS = [
-  ["port", "Score of the port city", "10% without a certificate, €1,700 per month"],
-  ["city", "Score of the big city", "6% and €2,200"],
-  ["rural", "Score of the rural district", "12% and €1,600"],
-  ["town", "Score of the small town", "5% and €2,100"],
-  ["suburb", "Score of the suburb", "2% and €2,600"],
-  ["reach", "Share of all unemployed people who live in the most deprived district", "In per cent of the unemployed people in all five districts", share],
+  ["port", "Score of the port city", "Fixed: 10% without a certificate, €1,700 per month"],
+  ["city", "Score of the big city", "Fixed: 6% without a certificate, €2,200 per month"],
+  ["rural", "Score of the rural district", "Fixed: 12% without a certificate, €1,600 per month"],
+  ["town", "Score of the small town", "Fixed: 5% without a certificate, €2,100 per month"],
+  ["suburb", "Score of the suburb", "Fixed: 2% without a certificate, €2,600 per month"],
+  ["reach", "Share of all unemployed people who live in the most deprived district", "In per cent of the unemployed people in all five districts. Shown from experiment 4 on", share],
 ];
 
 /* Keys of the rows that also stand above the figure: the numbers that the open tab asks about */
@@ -385,7 +387,7 @@ function drawFigure(view) {
   document.getElementById("people").replaceChildren(...bars);
   document.getElementById("people-text").textContent = hidden ? "The numbers appear after your prediction."
     : `Unemployed people in thousands: ${KEYS.map((key) => `${NAMES[key]} ${Number(unemployed[key].toFixed(1))} of ${PEOPLE[key]}`).join(", ")}.`;
-  document.getElementById("reach").textContent = hidden ? "The grey numbers are people of working age, in thousands."
+  document.getElementById("reach").textContent = shareIsOpen() ? "The grey numbers are people of working age, in thousands."
     : `The most deprived district, ${NAMES[order[0]].toLowerCase()}, contains ${results.reach.toFixed(1)} per cent of all unemployed people.`;
 
   const slider = document.getElementById("times");
@@ -437,9 +439,16 @@ const experiment = () => EXPERIMENTS[current - 1];
 /* Before the first try of an experiment the controls rest, so that the prediction comes first */
 const locked = () => experiment() !== undefined && !progress[current - 1].tried;
 
-/* The learner moves a control */
+/* The learner moves a control. The figure then no longer shows the case that the experiment has named. */
 function change(part) {
-  view = { ...view, now: { ...view.now, ...part } };
+  view = { ...view, now: { ...view.now, ...part }, ...(view.labels ? { labels: ["Your setting", ...view.labels.slice(1)] } : {}) };
+  refresh();
+}
+
+/* The same for a control that decides how something is counted or shown. It changes the comparison as well,
+   and both keep their names. */
+function changeBoth(part) {
+  view = { ...view, now: { ...view.now, ...part }, ...(view.other ? { other: { ...view.other, ...part } } : {}) };
   refresh();
 }
 
@@ -664,6 +673,9 @@ function report() {
   const note = entry
     ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
     : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
+  // Beside the controls, a line names the solved challenges, because their ticks may be out of sight
+  const beside = document.getElementById("solved") ?? document.getElementById("tools").appendChild(element("span", { id: "solved", class: "soft" }));
+  beside.textContent = current === LAST ? `Solved: ${numbers.join(", ") || "none yet"}` : "";
   const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
   if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
   parent.postMessage(message, "*");

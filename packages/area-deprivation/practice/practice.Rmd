@@ -11,7 +11,7 @@ Which districts in Germany are the most deprived, and how much does the answer d
 
 | Domain | Columns |
 | :-- | :-- |
-| Education | `degree`, `no_training`: employees with a university degree and without vocational training, per cent. `no_certificate`: school leavers without a certificate, per cent |
+| Education | `degree`: employees with a university degree, per cent. `no_training`: employees without vocational training, per cent. `no_certificate`: school leavers without a certificate, per cent |
 | Employment | `unemployment`, `employment`: unemployed people and employees per 100 residents of working age. `earnings`: gross earnings per month at the place of work, euros |
 | Income | `income_tax`: the municipality's share of the income tax, euros per resident and year. `household_income`: euros per resident and month. `debt`: people with excessive debts per 100 adults |
 
@@ -37,7 +37,7 @@ districts[, .(district, name, population, no_certificate, unemployment, househol
 
 A high value has to mean more deprivation for every indicator. Five of the nine point the other way: a degree, employment, earnings, income tax and household income are good signs. [The three values in euros enter the official index as logarithms.]{.C59} With a logarithm, a gap of 10 per cent has the same size at low and at high incomes.
 
-The grammar of data.table is `table[rows, columns, by]`. `.()` collects columns in a new table.
+The grammar of data.table is `table[rows, columns, by]`. The function `.()` collects columns in a new table.
 
 ```{r align}
 # A minus sign turns an indicator round, and the new name says what a high value means.
@@ -68,7 +68,7 @@ long[, .(mean = round(mean(z), 8), sd = sd(z), lowest = min(z), highest = max(z)
   by = indicator]
 ```
 
-In four indicators, a district lies more than four standard deviations from the mean, such as Heidelberg with its many graduates.
+In four indicators, a district lies more than four standard deviations from the mean.
 
 ## Three domains, one index {#index}
 
@@ -94,9 +94,11 @@ domains <- long[, .(mean_z = mean(z)), by = .(district, domain)]
 # Each domain from 0 for the least to 1 for the most deprived district
 domains[, score := (mean_z - min(mean_z)) / (max(mean_z) - min(mean_z)), by = domain]
 
-# Two examples: Kiel (01002) and the district of Göttingen (03159)
-domains[district %in% c("01002", "03159")]
+# Two examples: Kiel (01002) and the district of Trier-Saarburg (07235)
+domains[district %in% c("01002", "07235")]
 ```
+
+Kiel has 0.66 in employment, so it lies two thirds of the way from the least to the most deprived district. Trier-Saarburg has 0.81, although few people there are unemployed: [the rate of employees leaves out residents who work abroad, and Luxembourg is near.]{.C86}
 
 ```{r index}
 # Equal weights between the domains: add the three scores of each district
@@ -113,19 +115,14 @@ index[, fifth := ceiling(5 * frank(score) / .N)]
 index <- merge(index, districts[, .(district, name, state, gisd_score, gisd_fifth)],
   by = "district")
 
-# The five most and the five least deprived districts
+# The five most and the five least deprived districts. The second pair of square brackets picks rows
+# from the result of the first.
 index[order(-score), .(name, state, score, fifth, gisd_score)][c(1:5, 396:400)]
 ```
 
-The five most deprived districts are western cities that have lost much of their old industry. [The authors of the GISD name such regions too, for example the Ruhr area, next to the rural north and northeast.]{.C63} The five least deprived ones lie in Bavaria, four of them in or near Munich.
+The five most deprived districts are western cities that have lost much of their old industry. [The authors of the GISD also name such regions, for example the Ruhr area.]{.C63} The five least deprived ones lie in Bavaria.
 
 ## Compare with the published index {#compare}
-
-::: check
-How many of the 400 districts will lie in the same fifth as in the published index? Write down a guess.
-+++
-The next step counts them.
-:::
 
 ```{r compare}
 # Correlation of both scores, and the number of districts in the same fifth
@@ -175,7 +172,7 @@ both <- merge(long, domains, by = c("district", "domain"))
 both[, .(correlation = cor(z, score)), by = .(domain, indicator)]
 ```
 
-They do not. Missing training (0.42) and low earnings (0.50) follow their domains least, because they hardly go along with the other two. [The GISD takes the weights within a domain from a principal component analysis.]{.C15}
+They do not. Missing training (0.42) and low earnings (0.50) follow their domains least, because they hardly go along with the other two. [The GISD takes the weights within a domain from a principal component analysis.]{.C15} Its first component is the weighted sum of the indicators that varies most between the areas. Take employment as an example.
 
 ```{r correlations}
 # dcast() turns the long table back: one row per district, one column per indicator
@@ -202,7 +199,7 @@ turn * components$rotation[, 1]
 cor(work[, .(unemployment, no_job, low_earnings)], turn * components$x[, 1])[, 1]
 ```
 
-Weights from the data depend on the data. Here, low earnings have a loading of −0.01, because large cities often combine high earnings with much unemployment. [In the official index, gross earnings have a loading of −0.80]{.C52}, so low earnings have +0.80. A report names the years and the areas behind its weights.
+The component does not balance the influence: the indicator that follows its domain least loses its weight. These weights also depend on the data. Here, low earnings have a loading of −0.01, because large cities often combine high earnings with much unemployment. [In the official index, gross earnings have a loading of −0.80]{.C52}, so low earnings have +0.80.
 
 ::: check
 Why can the same indicator have two such different loadings?
@@ -224,7 +221,7 @@ districts[, .(less_unemployment = sum(unemployment < unemployment_2005),
 districts[, .(spread_2005 = sd(unemployment_2005), spread_2022 = sd(unemployment))]
 ```
 
-Unemployment fell in all 400 districts, and in 159 of them the score rose. Both are true, because the score compares the districts of one year. In unemployment, the districts have moved closer together in percentage points, so this indicator does not support the first explanation of the growing gap in life expectancy. The other eight need the same check.
+Unemployment fell in all 400 districts, and in 159 of them the score rose. Both are true, because the score compares the districts of one year. In percentage points, the districts have moved closer together. Relative to the mean, the spread is almost the same as before (0.41 and 0.40). So unemployment does not support the explanation that the districts have moved further apart. The other eight need the same check.
 
 ## Tasks {#tasks}
 
@@ -250,7 +247,7 @@ changed
 ::: check
 A study compares the most with the least deprived fifth. How would you deal with this uncertainty in the paper?
 +++
-Name the weights and the reason for them in the methods section. Repeat the main analysis with the other weights, and report whether the result holds.
+Name the weights and the reason for them in the methods section. Repeat the main analysis with the other weights, and report whether the result holds: "With a double weight for income, one in eight districts changed its fifth, and the main result held."
 :::
 
 A programme against unemployment goes to the most deprived fifth of the districts. What share of all unemployed people in Germany can it reach? Make a guess, then complete the table.
@@ -302,7 +299,7 @@ A possible answer: "We used z-scores to keep the distances between the districts
 
 ## Your own data {#own-data}
 
-The script links the GISD to any table with a column for the district, one row per person or per district. It comes on top of the 45 minutes. As delivered, it uses the scores of 2022. [The Robert Koch Institute offers other years and municipalities](https://github.com/robert-koch-institut/German_Index_of_Socioeconomic_Deprivation_GISD) in the file `GISD_Bund.tsv`, and three lines of the script show how to read it. To explain an outcome, take an earlier year. Leave `GISD_Bundesland.tsv` aside: [the scores in this file cannot be compared between states.]{.C74} For England, take file 7 of [the release of 2025](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025). [There, tenth 1 is the most deprived]{.C53}, and four lines of the script turn it round.
+The script links the GISD of 2022 to any table with a column for the district, one row per person or per district. [The Robert Koch Institute offers other years and municipalities](https://github.com/robert-koch-institut/German_Index_of_Socioeconomic_Deprivation_GISD) in the file `GISD_Bund.tsv`, and three lines of the script read it. Leave `GISD_Bundesland.tsv` aside: [the scores in this file cannot be compared between states.]{.C74} For England, take file 7 of [the release of 2025](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025). [There, tenth 1 is the most deprived]{.C53}, and four lines of the script turn it round.
 
 As delivered, the outcome is unemployment. The strong gradient that you see is partly built in, because unemployment is one of the nine indicators. Check whether your own outcome is an indicator as well.
 
@@ -358,7 +355,7 @@ if (!any(own$district %in% published$district)) {
 }
 
 # Codes in your table that the index does not know. The list should be empty. Reasons for an
-# entry are a reform of the districts, a typing error or another kind of code.
+# entry are a missing code, a reform of the districts, a typing error or another kind of code.
 own[!published, on = "district", .(rows = .N), by = district]
 
 # Add score and fifth to every row of your table. i. stands for the columns of the index.
@@ -395,7 +392,10 @@ coef(line)[["score"]]
 par(mar = c(4.5, 4.5, 1, 1))
 plot(by_district$score, by_district$mean, col = "grey40",
   xlab = "Deprivation score of the district", ylab = "Mean of the outcome")
+
+# In the example, the line lies above most points: districts count with their population, and large
+# cities have more unemployment.
 abline(line, lwd = 2)
 ```
 
-Both distances compare people by where they live. In the example, the line lies above most points, because districts count with their population and large cities have more unemployment. Before you report a distance, add an interval that takes into account that people of one district resemble each other. The terms to look up are cluster-robust confidence interval and multilevel model.
+Both distances compare people by where they live. Before you report a distance, add an interval that takes into account that people of one district resemble each other (cluster-robust confidence interval, multilevel model).

@@ -23,7 +23,7 @@ Use the line of study A to predict the gap between the two fifths for men. Does 
 1. Distance between the two fifths: 0.73 − 0.29 = 0.44.
 2. Predicted gap: 7.2 × 0.44 = 3.2 years.
 
-Study B found 3.5 years, so the two studies roughly agree: one gradient over two distances. The rest can come from other releases and years of the index, and from a gradient that is not exactly a line.
+Study B found 3.5 years, so the two studies roughly agree: one gradient over two distances. The rest can come from different releases and years of the index, and from a gradient that is not exactly a line.
 
 ![A straight line falls from the score 0 to the score 1 by 7.2 years. A shorter stretch between the scores 0.29 and 0.73, the means of the outer fifths, covers 3.2 years.](figures/gradient.svg)
 :::
@@ -73,11 +73,12 @@ The score cannot tell the two apart. For that, one has to look at the indicators
 4. **Does the index contain the outcome?**
 
 :::check
-Try them on an invented sentence: "In the most deprived tenth of a city's neighbourhoods, the share of children with overweight is twice as high as in the least deprived tenth. Parents with low incomes should therefore receive advice."
+Try them on an invented sentence: "By the English index, emergency admissions of children are twice as common in the most deprived tenth of neighbourhoods as in the least deprived tenth, and the gap has grown since 2019. Parents with low incomes should therefore receive advice."
 +++
-The sentence compares places, over the distance between the outer tenths, and says nothing about a trend. Whether the index contains the outcome has to be looked up.
-
-The conclusion moves from places to people. Many families in these neighbourhoods do not have low incomes, and many families with low incomes live elsewhere. The data support a measure for the neighbourhoods. A programme for parents with low incomes needs data on families.
+1. The sentence compares places, and its conclusion speaks about people. Many families in these neighbourhoods do not have low incomes, and many with low incomes live elsewhere. The data support a measure for the neighbourhoods.
+2. The distance runs between the outer tenths.
+3. [The releases form no time series.]{C23} Each one sorts the neighbourhoods anew, so the tenths of 2019 and 2025 can contain different places.
+4. [The health domain counts emergency admissions]{C19}, so a second analysis has to leave it out.
 :::
 
 This is a good place to stop. The quiz can wait until tomorrow.
