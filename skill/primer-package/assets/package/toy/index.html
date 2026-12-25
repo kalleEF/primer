@@ -439,6 +439,8 @@ function drawTask() {
 function prediction(entry, state) {
   const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
   return element("div", {},
+    // Says what the figure shows until then, if it is not the case that the text describes
+    ...(entry.still ? [element("p", {}, entry.still)] : []),
     element("fieldset", {},
       element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
       element("div", { class: "choices" }, ...entry.options.map((option, index) =>
