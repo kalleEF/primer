@@ -40,16 +40,18 @@ Calculate the score of the rural district. Is it more deprived than the big city
 +++
 Unemployment: (4 − 2) / 10 = 0.2. No certificate: (12 − 2) / 10 = 1. Income: (2,600 − 1,600) / 1,000 = 1. The score is 2.2 / 3 = 0.733.
 
-So yes, despite its low unemployment. The port city comes first with 0.900, high in all three.
+Yes, despite its low unemployment. The port city comes first with 0.900, high in all three.
 :::
 
 For step 3, three scales are common:
 
 | Scale | The 8 per cent of the big city | Weak point | Fits when |
 | :-- | :-- | :-- | :-- |
-| z‑score | 0.42: distance from the mean in standard deviations | [extreme values have more influence]{C6} | distances matter and no single value dominates; otherwise logarithms, a cap or ranks |
+| z‑score | 0.42: distance from the mean in standard deviations | [extreme values have more influence]{C6} | distances matter and no single value dominates |
 | 0 to 1 | 0.6: as in the example | [the lowest and the highest value set the scale]{C7} | readers need fixed ends |
 | Rank | second highest of five | [distances are lost]{C8} | only the order matters |
+
+For an extreme value, take logarithms first, cap it, or use ranks.
 
 ## Weights are decisions {#weights}
 
@@ -131,7 +133,7 @@ What share of all income deprived people lives in the most deprived fifth?
 +++
 The fifths have the same size, so the percentages can be added like numbers of people: 47.9 + 28.9 + 18.5 + 12.5 + 7.3 = 115.1. The most deprived fifth contributes 47.9 / 115.1 = 42 per cent.
 
-The team reaches about two fifths of the people with low incomes, as far as benefits measure them. The other three fifths live elsewhere, and about half of the people it invites are not income deprived.
+The team reaches about two fifths of the people with low incomes, as far as benefits measure them. The other three fifths live elsewhere, and about half of the people invited are not income deprived.
 :::
 
 [Deprived people and others live in every fifth, so the index is unsuitable for selecting individuals.]{C27} The mix also hides who is affected. Two invented districts of 100 adults:
@@ -147,7 +149,7 @@ B has more low incomes and more smokers. Is it possible that nobody with a low i
 Yes. The 10 smokers in A can all be among the 80 adults without a low income, and the 20 in B among the other 60.
 :::
 
-[The ecological fallacy is to conclude that an association between areas must also exist among individuals.]{C28} It may exist, and data on areas cannot show it. [Smaller areas are more alike inside, and the coarser the areas, the more health inequalities are underestimated, a part of the modifiable areal unit problem (MAUP).]{C29} [Within large cities, the GISD cannot tell neighbourhoods apart.]{C39} [Postcodes do not help, because their values are derived from the municipality.]{C64}
+[The ecological fallacy is to conclude that an association between areas must also exist among individuals.]{C28} It may, and data on areas cannot show it. [Smaller areas are more alike inside, and the coarser the areas, the more health inequalities are underestimated, a part of the modifiable areal unit problem (MAUP).]{C29} [Within large cities, the GISD cannot tell neighbourhoods apart.]{C39} [Postcodes do not help: their values come from the municipality.]{C64}
 
 :::pitfall The district becomes a personal income
 A survey without incomes uses the GISD fifth of the home district. The paper says: "People with low incomes smoke more." Write what was measured: "people living in the most deprived fifth of districts".
@@ -155,7 +157,7 @@ A survey without incomes uses the GISD fifth of the home district. The paper say
 
 ## Choosing an index {#choosing}
 
-1. **Level.** The job decides: for a stand-in or covariate the smallest areas, for a feature of the place the area in which it works, and for a signpost the level of the decision. For a stand-in with the GISD, start with the municipality. The district (Kreis) is a defensible second choice: [its municipalities differ in three of nine indicators only]{C65}. [Still, one in four people would then be in another of the published fifths, partly because the cut-offs differ.]{C82}
+1. **Level.** The job decides: for a stand-in or covariate the smallest areas, for a feature of the place the area in which it works, and for a signpost the level of the decision. For a stand-in with the GISD, start with the municipality. The district (Kreis) is a defensible second choice: [its municipalities differ in three of nine indicators only]{C65}. [Still, one in four people would be in another of the published fifths, partly because the cut-offs differ.]{C82}
 2. **Content.** [The authors of the GISD prefer purely socioeconomic indicators for explaining health. Indices with more domains, they add, show the need for care better.]{C68}
 3. **Time.** To explain an outcome, take data from before. To describe a gap, take the same years.
 4. **Overlap.** Check whether the index contains the outcome. [If an index with a health domain explains health, causes and consequences are mixed.]{C31} Studies disagree on how much that matters, so show the result with and without it.
