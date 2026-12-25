@@ -294,7 +294,8 @@ const EXPERIMENTS = [
     correct: 0,
     button: "Send messages from a risk of 4 per cent",
     before: { now: state({}) },
-    after: { now: state({ threshold: 4 }), other: state({}), labels: ["Messages from 4 per cent", "Calls from 20 per cent"] },
+    // Here, the two sides are two thresholds, so a new threshold belongs to one side only
+    after: { now: state({ threshold: 4 }), other: state({}), labels: ["Messages from 4 per cent", "Calls from 20 per cent"], compares: "threshold" },
     explanation: [
       "Nothing: both have a net benefit of 114.6. Even the lowest predicted risk, 5 per cent, lies above the threshold, so the model selects everyone.",
       "A model can help only if some of its risks lie above the threshold and some below. Whether it does, the net benefit shows. The less an unneeded intervention costs, the less there is to select.",
@@ -364,7 +365,8 @@ function buildControls() {
       const possible = input.value !== "" && Number.isInteger(value) && value >= min && value <= most;
       const range = `enter a whole number from ${min} to ${whole(most)}.`;
       if (!possible && input.value !== "") refusal = { now: view.now, text: key.startsWith("r") ? `Not possible: the group has ${whole(most)} patients, so ${range}` : `Not possible: ${range}` };
-      if (possible) change(read(value));
+      // Net benefits can be compared at the same threshold only, so a new one counts for both sides
+      if (possible) (key === "threshold" && view.compares !== "threshold" ? changeBoth : change)(read(value));
       else refresh();
     };
     return element("label", {}, label, element("input", {
