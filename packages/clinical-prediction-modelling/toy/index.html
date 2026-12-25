@@ -74,6 +74,8 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .values th { font-weight: 600; }
 .values thead th { color: var(--ink-soft); font-weight: 400; }
 .values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Names of cases may need two lines in a narrow window */
+.values thead .number { white-space: normal; }
 .key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
 .key.other { border: 2px solid var(--other); background: var(--paper); }
@@ -115,7 +117,7 @@ svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
 .choice label { max-width: 100%; }
 .choice legend, .group legend { font-weight: 600; padding: 0; }
 .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); gap: 1rem 2.4rem; margin-top: 1rem; max-width: 58rem; }
-.inputs { display: grid; grid-template-columns: repeat(4, minmax(4.4rem, 1fr)); gap: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.inputs { display: grid; grid-template-columns: repeat(4, minmax(4.2rem, 1fr)); gap: 0.6rem 0.8rem; margin-top: 0.5rem; }
 .inputs.one { grid-template-columns: minmax(7rem, 12rem); }
 .inputs label { display: grid; gap: 0.15rem; align-content: end; font-size: 0.9rem; color: var(--ink-soft); }
 .inputs input { width: 100%; padding: 0.3rem 0.5rem; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--paper); color: var(--ink); }
