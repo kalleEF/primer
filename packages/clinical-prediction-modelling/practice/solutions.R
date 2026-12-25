@@ -16,6 +16,12 @@ by_age <- new[, .(observed = sum(died), expected = sum(corrected)), keyby = age_
 by_age[, ratio := observed / expected]
 by_age
 
+# The same with 95 per cent intervals, as in the step "Size"
+new[, .(ratio = sum(died) / sum(corrected),
+  lower = sum(died) / sum(corrected) * exp(-1.96 * sqrt((1 - mean(died)) / sum(died))),
+  upper = sum(died) / sum(corrected) * exp(1.96 * sqrt((1 - mean(died)) / sum(died)))),
+  keyby = age_group]
+
 ## ---- use-corrected ----
 # Per 1,000 people: visits, and visits to people who died
 visits_corrected <- 1000 * new[, mean(corrected >= threshold)]
@@ -24,6 +30,11 @@ needed_corrected <- 1000 * new[, mean(corrected >= threshold & died == 1)]
 # Net benefit: unneeded visits are all visits minus the needed ones, and each counts with the odds
 net_corrected <- needed_corrected - (visits_corrected - needed_corrected) * weight
 net_corrected
+
+# The gain, with its 95 per cent interval: what the correction changes for each person, then mean
+# and standard error
+gain <- new[, ((corrected >= threshold) - (risk >= threshold)) * (died - (1 - died) * weight)]
+1000 * (mean(gain) + c(gain = 0, lower = -1.96, upper = 1.96) * sd(gain) / sqrt(length(gain)))
 
 ## ---- small-new ----
 # People of the later period without any missing value
@@ -40,3 +51,21 @@ small_spread <- glm(died ~ qlogis(small_risk), family = binomial, data = everyth
 slope_small <- coef(small_spread)[[2]]
 
 c(C = c_small, slope = slope_small)
+
+# Their 95 per cent intervals
+c_small + c(-1.96, 1.96) * sqrt(concordance(died ~ small_risk, data = everything)$var)
+confint.default(small_spread)[2, ]
+
+# Predicted and observed risk (per cent) in ten groups, from the lowest to the highest risks
+everything[, small_tenth := cut(rank(small_risk, ties.method = "first"), breaks = 10,
+  labels = FALSE)]
+everything[, .(predicted = 100 * mean(small_risk), observed = 100 * mean(died)),
+  keyby = small_tenth][c(1, 10)]
+
+# Net benefit per 1,000 people of both models and of a visit to everyone, for two thresholds
+for (limit in c(0.20, 0.05)) {
+  print(everything[, .(limit,
+    small_model = 1000 * mean((small_risk >= limit) * (died - (1 - died) * limit / (1 - limit))),
+    first_model = 1000 * mean((risk >= limit) * (died - (1 - died) * limit / (1 - limit))),
+    everyone = 1000 * mean(died - (1 - died) * limit / (1 - limit)))])
+}

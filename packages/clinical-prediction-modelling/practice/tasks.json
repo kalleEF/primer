@@ -52,7 +52,7 @@
           ]
         }
       ],
-      "explanation": "The model sorts the new people almost as well as those from whom it has learnt: C is 0.774 (95% confidence interval 0.763 to 0.785), compared with 0.786. With 1,501 deaths for four coefficients, there was little optimism to lose.\n\nAge alone reaches 0.761, so the other three predictors add little to the order. This is common for mortality in people of very different ages. If you compare models, ask what age alone would do.",
+      "explanation": "The model sorts the new people almost as well as those from whom it has learnt: C is 0.774 (95% confidence interval 0.763 to 0.785), compared with 0.786. With 1,501 deaths for four coefficients, there was little optimism to lose.\n\nAge alone reaches 0.761, so the other three predictors add little to the order. This is common for mortality in people of very different ages. If you compare models, ask what age alone would do. (Read again: \"Order: discrimination\" in the explainer.)",
       "claims": [
         "C4",
         "C5",
@@ -104,7 +104,7 @@
           ]
         }
       ],
-      "explanation": "The new intercept repairs the average and lowers all risks alike. But mortality has not fallen alike at all ages. In people aged 40 to 49, 162 died and 121 are now expected: O/E is 1.34 (95% confidence interval 1.15 to 1.56). Before the correction, their risks were about right. At 60 to 69, the risks are still a little too high, 0.92 (0.85 to 0.99).\n\nAn update that is right for all people together can be wrong for a group. Here, it would help to estimate the coefficient of age again. For the decision at 20 per cent, the error in the youngest group matters little, because their risks lie far below the threshold.",
+      "explanation": "The new intercept repairs the average. In people aged 40 to 49, however, 162 died and 121 are expected: O/E is 1.34 (95% confidence interval 1.15 to 1.56). At 60 to 69, the risks are still a little too high, 0.92 (0.85 to 0.99).\n\nTwo things come together at 40 to 49. The model was too low for this group from the start, with an O/E of 1.19 in the first survey, because it treats age as a straight line on the log odds. And between the surveys, mortality fell less at this age (from 4.6 to 4.4 per cent) than at 60 to 69 (from 23.1 to 17.9).\n\nAn update that is right for all people together can be wrong for a group. A new coefficient for age hardly helps here: O/E is 1.25. A curve does. With the square of age, estimated in the later surveys, O/E is 1.01 (calculated in second_route.R). The script for your own data contains such a square. For the decision at 20 per cent, the error in the youngest group matters little, because their risks lie far below the threshold. (Read again: \"What helps\" in \"Why models disappoint in new people\".)",
       "claims": [
         "C19",
         "C32"
@@ -115,7 +115,7 @@
       "title": "The corrected risks",
       "goal": "G4",
       "hints": [
-        "The step \"Use\" calculated the same three numbers for the published risks. Which column takes the place of `risk`?",
+        "The step \"Use\" calculated the same three numbers with the risks before the correction. Which column takes the place of `risk`?",
         "The mean of a condition is the share of people for whom it is true. For the second blank, two conditions have to be true at once, joined by &.",
         "Unneeded visits are all visits minus the needed ones. Each of them counts with the odds of the threshold."
       ],
@@ -145,12 +145,12 @@
             },
             {
               "value": 38.881014,
-              "feedback": "The unneeded visits are still those of the published risks. Calculate them from `visits_corrected` and `needed_corrected`."
+              "feedback": "The unneeded visits are still those from the risks before the correction. Calculate them from `visits_corrected` and `needed_corrected`."
             }
           ]
         }
       ],
-      "explanation": "The net benefit rises from 47.9 to 51.4 per 1,000 people, a gain of 3.6 before rounding (95% confidence interval 1.7 to 5.5). With the corrected risks, 306 people are visited, 59 fewer than before. Nine of these 59 would have been needed, 50 not.\n\nThe gain is small, because most people have a risk far from 20 per cent, and a shift of all odds by a fifth moves only those close to the threshold to the other side. The intercept was estimated in the same people in whom it is judged. For one number and 12,699 people, this optimism is negligible.",
+      "explanation": "The net benefit rises from 47.9 to 51.4 per 1,000 people, a gain of 3.6 before rounding (95% confidence interval 1.7 to 5.5). With the corrected risks, 306 people are visited, 59 fewer than before. Nine of these 59 would have been needed, 50 not.\n\nThe gain is small, because most people have a risk far from 20 per cent, and a shift of all odds by a fifth moves only those close to the threshold to the other side. The intercept was estimated in the same people in whom it is judged. For one number and 12,699 people, this optimism is negligible. (Read again: \"Use: net benefit\".)",
       "claims": [
         "C22",
         "C24"
@@ -205,7 +205,7 @@
           ]
         }
       ],
-      "explanation": "C falls from 0.85 to 0.75 (95% confidence interval 0.74 to 0.76), below the model with four predictors and 8,070 people. The slope is 0.56 (0.52 to 0.59): the risks are far too extreme. In the tenth of people with the lowest risks, 0.3 per cent were predicted and 3.8 per cent died. In the highest tenth, 59 per cent were predicted and 44 per cent died. With 26 deaths for nine predictors, the model has learnt chance, and the apparent C hid it.\n\nWas this bad luck? In 400 other samples of 150 people, C fell in 98 per cent of them, and the slope was below 1 in 99 per cent. At the threshold of 20 per cent, the net benefit hardly suffers, 39 per 1,000 people compared with 41 for the first model, because the errors are small around this risk. At a threshold of 5 per cent, it is 98 compared with 108.",
+      "explanation": "C falls from 0.85 to 0.75 (95% confidence interval 0.74 to 0.76), below the model with four predictors and 8,070 people. The bootstrap had said 0.79. It corrects for chance, and these people also come from other years. The slope is 0.56 (0.52 to 0.59): the risks are far too extreme. In the tenth of people with the lowest risks, 0.3 per cent were predicted and 3.8 per cent died. In the highest tenth, 59 per cent were predicted and 44 per cent died. With 26 deaths for nine predictors, the model has learnt chance.\n\nWas this bad luck? In 400 other samples of 150 people, C fell in 98 per cent of them, and the slope was below 1 in 99 per cent (calculated in second_route.R).\n\nWhat does it mean for the use? The table `everything` holds 12,214 people without any missing value. For a threshold of 20 per cent, the net benefit is 39 per 1,000 of them, hardly less than the 41 of the first model, because the errors are small around this risk. For a threshold of 5 per cent, it is 98, less than a visit to everyone with 102, while the first model reaches 108. (Read again: \"Why models disappoint in new people\".)",
       "claims": [
         "C11",
         "C12"

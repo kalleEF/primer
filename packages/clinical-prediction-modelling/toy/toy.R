@@ -56,26 +56,29 @@ weight <- threshold / (1 - threshold)
 groups[predicted >= threshold, sum(readmitted) - sum(others) * weight]
 groups[updated >= threshold, sum(readmitted) - sum(others) * weight]
 
-# ---- Step 6: all settings of the figure ----------------------------------------------------------
+# ---- Step 6: all settings of the figure (optional) -----------------------------------------------
+
+# You can stop here. The steps from here on repeat the calculation for all settings of the figure at
+# once, to check its numbers.
 
 # One row per setting. n1 to n4: patients with a predicted risk of 5, 10, 25 and 50 per cent.
 # r1 to r4: readmitted patients among them. threshold in per cent. update: "none", "average" (new
 # intercept) or "spread" (new intercept and slope).
 settings <- data.table(
-  case = c("default", "small-study", "another-hospital", "new-intercept", "ward", "messages",
-    "own-hospital", "own-hospital-intercept", "own-hospital-spread", "order-without-size",
-    "size-without-order", "break-even"),
-  n1 = c(400, 400, 400, 400,   0, 400, 400, 400, 400, 400, 400, 400),
-  n2 = c(300, 300, 300, 300,   0, 300, 300, 300, 300, 300, 300, 300),
-  n3 = c(200, 200, 200, 200, 500, 200, 200, 200, 200, 200, 200, 200),
-  n4 = c(100, 100, 100, 100, 500, 100, 100, 100, 100, 100, 100, 100),
-  r1 = c( 20,  44,  12,  12,   0,  20,  10,  10,  10,   0,  60,  20),
-  r2 = c( 30,  39,  18,  18,   0,  30,  15,  15,  15,   0,  45,  30),
-  r3 = c( 50,  36,  30,  30, 125,  50,  25,  25,  25,  10,  30,  50),
-  r4 = c( 50,  31,  30,  30, 250,  50,  25,  25,  25,  40,  15,  50),
-  threshold = c(20, 20, 20, 20, 20, 4, 20, 20, 20, 20, 20, 15),
-  update = c("none", "none", "none", "average", "none", "none", "none", "average", "spread",
-    "none", "none", "none")
+  case = c("default", "small-study", "small-study-spread", "another-hospital", "new-intercept",
+    "ward", "messages", "own-hospital", "own-hospital-intercept", "own-hospital-spread",
+    "order-without-size", "size-without-order", "break-even"),
+  n1 = c(400, 400, 400, 400, 400,   0, 400, 400, 400, 400, 400, 400, 400),
+  n2 = c(300, 300, 300, 300, 300,   0, 300, 300, 300, 300, 300, 300, 300),
+  n3 = c(200, 200, 200, 200, 200, 500, 200, 200, 200, 200, 200, 200, 200),
+  n4 = c(100, 100, 100, 100, 100, 500, 100, 100, 100, 100, 100, 100, 100),
+  r1 = c( 20,  44,  44,  12,  12,   0,  20,  10,  10,  10,   0,  60,  20),
+  r2 = c( 30,  39,  39,  18,  18,   0,  30,  15,  15,  15,   0,  45,  30),
+  r3 = c( 50,  36,  36,  30,  30, 125,  50,  25,  25,  25,  10,  30,  50),
+  r4 = c( 50,  31,  31,  30,  30, 250,  50,  25,  25,  25,  40,  15,  50),
+  threshold = c(20, 20, 20, 20, 20, 20, 4, 20, 20, 20, 20, 20, 15),
+  update = c("none", "none", "spread", "none", "average", "none", "none", "none", "average",
+    "spread", "none", "none", "none")
 )
 
 # Four rows for each setting, one per group. rbind() puts the four tables below each other.

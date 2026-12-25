@@ -121,12 +121,16 @@
     },
     {
       "id": "C8",
-      "text": "The calibration slope describes the spread of the predicted risks. Its target is 1. Below 1, the risks are too extreme: too high for people at high risk and too low for people at low risk. Above 1, they are too moderate.",
+      "text": "The calibration slope describes the spread of the predicted risks. Its target is 1. Below 1, the risks are too extreme: too high for people at high risk and too low for people at low risk. Above 1, they are too moderate. It comes from a logistic regression of the outcome on the log odds of the predicted risk.",
       "kind": "definition",
       "support": [
         {
           "source": "S3",
           "locator": "How to assess calibration?"
+        },
+        {
+          "source": "S6",
+          "locator": "Step 9, Binary outcomes"
         }
       ],
       "basis": "full_text",
@@ -198,7 +202,7 @@
     },
     {
       "id": "C13",
-      "text": "The bootstrap estimates the optimism. All steps of the development are repeated in samples that are drawn from the data with replacement. Each new model is judged in its own sample and in the original data. The average difference is subtracted from the apparent performance.",
+      "text": "The bootstrap estimates the optimism. All steps of the development are repeated in samples that are drawn from the data with replacement. Each new model is judged in its own sample and in the original data. The average difference is subtracted from the apparent performance. At least 500 repetitions are recommended, and 200 often give a precise estimate.",
       "kind": "fact",
       "support": [
         {
@@ -271,7 +275,7 @@
     },
     {
       "id": "C18",
-      "text": "EuroSCORE predicts death in hospital after heart surgery. In Great Britain and Ireland between 2001 and 2011, observed mortality fell from 4.1 to 2.8 per cent, while the average predicted risk rose from 5.6 to 7.6 per cent. The C statistic stayed between 0.79 and 0.85.",
+      "text": "EuroSCORE predicts death in hospital after heart surgery. In Great Britain and Ireland between 2001 and 2011, observed mortality fell from 4.1 to 2.8 per cent, while the average predicted risk rose from 5.6 to 7.6 per cent. The patients had become older, and more of them had recently had a heart attack. The C statistic stayed between 0.79 and 0.85.",
       "kind": "number",
       "support": [
         {
@@ -305,12 +309,12 @@
     },
     {
       "id": "C20",
-      "text": "Riley and colleagues calculate how many people n a development needs: n = k / ((S − 1) ln(1 − R²/S)). Here, k is the number of parameters, R² the expected share of explained variation (after Cox and Snell), and S the shrinkage that one is ready to accept, usually 0.9. With 20 parameters, R² of 0.1 and S of 0.9, 1,698 people are needed. This is one of four criteria.",
+      "text": "Riley and colleagues calculate how many people n a development needs: n = k / ((S − 1) ln(1 − R²/S)). Here, k is the number of parameters of all candidate predictors, R² the expected share of explained variation (Cox and Snell), and S the accepted shrinkage, usually 0.9. With 20 parameters, R² of 0.1 and S of 0.9, 1,698 people are needed. This is one of four criteria, and the largest number counts. The R package pmsampsize calculates all except the mean error of the predicted risks.",
       "kind": "fact",
       "support": [
         {
           "source": "S7",
-          "locator": "Step 3, Figure 3 and Box 1"
+          "locator": "Step 3, Figure 3, Box 1, and Recommendations and software"
         }
       ],
       "basis": "full_text",
@@ -434,7 +438,7 @@
     },
     {
       "id": "C28",
-      "text": "Choosing predictors one by one by their p value, or stepwise, is advised against. It can leave out useful information and gives worse predictions.",
+      "text": "Choosing predictors one by one by their p value is advised against, because it can lose useful information. Stepwise selection is not recommended either, because it can lead to worse predictions.",
       "kind": "fact",
       "support": [
         {
@@ -516,12 +520,12 @@
     },
     {
       "id": "C34",
-      "text": "Collins and Altman applied both scores to the records of 2,084,445 patients aged 30 to 84 from 364 general practices in the United Kingdom, 1994 to 2008. 93,564 of them had a first heart attack, angina, stroke or similar event.",
+      "text": "Collins and Altman applied both scores to the records of 2,084,445 patients aged 30 to 84 from 364 general practices in the United Kingdom, 1994 to 2008. The Framingham equation of NICE is meant for people aged 35 to 74, and its performance is given for them. 93,564 of all patients had a first heart attack, angina, stroke or similar event.",
       "kind": "fact",
       "support": [
         {
           "source": "S12",
-          "locator": "Abstract, Methods and Results"
+          "locator": "Abstract, Methods, Results, and Tables 1 and 4"
         }
       ],
       "basis": "full_text",
@@ -581,12 +585,12 @@
     },
     {
       "id": "C39",
-      "text": "At a threshold of 20 per cent, the net benefit of QRISK2-2011 in men was as if it found five more cases per 1,000 than the Framingham equation, without more unnecessary treatment. In women, it was two more cases per 1,000 than without any model, and the Framingham equation had no benefit.",
+      "text": "At a threshold of 20 per cent, the net benefit of QRISK2-2011 in men was as if it found five more cases per 1,000 than the Framingham equation, without more unnecessary treatment. In women, it was two more cases per 1,000 than without any model. The authors conclude that at this threshold, the Framingham equation of NICE has no clinical benefit in men or women.",
       "kind": "number",
       "support": [
         {
           "source": "S12",
-          "locator": "Decision curve analysis"
+          "locator": "Decision curve analysis, and Conclusions of the abstract"
         }
       ],
       "basis": "full_text",
@@ -600,6 +604,19 @@
         {
           "source": "S12",
           "locator": "Table 5"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C52",
+      "text": "QRISK2-2011 contains predictors that the version of the Framingham equation used by NICE lacks, among them a score for the deprivation of the area, ethnicity, body mass index, treated high blood pressure, atrial fibrillation and renal disease.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Table 1"
         }
       ],
       "basis": "full_text",
@@ -625,7 +642,7 @@
       "support": [
         {
           "source": "S12",
-          "locator": "Methods, Results and Table 2"
+          "locator": "Methods, Results, Table 2, and Strengths and limitations of the study"
         }
       ],
       "basis": "full_text",
@@ -650,7 +667,7 @@
     },
     {
       "id": "C42",
-      "text": "NICE gives as reasons for the lower threshold that statins are effective, safe and cost-effective also at a ten-year risk of 10 per cent, and that their price has fallen. A summary for general practice adds new evidence on the tools for the assessment of risk.",
+      "text": "NICE judged statins to be effective, safe and cost-effective also at a ten-year risk of 10 per cent, since their price had fallen. A summary for general practice adds new evidence on the tools for the assessment of risk.",
       "kind": "interpretation",
       "support": [
         {
@@ -659,7 +676,7 @@
         },
         {
           "source": "S14",
-          "locator": "Introduction"
+          "locator": "Introduction and Guidance"
         }
       ],
       "basis": "full_text",
@@ -667,7 +684,7 @@
     },
     {
       "id": "C43",
-      "text": "The guideline of December 2023 recommends QRISK3 for people aged 25 to 84 and a statin from a ten-year risk of 10 per cent. It adds that treatment should not be ruled out below 10 per cent for this reason alone.",
+      "text": "NICE recommends QRISK3 for people aged 25 to 84, and a statin from a ten-year risk of 10 per cent. Below it, a statin should not be ruled out for this reason alone if the person has an informed preference for it or the risk may be underestimated. All three recommendations date from May 2023.",
       "kind": "fact",
       "support": [
         {
@@ -679,8 +696,64 @@
       "checked": "2026-12-25"
     },
     {
+      "id": "C53",
+      "text": "In June 2014, nine doctors and researchers, among them the president of the Royal College of Physicians, asked NICE to delay the lower threshold. They feared that five million healthy people would become patients, and that side effects were not known well enough. The debate about mass medication and safety also stands in the summary for general practice.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S23",
+          "locator": "whole text"
+        },
+        {
+          "source": "S14",
+          "locator": "Discussion"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C54",
+      "text": "A confounder influences both the exposure and the outcome, and it distorts the relation between them.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S8",
+          "locator": "Introduction"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C55",
+      "text": "In cross-validation, the data are divided into equal parts. Each part tests a model that was developed in the others. The method often performs about as well as the bootstrap.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Using k-fold cross validation for internal validation"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C56",
+      "text": "In small data, penalised regression such as ridge or lasso can reduce overfitting. It is no remedy for the uncertainty in small data.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "How to prevent or correct poor calibration?"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
       "id": "C44",
-      "text": "SCORE2 has a separate average risk for each of four regions of Europe. The same man, 50 years old, a smoker with the same blood pressure and cholesterol, has a ten-year risk of 5.9 per cent in a country with low risk and 14.0 per cent in one with very high risk.",
+      "text": "SCORE2 was recalibrated to four risk regions of Europe. The same man, 50 years old, a smoker with the same blood pressure and cholesterol, has a ten-year risk of 5.9 per cent in a country with low risk and 14.0 per cent in one with very high risk.",
       "kind": "number",
       "support": [
         {
@@ -719,7 +792,7 @@
     },
     {
       "id": "C47",
-      "text": "The R package BioAge contains blood tests and the survival of the people in these surveys. Values further than five standard deviations from the mean of women or men were set to missing.",
+      "text": "The R package BioAge contains blood tests and the survival of the people in these surveys. Values of the biomarkers further than five standard deviations from the mean of women or men were set to missing.",
       "kind": "fact",
       "support": [
         {

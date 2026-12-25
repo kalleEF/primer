@@ -114,8 +114,8 @@ svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
 .group { border: 0; margin: 0; padding: 0; }
 .choice label { max-width: 100%; }
 .choice legend, .group legend { font-weight: 600; padding: 0; }
-.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 2.4rem; margin-top: 1rem; max-width: 58rem; }
-.inputs { display: grid; grid-template-columns: repeat(4, minmax(3.6rem, 1fr)); gap: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); gap: 1rem 2.4rem; margin-top: 1rem; max-width: 58rem; }
+.inputs { display: grid; grid-template-columns: repeat(4, minmax(4.4rem, 1fr)); gap: 0.6rem 0.8rem; margin-top: 0.5rem; }
 .inputs.one { grid-template-columns: minmax(7rem, 12rem); }
 .inputs label { display: grid; gap: 0.15rem; align-content: end; font-size: 0.9rem; color: var(--ink-soft); }
 .inputs input { width: 100%; padding: 0.3rem 0.5rem; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--paper); color: var(--ink); }
@@ -235,7 +235,7 @@ const INTRODUCTION = {
   title: "The figure",
   text: [
     "Left: the calibration plot. Each circle is a group of patients with the same predicted risk, and larger circles stand for more patients. On the dotted diagonal, the risks are right. Patients to the right of the dashed line are called, because their risk reaches the threshold.",
-    "Right: what the calls bring among 1,000 patients. The upper bar counts the called patients who are readmitted, the lower one the unneeded calls, weighted with the odds of the threshold: at 20 per cent, four of them count as much as one patient. The net benefit is the difference. You see the university hospital of the explainer. Change some numbers, then start with the experiments. If you want to split the session, stop after this example.",
+    "Right: what the calls bring among 1,000 patients. The upper bar counts the called patients who are readmitted, the lower one the unneeded calls, weighted with the odds of the threshold: at 20 per cent, four of them count as much as one patient. The net benefit is the difference. You see the university hospital of the explainer, with invented patients. Change some numbers, then start with the experiments. If you want to split the session, stop after this example.",
   ],
 };
 
@@ -248,11 +248,12 @@ const EXPERIMENTS = [
     options: ["About 50, because the total is right", "Clearly fewer than 50", "Clearly more than 50"],
     correct: 1,
     button: "Apply the model of the small study",
-    before: { now: state({}) },
+    before: { now: state({}), labels: ["University hospital"] },
     after: { now: state({ r1: 44, r2: 39, r3: 36, r4: 31 }), other: state({}), labels: ["Small study", "University hospital"] },
     explanation: [
       "Only 31. With so many predictors for so few patients, the model has also learnt chance, and its risks are too extreme. In the lowest group, 11 per cent come back where 5 were predicted. O/E is 1.00, while the slope is only 0.42. C is 0.61, compared with 0.76 for the model of the university hospital.",
       "The average alone would have hidden the problem. The slope and the plot show it, and the net benefit is 8.8 in place of 50.0.",
+      "Now try both updates below the figure. A new intercept changes nothing, because the average is right. A new intercept and slope correct the spread: 100 calls in place of 300, and a net benefit of 13.8. The order stays poor, with a C of 0.61.",
     ],
   },
   {
@@ -266,7 +267,8 @@ const EXPERIMENTS = [
     after: { now: state({ r1: 12, r2: 18, r3: 30, r4: 30, update: "average" }), other: state({ r1: 12, r2: 18, r3: 30, r4: 30 }), labels: ["New intercept", "As published"] },
     explanation: [
       "C stays at 0.74. All risks move down, and the order of the patients remains. The third group falls below the threshold, with a risk of 15 per cent. So 100 patients are called, 200 fewer than before, and the net benefit rises from 0.0 to 12.5.",
-      "A new intercept repairs the size of the risks. It cannot help a model to sort better. For this, it needs better predictors or more data.",
+      "A new intercept repairs the average. The spread stays as it is, here with a slope of 0.89, and the model does not sort better. For this, it needs better predictors or more data.",
+      "All patients here are invented. With 1,000 real ones, the gain would be uncertain: the 95 per cent interval around 12.5 goes from 1 to 24.",
     ],
   },
   {
@@ -277,7 +279,7 @@ const EXPERIMENTS = [
     options: ["It falls", "It stays, because the risks are right", "It rises, because the risks are high"],
     correct: 0,
     button: "Go to the ward",
-    before: { now: state({}) },
+    before: { now: state({}), labels: ["University hospital"] },
     after: { now: state({ n1: 0, n2: 0, n3: 500, n4: 500, r1: 0, r2: 0, r3: 125, r4: 250 }), other: state({}), labels: ["The ward", "University hospital"] },
     explanation: [
       "It falls to 0.63, although O/E and slope are both 1.00. The patients on the ward differ less from each other, so the model has less to sort by, and many pairs have the same risk.",
@@ -324,7 +326,7 @@ const CHALLENGES = [
 ];
 
 const plain = (value) => String(Number(value.toFixed(2))).replace("-", "−");
-const known = (value, text) => (Number.isFinite(value) ? text(value) : "none");
+const known = (value, text) => (Number.isFinite(value) ? text(value) : "no estimate");
 const clean = (text) => text.replace(/^-(0(\.0+)?)$/, "$1").replace("-", "−");
 const whole = (value) => known(value, (number) => clean(number.toFixed(0)).replace(/\B(?=(\d{3})+$)/g, ","));
 const one = (value) => known(value, (number) => clean(number.toFixed(1)));
@@ -432,7 +434,7 @@ function drawFigure(view) {
   // The figure in words, for readers who do not see it
   const failed = !Number.isFinite(now.values.net);
   document.getElementById("panel-text").textContent = `${now.groups.map((group) => `Predicted risk ${one(group.x)} per cent: ${plain(group.n)} patients, ${one(group.y)} per cent readmitted, ${group.called ? "called" : "not called"}.`).join(" ")} The model calls ${whole(now.model.calls)} of 1,000 patients, ${whole(now.model.gain)} of them are readmitted. Net benefit ${secret("net") ? "after your prediction" : one(now.values.net)}, for calling everyone ${secret("everyone") ? "after your prediction" : one(now.values.everyone)}.`;
-  document.getElementById("note").textContent = !failed ? "Full circle: the group is called. Empty circle: it is not called."
+  document.getElementById("note").textContent = !failed ? `Blue circles: full means called, empty means not called.${view.other ? " Grey circles show the comparison." : ""}`
     : PATIENTS.every((key) => !view.now[key]) ? "There are no patients. Enter some in the fields below."
       : view.now.update === "average" ? "A new intercept needs patients who are readmitted and patients who are not."
         : "With these numbers, the spread cannot be estimated. Change them, or choose another update.";
@@ -659,6 +661,8 @@ function drawTask() {
 function prediction(entry, state) {
   const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
   return element("div", {},
+    // Says what the figure shows until then, if it is not the case that the text describes
+    ...(entry.still ? [element("p", {}, entry.still)] : []),
     element("fieldset", {},
       element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
       element("div", { class: "choices" }, ...entry.options.map((option, index) =>

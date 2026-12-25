@@ -7,7 +7,7 @@
       "licence": "Public domain (US federal agency), copied from the R package BioAge 0.2.1 (GPL-3). NCHS Data User Agreement: statistical reporting and analysis only, no identification of participants, no linking with identifying data, no research on the protection methods.",
       "retrieved": "2026-12-25",
       "rows": 8491,
-      "preparation": "Table NHANES3 of the R package BioAge 0.2.1, which joins public-use files of NCHS with the public-use mortality file of 2019. Rows: aged 40 to 79, linked with the register of deaths, with a known follow-up. Columns renamed: gender to sex, sbp to systolic, totchol to cholesterol, creat to creatinine. died is 1 if the person is recorded as dead (status 1 or a cause of death) and the time is at most 120 months. BioAge had set values further than five standard deviations from the mean of women or men to missing. Values were rounded: blood pressure, cholesterol and HDL to whole numbers, HbA1c, BMI and albumin to one decimal, creatinine to two. Survey weights were left out.",
+      "preparation": "Table NHANES3 of the R package BioAge 0.2.1, which joins public-use files of NCHS with the public-use mortality file of 2019. Rows: aged 40 to 79, linked with the register of deaths, with a known follow-up. Columns renamed: gender to sex, sbp to systolic, totchol to cholesterol, creat to creatinine. died is 1 if the person is recorded as dead (status 1 or a cause of death) and the time is at most 120 months. BioAge had set blood pressure and blood values further than five standard deviations from the mean of women or men to missing. Body mass index was left as it is, and its largest value is 67.3. Values were rounded: blood pressure, cholesterol and HDL to whole numbers, HbA1c, BMI and albumin to one decimal, creatinine to two. Survey weights were left out.",
       "variables": [
         {
           "name": "age",
@@ -58,7 +58,7 @@
       "licence": "Public domain (US federal agency), copied from the R package BioAge 0.2.1 (GPL-3). NCHS Data User Agreement: statistical reporting and analysis only, no identification of participants, no linking with identifying data, no research on the protection methods.",
       "retrieved": "2026-12-25",
       "rows": 14008,
-      "preparation": "Table NHANES4 of the R package BioAge 0.2.1, rounds up to 2007-2008, so that everybody was followed for ten years. Same selection, names and rounding as in the first file. round is the first year of the survey round. Readings of blood pressure and laboratory methods changed between the surveys.",
+      "preparation": "Table NHANES4 of the R package BioAge 0.2.1, rounds up to 2007-2008, so that everybody was followed for ten years. Same selection, names, rounding and treatment of extreme values as in the first file. The largest body mass index is 130.2. round is the first year of the survey round. Readings of blood pressure and laboratory methods changed between the surveys.",
       "variables": [
         {
           "name": "round",

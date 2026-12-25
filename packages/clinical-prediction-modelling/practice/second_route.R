@@ -60,6 +60,10 @@ c_model <- order_of(new$risk, new$died)
 c_age <- order_of(new$age, new$died)
 c_model
 
+# By how many percentage points risks fall if all odds are multiplied by the factor of the new
+# intercept (0.7956, see below)
+for (p in c(0.02, 0.50)) print(100 * (p - 0.7956 * p / (1 - p + 0.7956 * p)))
+
 # Size: O/E with an interval on the scale of its logarithm, and the slope
 ratio_with_interval <- function(y, risk) {
   ratio <- sum(y) / sum(risk)
@@ -75,6 +79,27 @@ shift <- logistic(matrix(1, nrow(new)), new$died, start = new$log_odds)
 shift$b
 exp(shift$b + c(0, -1.96, 1.96) * shift$se)
 new$corrected <- 1 / (1 + exp(-(new$log_odds + shift$b)))
+
+# Why people aged 40 to 49 have too low risks: O/E by age in the first survey, where the model was
+# developed, then in the later surveys with a new coefficient for age and with a curve for age
+decade <- function(d) cut(d$age, c(39, 49, 59, 69, 79))
+by_decade <- function(d, risk) {
+  round(tapply(d$died, decade(d), sum) / tapply(risk, decade(d), sum), 2)
+}
+
+# Risks after an update: the log odds of the model stay as a fixed part, the columns of x are new
+risk_of <- function(x, d, start) {
+  1 / (1 + exp(-(start + drop(x %*% logistic(x, d$died, start = start)$b))))
+}
+by_decade(old, 1 / (1 + exp(-drop(design(old) %*% model$b))))
+by_decade(new, risk_of(cbind(1, new$age), new, new$log_odds))
+
+# The square of age is divided by 100, so that the numbers of the columns stay similar
+by_decade(new, risk_of(cbind(1, new$age, new$age^2 / 100), new, new$log_odds))
+
+# Share of people who died, in per cent, by age in both periods
+round(100 * rbind(old = tapply(old$died, decade(old), mean),
+  new = tapply(new$died, decade(new), mean)), 1)
 
 # Task age-groups, with intervals: first with the published risks, then with the corrected ones
 group <- 10 * (new$age %/% 10)
@@ -103,6 +128,24 @@ wide <- function(d) cbind(design(d), d$bmi, d$cholesterol, d$hdl, d$creatinine, 
 small <- logistic(wide(few), few$died)
 c(died = sum(few$died), order_of(drop(wide(few) %*% small$b), few$died))
 
+# The bootstrap of the text: the same draws, because the seed is the same. Averages of C in the own
+# sample, C in the 150 people and slope there, then the optimism and the corrected C.
+set.seed(1)
+repeats <- t(sapply(1:200, function(number) {
+  drawn <- few[sample(150, replace = TRUE), ]
+  fit <- logistic(wide(drawn), drawn$died)
+  score <- drop(wide(few) %*% fit$b)
+  # C in the sample, C in the 150 people, and slope there
+  c(order_of(drop(wide(drawn) %*% fit$b), drawn$died)[["value"]],
+    order_of(score, few$died)[["value"]], logistic(cbind(1, score), few$died)$b[2])
+}))
+round(colMeans(repeats), 3)
+
+# Optimism of C, and C after the correction
+optimism <- mean(repeats[, 1] - repeats[, 2])
+c(optimism = optimism, corrected = order_of(drop(wide(few) %*% small$b), few$died)[["value"]] -
+  optimism)
+
 # Its log odds for the people of the second period, then order and slope
 everything <- new[rowSums(is.na(new)) == 0, ]
 small_log_odds <- drop(wide(everything) %*% small$b)
@@ -112,15 +155,18 @@ c_small
 small_slope <- logistic(cbind(1, small_log_odds), everything$died)
 small_slope$b[2] + c(0, -1.96, 1.96) * small_slope$se[2]
 
-# Predicted and observed risk in tenths of the people, and the net benefit of both models at three
-# thresholds
+# Predicted and observed risk in tenths of the people, and the net benefit of both models and of a
+# visit to everyone at three thresholds
 small_risk <- 1 / (1 + exp(-small_log_odds))
 tenth <- ceiling(10 * rank(small_risk, ties.method = "first") / length(small_risk))
 round(100 * cbind(predicted = tapply(small_risk, tenth, mean),
   observed = tapply(everything$died, tenth, mean)), 1)
+
+# Per 1,000 people: threshold in per cent, small study, first model, everyone
 for (limit in c(0.05, 0.20, 0.40)) {
-  print(round(c(limit, per_thousand(worth(small_risk, everything$died, limit))[1],
-    per_thousand(worth(everything$risk, everything$died, limit))[1]), 1))
+  print(round(c(100 * limit, per_thousand(worth(small_risk, everything$died, limit))[1],
+    per_thousand(worth(everything$risk, everything$died, limit))[1],
+    per_thousand(worth(rep(1, nrow(everything)), everything$died, limit))[1]), 1))
 }
 
 # Is the result of the small study typical? 400 other samples of 150 people: C in the sample, C and

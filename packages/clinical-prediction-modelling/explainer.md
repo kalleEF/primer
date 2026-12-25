@@ -1,6 +1,6 @@
 ## Who gets a call? {#question}
 
-After discharge from hospital, some patients are back within 30 days. A nurse could prevent a part of these readmissions with a phone call, but she cannot call everyone. A university hospital has published a model that gives each patient a risk of readmission. Both hospitals have tried it on 1,000 patients of last year, when nobody was called (invented numbers):
+After discharge from hospital, some patients are back within 30 days. A nurse could prevent a part of these readmissions with a phone call, but there is no time to call everyone. A university hospital has published a model that gives each patient a risk of readmission. Your hospital wants to use it. Both have tried it on 1,000 patients of last year, when nobody was called (invented numbers):
 
 | Predicted risk | Patients | Expected readmissions | University hospital: readmitted | Your hospital: readmitted |
 | --: | --: | --: | --: | --: |
@@ -10,13 +10,13 @@ After discharge from hospital, some patients are back within 30 days. A nurse co
 | 50% | 100 | 50 | 50 | 25 |
 | All | 1,000 | 150 | 150 | 75 |
 
-"The model tells high from low risk almost as well as at home," says the director. "Let us call everybody with a risk of 20 per cent or more." Would you agree? Note your answer.
+"The model tells high from low risk almost as well as in the university hospital," says your director. "Let us call everybody with a risk of 20 per cent or more." Would you agree? Note your answer.
 
 ## What a prediction model is for {#purpose}
 
 [A clinical prediction model combines several characteristics of a person, the predictors, into the probability of an outcome. The outcome can be present now (a diagnosis) or lie in the future (a prognosis).]{C1}
 
-Its question is: "How likely is this for this person?" Research on causes asks: "What would happen if we changed something?" [A predictor does not have to be a cause, so its coefficient does not tell what a change would bring.]{C2} Patients with ten medicines at discharge are readmitted more often, because they have more illnesses. Taking medicines away would prevent nothing. [The two questions are often mixed up: in 46 of 180 articles from leading medical journals.]{C3}
+Its question is: "How likely is this for this person?" Research on causes asks: "What would happen if we changed something?" [A predictor does not have to be a cause, so its coefficient does not tell what a change would bring.]{C2} Patients with ten medicines at discharge are readmitted more often. The reason may be their illnesses, the medicines, or both. Whether fewer medicines would help, the model cannot tell. [The two questions are often mixed up: in 46 of 180 articles from leading medical journals.]{C3}
 
 :::formal From predictors to a risk (optional, 2 minutes)
 Many models use logistic regression. It adds up the predictors $x_1, x_2, \dots$ with their coefficients:
@@ -57,17 +57,15 @@ C uses ranks only. If you divide all risks by ten, C stays the same.
 
 ## Size: calibration {#size}
 
-[A model is well calibrated if predicted and observed risks agree: of 100 people with a predicted risk of 10 per cent, about 10 get the outcome.]{C6} Three looks belong together.
+[A model is well calibrated if predicted and observed risks agree: of 100 people with a predicted risk of 10 per cent, about 10 get the outcome.]{C6} A calibration plot shows this for all risks. The points of the university hospital lie on the diagonal, where both agree. Yours do not:
 
-**Average.** [Divide the observed number of outcomes by the expected one (O/E). Below 1, the model predicts too much risk.]{C7} In your hospital, 75 / 150 = 0.5. The model expects twice as many readmissions as there are.
+![Two calibration plots, predicted risk on the horizontal axis and observed share on the vertical axis. Left, your hospital: for predicted risks of 5, 10, 25 and 50 per cent, 2.5, 5, 12.5 and 25 per cent were observed. All points lie below the diagonal. O/E is 0.50 and the slope 0.87. Right, another model: 8, 12, 22.5 and 37 per cent were observed. The points cross the diagonal. O/E is 1.00 and the slope 0.65.](figures/calibration.svg)
 
-**Spread.** [The calibration slope is 1 if the risks have the right spread. Below 1, they are too extreme: too high for people at high risk, too low for people at low risk.]{C8} It comes from a logistic regression of the outcome on the log odds of the predicted risk.
+**Is the average right?** On the left, all points lie on one side of the diagonal, so all risks are too high. [Divide the observed number of outcomes by the expected one (O/E). Below 1, the model predicts too much risk.]{C7} Here, 75 / 150 = 0.5: the model expects twice as many readmissions as there are.
 
-**Picture.** The calibration plot shows the observed risk for each predicted one.
+**Is the spread right?** On the right, the points cross the diagonal: low risks are too low, high ones too high, and the average is right. [The calibration slope measures the spread. At 1, the spread is right. Below 1, the risks are too extreme. It comes from a logistic regression of the outcome on the log odds of the predicted risk,]{C8} so you cannot read it from the steepness of the line. In your hospital, the line is only half as steep as the diagonal, and the slope is 0.87.
 
-![Calibration plot. Horizontal axis: predicted risk, vertical axis: observed share of readmitted patients. The four points of the university hospital lie on the diagonal at 5, 10, 25 and 50 per cent. The points of your hospital lie at half this height, at 2.5, 5, 12.5 and 25 per cent.](figures/calibration.svg)
-
-One number is not enough. [A model for death after a heart attack had an O/E of 1.01, and a slope of 0.72: right on average, too high for patients with high risks.]{C9} [In older articles, you meet the Hosmer-Lemeshow test. Methods papers advise against it, because its p value says nothing about direction or size of the error.]{C10}
+Report both. [A model for death after a heart attack had an O/E of 1.01, and a slope of 0.72: right on average, too high for patients with high risks.]{C9}
 
 :::check
 A model predicts a risk of 12 per cent on average, and 12 per cent of the people get the outcome. Its slope is 0.6. What do you expect among people with a predicted risk of 40 per cent?
@@ -79,45 +77,67 @@ Fewer than 40 per cent get the outcome. The model is right on average and too ex
 
 ## Why models disappoint in new people {#new}
 
-**The model has learnt chance.** [A model that is too complex for the number of outcomes also learns the accidents of its data (overfitting). In new people, it sorts less well, and its risks are too extreme.]{C11} So [its performance in its own data is usually too good, above all in small studies.]{C12}
+**The model has learnt chance.** [A model that is too complex for the number of outcomes also learns chance patterns in its data (overfitting). In new people, it sorts less well, and its risks are too extreme.]{C11} So [its performance in its own data is usually too good, above all in small studies.]{C12} [Splitting the data at random into two parts is advised against: in small studies, both parts are too small.]{C14} The bootstrap uses all data:
 
-- *Correct for it.* [With the bootstrap, you repeat all steps of the development in samples drawn from the data, compare each new model in its own sample and in the original data, and subtract the average difference.]{C13} This is internal validation. [Splitting the data at random into two parts is advised against: in small studies, both parts are too small.]{C14}
-- *Prevent it.* Plan the size of the study. [The old rule of ten outcomes per variable is too simple.]{C21} The box shows a better calculation.
+1. [Draw a sample from the data, with replacement, and repeat the whole development in it.]{C13}
+2. [Measure this new model twice: in its own sample and in the original data.]{C13}
+3. [Repeat this many times. The average difference is the optimism. Subtract it from the performance in the own data.]{C13}
+
+An example with invented numbers: in its own data, a model has a C of 0.82. In 200 repetitions, the new models reach 0.86 on average in their own samples and 0.77 in the original data. The optimism is 0.09, so the corrected C is 0.73.
+
+To prevent overfitting, plan the size of the study. [The old rule of ten outcomes per variable is too simple.]{C21} The box shows a better calculation.
 
 :::formal How many people does a new model need? (optional, 2 minutes)
-[Riley and colleagues start from the number of parameters $k$ in the model, the share of variation that it will probably explain ($R^2$ after Cox and Snell), and the shrinkage $S$ that you accept. With the usual value of 0.9, the coefficients have to be reduced by 10 per cent to fit new people.]{C20}
+[Riley and colleagues start from the number of parameters $k$ of all candidate predictors, the share of variation that it will probably explain ($R^2$ after Cox and Snell), and the shrinkage $S$ that you accept. With the usual value of 0.9, the coefficients have to be reduced by 10 per cent to fit new people.]{C20}
 
 $$n = \frac{k}{(S - 1)\,\ln(1 - R^2 / S)}$$
 
-For 20 parameters and $R^2 = 0.1$: $n = 20 / (-0.1 \times \ln(1 - 0.111)) = 20 / 0.01178 = 1{,}698$ people. This is one of four criteria. The R package pmsampsize calculates all of them.
+For 20 parameters and $R^2 = 0.1$: $n = 20 / (-0.1 \times \ln(1 - 0.111)) = 20 / 0.01178 = 1{,}698$ people. [This is one of four criteria, and the largest number counts. The R package pmsampsize calculates three of them. For the fourth, the mean error of the risks, the authors name a web tool.]{C20}
 :::
 
-**The people are different.** [External validation applies the finished model to other people: from later years, other places or other settings.]{C15} [For 104 models of cardiovascular disease, the median C fell from 0.76 to 0.64.]{C16} [The size of the risks changes as well, because university hospitals treat other patients than regional ones, and treatment improves.]{C17} [EuroSCORE, a model for deaths after heart surgery, kept its C between 2001 and 2011. Observed mortality fell from 4.1 to 2.8 per cent, and the predicted risk rose from 5.6 to 7.6.]{C18}
-
-**What helps.** [If the order is right and the size is wrong, update the model. A new intercept corrects the average. The slope corrects the spread. With enough people, estimate the coefficients again or add predictors.]{C19} In your hospital, a new intercept multiplies all odds by 0.41, so that 75 readmissions are expected. 5, 10, 25 and 50 per cent become 2.1, 4.4, 12.1 and 29.2, close to the observed 2.5, 5, 12.5 and 25.
-
 :::check
-What happens to the C statistic when your hospital replaces the intercept? And why can the slope of 0.87 stay as it is?
+"Our model reaches a C of 0.85 in the 300 patients from whom it was developed." What do you ask?
 
 +++
 
-C stays at 0.74, because all risks move in the same direction and the order remains. A new intercept shifts the log odds and leaves their spread alone. A slope of 0.87 is slightly too extreme, as you see at the highest risk: 29 per cent predicted, 25 observed.
+How many of them had the outcome, and for how many predictors? What is C after the correction for optimism, and in other patients? Are the risks right?
+:::
+
+**The people are different.** [External validation applies the finished model to other people: from later years, other places or other settings.]{C15} [For 104 models of cardiovascular disease, the median C fell from 0.76 to 0.64.]{C16} [The size of the risks changes as well, because university hospitals treat other patients than regional ones, and treatment improves.]{C17} [EuroSCORE, a model for deaths after heart surgery, kept its C between 2001 and 2011. Patients became older, so their average predicted risk rose from 5.6 to 7.6 per cent. Observed mortality fell from 4.1 to 2.8.]{C18}
+
+**What helps.** Update the model before you think of a new one:
+
+| What you find in your people | What you can do |
+| :-- | :-- |
+| The average is wrong | [Replace the intercept]{C19} |
+| The spread is wrong | [Multiply the coefficients by the slope]{C19}, and replace the intercept |
+| The order is much worse, although your people differ as much as those of the study | [With enough outcomes, estimate the coefficients again, or add predictors]{C19} |
+| No model fits your decision and uses only what you know at this moment | [Develop a new one]{C27} |
+
+Your hospital needs a new intercept. A regression that estimates only this number finds one factor for all odds, here 0.412. A risk of 25 per cent has odds of 1/3. Times 0.412, this is 0.137, a risk of 12.1 per cent. In all, 5, 10, 25 and 50 per cent become 2.1, 4.4, 12.1 and 29.2, close to the observed 2.5, 5, 12.5 and 25.
+
+:::check
+What happens to the C statistic and to the slope of 0.87 when your hospital replaces the intercept? Would you correct the slope as well?
+
++++
+
+Both stay, because all log odds move by the same step. Correcting the slope would lower the highest risk from 29 to 26 per cent and change nobody's call. With 75 readmissions, it is also uncertain (95% confidence interval 0.64 to 1.10).
 :::
 
 ## Use: net benefit {#use}
 
-From which risk is a call worthwhile? Your hospital accepts four calls that were not needed for one that reaches a patient who would come back. So one in five called patients has to be at risk: the threshold is 20 per cent. [A threshold expresses this weighing. Its odds, here 0.2 / 0.8 = 1/4, say how much an unneeded call counts.]{C23}
+From which risk is a call worthwhile? Your hospital accepts four calls that were not needed for one that reaches a patient who would come back. So a call is worthwhile for a patient whose risk is at least one in five: the threshold is 20 per cent. [A threshold expresses this weighing. Its odds, here 0.2 / 0.8 = 1/4, say how much an unneeded call counts.]{C23}
 
 [The net benefit adds up both sides: the true positives (people who are treated and have the outcome) minus the false positives (treated without the outcome) times the odds of the threshold.]{C22} For 1,000 patients of your hospital:
 
-| Who is called | Calls | Readmitted without a call | Unneeded calls | Net benefit |
+| Who is called | Calls | Needed: would come back | Unneeded | Net benefit |
 | :-- | --: | --: | --: | --: |
 | Model as published, from 20% | 300 | 50 | 250 | 50 − 250 / 4 = −12.5 |
 | Model with new intercept, from 20% | 100 | 25 | 75 | 25 − 75 / 4 = 6.25 |
 | Everyone | 1,000 | 75 | 925 | 75 − 925 / 4 = −156.25 |
 | Nobody | 0 | 0 | 0 | 0 |
 
-[A model has to be better than both simple strategies, everyone and nobody.]{C24} As published, it does worse than calling nobody, because it calls patients whose real risk is 12.5 per cent. The update makes it worthwhile. [The unit is true positives]{C49}: 6.25 is as good as reaching six such patients among 1,000 without a single unneeded call. In the university hospital, the same model has a net benefit of 100 − 200 / 4 = 50. Whether the calls work is a question about causes, for a trial.
+[A model has to be better than both simple strategies, everyone and nobody.]{C24} As published, it does worse than calling nobody, because it calls patients whose real risk is 12.5 per cent. The update makes it worthwhile. [The unit is true positives]{C49}: 6.25 is as good as reaching six such patients among 1,000 without a single unneeded call. Whether the calls work is a question about causes, for a trial.
 
 Another hospital may weigh calls differently. A decision curve shows the net benefit for all thresholds that could be reasonable, here from 12.5 per cent (seven unneeded calls for one) to 25 per cent (three).
 
@@ -137,17 +157,32 @@ One in 20, so 5 per cent. The two upper groups get a message, 300 patients. 50 o
 [If the calls work, fewer patients with a high predicted risk come back. Next year, the model seems to overestimate]{C33}, and a new intercept would lower the risks of those who need the calls. So record who was called, and check the model with this in mind.
 :::
 
-## From the question to the model {#steps}
-
+:::formal From the question to the model, in six steps (optional, 2 minutes)
 1. Name the decision, the people and the moment of prediction. Use only what is known at this moment.
 2. [Look for a model that exists. Test and update it before you develop a new one.]{C27}
-3. Check the number of people and outcomes. [Impute missing values.]{C29}
-4. Choose the predictors from what is known about the topic. [Selection one by one by p value gives worse predictions.]{C28}
-5. Correct for optimism, then test the model in other people, [also in groups such as women and men.]{C32}
+3. Plan the number of people and outcomes. If many people have missing values, [fill them in with several plausible values (multiple imputation).]{C29}
+4. Choose the predictors from what is known about the topic. [Selection one by one by p value can lose useful information, and stepwise selection can lead to worse predictions.]{C28}
+5. Correct the performance for optimism, then test the model in other people, [also in groups such as women and men.]{C32}
 6. Report order, size and use, and publish the complete formula. [The checklist TRIPOD+AI names 27 items, also for machine learning.]{C30} [PROBAST+AI helps to judge the models of others.]{C31}
+:::
+
+:::formal The words in articles (optional, 1 minute)
+| Here | In articles |
+| :-- | :-- |
+| Order | Discrimination, C statistic, AUC or AUROC |
+| Average | Calibration in the large, calibration intercept |
+| Spread | Calibration slope |
+| New intercept or slope | Recalibration, updating |
+| People who are more or less alike | Case mix |
+| An alternative to the bootstrap | Cross-validation: [each part of the data tests a model that was developed in the other parts]{C55} |
+| Smaller coefficients from the start | Penalised regression, such as ridge or lasso: [it can reduce overfitting, but is no remedy for small data]{C56} |
+| Net benefit of 6.25 per 1,000 people | 0.00625, because articles usually give a share of all people |
+
+In older articles, you also meet the Hosmer-Lemeshow test of calibration. [Methods papers advise against it, because its p value says nothing about direction or size of the error.]{C10}
+:::
 
 ## Back to the nurse {#summary}
 
-The director has looked at the order only. The size is wrong by a factor of two, and at a threshold of 20 per cent, the published model does more harm than good. Replace the intercept with the data of last year, call from 20 per cent, and check O/E each year.
+The director has looked at the order only. The size is wrong by a factor of two, and from 20 per cent, the published model does more harm than good. Replace the intercept with the data of last year, call from 20 per cent, and check O/E each year. Compare this with your note: which of the three steps was missing?
 
-For a methods section: "We applied the published model to 1,000 patients discharged last year. It discriminated similarly (C 0.74) and overestimated the risk (observed/expected 0.50, calibration slope 0.87). We estimated a new intercept. At a threshold of 20 per cent, the net benefit rose from −12.5 to 6.3 per 1,000 patients." A real report also gives confidence intervals: with 75 readmissions, all these numbers are uncertain. The new intercept was judged in the patients from whom it comes, so the next year is its first real test.
+For a methods section: "We applied the published model to 1,000 patients discharged last year. It discriminated similarly (C 0.74) and overestimated the risk (observed/expected 0.50, calibration slope 0.87). We estimated a new intercept. At a threshold of 20 per cent, the net benefit rose from −12.5 to 6.3 per 1,000 patients." A real report adds confidence intervals: with 75 readmissions, all these numbers are uncertain. The new intercept comes from the same patients, so the next year is its first real test.

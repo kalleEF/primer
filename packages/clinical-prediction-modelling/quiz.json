@@ -9,19 +9,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Children given antibiotics have a higher predicted risk, whatever the reason.",
+          "text": "Children given antibiotics have a higher predicted risk than otherwise equal ones.",
           "correct": true,
-          "feedback": "Yes. The predictor carries information. Children with many infections or a wheezing cough get antibiotics more often, and this may explain it."
+          "feedback": "Yes, whatever the reason is. The predictor carries information. Children with many infections or a wheezing cough get antibiotics more often, and this may explain it."
         },
         {
           "id": "b",
-          "text": "Children who got antibiotics have asthma because of them, at least in part.",
+          "text": "Children who got antibiotics have asthma because of them, at least in some cases.",
           "correct": false,
           "feedback": "This is a statement about causes. A model for prediction gives no answer to it, because illnesses in the first year may lie behind both."
         },
         {
           "id": "c",
-          "text": "Children would have asthma less often if doctors prescribed fewer antibiotics.",
+          "text": "Children would have asthma less often if their doctors prescribed fewer antibiotics.",
           "correct": false,
           "feedback": "This asks what would happen after a change. A model for prediction does not answer such questions."
         },
@@ -39,7 +39,8 @@
       "explanation": "Something that goes along with the outcome helps to predict it, whether it is a cause, a sign or a companion of a cause. For the question whether antibiotics lead to asthma, a study has to deal with the reasons for the prescription. This is confounding, and it needs another analysis.",
       "review": "explainer#purpose",
       "claims": [
-        "C2"
+        "C2",
+        "C54"
       ]
     },
     {
@@ -47,7 +48,7 @@
       "set": "core",
       "type": "text",
       "goal": "G1",
-      "prompt": "A public health office has a model that predicts which families will miss the next vaccination. The strongest predictor is a move in the past year. A colleague says: \"So we should help families to stay where they live. The model shows that this raises vaccination.\" Answer in two to four sentences: what does the model show and what not, what else could explain that these families miss the vaccination, and how can the office use the model?",
+      "prompt": "A public health office has a model that predicts which families will miss the next vaccination. The strongest predictor is a move in the past year. A colleague says: \"So we should help families to stay where they live. The model shows that this raises vaccination.\" Answer in two to four sentences: what does the model show and what not, what could lie behind both the move and the missed vaccination, and how can the office use the model?",
       "rubric": [
         {
           "id": "r1",
@@ -56,7 +57,7 @@
         },
         {
           "id": "r2",
-          "criterion": "Names another reason why families who moved miss vaccinations, such as no family doctor yet, letters to the old address, or a difficult situation that led to the move",
+          "criterion": "Names something that can lead both to a move and to a missed vaccination, such as a separation, the loss of a job or illness. No doctor yet or a letter to the old address does not count here, because both follow from the move",
           "points": 1
         },
         {
@@ -65,16 +66,17 @@
           "points": 1
         }
       ],
-      "model_answer": "The model shows that families who have moved are more likely to miss the vaccination. It does not say that the move is the cause: they may have no doctor yet, or the letter went to the old address. The office can call families with a high predicted risk. Whether help with housing raises vaccination is another question, which needs a study of its own.",
+      "model_answer": "The model shows that families who have moved are more likely to miss the vaccination. It does not say that the move is the cause: a separation or the loss of a job can lead to a move and to missed appointments, and such a family might miss them in its old home as well. The office can call families with a high predicted risk. Whether help with housing raises vaccination is another question, which needs a study of its own.",
       "hints": [
         "What does the coefficient of a predictor tell, and what does it not tell?",
-        "Why might a family that has just moved miss an appointment?"
+        "Think of events that make a family move and that also leave it little time for appointments."
       ],
-      "explanation": "The model is useful for finding families, and this does not require a cause. The step from \"predicts\" to \"if we changed it\" is the frequent mistake. It leads to programmes that change a sign and leave the reason as it is.",
+      "explanation": "The model is useful for finding families, and this does not require a cause. The step from \"predicts\" to \"if we changed it\" is the frequent mistake. It leads to programmes that change a sign and leave the reason as it is. What lies behind both is called a confounder. No doctor yet, or a letter to the old address, are something else: they follow from the move and would say how it acts. They are a good place to help, for example with a second letter, and a study can show whether this works.",
       "review": "explainer#purpose",
       "claims": [
         "C2",
-        "C3"
+        "C3",
+        "C54"
       ]
     },
     {
@@ -126,13 +128,13 @@
           "id": "a",
           "text": "The risks are too extreme: low ones are too low, high ones too high.",
           "correct": true,
-          "feedback": "Yes. The line is flatter than the diagonal, so the calibration slope is below 1."
+          "feedback": "Yes. The points cross the diagonal: above it at low risks, below it at high ones. The calibration slope is below 1, here about 0.5."
         },
         {
           "id": "b",
           "text": "The risks are too moderate: low ones are too high, high ones too low.",
           "correct": false,
-          "feedback": "This would give a line that is steeper than the diagonal, with a slope above 1."
+          "feedback": "Then the points would lie below the diagonal at low risks and above it at high ones, with a slope above 1."
         },
         {
           "id": "c",
@@ -149,9 +151,9 @@
       ],
       "hints": [
         "What is the observed share where the model predicts 5 per cent, and where it predicts 70?",
-        "How does the line compare with the diagonal: flatter, steeper, or shifted?"
+        "At which predicted risks do the points lie above the diagonal, and at which below it?"
       ],
-      "explanation": "Where 5 per cent were predicted, 13 per cent fell. Where 70 were predicted, 46 fell. Such a flat line is typical of a model that was developed with too few patients for its many predictors. A new intercept alone would not help. The coefficients have to be reduced as well.",
+      "explanation": "Where 5 per cent were predicted, 13 per cent fell. Where 70 were predicted, 46 fell. The points cross the diagonal, and this pattern is typical of a model that was developed with too few patients for its many predictors. A new intercept alone would not help. The coefficients have to be reduced as well. The steepness of the line alone does not tell: if all risks are too high, it is also flatter than the diagonal.",
       "review": "explainer#size",
       "claims": [
         "C8",
@@ -318,13 +320,13 @@
       "set": "core",
       "type": "choice",
       "goal": "G4",
-      "prompt": "A clinic takes a skin sample if the risk of a melanoma is 4 per cent or more. It tests a model. Its net benefit is much higher than that of a sample from everybody at thresholds between 15 and 30 per cent. At 4 per cent, both curves lie on top of each other. What follows for the clinic?",
+      "prompt": "A clinic takes a small piece of skin for a test (a biopsy) if the risk of a melanoma is 4 per cent or more. It tests a model. Its net benefit is much higher than that of a biopsy for everybody at thresholds between 15 and 30 per cent. At 4 per cent, both curves lie on top of each other. What follows for the clinic?",
       "options": [
         {
           "id": "a",
           "text": "The model adds nothing for this clinic, which decides at 4 per cent.",
           "correct": true,
-          "feedback": "Yes. The clinic decides at 4 per cent. There, the model does no better than a sample from everybody."
+          "feedback": "Yes. The clinic decides at 4 per cent. There, the model does no better than a biopsy for everybody."
         },
         {
           "id": "b",
@@ -349,7 +351,7 @@
         "At which threshold does the clinic decide?",
         "Where does a threshold come from: from the performance of a model, or from the weighing of benefit and harm?"
       ],
-      "explanation": "A net benefit has to be compared at the thresholds that fit the decision. A small operation is a low price for finding a melanoma early, so the threshold is low, and at a low threshold, a sample from everybody is hard to beat. To move the threshold to where the model looks best would mean to accept more missed melanomas for the sake of the model.",
+      "explanation": "A net benefit has to be compared at the thresholds that fit the decision. A small operation is a low price for finding a melanoma early, so the threshold is low, and at a low threshold, a biopsy for everybody is hard to beat. To move the threshold to where the model looks best would mean to accept more missed melanomas for the sake of the model.",
       "review": "explainer#use",
       "claims": [
         "C24",
@@ -366,12 +368,12 @@
         {
           "id": "r1",
           "criterion": "Asks for the calibration in patients like the own ones (O/E, slope or plot), because an AUC says nothing about the size of the risks",
-          "points": 2
+          "points": 1
         },
         {
           "id": "r2",
           "criterion": "Asks for the net benefit at the threshold of the own decision, compared with an intervention for everyone and for nobody (or with the present practice)",
-          "points": 1
+          "points": 2
         },
         {
           "id": "r3",
@@ -427,7 +429,7 @@
       ],
       "hints": [
         "Which of the questions is about the future of single persons, without any change by us?",
-        "Look for the word \"would\", for \"because\" and for \"if\"."
+        "For which of the questions would you have to know what happens after a change, or why something happens?"
       ],
       "explanation": "A prediction model describes how likely an outcome is under the care that people get today. Questions with \"what if\" need knowledge about causes, also if the same variables appear in them.",
       "review": "explainer#purpose",
@@ -543,7 +545,7 @@
         "How many patients with the outcome are left for the development after the split?",
         "Which method uses all patients for both tasks?"
       ],
-      "explanation": "The split leaves about 53 patients with the outcome for the development and 27 for the test. The model gets worse, and the test is so imprecise that 0.73 could just as well be 0.62 or 0.84. The bootstrap repeats the whole development many times and uses all patients. A real test would need other people, for example from later years.",
+      "explanation": "The split leaves about 53 patients with the outcome for the development and 27 for the test. The model gets worse, and the test is so imprecise that the 95 per cent interval around 0.73 goes from about 0.62 to 0.84. The bootstrap repeats the whole development many times and uses all patients. A real test would need other people, for example from later years.",
       "review": "explainer#new",
       "claims": [
         "C13",
@@ -551,11 +553,54 @@
       ]
     },
     {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A model for falls was developed in nursing homes of another country, where C was 0.77. Among your 4,000 residents, 700 fell. Here, C is 0.58, although your residents differ as much in age and health as those of the study. O/E is 0.95 and the calibration slope 0.4. Which step fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estimate the coefficients again from your residents, then test the result",
+          "correct": true,
+          "feedback": "Yes. The order itself has suffered, and 700 falls are enough to estimate the coefficients again."
+        },
+        {
+          "id": "b",
+          "text": "Replace the intercept, so that the average fits your residents again",
+          "correct": false,
+          "feedback": "The average is almost right, O/E is 0.95. A new intercept would leave the poor order as it is."
+        },
+        {
+          "id": "c",
+          "text": "Multiply all coefficients by 0.4, so that the order becomes better",
+          "correct": false,
+          "feedback": "This repairs the spread. The order of the residents stays the same, and with it C."
+        },
+        {
+          "id": "d",
+          "text": "Keep the model as it is, since the observed number of falls is as expected",
+          "correct": false,
+          "feedback": "The number is right on average. For single residents, the model can hardly tell high from low risk."
+        }
+      ],
+      "hints": [
+        "Which of the three steps fails here: order, average or spread?",
+        "Which updates change the order of people, and which leave it as it is?"
+      ],
+      "explanation": "A new intercept corrects the average, and the slope corrects the spread. Both leave C at 0.58. If the order is this much worse in people who differ as much as before, the predictors work differently here. With 700 outcomes, you can estimate their coefficients again, or add predictors that matter in your homes, and then test the new version in further residents.",
+      "review": "explainer#new",
+      "claims": [
+        "C19",
+        "C5"
+      ]
+    },
+    {
       "id": "Q15",
       "set": "refresh",
       "type": "number",
       "goal": "G4",
-      "prompt": "A vaccination centre offers a blood test to people with a predicted risk of at least 25 per cent. How many unneeded tests does it accept for one that is needed?",
+      "prompt": "A vaccination centre offers a blood test to people whose predicted risk of having no protection against measles is at least 25 per cent. How many unneeded tests does it accept for one that is needed?",
       "answer": 3,
       "tolerance": 0.05,
       "decimals": 0,
