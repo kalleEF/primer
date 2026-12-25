@@ -40,7 +40,7 @@ Framingham: below it, because the observed risk is lower than the predicted one.
 :::
 
 :::check
-Table 5 of the article also gives other thresholds for men. [From 15 per cent on, QRISK2 selects 191 per 1,000, and 27 of them had an event during the study. From 20 per cent on, Framingham selects 206, and 27 of them had an event.]{C50} What does this say about the practices that used Framingham?
+Table 5 also gives other thresholds for men. [From 15 per cent on, QRISK2 selects 191 per 1,000, and 27 of them had an event during the study. From 20 per cent on, Framingham selects 206, and 27 of them had an event.]{C50} What does this say about the practices that used Framingham?
 
 +++
 
