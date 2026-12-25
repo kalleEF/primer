@@ -1,0 +1,196 @@
+{
+  "packages": [
+    "data.table",
+    "fixest"
+  ],
+  "tasks": [
+    {
+      "chunk": "two-years",
+      "title": "Two years are enough",
+      "goal": "G1",
+      "hints": [
+        "The line for the tax shows the pattern: a value of 1988 minus a value of 1982. Which column holds the deaths per 10,000 residents?",
+        "The second blank is a formula for lm(): outcome ~ exposure, with the names of the two new columns.",
+        "Write rate[year == 1988] minus the same for 1982, and explain `rate` by `tax`."
+      ],
+      "checks": [
+        {
+          "label": "Slope of the line through the changes",
+          "value": "slope",
+          "needs": "a number `slope`, the slope of the change in the rate on the change in the tax",
+          "expected": -1.04097313723761,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": -0.868923,
+              "feedback": "This is the slope of a line through the origin. Without an intercept, everything that changed in the whole country is ascribed to the tax. Leave the intercept in the model."
+            },
+            {
+              "value": 1.040973,
+              "feedback": "The sign has turned: one of the two columns is 1982 minus 1988. Take the later year minus the earlier one in both."
+            },
+            {
+              "value": 0.364605,
+              "feedback": "This is the slope between all rows, so the changes were not used. Fit the line on the table `changes`."
+            }
+          ]
+        }
+      ],
+      "explanation": "Where the tax rose by one dollar more, the deaths fell by 1.04 more per 10,000 residents (95% confidence interval −1.88 to −0.20). This is fixed effects regression with two years: the difference takes out everything constant about a state, and the intercept takes out what changed everywhere. The slope is larger than −0.64, the result with all seven years. Two years use only the start and the end, seven years also the way between them. If a result depends strongly on such a choice, report both.",
+      "claims": [
+        "C3",
+        "C11"
+      ]
+    },
+    {
+      "chunk": "realistic-change",
+      "title": "A realistic change",
+      "goal": "G2",
+      "hints": [
+        "You need the spread of the tax within the states. Which column contains the tax after the mean of the state was taken out?",
+        "The rate counts deaths per 10,000 residents. How many times 10,000 are 5 million?",
+        "The column is `tax_within`, and 5 million are 500 times 10,000."
+      ],
+      "checks": [
+        {
+          "label": "Change per 10,000 residents",
+          "value": "effect",
+          "needs": "a number `effect`, the slope of the model `both` times the typical change",
+          "expected": -0.0353399475756343,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.305812,
+              "feedback": "This uses the standard deviation of all rows, 0.48 dollars. Hardly any state went through such a change. Take the column with the deviations from the mean of the state."
+            },
+            {
+              "value": -0.63998,
+              "feedback": "This is the effect of a whole dollar. Multiply it by the typical change."
+            }
+          ]
+        },
+        {
+          "label": "Deaths per year in a state with 5 million residents",
+          "value": "deaths_in_state",
+          "needs": "a number `deaths_in_state`",
+          "expected": -17.6699737878171,
+          "tolerance": 0.3,
+          "slips": [
+            {
+              "value": -0.03534,
+              "feedback": "This is still the change per 10,000 residents. Multiply it by the number of times that 10,000 fits into 5 million."
+            },
+            {
+              "value": -176699.738,
+              "feedback": "Here, the change was multiplied by 5 million residents. It already refers to 10,000 residents, so divide by 10,000 first."
+            },
+            {
+              "value": -152.905761,
+              "feedback": "The factor is right, but the change uses the standard deviation of all rows. Take the column `tax_within`."
+            }
+          ]
+        }
+      ],
+      "explanation": "A tax that is higher by 0.055 dollars goes along with 0.035 fewer deaths per 10,000 residents, or about 18 fewer per year in a state with 5 million residents. On average, about 1,020 people die there on the road each year, so this is 1.7 per cent. The slope of −0.64 for a whole dollar sounds much larger, and no state went through such a change.",
+      "claims": [
+        "C13"
+      ]
+    },
+    {
+      "chunk": "economy",
+      "title": "The economy",
+      "goal": "G3",
+      "hints": [
+        "Two terms go into the first blank, joined by a plus sign. The second blank holds the fixed effects of the model `both`.",
+        "One term is `unemployment`, the other is the logarithm of `income`. After the bar, two columns name the states and the years.",
+        "The formula ends with: unemployment + log(income) | state + year"
+      ],
+      "checks": [
+        {
+          "label": "Slope of the tax",
+          "value": "tax_slope",
+          "needs": "a number `tax_slope`, the slope of the beer tax in the model `economy`",
+          "expected": -0.460346096352874,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": -0.369542,
+              "feedback": "This model has effects for states only. Then unemployment, income and tax also describe what changed in the whole country. Add the years after the bar."
+            },
+            {
+              "value": 0.110561,
+              "feedback": "This model has effects for years only, so it compares states with each other again. Add the states after the bar."
+            },
+            {
+              "value": 0.110268,
+              "feedback": "This model has no fixed effects at all. The second blank needs states and years."
+            },
+            {
+              "value": -0.539769,
+              "feedback": "Only unemployment is in the model. Add the logarithm of the income."
+            },
+            {
+              "value": -0.453002,
+              "feedback": "Only the income is in the model. Add unemployment."
+            },
+            {
+              "value": -0.533061,
+              "feedback": "Income went in without its logarithm. In dollars, the model assumes that 1,000 dollars more mean the same for rich and poor states. Use log(income)."
+            }
+          ]
+        }
+      ],
+      "explanation": "The slope shrinks from −0.64 to −0.46, with a confidence interval from −1.08 to 0.16. Part of the first result belonged to the economy: where unemployment fell and income rose, more people died on the road, and these changes went along with the tax. Fixed effects could not remove them, because they changed within the states and differently in each. The result still points to fewer deaths, and the data fit no effect as well. Whether a further variable is missing, such as stricter controls of drivers, no model can tell.",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "chunk": "both-comparisons",
+      "title": "Both comparisons in one model",
+      "goal": "G4",
+      "hints": [
+        "The step `within` created four columns. Two of them describe the tax.",
+        "First the column with the deviation from the mean of the state, then the column with this mean.",
+        "The deviation is `tax_within`. The mean is `tax_mean`."
+      ],
+      "checks": [
+        {
+          "label": "Slope within the states",
+          "value": "within_slope",
+          "needs": "a number `within_slope`, the slope for the deviation from the mean of the state",
+          "expected": -0.65587523068908,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 0.378418,
+              "feedback": "This is the slope for the mean. Put the deviation first and the mean second."
+            }
+          ]
+        },
+        {
+          "label": "Slope between the states",
+          "value": "between_slope",
+          "needs": "a number `between_slope`, the slope for the mean of the state",
+          "expected": 0.378417841981025,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 1.034293,
+              "feedback": "You used the tax itself together with the mean. This model is right as well (it carries the name of Mundlak), but the second slope then shows the difference between both comparisons: 0.38 minus −0.66. Use the deviation in the first place."
+            },
+            {
+              "value": -0.655875,
+              "feedback": "This is the slope for the deviation. Put the deviation first and the mean second."
+            }
+          ]
+        }
+      ],
+      "explanation": "The slope within the states is −0.66, the same as with fixed effects. The slope between them is 0.38: states whose mean tax is one dollar higher have 0.38 more deaths per 10,000 residents. Only 1.3 per cent of the variation of the tax lies within the states, which is why the simple regression with 0.36 almost shows the slope between them. Reporting both slopes makes the contradiction visible. The model of the literature adds a random intercept for each state. In a complete panel like this one, the two slopes stay the same.",
+      "claims": [
+        "C18",
+        "C23"
+      ]
+    }
+  ]
+}

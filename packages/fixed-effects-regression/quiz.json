@@ -1,0 +1,51 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "TODO question with one clearly correct answer",
+      "options": [
+        { "id": "a", "text": "TODO correct answer", "correct": true, "feedback": "TODO why this is correct" },
+        { "id": "b", "text": "TODO plausible wrong answer", "correct": false, "feedback": "TODO the misunderstanding behind it" },
+        { "id": "c", "text": "TODO plausible wrong answer", "correct": false, "feedback": "TODO the misunderstanding behind it" }
+      ],
+      "hints": ["TODO the relevant idea", "TODO the first step"],
+      "explanation": "TODO why the answer is correct",
+      "review": "explainer#definition",
+      "claims": ["C1"]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "TODO small calculation with all numbers in the question",
+      "answer": 1.5,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "slips": [{ "value": 3, "feedback": "TODO the step that leads to this result" }],
+      "hints": ["TODO the relevant idea", "TODO the first step"],
+      "explanation": "TODO the calculation, line by line",
+      "review": "explainer#definition",
+      "claims": ["C1"]
+    },
+    {
+      "id": "Q3",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G1",
+      "prompt": "TODO ask for an explanation in the learner's own words",
+      "rubric": [
+        { "id": "r1", "criterion": "TODO an idea that the answer has to contain", "points": 2 },
+        { "id": "r2", "criterion": "TODO a second idea", "points": 1 }
+      ],
+      "model_answer": "TODO two to four sentences that earn full points",
+      "hints": ["TODO the relevant idea"],
+      "explanation": "TODO what a good answer has to connect",
+      "review": "explainer#reading",
+      "claims": ["C1"]
+    }
+  ]
+}

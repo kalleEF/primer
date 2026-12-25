@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed effects regression: toy example</title>
+<style>
+/* ---------- Shell: colours and type of the Primer application ---------- */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --desk: #e4e9f0; --ink: #1b2c4f; --ink-soft: #51607c;
+  --rule: #c9d3e1; --rule-strong: #74829b;
+  --pen: #2446c8; --on-pen: #ffffff; --pen-soft: #e8edfb;
+  --mark: #2446c8; --other: #74829b;
+  --right: #1a7350; --right-soft: #e2f2ea;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20312b; --desk: #17251f; --ink: #eef3ed; --ink-soft: #b5c4bb;
+  --rule: #41574e; --rule-strong: #7d9488;
+  --pen: #a8c6ff; --on-pen: #17251f; --pen-soft: #2c4048;
+  --mark: #6e9bf5; --other: #7d9488;
+  --right: #86dab3; --right-soft: #264b3c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2px; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.5 "Segoe UI", "Fira Sans", system-ui, sans-serif;
+}
+[hidden] { display: none !important; }
+h2, h3, p, ol, fieldset { margin: 0; padding: 0; border: 0; }
+h2 { font-size: 1.15rem; line-height: 1.3; }
+h3 { font-size: 1rem; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; border-bottom: 1px solid var(--rule); }
+.tabs button {
+  padding: 0.4rem 0 0.5rem; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--ink-soft); cursor: pointer;
+}
+.tabs button[aria-selected="true"] { border-color: var(--pen); color: var(--ink); font-weight: 600; }
+.tabs .tried::after { content: " ✓"; color: var(--right); }
+
+.task { padding: 1.1rem 0 0.4rem; max-width: 46rem; min-height: 9.5rem; }
+.task p { margin-top: 0.35rem; }
+.task fieldset { margin-top: 0.8rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 0.7rem; }
+.choices label {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer;
+}
+.choices label:has(input:checked) { border-color: var(--pen); background: var(--pen-soft); }
+.choices input { accent-color: var(--pen); margin: 0; }
+.button {
+  padding: 0.45rem 0.95rem; border: 1px solid var(--rule-strong); border-radius: 6px;
+  background: var(--paper); cursor: pointer;
+}
+.button.primary { border-color: var(--pen); background: var(--pen); color: var(--on-pen); font-weight: 600; }
+.button:disabled { opacity: 0.5; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; }
+.soft { color: var(--ink-soft); }
+
+.figures { display: flex; flex-wrap: wrap; gap: 1.4rem 2.4rem; margin-top: 1rem; }
+.figures > div { flex: 1 1 19rem; min-width: 0; max-width: 27rem; }
+svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; overflow: visible; }
+svg text { fill: var(--ink-soft); font-size: 13px; }
+svg .strong { fill: var(--ink); font-weight: 600; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--rule-strong); stroke-width: 1; }
+
+.values { width: 100%; max-width: 56rem; margin-top: 1.3rem; border-collapse: collapse; }
+.values th, .values td { padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.values th { font-weight: 600; }
+.values thead th { color: var(--ink-soft); font-weight: 400; }
+.values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
+.key.other { border: 2px solid var(--other); background: var(--paper); }
+.live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
+.live strong { font-size: 1.15rem; }
+
+.outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
+.outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
+.outcome:focus { outline: none; }
+.outcome p + p { margin-top: 0.5rem; }
+.challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
+.challenges .solved strong { color: var(--right); }
+/* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
+.challenges .comment { min-height: 3.1rem; }
+/* Only for screen readers */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Content: parts that only this example needs ---------- */
+.figures > div { flex: 1 1 100%; max-width: none; }
+.figures { min-width: 0; }
+.wide { overflow-x: auto; }
+.wide svg { min-width: 41rem; max-width: 58rem; }
+.grid { stroke: var(--rule); }
+.zero { stroke: var(--ink-soft); }
+.town { stroke: var(--mark); stroke-width: 2.5; fill: none; }
+.point { fill: var(--mark); stroke: var(--paper); stroke-width: 1.5; }
+.all { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 8 5; }
+/* The comparison: grey, hollow and dotted */
+.was .town { stroke: var(--other); stroke-width: 2; stroke-dasharray: 2 4; }
+.was .point { fill: var(--paper); stroke: var(--other); stroke-width: 1.5; }
+.was .all { stroke: var(--other); stroke-dasharray: 2 4; }
+/* A frame in the colour of the paper keeps a label readable where a line crosses it */
+svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+.choice, .group { margin-top: 1rem; min-width: 0; }
+.group { border: 0; margin: 0; padding: 0; }
+.choice label { max-width: 100%; }
+.choice legend, .group legend { font-weight: 600; padding: 0; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 2.4rem; margin-top: 1rem; max-width: 58rem; }
+.inputs { display: grid; grid-template-columns: repeat(3, minmax(4.6rem, 1fr)); gap: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.inputs.two { grid-template-columns: repeat(2, minmax(7rem, 1fr)); }
+.inputs label { display: grid; gap: 0.15rem; align-content: end; font-size: 0.9rem; color: var(--ink-soft); }
+.inputs input { width: 100%; padding: 0.3rem 0.5rem; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--paper); color: var(--ink); }
+@media (max-width: 40rem) { .values .meaning { display: none; } .values .number { width: auto; } }
+</style>
+</head>
+<body>
+
+<div class="tabs" role="tablist" aria-label="Experiments"></div>
+<div class="task" id="task" role="tabpanel"></div>
+
+<!-- ---------- Content: places for the figure and its controls ---------- -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3 id="panel-title">Three towns in three years</h3>
+    <div class="wide"><svg id="panel" viewBox="0 0 790 372" role="img" aria-labelledby="panel-title panel-text"></svg></div>
+    <p class="unseen" id="panel-text"></p>
+    <p class="soft" id="note"></p>
+  </div>
+</div>
+<fieldset class="choice"><legend>What does the right side take out?</legend><div class="choices" id="removed"></div></fieldset>
+<fieldset class="choice"><legend>How are the kilometres recorded?</legend><div class="choices" id="record"></div></fieldset>
+<div class="controls">
+  <fieldset class="group"><legend>Injured cyclists without any lanes</legend><div class="inputs" id="base"></div></fieldset>
+  <fieldset class="group"><legend>New kilometres per year</legend><div class="inputs" id="build"></div></fieldset>
+  <fieldset class="group"><legend>What else changes the number of injured</legend><div class="inputs two" id="besides"></div></fieldset>
+</div>
+<div class="actions" id="tools"></div>
+
+<!-- ---------- Shell: results for screen readers, and the table ---------- -->
+<p class="unseen" id="spoken" role="status"></p>
+<table class="values">
+  <thead><tr id="columns"></tr></thead>
+  <tbody id="values"></tbody>
+</table>
+
+<!-- ---------- Model: only the calculation. The R script contains the same steps. ---------- -->
+<script id="toy-model">
+globalThis.toyModel = {
+  // Three towns, years 0 to 2, lanes and injured cyclists per 10,000 residents. base: injured cyclists
+  // without any lanes. build: new kilometres per year. trend: change in all towns per year.
+  // extra: change that comes with each new kilometre. record: "exact" or "errors". removed: means
+  // that are subtracted on the right side. Each kilometre truly prevents 2 injured cyclists.
+  defaults: { baseA: 10, baseB: 20, baseC: 30, buildA: 0, buildB: 1, buildC: 2, trend: 0, extra: 0, record: "exact", removed: "town" },
+  start: { A: 1, B: 3, C: 5 },
+  effect: -2,
+  errors: { A: [0, 0, 0], B: [1, -2, 1], C: [-1, 2, -1] },
+
+  // The nine observations
+  rows(state) {
+    return ["A", "B", "C"].flatMap((town) => [0, 1, 2].map((year) => {
+      const built = state[`build${town}`] * year, lanes = this.start[town] + built;
+      return {
+        town, year,
+        x: lanes + (state.record === "errors" ? this.errors[town][year] : 0),
+        y: state[`base${town}`] + this.effect * lanes + state.trend * year + state.extra * built,
+      };
+    }));
+  },
+
+  // Subtracts the mean of each group, for x and y
+  minusMean(rows, group) {
+    return rows.map((row) => {
+      const same = rows.filter((other) => other[group] === row[group]);
+      const mean = (key) => same.reduce((sum, other) => sum + other[key], 0) / same.length;
+      return { ...row, x: row.x - mean("x"), y: row.y - mean("y") };
+    });
+  },
+
+  // Sum of the squares of x, and sum of the products of x and y. Both refer to deviations from the overall mean.
+  sums(rows) {
+    const mean = (key) => rows.reduce((sum, row) => sum + row[key], 0) / rows.length, x = mean("x"), y = mean("y");
+    return rows.reduce((sum, row) => ({ xx: sum.xx + (row.x - x) ** 2, xy: sum.xy + (row.x - x) * (row.y - y) }), { xx: 0, xy: 0 });
+  },
+
+  // A slope needs variation in x
+  slope: ({ xx, xy }) => (xx > 1e-9 ? xy / xx : NaN),
+
+  // Takes a state and returns named numbers. No other effects, no random numbers, no access to the page.
+  compute(state) {
+    const rows = this.rows(state), all = this.sums(rows);
+    const town = this.minusMean(rows, "town"), both = this.minusMean(town, "year");
+    const within = this.sums(town), two = this.sums(both);
+    return {
+      pooled: this.slope(all),
+      between: this.slope({ xx: all.xx - within.xx, xy: all.xy - within.xy }),
+      within: this.slope(within),
+      twoway: this.slope(two),
+      share: (100 * within.xx) / all.xx,
+    };
+  },
+};
+</script>
+
+<!-- ---------- Content: experiments, figure and controls of this example ---------- -->
+<script>
+const REMOVED = { town: "The mean of each town", both: "The means of each town and each year" };
+const RECORD = { exact: "Exactly", errors: "With random errors of 1 or 2 km" };
+const FIELDS = {
+  base: { baseA: ["Town A", 0, 60], baseB: ["Town B", 0, 60], baseC: ["Town C", 0, 60] },
+  build: { buildA: ["Town A", 0, 3], buildB: ["Town B", -1, 3], buildC: ["Town C", -2, 3] },
+  besides: { trend: ["In all towns, per year", -5, 5], extra: ["With each new kilometre", -5, 5] },
+};
+const START = toyModel.defaults;
+const state = (part) => ({ ...START, ...part });
+
+/* Explains the figure before the first experiment. The learner can also explore freely here. */
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "Left: the nine observations of three towns, with a dashed line through all of them. Right: the same towns, compared with their own mean. In this small world, each kilometre of lanes truly prevents 2 injured cyclists per 10,000 residents, so you can see which slope finds the truth.",
+    "Without any lanes, 10 cyclists would be injured in town A, 20 in B and 30 in C, because different numbers of people cycle. Change some numbers, then start with the experiments.",
+  ],
+};
+
+const EXPERIMENTS = [
+  {
+    title: "More people cycle",
+    text: "In another region, even more people cycle in town C. In every year, it has 10 more injured cyclists per 10,000 than before. The lanes and the other towns are the same.",
+    question: "Which of these slopes stays as it is?",
+    options: ["The one through all points, 0.81", "The one between the towns, 1.33", "The one within the towns, −2"],
+    correct: 2,
+    button: "Add 10 injured cyclists in C",
+    before: { now: state({}) },
+    after: { now: state({ baseC: 40 }), other: state({}), labels: ["More cyclists in C", "The first region"] },
+    explanation: [
+      "The slope within the towns stays at −2. The 10 additional cyclists are in every year of C and in its mean, so they cancel when the mean is subtracted. The other two slopes rise, to 2.22 for all points and to 3.00 between the towns.",
+      "This is the strength of the method: nobody has to know or to measure why C differs, as long as the difference stays the same.",
+    ],
+  },
+  {
+    title: "Safer cars",
+    text: "New cars brake on their own when a cyclist appears. In every town, 2 fewer cyclists are injured with each year. The lanes work as before.",
+    question: "What does the model with a fixed effect for each town report?",
+    options: ["The true effect, −2", "A larger benefit of the lanes than the true one", "A smaller benefit of the lanes than the true one"],
+    correct: 1,
+    hide: ["twoway"],
+    button: "Let the years pass",
+    before: { now: state({}) },
+    after: { now: state({ trend: -2 }), other: state({}), labels: ["Safer cars", "The same cars"] },
+    explanation: [
+      "It reports −3.20. The lanes grow with the years, and the cars become safer with the years, so the lanes get credit for the cars. With fixed effects for towns and years, the slope is −2.00 again: choose the second button under the figure and look at the right side.",
+      "The year effects work here because the cars become safer everywhere alike. Town A, which builds nothing, shows how much a year changes on its own.",
+    ],
+  },
+  {
+    title: "A campaign",
+    text: "Where a town builds lanes, it also runs a campaign for careful driving. For each new kilometre, the campaign prevents 1 more injured cyclist. Town A has neither.",
+    question: "What does the model with fixed effects for towns and years report?",
+    options: ["−2, because the year effects take out the campaign", "−3, because the campaign comes along with the lanes", "−1, because the campaign does part of the work"],
+    correct: 1,
+    hide: ["within"],
+    button: "Start the campaign",
+    before: { now: state({ removed: "both" }) },
+    after: { now: state({ removed: "both", extra: -1 }), other: state({ removed: "both" }), labels: ["With the campaign", "Without it"] },
+    explanation: [
+      "It reports −3.00. The campaign is neither constant within a town nor the same in all towns, so neither set of fixed effects removes it. The estimate describes lanes and campaign together.",
+      "No number in the table gives this away, and the points fit the line perfectly. Only knowledge about the towns helps: ask what else changed when the lanes were built.",
+    ],
+  },
+  {
+    title: "An inaccurate register",
+    text: "The road office estimates the kilometres of B and C from maps. In each year, it is wrong by 1 or 2 km, sometimes too high and sometimes too low. Over the three years, the errors of a town add up to 0. The injured are counted correctly.",
+    question: "Which slope changes most?",
+    options: ["The one through all points, 0.81 so far", "The one within the towns, −2 so far", "Both change by the same factor"],
+    correct: 1,
+    button: "Use the register",
+    before: { now: state({}) },
+    after: { now: state({ record: "errors" }), other: state({}), labels: ["Register with errors", "True kilometres"] },
+    explanation: [
+      "The slope within the towns shrinks from −2.00 to −0.91, with year effects even to −0.50. The slope through all points only goes from 0.81 to 0.68.",
+      "Between the towns, the lanes differ by several kilometres, and errors of 1 or 2 km matter little. Within a town, the true changes are as small as the errors. Subtracting the means removes much of the true variation and none of the errors, so the result moves towards 0.",
+    ],
+  },
+];
+
+const same = (now, keys) => keys.every((key) => now[key] === START[key]);
+const CHALLENGES = [
+  {
+    text: "Change only the three numbers of injured cyclists without lanes, until the slope through all points is almost 0 (less than 0.05 in either direction). The slope within the towns stays at −2.",
+    solved: (now, values) => same(now, ["buildA", "buildB", "buildC", "trend", "extra", "record"]) && Math.abs(values.pooled) < 0.05,
+    comment: "A simple regression can hide an effect as well as turn it round. What it shows depends on how the units differ from each other.",
+    example: state({ baseC: 24 }),
+  },
+  {
+    text: "Every year brings 3 more injured cyclists in all towns. Choose the new kilometres so that the model with town effects alone still gives −2. At least one town has to change. A hint: a town can also remove lanes.",
+    solved: (now, values) => now.trend === 3 && now.extra === 0 && now.record === "exact" && ["buildA", "buildB", "buildC"].some((key) => now[key] !== 0) && Math.abs(values.within + 2) < 0.005,
+    comment: "What changes over time distorts the estimate only if the exposure moves along with it. If as many kilometres go as come, the years and the lanes are unrelated.",
+    example: state({ trend: 3, buildB: 1, buildC: -1 }),
+  },
+  {
+    text: "Each kilometre still prevents 2 injured cyclists. Find a setting with exact kilometres in which the model with effects for towns and years reports no effect at all (less than 0.05 in either direction).",
+    solved: (now, values) => now.record === "exact" && Math.abs(values.twoway) < 0.05,
+    comment: "Fixed effects take out what is constant in a unit and what is common to all units. Something that changes together with the exposure stays, and it can cancel a true effect.",
+    example: state({ extra: 2 }),
+  },
+];
+
+const plain = (value) => String(Number(value.toFixed(2))).replace("-", "−");
+const known = (value, text) => (Number.isFinite(value) ? text(value) : "none");
+const one = (value) => known(value, (number) => number.toFixed(1));
+const two = (value) => known(value, (number) => number.toFixed(2).replace(/^-(0\.00)$/, "$1").replace("-", "−"));
+
+/* The state in words. A tick says with which state a challenge was solved. */
+const inWords = (now) => `injured without lanes ${plain(now.baseA)}, ${plain(now.baseB)}, ${plain(now.baseC)}; new kilometres ${plain(now.buildA)}, ${plain(now.buildB)}, ${plain(now.buildC)}; all towns ${plain(now.trend)} per year; with each new kilometre ${plain(now.extra)}${now.record === "errors" ? "; register with errors" : ""}`;
+
+/* Rows of the table: key in the model, name, meaning, optional format */
+const ROWS = [
+  ["pooled", "Slope through all points", "Simple regression with nine observations", two],
+  ["between", "Slope between the towns", "Line through the means of the three towns", two],
+  ["within", "Slope with town effects", "The mean of each town is taken out", two],
+  ["twoway", "Slope with town and year effects", "The mean of each year is taken out as well", two],
+  ["share", "Variation within towns, %", "Share of the squared deviations of the kilometres that lies within the towns", one],
+];
+
+/* Keys of the rows that also stand above the figure, for each tab */
+const WATCHED = [["pooled", "within"], ["pooled", "between", "within"], ["within", "twoway"], ["within", "twoway"], ["pooled", "within", "twoway"], ["pooled", "within", "twoway"]];
+const LIVE = { includes: (key) => WATCHED[current].includes(key) };
+
+function buildControls() {
+  for (const [name, options] of [["removed", REMOVED], ["record", RECORD]]) {
+    document.getElementById(name).replaceChildren(...Object.entries(options).map(([value, label]) =>
+      element("label", {}, element("input", { type: "radio", name, value, id: `${name}-${value}`, onchange: () => change({ [name]: value }) }), label)));
+  }
+  for (const [group, fields] of Object.entries(FIELDS)) {
+    document.getElementById(group).replaceChildren(...Object.entries(fields).map(([key, [label, min, max]]) =>
+      element("label", {}, label, element("input", {
+        id: `field-${key}`, type: "number", min, max, step: 1,
+        oninput: (event) => {
+          const value = Number(event.target.value);
+          if (event.target.value !== "" && value >= min && value <= max) change({ [key]: value });
+        },
+        onblur: () => refresh(),
+      }))));
+  }
+  document.getElementById("tools").replaceChildren(
+    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
+  );
+}
+
+/* What one state shows: the observations, and the deviations that the right side draws */
+function shown(now) {
+  const rows = toyModel.rows(now), town = toyModel.minusMean(rows, "town");
+  const values = toyModel.compute(now);
+  return {
+    rows, values,
+    deviations: now.removed === "both" ? toyModel.minusMean(town, "year") : town,
+    slope: now.removed === "both" ? values.twoway : values.within,
+    mean: { x: rows.reduce((sum, row) => sum + row.x, 0) / 9, y: rows.reduce((sum, row) => sum + row.y, 0) / 9 },
+  };
+}
+
+/* One sign for each town: circle, square, triangle */
+function sign(town, x, y) {
+  if (town === "A") return draw("circle", { class: "point", cx: x, cy: y, r: 6.5 });
+  if (town === "B") return draw("rect", { class: "point", x: x - 6, y: y - 6, width: 12, height: 12 });
+  return draw("path", { class: "point", d: `M${x} ${y - 7.5} L${x + 7.5} ${y + 6} L${x - 7.5} ${y + 6} Z` });
+}
+
+/* Draws one view: `view.now`, and `view.other` if there is a comparison. */
+function drawFigure(view) {
+  const now = shown(view.now), other = view.other ? shown(view.other) : null, both = other ? [now, other] : [now];
+  const parts = [], labels = [], top = 56, bottom = 292;
+  const most = (values, step, least) => Math.max(least, Math.ceil(Math.max(...values) / step) * step);
+  const words = (text, x, y, options = {}) => draw("text", { x, y, "text-anchor": "middle", ...options }, text);
+
+  // Left: the observations
+  const left = { from: 44, to: 384 }, wide = most(both.flatMap((view) => view.rows.map((row) => row.x)), 2, 10);
+  const lowest = Math.min(0, Math.floor(Math.min(...both.flatMap((view) => view.rows.map((row) => row.y))) / 8) * 8);
+  const high = most(both.flatMap((view) => view.rows.map((row) => row.y)), 8, 24);
+  const x = (value) => left.from + (value / wide) * (left.to - left.from), y = (value) => bottom - ((value - lowest) / (high - lowest)) * (bottom - top);
+  parts.push(words("What was observed", (left.from + left.to) / 2, 18, { class: "strong" }), words("Injured per 10,000", 4, 40, { "text-anchor": "start" }));
+  for (let value = lowest; value <= high; value += high - lowest > 32 ? 16 : 8) {
+    parts.push(draw("line", { class: "grid", x1: left.from, x2: left.to, y1: y(value), y2: y(value) }), words(plain(value), left.from - 8, y(value) + 5, { "text-anchor": "end" }));
+  }
+  for (let value = 0; value <= wide; value += 2) parts.push(words(value, x(value), bottom + 20));
+  parts.push(words("Lanes, km per 10,000 residents", (left.from + left.to) / 2, bottom + 42));
+
+  // Right: the deviations
+  const right = { from: 452, to: 782 }, middle = (right.from + right.to) / 2;
+  const reach = most(both.flatMap((view) => view.deviations.map((row) => Math.abs(row.x))), 1, 3) + 0.4;
+  const depth = most(both.flatMap((view) => view.deviations.map((row) => Math.abs(row.y))), 4, 8);
+  const u = (value) => middle + (value / reach) * (right.to - middle), v = (value) => (top + bottom) / 2 - (value / depth) * ((bottom - top) / 2);
+  parts.push(words(view.now.removed === "both" ? "Without the means of town and year" : "Without the mean of the town", middle, 18, { class: "strong" }), words("Injured, difference from the mean", right.from - 28, 40, { "text-anchor": "start" }));
+  for (const value of [-depth, -depth / 2, 0, depth / 2, depth]) {
+    parts.push(draw("line", { class: value === 0 ? "zero" : "grid", x1: right.from, x2: right.to, y1: v(value), y2: v(value) }), words(plain(value), right.from - 8, v(value) + 5, { "text-anchor": "end" }));
+  }
+  parts.push(draw("line", { class: "zero", x1: u(0), x2: u(0), y1: top, y2: bottom }));
+  for (let value = -Math.floor(reach); value <= reach; value += 1) parts.push(words(plain(value), u(value), bottom + 20));
+  parts.push(words("Lanes, difference from the mean", middle, bottom + 42));
+
+  // One state: lines of the towns, line through all points, slope on the right, points
+  const layer = (content, was) => {
+    const group = draw("g", { class: was ? "was" : "is" });
+    const line = (kind, x1, y1, x2, y2) => group.append(draw("line", { class: kind, x1, y1, x2, y2 }));
+    for (const town of ["A", "B", "C"]) {
+      group.append(draw("path", { class: "town", d: content.rows.filter((row) => row.town === town).sort((a, b) => a.year - b.year).map((row, index) => `${index ? "L" : "M"}${x(row.x)} ${y(row.y)}`).join(" ") }));
+    }
+    const { mean, values, slope } = content;
+    if (Number.isFinite(values.pooled)) {
+      // The line ends where it would leave the frame
+      const inside = [0, wide].map((value) => ({ value, height: mean.y + values.pooled * (value - mean.x) })).map((point) => {
+        const height = Math.min(high, Math.max(lowest, point.height));
+        return height === point.height ? point : { value: mean.x + (height - mean.y) / values.pooled, height };
+      });
+      line("all", x(inside[0].value), y(inside[0].height), x(inside[1].value), y(inside[1].height));
+    }
+    if (Number.isFinite(slope)) {
+      const end = Math.min(reach, slope === 0 ? reach : depth / Math.abs(slope));
+      line("town", u(-end), v(-end * slope), u(end), v(end * slope));
+    }
+    group.append(...content.rows.map((row) => sign(row.town, x(row.x), y(row.y))), ...content.deviations.map((row) => sign(row.town, u(row.x), v(row.y))));
+    return group;
+  };
+  if (other) parts.push(layer(other, true));
+  parts.push(layer(now, false));
+  for (const town of ["A", "B", "C"]) {
+    // The name stands above the highest point of the town. For town A, it stands below the lowest one.
+    const own = now.rows.filter((row) => row.town === town), below = town === "A";
+    const point = own.reduce((best, row) => ((below ? row.y < best.y : row.y > best.y) ? row : best));
+    labels.push(words(`Town ${town}`, Math.max(x(point.x), left.from + 30), y(point.y) + (below ? 24 : -12), { class: "strong framed" }));
+  }
+
+  const slopeName = view.now.removed === "both" ? "twoway" : "within", hidden = secret(slopeName);
+  labels.push(words(`Dashed line: ${two(now.values.pooled)} per km`, (left.from + left.to) / 2, 364, { class: "strong" }));
+  labels.push(words(hidden ? "Slope after your prediction" : Number.isFinite(now.slope) ? `Line: ${two(now.slope)} per km` : "No line: nothing varies on this side", middle, 364, { class: "strong" }));
+  document.getElementById("panel").replaceChildren(...parts, ...labels);
+
+  // The figure in words, for readers who do not see it
+  document.getElementById("panel-text").textContent = `${["A", "B", "C"].map((town) => {
+    const rows = now.rows.filter((row) => row.town === town).sort((a, b) => a.year - b.year);
+    return `Town ${town}: ${rows.map((row) => plain(row.x)).join(", ")} kilometres and ${rows.map((row) => plain(row.y)).join(", ")} injured cyclists in the three years.`;
+  }).join(" ")} Slope through all points ${two(now.values.pooled)}, slope on the right ${hidden ? "after your prediction" : two(now.slope)}.`;
+  document.getElementById("note").textContent = [
+    "Circle: town A. Square: B. Triangle: C.",
+    view.now.record === "errors" ? "The points use the recorded kilometres." : "",
+    Number.isFinite(now.slope) ? "" : "Without variation in the lanes, there is no slope to calculate.",
+  ].filter(Boolean).join(" ");
+
+  for (const [name, options] of [["removed", REMOVED], ["record", RECORD]]) {
+    for (const value of Object.keys(options)) {
+      const input = document.getElementById(`${name}-${value}`);
+      input.checked = view.now[name] === value;
+      input.disabled = locked();
+    }
+  }
+  for (const fields of Object.values(FIELDS)) {
+    for (const key of Object.keys(fields)) {
+      const input = document.getElementById(`field-${key}`);
+      if (document.activeElement !== input || locked()) input.value = view.now[key];
+      input.disabled = locked();
+    }
+  }
+  for (const button of document.querySelectorAll("#tools button")) button.hidden = locked();
+}
+</script>
+
+<!-- ---------- Shell: tabs, predictions, table, transition and messages. Keep as it is. ---------- -->
+<script>
+/* Creates an HTML element. Attributes starting with "on" become listeners. */
+function element(name, attributes = {}, ...children) {
+  const node = document.createElement(name);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value === true) node.setAttribute(key, "");
+    else if (value !== false && value !== null) node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+/* Creates an SVG element */
+function draw(name, attributes = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+const LAST = EXPERIMENTS.length + 1; // tab with the challenges
+let current = 0; // tab: 0 is the introduction
+let held = false; // true while the learner holds a bar or a slider
+let view = { now: { ...toyModel.defaults } }; // what the figure shows
+const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
+const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
+
+const now = () => view.now;
+/* The experiment on screen, or undefined in the introduction and the challenges */
+const experiment = () => EXPERIMENTS[current - 1];
+/* Before the first try of an experiment the controls rest, so that the prediction comes first */
+const locked = () => experiment() !== undefined && !progress[current - 1].tried;
+
+/* The learner moves a control */
+function change(part) {
+  view = { ...view, now: { ...view.now, ...part } };
+  refresh();
+}
+
+/* Moves smoothly to another view. Only numbers are animated. */
+let movement = null;
+function show(target) {
+  const run = (movement = {});
+  const from = view.now, start = performance.now();
+  const texts = Object.keys(target.now).some((key) => typeof target.now[key] !== "number" && target.now[key] !== from[key]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || texts || document.hidden;
+  view = target;
+  if (still) return refresh();
+  const step = (time) => {
+    if (run !== movement) return;
+    const part = Math.min(1, Math.max(0, (time - start) / 600));
+    if (part === 1) return refresh();
+    const eased = part * part * (3 - 2 * part);
+    const between = Object.fromEntries(Object.entries(target.now).map(([key, value]) =>
+      [key, typeof value === "number" ? from[key] + (value - from[key]) * eased : value]));
+    drawFigure({ ...target, now: between });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Shows the view as it is and ends a movement */
+let pause = 0;
+function refresh() {
+  movement = null;
+  drawFigure(view);
+  drawLegend();
+  drawLive();
+  drawTable();
+  report();
+  clearTimeout(pause);
+  pause = setTimeout(rest, 1000);
+}
+
+/* A held control is not at rest: a tick would move the figure away under the pointer. Letting go
+   starts the second again. */
+addEventListener("pointerdown", () => { held = true; }, true);
+for (const end of ["pointerup", "pointercancel"]) {
+  addEventListener(end, () => {
+    held = false;
+    clearTimeout(pause);
+    pause = setTimeout(rest, 1000);
+  }, true);
+}
+
+/* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
+document.addEventListener("focusin", (event) => {
+  if (movement && event.target.matches("input")) refresh();
+});
+
+function number(value) {
+  return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";
+}
+
+/* Values that would give the answer away stay hidden until the learner has made a prediction */
+const secret = (key) => locked() && (experiment().hide ?? []).includes(key);
+
+/* Names what the figure shows. A second distribution is drawn as an outline. */
+function drawLegend() {
+  const legend = document.getElementById("legend");
+  const [first, second] = view.labels ?? [];
+  legend.hidden = !first;
+  legend.replaceChildren(
+    ...(view.other ? [element("span", {}, element("span", { class: "key other" }), second)] : []),
+    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), first ?? ""),
+  );
+}
+
+/* With a comparison, the results belong to one of two states, so its name stands in front of them */
+const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
+
+/* The main results stand above the figure, so that they can be watched while a control moves */
+function drawLive() {
+  const results = toyModel.compute(view.now);
+  document.getElementById("live").replaceChildren(
+    ...(view.other ? [element("span", {}, nameOfView())] : []),
+    ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+      element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
+  );
+}
+
+function drawTable() {
+  const [first, second] = view.labels ?? ["Value", ""];
+  const both = Boolean(view.other);
+  const results = toyModel.compute(view.now), others = both ? toyModel.compute(view.other) : {};
+  document.getElementById("columns").replaceChildren(
+    element("th", { scope: "col" }, "Quantity"),
+    ...(both ? [element("th", { scope: "col", class: "number" }, element("span", { class: "key other" }), second)] : []),
+    element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: "background: var(--mark)" })] : []), first),
+    element("th", { scope: "col", class: "meaning", style: "padding-left: 1.6rem" }, "Meaning"),
+  );
+  document.getElementById("values").replaceChildren(...ROWS.map(([key, name, meaning, format = number]) =>
+    element("tr", {},
+      element("th", { scope: "row" }, name),
+      ...(both ? [element("td", { class: "number" }, format(others[key]))] : []),
+      element("td", { class: "number" }, secret(key) ? "?" : format(results[key])),
+      element("td", { class: "meaning soft", style: "padding-left: 1.6rem" }, meaning),
+    ),
+  ));
+}
+
+function openTab(index) {
+  current = index;
+  drawTabs();
+  drawTask();
+  if (experiment()) show(progress[index - 1].tried ? experiment().after : experiment().before);
+  else show({ now: { ...toyModel.defaults } });
+}
+
+/* The button below the figure leads back to what the text above describes */
+function restart() {
+  show(experiment() ? experiment().after : { now: { ...toyModel.defaults } });
+}
+
+/* Opens a tab from a button. The keyboard goes on with the new tab. */
+function goTo(index) {
+  openTab(index);
+  document.querySelector('.tabs [aria-selected="true"]').focus();
+}
+
+function drawTabs() {
+  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((entry, index) => `${index + 1} ${entry.title}`), "Your turn"];
+  const done = (index) => (index === LAST ? solved.every(Boolean) : index > 0 && progress[index - 1].tried);
+  document.querySelector(".tabs").replaceChildren(...names.map((name, index) =>
+    element("button", {
+      type: "button", role: "tab", "aria-selected": String(index === current), "aria-controls": "task",
+      tabindex: index === current ? 0 : -1, class: done(index) ? "tried" : null,
+      onclick: () => openTab(index),
+      onkeydown: (event) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (move) goTo((index + move + names.length) % names.length);
+      },
+    }, name),
+  ));
+}
+
+function drawTask() {
+  const task = document.getElementById("task");
+  document.getElementById("restart").textContent = experiment() ? "Back to the experiment" : "Start values";
+  // Solved challenges are read out while the learner works on the figure
+  task.setAttribute("aria-live", current === LAST ? "polite" : "off");
+  if (current === 0) {
+    task.replaceChildren(
+      ...INTRODUCTION.text.map((text) => element("p", {}, text)),
+      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => goTo(1) }, "Go to the first experiment")),
+    );
+  } else if (current === LAST) {
+    task.replaceChildren(
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
+      element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
+        element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
+    );
+  } else {
+    task.replaceChildren(
+      element("p", {}, experiment().text),
+      progress[current - 1].tried ? outcome(experiment(), progress[current - 1]) : prediction(experiment(), progress[current - 1]),
+    );
+  }
+}
+
+/* Question and options. The button works as soon as an option is chosen. */
+function prediction(entry, state) {
+  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
+  return element("div", {},
+    element("fieldset", {},
+      element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
+      element("div", { class: "choices" }, ...entry.options.map((option, index) =>
+        element("label", {}, element("input", {
+          type: "radio", name: `prediction-${current}`, checked: state.prediction === index,
+          onchange: () => { state.prediction = index; start.disabled = false; report(); },
+        }), option),
+      )),
+    ),
+    element("div", { class: "actions" }, start),
+  );
+}
+
+/* The answer takes the place of the question, so that it appears where the learner looks */
+function outcome(entry, state) {
+  const right = state.prediction === entry.correct;
+  return element("div", { id: "outcome", class: right ? "outcome" : "outcome missed", tabindex: -1 },
+    element("p", {}, element("strong", {}, `${entry.question} ${entry.options[entry.correct]}.`), right ? " You predicted this." : ` You predicted: ${entry.options[state.prediction]}.`),
+    ...entry.explanation.map((text) => element("p", {}, text)),
+    element("div", { class: "actions" }, element("button", { type: "button", class: "button", onclick: () => goTo(current + 1) }, current + 1 < LAST ? "Next experiment" : "Your turn")),
+  );
+}
+
+function tryIt() {
+  progress[current - 1].tried = true;
+  drawTabs();
+  drawTask();
+  document.getElementById("outcome").focus({ preventScroll: true });
+  show(experiment().after);
+}
+
+/* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
+   compared with the figure. A value on the way to another one therefore does not count. */
+function rest() {
+  if (held) return;
+  const results = toyModel.compute(view.now);
+  const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
+  document.getElementById("spoken").textContent = nameOfView()
+    + rows.map(([key, name, , format = number]) => `${name} ${format(results[key])}`).join(", ");
+  if (current !== LAST) return;
+  const found = CHALLENGES.map((challenge, index) => !solved[index] && challenge.solved(view.now, results));
+  if (!found.includes(true)) return;
+  found.forEach((reached, index) => { if (reached) solved[index] = inWords(view.now); });
+  drawTabs();
+  drawTask();
+  report();
+}
+
+/* Tells the application what the learner sees */
+function report() {
+  const entry = experiment(), state = progress[current - 1];
+  const numbers = solved.flatMap((done, index) => (done ? [index + 1] : []));
+  const note = entry
+    ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
+    : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
+  const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
+  if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
+  parent.postMessage(message, "*");
+  parent.postMessage({ source: "primer-toy", type: "height", height: document.body.offsetHeight + 8 }, "*");
+}
+
+addEventListener("message", (event) => {
+  if (event.data?.source === "primer" && event.data.type === "theme") document.documentElement.dataset.theme = event.data.theme;
+});
+addEventListener("resize", report);
+buildControls();
+openTab(0);
+</script>
+</body>
+</html>

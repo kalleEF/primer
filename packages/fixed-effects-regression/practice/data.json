@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "file": "data/roads.csv",
+      "title": "Fatalities, 48 US states from 1982 to 1988, one row per state and year",
+      "source": "S13",
+      "licence": "GNU General Public License, version 2 or 3 (https://www.gnu.org/licenses/), as part of the R package AER. The numbers go back to US federal agencies: road deaths from the Department of Transportation, income from the Bureau of Economic Analysis, unemployment from the Bureau of Labor Statistics.",
+      "retrieved": "2026-12-25",
+      "rows": 336,
+      "preparation": "Data set Fatalities of the R package AER 1.2-17, 7 of its 34 columns, all rows, sorted by state and year. Renamed: fatal to deaths, pop to population, beertax to beer_tax, unemp to unemployment. The two letters for a state were replaced by its name. population and income were rounded to whole numbers, beer_tax to six decimals and unemployment to one. The script stands at the end of practice/second_route.R.",
+      "variables": [
+        { "name": "state", "description": "Name of the state, without Alaska and Hawaii" },
+        { "name": "year", "description": "Year, 1982 to 1988" },
+        { "name": "deaths", "description": "People who died in road traffic in this year" },
+        { "name": "population", "description": "Residents of the state" },
+        { "name": "beer_tax", "description": "Tax on a case of beer, in dollars at prices of 1988" },
+        { "name": "unemployment", "description": "Unemployment rate, per cent" },
+        { "name": "income", "description": "Personal income per resident, in dollars at prices of 1987" }
+      ]
+    }
+  ]
+}
