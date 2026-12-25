@@ -140,7 +140,7 @@ For example: "We compare groups within one survey, so we use the quartiles of th
 
 **It follows social position.** [In a review of 26 studies, all but three found a higher load among people with a lower position.]{C13}
 
-**It predicts death.** [The first score was tested in people in their seventies. Each further point went along with 23 per cent higher odds of dying within seven years (95 per cent interval 9 to 39), at equal age, income and earlier diseases.]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. [In Scotland, among adults of all ages, it was an 8 per cent higher risk within ten years (1 to 16) at equal age, sex and deprivation, and 46 per cent without this adjustment.]{C27} Scores and deaths rise with age, so compare people of the same age.
+**It predicts death.** [The first score was tested in people in their seventies. Each further point went along with 23 per cent higher odds of dying within seven years (95 per cent interval 9 to 39), at equal age, income and earlier diseases.]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. [In Scotland, among adults of all ages, it was an 8 per cent (1 to 16) higher risk within ten years at equal age, sex and deprivation, and 46 per cent without this adjustment.]{C27} Scores and deaths rise with age, so compare people of the same age.
 
 **Years of age make a difference tangible.** [In Scotland, the score rose by 0.051 points per year of age.]{C30}
 
