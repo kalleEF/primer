@@ -80,7 +80,7 @@ The rest of this box uses three conditions that "What has to hold" explains, so 
 
 One confounder with two levels fits into a table. [The practice adjusts for nine, among them age, weight and years of smoking. They form millions of combinations, and most contain nobody.]{C9} A regression fills the gaps: it assumes a shape, such as a curve for age, and learns from similar people.
 
-Which variables belong in it? Confounders: they influence the outcome and go along with the exposure. Other causes of the outcome help too: [in a simulation study, models with all of them did best.]{C26} Leave out what the exposure itself changes, such as health after the visits. [If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure about this, keep it.]{C50} The distance to the nurses' office is such a variable, if it only decides who gets visits.
+Which variables belong in it? Confounders: they influence the outcome and go along with the exposure. Other causes of the outcome help too: [in a simulation study, models with all of them did best.]{C26} Leave out what the exposure itself changes, such as health after the visits. [If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure about this, keep it.]{C50} The distance to the nurses' office stays out, if it only decides who gets visits.
 
 [Texts use several names for the method: g-computation, (parametric) g-formula, and marginal or regression standardisation.]{C10}
 
