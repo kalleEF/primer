@@ -1,4 +1,4 @@
-Does a poor neighbourhood get under the skin, and can money from the state reach the body? Two studies used allostatic load to find out, each with a different rule.
+Does a poor neighbourhood get under the skin, and can money from the state reach the body? Two studies used allostatic load to find out, each with another rule.
 
 ## Neighbourhoods in three cities {#neighbourhoods}
 
@@ -13,7 +13,7 @@ Does a poor neighbourhood get under the skin, and can money from the state reach
 :::check
 The scores are highest in Lausanne. Do people there carry the highest load? Look at the last column before you decide.
 +++
-The table cannot tell. A comparison of cities needs the same cut-offs in all of them, and [the article does not say whether each city had its own quartiles.]{C36} The last column gives a hint: a quarter of the people have a point for CRP in every city, although almost twenty years lie between the first survey and the last. This is what each city's own quartiles produce, and they fix the mean near 2.5. London and Porto fit. [In Lausanne, metabolism gives more points than this rule allows]{C58}, and the article gives no reason. The study compares neighbourhoods within each city, and for this its rule works.
+The table cannot tell. A comparison of cities needs the same cut-offs in all of them, and [the article does not say whether each city had its own quartiles.]{C36} The last column gives a hint: a quarter of the people have a point for CRP in every city, although almost twenty years lie between first and last survey. This is what each city's own quartiles produce, and they fix the mean near 2.5. [In Lausanne, metabolism gives more points than this rule allows.]{C58} The study compares neighbourhoods within each city, and for this its rule works.
 :::
 
 [In the three cohorts together, the score in the most deprived fifth was 1.15 times that in the least deprived fifth (95 per cent interval 1.11 to 1.18), at equal age, sex and marital status. With education in the model, it was 1.13. In Porto, the association then disappeared.]{C38}
@@ -24,7 +24,7 @@ How many points is a ratio of 1.15, if the mean score in the least deprived fift
 2.4 × 0.15 = 0.36 points. So 100 people in the most deprived neighbourhoods have about 36 risky values more than 100 people of the same age and sex in the least deprived ones.
 :::
 
-**What stays open.** [The authors rule out a causal reading, because everything was measured once.]{C40} Illness can lead to a lower income and a move to a cheaper area. [The cohorts also used two different indices of deprivation, and the people in London had worked in the civil service.]{C40}
+**What stays open.** [The authors rule out a causal reading, because everything was measured once.]{C40} Illness can lead to a lower income and a move to a cheaper area. [The people in London had worked in the civil service.]{C40}
 
 :::check
 How many of the ten votes does each system have: metabolism, heart and vessels, immune system? What does this mean for the word "stress"?
@@ -33,6 +33,8 @@ Metabolism has seven votes of ten: body mass index, waist, four blood fats and g
 :::
 
 ## A tax credit and eight biomarkers {#policy}
+
+If your hour is over, this study can wait.
 
 [In 1993, the United States decided to raise the Earned Income Tax Credit (EITC), a tax credit for working families with low incomes. From 1996 on, families with two or more children could receive much more than families with one child.]{C41} Evans and Garthwaite asked whether the money reached the health of the mothers.
 
@@ -43,31 +45,30 @@ Metabolism has seven votes of ten: body mass index, waist, four blood fats and g
 :::check
 How large is the change in per cent, and in risky values per mother? How certain is it?
 +++
-e^(−0.235) = 0.79, so 21 per cent fewer risky values. 21 per cent of 1.11 is 0.23: 100 mothers have about 23 risky values fewer than expected.
+e^(−0.235) = 0.79, so 21 per cent fewer risky values ([the article writes 23]{C55}). 21 per cent of 1.11 is 0.23: 100 mothers have about 23 risky values fewer than expected.
 
-The 95 per cent interval of the coefficient is −0.235 ± 1.96 × 0.095, from −0.421 to −0.049. This is a fall of between 5 and 34 per cent. [Two further comparisons, one with education as a third difference and one with women without children, give −0.207 and −0.174]{C43}: the same direction, with intervals that include no change.
-
-[The article writes 23 per cent]{C55}, because it reads the coefficient as a percentage.
+The 95 per cent interval of the coefficient is −0.235 ± 1.96 × 0.095, from −0.421 to −0.049. This is a fall of 5 to 34 per cent. [Two further comparisons give −0.207 and −0.174. One also subtracts the change among mothers with a college degree, who rarely received the credit. The other compares with women without children.]{C43} The direction is the same, and both intervals include no change.
 :::
 
-[The change was largest for two markers of inflammation, albumin and CRP. None of the eight biomarkers changed significantly on its own, and the number of risky values gave the more precise estimate.]{C44} Small changes add up in a sum, and the sum does not say which ones.
+[The change was largest for two markers of inflammation, albumin and CRP. None of the eight biomarkers changed significantly on its own, and the number of risky values gave the more precise estimate.]{C44}
 
-**What the design assumes.** The comparison supports a causal reading only if the health of both groups of mothers would have developed in the same way without the reform. The data cannot prove this. [Welfare reform came in the same years. The authors compare with mothers of one child, because it affected them too.]{C68} Whether it affected both groups equally stays open.
+**What the design assumes.** The comparison supports a causal reading only if the health of both groups of mothers would have developed in the same way without the higher tax credit. The data cannot prove this. [A reform of welfare benefits came in the same years and affected mothers with one child as well.]{C68} The comparison removes its effect only if it was equally large in both groups.
 
 ## What both studies support {#limits}
 
 | | Neighbourhoods | Tax credit |
 | :-- | :-- | :-- |
-| Compared | groups at one time | groups before and after a reform |
 | Rule | quartiles by sex and age | clinical limits |
 | Does the rule fit? | yes, within each city | yes, over time |
 
-Neither score measured stress. The first study found more signs of wear where money was short. The second found fewer after families had received more money. [In another survey, its authors also found about 7 per cent fewer days with poor mental health.]{C67} [Neither article says how it counted people with medicines]{C66}, although both scores contain blood pressure and blood fats.
+Neither score measured stress. The first study found more signs of wear in neighbourhoods with more deprivation, the second fewer after families had received more money. [In a second survey of Evans and Garthwaite, mothers with two or more children reported about 7 per cent fewer days with poor mental health (1 to 13) than expected from mothers with one child.]{C67} [Its question covers stress, depression and emotional problems together.]{C69}
+
+[Neither article says how it counted people with medicines]{C66}, although both scores contain blood pressure and blood fats. If the least deprived fifth takes more of them, the ratio of 1.15 overstates the difference in the burden that has built up.
 
 :::check
 A minister says: "The tax credit has reduced the stress of poor mothers." Write a sentence that the study supports.
 +++
-For example: "After the reform, mothers aged 21 to 40 with a high school degree at most and two or more children had about a fifth fewer risky biomarkers than expected from mothers with one child, who could receive less money. The data fit a fall of 5 to 34 per cent." It names the comparison and the outcome. Days with poor mental health come from another survey and need a sentence of their own.
+For example: "After the reform, mothers aged 21 to 40 with a high school degree at most and two or more children had about a fifth fewer risky biomarkers than expected from mothers with one child, who could receive less money. The data fit a fall of 5 to 34 per cent." Days with poor mental health need their own sentence, such as the one above.
 :::
 
 ## Three questions for the next paper {#next}

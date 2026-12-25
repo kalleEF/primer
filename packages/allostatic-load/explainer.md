@@ -1,4 +1,4 @@
-A man of 45 has a check-up. His pulse is 84, his HDL cholesterol 41 mg/dL and his HbA1c 5.9 per cent. None of these values counts as a disease, and his doctor sends him home. Would you call him healthy? Allostatic load asks what several values say together. This page shows how such a score is built, and why two careful studies can give him different scores.
+A man of 45 has a check-up. His pulse is 84, his HDL cholesterol 41 mg/dL and his HbA1c 5.9 per cent. None of these values counts as a disease, and his doctor sends him home. Would you call him healthy? Allostatic load asks what several values say together. Two careful studies can give him different scores. This page shows why.
 
 ## From stress to wear {#idea}
 
@@ -15,16 +15,22 @@ You run for a bus. Messengers such as adrenaline raise heart rate, blood pressur
 
 [Stress is one cause among several. Genes, early life, diet, alcohol, tobacco and exercise leave their marks in the same values]{C5}, and [scores rise with age as well]{C30}. So a high load is no proof of a stressful life.
 
+:::check
+Before a talk, your blood pressure rises, and an hour later it is normal. A nurse's blood pressure stays raised on days off too. Explain both with the words allostasis and allostatic load. Which pattern fits the nurse?
++++
+Your rise helps for a short time and ends: allostasis. In the nurse, the adjustment does not end. Over years, it wears out heart and vessels: allostatic load, with the pattern "No end".
+:::
+
 ## Three levels on the way to disease {#levels}
 
 ![Four boxes from left to right, joined by arrows. Challenge: work, money, conflict, discrimination, illness. Primary mediators: cortisol, adrenaline, noradrenaline, DHEA-S. Secondary outcomes: blood pressure, pulse, HDL cholesterol, HbA1c, waist, CRP, in nearly every score. Tertiary outcomes: diabetes, heart attack, stroke. Genes, early life, age, diet, alcohol, tobacco and exercise act on mediators and secondary outcomes as well.](figures/chain.svg)
 
-[Primary mediators are the messengers of the stress response. Secondary outcomes are the risk factors that follow, and tertiary outcomes are the diseases.]{C6} [Of 238 studies, 93 per cent measured systolic blood pressure and 56 per cent cortisol.]{C12}
+[Primary mediators are the messengers of the stress response. Secondary outcomes are the risk factors that follow, and tertiary outcomes are the diseases.]{C6}
 
 :::check
 A survey builds a score from blood pressure, HbA1c, waist and CRP. A colleague calls it "a measure of stress". What do you answer?
 +++
-All four are secondary outcomes. They can be high because of stress, and also because of diet, tobacco, genes or age. The score measures wear in several systems. For a sentence about stress, the survey needs information on the challenges themselves, and primary mediators would bring the score closer to the stress response.
+All four are secondary outcomes. They can be high because of stress, and also because of diet, tobacco, genes or age. For a sentence about stress, the survey needs information on the challenges themselves. Primary mediators would bring the score closer to the stress response.
 :::
 
 ## From values to a score {#score}
@@ -40,18 +46,16 @@ All four are secondary outcomes. They can be high because of stress, and also be
 | HbA1c, % | 5.9 | 5.6 | **7.1** | 5.4 | 5.3 | 6.8 | 5.1 | 5.7 | from 6.5 |
 | Points | 3 | 2 | 3 | 0 | 0 | ? | 0 | 1 | |
 
-[Some studies set other limits, for example 10 mg/L for CRP and 100 for the pulse.]{C63}
-
 [Three rules are in use, quartiles most often and z-scores rarely]{C14}:
 
 1. **Quartiles of the sample**, as in the table.
-2. **Clinical limits.** A value counts if it lies beyond the limit in the last column.
+2. **Clinical limits.** A value counts if it lies beyond the limit in the last column. [The limits for waist and HbA1c come from guidelines]{C32 C33}, [the others from one study]{C34}. [Another takes 10 mg/L for CRP and 100 for the pulse.]{C63}
 3. **z-scores.** Each value becomes a distance from the mean in standard deviations. For HDL, the sign turns round, so that a high number always means more risk. The score is the average of these distances.
 
 :::example Ana by all three rules
 1. Quartiles: CRP, HDL and waist belong to the two worst values. 3 points.
 2. Clinical limits: 6.2 lies above 3, 38 below 40, and 0.66 above 0.60. Also 3 points.
-3. z-scores: her CRP lies (6.2 − 2.74) / 1.97 = 1.75 standard deviations on the risky side, her HDL (49.25 − 38) / 12.79 = 0.88. The average of all five distances is 0.91.
+3. z-scores: her CRP lies (6.2 − 2.738) / 1.974 = 1.75 standard deviations on the risky side, her HDL (49.25 − 38) / 12.79 = 0.88. The average of all five distances is 0.91.
 :::
 
 :::formal Ana's five distances (2 minutes)
@@ -69,20 +73,20 @@ The score is the average of the five: (1.75 + 0.49 + 0.88 + 1.36 + 0.05) / 5 = 0
 :::
 
 :::check
-Calculate Finn's score with quartiles and with clinical limits. Why do they differ? And what is the z-score of his HbA1c, if the row has the mean 5.86 and the standard deviation 0.72?
+Calculate Finn's score with quartiles and with clinical limits. Why do they differ? And what is the z-score of his HbA1c, if the row has the mean 5.863 and the standard deviation 0.719?
 +++
-With quartiles he has 1 point, for HbA1c. With clinical limits he has 2, for HbA1c (6.8) and for his waist (0.61). His waist lies beyond the limit, and two others in the group have larger values. The z-score is (6.8 − 5.86) / 0.72 = 1.31.
+With quartiles he has 1 point, for HbA1c. With clinical limits he has 2, for HbA1c (6.8) and for his waist (0.61). His waist lies beyond the limit, and two others in the group have larger values. The z-score is (6.8 − 5.863) / 0.719 = 1.30.
 :::
 
 ## What each rule can compare {#rules}
 
-| Rule | Compares with | Strength | Weakness |
+| Rule | Choose it to compare | Strength | Weakness |
 | :-- | :-- | :-- | :-- |
-| Quartiles | the sample | [fit the idea of a state before disease]{C15} | [the cut-offs move with the sample]{C15} |
-| Clinical limits | fixed values | [allow comparisons between samples, if all use the same limits]{C15} | [missing for many biomarkers, such as cortisol]{C16}, different between studies for others |
-| z-scores | mean and spread of the sample | use the whole range of the values | extreme values weigh heavily |
+| Quartiles | groups within one sample | [fit the idea of a state before disease]{C15} | [the cut-offs move with the sample]{C15} |
+| Clinical limits | [samples or years, if all use the same limits]{C15} | fixed cut-offs | [missing for many biomarkers, such as cortisol]{C16}, different between studies for others |
+| z-scores | groups within one sample, if every step counts | use the whole range of the values | extreme values weigh heavily |
 
-[Both counts lose information]{C17}: a value just beyond the cut-off gives the same point as an extreme one. [Comparisons of scoring rules suggest that this hardly matters for predicting health.]{C17} For comparing samples, the rule decides. Experts disagree on it: [Duong and colleagues prefer quartiles, because they see no nationally accepted guidelines for these biomarkers]{C60}, and [McCrory and colleagues advise reporting both.]{C22}
+[Both counts lose information]{C17}: a value just beyond the cut-off gives the same point as an extreme one. [Comparisons of scoring rules suggest that this hardly matters for predicting health.]{C17 C56} For comparing samples, the rule decides. Experts disagree: [Duong and colleagues prefer quartiles, because they see no nationally accepted guidelines for the biomarkers of US scores]{C60}, and [McCrory and colleagues advise reporting both.]{C22}
 
 [If the cut-offs come from the sample itself, each biomarker gives a point to about a quarter of the people. With ten biomarkers, the mean score is then about 2.5, whatever the health of the sample.]{C18} The same happens inside groups: with separate quartiles for women and men, both have about the same mean. z-scores calculated within each sample always have the mean 0, so standardised does not mean comparable.
 
@@ -109,32 +113,34 @@ A subgroup has shares of its own, between 0 and 1. Groups within one sample can 
 **Which biomarkers?** There is no agreed list. [21 studies with the same US survey calculated the score in 18 ways.]{C11} Experts differ in what should decide:
 
 - [Johnson, Cavallaro and Leon start from the concept: only a score with a marker of the central stress axis (HPA axis), such as cortisol, should be called allostatic load.]{C23}
-- [McCrory and colleagues start from the link with health]{C22}. [In a pooled analysis of 13 cohorts, five values were measured almost everywhere and linked with health: CRP, pulse, HDL, waist-to-height ratio and HbA1c. They predicted deaths no worse than longer lists did, and only a test of lung function improved this markedly.]{C21}
+- [McCrory and colleagues start from the link with health]{C22}. [In a pooled analysis of 13 cohorts, the five values of our table were measured almost everywhere and linked with health. They predicted deaths no worse than longer lists did.]{C21}
 - [Serviant-Fine and colleagues see a price: a sum serves prediction and explains less. Without markers of the stress response, it hardly differs from other risk scores.]{C24}
 
-:::formal What the data say on cortisol and on single biomarkers (1 minute)
-[In the 13 cohorts, cortisol showed no link with health, but only 3 of them had measured it. DHEA-S, another messenger, was measured in 5 and was linked with health.]{C25} [McCrory and colleagues therefore ask new studies to include messengers, and to take medicines into account.]{C22}
+:::formal What the data say on cortisol, single biomarkers and a shared factor (2 minutes)
+[Of 238 studies, 93 per cent measured systolic blood pressure and 56 per cent cortisol.]{C12} [In the 13 cohorts, cortisol showed no link with health, but only 3 of them had measured it. DHEA-S, another messenger, was measured in 5 and was linked with health.]{C25} [McCrory and colleagues ask new studies to include messengers. They also ask them to take medicines into account, because many older people take tablets for blood pressure or blood fats.]{C22}
 
 Does a sum predict more than its parts? [In Scotland, the score predicted deaths better than most single biomarkers. HDL, HbA1c and the waist-hip ratio each did as well or better.]{C64}
+
+Do all biomarkers measure the same thing? [An analysis of 23 biomarkers found one shared factor, a hidden common influence, and further factors of the single systems. Inflammation, blood sugar and most blood fats had the strongest link with the shared factor, blood pressure a weak one, and cortisol and adrenaline one in the opposite direction.]{C28}
 :::
 
 **How much does each system count?** Our five biomarkers belong to three systems: CRP to the immune system, the pulse to heart and vessels, and HDL, waist and HbA1c to metabolism. [If all points are added up, a system with many biomarkers counts more]{C19}: here, metabolism has three votes of five. [Some studies calculate the share of high values within each system and add up these shares.]{C19} Then every system counts the same.
 
 **What about treatment?** A tablet lowers a value and leaves the history. [Some studies count treated people as high risk, some give half a point, some add a constant to the value, and some use the measured value.]{C20} If one group is treated more often, this choice moves the gap between groups.
 
-**What about missing values?** [In one British study, a missing biomarker counted as no risk, which can make scores too low.]{C29} [Ribeiro and colleagues estimated the missing values.]{C65} The practice leaves out people with gaps and checks whether they differ.
+**What about missing values?** [In one British study, a missing biomarker counted as no risk, which can make scores too low.]{C29} [A Scottish study estimated missing biomarkers from the other variables (multiple imputation).]{C65}
 
 :::check
-A team asks whether the signs of wear differ between income groups and between women and men in one German health survey. Which biomarkers, rule and cut-offs would you choose, and how do treated people count? Write the sentences for the methods section.
+A team asks whether the signs of wear differ between income groups and between women and men in one German health survey. Which biomarkers, rule and cut-offs would you choose, and how do treated people and missing values count? Write the sentences for the methods section.
 +++
-For example: "We compare groups within one survey, so we use the quartiles of the whole sample. Women and men share the cut-offs, because separate ones would remove the difference that we want to see. We count CRP, pulse, HDL cholesterol, waist-to-height ratio and HbA1c, because these five were linked with health in a pooled analysis of 13 cohorts. None is a primary mediator, so we speak of biological risk. People treated for diabetes count as high risk for HbA1c, because we describe the burden that has built up. We compare people of the same age. As a test, we repeat the analysis with clinical limits and leave out one biomarker at a time."
+For example: "We compare groups within one survey, so we use the quartiles of the whole sample. Women and men share the cut-offs, because separate ones would remove the difference that we want to see. We count CRP, pulse, HDL cholesterol, waist-to-height ratio and HbA1c, because these five were linked with health in a pooled analysis of 13 cohorts. None is a primary mediator, so we speak of biological risk. People treated for diabetes count as high risk for HbA1c, because we describe the burden that has built up. We leave out people with a missing value and report how they differ. We compare people of the same age. As tests, we use clinical limits, leave out one biomarker at a time, and give all three systems the same weight."
 :::
 
 ## What a score can tell {#meaning}
 
 **It follows social position.** [In a review of 26 studies, all but three found a higher load among people with a lower position.]{C13}
 
-**It predicts death.** [In the cohort of the first score, people in their seventies, each further point went along with 23 per cent higher odds of dying within seven years (95 per cent interval 9 to 39), at equal age, income and earlier diseases.]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. [In Scotland, among adults of all ages, it was an 8 per cent higher risk (1 to 16) at equal age, sex and deprivation, and 46 per cent without this adjustment.]{C27} Older people have higher scores and die more often, so compare people of the same age. [Quartiles and clinical limits predicted deaths equally well in McCrory's cohorts.]{C56}
+**It predicts death.** [The first score was tested in people in their seventies. Each further point went along with 23 per cent higher odds of dying within seven years (95 per cent interval 9 to 39), at equal age, income and earlier diseases.]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. [In Scotland, among adults of all ages, it was an 8 per cent higher risk within ten years (1 to 16) at equal age, sex and deprivation, and 46 per cent without this adjustment.]{C27} Older people have higher scores and die more often, so compare people of the same age.
 
 **Years of age make a difference tangible.** [In Scotland, the score rose by 0.051 points per year of age.]{C30}
 
@@ -144,7 +150,7 @@ For example: "We compare groups within one survey, so we use the quartiles of th
 0.59 / 0.051 = 11.6 years. On average, people with less education had the values of people who are almost 12 years older. This says nothing about life expectancy, and the number depends on the rule: [with clinical limits, the same study finds 7.3 years.]{C30}
 :::
 
-**The sum hides its parts.** [An analysis of 23 biomarkers found one shared factor, a hidden common influence, and further factors of the single systems. Inflammation, blood sugar and most blood fats had the strongest link with the shared factor, blood pressure a weak one, and cortisol and adrenaline one in the opposite direction.]{C28} Two people with the same score can carry different burdens, so show the single biomarkers as well.
+**The sum hides its parts.** Two people with the same score can carry different burdens, so show the single biomarkers as well.
 
 ## Back to the man of 45 {#summary}
 

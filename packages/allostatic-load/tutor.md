@@ -14,7 +14,7 @@
 ## Other explanations
 
 - **The door.** Someone opens and shuts a door gently for years, and it holds. Slam it every day, and the hinges wear out, although each single bang does no harm. Adrenaline and cortisol move the door, blood pressure and blood sugar are the hinges.
-- **The school grade on a curve.** If the worst quarter of each class fails, the share of failures is the same in every class. It says nothing about which class knows more. A fixed pass mark can compare classes. This is the difference between quartiles and clinical limits.
+- **The school grade on a curve.** If the worst quarter of each class fails, the share of failures is the same in every class. It says nothing about which class knows more. A fixed pass mark can. This is the difference between quartiles and clinical limits.
 - **Concept or prediction?** For a marker of the stress axis in every score: the name should fit the content, and without it the score is one of many risk scores {C23 C24}. Against: cortisol changes within hours and is missing in many surveys. In the comparison of McCrory and colleagues, only 3 of 13 cohorts had it, so the lack of a link there is weak evidence. DHEA-S, another primary mediator, was linked with health {C22 C25}.
 - **One factor behind all systems?** An analysis of 23 biomarkers supports a shared factor and shows its limit: blood pressure has a weak link with it, LDL cholesterol none, and cortisol and adrenaline point in the opposite direction {C28}.
 
@@ -24,22 +24,21 @@ The state holds Eva's five values (`crp`, `heart`, `hdl`, `waist`, `hba1c`), `be
 
 1. Over the line: with clinical limits, HbA1c from 5.3 to 6.5 adds a point, and from 6.5 to 11 nothing.
 2. Someone else's score: Eva's CRP of 5.5 takes a point from Carla, whose values have not changed.
-3. Healthier for all: with 10 per cent better values, the mean stays at 1.25 with the two worst values and falls from 1.38 to 0.50 with clinical limits.
+3. Healthier for all: with 10 per cent better values, the mean stays at 1.25 with quartiles and falls from 1.38 to 0.50 with clinical limits.
 4. A medicine: treating Finn raises the gap from 1.25 to 1.50. If treated people count, it is 1.25 again.
 
-Further tasks: give Eva all values of Ana. Both get 3 points, Carla falls to 1, and the gap shrinks from 1.50 to 0.25. Or raise her CRP to 50: the z-scores of Ana and Carla fall, because the mean and the spread have grown.
+Further tasks: give Eva all values of Ana. Both get 3 points, Carla falls to 1, and the gap shrinks from 1.50 to 0.25. Or raise her CRP to 50: the z-scores of Ana and Carla fall, because mean and spread have grown.
 
 If the learner is stuck under "Your turn", ask for the first task: "Whose two values are the worst for the pulse, and what would push Hugo out?" For the third: "How close to each limit can Eva go?"
 
 ## Real-world example
 
 - **What the learner calculates.** 2.4 × 0.15 = 0.36 points, and e^(−0.235) = 0.79, so 21 per cent fewer or 0.23 of 1.11 values.
-- **Quartiles in the three cities.** The share for CRP is about 0.25 everywhere, and the part for blood pressure fits as well (0.47, 0.46 and 0.49 for two biomarkers). This speaks for quartiles of each city. In Lausanne, the seven metabolic values give 2.15 points in place of 1.75, and the article gives no reason {C58}.
-- **Why the paper on the tax credit says 23 per cent.** It reads the coefficient almost directly as a percentage {C55}. The transformation is the usual one for a logarithm.
+- **Quartiles in the three cities.** The share for CRP is about 0.25 everywhere, and the part for blood pressure fits as well (0.47, 0.46 and 0.49 for two biomarkers). This suggests quartiles of each city. In Lausanne, the seven metabolic values give 2.15 points in place of 1.75, and the article gives no reason {C58}.
+- **Why the paper on the tax credit says 23 per cent.** It reads the coefficient as a percentage {C55}.
 - **Where the reading is contested.** Whether scores without primary mediators may be called allostatic load {C23}. Neither study has one {C42}.
-- **What the numbers cannot show.** In the neighbourhood study, whether poor health leads to a poor neighbourhood. In the other study, whether both groups of mothers would have developed equally without the reform. In both, whether stress was the way.
-- **What if the tax credit study had used new quartiles in each survey?** Both groups of mothers would share the cut-offs within each survey, so their comparison would survive. What gets lost is the level: nobody could see whether the health of all mothers has changed.
-- **A question that learners ask.** The score is a count, so both studies use a Poisson model. Its coefficients describe ratios of means.
+- **What the numbers cannot show.** In the neighbourhood study, whether poor health leads to a poor neighbourhood. In the other study, whether both groups of mothers would have developed equally without the reform. In both, whether stress was the way. The second survey on the tax credit (7 per cent fewer days with poor mental health, 1 to 13) asks about stress, depression and emotional problems together {C67 C69}.
+- **What if the tax credit study had used new quartiles in each survey?** Both groups of mothers would share the cut-offs within each survey, so their comparison would survive. The level gets lost: nobody could see whether the health of all mothers has changed.
 
 ## Quiz
 
@@ -53,11 +52,11 @@ Discuss a question only after it has been answered.
 
 ## R practice
 
-The objects follow each other: `people`, `adults`, `long`, `cutoffs`, `scores`. If R cannot find one, an earlier step has not run yet.
+The objects follow each other: `people`, `adults`, `long`, `cutoffs`, `scores`. If R cannot find one, an earlier step has not run.
 
-- **The mean with clinical limits is 1.66.** HDL counts on the wrong side. With 0.86, HDL never counts, because `risk` was compared in place of `value`.
+- **The mean with clinical limits is 1.66.** HDL counts on the wrong side. With 0.86 or 1.86, nobody or everybody has a point for HDL, because `risk` was compared in place of `value`.
 - **The gap at the same age stays at 0.41.** The old scores were compared. The result has to come from `same_age`.
-- **The difference between the sexes stays at 0.08.** The share was calculated for each biomarker only, or `high` was added up again.
+- **The difference between the sexes stays at 0.08.** The share was calculated for each biomarker only, or `high` was added up again. With 0.11 (and 0.36 for the incomes), the tables were joined by biomarker only.
 - **Both differences with own cut-offs are `NA`.** With `by = sex` alone, the count runs through all five biomarkers together, and three of them get no cut-off.
 - **`object 'clinical' not found`** in the first task: a blank is still open, so the column does not exist yet. `unexpected input` usually points to a blank.
 - **Why weights everywhere?** Without them, groups that were sampled more often count too much. The gap between low and high incomes would be 0.38 in place of 0.41. The mean score hardly moves (1.30 in place of 1.29), because the rule fixes it.

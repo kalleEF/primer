@@ -147,11 +147,11 @@ svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
     <div class="inputs" id="inputs"></div>
   </div>
   <div class="changes">
-    <label for="better"><span>Everyone's values improve by <output id="better-value"></output></span>
+    <label for="better"><span>Everyone's values improve by <output id="better-value"></output> <span class="soft" id="better-waits">(from experiment 3)</span></span>
       <input id="better" type="range" min="0" max="20" step="1">
     </label>
-    <label class="tick"><input id="treated" type="checkbox"><span>Finn takes a medicine for diabetes (HbA1c 6.1 in place of 6.8)</span></label>
-    <label class="tick"><input id="count" type="checkbox"><span>Clinical limits: count treated people as high risk</span></label>
+    <label class="tick"><input id="treated" type="checkbox"><span>Finn takes a medicine for diabetes (HbA1c 6.1 in place of 6.8) <span class="soft" id="treated-waits">(from experiment 4)</span></span></label>
+    <label class="tick"><input id="count" type="checkbox"><span>Clinical limits: count treated people as high risk <span class="soft" id="count-waits">(from experiment 4)</span></span></label>
   </div>
 </div>
 <div class="actions" id="tools"></div>
@@ -245,6 +245,8 @@ const MARKERS = {
   waist: { name: "Waist-to-height ratio", short: "Waist / height", decimals: 2, min: 0.35, max: 1, step: 0.01 },
   hba1c: { name: "HbA1c, %", short: "HbA1c, %", decimals: 1, min: 4, max: 14, step: 0.1 },
 };
+/* Decimals of mean and standard deviation, so that a z-score can be recalculated */
+const DIGITS = { crp: 3, heart: 2, hdl: 2, waist: 3, hba1c: 3 };
 const RULES = { quarter: "Quartiles: the two worst of the eight values", clinical: "Values beyond a clinical limit", z: "Distance from the mean (z-score)" };
 const START = toyModel.defaults;
 const state = (part) => ({ ...START, ...part });
@@ -271,12 +273,12 @@ const EXPERIMENTS = [
     explanation: [
       "The score stays at 1. In the first year, the last small step made the difference, from 6.4 to 6.5 per cent. The long way from 6.5 to 11 adds nothing.",
       "A count knows two states, high and not high. It is easy to read and forgets how far a value lies from the line. The mean z-score notices both years: it rises from −0.85 to −0.56 and then to −0.24.",
-      "Even so, Eva still counts as better than average with an HbA1c of 11. Her own extreme value has raised the mean and the standard deviation of the eight, and her four good values make up for the bad one. An average of z-scores can hide a dangerous value.",
+      "Even so, Eva still counts as better than average with an HbA1c of 11. Her own extreme value has raised the mean and the standard deviation of the eight, and her four good values make up for the bad one. An average of z-scores can hide a dangerous value. To see it, choose the z-scores: in the row HbA1c, the mean is higher than after one year, and the standard deviation is more than twice as large.",
     ],
   },
   {
     title: "Someone else's score",
-    text: "Back to the first rule: in each row, the two worst of the eight values count. Eva gets a chronic inflammation, and her CRP rises from 1.4 to 5.5 mg/L. The values of the other seven stay exactly as they are.",
+    text: "Back to quartiles: in each row, the two worst of the eight values count. Eva gets a chronic inflammation, and her CRP rises from 1.4 to 5.5 mg/L. The values of the other seven stay exactly as they are.",
     question: "Carla has 3 points. What happens to her score?",
     options: ["It falls to 2", "It stays at 3", "It rises to 4"],
     correct: 0,
@@ -290,7 +292,7 @@ const EXPERIMENTS = [
   },
   {
     title: "Healthier for all",
-    text: "Ten years later, all 40 values are 10 per cent better: HDL is higher, and the other four are lower. The two worst values of each row still count.",
+    text: "Ten years later, all 40 values are 10 per cent better: HDL is higher, and the other four are lower. Quartiles are still the rule: the two worst values of each row count.",
     question: "What happens to the mean score of the eight adults, now 1.25?",
     options: ["It falls to about 0.5", "It falls by about a tenth", "It stays at 1.25"],
     correct: 2,
@@ -312,7 +314,7 @@ const EXPERIMENTS = [
     before: { now: state({ rule: "clinical" }) },
     after: { now: state({ rule: "clinical", treated: true }), other: state({ rule: "clinical" }), labels: ["After", "Before"] },
     explanation: [
-      "It grows from 1.25 to 1.50 points. Finn loses a point, although he still has diabetes. The rule of the two worst values does not notice the medicine: his 6.1 is still the second highest HbA1c. If people with high incomes are treated more often, the gap also contains a difference in care.",
+      "It grows from 1.25 to 1.50 points. Finn loses a point, although he still has diabetes. Quartiles do not notice the medicine: his 6.1 is still the second highest HbA1c. If people with high incomes are treated more often, the gap also contains a difference in care.",
       "Now count treated people as high risk: the gap is 1.25 again. Both rules make sense. One describes the burden that is left today, the other the burden that has built up. A report has to say which one it uses.",
     ],
   },
@@ -321,13 +323,13 @@ const EXPERIMENTS = [
 const rested = (now) => now.better === 0 && !now.treated;
 const CHALLENGES = [
   {
-    text: "Rule of the two worst values: bring Hugo's score down to 0. You can change Eva only.",
+    text: "Quartiles: bring Hugo's score down to 0. You can change Eva only.",
     solved: (now, values) => rested(now) && values.hugo_q === 0,
     comment: "Eva has pushed Hugo out of the worst quarter. Nothing has changed for him.",
     example: state({ heart: 95 }),
   },
   {
-    text: "Again, change Eva only: give her at least 2 points by the clinical limits and none by the rule of the two worst values.",
+    text: "Again, change Eva only: give her at least 2 points by the clinical limits and none by quartiles.",
     solved: (now, values) => rested(now) && values.eva_c >= 2 && values.eva_q === 0,
     comment: "In a sample with many high values, a value can lie beyond a clinical limit and still be common. The two rules answer different questions.",
     example: state({ crp: 4, waist: 0.61 }),
@@ -353,14 +355,14 @@ const two = (value) => value.toFixed(2).replace(/^-(0\.00)$/, "$1").replace("-",
 
 /* Rows of the table: key in the model, name, meaning, optional format */
 const ROWS = [
-  ["eva_q", "Eva's score, two worst values", "Number of her values among the two worst of eight", whole],
+  ["eva_q", "Eva's score, quartiles", "Number of her values among the two worst of eight", whole],
   ["eva_c", "Eva's score, clinical limits", "Number of her values beyond a limit", whole],
   ["eva_z", "Eva's mean z-score", "Average of her five distances from the mean, in standard deviations. Positive means more risk", two],
-  ["carla_q", "Carla's score, two worst values", "Number of her values among the two worst of eight", whole],
-  ["hugo_q", "Hugo's score, two worst values", "Number of his values among the two worst of eight", whole],
-  ["mean_q", "Mean of all, two worst values", "All points divided by eight", two],
+  ["carla_q", "Carla's score, quartiles", "Number of her values among the two worst of eight", whole],
+  ["hugo_q", "Hugo's score, quartiles", "Number of his values among the two worst of eight", whole],
+  ["mean_q", "Mean of all, quartiles", "All points divided by eight", two],
   ["mean_c", "Mean of all, clinical limits", "The same with clinical limits", two],
-  ["gap_q", "Income gap, two worst values", "Mean with low income minus mean with high income", two],
+  ["gap_q", "Income gap, quartiles", "Mean with low income minus mean with high income", two],
   ["gap_c", "Income gap, clinical limits", "The same with clinical limits", two],
   ["gap_z", "Income gap, z-scores", "In standard deviations", two],
 ];
@@ -373,7 +375,7 @@ const LIVE = { includes: (key) => (WATCHED[current] ?? OF_RULE[view.now.rule]).i
 
 function buildControls() {
   document.getElementById("rules").replaceChildren(...Object.entries(RULES).map(([rule, name]) =>
-    element("label", {}, element("input", { type: "radio", name: "rule", value: rule, id: `rule-${rule}`, onchange: () => change({ rule }) }), name)));
+    element("label", {}, element("input", { type: "radio", name: "rule", value: rule, id: `rule-${rule}`, onchange: () => changeBoth({ rule }) }), name)));
   document.getElementById("inputs").replaceChildren(...Object.entries(MARKERS).map(([key, marker]) =>
     element("label", {}, marker.short, element("input", {
       id: `eva-${key}`, type: "number", min: marker.min, max: marker.max, step: marker.step,
@@ -390,6 +392,9 @@ function buildControls() {
     element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
   );
 }
+
+/* A control that would show the result of an experiment waits until its prediction has been tested */
+const waits = (number) => locked() || !progress[number - 1].tried;
 
 /* Draws one view: `view.now`, and `view.other` if there is a comparison. */
 function drawFigure(view) {
@@ -416,7 +421,7 @@ function drawFigure(view) {
     const side = marker === "hdl";
     const limit = rule === "quarter" ? `${side ? "≤" : "≥"} ${plain(detail.cutoffs[marker], decimals)}`
       : rule === "clinical" ? `${side ? "<" : "≥"} ${plain(detail.limits[marker], marker === "crp" ? 0 : decimals)}`
-      : `${detail.means[marker].toFixed(marker === "waist" ? 2 : 1)} (${detail.spreads[marker].toFixed(marker === "waist" ? 2 : 1)})`;
+      : `${detail.means[marker].toFixed(DIGITS[marker])} (${detail.spreads[marker].toFixed(DIGITS[marker])})`;
     parts.push(draw("text", { x: 700, y: y(row) + 20 }, limit));
   });
 
@@ -447,9 +452,10 @@ function drawFigure(view) {
     const { name, decimals } = MARKERS[marker];
     const list = names.map((person) => {
       const mark = detail.high[rule][person][marker];
-      return `${LABELS[person]} ${plain(detail.values[person][marker], decimals)}${(rule === "z" ? mark >= 1 : mark) ? " (high)" : ""}`;
+      const word = (rule === "z" ? mark >= 1 : mark) ? " (high)" : rule === "z" && mark >= 0.5 ? " (raised)" : "";
+      return `${LABELS[person]} ${plain(detail.values[person][marker], decimals)}${word}`;
     });
-    const limit = rule === "quarter" ? `cut-off ${plain(detail.cutoffs[marker], decimals)}` : rule === "clinical" ? `limit ${detail.limits[marker]}` : `mean ${detail.means[marker].toFixed(2)}`;
+    const limit = rule === "quarter" ? `cut-off ${plain(detail.cutoffs[marker], decimals)}` : rule === "clinical" ? `limit ${detail.limits[marker]}` : `mean ${detail.means[marker].toFixed(DIGITS[marker])}, standard deviation ${detail.spreads[marker].toFixed(DIGITS[marker])}`;
     return `${name}, ${limit}: ${list.join(", ")}.`;
   });
   document.getElementById("people-text").textContent = `${RULES[rule]}. ${rows.join(" ")} Scores: ${names.map((name) => `${LABELS[name]} ${rule === "z" ? two(scores[name]) : whole(scores[name])}`).join(", ")}. Mean with low income ${two(average(names.slice(0, 4)))}, with high income ${two(average(names.slice(4)))}.`;
@@ -472,14 +478,15 @@ function drawFigure(view) {
   document.getElementById("inputs-title").textContent = view.now.better ? "Eva's values before the improvement" : "Eva's values";
   const slider = document.getElementById("better");
   slider.value = view.now.better;
-  slider.disabled = locked();
+  slider.disabled = waits(3);
   slider.setAttribute("aria-valuetext", `${Math.round(view.now.better)} per cent`);
   document.getElementById("better-value").textContent = `${Math.round(view.now.better)}%`;
   for (const key of ["treated", "count"]) {
     const box = document.getElementById(key);
     box.checked = view.now[key];
-    box.disabled = locked();
+    box.disabled = waits(4);
   }
+  for (const [key, number] of [["better", 3], ["treated", 4], ["count", 4]]) document.getElementById(`${key}-waits`).hidden = progress[number - 1].tried;
   for (const button of document.querySelectorAll("#tools button")) button.hidden = locked();
 }
 </script>
@@ -519,9 +526,16 @@ const experiment = () => EXPERIMENTS[current - 1];
 /* Before the first try of an experiment the controls rest, so that the prediction comes first */
 const locked = () => experiment() !== undefined && !progress[current - 1].tried;
 
-/* The learner moves a control */
+/* The learner moves a control. The figure then no longer shows the case that the experiment has named. */
 function change(part) {
-  view = { ...view, now: { ...view.now, ...part } };
+  view = { ...view, now: { ...view.now, ...part }, ...(view.labels ? { labels: ["Your setting", ...view.labels.slice(1)] } : {}) };
+  refresh();
+}
+
+/* The same for a control that decides how something is counted or shown. It changes the comparison as well,
+   and both keep their names. */
+function changeBoth(part) {
+  view = { ...view, now: { ...view.now, ...part }, ...(view.other ? { other: { ...view.other, ...part } } : {}) };
   refresh();
 }
 
@@ -746,6 +760,9 @@ function report() {
   const note = entry
     ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
     : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
+  // Beside the controls, a line names the solved challenges, because their ticks may be out of sight
+  const beside = document.getElementById("solved") ?? document.getElementById("tools").appendChild(element("span", { id: "solved", class: "soft" }));
+  beside.textContent = current === LAST ? `Solved: ${numbers.join(", ") || "none yet"}` : "";
   const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
   if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
   parent.postMessage(message, "*");

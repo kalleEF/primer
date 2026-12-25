@@ -3,11 +3,11 @@ title: "Allostatic load in practice"
 output: html_document
 ---
 
-Do people with low incomes in the United States carry more signs of wear than people with high incomes? You will build the score with five biomarkers from survey data, and then test how much the answer depends on the rule. Up to the second task, this takes about 35 minutes. The third one adds 10 and can wait, like the script for your own data. Answer the last check in any case.
+Do people with low incomes in the United States carry more signs of wear than people with high incomes? You will build the score with five biomarkers from survey data, and then test how much the answer depends on the rule. Up to the second task, this takes about 35 minutes. The third one adds 10 and can wait, like the script for your own data.
 
 ## The data {#data}
 
-[The National Health and Nutrition Examination Survey (NHANES) examines a sample of the US population. The file contains 5,991 adults aged 20 or older from the years 2009 and 2010. It is a teaching copy, so start from the original files for a paper.]{.C45} Each row is one person. These columns matter:
+[The National Health and Nutrition Examination Survey (NHANES) examines a sample of the US population. The file contains 5,991 adults aged 20 or older from the years 2009 and 2010. Most columns come from a teaching copy, so start from the original files for a paper.]{.C45} Each row is one person. These columns matter:
 
 - `crp` (mg/L), `heart_rate` (resting pulse per minute), `hdl` (mg/dL), `waist_height` (waist divided by height) and `hba1c` (per cent): the biomarkers of the toy example.
 - `income_ratio`: [family income divided by the official poverty guideline, so 1 is the poverty line. Values of 5 and more were recorded as 5.]{.C46}
@@ -65,7 +65,7 @@ adults <- people[complete == TRUE]
 adults[, person := .I]
 ```
 
-The analysis leaves out 12 per cent of the population. They are one year older, and 29 per cent of them have low incomes, against 21 per cent of the others. A report should name this, because it compares incomes. [If similar people stand in for those left out, the gap between low and high incomes below hardly changes.]{.C61} [The source of CRP and HbA1c had also removed values more than five standard deviations from the mean. With them, this gap would be 0.42 points in place of 0.41.]{.C51}
+The analysis leaves out 12 per cent of the population. They are one year older, and 29 per cent of them have low incomes, against 21 per cent of the others. A report should name this, because it compares incomes. [If people of the same income, age and sex count more in place of those left out, the income gap calculated below hardly changes.]{.C61} [The source of CRP and HbA1c had also removed values more than five standard deviations from the mean. With them, this gap would be 0.42 points in place of 0.41.]{.C51}
 
 ## One direction {#direction}
 
@@ -292,6 +292,14 @@ c(gap = gap_same_age, lower = gap_same_age - margin, upper = gap_same_age + marg
 
 [The standard errors in this task and in the next one respect the design of the survey.]{.C52} [Software that assumes a simple random sample would usually give values that are too small.]{.C48}
 
+::: check
+Write two or three sentences for the results section of a report on income. Which word do you use for the score?
++++
+A possible answer: "Adults with low incomes had 1.52 of five biomarkers in the riskiest quarter of the population, adults with high incomes 1.11. At the same age, the gap was 0.47 points (95 per cent interval 0.32 to 0.62). With clinical limits, it was 0.37 points (0.26 to 0.49). All five biomarkers contributed."
+
+The word depends on the concept behind it. "Biological risk in three systems" is safe. "Allostatic load" needs a sentence that primary mediators are missing. "Stress" goes beyond these data.
+:::
+
 ## Cut-offs for women and men {#sex}
 
 Some studies use separate cut-offs for women and men, [to compare each person with what is normal in their own group]{.C59}. In these data, women have higher values of HDL, for example.
@@ -338,14 +346,6 @@ data.table(
 )
 ```
 
-::: check
-Write two or three sentences for the results section of a report on income. Which word do you use for the score?
-+++
-A possible answer: "Adults with low incomes had 1.52 of five biomarkers in the riskiest quarter of the population, adults with high incomes 1.11. At the same age, the gap was 0.47 points (95 per cent interval 0.32 to 0.62). With clinical limits, it was 0.37 points (0.26 to 0.49). All five biomarkers contributed."
-
-The word depends on the concept behind it. "Biological risk in three systems" is safe. "Allostatic load" needs a sentence that primary mediators are missing. "Stress" goes beyond these data.
-:::
-
 ## Your own data {#own-data}
 
 The script calculates all three rules for any table with one row per person. It needs the biomarkers, a group to compare, age, and a sample weight. The table `my_markers` holds the decisions: which biomarkers, which system each belongs to, on which side the risk lies, and the clinical limit.
@@ -378,9 +378,14 @@ my_ages <- c(20, 40, 60, Inf)
 own <- fread(my_file, select = c(my_group, my_age, my_weight, my_markers$marker))
 setnames(own, c(my_group, my_age, my_weight), c("group", "age", "sample_weight"))
 
+# An empty cell in a column with words is a text without letters, "". It counts as missing.
+own[group == "", group := NA]
+
 # A number such as an income has to become a few groups first, for example with
 # own[, group := cut(group, c(0, 1.3, 3.5, Inf), right = FALSE,
 #   labels = c("low", "middle", "high"))]
+# stopifnot() ends the script and shows the text in quotation marks, unless the condition behind
+# the = is true.
 stopifnot("The group has more than 12 values. Form groups first." = uniqueN(own$group) <= 12)
 
 # No weights? Delete my_weight and "sample_weight" in the two lines above, then write
@@ -404,10 +409,13 @@ stopifnot("A biomarker has values of 0 or less. Turn codes for missing answers i
 own[, person := .I]
 
 # Medicines lower some values. To count treated people as high risk, add the name of the column with
-# the medicine to `select` above and use two lines such as these. The first one remembers who is
-# treated. An empty answer counts as not treated, because many surveys ask only people with a
-# diagnosis. The second one deletes the column before people with missing values leave the table.
+# the medicine to `select` above and use three lines such as these. The first one remembers who is
+# treated: replace the 1 with the code for yes in your file, for example "Yes". An empty answer
+# counts as not treated, because many surveys ask only people with a diagnosis. The second one shows
+# how many people this finds. A zero points to a wrong code. The third one deletes the column before
+# people with missing values leave the table.
 # treated <- own[diabetes_medicine == 1, person]
+# length(treated)
 # own[, diabetes_medicine := NULL]
 
 # Count the missing values, then keep the complete rows with a weight above zero
@@ -436,7 +444,8 @@ my_long[, high := as.numeric(risk >= cutoff)]
 # Rule 2: clinical limits
 my_long[, clinical := as.numeric(fifelse(side == "low", value < limit, value >= limit))]
 
-# With the two lines on medicines above, this one gives treated people their point under both rules:
+# With the three lines on medicines above, this one gives treated people their point under both
+# rules:
 # my_long[marker == "hba1c" & person %in% treated, `:=`(high = 1, clinical = 1)]
 
 # Rule 3: distance from the mean in standard deviations. Take the logarithm of skewed biomarkers
