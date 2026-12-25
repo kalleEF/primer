@@ -1,0 +1,197 @@
+[To reduce inequalities in health care, NHS England starts with the most deprived fifth of the population, found with an index of small areas.]{C35} Suppose a team offers check-ups to everyone who lives there. What share of all people with low incomes in England does it reach: a quarter, two fifths or four fifths? Make a guess.
+
+## What an area index measures {#idea}
+
+[People live in poverty if they lack the money to meet their needs. Deprivation is wider: needs stay unmet because resources of any kind are missing.]{C1} An area index turns this idea into a number for a place. [The place itself is not deprived. An area is called deprived if a larger share of its residents is affected than elsewhere.]{C2}
+
+In health research, the number has one of three jobs:
+
+- **Stand-in (proxy) for people.** [Many health data contain neither income nor education. The index of the home area then makes social inequalities visible.]{C3} Use the smallest areas that the data allow.
+- **Feature of the place (context).** Do people in deprived neighbourhoods sleep worse at the same personal income? This needs data on the people as well, and the area in which the influence works, such as the neighbourhood for noise. [In multilevel studies from Germany, an association between regional deprivation and health mostly remained when the social position of the individuals was taken into account.]{C30}
+- **Covariate.** The index corrects a model for social differences (confounding). The rules of a stand-in apply, and differences between people in one area remain.
+
+## Building an index step by step {#building}
+
+Five invented districts:
+
+| District | Unemployed, % | No school certificate, % | Income, € per month |
+| :-- | --: | --: | --: |
+| Port city | 12 | 10 | 1,700 |
+| Big city | 8 | 6 | 2,200 |
+| Rural district | 4 | 12 | 1,600 |
+| Small town | 6 | 5 | 2,100 |
+| Suburb | 2 | 2 | 2,600 |
+
+[Every step needs a decision, and a report should justify it.]{C4}
+
+1. **Choose indicators** that measure a lack of resources. [Allik and colleagues advise leaving out features of groups that are often deprived, such as single parents, because they are not deprivation as such.]{C5}
+2. **Align the direction.** Much unemployment means more deprivation, a high income less. So income is turned round.
+3. **Put the indicators on one scale.** Percentages and euros cannot be added. Here, each indicator runs from 0 for the least to 1 for the most deprived district (min-max).
+4. **Weight and add.** Here, each indicator counts one third.
+
+:::example The score of the big city
+1. Unemployment runs from 2 to 12 per cent. With 8 per cent, the big city has covered (8 − 2) / (12 − 2) = 0.6 of the way from the lowest to the highest value.
+2. No certificate: (6 − 2) / (12 − 2) = 0.4.
+3. Income, turned round: (2,600 − 2,200) / (2,600 − 1,600) = 0.4.
+4. Score: (0.6 + 0.4 + 0.4) / 3 = 0.467.
+:::
+
+:::check
+Calculate the score of the rural district. Is it more deprived than the big city?
++++
+Unemployment: (4 − 2) / 10 = 0.2. No certificate: (12 − 2) / 10 = 1. Income: (2,600 − 1,600) / 1,000 = 1. The score is 2.2 / 3 = 0.733.
+
+By this index, yes, despite its low unemployment.
+:::
+
+For step 3, three scales are common:
+
+| Scale | The 8 per cent of the big city | Weak point | Fits when |
+| :-- | :-- | :-- | :-- |
+| z‑score | 0.42: distance from the mean in standard deviations | [extreme values have more influence]{C6} | distances matter and no single value dominates |
+| 0 to 1 | 0.6: as in the example | [the lowest and the highest value set the scale]{C7} | readers need fixed ends |
+| Rank | second highest of five | [distances are lost]{C8} | only the order matters |
+
+For an extreme value, take logarithms first, cap it, or use ranks.
+
+## Weights are decisions {#weights}
+
+[Weights are value judgements, whichever method produces them, and equal weights are weights too.]{C9} Indices group their indicators into domains (dimensions). Three ways of weighting are common:
+
+- **Equal weights for all indicators.** [A dimension with many indicators then counts more than one with few.]{C37}
+- **Weights from theory.** [The weights of the English domains go back to the literature on poverty and to the robustness of the indicators. They have not changed since 2004.]{C55}
+- **Weights from the data.** [A principal component analysis gives large weights to indicators that move together. The weights show overlap and do not measure importance.]{C10} [They also differ between years and places.]{C11} The GISD uses them within its domains.
+
+:::check
+An index contains household income, debts, income tax, unemployment and school certificates. Each counts one fifth. How much does money count, and what could you do about it?
++++
+Three of five indicators describe money, so money counts 60 per cent. You can combine these three first and then weight money, work and education, for example with one third each. A principal component analysis would not help: the three move together, so it gives them large weights.
+:::
+
+[When domains are added up, a deficit in one can be made up by a surplus in another.]{C12} [The English index limits this. It ranks the areas within each domain and stretches the deprived end of the ranking.]{C13}
+
+How much do the weights matter? [With four sets of weights, the rank correlation of the German index GIMD with premature mortality lay between 0.70 and 0.77]{C54}, yet single districts can change their rank.
+
+:::formal Principal component and exponential transformation (optional, 5 minutes)
+**Principal component.** [Take the standardised indicators $z_1, \dots, z_p$. The first component is the weighted sum $a_1 z_1 + \dots + a_p z_p$ with the largest variance, if the squared weights add up to 1.]{C56} The variance of the sum is $1 + 2\sum_{j<k} a_j a_k r_{jk}$, where $r_{jk}$ is the correlation between two indicators. It becomes large only if indicators with high correlations have large weights. An indicator that correlates with no other gets a weight near zero, even if it matters to people.
+
+**Exponential transformation.** [In the English index, $R$ is the rank within a domain divided by the number of areas, with 1 for the most deprived. The value of the domain is]{C14}
+
+$$X = -23\,\ln\bigl(1 - R\,(1 - e^{-100/23})\bigr)$$
+
+For this formula, the ranks are counted from the least deprived area upwards, the reverse of the published ranks. $X$ runs from 0 to 100. An area in the middle ($R = 0.5$) gets 15.6 and only the most deprived tenth more than 50.
+
+Compare two areas in two domains with equal weights. Area A is the most deprived in one domain and the least deprived in the other. Area B is in the middle of both. The average rank $R$ is 0.5 for both. The transformed values average 50 for A and 15.6 for B, so A counts as far more deprived. Its low deprivation in the second domain does not cancel the first. [The constant 23 was chosen for this: A still ends at about the 90th percentile.]{C14}
+
+![A curve of the transformed value X against R. It rises slowly to 15.6 at R = 0.5 and steeply to 100 at R = 1. Area A has one point at each end, with the mean 50. Both points of area B lie in the middle at 15.6.](figures/stretch.svg)
+:::
+
+## Three indices in comparison {#indices}
+
+| | [GISD, German Index of Socioeconomic Deprivation]{C15 C16 C50 C53} | [GIMD, German Index of Multiple Deprivation]{C17 C53 C67} | [IMD 2025, Index of Multiple Deprivation, England]{C18 C53 C70 C71} |
+| :-- | :-- | :-- | :-- |
+| Domains and weights | education, employment, income: one third each | income, employment: 25% each; education, public revenue: 15% each; social capital: 10%; environment, security: 5% each | income, employment: 22.5% each; education, health: 13.5% each; crime, housing and services, living environment: 9.3% each |
+| Smallest area | municipality (Gemeinde) | municipality | neighbourhood of about 1,500 residents (LSOA) |
+| Years and access | every year from 1998 to 2023, open data | editions such as 2010 and 2015, on request from the authors | release 2025: income of March 2024, employment of 2022/23, some others from 2018 on; open data |
+| Most deprived | score 1, fifth 5 | fifth 5 | highest score, rank 1, tenth (decile) 1 |
+
+:::check
+An English file contains the score, the rank and the tenth. Which of them do you turn round, so that higher means more deprived?
++++
+The rank and the tenth, because both begin with the most deprived area.
+:::
+
+:::formal How the GISD is built (optional, 2 minutes)
+1. **Nine indicators.** [Education: employees with a university degree, employees without vocational training, school leavers without a certificate. Employment: unemployed people, employees, gross earnings. Income: income tax, household income, debtors.]{C58}
+2. **Adjustments.** [Values in euros are corrected for inflation and enter as logarithms. Differences in prices between regions remain.]{C59} [Few employees in the east lack vocational training, for historical reasons, so the mean difference to the west is added there.]{C51}
+3. **Weights within a domain.** [They come from a principal component analysis of all municipalities over 20 years. One set of weights holds for all years of a release.]{C52}
+4. **Domains.** [Each one is rescaled to 0 to 1 every year, and the three are added with equal weight.]{C15}
+5. **Larger areas.** [For a district, the three domain scores of its municipalities are averaged with the population, rescaled among the districts, and added.]{C16}
+:::
+
+:::formal How the English index is built (optional, 2 minutes)
+1. **Indicators.** [Income and employment are shares: people who receive certain benefits, divided by all people at risk.]{C80} [Only the scores of these two domains can be compared by their size.]{C72} The other domains combine many kinds of indicators. [The health domain consists of premature deaths, health-related benefits, emergency admissions and mental health.]{C19}
+2. **Small numbers.** [The value of a small area is moved towards the average of similar areas in the same local authority. The less reliable it is, the further it moves (shrinkage).]{C79}
+3. **Domains.** [In three parts of the index, among them health and crime, a factor analysis weights the indicators. Elsewhere, the indicators of a part count equally.]{C80}
+4. **Ranks.** [The areas are ranked within each domain, and the deprived end is stretched. The index separates the less deprived areas less well.]{C13}
+5. **Index.** The transformed domains are added with the weights of the table. The sum is the score, and its order gives the ranks and the tenths.
+:::
+
+## Reading scores, ranks and fifths {#reading}
+
+**In one year.** A GISD score of 0.6 is not twice the deprivation of 0.3: 0 only marks the least deprived district. [Ranks tell which of two areas is more deprived and not by how much. Rank 1,000 is not half as deprived as rank 500.]{C20} [An area close to a cut-off could just as well belong to the next group.]{C25} A fifth of the areas need not be a fifth of the people: [the least deprived fifth of the German districts holds 24 per cent of the population.]{C66}
+
+**Over time.** [The GISD is rescaled every year. A score shows the position between the least and the most deprived region of that year, so a lower score need not mean less deprivation.]{C22} [An English area, too, can improve and still move to a more deprived rank.]{C23} For a trend, look at the indicators themselves.
+
+**Between countries.** [Indicators, years and sizes of areas differ, so scores and fifths of two countries cannot be compared directly.]{C24}
+
+## From places to people {#people}
+
+Back to the check-ups. [The English index counts people as income deprived if they depend on means-tested benefits, whether they are out of work or have low earnings.]{C38} [The figure shows their share in each fifth of the small areas, sorted by the whole index. Every fifth has about the same number of residents.]{C26}
+
+![Five bars of the same length, one for each fifth of the small areas in England. Income deprived are 47.9 per cent of the residents in the most deprived fifth, 28.9 in the second, 18.5 in the third, 12.5 in the fourth and 7.3 per cent in the least deprived fifth.](figures/fifths.svg)
+
+:::check
+What share of all income deprived people lives in the most deprived fifth?
++++
+The fifths have the same size, so the percentages can be added like numbers of people: 47.9 + 28.9 + 18.5 + 12.5 + 7.3 = 115.1. The most deprived fifth contributes 47.9 / 115.1 = 42 per cent.
+
+The team reaches about two fifths of the people with low incomes, as far as benefits measure them. The other three fifths live elsewhere, and about half of the people it invites are not income deprived.
+:::
+
+[Many people who are not deprived live in very deprived areas, and many deprived people live elsewhere. The index is therefore unsuitable for selecting individuals.]{C27} The mix also hides who is affected. Two invented districts of 100 adults:
+
+| District | Low income | Smokers |
+| :-- | --: | --: |
+| A | 20 | 10 |
+| B | 40 | 20 |
+
+:::check
+B has more low incomes and more smokers. Is it possible that nobody with a low income smokes?
++++
+Yes. The 10 smokers in A can all be among the 80 adults without a low income, and the 20 in B among the other 60.
+:::
+
+[The ecological fallacy is to conclude that an association between areas must also exist among individuals.]{C28} It may exist, and data on areas cannot show it. [Smaller areas are more alike inside, and the coarser the areas, the more health inequalities are underestimated.]{C29} [Within large cities, the GISD cannot tell neighbourhoods apart.]{C39} [Postcodes do not help, because their values are derived from the municipality.]{C64}
+
+:::pitfall The district becomes a personal income
+A survey has no question on income. The analysis adds the GISD fifth of the home district, and the paper says: "People with low incomes smoke more." Write what was measured: "people living in the most deprived fifth of districts".
+:::
+
+## Choosing an index {#choosing}
+
+1. **Level.** A stand-in starts with the smallest areas. With the GISD, districts (Kreise) lose little: [their municipalities differ in three of nine indicators only]{C65}, and [the scores of both levels have a correlation of 0.97. Still, one in six people would change their fifth.]{C82}
+2. **Content.** [The authors of the GISD prefer purely socioeconomic indicators for explaining health. Indices with more domains, they add, show the need for care better.]{C68}
+3. **Time.** To explain an outcome, take data from before. To describe a gap, take the same years.
+4. **Overlap.** Check whether the index contains the outcome. [If an index with a health domain explains health, causes and consequences are mixed.]{C31} Two studies disagree on how much that matters.
+
+:::formal Does the health domain matter? Two studies (optional, 2 minutes)
+- [In most cases, Mohammed and colleagues advise leaving out the domains that are related to the outcome.]{C32} [In Wales, the odds ratio for diabetes between the outer fifths was 1.93 with the full index and 1.88 without the health domain. The income domain alone gave 1.97. It moved 30 per cent of the areas to another fifth, against 9 per cent without the health domain.]{C76}
+- [Bradford and colleagues call the risk negligible. In Scotland, results with and without the health domain were almost the same, and they expect the choice of the measure and the size of the areas to matter more.]{C33}
+
+The direct test of an overlap is the same index without the domain. [For England, the research report describes how to calculate it]{C77}, [and so does the guidance for the Welsh index.]{C69} A single domain, such as income, changes the content of the index as well. Some ill health stays in both: [the domains employment and income also count people who receive benefits because an illness keeps them from work.]{C78}
+:::
+
+:::example A choice and its justification
+A team studies emergency admissions for heart failure in England in 2026. The hospital data contain no incomes. Its methods section:
+
+"We gave each patient the fifth of the home neighbourhood in the income domain of the Index of Multiple Deprivation 2025, with 1 for the most deprived, as a stand-in for the missing social position. [Its data are from March 2024]{C70}, before the admissions. The full index contains emergency admissions, which are our outcome. In a second analysis, we use it without its health domain. The results compare people by where they live. They do not show the effect of a person's own income."
+:::
+
+:::check
+Two teams in Germany use data of 2019. One has a survey with personal incomes and asks whether the place matters for depression. The other asks where older people will need the most support. GISD or GIMD?
++++
+Depression: the team first says what about the place could matter. The GISD covers education, work and income. The GIMD adds security, environment and social capital.
+
+Support: the GIMD can fit better, because more domains show the need for care. Its edition for 2015 is older than the data, so the team asks for a newer one.
+:::
+
+## What a report needs {#summary}
+
+1. The index with its release and year, the size of the areas, and its job in the study
+2. The domains, the scale, the weights, and any overlap with the outcome
+3. The direction, and whether a fifth means a fifth of the areas or of the people
+4. Words that fit the data, such as "people living in deprived districts"
+5. The result with another index, domain or weighting
+
+Take the methods section of your last paper with an index. What was its job, and which of the five points are missing?

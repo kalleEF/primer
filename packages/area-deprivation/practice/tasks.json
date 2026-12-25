@@ -1,0 +1,214 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "double-income",
+      "title": "Income counts twice",
+      "goal": "G1",
+      "hints": [
+        "The index is a sum of three domain scores. What does it mean for one summand if it counts twice?",
+        "Write the weighted sum with the names of the three columns. The fifths of the new sum follow the line above, with the new column in place of equal.",
+        "A parallel case with a double weight for education would start with 2 * education + employment."
+      ],
+      "checks": [
+        {
+          "label": "Income twice in Gelsenkirchen",
+          "value": "wide[district == \"05513\", income_twice]",
+          "needs": "a table `wide` with the columns `district` and `income_twice`",
+          "expected": 3.8123,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 3.7744,
+              "feedback": "Education has the double weight here. Multiply the column income by 2."
+            },
+            {
+              "value": 3.8623,
+              "feedback": "Employment has the double weight here. Multiply the column income by 2."
+            },
+            {
+              "value": 2.8622,
+              "feedback": "This is the sum with equal weights. Multiply the column income by 2."
+            },
+            {
+              "value": 0.9531,
+              "feedback": "You divided the sum by the weights. This is a fine weighted mean and gives the same order of districts. The task asks for the sum."
+            }
+          ]
+        },
+        {
+          "label": "Districts that change their fifth",
+          "value": "changed",
+          "needs": "a number `changed`",
+          "expected": 50,
+          "tolerance": 0.5,
+          "slips": [
+            {
+              "value": 82,
+              "feedback": "This is the result for a double weight of education. The colleague wants income to count twice."
+            },
+            {
+              "value": 52,
+              "feedback": "This is the result for a double weight of employment. The colleague wants income to count twice."
+            },
+            {
+              "value": 0,
+              "feedback": "Both fifths are the same. The second one has to use the column income_twice."
+            },
+            {
+              "value": 148,
+              "feedback": "This is the result if only income counts. The other two domains stay in the sum."
+            },
+            {
+              "value": 334,
+              "feedback": "The order is turned round: frank() starts with the lowest value, so the most deprived districts get the highest ranks without a minus sign."
+            }
+          ]
+        }
+      ],
+      "explanation": "Fifty districts, one in eight, change their fifth: 25 move up and 25 down, each by one step. The indicators, the data and the method are the same, and only one judgement has changed. The outer fifths change less: six districts leave the most deprived fifth, and six others enter it. The effect is limited because the three domains go together: where incomes are low, education and employment are often worse as well. A sentence for a paper: \"In a sensitivity analysis, we gave income a double weight. One in eight districts changed its fifth, and we repeated the main analysis with these fifths.\"\n\nWhy no weight is neutral stands in the section \"Weights are decisions\" of the explainer.",
+      "claims": [
+        "C9",
+        "C25"
+      ]
+    },
+    {
+      "chunk": "reach",
+      "title": "Who is reached?",
+      "goal": "G4",
+      "hints": [
+        "A share needs the unemployed people of one fifth and the unemployed people of the whole country.",
+        "Within a column, sum(unemployed) adds up all five rows of the table. The line for share_population shows the pattern.",
+        "For the rate, divide the unemployed people of the fifth by its residents of working age, and multiply by 100."
+      ],
+      "checks": [
+        {
+          "label": "Share of the unemployed in fifth 5",
+          "value": "reach[gisd_fifth == 5, share_unemployed]",
+          "needs": "a table `reach` with the columns `gisd_fifth` and `share_unemployed`",
+          "expected": 0.219023,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 21.9023,
+              "feedback": "The size is right, in per cent. The column for the population contains shares, so leave out the factor 100 here."
+            },
+            {
+              "value": 0.065653,
+              "feedback": "This is the share of unemployed people among the residents of working age in this fifth. The question asks for their share of all unemployed people in Germany."
+            },
+            {
+              "value": 0.040867,
+              "feedback": "This divides by the population of the fifth. Divide by all unemployed people of the country."
+            },
+            {
+              "value": 0.155287,
+              "feedback": "This is the share of the population. Take the unemployed people in both places."
+            }
+          ]
+        },
+        {
+          "label": "Rate in fifth 5",
+          "value": "reach[gisd_fifth == 5, rate]",
+          "needs": "a table `reach` with the columns `gisd_fifth` and `rate`",
+          "expected": 6.565349,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": 0.065653,
+              "feedback": "The size is right, as a share. Multiply by 100."
+            },
+            {
+              "value": 4.086741,
+              "feedback": "You divided by the whole population, with children and pensioners. The rate refers to the residents of working age."
+            }
+          ]
+        }
+      ],
+      "explanation": "The programme can reach 22 per cent of all unemployed people. The most deprived fifth contains 16 per cent of the population, so unemployed people are more frequent there, with 6.6 per 100 residents of working age. Yet 20 per cent of all unemployed people live in the least deprived fifth, with a rate of 3.6, because this fifth contains large cities and 24 per cent of the population. A fifth of the districts is not a fifth of the people. In England, the most deprived fifth contains two fifths of the income deprived people. One likely reason is the size of the areas: 1,500 residents are more alike than the 160,000 in an average district of the most deprived fifth here. The measures differ as well, so the two numbers cannot be compared strictly.\n\nThe same step from areas to people, for England, stands in the section \"From places to people\" of the explainer.",
+      "claims": [
+        "C2",
+        "C26",
+        "C27",
+        "C29"
+      ]
+    },
+    {
+      "chunk": "other-scale",
+      "title": "Another scale, without a template",
+      "goal": "G1",
+      "hints": [
+        "Go back to the section on one scale and the section on one index. Which line contains the z-score, and which lines use it?",
+        "frank(value) gives the rank from the lowest value upwards. With by = indicator, each indicator gets ranks of its own. After that, the mean of z becomes the mean of your new column.",
+        "The table for the domains starts like this: ranked <- long[, .(mean_rank = mean(rank_value)), by = .(district, domain)], if your column is called rank_value. For step 4, count inside the join: by_rank[index, on = \"district\", sum(fifth != i.fifth)]. The prefix i. stands for the columns of the second table, index."
+      ],
+      "checks": [
+        {
+          "label": "Sum of the domains in Gelsenkirchen",
+          "value": "by_rank[district == \"05513\", total]",
+          "needs": "a table `by_rank` with the columns `district` and `total`",
+          "expected": 2.777373,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.222627,
+              "feedback": "The direction is turned round. frank(value) without a minus sign gives the highest rank to the highest value, and the highest value means most deprivation."
+            },
+            {
+              "value": 2.862216,
+              "feedback": "This is the sum from the z-scores. Take the mean of the ranks in the second step."
+            },
+            {
+              "value": 1063.166667,
+              "feedback": "The domains still consist of ranks from 1 to 400. Bring each one to the scale from 0 to 1, as in the section on one index."
+            },
+            {
+              "value": 2.740219,
+              "feedback": "These ranks mix all nine indicators, whose units differ. Add by = indicator."
+            },
+            {
+              "value": 0.925791,
+              "feedback": "This is the mean of the three domains. It gives the same order of districts. The plan asks for their sum."
+            }
+          ]
+        },
+        {
+          "label": "Districts that change their fifth",
+          "value": "moved",
+          "needs": "a number `moved`",
+          "expected": 67,
+          "tolerance": 0.5,
+          "slips": [
+            {
+              "value": 0,
+              "feedback": "Both fifths come from the same scores. Compare the fifths of `by_rank` with those of `index`."
+            },
+            {
+              "value": 332,
+              "feedback": "The direction is turned round: high ranks have to mean much deprivation, in the indicators and in the fifths."
+            },
+            {
+              "value": 333,
+              "feedback": "This is the number of districts that stay in their fifth. Count those whose fifths differ."
+            },
+            {
+              "value": 18,
+              "feedback": "This is the result if the indicators run from 0 to 1. The task asks for ranks."
+            },
+            {
+              "value": 42,
+              "feedback": "This is the result if the three domains are ranked. The task asks for ranks of the nine indicators."
+            }
+          ]
+        }
+      ],
+      "explanation": "With ranks, 67 districts, one in six, change their fifth. This is more than with the double weight for income. Frankfurt moves most, from rank 58 to rank 165 in the order from the least deprived district upwards. Its share of employees with a degree and its earnings lie three standard deviations above the mean. The z-score counts this whole distance and lets it make up for much else. As a rank, Frankfurt is only the ninth and the fifth of 400.\n\nBoth scales can be defended. Z-scores fit if distances matter and no single value dominates. Ranks fit if single extreme values should not decide. What counts in a paper is the reason, together with a test of the other scale. The three scales stand side by side in the section \"Building an index step by step\" of the explainer.",
+      "claims": [
+        "C6",
+        "C8"
+      ]
+    }
+  ]
+}

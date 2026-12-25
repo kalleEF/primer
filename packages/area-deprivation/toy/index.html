@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indices of area deprivation: toy example</title>
+<style>
+/* ---------- Shell: colours and type of the Primer application ---------- */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --desk: #e4e9f0; --ink: #1b2c4f; --ink-soft: #51607c;
+  --rule: #c9d3e1; --rule-strong: #74829b;
+  --pen: #2446c8; --on-pen: #ffffff; --pen-soft: #e8edfb;
+  --mark: #2446c8; --other: #74829b;
+  --right: #1a7350; --right-soft: #e2f2ea;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20312b; --desk: #17251f; --ink: #eef3ed; --ink-soft: #b5c4bb;
+  --rule: #41574e; --rule-strong: #7d9488;
+  --pen: #a8c6ff; --on-pen: #17251f; --pen-soft: #2c4048;
+  --mark: #6e9bf5; --other: #7d9488;
+  --right: #86dab3; --right-soft: #264b3c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2px; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.5 "Segoe UI", "Fira Sans", system-ui, sans-serif;
+}
+[hidden] { display: none !important; }
+h2, h3, p, ol, fieldset { margin: 0; padding: 0; border: 0; }
+h2 { font-size: 1.15rem; line-height: 1.3; }
+h3 { font-size: 1rem; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; border-bottom: 1px solid var(--rule); }
+.tabs button {
+  padding: 0.4rem 0 0.5rem; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--ink-soft); cursor: pointer;
+}
+.tabs button[aria-selected="true"] { border-color: var(--pen); color: var(--ink); font-weight: 600; }
+.tabs .tried::after { content: " ✓"; color: var(--right); }
+
+.task { padding: 1.1rem 0 0.4rem; max-width: 46rem; min-height: 9.5rem; }
+.task p { margin-top: 0.35rem; }
+.task fieldset { margin-top: 0.8rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 0.7rem; }
+.choices label {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer;
+}
+.choices label:has(input:checked) { border-color: var(--pen); background: var(--pen-soft); }
+.choices input { accent-color: var(--pen); margin: 0; }
+.button {
+  padding: 0.45rem 0.95rem; border: 1px solid var(--rule-strong); border-radius: 6px;
+  background: var(--paper); cursor: pointer;
+}
+.button.primary { border-color: var(--pen); background: var(--pen); color: var(--on-pen); font-weight: 600; }
+.button:disabled { opacity: 0.5; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; }
+.soft { color: var(--ink-soft); }
+
+.figures { display: flex; flex-wrap: wrap; gap: 1.4rem 2.4rem; margin-top: 1rem; }
+.figures > div { flex: 1 1 19rem; min-width: 0; max-width: 27rem; }
+svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; overflow: visible; }
+svg text { fill: var(--ink-soft); font-size: 13px; }
+svg .strong { fill: var(--ink); font-weight: 600; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--rule-strong); stroke-width: 1; }
+
+.values { width: 100%; max-width: 56rem; margin-top: 1.3rem; border-collapse: collapse; }
+.values th, .values td { padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.values th { font-weight: 600; }
+.values thead th { color: var(--ink-soft); font-weight: 400; }
+.values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
+.key.other { border: 2px solid var(--other); background: var(--paper); }
+.live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
+.live strong { font-size: 1.15rem; }
+
+.outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
+.outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
+.outcome:focus { outline: none; }
+.outcome p + p { margin-top: 0.5rem; }
+.challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
+.challenges .solved strong { color: var(--right); }
+/* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
+.challenges .comment { min-height: 3.1rem; }
+/* Only for screen readers */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Content: parts that only this example needs ---------- */
+/* The key of the legend shows how the figure draws both states */
+.key.other { width: 1.1rem; border: 1.5px dashed var(--ink); }
+.legend .key:not(.other), .values thead .key:not(.other) { display: none; }
+.legend > span:first-child:not(:last-child)::before { content: "Dashed line: "; }
+.legend > span:last-child:not(:first-child)::before { content: "Bars: "; }
+.live:not(:has(strong)) { display: none; }
+.sort { display: grid; gap: 0.2rem; margin-top: 0.9rem; }
+.sort input { width: 100%; margin: 0; accent-color: var(--pen); }
+.inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.2rem, 1fr)); gap: 0.6rem 1rem; margin-top: 0.5rem; }
+.inputs label { display: grid; gap: 0.15rem; font-size: 0.9rem; color: var(--ink-soft); }
+.inputs input { width: 100%; padding: 0.3rem 0.5rem; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.part-1 { fill: var(--mark); }
+.part-2 { fill: color-mix(in srgb, var(--mark) 55%, var(--paper)); }
+.part-3 { fill: color-mix(in srgb, var(--mark) 22%, var(--paper)); stroke: var(--mark); stroke-width: 1; }
+.before { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.people { fill: var(--ink-soft); }
+.parts { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin-top: 0.5rem; font-size: 0.9rem; color: var(--ink-soft); }
+.parts i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; border-radius: 2px; vertical-align: -1px; }
+.parts .one { background: var(--mark); }
+.parts .two { background: color-mix(in srgb, var(--mark) 55%, var(--paper)); }
+.parts .three { background: color-mix(in srgb, var(--mark) 22%, var(--paper)); border: 1px solid var(--mark); }
+@media (max-width: 40rem) { .values .meaning { display: none; } .values .number { width: auto; } }
+</style>
+</head>
+<body>
+
+<div class="tabs" role="tablist" aria-label="Experiments"></div>
+<div class="task" id="task" role="tabpanel"></div>
+
+<!-- ---------- Content: places for the figure and its controls ---------- -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3 id="scores-title">Deprivation score, 0 to 1</h3>
+    <svg id="scores" viewBox="0 0 400 268" role="img" aria-labelledby="scores-title scores-text"></svg>
+    <p class="unseen" id="scores-text"></p>
+    <div class="parts"><span><i class="one"></i>Unemployment</span><span><i class="two"></i>No certificate</span><span><i class="three"></i>Low income</span></div>
+    <label class="sort" for="times"><span>Unemployment counts <output id="times-value"></output></span>
+      <input id="times" type="range" min="0" max="6" step="0.25">
+    </label>
+  </div>
+  <div>
+    <h3 id="people-title">Unemployed people, in thousands</h3>
+    <svg id="people" viewBox="0 0 400 268" role="img" aria-labelledby="people-title people-text"></svg>
+    <p class="unseen" id="people-text"></p>
+    <p class="soft" id="reach"></p>
+    <h3 style="margin-top: 0.9rem">Unemployment, in per cent</h3>
+    <div class="inputs" id="inputs"></div>
+  </div>
+</div>
+<div class="actions" id="tools"></div>
+
+<!-- ---------- Shell: results for screen readers, and the table ---------- -->
+<p class="unseen" id="spoken" role="status"></p>
+<table class="values">
+  <thead><tr id="columns"></tr></thead>
+  <tbody id="values"></tbody>
+</table>
+
+<!-- ---------- Model: only the calculation. The R script contains the same steps. ---------- -->
+<script id="toy-model">
+globalThis.toyModel = {
+  // Unemployment in five districts, in per cent, and how many times it counts compared with each of the other two indicators
+  defaults: { port: 12, city: 8, rural: 4, town: 6, suburb: 2, times: 1 },
+
+  // Takes a state and returns named numbers. No other effects, no random numbers, no access to the page.
+  compute(state) {
+    const keys = ["port", "city", "rural", "town", "suburb"];
+    // The other two indicators are fixed, already between 0 (least deprived) and 1 (most deprived district)
+    const certificate = { port: 0.8, city: 0.4, rural: 1, town: 0.3, suburb: 0 };
+    const income = { port: 0.9, city: 0.4, rural: 1, town: 0.5, suburb: 0 };
+    // People of working age, in thousands
+    const people = { port: 100, city: 600, rural: 150, town: 200, suburb: 250 };
+    const values = keys.map((key) => state[key]);
+    const low = Math.min(...values), high = Math.max(...values);
+    const result = {}, unemployed = {};
+    let total = 0, first = keys[0];
+    for (const key of keys) {
+      // 0 for the lowest and 1 for the highest unemployment. Without a difference, the indicator says nothing.
+      const position = high > low ? (state[key] - low) / (high - low) : 0;
+      result[key] = (state.times * position + certificate[key] + income[key]) / (state.times + 2);
+      unemployed[key] = (state[key] / 100) * people[key];
+      total += unemployed[key];
+      if (result[key] > result[first] + 1e-9) first = key;
+    }
+    // Share of all unemployed people who live in the most deprived district
+    result.reach = total > 0 ? (100 * unemployed[first]) / total : 0;
+    return result;
+  },
+};
+</script>
+
+<!-- ---------- Content: experiments, figure and controls of this example ---------- -->
+<script>
+/* Names of the districts, in the order of the figure */
+const NAMES = { port: "Port city", city: "Big city", rural: "Rural district", town: "Small town", suburb: "Suburb" };
+const KEYS = Object.keys(NAMES);
+const PEOPLE = { port: 100, city: 600, rural: 150, town: 200, suburb: 250 };
+const CERTIFICATE = { port: 0.8, city: 0.4, rural: 1, town: 0.3, suburb: 0 };
+const INCOME = { port: 0.9, city: 0.4, rural: 1, town: 0.5, suburb: 0 };
+const rates = (port, city, rural, town, suburb, times = 1) => ({ port, city, rural, town, suburb, times });
+
+/* Explains the figure before the first experiment. The learner can also explore freely here. */
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "The five districts of the explainer. Each bar adds up three indicators, rescaled from 0 for the least to 1 for the most deprived district. The district with the longest bar has the highest score.",
+    "The second figure shows how many unemployed people live in each district, in thousands. The grey numbers are the people of working age. Try a few values, then start with the experiments.",
+  ],
+};
+
+const EXPERIMENTS = [
+  {
+    title: "Another weight",
+    text: "Until now, all three indicators count the same. A colleague argues that work matters most and lets unemployment count four times as much as each of the others. The data do not change.",
+    question: "Which district moves up in the ranking?",
+    options: ["Big city", "Rural district", "Small town", "No district, because the data stay the same"],
+    correct: 0,
+    button: "Count unemployment four times",
+    before: { now: rates(12, 8, 4, 6, 2) },
+    after: { now: rates(12, 8, 4, 6, 2, 4), other: rates(12, 8, 4, 6, 2), labels: ["Counts four times", "Counts once"] },
+    explanation: [
+      "The big city rises from 0.467 to 0.533 and moves up to rank 2. The rural district falls from 0.733 to 0.467, because low incomes and missing certificates now count less, and its unemployment is low.",
+      "Both rankings describe the same data. Whoever sets the weights decides which problem comes first, so a report names the weights and tests others.",
+    ],
+  },
+  {
+    title: "A new extreme",
+    text: "A shipyard closes. Unemployment in the port city rises from 12 to 22 per cent. The other four districts stay exactly as they are.",
+    question: "What happens to the score of the big city?",
+    options: ["It rises", "It stays the same", "It falls"],
+    correct: 2,
+    button: "Raise unemployment in the port city to 22 per cent",
+    before: { now: rates(12, 8, 4, 6, 2) },
+    after: { now: rates(22, 8, 4, 6, 2), other: rates(12, 8, 4, 6, 2), labels: ["After", "Before"] },
+    explanation: [
+      "The score of the big city falls from 0.467 to 0.367. Its 8 per cent used to lie at 0.6 of the way from the lowest to the highest value. Now the highest value is 22, and 8 per cent lies at 0.3.",
+      "Nothing has improved in the big city. A score between 0 and 1 says where a district stands between two extremes, so it can change because of them.",
+      "Each scale of the explainer reacts in its own way. As a z-score, the 8 per cent would fall from 0.42 to −0.05. As a rank, it would stay the second highest value. The R script calculates all three.",
+    ],
+  },
+  {
+    title: "Better everywhere",
+    text: "The economy recovers, and unemployment halves in every district. In the port city it falls from 12 to 6 per cent, in the suburb from 2 to 1.",
+    question: "What happens to the five scores?",
+    options: ["All fall", "The score of the port city falls, the others stay", "All stay the same", "All rise"],
+    correct: 2,
+    button: "Halve unemployment everywhere",
+    before: { now: rates(12, 8, 4, 6, 2) },
+    after: { now: rates(6, 4, 2, 3, 1), other: rates(12, 8, 4, 6, 2), labels: ["After", "Before"] },
+    explanation: [
+      "All five scores stay as they were, although half of the unemployed people have found work. The bars for unemployed people shrink to half their length, and the bars for the scores do not move.",
+      "The index is relative. It compares the districts of one year with each other. For a trend, look at the indicators themselves.",
+    ],
+  },
+  {
+    title: "Places and people",
+    text: "Some years later, 20 per cent are unemployed in the port city and 10 per cent in the big city. The region has money for one programme against unemployment. It chooses the district with the highest score, the port city.",
+    question: "What share of all unemployed people lives there?",
+    options: ["About one in five", "About one in three", "About half", "About two in three"],
+    correct: 0,
+    button: "Count the unemployed people",
+    hide: ["reach"],
+    before: { now: rates(20, 10, 4, 6, 2) },
+    after: { now: rates(20, 10, 4, 6, 2) },
+    explanation: [
+      "It is 19.4 per cent, 20 thousand of 103 thousand people. The big city has half the rate and six times as many people of working age, so 60 thousand unemployed people live there.",
+      "The most deprived place and the place where most people need help are often different. An index shows the first. The second needs numbers of people.",
+    ],
+  },
+];
+
+const LOWER = { port: 12, city: 8, rural: 4, town: 6, suburb: 2 };
+const round = (value) => Math.round(value * 1000) / 1000;
+const CHALLENGES = [
+  {
+    text: "Make the rural district the most deprived one. Change only the weight of unemployment.",
+    solved: (state, values) => KEYS.every((key) => state[key] === LOWER[key]) && KEYS.every((key) => key === "rural" || values.rural > values[key] + 0.0005),
+    comment: "The choice of indicators and weights helps to decide who comes first. A report should show how many areas change their group under other weights.",
+    example: rates(12, 8, 4, 6, 2, 0.25),
+  },
+  {
+    text: "Lower unemployment in all five districts without halving it, and keep all five scores as they were at the start.",
+    solved: (state, values) => state.times === 1 && KEYS.every((key) => state[key] < LOWER[key])
+      && !KEYS.every((key) => Math.abs(state[key] - LOWER[key] / 2) < 1e-9)
+      && KEYS.every((key) => round(values[key]) === round(toyModel.compute(toyModel.defaults)[key])),
+    comment: "The scores stay the same if every district improves by the same number of points or by the same percentage. They show positions and never the level.",
+    example: rates(11, 7, 3, 5, 1),
+  },
+  {
+    text: "Let the most deprived district contain at least half of all unemployed people.",
+    solved: (state, values) => Number(values.reach.toFixed(1)) >= 50,
+    comment: "This works if the most deprived district is large, or if its unemployment is far higher than elsewhere. Help for places reaches most people only if the problem is concentrated.",
+    example: rates(12, 24, 4, 6, 2, 4),
+  },
+];
+
+const share = (value) => `${value.toFixed(1)}%`;
+/* How often unemployment counts, in words */
+const often = (times) => (times === 0 ? "not at all" : times === 1 ? "once, like the others" : `${String(Number(times.toFixed(2)))} times`);
+
+/* The state in words. A tick says with which state a challenge was solved. */
+const inWords = (state) => `${KEYS.map((key) => Number(state[key].toFixed(1))).slice(0, -1).join(", ")} and ${Number(state.suburb.toFixed(1))} per cent, counted ${often(state.times).replace(", like the others", "")}`;
+
+/* Rows of the table: key in the model, name, meaning, optional format */
+const ROWS = [
+  ["port", "Score of the port city", "10% without a certificate, €1,700 per month"],
+  ["city", "Score of the big city", "6% and €2,200"],
+  ["rural", "Score of the rural district", "12% and €1,600"],
+  ["town", "Score of the small town", "5% and €2,100"],
+  ["suburb", "Score of the suburb", "2% and €2,600"],
+  ["reach", "Share of all unemployed people who live in the most deprived district", "In per cent of the unemployed people in all five districts", share],
+];
+
+/* Keys of the rows that also stand above the figure: the numbers that the open tab asks about */
+const WATCHED = [["port", "city"], ["city", "rural"], ["city"], ["port", "city"], ["reach"], ["rural", "reach"]];
+const LIVE = { includes: (key) => (WATCHED[current] ?? []).includes(key) };
+
+function buildControls() {
+  document.getElementById("times").addEventListener("input", (event) => change({ times: Number(event.target.value) }));
+  document.getElementById("inputs").replaceChildren(...KEYS.map((key) =>
+    element("label", {}, NAMES[key], element("input", {
+      id: `rate-${key}`, type: "number", min: 0, max: 100, step: 1,
+      oninput: (event) => {
+        const value = Number(event.target.value);
+        if (event.target.value !== "" && Number.isFinite(value)) change({ [key]: Math.min(100, Math.max(0, value)) });
+      },
+      onblur: () => refresh(),
+    }))));
+  document.getElementById("tools").replaceChildren(
+    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
+  );
+}
+
+/* The three parts of a score, in the order of the bar */
+function partsOf(state, key) {
+  const values = KEYS.map((name) => state[name]), low = Math.min(...values), high = Math.max(...values);
+  const position = high > low ? (state[key] - low) / (high - low) : 0;
+  return [state.times * position, CERTIFICATE[key], INCOME[key]].map((part) => part / (state.times + 2));
+}
+
+/* Draws one view: `view.now`, and `view.other` if there is a comparison. */
+function drawFigure(view) {
+  const results = toyModel.compute(view.now), others = view.other ? toyModel.compute(view.other) : null;
+  const order = [...KEYS].sort((a, b) => results[b] - results[a]);
+  const rank = Object.fromEntries(order.map((key, index) => [key, index + 1]));
+  const x = (value) => 112 + value * 240, y = (index) => 12 + index * 46;
+  const parts = [];
+  for (const tick of [0, 0.25, 0.5, 0.75, 1]) {
+    parts.push(draw("line", { class: tick === 0 ? "axis" : "grid", x1: x(tick), x2: x(tick), y1: 4, y2: 240 }));
+    parts.push(draw("text", { x: x(tick), y: 258, "text-anchor": "middle" }, `${tick}`));
+  }
+  KEYS.forEach((key, index) => {
+    parts.push(draw("text", { class: "strong", x: 104, y: y(index) + 14, "text-anchor": "end" }, NAMES[key]));
+    parts.push(draw("text", { x: 104, y: y(index) + 30, "text-anchor": "end" }, `rank ${rank[key]}`));
+    let from = 0;
+    partsOf(view.now, key).forEach((part, number) => {
+      parts.push(draw("rect", { class: `part-${number + 1}`, x: x(from), y: y(index), width: Math.max(0, part * 240), height: 26 }));
+      from += part;
+    });
+    if (others) parts.push(draw("rect", { class: "before", x: x(0), y: y(index) - 3, width: Math.max(0, others[key] * 240), height: 32 }));
+    parts.push(draw("text", { class: "strong", x: x(Math.max(results[key], others ? others[key] : 0)) + 8, y: y(index) + 18 }, results[key].toFixed(3)));
+  });
+  document.getElementById("scores").replaceChildren(...parts);
+  document.getElementById("scores-text").textContent = `Scores with their three parts. ${order.map((key) => {
+    const [unemployment, certificate, income] = partsOf(view.now, key).map((part) => part.toFixed(3));
+    return `${NAMES[key]} ${results[key].toFixed(3)}: unemployment ${unemployment}, no certificate ${certificate}, low income ${income}`;
+  }).join(". ")}.`;
+
+  const unemployed = Object.fromEntries(KEYS.map((key) => [key, (view.now[key] / 100) * PEOPLE[key]]));
+  const before = view.other ? Object.fromEntries(KEYS.map((key) => [key, (view.other[key] / 100) * PEOPLE[key]])) : null;
+  const hidden = secret("reach");
+  const most = Math.max(50, ...Object.values(unemployed), ...(before ? Object.values(before) : []));
+  const step = most <= 50 ? 10 : most <= 100 ? 20 : most <= 250 ? 50 : 100, end = Math.ceil(most / step) * step;
+  const px = (value) => 112 + (value / end) * 240;
+  const bars = [];
+  for (let tick = 0; tick <= end; tick += step) {
+    bars.push(draw("line", { class: tick === 0 ? "axis" : "grid", x1: px(tick), x2: px(tick), y1: 4, y2: 240 }));
+    bars.push(draw("text", { x: px(tick), y: 258, "text-anchor": "middle" }, `${tick}`));
+  }
+  KEYS.forEach((key, index) => {
+    bars.push(draw("text", { class: "strong", x: 104, y: y(index) + 14, "text-anchor": "end" }, NAMES[key]));
+    bars.push(draw("text", { x: 104, y: y(index) + 30, "text-anchor": "end" }, `of ${PEOPLE[key]}`));
+    if (hidden) return;
+    bars.push(draw("rect", { class: "people", x: px(0), y: y(index), width: px(unemployed[key]) - px(0), height: 26 }));
+    if (before) bars.push(draw("rect", { class: "before", x: px(0), y: y(index) - 3, width: px(before[key]) - px(0), height: 32 }));
+    bars.push(draw("text", { class: "strong", x: px(Math.max(unemployed[key], before ? before[key] : 0)) + 8, y: y(index) + 18 }, Number(unemployed[key].toFixed(1)).toString()));
+  });
+  if (hidden) bars.push(draw("text", { x: 232, y: 124, "text-anchor": "middle" }, "Predict first"));
+  document.getElementById("people").replaceChildren(...bars);
+  document.getElementById("people-text").textContent = hidden ? "The numbers appear after your prediction."
+    : `Unemployed people in thousands: ${KEYS.map((key) => `${NAMES[key]} ${Number(unemployed[key].toFixed(1))} of ${PEOPLE[key]}`).join(", ")}.`;
+  document.getElementById("reach").textContent = hidden ? "The grey numbers are people of working age, in thousands."
+    : `The most deprived district, ${NAMES[order[0]].toLowerCase()}, contains ${results.reach.toFixed(1)} per cent of all unemployed people.`;
+
+  const slider = document.getElementById("times");
+  slider.value = view.now.times;
+  slider.disabled = locked();
+  slider.setAttribute("aria-valuetext", often(view.now.times));
+  document.getElementById("times-value").textContent = often(view.now.times);
+  for (const key of KEYS) {
+    const input = document.getElementById(`rate-${key}`);
+    if (document.activeElement !== input || locked()) input.value = Number(view.now[key].toFixed(1));
+    input.disabled = locked();
+  }
+  for (const button of document.querySelectorAll("#tools button")) button.hidden = locked();
+}
+</script>
+
+<!-- ---------- Shell: tabs, predictions, table, transition and messages. Keep as it is. ---------- -->
+<script>
+/* Creates an HTML element. Attributes starting with "on" become listeners. */
+function element(name, attributes = {}, ...children) {
+  const node = document.createElement(name);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value === true) node.setAttribute(key, "");
+    else if (value !== false && value !== null) node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+/* Creates an SVG element */
+function draw(name, attributes = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+const LAST = EXPERIMENTS.length + 1; // tab with the challenges
+let current = 0; // tab: 0 is the introduction
+let held = false; // true while the learner holds a bar or a slider
+let view = { now: { ...toyModel.defaults } }; // what the figure shows
+const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
+const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
+
+const now = () => view.now;
+/* The experiment on screen, or undefined in the introduction and the challenges */
+const experiment = () => EXPERIMENTS[current - 1];
+/* Before the first try of an experiment the controls rest, so that the prediction comes first */
+const locked = () => experiment() !== undefined && !progress[current - 1].tried;
+
+/* The learner moves a control */
+function change(part) {
+  view = { ...view, now: { ...view.now, ...part } };
+  refresh();
+}
+
+/* Moves smoothly to another view. Only numbers are animated. */
+let movement = null;
+function show(target) {
+  const run = (movement = {});
+  const from = view.now, start = performance.now();
+  const texts = Object.keys(target.now).some((key) => typeof target.now[key] !== "number" && target.now[key] !== from[key]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || texts || document.hidden;
+  view = target;
+  if (still) return refresh();
+  const step = (time) => {
+    if (run !== movement) return;
+    const part = Math.min(1, Math.max(0, (time - start) / 600));
+    if (part === 1) return refresh();
+    const eased = part * part * (3 - 2 * part);
+    const between = Object.fromEntries(Object.entries(target.now).map(([key, value]) =>
+      [key, typeof value === "number" ? from[key] + (value - from[key]) * eased : value]));
+    drawFigure({ ...target, now: between });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Shows the view as it is and ends a movement */
+let pause = 0;
+function refresh() {
+  movement = null;
+  drawFigure(view);
+  drawLegend();
+  drawLive();
+  drawTable();
+  report();
+  clearTimeout(pause);
+  pause = setTimeout(rest, 1000);
+}
+
+/* A held control is not at rest: a tick would move the figure away under the pointer. Letting go
+   starts the second again. */
+addEventListener("pointerdown", () => { held = true; }, true);
+for (const end of ["pointerup", "pointercancel"]) {
+  addEventListener(end, () => {
+    held = false;
+    clearTimeout(pause);
+    pause = setTimeout(rest, 1000);
+  }, true);
+}
+
+/* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
+document.addEventListener("focusin", (event) => {
+  if (movement && event.target.matches("input")) refresh();
+});
+
+function number(value) {
+  return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";
+}
+
+/* Values that would give the answer away stay hidden until the learner has made a prediction */
+const secret = (key) => locked() && (experiment().hide ?? []).includes(key);
+
+/* Names what the figure shows. A second distribution is drawn as an outline. */
+function drawLegend() {
+  const legend = document.getElementById("legend");
+  const [first, second] = view.labels ?? [];
+  legend.hidden = !first;
+  legend.replaceChildren(
+    ...(view.other ? [element("span", {}, element("span", { class: "key other" }), second)] : []),
+    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), first ?? ""),
+  );
+}
+
+/* With a comparison, the results belong to one of two states, so its name stands in front of them */
+const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
+
+/* The main results stand above the figure, so that they can be watched while a control moves */
+function drawLive() {
+  const results = toyModel.compute(view.now);
+  document.getElementById("live").replaceChildren(
+    ...(view.other ? [element("span", {}, nameOfView())] : []),
+    ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+      element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
+  );
+}
+
+function drawTable() {
+  const [first, second] = view.labels ?? ["Value", ""];
+  const both = Boolean(view.other);
+  const results = toyModel.compute(view.now), others = both ? toyModel.compute(view.other) : {};
+  document.getElementById("columns").replaceChildren(
+    element("th", { scope: "col" }, "Quantity"),
+    ...(both ? [element("th", { scope: "col", class: "number" }, element("span", { class: "key other" }), second)] : []),
+    element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: "background: var(--mark)" })] : []), first),
+    element("th", { scope: "col", class: "meaning", style: "padding-left: 1.6rem" }, "Meaning"),
+  );
+  document.getElementById("values").replaceChildren(...ROWS.map(([key, name, meaning, format = number]) =>
+    element("tr", {},
+      element("th", { scope: "row" }, name),
+      ...(both ? [element("td", { class: "number" }, format(others[key]))] : []),
+      element("td", { class: "number" }, secret(key) ? "?" : format(results[key])),
+      element("td", { class: "meaning soft", style: "padding-left: 1.6rem" }, meaning),
+    ),
+  ));
+}
+
+function openTab(index) {
+  current = index;
+  drawTabs();
+  drawTask();
+  if (experiment()) show(progress[index - 1].tried ? experiment().after : experiment().before);
+  else show({ now: { ...toyModel.defaults } });
+}
+
+/* The button below the figure leads back to what the text above describes */
+function restart() {
+  show(experiment() ? experiment().after : { now: { ...toyModel.defaults } });
+}
+
+/* Opens a tab from a button. The keyboard goes on with the new tab. */
+function goTo(index) {
+  openTab(index);
+  document.querySelector('.tabs [aria-selected="true"]').focus();
+}
+
+function drawTabs() {
+  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((entry, index) => `${index + 1} ${entry.title}`), "Your turn"];
+  const done = (index) => (index === LAST ? solved.every(Boolean) : index > 0 && progress[index - 1].tried);
+  document.querySelector(".tabs").replaceChildren(...names.map((name, index) =>
+    element("button", {
+      type: "button", role: "tab", "aria-selected": String(index === current), "aria-controls": "task",
+      tabindex: index === current ? 0 : -1, class: done(index) ? "tried" : null,
+      onclick: () => openTab(index),
+      onkeydown: (event) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (move) goTo((index + move + names.length) % names.length);
+      },
+    }, name),
+  ));
+}
+
+function drawTask() {
+  const task = document.getElementById("task");
+  document.getElementById("restart").textContent = experiment() ? "Back to the experiment" : "Start values";
+  // Solved challenges are read out while the learner works on the figure
+  task.setAttribute("aria-live", current === LAST ? "polite" : "off");
+  if (current === 0) {
+    task.replaceChildren(
+      ...INTRODUCTION.text.map((text) => element("p", {}, text)),
+      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => goTo(1) }, "Go to the first experiment")),
+    );
+  } else if (current === LAST) {
+    task.replaceChildren(
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
+      element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
+        element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
+    );
+  } else {
+    task.replaceChildren(
+      element("p", {}, experiment().text),
+      progress[current - 1].tried ? outcome(experiment(), progress[current - 1]) : prediction(experiment(), progress[current - 1]),
+    );
+  }
+}
+
+/* Question and options. The button works as soon as an option is chosen. */
+function prediction(entry, state) {
+  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
+  return element("div", {},
+    element("fieldset", {},
+      element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
+      element("div", { class: "choices" }, ...entry.options.map((option, index) =>
+        element("label", {}, element("input", {
+          type: "radio", name: `prediction-${current}`, checked: state.prediction === index,
+          onchange: () => { state.prediction = index; start.disabled = false; report(); },
+        }), option),
+      )),
+    ),
+    element("div", { class: "actions" }, start),
+  );
+}
+
+/* The answer takes the place of the question, so that it appears where the learner looks */
+function outcome(entry, state) {
+  const right = state.prediction === entry.correct;
+  return element("div", { id: "outcome", class: right ? "outcome" : "outcome missed", tabindex: -1 },
+    element("p", {}, element("strong", {}, `${entry.question} ${entry.options[entry.correct]}.`), right ? " You predicted this." : ` You predicted: ${entry.options[state.prediction]}.`),
+    ...entry.explanation.map((text) => element("p", {}, text)),
+    element("div", { class: "actions" }, element("button", { type: "button", class: "button", onclick: () => goTo(current + 1) }, current + 1 < LAST ? "Next experiment" : "Your turn")),
+  );
+}
+
+function tryIt() {
+  progress[current - 1].tried = true;
+  drawTabs();
+  drawTask();
+  document.getElementById("outcome").focus({ preventScroll: true });
+  show(experiment().after);
+}
+
+/* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
+   compared with the figure. A value on the way to another one therefore does not count. */
+function rest() {
+  if (held) return;
+  const results = toyModel.compute(view.now);
+  const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
+  document.getElementById("spoken").textContent = nameOfView()
+    + rows.map(([key, name, , format = number]) => `${name} ${format(results[key])}`).join(", ");
+  if (current !== LAST) return;
+  const found = CHALLENGES.map((challenge, index) => !solved[index] && challenge.solved(view.now, results));
+  if (!found.includes(true)) return;
+  found.forEach((reached, index) => { if (reached) solved[index] = inWords(view.now); });
+  drawTabs();
+  drawTask();
+  report();
+}
+
+/* Tells the application what the learner sees */
+function report() {
+  const entry = experiment(), state = progress[current - 1];
+  const numbers = solved.flatMap((done, index) => (done ? [index + 1] : []));
+  const note = entry
+    ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
+    : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
+  const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
+  if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
+  parent.postMessage(message, "*");
+  parent.postMessage({ source: "primer-toy", type: "height", height: document.body.offsetHeight + 8 }, "*");
+}
+
+addEventListener("message", (event) => {
+  if (event.data?.source === "primer" && event.data.type === "theme") document.documentElement.dataset.theme = event.data.theme;
+});
+addEventListener("resize", report);
+buildControls();
+openTab(0);
+</script>
+</body>
+</html>

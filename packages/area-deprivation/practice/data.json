@@ -1,0 +1,91 @@
+{
+  "files": [
+    {
+      "file": "data/districts.csv",
+      "title": "Indicators and scores of the German Index of Socioeconomic Deprivation (GISD) for 400 districts, 2022, with two values of 2005",
+      "source": "S4",
+      "licence": "CC BY 4.0. Robert Koch Institute: German Index of Socioeconomic Deprivation (GISD), release 2026 v0.1. Indicators from INKAR, Federal Institute for Research on Building, Urban Affairs and Spatial Development (BBSR), edition 07/2025. Changes: selection, aggregation and new names, as described here.",
+      "retrieved": "2026-12-25",
+      "rows": 400,
+      "preparation": "From the repository of the Robert Koch Institute on GitHub, release 2026 v0.1. gisd_score, gisd_fifth and gisd_score_2005 come from GISD_Bund.tsv (rows of the type Kreis). The indicators come from the folder Rohdaten, without the corrections that the institute makes for inflation, school reforms, reporting and eastern Germany. Eight indicators are available for districts. unemployment was calculated from the numbers of unemployed people and of residents of working age. Income tax per resident is available for municipalities and was averaged with their population at the end of 2023. population is the sum of the municipalities. The column state was added from the first two digits of the code. Values were rounded to zero to three decimals.",
+      "variables": [
+        {
+          "name": "district",
+          "description": "Official code of the district (AGS, five digits), text"
+        },
+        {
+          "name": "name",
+          "description": "Name of the district"
+        },
+        {
+          "name": "state",
+          "description": "Federal state"
+        },
+        {
+          "name": "population",
+          "description": "Residents at the end of 2023, all ages"
+        },
+        {
+          "name": "working_age",
+          "description": "Residents of working age, 2022"
+        },
+        {
+          "name": "unemployed",
+          "description": "Registered unemployed people, 2022"
+        },
+        {
+          "name": "degree",
+          "description": "Employees living in the district with a university degree, per cent of all employees"
+        },
+        {
+          "name": "no_training",
+          "description": "Employees living in the district without vocational training, per cent of all employees"
+        },
+        {
+          "name": "no_certificate",
+          "description": "School leavers without a lower secondary certificate, per cent of all school leavers"
+        },
+        {
+          "name": "unemployment",
+          "description": "Unemployed people per 100 residents of working age"
+        },
+        {
+          "name": "employment",
+          "description": "Residents employed with German social insurance per 100 residents of working age. Among others, civil servants, self-employed people, people with a mini-job only and people who work abroad are missing"
+        },
+        {
+          "name": "earnings",
+          "description": "Gross earnings per employee and month at the place of work, euros"
+        },
+        {
+          "name": "income_tax",
+          "description": "The municipality's share of the income tax (15 per cent), per resident and year, euros"
+        },
+        {
+          "name": "household_income",
+          "description": "Mean disposable household income per resident and month, euros"
+        },
+        {
+          "name": "debt",
+          "description": "Private debtors per 100 adult residents, counted by the credit agency Creditreform"
+        },
+        {
+          "name": "gisd_score",
+          "description": "Published GISD score of 2022, from 0 (least) to 1 (most deprived)"
+        },
+        {
+          "name": "gisd_fifth",
+          "description": "Published fifth of the districts, 5 is the most deprived"
+        },
+        {
+          "name": "unemployment_2005",
+          "description": "Unemployed people per 100 residents of working age in 2005"
+        },
+        {
+          "name": "gisd_score_2005",
+          "description": "Published GISD score of 2005, from the same release"
+        }
+      ]
+    }
+  ]
+}

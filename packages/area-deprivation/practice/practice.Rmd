@@ -1,0 +1,401 @@
+---
+title: "Indices of area deprivation in practice"
+output: html_document
+---
+
+Which districts in Germany are the most deprived, and how much does the answer depend on the recipe? You will build an index for all 400 districts from nine published indicators and compare it with the published GISD. Then you change the weights and the scale, and count the people behind the areas. Plan 45 minutes. The last task takes ten of them and can wait.
+
+## The data {#data}
+
+[The Robert Koch Institute publishes the indicators of the GISD together with the index. They come from official statistics, except for the debtors, whom the credit agency Creditreform counts.]{.C50} The file contains one row per district for the year 2022. [These are the nine indicators:]{.C58}
+
+| Domain | Columns |
+| :-- | :-- |
+| Education | `degree`, `no_training`: employees with a university degree and without vocational training, per cent. `no_certificate`: school leavers without a certificate, per cent |
+| Employment | `unemployment`, `employment`: unemployed people and employees per 100 residents of working age. `earnings`: gross earnings per month at the place of work, euros |
+| Income | `income_tax`: the municipality's share of the income tax, euros per resident and year. `household_income`: euros per resident and month. `debt`: people with excessive debts per 100 adults |
+
+Further columns are the official code `district`, the `name`, the `state`, numbers of people (`population`, `working_age`, `unemployed`), the published index (`gisd_score`, `gisd_fifth`), and two values of 2005.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# Show four digits. The calculations keep full precision.
+options(digits = 4)
+
+# The code has five digits, such as 01001. Read as a number, it would lose its first zero, so
+# colClasses asks for text. encoding keeps the letters of names such as Lübeck.
+districts <- fread("data/districts.csv", colClasses = c(district = "character"),
+  encoding = "UTF-8")
+districts[, .(district, name, population, no_certificate, unemployment, household_income)]
+```
+
+[The smallest district has about 33,000 residents, the largest 3.7 million.]{.C36} In the index, each district counts once. When you count people, size matters.
+
+## One direction {#align}
+
+A high value has to mean more deprivation for every indicator. Five of the nine point the other way: a degree, employment, earnings, income tax and household income are good signs. [The three values in euros enter the official index as logarithms.]{.C59} With a logarithm, a gap of 10 per cent has the same size at low and at high incomes.
+
+The grammar of data.table is `table[rows, columns, by]`. `.()` collects columns in a new table.
+
+```{r align}
+# A minus sign turns an indicator round, and the new name says what a high value means.
+# log() takes the logarithm.
+aligned <- districts[, .(
+  district,
+  no_degree = -degree, no_training, no_certificate,
+  unemployment, no_job = -employment, low_earnings = -log(earnings),
+  low_tax = -log(income_tax), low_income = -log(household_income), debt
+)]
+aligned
+```
+
+## One scale {#scale}
+
+Per cent and logarithms of euros cannot be added. The z-score measures each value as distance from the mean, in standard deviations. It keeps the distances between the districts and gives every indicator the same spread. The finished domains then run from 0 to 1, so that each has the weight of one third.
+
+```{r scale}
+# melt() puts the nine columns below each other: one row per district and indicator
+long <- melt(aligned, id.vars = "district", variable.name = "indicator", value.name = "value")
+
+# := adds a column, and by repeats the calculation for each indicator
+long[, z := (value - mean(value)) / sd(value), by = indicator]
+
+# Check: every indicator now has the mean 0 and the standard deviation 1. The last two columns
+# show how far the most extreme districts lie from the mean.
+long[, .(mean = round(mean(z), 8), sd = sd(z), lowest = min(z), highest = max(z)),
+  by = indicator]
+```
+
+In four indicators, a district lies more than four standard deviations from the mean, such as Heidelberg with its many graduates.
+
+## Three domains, one index {#index}
+
+Your recipe: equal weights within each domain, each domain from 0 to 1, equal weights between the domains.
+
+::: check
+Which districts do you expect at the top and at the bottom of the finished index? Write down three of each.
++++
+Compare your list with the second output below.
+:::
+
+```{r domains}
+# Name the domain of each indicator. fcase() goes through the conditions from top to bottom.
+long[, domain := fcase(
+  indicator %in% c("no_degree", "no_training", "no_certificate"), "education",
+  indicator %in% c("unemployment", "no_job", "low_earnings"), "employment",
+  default = "income"
+)]
+
+# Equal weights within a domain: the mean of its three z-scores
+domains <- long[, .(mean_z = mean(z)), by = .(district, domain)]
+
+# Each domain from 0 for the least to 1 for the most deprived district
+domains[, score := (mean_z - min(mean_z)) / (max(mean_z) - min(mean_z)), by = domain]
+
+# Two examples: Kiel (01002) and the district of Göttingen (03159)
+domains[district %in% c("01002", "03159")]
+```
+
+```{r index}
+# Equal weights between the domains: add the three scores of each district
+index <- domains[, .(total = sum(score)), by = district]
+
+# From 0 to 1 again
+index[, score := (total - min(total)) / (max(total) - min(total))]
+
+# Fifths of the districts, 5 for the most deprived. frank() gives the rank from the lowest score
+# upwards, .N is the number of districts, and ceiling() rounds up.
+index[, fifth := ceiling(5 * frank(score) / .N)]
+
+# Add the name, the state and the published index
+index <- merge(index, districts[, .(district, name, state, gisd_score, gisd_fifth)],
+  by = "district")
+
+# The five most and the five least deprived districts
+index[order(-score), .(name, state, score, fifth, gisd_score)][c(1:5, 396:400)]
+```
+
+The five most deprived districts are western cities that have lost much of their old industry. [The authors of the GISD name such regions too, for example the Ruhr area, next to the rural north and northeast.]{.C63} The five least deprived ones lie in Bavaria, four of them in or near Munich.
+
+## Compare with the published index {#compare}
+
+::: check
+How many of the 400 districts will lie in the same fifth as in the published index? Write down a guess.
++++
+The next step counts them.
+:::
+
+```{r compare}
+# Correlation of both scores, and the number of districts in the same fifth
+index[, .(correlation = cor(score, gisd_score), same_fifth = sum(fifth == gisd_fifth))]
+
+# Rows: your fifth. Columns: the published fifth.
+index[, table(own = fifth, published = gisd_fifth)]
+```
+
+The correlation is 0.98, and still 84 districts, about one in five, lie in a neighbouring fifth.
+
+```{r ranks, fig.width=5, fig.height=5, fig.alt="Ranks of 400 districts in your index on the horizontal axis and in the published index on the vertical axis. The points follow the diagonal. Districts in eastern Germany, drawn as filled triangles, lie mostly above it, so the published index ranks them as more deprived."}
+# Ranks from 1 for the least to 400 for the most deprived district, the reverse of the English
+# ranks. `:=`() adds several columns at once, and its name needs the backticks.
+index[, `:=`(own_rank = frank(score), published_rank = frank(gisd_score))]
+
+# Codes from 11000 upwards belong to Berlin and the eastern states, as in the official index
+index[, east := as.integer(district) >= 11000]
+
+# Square plot (pty) with narrow margins (mar). pch is the symbol: 17 a filled triangle, 1 a circle.
+par(pty = "s", mar = c(4.5, 4.5, 1, 1))
+plot(index$own_rank, index$published_rank,
+  pch = ifelse(index$east, 17, 1), col = ifelse(index$east, "black", "grey50"),
+  xlab = "Rank in your index (400 = most deprived)",
+  ylab = "Rank in the published index")
+
+# The diagonal of equal ranks (intercept 0, slope 1), and dotted lines (lty = 3) between the fifths
+abline(0, 1)
+abline(v = c(80, 160, 240, 320), h = c(80, 160, 240, 320), lty = 3, col = "grey50")
+legend("topleft", legend = c("East", "West"), pch = c(17, 1), col = c("black", "grey50"))
+
+# Average change of the rank, published minus own. keyby works like by and sorts the result.
+index[, .(districts = .N, change = mean(published_rank - own_rank)), keyby = east]
+```
+
+On average, the published index ranks the 76 eastern districts 24 places closer to the most deprived end. [In eastern Germany, few employees lack vocational training, for historical reasons. The GISD therefore adds the mean difference between west and east to the eastern values.]{.C51} With this step, 332 districts lie in the same fifth. The rest comes from the weights within the domains. The code stands in `second_route.R`, which "Save a copy for RStudio" includes. The step contains a judgement: it assumes that this difference says nothing about deprivation.
+
+## Weights from the data {#pca}
+
+You gave equal weights. Do the indicators also have equal influence?
+
+```{r influence}
+# One row per district and indicator, with the score of its domain
+both <- merge(long, domains, by = c("district", "domain"))
+
+# How closely does each indicator go along with the score of its domain?
+both[, .(correlation = cor(z, score)), by = .(domain, indicator)]
+```
+
+They do not. Missing training (0.42) and low earnings (0.50) follow their domains least, because they hardly go along with the other two. [The GISD takes the weights within a domain from a principal component analysis.]{.C15}
+
+```{r correlations}
+# dcast() turns the long table back: one row per district, one column per indicator
+work <- dcast(long[domain == "employment"], district ~ indicator, value.var = "z")
+cor(work[, .(unemployment, no_job, low_earnings)])
+```
+
+::: check
+Which weight will the first component give to low earnings?
++++
+Almost none. Low earnings go along with neither unemployment nor missing jobs, and the component looks for indicators that move together.
+:::
+
+```{r weights}
+# prcomp() calculates the components. The first column of rotation holds the weights of the first.
+components <- prcomp(work[, .(unemployment, no_job, low_earnings)])
+
+# The sign of a component is arbitrary. sign() returns 1 or -1, and the multiplication gives
+# unemployment a positive weight, so that a high value of the component means more deprivation.
+turn <- sign(components$rotation["unemployment", 1])
+turn * components$rotation[, 1]
+
+# Correlation of each indicator with the first component. Reports often call it the loading.
+cor(work[, .(unemployment, no_job, low_earnings)], turn * components$x[, 1])[, 1]
+```
+
+Weights from the data depend on the data. Here, low earnings have a loading of −0.01, because large cities often combine high earnings with much unemployment. [In the official index, gross earnings have a loading of −0.80]{.C52}, so low earnings have +0.80. A report names the years and the areas behind its weights.
+
+::: check
+Why can the same indicator have two such different loadings?
++++
+[The official weights come from all municipalities over 20 years.]{.C52} There, a village counts as much as a city, so cities with high earnings and much unemployment hardly matter. [With the municipalities of 2022 alone, gross earnings already have a loading of −0.71, so low earnings have +0.71.]{.C83}
+:::
+
+## Over time {#time}
+
+The real-world example leaves a question open: have the districts moved further apart? [Between 2005 and 2022, unemployment in Germany fell from 8.9 to 4.6 per 100 residents of working age.]{.C62}
+
+```{r spread}
+# sum() of a condition counts the rows for which it is true: districts with less unemployment than
+# in 2005, and districts with a higher score
+districts[, .(less_unemployment = sum(unemployment < unemployment_2005),
+  higher_score = sum(gisd_score > gisd_score_2005))]
+
+# Standard deviation of unemployment across the districts in both years
+districts[, .(spread_2005 = sd(unemployment_2005), spread_2022 = sd(unemployment))]
+```
+
+Unemployment fell in all 400 districts, and in 159 of them the score rose. Both are true, because the score compares the districts of one year. In unemployment, the districts have moved closer together in percentage points, so this indicator does not support the first explanation of the growing gap in life expectancy. The other eight need the same check.
+
+## Tasks {#tasks}
+
+A colleague finds income more important than the other two domains and gives it a double weight. How many districts change their fifth?
+
+```{r double-income, exercise=TRUE, eval=FALSE}
+# One row per district and one column per domain
+wide <- dcast(domains, district ~ domain, value.var = "score")
+
+# The sum with equal weights, and the sum in which income counts twice
+wide[, equal := education + employment + income]
+wide[, income_twice := ____]
+
+# Fifths of both sums, 5 for the most deprived districts
+wide[, fifth_equal := ceiling(5 * frank(equal) / .N)]
+wide[, fifth_twice := ____]
+
+# Number of districts whose fifth changes
+changed <- wide[, sum(fifth_twice != fifth_equal)]
+changed
+```
+
+::: check
+A study compares the most with the least deprived fifth. How would you deal with this uncertainty in the paper?
++++
+Name the weights and the reason for them in the methods section. Repeat the main analysis with the other weights, and report whether the result holds.
+:::
+
+A programme against unemployment goes to the most deprived fifth of the districts. What share of all unemployed people in Germany can it reach? Make a guess, then complete the table.
+
+```{r reach, exercise=TRUE, eval=FALSE}
+# People in each fifth of the districts, from the published index
+reach <- districts[, .(
+  districts = .N,
+  population = sum(population),
+  working_age = sum(working_age),
+  unemployed = sum(unemployed)
+), keyby = gisd_fifth]
+
+# Share of the whole population, and share of all unemployed people
+reach[, share_population := population / sum(population)]
+reach[, share_unemployed := ____]
+
+# Unemployed people per 100 residents of working age
+reach[, rate := ____]
+reach
+```
+
+::: check
+What do you tell the ministry?
++++
+A possible answer: "The programme reaches the districts where unemployment is most common. Most unemployed people live elsewhere, so it needs a second way to reach them."
+:::
+
+The last task has no template. Build the index once more, with ranks in place of z-scores and everything else as before. How many districts change their fifth?
+
+```{r other-scale, exercise=TRUE, eval=FALSE}
+# Plan: 1. In `long`, the rank of each value within its indicator. A high rank means deprivation.
+#       2. The mean rank of each district in each domain, then from 0 to 1 within the domain.
+#       3. A table `by_rank` with the columns district, total (sum of the domains) and fifth.
+____
+
+#       4. The number of districts whose fifth differs from the one in `index`. This step is new:
+#          the join by_rank[index, on = "district"] puts both tables side by side. In it, fifth
+#          is the column of by_rank and i.fifth the one of index.
+moved <- ____
+moved
+```
+
+::: check
+Which scale would you defend in a paper? Write one sentence for the methods section.
++++
+A possible answer: "We used z-scores to keep the distances between the districts. With ranks, … of 400 districts changed their fifth, and our main result held."
+:::
+
+## Your own data {#own-data}
+
+The script links the GISD to any table with a column for the district, one row per person or per district. It comes on top of the 45 minutes. As delivered, it uses the scores of 2022. [The Robert Koch Institute offers other years and municipalities](https://github.com/robert-koch-institut/German_Index_of_Socioeconomic_Deprivation_GISD) in the file `GISD_Bund.tsv`, and three lines of the script show how to read it. To explain an outcome, take an earlier year. Leave `GISD_Bundesland.tsv` aside: [the scores in this file cannot be compared between states.]{.C74} For England, take file 7 of [the release of 2025](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025). [There, tenth 1 is the most deprived]{.C53}, and four lines of the script turn it round.
+
+As delivered, the outcome is unemployment. The strong gradient that you see is partly built in, because unemployment is one of the nine indicators. Check whether your own outcome is an indicator as well.
+
+```{r own-data, own_data=TRUE, eval=FALSE, fig.width=6, fig.height=5, fig.alt="One point per district: the deprivation score on the horizontal axis, the mean of the outcome on the vertical axis, and a straight line through the points."}
+# Tables
+library(data.table)
+
+# Replace the file and the names of the columns with your own
+my_file <- "data/districts.csv"
+my_district <- "district"
+my_outcome <- "unemployment"
+my_weight <- "population"
+
+# Read the three columns as text, so that no code loses its first zero, and give them short names
+own <- fread(my_file, select = c(my_district, my_outcome, my_weight), colClasses = "character")
+setnames(own, c("district", "outcome", "weight"))
+
+# No weights? Delete my_weight and "weight" in the two lines above, then write
+# own[, weight := 1] here.
+
+# Outcome and weight are numbers. A text such as "n/a" becomes NA with a warning.
+own[, `:=`(outcome = as.numeric(outcome), weight = as.numeric(weight))]
+
+# Spreadsheet programs often delete the first zero of a code. Districts have five digits,
+# municipalities eight. Add the zero where a digit is missing.
+own[nchar(district) %in% c(4, 7), district := paste0("0", district)]
+
+# Score and fifth of each district in 2022. The fifths refer to all 400 districts of Germany.
+published <- fread("data/districts.csv", select = c("district", "gisd_score", "gisd_fifth"),
+  colClasses = c(district = "character"))
+
+# Another year: download GISD_Bund.tsv, delete the signs # below, and change the year.
+# For municipalities, write "Gemeinde" in place of "Kreis".
+# published <- fread("GISD_Bund.tsv", colClasses = c(region_id = "character"))
+# published <- published[region_type == "Kreis" & year == 2018]
+# setnames(published, c("region_id", "gisd_5"), c("district", "gisd_fifth"))
+
+# England: read three columns of the CSV file, the code of the neighbourhood, and the score and the
+# tenth of the domain income. Its score is a share of people, so equal distances mean the same. The
+# score of the whole index is a sum of stretched ranks and contains health, see the explainer. Put
+# the names of the columns into the first line. Then the tenths become fifths with 5 for the most
+# deprived, and the score runs from 0 to 1.
+# published <- fread("file_7.csv", select = c("name of code", "name of score", "name of tenth"))
+# setnames(published, c("district", "gisd_score", "gisd_fifth"))
+# published[, gisd_fifth := 6 - ceiling(gisd_fifth / 2)]
+# published[, gisd_score := (gisd_score - min(gisd_score)) / (max(gisd_score) - min(gisd_score))]
+
+# Stop if no code of your table stands in the index. Your table contains municipalities, and the
+# index districts? Load the scores of the municipalities above, or keep the district of each
+# municipality, the first five digits: own[, district := substr(district, 1, 5)]
+if (!any(own$district %in% published$district)) {
+  stop("No code fits. Districts have five digits, such as 01001, and municipalities eight.")
+}
+
+# Codes in your table that the index does not know. The list should be empty. Reasons for an
+# entry are a reform of the districts, a typing error or another kind of code.
+own[!published, on = "district", .(rows = .N), by = district]
+
+# Add score and fifth to every row of your table. i. stands for the columns of the index.
+own[published, on = "district", `:=`(score = i.gisd_score, fifth = i.gisd_fifth)]
+
+# Many files write a missing answer as a number, such as -1 or 99. The lowest and the highest
+# outcome show such codes. Turn them into NA first: own[outcome %in% c(-1, 99), outcome := NA]
+range(own$outcome, na.rm = TRUE)
+
+# Count the missing values, then keep the complete rows with a weight above zero
+colSums(is.na(own))
+own <- na.omit(own)
+own <- own[weight > 0]
+
+# Mean of the outcome in each fifth, with the number of rows and districts behind it
+fifths <- own[, .(rows = .N, districts = uniqueN(district),
+  mean = sum(weight * outcome) / sum(weight)), keyby = fifth]
+fifths
+
+# Distance 1: the most deprived minus the least deprived fifth
+fifths[fifth == 5, mean] - fifths[fifth == 1, mean]
+
+# One row per district for the line and the plot
+by_district <- own[, .(weight = sum(weight), mean = sum(weight * outcome) / sum(weight)),
+  by = .(district, score)]
+
+# Distance 2: from the score 0 to the score 1 on a straight line, as in study A of the
+# real-world example. weights lets districts count with their weight. Study A mentions no weights.
+line <- lm(mean ~ score, data = by_district, weights = weight)
+coef(line)[["score"]]
+
+# The points show how well the line describes the districts. In the copy for RStudio, adapt the
+# description of the plot (fig.alt) in the first line.
+par(mar = c(4.5, 4.5, 1, 1))
+plot(by_district$score, by_district$mean, col = "grey40",
+  xlab = "Deprivation score of the district", ylab = "Mean of the outcome")
+abline(line, lwd = 2)
+```
+
+Both distances compare people by where they live. In the example, the line lies above most points, because districts count with their population and large cities have more unemployment. Before you report a distance, add an interval that takes into account that people of one district resemble each other. The terms to look up are cluster-robust confidence interval and multilevel model.

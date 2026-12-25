@@ -1,0 +1,132 @@
+{
+  "format": "primer-package",
+  "format_version": 2,
+  "id": "area-deprivation",
+  "version": "1.0.0",
+  "title": "Indices of area deprivation",
+  "subtitle": "How a number for a place is built, what it says about health, and what it does not say about the people there",
+  "field": "Social epidemiology and public health",
+  "language": "en-GB",
+  "created": "2026-12-25",
+  "learner": {
+    "level": "experienced",
+    "note": "Uses the German and the English index in research and wants to know their construction in detail, choose and justify an index, and avoid conclusions that go too far."
+  },
+  "minutes": {
+    "explainer": 25,
+    "toy": 14,
+    "case": 15,
+    "quiz": 22,
+    "practice": 45
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Build an index of area deprivation step by step, and justify its indicators, its scale and its weights"
+    },
+    {
+      "id": "G2",
+      "text": "Interpret scores, ranks and fifths within one year, over time and between countries"
+    },
+    {
+      "id": "G3",
+      "text": "Choose an index and a spatial level for a study and justify the choice"
+    },
+    {
+      "id": "G4",
+      "text": "Judge what a result for areas says about individual people, and correct sentences that go too far"
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Fifth, quintile group",
+      "explanation": "One of five groups of equal size after sorting. Here, the units that are sorted are areas."
+    },
+    {
+      "term": "Correlation",
+      "explanation": "A number between −1 and 1 that says how closely two variables follow a straight line together. A rank correlation does the same for their order."
+    },
+    {
+      "term": "Regression line and slope",
+      "explanation": "The straight line that describes how the mean of one variable changes with another. The slope is the change for one unit."
+    },
+    {
+      "term": "Multilevel model",
+      "explanation": "A regression for people who live in areas. It separates differences between areas from differences between the people inside them."
+    },
+    {
+      "term": "Odds ratio",
+      "explanation": "The odds of an outcome in one group divided by the odds in another. A value of 1 means no difference."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar briefly before it is needed."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Choice, direction and scale of indicators",
+      "Equal, theoretical and data-based weights, and how to test them",
+      "GISD, GIMD and the English Index of Multiple Deprivation 2025 in comparison",
+      "Scores, ranks and fifths, within a year, over time and between countries",
+      "Ecological fallacy, size of areas, and health domains in health research",
+      "Three published gaps in life expectancy in Germany, and what each of them compares",
+      "Building an index for 400 German districts in R and comparing it with the published one"
+    ],
+    "excludes": [
+      {
+        "topic": "Multilevel models for people within areas",
+        "reason": "They separate the effects of people and places and need an hour of their own."
+      },
+      {
+        "topic": "Spatial statistics and maps",
+        "reason": "Neighbouring areas resemble each other, which matters for models and maps. The topic builds on this one."
+      },
+      {
+        "topic": "Summary measures of inequality across areas",
+        "reason": "Slope, relative and concentration indices turn a gradient into one number. The primer on the concentration index covers the last one."
+      },
+      {
+        "topic": "Confidence intervals for the scores of areas",
+        "reason": "Few published indices report them, and methods differ."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Multilevel models for people and places",
+      "why": "Shows how to separate who lives in an area from what the area does.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Slope and relative index of inequality",
+      "why": "The method behind the gap between the score 0 and 1, with ranks in place of scores.",
+      "relation": "next_step"
+    },
+    {
+      "title": "The concentration index",
+      "why": "Summarises inequality along a ranking of people or areas in one number. A primer exists.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Principal component analysis",
+      "why": "Explains the weights from the data, and when a single component is enough.",
+      "relation": "background"
+    },
+    {
+      "title": "Individual measures of social position",
+      "why": "Income, education and occupation of a person, and what each one captures.",
+      "relation": "alternative"
+    }
+  ],
+  "open_points": [
+    "Whether a health domain has to be removed in health research remains disputed. The package shows how the documents of the English and the Welsh index describe this step, and the positions of two studies from Wales and Scotland. Other outcomes can give other results.",
+    "The published study on fifths of districts was read as abstract, because its page could not be opened during the checks. Its freely available first version, read in the parts that the package needs, gives the same numbers.",
+    "Studies A and B on life expectancy use different releases of the GISD, and the mean scores of the fifths in 2021 come from a third one, the release of 2026. The comparison 7.2 × 0.44 = 3.2 years is therefore an approximation.",
+    "The advice on when a purely socioeconomic index fits comes from the authors of the GISD, who judge their own index. For the GIMD, studies show editions for 2010 and 2015. Whether a newer one exists, and on which terms the data are passed on, has to be asked from its authors.",
+    "The practice builds a simplified index. Two steps separate it from the published GISD: the weights within the domains, which come from the data of all municipalities over 20 years, and the adjustment for eastern Germany, which second_route.R shows. In a check for this package, a weighted sum of the nine indicators with both steps reproduced the published scores almost exactly (r = 0.9998).",
+    "The first session takes about 76 minutes, longer than an hour, because the package shows the construction of three indices. The closed boxes in the explainer take about eleven of them and can wait. A good place to stop is before the quiz. The practice takes about 45 minutes, because it builds a complete index. Its last task and the step with your own data can wait as well.",
+    "The documents on the English index were read in the parts that the package cites. They do not say how the uncertainty of an area's rank could be expressed.",
+    "The classic article by Peter Townsend on deprivation (1987) is behind a paywall. The concept follows the technical report of the English index, which takes over his reasoning."
+  ]
+}

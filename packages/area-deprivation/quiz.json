@@ -1,0 +1,733 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "In the English index, neighbourhood A has the rank 200 and neighbourhood B the rank 2,000 among 33,755 neighbourhoods. What can you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A is more deprived than B, and the ranks do not say by how much",
+          "correct": true,
+          "feedback": "Rank 1 is the most deprived area. Ranks keep the order and lose the distances."
+        },
+        {
+          "id": "b",
+          "text": "A is ten times as deprived as B",
+          "correct": false,
+          "feedback": "Ranks have no fixed unit. The scores behind the ranks 200 and 2,000 can lie close together or far apart."
+        },
+        {
+          "id": "c",
+          "text": "B is more deprived than A, because its number is higher",
+          "correct": false,
+          "feedback": "In the English index, a lower rank means more deprivation. In the German indices, the fifth with the highest number is the most deprived, so always check the direction."
+        },
+        {
+          "id": "d",
+          "text": "Almost everyone in A has a low income, because A belongs to the most deprived 1 per cent",
+          "correct": false,
+          "feedback": "The second half is right: 200 of 33,755 is less than one per cent. The rank only says that A is more deprived than nearly all other neighbourhoods. It leaves open how large the share of people with low incomes is, and people who are not deprived live there as well."
+        }
+      ],
+      "hints": [
+        "Which end of the ranking is the most deprived one in this index?",
+        "What gets lost when values are replaced by ranks?"
+      ],
+      "explanation": "Rank 200 means that 199 neighbourhoods are more deprived. For the distance between two areas, look at the indicators in their own units, for example the share of people with low incomes. At the other end of the ranking, the least deprived neighbourhood is not necessarily a rich one, because the index measures deprivation only.",
+      "review": "explainer#reading",
+      "claims": [
+        "C20",
+        "C21",
+        "C53"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "Four invented districts and two indicators:\n\n| District | Long-term unemployed, % | Adults with a degree, % |\n| :-- | --: | --: |\n| North | 5 | 15 |\n| East | 3 | 10 |\n| South | 1 | 35 |\n| West | 2 | 30 |\n\nRescale both indicators from 0 for the least to 1 for the most deprived district and give them equal weights. What is the score of East?",
+      "answer": 0.75,
+      "tolerance": 0.005,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.25,
+          "feedback": "A high share of adults with a degree is a good sign, so this indicator has to be turned round: (35 − 10) / (35 − 10) = 1."
+        },
+        {
+          "value": 1.5,
+          "feedback": "This is the sum of the two rescaled values. With equal weights, take their mean."
+        },
+        {
+          "value": 0.8,
+          "feedback": "For unemployment, you divided by the highest value: 3 / 5. Subtract the lowest value first: (3 − 1) / (5 − 1) = 0.5."
+        },
+        {
+          "value": 0.657,
+          "feedback": "You divided by the highest values. The scale runs from the least to the most deprived district, so subtract the value of the least deprived one and divide by the distance between both ends."
+        },
+        {
+          "value": 0.833,
+          "feedback": "You used ranks. The task asks for the position between the two extreme values."
+        },
+        {
+          "value": 0.7,
+          "feedback": "For unemployment, you divided by the highest value: (3 − 1) / 5. Divide by the distance between the lowest and the highest value, 5 − 1 = 4."
+        },
+        {
+          "value": 0.557,
+          "feedback": "You divided by the highest value of each column. Divide by the distance between the lowest and the highest value: 4 for unemployment and 25 for degrees."
+        }
+      ],
+      "hints": [
+        "Which district is the least deprived one in each column?",
+        "Unemployment runs from 1 (least deprived) to 5 (most deprived), the share of degrees from 35 (least) to 10 (most).",
+        "A parallel case: West has (2 − 1) / (5 − 1) = 0.25 for unemployment and (35 − 30) / (35 − 10) = 0.2 for degrees, so its score is 0.225."
+      ],
+      "explanation": "Unemployment: (3 − 1) / (5 − 1) = 0.5. Degree, turned round: (35 − 10) / (35 − 10) = 1. The mean is 0.75. North has 1 and 0.8, so its score of 0.90 is higher.",
+      "review": "explainer#building",
+      "claims": [
+        "C4",
+        "C7"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "An index takes its weights from a principal component analysis. The distance to the next doctor correlates with none of the other indicators and gets a weight near zero. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The distance hardly overlaps with the other indicators, and its importance has to be judged separately",
+          "correct": true,
+          "feedback": "The analysis measures how strongly indicators move together. Whether an indicator belongs to the concept is a decision about content."
+        },
+        {
+          "id": "b",
+          "text": "The distance to the next doctor matters little for the deprivation of an area",
+          "correct": false,
+          "feedback": "The weight says nothing about importance. An indicator can matter to people and still be unrelated to the others."
+        },
+        {
+          "id": "c",
+          "text": "The distance was measured badly, so it should be left out of the index altogether",
+          "correct": false,
+          "feedback": "A weak correlation can come from bad data, and also from an aspect of life that follows other rules, such as living in the countryside."
+        },
+        {
+          "id": "d",
+          "text": "The weights contain no value judgement, because the data have set them and not the researchers",
+          "correct": false,
+          "feedback": "The choice of the method, of the indicators and of the years behind the weights are decisions as well. Another period can give other weights."
+        }
+      ],
+      "hints": [
+        "What does the first component look for in a set of indicators?",
+        "Think of an indicator that is important to people and has nothing to do with income."
+      ],
+      "explanation": "In rural areas, the way to a doctor can be long although incomes are fine. If the index should cover access to care, it needs a domain of its own with a weight that you justify.",
+      "review": "explainer#weights",
+      "claims": [
+        "C9",
+        "C10",
+        "C11"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "number",
+      "goal": "G4",
+      "prompt": "A city divides its neighbourhoods into five groups by a deprivation index. Each group contains 20 neighbourhoods.\n\n| Group | Children | With overweight, % |\n| :-- | --: | --: |\n| Most deprived | 10,000 | 20 |\n| 2nd | 15,000 | 16 |\n| 3rd | 20,000 | 12 |\n| 4th | 25,000 | 10 |\n| Least deprived | 30,000 | 8 |\n\nWhat percentage of all children with overweight lives in the most deprived group?",
+      "answer": 17.1,
+      "tolerance": 0.3,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 30.3,
+          "feedback": "You added up the percentages. This only works for groups with the same number of children. Calculate the number of children with overweight in each group first."
+        },
+        {
+          "value": 20,
+          "feedback": "This is the share of children with overweight inside the most deprived group. The question asks where all children with overweight live."
+        },
+        {
+          "value": 10,
+          "feedback": "This is the share of all children who live in this group. Now do the same for the children with overweight."
+        },
+        {
+          "value": 0.171,
+          "feedback": "The size is right, as a share. The question asks for per cent."
+        },
+        {
+          "value": 11.7,
+          "feedback": "This is the share of children with overweight in the whole city. It is also the number of these children in thousands, by which you divide 2,000."
+        }
+      ],
+      "hints": [
+        "How many children with overweight live in each group?",
+        "The groups contain 2,000, 2,400, 2,400, 2,500 and 2,400 children with overweight.",
+        "A parallel case with two groups: 100 children with 10 per cent and 300 with 5 per cent make 10 and 15 children, so 10 / 25 = 40 per cent live in the first group."
+      ],
+      "explanation": "The groups contain 2,000, 2,400, 2,400, 2,500 and 2,400 children with overweight, together 11,700. The most deprived group has the highest rate and still only 2,000 / 11,700 = 17 per cent of the cases. A programme in these neighbourhoods reaches the places with the highest need, and five of six affected children live elsewhere.",
+      "review": "explainer#people",
+      "claims": [
+        "C27"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Invented numbers: the gap in life expectancy between men in the outer fifths of areas is 9 years in one country and 4 years in another. Each country uses its own index and its own areas. What would allow a fair comparison?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One index from the same indicators, for areas of a similar size in both countries",
+          "correct": true,
+          "feedback": "With the same cut-offs, the fifths then mean the same in both countries. The size of the areas matters because the people in a small area are more alike, so the outer fifths of small areas differ more."
+        },
+        {
+          "id": "b",
+          "text": "Both scores rescaled to values from 0 to 1, so that the scales have the same ends",
+          "correct": false,
+          "feedback": "The ends would have the same names and still mean different things: the least and the most deprived area of each country, by its own indicators."
+        },
+        {
+          "id": "c",
+          "text": "Tenths in place of fifths, because smaller groups show the extremes more clearly",
+          "correct": false,
+          "feedback": "Smaller groups widen both gaps. The indicators and the areas would still differ."
+        },
+        {
+          "id": "d",
+          "text": "Ratios in place of differences, because ratios do not depend on the average level",
+          "correct": false,
+          "feedback": "A ratio compares the same groups, so it has the same problem."
+        }
+      ],
+      "hints": [
+        "What would you have to know about the areas in both countries?",
+        "Imagine neighbourhoods with 1,500 residents in one country and districts with 200,000 in the other."
+      ],
+      "explanation": "Indicators, years and sizes of areas all have a part in such a gap. For the four countries of the UK, Abel and colleagues came close to a common index: they put the four indices on one scale, with income and employment as the common part. The years and the sizes of the areas still differ.",
+      "review": "explainer#reading",
+      "claims": [
+        "C24",
+        "C29",
+        "C73"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A survey on noise and sleep knows the postcodes of 2,000 people in Munich and of 2,000 people in 300 small towns. You add the GISD score of the postcode to describe the surroundings of each person. What do you get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Differences between the small towns, and almost the same score for everyone in Munich",
+          "correct": true,
+          "feedback": "The score of a postcode comes from its municipality. Each small town is a municipality of its own, and the whole of Munich is a single one."
+        },
+        {
+          "id": "b",
+          "text": "Differences in both groups, because a postcode covers a much smaller area than a city",
+          "correct": false,
+          "feedback": "The size of the postcode does not help, because its score is derived from the municipality. In Munich, the scores of the postcodes are almost the same."
+        },
+        {
+          "id": "c",
+          "text": "Differences inside Munich, and almost the same score for people in the small towns",
+          "correct": false,
+          "feedback": "It is the other way round. The towns are different municipalities with scores of their own, and Munich is one municipality."
+        },
+        {
+          "id": "d",
+          "text": "No differences in either group, because the GISD is calculated for whole districts only",
+          "correct": false,
+          "feedback": "The GISD is calculated for municipalities. Three of its nine indicators differ between the municipalities of a district."
+        }
+      ],
+      "hints": [
+        "From which unit are the scores of the postcodes derived?",
+        "How many municipalities does each group contain?"
+      ],
+      "explanation": "For Munich, you need indicators for parts of the city, for example from the city's own statistics. The smallest area behind an index decides which differences it can show, and the smallest area in a file can be another one.",
+      "review": "explainer#people",
+      "claims": [
+        "C16",
+        "C39",
+        "C64",
+        "C65"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "An index for 300 regions should show which regions are worse off and by how much. One indicator, doctors per 1,000 residents, lies between 1 and 6 in 299 regions and reaches 40 in a region with a large university hospital. How do you put it on the common scale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduce the extreme value first, with a logarithm or a cap, then rescale all regions",
+          "correct": true,
+          "feedback": "This keeps the distances between the other 299 regions visible, and the region with the hospital still has the highest value."
+        },
+        {
+          "id": "b",
+          "text": "Rescale from 0 to 1 at once, so that the indicator has the same range as all others",
+          "correct": false,
+          "feedback": "The region with 40 then sets the upper end. All others lie between 0 and 0.13 and hardly differ any more."
+        },
+        {
+          "id": "c",
+          "text": "Take the ranks of the regions, because an extreme value cannot influence them at all",
+          "correct": false,
+          "feedback": "This is right about the extreme value. Ranks lose the distances, and the index should show by how much the regions differ."
+        },
+        {
+          "id": "d",
+          "text": "Leave the indicator in its unit, because doctors per 1,000 residents is a rate already",
+          "correct": false,
+          "feedback": "The other indicators have other units. Without a common scale, the size of the numbers decides how much each one counts."
+        }
+      ],
+      "hints": [
+        "What sets the ends of the scale if you rescale from 0 to 1?",
+        "Calculate the rescaled value of a region with 6 doctors: (6 − 1) / (40 − 1)."
+      ],
+      "explanation": "Each scale has a price: extreme values set the ends of a scale from 0 to 1 and pull on z-scores, and ranks lose the distances. A look at the distribution of each indicator comes before the choice.",
+      "review": "explainer#building",
+      "claims": [
+        "C6",
+        "C7",
+        "C8",
+        "C59"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A study links the admissions of children with asthma in 400 districts with a deprivation index. A press release says: \"Children from poor families are twice as likely to be admitted to hospital with asthma.\" Explain what is wrong, give one reason why results for districts and for families can differ, and rewrite the sentence.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States that the study compared districts and has no information on the income of the families, so the sentence transfers a result for areas to individuals (ecological fallacy)",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Gives a reason why the results can differ, for example that families with all incomes live in every district, or that districts differ in other respects such as air or hospitals",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Rewrites the sentence so that it speaks about districts or about children living in deprived districts, without a claim about poor families and without a claim about causes",
+          "points": 2
+        }
+      ],
+      "model_answer": "The study compared districts and did not know the income of any family. Deprived districts also contain families with high incomes, and they may differ in other ways, for example in air quality or in the number of hospital beds. Better: \"Children who live in the most deprived districts are admitted to hospital with asthma twice as often as children in the least deprived districts.\"",
+      "hints": [
+        "Which unit has a deprivation score in this study: the child, the family or the district?",
+        "Could the admitted children in a deprived district come from families with high incomes?",
+        "A parallel case: districts with more churches have more crime. This does not show that people who go to church commit crimes."
+      ],
+      "explanation": "The corrected sentence is still worth a press release, because it shows where the problem is most common. A sentence about poor families needs data on families.",
+      "review": "explainer#people",
+      "claims": [
+        "C27",
+        "C28"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "You show with the Index of Multiple Deprivation 2025 that deprived areas in England have more premature deaths. A reviewer objects that the index contains health. What is the best reply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We calculate the index without its health domain and show both results",
+          "correct": true,
+          "feedback": "The health domain contains premature deaths, which are your outcome. The same index without this domain shows how much of the result comes from the overlap."
+        },
+        {
+          "id": "b",
+          "text": "The health domain has a weight of only 13.5 per cent, so the objection can be ignored",
+          "correct": false,
+          "feedback": "The effect can be small: without the health domain, an odds ratio changed from 1.93 to 1.88 in Wales, and hardly anything changed in Scotland. The authors judge this differently, and your outcome is itself a part of the domain. So the effect has to be shown."
+        },
+        {
+          "id": "c",
+          "text": "We name the overlap among the limitations and leave the analysis as it is",
+          "correct": false,
+          "feedback": "This is honest, and readers still cannot tell how much of the result comes from the overlap. An analysis without the health domain can show it."
+        },
+        {
+          "id": "d",
+          "text": "We adjust the model for the score of the health domain and keep the full index",
+          "correct": false,
+          "feedback": "The health domain contains premature deaths, so this adjusts the outcome for itself. The overlap has to leave the index."
+        }
+      ],
+      "hints": [
+        "Which indicators does the health domain contain?",
+        "How could you show that the result does not come from the overlap?"
+      ],
+      "explanation": "Causes and consequences are mixed if an index that contains health explains health. How much this changes the result depends on the outcome, and reporting both versions lets readers judge. The income domain alone is a weaker test of this point, because it drops five other domains as well: in Wales, it moved three times as many areas to another fifth as leaving out health.",
+      "review": "explainer#choosing",
+      "claims": [
+        "C18",
+        "C19",
+        "C31",
+        "C32",
+        "C33",
+        "C76",
+        "C77"
+      ]
+    },
+    {
+      "id": "Q17",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "You build an index of area deprivation that will later explain differences in health. Suppose that data on all four indicators exist for every municipality. Which one fits the concept best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The share of households that cannot afford to heat their home",
+          "correct": true,
+          "feedback": "This measures a need that stays unmet because money is missing, which is what deprivation means."
+        },
+        {
+          "id": "b",
+          "text": "The share of families in which one parent lives alone with the children",
+          "correct": false,
+          "feedback": "Many of these families have low incomes, and many do not. The indicator describes a group at risk, and the lack itself can be measured directly."
+        },
+        {
+          "id": "c",
+          "text": "The share of adults who have a diagnosis of type 2 diabetes",
+          "correct": false,
+          "feedback": "This is a consequence for health. An index that contains it cannot explain health without mixing causes and consequences."
+        },
+        {
+          "id": "d",
+          "text": "The share of residents who are older than 75 years",
+          "correct": false,
+          "feedback": "Age is no lack of resources. The index would also rise with age, which explains many diseases by itself."
+        }
+      ],
+      "hints": [
+        "What does deprivation mean, in one sentence?",
+        "Which of the indicators measures a lack, and which one describes a group or a consequence?"
+      ],
+      "explanation": "The question before every indicator is whether it measures a lack of resources. Groups at risk and diseases belong to the analysis that uses the index.",
+      "review": "explainer#building",
+      "claims": [
+        "C1",
+        "C5",
+        "C31"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "Does the risk of a stroke depend on social position? Your data come from a health insurer in Germany: age, sex, diagnoses and the home municipality of each person, and nothing on income or education. Write four to six sentences for the methods section: the index, its job, the spatial level with a reason, why you prefer the index to the other German one, one limit, and one test of the result.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names a suitable index for Germany (GISD, GIMD or one of their domains) and says that it stands in for the missing social position of the individuals",
+          "points": 1
+        },
+        {
+          "id": "r2",
+          "criterion": "Justifies two choices, one point each. The spatial level: for example municipalities, because people in small areas are more alike. The index against the other German one: for example that the GISD contains social position only and has scores for every year, or that the GIMD covers further burdens of a place. The missing health domain does not separate them, because neither index has one",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Names a limit, for example that large cities have one value only, that six of the nine indicators are the same in all municipalities of a district, that people in one municipality differ, or that the results do not show the effect of a person's own position",
+          "points": 1
+        },
+        {
+          "id": "r4",
+          "criterion": "Adds a test, such as another index or domain, other weights, another spatial level, or an analysis without large cities",
+          "points": 1
+        }
+      ],
+      "model_answer": "We gave each person the GISD score of the home municipality, the smallest level, because people in small areas are more alike. We took the year before the observation starts. The score serves as a stand-in for the missing social position. We preferred the GISD to the GIMD because it contains education, employment and income only, so the results can be read as social differences, and because it has scores for every year. People in one municipality differ, large cities have a single value, and six of the nine indicators are district values, so the results compare people by where they live. We repeated the analysis without cities of more than 100,000 residents and with the GIMD.",
+      "hints": [
+        "Which of the four points in the section on choosing can you answer with these data?",
+        "Name the job of the index first. It decides about the level and about the words in your results.",
+        "A parallel case from England: \"We used the income domain of the Index of Multiple Deprivation for the neighbourhood of each patient, because the full index contains admissions to hospital. In a second analysis, we used the index without its health domain.\""
+      ],
+      "explanation": "The smallest level is a good start for a stand-in. In the GISD, only unemployment, employment and income tax differ between the municipalities of a district, so the gain over the district is small. A test at the level of districts is a sensible addition.",
+      "review": "explainer#choosing",
+      "claims": [
+        "C3",
+        "C15",
+        "C16",
+        "C17",
+        "C29",
+        "C39",
+        "C65",
+        "C68"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "In a study of districts, life expectancy falls by 6.0 years from the GISD score 0 to the score 1 along a straight line. The mean score is 0.30 in the second tenth and 0.80 in the most deprived tenth of the districts. Which difference in years does the line predict between these two groups?",
+      "answer": 3,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 6,
+          "feedback": "This is the distance from 0 to 1. The two groups lie closer together on the scale."
+        },
+        {
+          "value": 4.8,
+          "feedback": "This is the distance from the score 0 to the most deprived tenth. Start at the mean score of the other group."
+        },
+        {
+          "value": 1.8,
+          "feedback": "This is the distance from the score 0 to 0.30. The question is about the distance between the two groups."
+        },
+        {
+          "value": 12,
+          "feedback": "You divided by the distance. Multiply the slope by the distance between the two groups."
+        },
+        {
+          "value": 0.5,
+          "feedback": "This is the distance between the groups on the scale of the score. Multiply it by the slope to get years."
+        }
+      ],
+      "hints": [
+        "How far apart are the two groups on the scale from 0 to 1?",
+        "The slope says how many years belong to one whole unit of the score."
+      ],
+      "explanation": "The groups are 0.80 − 0.30 = 0.50 apart, so the line predicts 6.0 × 0.50 = 3.0 years. A gap in years only has a meaning together with the distance that it covers.",
+      "review": "case#distance",
+      "claims": [
+        "C41",
+        "C44"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "An index combines three domains, each on a scale from 0 to 1. A district has 0.8 for income, 0.4 for employment and 0.5 for education. The weights are 50, 30 and 20 per cent. Calculate the score.",
+      "answer": 0.62,
+      "tolerance": 0.005,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.567,
+          "feedback": "This is the mean with equal weights. Multiply each domain by its own weight."
+        },
+        {
+          "value": 1.7,
+          "feedback": "This is the sum without weights. Multiply each domain by its weight first."
+        },
+        {
+          "value": 0.207,
+          "feedback": "You divided the weighted sum by three. The weights already add up to 1."
+        },
+        {
+          "value": 0.54,
+          "feedback": "The weights of income and employment were swapped. Income counts 0.5 and employment 0.3."
+        },
+        {
+          "value": 0.63,
+          "feedback": "The weights of employment and education were swapped. Employment counts 0.3 and education 0.2."
+        }
+      ],
+      "hints": [
+        "What do the three weights add up to?",
+        "Multiply each domain by its weight, then add up."
+      ],
+      "explanation": "0.5 × 0.8 + 0.3 × 0.4 + 0.2 × 0.5 = 0.40 + 0.12 + 0.10 = 0.62. The high score for income pulls the result up, and better employment makes up for a part of it.",
+      "review": "explainer#weights",
+      "claims": [
+        "C9",
+        "C12"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "The GISD score of a district was 0.45 in 2010 and 0.55 in 2020. In the same years, unemployment in the district fell by half. What do you know for certain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The district has moved towards the deprived end of the scale",
+          "correct": true,
+          "feedback": "The score is rescaled every year between the least and the most deprived district, so it shows a position. A district can improve and still move towards the deprived end, if others improve faster."
+        },
+        {
+          "id": "b",
+          "text": "Education or incomes in the district have become worse",
+          "correct": false,
+          "feedback": "This is possible, and it is not needed. It is enough that other districts improved faster in one or more indicators."
+        },
+        {
+          "id": "c",
+          "text": "The district was better off in 2010 than it was in 2020",
+          "correct": false,
+          "feedback": "The score compares the districts of one year and says nothing about the level. Unemployment points the other way."
+        },
+        {
+          "id": "d",
+          "text": "Unemployment counts less in the score of 2020 than in 2010",
+          "correct": false,
+          "feedback": "The published series uses the same weights for all years of a release. The yearly rescaling explains the pattern."
+        }
+      ],
+      "hints": [
+        "What do 0 and 1 stand for in 2010, and what in 2020?",
+        "Imagine that unemployment falls by two thirds in all other districts."
+      ],
+      "explanation": "A score that is rescaled every year answers one question: where does the district stand among all others? For the development over time, look at the indicators in their own units. The ranks of the English index behave in the same way: an area can improve and still move to a more deprived rank.",
+      "review": "explainer#reading",
+      "claims": [
+        "C22",
+        "C23"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A study finds a positive correlation between a deprivation index and the death rate from lung cancer in 300 counties. Which sentence does it support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In counties with a higher deprivation score, the death rate from lung cancer tends to be higher",
+          "correct": true,
+          "feedback": "The sentence speaks about counties, and it names an association."
+        },
+        {
+          "id": "b",
+          "text": "People with low incomes die more often from lung cancer than people with high incomes",
+          "correct": false,
+          "feedback": "The study does not know the income of the people who died. This may be true, and it needs other data."
+        },
+        {
+          "id": "c",
+          "text": "Deprivation of a county causes lung cancer",
+          "correct": false,
+          "feedback": "An association between counties has many possible reasons, among them who lives there and how many people have smoked."
+        },
+        {
+          "id": "d",
+          "text": "A smoker who moves to a less deprived county lowers their risk of lung cancer",
+          "correct": false,
+          "feedback": "This is a statement on individuals and on a change. The study contains neither."
+        }
+      ],
+      "hints": [
+        "Which unit was studied?",
+        "Look for the sentence that speaks about nothing but counties and an association."
+      ],
+      "explanation": "Results of area studies can guide where to act and which questions to study next. Statements on individuals and on causes need other designs.",
+      "review": "explainer#people",
+      "claims": [
+        "C28"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A ministry wants to give money to schools with many children in need and plans to use a deprivation score of the 400 districts. Give two reasons why this score alone does not fit, and suggest a better basis. Two to four sentences are enough.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States that districts are too large or too mixed for a decision about single schools, because schools with many and with few children in need lie in the same district",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Adds a second reason, for example that many children in need live in districts with little deprivation, so their schools would be missed, or that a score shows how a district stands compared with others and gives no numbers of children",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Suggests a better basis, such as the share of children with benefits in each school, or data for small catchment areas",
+          "points": 1
+        }
+      ],
+      "model_answer": "A district contains schools in neighbourhoods with few and with many low incomes, and all of them would get the same score. Many children in need go to school in districts with little deprivation and would be missed. A better basis is the share of children in each school whose families receive benefits. If this is unknown, indicators for the small areas from which the children come can stand in.",
+      "hints": [
+        "Who should be reached, and on which level does the decision fall?",
+        "How different can two schools in the same district be?"
+      ],
+      "explanation": "The level of the data should fit the level of the decision. A score for districts can still help to divide money between districts, in a first step.",
+      "review": "explainer#people",
+      "claims": [
+        "C27",
+        "C29"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G1",
+      "prompt": "A colleague says: \"We gave all twelve indicators the same weight, so our index is objective.\" Say what is wrong, name one consequence for the result, and suggest what to do.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States that equal weights are a decision or a value judgement like any other weights",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains a consequence, for example that a domain with many indicators counts more than one with few",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Suggests what to do, such as justifying the weights, weighting the domains, or testing the result with other weights",
+          "points": 1
+        }
+      ],
+      "model_answer": "Equal weights are a choice as well: they say that every indicator matters the same. If seven of the twelve indicators describe money, money decides more than half of the result. Give reasons for the weights, and show how many areas change their group with other weights.",
+      "hints": [
+        "What does it mean for the result if seven of the twelve indicators describe money?",
+        "Is there a way to add up indicators without any weights?"
+      ],
+      "explanation": "No index comes without weights. What makes it trustworthy is that the weights are named, justified and tested.",
+      "review": "explainer#weights",
+      "claims": [
+        "C9",
+        "C37"
+      ]
+    }
+  ]
+}

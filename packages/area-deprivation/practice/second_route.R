@@ -1,0 +1,154 @@
+# Second route: calculates every expected value of tasks.json, and most of the numbers that the
+# text quotes, with base R and matrices. It uses no data.table until the last step and shares no
+# code with the solutions. The step for eastern Germany stands here twice: as a calculation with
+# matrices, and as four lines of data.table for your copy of the practice.
+
+# The same file, read with base R
+d <- read.csv("data/districts.csv", colClasses = c(district = "character"), encoding = "UTF-8")
+n <- nrow(d)
+
+# ---- The own index as a matrix calculation -------------------------------------------------------
+
+# Nine indicators, each with a high value for more deprivation
+indicators <- cbind(
+  -d$degree, d$no_training, d$no_certificate,
+  d$unemployment, -d$employment, -log(d$earnings),
+  -log(d$income_tax), -log(d$household_income), d$debt
+)
+
+# Three domains: mean z-score of three columns, then from 0 to 1
+z <- scale(indicators)
+means <- cbind(rowMeans(z[, 1:3]), rowMeans(z[, 4:6]), rowMeans(z[, 7:9]))
+
+# sweep() subtracts the lowest value of each domain and divides by the distance to the highest
+low <- apply(means, 2, min)
+high <- apply(means, 2, max)
+domains <- sweep(sweep(means, 2, low), 2, high - low, "/")
+
+# Fifths of the districts by sorting: the first 80 are the least deprived ones
+fifth_equal <- fifth_twice <- integer(n)
+fifth_equal[order(domains %*% c(1, 1, 1))] <- rep(1:5, each = n / 5)
+fifth_twice[order(domains %*% c(1, 1, 2))] <- rep(1:5, each = n / 5)
+changed <- n - sum(diag(table(fifth_equal, fifth_twice)))
+
+# With the double weight: districts that move up and down, and that leave and enter the last fifth
+c(up = sum(fifth_twice > fifth_equal), down = sum(fifth_twice < fifth_equal),
+  leave = sum(fifth_equal == 5 & fifth_twice < 5),
+  enter = sum(fifth_equal < 5 & fifth_twice == 5))
+
+# ---- Numbers that the text quotes ----------------------------------------------------------------
+
+# The published index and the own one: correlation, same fifth, mean change of the rank in the east
+own <- as.vector(domains %*% c(1, 1, 1))
+east <- as.integer(d$district) >= 11000
+quoted <- c(
+  correlation = cor(own, d$gisd_score),
+  same_fifth = sum(fifth_equal == d$gisd_fifth),
+  change_east = mean((rank(d$gisd_score) - rank(own))[east]),
+  change_west = mean((rank(d$gisd_score) - rank(own))[!east])
+)
+
+# The own index once more, with the mean difference in vocational training added to the east
+with_step <- indicators
+with_step[east, 2] <- with_step[east, 2] + mean(d$no_training[!east]) - mean(d$no_training[east])
+
+# The same steps as above: z-scores, domains, 0 to 1, fifths
+z2 <- scale(with_step)
+means2 <- cbind(rowMeans(z2[, 1:3]), rowMeans(z2[, 4:6]), rowMeans(z2[, 7:9]))
+low2 <- apply(means2, 2, min)
+high2 <- apply(means2, 2, max)
+domains2 <- sweep(sweep(means2, 2, low2), 2, high2 - low2, "/")
+
+# How many districts now lie in the same fifth as in the published index
+fifth_step <- integer(n)
+fifth_step[order(rowSums(domains2))] <- rep(1:5, each = n / 5)
+quoted <- c(quoted, same_fifth_with_step = sum(fifth_step == d$gisd_fifth))
+
+# The same step with data.table, for your copy of the practice. Delete the signs # and put the four
+# lines behind the step `align`. Then run the steps from `scale` to `compare` again.
+# aligned[, east := as.integer(district) >= 11000]
+# difference <- aligned[, mean(no_training[!east]) - mean(no_training[east])]
+# aligned[east == TRUE, no_training := no_training + difference]
+# aligned[, east := NULL]
+
+# Weights from the data in all three domains: the first principal component is the first
+# eigenvector of the correlation matrix. Its sign is free, so a positive sum fixes it.
+weights <- sapply(list(1:3, 4:6, 7:9), function(columns) {
+  first <- eigen(cor(indicators[, columns]))$vectors[, 1]
+  first * sign(sum(first))
+})
+weighted <- sapply(1:3, function(k) z[, 3 * k - 2:0] %*% weights[, k])
+low3 <- apply(weighted, 2, min)
+high3 <- apply(weighted, 2, max)
+domains3 <- sweep(sweep(weighted, 2, low3), 2, high3 - low3, "/")
+
+# Districts that change their fifth against equal weights, and the weight of missing training
+fifth_weighted <- integer(n)
+fifth_weighted[order(rowSums(domains3))] <- rep(1:5, each = n / 5)
+quoted <- c(quoted, changed_with_weights = sum(fifth_weighted != fifth_equal),
+  weight_no_training = weights[2, 1])
+quoted
+
+# ---- Another scale -------------------------------------------------------------------------------
+
+# rank() turns each column into ranks, and the steps after it are those of the matrix above
+ranks <- apply(indicators, 2, rank)
+means4 <- cbind(rowMeans(ranks[, 1:3]), rowMeans(ranks[, 4:6]), rowMeans(ranks[, 7:9]))
+low4 <- apply(means4, 2, min)
+high4 <- apply(means4, 2, max)
+domains4 <- sweep(sweep(means4, 2, low4), 2, high4 - low4, "/")
+
+# Districts outside the diagonal of the table have changed their fifth
+fifth_ranks <- integer(n)
+fifth_ranks[order(rowSums(domains4))] <- rep(1:5, each = n / 5)
+moved <- n - sum(diag(table(fifth_equal, fifth_ranks)))
+
+# Frankfurt: its position with both scales, and its two extreme indicators
+frankfurt <- d$district == "06412"
+c(with_z = rank(own)[frankfurt], with_ranks = rank(rowSums(domains4))[frankfurt],
+  z_degree = z[frankfurt, 1], z_earnings = z[frankfurt, 6],
+  rank_degree = ranks[frankfurt, 1], rank_earnings = ranks[frankfurt, 6])
+
+# ---- People and trend ----------------------------------------------------------------------------
+
+# Unemployed people of the most deprived fifth among all, counted district by district
+most <- d$gisd_fifth == 5
+share_unemployed <- sum(d$unemployed[most]) / sum(d$unemployed)
+
+# Shares of the most and the least deprived fifth in the population and among the unemployed people
+least <- d$gisd_fifth == 1
+c(population_most = sum(d$population[most]), population_least = sum(d$population[least])) /
+  sum(d$population)
+sum(d$unemployed[least]) / sum(d$unemployed)
+
+# The rate as the mean of the districts' rates, weighted with the residents of working age
+rate <- weighted.mean(d$unemployment[most], d$working_age[most])
+
+# Districts with a higher score than in 2005, and the spread of unemployment in both years
+c(rose = n - sum(d$gisd_score <= d$gisd_score_2005),
+  spread_2005 = sqrt(var(d$unemployment_2005)), spread_2022 = sqrt(var(d$unemployment)))
+
+# ---- Results -------------------------------------------------------------------------------------
+
+library(data.table)
+results <- data.table(
+  # Two results of each task
+  task = c("double-income", "double-income", "reach", "reach", "other-scale", "other-scale"),
+  # The labels of the checks
+  check = c(
+    "Districts that change their fifth",
+    "Income twice in Gelsenkirchen",
+    "Share of the unemployed in fifth 5",
+    "Rate in fifth 5",
+    "Districts that change their fifth",
+    "Sum of the domains in Gelsenkirchen"
+  ),
+  # The calculated values in the same order
+  value = c(
+    changed,
+    sum(domains[d$district == "05513", ] * c(1, 1, 2)),
+    share_unemployed, rate,
+    moved, sum(domains4[d$district == "05513", ])
+  )
+)
+results
