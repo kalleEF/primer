@@ -3,9 +3,9 @@ title: "The concentration index in practice"
 output: html_document
 ---
 
-Is smoking in the United States concentrated among people with low incomes, and is this pattern stronger among men or among women? Up to the report on women and men, this takes about 35 minutes. The last task adds 10 and can wait, like the script for your own data.
+Is smoking in the United States concentrated among people with low incomes, and more strongly among men or among women? Up to the report on women and men, this takes about 35 minutes. The last task adds 10 and can wait.
 
-The steps are those of the explainer. The survey adds missing answers, many people with the same income, and sample weights.
+Which steps lead from the values to C? Say them from memory. The survey adds missing answers, many people with the same income, and sample weights.
 
 ## The data {#data}
 
@@ -87,7 +87,7 @@ Smoking falls with every step, from 35 per cent below the poverty line to 10 per
 
 [Everyone with the same income forms a group. Its rank is the share of the population with a lower income plus half of its own share.]{.C49}
 
-The **sample weight** says how many people someone stands for. The **position weight** 2R − 1 says how far someone is from the middle of the ranking.
+The **sample weight** counts people. The **position weight** 2R − 1 says how far someone is from the middle of the ranking.
 
 ```{r ranks}
 # One row per income value, from the lowest to the highest. weight_sum adds up two rounds of the
@@ -173,7 +173,7 @@ check$concentration_index
 
 Both agree. Use `ci()` with one row per person. [For a table of groups, it can return wrong values without a warning.]{.C27} There, use the sums above: `4 * sum(share * smoking * position_weight)` is E.
 
-By default, `ci()` [gives people with equal incomes different ranks, in the order of their rows.]{.C28} So the order decides who counts as richer in the quarter of adults with the value 5.
+By default, `ci()` [gives people with equal incomes different ranks, in the order of their rows.]{.C28} Which order gives the larger size, smokers first or smokers last?
 
 ```{r row-order}
 # The same rows, once with the smokers first and once with the smokers last
@@ -243,9 +243,9 @@ by_sex
 ```
 
 ::: check
-Write a short report on women and men with the five points of the explainer.
+Write a short report on women and men with the five points under "What a report needs" in the explainer.
 +++
-A possible answer: "Among US adults in NHANES 2009 to 2012, 23 per cent of men and 18 per cent of women smoked. We ranked each sex by family income, without adjustment for age. We take an absolute view and report the Erreygers index: −0.221 for men and −0.161 for women, a difference of 0.060 (95 per cent interval 0.023 to 0.097). Neither curve crosses the diagonal. The order is the same if non-smokers are counted. If smokers are counted, the interval includes zero."
+A possible answer: "In NHANES 2009 to 2012, 23 per cent of men aged 20 or older smoked (39 in the poorest fifth, 11 in the richest) and 18 per cent of women (30 and 8). We ranked each sex by family income, without adjustment for age. Neither curve crosses the diagonal: smoking is concentrated among poorer people. For planning, the number of people counts, so we take an absolute view. The Erreygers index is −0.221 for men and −0.161 for women, a difference of 0.060 (95 per cent interval 0.023 to 0.097). The standard index gives the same order, whether smokers or non-smokers are counted. For smokers, the interval of its difference includes zero."
 :::
 
 The draft of a press release says: "Among women, inequality in smoking fell by 15 per cent within two years." Test this sentence in all three views, and ask whether chance could explain the change. [People from the same area resemble each other, so formulas for a simple random sample usually give standard errors that are too small.]{.C54} [The code contains standard errors that respect the design.]{.C55}
@@ -285,7 +285,7 @@ The 15 per cent come from E, so the draft takes the absolute view without saying
 
 ## Your own data {#own-data}
 
-The script repeats the analysis for any table with one row per person. It needs a ranking that rises from poor to rich, an outcome, a sample weight and a group. [Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{.C65} Test whether another cut changes your result.
+The script repeats the analysis for any table with one row per person. It needs a ranking that rises from poor to rich, an outcome, a sample weight and a group. If you cut ordered answers into yes and no, test whether another cut changes your result.
 
 Before you report a result, compare the number of rows and the mean with a published source, as above. Add intervals that fit your survey, with the pattern in `second_route.R`. The function `confint()` of rineq [knows nothing about sampled areas: here it gives −0.250 to −0.214, while the design leads to −0.264 to −0.200.]{.C64}
 

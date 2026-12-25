@@ -1,4 +1,4 @@
-In one country, 20 per cent of the poorest fifth and 60 per cent of the richest fifth take part in a free screening test. In a second country, every group reaches 10 points more: 30 and 70 per cent. Which country is more unequal? Make a guess. The concentration index answers with a single number, yet three careful researchers could give three.
+In one country, 20 per cent of the poorest fifth and 60 per cent of the richest fifth take part in a free screening test. In a second country, every group reaches 10 points more: 30 and 70 per cent. Which country is more unequal? Make a guess. The concentration index gives a single number, yet three careful researchers could give three answers.
 
 ## The idea {#idea}
 
@@ -92,7 +92,7 @@ The richer half makes up one half of the people, and its average weight is one h
 With the five groups of the first country, the average of $(2R_i - 1)^2$ is 0.32, so $a$ is 8 / 0.32 = 25. The richest fifth gives away 25 × 0.8 = 20 points and the 4th fifth 10. Together, this is 30 of the 200 points in all fifths, again $0.75\,C$.
 :::
 
-[If all groups have the same share, the index is zero. A curve that crosses the diagonal can give zero as well, if the areas on both sides have the same size.]{C6}
+[The index is zero if all groups have the same share, or if a curve crosses the diagonal with equal areas on both sides.]{C6}
 
 ## Relative and absolute {#relative}
 
@@ -143,7 +143,7 @@ Three other versions have the mirror property: the same size with the opposite s
 | Relative, among the screened: their share grows by the same percentage everywhere | 20 and 60% screened become 22 and 66% | C of the screened |
 | Relative, among the unscreened: their share shrinks by the same percentage everywhere | 80 and 40% unscreened become 72 and 36% | C of the unscreened |
 
-[Papers call the two relative views attainment-relative and shortfall-relative.]{C25} Usually, W changes under all three. [It adds up both sizes of C, 0.200 + 0.133, and so mixes the two relative views.]{C20}
+Usually, W changes under all three. [It adds up both sizes of C, 0.200 + 0.133, and so mixes the two relative views.]{C20} [Papers call the view of the good side, here the screened, attainment-relative, and that of the bad side shortfall-relative.]{C25}
 
 :::check
 Vaccination rises by a quarter in every group, for example from 40 to 50 and from 80 to 100 per cent. Which view calls inequality unchanged?
@@ -156,12 +156,12 @@ The relative view of the vaccinated: their C stays the same. The gap has grown f
 - [Erreygers requires four properties: the index reacts if health moves from a richer to a poorer person, ignores equal gains, is the same in shares and in per cent, and has the mirror property. E meets all four.]{C21}
 - [If the two relative views disagree, Wagstaff suggests W for its fixed ceiling and mirror property.]{C60} [W reacts to equal gains. To his critics he replies that this matters only if the aim is absolute inequality.]{C22}
 - [Erreygers and Van Ourti find W hard to justify, because it can rise while relative differences among the screened shrink and absolute ones stay the same.]{C23}
-- [In 2022, Ataguba named a weakness of E and W. If a service spreads from the richest downwards, C falls. E rises until half of the people are reached, and W stays at 1. Erreygers had criticised this constant 1: from the richest 10 to the richest 20 per cent, he expects a rise. Wagstaff defended it, because no pattern could be more unequal at this coverage, with some sympathy for a fall.]{C68}
+- [In 2022, Ataguba named a weakness of E and W: they can hide that a service reaches more and more poor people. If it spreads from the richest downwards, each index always has its largest size from the table above. C falls, E rises until half of the people are reached, and W stays at 1. Wagstaff had defended this 1 against Erreygers, because no pattern could be more unequal at the same coverage.]{C68}
 - [Kjellsson, Gerdtham and Petrie see no single best measure and advise showing all three views.]{C24}
 
 ## Choosing a version {#choosing}
 
-**Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, so compare only indices with the same ranking and the same groups. Groups hide the differences inside them.
+**Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, so compare only indices with the same ranking and the same groups.
 
 **Which view fits the purpose?**
 

@@ -6,6 +6,7 @@
 - **Pro-rich means good for the rich.** Ask for the meaning of a positive index for diabetes. What helps: say "concentrated among richer people", then ask whether the variable is a benefit or a burden {C43}.
 - **Zero means equality, and it is the aim.** Ask for the group values behind C = 0, and what a zero for diabetes would need: moving cases to richer people, or fewer cases among poorer people. What helps: experiment 4, then the areas on both sides of the diagonal {C6}.
 - **C runs from −1 to 1 for every variable.** Ask for the largest C at a coverage of 90 per cent. What helps: only the poorest tenth is left out, and C is still only 0.1 {C11}.
+- **Numbers as answers are enough for C.** Ask what happens if answers from 1 to 5 are coded 11 to 15: the mean rises, and C shrinks {C65}. The ranking needs an order as well, which names of regions lack {C59}.
 - **A corrected index contains no judgement.** Ask which change in all groups leaves it the same. Equal points: GC and E. Equal percentages among the people who are counted: C. None of these: W {C20 C25}.
 - **E removes the ceiling.** Ask for the largest E at a coverage of 95 per cent. It is 4 × 0.95 × 0.05 = 0.19. Only W has the same range at every mean {C58}.
 - **Rank and weight are mixed up.** Ask for the weight of the richest fifth. 0.8 is right. The answer 0.9 is the rank, and 0.4 is rank − 0.5, which gives half of the index.
@@ -13,7 +14,7 @@
 
 ## Other explanations
 
-- **Formulas.** GC is the average of value × (2 × rank − 1). C = GC / mean. E (Erreygers) = 4 × GC, with GC as a share. W (Wagstaff) = C / (1 − mean), or the sum of both sizes of C. C of the others = −GC / (1 − mean). C × 75 is the percentage of all screenings that would have to move, GC × 75 the number of people per 100. If C and C of the others rank two populations alike, every version does.
+- **Formulas.** GC is the average of value × (2 × rank − 1). C = GC / mean. E (Erreygers) = 4 × GC, with GC as a share. W (Wagstaff) = C / (1 − mean), or the sum of both sizes of C. C of the others = −GC / (1 − mean). C × 75 is the percentage of all screenings that would have to move, GC × 75 the number of people per 100.
 - **Running examples.** First country: 20, 30, 40, 50 and 60 per cent, C 0.200, GC 0.080, E 0.320, W 0.333, C of the unscreened −0.133. Second country: 10 points more everywhere, C 0.160, GC 0.080, E and W 0.320, C of the unscreened −0.160.
 - **The seesaw.** The poorest group sits far left, the richest far right, the third on the pivot. The weights 2R − 1 are the distances from the pivot. The generalised index is the average turning force, and dividing by the mean gives C.
 - **Arguments for each view.** Points (GC and E, Erreygers): one more person screened at the same place in the ranking counts the same at a low and at a high coverage, and the result does not depend on who is counted. Relative to those who have it (C of the users): how a benefit is shared. Relative to those who lack it (C of the non-users): who is left behind, which may fit the principle of helping people in proportion to their disadvantage {C67}. W (Wagstaff, if both relative views disagree): a fixed range and one number for both. Ataguba's objection hits both E and W: if a service starts with the richest, W is 1 from the first person on, and E is 0.64 at a coverage of 20 and of 80 per cent {C68}.
@@ -35,7 +36,6 @@ After a wrong prediction, ask for the reasoning. For the same C, ask what happen
 
 - **What the learner calculates.** C for Poland (0.076), and C of the screened and the unscreened in France (0.039 and −0.069) and Romania (0.150 and −0.010) {C34}. Typical slip: dividing 0.025 by 64. The mean is needed as a share, 0.64.
 - **What is contested.** The learner may defend the report: for screening, it names its aim, absolute inequality, and explains it {C31}. The label "low" for Sweden is a judgement as well {C36}.
-- **What the numbers cannot show.** Intervals were read from a figure and assume known means. For C of the screened in Romania, the limits can be off by up to 0.04.
 
 ## Quiz
 
@@ -52,6 +52,7 @@ The objects follow each other: `people` (all rows), `adults` (complete answers),
 
 - **Ranks that run on.** In the second task, C for men is 1.757 if `by = sex` is missing. Look at `rank` in `groups` where the women end.
 - **The middle is missing.** Without `- share / 2`, C for women is −0.199. What helps: one group with everyone in it has the rank 0.5.
+- **The report on women and men.** Often missing: why the view fits the purpose, and the values of the groups.
 - **The sign of E.** E is negative here, so a rise from −0.175 to −0.149 means less inequality.
 - **An interval with zero.** The data cannot tell the direction of the change. This is no proof that nothing changed.
 - **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. Usual causes: a ranking that rises with deprivation turns every sign round, an outcome is not coded 0 and 1, missing incomes are coded as numbers such as 99, or a missing weight was deleted in one of the two lines only. A group in which nobody has the outcome gets no value for C (`NaN`), because its mean is zero. If everybody has it, W and `C_without` are `NA`, because nobody is left to count.
@@ -62,4 +63,4 @@ Messages of R: `unexpected input` usually points to an open blank, `unexpected e
 
 - The package recommends no version, so do not either.
 - The open points of the package name the articles that were read in part or as abstracts.
-- For intervals with own data, the learner adapts `second_route.R`. Calculating standard errors, decomposition, adjustment for age or need, scores with a lowest and a highest value, and weights that emphasise the poorest are outside the scope. Answer briefly and name the follow-up topic.
+- For intervals with own data, the learner adapts `second_route.R`. If a topic is outside the scope, answer briefly and name the follow-up topic.

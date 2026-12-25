@@ -19,7 +19,7 @@ For Germany, with the weights −0.8 to 0.8:
 2. Mean: 64.6 per cent
 3. C = 1.76 / 64.6 = 0.027
 
-The published value rests on unrounded data for individual people.
+The published value rests on unrounded individual data.
 
 :::check
 Do the same for Poland. Compare both countries in points and among people without a visit. Does the ranking hold?
@@ -28,7 +28,7 @@ Do the same for Poland. Compare both countries in points and among people withou
 2. In points, Poland has 4.16 and Germany 1.76.
 3. Among people without a visit, the size is 4.16 / 45.0 = 0.092 in Poland and 1.76 / 35.4 = 0.050 in Germany.
 
-Poland comes first in every view, so the choice does not matter.
+Poland comes first in every view, so the choice does not change the ranking.
 :::
 
 Both values are positive: at equal need, people with higher incomes are more likely to see a specialist. [The 95 per cent intervals of Germany and Poland do not overlap,]{C62} so chance is a poor explanation for the difference. [The report found an advantage of people with higher incomes in 29 of the 32 countries with data.]{C40}
