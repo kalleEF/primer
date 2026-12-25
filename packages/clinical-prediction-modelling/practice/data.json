@@ -1,0 +1,110 @@
+{
+  "files": [
+    {
+      "file": "data/nhanes_1988_1994.csv",
+      "title": "NHANES III, 1988 to 1994, examined adults aged 40 to 79, one row per person",
+      "source": "S17",
+      "licence": "Public domain (US federal agency), copied from the R package BioAge 0.2.1 (GPL-3). NCHS Data User Agreement: statistical reporting and analysis only, no identification of participants, no linking with identifying data, no research on the protection methods.",
+      "retrieved": "2026-12-25",
+      "rows": 8491,
+      "preparation": "Table NHANES3 of the R package BioAge 0.2.1, which joins public-use files of NCHS with the public-use mortality file of 2019. Rows: aged 40 to 79, linked with the register of deaths, with a known follow-up. Columns renamed: gender to sex, sbp to systolic, totchol to cholesterol, creat to creatinine. died is 1 if the person is recorded as dead (status 1 or a cause of death) and the time is at most 120 months. BioAge had set blood pressure and blood values further than five standard deviations from the mean of women or men to missing. Body mass index was left as it is, and its largest value is 67.3. Values were rounded: blood pressure, cholesterol and HDL to whole numbers, HbA1c, BMI and albumin to one decimal, creatinine to two. Survey weights were left out.",
+      "variables": [
+        {
+          "name": "age",
+          "description": "Age in years at the examination, 40 to 79"
+        },
+        {
+          "name": "sex",
+          "description": "women or men"
+        },
+        {
+          "name": "systolic",
+          "description": "Systolic blood pressure, mm Hg, average of the readings of the survey"
+        },
+        {
+          "name": "hba1c",
+          "description": "Glycated haemoglobin, per cent"
+        },
+        {
+          "name": "bmi",
+          "description": "Body mass index, kg per square metre"
+        },
+        {
+          "name": "cholesterol",
+          "description": "Total cholesterol in blood, mg/dL"
+        },
+        {
+          "name": "hdl",
+          "description": "HDL cholesterol in blood, mg/dL"
+        },
+        {
+          "name": "creatinine",
+          "description": "Creatinine in blood, mg/dL"
+        },
+        {
+          "name": "albumin",
+          "description": "Albumin in blood, g/dL"
+        },
+        {
+          "name": "died",
+          "description": "1 if the person died of any cause within 120 months after the examination, 0 if not"
+        }
+      ]
+    },
+    {
+      "file": "data/nhanes_1999_2008.csv",
+      "title": "NHANES, five rounds from 1999-2000 to 2007-2008, examined adults aged 40 to 79, one row per person",
+      "source": "S17",
+      "licence": "Public domain (US federal agency), copied from the R package BioAge 0.2.1 (GPL-3). NCHS Data User Agreement: statistical reporting and analysis only, no identification of participants, no linking with identifying data, no research on the protection methods.",
+      "retrieved": "2026-12-25",
+      "rows": 14008,
+      "preparation": "Table NHANES4 of the R package BioAge 0.2.1, rounds up to 2007-2008, so that everybody was followed for ten years. Same selection, names, rounding and treatment of extreme values as in the first file. The largest body mass index is 130.2. round is the first year of the survey round. Readings of blood pressure and laboratory methods changed between the surveys.",
+      "variables": [
+        {
+          "name": "round",
+          "description": "First year of the survey round, 1999 to 2007"
+        },
+        {
+          "name": "age",
+          "description": "Age in years at the examination, 40 to 79"
+        },
+        {
+          "name": "sex",
+          "description": "women or men"
+        },
+        {
+          "name": "systolic",
+          "description": "Systolic blood pressure, mm Hg, average of the readings of the survey"
+        },
+        {
+          "name": "hba1c",
+          "description": "Glycated haemoglobin, per cent"
+        },
+        {
+          "name": "bmi",
+          "description": "Body mass index, kg per square metre"
+        },
+        {
+          "name": "cholesterol",
+          "description": "Total cholesterol in blood, mg/dL"
+        },
+        {
+          "name": "hdl",
+          "description": "HDL cholesterol in blood, mg/dL"
+        },
+        {
+          "name": "creatinine",
+          "description": "Creatinine in blood, mg/dL"
+        },
+        {
+          "name": "albumin",
+          "description": "Albumin in blood, g/dL"
+        },
+        {
+          "name": "died",
+          "description": "1 if the person died of any cause within 120 months after the examination, 0 if not"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,867 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "text": "A clinical prediction model combines several characteristics of a person, the predictors, into the probability of an outcome. A diagnostic model concerns a disease that may be present now, a prognostic model an event in the future.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Introduction"
+        },
+        {
+          "source": "S9",
+          "locator": "section 2.1"
+        },
+        {
+          "source": "S6",
+          "locator": "Introduction"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C2",
+      "text": "A predictor does not have to be a cause of the outcome. So the coefficients of a prediction model do not tell what would happen if somebody changed a predictor.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S8",
+          "locator": "Discussion, second paragraph"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C3",
+      "text": "A review of 180 observational studies, published in leading medical journals in 2018, found that 46 of them (26 per cent) mixed up prediction and causes. Among 47 studies with the aim of prediction, 14 interpreted their predictors as causes.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S8",
+          "locator": "Included studies; Types of conflation identified; Discussion"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C4",
+      "text": "The C statistic measures discrimination. For a yes/no outcome, it is the probability that a randomly chosen person with the outcome gets a higher predicted risk than a randomly chosen person without it. Its value is 0.5 for an order that is no better than chance and 1 for a perfect one. It equals the area under the ROC curve (AUC).",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "Quantifying discrimination performance"
+        },
+        {
+          "source": "S9",
+          "locator": "section 4.4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C5",
+      "text": "No single value makes a C statistic good. What can be reached depends on the outcome, and the value also depends on how different the people in the data are (case mix): among people who resemble each other, it is lower.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "Quantifying discrimination performance"
+        },
+        {
+          "source": "S5",
+          "locator": "Reason 1, Description"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C6",
+      "text": "Calibration is the agreement between predicted and observed risks. Of 100 people with a predicted risk of 10 per cent, about 10 should have or develop the outcome.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "How to assess calibration?"
+        },
+        {
+          "source": "S9",
+          "locator": "section 4.5"
+        },
+        {
+          "source": "S2",
+          "locator": "Calibration plots"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C7",
+      "text": "O/E is the observed number of outcomes divided by the expected number, the sum of the predicted risks. Its ideal value is 1. Below 1, the model overestimates risk on average.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "Quantifying calibration performance"
+        },
+        {
+          "source": "S5",
+          "locator": "Reason 1, Examples"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C8",
+      "text": "The calibration slope describes the spread of the predicted risks. Its target is 1. Below 1, the risks are too extreme: too high for people at high risk and too low for people at low risk. Above 1, they are too moderate. It comes from a logistic regression of the outcome on the log odds of the predicted risk.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "How to assess calibration?"
+        },
+        {
+          "source": "S6",
+          "locator": "Step 9, Binary outcomes"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C9",
+      "text": "In a published validation, a model for death within 30 days after a heart attack had an O/E of 1.01 and a calibration slope of 0.72: right on average, and too high for patients with high predicted risks.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "Table 1 and Quantifying calibration performance"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C10",
+      "text": "Authors of methods papers advise against the Hosmer-Lemeshow test of calibration: it depends on arbitrary groups and on the size of the study, and its p value says nothing about direction or size of the errors.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "How to assess calibration?"
+        },
+        {
+          "source": "S2",
+          "locator": "Quantifying calibration performance"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C11",
+      "text": "Overfitting: a model that is too complex for the number of outcomes in its data also learns chance. In new people, it sorts less well and its risks are too extreme.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "Why may an algorithm give poorly calibrated risk predictions?"
+        },
+        {
+          "source": "S1",
+          "locator": "Apparent performance"
+        },
+        {
+          "source": "S9",
+          "locator": "section 3.1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C12",
+      "text": "Performance in the data in which a model was developed (apparent performance) is usually too good. This optimism is large in small studies and shrinks as the study grows.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Table 1 and Apparent performance"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C13",
+      "text": "The bootstrap estimates the optimism. All steps of the development are repeated in samples that are drawn from the data with replacement. Each new model is judged in its own sample and in the original data. The average difference is subtracted from the apparent performance. At least 500 repetitions are recommended, and 200 often give a precise estimate.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Using bootstrapping for internal validation"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C14",
+      "text": "Collins and colleagues advise against splitting the data at random into one part for development and one for testing. In small studies, both parts become too small. In very large ones, the split brings nothing new.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Table 1 and Random split"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C15",
+      "text": "External validation applies a finished model, without fitting it again, to people who were not used for its development: from other years, other places or other settings.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "What do we mean by external validation?"
+        },
+        {
+          "source": "S5",
+          "locator": "Background"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C16",
+      "text": "In an external validation of 104 models for cardiovascular disease, the median C statistic was 0.76 in the data of the development and 0.64 in the new data. About a third of the loss came from patients who were more alike.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "Reason 1, Examples"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C17",
+      "text": "Average risks differ between places and change over time, for example because university hospitals treat other patients than regional ones, or because treatment improves. The predictors often explain only a part of these differences, so the predicted risks become too high or too low.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "Why may an algorithm give poorly calibrated risk predictions?"
+        },
+        {
+          "source": "S5",
+          "locator": "Reasons 1 and 3"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C18",
+      "text": "EuroSCORE predicts death in hospital after heart surgery. In Great Britain and Ireland between 2001 and 2011, observed mortality fell from 4.1 to 2.8 per cent, while the average predicted risk rose from 5.6 to 7.6 per cent. The patients had become older, and more of them had recently had a heart attack. The C statistic stayed between 0.79 and 0.85.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "Reason 3, Examples"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C19",
+      "text": "A model with wrong risks in a new setting can be updated. A new intercept corrects the average. The coefficients can be multiplied by the calibration slope if the risks are too extreme, estimated again if there are enough people, or joined by further predictors.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S6",
+          "locator": "Step 2"
+        },
+        {
+          "source": "S3",
+          "locator": "How to prevent or correct poor calibration?"
+        },
+        {
+          "source": "S1",
+          "locator": "Using bootstrapping for internal validation"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C20",
+      "text": "Riley and colleagues calculate how many people n a development needs: n = k / ((S − 1) ln(1 − R²/S)). Here, k is the number of parameters of all candidate predictors, R² the expected share of explained variation (Cox and Snell), and S the accepted shrinkage, usually 0.9. With 20 parameters, R² of 0.1 and S of 0.9, 1,698 people are needed. This is one of four criteria, and the largest number counts. The R package pmsampsize calculates all except the mean error of the predicted risks.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S7",
+          "locator": "Step 3, Figure 3, Box 1, and Recommendations and software"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C21",
+      "text": "The old rule of ten outcomes per variable is too simple. The number that is needed depends on how common the outcome is, on the number of parameters and on how well the model is expected to predict.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S7",
+          "locator": "Moving beyond the 10 events per variable rule of thumb"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C22",
+      "text": "The net benefit of a strategy is the share of all people who are treated and have the outcome, minus the share who are treated and do not have it, multiplied by the odds of the threshold.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "Introduction and Step 4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C23",
+      "text": "The threshold is the risk from which an intervention is worthwhile. It expresses how benefit and harm are weighed: a threshold of 10 per cent has odds of 1 to 9, so missing one person with the outcome counts as much as nine unneeded interventions.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "Steps 2 and 3"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C49",
+      "text": "Net benefit is counted in true positives. The value 0.07 is worth as much as finding seven people with the outcome among 100 and treating nobody in vain.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "Step 4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C24",
+      "text": "The net benefit of a model is compared with two simple strategies, intervention for everyone and for nobody, across all reasonable thresholds. A model has to be better than both to be worth using.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "Step 1 and Some common questions about interpreting decision curves"
+        },
+        {
+          "source": "S2",
+          "locator": "Step 4: Quantifying clinical utility"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C25",
+      "text": "The reasonable thresholds are fixed before the analysis, from the weighing of benefit and harm. To choose the threshold at which the curve of a model looks best turns the logic round.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "Some common questions about interpreting decision curves"
+        },
+        {
+          "source": "S2",
+          "locator": "Step 4: Quantifying clinical utility"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C26",
+      "text": "A model can order people well and still do harm if its risks are wrong, because people are then treated from another risk than intended.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "Some common questions about interpreting decision curves"
+        },
+        {
+          "source": "S3",
+          "locator": "How can inaccurate risk predictions be misleading?"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C27",
+      "text": "Efthimiou and colleagues describe 13 steps. Before a new model is developed, they ask whether an existing one can be tested and updated for the setting in question.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S6",
+          "locator": "Introduction and Step 2"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C28",
+      "text": "Choosing predictors one by one by their p value is advised against, because it can lose useful information. Stepwise selection is not recommended either, because it can lead to worse predictions.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S6",
+          "locator": "Step 8, Data driven variable selection methods"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C29",
+      "text": "Multiple imputation is the usual advice for missing values in the development of a model. Working only with complete rows can cost many people.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S6",
+          "locator": "Step 7"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C30",
+      "text": "TRIPOD+AI lists 27 items that an article on a prediction model should report, for regression and for machine learning.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S10",
+          "locator": "Abstract and TRIPOD+AI statement"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C31",
+      "text": "PROBAST+AI helps to judge a published model: 16 questions on the quality of its development and 18 on the risk of bias in its evaluation, in the domains participants, predictors, outcome and analysis.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S11",
+          "locator": "Summary points and PROBAST+AI"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C32",
+      "text": "Performance should also be examined in groups, such as women and men or regions. A model can be right for all people together and wrong for one group.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Evaluation in subgroups"
+        },
+        {
+          "source": "S2",
+          "locator": "Checking subgroups and algorithmic fairness"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C33",
+      "text": "Using a model can spoil its own predictions. If people with a high predicted risk get an intervention that works, fewer of them have the outcome, and the model seems to overestimate.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "Reason 3, Description"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C34",
+      "text": "Collins and Altman applied both scores to the records of 2,084,445 patients aged 30 to 84 from 364 general practices in the United Kingdom, 1994 to 2008. The Framingham equation of NICE is meant for people aged 35 to 74, and its performance is given for them. 93,564 of all patients had a first heart attack, angina, stroke or similar event.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Abstract, Methods, Results, and Tables 1 and 4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C35",
+      "text": "In February 2010, NICE withdrew its recommendation to use the Framingham equation and left the choice of a score to health professionals.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Introduction"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C36",
+      "text": "Ages 35 to 74, C statistic with 95% confidence interval. Men: QRISK2-2011 0.771 (0.769 to 0.773), Framingham in the version of NICE 0.750 (0.747 to 0.752). Women: 0.802 (0.800 to 0.804) and 0.776 (0.773 to 0.779).",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Table 4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C37",
+      "text": "Ages 35 to 74, people per 1,000 with a predicted risk of at least 20 per cent. Men: 110 with QRISK2-2011 and 206 with Framingham. Women: 48 and 63.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Table 5"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C38",
+      "text": "In men aged 35 to 74, the Framingham equation predicted about 5 percentage points too much, nearly the same at every age. In women, it did not follow how the risk rises with age. The risks of QRISK2 agreed well with the observed ones, except in the tenth of people with the highest risk.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Discrimination and calibration, Figures 1 and 2"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C39",
+      "text": "At a threshold of 20 per cent, the net benefit of QRISK2-2011 in men was as if it found five more cases per 1,000 than the Framingham equation, without more unnecessary treatment. In women, it was two more cases per 1,000 than without any model. The authors conclude that at this threshold, the Framingham equation of NICE has no clinical benefit in men or women.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Decision curve analysis, and Conclusions of the abstract"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C50",
+      "text": "Men aged 35 to 74, per 1,000. With QRISK2-2011, 191 have a predicted risk of at least 15 per cent, and 27 of them had an event during the study. With Framingham, 206 have a predicted risk of at least 20 per cent, and 27 of them had an event.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Table 5"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C52",
+      "text": "QRISK2-2011 contains predictors that the version of the Framingham equation used by NICE lacks, among them a score for the deprivation of the area, ethnicity, body mass index, treated high blood pressure, atrial fibrillation and renal disease.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Table 1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C51",
+      "text": "Collins and Altman conclude that the Framingham equation should be updated and recalibrated to the population of the United Kingdom before it is used any further.",
+      "kind": "interpretation",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Discussion and Conclusions"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C40",
+      "text": "Limits of the study: the ratio of total to HDL cholesterol was missing for 78 per cent of the patients and was imputed. Half of the patients were followed for less than 5.75 years, and 14 per cent for ten years or more. Patients who took statins at the start were left out.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Methods, Results, Table 2, and Strengths and limitations of the study"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C41",
+      "text": "In July 2014, NICE recommended QRISK2 and lowered the threshold for offering a statin from a ten-year risk of 20 to 10 per cent.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "whole text"
+        },
+        {
+          "source": "S14",
+          "locator": "Guidance and Box 1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C42",
+      "text": "NICE judged statins to be effective, safe and cost-effective also at a ten-year risk of 10 per cent, since their price had fallen.",
+      "kind": "interpretation",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "whole text"
+        },
+        {
+          "source": "S14",
+          "locator": "Introduction and Guidance"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C57",
+      "text": "The full guideline of July 2014 lists the test by Collins and Altman among its evidence. It chose QRISK2 because its risks agreed better with the observed ones and because it classified people better, while those of Framingham were about 5 points too high. Gary Collins was co-opted to the group that wrote it.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S24",
+          "locator": "p. 11, Table 8 (from p. 57), and pp. 72 to 74"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C43",
+      "text": "NICE recommends QRISK3 for people aged 25 to 84, and a statin from a ten-year risk of 10 per cent. Below it, a statin should not be ruled out for this reason alone if the person has an informed preference for it or the risk may be underestimated. All three recommendations date from May 2023.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "recommendations 1.1.7, 1.6.7 and 1.6.8"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C53",
+      "text": "In June 2014, nine doctors and researchers, among them the president of the Royal College of Physicians, asked NICE to delay the lower threshold. They feared that five million healthy people would become patients, and that side effects were not known well enough. The debate about mass medication and safety also stands in the summary for general practice.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S23",
+          "locator": "whole text"
+        },
+        {
+          "source": "S14",
+          "locator": "Discussion"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C54",
+      "text": "A confounder influences both the exposure and the outcome, and it distorts the relation between them.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S8",
+          "locator": "Introduction"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C55",
+      "text": "In cross-validation, the data are divided into equal parts. Each part tests a model that was developed in the others. The method often performs about as well as the bootstrap.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Using k-fold cross validation for internal validation"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C58",
+      "text": "While a model is developed, it is not recommended to split the data by time or place for a test. Internal-external cross-validation uses all data: each place or study is left out once and tests a model that was developed in the others.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Non-random split, Table 1 and Box 4"
+        },
+        {
+          "source": "S6",
+          "locator": "Step 9, on temporal validation"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C59",
+      "text": "As a rule of thumb for a calibration curve, at least 200 people with and 200 without the outcome have been suggested. Newer guidance regards such rules as a starting point only, because they ignore the model and the setting. It calculates the number, for example with the module pmvalsampsize for R and Stata.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "How to assess calibration?"
+        },
+        {
+          "source": "S25",
+          "locator": "Rationale for sample size calculations, and the sections on binary outcomes"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C56",
+      "text": "In small data, penalised regression such as ridge or lasso can reduce overfitting. It is no remedy for the uncertainty in small data.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "How to prevent or correct poor calibration?"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C44",
+      "text": "SCORE2 was recalibrated to four risk regions of Europe. The same man, 50 years old, a smoker with the same blood pressure and cholesterol, has a ten-year risk of 5.9 per cent in a country with low risk and 14.0 per cent in one with very high risk.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S16",
+          "locator": "Abstract, Methods and results"
+        }
+      ],
+      "basis": "abstract",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C45",
+      "text": "NHANES examines a sample of the civilians who live in the United States outside of institutions. Some groups, such as older people, are chosen more often than their share in the population.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S18",
+          "locator": "Coverage and Methodology"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C46",
+      "text": "The agency has linked the participants with the register of deaths until 31 December 2019. In the public files, whether somebody died is real. For some people, the time or the cause of death was replaced by an artificial value to protect them.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S17",
+          "locator": "Introduction"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C47",
+      "text": "The R package BioAge contains blood tests and the survival of the people in these surveys. Values of the biomarkers further than five standard deviations from the mean of women or men were set to missing.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S19",
+          "locator": "Materials and methods, and help pages NHANES3 and NHANES4 of version 0.2.1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C48",
+      "text": "In the R package survival, the function concordance() calculates the C statistic and its variance.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S20",
+          "locator": "help page concordance"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    }
+  ]
+}

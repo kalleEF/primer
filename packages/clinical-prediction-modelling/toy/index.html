@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical prediction modelling: toy example</title>
+<style>
+/* ---------- Shell: colours and type of the Primer application ---------- */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --desk: #e4e9f0; --ink: #1b2c4f; --ink-soft: #51607c;
+  --rule: #c9d3e1; --rule-strong: #74829b;
+  --pen: #2446c8; --on-pen: #ffffff; --pen-soft: #e8edfb;
+  --mark: #2446c8; --other: #74829b;
+  --right: #1a7350; --right-soft: #e2f2ea;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20312b; --desk: #17251f; --ink: #eef3ed; --ink-soft: #b5c4bb;
+  --rule: #41574e; --rule-strong: #7d9488;
+  --pen: #a8c6ff; --on-pen: #17251f; --pen-soft: #2c4048;
+  --mark: #6e9bf5; --other: #7d9488;
+  --right: #86dab3; --right-soft: #264b3c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2px; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.5 "Segoe UI", "Fira Sans", system-ui, sans-serif;
+}
+[hidden] { display: none !important; }
+h2, h3, p, ol, fieldset { margin: 0; padding: 0; border: 0; }
+h2 { font-size: 1.15rem; line-height: 1.3; }
+h3 { font-size: 1rem; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; border-bottom: 1px solid var(--rule); }
+.tabs button {
+  padding: 0.4rem 0 0.5rem; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--ink-soft); cursor: pointer;
+}
+.tabs button[aria-selected="true"] { border-color: var(--pen); color: var(--ink); font-weight: 600; }
+.tabs .tried::after { content: " ✓"; color: var(--right); }
+
+.task { padding: 1.1rem 0 0.4rem; max-width: 46rem; min-height: 9.5rem; }
+.task p { margin-top: 0.35rem; }
+.task fieldset { margin-top: 0.8rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 0.7rem; }
+.choices label {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer;
+}
+.choices label:has(input:checked) { border-color: var(--pen); background: var(--pen-soft); }
+.choices input { accent-color: var(--pen); margin: 0; }
+.button {
+  padding: 0.45rem 0.95rem; border: 1px solid var(--rule-strong); border-radius: 6px;
+  background: var(--paper); cursor: pointer;
+}
+.button.primary { border-color: var(--pen); background: var(--pen); color: var(--on-pen); font-weight: 600; }
+.button:disabled { opacity: 0.5; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; }
+.soft { color: var(--ink-soft); }
+
+.figures { display: flex; flex-wrap: wrap; gap: 1.4rem 2.4rem; margin-top: 1rem; }
+.figures > div { flex: 1 1 19rem; min-width: 0; max-width: 27rem; }
+svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; overflow: visible; }
+svg text { fill: var(--ink-soft); font-size: 13px; }
+svg .strong { fill: var(--ink); font-weight: 600; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--rule-strong); stroke-width: 1; }
+
+.values { width: 100%; max-width: 56rem; margin-top: 1.3rem; border-collapse: collapse; }
+.values th, .values td { padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.values th { font-weight: 600; }
+.values thead th { color: var(--ink-soft); font-weight: 400; }
+.values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
+.key.other { border: 2px solid var(--other); background: var(--paper); }
+.live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
+.live strong { font-size: 1.15rem; }
+
+.outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
+.outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
+.outcome:focus { outline: none; }
+.outcome p + p { margin-top: 0.5rem; }
+.challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
+.challenges .solved strong { color: var(--right); }
+/* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
+.challenges .comment { min-height: 3.1rem; }
+/* Only for screen readers */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Content: parts that only this example needs ---------- */
+.figures > div { flex: 1 1 100%; max-width: none; }
+.figures { min-width: 0; }
+.wide { overflow-x: auto; }
+.wide svg { min-width: 41rem; max-width: 58rem; }
+.grid { stroke: var(--rule); }
+.even { stroke: var(--ink-soft); stroke-dasharray: 2 5; }
+.limit { stroke: var(--ink); stroke-dasharray: 7 4; stroke-width: 1.5; }
+.observed { stroke: var(--mark); stroke-width: 2.5; fill: none; }
+.group-point { fill: var(--mark); stroke: var(--paper); stroke-width: 1.5; }
+.group-point.quiet { fill: var(--paper); stroke: var(--mark); stroke-width: 2; }
+.gain { fill: var(--mark); }
+.cost { fill: var(--ink-soft); }
+/* The comparison: grey and dotted, without filling */
+.was .observed { stroke: var(--other); stroke-width: 2; stroke-dasharray: 2 4; }
+.was .group-point { fill: var(--paper); stroke: var(--other); stroke-width: 1.5; }
+.outline { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3; }
+/* A frame in the colour of the paper keeps a label readable where a line crosses it */
+svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+.choice, .group { margin-top: 1rem; min-width: 0; }
+.group { border: 0; margin: 0; padding: 0; }
+.choice label { max-width: 100%; }
+.choice legend, .group legend { font-weight: 600; padding: 0; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); gap: 1rem 2.4rem; margin-top: 1rem; max-width: 58rem; }
+.inputs { display: grid; grid-template-columns: repeat(4, minmax(4.4rem, 1fr)); gap: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.inputs.one { grid-template-columns: minmax(7rem, 12rem); }
+.inputs label { display: grid; gap: 0.15rem; align-content: end; font-size: 0.9rem; color: var(--ink-soft); }
+.inputs input { width: 100%; padding: 0.3rem 0.5rem; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--paper); color: var(--ink); }
+@media (max-width: 40rem) { .values .meaning { display: none; } .values .number { width: auto; } }
+</style>
+</head>
+<body>
+
+<div class="tabs" role="tablist" aria-label="Experiments"></div>
+<div class="task" id="task" role="tabpanel"></div>
+
+<!-- ---------- Content: places for the figure and its controls ---------- -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3 id="panel-title">Size of the risks, and use of the calls</h3>
+    <div class="wide"><svg id="panel" viewBox="0 0 790 372" role="img" aria-labelledby="panel-title panel-text"></svg></div>
+    <p class="unseen" id="panel-text"></p>
+    <p class="soft" id="note" aria-live="polite"></p>
+  </div>
+</div>
+<fieldset class="choice"><legend>Is the model updated?</legend><div class="choices" id="update"></div></fieldset>
+<div class="controls">
+  <fieldset class="group"><legend>Patients with a predicted risk of</legend><div class="inputs" id="patients"></div></fieldset>
+  <fieldset class="group"><legend>Readmitted patients among them</legend><div class="inputs" id="readmitted"></div></fieldset>
+  <fieldset class="group"><legend>Threshold</legend><div class="inputs one" id="decision"></div></fieldset>
+</div>
+<div class="actions" id="tools"></div>
+
+<!-- ---------- Shell: results for screen readers, and the table ---------- -->
+<p class="unseen" id="spoken" role="status"></p>
+<table class="values">
+  <thead><tr id="columns"></tr></thead>
+  <tbody id="values"></tbody>
+</table>
+
+<!-- ---------- Model: only the calculation. The R script contains the same steps. ---------- -->
+<script id="toy-model">
+globalThis.toyModel = {
+  // Four groups of patients with a predicted risk of 5, 10, 25 and 50 per cent. n1 to n4: patients.
+  // r1 to r4: readmitted patients among them. threshold: risk in per cent from which a patient is called.
+  // update: "none", "average" (new intercept) or "spread" (new intercept and slope).
+  defaults: { n1: 400, n2: 300, n3: 200, n4: 100, r1: 20, r2: 30, r3: 50, r4: 50, threshold: 20, update: "none" },
+  risks: [0.05, 0.1, 0.25, 0.5],
+
+  logOdds: (risk) => Math.log(risk / (1 - risk)),
+  toRisk: (value) => 1 / (1 + Math.exp(-value)),
+
+  // Logistic regression of readmission on x, for groups of patients, by Newton's method. Without `free`, the
+  // slope is 1 and only the intercept is estimated. Returns null if there is no finite solution.
+  fit(groups, x, free) {
+    let a = 0, b = 1;
+    for (let round = 0; round < 200; round += 1) {
+      let g0 = 0, g1 = 0, h00 = 0, h01 = 0, h11 = 0;
+      groups.forEach(({ n, r }, index) => {
+        const p = this.toRisk(a + b * x[index]), weight = n * p * (1 - p);
+        g0 += r - n * p; g1 += (r - n * p) * x[index];
+        h00 += weight; h01 += weight * x[index]; h11 += weight * x[index] ** 2;
+      });
+      const size = h00 * h11 - h01 * h01;
+      const da = free ? (h11 * g0 - h01 * g1) / size : g0 / h00, db = free ? (h00 * g1 - h01 * g0) / size : 0;
+      // Large steps are shortened, so that the search cannot run away
+      const brake = Math.min(1, 2 / Math.max(Math.abs(da), Math.abs(db), 1e-12));
+      a += brake * da; b += brake * db;
+      if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(a) > 30 || Math.abs(b) > 30) return null;
+      if (Math.abs(da) + Math.abs(db) < 1e-12) return { a, b };
+    }
+    return null;
+  },
+
+  // The groups with their predicted risk after the update
+  groups(state) {
+    const groups = this.risks.map((risk, index) => ({ n: state[`n${index + 1}`], r: state[`r${index + 1}`], first: risk }));
+    const x = this.risks.map(this.logOdds);
+    const change = state.update === "none" ? { a: 0, b: 1 } : this.fit(groups, x, state.update === "spread");
+    return groups.map((group, index) => ({ ...group, risk: change ? this.toRisk(change.a + change.b * x[index]) : NaN }));
+  },
+
+  // Takes a state and returns named numbers. No other effects, no random numbers, no access to the page.
+  compute(state) {
+    const groups = this.groups(state), odds = state.threshold / (100 - state.threshold);
+    const all = groups.reduce((sum, group) => sum + group.n, 0), sick = groups.reduce((sum, group) => sum + group.r, 0);
+    // C: every readmitted patient is compared with every other one. A tie counts one half.
+    let right = 0;
+    for (const one of groups) for (const two of groups) {
+      right += one.r * (two.n - two.r) * (one.risk > two.risk ? 1 : one.risk === two.risk ? 0.5 : 0);
+    }
+    const expected = groups.reduce((sum, group) => sum + group.n * group.risk, 0);
+    const line = this.fit(groups, groups.map((group) => this.logOdds(group.risk)), true);
+    const known = groups.every((group) => Number.isFinite(group.risk)) && all > 0;
+    const called = groups.filter((group) => 100 * group.risk >= state.threshold - 1e-9);
+    const calls = called.reduce((sum, group) => sum + group.n, 0), reached = called.reduce((sum, group) => sum + group.r, 0);
+    const per = (value) => (known ? (1000 * value) / all : NaN);
+    return {
+      c: known && sick > 0 && sick < all ? right / (sick * (all - sick)) : NaN,
+      oe: known ? sick / expected : NaN,
+      slope: line ? line.b : NaN,
+      calls: per(calls),
+      reached: per(reached),
+      net: per(reached - (calls - reached) * odds),
+      everyone: all > 0 ? (1000 * (sick - (all - sick) * odds)) / all : NaN,
+    };
+  },
+};
+</script>
+
+<!-- ---------- Content: experiments, figure and controls of this example ---------- -->
+<script>
+const UPDATE = { none: "No, as published", average: "New intercept: average corrected", spread: "New intercept and slope: average and spread corrected" };
+const RISKS = ["5%", "10%", "25%", "50%"];
+const START = toyModel.defaults;
+const state = (part) => ({ ...START, ...part });
+
+/* Explains the figure before the first experiment. The learner can also explore freely here. */
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "Left: the calibration plot. Each circle is a group of patients with the same predicted risk, and larger circles stand for more patients. On the dotted diagonal, the risks are right. Patients to the right of the dashed line are called, because their risk reaches the threshold.",
+    "Right: what the calls bring among 1,000 patients. The upper bar counts the called patients who are readmitted, the lower one the unneeded calls, weighted with the odds of the threshold: at 20 per cent, four of them count as much as one patient. The net benefit is the difference. You see the university hospital of the explainer, with invented patients. Change some numbers, then start with the experiments. If you want to split the session, stop after this example.",
+  ],
+};
+
+const EXPERIMENTS = [
+  {
+    title: "A small study",
+    text: "A team has developed its own model, with 25 predictors from the data of only 300 patients. Then it is applied to 1,000 new patients. 150 of them are readmitted, exactly as many as the model expects.",
+    still: "Until you press the button, the figure shows the model of the university hospital.",
+    question: "How many of the 100 patients with a predicted risk of 50 per cent are readmitted?",
+    options: ["About 50, because the total is right", "Clearly fewer than 50", "Clearly more than 50"],
+    correct: 1,
+    button: "Apply the model of the small study",
+    before: { now: state({}), labels: ["University hospital"] },
+    after: { now: state({ r1: 44, r2: 39, r3: 36, r4: 31 }), other: state({}), labels: ["Small study", "University hospital"] },
+    explanation: [
+      "Only 31. With so many predictors for so few patients, the model has also learnt chance, and its risks are too extreme. In the lowest group, 11 per cent come back where 5 were predicted. O/E is 1.00, while the slope is only 0.42. C is 0.61, compared with 0.76 for the model of the university hospital.",
+      "The average alone would have hidden the problem. The slope and the plot show it, and the net benefit is 8.8 in place of 50.0.",
+      "Now try both updates below the figure. Which of them changes the net benefit, and does one of them change C? With intercept and slope, the third group falls to 19.9 per cent, just below the threshold.",
+    ],
+  },
+  {
+    title: "A new average",
+    text: "Another hospital has tried the model of the university hospital. In its four groups, 12, 18, 30 and 30 patients are readmitted, 90 in all. The model expects 150. Now the hospital replaces the intercept, so that 90 are expected.",
+    question: "Which number stays exactly the same?",
+    options: ["The C statistic", "The number of calls", "The net benefit"],
+    correct: 0,
+    button: "Replace the intercept",
+    before: { now: state({ r1: 12, r2: 18, r3: 30, r4: 30 }) },
+    after: { now: state({ r1: 12, r2: 18, r3: 30, r4: 30, update: "average" }), other: state({ r1: 12, r2: 18, r3: 30, r4: 30 }), labels: ["New intercept", "As published"] },
+    explanation: [
+      "C stays at 0.74. All risks move down, and the order of the patients remains. The third group falls below the threshold, with a risk of 15 per cent. So 100 patients are called, 200 fewer than before, and the net benefit rises from 0.0 to 12.5.",
+      "A new intercept repairs the average. The spread stays as it is, here with a slope of 0.89, and the model does not sort better. For this, it needs better predictors or more data.",
+      "All patients here are invented. With 1,000 real ones, the gain of 12.5 would be uncertain: its 95 per cent interval goes from 0 to 25.",
+    ],
+  },
+  {
+    title: "Similar patients",
+    text: "On a ward for severe heart failure, nobody has a low risk. 500 patients have a predicted risk of 25 per cent, 500 one of 50 per cent. The risks are right: 125 and 250 patients are readmitted.",
+    still: "Until you press the button, the figure shows the university hospital, where C is 0.76.",
+    question: "What happens to the C statistic of 0.76?",
+    options: ["It falls", "It stays, because the risks are right", "It rises, because the risks are high"],
+    correct: 0,
+    button: "Go to the ward",
+    before: { now: state({}), labels: ["University hospital"] },
+    after: { now: state({ n1: 0, n2: 0, n3: 500, n4: 500, r1: 0, r2: 0, r3: 125, r4: 250 }), other: state({}), labels: ["The ward", "University hospital"] },
+    explanation: [
+      "It falls to 0.63, although O/E and slope are both 1.00. The patients on the ward differ less from each other, so the model has less to sort by, and many pairs have the same risk.",
+      "A lower C in another place does not prove that the model has become worse. Look at the range of the risks as well. Here, the net benefit is as large as for calling everyone, because all patients lie above the threshold.",
+    ],
+  },
+  {
+    title: "A cheap message",
+    text: "In the university hospital, a text message replaces the call. The hospital accepts 24 unneeded messages for one that is needed. So the threshold falls from 20 to 4 per cent.",
+    question: "What does the model add now, compared with a message to everyone?",
+    options: ["Nothing", "More than before, because messages are cheap", "It does harm, because it leaves out patients who need a message"],
+    correct: 0,
+    button: "Send messages from a risk of 4 per cent",
+    before: { now: state({}) },
+    after: { now: state({ threshold: 4 }), other: state({}), labels: ["Messages from 4 per cent", "Calls from 20 per cent"] },
+    explanation: [
+      "Nothing: both have a net benefit of 114.6. Even the lowest predicted risk, 5 per cent, lies above the threshold, so the model selects everyone.",
+      "A model can help only if some of its risks lie above the threshold and some below. Whether it does, the net benefit shows. The less an unneeded intervention costs, the less there is to select.",
+    ],
+  },
+];
+
+const same = (now, keys) => keys.every((key) => now[key] === START[key]);
+const PATIENTS = ["n1", "n2", "n3", "n4"], READMITTED = ["r1", "r2", "r3", "r4"];
+const CHALLENGES = [
+  {
+    text: "Change only the numbers of readmitted patients, with at least 20 in all, until C is above 0.90 and the net benefit of the model below 0.",
+    solved: (now, values) => same(now, [...PATIENTS, "threshold", "update"]) && READMITTED.reduce((sum, key) => sum + now[key], 0) >= 20 && values.c > 0.9 && values.net < 0,
+    comment: "The order says nothing about the size of the risks. A model that sorts very well can still select too many people and do harm.",
+    example: state({ r1: 0, r2: 0, r3: 10, r4: 40 }),
+  },
+  {
+    text: "Change only the numbers of readmitted patients until O/E lies between 0.99 and 1.01 and C is 0.50 or less.",
+    solved: (now, values) => same(now, [...PATIENTS, "threshold", "update"]) && Math.abs(values.oe - 1) <= 0.0100001 && values.c <= 0.5000001,
+    comment: "A model can be right on average and still say nothing about a single person. Judge size and order together.",
+    example: state({ r1: 60, r2: 45, r3: 30, r4: 15 }),
+  },
+  {
+    text: "Go back to the patients of the start. At which threshold is calling everyone exactly as good as calling nobody?",
+    solved: (now, values) => same(now, [...PATIENTS, ...READMITTED]) && Math.abs(values.everyone) < 0.05,
+    comment: "This threshold equals the share of all patients who are readmitted, here 15 per cent. Above it, an intervention for everyone does more harm than good.",
+    example: state({ threshold: 15 }),
+  },
+];
+
+const plain = (value) => String(Number(value.toFixed(2))).replace("-", "−");
+const known = (value, text) => (Number.isFinite(value) ? text(value) : "no estimate");
+const clean = (text) => text.replace(/^-(0(\.0+)?)$/, "$1").replace("-", "−");
+const whole = (value) => known(value, (number) => clean(number.toFixed(0)).replace(/\B(?=(\d{3})+$)/g, ","));
+const one = (value) => known(value, (number) => clean(number.toFixed(1)));
+const two = (value) => known(value, (number) => clean(number.toFixed(2)));
+
+/* The state in words. A tick says with which state a challenge was solved. */
+const inWords = (now) => `patients ${PATIENTS.map((key) => plain(now[key])).join(", ")}; readmitted ${READMITTED.map((key) => plain(now[key])).join(", ")}; threshold ${plain(now.threshold)}%${now.update === "none" ? "" : now.update === "average" ? "; new intercept" : "; new intercept and slope"}`;
+
+/* Rows of the table: key in the model, name, meaning, optional format */
+const ROWS = [
+  ["c", "Order: C statistic", "Share of pairs in which the readmitted patient has the higher risk", two],
+  ["oe", "Size: observed / expected (O/E)", "1 if the risks are right on average, below 1 if they are too high", two],
+  ["slope", "Size: calibration slope", "1 if the spread is right, below 1 if the risks are too extreme", two],
+  ["calls", "Calls per 1,000 patients", "Patients whose risk reaches the threshold", whole],
+  ["reached", "Readmitted patients among them", "True positives", whole],
+  ["net", "Use: net benefit of the model", "True positives minus unneeded calls times the odds of the threshold", one],
+  ["everyone", "Net benefit of calling everyone", "The simple strategy to beat, together with calling nobody (0)", one],
+];
+
+/* Keys of the rows that also stand above the figure, for each tab */
+const WATCHED = [["c", "oe", "slope", "net"], ["c", "oe", "slope", "net"], ["c", "oe", "net"], ["c", "oe", "slope"], ["net", "everyone"], ["c", "oe", "net", "everyone"]];
+const LIVE = { includes: (key) => WATCHED[current].includes(key) };
+
+let typing, refusal = {}; // the pause after an entry, and why an entry was refused in which state
+
+function buildControls() {
+  document.getElementById("update").replaceChildren(...Object.entries(UPDATE).map(([value, label]) =>
+    element("label", {}, element("input", { type: "radio", name: "update", value, id: `update-${value}`, onchange: () => change({ update: value }) }), label)));
+  // A number field. `read` turns the entry into a part of the state. An entry counts after a short
+  // pause or when the field is left, so that 150 does not count as 1 and 15 on the way.
+  const field = (key, label, min, max, read) => {
+    const take = (input) => {
+      clearTimeout(typing);
+      const value = Number(input.value), most = Number(input.max);
+      const possible = input.value !== "" && Number.isInteger(value) && value >= min && value <= most;
+      const range = `enter a whole number from ${min} to ${whole(most)}.`;
+      if (!possible && input.value !== "") refusal = { now: view.now, text: key.startsWith("r") ? `Not possible: the group has ${whole(most)} patients, so ${range}` : `Not possible: ${range}` };
+      if (possible) change(read(value));
+      else refresh();
+    };
+    return element("label", {}, label, element("input", {
+      id: `field-${key}`, type: "number", min, max, step: 1,
+      oninput: (event) => { clearTimeout(typing); typing = setTimeout(() => take(event.target), 700); },
+      onchange: (event) => take(event.target),
+      onblur: () => refresh(),
+    }));
+  };
+  // A group cannot have more readmitted patients than patients
+  document.getElementById("patients").replaceChildren(...PATIENTS.map((key, index) =>
+    field(key, RISKS[index], 0, 1000, (value) => ({ [key]: value, [READMITTED[index]]: Math.min(now()[READMITTED[index]], value) }))));
+  document.getElementById("readmitted").replaceChildren(...READMITTED.map((key, index) =>
+    field(key, RISKS[index], 0, 1000, (value) => ({ [key]: value }))));
+  document.getElementById("decision").replaceChildren(field("threshold", "Call from a risk of, % (1 to 60)", 1, 60, (value) => ({ threshold: value })));
+  document.getElementById("tools").replaceChildren(
+    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
+  );
+}
+
+/* What one state shows: the groups that have patients, and the numbers behind the bars */
+function shown(now) {
+  const values = toyModel.compute(now), odds = now.threshold / (100 - now.threshold);
+  const groups = toyModel.groups(now).filter((group) => group.n > 0 && Number.isFinite(group.risk))
+    .map((group) => ({ ...group, x: 100 * group.risk, y: (100 * group.r) / group.n, called: 100 * group.risk >= now.threshold - 1e-9 }));
+  const all = PATIENTS.reduce((sum, key) => sum + now[key], 0), sick = READMITTED.reduce((sum, key) => sum + now[key], 0);
+  const bars = (calls, reached) => ({ calls, gain: reached, unneeded: calls - reached, cost: (calls - reached) * odds });
+  return { values, odds, groups, model: bars(values.calls, values.reached), everyone: bars(1000, all > 0 ? (1000 * sick) / all : NaN) };
+}
+
+/* Draws one view: `view.now`, and `view.other` if there is a comparison. */
+function drawFigure(view) {
+  const now = shown(view.now), other = view.other ? shown(view.other) : null, both = other ? [now, other] : [now];
+  const parts = [], labels = [], top = 56, bottom = 292;
+  const words = (text, x, y, options = {}) => draw("text", { x, y, "text-anchor": "middle", ...options }, text);
+
+  // Left: the calibration plot. The axes end at 60 per cent unless a group lies higher.
+  const left = { from: 46, to: 372 }, most = Math.max(...both.flatMap((view) => view.groups.flatMap((group) => [group.x, group.y])), 0) > 60 ? 100 : 60;
+  const x = (value) => left.from + (value / most) * (left.to - left.from), y = (value) => bottom - (value / most) * (bottom - top);
+  parts.push(words("Size", (left.from + left.to) / 2, 18, { class: "strong" }), words("Observed: readmitted, %", 4, 40, { "text-anchor": "start" }));
+  for (let value = 0; value <= most; value += 20) {
+    parts.push(draw("line", { class: "grid", x1: left.from, x2: left.to, y1: y(value), y2: y(value) }), words(plain(value), left.from - 8, y(value) + 5, { "text-anchor": "end" }), words(plain(value), x(value), bottom + 20));
+  }
+  parts.push(words("Predicted risk, %", (left.from + left.to) / 2, bottom + 42));
+  parts.push(draw("line", { class: "even", x1: x(0), y1: y(0), x2: x(most), y2: y(most) }));
+  parts.push(draw("line", { class: "limit", x1: x(view.now.threshold), x2: x(view.now.threshold), y1: top, y2: bottom }));
+  const layer = (content, was) => {
+    const group = draw("g", { class: was ? "was" : "is" }), points = [...content.groups].sort((a, b) => a.x - b.x);
+    if (points.length > 1) group.append(draw("path", { class: "observed", d: points.map((point, index) => `${index ? "L" : "M"}${x(point.x)} ${y(point.y)}`).join(" ") }));
+    group.append(...points.map((point) => draw("circle", { class: `group-point${point.called ? "" : " quiet"}`, cx: x(point.x), cy: y(point.y), r: 4 + 9 * Math.sqrt(point.n / 1000) })));
+    return group;
+  };
+  if (other) parts.push(layer(other, true));
+  parts.push(layer(now, false));
+  const side = view.now.threshold > 0.6 * most;
+  labels.push(words(`called from ${plain(view.now.threshold)}%`, x(view.now.threshold) + (side ? -8 : 8), top + 20, { class: "framed", "text-anchor": side ? "end" : "start" }));
+
+  // Right: gain and cost of the calls, for the model and for everyone, on one scale
+  const right = { from: 440, to: 782 };
+  const longest = Math.max(...both.flatMap((view) => [view.model.gain, view.model.cost, view.everyone.gain, view.everyone.cost]).filter(Number.isFinite), 100);
+  const width = (value) => (Number.isFinite(value) ? (value / longest) * (right.to - right.from) : 0);
+  parts.push(words("Use, per 1,000 patients", (right.from + right.to) / 2, 18, { class: "strong" }));
+  const block = (name, title, start, value) => {
+    const bars = now[name], rows = [["gain", bars.gain, `readmitted: ${whole(bars.gain)}`], ["cost", bars.cost, `unneeded: ${whole(bars.unneeded)} / ${plain(1 / now.odds)} = ${one(bars.cost)}`]];
+    labels.push(words(`${title}: ${whole(bars.calls)}`, right.from, start, { class: "strong", "text-anchor": "start" }));
+    rows.forEach(([kind, amount, text], index) => {
+      const place = start + 22 + index * 38;
+      labels.push(words(text, right.from, place, { "text-anchor": "start" }));
+      parts.push(draw("rect", { class: kind, x: right.from, y: place + 6, width: width(amount), height: 11 }));
+      if (other) parts.push(draw("rect", { class: "outline", x: right.from, y: place + 6, width: width(other[name][kind]), height: 11 }));
+    });
+    labels.push(words(secret(value) ? "Net benefit after your prediction" : `Net benefit: ${one(now.values[value])}`, right.from, start + 100, { class: "strong", "text-anchor": "start" }));
+  };
+  block("model", "Called by the model", 52, "net");
+  block("everyone", "If everyone is called", 200, "everyone");
+  labels.push(words("Calling nobody: 0", right.from, 334, { class: "strong", "text-anchor": "start" }));
+  document.getElementById("panel").replaceChildren(...parts, ...labels);
+
+  // The figure in words, for readers who do not see it
+  const failed = !Number.isFinite(now.values.net);
+  document.getElementById("panel-text").textContent = `${now.groups.map((group) => `Predicted risk ${one(group.x)} per cent: ${plain(group.n)} patients, ${one(group.y)} per cent readmitted, ${group.called ? "called" : "not called"}.`).join(" ")} The model calls ${whole(now.model.calls)} of 1,000 patients, ${whole(now.model.gain)} of them are readmitted. Net benefit ${secret("net") ? "after your prediction" : one(now.values.net)}, for calling everyone ${secret("everyone") ? "after your prediction" : one(now.values.everyone)}.`;
+  document.getElementById("note").textContent = refusal.now === view.now ? refusal.text : (!failed ? `Blue circles: full means called, empty means not called.${view.other ? " Grey circles and dashed frames show the comparison." : ""}`
+    : PATIENTS.every((key) => !view.now[key]) ? "There are no patients. Enter some in the fields below."
+      : view.now.update === "average" ? "A new intercept needs patients who are readmitted and patients who are not."
+        : "With these numbers, the spread cannot be estimated. Change them, or choose another update.");
+
+  for (const value of Object.keys(UPDATE)) {
+    const input = document.getElementById(`update-${value}`);
+    input.checked = view.now.update === value;
+    input.disabled = locked();
+  }
+  for (const key of [...PATIENTS, ...READMITTED, "threshold"]) {
+    const input = document.getElementById(`field-${key}`);
+    if (key.startsWith("r")) input.max = Math.round(view.now[key.replace("r", "n")]);
+    if (document.activeElement !== input || locked()) input.value = Math.round(view.now[key]);
+    input.disabled = locked();
+  }
+  for (const button of document.querySelectorAll("#tools button")) button.hidden = locked();
+}
+</script>
+
+<!-- ---------- Shell: tabs, predictions, table, transition and messages. Keep as it is. ---------- -->
+<script>
+/* Creates an HTML element. Attributes starting with "on" become listeners. */
+function element(name, attributes = {}, ...children) {
+  const node = document.createElement(name);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value === true) node.setAttribute(key, "");
+    else if (value !== false && value !== null) node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+/* Creates an SVG element */
+function draw(name, attributes = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+const LAST = EXPERIMENTS.length + 1; // tab with the challenges
+let current = 0; // tab: 0 is the introduction
+let held = false; // true while the learner holds a bar or a slider
+let view = { now: { ...toyModel.defaults } }; // what the figure shows
+const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
+const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
+
+const now = () => view.now;
+/* The experiment on screen, or undefined in the introduction and the challenges */
+const experiment = () => EXPERIMENTS[current - 1];
+/* Before the first try of an experiment the controls rest, so that the prediction comes first */
+const locked = () => experiment() !== undefined && !progress[current - 1].tried;
+
+/* The learner moves a control */
+function change(part) {
+  view = { ...view, now: { ...view.now, ...part } };
+  refresh();
+}
+
+/* Moves smoothly to another view. Only numbers are animated. */
+let movement = null;
+function show(target) {
+  const run = (movement = {});
+  const from = view.now, start = performance.now();
+  const texts = Object.keys(target.now).some((key) => typeof target.now[key] !== "number" && target.now[key] !== from[key]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || texts || document.hidden;
+  view = target;
+  if (still) return refresh();
+  const step = (time) => {
+    if (run !== movement) return;
+    const part = Math.min(1, Math.max(0, (time - start) / 600));
+    if (part === 1) return refresh();
+    const eased = part * part * (3 - 2 * part);
+    const between = Object.fromEntries(Object.entries(target.now).map(([key, value]) =>
+      [key, typeof value === "number" ? from[key] + (value - from[key]) * eased : value]));
+    drawFigure({ ...target, now: between });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Shows the view as it is and ends a movement */
+let pause = 0;
+function refresh() {
+  movement = null;
+  drawFigure(view);
+  drawLegend();
+  drawLive();
+  drawTable();
+  report();
+  clearTimeout(pause);
+  pause = setTimeout(rest, 1000);
+}
+
+/* A held control is not at rest: a tick would move the figure away under the pointer. Letting go
+   starts the second again. */
+addEventListener("pointerdown", () => { held = true; }, true);
+for (const end of ["pointerup", "pointercancel"]) {
+  addEventListener(end, () => {
+    held = false;
+    clearTimeout(pause);
+    pause = setTimeout(rest, 1000);
+  }, true);
+}
+
+/* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
+document.addEventListener("focusin", (event) => {
+  if (movement && event.target.matches("input")) refresh();
+});
+
+function number(value) {
+  return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";
+}
+
+/* Values that would give the answer away stay hidden until the learner has made a prediction */
+const secret = (key) => locked() && (experiment().hide ?? []).includes(key);
+
+/* Names what the figure shows. A second distribution is drawn as an outline. */
+function drawLegend() {
+  const legend = document.getElementById("legend");
+  const [first, second] = view.labels ?? [];
+  legend.hidden = !first;
+  legend.replaceChildren(
+    ...(view.other ? [element("span", {}, element("span", { class: "key other" }), second)] : []),
+    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), first ?? ""),
+  );
+}
+
+/* With a comparison, the results belong to one of two states, so its name stands in front of them */
+const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
+
+/* The main results stand above the figure, so that they can be watched while a control moves */
+function drawLive() {
+  const results = toyModel.compute(view.now);
+  document.getElementById("live").replaceChildren(
+    ...(view.other ? [element("span", {}, nameOfView())] : []),
+    ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+      element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
+  );
+}
+
+function drawTable() {
+  const [first, second] = view.labels ?? ["Value", ""];
+  const both = Boolean(view.other);
+  const results = toyModel.compute(view.now), others = both ? toyModel.compute(view.other) : {};
+  document.getElementById("columns").replaceChildren(
+    element("th", { scope: "col" }, "Quantity"),
+    ...(both ? [element("th", { scope: "col", class: "number" }, element("span", { class: "key other" }), second)] : []),
+    element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: "background: var(--mark)" })] : []), first),
+    element("th", { scope: "col", class: "meaning", style: "padding-left: 1.6rem" }, "Meaning"),
+  );
+  document.getElementById("values").replaceChildren(...ROWS.map(([key, name, meaning, format = number]) =>
+    element("tr", {},
+      element("th", { scope: "row" }, name),
+      ...(both ? [element("td", { class: "number" }, format(others[key]))] : []),
+      element("td", { class: "number" }, secret(key) ? "?" : format(results[key])),
+      element("td", { class: "meaning soft", style: "padding-left: 1.6rem" }, meaning),
+    ),
+  ));
+}
+
+function openTab(index) {
+  current = index;
+  drawTabs();
+  drawTask();
+  if (experiment()) show(progress[index - 1].tried ? experiment().after : experiment().before);
+  else show({ now: { ...toyModel.defaults } });
+}
+
+/* The button below the figure leads back to what the text above describes */
+function restart() {
+  show(experiment() ? experiment().after : { now: { ...toyModel.defaults } });
+}
+
+/* Opens a tab from a button. The keyboard goes on with the new tab. */
+function goTo(index) {
+  openTab(index);
+  document.querySelector('.tabs [aria-selected="true"]').focus();
+}
+
+function drawTabs() {
+  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((entry, index) => `${index + 1} ${entry.title}`), "Your turn"];
+  const done = (index) => (index === LAST ? solved.every(Boolean) : index > 0 && progress[index - 1].tried);
+  document.querySelector(".tabs").replaceChildren(...names.map((name, index) =>
+    element("button", {
+      type: "button", role: "tab", "aria-selected": String(index === current), "aria-controls": "task",
+      tabindex: index === current ? 0 : -1, class: done(index) ? "tried" : null,
+      onclick: () => openTab(index),
+      onkeydown: (event) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (move) goTo((index + move + names.length) % names.length);
+      },
+    }, name),
+  ));
+}
+
+function drawTask() {
+  const task = document.getElementById("task");
+  document.getElementById("restart").textContent = experiment() ? "Back to the experiment" : "Start values";
+  // Solved challenges are read out while the learner works on the figure
+  task.setAttribute("aria-live", current === LAST ? "polite" : "off");
+  if (current === 0) {
+    task.replaceChildren(
+      ...INTRODUCTION.text.map((text) => element("p", {}, text)),
+      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => goTo(1) }, "Go to the first experiment")),
+    );
+  } else if (current === LAST) {
+    task.replaceChildren(
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
+      element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
+        element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
+    );
+  } else {
+    task.replaceChildren(
+      element("p", {}, experiment().text),
+      progress[current - 1].tried ? outcome(experiment(), progress[current - 1]) : prediction(experiment(), progress[current - 1]),
+    );
+  }
+}
+
+/* Question and options. The button works as soon as an option is chosen. */
+function prediction(entry, state) {
+  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
+  return element("div", {},
+    // Says what the figure shows until then, if it is not the case that the text describes
+    ...(entry.still ? [element("p", {}, entry.still)] : []),
+    element("fieldset", {},
+      element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
+      element("div", { class: "choices" }, ...entry.options.map((option, index) =>
+        element("label", {}, element("input", {
+          type: "radio", name: `prediction-${current}`, checked: state.prediction === index,
+          onchange: () => { state.prediction = index; start.disabled = false; report(); },
+        }), option),
+      )),
+    ),
+    element("div", { class: "actions" }, start),
+  );
+}
+
+/* The answer takes the place of the question, so that it appears where the learner looks */
+function outcome(entry, state) {
+  const right = state.prediction === entry.correct;
+  return element("div", { id: "outcome", class: right ? "outcome" : "outcome missed", tabindex: -1 },
+    element("p", {}, element("strong", {}, `${entry.question} ${entry.options[entry.correct]}.`), right ? " You predicted this." : ` You predicted: ${entry.options[state.prediction]}.`),
+    ...entry.explanation.map((text) => element("p", {}, text)),
+    element("div", { class: "actions" }, element("button", { type: "button", class: "button", onclick: () => goTo(current + 1) }, current + 1 < LAST ? "Next experiment" : "Your turn")),
+  );
+}
+
+function tryIt() {
+  progress[current - 1].tried = true;
+  drawTabs();
+  drawTask();
+  document.getElementById("outcome").focus({ preventScroll: true });
+  show(experiment().after);
+}
+
+/* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
+   compared with the figure. A value on the way to another one therefore does not count. */
+function rest() {
+  if (held) return;
+  const results = toyModel.compute(view.now);
+  const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
+  document.getElementById("spoken").textContent = nameOfView()
+    + rows.map(([key, name, , format = number]) => `${name} ${format(results[key])}`).join(", ");
+  if (current !== LAST) return;
+  const found = CHALLENGES.map((challenge, index) => !solved[index] && challenge.solved(view.now, results));
+  if (!found.includes(true)) return;
+  found.forEach((reached, index) => { if (reached) solved[index] = inWords(view.now); });
+  drawTabs();
+  drawTask();
+  report();
+}
+
+/* Tells the application what the learner sees */
+function report() {
+  const entry = experiment(), state = progress[current - 1];
+  const numbers = solved.flatMap((done, index) => (done ? [index + 1] : []));
+  // Beside the controls, a line names the solved challenges, because their ticks may be out of sight
+  const beside = document.getElementById("solved") ?? document.getElementById("tools").appendChild(element("span", { id: "solved", class: "soft" }));
+  beside.textContent = current === LAST ? `Solved: ${numbers.join(", ") || "none yet"}` : "";
+  const note = entry
+    ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
+    : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
+  const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
+  if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
+  parent.postMessage(message, "*");
+  parent.postMessage({ source: "primer-toy", type: "height", height: document.body.offsetHeight + 8 }, "*");
+}
+
+addEventListener("message", (event) => {
+  if (event.data?.source === "primer" && event.data.type === "theme") document.documentElement.dataset.theme = event.data.theme;
+});
+addEventListener("resize", report);
+buildControls();
+openTab(0);
+</script>
+</body>
+</html>
