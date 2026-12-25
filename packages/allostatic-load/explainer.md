@@ -1,4 +1,4 @@
-A man of 45 has a check-up. His pulse is 84, his HDL cholesterol 41 mg/dL and his HbA1c 5.9 per cent. None of these values counts as a disease, and his doctor sends him home. Would you call him healthy? Allostatic load asks what several values say together. Two careful studies can give him different scores. This page shows why.
+A man of 45 has a check-up. His pulse is 84, his HDL cholesterol 41 mg/dL and his HbA1c 5.9 per cent. None of these values counts as a disease, and his doctor sends him home. Would you call him healthy? Allostatic load asks what several values say together. Two careful studies can give him different scores.
 
 ## From stress to wear {#idea}
 
@@ -16,7 +16,7 @@ You run for a bus. Messengers such as adrenaline raise heart rate, blood pressur
 [Stress is one cause among several. Genes, early life, diet, alcohol, tobacco and exercise leave their marks in the same values]{C5}, and [scores rise with age as well]{C30}. So a high load is no proof of a stressful life.
 
 :::check
-Before a talk, your blood pressure rises, and an hour later it is normal. A nurse's blood pressure stays raised on days off too. Explain both with the words allostasis and allostatic load. Which pattern fits the nurse?
+Before a talk, your blood pressure rises, and an hour later it is normal. After years on an understaffed ward, a nurse's blood pressure stays raised on days off. Explain both with the words allostasis and allostatic load. Which pattern fits the nurse?
 +++
 Your rise helps for a short time and ends: allostasis. In the nurse, the adjustment does not end. Over years, it wears out heart and vessels: allostatic load, with the pattern "No end".
 :::
@@ -35,7 +35,7 @@ All four are secondary outcomes. They can be high because of stress, and also be
 
 ## From values to a score {#score}
 
-[The first score used ten measures, four of them primary mediators.]{C7} [For each measure, the quarter of the sample with the highest risk gets one point, and the points are added up.]{C8} Eight invented adults and five biomarkers show how it works. A quarter of eight is two, so the two worst values of each row count (in bold). Finn's column is left for you. For HDL cholesterol, low values are the risk.
+[The first score used ten measures, four of them primary mediators.]{C7} [For each measure, the quarter of the sample with the highest risk gets one point, and the points are added up.]{C8} Eight invented adults and five biomarkers show how it works. A quarter of eight is two, so the two worst values of each row count (in bold). For HDL cholesterol, low values are the risk.
 
 | | Ana | Ben | Carla | Dan | Eva | Finn | Greta | Hugo | [Clinical limit]{C32 C33 C34} |
 | :-- | --: | --: | --: | --: | --: | --: | --: | --: | :-- |
@@ -50,7 +50,7 @@ All four are secondary outcomes. They can be high because of stress, and also be
 
 1. **Quartiles of the sample**, as in the table.
 2. **Clinical limits.** A value counts if it lies beyond the limit in the last column. [The limits for waist and HbA1c come from guidelines]{C32 C33}, [the others from one study]{C34}. [Another takes 10 mg/L for CRP and 100 for the pulse.]{C63}
-3. **z-scores.** Each value becomes a distance from the mean in standard deviations. For HDL, the sign turns round, so that a high number always means more risk. The score is the average of these distances.
+3. **z-scores.** Each value becomes a distance from the mean in standard deviations. For HDL, the sign turns round, so that a high number means more risk. The score is the average of these distances.
 
 :::example Ana by all three rules
 1. Quartiles: CRP, HDL and waist belong to the two worst values. 3 points.
@@ -84,11 +84,11 @@ With quartiles he has 1 point, for HbA1c. With clinical limits he has 2, for HbA
 | :-- | :-- | :-- | :-- |
 | Quartiles | groups within one sample | [fit the idea of a state before disease]{C15} | [the cut-offs move with the sample]{C15} |
 | Clinical limits | [samples or years, if all use the same limits]{C15} | fixed cut-offs | [missing for many biomarkers, such as cortisol]{C16}, different between studies for others |
-| z-scores | groups within one sample, if every step counts | use the whole range of the values | extreme values weigh heavily |
+| z-scores | groups within one sample, if the distance from the mean matters | use the whole range of the values | extreme values weigh heavily |
 
 [Both counts lose information]{C17}: a value just beyond the cut-off gives the same point as an extreme one. [Comparisons of scoring rules suggest that this hardly matters for predicting health.]{C17 C56} For comparing samples, the rule decides. Experts disagree: [Duong and colleagues prefer quartiles, because they see no nationally accepted guidelines for the biomarkers of US scores]{C60}, and [McCrory and colleagues advise reporting both.]{C22}
 
-[If the cut-offs come from the sample itself, each biomarker gives a point to about a quarter of the people. With ten biomarkers, the mean score is then about 2.5, whatever the health of the sample.]{C18} The same happens inside groups: with separate quartiles for women and men, both have about the same mean. z-scores calculated within each sample always have the mean 0, so standardised does not mean comparable.
+[If the cut-offs come from the sample itself, each biomarker gives a point to about a quarter of the people. With ten biomarkers, the mean score is then about 2.5, whatever the health of the sample.]{C18} With separate quartiles for women and men, both also have about the same mean. z-scores calculated within each sample always have the mean 0, so standardised does not mean comparable.
 
 :::check
 Two surveys count ten biomarkers with the quartiles of their own sample. Students have a mean score of 2.5, retired people 2.6. A headline says: "Students are as worn out as retired people." What is wrong?
@@ -117,6 +117,8 @@ A subgroup has shares of its own, between 0 and 1. Groups within one sample can 
 - [Serviant-Fine and colleagues see a price: a sum serves prediction and explains less. Without markers of the stress response, it hardly differs from other risk scores.]{C24}
 
 :::formal What the data say on cortisol, single biomarkers and a shared factor (2 minutes)
+[The five values of our table predicted deaths no worse than longer lists did. Only a test of lung function improved the prediction markedly.]{C21}
+
 [Of 238 studies, 93 per cent measured systolic blood pressure and 56 per cent cortisol.]{C12} [In the 13 cohorts, cortisol showed no link with health, but only 3 of them had measured it. DHEA-S, another messenger, was measured in 5 and was linked with health.]{C25} [McCrory and colleagues ask new studies to include messengers. They also ask them to take medicines into account, because many older people take tablets for blood pressure or blood fats.]{C22}
 
 Does a sum predict more than its parts? [In Scotland, the score predicted deaths better than most single biomarkers. HDL, HbA1c and the waist-hip ratio each did as well or better.]{C64}
@@ -128,7 +130,7 @@ Do all biomarkers measure the same thing? [An analysis of 23 biomarkers found on
 
 **What about treatment?** A tablet lowers a value and leaves the history. [Some studies count treated people as high risk, some give half a point, some add a constant to the value, and some use the measured value.]{C20} If one group is treated more often, this choice moves the gap between groups.
 
-**What about missing values?** [In one British study, a missing biomarker counted as no risk, which can make scores too low.]{C29} [A Scottish study estimated missing biomarkers from the other variables (multiple imputation).]{C65}
+**What about missing values?** [In one British study, a missing biomarker counted as no risk, which can make scores too low.]{C29} [A Scottish study estimated missing biomarkers from the other variables (multiple imputation).]{C65} The practice leaves these people out, which is enough if they resemble the others.
 
 :::check
 A team asks whether the signs of wear differ between income groups and between women and men in one German health survey. Which biomarkers, rule and cut-offs would you choose, and how do treated people and missing values count? Write the sentences for the methods section.
@@ -140,14 +142,14 @@ For example: "We compare groups within one survey, so we use the quartiles of th
 
 **It follows social position.** [In a review of 26 studies, all but three found a higher load among people with a lower position.]{C13}
 
-**It predicts death.** [The first score was tested in people in their seventies. Each further point went along with 23 per cent higher odds of dying within seven years (95 per cent interval 9 to 39), at equal age, income and earlier diseases.]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. [In Scotland, among adults of all ages, it was an 8 per cent higher risk within ten years (1 to 16) at equal age, sex and deprivation, and 46 per cent without this adjustment.]{C27} Older people have higher scores and die more often, so compare people of the same age.
+**It predicts death.** [The first score was tested in people in their seventies. Each further point went along with 23 per cent higher odds of dying within seven years (95 per cent interval 9 to 39), at equal age, income and earlier diseases.]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. [In Scotland, among adults of all ages, it was an 8 per cent higher risk within ten years (1 to 16) at equal age, sex and deprivation, and 46 per cent without this adjustment.]{C27} Scores and deaths rise with age, so compare people of the same age.
 
 **Years of age make a difference tangible.** [In Scotland, the score rose by 0.051 points per year of age.]{C30}
 
 :::check
 [In the same study, people with less education had 0.59 points (0.39 to 0.80) more than people of the same age with more education.]{C30} Express this in years of age.
 +++
-0.59 / 0.051 = 11.6 years. On average, people with less education had the values of people who are almost 12 years older. This says nothing about life expectancy, and the number depends on the rule: [with clinical limits, the same study finds 7.3 years.]{C30}
+0.59 / 0.051 = 11.6 years. On average, people with less education had the values of people almost 12 years older. This says nothing about life expectancy, and the number depends on the rule: [with clinical limits, the same study finds 7.3 years.]{C30}
 :::
 
 **The sum hides its parts.** Two people with the same score can carry different burdens, so show the single biomarkers as well.
@@ -156,7 +158,7 @@ For example: "We compare groups within one survey, so we use the quartiles of th
 
 With clinical limits, none of his three values gives a point. [Among US adults, all three belong to the quarter with the highest risk]{C49}, so with these quartiles he has 3 points. He has no disease, and two systems show signs of wear. For him alone, the score says little.
 
-Use a score for questions on groups and on several systems at once. For a single system, or for the way from stress to disease, use the single biomarkers.
+Use a score for questions on groups and several systems at once, and single biomarkers for one system or for the way from stress to disease.
 
 Questions for the next methods section:
 

@@ -74,6 +74,8 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .values th { font-weight: 600; }
 .values thead th { color: var(--ink-soft); font-weight: 400; }
 .values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Names of cases may need two lines in a narrow window */
+.values thead .number { white-space: normal; }
 .key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
 .key.other { border: 2px solid var(--other); background: var(--paper); }
@@ -269,11 +271,11 @@ const EXPERIMENTS = [
     correct: 2,
     button: "Raise Eva's HbA1c to 11 per cent",
     before: { now: state({ rule: "clinical", hba1c: 6.5 }) },
-    after: { now: state({ rule: "clinical", hba1c: 11 }), other: state({ rule: "clinical", hba1c: 6.5 }), labels: ["After two years", "After one year"] },
+    after: { now: state({ rule: "clinical", hba1c: 11 }), other: state({ rule: "clinical", hba1c: 6.5 }), labels: ["Two years", "One year"] },
     explanation: [
       "The score stays at 1. In the first year, the last small step made the difference, from 6.4 to 6.5 per cent. The long way from 6.5 to 11 adds nothing.",
       "A count knows two states, high and not high. It is easy to read and forgets how far a value lies from the line. The mean z-score notices both years: it rises from −0.85 to −0.56 and then to −0.24.",
-      "Even so, Eva still counts as better than average with an HbA1c of 11. Her own extreme value has raised the mean and the standard deviation of the eight, and her four good values make up for the bad one. An average of z-scores can hide a dangerous value. To see it, choose the z-scores: in the row HbA1c, the mean is higher than after one year, and the standard deviation is more than twice as large.",
+      "Even so, Eva still counts as better than average with an HbA1c of 11. Her own extreme value has raised the mean and the standard deviation of the eight, and her four good values make up for the bad one. An average of z-scores can hide a dangerous value. See for yourself: choose the z-scores and type 6.5 for Eva's HbA1c again. In the row HbA1c, the mean falls, and the standard deviation shrinks to less than half.",
     ],
   },
   {
@@ -387,7 +389,7 @@ function buildControls() {
     }))));
   document.getElementById("better").addEventListener("input", (event) => change({ better: Number(event.target.value) }));
   document.getElementById("treated").addEventListener("change", (event) => change({ treated: event.target.checked }));
-  document.getElementById("count").addEventListener("change", (event) => change({ count: event.target.checked }));
+  document.getElementById("count").addEventListener("change", (event) => changeBoth({ count: event.target.checked }));
   document.getElementById("tools").replaceChildren(
     element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
   );
