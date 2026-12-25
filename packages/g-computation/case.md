@@ -41,9 +41,9 @@ Positivity. Nobody has lived in the world with these goals for 20 years. The mod
 :::
 
 :::check
-A newspaper writes: "Healthy eating saves 39 in 1,000 lives." Write a sentence that the study supports.
+A newspaper writes: "Healthy eating saves 39 in 1,000 lives." Write one or two sentences that the study supports.
 +++
-For example: "If 1,000 healthy men in health professions, aged 57 on average, had kept to six dietary goals in place of their usual diet, an estimated 39 fewer of them (32 to 49) would have died within 20 years, provided that diet was measured well, the models are right, no important confounder is missing and the people who dropped out do not distort the result." The sentence names the people, the two worlds, the period, the interval and the four assumptions.
+For example: "If 1,000 healthy men in health professions, aged 57 on average, had kept to six dietary goals in place of their usual diet, an estimated 39 fewer of them (32 to 49) would have died within 20 years. This assumes that diet was measured well, the models are right, no important confounder is missing and the people who dropped out do not distort the result." The two sentences name the people, the two worlds, the period, the interval and the four assumptions.
 :::
 
 ## Optional, 5 minutes: what an authority asks of trials {#trial}

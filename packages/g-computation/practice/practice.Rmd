@@ -350,9 +350,9 @@ A possible answer: "If all 1,629 people had stopped smoking, their mean gain of 
 
 ## Your own data {#own-data}
 
-This takes about 10 minutes more. The script works for tables with one row per person, an exposure of 1 or 0, and an outcome that is a number or 1 and 0. It treats people as independent and gives each the same weight. A survey with sampled areas, households or weights needs more: a bootstrap that draws whole areas, or the R package `survey`.
+This takes about 10 minutes. The script works for tables with one row per person, an exposure of 1 or 0, and an outcome that is a number or 1 and 0. It treats people as independent and equally weighted. If areas or households were sampled, the bootstrap has to draw these as a whole. Survey weights belong in model and averages. The R package `survey` does both.
 
-The intervals are the middle 95 per cent of the repetitions, which also suits ratios and small risks.
+The intervals are the middle 95 per cent of the repetitions. This also suits ratios.
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
 # Tables, and four digits in the output
@@ -378,7 +378,9 @@ own <- fread(my_file, na.strings = c("", "NA"), select = c(my_exposure, my_outco
 setnames(own, c(my_exposure, my_outcome), c("exposure", "outcome"))
 
 # Some software saves a missing word as a text without letters, "". It has to become NA as well.
-# sapply() asks every column whether it contains words, and set() changes the cells in rows `i`.
+# sapply() asks every column whether it contains words. own[[name]] is the column whose name is
+# stored in `name`, which() gives the numbers of the rows in which a condition is true, and set()
+# changes the cells in these rows.
 for (name in names(own)[sapply(own, is.character)]) {
   set(own, i = which(own[[name]] == ""), j = name, value = NA)
 }
@@ -407,10 +409,11 @@ own <- own[complete.cases(own[, !"outcome"])]
 # Positivity: people without (0) and with (1) the exposure in each category, and the range of each
 # number. An empty cell needs a decision: combine categories, or limit the question. Combine rare
 # categories as well: if nobody of a category has a known outcome in one of the repetitions,
-# predict() stops with a message on "new levels". For two confounders at once:
+# predict() stops with a message on "new levels". With two categories in all, the message speaks of
+# "contrasts": leave this confounder out, or limit the question to the larger category. For two
+# confounders at once:
 # own[, .(without = sum(exposure == 0), with = sum(exposure == 1)), keyby = .(sex, education)]
-# setdiff() keeps the confounders that are no numbers, intersect() those that are. own[[name]] is
-# the column whose name is stored in `name`.
+# setdiff() keeps the confounders that are no numbers, intersect() those that are.
 for (name in setdiff(my_confounders, numerical)) {
   print(table(own[[name]], own$exposure, dnn = c(name, "exposure")))
 }

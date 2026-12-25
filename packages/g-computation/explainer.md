@@ -12,7 +12,7 @@ The nurses went to people in poor health first. So the table also shows health:
 
 In both rows, the visited do better. Over all rows, they do worse, because most of them were in poor health from the start. The simple comparison mixes the visits with the health of the people who got them. This is confounding.
 
-Do the visits work? [Think of two worlds with the same 1,000 people: in one, everyone is visited, in the other, nobody is. The difference between the two is the average effect of the visits.]{C1} Each person lives in one of the worlds only. G-computation uses a model to describe both.
+Do the visits work? [Think of two worlds with the same 1,000 people: in one, everyone is visited, in the other, nobody is. The difference between the two is the average effect of the visits.]{C1} Each person lives in only one of them. G-computation uses a model to describe both.
 
 ## Four steps {#steps}
 
@@ -41,7 +41,7 @@ In the figure, the height of a block is the risk, its width the share of people,
 The sign has turned round. (That 26 per cent appears twice is a coincidence.) Both worlds contain the same people, so their health can no longer explain the difference. [This is standardisation, as in age-standardised rates, with the study population itself as the standard.]{C3}
 
 :::check
-The nurses ask what their work has done for the 400 people whom they visited, 120 in good and 280 in poor health. Calculate the difference for them.
+The nurses ask what their work has done for the 400 people they visited, 120 in good and 280 in poor health. Calculate the difference for them.
 +++
 With visits, 6 + 98 = 104 of them were admitted, 26 per cent, as observed. Without visits, the model predicts 12 + 140 = 152 admissions, 38 per cent. The difference is −12 points.
 
@@ -80,13 +80,11 @@ The rest of this box uses three conditions that "What has to hold" explains, so 
 
 One confounder with two levels fits into a table. [The practice adjusts for nine, among them age, weight and years of smoking. They form millions of combinations, and most contain nobody.]{C9} A regression fills the gaps: it assumes a shape, such as a curve for age, and learns from similar people.
 
-Which variables belong in it? The confounders: they influence the outcome and go along with the exposure. Other causes of the outcome help as well: [in a simulation study, models with all of them did best.]{C26} Leave out what the exposure itself changes, such as health after the visits. [If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure, keep it.]{C50}
+Which variables belong in it? The confounders: they influence the outcome and go along with the exposure. Other causes of the outcome help as well: [in a simulation study, models with all of them did best.]{C26} Leave out what the exposure itself changes, such as health after the visits. [If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure, keep it.]{C50} The distance to the nurses' office may be one.
 
 [Texts use several names for the method: g-computation, (parametric) g-formula, and marginal or regression standardisation.]{C10}
 
 ## What the coefficient says {#coefficient}
-
-When is the coefficient enough?
 
 | Model | Coefficient of the exposure | G-computation |
 | :-- | :-- | :-- |
@@ -120,7 +118,7 @@ Calculate both risks for the population with g-computation.
 :::
 
 :::pitfall The average person
-Some software offers a prediction with every confounder set to its mean. In our town, this person has 0.4 poor health, and nobody is like that. [Such a prediction describes one invented stratum. The average of all predictions describes the population.]{C15} A logistic model with one odds ratio for both groups gives this person a risk of 12 per cent with visits, and the population 17 per cent. In a linear model without curves and without products of confounders, both agree.
+Some software predicts with every confounder set to its mean. In our town, this person has 0.4 poor health, and nobody is like that. [Such a prediction describes one invented stratum. The average of all predictions describes the population.]{C15} A logistic model with one odds ratio for both groups gives this person a risk of 12 per cent with visits, and the population 17 per cent. In a linear model without curves or products of confounders, both agree.
 :::
 
 ## What has to hold {#conditions}

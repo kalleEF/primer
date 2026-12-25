@@ -318,7 +318,7 @@ const EXPERIMENTS = [
     before: { now: state({ model: "shared" }) },
     after: { now: state({ model: "shared", visitGood: 0, withGood: 10 }), other: state({ model: "truth", visitGood: 0, withGood: 10 }), labels: ["The report", "The truth"] },
     explanation: [
-      "It reports −8.6 points, while the truth is −6.0 (dashed: the true risks, which nobody in this town can observe). The model takes the odds ratio of the people in poor health, 0.54, and applies it to people of whom nobody was visited. This gives them a risk of 5.6 per cent with visits (hatched).",
+      "It reports −8.6 points, while the truth is −6.0 (dashed: the true risks; nobody in this town can observe the 10 per cent above the hatched block). The model takes the odds ratio of the people in poor health, 0.54, and applies it to people of whom nobody was visited. This gives them a risk of 5.6 per cent with visits (hatched).",
       "The data look the same whether visits help these people or not, and no message warns you. Count the people in each cell before you trust the average.",
     ],
   },
@@ -387,10 +387,17 @@ const ROWS = [
 const WATCHED = [["crude_diff", "diff"], ["crude_diff", "diff"], ["risk_with", "risk_without", "diff"], ["risk_with", "diff"], ["or_good", "or_poor", "or_all", "diff"], ["crude_diff", "diff"]];
 const LIVE = { includes: (key) => WATCHED[current].includes(key) };
 
+/* The learner changes something. If the comparison is the truth, it belongs to the same town, so it changes
+   as well. */
+function choose(part) {
+  if (view.other?.model === "truth") view = { ...view, other: { ...view.now, ...part, model: "truth" } };
+  change(part);
+}
+
 function buildControls() {
   for (const [name, options] of [["who", WHO], ["model", MODELS]]) {
     document.getElementById(name).replaceChildren(...Object.entries(options).map(([value, label]) =>
-      element("label", {}, element("input", { type: "radio", name, value, id: `${name}-${value}`, onchange: () => change({ [name]: value }) }), label)));
+      element("label", {}, element("input", { type: "radio", name, value, id: `${name}-${value}`, onchange: () => choose({ [name]: value }) }), label)));
   }
   for (const [group, fields] of Object.entries(FIELDS)) {
     document.getElementById(group).replaceChildren(...Object.entries(fields).map(([key, label]) =>
@@ -398,7 +405,7 @@ function buildControls() {
         id: `field-${key}`, type: "number", min: key.startsWith("visit") ? 0 : 1, max: key.startsWith("visit") ? 100 : 99, step: 1,
         oninput: (event) => {
           const value = Number(event.target.value);
-          if (event.target.value !== "" && value >= Number(event.target.min) && value <= Number(event.target.max)) change({ [key]: value });
+          if (event.target.value !== "" && value >= Number(event.target.min) && value <= Number(event.target.max)) choose({ [key]: value });
         },
         onblur: () => refresh(),
       }))));

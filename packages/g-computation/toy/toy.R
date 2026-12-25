@@ -91,8 +91,10 @@ simple[, crude_diff := crude_with - crude_without]
 
 # ---- Step 6: model and prediction ----------------------------------------------------------------
 
-# Models "own" and "truth": the risk of each cell in the table is the prediction
+# Models "own" and "truth": the risk of each cell in the table is the prediction. Where nobody was
+# observed, "own" has no prediction (NA), and the figure shows no data.
 cells[, predicted := observed]
+cells[people == 0 & case %in% cases[model == "own", case], predicted := NA]
 
 # Model "shared": the table contains numbers of people, so the model gets the admitted and the
 # others in each cell. quasibinomial gives the same estimates as binomial and accepts numbers of
@@ -116,9 +118,10 @@ cells[, average_over := fcase(
   who == "others", sum(people * (1 - visit))
 ), by = .(case, health)]
 
-# The average risk of each world, and the difference
-worlds <- cells[, .(risk = 100 * sum(average_over * predicted) / sum(average_over)),
-  by = .(case, visit)]
+# The average risk of each world, and the difference. Cells without weight are left out, so a
+# missing prediction counts only where it is needed.
+worlds <- cells[average_over > 0,
+  .(risk = 100 * sum(average_over * predicted) / sum(average_over)), by = .(case, visit)]
 worlds <- dcast(worlds, case ~ visit, value.var = "risk")
 setnames(worlds, c("case", "risk_without", "risk_with"))
 worlds[, diff := risk_with - risk_without]
