@@ -1,0 +1,136 @@
+{
+  "format": "primer-package",
+  "format_version": 2,
+  "id": "allostatic-load",
+  "version": "1.0.0",
+  "title": "Allostatic load",
+  "subtitle": "How traces of stress and other strains become a score, and what this score can say about groups",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-25",
+  "learner": {
+    "level": "rusty",
+    "note": "Knows the idea of allostatic load from research on health inequalities and wants to build a score, choose its rule with a reason, and read studies critically."
+  },
+  "minutes": {
+    "explainer": 24,
+    "toy": 14,
+    "case": 16,
+    "quiz": 23,
+    "practice": 45
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Explain how the response to challenges turns into allostatic load, and place a biomarker on the way from a challenge to disease"
+    },
+    {
+      "id": "G2",
+      "text": "Calculate a score with quartiles, with clinical limits and with z-scores"
+    },
+    {
+      "id": "G3",
+      "text": "Interpret a score and a difference between groups, with age and treatment in mind"
+    },
+    {
+      "id": "G4",
+      "text": "Judge whether the rule and the biomarkers of a study fit its comparison and its wording"
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "The five biomarkers",
+      "explanation": "CRP rises with inflammation. HbA1c shows the average blood sugar of the past two to three months. HDL is a part of the blood cholesterol, and a low value goes along with a higher risk of heart disease. The resting pulse and the waist divided by the height complete the list."
+    },
+    {
+      "term": "Quartile",
+      "explanation": "The values that divide a sorted sample into four parts of equal size. The upper quartile separates the highest quarter."
+    },
+    {
+      "term": "Standard deviation",
+      "explanation": "A measure of how far values typically lie from their mean."
+    },
+    {
+      "term": "Odds ratio, risk ratio",
+      "explanation": "The odds or the risk of an outcome in one group divided by the same number in another group. A value of 1 means no difference."
+    },
+    {
+      "term": "Adjusted, at equal age",
+      "explanation": "The comparison is made between people of the same age, for example with a regression model that contains age."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar in short before it is needed."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Allostasis, the four patterns of allostatic load, and the levels from messengers to disease",
+      "Quartiles, clinical limits and z-scores, and which comparison each of them allows",
+      "Choice of biomarkers, weight of systems, treatment and missing values",
+      "Differences between groups in points and in years of age, and the link with mortality",
+      "Two applications: neighbourhoods in three European cities, and a tax credit in the United States",
+      "A score for US adults in R, with sample weights, equal ages and cut-offs for each sex"
+    ],
+    "excludes": [
+      {
+        "topic": "Physiology of the stress response in detail",
+        "reason": "The package needs the messengers and their effects. How the stress axes work in detail is a topic of physiology."
+      },
+      {
+        "topic": "Latent variable models",
+        "reason": "They test whether one factor stands behind the biomarkers, and need an hour of their own."
+      },
+      {
+        "topic": "Biological age and other composite measures",
+        "reason": "They train the weights of the biomarkers on age or mortality, which is another idea."
+      },
+      {
+        "topic": "Diagnosis or advice for single people",
+        "reason": "The score describes groups. Single values belong in the hands of a doctor."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Biological age and epigenetic clocks",
+      "why": "Shows what changes if a score is trained to predict age or death, and how it compares with allostatic load.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Mediation analysis",
+      "why": "Tests how much of a social gradient in health runs through biological risk, and which assumptions this needs.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Life-course epidemiology",
+      "why": "Explains how disadvantage adds up over the years, the idea behind wear and tear.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Factor analysis and latent variables",
+      "why": "The method for the question whether one factor stands behind the biomarkers of several systems.",
+      "relation": "background"
+    },
+    {
+      "title": "The concentration index",
+      "why": "Turns the gradient of a score along income into one number. A primer exists.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Indices of area deprivation",
+      "why": "The exposure in the first study of the real-world example. A primer exists.",
+      "relation": "background"
+    }
+  ],
+  "open_points": [
+    "Experts do not agree on the biomarkers. The package shows three positions and works with the five biomarkers of the most recent large comparison, which contain no messenger of the stress response.",
+    "Studies draw the borders between the systems of the body differently. The package counts blood fats, waist and blood sugar as one system, metabolism, as the study on neighbourhoods does.",
+    "The study on neighbourhoods does not say whether each cohort had its own quartiles. Most of its numbers speak for it. The score in Lausanne is higher than this rule would give, and the article does not explain why.",
+    "The article by Bruce McEwen in the New England Journal of Medicine (1998) and the review by Robert-Paul Juster and colleagues (2010) are behind paywalls. The concept follows the handbook of the Institute of Medicine (2001) and a free review by McEwen (2006), which takes over the reasoning and the figures of the article of 1998. The article of 1997 in which the score was first used (Seeman and colleagues) is behind a paywall as well. The package describes the score after the article of 2001 by the same group.",
+  "Only 3 of 13 cohorts in the comparison by McCrory and colleagues measured cortisol. Whether it belongs in a score is therefore open, both by the concept and by the data.",
+    "In the practice, CRP and HbA1c come from a copy of the survey data from which very high and very low values had been removed, probably about 56 values of HbA1c and 25 of CRP. With them, the gap between low and high incomes would be 0.42 points in place of 0.41. The original files of the survey were not available, and the R package NHANES, which supplies the other columns, calls its data adapted for teaching and unsuitable for research.",
+    "The handbook, the two reviews on social position and on the critique of the concept, the article on the tax credit and one cohort study were read in the parts that the package cites.",
+    "The first session takes about 77 minutes if you do everything, and the practice about 45. In the first session, the closed boxes of the explainer and the second study of the real-world example can wait. In the practice, the third task and the script for your own data can."
+  ]
+}

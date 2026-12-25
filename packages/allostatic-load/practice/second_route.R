@@ -1,0 +1,170 @@
+# Second route: calculates every expected value of tasks.json in a different way, and all intervals.
+#
+# It uses matrices in base R. The standard errors come from a jackknife:
+# leave out one sampled area at a time, give its share to the other areas of the same stratum,
+# repeat the whole calculation, and see how much the result moves. The cut-offs are part of this,
+# because they come from the same data. This respects the survey design, because people from the
+# same area enter and leave together.
+# To use it for your own survey, adapt the name of the file, the columns in `markers`, the limits,
+# the groups `income` and `age_group`, and the columns stratum, cluster and sample_weight. A survey
+# without areas needs another way of drawing the replicates, for example leaving out groups of
+# people.
+# The end of this file shows how the data file was made.
+library(data.table)
+
+# The same data, read with base R. One row per person and one column per biomarker.
+people <- read.csv("data/adults.csv")
+markers <- c("crp", "heart_rate", "hdl", "waist_height", "hba1c")
+adults <- people[complete.cases(people[, markers]), ]
+
+# A high number means more risk in every column
+risk <- as.matrix(adults[, markers])
+risk[, "hdl"] <- -risk[, "hdl"]
+
+# Clinical limits on the same scale. HDL is a whole number, so below 40 means 39 or less.
+limits <- c(3, 90, -39, 0.6, 6.5)
+
+# Groups of people. findInterval() returns 1, 2 or 3 for the position between the limits.
+income <- findInterval(adults$income_ratio, c(1.3, 3.5)) + 1
+age_group <- findInterval(adults$age, c(40, 60)) + 1
+
+# TRUE for the people who belong to each comparison. People without an income belong to none.
+known <- !is.na(income)
+low <- known & income == 1
+high <- known & income == 3
+women <- adults$sex == "female"
+
+# Weighted mean of the chosen people
+mean_of <- function(x, weight, rows) sum(x[rows] * weight[rows]) / sum(weight[rows])
+
+# Points with the quartiles of the chosen people as cut-offs
+points <- function(weight, rows) {
+  total <- rep(0, nrow(risk))
+  for (marker in markers) {
+    # The first value at which three quarters of these people are reached
+    sorted <- order(risk[, marker])
+    sorted <- sorted[rows[sorted] & weight[sorted] > 0]
+    reached <- cumsum(weight[sorted]) / sum(weight[sorted])
+    cutoff <- risk[sorted[which(reached >= 0.75)[1]], marker]
+    total <- total + (risk[, marker] >= cutoff)
+  }
+  total
+}
+
+# All results that the texts report. `weight` changes in the jackknife below.
+estimates <- function(weight) {
+  everyone <- rep(TRUE, nrow(risk))
+  shared <- points(weight, everyone)
+  own <- ifelse(women, points(weight, women), points(weight, !women))
+  clinical <- rowSums(t(t(risk) >= limits))
+
+  # z-scores: distance from the weighted mean in weighted standard deviations
+  z <- rep(0, nrow(risk))
+  for (marker in markers) {
+    x <- risk[, marker]
+    centre <- mean_of(x, weight, everyone)
+    spread <- sqrt(mean_of((x - centre)^2, weight, everyone))
+    z <- z + (x - centre) / spread / length(markers)
+  }
+
+  # Weights that give every income group the ages of the whole population. This replaces the
+  # average of the cells in the task.
+  standard <- weight
+  for (i in 1:3) for (a in 1:3) {
+    cell <- known & income == i & age_group == a
+    share <- sum(weight[known & age_group == a]) / sum(weight[known])
+    standard[cell] <- weight[cell] / sum(weight[cell]) * share
+  }
+
+  c(
+    # Low minus high incomes with quartiles and with z-scores
+    gap_shared = mean_of(shared, weight, low) - mean_of(shared, weight, high),
+    gap_z = mean_of(z, weight, low) - mean_of(z, weight, high),
+    # The same with clinical limits
+    mean_clinical = mean_of(clinical, weight, everyone),
+    gap_clinical = mean_of(clinical, weight, low) - mean_of(clinical, weight, high),
+    # At the same ages
+    low_same_age = mean_of(shared, standard, low),
+    gap_same_age = mean_of(shared, standard, low) - mean_of(shared, standard, high),
+    clinical_same_age = mean_of(clinical, standard, low) - mean_of(clinical, standard, high),
+    # Women minus men, and the income gap with cut-offs for each sex
+    sexes_shared = mean_of(shared, weight, women) - mean_of(shared, weight, !women),
+    sexes_own = mean_of(own, weight, women) - mean_of(own, weight, !women),
+    incomes_own = mean_of(own, weight, low) - mean_of(own, weight, high),
+    # The income gap among women and among men, with shared cut-offs
+    incomes_women = mean_of(shared, weight, low & women) - mean_of(shared, weight, high & women),
+    incomes_men = mean_of(shared, weight, low & !women) - mean_of(shared, weight, high & !women)
+  )
+}
+estimate <- estimates(adults$sample_weight)
+
+# Sampled areas: clusters within strata
+areas <- unique(adults[, c("stratum", "cluster")])
+variance <- 0
+for (i in seq_len(nrow(areas))) {
+  same_stratum <- adults$stratum == areas$stratum[i]
+  left_out <- same_stratum & adults$cluster == areas$cluster[i]
+  number <- sum(areas$stratum == areas$stratum[i])
+
+  # Weights without this area. The rest of the stratum takes over its share.
+  weight <- adults$sample_weight
+  weight[same_stratum] <- weight[same_stratum] * number / (number - 1)
+  weight[left_out] <- 0
+  variance <- variance + (number - 1) / number * (estimates(weight) - estimate)^2
+}
+
+# Degrees of freedom: sampled areas minus strata
+freedom <- nrow(areas) - length(unique(areas$stratum))
+standard_error <- sqrt(variance)
+
+# Standard errors and 95 per cent intervals
+uncertainty <- data.table(
+  result = names(estimate),
+  estimate = estimate,
+  standard_error = standard_error,
+  lower = estimate - qt(0.975, freedom) * standard_error,
+  upper = estimate + qt(0.975, freedom) * standard_error
+)
+uncertainty
+
+# One row for each check of tasks.json
+results <- data.table(
+  task = rep(c("clinical-limits", "same-age", "own-cutoffs"), c(2, 2, 3)),
+  # The labels of the checks, task by task
+  check = c(
+    "Mean score", "Gap between low and high incomes",
+    "Low incomes, same ages", "Gap at the same age",
+    "Women minus men, shared cut-offs", "Women minus men, own cut-offs",
+    "Low minus high incomes, own cut-offs"
+  ),
+  # The values in the same order
+  value = unname(estimate[c(
+    "mean_clinical", "gap_clinical", "low_same_age", "gap_same_age",
+    "sexes_shared", "sexes_own", "incomes_own"
+  )])
+)
+results
+
+# How data/adults.csv was made from two R packages: NHANES 2.1.4 from CRAN, and BioAge 0.2.1 from
+# github.com/dayoonkwon/BioAge. To repeat it, copy these lines into a new script, remove the first
+# # of each line, and compare.
+#
+#   library(data.table)
+#   library(NHANES)
+#   library(BioAge)
+#   # CRP (mg/dL), HbA1c and waist (cm) of the round 2009-2010
+#   blood <- as.data.table(NHANES4)[year == 2009, .(
+#     ID = as.integer(sub("^2009_", "", sampleID)), crp, hba1c, waist
+#   )]
+#   # All other variables. A weight above zero marks people who were examined.
+#   raw <- as.data.table(NHANESraw)[SurveyYr == "2009_10" & Age >= 20 & WTMEC2YR > 0]
+#   raw <- merge(raw, blood, by = "ID", all.x = TRUE)
+#   raw <- raw[is.na(PregnantNow) | PregnantNow != "Yes"]
+#   file <- raw[, .(
+#     sex = as.character(Gender), age = Age, income_ratio = Poverty,
+#     crp = round(crp * 10, 1), heart_rate = Pulse, hdl = round(DirectChol * 38.67),
+#     waist_height = round(waist / Height, 3), hba1c,
+#     sample_weight = round(WTMEC2YR, 1), stratum = SDMVSTRA, cluster = SDMVPSU
+#   )]
+#   setorder(file, stratum, cluster, age, sex, income_ratio, sample_weight)
+#   all.equal(file, fread("data/adults.csv"), check.attributes = FALSE)

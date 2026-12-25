@@ -1,0 +1,230 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "clinical-limits",
+      "title": "A second rule for the same people",
+      "goal": "G2",
+      "hints": [
+        "For which biomarker is a low value the risk? And does the value of the limit itself count?",
+        "Both conditions compare the column value with the column limit. For HDL, the limit itself stays outside, because the rule says below 40.",
+        "R stores a point as 1. The score of a person adds up the five points, as in the step on the first score."
+      ],
+      "checks": [
+        {
+          "label": "Mean score",
+          "value": "mean_clinical",
+          "needs": "a number `mean_clinical`",
+          "expected": 1.067259764,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 1.65897,
+              "feedback": "HDL counts on the wrong side: people with 40 mg/dL and more have received a point. For HDL, a low value is the risk."
+            },
+            {
+              "value": 1.092121,
+              "feedback": "People with an HDL of exactly 40 mg/dL have received a point. The rule says below 40."
+            },
+            {
+              "value": 1.863115,
+              "feedback": "Everyone has received a point for HDL. The column risk contains HDL with a minus sign, so it always lies below 40. Compare the column value with the limit."
+            },
+            {
+              "value": 1.024013,
+              "feedback": "People with a value exactly at one of the other limits are missing. For CRP, pulse, waist and HbA1c, the limit itself counts."
+            },
+            {
+              "value": 0.863115,
+              "feedback": "Nobody has received a point for HDL. The column risk contains HDL with a minus sign, so it never reaches the limit of 40. Compare the column value with the limit."
+            },
+            {
+              "value": 1.293769,
+              "feedback": "This is the mean of the first score. Add up the column clinical in place of high."
+            },
+            {
+              "value": 0.213452,
+              "feedback": "This is the average of the five points. The score is their sum."
+            }
+          ]
+        },
+        {
+          "label": "Gap between low and high incomes",
+          "value": "gap_clinical",
+          "needs": "a number `gap_clinical`",
+          "expected": 0.321889784,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.185347,
+              "feedback": "HDL counts on the wrong side, so people with high incomes receive too many points. For HDL, a low value is the risk."
+            },
+            {
+              "value": 0.32727,
+              "feedback": "People with an HDL of exactly 40 mg/dL have received a point. The rule says below 40."
+            },
+            {
+              "value": 0.307517,
+              "feedback": "People with a value exactly at one of the other limits are missing. For CRP, pulse, waist and HbA1c, the limit itself counts."
+            },
+            {
+              "value": 0.253619,
+              "feedback": "HDL gives everyone or nobody a point, so it adds nothing to the gap. Compare the column value with the limit. The column risk contains HDL with a minus sign."
+            },
+            {
+              "value": 0.406589,
+              "feedback": "This is the gap of the first score. Add up the column clinical in place of high."
+            },
+            {
+              "value": 0.064378,
+              "feedback": "This is the gap of the averages. The score is the sum of the five points."
+            }
+          ]
+        }
+      ],
+      "explanation": "The mean is 1.07. This time it describes the population, because the limits are fixed: adults in the United States have on average about one of five values beyond a clinical limit. The single shares differ widely, from 7 per cent for HbA1c to 38 per cent for the waist, so the waist and CRP decide a large part of this score. The limits matter: with 10 mg/L for CRP and 100 for the pulse, the mean would be 0.76 and the gap 0.24.\n\nThe gap between low and high incomes is 0.32 points, with a 95 per cent interval from 0.21 to 0.44. It looks smaller than the gap of 0.41 with quartiles, but a point means something else in each score. Divided by the standard deviation of the score, the gap is 0.30 with clinical limits and 0.33 with quartiles. Both rules agree: people with low incomes have more risky values, and the difference is about equally large.",
+      "claims": [
+        "C15",
+        "C32",
+        "C33",
+        "C34",
+        "C52"
+      ]
+    },
+    {
+      "chunk": "same-age",
+      "title": "The income gap at the same age",
+      "goal": "G3",
+      "hints": [
+        "Each income group has three means, one per age group. How much should each of them count, if the ages are to be those of the whole population?",
+        "The column share holds the part of the population in each age group. The three shares add up to 1, so the sum of the products is the weighted average.",
+        "For the gap, take the two rows from the table same_age, in the same way as from by_income in the last task."
+      ],
+      "checks": [
+        {
+          "label": "Low incomes, same ages",
+          "value": "same_age[income == \"low\", score]",
+          "needs": "a table `same_age` with the columns `income` and `score`",
+          "expected": 1.571413932,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 1.5969,
+              "feedback": "The three age groups count equally here. They differ in size, so weight each mean with the share of its age group."
+            },
+            {
+              "value": 4.79069,
+              "feedback": "This is the sum of the three means. An average weights each of them with the share of its age group."
+            },
+            {
+              "value": 1.519159,
+              "feedback": "This is the mean of the group with its own ages. Weight the three means with the age shares of the whole population."
+            }
+          ]
+        },
+        {
+          "label": "Gap at the same age",
+          "value": "gap_same_age",
+          "needs": "a number `gap_same_age`",
+          "expected": 0.471268001,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.471268,
+              "feedback": "The size is right, and the sign shows that you have calculated high minus low. The task asks for low minus high incomes."
+            },
+            {
+              "value": 0.468593,
+              "feedback": "The three age groups count equally here. Weight each mean with the share of its age group."
+            },
+            {
+              "value": 0.18129,
+              "feedback": "This is the gap between low and middle incomes. The task asks for low minus high incomes."
+            },
+            {
+              "value": 0.406589,
+              "feedback": "This is the gap from before, with the different ages of the groups. Use the scores in same_age."
+            },
+            {
+              "value": 1.40577,
+              "feedback": "The sums of the three means were subtracted. Weight each mean with the share of its age group first."
+            }
+          ]
+        }
+      ],
+      "explanation": "At the same ages, the mean score is 1.57 for people with low incomes and 1.10 for people with high incomes. The gap grows from 0.41 to 0.47 points, with a 95 per cent interval from 0.32 to 0.62. The younger ages of people with low incomes had hidden a part of it.\n\nAge also shows how large this is. Adults of 60 or older have a mean score 0.51 points higher than adults under 40. The income gap at the same age is almost as large.\n\nWith clinical limits, the gap at the same age is 0.37 points (0.26 to 0.49), so both rules lead to the same conclusion. The three age groups are broad and leave some differences in age within each group. A full analysis would use narrower groups or a regression.",
+      "claims": [
+        "C50",
+        "C52"
+      ]
+    },
+    {
+      "chunk": "own-cutoffs",
+      "title": "What separate cut-offs remove",
+      "goal": "G4",
+      "hints": [
+        "The count of the population has to start again for every group that gets a cut-off of its own. Which two columns define such a group?",
+        "The line that takes the first value at 0.75 uses the same two columns.",
+        "The three lines without a template: long[cutoffs_sex, on = .(marker, sex), cutoff_sex := i.cutoff_sex] adds the cut-off. Then count per person how often risk lies at cutoff_sex or beyond, and add the result to scores in the same way as in the first task."
+      ],
+      "checks": [
+        {
+          "label": "Women minus men, shared cut-offs",
+          "value": "sex_shared",
+          "needs": "a number `sex_shared`",
+          "expected": 0.076866852,
+          "tolerance": 0.0005
+        },
+        {
+          "label": "Women minus men, own cut-offs",
+          "value": "sex_own",
+          "needs": "a number `sex_own`",
+          "expected": 0.002963423,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.076867,
+              "feedback": "This is the difference with shared cut-offs. Let the count start again for each biomarker and sex, and compare risk with cutoff_sex."
+            },
+            {
+              "value": 0.107213,
+              "feedback": "Women and men have received the same cut-off, because the tables were joined by marker only. Join them by marker and sex."
+            },
+            {
+              "value": -0.017328,
+              "feedback": "Values exactly at the cut-off are missing. As in the first score, they count."
+            }
+          ]
+        },
+        {
+          "label": "Low minus high incomes, own cut-offs",
+          "value": "income_own",
+          "needs": "a number `income_own`",
+          "expected": 0.40065137,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.406589,
+              "feedback": "This is the gap with shared cut-offs. Compare risk with cutoff_sex, the cut-off for the person's own sex."
+            },
+            {
+              "value": 0.35689,
+              "feedback": "Women and men have received the same cut-off, because the tables were joined by marker only. Join them by marker and sex."
+            },
+            {
+              "value": 0.382448,
+              "feedback": "Values exactly at the cut-off are missing. As in the first score, they count."
+            }
+          ]
+        }
+      ],
+      "explanation": "With shared cut-offs, women have 0.08 points more than men. The interval from 0.00 to 0.15 leaves open how large the difference is. With own cut-offs, the difference is 0.00 (−0.06 to 0.07), and this is no finding: each sex gives points to its own riskiest quarter, so both means lie near 1.25.\n\nThe sum hides its parts here as well. With shared cut-offs, 37 per cent of the men and 14 per cent of the women have a point for HDL. For CRP, pulse and waist, it is more women than men.\n\nThe gap between low and high incomes hardly moves (0.41 and 0.40), because the cut-offs differ between the sexes and each income group contains both. So the comparison decides: separate cut-offs fit a question on income. A question on women and men needs shared ones.\n\nThe choice also contains a judgement. The cut-off for HDL is 46 mg/dL for women and 38 for men, and a part of this difference may be biology. Separate cut-offs treat all of it as normal, shared ones treat all of it as risk.\n\nA report on income could add that the gap, with shared cut-offs, is 0.57 points among women (0.39 to 0.74) and 0.22 among men (0.05 to 0.38).",
+      "claims": [
+        "C18",
+        "C52"
+      ]
+    }
+  ]
+}

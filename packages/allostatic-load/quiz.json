@@ -1,0 +1,590 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "A study records three things: noradrenaline in urine, triglycerides (a blood fat), and kidney failure. To which levels do they belong, in this order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Primary mediator, secondary outcome, tertiary outcome",
+          "correct": true,
+          "feedback": "Noradrenaline is a messenger of the stress response, a blood fat is a risk factor that follows, and kidney failure is a disease."
+        },
+        {
+          "id": "b",
+          "text": "Primary mediator, primary mediator, secondary outcome",
+          "correct": false,
+          "feedback": "A blood fat carries no message and belongs to the risk factors. Kidney failure is a disease, so it stands at the end of the chain."
+        },
+        {
+          "id": "c",
+          "text": "Secondary outcome, primary mediator, tertiary outcome",
+          "correct": false,
+          "feedback": "The first two are the wrong way round. The messenger comes first, and the change in blood fats follows."
+        },
+        {
+          "id": "d",
+          "text": "Secondary outcome, tertiary outcome, tertiary outcome",
+          "correct": false,
+          "feedback": "Noradrenaline is a messenger, so it stands first. Triglycerides are a value that everyone has. A heart attack would be a disease that can follow."
+        }
+      ],
+      "hints": [
+        "Which of the three carries the message of a challenge through the body?",
+        "Which of them can be high in someone who is still healthy?"
+      ],
+      "explanation": "The three stand at different distances from the challenge. Most scores use the middle level, because surveys measure risk factors such as blood fats in everyone.",
+      "review": "explainer#levels",
+      "claims": [
+        "C6"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "A sample has its own cut-offs for the quarter with the highest risk. The last column shows clinical limits.\n\n| | A woman's value | Cut-off of the sample | Clinical limit |\n| :-- | :-- | :-- | :-- |\n| CRP, mg/L | 2.6 | from 4.0 | from 3 |\n| Pulse, per minute | 84 | from 80 | from 90 |\n| HDL, mg/dL | 40 | 41 and less | below 40 |\n| Waist / height | 0.62 | from 0.64 | from 0.60 |\n| HbA1c, % | 6.0 | from 5.8 | from 6.5 |\n\nHow many points does she have with the cut-offs of the sample?",
+      "answer": 3,
+      "tolerance": 0.01,
+      "decimals": 0,
+      "slips": [
+        {
+          "value": 1,
+          "feedback": "This is the score with the clinical limits: only the waist lies beyond its limit. The question asks for the cut-offs of the sample."
+        },
+        {
+          "value": 2,
+          "feedback": "One point is missing. HDL is the biomarker with a low value as the risk: 40 lies within \"41 and less\", so it counts."
+        },
+        {
+          "value": 4,
+          "feedback": "One point is too many. Compare the waist with 0.64 and CRP with 4.0. Both values lie below the cut-off of the sample."
+        }
+      ],
+      "hints": [
+        "Go through the rows one by one. For which biomarker is a low value the risk?",
+        "The pulse of 84 lies above 80, so it gives one point."
+      ],
+      "explanation": "Pulse, HDL and HbA1c lie beyond the cut-offs of the sample, so she has 3 points. With clinical limits, only the waist counts, and she has 1. Both numbers are right. The first says that three of her values belong to the riskiest quarter of this sample. The second says that one of them has passed a limit used in medicine.",
+      "review": "explainer#score",
+      "claims": [
+        "C8",
+        "C14"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "A company measures blood pressure, waist, HDL cholesterol and HbA1c of its staff. The score is higher in department A than in department B. The management concludes: \"The work in A is more stressful.\" Which objection is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The staff of A may be older or smoke more, and this worsens the same values",
+          "correct": true,
+          "feedback": "Several causes act on these four values. The score shows the wear and leaves its cause open."
+        },
+        {
+          "id": "b",
+          "text": "Blood pressure and HbA1c are diseases, so they cannot be part of such a score",
+          "correct": false,
+          "feedback": "Both are risk factors, which means secondary outcomes. High blood pressure or diabetes as a diagnosis would be a disease."
+        },
+        {
+          "id": "c",
+          "text": "With cut-offs from the whole staff, the two departments cannot be compared",
+          "correct": false,
+          "feedback": "Shared cut-offs make the comparison possible. With separate cut-offs for each department, it would be lost."
+        },
+        {
+          "id": "d",
+          "text": "Stress cannot change these four values, because none of them is a hormone",
+          "correct": false,
+          "feedback": "Stress can change them. This is the idea behind allostatic load. The problem is that other causes can do so as well."
+        }
+      ],
+      "hints": [
+        "At which level of the chain do the four biomarkers stand?",
+        "Which causes act at this level?"
+      ],
+      "explanation": "To speak about stress, the company needs information on the work itself, for example on shifts and workload. It should also compare people of the same age. The score can then show whether signs of wear go along with the workload.",
+      "review": "explainer#idea",
+      "claims": [
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "Three biomarkers of a man, with the mean and the standard deviation of his sample:\n\n| | His value | Mean | Standard deviation |\n| :-- | --: | --: | --: |\n| CRP, mg/L | 5.0 | 3.0 | 2.0 |\n| Pulse, per minute | 78 | 72 | 12 |\n| HDL, mg/dL | 37 | 53 | 16 |\n\nWhat is his score as the mean of the z-scores, if a high score means more risk?",
+      "answer": 0.833,
+      "tolerance": 0.01,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.167,
+          "feedback": "HDL has lowered the score. A low HDL is the risk, so its sign has to turn round: (53 − 37) / 16 = 1.0."
+        },
+        {
+          "value": 2.5,
+          "feedback": "This is the sum of the three z-scores. The question asks for their mean."
+        },
+        {
+          "value": 0.75,
+          "feedback": "HDL is missing. It counts as well, with its sign turned round."
+        },
+        {
+          "value": 0.5,
+          "feedback": "You divided by three and added up two z-scores only. HDL adds (53 − 37) / 16 = 1.0."
+        },
+        {
+          "value": 8,
+          "feedback": "You averaged the distances in their own units. Divide each distance by its standard deviation first, otherwise mg/dL and beats per minute are mixed."
+        }
+      ],
+      "hints": [
+        "How many standard deviations lie between each value and the mean, and on which side is the risk?",
+        "The pulse gives (78 − 72) / 12 = 0.5.",
+        "A parallel case: with an HDL of 45, he would have (53 − 45) / 16 = 0.5 for HDL."
+      ],
+      "explanation": "CRP: (5 − 3) / 2 = 1.0. Pulse: (78 − 72) / 12 = 0.5. HDL, turned round: (53 − 37) / 16 = 1.0. The mean is 2.5 / 3 = 0.83. On average, his values lie 0.8 standard deviations on the risky side of his sample.",
+      "review": "explainer#score",
+      "claims": [
+        "C14"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Four studies give one point for each value in the riskiest quarter. In which of them can the mean scores be compared?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two countries in one report, with the quartiles of each country",
+          "correct": false,
+          "feedback": "Each country gives points to its own riskiest quarter, so both means lie near a quarter of the number of biomarkers."
+        },
+        {
+          "id": "b",
+          "text": "Women and men in one survey, with separate quartiles for each sex",
+          "correct": false,
+          "feedback": "The rule gives women and men about the same mean. A real difference between them would disappear."
+        },
+        {
+          "id": "c",
+          "text": "Low and high education in one survey, with quartiles for each sex and age group",
+          "correct": true,
+          "feedback": "People with low and high education share the cut-offs of their sex and age group. The study compares them at the same age and sex."
+        },
+        {
+          "id": "d",
+          "text": "The years 2005 and 2020 in one country, with new quartiles in each survey",
+          "correct": false,
+          "feedback": "New quartiles fix the mean again in each survey. A change of the population would stay invisible."
+        }
+      ],
+      "hints": [
+        "Whose values have set the cut-offs in each study?",
+        "Which of the compared groups get cut-offs of their own?"
+      ],
+      "explanation": "Points from quartiles compare people who share the cut-offs. Separate cut-offs remove the differences between the groups for which they were made. Differences in other characteristics stay visible, here those in education.",
+      "review": "explainer#rules",
+      "claims": [
+        "C8",
+        "C15",
+        "C18"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "In a survey, the score rises by 0.04 points per year, equally at every age. At the same age, people who work at night have 0.5 points more than people who work during the day. Express this difference in years of age.",
+      "answer": 12.5,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "unit": "years",
+      "slips": [
+        {
+          "value": 0.02,
+          "feedback": "You multiplied the two numbers. The question is how often 0.04 fits into 0.5."
+        },
+        {
+          "value": 0.08,
+          "feedback": "The division is the wrong way round. Divide the difference by the points per year."
+        },
+        {
+          "value": 0.54,
+          "feedback": "You added the two numbers. The question is how often 0.04 fits into 0.5."
+        }
+      ],
+      "hints": [
+        "How many years does it take until the score has risen by 0.5 points?",
+        "One year adds 0.04 points, so ten years add 0.4."
+      ],
+      "explanation": "0.5 / 0.04 = 12.5 years. On average, people who work at night have the values of people who are 12.5 years older and work during the day. This describes the size of a difference between two groups. It does not show that the work at night is the cause, and it says nothing about the life expectancy of one person.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C30"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A survey uses measured blood pressure. High blood pressure is equally common among people with low and with high incomes, and those with high incomes take medicines for it more often. The study wants to describe the burden that has built up. How does the gap between low and high incomes come out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Too small, because medicines lower the score of people with low incomes",
+          "correct": false,
+          "feedback": "They do so as well, and less often. The score of people with high incomes falls more."
+        },
+        {
+          "id": "b",
+          "text": "Too large, because medicines lower the score of people with high incomes more",
+          "correct": true,
+          "feedback": "Their measured values hide more of the history. The gap is low minus high incomes, so it grows if the second score is too low."
+        },
+        {
+          "id": "c",
+          "text": "Right, because the same rule applies to the measured values of both groups",
+          "correct": false,
+          "feedback": "The rule is the same. Its effect differs, because the groups differ in treatment."
+        },
+        {
+          "id": "d",
+          "text": "Right, because medicines remove the burden together with the high value",
+          "correct": false,
+          "feedback": "A medicine lowers the value today. The years with high blood pressure belong to the burden that has built up."
+        }
+      ],
+      "hints": [
+        "What happens to the score of a treated person whose blood pressure is normal today?",
+        "In which group does this happen more often?"
+      ],
+      "explanation": "Counting treated people as high risk would correct this. If a study asks about the risk today, the measured values can be the better choice. So the methods section has to say what the score should describe. The equal frequency in the question matters. In many surveys, high blood pressure is more common with low incomes, and the error can turn round. If 40 of 100 people with low and 20 of 100 with high incomes have it, the true gap is 0.20 points. If medicines bring it to normal in 20 and in 14 of them, 20 and 6 high values are left, and the measured gap of 0.14 is too small.",
+      "review": "explainer#decisions",
+      "claims": [
+        "C20"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A study of 2,000 adults counts four biomarkers: body mass index, blood pressure, HDL cholesterol and HbA1c. Adults who grew up in poverty have higher scores. A press release says: \"Stress makes poor children ill.\" Explain what the study cannot support, and write a better sentence.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States two things, one point each: the study measured neither stress nor primary mediators; other causes such as diet, tobacco or exercise can raise the same values",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "States that the four biomarkers are risk factors and no illness, or that this one survey cannot show a cause",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Writes a sentence that names the comparison (adults who grew up in poverty and other adults) and the outcome (risk factors or signs of wear), without stress and without a claim about causes",
+          "points": 2
+        }
+      ],
+      "model_answer": "The study measured neither stress nor its messengers. It counted four risk factors, and diet, tobacco or too little exercise can raise them as well. None of the four is a disease, and one survey cannot separate the causes. Better: \"Adults who grew up in poverty have more biological risk factors than other adults.\"",
+      "hints": [
+        "What was measured, and at which level of the chain does it stand?",
+        "Which words of the press release name something that the study did not measure?"
+      ],
+      "explanation": "The better sentence is less dramatic, and the study can carry it. Whoever wants to speak about stress needs information on the challenges in childhood, on other causes, and values from more than one point in time.",
+      "review": "explainer#levels",
+      "claims": [
+        "C5",
+        "C6",
+        "C24"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "In a cohort, each further point goes along with a 40 per cent higher risk of death. At equal age, 7 per cent remain. How do you read this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The score causes 7 per cent of all deaths in the cohort",
+          "correct": false,
+          "feedback": "The 7 per cent compare people who differ by one point. They are no share of all deaths, and an association at equal age does not prove a cause."
+        },
+        {
+          "id": "b",
+          "text": "The 7 per cent hold for one age group only, the 40 per cent for everyone",
+          "correct": false,
+          "feedback": "The 7 per cent use people of all ages and compare those of the same age. The 40 per cent also compare older people with younger ones."
+        },
+        {
+          "id": "c",
+          "text": "The score adds nothing, because age already predicts who will die",
+          "correct": false,
+          "feedback": "At equal age, 7 per cent per point remain. Between people with one and with four points, this makes 1.07 × 1.07 × 1.07 = 1.23."
+        },
+        {
+          "id": "d",
+          "text": "Age explains most of the 40 per cent, because older people score higher",
+          "correct": true,
+          "feedback": "Older people also die more often. Without the adjustment, the comparison is mostly one between younger and older people."
+        }
+      ],
+      "hints": [
+        "What else differs between people with few and people with many points?",
+        "Compare two people of the same age who differ by one point."
+      ],
+      "explanation": "Someone with three points more has a risk that is about 23 per cent higher, at equal age. This is worth knowing, and it is far less than the first number suggests. A report should show both numbers.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C27"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "Has the allostatic load of adults in Germany changed between two health surveys, 2008 and 2023? Both measured blood pressure, HbA1c, HDL cholesterol, CRP, waist and height, and both asked about medicines. Write three to five sentences for the methods section, with a reason for your choices.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "One point each: uses the same cut-offs for both surveys, for example clinical limits or the quartiles of the first survey; gives the reason that new quartiles in each survey would fix the mean",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says how treated people count and why, for example as high risk, because treatment may have become more common",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Compares both surveys at the same ages, because the population may have become older",
+          "points": 1
+        },
+        {
+          "id": "r4",
+          "criterion": "Reports the single biomarkers or a second version of the score, so that readers see what has changed and whether the result depends on the rule",
+          "points": 1
+        }
+      ],
+      "model_answer": "We count five biomarkers: blood pressure, HbA1c, HDL cholesterol, CRP and waist-to-height ratio. Both surveys use the same clinical limits, because quartiles of each survey would fix the mean score. People who take medicines for blood pressure or diabetes count as high risk, because treatment may have become more common. We standardise both surveys to the same ages, because the population has grown older. We report each biomarker as well as the sum, so that readers see what has changed.",
+      "hints": [
+        "What has to stay the same if you want to see a change?",
+        "What else may have changed between 2008 and 2023, apart from the load itself?",
+        "How could a reader see which biomarker has moved the score?"
+      ],
+      "explanation": "The comparison decides. For a change over time, cut-offs have to stay fixed, and everything else that moves with time needs an answer: treatment, the age of the population, and the way in which the values were measured.",
+      "review": "explainer#decisions",
+      "claims": [
+        "C15",
+        "C18",
+        "C20"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "For three years, a paramedic has worked with the same alarm. Each time it rings, his blood pressure still rises as much as on the first day. Between the alarms, it returns to normal. Which pattern is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No adaptation to a challenge that returns",
+          "correct": true,
+          "feedback": "The challenge is always the same, and the body responds as if it were new."
+        },
+        {
+          "id": "b",
+          "text": "A response that is not shut down",
+          "correct": false,
+          "feedback": "Between the alarms his blood pressure returns to normal, so the response does end."
+        },
+        {
+          "id": "c",
+          "text": "A response that is too weak",
+          "correct": false,
+          "feedback": "The blood pressure rises each time. With this pattern, the response would be missing or small, and other systems would overreact."
+        },
+        {
+          "id": "d",
+          "text": "Many different challenges one after another",
+          "correct": false,
+          "feedback": "There are many alarms, but the challenge is one and the same. The question is why the body has not got used to it."
+        }
+      ],
+      "hints": [
+        "Does the response end after each alarm?",
+        "What would you expect after hundreds of equal alarms?"
+      ],
+      "explanation": "The pattern matters for the remedy. Here, training or another alarm could help. If the response does not end, the person needs rest between the challenges.",
+      "review": "explainer#idea",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "A score contains eight biomarkers. A man lies beyond the cut-off for three of four values of metabolism, one of two values of heart and vessels, and one of two values of inflammation. The study calculates the share of high values within each system and adds up the shares. What is his score?",
+      "answer": 1.75,
+      "tolerance": 0.005,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 5,
+          "feedback": "This is the plain sum of the points. Here, metabolism would count twice as much as each of the other two systems."
+        },
+        {
+          "value": 0.583,
+          "feedback": "This is the mean of the three shares. The study adds them up."
+        },
+        {
+          "value": 0.625,
+          "feedback": "This is the share of high values among all eight. The study calculates the share within each system first."
+        }
+      ],
+      "hints": [
+        "What is the share of high values within metabolism?",
+        "Metabolism gives 3 / 4 = 0.75."
+      ],
+      "explanation": "3 / 4 + 1 / 2 + 1 / 2 = 1.75 of 3 possible points. With this rule, each system has the same weight, however many biomarkers describe it.",
+      "review": "explainer#decisions",
+      "claims": [
+        "C19"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "In a cohort, each further point multiplies the odds of dying by 1.2. By which factor do the odds of people with four points differ from those of people with one point, if every step counts the same?",
+      "answer": 1.728,
+      "tolerance": 0.01,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 1.6,
+          "feedback": "You added 0.2 three times. Each step multiplies the odds, so the factors have to be multiplied."
+        },
+        {
+          "value": 3.6,
+          "feedback": "You multiplied 1.2 by three. The three steps are multiplied with each other: 1.2 × 1.2 × 1.2."
+        },
+        {
+          "value": 2.0736,
+          "feedback": "You counted four steps. From one point to four points, there are three."
+        },
+        {
+          "value": 1.44,
+          "feedback": "These are two steps. From one point to four points, there are three."
+        }
+      ],
+      "hints": [
+        "How many steps lie between one and four points?",
+        "Two steps make 1.2 × 1.2 = 1.44."
+      ],
+      "explanation": "1.2 × 1.2 × 1.2 = 1.73. The odds are 73 per cent higher. The calculation assumes that every step has the same factor, which a study can test.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C26"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A score contains HDL cholesterol, waist, HbA1c, CRP and pulse. A team adds LDL cholesterol, total cholesterol and triglycerides. One of two groups has worse values for all four blood fats, and the other biomarkers are equal. What happens to the difference between the two scores?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The difference stays the same, because each biomarker has the same weight",
+          "correct": false,
+          "feedback": "Each biomarker has the same weight, and blood fats now have four of them."
+        },
+        {
+          "id": "b",
+          "text": "The difference becomes smaller, because more biomarkers make a score more precise",
+          "correct": false,
+          "feedback": "More biomarkers help if they add new information. These three describe what HDL cholesterol already shows in part."
+        },
+        {
+          "id": "c",
+          "text": "The difference becomes larger, because blood fats now have four of eight votes",
+          "correct": true,
+          "feedback": "The three new biomarkers describe the same aspect as HDL cholesterol, so it counts four times."
+        },
+        {
+          "id": "d",
+          "text": "The comparison becomes fairer, because the score covers more systems",
+          "correct": false,
+          "feedback": "The number of systems stays the same. Only the number of biomarkers for one of them has grown."
+        }
+      ],
+      "hints": [
+        "Which system do the three new biomarkers describe?",
+        "How many votes do blood fats have before and after the change?"
+      ],
+      "explanation": "A sum gives the weight to the systems with many biomarkers. If all systems should count the same, take the share of high values within each system first, or choose one biomarker per system.",
+      "review": "explainer#decisions",
+      "claims": [
+        "C19"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A friend shows you the result of a \"stress test\" from the internet: \"Allostatic load: 3 of 5 points. Your body is 10 years older than you.\" What do you tell your friend? Name two problems and one useful step.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names two of these three problems, one point each: the points depend on the cut-offs and on the group behind them, which the result does not name; the years express an average difference between groups and are no measurement of one body; the biomarkers do not show stress as the cause",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Names a useful step: look at the single values, and talk to a doctor about those beyond a clinical limit",
+          "points": 1
+        }
+      ],
+      "model_answer": "Three of five says little until I know which values were measured and where the cut-offs come from. The ten years translate an average difference between groups, so nobody has measured the age of your body. Look at the single values, and show your doctor those that lie beyond a clinical limit.",
+      "hints": [
+        "What would you have to know before you can read \"3 of 5\"?",
+        "How did the explainer turn points into years of age?"
+      ],
+      "explanation": "A score summarises groups well and single people badly. For one person, each value has a meaning of its own, and some of them can be treated.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C5",
+        "C18",
+        "C30"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allostatic load: toy example</title>
+<style>
+/* ---------- Shell: colours and type of the Primer application ---------- */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --desk: #e4e9f0; --ink: #1b2c4f; --ink-soft: #51607c;
+  --rule: #c9d3e1; --rule-strong: #74829b;
+  --pen: #2446c8; --on-pen: #ffffff; --pen-soft: #e8edfb;
+  --mark: #2446c8; --other: #74829b;
+  --right: #1a7350; --right-soft: #e2f2ea;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20312b; --desk: #17251f; --ink: #eef3ed; --ink-soft: #b5c4bb;
+  --rule: #41574e; --rule-strong: #7d9488;
+  --pen: #a8c6ff; --on-pen: #17251f; --pen-soft: #2c4048;
+  --mark: #6e9bf5; --other: #7d9488;
+  --right: #86dab3; --right-soft: #264b3c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2px; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.5 "Segoe UI", "Fira Sans", system-ui, sans-serif;
+}
+[hidden] { display: none !important; }
+h2, h3, p, ol, fieldset { margin: 0; padding: 0; border: 0; }
+h2 { font-size: 1.15rem; line-height: 1.3; }
+h3 { font-size: 1rem; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; border-bottom: 1px solid var(--rule); }
+.tabs button {
+  padding: 0.4rem 0 0.5rem; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--ink-soft); cursor: pointer;
+}
+.tabs button[aria-selected="true"] { border-color: var(--pen); color: var(--ink); font-weight: 600; }
+.tabs .tried::after { content: " ✓"; color: var(--right); }
+
+.task { padding: 1.1rem 0 0.4rem; max-width: 46rem; min-height: 9.5rem; }
+.task p { margin-top: 0.35rem; }
+.task fieldset { margin-top: 0.8rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 0.7rem; }
+.choices label {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer;
+}
+.choices label:has(input:checked) { border-color: var(--pen); background: var(--pen-soft); }
+.choices input { accent-color: var(--pen); margin: 0; }
+.button {
+  padding: 0.45rem 0.95rem; border: 1px solid var(--rule-strong); border-radius: 6px;
+  background: var(--paper); cursor: pointer;
+}
+.button.primary { border-color: var(--pen); background: var(--pen); color: var(--on-pen); font-weight: 600; }
+.button:disabled { opacity: 0.5; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; }
+.soft { color: var(--ink-soft); }
+
+.figures { display: flex; flex-wrap: wrap; gap: 1.4rem 2.4rem; margin-top: 1rem; }
+.figures > div { flex: 1 1 19rem; min-width: 0; max-width: 27rem; }
+svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; overflow: visible; }
+svg text { fill: var(--ink-soft); font-size: 13px; }
+svg .strong { fill: var(--ink); font-weight: 600; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--rule-strong); stroke-width: 1; }
+
+.values { width: 100%; max-width: 56rem; margin-top: 1.3rem; border-collapse: collapse; }
+.values th, .values td { padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.values th { font-weight: 600; }
+.values thead th { color: var(--ink-soft); font-weight: 400; }
+.values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
+.key.other { border: 2px solid var(--other); background: var(--paper); }
+.live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
+.live strong { font-size: 1.15rem; }
+
+.outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
+.outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
+.outcome:focus { outline: none; }
+.outcome p + p { margin-top: 0.5rem; }
+.challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
+.challenges .solved strong { color: var(--right); }
+/* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
+.challenges .comment { min-height: 3.1rem; }
+/* Only for screen readers */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Content: parts that only this example needs ---------- */
+.figures > div { flex: 1 1 100%; max-width: none; }
+.figures { min-width: 0; }
+.wide { overflow-x: auto; }
+.wide svg { min-width: 41rem; max-width: 58rem; }
+.cell { fill: none; stroke: var(--rule); stroke-width: 1; }
+.cell.high { fill: var(--mark); stroke: var(--mark); }
+.cell.some { fill: color-mix(in srgb, var(--mark) 30%, var(--paper)); stroke: none; }
+svg .on { fill: var(--paper); font-weight: 600; }
+/* A frame in the colour of the paper keeps a number readable where a line crosses it */
+svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+.bar { fill: var(--mark); }
+.average { stroke: var(--ink); stroke-width: 2; }
+.before { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.rules { margin-top: 1rem; min-width: 0; }
+.rules label { max-width: 100%; }
+.rules legend { font-weight: 600; padding: 0; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 2.4rem; margin-top: 1rem; max-width: 58rem; }
+.inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); gap: 0.6rem 0.8rem; margin-top: 0.5rem; }
+.inputs label { display: grid; gap: 0.15rem; align-content: end; font-size: 0.9rem; color: var(--ink-soft); }
+.inputs input { width: 100%; padding: 0.3rem 0.5rem; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.changes { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
+.changes input[type="range"] { width: 100%; margin: 0; accent-color: var(--pen); }
+.changes .tick { display: flex; gap: 0.5rem; align-items: baseline; }
+.changes .tick input { accent-color: var(--pen); margin: 0; }
+/* The key of the legend shows how the figure draws both states */
+.key.other { width: 1.1rem; border: 1.5px dashed var(--ink); }
+.legend .key:not(.other), .values thead .key:not(.other) { display: none; }
+.legend > span:first-child:not(:last-child)::before { content: "Dashed line: "; }
+.legend > span:last-child:not(:first-child)::before { content: "Bars and cells: "; }
+@media (max-width: 40rem) { .values .meaning { display: none; } .values .number { width: auto; } }
+</style>
+</head>
+<body>
+
+<div class="tabs" role="tablist" aria-label="Experiments"></div>
+<div class="task" id="task" role="tabpanel"></div>
+
+<!-- ---------- Content: places for the figure and its controls ---------- -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<fieldset class="rules"><legend>What counts as high risk?</legend><div class="choices" id="rules"></div></fieldset>
+<div class="figures">
+  <div>
+    <h3 id="people-title">Eight adults, five biomarkers</h3>
+    <div class="wide"><svg id="people" viewBox="0 0 790 372" role="img" aria-labelledby="people-title people-text"></svg></div>
+    <p class="unseen" id="people-text"></p>
+    <p class="soft" id="note"></p>
+  </div>
+</div>
+<div class="controls">
+  <div>
+    <h3 id="inputs-title">Eva's values</h3>
+    <div class="inputs" id="inputs"></div>
+  </div>
+  <div class="changes">
+    <label for="better"><span>Everyone's values improve by <output id="better-value"></output></span>
+      <input id="better" type="range" min="0" max="20" step="1">
+    </label>
+    <label class="tick"><input id="treated" type="checkbox"><span>Finn takes a medicine for diabetes (HbA1c 6.1 in place of 6.8)</span></label>
+    <label class="tick"><input id="count" type="checkbox"><span>Clinical limits: count treated people as high risk</span></label>
+  </div>
+</div>
+<div class="actions" id="tools"></div>
+
+<!-- ---------- Shell: results for screen readers, and the table ---------- -->
+<p class="unseen" id="spoken" role="status"></p>
+<table class="values">
+  <thead><tr id="columns"></tr></thead>
+  <tbody id="values"></tbody>
+</table>
+
+<!-- ---------- Model: only the calculation. The R script contains the same steps. ---------- -->
+<script id="toy-model">
+globalThis.toyModel = {
+  // Eva's values, changes for others, and the rule that the figure shows
+  defaults: { crp: 1.4, heart: 68, hdl: 61, waist: 0.49, hba1c: 5.3, better: 0, treated: false, count: false, rule: "quarter" },
+
+  // Values, cut-offs and scores of all eight adults under each rule, for the drawing
+  detail(state) {
+    const markers = ["crp", "heart", "hdl", "waist", "hba1c"];
+    // Clinical limits. HDL counts below its limit, all others from their limit upwards.
+    const limits = { crp: 3, heart: 90, hdl: 40, waist: 0.6, hba1c: 6.5 };
+    // The first four adults have low incomes, the last four high incomes
+    const adults = {
+      ana: { crp: 6.2, heart: 82, hdl: 38, waist: 0.66, hba1c: 5.9 },
+      ben: { crp: 2.1, heart: 94, hdl: 36, waist: 0.57, hba1c: 5.6 },
+      carla: { crp: 4.8, heart: 76, hdl: 47, waist: 0.63, hba1c: 7.1 },
+      dan: { crp: 0.9, heart: 71, hdl: 52, waist: 0.52, hba1c: 5.4 },
+      eva: { crp: state.crp, heart: state.heart, hdl: state.hdl, waist: state.waist, hba1c: state.hba1c },
+      finn: { crp: 2.6, heart: 73, hdl: 44, waist: 0.61, hba1c: state.treated ? 6.1 : 6.8 },
+      greta: { crp: 0.5, heart: 62, hdl: 74, waist: 0.46, hba1c: 5.1 },
+      hugo: { crp: 3.4, heart: 88, hdl: 42, waist: 0.58, hba1c: 5.7 },
+    };
+    const names = Object.keys(adults), near = 1e-9;
+    const values = {}, quarter = {}, clinical = {}, z = {}, high = { quarter: {}, clinical: {}, z: {} }, cutoffs = {}, means = {}, spreads = {};
+    for (const name of names) { values[name] = {}; quarter[name] = 0; clinical[name] = 0; z[name] = 0; for (const rule in high) high[rule][name] = {}; }
+    for (const marker of markers) {
+      // An improvement lowers all values except HDL, which rises
+      const factor = marker === "hdl" ? 1 + state.better / 100 : 1 - state.better / 100;
+      for (const name of names) values[name][marker] = adults[name][marker] * factor;
+      // A high risk value always means more risk, so HDL changes its sign
+      const sign = marker === "hdl" ? -1 : 1;
+      const risk = names.map((name) => sign * values[name][marker]);
+      const second = [...risk].sort((a, b) => b - a)[1];
+      const mean = risk.reduce((sum, value) => sum + value, 0) / 8;
+      const deviation = Math.sqrt(risk.reduce((sum, value) => sum + (value - mean) ** 2, 0) / 7);
+      cutoffs[marker] = sign * second;
+      means[marker] = sign * mean;
+      spreads[marker] = deviation;
+      names.forEach((name, index) => {
+        const value = values[name][marker];
+        const worst = risk[index] >= second - near;
+        const treated = marker === "hba1c" && name === "finn" && state.treated && state.count;
+        const beyond = treated || (marker === "hdl" ? value < limits.hdl - near : value >= limits[marker] - near);
+        const score = deviation > 0 ? (risk[index] - mean) / deviation : 0;
+        high.quarter[name][marker] = worst;
+        high.clinical[name][marker] = beyond;
+        high.z[name][marker] = score;
+        quarter[name] += worst ? 1 : 0;
+        clinical[name] += beyond ? 1 : 0;
+        z[name] += score / 5;
+      });
+    }
+    return { names, markers, values, high, cutoffs, means, spreads, limits, scores: { quarter, clinical, z } };
+  },
+
+  // Takes a state and returns named numbers. No other effects, no random numbers, no access to the page.
+  compute(state) {
+    const { names, scores: { quarter, clinical, z } } = this.detail(state);
+    const average = (scores, chosen) => chosen.reduce((sum, name) => sum + scores[name], 0) / chosen.length;
+    const low = names.slice(0, 4), rich = names.slice(4);
+    return {
+      eva_q: quarter.eva, eva_c: clinical.eva, eva_z: z.eva,
+      carla_q: quarter.carla, hugo_q: quarter.hugo,
+      mean_q: average(quarter, names), mean_c: average(clinical, names),
+      gap_q: average(quarter, low) - average(quarter, rich),
+      gap_c: average(clinical, low) - average(clinical, rich),
+      gap_z: average(z, low) - average(z, rich),
+    };
+  },
+};
+</script>
+
+<!-- ---------- Content: experiments, figure and controls of this example ---------- -->
+<script>
+const LABELS = { ana: "Ana", ben: "Ben", carla: "Carla", dan: "Dan", eva: "Eva", finn: "Finn", greta: "Greta", hugo: "Hugo" };
+const MARKERS = {
+  crp: { name: "CRP, mg/L", short: "CRP, mg/L", decimals: 1, min: 0.1, max: 50, step: 0.1 },
+  heart: { name: "Resting pulse, per minute", short: "Pulse", decimals: 0, min: 40, max: 140, step: 1 },
+  hdl: { name: "HDL cholesterol, mg/dL", short: "HDL, mg/dL", decimals: 0, min: 15, max: 120, step: 1 },
+  waist: { name: "Waist-to-height ratio", short: "Waist / height", decimals: 2, min: 0.35, max: 1, step: 0.01 },
+  hba1c: { name: "HbA1c, %", short: "HbA1c, %", decimals: 1, min: 4, max: 14, step: 0.1 },
+};
+const RULES = { quarter: "Quartiles: the two worst of the eight values", clinical: "Values beyond a clinical limit", z: "Distance from the mean (z-score)" };
+const START = toyModel.defaults;
+const state = (part) => ({ ...START, ...part });
+
+/* Explains the figure before the first experiment. The learner can also explore freely here. */
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "Eight invented adults, four with a low and four with a high income. Each row is a biomarker. Filled cells count as high risk, and the bars below add them up. For HDL cholesterol, a low value is the risk.",
+    "Three rules say what counts. Try them, change Eva's values, then start with the experiments.",
+  ],
+};
+
+const EXPERIMENTS = [
+  {
+    title: "Over the line",
+    text: "Now values beyond a clinical limit count. In the first year, Eva's HbA1c rises from 5.3 to 6.5 per cent, and she gets her first point, because the limit is 6.5. In the second year, it rises from 6.5 to 11 per cent.",
+    question: "What happens to Eva's score in the second year?",
+    options: ["It rises by one point", "It rises by several points", "It stays the same"],
+    correct: 2,
+    button: "Raise Eva's HbA1c to 11 per cent",
+    before: { now: state({ rule: "clinical", hba1c: 6.5 }) },
+    after: { now: state({ rule: "clinical", hba1c: 11 }), other: state({ rule: "clinical", hba1c: 6.5 }), labels: ["After two years", "After one year"] },
+    explanation: [
+      "The score stays at 1. In the first year, the last small step made the difference, from 6.4 to 6.5 per cent. The long way from 6.5 to 11 adds nothing.",
+      "A count knows two states, high and not high. It is easy to read and forgets how far a value lies from the line. The mean z-score notices both years: it rises from −0.85 to −0.56 and then to −0.24.",
+      "Even so, Eva still counts as better than average with an HbA1c of 11. Her own extreme value has raised the mean and the standard deviation of the eight, and her four good values make up for the bad one. An average of z-scores can hide a dangerous value.",
+    ],
+  },
+  {
+    title: "Someone else's score",
+    text: "Back to the first rule: in each row, the two worst of the eight values count. Eva gets a chronic inflammation, and her CRP rises from 1.4 to 5.5 mg/L. The values of the other seven stay exactly as they are.",
+    question: "Carla has 3 points. What happens to her score?",
+    options: ["It falls to 2", "It stays at 3", "It rises to 4"],
+    correct: 0,
+    button: "Raise Eva's CRP to 5.5 mg/L",
+    before: { now: state({}) },
+    after: { now: state({ crp: 5.5 }), other: state({}), labels: ["After", "Before"] },
+    explanation: [
+      "It falls to 2. Eva's 5.5 now belongs to the two worst values of CRP, and Carla's 4.8 no longer does. Carla has the same inflammation as before.",
+      "With cut-offs from the sample, a score says where a person stands among the others. In another sample, the same person can have a different score.",
+    ],
+  },
+  {
+    title: "Healthier for all",
+    text: "Ten years later, all 40 values are 10 per cent better: HDL is higher, and the other four are lower. The two worst values of each row still count.",
+    question: "What happens to the mean score of the eight adults, now 1.25?",
+    options: ["It falls to about 0.5", "It falls by about a tenth", "It stays at 1.25"],
+    correct: 2,
+    button: "Improve all values by 10 per cent",
+    before: { now: state({}) },
+    after: { now: state({ better: 10 }), other: state({}), labels: ["Ten years later", "Before"] },
+    explanation: [
+      "It stays at 1.25, and no single score changes. In each row, two of eight values always belong to the worst quarter. Five rows give 10 points for eight people, however healthy they are.",
+      "Choose the clinical limits, and you see the progress: the mean has fallen from 1.38 to 0.50. Whoever wants to follow a population over time needs limits that stay the same.",
+    ],
+  },
+  {
+    title: "A medicine",
+    text: "Finn and Carla both have diabetes. Finn, who has a high income, starts a treatment, and his HbA1c falls from 6.8 to 6.1 per cent, below the clinical limit. Carla, who has a low income, gets none. The score counts values beyond a clinical limit.",
+    question: "What happens to the gap between the two income groups?",
+    options: ["It shrinks", "It stays the same", "It grows"],
+    correct: 2,
+    button: "Treat Finn",
+    before: { now: state({ rule: "clinical" }) },
+    after: { now: state({ rule: "clinical", treated: true }), other: state({ rule: "clinical" }), labels: ["After", "Before"] },
+    explanation: [
+      "It grows from 1.25 to 1.50 points. Finn loses a point, although he still has diabetes. The rule of the two worst values does not notice the medicine: his 6.1 is still the second highest HbA1c. If people with high incomes are treated more often, the gap also contains a difference in care.",
+      "Now count treated people as high risk: the gap is 1.25 again. Both rules make sense. One describes the burden that is left today, the other the burden that has built up. A report has to say which one it uses.",
+    ],
+  },
+];
+
+const rested = (now) => now.better === 0 && !now.treated;
+const CHALLENGES = [
+  {
+    text: "Rule of the two worst values: bring Hugo's score down to 0. You can change Eva only.",
+    solved: (now, values) => rested(now) && values.hugo_q === 0,
+    comment: "Eva has pushed Hugo out of the worst quarter. Nothing has changed for him.",
+    example: state({ heart: 95 }),
+  },
+  {
+    text: "Again, change Eva only: give her at least 2 points by the clinical limits and none by the rule of the two worst values.",
+    solved: (now, values) => rested(now) && values.eva_c >= 2 && values.eva_q === 0,
+    comment: "In a sample with many high values, a value can lie beyond a clinical limit and still be common. The two rules answer different questions.",
+    example: state({ crp: 4, waist: 0.61 }),
+  },
+  {
+    text: "Change Eva only: give her no point by the clinical limits and a mean z-score of at least 0.30.",
+    solved: (now, values) => rested(now) && values.eva_c === 0 && Number(values.eva_z.toFixed(2)) >= 0.3,
+    comment: "No value lies beyond its limit, so the count stays at 0, although several are raised. The idea of allostatic load was meant for this state before a disease, and a count with clinical limits misses it.",
+    example: state({ crp: 2.9, heart: 89, hdl: 40, waist: 0.59, hba1c: 6.4 }),
+  },
+];
+
+/* The state in words. A tick says with which state a challenge was solved. */
+const inWords = (now) => `CRP ${plain(now.crp, 1)}, pulse ${plain(now.heart, 0)}, HDL ${plain(now.hdl, 0)}, waist-to-height ratio ${plain(now.waist, 2)} and HbA1c ${plain(now.hba1c, 1)}`;
+
+/* A number with its usual decimals. One more appears if an improvement of all values needs it. */
+function plain(value, decimals) {
+  const more = decimals === 0 && Math.abs(value - Math.round(value)) > 1e-6 ? 1 : decimals;
+  return value.toFixed(more);
+}
+const whole = (value) => value.toFixed(0);
+const two = (value) => value.toFixed(2).replace(/^-(0\.00)$/, "$1").replace("-", "−");
+
+/* Rows of the table: key in the model, name, meaning, optional format */
+const ROWS = [
+  ["eva_q", "Eva's score, two worst values", "Number of her values among the two worst of eight", whole],
+  ["eva_c", "Eva's score, clinical limits", "Number of her values beyond a limit", whole],
+  ["eva_z", "Eva's mean z-score", "Average of her five distances from the mean, in standard deviations. Positive means more risk", two],
+  ["carla_q", "Carla's score, two worst values", "Number of her values among the two worst of eight", whole],
+  ["hugo_q", "Hugo's score, two worst values", "Number of his values among the two worst of eight", whole],
+  ["mean_q", "Mean of all, two worst values", "All points divided by eight", two],
+  ["mean_c", "Mean of all, clinical limits", "The same with clinical limits", two],
+  ["gap_q", "Income gap, two worst values", "Mean with low income minus mean with high income", two],
+  ["gap_c", "Income gap, clinical limits", "The same with clinical limits", two],
+  ["gap_z", "Income gap, z-scores", "In standard deviations", two],
+];
+
+/* Keys of the rows that also stand above the figure: on the first tab the numbers of the chosen
+   rule, on the others those that the tab asks about */
+const OF_RULE = { quarter: ["mean_q", "gap_q"], clinical: ["mean_c", "gap_c"], z: ["eva_z", "gap_z"] };
+const WATCHED = [null, ["eva_c", "eva_z"], ["carla_q", "eva_q"], ["mean_q", "mean_c"], ["gap_c"], ["eva_q", "eva_c", "eva_z", "hugo_q"]];
+const LIVE = { includes: (key) => (WATCHED[current] ?? OF_RULE[view.now.rule]).includes(key) };
+
+function buildControls() {
+  document.getElementById("rules").replaceChildren(...Object.entries(RULES).map(([rule, name]) =>
+    element("label", {}, element("input", { type: "radio", name: "rule", value: rule, id: `rule-${rule}`, onchange: () => change({ rule }) }), name)));
+  document.getElementById("inputs").replaceChildren(...Object.entries(MARKERS).map(([key, marker]) =>
+    element("label", {}, marker.short, element("input", {
+      id: `eva-${key}`, type: "number", min: marker.min, max: marker.max, step: marker.step,
+      oninput: (event) => {
+        const value = Number(event.target.value);
+        if (event.target.value !== "" && value >= marker.min && value <= marker.max) change({ [key]: value });
+      },
+      onblur: () => refresh(),
+    }))));
+  document.getElementById("better").addEventListener("input", (event) => change({ better: Number(event.target.value) }));
+  document.getElementById("treated").addEventListener("change", (event) => change({ treated: event.target.checked }));
+  document.getElementById("count").addEventListener("change", (event) => change({ count: event.target.checked }));
+  document.getElementById("tools").replaceChildren(
+    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
+  );
+}
+
+/* Draws one view: `view.now`, and `view.other` if there is a comparison. */
+function drawFigure(view) {
+  const { rule } = view.now;
+  const detail = toyModel.detail(view.now), other = view.other ? toyModel.detail(view.other) : null;
+  const { names, markers } = detail, scores = detail.scores[rule];
+  const x = (index) => 178 + index * 61 + (index > 3 ? 18 : 0), y = (index) => 46 + index * 34, width = 57;
+  const parts = [];
+  const low = x(0) + 2 * 61, rich = x(4) + 2 * 61;
+  parts.push(draw("text", { class: "strong", x: low, y: 14, "text-anchor": "middle" }, "Low income"));
+  parts.push(draw("text", { class: "strong", x: rich, y: 14, "text-anchor": "middle" }, "High income"));
+  names.forEach((name, column) => parts.push(draw("text", { class: name === "eva" ? "strong" : "", x: x(column) + width / 2, y: 36, "text-anchor": "middle" }, LABELS[name])));
+  parts.push(draw("text", { x: 700, y: 36 }, { quarter: "Two worst", clinical: "Limit", z: "Mean (SD)" }[rule]));
+  markers.forEach((marker, row) => {
+    const { name, decimals } = MARKERS[marker];
+    parts.push(draw("text", { class: "strong", x: 0, y: y(row) + 20 }, name));
+    names.forEach((person, column) => {
+      const value = detail.values[person][marker], mark = detail.high[rule][person][marker];
+      const strong = rule === "z" ? mark >= 1 : mark, some = rule === "z" && mark >= 0.5 && mark < 1;
+      const treated = marker === "hba1c" && person === "finn" && view.now.treated;
+      parts.push(draw("rect", { class: `cell${strong ? " high" : some ? " some" : ""}`, x: x(column), y: y(row), width, height: 29, rx: 4 }));
+      parts.push(draw("text", { class: strong ? "on" : "strong", x: x(column) + width / 2, y: y(row) + 20, "text-anchor": "middle" }, `${plain(value, decimals)}${treated ? " *" : ""}`));
+    });
+    const side = marker === "hdl";
+    const limit = rule === "quarter" ? `${side ? "≤" : "≥"} ${plain(detail.cutoffs[marker], decimals)}`
+      : rule === "clinical" ? `${side ? "<" : "≥"} ${plain(detail.limits[marker], marker === "crp" ? 0 : decimals)}`
+      : `${detail.means[marker].toFixed(marker === "waist" ? 2 : 1)} (${detail.spreads[marker].toFixed(marker === "waist" ? 2 : 1)})`;
+    parts.push(draw("text", { x: 700, y: y(row) + 20 }, limit));
+  });
+
+  // Bars: points of the counts, or distances from the mean of the group for z-scores
+  const zero = rule === "z" ? 288 : 338, unit = rule === "z" ? 28 : 18;
+  parts.push(draw("text", { class: "strong", x: 0, y: 290 }, rule === "z" ? "Mean z-score" : "Score"));
+  parts.push(draw("line", { class: "axis", x1: x(0), x2: x(7) + width, y1: zero, y2: zero }));
+  const average = (chosen) => chosen.reduce((sum, name) => sum + scores[name], 0) / chosen.length, labels = [];
+  names.forEach((person, column) => {
+    const score = scores[person], height = Math.abs(score) * unit, top = score >= 0 ? zero - height : zero;
+    parts.push(draw("rect", { class: "bar", x: x(column) + 12, y: top, width: width - 24, height }));
+    if (other) {
+      const old = other.scores[rule][person], size = Math.abs(old) * unit;
+      if (size > 0) parts.push(draw("rect", { class: "before", x: x(column) + 8, y: (old >= 0 ? zero - size : zero) - 1, width: width - 16, height: size + 2 }));
+    }
+    const highest = Math.max(score, other ? other.scores[rule][person] : score, 0);
+    const lowest = Math.min(score, other ? other.scores[rule][person] : score, 0);
+    labels.push(draw("text", { class: "strong framed", x: x(column) + width / 2, y: score >= 0 ? zero - highest * unit - 7 : zero - lowest * unit + 17, "text-anchor": "middle" }, rule === "z" ? two(score) : whole(score)));
+  });
+  for (const [chosen, start, middle] of [[names.slice(0, 4), 0, low], [names.slice(4), 4, rich]]) {
+    const mean = average(chosen);
+    parts.push(draw("line", { class: "average", x1: x(start), x2: x(start + 3) + width, y1: zero - mean * unit, y2: zero - mean * unit }));
+    parts.push(draw("text", { class: "strong", x: middle, y: 364, "text-anchor": "middle" }, `Mean ${two(mean)}`));
+  }
+  document.getElementById("people").replaceChildren(...parts, ...labels);
+  // Every value that counts and the cut-off of its row, for readers who do not see the figure
+  const rows = markers.map((marker) => {
+    const { name, decimals } = MARKERS[marker];
+    const list = names.map((person) => {
+      const mark = detail.high[rule][person][marker];
+      return `${LABELS[person]} ${plain(detail.values[person][marker], decimals)}${(rule === "z" ? mark >= 1 : mark) ? " (high)" : ""}`;
+    });
+    const limit = rule === "quarter" ? `cut-off ${plain(detail.cutoffs[marker], decimals)}` : rule === "clinical" ? `limit ${detail.limits[marker]}` : `mean ${detail.means[marker].toFixed(2)}`;
+    return `${name}, ${limit}: ${list.join(", ")}.`;
+  });
+  document.getElementById("people-text").textContent = `${RULES[rule]}. ${rows.join(" ")} Scores: ${names.map((name) => `${LABELS[name]} ${rule === "z" ? two(scores[name]) : whole(scores[name])}`).join(", ")}. Mean with low income ${two(average(names.slice(0, 4)))}, with high income ${two(average(names.slice(4)))}.`;
+  document.getElementById("note").textContent = [
+    "The horizontal lines show the mean of each income group.",
+    rule === "z" ? "Dark cells are at least one standard deviation (SD) worse than the mean, light cells at least half of one." : "",
+    view.now.treated ? "* treated" : "",
+  ].filter(Boolean).join(" ");
+
+  for (const name of Object.keys(RULES)) {
+    const input = document.getElementById(`rule-${name}`);
+    input.checked = name === rule;
+    input.disabled = locked();
+  }
+  for (const [key, marker] of Object.entries(MARKERS)) {
+    const input = document.getElementById(`eva-${key}`);
+    if (document.activeElement !== input || locked()) input.value = Number(view.now[key].toFixed(marker.decimals));
+    input.disabled = locked();
+  }
+  document.getElementById("inputs-title").textContent = view.now.better ? "Eva's values before the improvement" : "Eva's values";
+  const slider = document.getElementById("better");
+  slider.value = view.now.better;
+  slider.disabled = locked();
+  slider.setAttribute("aria-valuetext", `${Math.round(view.now.better)} per cent`);
+  document.getElementById("better-value").textContent = `${Math.round(view.now.better)}%`;
+  for (const key of ["treated", "count"]) {
+    const box = document.getElementById(key);
+    box.checked = view.now[key];
+    box.disabled = locked();
+  }
+  for (const button of document.querySelectorAll("#tools button")) button.hidden = locked();
+}
+</script>
+
+<!-- ---------- Shell: tabs, predictions, table, transition and messages. Keep as it is. ---------- -->
+<script>
+/* Creates an HTML element. Attributes starting with "on" become listeners. */
+function element(name, attributes = {}, ...children) {
+  const node = document.createElement(name);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value === true) node.setAttribute(key, "");
+    else if (value !== false && value !== null) node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+/* Creates an SVG element */
+function draw(name, attributes = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+const LAST = EXPERIMENTS.length + 1; // tab with the challenges
+let current = 0; // tab: 0 is the introduction
+let held = false; // true while the learner holds a bar or a slider
+let view = { now: { ...toyModel.defaults } }; // what the figure shows
+const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
+const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
+
+const now = () => view.now;
+/* The experiment on screen, or undefined in the introduction and the challenges */
+const experiment = () => EXPERIMENTS[current - 1];
+/* Before the first try of an experiment the controls rest, so that the prediction comes first */
+const locked = () => experiment() !== undefined && !progress[current - 1].tried;
+
+/* The learner moves a control */
+function change(part) {
+  view = { ...view, now: { ...view.now, ...part } };
+  refresh();
+}
+
+/* Moves smoothly to another view. Only numbers are animated. */
+let movement = null;
+function show(target) {
+  const run = (movement = {});
+  const from = view.now, start = performance.now();
+  const texts = Object.keys(target.now).some((key) => typeof target.now[key] !== "number" && target.now[key] !== from[key]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || texts || document.hidden;
+  view = target;
+  if (still) return refresh();
+  const step = (time) => {
+    if (run !== movement) return;
+    const part = Math.min(1, Math.max(0, (time - start) / 600));
+    if (part === 1) return refresh();
+    const eased = part * part * (3 - 2 * part);
+    const between = Object.fromEntries(Object.entries(target.now).map(([key, value]) =>
+      [key, typeof value === "number" ? from[key] + (value - from[key]) * eased : value]));
+    drawFigure({ ...target, now: between });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Shows the view as it is and ends a movement */
+let pause = 0;
+function refresh() {
+  movement = null;
+  drawFigure(view);
+  drawLegend();
+  drawLive();
+  drawTable();
+  report();
+  clearTimeout(pause);
+  pause = setTimeout(rest, 1000);
+}
+
+/* A held control is not at rest: a tick would move the figure away under the pointer. Letting go
+   starts the second again. */
+addEventListener("pointerdown", () => { held = true; }, true);
+for (const end of ["pointerup", "pointercancel"]) {
+  addEventListener(end, () => {
+    held = false;
+    clearTimeout(pause);
+    pause = setTimeout(rest, 1000);
+  }, true);
+}
+
+/* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
+document.addEventListener("focusin", (event) => {
+  if (movement && event.target.matches("input")) refresh();
+});
+
+function number(value) {
+  return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";
+}
+
+/* Values that would give the answer away stay hidden until the learner has made a prediction */
+const secret = (key) => locked() && (experiment().hide ?? []).includes(key);
+
+/* Names what the figure shows. A second distribution is drawn as an outline. */
+function drawLegend() {
+  const legend = document.getElementById("legend");
+  const [first, second] = view.labels ?? [];
+  legend.hidden = !first;
+  legend.replaceChildren(
+    ...(view.other ? [element("span", {}, element("span", { class: "key other" }), second)] : []),
+    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), first ?? ""),
+  );
+}
+
+/* With a comparison, the results belong to one of two states, so its name stands in front of them */
+const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
+
+/* The main results stand above the figure, so that they can be watched while a control moves */
+function drawLive() {
+  const results = toyModel.compute(view.now);
+  document.getElementById("live").replaceChildren(
+    ...(view.other ? [element("span", {}, nameOfView())] : []),
+    ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+      element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
+  );
+}
+
+function drawTable() {
+  const [first, second] = view.labels ?? ["Value", ""];
+  const both = Boolean(view.other);
+  const results = toyModel.compute(view.now), others = both ? toyModel.compute(view.other) : {};
+  document.getElementById("columns").replaceChildren(
+    element("th", { scope: "col" }, "Quantity"),
+    ...(both ? [element("th", { scope: "col", class: "number" }, element("span", { class: "key other" }), second)] : []),
+    element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: "background: var(--mark)" })] : []), first),
+    element("th", { scope: "col", class: "meaning", style: "padding-left: 1.6rem" }, "Meaning"),
+  );
+  document.getElementById("values").replaceChildren(...ROWS.map(([key, name, meaning, format = number]) =>
+    element("tr", {},
+      element("th", { scope: "row" }, name),
+      ...(both ? [element("td", { class: "number" }, format(others[key]))] : []),
+      element("td", { class: "number" }, secret(key) ? "?" : format(results[key])),
+      element("td", { class: "meaning soft", style: "padding-left: 1.6rem" }, meaning),
+    ),
+  ));
+}
+
+function openTab(index) {
+  current = index;
+  drawTabs();
+  drawTask();
+  if (experiment()) show(progress[index - 1].tried ? experiment().after : experiment().before);
+  else show({ now: { ...toyModel.defaults } });
+}
+
+/* The button below the figure leads back to what the text above describes */
+function restart() {
+  show(experiment() ? experiment().after : { now: { ...toyModel.defaults } });
+}
+
+/* Opens a tab from a button. The keyboard goes on with the new tab. */
+function goTo(index) {
+  openTab(index);
+  document.querySelector('.tabs [aria-selected="true"]').focus();
+}
+
+function drawTabs() {
+  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((entry, index) => `${index + 1} ${entry.title}`), "Your turn"];
+  const done = (index) => (index === LAST ? solved.every(Boolean) : index > 0 && progress[index - 1].tried);
+  document.querySelector(".tabs").replaceChildren(...names.map((name, index) =>
+    element("button", {
+      type: "button", role: "tab", "aria-selected": String(index === current), "aria-controls": "task",
+      tabindex: index === current ? 0 : -1, class: done(index) ? "tried" : null,
+      onclick: () => openTab(index),
+      onkeydown: (event) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (move) goTo((index + move + names.length) % names.length);
+      },
+    }, name),
+  ));
+}
+
+function drawTask() {
+  const task = document.getElementById("task");
+  document.getElementById("restart").textContent = experiment() ? "Back to the experiment" : "Start values";
+  // Solved challenges are read out while the learner works on the figure
+  task.setAttribute("aria-live", current === LAST ? "polite" : "off");
+  if (current === 0) {
+    task.replaceChildren(
+      ...INTRODUCTION.text.map((text) => element("p", {}, text)),
+      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => goTo(1) }, "Go to the first experiment")),
+    );
+  } else if (current === LAST) {
+    task.replaceChildren(
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
+      element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
+        element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
+    );
+  } else {
+    task.replaceChildren(
+      element("p", {}, experiment().text),
+      progress[current - 1].tried ? outcome(experiment(), progress[current - 1]) : prediction(experiment(), progress[current - 1]),
+    );
+  }
+}
+
+/* Question and options. The button works as soon as an option is chosen. */
+function prediction(entry, state) {
+  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
+  return element("div", {},
+    element("fieldset", {},
+      element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
+      element("div", { class: "choices" }, ...entry.options.map((option, index) =>
+        element("label", {}, element("input", {
+          type: "radio", name: `prediction-${current}`, checked: state.prediction === index,
+          onchange: () => { state.prediction = index; start.disabled = false; report(); },
+        }), option),
+      )),
+    ),
+    element("div", { class: "actions" }, start),
+  );
+}
+
+/* The answer takes the place of the question, so that it appears where the learner looks */
+function outcome(entry, state) {
+  const right = state.prediction === entry.correct;
+  return element("div", { id: "outcome", class: right ? "outcome" : "outcome missed", tabindex: -1 },
+    element("p", {}, element("strong", {}, `${entry.question} ${entry.options[entry.correct]}.`), right ? " You predicted this." : ` You predicted: ${entry.options[state.prediction]}.`),
+    ...entry.explanation.map((text) => element("p", {}, text)),
+    element("div", { class: "actions" }, element("button", { type: "button", class: "button", onclick: () => goTo(current + 1) }, current + 1 < LAST ? "Next experiment" : "Your turn")),
+  );
+}
+
+function tryIt() {
+  progress[current - 1].tried = true;
+  drawTabs();
+  drawTask();
+  document.getElementById("outcome").focus({ preventScroll: true });
+  show(experiment().after);
+}
+
+/* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
+   compared with the figure. A value on the way to another one therefore does not count. */
+function rest() {
+  if (held) return;
+  const results = toyModel.compute(view.now);
+  const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
+  document.getElementById("spoken").textContent = nameOfView()
+    + rows.map(([key, name, , format = number]) => `${name} ${format(results[key])}`).join(", ");
+  if (current !== LAST) return;
+  const found = CHALLENGES.map((challenge, index) => !solved[index] && challenge.solved(view.now, results));
+  if (!found.includes(true)) return;
+  found.forEach((reached, index) => { if (reached) solved[index] = inWords(view.now); });
+  drawTabs();
+  drawTask();
+  report();
+}
+
+/* Tells the application what the learner sees */
+function report() {
+  const entry = experiment(), state = progress[current - 1];
+  const numbers = solved.flatMap((done, index) => (done ? [index + 1] : []));
+  const note = entry
+    ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
+    : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
+  const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
+  if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
+  parent.postMessage(message, "*");
+  parent.postMessage({ source: "primer-toy", type: "height", height: document.body.offsetHeight + 8 }, "*");
+}
+
+addEventListener("message", (event) => {
+  if (event.data?.source === "primer" && event.data.type === "theme") document.documentElement.dataset.theme = event.data.theme;
+});
+addEventListener("resize", report);
+buildControls();
+openTab(0);
+</script>
+</body>
+</html>

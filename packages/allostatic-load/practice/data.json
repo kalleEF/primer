@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "file": "data/adults.csv",
+      "title": "NHANES 2009-2010, examined adults aged 20 or older, one row per person",
+      "source": "S17",
+      "licence": "Public domain (US federal agency), copied from the R packages NHANES 2.1.4 and BioAge 0.2.1 (both GPL). NCHS Data User Agreement: statistical reporting and analysis only, no identification of participants, no linking with identifying data, no research on the protection methods.",
+      "retrieved": "2026-12-25",
+      "rows": 5991,
+      "preparation": "Two copies of public-use files of NCHS were joined by the number of the participant. From the table NHANESraw of the R package NHANES 2.1.4: sex, age, income ratio, pulse, HDL cholesterol, height, examination weight and sampling design. From the table NHANES4 of the R package BioAge 0.2.1: CRP, HbA1c and waist. BioAge had set values of CRP and HbA1c more than five standard deviations from the mean of their sex to missing. Rows: round 2009-2010, age 20 or older, examined (weight above zero), without 68 pregnant women. Columns renamed: Gender to sex, Age to age, Poverty to income_ratio, Pulse to heart_rate, WTMEC2YR to sample_weight, SDMVSTRA to stratum, SDMVPSU to cluster. Calculated: crp in mg/L (mg/dL times 10), hdl in mg/dL (mmol/L times 38.67, rounded to whole numbers), waist_height (waist divided by height, three decimals). Weights were rounded to one decimal, and the rows were sorted. The script stands at the end of practice/second_route.R.",
+      "variables": [
+        { "name": "sex", "description": "female or male" },
+        { "name": "age", "description": "Age in years. Ages of 80 and more were recorded as 80." },
+        { "name": "income_ratio", "description": "Family income divided by the federal poverty guideline. Values of 5 and more were recorded as 5. Empty if unknown." },
+        { "name": "crp", "description": "C-reactive protein in blood, mg/L" },
+        { "name": "heart_rate", "description": "Resting pulse per minute" },
+        { "name": "hdl", "description": "HDL cholesterol in blood, mg/dL" },
+        { "name": "waist_height", "description": "Waist circumference divided by height" },
+        { "name": "hba1c", "description": "Glycated haemoglobin, per cent" },
+        { "name": "sample_weight", "description": "Number of people in the population that this person represents (examination weight for two years)" },
+        { "name": "stratum", "description": "Stratum of the sampling design, for standard errors" },
+        { "name": "cluster", "description": "Sampled area within the stratum, for standard errors" }
+      ]
+    }
+  ]
+}

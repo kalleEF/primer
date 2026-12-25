@@ -1,0 +1,496 @@
+---
+title: "Allostatic load in practice"
+output: html_document
+---
+
+Do people with low incomes in the United States carry more signs of wear than people with high incomes? You will build the score with five biomarkers from survey data, and then test how much the answer depends on the rule. Up to the second task, this takes about 35 minutes. The third one adds 10 and can wait, like the script for your own data. Answer the last check in any case.
+
+## The data {#data}
+
+[The National Health and Nutrition Examination Survey (NHANES) examines a sample of the US population. The file contains 5,991 adults aged 20 or older from the years 2009 and 2010. It is a teaching copy, so start from the original files for a paper.]{.C45} Each row is one person. These columns matter:
+
+- `crp` (mg/L), `heart_rate` (resting pulse per minute), `hdl` (mg/dL), `waist_height` (waist divided by height) and `hba1c` (per cent): the biomarkers of the toy example.
+- `income_ratio`: [family income divided by the official poverty guideline, so 1 is the poverty line. Values of 5 and more were recorded as 5.]{.C46}
+- `sample_weight`: [the number of people in the population that this person represents. The weighted sample represents civilians who live outside institutions.]{.C47}
+- `sex` and `age`. `stratum` and `cluster` describe the sampling design and are needed for standard errors only.
+
+The [terms of use](https://www.cdc.gov/nchs/policy/data-user-agreement.html) allow statistics only. Nobody may try to identify participants, for example by linking data.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# Show four digits. The calculations keep full precision.
+options(digits = 4)
+
+# One row per person. colClasses reads pulse and HDL as decimal numbers, because all five
+# biomarkers will share one column later.
+people <- fread("data/adults.csv", colClasses = c(heart_rate = "numeric", hdl = "numeric"))
+people
+```
+
+## Who stays in the analysis {#complete}
+
+The score needs all five values. Before you remove people, check whether they differ.
+
+The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups. Three signs:
+
+- `.()` collects results in a new table.
+- `.N` is the number of rows.
+- `:=` adds a column to an existing table.
+
+```{r complete-values}
+# The columns with the five biomarkers
+markers <- c("crp", "heart_rate", "hdl", "waist_height", "hba1c")
+
+# TRUE for people with all five values. .SDcols names the columns, and .SD is the table that
+# consists of them.
+people[, complete := complete.cases(.SD), .SDcols = markers]
+
+# Number of people, mean age, and share of the population, each person counted with the weight
+people[, .(
+  n = .N,
+  age = sum(sample_weight * age) / sum(sample_weight),
+  share = sum(sample_weight) / sum(people$sample_weight)
+), by = complete]
+
+# Share of people with low incomes, which means below 1.3 times the poverty line, among those whose
+# income is known
+people[!is.na(income_ratio), .(
+  low_income = sum(sample_weight * (income_ratio < 1.3)) / sum(sample_weight)
+), by = complete]
+
+# Keep the complete rows. .I is the number of the row and serves as a name for each person.
+adults <- people[complete == TRUE]
+adults[, person := .I]
+```
+
+The analysis leaves out 12 per cent of the population. They are one year older, and 29 per cent of them have low incomes, against 21 per cent of the others. A report should name this, because it compares incomes. [If similar people stand in for those left out, the gap between low and high incomes below hardly changes.]{.C61} [The source of CRP and HbA1c had also removed values more than five standard deviations from the mean. With them, this gap would be 0.42 points in place of 0.41.]{.C51}
+
+## One direction {#direction}
+
+A high number has to mean more risk for every biomarker.
+
+```{r direction}
+# melt() puts the five biomarkers below each other: one row per person and biomarker
+long <- melt(adults, id.vars = c("person", "sex", "age", "income_ratio", "sample_weight"),
+  measure.vars = markers, variable.name = "marker", value.name = "value")
+
+# A minus sign turns HDL round. fifelse(condition, yes, no) chooses one of two values in each row.
+long[, risk := fifelse(marker == "hdl", -value, value)]
+long
+```
+
+## The cut-offs {#cutoffs}
+
+The cut-off separates the quarter of the population with the highest risk. Each person in the sample stands for a different number of people in the population, so count the quarter with the weights.
+
+```{r cutoffs}
+# Within each biomarker, sort the rows from low to high risk
+setorder(long, marker, risk)
+
+# Share of the population up to each row. cumsum() adds up the weights row by row.
+long[, share := cumsum(sample_weight) / sum(sample_weight), by = marker]
+
+# The cut-off is the first value at which three quarters of the population are reached
+cutoffs <- long[share >= 0.75, .(cutoff = risk[1]), by = marker]
+cutoffs
+```
+
+The value −41 for HDL means that 41 mg/dL and less count.
+
+## The score {#score}
+
+One point for each value at the cut-off or beyond.
+
+```{r score}
+# Add the cut-off to every row. `on` names the column that both tables share, and i. marks a
+# column of the second table.
+long[cutoffs, on = "marker", cutoff := i.cutoff]
+
+# 1 for a value at the cut-off or beyond, otherwise 0
+long[, high := as.numeric(risk >= cutoff)]
+
+# Share of the population beyond each cut-off
+long[, .(beyond = sum(sample_weight * high) / sum(sample_weight)), by = marker]
+
+# The score of each person: the sum of the points
+scores <- long[, .(score = sum(high)), by = .(person, sex, age, income_ratio, sample_weight)]
+
+# Share of the population with each score. keyby is by with sorting.
+scores[, .(share = sum(sample_weight) / sum(scores$sample_weight)), keyby = score]
+
+# Mean score
+scores[, sum(sample_weight * score) / sum(sample_weight)]
+```
+
+A third has no point, and 17 per cent have three or more.
+
+::: check
+A quarter of five is 1.25. Why is the mean 1.29, and what does it say about health in the United States?
++++
+The values are rounded, so many people share the value of the cut-off, and all of them count. For the pulse, this makes 27 per cent. About health, the mean says nothing: the rule fixes it near 1.25 for every population. The comparison of groups is what counts.
+:::
+
+## Low and high incomes {#income}
+
+The groups have the limits 1.3 and 3.5, [as in reports of the National Center for Health Statistics. Up to 1.3, people can take part in the food assistance programme SNAP.]{.C53}
+
+```{r income}
+# Three groups by income. right = FALSE puts the lower limit into the group.
+scores[, income := cut(income_ratio, c(0, 1.3, 3.5, Inf), right = FALSE,
+  labels = c("low", "middle", "high"))]
+
+# Mean age and mean score. People with unknown income form the group NA.
+scores[, .(
+  n = .N,
+  age = sum(sample_weight * age) / sum(sample_weight),
+  score = sum(sample_weight * score) / sum(sample_weight)
+), keyby = income]
+```
+
+The score falls with every step of income. [Between low and high incomes, the gap is 0.41 points, with a 95 per cent interval from 0.27 to 0.54.]{.C50} The interval respects the design of the survey. The file `second_route.R` calculates it, and "Save a copy for RStudio" includes this file. [Treated people count with their measured values. If everyone with diagnosed diabetes counted as high risk for HbA1c, the gap would hardly change.]{.C62}
+
+::: check
+Next, you will use the clinical limits: 3 for CRP, 90 for the pulse, below 40 for HDL, 0.60 for the waist and 6.5 for HbA1c. For which biomarkers will more than a quarter of the population count?
++++
+For CRP and the waist. Their clinical limits, 3 and 0.60, lie below the cut-offs of the population, 3.8 and 0.638. For the other three, the clinical limit is stricter.
+:::
+
+## Your turn: clinical limits {#clinical}
+
+Calculate the second score for the same people. `long` contains one row per person and biomarker, `scores` one row per person.
+
+```{r clinical-limits, exercise=TRUE, eval=FALSE}
+# One limit per biomarker, added to every row
+limits <- data.table(marker = markers, limit = c(3, 90, 40, 0.6, 6.5))
+long[limits, on = "marker", limit := i.limit]
+
+# 1 for a value beyond the limit. First blank: the condition for HDL. Second blank: the condition
+# for the other four, which count from the limit upwards.
+long[, clinical := as.numeric(fifelse(marker == "hdl", ____, ____))]
+
+# Share of the population beyond each limit
+long[, .(beyond = sum(sample_weight * clinical) / sum(sample_weight)), by = marker]
+
+# The score of each person, added to the table with the first score
+clinical_scores <- long[, .(clinical = ____), by = person]
+scores[clinical_scores, on = "person", clinical := i.clinical]
+
+# Mean of all, mean of each income group, and the gap between low and high incomes
+mean_clinical <- scores[, sum(sample_weight * clinical) / sum(sample_weight)]
+by_income <- scores[, .(clinical = sum(sample_weight * clinical) / sum(sample_weight)),
+  keyby = income]
+gap_clinical <- by_income[income == "low", clinical] - by_income[income == "high", clinical]
+by_income
+c(mean = mean_clinical, gap = gap_clinical)
+```
+
+## The third rule: z-scores {#z}
+
+How far do the values of people with low incomes lie from the average?
+
+```{r z-scores}
+# Mean and standard deviation of each biomarker in the population
+long[, centre := sum(sample_weight * risk) / sum(sample_weight), by = marker]
+long[, spread := sqrt(sum(sample_weight * (risk - centre)^2) / sum(sample_weight)), by = marker]
+
+# Distance from the mean in standard deviations, and the largest distance of each biomarker
+long[, z := (risk - centre) / spread]
+long[, .(centre = centre[1], spread = spread[1], largest_z = max(z)), by = marker]
+
+# The score of each person: the average of the five distances
+z_scores <- long[, .(z = mean(z)), by = person]
+scores[z_scores, on = "person", z := i.z]
+scores[, .(z = sum(sample_weight * z) / sum(sample_weight)), keyby = income]
+```
+
+[The gap is 0.20, with an interval from 0.12 to 0.28.]{.C50} On average, the values of people with low incomes lie a fifth of a standard deviation further on the risky side.
+
+The highest CRP lies almost nine standard deviations above the mean. This single value adds 1.8 to the score of one person. For this reason, [some studies take the logarithm of such biomarkers first. Counting values beyond a cut-off does not need this step.]{.C54}
+
+## Which biomarkers carry the gap? {#parts}
+
+```{r parts, fig.width=6, fig.height=4, fig.alt="Share of people beyond the cut-off for five biomarkers and three income groups. For all five, the share is lowest among people with high incomes, between 21 and 24 per cent. Among people with low incomes it lies between 28 and 33 per cent. A dotted line marks 25 per cent."}
+# Add the income group to the long table, then calculate the share beyond the cut-off
+long[scores, on = "person", income := i.income]
+parts <- long[!is.na(income), .(beyond = sum(sample_weight * high) / sum(sample_weight)),
+  keyby = .(marker, income)]
+
+# dcast() turns the table: one row per biomarker, one column per income group
+wide <- dcast(parts, marker ~ income, value.var = "beyond")
+wide
+
+# matplot() draws one series of points per column. par(mar) sets the margins, pch the symbol of each
+# group (17 a filled triangle, 4 a cross, 1 a circle), cex their size, and ylim the range of the
+# vertical axis. xaxt = "n" leaves out the numbers of the horizontal axis, and axis() writes the
+# names there instead.
+par(mar = c(3, 4.5, 1, 1))
+matplot(wide[, .(low, middle, high)], pch = c(17, 4, 1), col = "black", cex = 1.3,
+  ylim = c(0.15, 0.4), xaxt = "n", xlab = "", ylab = "Share beyond the cut-off")
+axis(1, at = 1:5, labels = c("CRP", "Pulse", "HDL", "Waist", "HbA1c"))
+
+# A dotted line (lty = 3) at a quarter, and one entry per group
+abline(h = 0.25, lty = 3)
+legend("topright", legend = c("Low income", "Middle income", "High income"),
+  pch = c(17, 4, 1), horiz = TRUE)
+```
+
+For all five biomarkers, the share is lowest among people with high incomes, so the gap does not come from a single system. For HbA1c, the middle group has the highest share. It is five years older than the group with low incomes, and in these data HbA1c rises strongly with age.
+
+## At the same age {#age}
+
+The income groups differ in age. Does this matter for the gap?
+
+```{r age-groups}
+# Three age groups
+scores[, age_group := cut(age, c(20, 40, 60, Inf), right = FALSE,
+  labels = c("20 to 39", "40 to 59", "60 or older"))]
+
+# Mean score of each age group
+scores[, .(score = sum(sample_weight * score) / sum(sample_weight)), keyby = age_group]
+
+# Share of each age group among people with low and with high incomes. %in% keeps the rows whose
+# income is one of the two.
+mix <- scores[income %in% c("low", "high"), .(weight = sum(sample_weight)),
+  keyby = .(income, age_group)]
+mix[, share := weight / sum(weight), by = income]
+dcast(mix, age_group ~ income, value.var = "share")
+```
+
+::: check
+Look at both tables. Is the gap of 0.41 larger or smaller than the gap between people of the same age?
++++
+Smaller. The score rises with age, and almost half of the people with low incomes are under 40. Their youth lowers the mean of the group and hides a part of the gap.
+:::
+
+To compare people of the same age, give each income group the same mix of ages. Calculate the mean score in each age group, then average these means with the age shares of the whole population. This is called direct standardisation.
+
+```{r same-age, exercise=TRUE, eval=FALSE}
+# Everyone with a known income
+known <- scores[!is.na(income)]
+
+# Share of each age group among all of them
+ages <- known[, .(share = sum(sample_weight) / sum(known$sample_weight)), keyby = age_group]
+
+# Mean score in each combination of income and age, with the age shares in a further column
+cells <- known[, .(mean = sum(sample_weight * score) / sum(sample_weight)),
+  keyby = .(income, age_group)]
+cells[ages, on = "age_group", share := i.share]
+
+# One mean per income group: the three means of its age groups, weighted with the shares
+same_age <- cells[, .(score = ____), keyby = income]
+same_age
+
+# Gap between low and high incomes, and half the width of its 95 per cent interval: the critical
+# value of the t distribution times the standard error. second_route.R calculates the 0.070. The 16
+# degrees of freedom are 31 sampled areas minus 15 strata.
+gap_same_age <- ____
+margin <- qt(0.975, df = 16) * 0.070
+c(gap = gap_same_age, lower = gap_same_age - margin, upper = gap_same_age + margin)
+```
+
+[The standard errors in this task and in the next one respect the design of the survey.]{.C52} [Software that assumes a simple random sample would usually give values that are too small.]{.C48}
+
+## Cut-offs for women and men {#sex}
+
+Some studies use separate cut-offs for women and men, [to compare each person with what is normal in their own group]{.C59}. In these data, women have higher values of HDL, for example.
+
+::: check
+Now each sex gets cut-offs of its own. Which gap will nearly vanish, the one between women and men or the one between low and high incomes?
++++
+The one between women and men: each sex gives points to its own riskiest quarter, so both means lie near 1.25. Every income group contains women and men, so the gap between incomes stays.
+:::
+
+```{r own-cutoffs, exercise=TRUE, eval=FALSE}
+# Share of the population within each biomarker and sex. The rows are still sorted by risk.
+long[, share_sex := cumsum(sample_weight) / sum(sample_weight), by = ____]
+
+# One cut-off per biomarker and sex
+cutoffs_sex <- long[share_sex >= 0.75, .(cutoff_sex = risk[1]), by = .(marker, sex)]
+dcast(cutoffs_sex, marker ~ sex, value.var = "cutoff_sex")
+
+# Now without a template. Each biomarker has two cut-offs, one per sex. Add the column cutoff_sex
+# to long, count the points of each person in a table own_scores with the column own, and add this
+# column to scores. The three lines look like those of the step "The score" and of your first task.
+____
+
+# Women and men with both kinds of cut-offs
+by_sex <- scores[, .(
+  shared = sum(sample_weight * score) / sum(sample_weight),
+  own = sum(sample_weight * own) / sum(sample_weight)
+), keyby = sex]
+by_sex
+
+# Three differences: women minus men with shared and with own cut-offs, and low minus high
+# incomes with own cut-offs
+sex_shared <- by_sex[sex == "female", shared] - by_sex[sex == "male", shared]
+sex_own <- by_sex[sex == "female", own] - by_sex[sex == "male", own]
+income_own <- scores[income == "low", sum(sample_weight * own) / sum(sample_weight)] -
+  scores[income == "high", sum(sample_weight * own) / sum(sample_weight)]
+
+# With half the width of each interval, as in the last task. The three standard errors come from
+# second_route.R as well.
+data.table(
+  comparison = c("sexes, shared", "sexes, own", "incomes, own"),
+  difference = c(sex_shared, sex_own, income_own),
+  margin = qt(0.975, df = 16) * c(0.036, 0.031, 0.059)
+)
+```
+
+::: check
+Write two or three sentences for the results section of a report on income. Which word do you use for the score?
++++
+A possible answer: "Adults with low incomes had 1.52 of five biomarkers in the riskiest quarter of the population, adults with high incomes 1.11. At the same age, the gap was 0.47 points (95 per cent interval 0.32 to 0.62). With clinical limits, it was 0.37 points (0.26 to 0.49). All five biomarkers contributed."
+
+The word depends on the concept behind it. "Biological risk in three systems" is safe. "Allostatic load" needs a sentence that primary mediators are missing. "Stress" goes beyond these data.
+:::
+
+## Your own data {#own-data}
+
+The script calculates all three rules for any table with one row per person. It needs the biomarkers, a group to compare, age, and a sample weight. The table `my_markers` holds the decisions: which biomarkers, which system each belongs to, on which side the risk lies, and the clinical limit.
+
+```{r own-data, own_data=TRUE, eval=FALSE, fig.width=6, fig.height=4, fig.alt="Share of people beyond the cut-off for each biomarker, with one symbol per group and a dotted line at 25 per cent."}
+# Tables, and four digits in the output
+library(data.table)
+options(digits = 4)
+
+# Replace the file and the names of the columns with your own
+my_file <- "data/adults.csv"
+my_group <- "sex"
+my_age <- "age"
+my_weight <- "sample_weight"
+
+# One row per biomarker: its column, the system of the body, the side of the risk ("high" or
+# "low"), and the clinical limit. A high value counts from the limit upwards, a low value only
+# below it. Write NA if there is no limit. The score with clinical limits is then NA as well.
+my_markers <- data.table(
+  marker = c("crp", "heart_rate", "hdl", "waist_height", "hba1c"),
+  body_system = c("immune system", "heart and vessels", "metabolism", "metabolism", "metabolism"),
+  side = c("high", "high", "low", "high", "high"),
+  limit = c(3, 90, 40, 0.6, 6.5)
+)
+
+# Limits of the age groups for the comparison at the same age. Every group needs people in each.
+my_ages <- c(20, 40, 60, Inf)
+
+# Read the columns and give group, age and weight fixed names
+own <- fread(my_file, select = c(my_group, my_age, my_weight, my_markers$marker))
+setnames(own, c(my_group, my_age, my_weight), c("group", "age", "sample_weight"))
+
+# A number such as an income has to become a few groups first, for example with
+# own[, group := cut(group, c(0, 1.3, 3.5, Inf), right = FALSE,
+#   labels = c("low", "middle", "high"))]
+stopifnot("The group has more than 12 values. Form groups first." = uniqueN(own$group) <= 12)
+
+# No weights? Delete my_weight and "sample_weight" in the two lines above, then write
+# own[, sample_weight := 1] here.
+
+# Biomarkers as decimal numbers. lapply() repeats as.numeric() for each column. A text such as
+# "<0.5" becomes NA with a warning.
+own[, (my_markers$marker) := lapply(.SD, as.numeric), .SDcols = my_markers$marker]
+
+# Lowest and highest value of each biomarker. Many files write a missing answer as a number, such
+# as -1 or 999. Check the units as well, because each limit above has to be in the unit of its
+# column. In mmol/L, the limit for HDL is 1.03, and in mmol/mol, the one for HbA1c is 48.
+own[, lapply(.SD, range, na.rm = TRUE), .SDcols = my_markers$marker]
+
+# Turn such codes into NA here, for example with own[crp > 900, crp := NA]. Measured values lie
+# above zero, so a forgotten -1 stops the script.
+stopifnot("A biomarker has values of 0 or less. Turn codes for missing answers into NA." =
+  own[, sapply(.SD, min, na.rm = TRUE), .SDcols = my_markers$marker] > 0)
+
+# Give each person a number
+own[, person := .I]
+
+# Medicines lower some values. To count treated people as high risk, add the name of the column with
+# the medicine to `select` above and use two lines such as these. The first one remembers who is
+# treated. An empty answer counts as not treated, because many surveys ask only people with a
+# diagnosis. The second one deletes the column before people with missing values leave the table.
+# treated <- own[diabetes_medicine == 1, person]
+# own[, diabetes_medicine := NULL]
+
+# Count the missing values, then keep the complete rows with a weight above zero
+colSums(is.na(own))
+own <- na.omit(own)
+own <- own[sample_weight > 0]
+
+# One row per person and biomarker, with the decisions from the table above. `:=`() adds several
+# columns at once, and its name needs the backticks.
+my_long <- melt(own, id.vars = c("person", "group", "age", "sample_weight"),
+  measure.vars = my_markers$marker, variable.name = "marker", value.name = "value")
+my_long[my_markers, on = "marker", `:=`(body_system = i.body_system, side = i.side,
+  limit = i.limit)]
+
+# A high number means more risk for every biomarker
+my_long[, risk := fifelse(side == "low", -value, value)]
+
+# Rule 1: the quarter of the population with the highest risk. All groups share the cut-offs, so
+# they can be compared.
+setorder(my_long, marker, risk)
+my_long[, share := cumsum(sample_weight) / sum(sample_weight), by = marker]
+my_cutoffs <- my_long[share >= 0.75, .(cutoff = risk[1]), by = marker]
+my_long[my_cutoffs, on = "marker", cutoff := i.cutoff]
+my_long[, high := as.numeric(risk >= cutoff)]
+
+# Rule 2: clinical limits
+my_long[, clinical := as.numeric(fifelse(side == "low", value < limit, value >= limit))]
+
+# With the two lines on medicines above, this one gives treated people their point under both rules:
+# my_long[marker == "hba1c" & person %in% treated, `:=`(high = 1, clinical = 1)]
+
+# Rule 3: distance from the mean in standard deviations. Take the logarithm of skewed biomarkers
+# before melt(), for example with own[, crp := log(crp)], and adapt the clinical limit.
+my_long[, centre := sum(sample_weight * risk) / sum(sample_weight), by = marker]
+my_long[, spread := sqrt(sum(sample_weight * (risk - centre)^2) / sum(sample_weight)), by = marker]
+my_long[, z := (risk - centre) / spread]
+
+# One row per person
+my_scores <- my_long[, .(quartiles = sum(high), clinical = sum(clinical), z = mean(z)),
+  by = .(person, group, age, sample_weight)]
+
+# Rule 1 with the same weight for every system: the share of high values within each system, then
+# the sum of the shares. With three systems, this score runs from 0 to 3.
+my_systems <- my_long[, .(share = mean(high)), by = .(person, body_system)]
+my_systems <- my_systems[, .(systems = sum(share)), by = person]
+my_scores[my_systems, on = "person", systems := i.systems]
+
+# Mean of each score in each group. weighted.mean() does the same as the sums above.
+rules <- c("quartiles", "systems", "clinical", "z")
+my_scores[, c(list(ages = "as sampled", n = .N), lapply(.SD, weighted.mean, w = sample_weight)),
+  keyby = group, .SDcols = rules]
+
+# The same at equal ages. People outside the limits in my_ages would be lost, so the script stops.
+my_scores[, age_group := cut(age, my_ages, right = FALSE)]
+stopifnot("Somebody is younger or older than the limits in my_ages." = !is.na(my_scores$age_group))
+my_shares <- my_scores[, .(share = sum(sample_weight) / sum(my_scores$sample_weight)),
+  keyby = age_group]
+my_cells <- my_scores[, lapply(.SD, weighted.mean, w = sample_weight), keyby = .(group, age_group),
+  .SDcols = rules]
+my_cells[my_shares, on = "age_group", share := i.share]
+
+# Every group needs people of every age group, otherwise its shares do not add up to 1
+stopifnot("An age group is empty in one of the groups. Change my_ages." =
+  abs(my_cells[, sum(share), by = group]$V1 - 1) < 1e-9)
+my_cells[, c(list(ages = "equal"), lapply(.SD, weighted.mean, w = share)), keyby = group,
+  .SDcols = rules]
+
+# The single biomarkers: share of people beyond the cut-off
+my_parts <- my_long[, .(beyond = sum(sample_weight * high) / sum(sample_weight)),
+  keyby = .(marker, group)]
+my_wide <- dcast(my_parts, marker ~ group, value.var = "beyond")
+my_wide
+
+# One symbol per group. In the copy for RStudio, adapt the description of the plot (fig.alt).
+# ..group_names takes the columns whose names stand in `group_names`, and seq_along() numbers them
+# 1, 2, 3.
+group_names <- setdiff(names(my_wide), "marker")
+par(mar = c(3, 4.5, 1, 1))
+matplot(my_wide[, ..group_names], pch = seq_along(group_names), col = "black", cex = 1.3,
+  ylim = c(0, 1.2 * max(my_parts$beyond)), xaxt = "n", xlab = "", ylab = "Share beyond the cut-off")
+axis(1, at = seq_len(nrow(my_wide)), labels = my_wide$marker)
+abline(h = 0.25, lty = 3)
+legend("bottomright", legend = group_names, pch = seq_along(group_names))
+```
+
+Before you report a difference, add an interval that fits your survey. For fixed limits, the R package survey does this. Quartiles come from the data, so repeat the whole calculation, cut-offs included, each time without one sampled area. The file `second_route.R` contains a pattern for samples of areas, and its first lines name what to adapt.
