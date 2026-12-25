@@ -239,6 +239,8 @@ def check_page(page: str, reference: dict, shots: Path) -> list[str]:
             problems.extend(page_problems(view, reference, name))
             if name == "wide":
                 problems.extend(play_experiments(view, reference, shots))
+            else:
+                problems.extend(narrow_problems(view))
             view.close()
         browser.close()
     return sorted(set(problems), key=problems.index)
@@ -270,6 +272,24 @@ def page_problems(view, reference: dict, name: str) -> list[str]:
         ".map((control) => control.outerHTML.slice(0, 80))"
     )
     problems += [f"Control without a name: {control}" for control in unnamed]
+    return problems
+
+
+def narrow_problems(view) -> list[str]:
+    """Goes through all tabs at 320 pixels, the width that remains at a magnification of 400 per cent."""
+    view.set_viewport_size({"width": 336, "height": 900})  # the host page has margins of 8 pixels
+    frame = next(frame for frame in view.frames if frame.url.startswith("http://toy.test"))
+    tabs = frame.locator("[role=tab]")
+    problems = []
+    for index in range(tabs.count()):
+        tabs.nth(index).click()
+        if frame.locator("#task .choices input").count():
+            frame.locator("#task .choices input").first.check()
+            frame.locator("#task .button.primary").click()
+        view.wait_for_timeout(700)  # the figure moves for 600 milliseconds
+        excess = frame.evaluate("document.documentElement.scrollWidth - innerWidth")
+        if excess > 0:
+            problems.append(f"At 320 pixels, tab {index + 1} is {excess} pixels too wide.")
     return problems
 
 
