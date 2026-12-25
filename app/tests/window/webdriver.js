@@ -92,6 +92,19 @@ export class Browser {
     );
   }
 
+  /** The content of a field, as soon as the page shows the field. */
+  async value(selector) {
+    const field = await this.until(
+      `the field ${selector}`,
+      (selector) => {
+        const field = document.querySelector(selector);
+        return field && { value: field.value };
+      },
+      selector,
+    );
+    return field.value;
+  }
+
   /** Finds the first visible element with a selector and, if given, a text. */
   async find(selector, text) {
     const element = await this.until(

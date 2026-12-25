@@ -93,6 +93,10 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .outcome p + p { margin-top: 0.5rem; }
 .challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
 .challenges .solved strong { color: var(--right); }
+/* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
+.challenges .comment { min-height: 3.1rem; }
+/* Only for screen readers */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---------- Content: parts that only this example needs ---------- */
 .dot { fill: var(--mark); stroke: var(--paper); stroke-width: 2; }
@@ -122,7 +126,8 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 </div>
 <div class="actions" id="tools"></div>
 
-<!-- ---------- Shell: table ---------- -->
+<!-- ---------- Shell: results for screen readers, and the table ---------- -->
+<p class="unseen" id="spoken" role="status"></p>
 <table class="values">
   <thead><tr id="columns"></tr></thead>
   <tbody id="values"></tbody>
@@ -186,6 +191,9 @@ const CHALLENGES = [
   },
 ];
 
+/* The state in words. A tick says with which state a challenge was solved. */
+const inWords = (state) => `1, 2 and ${state.largest}`;
+
 /* Rows of the table: key in the model, name, meaning, optional format */
 const ROWS = [
   ["mean", "Mean", "Sum divided by the number of values"],
@@ -195,7 +203,8 @@ const ROWS = [
 /* Keys of the rows that also stand above the figure */
 const LIVE = ["mean", "median"];
 
-/* Connects the controls. change({...}) sets parts of the state and redraws everything. */
+/* Connects the controls. change({...}) sets parts of the state and redraws everything. A control that decides
+   how something is counted or shown has to change view.other as well, or the comparison becomes wrong. */
 function buildControls() {
   document.getElementById("largest").addEventListener("input", (event) => change({ largest: Number(event.target.value) }));
   document.getElementById("tools").replaceChildren(
@@ -249,7 +258,7 @@ const LAST = EXPERIMENTS.length + 1; // tab with the challenges
 let current = 0; // tab: 0 is the introduction
 let view = { now: { ...toyModel.defaults } }; // what the figure shows
 const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
-const solved = CHALLENGES.map(() => false);
+const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
 
 const now = () => view.now;
 /* The experiment on screen, or undefined in the introduction and the challenges */
@@ -286,14 +295,16 @@ function show(target) {
 }
 
 /* Shows the view as it is and ends a movement */
+let pause = 0;
 function refresh() {
   movement = null;
-  checkChallenges();
   drawFigure(view);
   drawLegend();
   drawLive();
   drawTable();
   report();
+  clearTimeout(pause);
+  pause = setTimeout(rest, 1000);
 }
 
 /* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
@@ -319,11 +330,17 @@ function drawLegend() {
   );
 }
 
+/* With a comparison, the results belong to one of two states, so its name stands in front of them */
+const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
+
 /* The main results stand above the figure, so that they can be watched while a control moves */
 function drawLive() {
   const results = toyModel.compute(view.now);
-  document.getElementById("live").replaceChildren(...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
-    element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))));
+  document.getElementById("live").replaceChildren(
+    ...(view.other ? [element("span", {}, nameOfView())] : []),
+    ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+      element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
+  );
 }
 
 function drawTable() {
@@ -387,10 +404,10 @@ function drawTask() {
     );
   } else if (current === LAST) {
     task.replaceChildren(
-      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears by itself."),
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
       element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
         element("li", { class: solved[index] ? "solved" : null }, challenge.text,
-          ...(solved[index] ? [element("strong", {}, " ✓ Solved. "), challenge.comment] : [])))),
+          element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
     );
   } else {
     task.replaceChildren(
@@ -435,15 +452,20 @@ function tryIt() {
   show(experiment().after);
 }
 
-/* Compares the figure with every challenge that is still open */
-function checkChallenges() {
+/* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
+   compared with the figure. A value on the way to another one therefore does not count. */
+function rest() {
+  const results = toyModel.compute(view.now);
+  const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
+  document.getElementById("spoken").textContent = nameOfView()
+    + rows.map(([key, name, , format = number]) => `${name} ${format(results[key])}`).join(", ");
   if (current !== LAST) return;
-  const values = toyModel.compute(view.now);
-  const before = solved.filter(Boolean).length;
-  CHALLENGES.forEach((challenge, index) => { solved[index] ||= challenge.solved(view.now, values); });
-  if (solved.filter(Boolean).length === before) return;
+  const found = CHALLENGES.map((challenge, index) => !solved[index] && challenge.solved(view.now, results));
+  if (!found.includes(true)) return;
+  found.forEach((reached, index) => { if (reached) solved[index] = inWords(view.now); });
   drawTabs();
   drawTask();
+  report();
 }
 
 /* Tells the application what the learner sees */

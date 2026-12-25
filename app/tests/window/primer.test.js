@@ -130,7 +130,7 @@ test("a lost session continues with the stored messages", async () => {
 test("problems are explained and the question is kept", async () => {
   await ask("More [tools]");
   await browser.sees("tools that the tutor must not have (Read, Write)", "#tutor .problem");
-  assert.equal(await browser.run(() => document.querySelector("#question-for-tutor").value), "More [tools]");
+  assert.equal(await browser.value("#question-for-tutor"), "More [tools]");
   await ask("More [limit]");
   await browser.sees("You've hit your session limit", "#tutor .problem");
   assert.equal(await browser.run(() => document.querySelectorAll(".message.tutor .reply").length), 3);

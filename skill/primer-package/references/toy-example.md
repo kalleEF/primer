@@ -23,13 +23,16 @@ The toy example lets the learner form a prediction, test it, and see why it was 
 | `toyModel` | `defaults` and `compute(state)`. States are flat objects of numbers and short texts. |
 | `INTRODUCTION` | How to read the figure, in two short paragraphs |
 | `EXPERIMENTS` | Title, situation, question, options, `correct`, button, `before`, `after`, explanation, and in `hide` the values that would give the answer away before the prediction |
-| `CHALLENGES` | Task, `reached(values, state)`, an example that solves it, and what it shows |
+| `CHALLENGES` | Task, `solved(state, values)`, an example that solves it, and a comment that names the idea |
+| `inWords` | The state in words, for the ticks of the challenges |
 | `ROWS` | Rows of the table of values |
 | `buildControls`, `drawFigure` | Controls and figure. Controls stay locked until the prediction has been tested. |
 
-Figures use the colour variables: `--mark` for the current state, `--other` for the comparison, `--ink-soft` for axes and labels. Label values at the marks and lines at their end, for the comparison as well. Two lines that may lie on each other differ in more than colour. Give every control a visible name. Everything that can be dragged also needs a field or a button for the keyboard. The page has to work at 480 pixels width.
+Figures use the colour variables: `--mark` for the current state, `--other` for the comparison, `--ink-soft` for axes and labels. Label values at the marks and lines at their end, for the comparison as well. Two lines that may lie on each other differ in more than colour. Give every control a visible name. A button that decides how something is counted or shown changes both states of a comparison. Everything that can be dragged also needs a field or a button for the keyboard. The page has to work at 480 pixels width.
 
 **Good questions.** The answer follows from the explainer, and one wrong option is tempting for a reason you can name. The situation describes what will change without revealing the result. All options have the same form, so that wording gives nothing away.
+
+**Good challenges.** The statement contains every condition that `solved` tests. The comment is true in general and not only for the figure at that moment, because it closes the toy example and is remembered as a rule.
 
 **Good explanations.** 40 to 80 words: what happened, why, what it means in practice. Numbers appear exactly as in the table. The page has no evidence marks. A fact in its texts therefore also stands in the explainer, where the learner finds its source.
 

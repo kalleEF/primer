@@ -116,18 +116,17 @@ test("an unsent answer survives a look at another page and a restart", async () 
   await browser.click(".tab", "Toy example");
   await browser.sees("The same example in R");
   await browser.click(".tab", "Quiz");
-  const value = () => document.querySelector("#number")?.value;
-  assert.equal(await browser.run(value), "11");
+  assert.equal(await browser.value("#number"), "11");
   await sleep(1000);
 
   await stop();
   await start();
   await open("quiz");
   await browser.sees("Question 2 of 8");
-  assert.equal(await browser.run(value), "11");
+  assert.equal(await browser.value("#number"), "11");
   await browser.click("#hint");
   await browser.sees("Look at the definition again.", ".hint");
-  assert.equal(await browser.run(value), "11", "a hint leaves the input as it is");
+  assert.equal(await browser.value("#number"), "11", "a hint leaves the input as it is");
   await browser.type("#number", "5,000");
   await browser.click("#check");
   await browser.sees("Your input can mean 5000 or 5.0.", ".problem");
@@ -144,7 +143,7 @@ test("the tutor marks an answer while the learner goes on", async () => {
   await browser.sees("The tutor is reading your answer", ".question");
   await browser.click("#stop-marking");
   await browser.until("the way back", () => document.querySelector("#check:not(:disabled)") !== null);
-  assert.equal(await browser.run(() => document.querySelector("#text").value), "Each value counts [slow].");
+  assert.equal(await browser.value("#text"), "Each value counts [slow].");
 
   await browser.click("#check");
   await browser.sees("The tutor is reading your answer", ".question");
@@ -350,7 +349,7 @@ test("a refresher can be repeated at once", async () => {
   await browser.type("#recall", "The sum by the number");
   await browser.click(".tab", "Explainer");
   await browser.click(".tab", "Refresher");
-  assert.equal(await browser.run(() => document.querySelector("#recall").value), "The sum by the number");
+  assert.equal(await browser.value("#recall"), "The sum by the number");
 });
 
 test("after a new quiz, the tutor no longer knows the answers of the last one", async () => {

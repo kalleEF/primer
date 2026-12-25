@@ -104,6 +104,26 @@ PAGE_CONTENT = """() => {
 }"""
 
 
+# Presses each visible button below the figure once. A button that changes a text of the state, such as
+# who is counted, has to change it for both distributions. Otherwise the comparison shows wrong numbers.
+ONE_SIDED = """() => {
+  if (!view.other) return [];
+  const texts = Object.keys(view.now).filter((key) => typeof view.now[key] === "string");
+  const same = (key) => view.now[key] === view.other[key];
+  const buttons = [...document.querySelectorAll("#tools button")].filter((button) => !button.hidden);
+  return buttons.flatMap((button) => {
+    const start = view;
+    const agreed = texts.filter(same);
+    const name = button.textContent;
+    button.click();
+    const broken = Boolean(view.other) && !agreed.every(same);
+    view = start;
+    refresh();
+    return broken ? [name] : [];
+  });
+}"""
+
+
 def compare(expected: dict, values: dict, tolerance: float, where: str) -> list[str]:
     """Lists all reference values that are missing or differ."""
     problems = []
@@ -307,13 +327,15 @@ def play_experiments(view, reference: dict, shots: Path) -> list[str]:
         shown |= numbers("table.values")
         for number in sorted(numbers("#task") - shown - known):
             problems.append(f"Experiment {index}: {number} is in the text, but not in the table.")
+        for name in frame.evaluate(ONE_SIDED):
+            problems.append(f'Experiment {index}: "{name}" changes only one of the two states.')
 
     tabs.nth(last).click()
     picture("challenges-before")
     for index, challenge in enumerate(content["challenges"], start=1):
         if challenge["solved_at_start"]:
             problems.append(f"Challenge {index} is already solved by the starting values.")
-        frame.evaluate("(state) => change(state)", challenge["example"])
+        frame.evaluate("(state) => { change(state); rest(); }", challenge["example"])
         if frame.locator(".challenges li").nth(index - 1).get_attribute("class") != "solved":
             problems.append(f"Challenge {index} is not solved by its example.")
     picture("challenges-after")

@@ -77,11 +77,11 @@ class SharedExamples(unittest.TestCase):
 class Words(unittest.TestCase):
     """The same examples as in the Rust tests."""
 
-    def test_words_are_counted_without_formulas_and_markup(self) -> None:
+    def test_words_are_counted_without_numbers_formulas_and_markup(self) -> None:
         text = "The index $C = 1$ is well-known, isn't it? [Yes.]{C1}"
         self.assertEqual(primer_format.count_words(text), 7)
-        text = "Value 0.039 in [this table](https://example.org/a b)."
-        self.assertEqual(primer_format.count_words(text), 5)
+        text = "Value 0.039 in [this table](https://example.org/a b), 3rd row."
+        self.assertEqual(primer_format.count_words(text), 6)
 
 
 if __name__ == "__main__":

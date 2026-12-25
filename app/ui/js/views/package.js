@@ -296,6 +296,11 @@ export function toyView(page) {
           "Copy script",
         ),
       ),
+      h(
+        "p",
+        {},
+        "Optional, about 5 minutes more. The script calculates what the figure shows, so you can run it in your own R and change the numbers.",
+      ),
       codeBlock(toy.script),
     ),
     endOfPart("toy"),

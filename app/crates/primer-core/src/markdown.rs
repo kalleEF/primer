@@ -251,14 +251,17 @@ pub fn wrong_marks(text: &str) -> Vec<&str> {
         .collect()
 }
 
-/// Counts words the same way as the Python validator.
+/// Counts words the same way as the Python validator. Numbers are no words, so a text may contain
+/// calculations without using up its length.
 pub fn count_words(text: &str) -> usize {
     let text = FENCE.replace_all(text, " ").replace("\\$", " ");
     let text = DISPLAY_MATH.replace_all(&text, " ");
     let text = INLINE_MATH.replace_all(&text, " ");
     let text = BRACES.replace_all(&text, " ");
     let text = LINK_TARGET.replace_all(&text, " ");
-    WORD.find_iter(&text).count()
+    WORD.find_iter(&text)
+        .filter(|word| word.as_str().chars().any(char::is_alphabetic))
+        .count()
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1359,14 +1362,14 @@ mod tests {
     }
 
     #[test]
-    fn words_are_counted_without_formulas_and_markup() {
+    fn words_are_counted_without_numbers_formulas_and_markup() {
         assert_eq!(
             count_words("The index $C = 1$ is well-known, isn't it? [Yes.]{C1}"),
             7
         );
         assert_eq!(
-            count_words("Value 0.039 in [this table](https://example.org/a b)."),
-            5
+            count_words("Value 0.039 in [this table](https://example.org/a b), 3rd row."),
+            6
         );
     }
 }

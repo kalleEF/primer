@@ -446,13 +446,13 @@ class Document:
 
 
 def count_words(text: str) -> int:
-    """Counts words without formulas, identifiers and link targets."""
+    """Counts words without numbers, formulas, identifiers and link targets."""
     text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL).replace("\\$", " ")
     text = re.sub(r"\$\$.*?\$\$", " ", text, flags=re.DOTALL)
     text = re.sub(r"\$[^$\n]+\$", " ", text)
     text = re.sub(r"\{[^}\n]*\}", " ", text)
     text = re.sub(r"\]\([^)\n]*\)", " ", text)
-    return len(WORD.findall(text))
+    return sum(any(sign.isalpha() for sign in word) for word in WORD.findall(text))
 
 
 def read_document(*sources: str) -> Document:
