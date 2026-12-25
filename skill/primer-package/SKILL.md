@@ -5,7 +5,7 @@ description: Turns a scientific concept into a verified learning package for the
 
 # Primer package
 
-Version 1.1.0 of the skill, for package format 2.
+Version 1.1.1 of the skill, for package format 2.
 
 A Primer package teaches one concept in two sessions: 60 to 80 minutes for explainer, toy example, real-world example and quiz, and 30 to 45 minutes for an R practice with real data. The learner has asked for about 60 and 30. Three goals keep a package closer to this than four. It is a folder that the Primer app on the user's Windows PC presents. A tutor in the app discusses the package with the learner.
 

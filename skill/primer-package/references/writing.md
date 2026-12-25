@@ -41,7 +41,7 @@ A passage in square brackets with `{C3}` tells the learner that a source support
 
 ## Explainer
 
-900 to 1,800 words. A structure that works for most methods: the question, the idea in words, the definition, a worked example, reading the result, where it goes wrong, the versions and how to choose, when to use it, in short. Derivations go into `formal` blocks that open on request.
+900 to 1,800 words. Leave about 50 of them free in the first version, because corrections need room. A structure that works for most methods: the question, the idea in words, the definition, a worked example, reading the result, where it goes wrong, the versions and how to choose, when to use it, in short. Derivations go into `formal` blocks that open on request.
 
 Say that a result from a sample needs a measure of its uncertainty, even if the package leaves its calculation out.
 

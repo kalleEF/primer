@@ -30,13 +30,15 @@ The yardstick is the best teaching of a leading research university. A release n
    You are an independent reviewer. Read <path>/brief.md and carry it out completely. Work only in this folder. Your result is the finished report.json in this folder.
    ```
 
+   For the reviewers `learner` and `teaching`, add: "Work with the local files only, and use no tool that opens web pages. Another role compares the statements with the sources."
+
    Opening a web page can need the permission of the user, and an agent that waits for it stands still. Put the texts that you have into `--texts`, with a `README.txt` that lists the addresses of the others. If pages need permission in your session, add for the reviewer `method`: "Search first, and open only addresses that stand in README.txt or in a search result. Never build an address from a DOI. If a page is refused, record it and go on."
 
 3. **Read the reports.** The next script sees whether a report is complete. Whether the reviewer has worked carefully, you have to judge: a good report names places, numbers and sources, and its reasons differ from part to part. If a report could have been written without opening the package, start a new agent.
 
 4. **Collect.** `python collect_reviews.py FOLDER WORK/review/round-1` checks the reports, writes `reviews.json` and lists what is open. If a report is incomplete, send its agent the messages of the script. Do not change the package before the reports are collected.
 
-5. **Improve.** Work through the findings, serious ones first. Look for the cause, because one weak definition can lead to several findings. A finding can be wrong; then keep the text and give the reason. Write your answer to each finding into `resolution`: what you changed, or why you did not. Never touch ratings, verdicts or `settled`. Then repeat the checks of stage 6, because corrections break numbers and code more often than one expects.
+5. **Improve.** Work through the findings, serious ones first. Look for the cause, because one weak definition can lead to several findings. A finding can be wrong; then keep the text and give the reason. Write your answer to each finding into `resolution`: what you changed, or why you did not. Never touch ratings, verdicts or `settled`. Then repeat the checks of stage 6, because corrections break numbers and code more often than one expects. Many findings of later rounds come from cuts that a correction forced at the word limit: shorten wordings first, and before you remove a sentence, look for the check, question or answer that rests on it.
 
 6. **Repeat.** `review_brief.py` prepares the next round. After a small change (the added and removed words make up at most a tenth of the package; a paragraph or a question that has only moved does not count), each role judges the changes and its open findings only, together with statements whose source nobody could open in the round before. After a larger one, each role judges the complete package again and needs a new agent. Reviews use much of the user's allowance, so solve everything that is open before you start a round, and keep the corrections small. For a look at the changes, the agent of the round before may go on, because it knows the package.
 
