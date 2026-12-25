@@ -45,13 +45,13 @@ Contested: how much weight a null result with a coarse scale deserves, and wheth
 
 ## R practice
 
-- **Two years.** Without an intercept, the slope is −0.87. Ask where the change goes that all states share.
+- **Only two years.** Without an intercept, the slope is −0.87. Ask where the change goes that all states share.
 - **A realistic change.** With −0.31, the standard deviation of all rows was used. With −0.035 in the second result, the factor 500 is missing.
 - **The economy.** A formula has one bar. In front of it stand the variables, behind it the fixed effects. −0.54 means that only unemployment went in, −0.45 only the income.
 - **Both comparisons.** 1.03 as the second slope means that `beer_tax` was used instead of the deviation. The model is right and shows the difference between the two slopes.
 - **Messages.** "variable was removed because of collinearity" means that the fixed effects already contain this variable, for example because it never changes. "object 'tax_within' not found" means that the step on deviations has not run. If `library(fixest)` fails, the package has to be installed first; Primer offers this.
 - **Standard errors** differ in the third decimal from the textbook, because programs correct for small samples in different ways {C45}.
-- **Inflation.** In 30 states, the tax fell by the same share, because its amount in dollars stayed the same. Ask whether this is as good as a tax cut for the question. The learner may argue that drinkers notice prices in relation to their wages, or that the states with high taxes differ in their development. Both are worth a discussion.
+- **Inflation.** In 30 states, the tax fell by the same share, probably because its amount in dollars stayed the same. Ask whether this is as good as a tax cut for the question. The learner may argue that drinkers notice prices in relation to their wages, or that the states with high taxes differ in their development. Both are worth a discussion.
 
 ## Limits
 

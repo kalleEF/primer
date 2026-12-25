@@ -112,11 +112,13 @@ A second set of fixed effects solves this, one for each year:
 
 $$y_{it} = \alpha_i + \gamma_t + \beta x_{it} + u_{it}$$
 
-[The year effect $\gamma_t$ takes out what changes in all units in the same way.]{C11} With both sets, called two-way fixed effects, the estimate for the lanes is −2 again. Now town A is useful: it builds nothing and shows what a year does without new lanes. [With two groups and two periods, of which one group gets a measure in the second, this is the difference in differences.]{C22}
+[The year effect $\gamma_t$ takes out what changes in all units in the same way.]{C11} With both sets, called two-way fixed effects, the estimate for the lanes is −2 again. Now town A is useful: it builds nothing and shows what a year does without new lanes. [This works if, without new lanes, all towns would have changed in the same way (common trends).]{C32}
+
+The simplest case has two groups and two periods, and one group gets a measure in the second period. [Two-way fixed effects then give the difference in differences: the change in this group minus the change in the other.]{C22}
 
 Two limits remain:
 
-- A change that happens only in the towns that build, such as the lower speed limit, stays in the estimate.
+- A change that happens only in the towns that build, such as the lower speed limit, stays in the estimate. Common trends do not hold then.
 - [Units may start with a measure in different years, and its effect may grow with time. The two-way estimate then also uses units that started earlier as a comparison, and can be misleading.]{C12} Newer methods for this case are a follow-up topic.
 
 ## Reading the coefficient {#reading}
@@ -125,9 +127,9 @@ Three questions come before the sentence in the report.
 
 **Who changes?** The result describes units whose exposure changes, here B and C. C has 8 of the 10 squared deviations, so it dominates. Whether A would benefit in the same way is an assumption.
 
-**How large is a realistic change?** The standard deviation of the lanes is 2.8 km over all nine values and 1.1 km within towns. [A change by one overall standard deviation often lies far beyond what units go through, so describe the effect for a typical change within units.]{C13}
+**How large is a realistic change?** The standard deviation of the lanes is 2.8 km over all nine values and 1.1 km within the towns, which means for the deviations from the town means. [A change by one overall standard deviation often lies far beyond what units go through, so describe the effect for a typical change within units.]{C13}
 
-**How certain is it?** Years of the same unit resemble each other. [Ordinary standard errors ignore this and can be far too small, also with fixed effects. Standard errors that are clustered by unit allow for it.]{C14} [They need many units. With few, and authors name limits between 20 and 50, they are too small as well.]{C15} Our three towns can show the idea, and no more.
+**How certain is it?** Years of the same unit resemble each other. [Ordinary standard errors ignore this and can be far too small, also with fixed effects. Standard errors that are clustered by unit treat all years of a town as one block and allow for it.]{C14} [They need many units. With few, and authors name limits between 20 and 50, they are too small as well.]{C15} Our three towns can show the idea, and no more.
 
 :::check
 "In a model with fixed effects for 300 people and for years, one more hour of sleep per night goes along with 0.4 fewer symptoms (95% CI 0.1 to 0.7)." The standard deviation of sleep is 1.2 hours overall and 0.5 within people. What does the study compare, and which change would you describe?

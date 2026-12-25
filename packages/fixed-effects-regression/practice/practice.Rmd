@@ -152,11 +152,11 @@ states[round(ratio, 2) == 0.81, .(number = .N, share = sum(share))]
 
 Within the states, the standard deviation is 0.06 dollars, compared with 0.48 overall. Three states, Georgia, Utah and South Carolina, hold more than half of the information.
 
-The last line holds a surprise. In 30 states, the tax fell by exactly the same 19 per cent. No parliament decided this: the tax was fixed in dollars, and rising prices reduced its value. More than half of the information in this analysis comes from inflation. The model treats it like a tax cut, and it hits states with a high tax hardest. If deaths in these states developed differently for another reason, the estimate contains it.
+The last line holds a surprise. In 30 states, the tax fell by exactly the same 19 per cent. It is unlikely that 30 parliaments decided this. The likely reason is inflation: the tax stayed the same in dollars, and rising prices reduced its value. These states hold more than half of the information. The model treats the loss in value like a tax cut, and in dollars it is largest where the tax is high. If deaths in the states with a high tax developed differently for another reason, the estimate contains it.
 
-## Task: two years are enough {#task-two-years}
+## Task: only two years {#task-two-years}
 
-Another way to compare each state with itself needs only two years: did deaths fall more where the tax rose more? Fill the blanks.
+Another way to compare each state with itself needs only the first and the last year: did deaths fall more where the tax rose more? Fill the blanks.
 
 ```{r two-years, exercise=TRUE, eval=FALSE}
 # One row per state: the value in 1988 minus the value in 1982. The tax is done, the rate is yours.
@@ -221,7 +221,7 @@ Write two or three sentences for a report on beer taxes and road deaths. Say wha
 
 +++
 
-"In 48 US states between 1982 and 1988, we compared each state with itself over time, with effects for states and years. A tax that was higher by 0.06 dollars per case, a typical change within a state, went along with 0.035 fewer road deaths per 10,000 residents (95% confidence interval from 0.075 fewer to 0.004 more; standard errors clustered by state). With unemployment and income in the model, the slope is smaller, and more than half of the information comes from states whose tax lost value only by inflation." One study of this kind rarely decides a policy. [The review from the beginning combined many of them and saw strong evidence that higher alcohol taxes reduce drinking and its harms.]{.C40}
+"In 48 US states between 1982 and 1988, we compared each state with itself over time, with effects for states and years. A tax that was higher by 0.06 dollars per case, a typical change within a state, went along with 0.035 fewer road deaths per 10,000 residents (95% confidence interval from 0.075 fewer to 0.004 more; standard errors clustered by state). With unemployment and income in the model, the slope is smaller, and more than half of the information comes from states whose tax probably changed only through inflation." One study of this kind rarely decides a policy. [The review from the beginning combined many of them and saw strong evidence that higher alcohol taxes reduce drinking and its harms.]{.C40}
 :::
 
 ## Your own data {#own-data}
@@ -248,8 +248,9 @@ my_population <- "population"
 my_confounders <- c("unemployment", "income")
 
 # Read the columns and give the four main ones fixed names
-own <- fread(my_file, select = c(my_unit, my_time, my_outcome, my_exposure, my_population,
-  my_confounders))
+# na.strings tells fread() that an empty cell is a missing value, also in columns with text.
+own <- fread(my_file, na.strings = c("", "NA"), select = c(my_unit, my_time, my_outcome,
+  my_exposure, my_population, my_confounders))
 setnames(own, c(my_unit, my_time, my_outcome, my_exposure),
   c("unit", "time", "outcome", "exposure"))
 
@@ -265,7 +266,10 @@ nrow(own)
 own <- na.omit(own)
 nrow(own)
 
-# Each unit may appear only once at each time
+# stopifnot() ends the script with the text in quotation marks if its condition is not met.
+# Words have to become numbers first, for example own[, exposure := as.numeric(exposure == "yes")].
+stopifnot("Exposure and outcome have to be numbers." =
+  is.numeric(own$exposure) & is.numeric(own$outcome))
 stopifnot("A unit has two rows for the same time." = !anyDuplicated(own[, .(unit, time)]))
 
 # How many units, and how often each one was observed
@@ -276,6 +280,8 @@ own[, exposure_mean := mean(exposure), by = unit]
 own[, exposure_within := exposure - exposure_mean]
 ranges <- own[, .(range = max(exposure) - min(exposure)), by = unit]
 ranges[, .(units = .N, unchanged = sum(range == 0))]
+stopifnot("The exposure never changes within a unit, so fixed effects cannot help." =
+  any(ranges$range > 0))
 
 # Standard deviation of the exposure overall and within units
 own[, .(overall = sd(exposure), within = sd(exposure_within))]
