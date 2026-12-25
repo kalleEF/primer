@@ -35,7 +35,7 @@ All four are secondary outcomes. They can be high because of stress, and also be
 
 ## From values to a score {#score}
 
-[The first score used ten measures, four of them primary mediators.]{C7} [For each measure, the quarter of the sample with the highest risk gets one point, and the points are added up.]{C8} Eight invented adults and five biomarkers show how it works. A quarter of eight is two, so the two worst values of each row count (in bold). For HDL cholesterol, low values are the risk.
+[The first score used ten measures, four of them primary mediators.]{C7} [For each measure, the quarter of the sample with the highest risk gets one point, and the points are added up.]{C8} Eight invented adults and five biomarkers show how it works. A quarter of eight is two, so the two worst values of each row count (in bold). Finn's column is left for you. For HDL cholesterol, low values are the risk.
 
 | | Ana | Ben | Carla | Dan | Eva | Finn | Greta | Hugo | [Clinical limit]{C32 C33 C34} |
 | :-- | --: | --: | --: | --: | --: | --: | --: | --: | :-- |
@@ -50,7 +50,7 @@ All four are secondary outcomes. They can be high because of stress, and also be
 
 1. **Quartiles of the sample**, as in the table.
 2. **Clinical limits.** A value counts if it lies beyond the limit in the last column. [The limits for waist and HbA1c come from guidelines]{C32 C33}, [the others from one study]{C34}. [Another takes 10 mg/L for CRP and 100 for the pulse.]{C63}
-3. **z-scores.** Each value becomes a distance from the mean in standard deviations. For HDL, the sign turns round, so that a high number means more risk. The score is the average of these distances.
+3. **z-scores.** Each value becomes a distance from the mean in standard deviations. For HDL, the sign turns round: a high number means more risk. The score is the average of these distances.
 
 :::example Ana by all three rules
 1. Quartiles: CRP, HDL and waist belong to the two worst values. 3 points.
@@ -110,15 +110,13 @@ A subgroup has shares of its own, between 0 and 1. Groups within one sample can 
 
 ## Four decisions behind a score {#decisions}
 
-**Which biomarkers?** There is no agreed list. [21 studies with the same US survey calculated the score in 18 ways.]{C11} Experts differ in what should decide:
+**Which biomarkers?** [21 studies with the same US survey calculated the score in 18 ways.]{C11} Experts differ in what should decide:
 
 - [Johnson, Cavallaro and Leon start from the concept: only a score with a marker of the central stress axis (HPA axis), such as cortisol, should be called allostatic load.]{C23}
-- [McCrory and colleagues start from the link with health]{C22}. [In a pooled analysis of 13 cohorts, the five values of our table were measured almost everywhere and linked with health. They predicted deaths no worse than longer lists did.]{C21}
+- [McCrory and colleagues start from the link with health]{C22}. [In a pooled analysis of 13 cohorts, the five values of our table were measured almost everywhere and linked with health. Longer lists hardly predicted deaths better, except with a test of lung function.]{C21}
 - [Serviant-Fine and colleagues see a price: a sum serves prediction and explains less. Without markers of the stress response, it hardly differs from other risk scores.]{C24}
 
 :::formal What the data say on cortisol, single biomarkers and a shared factor (2 minutes)
-[The five values of our table predicted deaths no worse than longer lists did. Only a test of lung function improved the prediction markedly.]{C21}
-
 [Of 238 studies, 93 per cent measured systolic blood pressure and 56 per cent cortisol.]{C12} [In the 13 cohorts, cortisol showed no link with health, but only 3 of them had measured it. DHEA-S, another messenger, was measured in 5 and was linked with health.]{C25} [McCrory and colleagues ask new studies to include messengers. They also ask them to take medicines into account, because many older people take tablets for blood pressure or blood fats.]{C22}
 
 Does a sum predict more than its parts? [In Scotland, the score predicted deaths better than most single biomarkers. HDL, HbA1c and the waist-hip ratio each did as well or better.]{C64}
@@ -133,7 +131,7 @@ Do all biomarkers measure the same thing? [An analysis of 23 biomarkers found on
 **What about missing values?** [In one British study, a missing biomarker counted as no risk, which can make scores too low.]{C29} [A Scottish study estimated missing biomarkers from the other variables (multiple imputation).]{C65} The practice leaves out people with gaps, which is enough if they resemble the others.
 
 :::check
-A team asks whether the signs of wear differ between income groups and between women and men in one German health survey. Which biomarkers, rule and cut-offs would you choose, and how do treated people and missing values count? Write the sentences for the methods section.
+A team asks whether the signs of wear differ between income groups and between women and men in one German health survey. Which biomarkers, rule and cut-offs would you choose, and how do treated people and missing values count? Write the methods section.
 +++
 For example: "We compare groups within one survey, so we use the quartiles of the whole sample. Women and men share the cut-offs, because separate ones would remove the difference that we want to see. We count CRP, pulse, HDL cholesterol, waist-to-height ratio and HbA1c, because these five were linked with health in a pooled analysis of 13 cohorts. None is a primary mediator, so we speak of biological risk. People treated for diabetes count as high risk for HbA1c, because we describe the burden that has built up. We leave out people with a missing value and report how they differ. We compare people of the same age. As tests, we use clinical limits, leave out one biomarker at a time, and give all three systems the same weight."
 :::
