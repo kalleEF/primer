@@ -9,6 +9,19 @@ A tutor in the program answers questions about the page you are reading.
 
 ![The explainer of the first package with its evidence margin](docs/pictures/explainer.png)
 
+## Packages in this library
+
+| Concept | What the practice works with | R packages besides data.table |
+| :-- | :-- | :-- |
+| The concentration index | Health and income in the US survey NHANES, 2009 to 2012 | rineq |
+| Indices of area deprivation | Indicators of the German index GISD for 400 districts | none |
+| Allostatic load | Biomarkers in NHANES, 2009 to 2010 | none |
+| G-computation | Smoking cessation and weight in the US cohort NHEFS | none |
+| Fixed effects regression | Traffic deaths in 48 US states, 1982 to 1988 | fixest, nlme |
+| Clinical prediction modelling | Deaths within ten years in NHANES, 1988 to 2008 | survival |
+
+nlme and survival come with R. Each package starts with goals and prerequisites, names what stays uncertain, and suggests what to learn next.
+
 ## Install the program
 
 1. Download the program from the [latest release](https://github.com/kalleEF/primer/releases/latest). `Primer_…_x64-setup.exe` installs it, `Primer-portable.exe` runs without installation. If there is no release yet, open the newest successful run of the [App workflow](https://github.com/kalleEF/primer/actions/workflows/app.yml?query=branch%3Amain+is%3Asuccess). The section "Artifacts" at the bottom of its page contains both files as `primer-windows`.
