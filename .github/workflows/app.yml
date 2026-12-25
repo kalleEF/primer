@@ -37,6 +37,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+      - name: Compare the tag with the version of the program
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
+          test "$GITHUB_REF_NAME" = "v$version" || { echo "The tag has to be v$version."; exit 1; }
       - uses: actions/setup-node@v5
         with:
           node-version: 22
