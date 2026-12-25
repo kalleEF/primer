@@ -1,0 +1,135 @@
+{
+  "format": "primer-package",
+  "format_version": 2,
+  "id": "g-computation",
+  "version": "1.0.0",
+  "title": "G-computation",
+  "subtitle": "How a regression model answers the question: what if everyone had been exposed, and what if nobody had?",
+  "field": "Causal inference",
+  "language": "en-GB",
+  "created": "2026-12-25",
+  "learner": {
+    "level": "rusty",
+    "note": "Uses regression models in public health research and wants to turn them into effects for a population, with risks that a reader understands."
+  },
+  "minutes": {
+    "explainer": 25,
+    "toy": 16,
+    "case": 12,
+    "quiz": 27,
+    "practice": 45
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Carry out the four steps of g-computation, and explain why the result can differ from the simple comparison"
+    },
+    {
+      "id": "G2",
+      "text": "Choose the population and the effect measure that fit a question, and say what the coefficient of a regression describes"
+    },
+    {
+      "id": "G3",
+      "text": "Check the conditions under which the result is an effect, and name what the data cannot show"
+    },
+    {
+      "id": "G4",
+      "text": "Plan an analysis with g-computation, and judge one in a report or article"
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Exposure, outcome",
+      "explanation": "The exposure is the possible cause, such as a treatment, a programme or a habit. The outcome is what may follow."
+    },
+    {
+      "term": "Confounder",
+      "explanation": "A characteristic that influences the outcome and goes along with the exposure. It can make an effect look larger, smaller or reversed."
+    },
+    {
+      "term": "Risk, odds, odds ratio",
+      "explanation": "The risk is the share of people with the outcome. The odds are the risk divided by 1 minus the risk. The odds ratio divides the odds of two groups."
+    },
+    {
+      "term": "Linear and logistic regression",
+      "explanation": "A linear model describes the mean of a number, a logistic model the log odds of a yes/no outcome, both from several variables at once."
+    },
+    {
+      "term": "Product of two variables (interaction)",
+      "explanation": "A term such as exposure × age. It lets the effect of the exposure depend on age."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar briefly before it is needed."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "The idea of two worlds, and the four steps for an exposure at one point in time",
+      "Averages over everyone, over the exposed and over the unexposed",
+      "Why the coefficient of a regression can differ, with products and with odds ratios, and which effect measure fits a question",
+      "The conditions for a causal reading, and what the data can show about them",
+      "Bootstrap intervals, and inverse probability weighting as a second opinion",
+      "Two applications: dietary goals and deaths in US cohorts, and the advice of the FDA for randomised trials",
+      "An analysis of weight gain after stopping smoking in R"
+    ],
+    "excludes": [
+      {
+        "topic": "Exposures that change over time",
+        "reason": "They need models for every confounder that changes and a simulation. The package shows why, and leaves the calculation to the follow-up topic."
+      },
+      {
+        "topic": "Choice of confounders with causal diagrams",
+        "reason": "The package gives a short rule. Drawing and reading diagrams is a topic of its own."
+      },
+      {
+        "topic": "Survival times and missing data",
+        "reason": "Both need further models. The practice explains the assumption that it makes about missing outcomes."
+      },
+      {
+        "topic": "Machine learning and doubly robust estimation",
+        "reason": "They build on g-computation and weighting. The package names what they add."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "The parametric g-formula for exposures that change over time",
+      "why": "The method of the study on dietary goals: what to do if earlier exposure changes later confounders.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Inverse probability weighting and marginal structural models",
+      "why": "The second route to the same effect, with a model of the exposure.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Doubly robust estimation (AIPW and TMLE)",
+      "why": "Combines both models and needs only one of them to be right.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Causal diagrams and the choice of confounders",
+      "why": "Decides which variables belong in the model, and which would do harm.",
+      "relation": "background"
+    },
+    {
+      "title": "Target trial emulation",
+      "why": "Describes the trial behind an observational question, and so makes the exposure, the start and the population clear. The reporting guideline TARGET of 2025 follows this idea.",
+      "relation": "background"
+    },
+    {
+      "title": "Fixed effects regression",
+      "why": "Deals with unmeasured confounders that stay the same over time, which g-computation cannot do.",
+      "relation": "alternative"
+    }
+  ],
+  "open_points": [
+    "The textbook by Hernán and Robins was read in the free versions of 2026, 2024 and 2019. Page numbers can differ by a few pages between them.",
+    "Two articles, on the steps with simulated data (Snowden and colleagues, 2011) and on predictions from logistic models (Muller and MacLehose, 2014), were read in an automatic copy of the free text. The statements that rest on them have a second source where one exists.",
+    "The study on dietary goals gives a risk of 12.9 per cent for the Nurses' Health Study in one sentence and 12.6 per cent in the abstract and in Table 4. The package uses 12.6.",
+    "In the practice, the model of the textbook fits people over 64 less well than younger ones. The average effect hardly changes with a more flexible model, and the text shows both. The data contain only people who took part again after ten years, and no survey weights are used.",
+    "The explainer contains no advice on how many confounders a model can carry with a small number of outcomes. This belongs to the topic of prediction models.",
+    "The first session takes about 80 minutes and the practice about 45, more than an hour and half an hour, because every main idea comes with a question or a calculation. These times leave out the parts that can wait: the closed boxes of the explainer, the second part of the real-world example (5 minutes) and the script for your own data (10 minutes)."
+  ]
+}

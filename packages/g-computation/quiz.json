@@ -1,0 +1,704 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "1,000 older people could take part in a balance course against falls. Frail people were invited first. The table shows the share with a fall within a year. Assume that frailty is the only confounder.\n\n| | Took part | Share with a fall | Stayed away | Falls among them |\n| :-- | --: | --: | --: | --: |\n| Frail (300) | 240 | 20% | 60 | 40% |\n| Fit (700) | 160 | 10% | 540 | 15% |\n| All (1,000) | 400 | 16.0% | 600 | 17.5% |\n\nBy how many percentage points would the risk change if all 1,000 took part, compared with nobody? A minus sign means fewer falls.",
+      "answer": -9.5,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "unit": "percentage points",
+      "slips": [
+        {
+          "value": -1.5,
+          "feedback": "This is the difference in the last row. The two columns contain different shares of frail people: 60 per cent and 10 per cent."
+        },
+        {
+          "value": -12.5,
+          "feedback": "You gave both rows the same weight. Among the 1,000 people, 300 are frail and 700 are fit, so the weights are 0.3 and 0.7."
+        },
+        {
+          "value": -14,
+          "feedback": "This is the average over the 400 people who took part. The question asks about all 1,000."
+        },
+        {
+          "value": -6.5,
+          "feedback": "This is the average over the 600 people who did not take part. The question asks about all 1,000."
+        },
+        {
+          "value": -25,
+          "feedback": "You added the two differences. An average weights them, here with 0.3 and 0.7."
+        },
+        {
+          "value": -95,
+          "feedback": "This is the change in the number of people with a fall among 1,000. For percentage points, divide it by 10."
+        },
+        {
+          "value": 9.5,
+          "feedback": "The size is right. With the course, fewer people fall, so the change is negative."
+        },
+        {
+          "value": 13,
+          "feedback": "This is the risk if all took part. Subtract the risk if nobody did."
+        },
+        {
+          "value": 22.5,
+          "feedback": "This is the risk if nobody took part. Subtract it from the risk if all did."
+        }
+      ],
+      "hints": [
+        "How many frail and how many fit people live in each of the two worlds?",
+        "If all take part, 300 people have a risk of 20 per cent and 700 one of 10 per cent.",
+        "A parallel case: with 500 frail and 500 fit people, the risk with the course would be 0.5 × 20 + 0.5 × 10 = 15 per cent."
+      ],
+      "explanation": "All take part: 0.3 × 20 + 0.7 × 10 = 13.0 per cent. Nobody takes part: 0.3 × 40 + 0.7 × 15 = 22.5 per cent. The difference is −9.5 points, so 95 fewer people among 1,000 would have a fall.\n\nThe last row of the table shows −1.5 points only. Most people who took part were frail, and this hides most of the benefit.",
+      "review": "explainer#steps",
+      "claims": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "A health insurer has paid for a balance course against falls. 400 of 1,000 older people took part, most of them frail. The insurer asks what the course has done for these 400 people. Which calculation answers this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The risks with and without the course, averaged over the 400 people",
+          "correct": true,
+          "feedback": "The question is about them, so their mix of frail and fit people counts."
+        },
+        {
+          "id": "b",
+          "text": "The risks with and without the course, averaged over all 1,000 people",
+          "correct": false,
+          "feedback": "This says what a course for everyone would change, compared with no course."
+        },
+        {
+          "id": "c",
+          "text": "The risks with and without the course, averaged over the 600 others",
+          "correct": false,
+          "feedback": "This says what an extension to the others would bring."
+        },
+        {
+          "id": "d",
+          "text": "The observed risk of the 400 minus the observed risk of the 600",
+          "correct": false,
+          "feedback": "The 600 were fitter from the start. They do not show what would have happened to the 400 without the course."
+        }
+      ],
+      "hints": [
+        "Which people does the insurer ask about?",
+        "For these 400, one of the two risks was observed. Where does the other one come from?"
+      ],
+      "explanation": "An average belongs to the people over whom it is taken. With the numbers of the first question, the effect is −14 points for those who took part, −6.5 for the others and −9.5 for everyone: 240 of the 400 were frail, and the course lowers the risk of frail people by 20 points and that of fit people by 5. If it helped both equally, all three averages would agree.",
+      "review": "explainer#whose",
+      "claims": [
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "A colleague fits a logistic model with the exposure and all confounders. She predicts the risk of each person with the exposure that this person really had, averages the predictions in both groups, and takes the difference. What does she get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The simple comparison again, because nobody changes the world",
+          "correct": true,
+          "feedback": "The predictions describe the two groups as they were, with their different confounders. The two copies are missing."
+        },
+        {
+          "id": "b",
+          "text": "The effect in everyone, because the model contains all confounders",
+          "correct": false,
+          "feedback": "The model knows the confounders. Its two averages still contain different people."
+        },
+        {
+          "id": "c",
+          "text": "The effect in the exposed, because each group keeps its own confounders",
+          "correct": false,
+          "feedback": "For this effect, the exposed people need a second prediction, without the exposure."
+        },
+        {
+          "id": "d",
+          "text": "No difference, because the model has removed the confounding",
+          "correct": false,
+          "feedback": "A model changes nothing in the two groups. They still differ in their confounders and in the exposure."
+        }
+      ],
+      "hints": [
+        "How often does each person appear in her calculation, and with which exposure?",
+        "Which people stand behind the first average, and which behind the second?"
+      ],
+      "explanation": "In a linear or logistic model with a term for the exposure, these two averages even equal the observed ones exactly. This makes them a useful check of the code. The effect needs step 2: every person once with and once without the exposure, so that both averages contain the same people.",
+      "review": "explainer#steps",
+      "claims": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "A linear model describes how blood pressure changes within a year, in mmHg:\n\nchange = 2 + 5 × programme − 0.15 × programme × age + 0.05 × age\n\n`programme` is 1 for people in an exercise programme and 0 for the others. The mean age of the population is 60 years. What is the average effect of the programme in this population?",
+      "answer": -4,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "unit": "mmHg",
+      "slips": [
+        {
+          "value": 5,
+          "feedback": "This is the coefficient of the programme alone. It describes people of age 0."
+        },
+        {
+          "value": -9,
+          "feedback": "This is the product only: −0.15 × 60. The effect also contains the coefficient 5."
+        },
+        {
+          "value": 14,
+          "feedback": "The sign of the product was lost: 5 − 0.15 × 60."
+        },
+        {
+          "value": 4.85,
+          "feedback": "This is the effect at the age of 1 year. Multiply 0.15 by the mean age."
+        },
+        {
+          "value": -1,
+          "feedback": "You included 0.05 × age. This term is the same in both worlds, so it cancels."
+        },
+        {
+          "value": 1,
+          "feedback": "This is the mean change if all take part. Subtract the mean change if nobody does: 2 + 0.05 × 60 = 5."
+        },
+        {
+          "value": 4,
+          "feedback": "The size is right, and the sign is lost. Blood pressure falls through the programme."
+        }
+      ],
+      "hints": [
+        "What does the model predict for a person of 60 years with the programme, and what without?",
+        "The terms without `programme` are equal in both worlds.",
+        "At the age of 40, the effect would be 5 − 0.15 × 40 = −1."
+      ],
+      "explanation": "For each person, the difference between the two worlds is 5 − 0.15 × age. Its mean is 5 − 0.15 × 60 = −4.0 mmHg. On average, the programme lowers blood pressure by 4 mmHg, although its coefficient is positive.\n\nYou may insert the mean age here, because the difference is a straight line in age. With a logistic model or a curve, average the predictions of all people.",
+      "review": "explainer#coefficient",
+      "claims": [
+        "C11"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "In a randomised trial, a logistic model with treatment, age and severity gives an odds ratio of 0.50. G-computation with this model gives an odds ratio of 0.58 for the whole trial. What explains the difference?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They answer two questions, and an odds ratio differs between them even without confounding",
+          "correct": true,
+          "feedback": "0.50 compares patients of the same age and severity, 0.58 the two worlds of the whole trial. The odds ratio is non-collapsible."
+        },
+        {
+          "id": "b",
+          "text": "Age and severity still confound the second number, because it is an average over all patients",
+          "correct": false,
+          "feedback": "Both worlds contain the same patients, so neither age nor severity can differ between them."
+        },
+        {
+          "id": "c",
+          "text": "The treatment must work better in some groups of patients than in others",
+          "correct": false,
+          "feedback": "This can happen as well. The two numbers differ even if the odds ratio is 0.50 in every group."
+        },
+        {
+          "id": "d",
+          "text": "One of the two calculations must be wrong, because both use the same model",
+          "correct": false,
+          "feedback": "Both are right. They use the same model for two questions."
+        }
+      ],
+      "hints": [
+        "Whom does each number compare with whom?",
+        "Think of the drug with an odds ratio of 8.0 in both halves of a population."
+      ],
+      "explanation": "A report should say which kind of odds ratio it gives, and add the two risks. The odds ratio for the population lies closer to 1 than the one among similar patients, if the treatment has an effect and the covariates predict the outcome.",
+      "review": "explainer#coefficient",
+      "claims": [
+        "C12",
+        "C14"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "G-computation gives two risks of a heart attack within ten years: 3 per cent if all people of a city take part in a programme, and 4 per cent if nobody does. The city wants to know how many heart attacks the programme would prevent among 10,000 people. Which measure answers this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The risk difference, 1 percentage point",
+          "correct": true,
+          "feedback": "One point of 10,000 people is 100 heart attacks. The difference counts people."
+        },
+        {
+          "id": "b",
+          "text": "The risk ratio, 0.75",
+          "correct": false,
+          "feedback": "It says that the risk falls by a quarter. How many people this is depends on the risk without the programme."
+        },
+        {
+          "id": "c",
+          "text": "The odds ratio, 0.74",
+          "correct": false,
+          "feedback": "It is close to the risk ratio here, because the risks are small. It does not count people either."
+        },
+        {
+          "id": "d",
+          "text": "The coefficient of the programme in the logistic model",
+          "correct": false,
+          "feedback": "It is a log odds ratio among similar people. To count cases, turn it into two risks for the whole city."
+        }
+      ],
+      "hints": [
+        "Which of the measures has a unit that you can turn into a number of people?",
+        "What would each measure be if the two risks were 0.3 and 0.4 per cent?"
+      ],
+      "explanation": "With risks of 0.3 and 0.4 per cent, the ratio would be 0.75 as well, and the programme would prevent 10 heart attacks in place of 100. For this reason, a decision needs the difference or both risks. The ratio is useful to say how strongly a risk changes, or to compare the result with other studies.",
+      "review": "explainer#coefficient",
+      "claims": [
+        "C48"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "You study whether free meals in the first year of school improve reading at the end of this year. Which variable should stay out of the model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Days of illness during the year",
+          "correct": true,
+          "feedback": "The meals can change them. With this variable in the model, the part of the effect that runs through better health disappears."
+        },
+        {
+          "id": "b",
+          "text": "Reading at the start of the year",
+          "correct": false,
+          "feedback": "It is measured before the meals, predicts the outcome, and may influence who gets the meals. It belongs in the model."
+        },
+        {
+          "id": "c",
+          "text": "Income of the parents before the year",
+          "correct": false,
+          "feedback": "It influences who gets free meals and goes along with reading. This makes it a confounder."
+        },
+        {
+          "id": "d",
+          "text": "Education of the parents",
+          "correct": false,
+          "feedback": "It influences reading, and it can go along with free meals. It belongs in the model."
+        }
+      ],
+      "hints": [
+        "In which order do the four variables, the meals and the outcome occur?",
+        "Which of them can be a result of the meals?"
+      ],
+      "explanation": "Causes of the outcome from the time before the exposure belong in the model. What follows the exposure stays out if you ask for its whole effect. The order in time is a good first test for each variable.",
+      "review": "explainer#model",
+      "claims": [
+        "C26"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A hospital gave a new drug only to patients under 75. A model with age predicts for all 2,000 patients what would happen with the drug. 300 of them are 75 or older. What is true of these 300 predictions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They extend the pattern of younger patients, and these data cannot check it",
+          "correct": true,
+          "feedback": "This is extrapolation. The condition of positivity is violated, because nobody of this age had the drug."
+        },
+        {
+          "id": "b",
+          "text": "They are right if the model describes the patients under 75 well",
+          "correct": false,
+          "feedback": "A good fit among younger patients says nothing about older ones. The effect may change with age in a way that nobody observed."
+        },
+        {
+          "id": "c",
+          "text": "They are right if the bootstrap gives a narrow interval",
+          "correct": false,
+          "feedback": "Each bootstrap sample repeats the same extrapolation. The interval describes chance only."
+        },
+        {
+          "id": "d",
+          "text": "They do not exist, because the software stops with an error message",
+          "correct": false,
+          "feedback": "A regression gives a number for every age. No message appears, and this makes the problem easy to overlook."
+        }
+      ],
+      "hints": [
+        "How many patients of 75 or older have received the drug?",
+        "From whom has the model learned what the drug does?"
+      ],
+      "explanation": "One way out is to ask about patients under 75 only and to say so in the title of the table. An answer for older patients needs data on older patients with the drug.",
+      "review": "explainer#conditions",
+      "claims": [
+        "C17",
+        "C18",
+        "C19"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "An article says: \"We used g-computation with age, sex and income. The method removes confounding, so moving to a greener neighbourhood protects against depression.\" Write two to four sentences to the authors: what does the method give, and which conditions are open here?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States that the result assumes no unmeasured confounding, and gives a fitting example, such as depression or health before the move (1 point without an example)",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains that g-computation averages the predictions of a model, and that this is an effect only under conditions",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Names a second condition with a reason from the study: a vague exposure (what is greener?), groups in which hardly anybody moves (positivity), or a wrong model",
+          "points": 1
+        }
+      ],
+      "model_answer": "G-computation averages the predictions of your model, and this is an effect only under conditions. One of them is that age, sex and income cover all confounding, which your data cannot show: people with depression may find it harder to move, so health before the move is missing. \"Greener\" can also mean a park or a few trees, so it is unclear which change the result describes.",
+      "hints": [
+        "Does a calculation know which variables are missing?",
+        "Who moves to a greener neighbourhood, apart from people of a certain age, sex and income?",
+        "Go through the table of conditions: confounding, positivity, a defined exposure, a correct model."
+      ],
+      "explanation": "The method handles the confounders in the model, as other adjustments do. A missing one stays a problem in all of them. A careful article names the most likely missing confounder and says in which direction it would distort the result.",
+      "review": "explainer#conditions",
+      "claims": [
+        "C16",
+        "C17"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "An article reports a risk difference from g-computation with a 95 per cent interval from 1,000 bootstrap samples. What has to happen in each sample?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Draw people with replacement, fit the model, predict both worlds, average and compare",
+          "correct": true,
+          "feedback": "Every step that depends on the data has to be repeated."
+        },
+        {
+          "id": "b",
+          "text": "Draw people with replacement, and average the predictions of the original model for them",
+          "correct": false,
+          "feedback": "The coefficients are uncertain as well. With the original model, this part of the uncertainty is missing."
+        },
+        {
+          "id": "c",
+          "text": "Keep all people, and give each of them an exposure drawn at random",
+          "correct": false,
+          "feedback": "This breaks the link between exposure and outcome. It belongs to a permutation test, which asks whether there is any effect."
+        },
+        {
+          "id": "d",
+          "text": "Leave out one person after the other, and repeat the calculation without them",
+          "correct": false,
+          "feedback": "This is the jackknife, another method. A bootstrap sample has as many people as the study."
+        }
+      ],
+      "hints": [
+        "Which of the four steps would give another result with other people?",
+        "The model is one of these steps."
+      ],
+      "explanation": "The standard deviation of the 1,000 results is the standard error. If values were imputed or variables were chosen with the data, these steps have to be repeated as well. The interval describes chance. It leaves out unmeasured confounding.",
+      "review": "explainer#uncertainty",
+      "claims": [
+        "C20"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A study follows 5,000 employees without diabetes. Exposure: work at night (yes or no). Outcome: diabetes within ten years (yes or no). Confounders: age, sex, education and body mass index at the start. Write three to five sentences for the methods section: what do you estimate, and how? Include how you get the interval, and one check.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Describes the steps: a model of diabetes with work at night and the four confounders, predictions for every person with and without work at night, two averages, and a measure from them (1 point if one step is missing)",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Names the two worlds and the people over whom the average is taken, for example all 5,000 or those who work at night",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "States that the interval comes from a bootstrap that repeats all steps",
+          "points": 1
+        },
+        {
+          "id": "r4",
+          "criterion": "Names a check: people with and without work at night at every level of the confounders, a second method such as weighting, or a condition that stays open",
+          "points": 1
+        }
+      ],
+      "model_answer": "We estimated the risk of diabetes within ten years if all 5,000 employees worked at night and if nobody did. A logistic model contained work at night, sex, education, age and body mass index, with squares for age and body mass index. We predicted both risks for every person, averaged them, and report both risks with their difference and ratio. The intervals come from 1,000 bootstrap samples, each with all steps. In a second analysis, we used inverse probability weighting.",
+      "hints": [
+        "Which two worlds do you compare, and for which people?",
+        "Go through the four steps: model, copy, predict, average and compare.",
+        "What does a reader need to know about the interval and about the conditions?"
+      ],
+      "explanation": "A reader should be able to repeat the analysis from these sentences. The choice of the population is yours, and it should follow the question: a company that asks what work at night has done to its staff needs the average over those who work at night.",
+      "review": "explainer#summary",
+      "claims": [
+        "C2",
+        "C20",
+        "C21"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "You present a result from g-computation, adjusted for age. Somebody says: \"The exposed people were older, so age can still explain your difference.\" What do you answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both averages contain the same people, with the same ages",
+          "correct": true,
+          "feedback": "Everybody appears once with and once without the exposure. The model has to describe the influence of age well enough."
+        },
+        {
+          "id": "b",
+          "text": "The model has removed the older people from the comparison",
+          "correct": false,
+          "feedback": "Nobody is removed. Each person appears in both averages, whatever their age."
+        },
+        {
+          "id": "c",
+          "text": "In a study of this size, differences in age between the groups cancel out",
+          "correct": false,
+          "feedback": "In a large study, the exposed are still older. Size makes the result more precise and leaves confounding as it is."
+        },
+        {
+          "id": "d",
+          "text": "Age matters only if the exposure works differently in older people",
+          "correct": false,
+          "feedback": "Age confounds if it influences the outcome and goes along with the exposure. The effect can be the same at every age."
+        }
+      ],
+      "hints": [
+        "Which people stand behind each of the two averages?",
+        "How often does each person appear?"
+      ],
+      "explanation": "The answer covers confounders that are in the model and described well. For a confounder that nobody measured, the objection is right: it still differs between the people from whom the model has learned.",
+      "review": "explainer#idea",
+      "claims": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "G-computation gives two risks of returning to hospital within a month: 12 per cent if every patient gets a phone call at home, and 20 per cent if nobody does. In the logistic model behind it, the odds ratio of the call is 0.50. What is the odds ratio for the whole population?",
+      "answer": 0.545,
+      "tolerance": 0.01,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.6,
+          "feedback": "This is the ratio of the risks, 12 / 20. For odds, divide each risk by 1 minus the risk first."
+        },
+        {
+          "value": 0.5,
+          "feedback": "This is the odds ratio among patients with the same confounders. For the population, calculate it from the two risks."
+        },
+        {
+          "value": 1.83,
+          "feedback": "The ratio is turned round. The world with the call stands on top."
+        },
+        {
+          "value": -8,
+          "feedback": "This is the difference of the risks in percentage points. The question asks for the odds ratio."
+        },
+        {
+          "value": 0.48,
+          "feedback": "Only the risk without the call was turned into odds. The other risk needs the same step."
+        },
+        {
+          "value": 0.68,
+          "feedback": "Only the risk with the call was turned into odds. The other risk needs the same step."
+        }
+      ],
+      "hints": [
+        "Which two numbers describe the whole population?",
+        "The odds of a risk are risk / (1 − risk). A risk of 50 per cent has odds of 1.",
+        "The odds with the call are 0.12 / 0.88."
+      ],
+      "explanation": "With the call: 0.12 / 0.88 = 0.136. Without: 0.20 / 0.80 = 0.25. The odds ratio is 0.136 / 0.25 = 0.55. It lies closer to 1 than the 0.50 among similar patients, and both are right.\n\nFor most readers, the two risks say more: among 100 patients, 8 fewer return to hospital.",
+      "review": "explainer#coefficient",
+      "claims": [
+        "C12",
+        "C14"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A model predicts how many people would die if everybody had a body mass index of 22. Assume that all confounders were measured well and that people of every kind have this value. Which condition is still in doubt?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A defined exposure, because weight can fall in different ways",
+          "correct": true,
+          "feedback": "Exercise, surgery and illness lower weight with different consequences for survival, so \"a body mass index of 22\" describes several worlds."
+        },
+        {
+          "id": "b",
+          "text": "Positivity, because hardly anybody has a body mass index of 22",
+          "correct": false,
+          "feedback": "The question says that people of every kind have this value."
+        },
+        {
+          "id": "c",
+          "text": "Randomisation, because the body mass index was not drawn by chance",
+          "correct": false,
+          "feedback": "Randomisation is no condition of g-computation. Without it, all confounders have to be measured, and the question says that they were."
+        },
+        {
+          "id": "d",
+          "text": "Collapsibility, because death is a yes/no outcome",
+          "correct": false,
+          "feedback": "This is a property of effect measures. Risks and their differences can be averaged without this problem."
+        }
+      ],
+      "hints": [
+        "How would you bring everybody to a body mass index of 22?",
+        "Would each of these ways have the same consequences?"
+      ],
+      "explanation": "The condition is called consistency. A sharper question names the change, for example a programme of exercise and diet for people above 25. If this programme was never studied, the data on body mass index alone cannot answer it.",
+      "review": "explainer#conditions",
+      "claims": [
+        "C16"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "An evaluation says: \"Among the people who took part, the programme lowered the risk of a heart attack by 5 percentage points.\" A ministry wants to extend it to everybody else and expects 5 points there as well. Explain in two to four sentences what the number describes, and what the ministry needs.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States that the 5 points are an average over the people who took part",
+          "points": 1
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains that the effect in the others can differ, because they have another mix of a characteristic that changes the effect, such as age or the risk at the start (1 point without the reason)",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Names what is needed: the difference between both predictions, averaged over the people who have not taken part",
+          "points": 1
+        }
+      ],
+      "model_answer": "The 5 points are the average over the people who took part. If they had a higher risk than the others, and the programme helps people at high risk more, the others would gain less. The ministry needs the predictions with and without the programme, averaged over the people who have not taken part yet.",
+      "hints": [
+        "Over which people was the average taken?",
+        "In what could the others differ, and would this change the effect?"
+      ],
+      "explanation": "The two averages agree if both groups have the same mix of characteristics, or if the effect is the same for everybody. An evaluation can report all three averages: over the participants, over the others, and over everyone.",
+      "review": "explainer#whose",
+      "claims": [
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "With the same data and the same confounders, g-computation gives a risk difference of −6.1 points and inverse probability weighting one of −1.2 points. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check both models for missing curves, missing products and very large weights",
+          "correct": true,
+          "feedback": "The two methods rest on different models. A gap of this size is a warning: one of them may be wrong, or a few people with very large weights decide the result."
+        },
+        {
+          "id": "b",
+          "text": "Search for an unmeasured confounder, which must be the reason for the gap",
+          "correct": false,
+          "feedback": "Both methods adjust for the same variables, so a missing one is missing in both. It gives no reason why they differ."
+        },
+        {
+          "id": "c",
+          "text": "Report the mean of both results, −3.7 points, as a compromise",
+          "correct": false,
+          "feedback": "The mean of a right and a wrong result is wrong as well."
+        },
+        {
+          "id": "d",
+          "text": "Report the result with the narrower interval, because it is more certain",
+          "correct": false,
+          "feedback": "The interval describes chance. A wrong model can have a narrow interval."
+        }
+      ],
+      "hints": [
+        "What does each of the two methods describe with its model?",
+        "Which of the possible reasons would affect only one of them?"
+      ],
+      "explanation": "G-computation needs a correct model of the outcome, and weighting one of the exposure. If the check shows no reason, a doubly robust method is a useful third opinion, because it needs only one of the two models to be right.",
+      "review": "explainer#neighbours",
+      "claims": [
+        "C21",
+        "C22"
+      ]
+    }
+  ]
+}
