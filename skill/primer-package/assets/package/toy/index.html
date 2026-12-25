@@ -16,9 +16,9 @@
 :root {
   color-scheme: light;
   --paper: #ffffff; --desk: #e4e9f0; --ink: #1b2c4f; --ink-soft: #51607c;
-  --rule: #c9d3e1; --rule-strong: #8e9cb4;
+  --rule: #c9d3e1; --rule-strong: #74829b;
   --pen: #2446c8; --on-pen: #ffffff; --pen-soft: #e8edfb;
-  --mark: #2446c8; --other: #8e9cb4;
+  --mark: #2446c8; --other: #74829b;
   --right: #1a7350; --right-soft: #e2f2ea;
 }
 :root[data-theme="dark"] {
@@ -208,7 +208,7 @@ const LIVE = ["mean", "median"];
 function buildControls() {
   document.getElementById("largest").addEventListener("input", (event) => change({ largest: Number(event.target.value) }));
   document.getElementById("tools").replaceChildren(
-    element("button", { type: "button", class: "button", onclick: () => show({ now: { ...toyModel.defaults } }) }, "Start values"),
+    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
   );
 }
 
@@ -256,6 +256,7 @@ function draw(name, attributes = {}, text) {
 
 const LAST = EXPERIMENTS.length + 1; // tab with the challenges
 let current = 0; // tab: 0 is the introduction
+let held = false; // true while the learner holds a bar or a slider
 let view = { now: { ...toyModel.defaults } }; // what the figure shows
 const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
 const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
@@ -305,6 +306,17 @@ function refresh() {
   report();
   clearTimeout(pause);
   pause = setTimeout(rest, 1000);
+}
+
+/* A held control is not at rest: a tick would move the figure away under the pointer. Letting go
+   starts the second again. */
+addEventListener("pointerdown", () => { held = true; }, true);
+for (const end of ["pointerup", "pointercancel"]) {
+  addEventListener(end, () => {
+    held = false;
+    clearTimeout(pause);
+    pause = setTimeout(rest, 1000);
+  }, true);
 }
 
 /* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
@@ -371,6 +383,11 @@ function openTab(index) {
   else show({ now: { ...toyModel.defaults } });
 }
 
+/* The button below the figure leads back to what the text above describes */
+function restart() {
+  show(experiment() ? experiment().after : { now: { ...toyModel.defaults } });
+}
+
 /* Opens a tab from a button. The keyboard goes on with the new tab. */
 function goTo(index) {
   openTab(index);
@@ -395,6 +412,7 @@ function drawTabs() {
 
 function drawTask() {
   const task = document.getElementById("task");
+  document.getElementById("restart").textContent = experiment() ? "Back to the experiment" : "Start values";
   // Solved challenges are read out while the learner works on the figure
   task.setAttribute("aria-live", current === LAST ? "polite" : "off");
   if (current === 0) {
@@ -455,6 +473,7 @@ function tryIt() {
 /* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
    compared with the figure. A value on the way to another one therefore does not count. */
 function rest() {
+  if (held) return;
   const results = toyModel.compute(view.now);
   const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
   document.getElementById("spoken").textContent = nameOfView()

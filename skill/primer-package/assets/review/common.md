@@ -25,7 +25,7 @@ The yardstick is the best teaching that you know from a leading research univers
 The learner uses an app that presents these files, so some things look different from the raw text:
 
 - Answers of check questions are hidden until the learner asks for them. An identifier such as `{C3}` becomes a link to the statement and its source.
-- The quiz shows one question at a time and asks how sure the learner is before it marks the answer. Hints open on request.
+- The quiz shows one question at a time, mixes the order of the options, and asks how sure the learner is before it marks the answer. Hints open on request.
 - The practice runs in the learner's own R. The text after a worked step opens only when the step has run. A task compares the results with `tasks.json`, shows the feedback for typical errors, opens hints on request and a solution after the first attempt, and gives the explanation in the end.
 - A tutor with the knowledge of `tutor.md` answers questions at any time.
 - `open_points` in `package.json` tell the learner what stays uncertain.

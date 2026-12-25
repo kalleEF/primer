@@ -299,9 +299,9 @@ export function toyView(page) {
       h(
         "p",
         {},
-        "Optional, about 5 minutes more. The script calculates what the figure shows, so you can run it in your own R and change the numbers.",
+        "Optional, about 5 minutes more. The script calculates what the figure shows, so you can run it in your own R and change the numbers. It also contains solutions to the tasks above, so open it afterwards.",
       ),
-      codeBlock(toy.script),
+      h("details.answer", {}, h("summary", {}, "Show the script"), codeBlock(toy.script)),
     ),
     endOfPart("toy"),
   );

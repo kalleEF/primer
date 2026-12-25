@@ -89,7 +89,7 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 - Navigation: overview, explainer, toy example, real-world example, quiz, R practice, evidence. Each part shows whether it is done and its expected duration.
 - **Overview**: learning goals, the two sessions, scope, exclusions with reasons, prerequisites, follow-up topics.
 - **Explainer and real-world example**: reading column with formulas. Sources appear in the margin beside each supported passage. "Show evidence" marks all supported passages, so that unsupported text is visible as such. Pointing at a passage or its margin note highlights both. The note opens the full record: statement, source, exact location, what was read. Numbers that the package has calculated itself are labelled as own calculation.
-- **Toy example**: the interactive figure, below it the R script with a copy button.
+- **Toy example**: the interactive figure, below it the R script with a copy button. The script stays closed until the learner opens it, because it contains solutions to the tasks of the figure.
 - **Evidence**: what remains uncertain, all sources with terms of use of the data, all statements, version and date of the release.
 - Quiz, refresher and practice stay in memory. After a look at another page, outputs, running work, unsent answers and the place on the page are as before.
 - The application notes a part as done when the learner says so. The texts, the toy example and the practice end with a button for this purpose.

@@ -26,7 +26,7 @@ cases[, median := median(c(1, 2, largest)), by = case]
 
 # ---- Step 3: collect the results -----------------------------------------------------------------
 
-# One row per case and quantity. The skill compares this table with the figure.
+# One row per case and quantity
 results <- melt(
   cases,
   id.vars = "case",
