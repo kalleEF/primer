@@ -161,7 +161,7 @@ The relative view of the vaccinated: their C stays the same. The gap has grown f
 
 ## Choosing a version {#choosing}
 
-**Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, and groups hide the differences inside them. So compare only indices with the same ranking and groups.
+**Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, and [groups hide the differences inside them.]{C76} So compare only indices with the same ranking and groups.
 
 **Which view fits the purpose?**
 
