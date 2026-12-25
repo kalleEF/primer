@@ -18,7 +18,7 @@ For every statement in `claims.json`, open the source at the locator and compare
 | Weaker, narrower or different | Reword the statement and every passage that uses it |
 | Not found | Remove it, or find a source that says it |
 
-Frequent errors: a condition was dropped, an association became a cause, a finding for one group became general, a direction was reversed, a number came from a neighbouring row or has another unit, a view of the authors was presented as a fact, the locator points to a different version.
+Frequent errors: a condition was dropped, an association became a cause, a finding for one group became general, a direction was reversed, a number came from a neighbouring row or has another unit, a view of the authors was presented as a fact, a rule of thumb lost the reservation of its source, the locator points to a different version.
 
 Judge from the source text instead of your memory. The reviewer for method repeats this check later without your notes.
 
@@ -31,6 +31,8 @@ Then read the texts once from the other side: is there an unmarked sentence that
 - `check_toy.py` has to pass for the page and the R script. Name the third route that produced the reference values.
 - Compare each published number with the original table, digit by digit, including sign and unit.
 - Recalculate derived numbers with a short script and test how much rounding of the published values could change the conclusion. Ask the same of sampling error.
+- Follow each worked step with the printed digits and a pocket calculator. If the result differs in the last digit, print one digit more.
+- An interval belongs to the quantity that the sentence names. The interval of a net benefit is another one than that of the gain between two models.
 - `check_practice.py` has to pass. Compare each number in the texts of the practice with its output, and the counts of the data with the published codebook.
 
 ## 4. Quiz
