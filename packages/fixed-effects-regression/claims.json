@@ -235,7 +235,7 @@
     },
     {
       "id": "C15",
-      "text": "Clustered standard errors need many clusters. With few, for which different authors name limits between about 20 and 50, they are too small on average as well. Newer work trusts no fixed number, because a few clusters that dominate the information have the same consequence. The wild cluster bootstrap is one way out.",
+      "text": "Clustered standard errors need many clusters. With few, for which different authors name limits between about 20 and 50, they are too small on average as well. Newer work trusts no fixed number, because a few clusters that dominate the information have the same consequence.",
       "kind": "fact",
       "support": [
         {
@@ -248,7 +248,33 @@
         },
         {
           "source": "S18",
-          "locator": "section 4.3, pp. 23-26, and section 5.3, p. 34"
+          "locator": "section 4.3, pp. 23-26"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C54",
+      "text": "For the total effect of an exposure, common causes of the exposure and the outcome belong in the model. Variables on the pathway from the exposure to the outcome stay out, because the model would otherwise take away a part of the effect.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S23",
+          "locator": "Principles of confounder selection, and Principles of confounder selection and confounder timing"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C55",
+      "text": "Two methods are usually more reliable with few or unequal clusters. The jackknife leaves out one cluster after the other, estimates again each time, and takes the standard error from the scatter of the results. The other one is the wild cluster bootstrap. If the exposure changes in very few clusters, both can mislead: the jackknife then still finds too much certainty, and the bootstrap almost never finds a difference from zero.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S18",
+          "locator": "pp. 6-7, 14, 26, 28 and 33-34"
         }
       ],
       "basis": "full_text",
@@ -515,12 +541,12 @@
     },
     {
       "id": "C48",
-      "text": "Collischon and Eberl prefer fixed effects models in most cases, because they need a weaker assumption about unmeasured characteristics than models that also compare units with each other.",
+      "text": "Collischon and Eberl compare fixed effects with ordinary and pooled regression, and mention random effects. They prefer fixed effects in most cases, because models that also compare units with each other need a stronger assumption about unmeasured characteristics.",
       "kind": "position",
       "support": [
         {
           "source": "S4",
-          "locator": "sections 2 and 4"
+          "locator": "sections 1, 2 and 4"
         }
       ],
       "basis": "full_text",
@@ -541,7 +567,7 @@
     },
     {
       "id": "C50",
-      "text": "A meta-analysis of 327 results from 65 articles between 1990 and 2021 finds a small negative relationship between unemployment and health on average (partial correlation −0.03). It is stronger for mental health than for other domains, and weaker in studies that deal with confounding more thoroughly.",
+      "text": "A meta-analysis of 327 results from 65 articles between 1990 and 2021 finds a small negative relationship between unemployment and health on average (partial correlation −0.03). It is strongest for mental health and well-being, and weaker in studies that deal with confounding more thoroughly.",
       "kind": "number",
       "support": [
         {
@@ -554,16 +580,15 @@
     },
     {
       "id": "C51",
-      "text": "Both models of Böckerman and Ilmakunnas contain age and effects for the years. The ordinary regression contains sex and education as well. The years in a job that follow unemployment have a term of their own.",
+      "text": "Both models of Böckerman and Ilmakunnas contain age, education and effects for the years. Sex is only in the ordinary regression. The years in a job that follow unemployment have a term of their own. The article calls its standard errors robust and does not say whether they allow for several years of the same person.",
       "kind": "fact",
       "support": [
         {
           "source": "S11",
-          "locator": "Table II, p. 167"
+          "locator": "Table II with its note, p. 167"
         }
       ],
       "basis": "full_text",
-      "note": "The article calls its standard errors robust and does not mention that several years come from the same person.",
       "checked": "2026-12-25"
     },
     {

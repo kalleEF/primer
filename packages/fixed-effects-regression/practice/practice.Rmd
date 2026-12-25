@@ -3,11 +3,11 @@ title: "Fixed effects in practice"
 output: html_document
 ---
 
-Do higher taxes on beer go along with fewer deaths on the road? You compare US states with each other, then each state with itself, and see how far the answers differ. Four tasks follow. The steps up to the first task take about 25 minutes, a good place for a break.
+Do higher taxes on beer go along with fewer deaths on the road? You compare US states with each other, then each state with itself, and see how far the answers differ. You write code in four tasks. A good place for a break is after the first one.
 
 Before you start, write down the three steps of the within estimate from memory. Compare them with the comments in "Each state with itself".
 
-[The question has reached policy. A review for the US Community Guide counted eleven studies on alcohol prices or taxes and crashes. Most of its US studies followed states over time, with fixed or random effects.]{.C40} The practice works with data of this kind.
+[A review for the US Community Guide counted eleven studies on alcohol prices or taxes and crashes. Most of its US studies followed states over time, with fixed or random effects.]{.C40}
 
 ## The data {#data}
 
@@ -49,11 +49,11 @@ years[, .(states = .N), by = years]
 sum(is.na(roads))
 ```
 
-All 48 states appear in all seven years, and nothing is missing. If states were missing in some years, you would ask why before going on.
+Every state has seven years, and nothing is missing. Otherwise, you would first ask why.
 
 ## States with each other {#between}
 
-What do you expect: do states with a higher tax have more or fewer deaths? Decide before you run the step.
+Do states with a higher tax have more or fewer deaths? Decide before you run the step.
 
 ```{r simple}
 # feols() fits a linear regression. cluster = ~state says that the rows of a state belong together.
@@ -117,11 +117,11 @@ confint(states_only)
 as.numeric(se(feols(rate ~ beer_tax | state, data = roads, vcov = "iid")))
 ```
 
-The slope is yours, −0.66. The interval goes from −1.24 to −0.07. The standard error, 0.292, is more than twice that of the simple regression (0.120), because fixed effects give up all differences between the states. Without the clusters, it would be 0.19, and the interval far too narrow: the seven years of a state are not seven independent pieces of information. [A textbook with the same data arrives at the same slope, with a standard error of 0.289.]{.C44} The small difference has a reason: [software corrects clustered standard errors in slightly different ways.]{.C45}
+The slope is yours, −0.66 (−1.24 to −0.07). Its standard error, 0.292, is more than twice that of the simple regression, because fixed effects give up all differences between the states. Without the clusters, it would be 0.19, far too small: seven years of a state are not seven independent pieces of information. [A textbook with the same data reports the same slope and a standard error of 0.289]{.C44}, because [software corrects clustered standard errors in slightly different ways.]{.C45}
 
 ## What happened in all states {#years}
 
-Something may have changed in the whole country between 1982 and 1988, such as the safety of cars. A second set of fixed effects takes out what each year brought to all states.
+A second set of fixed effects takes out what each year brought to all states, such as safer cars.
 
 ```{r two-way}
 # Intercepts for states and for years
@@ -130,11 +130,29 @@ both
 confint(both)
 ```
 
-The slope hardly moves, to −0.64, so changes that all states share explain little of the result. The interval now goes from −1.36 to 0.08. The data fit a large reduction as well as none.
+The slope hardly moves, to −0.64, so changes that all states share explain little of the result. The interval now goes from −1.36 to 0.08, so the data are compatible with a large reduction and with none at all.
+
+## Task: only two years {#task-two-years}
+
+Another way to compare each state with itself needs only the first and the last year: did deaths fall more where the tax rose more? Fill the blanks.
+
+```{r two-years, exercise=TRUE, eval=FALSE}
+# One row per state: the value in 1988 minus the value in 1982. The tax is done, the rate is yours.
+changes <- roads[, .(
+  tax = beer_tax[year == 1988] - beer_tax[year == 1982],
+  rate = ____
+), by = state]
+
+# A line through the 48 changes. Its intercept takes up what changed in all states.
+# coef() returns all coefficients, and [["tax"]] takes the single number with this name.
+line <- lm(____, data = changes)
+slope <- coef(line)[["tax"]]
+slope
+```
 
 ## Who changes? {#who}
 
-A dollar more is easily said. How far did the tax move within the states, and which states tell us most?
+How far did the tax move within the states, and which states tell us most?
 
 ```{r who}
 # What is left of the tax after both sets of effects are taken out: the residuals (resid) of a
@@ -155,51 +173,47 @@ states[, ratio := last / first]
 # order(-share) sorts from the largest share to the smallest. [1:5] keeps five rows.
 states[order(-share)][1:5]
 
-# States whose tax fell to 81 per cent of its value: how many, and which share do they have?
-states[round(ratio, 2) == 0.81, .(number = .N, share = sum(share))]
+# How many states have the same ratio, rounded to two digits? The three most frequent values
+states[, .(states = .N), by = .(ratio = round(ratio, 2))][order(-states)][1:3]
 ```
 
 After both sets of effects, the standard deviation is 0.05 dollars, compared with 0.48 overall. The slope rests on the squares of what is left. Three states, Utah, Georgia and South Carolina, hold more than half of their sum.
 
-The last line holds a surprise. In 30 states, the tax fell by exactly the same 19 per cent. It is unlikely that 30 parliaments decided this. The likely reason is inflation: the amount on paper stayed the same, and rising prices reduced its value. These states hold 41 per cent of the sum. Does the result rest on them or on the 18 others, in which the tax also changed on paper? What do you expect if a higher tax saves lives?
+:::check
+What is unusual about the first row of the last table, and what could be the reason?
+
++++
+
+In 30 of 48 states, the tax fell by the same 19 per cent. It is unlikely that 30 parliaments decided this. Probably the amount on paper was the same in 1988 as in 1982, and rising prices had reduced its value. (Arkansas and Mississippi had changed it for a year or two in between.) In the 18 others, the amount on paper rose.
+:::
+
+So a decision raised the tax in 18 states, and 30 were without one. What do you expect if a higher tax saves lives?
 
 ```{r two-groups}
-# The names of the 30 states. %in% asks whether a state is one of them, and ! means "not".
-inflation_only <- states[round(ratio, 2) == 0.81, state]
-in_30 <- feols(rate ~ beer_tax | state + year, data = roads[state %in% inflation_only],
-  cluster = ~state)
-in_18 <- feols(rate ~ beer_tax | state + year, data = roads[!state %in% inflation_only],
-  cluster = ~state)
+# fifelse() writes the first text where the condition is true, and the second one elsewhere. %in%
+# asks whether a state is one of the 30.
+the_30 <- states[round(ratio, 2) == 0.81, state]
+roads[, group := fifelse(state %in% the_30, "30 states", "18 states")]
 
-# Slope and 95 per cent interval in both groups. unlist() turns the small table of confint() into
-# a row of numbers.
-c(slope = coef(in_30)[["beer_tax"]], unlist(confint(in_30)))
-c(slope = coef(in_18)[["beer_tax"]], unlist(confint(in_18)))
+# Mean tax and mean death rate of both groups in the first and in the last year
+roads[year %in% c(1982, 1988), .(tax = mean(beer_tax), deaths = mean(rate)),
+  keyby = .(group, year)]
+
+# The model with both sets of effects, once within each group (split)
+feols(rate ~ beer_tax | state + year, data = roads, split = ~group, cluster = ~state)
 ```
 
-The negative slope comes from the 30 states: −1.10 (−2.01 to −0.19). In the 18 states whose tax changed on paper, it is 0.27 (−0.59 to 1.13). If a higher tax saved lives, the second group should show it too, although its interval is wide. In the first group, the loss in value is largest in dollars where the tax is high. If deaths in these states developed differently for another reason, the slope contains it.
+**Between the groups:** deaths fell by 0.19 per 10,000 in the 18 states and rose by 0.08 in the 30. The difference in differences is −0.27 (95 per cent interval from about −0.5 to 0) and speaks for the tax.
 
-## Task: only two years {#task-two-years}
+**Among the 30:** the slope is −1.10. All taxes lost the same share of their value, so high taxes lost more dollars, and deaths developed worse there. Georgia and South Carolina hold two thirds of this information, so the standard error is probably too small.
 
-Another way to compare each state with itself needs only the first and the last year: did deaths fall more where the tax rose more? Fill the blanks.
+**Among the 18:** a larger rise did not go along with fewer deaths. The slope is 0.27, with a standard error of 0.41.
 
-```{r two-years, exercise=TRUE, eval=FALSE}
-# One row per state: the value in 1988 minus the value in 1982. The tax is done, the rate is yours.
-changes <- roads[, .(
-  tax = beer_tax[year == 1988] - beer_tax[year == 1982],
-  rate = ____
-), by = state]
-
-# A line through the 48 changes. Its intercept takes up what changed in all states.
-# coef() returns all coefficients, and [["tax"]] takes the single number with this name.
-line <- lm(____, data = changes)
-slope <- coef(line)[["tax"]]
-slope
-```
+The −0.64 averages these three comparisons. If a higher tax saves lives, all should point in this direction, and one does not. Other reasons why deaths developed differently are part of the result.
 
 ## Task: a realistic change {#task-realistic}
 
-Describe the result of the model with effects for states and years (`both`) for a change that states really went through: one standard deviation of what is left of the tax in this model. Then translate it into deaths per year in a state with 5 million residents.
+Describe the result of the model `both` for a change that states really went through: one standard deviation of what is left of the tax in it. Then translate it into deaths per year in a state with 5 million residents.
 
 ```{r realistic-change, exercise=TRUE, eval=FALSE}
 # A typical change of the tax, in dollars, after both sets of effects are taken out
@@ -216,11 +230,10 @@ deaths_in_state
 
 ## Task: the economy {#task-economy}
 
-A colleague names four things that may go along with driving and with the tax: the area of a state, the price of petrol in the whole country, unemployment, and the income of the residents. Which of them can still distort the model `both`? Add those, keep the effects for states and years, and look at the slope of the tax.
+A colleague names four possible confounders: the area of a state, the national price of petrol, unemployment, and the income of the residents. Write down which of them the two sets of effects take out. Then add the others to the model `both` and look at the slope of the tax.
 
 ```{r economy, exercise=TRUE, eval=FALSE}
-# The table `roads` has a column for each thing that belongs in the first blank. An amount of money
-# enters as a logarithm, such as log(price), which describes relative changes.
+# An amount of money enters as a logarithm, such as log(price), which describes relative changes.
 economy <- feols(rate ~ beer_tax + ____ | ____, data = roads, cluster = ~state)
 economy
 confint(economy)
@@ -244,7 +257,7 @@ two_slopes <- lme(rate ~ tax_within + tax_mean, random = ~ 1 | state, data = roa
 fixef(two_slopes)
 ```
 
-With one slope, [the model for random effects]{.C53} reports −0.09. This averages −0.66 within and 0.38 between the states and describes neither of them. The second model keeps both apart, and its first slope is the one from fixed effects. `feols()` with the same two variables gives the same slopes here, and clustered standard errors as well.
+With one slope, [the model for random effects]{.C53} reports −0.09. This averages −0.66 within and 0.38 between the states and describes neither of them. The second model keeps both apart, and its first slope is the one from fixed effects. `feols()` with the same two variables gives the same slopes, with clustered standard errors.
 
 ## Task: unemployment, both comparisons {#task-both}
 
@@ -267,7 +280,7 @@ Write three or four sentences for a report on beer taxes and road deaths. Say wh
 
 +++
 
-"In 48 US states between 1982 and 1988, we compared each state with itself over time, with effects for states and years. A tax that was higher by 0.05 dollars per case, a typical change, went along with 0.033 fewer road deaths per 10,000 residents (95% confidence interval from 0.071 fewer to 0.004 more; standard errors clustered by state). A simple regression shows more deaths where the tax is high, because it mainly compares states that differ in many other ways. The negative slope rests on 30 states whose tax probably changed only through inflation, and it is smaller with unemployment and income in the model." One study of this kind rarely decides a policy. [The review from the beginning combined many of them and saw strong evidence that higher alcohol taxes reduce drinking and its harms.]{.C40}
+"In 48 US states between 1982 and 1988, we compared each state with itself over time, with effects for states and years. A tax that was higher by 0.05 dollars per case, a typical change, went along with 0.033 fewer road deaths per 10,000 residents (95% confidence interval from 0.071 fewer to 0.004 more; standard errors clustered by state). A simple regression shows more deaths where the tax is high, because it mainly compares states that differ in many other ways. States that raised the tax did better than the others, but among those that raised it, a larger rise did not go along with fewer deaths. With unemployment and income in the model, the slope is smaller." One study of this kind rarely decides a policy. [The review from the beginning combined many of them and saw strong evidence that higher alcohol taxes reduce drinking and its harms.]{.C40}
 :::
 
 ## Your own data {#own-data}
@@ -297,10 +310,14 @@ my_confounders <- c("unemployment", "income")
 # Confounders that enter as logarithms, such as amounts of money. Write character(0) for none.
 my_logarithms <- "income"
 
-# stopifnot() ends the script with the text in quotation marks if its condition is not met.
-# The script uses these names itself, so a confounder needs another one.
-stopifnot("Rename the confounder: unit, time, outcome, exposure and population are taken." =
-  !my_confounders %in% c("unit", "time", "outcome", "exposure", "population"))
+# The script uses these names itself, so a confounder needs another one. stopifnot() ends the
+# script with the text in quotation marks if its condition is not met.
+taken <- c("unit", "time", "outcome", "exposure", "population", "times", "exposure_left",
+  "exposure_mean", "exposure_within")
+stopifnot("Rename the confounder: the script uses this name itself." =
+  !my_confounders %in% taken)
+stopifnot("Each name in my_logarithms has to stand in my_confounders as well." =
+  my_logarithms %in% my_confounders)
 
 # Read the columns and give the four main ones fixed names. na.strings turns empty cells and NA
 # into missing values.
@@ -348,13 +365,18 @@ own[, times := .N, by = unit]
 own[, .(units = uniqueN(unit)), keyby = times]
 own <- own[times > 1]
 
-# What is left of the exposure after the effects for units and times are taken out
-own[, exposure_left := resid(feols(exposure ~ 1 | unit + time, data = own))]
+# What is left of the exposure after the effects for units and times are taken out. fixef.rm =
+# "none" keeps a time with a single row, for which nothing is left. The models below drop it.
+own[, exposure_left := resid(feols(exposure ~ 1 | unit + time, data = own, fixef.rm = "none"))]
 stopifnot("The exposure never changes within a unit, or it changes in all units alike." =
   max(abs(own$exposure_left)) > 1e-8)
 
 # Standard deviation of the exposure overall, and of what is left
 own[, .(overall = sd(exposure), left = sd(exposure_left))]
+
+# In how many units does the exposure change? The others only show what a year does on its own.
+changing <- own[, .(changes = uniqueN(exposure) > 1), by = unit]
+changing[, .(units = .N), by = changes]
 
 # The share of each unit in the sum of the squares, on which the slope rests
 shares <- own[, .(squares = sum(exposure_left^2)), by = unit]
@@ -387,6 +409,30 @@ own_change <- if (all(own$exposure %in% c(0, 1))) 1 else sd(own$exposure_left)
 own_change
 coef(own_adjusted)[["exposure"]] * own_change
 confint(own_adjusted, parm = "exposure") * own_change
+
+# The jackknife: leave out one unit after the other and estimate again each time. This shows how
+# much the result depends on single units. With more than 300 units, it is rarely needed. notes =
+# FALSE keeps the messages of the package away.
+stopifnot("Only one unit changes its exposure, so the result rests on this unit alone." =
+  changing[, sum(changes)] > 1)
+if (nrow(changing) <= 300) {
+  without <- data.table(left_out = changing$unit, slope = 0)
+  for (i in 1:nrow(without)) {
+    rest <- feols(own_formula, data = own[unit != without$left_out[i]],
+      fixef = c("unit", "time"), notes = FALSE)
+    # Keep the slope in the row of the unit that was left out
+    set(without, i = i, j = "slope", value = coef(rest)[["exposure"]])
+  }
+
+  # The smallest and the largest slope, with the unit that was left out
+  print(without[order(slope)][c(1, .N)])
+
+  # The scatter of the slopes gives a standard error. Compare it with the clustered one.
+  number <- nrow(without)
+  jackknife <- without[, sqrt((number - 1) / number *
+    sum((slope - coef(own_adjusted)[["exposure"]])^2))]
+  print(c(clustered = se(own_adjusted)[["exposure"]], jackknife = jackknife))
+}
 ```
 
-With fewer than about 50 units, or a few that dominate the shares, the clustered intervals may be too narrow. Report the number of units and the largest shares, and consider the wild cluster bootstrap. For a yes/no outcome, the slope is a difference in the probability. Logistic models with fixed effects need methods of their own.
+With fewer than about 50 units, or a few that dominate the shares, the clustered interval may be too narrow. [The jackknife is usually more reliable then, unless very few units change their exposure.]{.C55} Report the number of units and the largest shares. For a yes/no outcome, the slope is a difference in the probability.

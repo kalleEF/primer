@@ -84,6 +84,50 @@ by_group <- function(rows) {
 }
 rbind(in_30 = by_group(in_30), in_18 = by_group(!in_30))
 
+# Tax and deaths of both groups in the first and in the last year, and the difference in
+# differences with its interval from a comparison of two means
+rbind(tax_30 = colMeans(tax[same, c("1982", "1988")]),
+  tax_18 = colMeans(tax[!same, c("1982", "1988")]),
+  deaths_30 = colMeans(death[same, c("1982", "1988")]),
+  deaths_18 = colMeans(death[!same, c("1982", "1988")]))
+mean(change_rate[!same]) - mean(change_rate[same])
+t.test(change_rate[!same], change_rate[same])$conf.int
+
+# The three comparisons behind the slope of both. Within the groups, each has its own effects for
+# the years. The rest is the comparison between them.
+inside <- resid(lm(roads$beer_tax ~ state + year * in_30))
+outside <- left - inside
+part <- function(x) c(share = sum(x^2) / sum(left^2), slope = sum(x * rate) / sum(x^2))
+rbind(among_30 = part(inside * in_30), among_18 = part(inside * !in_30), between = part(outside))
+
+# Two states hold two thirds of the squares among the 30
+round(head(sort(tapply((inside * in_30)^2, state, sum), decreasing = TRUE), 3) /
+  sum((inside * in_30)^2), 3)
+
+# The tax on paper, relative to 1982 and to the median path of the 30 states: two of them differ in
+# single years, and all 18 others lie above 1 in 1988
+paper <- tax / tax[, "1982"]
+paper <- sweep(paper, 2, apply(paper[same, ], 2, median), "/")
+round(paper[same & apply(abs(paper - 1), 1, max) > 0.01, ], 2)
+range(paper[!same, "1988"])
+
+# The jackknife: the slope without one state after the other, its standard error and the interval
+jackknife <- function(rows) {
+  # The slope for a selection of rows, after both sets of effects have been taken out
+  slope_of <- function(rows) {
+    x <- resid(lm(roads$beer_tax[rows] ~ droplevels(state[rows]) + year[rows]))
+    sum(x * rate[rows]) / sum(x^2)
+  }
+  # All states, then without one after the other
+  b <- slope_of(rows)
+  without <- sapply(levels(droplevels(state[rows])), function(one) slope_of(rows & state != one))
+  # The scatter of these slopes gives the standard error
+  g <- length(without)
+  se <- sqrt((g - 1) / g * sum((without - b)^2))
+  c(slope = b, se = se, lower = b - qt(0.975, g - 1) * se, upper = b + qt(0.975, g - 1) * se)
+}
+rbind(all_48 = jackknife(rep(TRUE, 336)), among_30 = jackknife(in_30))
+
 # Task economy
 terms <- cbind(tax = roads$beer_tax, roads$unemployment, log(roads$income))
 economy <- fit(cbind(terms, model.matrix(~ 0 + state + year)), rate, 3 + 6 + 1)["tax", ]

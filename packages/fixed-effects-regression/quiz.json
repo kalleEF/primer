@@ -98,9 +98,9 @@
       "options": [
         {
           "id": "a",
-          "text": "Greener municipalities differ from others in something constant, such as age.",
+          "text": "Greener municipalities differ in something constant, such as a rural location.",
           "correct": true,
-          "feedback": "Yes. If more older people live in greener places, prescriptions are higher there in every year. This shapes the line through all rows, and the fixed effects take it out."
+          "feedback": "Yes. If doctors prescribe more in rural places, which are greener, prescriptions are higher there in every year. This shapes the line through all rows, and the fixed effects take it out."
         },
         {
           "id": "b",
@@ -125,7 +125,7 @@
         "Which comparison dominates a line through all rows if green space differs a lot between municipalities and hardly changes within them?",
         "Look for something that is the same in every year of a municipality."
       ],
-      "explanation": "The line through all rows is an average of the slopes between and within the municipalities. Green space differs far more between places than it changes in ten years, so the comparison between places dominates. A constant characteristic such as the age of the population can turn its sign. Whether the falling line is an effect of green space is another question: something may have changed along with it.",
+      "explanation": "The line through all rows is an average of the slopes between and within the municipalities. Green space differs far more between places than it changes in ten years, so the comparison between places dominates. A constant characteristic such as a rural location can turn its sign. Whether the falling line is an effect of green space is another question: something may have changed along with it.",
       "review": "explainer#pooled",
       "claims": [
         "C1",
@@ -162,7 +162,7 @@
       ],
       "hints": [
         "Which of the two standard deviations describes the changes on which the model rests?",
-        "The slope is given for 1 microgram. What does it mean for 0.6?"
+        "The slope is given for 1 microgram. What does it mean for a smaller change?"
       ],
       "explanation": "0.8 × 0.6 = 0.48 admissions per 10,000 residents. The standard deviation over all rows, 5 micrograms, mainly describes how cities differ. The estimate comes from changes of about half a microgram, and nobody has observed what 5 micrograms more would do in one city.",
       "review": "explainer#reading",
@@ -175,7 +175,7 @@
       "set": "core",
       "type": "text",
       "goal": "G2",
-      "prompt": "A study follows 400 employees for four years, with fixed effects for employees and years. One more night shift per month goes along with a systolic blood pressure that is 1.5 mm Hg higher (95% confidence interval 0.4 to 2.6). Explain this result to colleagues without knowledge of statistics in two to four sentences, and name the main condition for calling it an effect of the night shifts.",
+      "prompt": "A study follows 400 employees for four years, with fixed effects for employees and years. One more night shift per month goes along with a systolic blood pressure that is 1.5 mm Hg higher (95% confidence interval 0.4 to 2.6). Within a person, the number of night shifts typically changes by two per month. Explain the result to colleagues without knowledge of statistics in two to four sentences, for a change that is typical, and name the main condition for calling it an effect of the night shifts.",
       "rubric": [
         {
           "id": "r1",
@@ -184,7 +184,7 @@
         },
         {
           "id": "r2",
-          "criterion": "Gives the size with its unit per night shift, and says that it is uncertain or gives the interval",
+          "criterion": "Describes a typical change of two shifts (about 3 mm Hg), and says that the result is uncertain or gives its interval (0.8 to 5.2)",
           "points": 1
         },
         {
@@ -193,7 +193,7 @@
           "points": 1
         }
       ],
-      "model_answer": "The study compares employees with themselves: in years in which somebody works more night shifts than usual, their blood pressure is higher than usual. The difference is about 1.5 mm Hg for one more night shift per month, and the data fit anything between 0.4 and 2.6. This is an effect of the shifts only if nothing else changed at the same time, for example a new position with more responsibility.",
+      "model_answer": "The study compares employees with themselves: in years in which somebody works more night shifts than usual, their blood pressure is higher than usual. For two more night shifts per month, a typical change, the difference is about 3 mm Hg, and the data are compatible with values from 0.8 to 5.2. This is an effect of the shifts only if nothing else changed at the same time, for example a new position with more responsibility.",
       "hints": [
         "Who is compared with whom?",
         "Say in your own words what a fixed effect for each employee and for each year takes out, and what it leaves."
@@ -203,7 +203,8 @@
       "claims": [
         "C1",
         "C4",
-        "C7"
+        "C7",
+        "C13"
       ]
     },
     {
@@ -547,7 +548,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Random errors, because many people only guess their income",
+          "text": "Random errors of people who only guess their income each year",
           "correct": true,
           "feedback": "Yes. Subtracting the mean removes much of the true differences in income and leaves the errors, so the slope moves towards 0."
         },
@@ -559,9 +560,9 @@
         },
         {
           "id": "c",
-          "text": "People who always report an income that is 10 per cent too low",
+          "text": "An amount that a person always leaves out, such as 100 euros",
           "correct": false,
-          "feedback": "An error that is the same in every year goes into the mean of the person and disappears, as long as the income is used as a logarithm. In euros, most of it disappears."
+          "feedback": "An error that is the same in every year goes into the mean of the person and disappears."
         },
         {
           "id": "d",

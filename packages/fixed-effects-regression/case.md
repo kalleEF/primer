@@ -14,7 +14,7 @@ The authors compared several groups with people who had a job in all years. The 
 | The same people in years of unemployment after a job, in addition | [0.028 (0.037)]{C25} | [0.032 (0.029)]{C26} |
 | People who are always unemployed | [−0.263 (0.027)]{C25} | cannot be estimated |
 
-[Both models also contain age and effects for the years, the first one sex and education as well. Years in a job after unemployment have a term of their own.]{C51}
+[Both models also contain age, education and effects for the years. Sex is only in the first one, because it never changes. Years in a job after unemployment have a term of their own.]{C51}
 
 :::check
 Read the first two rows of the ordinary regression. How does the health of people who lose their job at some time compare with others before the loss, and what changes when they become unemployed? And why are two cells of the last column empty?
@@ -26,7 +26,7 @@ Before the loss, their health is already 0.10 points worse than that of people w
 "Becomes unemployed at least once" and "always unemployed" are the same in all years of a person. A fixed effect for each person contains them already, so their slopes cannot be estimated.
 :::
 
-The last column answers the question of the title for the same people: years of unemployment against years in a job. A 95 per cent interval takes 1.96 standard errors in both directions: 0.032 ± 1.96 × 0.029, from −0.02 to 0.09.
+The last column answers the question of the title for the same people: years of unemployment against years in a job. A 95 per cent interval takes 1.96 standard errors in both directions: 0.032 ± 1.96 × 0.029, from −0.02 to 0.09. [The article does not say whether its standard errors allow for several years of the same person.]{C51} If they do not, the interval is too narrow.
 
 :::check
 Does this interval show that losing a job is harmless?
@@ -38,7 +38,7 @@ It speaks against an average loss of more than 0.02 points in self-rated health,
 
 ## Europe in the crisis {#europe}
 
-[Anne Grete Tøge followed 6,200 people from 27 European countries between 2008 and 2011. All of them became unemployed at least once, and people with three months or more of absence or disability in the year before were left out.]{C28} [With a fixed effect for each person, health was 0.048 points lower in unemployment, with a standard error of 0.010.]{C29} The interval goes from −0.07 to −0.03. [The model also contains effects for the years, and the standard errors are clustered by country.]{C52}
+[Anne Grete Tøge followed 6,200 people from 27 European countries between 2008 and 2011. All of them became unemployed at least once, and people with three months or more of absence or disability in the year before were left out.]{C28} [With a fixed effect for each person, health was 0.048 points lower in unemployment, with a standard error of 0.010.]{C29} The interval goes from −0.07 to −0.03. [The model also contains effects for the years, and the standard errors are clustered by country.]{C52} People of one country live through the same crisis, so each country forms one block, which also contains all years of its people. With 27 countries, the number of blocks lies near the lower limits.
 
 :::check
 [The standard deviation of health within people is 0.43.]{C29} How large is a loss of 0.048 points? And why does a study in a financial crisis need effects for the years?
@@ -50,13 +50,13 @@ It is 0.048 / 0.43 = 0.11 standard deviations within people, a small change. Her
 The crisis changed the lives of people with a job as well, for example through worries about money. The effects for the years take out what it changed for everybody. What it changed only for those who lost their job stays in the estimate.
 :::
 
-Two studies are a small selection. [A meta-analysis of 65 articles finds a small harm on average. It is largest for mental health, and smaller in studies that deal with confounding more thoroughly.]{C50}
+The two intervals do not overlap. The studies differ in years, in countries, and in the people they left out. And they are a small selection: [a meta-analysis of 65 articles finds a small harm on average. It is largest for mental health and well-being, and smaller in studies that deal with confounding more thoroughly.]{C50}
 
 ## What the numbers support {#support}
 
 Most of the gap exists before the job is lost. [In Finland, people in poor health became unemployed more often.]{C27} [Tøge, who refers to an earlier study of the same surveys, writes that comparisons between people give estimates several times larger than comparisons within them.]{C30}
 
-Fixed effects removed what stays the same in a person, such as childhood, education or a stable chronic illness. Three questions remain.
+Fixed effects removed what stays the same in a person, such as childhood, genes or a stable chronic illness. Three questions remain.
 
 - **What changed along with the job?** A new illness, or a chronic one that gets worse, can cost health and the job in the same year. This makes unemployment look more harmful than it is, so Tøge left out people who had been absent for long. In Finland, it cannot hide a loss: it would have made the estimate more negative.
 - **How well is health measured?** [Self-rated health is a crude measure. When the same question was asked twice, about 28 per cent of people gave another answer.]{C31} Random errors in the exposure pull a slope towards 0. In the outcome, as here, they widen the interval.
@@ -67,5 +67,5 @@ A ministry wants to use these studies. Which of the two explanations from the be
 
 +++
 
-They support the second one more strongly: most of the gap exists before the job is lost. For example: "People who lose their job already rate their health lower while they still work, and their self-rated health falls little or not at all on average in the first years of unemployment. Support should therefore also reach people in poor health while they are employed." The second sentence is a judgement, which these studies prepare and do not test. They say little about mental health.
+They support the second one more strongly: most of the gap exists before the job is lost. For example: "People who lose their job already rate their health lower while they still work, and their self-rated health falls little or not at all on average in the first years of unemployment. Support should therefore also reach people in poor health while they are employed." The second sentence is a judgement, which these studies inform but do not test. They say little about mental health.
 :::

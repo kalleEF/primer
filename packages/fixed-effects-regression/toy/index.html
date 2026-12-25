@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fixed effects regression: toy example</title>
+<title>Fixed effects regression: toy example: toy example: toy example: toy example</title>
 <style>
 /* ---------- Shell: colours and type of the Primer application ---------- */
 :root {
@@ -226,7 +226,7 @@ const INTRODUCTION = {
   title: "The figure",
   text: [
     "Left: the nine observations of three towns, with a dashed line through all of them. Right: the same towns, compared with their own mean. In this small world, each kilometre of lanes truly prevents 2 injured cyclists per 10,000 residents, so you can see which slope finds the truth.",
-    "Without any lanes, 10 cyclists would be injured in town A, 20 in B and 30 in C, because different numbers of people cycle. Change some numbers, then start with the experiments.",
+    "Without any lanes, 10 cyclists would be injured in town A, 20 in B and 30 in C, because different numbers of people cycle. Change some numbers, then start with the experiments. If you want to split the session, stop after this example.",
   ],
 };
 
@@ -367,12 +367,16 @@ function shown(now) {
   };
 }
 
-/* With town and year effects, A and C fall on the same points if B builds the average of both */
+/* Do points of A and C lie on top of each other on the right side? */
 const covered = (view) => {
   const of = (town) => view.deviations.filter((row) => row.town === town);
   const same = of("A").every((row) => of("C").some((point) => Math.hypot(point.x - row.x, point.y - row.y) < 0.05));
   return same && of("A").some((row) => Math.abs(row.x) > 0.05);
 };
+
+/* The reason, if both sets of means are taken out and C builds as much more than B as A builds less */
+const balanced = (now) => now.removed === "both" && now.record !== "errors" && now.buildA < now.buildB
+  && Math.abs(now.buildA + now.buildC - 2 * now.buildB) < 1e-9;
 
 /* One sign for each town: circle, square, triangle */
 function sign(town, x, y) {
@@ -458,7 +462,7 @@ function drawFigure(view) {
   }).join(" ")} Slope through all points ${two(now.values.pooled)}, slope on the right ${hidden ? "after your prediction" : two(now.slope)}.`;
   document.getElementById("note").textContent = [
     "Circle: town A. Square: B. Triangle: C.",
-    covered(now) ? "On the right, points of A and C lie on top of each other: A builds less per year than the average town, C as much more, and B builds the average." : "",
+    covered(now) ? `On the right, points of A and C lie on top of each other${balanced(view.now) ? ": A builds less per year than the average town, C as much more, and B builds the average" : ""}.` : "",
     view.now.record === "errors" ? "The points use the recorded kilometres." : "",
     Number.isFinite(now.slope) ? "" : "Without variation in the lanes, there is no slope to calculate.",
   ].filter(Boolean).join(" ");
@@ -740,6 +744,9 @@ function rest() {
 function report() {
   const entry = experiment(), state = progress[current - 1];
   const numbers = solved.flatMap((done, index) => (done ? [index + 1] : []));
+  // Beside the controls, a line names the solved challenges, because their ticks may be out of sight
+  const beside = document.getElementById("solved") ?? document.getElementById("tools").appendChild(element("span", { id: "solved", class: "soft" }));
+  beside.textContent = current === LAST ? `Solved: ${numbers.join(", ") || "none yet"}` : "";
   const note = entry
     ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
     : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";

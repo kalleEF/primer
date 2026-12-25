@@ -10,6 +10,7 @@ changes <- roads[, .(
 line <- lm(rate ~ tax, data = changes)
 slope <- coef(line)[["tax"]]
 slope
+confint(line)
 
 ## ---- realistic-change ----
 # A typical change of the tax, in dollars, after both sets of effects are taken out
@@ -23,6 +24,12 @@ effect
 deaths_in_state <- effect * 500
 deaths_in_state
 
+# The interval of the slope, for the typical change
+confint(both) * typical
+
+# Road deaths per year in an average state of this size, for comparison
+mean(roads$rate) * 500
+
 ## ---- economy ----
 # The effects for states take out the area, the effects for years the national price of petrol.
 # Unemployment and income change differently in each state, so they belong in front of the bar.
@@ -33,6 +40,10 @@ confint(economy)
 
 # Slope of the tax
 tax_slope <- coef(economy)[["beer_tax"]]
+tax_slope
+
+# Why it is smaller: how unemployment and income went along with the tax. c() fits both models.
+feols(c(unemployment, log(income)) ~ beer_tax | state + year, data = roads, cluster = ~state)
 
 ## ---- both-comparisons ----
 # 1. The mean of unemployment in each state, as a new column
