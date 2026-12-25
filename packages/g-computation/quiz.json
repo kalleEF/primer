@@ -5,7 +5,7 @@
       "set": "core",
       "type": "number",
       "goal": "G1",
-      "prompt": "1,000 older people could take part in a balance course against falls. Frail people were invited first. The table shows the share with a fall within a year. Assume that frailty is the only confounder.\n\n| | Took part | Share with a fall | Stayed away | Falls among them |\n| :-- | --: | --: | --: | --: |\n| Frail (300) | 240 | 20% | 60 | 40% |\n| Fit (700) | 160 | 10% | 540 | 15% |\n| All (1,000) | 400 | 16.0% | 600 | 17.5% |\n\nBy how many percentage points would the risk change if all 1,000 took part, compared with nobody? A minus sign means fewer falls.",
+      "prompt": "1,000 older people could take part in a balance course against falls. Frail people were invited first. The table shows the share with a fall within a year. Assume that frailty is the only confounder.\n\n| | Took part | Fell, with course | Stayed away | Fell, without course |\n| :-- | --: | --: | --: | --: |\n| Frail (300) | 240 | 20% | 60 | 40% |\n| Fit (700) | 160 | 10% | 540 | 15% |\n| All (1,000) | 400 | 16.0% | 600 | 17.5% |\n\nBy how many percentage points would the risk change if all 1,000 took part, compared with nobody? A minus sign means fewer falls.",
       "answer": -9.5,
       "tolerance": 0.05,
       "decimals": 1,
@@ -113,7 +113,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The simple comparison again, because nobody changes the world",
+          "text": "The simple comparison again, because everybody keeps their own exposure",
           "correct": true,
           "feedback": "The predictions describe the two groups as they were, with their different confounders. The two copies are missing."
         },
@@ -410,38 +410,38 @@
       "set": "core",
       "type": "choice",
       "goal": "G4",
-      "prompt": "An article reports a risk difference from g-computation with a 95 per cent interval from 1,000 bootstrap samples. What has to happen in each sample?",
+      "prompt": "An article reports a risk difference from g-computation. The authors fitted their model once. Then they drew 1,000 bootstrap samples of people, averaged the two predictions of this model in each sample, and took the standard deviation of the 1,000 differences. What does their interval leave out?",
       "options": [
         {
           "id": "a",
-          "text": "Draw people with replacement, fit the model, predict both worlds, average and compare",
+          "text": "The uncertainty of the model, whose coefficients would differ with other people",
           "correct": true,
-          "feedback": "Every step that depends on the data has to be repeated."
+          "feedback": "The model was fitted only once, so its coefficients count as if they were known. The interval is too narrow."
         },
         {
           "id": "b",
-          "text": "Draw people with replacement, and average the predictions of the original model for them",
+          "text": "The differences between people, because each sample contains the same people",
           "correct": false,
-          "feedback": "The coefficients are uncertain as well. With the original model, this part of the uncertainty is missing."
+          "feedback": "A bootstrap sample is drawn with replacement, so some people come several times and others not at all."
         },
         {
           "id": "c",
-          "text": "Keep all people, and give each of them an exposure drawn at random",
+          "text": "The uncertainty of the outcome, because predictions contain no observed values",
           "correct": false,
-          "feedback": "This breaks the link between exposure and outcome. It belongs to a permutation test, which asks whether there is any effect."
+          "feedback": "The outcome is part of step 1. Its uncertainty would enter through a new model in each sample, which is the missing step."
         },
         {
           "id": "d",
-          "text": "Leave out one person after the other, and repeat the calculation without them",
+          "text": "Nothing of importance, because 1,000 samples are enough for a standard error",
           "correct": false,
-          "feedback": "This is the jackknife, another method. A bootstrap sample has as many people as the study."
+          "feedback": "The number of samples is sufficient. What matters is the number of steps that each of them repeats."
         }
       ],
       "hints": [
         "Which of the four steps would give another result with other people?",
-        "The model is one of these steps."
+        "Which of these steps did the authors repeat in each sample?"
       ],
-      "explanation": "The standard deviation of the 1,000 results is the standard error. If values were imputed or variables were chosen with the data, these steps have to be repeated as well. The interval describes chance. It leaves out unmeasured confounding.",
+      "explanation": "All four steps belong into each sample: draw people, fit the model, predict both worlds, average and compare. If values were imputed or variables were chosen with the data, these steps have to be repeated as well. The interval describes chance. It leaves out unmeasured confounding.",
       "review": "explainer#uncertainty",
       "claims": [
         "C20"
@@ -590,7 +590,7 @@
           "id": "a",
           "text": "A defined exposure, because weight can fall in different ways",
           "correct": true,
-          "feedback": "Exercise, surgery and illness lower weight with different consequences for survival, so \"a body mass index of 22\" describes several worlds."
+          "feedback": "Exercise, surgery and smoking can lead to the same weight with different consequences for survival, so \"a body mass index of 22\" describes several worlds."
         },
         {
           "id": "b",
@@ -618,7 +618,8 @@
       "explanation": "The condition is called consistency. A sharper question names the change, for example a programme of exercise and diet for people above 25. If this programme was never studied, the data on body mass index alone cannot answer it.",
       "review": "explainer#conditions",
       "claims": [
-        "C16"
+        "C16",
+        "C51"
       ]
     },
     {

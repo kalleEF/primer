@@ -314,9 +314,9 @@ const EXPERIMENTS = [
     hide: ["risk_with", "diff", "or_all", "or_good", "or_poor"],
     button: "Visit nobody in good health",
     before: { now: state({ model: "shared" }) },
-    after: { now: state({ model: "shared", visitGood: 0 }), other: state({ model: "shared" }), labels: ["No visits in good health", "Some visits in good health"] },
+    after: { now: state({ model: "shared", visitGood: 0, withGood: 10 }), other: state({ withGood: 10 }), labels: ["The report", "The truth"] },
     explanation: [
-      "It reports −8.6 points. The model takes the odds ratio of the people in poor health, 0.54, and applies it to people of whom nobody was visited. This gives them a risk of 5.6 per cent with visits (hatched).",
+      "It reports −8.6 points, while the truth is −6.0 (dashed: the result if 20 per cent of the people in good health had been visited). The model takes the odds ratio of the people in poor health, 0.54, and applies it to people of whom nobody was visited. This gives them a risk of 5.6 per cent with visits (hatched).",
       "The data look the same whether visits help these people or not, and no message warns you. Count the people in each cell before you trust the average.",
     ],
   },
@@ -324,14 +324,14 @@ const EXPERIMENTS = [
     title: "The odds ratio for all",
     still: "Until you press the button, the figure shows admissions, as before.",
     text: "Another outcome: errors with medicines. Visits lower this risk from 50 to 10 per cent in good health and from 90 to 50 per cent in poor health. In both groups, the difference is −40 points and the odds ratio is 0.11.",
-    question: "How large is the odds ratio for all 1,000 people?",
-    options: ["0.11, as in both groups", "Closer to 1 than 0.11", "Further from 1 than 0.11"],
-    correct: 1,
+    question: "Which of the two numbers stays the same for all 1,000 people?",
+    options: ["Only the difference of −40 points", "Only the odds ratio of 0.11", "Both of them"],
+    correct: 0,
     button: "Change the outcome",
     before: { now: state({}) },
     after: { now: state({ noGood: 50, noPoor: 90, withGood: 10, withPoor: 50 }), other: state({}), labels: ["Errors with medicines", "Admissions"] },
     explanation: [
-      "It is 0.18. The difference for all is −40 points, as in both groups. The odds ratio for all is closer to 1 than in either group, although nothing is confounded: g-computation averages the risks first and forms the odds afterwards.",
+      "The difference is −40 points for all as well. The odds ratio for all is 0.18, closer to 1 than in either group, although both worlds contain the same people: g-computation averages the risks first and forms the odds afterwards.",
       "The coefficient of a logistic model compares people with the same health. G-computation compares the whole population. Both odds ratios can be right, so a report says which one it shows.",
     ],
   },
@@ -460,11 +460,11 @@ function drawFigure(view) {
       left += wide;
     });
     if (other) {
-      // Dashed outlines of the comparison, without the one behind a hatched block
+      // Dashed outlines of the comparison
       let edge = x;
-      for (const [health, block] of other[index].blocks.entries()) {
+      for (const block of other[index].blocks) {
         const wide = block.share * width;
-        if (wide > 0 && Number.isFinite(block.risk) && !column.blocks[health].guess) parts.push(draw("rect", { class: "before", x: edge + 1, y: y(block.risk), width: Math.max(0, wide - 2), height: bottom - y(block.risk) }));
+        if (wide > 0 && Number.isFinite(block.risk)) parts.push(draw("rect", { class: "before", x: edge + 1, y: y(block.risk), width: Math.max(0, wide - 2), height: bottom - y(block.risk) }));
         edge += wide;
       }
     }

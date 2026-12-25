@@ -1,5 +1,6 @@
 ## Misunderstandings
 
+- **Any number can be an exposure.** Ask: "How would you bring somebody to a body mass index of 22, and would another way have the same result?" {C51} Stopping at once and step by step is the example of the practice {C45}.
 - **G-computation removes confounding.** Ask: "How would the method know that somebody lives alone?" It balances what is in the model. What helps: the step of the practice without age and years of smoking, where the result falls from 3.5 to 3.0 kg and nothing warns the reader {C16}.
 - **One effect answers every question.** Ask: "Whom does this decision concern?" Stopping the visits concerns the 400 visited people (12 points), an extension the 600 others (7 points) {C4 C5}.
 - **It is a new kind of model.** Ask which step contains the model. It is an ordinary regression. New is the use of it: two predictions per person, then averages {C2 C3}.
@@ -43,7 +44,6 @@ If the learner is stuck in the first task under "Your turn": "Which of the two o
 - **What the numbers cannot show.** Which goal matters most, and what happens to people who change their diet because of a programme. The study compares diets, and no campaign was tested.
 - **Why the trial needs fewer assumptions.** Randomisation gives both groups the same mix of patients on average. The model uses the covariates to reduce noise only {C37 C38}.
 - **Why only six goals?** The association set eight. The authors left out salt and saturated fat {C31}.
-- **A question that learners ask.** The article gives 12.9 per cent in one sentence and 12.6 in the abstract and the table. The package uses the table.
 
 ## Quiz
 
@@ -70,6 +70,6 @@ The objects follow each other: `people`, `known`, `model`, `everyone`, `nobody`,
 
 ## Limits
 
-- Not covered: exposures that change over time, survival times, causal diagrams, several levels of an exposure, clusters and survey weights. Answer briefly and name the follow-up topic, if the package has one.
+- Not covered: exposures that change over time or have several levels, survival times, causal diagrams, clusters and survey weights.
 - The package gives no number of confounders that a model can carry. With few outcomes, say so and suggest a simpler model.
 - The open points of the package name the texts that were read in part.

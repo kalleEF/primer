@@ -125,6 +125,17 @@ uncertainty <- data.table(
 )
 uncertainty
 
+# Women with up to 40 cigarettes a day, for the explanation of the last task
+few <- which(people$sex == "female" & people$cigarettes <= 40)
+x_few <- cbind(exposure = people$stopped[few], confounders[few, colnames(confounders) != "sexmale"])
+gain_few <- people$gain[few]
+b_few <- logistic(x_few[!is.na(gain_few), ], as.numeric(gain_few[!is.na(gain_few)] >= 5))
+# Both worlds for these women, and the difference between their risks
+x_few[, "exposure"] <- 1
+risk_few <- mean(1 / (1 + exp(-(x_few %*% b_few))))
+x_few[, "exposure"] <- 0
+risk_few - mean(1 / (1 + exp(-(x_few %*% b_few))))
+
 # One row for each check of tasks.json
 results <- data.table(
   task = rep(c("effect-exposed", "large-gain", "own-steps"), each = 2),

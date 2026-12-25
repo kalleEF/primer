@@ -68,7 +68,7 @@
           ]
         }
       ],
-      "explanation": "For the people who had stopped, the effect is 3.4 kg (95 per cent interval 2.5 to 4.4), and for the others it would be 3.5 kg (2.6 to 4.5). The averages hardly differ here, because this model lets the effect depend on the number of cigarettes only, and both groups smoked similar numbers.\n\nThe predicted gains differ much more. Without stopping, those who had stopped would have gained 0.9 kg, the others 1.9 kg. They are older, so they would have gained less in either world. The comparison of worlds keeps this out of the effect.\n\nThe question decides which average to report, also if the numbers are close: another data set could give two very different answers.",
+      "explanation": "For the people who had stopped, the effect is 3.4 kg (95 per cent interval 2.5 to 4.4), and for the others it would be 3.5 kg (2.6 to 4.5). The averages hardly differ here, because this model lets the effect depend on the number of cigarettes only, and both groups smoked similar numbers.\n\nThe predicted gains differ much more. Without stopping, those who had stopped would have gained 0.9 kg, the others 1.9 kg. The people who had stopped are older, so they would have gained less in either world. The comparison of worlds keeps this out of the effect.\n\nThe clinic needs the effect in the treated (ATT), the ministry the one in the untreated (ATU). The question decides which average to report, also if the numbers are close: another data set could give two very different answers.",
       "claims": [
         "C4",
         "C5",
@@ -132,7 +132,7 @@
           ]
         }
       ],
-      "explanation": "If everyone had stopped, 27.1 per cent would have gained 10 kg or more, and if nobody had, 9.2 per cent. The difference is 17.9 points (95 per cent interval 13.2 to 23.0), and the risk ratio is 3.0 (2.3 to 3.8).\n\nBoth odds ratios are right. 4.0 compares people with the same confounders, 3.7 compares the two worlds of the whole population. The first is larger, although both come from the same model. Neither is the risk ratio: whoever reads 4.0 as \"four times the risk\" overstates it.\n\nFor a report, the two risks are the best start: \"Among 100 people who smoke, an estimated 27 would gain 10 kg or more within ten years if all stopped, and 9 if none did.\"",
+      "explanation": "If everyone had stopped, 27.1 per cent would have gained 10 kg or more, and if nobody had, 9.2 per cent. The difference is 17.9 points (95 per cent interval 13.2 to 23.0), and the risk ratio is 3.0 (2.3 to 3.8).\n\nBoth odds ratios are right. 4.0 compares people with the same confounders, 3.7 compares the two worlds of the whole population. The first is larger, although both come from the same model. Neither is the risk ratio: whoever reads 4.0 as \"four times the risk\" overstates it.\n\nFor a report, the two risks are the best start: \"Among 100 people like those in the study, an estimated 27 would have gained 10 kg or more within about ten years if all had stopped smoking, and 9 if none had, provided that the nine characteristics cover all confounding.\"",
       "claims": [
         "C2",
         "C12",
@@ -209,7 +209,7 @@
           ]
         }
       ],
-      "explanation": "If all women had stopped smoking, 47.6 per cent would have gained 5 kg or more, and if none had, 29.5 per cent. The difference is 18.2 points (95 per cent interval 9.9 to 26.4).\n\nThe interval is wide, because the calculation rests on 830 women, of whom 191 had stopped. The model for them has 18 coefficients. With fewer women, a simpler model would be the better choice.\n\nYou now have the pattern for your own work: one table, one model, two copies, two predictions, two averages. The script below adds the intervals.",
+      "explanation": "If all women had stopped smoking, 47.6 per cent would have gained 5 kg or more, and if none had, 29.5 per cent. The difference is 18.2 points (95 per cent interval 9.9 to 26.4).\n\nThe interval is wide: the model learns 19 coefficients (with the constant) from the 804 women with a known second weight, of whom 183 had stopped. With fewer women, a simpler model would be the better choice. Of the 12 women with more than 40 cigarettes a day, 10 went on smoking and 2 had stopped, so the model fills in much for them. Without these 12, the difference is 18.6 points, and the answer holds for women with up to 40 cigarettes.\n\nYou now have the pattern for your own work: one table, one model, two copies, two predictions, two averages. The script below adds the intervals.",
       "claims": [
         "C2",
         "C8"
