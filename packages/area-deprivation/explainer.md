@@ -23,9 +23,9 @@ Which of these invented districts is the most deprived? The three indicators dis
 | Small town | 6 | 5 | 2,100 |
 | Suburb | 2 | 2 | 2,600 |
 
-1. **Choose indicators** that measure a lack of resources. [Allik and colleagues advise leaving out features of groups that are often deprived, such as single parents, because they are not deprivation as such.]{C5} [The data should be current, reliable and collected in the same way for all areas.]{C84} A value should also mean the same everywhere: [in eastern Germany, few employees lack vocational training for historical reasons]{C51}, whatever the deprivation.
+1. **Choose indicators** that measure a lack of resources. [Allik and colleagues advise leaving out features of groups that are often deprived, such as single parents, because they are not deprivation as such.]{C5} [The data should be current, reliable and collected in the same way for all areas.]{C84} A value should also mean the same everywhere: [in eastern Germany, for historical reasons, few employees lack vocational training]{C51}, whatever the deprivation.
 2. **Align the direction.** Much unemployment means more deprivation, a high income less. So income is turned round.
-3. **Put the indicators on one scale.** Percentages and euros cannot be added. Here, each indicator runs from 0 for the least to 1 for the most deprived district (min-max).
+3. **Put the indicators on one scale.** Percentages and euros cannot be added. Here, each runs from 0 for the least to 1 for the most deprived district (min-max).
 4. **Weight and add.** Each counts one third.
 
 :::example The score of the big city
@@ -40,24 +40,22 @@ Calculate the score of the rural district. Is it more deprived than the big city
 +++
 Unemployment: (4 − 2) / 10 = 0.2. No certificate: (12 − 2) / 10 = 1. Income: (2,600 − 1,600) / 1,000 = 1. The score is 2.2 / 3 = 0.733.
 
-By this index, yes, despite its low unemployment. The port city comes first with 0.900, high in all three.
+So yes, despite its low unemployment. The port city comes first with 0.900, high in all three.
 :::
 
 For step 3, three scales are common:
 
 | Scale | The 8 per cent of the big city | Weak point | Fits when |
 | :-- | :-- | :-- | :-- |
-| z‑score | 0.42: distance from the mean in standard deviations | [extreme values have more influence]{C6} | distances matter and no single value dominates |
+| z‑score | 0.42: distance from the mean in standard deviations | [extreme values have more influence]{C6} | distances matter and no single value dominates; otherwise logarithms, a cap or ranks |
 | 0 to 1 | 0.6: as in the example | [the lowest and the highest value set the scale]{C7} | readers need fixed ends |
 | Rank | second highest of five | [distances are lost]{C8} | only the order matters |
-
-For extreme values, take logarithms, cap them, or use ranks.
 
 ## Weights are decisions {#weights}
 
 [Weights are value judgements, whichever method produces them, and equal weights are weights too.]{C9} Indices group their indicators into domains. Three ways of weighting are common:
 
-- **Equal weights.** [A domain with many indicators then counts more than one with few.]{C37}
+- **Equal weights for all indicators.** [A domain with many indicators then counts more than one with few.]{C37}
 - **Weights from theory.** [The weights of the English domains go back to the literature on poverty and to the robustness of the indicators.]{C55}
 - **Weights from the data.** [A principal component analysis gives large weights to indicators that move together. The weights show overlap and do not measure importance.]{C10} [They also differ between years and places.]{C11} The German index GISD uses them within its domains.
 
@@ -124,7 +122,7 @@ The district has moved towards the least deprived end, although its problems may
 
 ## From places to people {#people}
 
-[The English index counts people as income deprived if they depend on means-tested benefits, whether they are out of work or have low earnings.]{C38} [The figure shows their share in each fifth of the small areas, sorted by the whole index. Every fifth has about the same number of residents.]{C26}
+Back to the check-ups. [The English index counts people as income deprived if they depend on means-tested benefits, whether they are out of work or have low earnings.]{C38} [The figure shows their share in each fifth of the small areas, sorted by the whole index. Every fifth has about the same number of residents.]{C26}
 
 ![Five bars of the same length, one for each fifth of the small areas in England. Income deprived are 47.9 per cent of the residents in the most deprived fifth, 28.9 in the second, 18.5 in the third, 12.5 in the fourth and 7.3 per cent in the least deprived fifth.](figures/fifths.svg)
 
@@ -157,7 +155,7 @@ A survey without incomes uses the GISD fifth of the home district. The paper say
 
 ## Choosing an index {#choosing}
 
-1. **Level.** The job decides: for a stand-in or covariate the smallest areas, for a feature of the place the area in which it works, and for a signpost the level of the decision. With the GISD, take the municipality, or the district (Kreis) if the data contain no more: [the municipalities of a district differ in three of nine indicators only]{C65}. [Still, one in four people would move to another of the published fifths, partly because the cut-offs differ.]{C82}
+1. **Level.** The job decides: for a stand-in or covariate the smallest areas, for a feature of the place the area in which it works, and for a signpost the level of the decision. For a stand-in with the GISD, start with the municipality. The district (Kreis) is a defensible second choice: [its municipalities differ in three of nine indicators only]{C65}. [Still, one in four people would then be in another of the published fifths, partly because the cut-offs differ.]{C82}
 2. **Content.** [The authors of the GISD prefer purely socioeconomic indicators for explaining health. Indices with more domains, they add, show the need for care better.]{C68}
 3. **Time.** To explain an outcome, take data from before. To describe a gap, take the same years.
 4. **Overlap.** Check whether the index contains the outcome. [If an index with a health domain explains health, causes and consequences are mixed.]{C31} Studies disagree on how much that matters, so show the result with and without it.

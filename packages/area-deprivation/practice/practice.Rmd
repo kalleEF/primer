@@ -98,7 +98,7 @@ domains[, score := (mean_z - min(mean_z)) / (max(mean_z) - min(mean_z)), by = do
 domains[district %in% c("01002", "07235")]
 ```
 
-Kiel has 0.66 in employment, so it lies two thirds of the way from the least to the most deprived district. Trier-Saarburg has 0.81, although few people there are unemployed: [the rate of employees leaves out residents who work abroad, and earnings at the place of work are the second lowest.]{.C86} The published index puts it into fifth 5, so look at the indicators before you interpret a single district.
+Kiel has 0.66 in employment, so it lies two thirds of the way from the least to the most deprived district. Trier-Saarburg has 0.81, although few people there are unemployed: [the rate of employees leaves out residents who work abroad, and earnings at the place of work are the second lowest.]{.C86} The published index puts it into fifth 5, so look at the indicators before interpreting a district.
 
 ```{r index}
 # Equal weights between the domains: add the three scores of each district
@@ -120,11 +120,11 @@ index <- merge(index, districts[, .(district, name, state, gisd_score, gisd_fift
 index[order(-score), .(name, state, score, fifth, gisd_score)][c(1:5, 396:400)]
 ```
 
-The five most deprived districts are western cities that have lost much of their old industry. The five least deprived ones lie in Bavaria.
+The five most deprived districts are western cities that have lost much of their old industry. The five least deprived lie in Bavaria.
 
 ## Compare with the published index {#compare}
 
-The correlation will be 0.98. How many of the 400 districts will change their fifth?
+With a correlation of 0.98, how many of the 400 districts change their fifth?
 
 ```{r compare}
 # Correlation of both scores, and the number of districts in the same fifth
@@ -160,7 +160,7 @@ legend("topleft", legend = c("East", "West"), pch = c(17, 1), col = c("black", "
 index[, .(districts = .N, change = mean(published_rank - own_rank)), keyby = east]
 ```
 
-On average, the published index ranks the 76 eastern districts 24 places closer to the most deprived end. [Few employees there lack vocational training, for historical reasons, so the GISD adds the mean difference to the west.]{.C51} With this step, 332 districts lie in the same fifth. The rest comes from the weights within the domains. The code stands in `second_route.R`, which "Save a copy for RStudio" includes. The step contains a judgement: it assumes that this difference says nothing about deprivation.
+On average, the published index ranks the 76 eastern districts 24 places closer to the most deprived end. [For historical reasons, few employees there lack vocational training, so the GISD raises the eastern values by the mean difference to the west.]{.C51} With this step, 332 districts lie in the same fifth. The rest comes from the weights within the domains. The code stands in `second_route.R`, which "Save a copy for RStudio" includes. The step contains a judgement: it assumes that this difference says nothing about deprivation.
 
 ## Weights from the data {#pca}
 
