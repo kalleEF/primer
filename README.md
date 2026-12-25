@@ -55,7 +55,7 @@ Copyright 2026 Karl Emmert-Fees.
 
 - **Program and skill:** [MIT licence](LICENSE). You may use, change and pass on the code if you keep the copyright notice.
 - **Learning packages in `packages` and texts in `docs`:** [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). You may use, change and pass them on if you name the author, the title and this repository, and say what you have changed.
-- **Data of the practices:** the terms in `practice/data.json` of each package apply.
+- **Data of the practices:** the terms in `practice/data.json` of each package apply. The [GNU General Public License](LICENSES/GPL-3.0.txt) covers data files that were taken from an R package under this licence, for example the road data of the package on fixed effects regression.
 - **Components of others in the program:** their licences are listed in `app/ui/licences.txt` and in the settings of Primer.
 
 ## Development

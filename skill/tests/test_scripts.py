@@ -550,6 +550,17 @@ class Review(unittest.TestCase):
         with mock.patch.object(review_brief, "SMALL_CHANGE", 0):
             self.assertIn("teaching (complete package)", self.start()[1])
 
+    def test_a_moved_paragraph_is_no_change(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            before, after = Path(folder, "before"), Path(folder, "after")
+            for root, text in [
+                (before, "One two three.\n\nFour five.\n\nSix seven.\n"),
+                (after, "Four five.\n\nSix eight.\n\nOne two three.\n"),
+            ]:
+                root.mkdir()
+                (root / "text.md").write_text(text, encoding="utf-8")
+            self.assertEqual(review_brief.changed_words(before, after, ["text.md"]), 2)
+
     def test_minor_findings_leave_the_approval_valid(self) -> None:
         self.start()
         self.report(1, "learner", self.raising("minor"))
