@@ -1,0 +1,1113 @@
+{
+  "reviewers": [
+    {
+      "id": "learner",
+      "independent": true,
+      "completed": "2026-12-25",
+      "content": "4b68074047daf75850c9b25e25538f1fc600b6e509f1b5f23cb16386060795fa",
+      "approach": "I read package.json, then worked through the explainer, the toy example, the case, the quiz without its key and the practice, in this order. Blind, that is before I saw any answer: 4 predictions and 3 challenges in the toy example, all 15 quiz questions, and the code of the 4 tasks. Not blind: the 8 check questions of the explainer and the case, because the raw files show the answers directly below them. I recalculated in R all numbers of the explainer and the toy example (C, O/E, slope, new intercept, net benefits, size of a study), played the toy example in Chrome with right and wrong predictions and with impossible entries, and compared my quiz answers and my code with the keys. I ran the practice in a copy with my own code in the tasks, recalculated the numbers that the explanations of the tasks quote (including 400 other samples of 150 people), and ran the script for own data as delivered and with 7 changes. I looked at 17 pictures of the application and read tutor.md. I did not check the sources behind the statements, the narrow and dark versions of the toy example, second_route.R, or the application itself.",
+      "verdict": "I do not approve this round because of one defect that one line of code repairs: in experiment 1 of the toy example, the figure shows the university hospital with 50 of 100 patients readmitted, while the question asks about the small study, where 31 are, and the sentence that explains this stands in the file but is never displayed. Apart from this, the package did what it promises: my 12 closed and numerical answers agree with the key, my 3 texts contain every point of the rubrics, I solved the 4 tasks without a hint, and every number that I recalculated was right. The most important minor points are the column \"Readmitted without a call\", the slope of 0.87 that first appears in a question, the 27 events in the case that contradict the text if one calculates with them, and the pointer to a step \"New people\" that the application does not show. For the role that judges the code: the script for own data overwrites a predictor that is called risk, finishes without a warning, and then reports corrected values from a different model.",
+      "approved": false
+    },
+    {
+      "id": "teaching",
+      "independent": true,
+      "completed": "2026-12-25",
+      "content": "4b68074047daf75850c9b25e25538f1fc600b6e509f1b5f23cb16386060795fa",
+      "approach": "I read the brief and each file of the package once: package.json, explainer, case, tutor briefing, quiz with key, the page and the script of the toy example, the practice with tasks, solutions and second route, and the 51 statements behind the texts. Quiz: I recalculated the 5 numerical answers and their 17 typical slips and checked hints, options and feedback of all 15 questions. Toy example: I played it in Chrome (4 experiments, 3 open tasks, 16 other settings, one experiment by keyboard only), ran toy.R, and found the page, the script and the 12 stored settings in agreement. Practice: I ran all steps and solutions as one flat script and the second route; all 7 expected values and all 19 typical errors of the 4 tasks are reproduced. Script for own data: run as delivered and in 13 changed versions, among them other predictors, no curve, words as predictors, a yes/no outcome, categories stored as numbers, and a small study with nine predictors. I compared the steepness of the plotted lines with the calibration slopes in all examples, looked at the 3 figures, the 2 plots and most pictures of the app and the toy example (two pictures of the app show an older wording), and tested two of my proposed solutions in a copy.",
+      "verdict": "The package has one clear thread (order, size, use), real worked examples, tasks with carefully computed feedback, and numbers that agree wherever I recalculated them, except for one rounded limit. I do not approve this round because of three faults that mislead a learner who works alone: Q4 derives the calibration slope from the steepness of the plotted line, a rule that does not hold and that leads to the wrong repair for the first figure of the explainer, the explainer itself leaves this misreading open, and two experiments of the toy example show the data of another model without saying so. All three can be repaired with a few sentences, one small figure and two labels; after that I would hand the package to doctoral students. Among the minor findings, the most useful are a way to test an existing model with own data, a guided bootstrap with numbers, and a case in which updating is not enough. For the reviewer of the content: please check whether SCORE2 changes only an average for each region (as far as I remember, two numbers for each region and sex, so 'a new intercept' would be too simple), the claim that taking medicines away 'would prevent nothing', and the wording in Q14 that 0.73 'could just as well be' 0.62 or 0.84.",
+      "approved": false
+    },
+    {
+      "id": "method",
+      "independent": true,
+      "completed": "2026-12-25",
+      "content": "4b68074047daf75850c9b25e25538f1fc600b6e509f1b5f23cb16386060795fa",
+      "approach": "I read every file of the package once and checked all 51 statements against their sources: S1 to S6, S8, S10 to S12 and the abstract of S16 in the collected texts, S7, S9, S13, S14, S15, S17 and S18 on the web, S20 in the installed package, S19 in the preprint, its help pages and its data tables. 45 statements are supported, 6 need a change (C28, C34, C39, C40, C43, C47), none stayed unopened. I solved the 15 quiz questions before I opened the key, and I recalculated all numbers of texts, figures, quiz and tasks in Python and R without the code of the package. I rebuilt both data files from the raw tables. I ran toy.R (84 values), the 14 steps of the practice with the solutions in place, second_route.R and the script for own data, the last one also with four tables of my own and 24 random small tables. I played the four experiments and three tasks of the figure in a browser. In addition, I tested two pieces of advice: the new coefficient for age, which fails, and the averaged calibration plot for own data, which works. I looked for corrections and newer guidance and found none that changes a statement. Not checked: the text of the correction to S9 (request not answered), the journal version of S19 (only the abstract was shown), the figures of S12 and the figure with the formula in S7. S21 and S22 are closed and serve as further reading only.",
+      "verdict": "Not approved, although the calculations are almost flawless, the code runs and can be rebuilt, and the way from order to size to use is well made, with the shift of the threshold in the case as its best idea. Four passages mislead a learner who works alone: the scope of pmsampsize, the medicines that would 'prevent nothing', the consequences of a move as reasons against a cause in Q2, and the remedy for the age groups in the practice. The case shows only one side of the disputed threshold of 2014, although its own source reports the debate, and several smaller sentences there go beyond their sources. Nothing in the structure has to change; about two dozen sentences do, and S7 and S14 should be read in full, because three of the errors come from passages that were missed there. All statements could be compared with a source, so no further text is needed for the next round.",
+      "approved": false
+    }
+  ],
+  "ratings": [
+    {
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "I could follow the explainer from section to section, and what I would answer to the four check questions agrees with the text. I recalculated its numbers (C 0.759 and 0.738, O/E 0.5, net benefits -12.5, 6.25, -156.25, 50 and 36.8, 1,698 people) and found no wrong step. Both figures name their axes, units and lines. The text falls short of a 4 because five places needed a second reading, and two of them are central: the column \"Readmitted without a call\" in the table on net benefit, and the slope of 0.87, which first appears in a question. The others are the factor 0.41, the sentence on the bootstrap, and the rule for a slope below 1. Each has a finding. The formula or the answer beside them shows what is meant, so none blocks a goal."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "clarity",
+      "rating": 2,
+      "reason": "Experiment 1 shows the wrong model without saying so. Before the prediction, the figure and the entry field give 50 readmitted among the 100 patients with a risk of 50 per cent, while the text asks about the small study, where 31 are. No legend and no sentence says that this is the university hospital (checked in Chrome, and visible in results/toy/experiment-1-before.png). The learner has to guess whose patients the figure shows, and the figure points to the wrong answer. The note below the figure also calls the empty grey circles \"not called\", although two of them stand for called groups. The rest is clear: axes, bars and numbers can be read at once, and all values agree with my own calculation. For a 3, the sentence that is already in the file has to appear."
+    },
+    {
+      "artifact": "case",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The three headings repeat the steps of the explainer, the table names its source tables and units, and all four check questions have a direct answer in the text. Two sentences needed a second reading, the main result under \"Use\" and the remark that neither text names a study. The numbers of the second check question led me into a contradiction as soon as I used them in the way the explainer teaches. The reason follows only in the last section, under \"Follow-up\". Both points have a finding."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "Each of the 15 questions states what is asked and in which form, and I found one defensible answer to each. The five points in the figure of Q4 can be read from the axes. The rubrics of the three text questions say exactly what earns a point. I checked the typical slips of Q3, Q5 and Q8, and they lead to the numbers named. Two wordings are weaker: \"a sample from everybody\" in Q9 sounds like a statistical sample, and Q15 does not say of what the 25 per cent are the risk."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "I ran every step in a copy, with my own code in the tasks. Nothing failed, the printed numbers agree with the text, and nearly every function has a comment at its first use. The calibration plot has clear axes and shows what the text says about it. I was held up at three places: the last task sends the learner to a step \"New people\" that has no heading in the application, the interval of O/E appears without the code that makes it, and the last explanation gives 41 for a model for which the step \"Use\" had shown 48. Each cost a search, and none stopped the work."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The text takes regression as known, puts the logistic formula and the size of a study into closed boxes, and introduces C with six pairs and net benefit with a single threshold before the curve. This suits somebody whose knowledge is rusty. The exception is \"Why models disappoint in new people\": ten statements with a source in about 300 words come before the first question, from overfitting to four ways of updating. I could follow, but this is the place where the learner is most likely to lose the thread."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The figure starts with the hospital of the explainer, and each experiment changes one thing only: the spread, the average, the mix of patients, the threshold. No calculation is needed to follow. The challenges ask for one step more, because the learner has to build a model with a C above 0.90 that does harm (0, 0, 0 and 20 readmitted patients solved it) and one that is right on average and sorts badly (150, 0, 0 and 0). Entries that cannot be true are ignored or corrected without a crash."
+    },
+    {
+      "artifact": "case",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The case needs C, calibration, threshold and net benefit, exactly what the explainer has taught, and explains Framingham, QRISK2, NICE and SCORE2 in passing. One piece of knowledge is missing: many patients were observed for less than ten years, and this changes how the 27 events have to be read. Survival times are outside the scope of the package, so the text has to say it at the place where the numbers stand."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The questions use new settings (asthma, sepsis, melanoma, care at home), so they test the decision and not the memory of the text. The three calculations of the first session have small numbers and need one idea each: the tie, the sum of expected cases, the odds as weight. Hints go from the question to the first step. The wrong options are typical mistakes, for example a new intercept for a model whose spread is wrong."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The tasks rise from filling two terms (order), over a table by age and three expressions (net benefit), to a complete piece of code (small study). This is a good ladder for somebody who still learns to code. The code stays with data.table, glm() and concordance(). The sign := is needed in the last task and is explained only in the optional script of the toy example. The script for own data is long, but all settings stand at the top. With seven changes, it finished five times and stopped twice with a message that I understood."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The first screen asks for a decision, whether to call everybody with a risk of 20 per cent or more, and the last section returns to it with the answer and a text for a methods section. The use for the learner's own work is therefore visible at once. Four check questions ask for an argument, a prediction, an explanation and a calculation. The longest stretch without anything to decide is the section on new people, and nothing in the explainer asks about overfitting."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "Every experiment asks for a prediction before the button works, and a wrong one is quoted in the feedback. The first two challenges make the learner build both opposite failures, a good order that does harm and a right average without order. This is the strongest moment of the package for G2. Two things are missing: the prediction in experiment 1 is worth little while the figure shows 50 of 100, and the option \"New intercept and slope\" is never used in an experiment."
+    },
+    {
+      "artifact": "case",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The question is one that a public health researcher meets at work: which score, and from which risk on? Two of the four check questions are worth remembering: practices with Framingham worked with a threshold of about 15 per cent without knowing it, and the threshold of the guideline fell for reasons that no validation can supply. The last section lists four open points without asking the learner anything, although the treatment during the study would make a good question."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The ten questions of the first session cover each goal at least twice, and five more follow later. Three questions ask for own words in reply to a mistake that colleagues really make: preventing moves to raise vaccination, developing a new model from 900 people, buying a model because of its AUC. The feedback names the reason for each wrong option and often adds a thought, for example whether fewer rural people need care or fewer get it."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The learner develops a model, sees it fail in later surveys, repairs it and judges its use, with real data and with a question before the first and the last task. \"Is the model repaired?\" leads to the second task, where the answer is no for people in their forties (O/E 1.34). The report at the end is a sentence that one can use at work. The explanation of the last task misses its best point: at 5 per cent, a visit to everyone brings more (102) than the small model (98)."
+    },
+    {
+      "artifact": "package",
+      "criterion": "pace",
+      "rating": 3,
+      "reason": "My estimates are 27 minutes for the explainer (24 stated), 16 for the toy example (15), 13 for the case (12), 25 for the ten questions of the first session (23) and 47 for the practice (45, without the script for own data). They rest on word counts at 150 words a minute (about 1,870 for the explainer without its boxes, 810, 1,000, 1,500 with feedback, and 1,900 with comments and explanations) plus the time for calculating, code and output. No part differs by more than a third. The whole is longer than the 60 and 30 minutes that the learner asked for, which the open points say. The package ends when the goals are reached."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Starts from a table of two hospitals and a decision that the learner notes, and returns to it in 'Back to the nurse'. C is worked through with five patients and six pairs before Q3 asks for it. Net benefit is worked through for four strategies before the check question on text messages asks for a new threshold (36.8 against 26.3, recalculated). Missing for a 4: the bootstrap and the new intercept are given as results without a number that the learner can follow (finding)."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Introduction of the figure, then four experiments with prediction, one change and an explanation, then three open tasks without guidance. Each experiment changes one thing: spread, average, mix of patients, threshold. I played all four, solved the open tasks with my own numbers, and found the explanations in line with the figures shown afterwards. The missing label before the button in experiments 1 and 3 is rated under coherence."
+    },
+    {
+      "artifact": "case",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Starts from the choice between two scores and asks for the learner's own choice before any number appears. Order, size, use and decision follow in the sequence of the explainer, each with numbers of the article and a check question. The step from risks that are 5 points too high to a hidden threshold of 15 per cent (191 against 206 men, 27 events each) lets the learner find the consequence alone. Missing for a 4: the result on calibration is only told, there is no plot to read (finding)."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "The ten core questions lead from the meaning of a coefficient (Q1, Q2) through calculations (Q3, Q5, Q8) to decisions (Q7, Q9, Q10). Hints of the numerical questions give the first step and leave the rest, for example the nine pairs in Q3 or the 45 and 205 people in Q8. The explanations show the whole calculation. All 5 numerical answers and 17 typical slips agree with my own calculation."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Every task follows a worked step with the same pattern. Support falls from three tasks with three gaps each to free code in task 4, then a report in own words, then own data. Each step ends with a sentence on what the number means. Missing for a 4: the bootstrap appears in R only inside the long script for own data, without a guided step and without help in reading its output (finding)."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "rating": 2,
+      "reason": "Contrasting hospitals, a named pitfall ('Success looks like failure') and check questions on typical errors are good. In 'Size', however, words and picture work against each other: the word slope stands directly above a line that is half as steep as the diagonal, while the calibration slope is 0.87. The text does not name or resolve this misreading, explains the plot in one sentence, and never shows the pattern of a wrong spread next to that of a wrong average. This has to change before a learner sees it (serious finding)."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "The controls stay locked until the learner has predicted, the wrong options are plausible, and the figure and table then show two states side by side. The explanations resolve errors that the tutor briefing lists, for example that a good average hides a wrong spread, or that a lower C means a worse model. Missing for a 4: the setting 'new intercept and slope' is never needed, so the two repairs are not contrasted (finding)."
+    },
+    {
+      "artifact": "case",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "The check questions aim at two typical errors: that C explains how many people are selected, and that a threshold falls because the formula is better. The same threshold in two formulas is a strong contrast, and women and men are compared. Facts and interpretation are kept apart: 'Neither text names a single study.' No picture complements the words (finding)."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Recall with new cases from asthma to melanoma, options of similar length (9 to 16 words) so that the form gives little away, a rating of confidence before the answer is marked, and five questions kept for later. One hint gives the answer away by signal words (Q11, finding). The reason given in Q4 is rated under assessment."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "The learner recalls the three steps before the start and predicts C in the later period and the fate of the small study before testing them. Age alone as a benchmark, risks before and after the correction, and a large against a small study are good contrasts. After 'Size', a curve that leaves the diagonal stands beside a slope 'close to 1' without an explanation; this belongs to the serious finding on the explainer and needs one sentence here."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "One case carries the text from the first table to the sentence for a methods section. I recalculated C 0.76 and 0.74, the slope 0.87, the four updated risks and all net benefits, and they agree everywhere. Headings join plain and technical names. Small breaks: 'optimism' and the slope of 0.87 appear without introduction, and one sentence on medicines contradicts the lesson of its paragraph (findings)."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "coherence",
+      "rating": 2,
+      "reason": "After the button, text, figure and table agree with toy.R in all twelve stored settings. Before the button, text and figure of experiments 1 and 3 describe different models: in experiment 1, the field for the group in question shows 50 readmitted patients, while the question expects 'Clearly fewer than 50'. The sentence that should explain this is in the file but is never displayed (serious finding)."
+    },
+    {
+      "artifact": "case",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Uses the three steps, the odds of 1/4 and the four unneeded treatments for one case in the same way as the explainer, and names the advice of the authors as the update that the explainer describes. The numbers in the check questions agree with the table and with statements C37, C39 and C50. 'Unnecessary' in place of 'unneeded' is the only change of words."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Terms and the order of the three steps agree with the explainer, and all 15 questions link to the section that teaches their content. New cases with new numbers avoid confusion with the hospitals. The reason in Q4 contradicts the first figure of the explainer; I rate this under assessment so that it counts once."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "The headings repeat order, size and use, the rule of four unneeded visits for one is that of the explainer, and each step uses the objects of the step before. The flat script runs from top to bottom in two seconds, and the numbers in the texts and explanations agree with my output or with the second route, except the upper limit of the slope (1.01 in place of 1.00). 'Published risks' in two texts of task 3 does not fit (findings)."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "Both figures have a text alternative with the points and the message. Lines differ by dashes and by filled or empty circles and carry their names, so colour is never the only carrier. Sentences have 11 words on average. A few phrases are ambiguous for readers whose first language is not English, such as 'at home' and 'accidents' in a text about hospitals, and the nurse is 'she' (finding)."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "I reached the explanation of experiment 1 with Tab, arrow, space and Enter only, and the focus moved to it. The figure has a text that changes with the state, the main results are announced, called groups are filled and others empty circles, and the comparison is dashed. In a narrow window, the right half of the figure has to be scrolled into view. Numbers with four digits are cut off in their fields (finding)."
+    },
+    {
+      "artifact": "case",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "The table names its rows and columns, C is translated into 77 of 100 pairs and net benefit into cases per 1,000 people, and NICE is introduced as the institute that writes the guidelines. Women and men are reported separately and in neutral words. The key sentence on net benefit compares with an imaginary formula and needs several readings (finding)."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "The only figure (Q4) has a text alternative with all five pairs of values, so the question can be solved without seeing it, and the text does not give the answer away. Options are short, units are stated, and the picture of the app shows keys for the answer and the confidence. I did not test the app itself with a screen reader."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "Both plots have a text alternative; the first gives the message and two values. They use points, a solid and a dashed line in black. Comments are short and explain each new function. Results such as [1] 0.7856 are printed without a name, which makes them hard to assign for beginners and with a screen reader (finding on the script for own data)."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "rating": 2,
+      "reason": "The questions use new cases, each has one defensible answer, and most wrong options come from real misunderstandings with a reason in the feedback. Q4 breaks this standard at an important place: feedback, second hint and explanation derive a calibration slope below 1 from a line that is flatter than the diagonal. The first figure of the explainer has an equally flat line with a slope of 0.87 and another repair. A learner who answers correctly takes a false rule home (serious finding). Q1 and Q11 need small changes (findings)."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "assessment",
+      "rating": 3,
+      "reason": "The four tasks have one defensible result each. All 7 expected values agree with the second route and with my run, and all 19 typical errors give exactly the value that their feedback assumes. Hints lead from the pattern to the line of code. Missing for a 4: the tasks only ask for calculations, while the judgement, for example whether the corrected risks are worth using, is given in the explanation."
+    },
+    {
+      "artifact": "package",
+      "criterion": "alignment",
+      "rating": 3,
+      "reason": "All four goals are observable, and each one is taught, practised and tested (see the table of goals). Nothing is tested that is not taught. The wishes are met: data.table, full comments, a flat script, named sources and open points; the longer duration is explained. Weak spots: in questions and tasks, developing a model is never the right choice, so G3 is tested from one side, and Q10 hardly tests its goal (findings)."
+    },
+    {
+      "artifact": "package",
+      "criterion": "focus",
+      "rating": 3,
+      "reason": "Exclusions such as survival times and trials are named with a reason, six follow-up topics continue the path sensibly, and boxes and the last script are marked as optional. The first session takes 74 minutes in place of 60 and the practice 45 in place of 30. The package says so and gives a reason, but a few repetitions could go (finding)."
+    },
+    {
+      "artifact": "package",
+      "criterion": "transfer",
+      "rating": 3,
+      "reason": "Six steps lead from the question to the report, two model texts show how to report the result, and the script for own data ran with other predictors, without a curve, with words as predictors and with a yes/no outcome. Two of five wrong entries end with a clear message, three with a raw error of R. The script only develops a model, although the package advises to test an existing one first, and some names and units of real articles are missing (findings)."
+    },
+    {
+      "artifact": "package",
+      "criterion": "self_regulation",
+      "rating": 3,
+      "reason": "The package asks for predictions in the explainer, the toy example, the case and the practice, for recall before the practice, and for confidence in the quiz. All 15 questions name a section to go back to, and five wait for the refresher. Missing for a 4: the answer noted at the start is not taken up again, and the R tasks name no section (finding)."
+    },
+    {
+      "artifact": "package",
+      "criterion": "tutoring",
+      "rating": 3,
+      "reason": "The briefing names eleven misunderstandings, eight of them with a question that reveals the error, five other explanations such as bathroom scales, the results of each experiment, likely difficulties for the quiz and the practice, and clear limits. I could teach from it tomorrow. Two questions that the texts provoke are missing: why the slope is 0.87 when the line is only half as steep, and when a new model is justified (finding)."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "rating": 2,
+      "reason": "All numbers are right: table, C of 0.76 and 0.74, O/E, slope 0.87, factor 0.41, updated risks, net benefits, both curves, 0.12 in the first box, 1,698 people and the answers of all checks. The definitions agree with S2, S3 and S4. Two sentences are false. The box on sample size says that pmsampsize calculates all four criteria, while S7 and the help page name three. The section on purpose says that taking medicines away would prevent nothing, while a systematic review finds a median of 21 per cent of readmissions related to drugs. Both have to change before a learner sees them."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "correctness",
+      "rating": 3,
+      "reason": "I played the four experiments and the three tasks in a browser and recalculated them: the 84 values of 12 states agree, and the explanations fit the numbers. States without a solution give a message. One sentence goes too far: in experiment 2, a new intercept is said to repair the size of the risks. The slope stays at 0.89, and the highest group has 34 per cent predicted and 30 observed. It repairs the average."
+    },
+    {
+      "artifact": "case",
+      "criterion": "correctness",
+      "rating": 2,
+      "reason": "All figures from Tables 4 and 5, the shift from 20 to 15 per cent, the 77 and 75 pairs and the 20 treatments are right. Three sentences around them are not: SCORE2 is described as a new intercept although each region also has its own slope, neither text is said to name a study although S14 has ten references, and QRISK3 is dated to December 2023 although the recommendation dates from May 2023."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "rating": 2,
+      "reason": "I solved all 15 questions before I opened the key. The seven choices and five numbers agree, no choice has a second defensible answer, and the slips are calculated correctly. The model answer and the second criterion of Q2 are wrong in substance: no doctor yet and a letter to the old address are consequences of the move, so they do not speak against the move as a cause."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "correctness",
+      "rating": 2,
+      "reason": "All expected values, all 19 typical slips and nearly all numbers in the texts agree with my own calculation, and the data can be rebuilt. The upper limit of the slope is 1.00 and not 1.01, at two places. The explanation of the task on age groups names an incomplete cause and a remedy that fails in these data: with a new coefficient for age, O/E at 40 to 49 is still 1.25."
+    },
+    {
+      "artifact": "package",
+      "criterion": "correctness",
+      "rating": 2,
+      "reason": "Goals, follow-up topics and open points agree with the parts, and the rule for deaths is right. Three statements have to change: QRISK as an example of competing risks (scope and tutor), the definition of a confounder, which also fits a consequence of the exposure, and the sign that the tutor gives for exchanged variables, a C below 0.5, while this mistake gives 0.57."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "rating": 2,
+      "reason": "I compared all 33 marked statements with their sources. 32 are supported as worded, with exact places and suitable texts, most of them guidance of 2019 to 2025. C28 turns a possibility into a fact. Two sentences without a statement number are contradicted by the evidence: the one on pmsampsize by S7 itself, the one on medicines by a systematic review. How the slope is calculated has no statement, although S6, step 9, supports it."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "evidence",
+      "rating": 3,
+      "reason": "The explanations rest on C5, C8, C11, C12, C19 and C22 to C24, which I found supported. What is missing for a 4: the sentence on the new intercept says more than C19, the texts do not say that the patients of the experiments are invented, and no text of the figure names the uncertainty of its numbers."
+    },
+    {
+      "artifact": "case",
+      "criterion": "evidence",
+      "rating": 2,
+      "reason": "The numbers rest on exact places in S12. Of 13 marked statements, C34, C39, C40 and C43 leave out a condition or point to a place that does not carry them. The lower threshold of 2014 was disputed. S14, the package's own source, reports this in its discussion, and the case shows the reasons of NICE only."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "evidence",
+      "rating": 3,
+      "reason": "The keys of 14 questions rest on statements that I found supported, and the explanations keep to them. Q2 refers to C2 and C3, which do not support the reasons in its model answer. Q1 and Q2 work with confounding, for which the package has no statement and no source, although S8 defines it in its introduction."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "evidence",
+      "rating": 3,
+      "reason": "C45, C46 and C48 are supported, the origin of the data is exact, and my rebuild gives identical files. C47 and the description of the data say that values beyond five standard deviations are missing. This holds for the biomarkers, while the file for 1999 to 2008 contains a body mass index of 130.2."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "Order, size and use are kept apart, and conditions stand where they matter: thresholds before the analysis, no refitting in an external validation, an update judged in the patients from whom it comes, and success that looks like failure. The last section says that 75 readmissions leave all numbers uncertain. The sentence that derives the threshold speaks of the share among all called patients instead of the risk of each one."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The model behind the figure follows the usual definitions: ties count one half, the new intercept comes from a logistic regression with an offset, the slope from a regression on the log odds, and a risk equal to the threshold counts as called. Experiment 3 treats case mix correctly. The uncertainty is named only in the explainer, which comes before."
+    },
+    {
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The case separates the net benefit from the effect of statins and the threshold from the score, and the check on 15 and 20 per cent is a very good use of Table 5. Missing values, short follow-up, treatment during the study and other countries are named as limits. The restriction to ages 35 to 74 stands above the table and is missing in the introduction."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The questions say how to treat ties and per how many people to count. Q9 and Q13 test conditions that are often ignored, the range of thresholds and the case mix, and Q14 gives a correct idea of the imprecision of a small test. The right option of Q1 lacks the condition that the other predictors are equal."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "Missing values, weights, the test in the own data and the invented rule for the threshold are named in the texts or in the open points. The main results have intervals, and the last check asks for a limit. The averaged calibration plot for own data shows overfitting reliably in 40 small samples of mine. The line on the sample size and the comparison at a threshold of 5 per cent leave out a condition."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "rating": 3,
+      "reason": "toy.R runs from top to bottom in an empty session, needs only data.table and reproduces all 84 reference values. Each of the ten steps has a comment with its reason, also the small number against rounding errors. The page loads nothing from outside and keeps the model apart from the drawing. Steps 7 to 10 use options of merge() and melt() that the comments do not explain, which is demanding for a learner."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "rating": 3,
+      "reason": "The 14 steps with the solutions in place ran in order in an empty session, with the same output as in the results. The script for own data ran alone in 22 seconds, with tables of mine that contain words, empty cells, missing outcomes, TRUE and FALSE or yes and no, and with 24 random tables of 60 to 150 people. It uses no other files or addresses. Categories stored as numbers pass without a word, and quoted intervals have no visible origin."
+    },
+    {
+      "artifact": "package",
+      "criterion": "depth",
+      "rating": 3,
+      "reason": "The learner sees why C falls among similar patients, why overfitting makes risks too extreme, what a new intercept can and cannot do, and why the threshold weighs benefit and harm, each with numbers. Limits are shown with examples: small study, age groups, success that looks like failure. Neighbouring methods are named as follow-up topics. Penalised regression and cross-validation, which the learner will meet in articles, are missing in the explainer."
+    },
+    {
+      "artifact": "package",
+      "criterion": "responsibility",
+      "rating": 3,
+      "reason": "The data are public, the terms in data.json agree with the agreement of the agency (statistics only, no identification, no linking, no research on the protection), and the text repeats them. Figures are the author's own, the wording is independent of the sources, and invented rules are marked as such in the practice. The case takes over the judgement that statins were safe and cost-effective at this risk almost in its own voice, see the finding on the dispute."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "serious",
+      "finding": "Experiment 1 (\"A small study\"), before the prediction. The text describes the model of a small study: 1,000 new patients, 150 readmitted, as many as expected. The question is how many of the 100 patients with a predicted risk of 50 per cent are readmitted. The figure below fits every word of this text (1,000 patients, 150 readmitted, O/E 1.00) and shows 50 of 100, in the plot and in the entry field. It is the university hospital, and nothing on the screen says so, because the legend stays hidden until the button is pressed. Whoever reads the figure predicts \"About 50\" and is then told \"Only 31\". The learner has read the figure correctly and is marked wrong, and the prediction no longer tests the idea of overfitting. In experiment 2, the figure does show the hospital of the text, so the learner cannot rely on a rule. The author wrote the missing sentence: `still` in EXPERIMENTS (\"Until you press the button, the figure shows the model of the university hospital.\"). No line of index.html uses it. The same holds for experiment 3, where it does no harm. Solution: in the function prediction(entry, state), put `...(entry.still ? [element(\"p\", {}, entry.still)] : []),` in front of the fieldset. I tried this in a copy, and both sentences appear. It would help to show the legend \"University hospital\" before the button is pressed as well.",
+      "resolution": "Changed for this and all future toy examples: until the learner has predicted, a sentence above the question says which case the figure shows, and the legend names it (University hospital).",
+      "settled": false
+    },
+    {
+      "id": "F2",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"Size\", second check question: 27 of 191 men had an event (QRISK2, from 15 per cent on) and 27 of 206 (Framingham, from 20 per cent on). The comparison itself works, but I also did with these numbers what the explainer had just taught. 27 / 191 is 14 per cent, although everybody in this group has a predicted risk of 15 per cent or more, so QRISK2 seems to predict too much as well, against the paragraph above. And the net benefit of Framingham comes out as 27 - 179 / 4 = -17.75, worse than a statin for nobody, while the next section says only of women that Framingham had no benefit. The reason is that half of the patients were observed for less than 5.75 years. This follows only in the last section, without a link to these numbers, and survival times are outside the scope of the package. tutor.md knows the trap (\"Do not work it out from the table\"), but the learner does not see this. Solution: add to the answer: \"The 27 are the events that were seen during the study. Half of the patients were observed for less than six years, so this is no ten-year risk, and the numbers do not fit into the formula for the net benefit. The authors used a method that allows for this.\"",
+      "resolution": "Changed. The answer says that the 27 are the events seen during the study, that half of the patients were observed for less than six years, and that these numbers do not belong in the formula for the net benefit.",
+      "settled": false
+    },
+    {
+      "id": "F3",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"Use: net benefit\", table, column \"Readmitted without a call\". At the first reading, this means the patients who were not called and came back, that is, the missed ones. Read literally, the last row is wrong: if nobody is called, 75 patients are readmitted without a call, and the table says 0. The calculation in the last column settles what is meant (true positives), but this is the central table for G4, and the idea is new at this point. Solution: \"Calls\", \"Needed (patient would come back)\", \"Not needed\", \"Net benefit\". The practice speaks of needed and unneeded visits, so the words would then agree.",
+      "resolution": "Changed. The columns are called 'Needed: would come back' and 'Unneeded'.",
+      "settled": false
+    },
+    {
+      "id": "F4",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"Why models disappoint in new people\", check question at the end: \"why can the slope of 0.87 stay as it is?\" The number appears here for the first time. The section \"Size\" gives C and O/E for my hospital and no slope, so I went back to look for it. The question can also be read in two ways: why does the slope not change, or why does it not have to be corrected? The answer explains the first and then calls 0.87 \"slightly too extreme\", without saying why this is acceptable. Whether a new intercept is enough is the decision behind G3. Solution: state the slope in \"Size\". Ask: \"Does the slope of 0.87 change? Would you correct it as well?\" Answer: \"It stays, because a shift leaves the spread alone. A correction would move the highest risk from 29 to 26 per cent and change nobody's call, and with 75 readmissions the slope is uncertain (95% confidence interval 0.64 to 1.10).\" I calculated these numbers from the first table.",
+      "resolution": "Changed. The slope of 0.87 now stands in the section on size. The check asks what happens to C and slope and whether the slope should be corrected, and the answer gives the interval (0.64 to 1.10) and the effect of a correction.",
+      "settled": false
+    },
+    {
+      "id": "F5",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Task \"the small study in new people\", text and first hint: \"The steps 'New people' and 'Size' show the pattern.\" No heading of the practice is called \"New people\". The second block under \"Order\" is meant. Its name `new-people` stands only in the R Markdown file, and the application shows the block without a name (results/app/practice-4.png). The nearest heading is \"Task: order in new people\", which uses concordance() and no predict(), so it does not help with line 1. This happens in the only task in which the learner writes the code alone. Solution: give the block its own heading \"New people\" in front of \"Now the later period\", or write \"the second step under 'Order'\" in the task and in the hint.",
+      "resolution": "Changed. The step has its own heading, 'New people'.",
+      "settled": false
+    },
+    {
+      "id": "F6",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Explanation of the last task: \"39 per 1,000 people compared with 41 for the first model\". The step \"Use\" had shown 48 for the same model at the same threshold. The difference arises because the table `everything` holds only the 12,214 people without any missing value, of whom fewer died (14.7 against 15.6 per cent), and the text does not say so. Then \"98 compared with 108\" at a threshold of 5 per cent stands without the strategy that the package itself calls decisive: a visit to everyone brings 102 in these people. The small model therefore does worse than no model at all, and the learner may take home the opposite, that overfitting hardly matters for the use. Solution: \"Among these 12,214 people, ... At 5 per cent, the small model reaches 98, less than a visit to everyone with 102, while the first model reaches 108.\"",
+      "resolution": "Changed. The explanation says that the table holds 12,214 people without any missing value, and gives the first model for the same people.",
+      "settled": false
+    },
+    {
+      "id": "F7",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"Why models disappoint in new people\", \"What helps\": \"a new intercept multiplies all odds by 0.41\". The text says what this achieves (75 expected readmissions) and not where the number comes from. With an O/E of 0.5, I expected 0.5. The four new risks follow without one worked step, and with the printed 0.41 I get 12.0 and 29.1 per cent in place of 12.1 and 29.2. Solution: one sentence and one example, such as \"A regression that estimates only the intercept finds this factor, 0.412. It is smaller than O/E, because halving the odds lowers a high risk by less than half. Example: 50 per cent has odds of 1, the new odds are 0.412, and the new risk is 0.412 / 1.412 = 29.2 per cent.\"",
+      "resolution": "Changed. The text says that a regression finds the factor 0.412 and works out one risk: 25 per cent, odds 1/3, times 0.412, 12.1 per cent.",
+      "settled": false
+    },
+    {
+      "id": "F8",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "Section \"Why models disappoint in new people\": ten statements with a source stand in about 300 words before the first question (overfitting, performance in the own data, bootstrap, random split, ten outcomes per variable, external validation, loss of C, change of the average, EuroSCORE, four ways of updating). The sentence on the bootstrap packs several operations into one. It does not say what is compared (the performance) or from what the difference is subtracted, so I read it twice. The only check question asks about the intercept, and nothing in the explainer tests whether overfitting was understood. Solution: end the first part with a question of its own, for example \"A team reports a C of 0.85 in the 300 patients from whom its model has learnt. What do you ask?\" Write the bootstrap as three steps: draw a sample and repeat the development; measure C of this model in its sample and in the original data; the average difference is the optimism, subtract it from the C in the own data.",
+      "resolution": "Changed. The bootstrap stands in three steps, optimism is defined there, and an example with numbers follows. A check on overfitting comes before the part on other people.",
+      "settled": false
+    },
+    {
+      "id": "F9",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"Size\", \"Spread\": below 1, the risks are \"too high for people at high risk, too low for people at low risk\". In my hospital, the slope is 0.87, and the lowest group has 5 per cent predicted and 2.5 observed, so its risk is too high as well. The plot right below shows this for all four groups, and the toy example shows it again if one enters the numbers of the own hospital. The rule holds when the average is right. Solution: add \"if the average is right\" to the sentence. The first check question after it already uses this condition.",
+      "resolution": "Changed. The pattern is described with a second model whose points cross the diagonal, and the first figure has a panel for each error.",
+      "settled": false
+    },
+    {
+      "id": "F10",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Three small gaps. (1) \"Correct for optimism\" in step 5 of \"From the question to the model\" uses a word that the explainer never introduces, and Q14 and the practice use it again. (2) \"Impute missing values\" in step 3 has no explanation, although package.json promises that the package says when imputation is needed. (3) EuroSCORE: observed mortality falls, and the predicted risk rises from 5.6 to 7.6 per cent although the formula is the same. I stopped here, because no reason is given. Solution: name the optimism where the bootstrap is explained. Write \"If many people have missing values, fill these in with plausible ones (imputation)\". Add half a sentence on why the same formula gives higher risks, for example older or sicker patients, if the source says so.",
+      "resolution": "Changed. Optimism is defined with the bootstrap, imputation is explained in half a sentence, and EuroSCORE has its reason (older patients).",
+      "settled": false
+    },
+    {
+      "id": "F11",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Step \"Size\": the interval of O/E (0.82 to 0.89) stands in the text, and no line of code calculates it. The same holds for the intervals of O/E by age in the second task and of the gain in net benefit in the third. The report at the end uses the interval, and the learner wants to write such a sentence at work, so this is a missing step. The script for own data does not contain it either. Solution: add `new[, sum(died) / sum(risk) * exp(c(-1.96, 1.96) * sqrt((1 - mean(died)) / sum(died)))]` with the comment that the standard error belongs to the logarithm of O/E. I ran this line, and it gives 0.818 to 0.887.",
+      "resolution": "Changed. The step calculates the interval of O/E with a commented line, and the solutions of the tasks print the other intervals. Two explanations name second_route.R as the place of their numbers. A comment says that 500 repetitions are recommended for an article (S1).",
+      "settled": false
+    },
+    {
+      "id": "F12",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Two sentences needed a second reading. (1) Section \"Use\": the sentence that QRISK2 \"did as well in men as a formula that finds five more cases\" than Framingham. Three formulas seem to be compared. Solution: put the difference first: \"In men, the net benefit of QRISK2 was 5 per 1,000 higher than that of Framingham. This is as good as finding five more cases among 1,000 men without one more unnecessary treatment.\" (2) Section \"What the institute decided\": \"Neither text names a single study.\" I did not see why this matters. Solution: say it: \"Neither text names a single study, so it stays open whether the test by Collins and Altman played a part.\"",
+      "resolution": "Changed as proposed: the difference in net benefit comes first, then the five cases. The sentence on the studies says why it matters.",
+      "settled": false
+    },
+    {
+      "id": "F13",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "The sign := is used from the second step on and needed in the last task. The practice never explains it. Only the optional script of the toy example does (\"adds a column\"). The prerequisites also promise that the grammar of data.table is explained before it is needed. The sentence on table[rows, columns, by] stands below the first step, which already uses this grammar, and the application opens the text only when the step has run. The learner is still learning to code and wants every step explained. Solution: move this sentence above the first step, and add to the comment of the second step: \":= adds a column to the table\".",
+      "resolution": "Changed. The grammar of data.table stands before the first step, and the first comment with the sign := explains it.",
+      "settled": false
+    },
+    {
+      "id": "F14",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Note below the figure: \"Full circle: the group is called. Empty circle: it is not called.\" The circles of the comparison are always empty. In experiment 1, the grey circles of the university hospital at 25 and 50 per cent are empty, although both groups are called. Solution: \"Blue circles: full means called, empty means not called. Grey circles show the comparison.\" A detail of the table: in both first challenges, the calibration slope reads \"none\". \"Cannot be estimated\" would tell the learner that nothing is broken.",
+      "resolution": "Changed: the note speaks of blue circles, and says that grey ones show the comparison.",
+      "settled": false
+    },
+    {
+      "id": "F15",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "The option \"New intercept and slope\" is always offered, and no experiment or challenge uses it. \"The slope corrects the spread\" is a part of G3 that the toy example could make visible, and the explainer only states it. Solution: add to the explanation of experiment 1: \"Now choose the new intercept: nothing changes, because the average is right. Then choose intercept and slope.\" I tried it: the slope goes from 0.42 to 1.00, the net benefit from 8.8 to 13.8, and C stays at 0.61. tutor.md holds a similar task, which the learner meets only after asking for it.",
+      "resolution": "Changed. The explanation of experiment 1 sends the learner to both updates and says what happens: a new intercept changes nothing, intercept and slope give 100 calls in place of 300, a net benefit of 13.8, and the same C of 0.61. The case is among the reference values.",
+      "settled": false
+    },
+    {
+      "id": "F16",
+      "reviewer": "learner",
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Q9: \"Its net benefit is much higher than that of a sample from everybody\". In a package on statistics, I first took \"sample\" for a statistical sample and read the question again. Solution: \"biopsy\" in the question, in the options' feedback and in the explanation. Q15: \"people with a predicted risk of at least 25 per cent\" does not say of what. Solution: name the outcome, for example the risk of having no protection against measles.",
+      "resolution": "Changed in both questions: biopsy, and the risk of having no protection against measles.",
+      "settled": false
+    },
+    {
+      "id": "F17",
+      "reviewer": "learner",
+      "artifact": "package",
+      "criterion": "pace",
+      "severity": "minor",
+      "finding": "The learner asked for about 60 minutes and about 30 for the practice. The package states 74 and 45, and I estimate 81 and 47. Each part keeps to its stated time. By my estimate, the first session is about a third longer than wanted and the practice more than half. The open points say this openly, in a sentence that I read twice (\"more than an hour and half an hour\"). Solution: write \"longer than the 60 and 30 minutes that you asked for\", and name a path that fits. Candidates: put the seven steps of \"From the question to the model\" into a closed box, since they are a list for looking things up; move Q5 to the refresher, because the toy example, the practice and Q12 train O/E as well; and end the practice after the third task, with the small study as a sitting of its own of about 12 minutes.",
+      "resolution": "Partly changed. The open point is reworded and names two places for a break, one after the first part of the practice (30 minutes). The steps of the development and the words in articles stand in closed boxes that can wait. The number of questions stays, because each goal needs at least two in the first session.",
+      "settled": false
+    },
+    {
+      "id": "F18",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "serious",
+      "finding": "Q4: feedback of the correct option, second hint and explanation. They teach the rule that a line flatter than the diagonal means a calibration slope below 1, and that 'such a flat line' is typical of too many predictors. The rule is false. The slope is estimated on the log odds, the line is drawn on the scale of the risks, and a wrong average alone also gives a flat line. Evidence: the line in Q4 and the line of 'your hospital' in the explainer are equally steep (0.50 each), but the slopes are 0.47 (with groups of equal size) and 0.87, and the repairs differ (coefficients against intercept). In the toy example, 1,000 patients in each group with 19, 39, 109 and 269 readmitted give a line with a steepness of 0.56 and a slope of 1.00. Why it matters: whoever answers correctly sees only this rule, goes back to the explainer and finds an equally flat line that a new intercept repairs. In articles, this learner will diagnose overfitting where only the average is wrong (G2 and G3). The right criterion, the side of the diagonal, stands only in the feedback of a wrong option. Solution: correct option: 'Yes. The points cross the diagonal: low risks are too low, high ones too high. The calibration slope is below 1, here about 0.5.' Option 'too moderate': 'Then the points would lie below the diagonal at low risks and above it at high ones, with a slope above 1.' Hint 2: 'At which risks do the points lie above the diagonal, and at which below it?' Explanation: 'This pattern' in place of 'Such a flat line'.",
+      "resolution": "Changed. Explainer, quiz and briefing now say: if all points lie on one side of the diagonal, the average is wrong, and if they cross it, the spread is. The slope compares log odds, so nobody can read it from the steepness of the line. The hospital of the explainer is the example, with a line half as steep and a slope of 0.87.",
+      "settled": false
+    },
+    {
+      "id": "F19",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "severity": "serious",
+      "finding": "'Size: calibration', paragraphs 'Spread' and 'Picture' with the first figure. The word slope stands directly above a line that is half as steep as the diagonal, and the plot is explained in one sentence. The text says that the slope comes from a regression on the log odds, but not that it differs from the steepness of the line. The natural reading is a slope of 0.5. The value 0.87 then appears for the first time inside a check question of the next section. The definition adds to the confusion: below 1, low risks are 'too low', while in the picture all risks are too high. The puzzle returns in experiment 2 of the toy example (line 0.60, slope 0.89) and in the practice, where the curve leaves the diagonal above 10 per cent and the slope of 0.95 is called close to 1. Why it matters: the choice between a new intercept and a correction of the slope depends on telling two patterns apart, and only one of them is shown. This is the core of 'read a calibration plot' in G2, and the picture suggests the wrong repair. Solution: (1) Two small plots side by side. Average wrong: all points on one side of the diagonal, repair with the intercept. Spread wrong: the points cross the diagonal, repair with the slope. (2) Below the figure: 'Look first at the side of the diagonal on which the points lie. Whether the spread is wrong as well, the number of the slope tells. It compares log odds, so you cannot read it from the steepness of the line: in your hospital, it is 0.87.' (3) In the practice after the plot: 'The same shift of the log odds is half a point at a risk of 2 per cent and 4 to 6 points between 20 and 50 per cent. So a curve that leaves the diagonal can have a slope close to 1.'",
+      "resolution": "Changed. Explainer, quiz and briefing now say: if all points lie on one side of the diagonal, the average is wrong, and if they cross it, the spread is. The slope compares log odds, so nobody can read it from the steepness of the line. The hospital of the explainer is the example, with a line half as steep and a slope of 0.87.",
+      "settled": false
+    },
+    {
+      "id": "F20",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "coherence",
+      "severity": "serious",
+      "finding": "Experiments 1 and 3 before the button is pressed. The text describes the small study or the ward, but the figure, the results above it, the fields and the table still show the university hospital, and nothing says so. In experiment 1, the question is how many of the 100 patients with a predicted risk of 50 per cent are readmitted. The field for this group shows 50, the plot shows 50 per cent, the slope is 1.00, and the total of 150 fits the text. So the screen supports 'About 50', which is then marked as wrong. In experiment 3, the text names 500 and 500 patients and the fields show 400, 300, 200 and 100. The file contains a sentence for this purpose (`still` in EXPERIMENTS), but no function displays it. I searched the page in all experiments, and the pictures in results/toy confirm it. Readers of the text alternative meet the same wrong values. Why it matters: the prediction is the heart of these experiments, and a learner who works alone cannot know that the numbers belong to another model. Solution, tested in a copy without touching the shell: `before: { now: state({}), labels: [\"University hospital\"] }` in both experiments. Legend and head of the table then name the hospital. In addition, add the sentence of `still` to `text`, or let drawTask show it.",
+      "resolution": "Changed for this and all future toy examples: until the learner has predicted, a sentence above the question says which case the figure shows, and the legend names it (University hospital).",
+      "settled": false
+    },
+    {
+      "id": "F21",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "Script for own data. The explainer (step 2) and G3 say: look for a model that exists, test it, update it, and develop a new one only then. The script can only develop. A learner who reads articles on risk scores will often have a published formula and own patients, and no part shows the first line for this case, because the practice predicts from a glm object. Solution: a second script of about 20 lines, or a switch at the start, that writes the formula with the own column names, for example own[, risk := plogis(-9.24 + 0.0909 * age - 0.544 * (sex == \"women\") + 0.00905 * systolic + 0.203 * hba1c)], followed by C, O/E, slope, plot, net benefit and new intercept as in the practice. I tested this line with the later survey: C 0.774, O/E 0.85, slope 0.95, as in the practice.",
+      "resolution": "Changed. The script for own data has two parts now. Part 1 takes a published formula, tests it in the own data and updates it. Part 2 develops a model.",
+      "settled": false
+    },
+    {
+      "id": "F22",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "Section 'Your own data'. The bootstrap, which the explainer recommends and Q14 asks for, appears in R only inside this script of almost 150 lines, without a guided step. No text says how to read the output, and some results have no name: [1] 268 is the number of people that a new study needs, [1] -17.5 the net benefit for everyone. So the most demanding method meets the least support. Solution: after task 4, run the bootstrap once as a worked step with the 150 people of the small study. With your own script, this takes three seconds and corrects C from 0.85 to 0.79 and the slope from 1.00 to 0.68; the new people showed 0.75 and 0.56. The learner sees that the warning was available before the first new patient. Print results with names, such as c(people_needed = ...), and add four sentences on how to read and report them.",
+      "resolution": "Changed. A new step corrects the small study with the bootstrap before the learner tests it in new people. The script prints its results with names, and comments say how to read them.",
+      "settled": false
+    },
+    {
+      "id": "F23",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "G3 asks the learner to choose between testing, updating and developing a model. In the explainer, the toy example, the practice and Q7, the right answer is always to keep the model and update it. The case holds the counter-example, a score newly developed from British records that replaced the older one, but the text uses it only to recommend an update. The explainer gives no criterion beyond 'With enough people'. So a learner can answer by habit. Solution: a small table in 'What helps'. Average wrong: new intercept. Spread wrong: slope. Order clearly worse although the patients differ as much as before: estimate the coefficients again or add predictors, if there are enough outcomes. No usable model, or its predictors are not known at the moment of the decision: develop one, with a planned size. Then use the case: 'What spoke for a new score here, and what for an adapted Framingham?' Add one question to the refresher in which an intercept is not enough, for example 4,000 patients with 700 outcomes, C 0.58 against 0.77 at the place of development, slope 0.4.",
+      "resolution": "Changed. The explainer has a table with four findings and the step that fits, a check in the real-world example weighs a new score against an adapted one, and the refresher has a new question in which an intercept is not enough (Q16).",
+      "settled": false
+    },
+    {
+      "id": "F24",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "'Why models disappoint in new people'. Two central steps are given as results that the learner cannot follow. The bootstrap is described in one sentence of 34 words without a number. The new intercept 'multiplies all odds by 0.41', and the updated risks simply appear. The learner has asked for steps that can be followed directly. Solution: bootstrap: 'In a study of 150 people, C was 0.85. In 200 repetitions, the new models did better by 0.06 in their own sample than in the original data. The corrected C is 0.79.' (These are the numbers of your script for the small study of the practice.) Intercept: 'A risk of 25 per cent has odds of 1/3. Times 0.41, this is 0.137, a risk of 12 per cent.'",
+      "resolution": "Changed. The bootstrap stands in three steps, optimism is defined there, and an example with numbers follows. A check on overfitting comes before the part on other people. Changed. The text says that a regression finds the factor 0.412 and works out one risk: 25 per cent, odds 1/3, times 0.412, 12.1 per cent.",
+      "settled": false
+    },
+    {
+      "id": "F25",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Three things appear before they are introduced or stay unanswered. (1) Step 5 says 'Correct for optimism', but the explainer never says that optimism is the average difference found by the bootstrap. The word returns in the right option of Q14, in Q6, in the tasks and in the script. (2) 'Both hospitals have tried it' comes before the second hospital is mentioned. (3) The check question asks why the slope of 0.87 'can stay as it is'. The answer says that it does not change and is slightly too extreme, but gives no reason for leaving it. Solution: add '(the optimism)' after 'average difference'; introduce your hospital in the first paragraph; complete the answer: with 75 readmissions, the 95% confidence interval of the slope runs from 0.64 to 1.10, and correcting it would move no group across the threshold.",
+      "resolution": "Changed. Optimism is defined, both hospitals are introduced before the table, and the check gives the reason for leaving the slope.",
+      "settled": false
+    },
+    {
+      "id": "F26",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "'What a prediction model is for': 'Taking medicines away would prevent nothing.' The paragraph teaches that a model does not tell what a change would bring, and this sentence claims to know it. The claim is also doubtful, because side effects of medicines lead to some readmissions. The learner may replace one unfounded conclusion by the opposite one. The answer on walking frames does it right. Solution: 'Whether fewer medicines would prevent a readmission, the model cannot tell.'",
+      "resolution": "Changed. The text says that the reason may be the illnesses, the medicines, or both, and that the model cannot tell whether fewer medicines would help.",
+      "settled": false
+    },
+    {
+      "id": "F27",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "'Use: net benefit', first paragraph: 'one in five called patients has to be at risk'. This describes the average of all called patients, but a threshold applies to each single one. The average as a rule leads to a worse decision: in your hospital, one could call the top group and 67 patients of the third group. One in five of them would come back, and the net benefit would be 0 in place of 6.25. 'At risk' is also unclear, because everybody has a risk. Solution: 'So a call is worthwhile for a patient whose risk is at least one in five: the threshold is 20 per cent.'",
+      "resolution": "Changed. The text speaks of the risk of a single patient: a call is worthwhile if the risk is at least one in five.",
+      "settled": false
+    },
+    {
+      "id": "F28",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "The learner reads articles that develop or test risk scores, and some names in them are missing here: calibration in the large or calibration intercept (here 'average'), case mix, and recalibration (only in the marking of Q7). Articles usually report net benefit as a share of all people, so 6.25 per 1,000 patients stands as 0.00625 on the axis. The statements behind C22 and C49 use shares, the explainer does not mention them. Solution: a table of five or six rows at the end of the explainer: the word of this package, the word in articles, and the unit.",
+      "resolution": "Changed. A closed box lists the words of this package beside those of articles, among them calibration in the large, recalibration and case mix, and says that articles give the net benefit as a share of all people.",
+      "settled": false
+    },
+    {
+      "id": "F29",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "Script for own data. Categories that are stored as numbers, a common case in survey data, enter the model as one number, without any message. I tested body mass index in four classes coded 1 to 4: the script returns a single coefficient (-0.027). The comments cover words and codes for missing answers only. Solution: where words are treated, add 'Categories stored as numbers have to become words, for example own[, region := as.character(region)]'. Three wrong entries that a beginner will make end with a raw error: a word in my_curves ('non-numeric argument to binary operator'), a misspelt predictor ('object not found'), and a name with a space ('unexpected symbol'). A stopifnot() with a clear text for each, for example my_predictors %in% names(own), would help.",
+      "resolution": "Changed. A comment shows how such codes become words.",
+      "settled": false
+    },
+    {
+      "id": "F30",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "'Size'. The result that decides the case, risks about 5 points too high at almost every age, is only told. So the learner never reads a published calibration plot, although G2 asks for this and the article is open. Solution: link to the figures of the article that statement C38 cites and ask one question, for example 'On which side of the diagonal does Framingham lie in men, and where does QRISK2 leave it?', or add a small sketch with a text alternative.",
+      "resolution": "Changed. A check sends the learner to Figure 1 of the open article with a question on both formulas.",
+      "settled": false
+    },
+    {
+      "id": "F31",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "The setting 'New intercept and slope' is never needed in the experiments or the open tasks, so the learner does not see when an intercept is not enough. The contrast is one click away: after experiment 1, a new intercept changes nothing (net benefit 8.8), while intercept and slope reduce the calls from 300 to 100 and raise the net benefit to 13.8. Solution: end the explanation of experiment 1 with 'Try both updates below the figure. Which one helps, and why?' and give the answer in one sentence, or make it an open task.",
+      "resolution": "Changed. The explanation of experiment 1 sends the learner to both updates and says what happens: a new intercept changes nothing, intercept and slope give 100 calls in place of 300, a net benefit of 13.8, and the same C of 0.61. The case is among the reference values.",
+      "settled": false
+    },
+    {
+      "id": "F32",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q1, correct option. A positive coefficient means a higher predicted risk than for a child who is the same in the other predictors. The option leaves this out, so a reader who works with regression can object that no option follows strictly. Solution: 'Children given antibiotics have a higher predicted risk than otherwise equal children, whatever the reason.'",
+      "resolution": "Changed. The right option compares children who are otherwise equal.",
+      "settled": false
+    },
+    {
+      "id": "F33",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q11, second hint. It tells the learner to look for 'would', 'because' and 'if'. Each wrong option contains one of these words and the right one none, so the hint gives the answer without any thought about causes. Solution: 'For which questions would you have to know what happens after a change, or why something happens?'",
+      "resolution": "Changed as proposed. The hint asks for which questions one would have to know what happens after a change.",
+      "settled": false
+    },
+    {
+      "id": "F34",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "Q10 is listed under G4, but two of its four points concern calibration and only one concerns net benefit. An answer that never mentions net benefit reaches three of four points and looks like success in G4. Solution: one point for calibration with its reason and two for net benefit at the own threshold compared with everyone and nobody, or list the question under G2.",
+      "resolution": "Changed: one point for calibration, two for the net benefit at the own threshold, one for whether the test applies.",
+      "settled": false
+    },
+    {
+      "id": "F35",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "'Use', first sentence (31 words): QRISK2 did as well 'as a formula that finds five more cases' than Framingham. The comparison with an imaginary formula needs several readings, above all for readers whose first language is not English. Solution: 'At a threshold of 20 per cent, the net benefit of QRISK2 in men was 5 per 1,000 higher than that of Framingham. This is as good as finding five more cases without a single additional unnecessary treatment.'",
+      "resolution": "Changed as proposed: the difference in net benefit comes first, then the five cases.",
+      "settled": false
+    },
+    {
+      "id": "F36",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "Some phrases are ambiguous for readers whose first language is not English. 'As well as at home': discharged patients are at home, so better 'as in the university hospital'. 'Learns the accidents of its data': better 'chance patterns'. 'Three looks belong together': better 'Look at three things'. The nurse is 'she' without a reason; 'but there is no time to call everyone' avoids this. In the follow-up topics (package.json), 'people with little education' is more precise as 'people with few years of schooling'.",
+      "resolution": "Changed in all five places.",
+      "settled": false
+    },
+    {
+      "id": "F37",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "tutor.md does not prepare for two likely questions: 'Why is the slope 0.87 if the line is only half as steep as the diagonal?' and 'When may I develop a new model?' Three of the eleven misunderstandings (new intercept, net benefit, machine learning) have no question that reveals them. Solution: add both points, for example 'Ask on which side of the diagonal the points lie. The slope compares log odds and cannot be read from the steepness of the line', and one question each, such as 'What can still be wrong when O/E is exactly 1?'",
+      "resolution": "Changed. The briefing covers both questions, and the three misunderstandings have a question.",
+      "settled": false
+    },
+    {
+      "id": "F38",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "self_regulation",
+      "severity": "minor",
+      "finding": "The explainer asks the learner to note an answer at the start. 'Back to the nurse' gives the solution but does not send the learner back to the note. The R tasks show their goal but no section to go back to, while all 15 quiz questions name one. Solution: 'Compare this with your note. Which of the three steps was missing?' at the end, and a link to the section in the explanation of each task.",
+      "resolution": "Changed. The end of the explainer sends the learner back to the note, and the explanation of each task names the section to read again.",
+      "settled": false
+    },
+    {
+      "id": "F39",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "focus",
+      "severity": "minor",
+      "finding": "The learner asked for about 60 and 30 minutes, the package takes 74 and 45. It says so openly and gives a reason, so this alone is no obstacle. Some repetitions could go without loss for a goal: Q1 and Q2 test the same idea in a row, and Q11 tests it a third time; O/E is calculated in the explainer, in task 2, in Q5 and in Q12; the pair count with outer() in the practice repeats step 2 of toy.R. Solution: move Q1 to the refresher in place of Q11, exchange Q5 and the shorter Q12, and mark the pair count as optional.",
+      "resolution": "Partly changed. The open point is reworded and names two places for a break, one after the first part of the practice (30 minutes). The steps of the development and the words in articles stand in closed boxes that can wait. The number of questions stays, because each goal needs at least two in the first session.",
+      "settled": false
+    },
+    {
+      "id": "F40",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Task 3: the first hint and the last feedback speak of 'published risks'. This model was never published, and the text calls it the model as it was developed. A beginner may look for another column. Solution: 'the risks before the correction', as in the other feedback of this task.",
+      "resolution": "Changed: 'the risks before the correction'.",
+      "settled": false
+    },
+    {
+      "id": "F41",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Text after 'Size' and the model report: the 95% confidence interval of the slope is given as 0.90 to 1.01. The exact upper limit is 1.0049, so two decimals give 1.00. The output shows 1.005, and the text has rounded this number a second time. The learner compares output and text and copies the style of the report. Solution: 0.90 to 1.00 in both places.",
+      "resolution": "Changed: 0.90 to 1.00 in both places.",
+      "settled": false
+    },
+    {
+      "id": "F42",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "focus",
+      "severity": "minor",
+      "finding": "toy.R: steps 1 to 5 recalculate the explainer and are a good example for a beginner. Steps 6 to 10, 94 of 152 lines with loops, merge() and melt(), only reproduce the stored values of the figure. Nothing says that a learner can stop before them. Solution: say so in the heading of step 6, for example 'optional: check of the figure', or move these steps to a file of their own.",
+      "resolution": "Changed. The heading of step 6 says that the rest is optional, and a comment says what it is for.",
+      "settled": false
+    },
+    {
+      "id": "F43",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "The fields for patients accept up to 1,000, but in a window of 1,100 pixels they are 61 pixels wide and cut the fourth digit, so that 1000 can be taken for 100. Solution: a minimum width of about 5.2rem in .inputs, or a maximum of 999.",
+      "resolution": "Changed. The fields are wider and hold four digits.",
+      "settled": false
+    },
+    {
+      "id": "F44",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "Section 'Why models disappoint in new people', box 'How many people does a new model need?', last sentence. The text says that the R package pmsampsize calculates all four criteria. It calculates three. S7, the source of the box, says so itself: its passage on software excepts criterion B2, the mean error of the predicted risks, and names a web tool for it. The help page of pmsampsize also lists three criteria for yes/no outcomes. It matters at work: with an outcome in 30 per cent, 20 parameters and a Nagelkerke R2 of 0.5, the three criteria ask for 448 people at most and the missing one for 876 (my calculation; the formula reproduces the 461 people of the example in S7). In the example of the box, 1,698 stays the largest number. A learner who plans with the package alone would report four criteria and, in a case like this, recruit only half of the people needed. Solution: 'This is one of four criteria, and the largest number counts. The R package pmsampsize calculates three of them. For the fourth, the mean error of the risks, the authors name a web tool.' Support it with S7, Box 1 and the passage on software.",
+      "resolution": "Changed. The box and C20 say that pmsampsize calculates three of the four criteria, that the largest number counts, and that the authors name a web tool for the fourth. Checked with the section on software of S7 and the help page of the package.",
+      "settled": false
+    },
+    {
+      "id": "F45",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "Section 'What a prediction model is for', second paragraph: 'Taking medicines away would prevent nothing.' This is itself a statement about causes, it has no source, and it is wrong. A systematic review found that a median of 21 per cent of readmissions are related to drugs, and a median of 69 per cent of these preventable (El Morabet and colleagues, 2018, PubMed 29468640). The sentence before says that a coefficient does not tell what a change would bring, and the example then claims to know it. The learner takes away 'not shown by the model, so without effect', the mirror image of the mistake that goal G1 warns about. S8 uses medication and mortality as an example and says only that no conclusion is possible. Solution: 'Patients with ten medicines at discharge are readmitted more often. The reason may be their illnesses, the medicines, or both. Whether fewer medicines would prevent readmissions is another question, and the model does not answer it.' The check on walking frames in the same section does it right.",
+      "resolution": "Changed. The text says that the reason may be the illnesses, the medicines, or both, and that the model cannot tell whether fewer medicines would help.",
+      "settled": false
+    },
+    {
+      "id": "F46",
+      "reviewer": "method",
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "Q2, model answer, second criterion and second hint. Two of the three 'other reasons', no doctor yet and a letter to the old address, are consequences of the move. They lie on the way from the move to the missed appointment, so they say how a move causes it. With them, the colleague would be right in substance: a family that stays keeps its doctor and gets the letter. As a reason why the move may not be the cause, they fail. S8, Introduction, describes a confounder as something that influences both exposure and outcome; only 'a difficult situation that led to the move' fits. The second hint leads straight to the consequences, and tutor.md (Quiz, 'Families who moved') does the same. The learner is trained to take a mediator for an alternative explanation, on goal G1 and with a point for it. Solution: model answer 'A separation or the loss of work can lead both to a move and to missed appointments. Then a family that stays would miss them as well.' Give the second point for a common cause. Mention doctor and letter as ways in which a move may act, which would be better points of attack and need a study too. Hint: 'What could lead both to a move and to a missed appointment?'",
+      "resolution": "Changed. The question asks what could lie behind both the move and the missed vaccination. The model answer names a separation or the loss of a job, the rubric does not count reasons that follow from the move, and the explanation says what these are good for. Hint and briefing follow.",
+      "settled": false
+    },
+    {
+      "id": "F47",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "tasks.json, explanation of the task 'Right for everyone?'. It explains O/E of 1.34 at ages 40 to 49 with the uneven fall of mortality and says that it would help to estimate the coefficient of age again. I did this in the later period: O/E at 40 to 49 falls to 1.25 only, and at 60 to 69 it stays at 0.92. With all coefficients estimated again, the values are 1.25 and 0.92 as well. More than half of the error was there from the start: in the first survey, from which the model has learnt, O/E at 40 to 49 is already 1.19, because the model takes age as a straight line on the log odds. With a square of age, O/E is 1.01, 1.02, 1.00 and 0.99 in the four groups. The learner gets an incomplete cause and a remedy that fails, on goal G3, and cannot notice it. Solution: 'Two things come together. The model was too low for this group from the start (O/E 1.19 in the first survey), because it treats age as a straight line. And mortality fell less at this age than at 50 to 69. A new coefficient for age hardly helps (1.25). A curve does: with a square of age, O/E is 1.01.' The script for own data already uses such a square, so the text can point to it.",
+      "resolution": "Changed. The explanation names both reasons (O/E of 1.19 in the first survey because of the straight line, and mortality that fell less at this age) and says that a new coefficient for age hardly helps (1.25), while the square of age does (1.01). The second route calculates all of this.",
+      "settled": false
+    },
+    {
+      "id": "F48",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "practice.Rmd, text below the plot in the section 'Size', and the model answer of the check before 'Your own data': the 95% interval of the calibration slope is given as 0.90 to 1.01. The upper limit is 1.0049, so it is 1.00. The printed 1.005 was rounded a second time. The learner sees 1.005 in the own output and may copy the wrong limit. Solution: 0.90 to 1.00 at both places.",
+      "resolution": "Changed: 0.90 to 1.00 in both places.",
+      "settled": false
+    },
+    {
+      "id": "F49",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Section 'What stays open', last point: the four regions of SCORE2 are called a new intercept on the scale of a continent. Each region has two values for each sex, one that is added and one that multiplies on the scale of the model, so an intercept and a slope (for men -0.57 and 0.75 in low-risk countries, 0.58 and 0.83 in very high-risk ones, from the code of the R package RiskScorescvd). My calculation gives the 5.9 and 14.0 per cent of the article only with both. The learner has just learnt to keep average and spread apart. Solution: 'This is the update of the explainer, average and spread, on the scale of a continent.' Add the open point that only the summary of the article was read.",
+      "resolution": "Changed. The text no longer calls the regions of SCORE2 a new intercept. It says that the score was recalibrated and that this is an update. The open points say that only the summary was read.",
+      "settled": false
+    },
+    {
+      "id": "F50",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Section 'What the institute decided': 'Neither text names a single study.' This is wrong for S14. The article has ten references, among them a meta-analysis on the effect of statins and two systematic reviews on their side effects. What is true, and what the learner needs here: neither text refers to a study on the scores. Solution: 'Neither text refers to a validation of the scores, so it stays open what part the study of Collins and Altman played.'",
+      "resolution": "Changed: neither text names a study of the scores.",
+      "settled": false
+    },
+    {
+      "id": "F51",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Section 'What the institute decided', last sentence, with C43. First, the date: the text says that the guideline has named QRISK3 since December 2023. Recommendations 1.1.7, 1.6.7 and 1.6.8 carry the date May 2023, and the update page of NICE lists risk tools and statins for primary prevention under May 2023. The guideline of December 2023 took them over. Second, a condition is missing: the advice not to rule out a statin below 10 per cent holds if the person has an informed wish for it or the risk may be underestimated. Solution: 'In May 2023, NICE replaced QRISK2 by QRISK3 for people aged 25 to 84 and kept the 10 per cent. Below it, a statin remains possible if an informed person wants it or the score may be too low.'",
+      "resolution": "Changed. May 2023, with both conditions, in text and C43.",
+      "settled": false
+    },
+    {
+      "id": "F52",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Section 'What the institute decided'. The step from 20 to 10 per cent was disputed, and the case shows the reasons of NICE only, almost in its own voice ('which were safe and cost-effective at this risk as well'). S14, which the package cites for these reasons, reports in its discussion a wide debate about this step, with concerns about mass medication and about safety in healthy people. In June 2014, nine doctors and researchers, among them the president of the Royal College of Physicians, wrote to NICE against it (letter on nice.org.uk, Media/Default/News/NICE-statin-letter.pdf). A comment in the British Journal of General Practice of 2017 (67:40) reviews the evidence. The case teaches that a threshold is a judgement, so the dispute is the best example for it. Solution: one or two sentences with the opposing position and its source, 'NICE judged that' in front of safe and cost-effective, and the dispute among the open points.",
+      "resolution": "Changed. A paragraph gives the position of the nine signatories of the open letter of June 2014 (new source S23, statement C53), the text says that NICE judged the drug to be safe and cost-effective, and the check after it says that no validation can decide between the two sides.",
+      "settled": false
+    },
+    {
+      "id": "F53",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Section 'Use', with C39. The text says that Framingham had no benefit in women. The abstract of S12 and its box on what the study adds say that at the threshold of 20 per cent it had no clinical benefit in men or women. The reader will conclude that it had one in men, and loses the strongest result: with this formula, practices did no better at 20 per cent than without any. Solution: add the conclusion of the authors for men, with the abstract as place.",
+      "resolution": "Changed: no clinical benefit at this threshold in men or women, with the conclusions of the abstract as place.",
+      "settled": false
+    },
+    {
+      "id": "F54",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "C34 and C40. C34 and the introduction of the case say that both formulas were applied to two million patients aged 30 to 84. The NICE version of Framingham covers ages 35 to 74, and S12 uses it only there (Table 1, Table 4). C40 says that the missing cholesterol ratio was imputed and points to Methods, Results and Table 2. The Methods name only smoking status and body mass index as imputed; the ratio follows from the section 'Strengths and limitations of the study'. Solution: 'QRISK2 to all of them, and Framingham to those aged 35 to 74', and the right place for the imputation.",
+      "resolution": "Changed: QRISK2 at ages 30 to 84, Framingham at 35 to 74. C40 names the section on strengths and limitations.",
+      "settled": false
+    },
+    {
+      "id": "F55",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Section 'From the question to the model', step 4, with C28: selection one by one by p value 'gives worse predictions'. S6, step 8, says that such selection could lose valuable information, and that stepwise methods might lead to worse predictions. The text turns a possibility into a fact and moves it from one method to the other. Solution: 'can cost information and lead to worse predictions', also in C28. In the same round, give the sentence on how the slope is calculated a statement: S6, step 9, 'Binary outcomes', supports it.",
+      "resolution": "Changed in text and C28. The sentence on the calculation of the slope belongs to C8 with S6, step 9.",
+      "settled": false
+    },
+    {
+      "id": "F56",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Section 'Use: net benefit', first paragraph: 'So one in five called patients has to be at risk: the threshold is 20 per cent.' This describes the average among all who are called. A threshold concerns the risk of each patient. In the university hospital, calling the three upper groups fulfils the sentence (130 of 600 are readmitted, 22 per cent), and the net benefit falls from 50 to 12.5, because patients with a risk of 10 per cent are called too. Solution: 'Among patients with the same risk, this holds from a risk of one in five on: the threshold is 20 per cent.'",
+      "resolution": "Changed. The text speaks of the risk of a single patient: a call is worthwhile if the risk is at least one in five.",
+      "settled": false
+    },
+    {
+      "id": "F57",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "index.html, experiment 2, second paragraph of the explanation: 'A new intercept repairs the size of the risks.' It repairs the average. In this experiment, the slope stays at 0.89, and the highest group has 34 per cent predicted and 30 observed. tutor.md lists the same idea as a misunderstanding. Solution: 'A new intercept repairs the average. The spread stays as it is, here with a slope of 0.89.'",
+      "resolution": "Changed as proposed, with the slope of 0.89.",
+      "settled": false
+    },
+    {
+      "id": "F58",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "index.html, introduction. The texts of the figure do not say that the patients of the four experiments are invented, and none names the uncertainty. It is large: in experiment 2, the 95% interval of the net benefit of 12.5 runs from 1 to 24, and in the hospital of the explainer, 6.3 has an interval from -4 to 17 (my calculation). A learner who plays with these numbers may take differences of a few points for real. Solution: one sentence in the introduction, for example 'All patients are invented. In a real study of 1,000 patients, a net benefit of 12.5 could just as well be 1 or 24.'",
+      "resolution": "Changed. The introduction says that the patients are invented, and experiment 2 gives the interval of its net benefit (1 to 24).",
+      "settled": false
+    },
+    {
+      "id": "F59",
+      "reviewer": "method",
+      "artifact": "quiz",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Q1, right option: 'Children given antibiotics have a higher predicted risk, whatever the reason.' A coefficient of a model with several predictors compares children who are equal in all other predictors. Without this condition, the sentence does not follow from the model. The other options are clearly wrong, so the key is safe. Solution: 'Of two children who are otherwise alike, the one given antibiotics gets the higher predicted risk, whatever the reason.'",
+      "resolution": "Changed. The right option compares children who are otherwise equal.",
+      "settled": false
+    },
+    {
+      "id": "F60",
+      "reviewer": "method",
+      "artifact": "quiz",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Q1 (explanation) and Q2 work with confounding, and Q2 refers to C2 and C3 only. Neither statement supports the reasons in the model answer, and the package has no statement on confounding at all. Solution: a statement with S8, Introduction, as its place (influences both exposure and outcome), to which Q1, Q2 and the prerequisite 'Confounder' refer.",
+      "resolution": "Changed. The new statement C54 supports Q1, Q2 and the explanation of the word.",
+      "settled": false
+    },
+    {
+      "id": "F61",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "C47 and data.json ('preparation'): values further than five standard deviations from the mean are said to be missing. This holds for the biomarkers. Body mass index was left as it is: 66 values in the table for the later surveys lie beyond the limit, and the file for 1999 to 2008 contains a man with 130.2, 16 standard deviations above the mean. Body mass index is one of the nine predictors of the small study. Solution: write 'blood pressure and blood values' in both places and name the extreme value of the body mass index in data.json.",
+      "resolution": "Changed in C47 and in the notes on both files, with the largest body mass index of each.",
+      "settled": false
+    },
+    {
+      "id": "F62",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Script for own data, line on the number of people for a new study. It prints one number and does not say that this is one of four criteria. It also uses the explained variation in the own data, which is too good in small studies, just like C. In 200 samples of 150 people with nine predictors, the median is 315 people, while the whole survey gives 426. The comment advises an earlier study without giving this reason. Solution: add 'One of four criteria, and the largest number counts. In a small study, the number comes out too small, because the model explains too much in its own data.'",
+      "resolution": "Changed. The comment says that this is one of four criteria, that the largest number counts, and why the value of a small study is too low.",
+      "settled": false
+    },
+    {
+      "id": "F63",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "Script for own data: categories that are stored as numbers, such as region 1 to 6 or education 1 to 4, enter as a straight line, and neither a comment nor a check says so. In survey data, this is a frequent trap. In a table of mine with a region code, C was 0.78 with the code as a number and 0.83 with the code as a word, without any message. Solution: a comment beside the one on 999, for example 'Categories stored as numbers have to become words: own[, region := as.character(region)]'.",
+      "resolution": "Changed. A comment shows how such codes become words.",
+      "settled": false
+    },
+    {
+      "id": "F64",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "Practice and explanations quote numbers whose origin the learner cannot see: the interval of O/E (0.82 to 0.89), the interval of the gain (1.7 to 5.5) and the 400 other samples come from second_route.R, which neither text mentions. The explainer says that a report needs intervals, and the practice shows none for O/E. The 200 repetitions of the bootstrap have no reason either; S1 regards 200 as enough for a precise estimate and recommends at least 500. Solution: one commented line for the interval of O/E in the step 'Size', a sentence on where the other numbers come from, and a comment on the 200.",
+      "resolution": "Changed. The step calculates the interval of O/E with a commented line, and the solutions of the tasks print the other intervals. Two explanations name second_route.R as the place of their numbers. A comment says that 500 repetitions are recommended for an article (S1).",
+      "settled": false
+    },
+    {
+      "id": "F65",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "tasks.json, explanation of the task on the small study, last sentence: at a threshold of 5 per cent, the net benefit is 98 compared with 108 for the first model. The comparison that decides is missing. A visit to everyone brings 102 at this threshold (my calculation in the same 12,214 people), so the small model is worse than having no model. This is the rule of C24 and a stronger argument than the difference of ten. Solution: add the 102 and the conclusion.",
+      "resolution": "Changed. The explanation compares 98 with a visit to everyone (102) and with the first model (108).",
+      "settled": false
+    },
+    {
+      "id": "F66",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "package.json, scope, first excluded topic, and tutor.md, 'Limits': QRISK is given as an example of a score based on survival times and competing risks. QRISK uses survival times, but does not account for competing risks; Livingstone and colleagues (Lancet Healthy Longevity 2021) examined QRISK3 for this reason with and without them. SCORE2 does account for them (S16, abstract). Solution: 'QRISK is based on survival times, SCORE2 also on competing risks.'",
+      "resolution": "Changed in both places.",
+      "settled": false
+    },
+    {
+      "id": "F67",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "package.json, prerequisite 'Confounder': a variable that influences the outcome and goes along with the exposure. This also fits a consequence of the exposure, a mediator. It is the gap behind the serious finding on Q2. S8, Introduction, has the condition: it influences both. Solution: 'A variable that influences both the exposure and the outcome, so that the exposure seems to have an effect, or a real one is hidden. A consequence of the exposure is no confounder.'",
+      "resolution": "Changed as proposed.",
+      "settled": false
+    },
+    {
+      "id": "F68",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "tutor.md, 'R practice', first point: a C below 0.5 is explained with outcome and risk having changed places. This mistake gives 0.572, as tasks.json says and as I calculated, because the order of the pairs stays and only the ties change. The tutor would look for the wrong error. Solution: 'C of 0.57 in the first task: outcome and risk have changed places. C below 0.5: high values go along with fewer outcomes, for example because 0 and 1 are exchanged.'",
+      "resolution": "Changed as proposed.",
+      "settled": false
+    },
+    {
+      "id": "F69",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "depth",
+      "severity": "minor",
+      "finding": "Explainer, 'Why models disappoint in new people'. Under 'Prevent it' stands only the size of the study, and under 'Correct for it' only the bootstrap. The learner reads articles on risk scores and is likely to meet cross-validation and penalised regression there. S1 describes cross-validation as a method that often performs like the bootstrap. S3 names penalised regression against overfitting and warns that it is no miracle cure in small data. The follow-up topics name penalised regression, the explainer does not. Solution: one sentence on each, with these places.",
+      "resolution": "Changed. The box on the words in articles explains cross-validation (C55, S1) and penalised regression (C56, S3), each in one sentence.",
+      "settled": false
+    },
+    {
+      "id": "F70",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "sources.json. S7 is a key source and was read in part only; its passage on software, which contradicts the box on sample size, was missed. S14 was read in part as well; its discussion, which reports the dispute and refers to studies, was missed. S13 and S14 carry the position of NICE and the answer to the last check of the case, but 'key' is false for both. Solution: read S7 and S14 in full, set 'key' for S13 and S14, and correct the open point on texts that were read in part.",
+      "resolution": "Changed. S14 was gone through to its end in the PDF of the journal, S7 in the manuscript, whose formulas stand in a figure. S13 and S14 are key sources, and the open point says this.",
+      "settled": false
+    }
+  ]
+}
