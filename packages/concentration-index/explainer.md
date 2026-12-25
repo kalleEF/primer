@@ -107,10 +107,10 @@ Three other versions have the same size for both ways of counting, the mirror pr
 
 | Version | Formula | Example | [Mirror property]{C17} | [Largest size at the mean μ]{C58} | [Other names]{C10 C27 C30} |
 | :-- | :-- | --: | :-- | :-- | :-- |
-| Standard, C | see above | 0.200 | no | 1 − μ | relative index, RCI, CI |
+| Standard, C | see above | 0.200 | no | 1 − μ | relative index, RCI, CI |
 | Generalised, GC | C × μ | 0.080 | yes | μ(1 − μ) | absolute index, ACI, GCI, CIg |
 | Erreygers, E | 4 × GC | 0.320 | yes | 4μ(1 − μ) | corrected index, CIc |
-| Wagstaff, W | C / (1 − μ) | 0.333 | yes | 1 | normalised index, CIw |
+| Wagstaff, W | C / (1 − μ) | 0.333 | yes | 1 | normalised index, CIw |
 
 [E is four times GC, so that it ranges from −1 to 1.]{C15} It reaches 1 only at a mean of one half, when the richer half has every yes. [W divides C by its largest possible value and covers the range from −1 to 1 at every mean.]{C16} It also adds up both ways of counting: 0.200 for the screened and 0.133 for the unscreened give 0.333.
 

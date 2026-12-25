@@ -28,7 +28,7 @@ Do the same for Poland. Then compare the two countries in points and among peopl
 2. In points, Poland has 4.16 and Germany 1.76.
 3. Among people without a visit, the size is 4.16 / 45.0 = 0.092 in Poland and 1.76 / 35.4 = 0.050 in Germany.
 
-Poland comes first in every view, so this ranking needs no value judgement.
+Poland comes first in every view, so this ranking does not depend on a choice between them.
 :::
 
 Both values are positive: at the same need, people with higher incomes are more likely to see a specialist. [Among the countries that asked about 12 months, C lies between 0.005 in Denmark and 0.137 in Bulgaria.]{C44} [The 95 per cent intervals of Germany and Poland do not overlap,]{C62} so chance is a poor explanation for the gap. [The report found the advantage in 29 of 32 countries. A study for the year 2000 had found it in all OECD countries with data.]{C40}

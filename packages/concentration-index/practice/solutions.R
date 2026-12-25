@@ -62,4 +62,4 @@ views[, difference := second - first]
 # 62 sampled areas minus 29 strata.
 views[, margin := qt(0.975, df = 33) * standard_error]
 views[, `:=`(lower = difference - margin, upper = difference + margin)]
-views
+views[, .(view, first, second, percent, difference, lower, upper)]

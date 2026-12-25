@@ -268,7 +268,7 @@ views[, difference := ____]
 # 62 sampled areas minus 29 strata.
 views[, margin := ____]
 views[, `:=`(lower = difference - margin, upper = difference + margin)]
-views
+views[, .(view, first, second, percent, difference, lower, upper)]
 ```
 
 ## Your own data {#own-data}
