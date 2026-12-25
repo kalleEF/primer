@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "fca7b60f77227c75f23ff6ac5114a08429e20d484d6819f8c9c8a0941f0e98b9",
-      "approach": "I read changes.diff and the changed code in its place in toy/index.html. In Chrome, I walked through the earlier and the current version side by side: nine views, the start tab and the four experiments before and after the prediction, show the same texts and numbers. Then I tested the change itself in all four experiments. I switched the means that are taken out, changed a number, switched the register and went back to the experiment, and read the legend, the line above the figure and the table each time. I solved the three open tasks. I also searched the other parts of the package for texts that describe the labels. In package.json, only the version has changed. There were no earlier findings to decide on.",
-      "verdict": "The change does what it promises: a figure that I have changed is called 'Your setting' and no longer carries the name of the experiment, and switching the means that are taken out keeps both names, because both states change together. Nothing else differs from the version that was approved before. One side effect needs a small correction: in experiment 3, the comparison is called 'Without it', and the name that explained the 'it' disappears as soon as a value is changed. This is minor, so I approve the package.",
+      "content": "79b31e3a40f6804077177adc2249fdee9dd1a540c268e8cd9548d1e6486e504b",
+      "approach": "The change is small: a rule for the head of the table and two names in the toy example. I read changes.diff and the four experiments in the file, looked for the old names in all parts of the package, and played the four experiments and the three open tasks in Chrome at widths of 1,100, 360 and 320 pixels. In experiments 2 and 3, where the names have changed, I also changed a value, switched the means that are taken out, and went back. I tried an entry outside the range, and ran the R script of the toy example and the practice once. Then I decided on the earlier finding.",
+      "verdict": "The finding of the last round is solved: 'Without the campaign' and 'The old cars' say on their own what my numbers are compared with. The head of the table wraps in a narrow window, and nothing else has changed. I found no new problem and approve the package.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "fca7b60f77227c75f23ff6ac5114a08429e20d484d6819f8c9c8a0941f0e98b9",
-      "approach": "I read the diff (2 files, 2 changed places in the toy example) and the whole code of the toy example, and played all 4 experiments, the first tab and one challenge in Chrome. In each experiment, I changed in turn the means on the right side, a value, a value outside the range and the register, compared legend and results after each change (table and announcement after a change of a value), and went back with the button. I also looked in explainer, case, practice, quiz and briefing for places that name the changed labels, and found none.",
-      "verdict": "The change does what it promises: the figure carries the name of an experiment only as long as it shows this experiment, and a change of the view keeps both names, which experiment 2 needs when it sends the learner to the means of the years. All values still agree with the explanations, and nothing else in the package depends on the labels. I have no finding, so I approve the current version.",
+      "content": "79b31e3a40f6804077177adc2249fdee9dd1a540c268e8cd9548d1e6486e504b",
+      "approach": "I read the brief, the changes and each changed place of the toy example: one rule of style and the names of the comparison in experiments 2 and 3. I played all four experiments in a browser, each with a prediction, chose the view with both sets of means afterwards, and compared the numbers in the explanations with the table (2.22 and 3.00, −3.20 and −2.00, −3.00, −0.91 and −0.50, 0.68). I opened all six tabs at six widths from 320 to 1,200 pixels, before and after the button, looked at the heads of the table at 320 and 360 pixels, and read the status line for screen readers in experiment 2. I searched the other parts of the package for the old names and found none. There are no earlier findings to decide.",
+      "verdict": "Approved. Four lines of the toy example have changed; the model, the explanations and the numbers are the same as before. The new names 'The old cars' and 'Without the campaign' say what they mean without the text above, which helps in the table and in the status line for screen readers. The heads of the table can take two lines, and no tab is wider than a window of 320 pixels. I found nothing that should be changed.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "fca7b60f77227c75f23ff6ac5114a08429e20d484d6819f8c9c8a0941f0e98b9",
-      "approach": "Two files have changed: the version number in package.json and three places in the script of the toy, which decide on the names in its legend. I read them in their context. I compared the model of the page with my own, which finds the four slopes by least squares with indicator variables, on the 45 reference values and on 7,500 numbers from 1,500 random settings, and ran toy.R in a copy. In Chrome I played the introduction, the four experiments and the three tasks. In each experiment I switched the right side to the other choice, and I also changed a number, switched the register and went back with the button; each time I read the legend, the table, the figure and the message to the tutor. There were no earlier findings to decide on, and no source was affected, so I opened no web page.",
-      "verdict": "The change does what it should. If the learner chooses what the right side takes out, the figure still shows the case of the experiment, and both names stay. If a number or the register changes, the case is a new one and is called 'Your setting'. The calculations are untouched, all numbers in the texts agree with the page, and I found no new problem. I approve this version.",
+      "content": "79b31e3a40f6804077177adc2249fdee9dd1a540c268e8cd9548d1e6486e504b",
+      "approach": "Only toy/index.html has changed: two names of cases and one rule of the style sheet. I read the experiments, the explanations and the functions that use the names. In Chrome I played the four experiments with both sets of means, with a change of my own in each and the way back (223 shown values in 25 states against my own model), read the text for screen readers, and opened the tables at five widths from 320 to 1,100 pixels. I ran toy.R in an empty session and compared the 45 reference values with the page. I searched the explainer, the case, the quiz, the practice and tutor.md for the old names and found none. The other parts have not changed, and I did not check them again.",
+      "verdict": "The version can be used. The new names say what the comparison shows, 'The old cars' beside 'Safer cars' and 'Without the campaign' beside 'With the campaign', and each name can now be understood without the other. The names fit into the head of the table on narrow screens, and no number, statement or calculation has changed. I found nothing that should be corrected.",
       "approved": true
     }
   ],
@@ -39,7 +39,7 @@
       "artifact": "toy",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Texts, numbers and axes are as they were: nine views are identical in the earlier and the current version, so the earlier result holds for them. New is the name 'Your setting' as soon as I change a value, in the legend, above the figure and in the table. I could no longer take my own numbers for those of the experiment, and the button brought the former names back. Switching the means that are taken out keeps both names, which is right, because both states change. For a 4, two things are missing. In experiment 3, the comparison is called 'Without it', which says nothing beside 'Your setting'. And an entry outside the range goes back to the last valid number without a message, so only the label beside the field explains why."
+      "reason": "Texts, numbers and axes are as they were. The names of the cases now speak for themselves: after I had changed a value in experiment 3, the legend and the table said 'Without the campaign' and 'Your setting', and in experiment 2 'The old cars' and 'Your setting', so I knew what my numbers were compared with, and the button brought the former names back. Switching the means that are taken out keeps both names, which is right, because both states change. In a narrow window, the longer names wrap in the head of the table and stay readable. For a 4, one thing is missing: an entry outside the range goes back to the last valid number without a message, so only the label beside the field explains why."
     },
     {
       "artifact": "case",
@@ -195,7 +195,7 @@
       "artifact": "toy",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Start values, slopes and names equal the explainer, model and R script have not changed since I compared the values of all nine settings, and the results that tutor.md promises for its tasks appear on the screen. The note on covered points is right now: its reason appeared in 6 of 1,440 settings, always where it is true. The introduction names the same place for a break as the open points. What keeps this from a 4 is small: the right side is called 'Compared with the mean of each town' in the figure of the explainer and 'Without the mean of the town' here."
+      "reason": "Start values, slopes and names equal the explainer, model and R script have not changed since an earlier review compared the values of all nine settings, and the results that tutor.md promises for its tasks appear on the screen. The note on covered points gives its reason only where it is true. The introduction names the same place for a break as the open points. The new names of the comparison, 'The old cars' and 'Without the campaign', fit the texts of their experiments, and every slope in the four explanations stands in the table (compared). What keeps this from a 4 is small: the right side is called 'Compared with the mean of each town' in the figure of the explainer and 'Without the mean of the town' here."
     },
     {
       "artifact": "case",
@@ -225,7 +225,7 @@
       "artifact": "toy",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "All experiments worked with the keyboard alone in an earlier round, and nothing has changed there: arrow keys for the tabs, Space and Enter for options and buttons, a description that changes with the values, towns that differ by shape, and an earlier state that is hollow and dotted as well as grey. The announcement for screen readers now begins with 'Your setting' after a change of a value, so it names the state that the figure shows (tested). The solved challenges are named in words beside the controls. Missing for a 4: a value outside the range is still discarded without a message."
+      "reason": "All experiments worked with the keyboard alone in an earlier round, and nothing has changed there: arrow keys for the tabs, Space and Enter for options and buttons, a description that changes with the values, towns that differ by shape, and an earlier state that is hollow and dotted as well as grey. The status line names the state that the figure shows. New: the names of both states can be understood from the table alone, heads of the table may take two lines, and at six widths from 320 to 1,200 pixels, no tab is wider than the window (tested before and after the button). The solved challenges are named in words beside the controls. Missing for a 4: a value outside the range is still discarded without a message."
     },
     {
       "artifact": "case",
@@ -297,7 +297,7 @@
       "artifact": "toy",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The calculations have not changed: the page, toy.R and my own model agree on all 45 reference values, and the page and my model on 7,500 further numbers. The names are right now in every case that I tried: they stay when only the right side changes, and a changed number or register is called 'Your setting'. The numbers in the four explanations (2.22 and 3.00, −3.20 and −2.00, −3.00, −0.91, −0.50 and 0.68) and in the three tasks agree with what the page shows, and the note on points of A and C appears where it holds."
+      "reason": "The calculations have not changed: the page and toy.R agree with the 45 reference values, and 223 shown values in 25 states agree with my own model. The two new names are right for their states: the cars stay the old ones where nothing changes over the years, and the towns without a campaign build the same lanes. The names stay when only the right side changes, and a changed number is called 'Your setting'. The numbers in the four explanations (2.22 and 3.00, −3.20 and −2.00, −3.00, −0.91, −0.50 and 0.68) agree with what the page shows."
     },
     {
       "artifact": "case",
@@ -321,7 +321,7 @@
       "artifact": "package",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The only change is the version number. The open points, goals, prerequisites, scope, follow-up topics and the briefing are the same as in the last round and were right there. The notes on the toy in tutor.md describe the state and the results, which the change does not touch."
+      "reason": "Nothing outside the toy example has changed in this version, and no other part uses the two names that are new. The open points, goals, prerequisites, scope, follow-up topics and the briefing are the same as in the last round and were right there. The notes on the toy in tutor.md describe the state and the results by their keys, which the change does not touch."
     },
     {
       "artifact": "explainer",
@@ -387,7 +387,7 @@
       "artifact": "toy",
       "criterion": "code_transparency",
       "rating": 4,
-      "reason": "toy.R runs from top to bottom in an empty session with data.table alone, explains every step and constant, and returns the values of reference.json. In the page, the change adds one short function beside the existing one, each with a comment that says when a name changes and why, and the code does what the comments say. The page loads nothing from outside."
+      "reason": "The change adds one rule to the style sheet with a comment that gives its reason, and it replaces two words in the description of the experiments. toy.R runs from top to bottom in an empty session with data.table alone, explains every step and constant, and returns the values of reference.json. In the page, one short function changes one side and another both sides, each with a comment that says when a name changes. The page loads nothing from outside."
     },
     {
       "artifact": "practice",
@@ -1987,7 +1987,7 @@
       "severity": "minor",
       "finding": "Experiment 3, name of the comparison. Beside 'With the campaign', the name 'Without it' was clear. Since this change, the first name turns into 'Your setting' as soon as a value is changed, and the legend and the head of the table then read 'Without it' and 'Your setting'. I set the change with each new kilometre to −2, and nothing beside the figure said any more what 'it' is. It matters here, because my setting still contained a campaign, only a stronger one, and the grey points show the state without any. Solution: 'Without the campaign'. The other names make sense on their own. In experiment 2, 'The same cars' would be clearer as 'The old cars', for the same reason.",
       "resolution": "Changed: 'Without the campaign' and 'The old cars'.",
-      "settled": false
+      "settled": true
     }
   ]
 }
