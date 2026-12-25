@@ -2,7 +2,18 @@
 /** Start, addresses and the contents on the left. */
 
 import { api } from "./api.js";
-import { address, announce, app, asProblem, listen, notify, nowhere, PARTS, problemBox } from "./app.js";
+import {
+  address,
+  announce,
+  app,
+  asProblem,
+  listen,
+  notify,
+  nowhere,
+  openPackage,
+  PARTS,
+  problemBox,
+} from "./app.js";
 import { byId, h } from "./dom.js";
 import { connectTutor, drawContext, toggleTutor, tutorIsOpen } from "./tutor.js";
 import { libraryView } from "./views/library.js";
@@ -14,8 +25,12 @@ import { settingsView } from "./views/settings.js";
 /** @import * as T from "./types.js" */
 
 const page = byId("page");
+const desk = byId("desk");
 
-/** Splits an address such as `#/package/concentration-index/explainer/binary`. */
+/**
+ * Splits an address such as `#/package/concentration-index/explainer/binary`. The section `new`
+ * belongs to the refresher and starts another one.
+ */
 function readAddress() {
   const [view = "library", id, part, section] = location.hash
     .replace(/^#\/?/, "")
@@ -28,58 +43,115 @@ function readAddress() {
 /** Counts the views, so that a slow view cannot draw over a newer one. */
 let current = 0;
 
+/** Address on screen. */
+let onScreen = "";
+
+/** Where the learner has left the pages, by address. @type {Map<string, number>} */
+const positions = new Map();
+
+/**
+ * A page that stays in memory. Results, running work and unsent answers are still there when the
+ * learner returns from another page.
+ *
+ * @typedef {{ resume: (fresh: boolean) => void | Promise<void> }} KeptView
+ * @typedef {{ sheet: HTMLElement, view: Promise<KeptView> }} KeptPage
+ */
+
+/** Quiz, refresher and practice, by package, version and part. @type {Map<string, KeptPage>} */
+const kept = new Map();
+
+const KEPT = {
+  quiz: (/** @type {HTMLElement} */ sheet) => quizView(sheet, "quiz"),
+  refresher: (/** @type {HTMLElement} */ sheet) => quizView(sheet, "refresh"),
+  practice: practiceView,
+};
+
+/** Each view gets a new element. Leftover handlers of the previous view lose their target. */
+const newSheet = () => h("div", { style: "max-width: none" });
+
 async function show() {
+  positions.set(onScreen, desk.scrollTop);
   const { view, id, part, section } = readAddress();
   const own = ++current;
-  // Each view gets a new element. Leftover handlers of the previous view lose their target.
-  const sheet = h("div", { style: "max-width: none" });
   app.situation = nowhere();
+  app.pressKey = null;
+  app.scroll = null;
   try {
     if (view === "package" && id) {
       if (app.package?.manifest.id !== id || part === undefined || part === "evidence") {
-        app.package = await api.openPackage(id);
+        const opened = await api.openPackage(id);
+        if (own !== current) return;
+        app.package = opened;
       }
-      if (own !== current) return;
       app.situation.part =
         part && part in PARTS ? /** @type {T.Part} */ (part) : part === "refresher" ? "quiz" : null;
-      page.replaceChildren(sheet);
-      await showPart(sheet, part, section);
+      if (part && part in KEPT) await showKept(/** @type {keyof typeof KEPT} */ (part), section, own);
+      else showPart(part, section);
     } else {
       app.package = null;
+      const sheet = newSheet();
       page.replaceChildren(sheet);
       if (view === "settings") settingsView(sheet);
       else await libraryView(sheet);
     }
   } catch (error) {
-    sheet.replaceChildren(h("h1", {}, "This page cannot be shown"), problemBox(error));
-    page.replaceChildren(sheet);
+    if (own !== current) return;
+    page.replaceChildren(h("h1", {}, "This page cannot be shown"), problemBox(error));
   }
   if (own !== current) return;
+  onScreen = location.hash;
   drawContents();
-  if (!section) byId("desk").scrollTo({ top: 0 });
+  if (!section) desk.scrollTo({ top: app.package ? (positions.get(onScreen) ?? 0) : 0 });
   page.focus({ preventScroll: true });
   if (!app.package) toggleTutor(false);
   await connectTutor();
+  for (const message of await api.takeNotices()) notify(message, { lasting: true });
 }
 
 /**
- * @param {HTMLElement} sheet
+ * Shows a page that stays in memory, and creates it the first time.
+ *
+ * @param {keyof typeof KEPT} part
+ * @param {string | undefined} section
+ * @param {number} own
+ */
+async function showKept(part, section, own) {
+  const { id, version } = openPackage().manifest;
+  const key = `${id} ${version} ${part}`;
+  const entry = kept.get(key) ?? createKept(part);
+  kept.set(key, entry);
+  page.replaceChildren(entry.sheet);
+  // Without this change, "Back" would start another refresher
+  if (section === "new") history.replaceState(null, "", address("package", id, part));
+  try {
+    const view = await entry.view;
+    if (own === current) await view.resume(section === "new");
+  } catch (error) {
+    // The next visit starts again
+    kept.delete(key);
+    throw error;
+  }
+}
+
+/** @param {keyof typeof KEPT} part @returns {KeptPage} */
+function createKept(part) {
+  const sheet = newSheet();
+  return { sheet, view: KEPT[part](sheet) };
+}
+
+/**
  * @param {string | undefined} part
  * @param {string | undefined} section
  */
-async function showPart(sheet, part, section) {
+function showPart(part, section) {
+  const sheet = newSheet();
+  page.replaceChildren(sheet);
   switch (part) {
     case "explainer":
     case "case":
       return documentView(sheet, part, section);
     case "toy":
       return toyView(sheet);
-    case "quiz":
-      return quizView(sheet, "quiz");
-    case "practice":
-      return practiceView(sheet);
-    case "refresher":
-      return quizView(sheet, "refresh");
     case "evidence":
       return evidenceView(sheet);
     default:
@@ -181,16 +253,45 @@ document.addEventListener("click", (event) => {
   const target = link?.getAttribute("href") ?? "";
   if (!link || target.startsWith("#")) return;
   event.preventDefault();
-  api.openLink(target).catch((error) => notify(asProblem(error).message));
+  api.openLink(target);
+});
+
+// Commands whose failure has no place of its own on the page
+addEventListener("unhandledrejection", (event) => {
+  event.preventDefault();
+  notify(asProblem(event.reason).message, { lasting: true });
+});
+
+// A new version can arrive while the learner is already reading
+listen("updated", async () => {
+  const open = app.package?.manifest;
+  if (!open) return;
+  const { manifest } = await api.openPackage(open.id);
+  if (manifest.version === open.version) return;
+  app.package = null;
+  await show();
+  notify(`"${manifest.title}" was updated to version ${manifest.version}.`);
 });
 
 listen("parts", drawContents);
+listen("situation", drawContext);
 listen("theme", applyAppearance);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => announce("theme"));
 addEventListener("hashchange", show);
-byId("desk").addEventListener("scroll", drawContext, { passive: true });
+addEventListener("keydown", (event) => app.pressKey?.(event));
+desk.addEventListener(
+  "scroll",
+  () => {
+    app.scroll?.();
+    drawContext();
+  },
+  { passive: true },
+);
 
 app.start = await api.start();
 applyAppearance();
-await show();
-await api.showWindow();
+try {
+  await show();
+} finally {
+  await api.showWindow();
+}

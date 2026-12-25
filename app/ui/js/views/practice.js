@@ -14,6 +14,9 @@ import { endOfPart, followSections } from "./package.js";
 /** Pause after the last key before the code is saved, in milliseconds. */
 const SAVE_DELAY = 600;
 
+/** Time after which the page says that it waits for R, in milliseconds. */
+const PATIENCE = 300;
+
 /** Steps whose result the learner has read since the start of the program, as "package step". @type {Set<string>} */
 const read = new Set();
 
@@ -21,9 +24,13 @@ const read = new Set();
 export async function practiceView(page) {
   const { manifest } = openPackage();
   const practice = await api.openPractice(manifest.id);
-  new PracticeView(page, manifest.id, practice).draw();
+  return new PracticeView(page, manifest.id, practice);
 }
 
+/**
+ * The page stays in memory while the learner looks something up, so outputs and running code are still
+ * there afterwards.
+ */
 class PracticeView {
   /**
    * @param {HTMLElement} page
@@ -38,9 +45,19 @@ class PracticeView {
     this.cells = new Map();
     /** Cell whose code runs at the moment. @type {Cell | null} */
     this.running = null;
-    /** @type {Map<string, number>} */
+    /** @type {Map<string, ReturnType<typeof setTimeout>>} */
     this.timers = new Map();
+    /** The R session whose results the cells show. @type {string | null} */
+    this.session = null;
     this.state = h("div", { id: "r-state" });
+    this.draw();
+  }
+
+  /** Called whenever the page appears. */
+  resume() {
+    followSections(this.practice.sections);
+    // Another practice may have ended this session of R in the meantime
+    if (!this.running) this.connect();
   }
 
   draw() {
@@ -90,29 +107,47 @@ class PracticeView {
       bench,
       endOfPart("practice"),
     );
-    followSections(bench, this.practice.sections);
-    this.connect();
   }
 
   // R ---------------------------------------------------------------------------------------------
 
-  /** Starts R and shows its version and missing packages. */
+  /** Starts R if necessary and shows its version and missing packages. */
   async connect() {
-    this.state.replaceChildren(h("p.soft", {}, "Starting R…"));
+    const waiting = setTimeout(() => fill(this.state, h("p.soft", {}, "Starting R…")), PATIENCE);
     try {
       this.showStatus(await api.practiceStatus(this.id));
     } catch (error) {
-      this.state.replaceChildren(
-        problemBox(
-          error,
-          h("button.button.small", { type: "button", onclick: () => this.connect() }, "Try again"),
-        ),
-      );
+      fill(this.state, this.explain(error));
+    } finally {
+      clearTimeout(waiting);
     }
+  }
+
+  /** Box with a problem of R and what the learner can do about it. @param {unknown} error */
+  explain(error) {
+    const again = () =>
+      h("button.button.small", { type: "button", onclick: () => this.connect() }, "Try again");
+    const allow = h(
+      "button.button.small",
+      {
+        type: "button",
+        "data-action": "trust",
+        onclick: async () => {
+          await api.trustPackage(this.id);
+          await this.connect();
+        },
+      },
+      "Allow the code of this package",
+    );
+    return problemBox(error, asProblem(error).kind === "untrusted" ? allow : again());
   }
 
   /** @param {T.RStatus} status */
   showStatus(status) {
+    if (this.session !== status.session) {
+      this.forgetRuns();
+      this.session = status.session;
+    }
     const missing = status.packages.filter((entry) => entry.version === null).map((entry) => entry.name);
     const present = status.packages
       .filter((entry) => entry.version !== null)
@@ -146,11 +181,22 @@ class PracticeView {
     );
   }
 
+  /** The workspace of R is empty again. Outputs stay on the page. */
+  forgetRuns() {
+    for (const cell of this.cells.values()) cell.setRan(false);
+  }
+
   /** @param {string} names */
   async install(names) {
     const log = h("div.output", { role: "log" });
-    this.state.replaceChildren(
-      h("p.soft", {}, `Installing ${names}. This can take a few minutes the first time.`),
+    fill(
+      this.state,
+      h(
+        "div.actions",
+        {},
+        h("p.soft", {}, `Installing ${names}. This can take a few minutes the first time.`),
+        h("button.button.small", { type: "button", onclick: () => api.stopStep() }, "Stop"),
+      ),
       log,
     );
     try {
@@ -158,40 +204,47 @@ class PracticeView {
         if (update.type === "output") addText(log, update.kind, update.text);
       });
       this.showStatus(status);
-      if (status.packages.some((entry) => entry.version === null)) this.state.append(log);
+      if (status.packages.some((entry) => entry.version === null)) {
+        this.state.append(
+          h(
+            "p.soft",
+            {},
+            "The installation did not work. If the messages below mention a connection or a server, check your internet connection and try again.",
+          ),
+          log,
+        );
+      }
     } catch (error) {
-      this.state.replaceChildren(problemBox(error), log);
+      fill(this.state, this.explain(error), log);
     }
   }
 
   async restart() {
-    try {
-      await api.restartR();
-      for (const cell of this.cells.values()) cell.setRan(false);
-      await this.connect();
-      notify("R was restarted. Its workspace is empty, and your code is still here.");
-    } catch (error) {
-      notify(asProblem(error).message);
-    }
+    await api.restartR();
+    this.forgetRuns();
+    await this.connect();
+    notify("R was restarted. Its workspace is empty, and your code is still here.");
   }
 
   async saveCopy() {
-    try {
-      for (const label of [...this.timers.keys()]) await this.store(label);
-      const folder = await api.savePractice(this.id);
-      if (folder) notify(`Saved in ${folder}`);
-    } catch (error) {
-      notify(asProblem(error).message);
-    }
+    await this.storeAll();
+    const folder = await api.savePractice(this.id);
+    if (folder) notify(`Saved in ${folder}`);
   }
 
   // Cells -----------------------------------------------------------------------------------------
 
   /** Saves the code shortly after the last change, also if the learner leaves the page. @param {string} label */
   save(label) {
-    const store = () => this.store(label).catch((error) => notify(asProblem(error).message));
     clearTimeout(this.timers.get(label));
-    this.timers.set(label, setTimeout(store, SAVE_DELAY));
+    this.timers.set(
+      label,
+      setTimeout(() => this.store(label), SAVE_DELAY),
+    );
+  }
+
+  async storeAll() {
+    for (const label of [...this.timers.keys()]) await this.store(label);
   }
 
   /** @param {string} label */
@@ -209,13 +262,14 @@ class PracticeView {
     cell.prepare();
     try {
       // Earlier steps can run as well, so their code has to be saved, too.
-      for (const label of [...this.timers.keys()]) await this.store(label);
+      await this.storeAll();
       const result = await api.runStep(this.id, cell.step.label, cell.editor.text, (update) =>
         this.cells.get(update.step)?.receive(update),
       );
-      if (result.stopped) for (const other of this.cells.values()) other.setRan(false);
+      if (result.stopped) this.forgetRuns();
       cell.finish(result);
     } catch (error) {
+      if (asProblem(error).kind === "r") this.forgetRuns();
       cell.fail(error);
     } finally {
       this.setRunning(null);
@@ -613,7 +667,7 @@ class Cell {
     if (result.judgement) this.drawJudgement(result.judgement);
   }
 
-  /** @param {{ passed: boolean, checks: { passed: boolean, message: string }[] }} judgement */
+  /** @param {T.Judgement} judgement */
   drawJudgement({ passed, checks }) {
     this.verdict.append(
       h(
@@ -630,7 +684,13 @@ class Cell {
             "li",
             { class: check.passed ? "right" : "wrong" },
             symbol(check.passed ? "right" : "wrong"),
-            h("span", {}, check.message),
+            h(
+              "div",
+              {},
+              h("p", {}, check.result),
+              check.advice ? rendered("div", check.advice) : null,
+              h("p.soft.expression", {}, "Compared: ", h("code", {}, check.expression)),
+            ),
           ),
         ),
       ),
@@ -640,7 +700,8 @@ class Cell {
 
   /** @param {unknown} error */
   fail(error) {
-    this.verdict.replaceChildren(problemBox(error));
+    const untrusted = asProblem(error).kind === "untrusted";
+    fill(this.verdict, untrusted ? this.view.explain(error) : problemBox(error));
   }
 }
 

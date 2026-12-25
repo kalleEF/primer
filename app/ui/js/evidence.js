@@ -91,6 +91,19 @@ function arrangeNotes(prose) {
   });
 }
 
+const card = byId("evidence");
+
+/** Element that has opened the card. The keyboard focus returns to it. @type {HTMLElement | null} */
+let opener = null;
+
+card.addEventListener("toggle", (event) => {
+  const { activeElement } = document;
+  const inside = activeElement === null || activeElement === document.body || card.contains(activeElement);
+  if (/** @type {ToggleEvent} */ (event).newState === "closed" && inside) {
+    opener?.focus({ preventScroll: true });
+  }
+});
+
 /**
  * Opens the card with the complete evidence for one or more statements.
  *
@@ -101,9 +114,10 @@ export function openCard(ids, anchor) {
   const view = openPackage();
   const claims = ids.flatMap((id) => view.claims.find((claim) => claim.id === id) ?? []);
   if (claims.length === 0) return;
-  const card = byId("evidence");
-  card.replaceChildren(...claims.map((claim) => describe(claim, view.sources, card)));
+  opener = anchor;
+  card.replaceChildren(...claims.map((claim) => describe(claim, view.sources)));
   card.showPopover();
+  card.focus({ preventScroll: true });
 
   const place = anchor.getBoundingClientRect();
   const { width, height } = card.getBoundingClientRect();
@@ -117,9 +131,8 @@ export function openCard(ids, anchor) {
 /**
  * @param {T.Claim} claim
  * @param {T.Source[]} sources
- * @param {HTMLElement} card
  */
-function describe(claim, sources, card) {
+function describe(claim, sources) {
   const statement = rendered("div.statement", claim.text);
   return h(
     "article",

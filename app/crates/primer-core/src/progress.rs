@@ -250,6 +250,11 @@ impl History {
         history
     }
 
+    /// Whether the learner has answered any question before.
+    pub fn has_answers(&self) -> bool {
+        !self.answers.is_empty()
+    }
+
     /// Latest answer to a question.
     pub fn last_answer(&self, question: &str) -> Option<&AnswerRecord> {
         self.answers.get(question)

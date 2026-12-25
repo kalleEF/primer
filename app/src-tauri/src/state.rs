@@ -31,7 +31,7 @@ pub struct AppState {
     settings: RwLock<Settings>,
     library: RwLock<Vec<Entry>>,
     record: Mutex<Record>,
-    /// Prevents two changes of a workbook or a conversation at the same time.
+    /// Prevents two changes of a session, a conversation or a workbook at the same time.
     changing: Mutex<()>,
     /// Running work that the learner can stop: replies of the tutor and code in R.
     running: Mutex<HashMap<String, Arc<Notify>>>,
@@ -246,6 +246,23 @@ impl AppState {
             &self.data.session(&session.package, session.mode),
             session,
         )?)
+    }
+
+    /// Changes the running quiz or refresher and stores it. The result is the new state.
+    pub fn change_session(
+        &self,
+        package: &Package,
+        mode: Mode,
+        change: impl FnOnce(&mut Session) -> Result<()>,
+    ) -> Result<Session> {
+        // The tutor can finish a marking while the learner answers the next question.
+        let _changing = self.changing.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut session = self
+            .session(package, mode)?
+            .ok_or_else(|| Problem::new(Kind::Input, "This session no longer exists."))?;
+        change(&mut session)?;
+        self.save_session(&session)?;
+        Ok(session)
     }
 
     /// Conversation about a package.

@@ -1,185 +1,33 @@
 /**
- * Tests of the complete program: window, commands, Git and the connection to the tutor.
- *
- * The program runs for real. Only two things are replaced: Claude Code by `fake-claude.mjs`, and
- * the repository on GitHub by a local one.
- *
- *   PRIMER_APP=<program> node --test tests/window
- *
- * On Linux, tauri-driver starts the program. On Windows, the tests start it and connect the Edge
- * driver (PRIMER_NATIVE_DRIVER) to port 9222. The workflow opens this port with a policy, because
- * WebView2 ignores the usual environment variables in programs with administrator rights.
- *
- * With PRIMER_SHOTS=<folder>, the tests save pictures of the window.
+ * The path of a learner through a package, from the first start to the refresher. Each test goes on
+ * where the last one has ended. `program.js` explains the environment.
  */
 
 import assert from "node:assert/strict";
-import { execFileSync, spawn } from "node:child_process";
-import { once } from "node:events";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { existsSync, readFileSync, rmSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { Browser } from "./webdriver.js";
+import {
+  ask,
+  browser,
+  calls,
+  cell,
+  changeJson,
+  closeTutor,
+  data,
+  events,
+  picture,
+  publish,
+  rename,
+  setUp,
+  start,
+  stop,
+  tearDown,
+  update,
+} from "./program.js";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const windows = process.platform === "win32";
-const application = resolve(process.env.PRIMER_APP ?? join(here, "../../target/debug/primer"));
-const example = join(here, "../../../fixtures/valid/arithmetic-mean");
-const work = mkdtempSync(join(tmpdir(), "primer-window-"));
-const origin = join(work, "origin");
-const data = join(work, "data");
-const log = join(work, "claude.jsonl");
-const shots = process.env.PRIMER_SHOTS;
-const browser = new Browser("http://127.0.0.1:4444");
-const debugPort = "http://127.0.0.1:9222/json/version";
-let environment;
-let driver;
-let program;
-
-const git = (...args) =>
-  execFileSync("git", ["-C", origin, "-c", "user.name=Test", "-c", "user.email=test@example.org", ...args], {
-    stdio: "pipe",
-  });
-
-/**
- * Puts the example into the replacement for GitHub, if wanted with changes.
- *
- * @param {(folder: string) => void} [change]
- */
-function publish(change) {
-  const target = join(origin, "packages/arithmetic-mean");
-  rmSync(target, { recursive: true, force: true });
-  cpSync(example, target, { recursive: true });
-  change?.(target);
-  git("add", "--all");
-  git("commit", "--quiet", "--message", "Test");
-}
-
-/** Changes a JSON file of a package. */
-function changeJson(folder, name, change) {
-  const file = join(folder, name);
-  const value = JSON.parse(readFileSync(file, "utf8"));
-  change(value);
-  writeFileSync(file, JSON.stringify(value));
-}
-
-/** Selector within a step of the practice. */
-const cell = (label, part) => `[data-step="${label}"] ${part}`;
-
-const calls = () =>
-  existsSync(log)
-    ? readFileSync(log, "utf8")
-        .trim()
-        .split("\n")
-        .map((line) => JSON.parse(line))
-    : [];
-
-async function picture(name) {
-  if (!shots) return;
-  await browser.until("typeset fonts", () => document.fonts.status === "loaded");
-  await new Promise((resolve) => setTimeout(resolve, 250));
-  writeFileSync(join(shots, `${name}.png`), await browser.screenshot());
-}
-
-const events = () =>
-  readFileSync(join(data, "progress.jsonl"), "utf8")
-    .trim()
-    .split("\n")
-    .map((line) => JSON.parse(line));
-
-/** Waits until an address answers, or until it no longer does. */
-async function wait(address, answers = true) {
-  for (let attempt = 0; attempt < 200; attempt += 1) {
-    const reached = await fetch(address).then(
-      () => true,
-      () => false,
-    );
-    if (reached === answers) return;
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  }
-  throw new Error(`${address} ${answers ? "does not answer" : "still answers"}`);
-}
-
-async function start() {
-  if (windows) {
-    program = spawn(application, { env: environment, stdio: "inherit" });
-    await wait(debugPort);
-    await browser.open({
-      browserName: "webview2",
-      "ms:edgeOptions": { debuggerAddress: "127.0.0.1:9222" },
-    });
-  } else {
-    await browser.open({ "tauri:options": { application } });
-  }
-  await browser.until("the interface", () => document.querySelector("#contents .brand") !== null);
-}
-
-async function stop() {
-  await browser.close();
-  if (program?.exitCode === null) {
-    program.kill();
-    await once(program, "exit");
-    await wait(debugPort, false);
-  }
-}
-
-/** Sends a question to the tutor as soon as the last reply has ended. */
-async function ask(text) {
-  await browser.until("the end of the last reply", () => document.querySelector("#send").innerText === "Ask");
-  await browser.type("#question-for-tutor", text);
-  await browser.click("#send", "Ask");
-}
-
-before(async () => {
-  if (shots) mkdirSync(shots, { recursive: true });
-  mkdirSync(origin, { recursive: true });
-  mkdirSync(data, { recursive: true });
-  git("init", "--quiet", "--initial-branch=main");
-  writeFileSync(join(origin, ".gitattributes"), "packages/** -text\n");
-  writeFileSync(join(origin, "README.md"), "Not needed by the program\n");
-  publish();
-
-  // Git replaces the address of the test library by the local folder.
-  const config = join(work, "gitconfig");
-  writeFileSync(
-    config,
-    `[url "${pathToFileURL(origin).href}"]\n\tinsteadOf = https://github.com/test/library.git\n[uploadpack]\n\tallowFilter = true\n[safe]\n\tdirectory = *\n`,
-  );
-  writeFileSync(
-    join(data, "settings.json"),
-    JSON.stringify({
-      repository: "https://github.com/test/library",
-      claude_path: join(here, windows ? "fake-claude.cmd" : "fake-claude.mjs"),
-      theme: "light",
-    }),
-  );
-  environment = {
-    ...process.env,
-    PRIMER_DATA: data,
-    FAKE_CLAUDE_LOG: log,
-    GIT_CONFIG_GLOBAL: config,
-    ANTHROPIC_API_KEY: "must-not-be-used",
-  };
-  const [command, ...args] = windows
-    ? [process.env.PRIMER_NATIVE_DRIVER, "--port=4444"]
-    : ["tauri-driver", "--port", "4444", "--native-port", "4445"];
-  driver = spawn(command, args, { env: environment, stdio: "inherit" });
-  await wait(`${browser.address}/status`);
-  await start();
-});
-
-after(async () => {
-  await stop().catch(() => {});
-  driver?.kill();
-  rmSync(work, {
-    recursive: true,
-    force: true,
-    maxRetries: 5,
-    retryDelay: 200,
-  });
-});
+before(() => setUp());
+after(tearDown);
 
 test("the first start fetches the library", async () => {
   await browser.sees("Learn a concept, check yourself, come back later");
@@ -299,7 +147,7 @@ test("a reply can be stopped", async () => {
   await browser.until("the end of the reply", () => document.querySelector("#send").innerText === "Ask");
   const text = await browser.run(() => [...document.querySelectorAll(".message.tutor")].at(-1).innerText);
   assert.ok(text.startsWith("The mean") && !text.includes("doubles"), text);
-  await browser.click("#tutor .icon-button[aria-label='Close the tutor']");
+  await closeTutor();
 });
 
 test("the toy example runs in its own closed area and reports its state", async () => {
@@ -326,7 +174,7 @@ test("the toy example runs in its own closed area and reports its state", async 
     calls().at(-1).message,
     /State of the toy example: \{"state":\{"largest":3\},"values":\{"mean":2,"median":2\}\}/,
   );
-  await browser.click("#tutor .icon-button[aria-label='Close the tutor']");
+  await closeTutor();
   await browser.click("button", "Done, go to the real-world example");
   await browser.sees("Reading the result", ".prose h2");
   await browser.click("button", "Done, go to the quiz");
@@ -520,7 +368,7 @@ test("the tutor receives code and output of a step on request, but never the lea
   assert.match(message, /Part on screen: R practice/);
   assert.match(message, /keyby = group/);
   assert.match(message, / {3}group mean\n1:\s+A\s+2/, "the output keeps its columns");
-  await browser.click("#tutor .icon-button[aria-label='Close the tutor']");
+  await closeTutor();
 
   await browser.type(cell("own-data", "textarea"), "own <- data.table(secret = 4711); own");
   await browser.click(cell("own-data", "[data-action='run']"), "Run");
@@ -595,54 +443,37 @@ test("the evidence page names sources, open points and statements", async () => 
   await picture("19-evidence");
 });
 
-/** Fetches the current state of the replacement for GitHub. */
-async function update() {
-  await browser.click(".tab", "Library");
-  await browser.click("button", "Look for new packages");
-  await browser.sees("The library is up to date and has new content.");
-}
-
 test("a package without an important source stays closed and names the text", async () => {
-  publish((folder) =>
+  publish((folder) => {
+    rename(folder, "geometric-mean", "Geometric mean");
     changeJson(folder, "sources.json", ({ sources }) => {
       sources[3].key = true;
-    }),
-  );
+    });
+  }, "geometric-mean");
   await update();
   await browser.sees("In preparation");
   await browser.sees("One important text is missing.", ".in-preparation");
   await browser.sees("An application for tests.", ".in-preparation .missing");
   await browser.sees("Copy request", ".in-preparation button");
   await picture("20-in-preparation");
-
-  // An address that was open before leads nowhere now.
   await browser.run(() => {
-    location.hash = "#/package/arithmetic-mean/quiz";
+    location.hash = "#/package/geometric-mean/quiz";
   });
   await browser.sees("This package is still in preparation.");
 });
 
 test("a package opens only after its review, and only in the released version", async () => {
   publish((folder) => {
+    rename(folder, "geometric-mean", "Geometric mean");
     rmSync(join(folder, "reviews.json"));
     rmSync(join(folder, "seal.json"));
-  });
+  }, "geometric-mean");
   await update();
   await browser.sees("The review is not finished yet.", ".in-preparation");
 
-  publish((folder) =>
-    changeJson(folder, "package.json", (manifest) => {
-      manifest.version = "1.1.0";
-    }),
-  );
-  await browser.until("the end of the message", () => document.querySelectorAll(".notice").length === 0);
+  publish((folder) => rename(folder, "geometric-mean", "Geometric mean"), "geometric-mean");
   await update();
   await browser.sees("Its files differ from the released version.", ".in-preparation");
-
-  publish();
-  await browser.until("the end of the message", () => document.querySelectorAll(".notice").length === 0);
-  await update();
-  await browser.sees("Explainer done", ".package");
 });
 
 test("settings are applied and kept", async () => {

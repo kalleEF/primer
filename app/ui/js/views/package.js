@@ -55,7 +55,7 @@ export function overviewView(page) {
           )
         : h(
             "button.button.primary",
-            { type: "button", onclick: () => go("package", manifest.id, "refresher") },
+            { type: "button", onclick: () => go("package", manifest.id, "refresher", "new") },
             "Refresh this concept",
           ),
       h(
@@ -167,7 +167,7 @@ export function documentView(page, part, section) {
   );
   addNotes(prose);
   connectLinks(prose);
-  followSections(prose, document_.sections);
+  followSections(document_.sections);
   if (section) document.getElementById(`sec-${section}`)?.scrollIntoView({ block: "start" });
 }
 
@@ -183,25 +183,18 @@ function connectLinks(root) {
 /**
  * Remembers the visible section, so that the tutor knows where the learner is.
  *
- * @param {HTMLElement} prose
  * @param {{ id: string, title: string }[]} sections
  */
-export function followSections(prose, sections) {
-  const desk = byId("desk");
-  const update = () => {
-    if (!prose.isConnected) {
-      desk.removeEventListener("scroll", update);
-      return;
-    }
-    const limit = desk.clientHeight * 0.4;
+export function followSections(sections) {
+  app.scroll = () => {
+    const limit = byId("desk").clientHeight * 0.4;
     const current = sections.findLast((section) => {
       const heading = document.getElementById(`sec-${section.id}`);
       return heading !== null && heading.getBoundingClientRect().top < limit;
     });
     app.situation.section = (current ?? sections[0])?.title ?? null;
   };
-  desk.addEventListener("scroll", update, { passive: true });
-  update();
+  app.scroll();
 }
 
 /** Button that marks a part as done and leads to the next one. @param {T.Part} part */

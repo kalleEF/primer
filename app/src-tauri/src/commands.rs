@@ -146,17 +146,20 @@ pub fn mark_part(state: App<'_>, id: String, part: Part, done: bool) -> Result<V
 }
 
 /// Continues the latest quiz or refresher, or starts a new one. With `fresh`, it always starts a
-/// new one. The tutor then forgets the conversation, because it may contain answers.
+/// new one.
 #[tauri::command]
 pub fn open_session(state: App<'_>, id: String, mode: Mode, fresh: bool) -> Result<SessionView> {
     let package = state.package(&id)?;
     if !fresh && let Some(session) = state.session(&package, mode)? {
         return Ok(views::session(&package, &session));
     }
+    // A marking belongs to the earlier session
+    tutor::stop_marking(&state, &id);
+    let history = state.history(&id)?;
     let mut rng = fastrand::Rng::new();
     let questions = match mode {
         Mode::Quiz => quiz::quiz_questions(&package),
-        Mode::Refresh => quiz::refresher_questions(&package, &state.history(&id)?, &mut rng),
+        Mode::Refresh => quiz::refresher_questions(&package, &history, &mut rng),
     };
     let session = Session::start(&package, mode, &questions, &mut rng);
     state.save_session(&session)?;
@@ -167,27 +170,25 @@ pub fn open_session(state: App<'_>, id: String, mode: Mode, fresh: bool) -> Resu
             mode,
         },
     )?;
-    state.change_conversation(&id, Conversation::forget)?;
+    if history.has_answers() {
+        // The tutor may have discussed the answers of an earlier quiz with the learner
+        state.change_conversation(&id, Conversation::forget)?;
+    }
     Ok(views::session(&package, &session))
-}
-
-fn running(state: &AppState, package: &Package, mode: Mode) -> Result<Session> {
-    state
-        .session(package, mode)?
-        .ok_or_else(|| Problem::new(Kind::Input, "This session no longer exists."))
 }
 
 /// Opens the next hint.
 #[tauri::command]
 pub fn open_hint(state: App<'_>, id: String, mode: Mode, question: String) -> Result<SessionView> {
     let package = state.package(&id)?;
-    let mut session = running(&state, &package, mode)?;
-    session.open_hint(&package, &question)?;
-    state.save_session(&session)?;
+    let session = state.change_session(&package, mode, |session| {
+        session.open_hint(&package, &question)?;
+        Ok(())
+    })?;
     Ok(views::session(&package, &session))
 }
 
-/// Keeps what the learner has entered so far, so that a look at another page does not lose it.
+/// Keeps what the learner has entered so far, so that it survives a restart.
 #[tauri::command]
 pub fn save_draft(
     state: App<'_>,
@@ -198,9 +199,10 @@ pub fn save_draft(
     confidence: Option<Confidence>,
 ) -> Result<()> {
     let package = state.package(&id)?;
-    let mut session = running(&state, &package, mode)?;
-    session.keep_draft(&question, text, confidence)?;
-    state.save_session(&session)
+    state.change_session(&package, mode, |session| {
+        Ok(session.keep_draft(&question, text, confidence)?)
+    })?;
+    Ok(())
 }
 
 /// Marks the answer to a choice or number question.
@@ -214,8 +216,10 @@ pub fn answer(
     confidence: Confidence,
 ) -> Result<SessionView> {
     let package = state.package(&id)?;
-    let mut session = running(&state, &package, mode)?;
-    session.answer(&package, &question, answer, confidence)?;
+    let session = state.change_session(&package, mode, |session| {
+        session.answer(&package, &question, answer, confidence)?;
+        Ok(())
+    })?;
     complete(&state, &package, &session, &question)
 }
 
@@ -231,21 +235,30 @@ pub async fn answer_text(
     confidence: Confidence,
 ) -> Result<SessionView> {
     let package = state.package(&id)?;
-    let mut session = running(&state, &package, mode)?;
-    session.submit_text(&package, &question, &text, confidence, false)?;
-    state.save_session(&session)?;
+    let submitted = state.change_session(&package, mode, |session| {
+        Ok(session.submit_text(&package, &question, &text, confidence, false)?)
+    })?;
     let definition = package
         .question(&question)
         .ok_or(AnswerError::UnknownQuestion)?;
     let marking = tutor::mark(&state, &package, definition, &text).await?;
 
-    // The learner may have continued elsewhere in the meantime, so the session is read again.
-    let mut session = running(&state, &package, mode)?;
-    let Some(marking) = marking else {
-        return Ok(views::session(&package, &session));
-    };
-    session.mark_draft(&package, &question, marking)?;
-    complete(&state, &package, &session, &question)
+    let mut marked = false;
+    let session = state.change_session(&package, mode, |session| {
+        // The learner may have started a new quiz in the meantime
+        if let Some(marking) = marking
+            && session.id == submitted.id
+        {
+            session.mark_draft(&package, &question, marking)?;
+            marked = true;
+        }
+        Ok(())
+    })?;
+    if marked {
+        complete(&state, &package, &session, &question)
+    } else {
+        Ok(views::session(&package, &session))
+    }
 }
 
 /// Stops the running marking of an answer.
@@ -265,9 +278,9 @@ pub fn reveal_rubric(
     confidence: Confidence,
 ) -> Result<SessionView> {
     let package = state.package(&id)?;
-    let mut session = running(&state, &package, mode)?;
-    session.submit_text(&package, &question, &text, confidence, true)?;
-    state.save_session(&session)?;
+    let session = state.change_session(&package, mode, |session| {
+        Ok(session.submit_text(&package, &question, &text, confidence, true)?)
+    })?;
     Ok(views::session(&package, &session))
 }
 
@@ -281,17 +294,19 @@ pub fn mark_own_text(
     criteria: Vec<CriterionResult>,
 ) -> Result<SessionView> {
     let package = state.package(&id)?;
-    let mut session = running(&state, &package, mode)?;
     let marking = Marking {
         by: Marker::Learner,
         criteria,
         advice: String::new(),
     };
-    session.mark_draft(&package, &question, marking)?;
+    let session = state.change_session(&package, mode, |session| {
+        session.mark_draft(&package, &question, marking)?;
+        Ok(())
+    })?;
     complete(&state, &package, &session, &question)
 }
 
-/// Stores an answered question and, after the last one, the result of the session.
+/// Records an answered question and, after the last one, the result of the session.
 fn complete(
     state: &AppState,
     package: &Package,
@@ -301,7 +316,6 @@ fn complete(
     let item = session.items.iter().find(|item| item.question == question);
     let item = item.ok_or(AnswerError::UnknownQuestion)?;
     let outcome = item.outcome.as_ref().ok_or(AnswerError::UnknownQuestion)?;
-    state.save_session(session)?;
     state.note_all(&[progress::answered(session, question, outcome, item.hints)])?;
     let view = views::session(package, session);
     if let Some(summary) = &view.summary {
@@ -328,10 +342,12 @@ pub fn save_recall(
     compared: bool,
 ) -> Result<SessionView> {
     let package = state.package(&id)?;
-    let mut session = running(&state, &package, Mode::Refresh)?;
-    let first = compared && !session.recall.compared;
-    session.keep_recall(text, compared);
-    state.save_session(&session)?;
+    let mut first = false;
+    let session = state.change_session(&package, Mode::Refresh, |session| {
+        first = compared && !session.recall.compared;
+        session.keep_recall(text, compared);
+        Ok(())
+    })?;
     let text = session.recall.text.trim().to_owned();
     if first && !text.is_empty() {
         state.note(&package, EventKind::Recalled { text })?;

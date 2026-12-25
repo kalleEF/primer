@@ -1,7 +1,7 @@
 // @ts-check
 /** State and functions that several views share. */
 
-import { byId, h } from "./dom.js";
+import { byId, h, symbol } from "./dom.js";
 
 /** @import * as T from "./types.js" */
 
@@ -13,6 +13,15 @@ export const app = {
   /** What the learner has on screen. The tutor receives it with every question. */
   /** @type {T.Situation} */
   situation: nowhere(),
+  /**
+   * What the view on screen does with a key. Each view starts without one, so the keys of an earlier
+   * view never act on a later one.
+   *
+   * @type {((event: KeyboardEvent) => void) | null}
+   */
+  pressKey: null,
+  /** What the view on screen does when the learner scrolls. @type {(() => void) | null} */
+  scroll: null,
 };
 
 /** Situation before the learner has opened a part. @returns {T.Situation} */
@@ -40,7 +49,14 @@ export function partInSentence(part) {
 const events = new EventTarget();
 
 /**
- * Tells other views that something has changed: `package`, `parts`, `theme`, `ask` or `selection`.
+ * Tells other views that something has happened:
+ *
+ * - `ask`: a question for the tutor
+ * - `parts`: a part was marked as done or open
+ * - `situation`: the learner sees another question
+ * - `new-session`: a quiz or refresher has started, and the tutor may have forgotten the conversation
+ * - `theme`: colours or text size have changed
+ * - `updated`: the library has new content
  *
  * @param {string} name
  * @param {unknown} [detail]
@@ -82,14 +98,35 @@ export function openPackage() {
 }
 
 /**
- * Shows a short message at the edge of the window.
+ * Notes that a part is done, if its package is open. The program has already stored it.
+ *
+ * @param {string} id
+ * @param {T.Part} part
+ */
+export function showDone(id, part) {
+  const open = app.package;
+  if (open?.manifest.id !== id || open.parts.includes(part)) return;
+  open.parts = [...open.parts, part];
+  announce("parts");
+}
+
+/**
+ * Shows a message at the edge of the window. It disappears on its own, unless it is lasting.
  *
  * @param {string} text
+ * @param {{ lasting?: boolean }} [options]
  */
-export function notify(text) {
-  const message = h("p.notice", {}, text);
-  byId("notice").append(message);
-  setTimeout(() => message.remove(), 6000);
+export function notify(text, { lasting = false } = {}) {
+  const board = byId("notice");
+  for (const other of board.children) if (other.textContent === text) other.remove();
+  const message = h("div.notice", {}, h("p", {}, text));
+  board.append(message);
+  if (lasting) {
+    const close = { type: "button", "aria-label": "Close the message", onclick: () => message.remove() };
+    message.append(h("button.icon-button", close, symbol("close")));
+  } else {
+    setTimeout(() => message.remove(), 6000);
+  }
 }
 
 /**

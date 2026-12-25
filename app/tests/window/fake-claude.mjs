@@ -37,10 +37,14 @@ async function reply() {
   );
 
   if (option("--json-schema")) {
-    // Marks a criterion as met if the answer contains its first word.
+    // The first criterion counts as met, all others as partly met.
     const ids = JSON.parse(option("--json-schema")).properties.criteria.items.properties.id.enum;
     const answer = message.match(/<learner_answer>\n([\s\S]*)\n<\/learner_answer>/)[1];
+    // Claude Code lists the form for the result among the tools
+    const tools = answer.includes("[tools]") ? ["Write", "StructuredOutput"] : ["StructuredOutput"];
+    print({ type: "system", subtype: "init", tools, mcp_servers: [], model: "claude-test" });
     if (answer.includes("[limit]")) return failure("You've hit your session limit · resets 3pm");
+    if (answer.includes("[slow]")) await pause(2500);
     print({
       type: "result",
       subtype: "success",

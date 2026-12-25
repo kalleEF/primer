@@ -2,8 +2,8 @@
 /** The tutor panel: conversation, suggestions and questions about a passage or a step in R. */
 
 import { api } from "./api.js";
-import { app, asProblem, listen, notify, PARTS, problemBox } from "./app.js";
-import { byId, h, rendered, symbol } from "./dom.js";
+import { app, listen, PARTS, problemBox } from "./app.js";
+import { byId, fill, h, rendered, symbol } from "./dom.js";
 import { connectCites } from "./evidence.js";
 
 /** @import * as T from "./types.js" */
@@ -44,155 +44,255 @@ const SUGGESTIONS = /** @type {Record<string, string[]>} */ ({
  * @typedef {{ text: string, step: T.AttachedStep | null }} Subject
  */
 
-/** @type {{ id: string | null, messages: T.Message[], subject: Subject | null, running: boolean }} */
-const state = { id: null, messages: [], subject: null, running: false };
-
-const messages = h("div.messages", { role: "log", "aria-label": "Conversation" });
-const chosen = h("div");
-const context = h("span.soft");
-const input = /** @type {HTMLTextAreaElement} */ (
-  h("textarea", {
-    id: "question-for-tutor",
-    "aria-label": "Question for the tutor",
-    placeholder: "What is unclear?",
-    onkeydown: (/** @type {KeyboardEvent} */ event) => {
-      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
-        event.preventDefault();
-        ask(input.value);
-      }
-    },
-  })
-);
-const send = /** @type {HTMLButtonElement} */ (
-  h("button.button.primary.small", { type: "button", id: "send" }, "Ask")
-);
-send.addEventListener("click", () => {
-  if (state.running && state.id) api.stopTutor(state.id);
-  else ask(input.value);
-});
-
-panel.append(
-  h(
-    "div.tutor-head",
-    {},
-    h("h2", {}, "Tutor"),
-    h(
-      "div",
-      { style: "display: flex" },
-      h(
-        "button.icon-button",
-        {
-          type: "button",
-          id: "clear-conversation",
-          title: "Start a new conversation",
-          "aria-label": "Start a new conversation",
-          onclick: clear,
-        },
-        symbol("trash"),
-      ),
-      h(
-        "button.icon-button",
-        {
-          type: "button",
-          title: "Close",
-          "aria-label": "Close the tutor",
-          onclick: () => toggleTutor(false),
-        },
-        symbol("close"),
-      ),
-    ),
-  ),
-  messages,
-  h("div.composer", {}, chosen, input, h("div.composer-foot", {}, context, send)),
-);
-connectCites(messages);
-
 /**
- * Opens or closes the panel.
- *
- * @param {boolean} open
+ * Conversation about one package. It has a page of its own in the panel, so a reply goes on while the
+ * learner looks at another package.
  */
-export function toggleTutor(open) {
-  panel.hidden = !open;
-  document.getElementById("tutor-switch")?.setAttribute("aria-expanded", String(open));
-  if (open) {
-    drawContext();
-    if (messages.childElementCount === 0) draw();
-    messages.scrollTop = messages.scrollHeight;
-    input.focus();
+class Talk {
+  /** @param {string} id */
+  constructor(id) {
+    this.id = id;
+    /** @type {T.Message[]} */
+    this.messages = [];
+    /** Number of messages at the beginning that the tutor no longer knows. */
+    this.forgotten = 0;
+    /** @type {Subject | null} */
+    this.subject = null;
+    this.running = false;
+    /** Whether the stored conversation has changed since it was read. */
+    this.outdated = true;
+
+    this.log = h("div.messages", { role: "log", "aria-label": "Conversation" });
+    connectCites(this.log);
+    this.chosen = h("div");
+    this.context = h("span.soft");
+    this.input = /** @type {HTMLTextAreaElement} */ (
+      h("textarea", {
+        id: "question-for-tutor",
+        "aria-label": "Question for the tutor",
+        placeholder: "What is unclear?",
+        onkeydown: (/** @type {KeyboardEvent} */ event) => {
+          if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+            event.preventDefault();
+            this.ask(this.input.value);
+          }
+        },
+      })
+    );
+    const press = () => (this.running ? api.stopTutor(this.id) : this.ask(this.input.value));
+    this.send = h("button.button.primary.small", { type: "button", id: "send", onclick: press }, "Ask");
+    this.element = h(
+      "div.talk",
+      {},
+      this.log,
+      h("div.composer", {}, this.chosen, this.input, h("div.composer-foot", {}, this.context, this.send)),
+    );
   }
-}
 
-export function tutorIsOpen() {
-  return !panel.hidden;
-}
-
-/** Loads the conversation of the open package. */
-export async function connectTutor() {
-  const id = app.package?.manifest.id ?? null;
-  if (id !== state.id) {
-    state.id = id;
-    state.messages = [];
-    choose(null);
-    if (id) {
-      try {
-        const loaded = await api.conversation(id);
-        if (state.id === id) state.messages = loaded;
-      } catch (error) {
-        notify(asProblem(error).message);
-      }
+  /** Reads the stored conversation. While a reply is written, this waits until it has ended. */
+  async load() {
+    if (!this.outdated || this.running) return;
+    this.outdated = false;
+    try {
+      const { messages, forgotten } = await api.conversation(this.id);
+      if (this.running) return;
+      this.messages = messages;
+      this.forgotten = forgotten;
+      this.draw();
+    } catch (error) {
+      this.outdated = true;
+      this.draw();
+      throw error;
     }
   }
-  if (!state.running) draw();
-  drawContext();
-}
 
-function draw() {
-  messages.replaceChildren(...state.messages.map(bubble));
-  if (state.messages.length === 0) {
-    messages.append(
-      h(
-        "div.tutor-start",
-        {},
+  // Messages --------------------------------------------------------------------------------------
+
+  draw() {
+    fill(this.log, this.messages.slice(0, this.forgotten).map(bubble));
+    if (this.forgotten > 0) {
+      this.log.append(
         h(
-          "p",
+          "p.forgotten",
           {},
-          "Ask about anything on this page. I explain first and then check whether it helped. For open quiz questions, I give hints.",
+          "You have started a new quiz or refresher since then. The tutor no longer knows the messages above, so that it cannot give away an answer.",
         ),
-        h("p.soft", {}, "Tip: select a passage in the text to ask about exactly that."),
+      );
+    }
+    this.log.append(...this.messages.slice(this.forgotten).map(bubble));
+    if (this.messages.length === 0) {
+      this.log.append(
+        h(
+          "div.tutor-start",
+          {},
+          h(
+            "p",
+            {},
+            "Ask about anything on this page. I explain first and then check whether it helped. For open quiz questions, I give hints.",
+          ),
+          h("p.soft", {}, "Tip: select a passage in the text to ask about exactly that."),
+        ),
+      );
+    }
+    this.log.append(this.suggestions());
+    this.scrollToEnd();
+  }
+
+  scrollToEnd() {
+    this.log.scrollTop = this.log.scrollHeight;
+  }
+
+  suggestions() {
+    const key = suggestionsKey();
+    return h(
+      "div.suggestions",
+      { "data-key": key },
+      SUGGESTIONS[key].map((text) =>
+        h("button.button.small", { type: "button", onclick: () => this.ask(text) }, text),
       ),
     );
   }
-  messages.append(drawSuggestions());
-  messages.scrollTop = messages.scrollHeight;
+
+  /** Tells the learner what the tutor can see. */
+  drawContext() {
+    const { part, section } = app.situation;
+    const place = part ? PARTS[part] : "Overview";
+    this.context.textContent = `Sees: ${place}${section ? `, ${section}` : ""}`;
+    const old = this.log.querySelector(".suggestions");
+    if (old && old.getAttribute("data-key") !== suggestionsKey()) old.replaceWith(this.suggestions());
+  }
+
+  // Question --------------------------------------------------------------------------------------
+
+  /** Attaches a passage or a step to the next question. @param {Subject | null} subject */
+  choose(subject) {
+    this.subject = subject;
+    fill(
+      this.chosen,
+      subject
+        ? h(
+            "div.chosen",
+            {},
+            h("p", {}, subject.text, subject.step ? " (code and output are attached)" : ""),
+            h(
+              "button.icon-button",
+              {
+                type: "button",
+                "aria-label": subject.step ? "Remove the attached step" : "Remove the selected passage",
+                onclick: () => this.choose(null),
+              },
+              symbol("close"),
+            ),
+          )
+        : null,
+    );
+  }
+
+  /** @param {string} text */
+  async ask(text) {
+    const question = text.trim();
+    const { subject } = this;
+    if (question === "" || this.running) return;
+    const about = subject?.text ?? null;
+    const situation = {
+      ...app.situation,
+      selection: subject && !subject.step ? subject.text : null,
+      step: subject?.step ?? null,
+    };
+    this.running = true;
+    this.send.textContent = "Stop";
+    this.input.value = "";
+    this.choose(null);
+    this.log.querySelectorAll(".tutor-start, .suggestions, .problem").forEach((part) => part.remove());
+
+    const own = bubble({ author: "learner", text: question, selection: about, web: [], at: "" });
+    const reply = h("div.message.tutor", {}, h("p.waiting", {}, "The tutor is thinking…"));
+    this.log.append(own, reply);
+    this.scrollToEnd();
+
+    try {
+      const answer = await api.askTutor(this.id, situation, question, (update) => {
+        const { scrollHeight, scrollTop, clientHeight } = this.log;
+        const follow = scrollHeight - scrollTop - clientHeight < 80;
+        fill(
+          reply,
+          update.html
+            ? rendered("div.reply", update.html)
+            : h("p.waiting", {}, "The tutor is searching the web…"),
+          webBox(update.web),
+        );
+        if (follow) this.scrollToEnd();
+      });
+      if (answer.text) {
+        this.messages.push(
+          { author: "learner", text: question, selection: about, web: [], at: answer.at },
+          answer,
+        );
+        reply.replaceWith(bubble(answer));
+      } else {
+        // Stopped before the first word: the question goes back into the field.
+        own.remove();
+        reply.remove();
+        this.restore(question, subject);
+      }
+    } catch (error) {
+      own.remove();
+      reply.replaceWith(problemBox(error));
+      this.restore(question, subject);
+    } finally {
+      this.running = false;
+      this.send.textContent = "Ask";
+      this.log.append(this.suggestions());
+      this.scrollToEnd();
+    }
+    await this.load();
+  }
+
+  /**
+   * @param {string} question
+   * @param {Subject | null} subject
+   */
+  restore(question, subject) {
+    if (this.input.value === "") this.input.value = question;
+    if (this.subject === null) this.choose(subject);
+  }
+
+  /** Asks before the conversation is deleted, because it cannot be brought back. */
+  confirmClear() {
+    if (this.running || this.messages.length === 0) return;
+    this.log.querySelector(".confirm")?.remove();
+    const keep = h("button.button.small", { type: "button", onclick: () => box.remove() }, "Keep it");
+    const box = h(
+      "div.confirm",
+      { role: "group", "aria-label": "Delete the conversation" },
+      h("p", {}, "Delete this conversation? The tutor then starts without any memory of it."),
+      h(
+        "div.actions",
+        {},
+        h("button.button.small", { type: "button", onclick: () => this.clear() }, "Delete it"),
+        keep,
+      ),
+    );
+    this.log.append(box);
+    this.scrollToEnd();
+    keep.focus();
+  }
+
+  async clear() {
+    await api.clearConversation(this.id);
+    this.messages = [];
+    this.forgotten = 0;
+    this.draw();
+    this.input.focus();
+  }
 }
 
-function drawSuggestions() {
+/** Suggestions that fit what is on screen. */
+function suggestionsKey() {
   const { part, question } = app.situation;
-  const answered =
-    question !== null && document.querySelector(`[data-question="${question}"] .result`) !== null;
-  const key =
-    part === "quiz" && answered
-      ? "answered"
-      : part === "quiz" && question === null
-        ? "overview"
-        : (part ?? "overview");
-  return h(
-    "div.suggestions",
-    {},
-    SUGGESTIONS[key].map((text) =>
-      h("button.button.small", { type: "button", onclick: () => ask(text) }, text),
-    ),
-  );
-}
-
-/** Tells the learner what the tutor can see. */
-export function drawContext() {
-  const { part, section } = app.situation;
-  const place = part ? PARTS[part] : "Overview";
-  context.textContent = `Sees: ${place}${section ? `, ${section}` : ""}`;
-  const suggestions = messages.querySelector(".suggestions");
-  if (suggestions && !state.running) suggestions.replaceWith(drawSuggestions());
+  if (part !== "quiz") return part ?? "overview";
+  if (question === null) return "overview";
+  return document.querySelector(`[data-question="${question}"] .result`) ? "answered" : "quiz";
 }
 
 /** @param {T.Message} message */
@@ -238,127 +338,128 @@ function shorten(url) {
   return text.length > 60 ? `${text.slice(0, 57)}…` : text;
 }
 
-/** @param {Subject | null} subject */
-function choose(subject) {
-  state.subject = subject;
-  chosen.replaceChildren(
-    ...(subject
-      ? [
-          h(
-            "div.chosen",
-            {},
-            h("p", {}, subject.text, subject.step ? " (code and output are attached)" : ""),
-            h(
-              "button.icon-button",
-              {
-                type: "button",
-                "aria-label": subject.step ? "Remove the attached step" : "Remove the selected passage",
-                onclick: () => choose(null),
-              },
-              symbol("close"),
-            ),
-          ),
-        ]
-      : []),
-  );
-}
+// Panel -------------------------------------------------------------------------------------------
 
-/** @param {string} text */
-async function ask(text) {
-  const question = text.trim();
-  const { id, subject } = state;
-  if (!id || question === "" || state.running) return;
-  const about = subject?.text ?? null;
-  const situation = {
-    ...app.situation,
-    selection: subject && !subject.step ? subject.text : null,
-    step: subject?.step ?? null,
-  };
-  state.running = true;
-  send.textContent = "Stop";
-  input.value = "";
-  choose(null);
-  messages.querySelector(".tutor-start")?.remove();
-  messages.querySelector(".suggestions")?.remove();
-  messages.querySelector(".problem")?.remove();
+/** Conversations of all packages that were opened since the start. @type {Map<string, Talk>} */
+const talks = new Map();
 
-  const own = bubble({ author: "learner", text: question, selection: about, web: [], at: "" });
-  const reply = h("div.message.tutor", {}, h("p.waiting", {}, "The tutor is thinking…"));
-  messages.append(own, reply);
-  messages.scrollTop = messages.scrollHeight;
+/** Conversation in the panel. @type {Talk | null} */
+let talk = null;
 
-  try {
-    const answer = await api.askTutor(id, situation, question, (update) => {
-      const follow = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80;
-      const box = webBox(update.web);
-      reply.replaceChildren(
-        update.html
-          ? rendered("div.reply", update.html)
-          : h("p.waiting", {}, "The tutor is searching the web…"),
-        ...(box ? [box] : []),
-      );
-      if (follow) messages.scrollTop = messages.scrollHeight;
-    });
-    if (answer.text) {
-      const learner = /** @type {T.Message} */ ({
-        author: "learner",
-        text: question,
-        selection: about,
-        web: [],
-        at: answer.at,
-      });
-      if (state.id === id) state.messages.push(learner, answer);
-      reply.replaceWith(bubble(answer));
-    } else {
-      // Stopped before the first word: the question goes back into the field.
-      own.remove();
-      reply.remove();
-      restore(question, subject);
-    }
-  } catch (error) {
-    own.remove();
-    reply.replaceWith(problemBox(error));
-    restore(question, subject);
-  } finally {
-    state.running = false;
-    send.textContent = "Ask";
-    if (state.id !== id) draw();
-    else messages.append(drawSuggestions());
-    messages.scrollTop = messages.scrollHeight;
+const place = h("div.talk");
+panel.append(
+  h(
+    "div.tutor-head",
+    {},
+    h("h2", {}, "Tutor"),
+    h(
+      "div",
+      { style: "display: flex" },
+      h(
+        "button.icon-button",
+        {
+          type: "button",
+          id: "clear-conversation",
+          title: "Delete the conversation",
+          "aria-label": "Delete the conversation",
+          onclick: () => talk?.confirmClear(),
+        },
+        symbol("trash"),
+      ),
+      h(
+        "button.icon-button",
+        {
+          type: "button",
+          title: "Close",
+          "aria-label": "Close the tutor",
+          onclick: () => toggleTutor(false),
+        },
+        symbol("close"),
+      ),
+    ),
+  ),
+  place,
+);
+
+/**
+ * Opens or closes the panel.
+ *
+ * @param {boolean} open
+ */
+export function toggleTutor(open) {
+  const changed = panel.hidden === open;
+  panel.hidden = !open;
+  const button = document.getElementById("tutor-switch");
+  button?.setAttribute("aria-expanded", String(open));
+  if (open) {
+    drawContext();
+    talk?.scrollToEnd();
+    talk?.input.focus();
+  } else if (changed) {
+    button?.focus({ preventScroll: true });
   }
 }
 
-/**
- * @param {string} question
- * @param {Subject | null} subject
- */
-function restore(question, subject) {
-  if (input.value === "") input.value = question;
-  if (state.subject === null) choose(subject);
+export function tutorIsOpen() {
+  return !panel.hidden;
 }
 
-async function clear() {
-  if (!state.id || state.running || state.messages.length === 0) return;
-  await api.clearConversation(state.id);
-  state.messages = [];
-  draw();
-  input.focus();
+/** Shows the conversation of the open package. */
+export async function connectTutor() {
+  const id = app.package?.manifest.id;
+  if (!id) return;
+  const next = talks.get(id) ?? new Talk(id);
+  talks.set(id, next);
+  if (next !== talk) {
+    talk = next;
+    fill(place, next.element);
+    next.scrollToEnd();
+  }
+  next.drawContext();
+  await next.load();
 }
+
+/** Tells the learner what the tutor can see. */
+export function drawContext() {
+  talk?.drawContext();
+}
+
+listen("new-session", async (/** @type {string} */ id) => {
+  const affected = talks.get(id);
+  if (!affected) return;
+  affected.outdated = true;
+  await affected.load();
+});
 
 // Questions about a passage -----------------------------------------------------------------------
 
+/** Texts that the learner can ask about. */
+const SUITABLE = ".prose, .prompt, .explanation, .script, .output, .reply";
+
 let selected = "";
+
+/**
+ * Whether a selection contains anything of the step for own data, which stays on this computer.
+ *
+ * @param {Range} range
+ */
+function touchesOwnData(range) {
+  const { commonAncestorContainer: root } = range;
+  const element = root instanceof Element ? root : root.parentElement;
+  if (element?.closest(".cell.own-data")) return true;
+  // A selection of a whole paragraph ends at the start of the next element. The copy of its content
+  // then holds this element without any text.
+  return [...range.cloneContents().querySelectorAll(".cell.own-data")].some(
+    (cell) => cell.textContent?.trim() !== "",
+  );
+}
 
 document.addEventListener("selectionchange", () => {
   const selection = getSelection();
   const text = selection?.toString().trim() ?? "";
   const node = selection?.anchorNode;
   const element = node instanceof Element ? node : node?.parentElement;
-  const suitable =
-    text.length >= 3 &&
-    element?.closest(".prose, .prompt, .explanation, .script, .output, .reply") &&
-    // The learner's own data stay on this computer.
-    !element.closest(".cell.own-data");
+  const suitable = text.length >= 3 && element?.closest(SUITABLE) && !touchesSelection(selection);
   if (!suitable || !selection || selection.rangeCount === 0) {
     askSelection.hidden = true;
     return;
@@ -370,10 +471,19 @@ document.addEventListener("selectionchange", () => {
   askSelection.style.left = `${Math.min(Math.max(8, box.left), innerWidth - width - 8)}px`;
   askSelection.style.top = `${box.bottom + height + 16 < innerHeight ? box.bottom + 8 : Math.max(8, box.top - height - 8)}px`;
 });
+
+/** @param {Selection | null} selection */
+function touchesSelection(selection) {
+  for (let index = 0; index < (selection?.rangeCount ?? 0); index += 1) {
+    if (selection && touchesOwnData(selection.getRangeAt(index))) return true;
+  }
+  return false;
+}
+
 // The selection has to survive the click.
 askSelection.addEventListener("pointerdown", (event) => event.preventDefault());
 askSelection.addEventListener("click", () => {
-  choose({ text: selected, step: null });
+  talk?.choose({ text: selected, step: null });
   getSelection()?.removeAllRanges();
   toggleTutor(true);
 });
@@ -386,7 +496,7 @@ byId("desk").addEventListener("scroll", () => {
  * `text` a question that is asked at once.
  */
 listen("ask", (/** @type {{ about?: string, step?: T.AttachedStep, text?: string }} */ request) => {
-  if (request.about) choose({ text: request.about, step: request.step ?? null });
+  if (request.about) talk?.choose({ text: request.about, step: request.step ?? null });
   toggleTutor(true);
-  if (request.text) ask(request.text);
+  if (request.text) talk?.ask(request.text);
 });

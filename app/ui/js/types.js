@@ -19,19 +19,21 @@
  * @typedef {{ settings: Settings, version: string, data_folder: string }} Start
  *
  * @typedef {{
- *   id: string | null, reference: string, address: string | null, reasons: string[]
+ *   id: string, reference: string, address: string | null, reasons: string[]
  * }} MissingSource
  * @typedef {{ state: "open", since: string }
  *   | { state: "missing_sources", sources: MissingSource[] }
  *   | { state: "in_review" }
- *   | { state: "changed" }} Release
+ *   | { state: "changed" }
+ *   | { state: "unsafe" }} Release
+ * @typedef {{ version: string | null, release: Release | null, issues: Issue[] }} Upcoming
  *
  * @typedef {{ at: string, mode: Mode, score: number, total: number }} SessionRecord
  * @typedef {{
  *   id: string, title: string, subtitle: string, field: string, minutes: number,
  *   practice_minutes: number, origin: "git_hub" | "imported", release: Release | null,
  *   parts: Part[], last_session: SessionRecord | null, last_activity: string | null,
- *   issues: Issue[]
+ *   issues: Issue[], upcoming: Upcoming | null
  * }} PackageCard
  * @typedef {{ title: string, why: string, from: string }} Topic
  * @typedef {{
@@ -81,8 +83,11 @@
  *   sections: { id: string, title: string }[]
  * }} Practice
  * @typedef {{
- *   path: string, version: string, packages: { name: string, version: string | null }[]
+ *   path: string, version: string, packages: { name: string, version: string | null }[],
+ *   session: string | null
  * }} RStatus
+ * @typedef {{ passed: boolean, result: string, advice: string | null, expression: string }} CheckResult
+ * @typedef {{ passed: boolean, checks: CheckResult[] }} Judgement
  * @typedef {"text" | "message" | "warning" | "error"} OutputKind
  * @typedef {{ type: "started", step: string }
  *   | { type: "output", step: string, kind: OutputKind, text: string }
@@ -90,8 +95,7 @@
  *   | { type: "finished", step: string, ok: boolean }} RunUpdate
  * @typedef {{
  *   ok: boolean, stopped: boolean, blocked_by: string | null,
- *   judgement: { passed: boolean, checks: { passed: boolean, message: string }[] } | null,
- *   task: Task | null
+ *   judgement: Judgement | null, task: Task | null
  * }} RunResult
  *
  * @typedef {{ part: Part, section: string, title: string }} Review
@@ -112,7 +116,7 @@
  *   id: string, kind: "choice" | "number" | "text", goal: string, prompt: string,
  *   options: { id: string, text: string }[], unit: string | null, decimals: number | null,
  *   hints: string[], hints_available: number,
- *   draft: { text: string, confidence: Confidence, revealed: boolean } | null,
+ *   draft: { text: string, confidence: Confidence | null, revealed: boolean } | null,
  *   self_marking: { rubric: Criterion[], model_answer: string } | null,
  *   feedback: Feedback | null
  * }} Question
@@ -123,7 +127,8 @@
  *   revisit: { question: string, prompt: string, sure: boolean, correct: boolean, review: Review }[]
  * }} Summary
  * @typedef {{
- *   id: string, mode: Mode, questions: Question[], goals: Goal[], summary: Summary | null
+ *   id: string, mode: Mode, questions: Question[], recall: { text: string, compared: boolean },
+ *   goals: Goal[], summary: Summary | null
  * }} Session
  *
  * @typedef {{ kind: "search" | "page", value: string }} WebUse

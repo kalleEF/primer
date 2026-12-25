@@ -11,6 +11,8 @@ export const api = {
   start: () => invoke("start"),
   /** @returns {Promise<void>} */
   showWindow: () => invoke("show_window"),
+  /** Messages that no other command could deliver. @returns {Promise<string[]>} */
+  takeNotices: () => invoke("take_notices"),
 
   /** @returns {Promise<T.Library>} */
   library: () => invoke("library"),
@@ -29,6 +31,12 @@ export const api = {
   /** @param {string} id @param {T.Mode} mode @param {string} question @returns {Promise<T.Session>} */
   openHint: (id, mode, question) => invoke("open_hint", { id, mode, question }),
   /**
+   * @param {string} id @param {T.Mode} mode @param {string} question @param {string} text
+   * @param {T.Confidence | null} confidence @returns {Promise<void>}
+   */
+  saveDraft: (id, mode, question, text, confidence) =>
+    invoke("save_draft", { id, mode, question, text, confidence }),
+  /**
    * @param {string} id @param {T.Mode} mode @param {string} question @param {T.Answer} answer
    * @param {T.Confidence} confidence @returns {Promise<T.Session>}
    */
@@ -40,6 +48,8 @@ export const api = {
    */
   answerText: (id, mode, question, text, confidence) =>
     invoke("answer_text", { id, mode, question, text, confidence }),
+  /** @param {string} id @returns {Promise<void>} */
+  stopMarking: (id) => invoke("stop_marking", { id }),
   /**
    * @param {string} id @param {T.Mode} mode @param {string} question @param {string} text
    * @param {T.Confidence} confidence @returns {Promise<T.Session>}
@@ -51,13 +61,15 @@ export const api = {
    * @param {{ id: string, verdict: T.Verdict }[]} criteria @returns {Promise<T.Session>}
    */
   markOwnText: (id, mode, question, criteria) => invoke("mark_own_text", { id, mode, question, criteria }),
-  /** @param {string} id @param {string} text @returns {Promise<void>} */
-  saveRecall: (id, text) => invoke("save_recall", { id, text }),
+  /** @param {string} id @param {string} text @param {boolean} compared @returns {Promise<T.Session>} */
+  saveRecall: (id, text, compared) => invoke("save_recall", { id, text, compared }),
 
   /** @param {string} id @returns {Promise<T.Practice>} */
   openPractice: (id) => invoke("open_practice", { id }),
   /** @param {string} id @param {string} label @param {string} code @returns {Promise<void>} */
   saveCode: (id, label, code) => invoke("save_code", { id, label, code }),
+  /** @param {string} id @returns {Promise<void>} */
+  trustPackage: (id) => invoke("trust_package", { id }),
   /** @param {string} id @returns {Promise<T.RStatus>} */
   practiceStatus: (id) => invoke("practice_status", { id }),
   /**
@@ -94,7 +106,7 @@ export const api = {
 
   /** @returns {Promise<{ path: string, version: string, account: string }>} */
   tutorStatus: () => invoke("tutor_status"),
-  /** @param {string} id @returns {Promise<T.Message[]>} */
+  /** @param {string} id @returns {Promise<{ messages: T.Message[], forgotten: number }>} */
   conversation: (id) => invoke("conversation", { id }),
   /**
    * @param {string} id @param {T.Situation} situation @param {string} text

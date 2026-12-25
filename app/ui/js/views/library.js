@@ -2,7 +2,7 @@
 /** The list of packages, ideas for new ones and the first fetch. */
 
 import { api } from "../api.js";
-import { address, app, copy, go, notify, PARTS, points, problemBox, readableDate } from "../app.js";
+import { address, announce, app, copy, go, notify, PARTS, points, problemBox, readableDate } from "../app.js";
 import { h } from "../dom.js";
 
 /** @import * as T from "../types.js" */
@@ -92,7 +92,6 @@ function draw(page, library) {
 
 /** Package that is not open for learning, with the reason. @param {T.PackageCard} entry */
 function waitingCard(entry) {
-  const { release } = entry;
   return h(
     "li.package",
     { "data-package": entry.id },
@@ -101,39 +100,75 @@ function waitingCard(entry) {
       {},
       h("h3", {}, entry.title),
       entry.subtitle ? h("p.subtitle", {}, entry.subtitle) : null,
-      release === null ? unreadable(entry.issues) : null,
-      release?.state === "missing_sources" ? missingSources(release.sources) : null,
-      release?.state === "in_review"
-        ? h("p.facts", {}, "The review is not finished yet. There is nothing you need to do.")
-        : null,
-      release?.state === "changed"
-        ? h(
-            "p.facts",
-            {},
-            entry.origin === "git_hub"
-              ? "Its files differ from the released version. Look for new packages to restore them."
-              : "Its files differ from the released version. Import the ZIP file again to restore them.",
-          )
-        : null,
+      whyClosed(entry, entry.release, entry.issues),
     ),
-    release?.state === "missing_sources"
-      ? h(
-          "div.actions",
-          {},
-          h(
-            "button.button.small",
-            {
-              type: "button",
-              onclick: () =>
-                copy(
-                  requestFor(entry.title, release.sources),
-                  "Copied. Paste the request into a conversation with Claude and attach the files.",
-                ),
-            },
-            "Copy request",
-          ),
-        )
-      : null,
+    copyRequest(entry.title, entry.release),
+  );
+}
+
+/**
+ * Explains why a package is not open, and what the learner can do about it.
+ *
+ * @param {T.PackageCard} entry
+ * @param {T.Release | null} release
+ * @param {T.Issue[]} issues
+ */
+function whyClosed(entry, release, issues) {
+  switch (release?.state) {
+    case "missing_sources":
+      return missingSources(release.sources);
+    case "in_review":
+      return h("p.facts", {}, "The review is not finished yet. There is nothing you need to do.");
+    case "changed":
+      return h(
+        "p.facts",
+        {},
+        entry.origin === "git_hub"
+          ? "Its files differ from the released version. Look for new packages to restore them."
+          : "Its files differ from the released version. Import the ZIP file again to restore them.",
+      );
+    case "unsafe":
+      return h(
+        "p.facts",
+        {},
+        "It contains code that reaches beyond the practice, so Primer does not open it. Ask Claude to correct the package.",
+      );
+    case "open":
+      return null;
+    default:
+      return unreadable(issues);
+  }
+}
+
+/** Button that copies a request for the missing texts. @param {string} title @param {T.Release | null} release */
+function copyRequest(title, release) {
+  if (release?.state !== "missing_sources") return null;
+  const copied = "Copied. Paste the request into a conversation with Claude and attach the files.";
+  return h(
+    "div.actions",
+    {},
+    h(
+      "button.button.small",
+      { type: "button", onclick: () => copy(requestFor(title, release.sources), copied) },
+      "Copy request",
+    ),
+  );
+}
+
+/** A newer version that is not open yet. Learning goes on with the released one. @param {T.PackageCard} entry */
+function upcoming(entry) {
+  if (!entry.upcoming) return null;
+  const { version, release, issues } = entry.upcoming;
+  return h(
+    "details.upcoming",
+    {},
+    h(
+      "summary",
+      {},
+      `${version ? `Version ${version}` : "A new version"} is in preparation. You can go on with this one.`,
+    ),
+    whyClosed(entry, release, issues),
+    copyRequest(entry.title, release),
   );
 }
 
@@ -206,6 +241,7 @@ function card(entry) {
         "p.facts",
         {},
         `${entry.field}. About ${entry.minutes} minutes, and ${entry.practice_minutes} for the R practice.`,
+        entry.origin === "imported" ? " Imported from a ZIP file." : "",
       ),
       started
         ? h(
@@ -229,6 +265,7 @@ function card(entry) {
             `${last.mode === "quiz" ? "Quiz" : "Refresher"} on ${readableDate(last.at)}: ${points(last.score)} of ${last.total} points`,
           )
         : null,
+      upcoming(entry),
     ),
     h(
       "div.actions",
@@ -241,7 +278,7 @@ function card(entry) {
       entry.parts.includes("quiz")
         ? h(
             "button.button",
-            { type: "button", onclick: () => go("package", entry.id, "refresher") },
+            { type: "button", onclick: () => go("package", entry.id, "refresher", "new") },
             "Refresh",
           )
         : null,
@@ -333,6 +370,7 @@ async function update(page, quiet) {
     const { changed, library } = await api.updateLibrary();
     // The learner may have opened another page in the meantime.
     if (page.querySelector("#update")) draw(page, library);
+    if (changed) announce("updated");
     if (changed) notify("The library is up to date and has new content.");
     else if (!quiet) notify("The library is up to date.");
   } catch (error) {
