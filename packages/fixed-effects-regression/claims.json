@@ -1,0 +1,703 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Fixed effects regression for units with repeated observations uses only the variation within units: how the outcome departs from the unit's own mean when the exposure departs from the unit's own mean. Differences between units play no part.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 1053 and 1057-1058"
+        },
+        {
+          "source": "S4",
+          "locator": "section 2"
+        },
+        {
+          "source": "S1",
+          "locator": "Fixed Effects Regression"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C2",
+      "text": "Fixed effects for units remove the influence of all characteristics of the units that stay the same over the period, whether anybody has measured them or not.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Fixed Effects Regression"
+        },
+        {
+          "source": "S4",
+          "locator": "section 2"
+        },
+        {
+          "source": "S3",
+          "locator": "pp. 1053 and 1059"
+        }
+      ],
+      "basis": "full_text",
+      "note": "Their influence on the outcome has to stay the same as well (C10).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C3",
+      "text": "Subtracting the mean of each unit, adding an indicator variable for each unit, and calling a command for fixed effects give the same estimate in a linear model.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Fixed Effects Regression"
+        },
+        {
+          "source": "S2",
+          "locator": "section 10.3"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C4",
+      "text": "The estimate is an effect only under strict exogeneity: given the fixed effect of the unit, the exposure of every year is unrelated to the other influences on the outcome in all years. This rules out unmeasured confounders that change over time, an influence of past outcomes on the exposure, and an influence of past exposure on later outcomes that the model leaves out.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "Fixed Effects Regression"
+        },
+        {
+          "source": "S4",
+          "locator": "sections 2, 3.1 and 3.4"
+        },
+        {
+          "source": "S16",
+          "locator": "pp. 470-473"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C5",
+      "text": "A model that gives one slope to both comparisons mixes the slope within units and the slope between units in a weighted average, which has little meaning if the two differ. In the simple regression, the weights are the shares of the variation of the exposure between and within the units.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 1057-1058, with note 6"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C6",
+      "text": "In a model with fixed effects for units alone, units whose exposure does not change during the study add no information to the estimate.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "p. 829"
+        },
+        {
+          "source": "S4",
+          "locator": "section 3.5"
+        }
+      ],
+      "basis": "full_text",
+      "note": "With year effects, such units help to estimate what a year does.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C7",
+      "text": "Confounders that change over time within units stay in the estimate of a fixed effects model.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "section 3.1"
+        },
+        {
+          "source": "S3",
+          "locator": "pp. 1058-1060"
+        },
+        {
+          "source": "S2",
+          "locator": "section 10.3"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C8",
+      "text": "Fixed effects do not solve reverse causality: if the outcome influences the exposure, the estimate is biased, and the bias can be larger than in a simple regression.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "section 3.4"
+        },
+        {
+          "source": "S1",
+          "locator": "Do Not Use Fixed Effects For These Things"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C9",
+      "text": "Random measurement errors in the exposure pull a fixed effects estimate towards zero more strongly than the estimate of a simple regression if the exposure is more stable over time than the errors. An error that is the same in every year of a unit is removed.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S19",
+          "locator": "section 2.4, p. 113"
+        },
+        {
+          "source": "S4",
+          "locator": "section 3.3"
+        }
+      ],
+      "basis": "full_text",
+      "note": "Subtracting the means takes away much of the true variation and leaves the random errors. Most exposures differ more between units than they change within them.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C10",
+      "text": "The longer the period of a study, the fewer characteristics of the units stay constant. A characteristic that is constant but changes its influence over time causes the same problem.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S8",
+          "locator": "pp. 1-2 and 6-7"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C11",
+      "text": "Fixed effects for years remove influences that change over time and are the same for all units.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "section 10.4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C12",
+      "text": "If a policy starts at different times in different units, the two-way fixed effects estimate also uses units that started earlier as a comparison for later ones. It is biased if the effect changes over time.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S7",
+          "locator": "abstract, pp. 3, 6-7 and 12-16"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C13",
+      "text": "The exposure often varies far less within units than overall. A change by one overall standard deviation can then lie outside of what units go through, so the effect is better described for a change that is typical after the fixed effects of the model have been taken out of the exposure.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "pp. 830 and 833 (checklist)"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C14",
+      "text": "Observations of the same unit are usually correlated. Ordinary standard errors ignore this and can be far too small, also in models with fixed effects. Standard errors that are clustered by unit allow for the correlation.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S6",
+          "locator": "pp. 2-8, 13-14 and 17-18"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C15",
+      "text": "Clustered standard errors need many clusters. With few, for which different authors name limits between about 20 and 50, they are too small on average as well. Newer work trusts no fixed number, because a few clusters that dominate the information have the same consequence.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S6",
+          "locator": "pp. 23-28"
+        },
+        {
+          "source": "S1",
+          "locator": "Fixed Effects Regression"
+        },
+        {
+          "source": "S18",
+          "locator": "section 4.3, pp. 23-26"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C54",
+      "text": "For the total effect of an exposure, common causes of the exposure and the outcome belong in the model. Variables on the pathway from the exposure to the outcome stay out, because the model would otherwise take away a part of the effect.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S23",
+          "locator": "Principles of confounder selection, and Principles of confounder selection and confounder timing"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C55",
+      "text": "Two methods are usually more reliable with few or unequal clusters. The jackknife leaves out one cluster after the other, estimates again each time, and takes the standard error from the scatter of the results. The other one is the wild cluster bootstrap. If very few clusters change their exposure, or very few do not, both can mislead: the jackknife then still finds too much certainty, and the bootstrap almost never finds a difference from zero.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S18",
+          "locator": "pp. 6-7, 14, 26, 28, 33-34 and 36-37"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C16",
+      "text": "A random effects model with one slope for an exposure rests on the assumption that the slopes within and between units are equal.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 1057-1058"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C17",
+      "text": "Fixed effects for units leave no way to estimate the effect of a characteristic that never changes within a unit.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 1058 and 1060"
+        },
+        {
+          "source": "S4",
+          "locator": "section 3.2"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C18",
+      "text": "In a linear model, the within-between model gives the same within slope as fixed effects, and a slope between units in addition. With several variables that change over time, this holds if each of them is split into its mean and the deviation from it.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 1055 and 1058"
+        }
+      ],
+      "basis": "full_text",
+      "note": "The source shows the case of one exposure. The condition for several variables was tested with the road data. In non-linear models, for example for a yes/no outcome, both models are only similar (pp. 1066-1067).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C19",
+      "text": "The Hausman test examines whether the slopes within and between units are equal. It is often used to choose between the models, although it is no test of this.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 1057, 1062 and 1069-1070"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C20",
+      "text": "Gelman lists five definitions of fixed and random effects from the literature that contradict each other. In one of them, a fixed effect is a slope that is the same for all groups.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "section 6"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C21",
+      "text": "A fixed-effect meta-analysis assumes that all studies estimate one and the same effect.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S10",
+          "locator": "sections 10.3.1 and 10.10.4.1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C22",
+      "text": "With two groups, two periods and a policy that only one group gets in the second period, the regression with effects for group and period equals the difference in differences: the change in the group with the policy minus the change in the other.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S7",
+          "locator": "p. 1, equation 1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C23",
+      "text": "The within-between model is a random effects model with two variables for one exposure: the deviation from the mean of the unit, and this mean. The first has the within slope, the second the between slope.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "p. 1055"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C32",
+      "text": "The two-way estimate is an effect if, without the policy, all groups would have changed in the same way over time (common or parallel trends), and if the effect does not change over time.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S7",
+          "locator": "pp. 11-13 and 17-18"
+        }
+      ],
+      "basis": "full_text",
+      "note": "This is sufficient. Strictly, a weighted average of the differences in trend has to be zero.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C24",
+      "text": "Böckerman and Ilmakunnas used the Finnish part of the European Community Household Panel, 1996 to 2001, with 19,206 observations. People rated their health in five steps. In the analysis, 1 is the worst and 5 the best.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S11",
+          "locator": "section 2, pp. 162-163, and Table II, p. 167"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C25",
+      "text": "Finland, ordinary regression with age, sex, education and years, compared with people who were always employed: people who become unemployed at least once −0.097 (standard error 0.024), always unemployed people −0.263 (0.027). Additional difference in the years of unemployment that follow a job: 0.028 (0.037).",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S11",
+          "locator": "Table II, column 1, p. 167"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C26",
+      "text": "Finland, model with a fixed effect for each person: in the years of unemployment that follow a job, health differs by 0.032 points (standard error 0.029).",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S11",
+          "locator": "Table II, column 2, p. 167"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C27",
+      "text": "Böckerman and Ilmakunnas conclude that people in poor health are selected into unemployment, and that unemployment itself has no clear effect on self-assessed health in their data. One exception: when they compare matched people, six months or more of unemployment go along with worse health. This depends on the method and on the measure of health.",
+      "kind": "interpretation",
+      "support": [
+        {
+          "source": "S11",
+          "locator": "pp. 175-177"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C28",
+      "text": "Tøge followed 6,200 people from 27 European countries with 16,913 observations from 2008 to 2011. All of them became unemployed at least once. People who had been absent or disabled for three months or more in the year before were left out. Health was rated in five steps, with 5 for very good.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "sections on data, health and sample restrictions"
+        }
+      ],
+      "basis": "full_text",
+      "note": "The survey covers 28 countries. People from Croatia were observed only once and are left out of the analysis.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C29",
+      "text": "Europe, model with fixed effects for people: health is 0.048 points lower in unemployment (standard error 0.010 in Table 3, 0.012 in the abstract). The standard deviation of health within people is 0.43.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Tables 1 and 3, and abstract"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C30",
+      "text": "Tøge writes that estimates from comparisons between people at one point in time are several times as large as those from following the same people, and reads this as a sign that the gap in health mostly comes from people in poor health who become unemployed. The comparison comes from an earlier article on the same surveys.",
+      "kind": "interpretation",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Discussion, second paragraph, with reference 23"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C31",
+      "text": "Limits that the authors name: self-rated health is a crude measure, about 28 per cent of people gave another answer when the same question was asked twice, people who leave the panel may differ, and the European study covers four years only.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S11",
+          "locator": "p. 162, footnote 4"
+        },
+        {
+          "source": "S12",
+          "locator": "Discussion, and Strengths and limitations"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C46",
+      "text": "If units receive different amounts of an exposure, common trends are not enough to read the two-way slope as an effect. Units with a large amount may react differently from units with a small one, and the comparison between amounts then contains this difference. A stronger assumption on the trends rules it out.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S17",
+          "locator": "sections 3.3 and 3.4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C47",
+      "text": "A random effects model treats the intercepts of the units as random draws from a distribution, usually a normal distribution whose variance is estimated. With one slope for an exposure, its estimate is an average of the slopes within and between units, and the more precise one has more weight.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 1057 (note 4) and 1060"
+        }
+      ],
+      "basis": "full_text",
+      "note": "The usual form assumes that the intercepts are unrelated to the exposure (p. 1060).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C48",
+      "text": "Collischon and Eberl compare fixed effects with ordinary and pooled regression, and mention random effects. They prefer fixed effects in most cases, because models that also compare units with each other need a stronger assumption about unmeasured characteristics.",
+      "kind": "position",
+      "support": [
+        {
+          "source": "S4",
+          "locator": "sections 1, 2 and 4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C49",
+      "text": "Bell, Fairbrother and Jones recommend the within-between model as a starting point for all analyses of such data, because it contains the fixed effects model and the random effects model with one slope as special cases.",
+      "kind": "position",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 1051 and 1069"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C50",
+      "text": "A meta-analysis of 327 results from 65 articles between 1990 and 2021 finds a small negative relationship between unemployment and health on average (partial correlation −0.03). It is strongest for mental health and well-being, and weaker in studies that deal with confounding more thoroughly.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S20",
+          "locator": "pp. 1, 7, 10, 19, 22 and 28"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C51",
+      "text": "Both models of Böckerman and Ilmakunnas contain age, education and effects for the years. Sex is only in the ordinary regression. The years in a job that follow unemployment have a term of their own. The article calls its standard errors robust and does not say whether they allow for several years of the same person.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S11",
+          "locator": "Table II with its note, p. 167"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C52",
+      "text": "Tøge's model has an intercept for each person and one for each period, and contains age. The standard errors are clustered by country.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Statistical analyses, and Table 3"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C40",
+      "text": "A review for the US Community Guide counted eleven studies on alcohol prices or taxes and crashes. Most US studies in the review followed states over time and used fixed or random effects. The authors see strong evidence that higher alcohol taxes reduce drinking and its harms.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "pp. 221-223 and 226"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C41",
+      "text": "The data set Fatalities has one row for each of 48 US states (without Alaska and Hawaii) and each year from 1982 to 1988. The deaths come from the reporting system of the US Department of Transportation. The beer tax is given per case. The help page names the online material of the textbook by Stock and Watson (2007) as its source and refers to an article by Ruhm (1996).",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "help page Fatalities"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C42",
+      "text": "The beer tax of the data is expressed in dollars of 1988.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "section 10.1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C43",
+      "text": "In the R package fixest, the function feols() takes the fixed effects after a vertical bar in the formula. The argument cluster or vcov sets the standard errors.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S14",
+          "locator": "vignettes fixest_walkthrough and standard_errors"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C44",
+      "text": "A textbook with the same data arrives at the same two slopes as the practice, with effects for states and with effects for states and years. It reports standard errors of 0.289 and 0.350.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "sections 10.3 and 10.4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C53",
+      "text": "In the R package nlme, the function lme() fits random effects models. The argument random = ~ 1 | state gives each state its own intercept.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S22",
+          "locator": "help page lme"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C45",
+      "text": "Programs correct clustered standard errors for the number of clusters and coefficients in slightly different ways, so the same model can show slightly different standard errors.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S14",
+          "locator": "vignette standard_errors, small sample correction"
+        },
+        {
+          "source": "S6",
+          "locator": "p. 9, equation 12"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    }
+  ]
+}

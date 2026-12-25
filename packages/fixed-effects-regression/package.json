@@ -1,0 +1,135 @@
+{
+  "format": "primer-package",
+  "format_version": 2,
+  "id": "fixed-effects-regression",
+  "version": "1.0.0",
+  "title": "Fixed effects regression",
+  "subtitle": "How to compare people, towns or countries with themselves over time, and what this comparison can and cannot show",
+  "field": "Epidemiology and econometrics",
+  "language": "en-GB",
+  "created": "2026-12-25",
+  "learner": {
+    "level": "rusty",
+    "note": "Uses regression models in public health research and works with repeated observations of people, regions or countries."
+  },
+  "minutes": {
+    "explainer": 25,
+    "toy": 15,
+    "case": 12,
+    "quiz": 23,
+    "practice": 45
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Calculate a fixed effects estimate by subtracting the means of the units, and say which comparison it makes"
+    },
+    {
+      "id": "G2",
+      "text": "Explain why results between and within units differ, and describe an effect with a change that is realistic within units"
+    },
+    {
+      "id": "G3",
+      "text": "Judge which confounders fixed effects for units and years remove in a given study, and which remain"
+    },
+    {
+      "id": "G4",
+      "text": "Choose between fixed effects, random effects and the within-between model, and name standard errors that fit repeated observations"
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Linear regression, slope",
+      "explanation": "A line through points. The slope says how much the outcome changes when the exposure is one unit higher."
+    },
+    {
+      "term": "Exposure, outcome, confounder",
+      "explanation": "The exposure is the possible cause, the outcome what may follow. A confounder influences the outcome, goes along with the exposure, and is no consequence of it."
+    },
+    {
+      "term": "Panel data",
+      "explanation": "Several observations of the same units, such as people who are interviewed every year, or towns that report every year."
+    },
+    {
+      "term": "Indicator variable",
+      "explanation": "A variable that is 1 for the members of a group and 0 for all others. A regression uses it to give the group its own level."
+    },
+    {
+      "term": "Standard deviation, standard error, confidence interval",
+      "explanation": "The standard deviation describes how far values spread. The standard error does the same for an estimate over repeated studies. The 95 per cent interval takes about two standard errors in both directions."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar briefly before it is needed."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "The comparison within units, calculated by hand, and the model behind it",
+      "Why a simple regression can show the opposite sign",
+      "Fixed effects for years, common trends, and the link to the difference in differences",
+      "Confounders that go and problems that stay: changes over time, reverse causality, measurement error",
+      "Realistic changes, units that carry the result, and clustered standard errors",
+      "Random effects, the within-between model, and how to choose",
+      "Two studies on unemployment and health, and an analysis of beer taxes and road deaths in R"
+    ],
+    "excludes": [
+      {
+        "topic": "Yes/no outcomes and counts",
+        "reason": "Fixed effects work differently in logistic and Poisson models, and units without a change in the outcome can drop out. This needs a package of its own."
+      },
+      {
+        "topic": "Policies that start at different times or come in different amounts",
+        "reason": "The package names the problems. The newer estimators are the first follow-up topic."
+      },
+      {
+        "topic": "Effects of the past",
+        "reason": "Models with earlier values of the outcome or the exposure need further assumptions."
+      },
+      {
+        "topic": "Slopes that differ between units",
+        "reason": "Multilevel models with random slopes, and models with a separate trend for each unit, build on this package."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Difference in differences when policies start at different times",
+      "why": "Most policies start in one region after the other. The newer methods show how to avoid misleading comparisons.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Multilevel models with random slopes",
+      "why": "Lets the effect differ between people or regions, and explains why.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Fixed effects for yes/no outcomes and counts",
+      "why": "Conditional logistic and Poisson models for illness, deaths and visits.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Interrupted time series",
+      "why": "An alternative when a policy starts everywhere on the same day and no comparison group exists.",
+      "relation": "alternative"
+    },
+    {
+      "title": "G-computation",
+      "why": "Deals with measured confounders and gives effects for a whole population.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Causal diagrams and the choice of confounders",
+      "why": "Helps to see which changes over time belong in the model.",
+      "relation": "background"
+    }
+  ],
+  "open_points": [
+    "Three texts were read in earlier versions, and their page numbers refer to these: the article on difference in differences (working paper 25018 of the NBER, 2018), the first guide on clustered standard errors (accepted manuscript) and the second one (working paper 1456 of Queen's University). The article on exposures in different amounts was read as the version on arXiv of December 2025.",
+    "In the electronic copy of the Finnish study, the minus signs of the table are lost. They were taken from the working paper of the same authors, whose coefficients are the same, and they agree with the text of the article.",
+    "The European study gives a standard error of 0.010 in its Table 3 and of 0.012 in the abstract. The package uses 0.010.",
+    "In the practice, clustered standard errors rest on 48 states. This is just below the strictest limit that authors name (50), and three states hold more than half of the information. If one state after the other is left out, the interval of the main result goes from −1.45 to 0.17 in place of −1.36 to 0.08.",
+    "In 30 of the 48 states of the practice, the real value of the beer tax fell by the same share, probably because the amount on paper was the same in 1988 as in 1982 while prices had risen. This was concluded from the numbers; no source was found that says so. The slope averages three comparisons that do not all point in the same direction, so a causal reading stays open.",
+    "The first session takes about 75 minutes and the practice about 45, more than an hour and half an hour, because every main idea comes with a question or a calculation. A good place for a break is after the toy example (40 minutes). The closed boxes of the explainer and the script for your own data can wait."
+  ]
+}
