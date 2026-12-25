@@ -5,12 +5,14 @@
 
 pub mod code;
 mod printed;
+mod private;
 mod session;
 mod tasks;
 mod workbook;
 mod worksheet;
 
 pub use printed::{Piece, Printed};
+pub use private::Private;
 pub use session::{
     Command, RUNNER, Report, Trace, installation_folders, is_supported, newest_first, program_name,
     read_report,

@@ -1,6 +1,6 @@
 //! Interpretation of the reply stream of Claude Code (`--output-format stream-json`).
 
-use super::command::PERMITTED_TOOLS;
+use super::command::{MARKING_TOOLS, PERMITTED_TOOLS};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -85,14 +85,37 @@ pub enum StreamEvent {
 
 /// Collects a reply from the lines of the stream. Unknown lines are ignored, so new versions of
 /// Claude Code can add events.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct StreamReader {
+    permitted: &'static [&'static str],
     text: String,
     web: Vec<WebUse>,
+    structured: Option<Value>,
+    /// Whether the list of tools was seen and contains nothing forbidden.
     checked: bool,
 }
 
 impl StreamReader {
+    /// Reads a reply in a conversation.
+    pub fn chat() -> Self {
+        Self::new(&PERMITTED_TOOLS)
+    }
+
+    /// Reads the marking of an answer.
+    pub fn marking() -> Self {
+        Self::new(&MARKING_TOOLS)
+    }
+
+    fn new(permitted: &'static [&'static str]) -> Self {
+        Self {
+            permitted,
+            text: String::new(),
+            web: Vec::new(),
+            structured: None,
+            checked: false,
+        }
+    }
+
     /// The reply so far.
     pub fn text(&self) -> &str {
         &self.text
@@ -101,6 +124,11 @@ impl StreamReader {
     /// Searches and pages so far.
     pub fn web(&self) -> &[WebUse] {
         &self.web
+    }
+
+    /// The part of the result that follows a schema.
+    pub fn structured(&self) -> Option<&Value> {
+        self.structured.as_ref()
     }
 
     /// Interprets one line.
@@ -134,7 +162,7 @@ impl StreamReader {
         let forbidden: Vec<String> = tools
             .iter()
             .map(|tool| tool.as_str().unwrap_or("unknown").to_owned())
-            .filter(|tool| !PERMITTED_TOOLS.contains(&tool.as_str()))
+            .filter(|tool| !self.permitted.contains(&tool.as_str()))
             .collect();
         if forbidden.is_empty() {
             self.checked = true;
@@ -215,9 +243,21 @@ impl StreamReader {
                 message,
             }];
         }
-        if self.text.trim().is_empty() && self.checked {
+        if !self.checked {
+            // Without the list, nobody knows what the reply was able to do
+            return vec![StreamEvent::Failed {
+                reason: Failure::Other,
+                message: "Claude Code did not say which tools it has, so its reply was refused."
+                    .to_owned(),
+            }];
+        }
+        if self.text.trim().is_empty() {
             message.clone_into(&mut self.text);
         }
+        self.structured = value
+            .get("structured_output")
+            .filter(|output| output.is_object())
+            .cloned();
         vec![StreamEvent::Finished]
     }
 }
@@ -227,7 +267,10 @@ mod tests {
     use super::*;
 
     fn read(lines: &[&str]) -> (StreamReader, Vec<StreamEvent>) {
-        let mut reader = StreamReader::default();
+        read_with(StreamReader::chat(), lines)
+    }
+
+    fn read_with(mut reader: StreamReader, lines: &[&str]) -> (StreamReader, Vec<StreamEvent>) {
         let events = lines.iter().flat_map(|line| reader.read(line)).collect();
         (reader, events)
     }
@@ -286,6 +329,33 @@ mod tests {
     fn a_missing_list_of_tools_counts_as_forbidden() {
         let (_, events) = read(&[r#"{"type":"system","subtype":"init","model":"m"}"#]);
         assert!(matches!(events.as_slice(), [StreamEvent::Forbidden { .. }]));
+    }
+
+    #[test]
+    fn a_reply_without_a_list_of_tools_is_refused() {
+        let (reader, events) = read(&[
+            r#"{"type":"stream_event","event":{"type":"content_block_delta","delta":{"type":"text_delta","text":"x"}}}"#,
+            r#"{"type":"result","subtype":"success","is_error":false,"result":"x"}"#,
+        ]);
+        assert!(matches!(events.as_slice(), [StreamEvent::Failed { .. }]));
+        assert_eq!(reader.text(), "");
+    }
+
+    #[test]
+    fn a_marking_has_no_tool_except_its_own_form() {
+        // List of tools of Claude Code 2.1.358 with a schema and `--tools ""`, recorded on
+        // 25 December 2026.
+        let init = r#"{"type":"system","subtype":"init","tools":["StructuredOutput"],"model":"m"}"#;
+        let result = r#"{"type":"result","subtype":"success","is_error":false,"result":"","structured_output":{"advice":""}}"#;
+        let (reader, events) = read_with(StreamReader::marking(), &[init, result]);
+        assert_eq!(events.last(), Some(&StreamEvent::Finished));
+        assert!(reader.structured().is_some());
+
+        let (_, events) = read_with(StreamReader::marking(), &[INIT, result]);
+        assert!(matches!(
+            events.first(),
+            Some(StreamEvent::Forbidden { .. })
+        ));
     }
 
     #[test]

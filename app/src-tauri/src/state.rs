@@ -3,15 +3,17 @@
 use crate::error::{Kind, Problem, Result};
 use crate::practice;
 use primer_core::Package;
-use primer_core::library::{self, Entry};
-use primer_core::practice::Workbook;
+use primer_core::library::{self, Entry, Origin};
+use primer_core::practice::{Private, Workbook};
 use primer_core::progress::{Event, EventKind, History, Record};
 use primer_core::quiz::{Mode, Session};
 use primer_core::settings::Settings;
 use primer_core::storage::{self, DataFolder};
 use primer_core::tutor::Conversation;
+use serde::de::DeserializeOwned;
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::io::ErrorKind;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, RwLock};
 use tauri::{AppHandle, Manager};
 use tokio::sync::Notify;
@@ -24,6 +26,8 @@ pub struct AppState {
     pub updating: tokio::sync::Mutex<()>,
     /// The R process of the practice.
     pub practice: tokio::sync::Mutex<Option<practice::Session>>,
+    /// Code and output of the step for own data, by package.
+    private: Mutex<HashMap<String, Private>>,
     settings: RwLock<Settings>,
     library: RwLock<Vec<Entry>>,
     record: Mutex<Record>,
@@ -31,6 +35,8 @@ pub struct AppState {
     changing: Mutex<()>,
     /// Running work that the learner can stop: replies of the tutor and code in R.
     running: Mutex<HashMap<String, Arc<Notify>>>,
+    /// Messages that the learner has not seen yet.
+    notices: Mutex<Vec<String>>,
 }
 
 /// Folder with the learner's data. `PRIMER_DATA` replaces it for tests.
@@ -42,30 +48,70 @@ pub fn data_folder(app: &AppHandle) -> tauri::Result<PathBuf> {
 }
 
 impl AppState {
-    /// Reads settings and library. Unreadable settings are replaced by the defaults.
+    /// Reads settings and library.
     pub fn open(folder: PathBuf) -> Self {
         let data = DataFolder::new(folder);
-        let settings = storage::read_json::<Settings>(&data.settings())
-            .ok()
-            .flatten()
-            .unwrap_or_default();
         let state = Self {
             record: Mutex::new(Record::new(data.progress())),
             data,
             updating: tokio::sync::Mutex::new(()),
             practice: tokio::sync::Mutex::new(None),
-            settings: RwLock::new(settings.cleaned()),
+            private: Mutex::new(HashMap::new()),
+            settings: RwLock::new(Settings::default()),
             library: RwLock::new(Vec::new()),
             changing: Mutex::new(()),
             running: Mutex::new(HashMap::new()),
+            notices: Mutex::new(Vec::new()),
         };
+        // Without settings, the program works with its defaults.
+        if let Ok(settings) = state.read::<Settings>(&state.data.settings(), "Your settings") {
+            *state
+                .settings
+                .write()
+                .unwrap_or_else(PoisonError::into_inner) = settings.cleaned();
+        }
         state.scan();
         state
     }
 
+    /// Reads a file of the learner. A missing file is empty. A damaged one is renamed, so that
+    /// nothing overwrites it, and the learner hears where it is.
+    fn read<T: DeserializeOwned + Default>(&self, path: &Path, name: &str) -> Result<T> {
+        match storage::read_json(path) {
+            Ok(content) => Ok(content.unwrap_or_default()),
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    ErrorKind::InvalidData | ErrorKind::UnexpectedEof
+                ) =>
+            {
+                let place = storage::set_aside(path)?;
+                self.tell(format!(
+                    "{name} could not be read, because the file is damaged. Primer starts with an empty one. The damaged file is still there: {}",
+                    place.display()
+                ));
+                Ok(T::default())
+            }
+            Err(error) => Err(error.into()),
+        }
+    }
+
+    /// Keeps a message until the interface asks for it.
+    fn tell(&self, message: String) {
+        self.notices
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .push(message);
+    }
+
+    /// Hands over the messages that the learner has not seen yet.
+    pub fn take_notices(&self) -> Vec<String> {
+        std::mem::take(&mut *self.notices.lock().unwrap_or_else(PoisonError::into_inner))
+    }
+
     /// Reads all packages again.
     pub fn scan(&self) {
-        let entries = library::scan(&self.data.library(), &self.data.imported());
+        let entries = library::scan(&self.data.shelves());
         *self.library.write().unwrap_or_else(PoisonError::into_inner) = entries;
     }
 
@@ -102,6 +148,24 @@ impl AppState {
                 )),
             },
         )
+    }
+
+    /// Whether the learner still has to allow the code of a package. Packages from the learner's own
+    /// repository are trusted. A ZIP file can come from anywhere.
+    pub fn needs_trust(&self, package: &Package) -> Result<bool> {
+        let id = &package.manifest.id;
+        let imported = self.with_library(|entries| {
+            entries
+                .iter()
+                .any(|entry| entry.id == *id && entry.origin == Origin::Imported)
+        });
+        Ok(imported && self.workbook(id)?.trusted.as_ref() != Some(&package.content))
+    }
+
+    /// Works with what is known about the step for own data of a package.
+    pub fn with_private<T>(&self, package: &str, work: impl FnOnce(&mut Private) -> T) -> T {
+        let mut private = self.private.lock().unwrap_or_else(PoisonError::into_inner);
+        work(private.entry(package.to_owned()).or_default())
     }
 
     /// Current settings.
@@ -153,12 +217,11 @@ impl AppState {
         Ok(History::of(&self.events()?.0, package))
     }
 
-    /// Latest quiz or refresher, if it still fits the package. A damaged file counts as missing.
-    pub fn session(&self, package: &Package, mode: Mode) -> Option<Session> {
-        storage::read_json::<Session>(&self.data.session(&package.manifest.id, mode))
-            .ok()
-            .flatten()
-            .filter(|session| session.mode == mode && session.fits(package))
+    /// Latest quiz or refresher, if it still fits the package.
+    pub fn session(&self, package: &Package, mode: Mode) -> Result<Option<Session>> {
+        let path = self.data.session(&package.manifest.id, mode);
+        let session: Option<Session> = self.read(&path, "Your last quiz or refresher")?;
+        Ok(session.filter(|session| session.mode == mode && session.fits(package)))
     }
 
     /// Stores a session.
@@ -169,12 +232,12 @@ impl AppState {
         )?)
     }
 
-    /// Conversation about a package. A damaged file counts as empty.
-    pub fn conversation(&self, package: &str) -> Conversation {
-        storage::read_json(&self.data.conversation(package))
-            .ok()
-            .flatten()
-            .unwrap_or_default()
+    /// Conversation about a package.
+    pub fn conversation(&self, package: &str) -> Result<Conversation> {
+        self.read(
+            &self.data.conversation(package),
+            "Your conversation with the tutor",
+        )
     }
 
     /// Stores a conversation.
@@ -185,12 +248,9 @@ impl AppState {
         )?)
     }
 
-    /// Code and tasks of the practice. A damaged file counts as empty.
-    pub fn workbook(&self, package: &str) -> Workbook {
-        storage::read_json(&self.data.workbook(package))
-            .ok()
-            .flatten()
-            .unwrap_or_default()
+    /// Code and tasks of the practice.
+    pub fn workbook(&self, package: &str) -> Result<Workbook> {
+        self.read(&self.data.workbook(package), "Your code of the practice")
     }
 
     /// Changes code and tasks of the practice and stores them. The result is the new state.
@@ -201,7 +261,7 @@ impl AppState {
     ) -> Result<Workbook> {
         // Code is saved while a step runs, so both changes have to wait for each other.
         let _changing = self.changing.lock().unwrap_or_else(PoisonError::into_inner);
-        let mut workbook = self.workbook(package);
+        let mut workbook = self.workbook(package)?;
         change(&mut workbook)?;
         storage::write_json(&self.data.workbook(package), &workbook)?;
         Ok(workbook)
@@ -226,10 +286,30 @@ impl AppState {
         })
     }
 
-    /// Stops the work with this name.
+    /// Whether work with this name is running.
+    pub fn is_running(&self, name: &str) -> bool {
+        self.running().contains_key(name)
+    }
+
+    /// Whether anything is running.
+    pub fn is_idle(&self) -> bool {
+        self.running().is_empty()
+    }
+
+    /// Stops the work with this name and everything below it, such as `practice/start`.
     pub fn stop(&self, name: &str) {
-        if let Some(stop) = self.running().get(name) {
-            // `notify_one` keeps the notification until the work waits for it.
+        let below = format!("{name}/");
+        for (known, stop) in &*self.running() {
+            if known == name || known.starts_with(&below) {
+                // `notify_one` keeps the notification until the work waits for it.
+                stop.notify_one();
+            }
+        }
+    }
+
+    /// Stops all work, because the program ends.
+    pub fn stop_everything(&self) {
+        for stop in self.running().values() {
             stop.notify_one();
         }
     }
@@ -253,15 +333,39 @@ impl Drop for RunGuard<'_> {
 mod tests {
     use super::*;
 
+    fn state() -> AppState {
+        let folder = std::env::temp_dir().join(format!("primer-test-{}", uuid::Uuid::new_v4()));
+        AppState::open(folder)
+    }
+
+    #[test]
+    fn a_damaged_file_is_set_aside_and_never_overwritten() {
+        let state = state();
+        let path = state.data.workbook("a");
+        storage::write_file(&path, b"{\"code\": {},}").expect("writable");
+        assert_eq!(state.workbook("a").expect("empty"), Workbook::default());
+        assert!(state.take_notices()[0].contains("a.unreadable-1.json"));
+        assert!(state.take_notices().is_empty(), "each message appears once");
+
+        state
+            .change_workbook("a", |workbook| {
+                workbook.attempt_mut("task").checks = 1;
+                Ok(())
+            })
+            .expect("writable");
+        let kept = std::fs::read(path.with_file_name("a.unreadable-1.json")).expect("still there");
+        assert_eq!(kept, b"{\"code\": {},}");
+        std::fs::remove_dir_all(state.data.root()).expect("removable");
+    }
+
     #[test]
     fn only_one_piece_of_work_with_a_name_runs() {
-        let folder = std::env::temp_dir().join(format!("primer-test-{}", uuid::Uuid::new_v4()));
-        let state = AppState::open(folder);
+        let state = state();
         let first = state.begin("a");
         assert!(first.is_some());
         assert!(state.begin("a").is_none());
         assert!(state.begin("b").is_some());
         drop(first);
-        assert!(state.begin("a").is_some());
+        assert!(state.begin("a").is_some() && state.is_idle());
     }
 }

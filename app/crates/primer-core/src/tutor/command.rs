@@ -6,6 +6,9 @@ use uuid::Uuid;
 /// Tools the tutor may have. Everything else leads to an immediate stop.
 pub const PERMITTED_TOOLS: [&str; 2] = ["WebSearch", "WebFetch"];
 
+/// Tools of a marking. Claude Code lists the form for the result as a tool.
+pub const MARKING_TOOLS: [&str; 1] = ["StructuredOutput"];
+
 /// Variables that are removed from the environment of the process. With them, Claude Code would
 /// bill the API and ignore the learner's Claude plan.
 pub const REMOVED_VARIABLES: [&str; 2] = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"];
@@ -101,7 +104,8 @@ pub fn chat(
     arguments
 }
 
-/// Arguments for marking a text answer: no tools, no stored conversation, reply as JSON.
+/// Arguments for marking a text answer: no tools, no stored conversation, result in a fixed form.
+/// The stream starts with the list of tools, which is checked before anything is accepted.
 pub fn marking(
     abilities: Abilities,
     instructions: &Path,
@@ -113,7 +117,8 @@ pub fn marking(
         &mut arguments,
         &[
             "--output-format",
-            "json",
+            "stream-json",
+            "--verbose",
             "--json-schema",
             schema,
             "--tools",

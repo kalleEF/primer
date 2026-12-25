@@ -33,6 +33,10 @@ pub enum Kind {
     RMissing,
     /// R is too old.
     ROutdated,
+    /// R is working on another step.
+    RBusy,
+    /// The learner has not allowed the code of an imported package yet.
+    Untrusted,
     /// Any other problem with R.
     R,
 }

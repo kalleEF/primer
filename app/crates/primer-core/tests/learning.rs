@@ -555,16 +555,55 @@ fn an_attached_step_reaches_the_tutor() {
     assert!(open.contains("```text\n   group mean\n1:     A   10\n```"));
     assert!(!open.contains("Group B has a higher mean"));
 
+    workbook.attempt_mut("group-means").solution = true;
+    let opened = send(&attach("group-means"), &workbook);
+    assert!(opened.contains("has opened the solution of this task, so it may be discussed freely"));
     workbook.attempt_mut("group-means").solved = Some(jiff::Timestamp::UNIX_EPOCH);
     let solved = send(&attach("group-means"), &workbook);
-    assert!(solved.contains("may be discussed freely"));
+    assert!(solved.contains("has solved this task, so it may be discussed freely"));
     assert!(solved.contains("Group B has a higher mean"));
+
+    // The error message of a long output stands at its end.
+    let mut long = attach("group-means");
+    if let Some(step) = &mut long.step {
+        step.output = format!("first line\n{}\nError: the end", "x".repeat(20_000));
+    }
+    let text = send(&long, &workbook);
+    assert!(text.contains("first line") && text.contains("Error: the end"));
+    assert!(text.contains("characters left out") && text.len() < 12_000);
 
     // The step for own data can contain records of patients and stays on the computer.
     let private = send(&attach("own-data"), &workbook);
     assert!(
         !private.contains("Attached step") && !private.contains("sum(visits)"),
         "{private}"
+    );
+}
+
+#[test]
+fn a_new_quiz_starts_without_the_answers_of_the_last_one() {
+    let entry = |text: &str| primer_core::tutor::Message {
+        author: primer_core::tutor::Author::Tutor,
+        text: text.into(),
+        selection: None,
+        web: Vec::new(),
+        at: Timestamp::UNIX_EPOCH,
+    };
+    let mut conversation = primer_core::tutor::Conversation {
+        version: "1.0.0".into(),
+        session: Some(Uuid::nil()),
+        messages: vec![entry("The answer to Q2 is 11.")],
+        ..Default::default()
+    };
+    conversation.forget();
+    assert_eq!(conversation.resumable("1.0.0"), None);
+    assert!(conversation.known().is_empty());
+    conversation.messages.push(entry("Think of the sum."));
+    assert_eq!(conversation.known().len(), 1);
+    assert_eq!(
+        conversation.messages.len(),
+        2,
+        "the learner sees everything"
     );
 }
 

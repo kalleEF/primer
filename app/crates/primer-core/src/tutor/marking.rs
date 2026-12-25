@@ -1,6 +1,5 @@
 //! Marking of text answers with a rubric.
 
-use super::stream::Failure;
 use crate::package::Question;
 use crate::quiz::{CriterionResult, Marker, Marking};
 use serde::Deserialize;
@@ -8,21 +7,10 @@ use serde_json::{Value, json};
 use std::fmt::Write as _;
 use thiserror::Error;
 
-/// The answer cannot be marked.
-#[derive(Debug, Clone, PartialEq, Eq, Error)]
-pub enum MarkingError {
-    /// Claude Code reports a problem.
-    #[error("{message}")]
-    Failed {
-        /// Recognised reason.
-        reason: Failure,
-        /// Message of Claude Code.
-        message: String,
-    },
-    /// The reply does not follow the schema.
-    #[error("The tutor's marking could not be read.")]
-    Unreadable,
-}
+/// The marking of the tutor does not fit the rubric.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Error)]
+#[error("The tutor's marking could not be read.")]
+pub struct UnreadableMarking;
 
 /// Instructions for marking.
 pub fn marking_instructions() -> &'static str {
@@ -103,31 +91,13 @@ struct Reply {
     advice: String,
 }
 
-/// Reads the output of Claude Code (`--output-format json`) and brings the criteria into the
-/// order of the rubric.
-pub fn read_marking(question: &Question, output: &str) -> Result<Marking, MarkingError> {
-    let value: Value = output
-        .lines()
-        .rev()
-        .find_map(|line| {
-            serde_json::from_str::<Value>(line.trim())
-                .ok()
-                .filter(Value::is_object)
-        })
-        .or_else(|| serde_json::from_str(output.trim()).ok())
-        .ok_or(MarkingError::Unreadable)?;
-    if value["is_error"].as_bool().unwrap_or(false) {
-        let message = value["result"]
-            .as_str()
-            .unwrap_or("Claude Code reported an error.")
-            .to_owned();
-        return Err(MarkingError::Failed {
-            reason: Failure::from_message(&message),
-            message,
-        });
-    }
-    let reply: Reply = serde_json::from_value(value["structured_output"].clone())
-        .map_err(|_| MarkingError::Unreadable)?;
+/// Reads the result of Claude Code and brings the criteria into the order of the rubric.
+pub fn read_marking(
+    question: &Question,
+    result: Option<&Value>,
+) -> Result<Marking, UnreadableMarking> {
+    let reply = result.ok_or(UnreadableMarking)?.clone();
+    let reply: Reply = serde_json::from_value(reply).map_err(|_| UnreadableMarking)?;
     let mut given = reply.criteria;
     let criteria: Option<Vec<CriterionResult>> = question
         .rubric
@@ -144,7 +114,7 @@ pub fn read_marking(question: &Question, output: &str) -> Result<Marking, Markin
             criteria,
             advice: reply.advice,
         }),
-        _ => Err(MarkingError::Unreadable),
+        _ => Err(UnreadableMarking),
     }
 }
 
@@ -166,24 +136,17 @@ mod tests {
         .expect("valid question")
     }
 
-    fn output(criteria: &Value) -> String {
-        json!({
-            "type": "result", "subtype": "success", "is_error": false, "result": "",
-            "structured_output": { "criteria": criteria, "advice": "Name the effect." }
-        })
-        .to_string()
+    fn result(criteria: &Value) -> Value {
+        json!({ "criteria": criteria, "advice": "Name the effect." })
     }
 
     #[test]
     fn criteria_are_sorted_like_the_rubric() {
-        let marking = read_marking(
-            &question(),
-            &output(&json!([
-                { "id": "r2", "verdict": "missing", "reason": "b", "evidence": "" },
-                { "id": "r1", "verdict": "met", "reason": "a", "evidence": "x" }
-            ])),
-        )
-        .expect("readable");
+        let result = result(&json!([
+            { "id": "r2", "verdict": "missing", "reason": "b", "evidence": "" },
+            { "id": "r1", "verdict": "met", "reason": "a", "evidence": "x" }
+        ]));
+        let marking = read_marking(&question(), Some(&result)).expect("readable");
         assert_eq!(marking.criteria[0].id, "r1");
         assert_eq!(marking.criteria[0].verdict, Verdict::Met);
         assert_eq!(marking.criteria[1].id, "r2");
@@ -193,31 +156,13 @@ mod tests {
     #[test]
     fn incomplete_or_repeated_criteria_are_rejected() {
         let one = json!({ "id": "r1", "verdict": "met", "reason": "a", "evidence": "" });
-        assert_eq!(
-            read_marking(&question(), &output(&json!([one]))),
-            Err(MarkingError::Unreadable)
-        );
-        assert_eq!(
-            read_marking(&question(), &output(&json!([one, one]))),
-            Err(MarkingError::Unreadable)
-        );
-        assert_eq!(
-            read_marking(&question(), "no json"),
-            Err(MarkingError::Unreadable)
-        );
-    }
-
-    #[test]
-    fn errors_of_claude_code_are_passed_on() {
-        let text =
-            r#"{"type":"result","is_error":true,"result":"Not logged in · Please run /login"}"#;
-        assert!(matches!(
-            read_marking(&question(), text),
-            Err(MarkingError::Failed {
-                reason: Failure::NotSignedIn,
-                ..
-            })
-        ));
+        for criteria in [json!([one]), json!([one, one]), json!("met")] {
+            assert_eq!(
+                read_marking(&question(), Some(&result(&criteria))),
+                Err(UnreadableMarking)
+            );
+        }
+        assert_eq!(read_marking(&question(), None), Err(UnreadableMarking));
     }
 
     #[test]
