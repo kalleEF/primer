@@ -77,7 +77,7 @@ This is the calculation from the example. A unit with large deviations in its ex
 
 ## Why the simple regression rises {#pooled}
 
-The simple regression, often called pooled, uses both comparisons at once. [Its slope is a weighted average of the two.]{C5} The weights follow from where the exposure varies. The squared deviations of the lanes from their overall mean, 4 km, add up to 64. The differences between towns make up 3 years × (9 + 0 + 9) = 54, and the changes within them 10:
+The simple regression, often called pooled, uses both comparisons at once, and [its slope is their weighted average.]{C5} The weights follow from where the exposure varies. The squared deviations of the lanes from their overall mean, 4 km, add up to 64. The differences between towns make up 3 years × (9 + 0 + 9) = 54, and the changes within them 10:
 
 $$\tfrac{54}{64} \times 1.33 + \tfrac{10}{64} \times (-2) = 0.81$$
 
@@ -95,7 +95,7 @@ Fixed effects remove a confounder if both it and its influence stay the same.
 | Lanes that are built because many cyclists were injured the year before | [No. The outcome influences the exposure (reverse causality).]{C8} |
 | Lengths of lanes that are recorded inaccurately | [No. Random errors usually weigh more heavily than in the simple regression.]{C9} |
 
-So the estimate is an effect of the lanes only under a condition called strict exogeneity: [nothing else that matters for the outcome changes in step with the exposure, past outcomes do not influence the exposure, and past exposure does not act on later outcomes.]{C4} [In long studies, fewer things stay constant.]{C10}
+The estimate is an effect of the lanes only under strict exogeneity: [nothing else that matters for the outcome changes in step with the exposure, past outcomes do not influence the exposure, and past exposure does not act on later outcomes.]{C4} [In long studies, fewer things stay constant.]{C10}
 
 [Put into the model what changes along with the exposure and influences the outcome. Leave out what follows from the exposure: it carries a part of the effect.]{C54}
 
@@ -109,7 +109,7 @@ Childhood poverty and genetic risk, if their influence on the symptoms stays the
 
 ## Years that hit every town {#years}
 
-Suppose e-bikes spread, and every town has 3 more injured cyclists per 10,000 with each year. The deviations of the injured are now −1 and 1 in B, 1 and −1 in C. The products add up to 2 − 4 = −2, and the estimate is −2 / 10 = −0.2, although the lanes work as before. Lanes and e-bikes grow over the same years, so the lanes get the blame.
+Suppose e-bikes spread, and every town has 3 more injured cyclists per 10,000 each year. The deviations of the injured are now −1 and 1 in B, 1 and −1 in C. The products add up to 2 − 4 = −2, and the estimate is −2 / 10 = −0.2, although the lanes work as before. Lanes and e-bikes grow over the same years, so the lanes get the blame.
 
 A second set of fixed effects solves this, one for each year:
 
@@ -151,7 +151,7 @@ Three limits remain:
 
 +++
 
-It compares people with themselves, in years with more and with less sleep than usual, after taking out what changed for everyone. Half an hour is a typical change. It goes along with 0.5 × 0.4 = 0.2 fewer symptoms (0.05 to 0.35).
+It compares people with themselves, in years with more and with less sleep than usual, after taking out what changed for everyone. A typical change, half an hour, goes along with 0.5 × 0.4 = 0.2 fewer symptoms (0.05 to 0.35).
 :::
 
 ## Fixed, random, or both? {#choose}
@@ -168,7 +168,7 @@ With one slope, [both comparisons are averaged, and the more certain one counts 
 
 [Effects of characteristics that never change, such as the distance to the sea, cannot be estimated with fixed effects for units.]{C17} The third model can. [It is a random effects model with two variables, the mean of each unit and the deviation from it.]{C23} [In a linear model, its within slope equals the one from fixed effects, if all variables that change are split in this way.]{C18} Its slope between units stays open to confounding.
 
-[The Hausman test, which is often used to choose a model, examines whether the slopes within and between units differ]{C19}. The choice depends on your question.
+[The Hausman test, which is often used to choose a model, examines whether the slopes within and between units differ. It cannot make this choice]{C19}, which depends on your question.
 
 :::check
 Which model fits? (1) Chance gives each of 300 patients one of two diets, and their weight is measured every month. (2) Does mood improve in years with more sleep? (3) Do women and men differ in blood pressure, and does it change when somebody moves to a cooler region?
@@ -190,6 +190,6 @@ Which model fits? (1) Chance gives each of 300 patients one of two diets, and th
 
 ## Back to the lanes {#lanes}
 
-The 0.81 mostly shows that towns with many cyclists have both more lanes and more injuries. Within the towns that built, each further kilometre went along with 2 fewer injured cyclists. Whether this is an effect depends on what else changed, so ask about speed limits, campaigns, and what made the towns build. A study needs dozens of towns.
+What do you tell the council? The 0.81 mostly shows that towns with many cyclists have both more lanes and more injuries. Within the towns that built, each further kilometre went along with 2 fewer injured cyclists. Whether this is an effect depends on what else changed, so ask about speed limits, campaigns, and what made the towns build. A study needs dozens of towns.
 
 For a methods section: "We regressed injured cyclists on kilometres of protected lanes, both per 10,000 residents, with one set of intercepts for towns and one for years (two-way fixed effects) and standard errors clustered by town. We report the difference for one standard deviation of the lanes after both sets were taken out."

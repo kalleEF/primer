@@ -288,7 +288,7 @@ Write four or five sentences for a report on beer taxes and road deaths. Say wha
 
 +++
 
-"In 48 US states between 1982 and 1988, we compared each state with itself over time, with effects for states and years. A tax that was higher by 0.05 dollars per case, a typical change, went along with 0.033 fewer road deaths per 10,000 residents (95% confidence interval from 0.071 fewer to 0.004 more; standard errors clustered by state). A simple regression shows more deaths where the tax is high, because it mainly compares states that differ in many other ways. The largest doubt: states that raised the tax did better than the others, but among those that raised it, a larger rise showed no clear relationship with the deaths. With unemployment and income in the model, the slope is smaller." [The review from the beginning combined many of them and saw strong evidence that higher alcohol taxes reduce drinking and its harms.]{.C40}
+"In 48 US states between 1982 and 1988, we compared each state with itself over time, with effects for states and years. A tax that was higher by 0.05 dollars per case, a typical change, went along with 0.033 fewer road deaths per 10,000 residents (95% confidence interval from 0.071 fewer to 0.004 more; standard errors clustered by state). A simple regression shows more deaths where the tax is high, because it mainly compares states that differ in many other ways. The largest doubt: states that raised the tax did better than the others, but among those that raised it, a larger rise showed no clear relationship with the deaths. With unemployment and income in the model, the slope is smaller." [The review from the beginning combined many studies and saw strong evidence that higher alcohol taxes reduce drinking and its harms.]{.C40}
 :::
 
 ## Your own data {#own-data}
@@ -441,8 +441,8 @@ if (nrow(changing) <= 300) {
   # Units without which nothing is left to compare: the result rests on them alone
   if (anyNA(without$slope)) print(without[is.na(slope), .(nothing_left_without = left_out)])
 
-  # The scatter of the slopes gives a standard error. Compare it with the clustered one. Both are
-  # NA if a slope is missing.
+  # The scatter of the slopes gives a standard error. Compare it with the clustered one. If a slope
+  # is missing, it is NA, and the clustered one deserves no trust either.
   number <- nrow(without)
   jackknife <- without[, sqrt((number - 1) / number *
     sum((slope - coef(own_adjusted)[["exposure"]])^2))]
