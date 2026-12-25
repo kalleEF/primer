@@ -501,9 +501,16 @@ const experiment = () => EXPERIMENTS[current - 1];
 /* Before the first try of an experiment the controls rest, so that the prediction comes first */
 const locked = () => experiment() !== undefined && !progress[current - 1].tried;
 
-/* The learner moves a control */
+/* The learner moves a control. The figure then no longer shows the case that the experiment has named. */
 function change(part) {
-  view = { ...view, now: { ...view.now, ...part } };
+  view = { ...view, now: { ...view.now, ...part }, ...(view.labels ? { labels: ["Your setting", ...view.labels.slice(1)] } : {}) };
+  refresh();
+}
+
+/* The same for a control that decides how something is counted or shown. It changes the comparison as well,
+   and both keep their names. */
+function changeBoth(part) {
+  view = { ...view, now: { ...view.now, ...part }, ...(view.other ? { other: { ...view.other, ...part } } : {}) };
   refresh();
 }
 
