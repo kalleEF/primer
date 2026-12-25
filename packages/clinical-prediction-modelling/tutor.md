@@ -39,9 +39,9 @@ Help for the first task under "Your turn": "Where do the readmitted patients hav
 
 ## Real-world example
 
-- **What the learner calculates.** 77 of 100 pairs against 75. 191 men above 15 per cent with QRISK2, 206 above 20 per cent with Framingham, with 27 events each {C50}. Five cases × 4 = 20 unneeded treatments.
-- **Why the 27 are few.** Half of the patients were observed for less than 5.75 years {C40}. The article calculates the net benefit with a method that allows for it. Do not work it out from the table.
-- **Where the reading is open to debate.** Treatment during the study may have prevented events, and then every score looks too high. The authors developed neither score. Their records (THIN) come from another database than those of QRISK2, but both hold British practices. So this is no test in another country.
+- **What the learner calculates.** 77 of 100 pairs against 75. 191 men above 15 per cent with QRISK2, 206 above 20 per cent with Framingham, with 27 events each {C50}. Five cases × 4 = 20 treatments.
+- **Why the 27 are few.** Half of the patients were observed for less than 5.75 years {C40}. The article calculates the net benefit with a method that allows for it.
+- **Where the reading is open to debate.** Treatment during the study may have prevented events, and then every score looks too high. The guideline rates the risk of bias as high and gives no reason. Ask what it means if 78 per cent of the values of a factor that both scores use are imputed. The records come from British practices, as those of QRISK2. So this is no test for other countries.
 - **What the numbers cannot show.** Whether statins help, and which threshold is right.
 - **Why NICE changed the threshold.** Learners often answer "because the score became better". Ask what 10 per cent says about unneeded treatments: nine for one {C23}. The reasons named are effect, safety and price {C42}.
 
@@ -64,7 +64,7 @@ The objects follow each other: `old`, `new`, `model`, the columns `risk`, `log_o
 - **Why does the plot leave the diagonal if the slope is 0.95?** All odds are too high by the same factor. This is 0.4 points at a risk of 2 per cent and 5.7 at 50.
 - **0.79 after the bootstrap, 0.75 in new people.** Ask how precise a C from 26 deaths can be: 0.76 to 0.94 in the study. In other people of the same survey, it is 0.76, so the later years explain only 0.01.
 - **Other numbers in the small study.** `set.seed(42)` has to run directly before the draw. Without it, everybody gets other people.
-- **Own data.** Part 1 tests a published model, part 2 develops one. The learner writes the published formula into the line for `log_odds`. You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. "Fitted probabilities 0 or 1": too many predictors for too few outcomes, or a category without any outcome. A corrected slope far below 0.9 is a result and no error.
+- **Own data.** Part 1 tests a published model, part 2 develops one. You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. "Fitted probabilities 0 or 1": too many predictors for too few outcomes, or a category without any outcome. A corrected slope far below 0.9 is a result and no error.
 
 ## Limits
 

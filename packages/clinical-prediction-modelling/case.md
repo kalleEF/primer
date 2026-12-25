@@ -1,28 +1,28 @@
 ## Which score for the heart? {#question}
 
-General practices in England estimate how likely it is that a patient has a heart attack or a stroke within ten years. The number decides whom they offer a statin. Around 2010, two formulas competed. The older one came from the Framingham study in the United States and was adapted by NICE, which writes the guidelines of the National Health Service. The newer one, QRISK2, was developed from British records. [In February 2010, NICE withdrew its recommendation for Framingham and left the choice to health professionals.]{C35}
+General practices in England estimate the risk of a heart attack or a stroke within ten years. It decides whom they offer a statin. Around 2010, two formulas competed. The older one came from the Framingham study in the United States and was adapted by NICE, which writes the guidelines of the National Health Service. The newer one, QRISK2, was developed from British records. [In February 2010, NICE withdrew its recommendation for Framingham and left the choice to health professionals.]{C35}
 
 Which one would you choose, and what would you want to know?
 
-[Gary Collins and Douglas Altman applied both formulas to the records of two million patients from 364 British practices, 1994 to 2008: QRISK2 at ages 30 to 84, Framingham at 35 to 74. 93,564 patients had a first heart attack, stroke or similar event.]{C34} This is an external validation.
+[In an external validation, Gary Collins and Douglas Altman applied both formulas to the records of two million patients from 364 British practices, 1994 to 2008: QRISK2 at ages 30 to 84, Framingham at 35 to 74. 93,564 patients had a first heart attack, stroke or similar event.]{C34}
 
 ## Order {#order}
 
-People aged 35 to 74, from Tables 4 and 5 of the article:
+People aged 35 to 74, from Tables 4 and 5:
 
 | | QRISK2-2011 | Framingham, NICE version |
 | :-- | --: | --: |
 | C statistic, men (95% interval) | [0.771 (0.769 to 0.773)]{C36} | [0.750 (0.747 to 0.752)]{C36} |
 | C statistic, women | [0.802 (0.800 to 0.804)]{C36} | [0.776 (0.773 to 0.779)]{C36} |
-| Men with a risk of 20 per cent or more, per 1,000 | [110]{C37} | [206]{C37} |
-| Women with a risk of 20 per cent or more, per 1,000 | [48]{C37} | [63]{C37} |
+| Men with a risk of 20% or more, per 1,000 | [110]{C37} | [206]{C37} |
+| Women with a risk of 20% or more, per 1,000 | [48]{C37} | [63]{C37} |
 
 :::check
 What does 0.771 say about two men, one of whom will have an event? How large is the advantage of QRISK2? And does C explain why Framingham selects almost twice as many men?
 
 +++
 
-In 77 of 100 such pairs, the man with the event has the higher risk. With Framingham, it is 75 of 100, so the advantage is small.
+In 77 of 100 such pairs, the man with the event has the higher risk. With Framingham, it is 75, so the advantage is small.
 
 C cannot explain the last rows. It uses ranks only, and the number of men above 20 per cent depends on the size of the risks.
 :::
@@ -67,7 +67,7 @@ The odds of the threshold are 0.2 / 0.8 = 1/4, so four unnecessary treatments co
 
 [In July 2014, NICE recommended QRISK2 and lowered the threshold for a statin from 20 to 10 per cent.]{C41} [It judged statins to be safe and effective at this risk as well, and cost-effective since their price had fallen.]{C42}
 
-[For the choice of the score, the full guideline cites the test by Collins and Altman: the risks of QRISK2 fitted better, while those of Framingham were about 5 points too high. It also rates the risk of bias of this test as high, and Collins had been co-opted to the group that wrote it.]{C57}
+[For the choice of the score, the full guideline cites the test by Collins and Altman: the risks of QRISK2 fitted better, while those of Framingham were about 5 points too high. Collins had been co-opted to the group that wrote it.]{C57}
 
 The lower threshold was disputed. [In June 2014, nine doctors and researchers, among them the president of the Royal College of Physicians, had asked NICE to wait. They feared that five million healthy people would become patients, and that side effects were not known well enough.]{C53}
 
@@ -76,13 +76,13 @@ Did the threshold fall because the formula had improved?
 
 +++
 
-A formula says who stands above a threshold. The threshold itself expresses how benefit and harm are weighed. At 20 per cent, one accepts four unnecessary treatments for one person who would have an event, at 10 per cent nine. Whether this is reasonable depends on effect, harm and price of the drug. NICE and its critics disagreed on this, and no validation of a formula can decide between them.
+A formula says who stands above a threshold. The threshold expresses how benefit and harm are weighed. At 20 per cent, one accepts four unnecessary treatments for one person who would have an event, at 10 per cent nine. Whether this is reasonable depends on effect, harm and price of the drug. On this, NICE and its critics disagreed, and no validation of a formula can settle it.
 :::
 
 [In May 2023, NICE replaced QRISK2 by QRISK3 for people aged 25 to 84 and kept the 10 per cent. Below it, a statin remains possible if an informed person wants one, or if the score may be too low.]{C43}
 
 :::check
-The institute chose a formula that had been developed anew, and no updated Framingham. What speaks for each of the two ways?
+The institute chose a newly developed formula and no updated Framingham. What speaks for each way?
 
 +++
 
@@ -93,7 +93,7 @@ Go back to your first choice. Which of your questions did the article answer, an
 
 ## What stays open {#open}
 
-- **Missing values.** [The ratio of total to HDL cholesterol was unknown for 78 per cent of the patients and had to be imputed.]{C40}
-- **Follow-up.** [Half of the patients were observed for less than 5.75 years, and 14 per cent for ten years or more.]{C40} So the ten-year risks rest on a minority.
-- **Treatment.** [Patients who took statins at the start were left out.]{C40} Some others will have started later. If this prevented events, every formula would seem to predict too much.
-- **Other places.** [The European SCORE2 was recalibrated to four regions. In a country with low risk, a certain smoker of 50 years has a ten-year risk of 5.9 per cent, in one with very high risk 14.0 per cent.]{C44}
+- **Missing values.** [The ratio of total to HDL cholesterol was unknown for 78 per cent of the patients and had to be imputed.]{C40} [The guideline rates the risk of bias of this test as high. It gives no reason, but its criteria ask whether more than half of the values of a factor were imputed.]{C57}
+- **Follow-up.** [Half of the patients were observed for less than 5.75 years, and 14 per cent for ten years or more.]{C40} The method allows for this, but the risks of later years rest on a minority.
+- **Treatment.** [Patients who took statins at the start were left out.]{C40} Others will have started later. If this prevented events, every formula would seem to predict too much.
+- **Other places.** [The European SCORE2 was recalibrated to four regions. In a country with low risk, a certain man of 50 who smokes has a ten-year risk of 5.9 per cent, in one with very high risk 14.0.]{C44}
