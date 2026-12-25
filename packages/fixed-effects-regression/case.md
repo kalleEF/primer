@@ -26,7 +26,7 @@ Before the loss, their health is already 0.10 points worse than that of people w
 "Becomes unemployed at least once" and "always unemployed" are the same in all years of a person. A fixed effect for each person contains them already, so their slopes cannot be estimated.
 :::
 
-The last column answers the question of the title for the same people: years of unemployment against years in a job. A 95 per cent interval takes 1.96 standard errors in both directions: 0.032 ± 1.96 × 0.029, from −0.02 to 0.09. [The article does not say whether its standard errors allow for several years of the same person.]{C51} If they do not, the interval is too narrow.
+The last column answers the question of the title for the same people: years of unemployment against years in a job. A 95 per cent interval takes 1.96 standard errors in both directions: 0.032 ± 1.96 × 0.029, from −0.02 to 0.09. [The article does not say whether its standard errors allow for several years of the same person.]{C51} If they do not, the interval is probably too narrow.
 
 :::check
 Does this interval show that losing a job is harmless?
@@ -38,7 +38,7 @@ It speaks against an average loss of more than 0.02 points in self-rated health,
 
 ## Europe in the crisis {#europe}
 
-[Anne Grete Tøge followed 6,200 people from 27 European countries between 2008 and 2011. All of them became unemployed at least once, and people with three months or more of absence or disability in the year before were left out.]{C28} [With a fixed effect for each person, health was 0.048 points lower in unemployment, with a standard error of 0.010.]{C29} The interval goes from −0.07 to −0.03. [The model also contains effects for the years, and the standard errors are clustered by country.]{C52} People of one country live through the same crisis, so each country forms one block, which also contains all years of its people. With 27 countries, the number of blocks lies near the lower limits.
+[Anne Grete Tøge followed 6,200 people from 27 European countries between 2008 and 2011. All of them became unemployed at least once, and people with three months or more of absence or disability in the year before were left out.]{C28} [With a fixed effect for each person, health was 0.048 points lower in unemployment, with a standard error of 0.010.]{C29} The interval goes from −0.07 to −0.03. [The model also contains effects for the years, and the standard errors are clustered by country.]{C52} People of one country live through the same crisis, so each country forms one block, which also contains all years of its people. With 27 countries, the number of blocks lies near the lower end of the limits that authors name (20 to 50), so this interval may be too narrow as well.
 
 :::check
 [The standard deviation of health within people is 0.43.]{C29} How large is a loss of 0.048 points? And why does a study in a financial crisis need effects for the years?
@@ -50,7 +50,7 @@ It is 0.048 / 0.43 = 0.11 standard deviations within people, a small change. Her
 The crisis changed the lives of people with a job as well, for example through worries about money. The effects for the years take out what it changed for everybody. What it changed only for those who lost their job stays in the estimate.
 :::
 
-The two intervals do not overlap. The studies differ in years, in countries, and in the people they left out. And they are a small selection: [a meta-analysis of 65 articles finds a small harm on average. It is largest for mental health and well-being, and smaller in studies that deal with confounding more thoroughly.]{C50}
+The two results differ. So do the years, the countries and the people that the studies left out. And two studies are a small selection: [a meta-analysis of 65 articles finds a small harm on average. It is largest for mental health and well-being, and smaller in studies that deal with confounding more thoroughly.]{C50}
 
 ## What the numbers support {#support}
 

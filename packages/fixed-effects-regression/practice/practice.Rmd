@@ -3,7 +3,7 @@ title: "Fixed effects in practice"
 output: html_document
 ---
 
-Do higher taxes on beer go along with fewer deaths on the road? You compare US states with each other, then each state with itself, and see how far the answers differ. You write code in four tasks. A good place for a break is after the first one.
+Do higher taxes on beer go along with fewer deaths on the road? You compare US states with each other, then each state with itself. Four tasks follow. A good place for a break is after the first one.
 
 Before you start, write down the three steps of the within estimate from memory. Compare them with the comments in "Each state with itself".
 
@@ -49,7 +49,7 @@ years[, .(states = .N), by = years]
 sum(is.na(roads))
 ```
 
-Every state has seven years, and nothing is missing. Otherwise, you would first ask why.
+Every state has seven years, and nothing is missing. Otherwise, you would ask why.
 
 ## States with each other {#between}
 
@@ -61,7 +61,7 @@ simple <- feols(rate ~ beer_tax, data = roads, cluster = ~state)
 simple
 ```
 
-One dollar more goes along with 0.36 more deaths per 10,000 residents. Nobody would conclude that the tax kills. States with a high tax, such as Georgia and South Carolina, differ from others in many ways: distances, roads, speed, habits of drinking. The simple regression mixes all of this with the tax.
+One dollar more goes along with 0.36 more deaths per 10,000 residents. States with a high tax, such as Georgia and South Carolina, differ from others in many ways: distances, roads, speed, habits of drinking. The simple regression mixes all of this with the tax.
 
 ## Each state with itself {#within}
 
@@ -130,11 +130,11 @@ both
 confint(both)
 ```
 
-The slope hardly moves, to −0.64, so changes that all states share explain little of the result. The interval now goes from −1.36 to 0.08, so the data are compatible with a large reduction and with none at all.
+The slope hardly moves, to −0.64 (−1.36 to 0.08), so changes that all states share explain little of the result. The data are compatible with a large reduction and with none at all.
 
 ## Task: only two years {#task-two-years}
 
-Another way to compare each state with itself needs only the first and the last year: did deaths fall more where the tax rose more? Fill the blanks.
+Another way to compare each state with itself needs only the first and the last year: did deaths fall more where the tax rose more?
 
 ```{r two-years, exercise=TRUE, eval=FALSE}
 # One row per state: the value in 1988 minus the value in 1982. The tax is done, the rate is yours.
@@ -184,10 +184,10 @@ What is unusual about the first row of the last table, and what could be the rea
 
 +++
 
-In 30 of 48 states, the tax fell by the same 19 per cent. It is unlikely that 30 parliaments decided this. Probably the amount on paper was the same in 1988 as in 1982, and rising prices had reduced its value. (Arkansas and Mississippi had changed it for a year or two in between.) In the 18 others, the amount on paper rose.
+In 30 of 48 states, the tax fell by the same 19 per cent. It is unlikely that 30 parliaments decided this. Probably the amount on paper was the same in 1988 as in 1982, and rising prices had reduced its value. (Arkansas and Mississippi had changed it for a year or two in between.) In the 18 others, the amount on paper rose: their ratios lie above 0.81, the value that rising prices alone would give.
 :::
 
-So a decision raised the tax in 18 states, and 30 were without one. What do you expect if a higher tax saves lives?
+So in 18 states, the amount on paper was higher at the end, probably after a decision, and in 30 it was the same. What do you expect if a higher tax saves lives?
 
 ```{r two-groups}
 # fifelse() writes the first text where the condition is true, and the second one elsewhere. %in%
@@ -199,17 +199,25 @@ roads[, group := fifelse(state %in% the_30, "30 states", "18 states")]
 roads[year %in% c(1982, 1988), .(tax = mean(beer_tax), deaths = mean(rate)),
   keyby = .(group, year)]
 
+# The change in the deaths of each state, and a 95 per cent interval for the difference between the
+# groups: t.test() compares the two means
+change <- roads[, .(rate = rate[year == 1988] - rate[year == 1982]), by = .(state, group)]
+t.test(rate ~ group, data = change)$conf.int
+
 # The model with both sets of effects, once within each group (split)
-feols(rate ~ beer_tax | state + year, data = roads, split = ~group, cluster = ~state)
+in_groups <- feols(rate ~ beer_tax | state + year, data = roads, split = ~group,
+  cluster = ~state)
+in_groups
+confint(in_groups)
 ```
 
-**Between the groups:** deaths fell by 0.19 per 10,000 in the 18 states and rose by 0.08 in the 30. The difference in differences is −0.27 (95 per cent interval from about −0.5 to 0) and speaks for the tax.
+**Between the groups:** deaths fell by 0.19 per 10,000 in the 18 states and rose by 0.08 in the 30. The difference in differences is −0.27 (−0.54 to 0.00), or about −1.8 for one dollar, because the gap in the tax changed by 0.15 dollars.
 
-**Among the 30:** the slope is −1.10. All taxes lost the same share of their value, so high taxes lost more dollars, and deaths developed worse there. Georgia and South Carolina hold two thirds of this information, so the standard error is probably too small.
+**Among the 30:** the slope is −1.10 (−2.01 to −0.19). All taxes lost the same share of their value, so high taxes lost more dollars, and deaths developed worse there. Georgia and South Carolina dominate this group, so the interval is probably too narrow.
 
-**Among the 18:** a larger rise did not go along with fewer deaths. The slope is 0.27, with a standard error of 0.41.
+**Among the 18:** the slope is 0.27 (−0.59 to 1.13), so there is no clear relationship.
 
-The −0.64 averages these three comparisons. If a higher tax saves lives, all should point in this direction, and one does not. Other reasons why deaths developed differently are part of the result.
+The −0.64 averages these three comparisons, with weights of 22, 32 and 45 per cent. If a higher tax saves lives, all should point in this direction. The third one does not, but cannot rule out a reduction. Other reasons why deaths developed differently are part of the result.
 
 ## Task: a realistic change {#task-realistic}
 
@@ -276,11 +284,11 @@ c(within = within_slope, between = between_slope)
 ```
 
 :::check
-Write three or four sentences for a report on beer taxes and road deaths. Say what is compared, give the result with its interval, explain why the simple regression shows the opposite sign, and name the largest doubt.
+Write four or five sentences for a report on beer taxes and road deaths. Say what is compared, give the result with its interval, explain why the simple regression shows the opposite sign, and name the largest doubt.
 
 +++
 
-"In 48 US states between 1982 and 1988, we compared each state with itself over time, with effects for states and years. A tax that was higher by 0.05 dollars per case, a typical change, went along with 0.033 fewer road deaths per 10,000 residents (95% confidence interval from 0.071 fewer to 0.004 more; standard errors clustered by state). A simple regression shows more deaths where the tax is high, because it mainly compares states that differ in many other ways. States that raised the tax did better than the others, but among those that raised it, a larger rise did not go along with fewer deaths. With unemployment and income in the model, the slope is smaller." One study of this kind rarely decides a policy. [The review from the beginning combined many of them and saw strong evidence that higher alcohol taxes reduce drinking and its harms.]{.C40}
+"In 48 US states between 1982 and 1988, we compared each state with itself over time, with effects for states and years. A tax that was higher by 0.05 dollars per case, a typical change, went along with 0.033 fewer road deaths per 10,000 residents (95% confidence interval from 0.071 fewer to 0.004 more; standard errors clustered by state). A simple regression shows more deaths where the tax is high, because it mainly compares states that differ in many other ways. The largest doubt: states that raised the tax did better than the others, but among those that raised it, a larger rise showed no clear relationship with the deaths. With unemployment and income in the model, the slope is smaller." [The review from the beginning combined many of them and saw strong evidence that higher alcohol taxes reduce drinking and its harms.]{.C40}
 :::
 
 ## Your own data {#own-data}
@@ -411,28 +419,41 @@ coef(own_adjusted)[["exposure"]] * own_change
 confint(own_adjusted, parm = "exposure") * own_change
 
 # The jackknife: leave out one unit after the other and estimate again each time. This shows how
-# much the result depends on single units. With more than 300 units, it is rarely needed. notes =
-# FALSE keeps the messages of the package away.
+# much the result depends on single units. The limit of 300 units saves time. Raise it if few units
+# change their exposure, or if a few shares dominate.
 stopifnot("Only one unit changes its exposure, so the result rests on this unit alone." =
   changing[, sum(changes)] > 1)
 if (nrow(changing) <= 300) {
-  without <- data.table(left_out = changing$unit, slope = 0)
+  without <- data.table(left_out = changing$unit, slope = NA_real_)
   for (i in 1:nrow(without)) {
-    rest <- feols(own_formula, data = own[unit != without$left_out[i]],
-      fixef = c("unit", "time"), notes = FALSE)
-    # Keep the slope in the row of the unit that was left out
-    set(without, i = i, j = "slope", value = coef(rest)[["exposure"]])
+    # tryCatch() returns NULL if the model fails, because nothing is left to compare without this
+    # unit. Its slope then stays missing (NA). notes = FALSE keeps messages away.
+    rest <- tryCatch(feols(own_formula, data = own[unit != without$left_out[i]],
+      fixef = c("unit", "time"), notes = FALSE), error = function(problem) NULL)
+    if ("exposure" %in% names(coef(rest))) {
+      set(without, i = i, j = "slope", value = coef(rest)[["exposure"]])
+    }
   }
 
   # The smallest and the largest slope, with the unit that was left out
   print(without[order(slope)][c(1, .N)])
 
-  # The scatter of the slopes gives a standard error. Compare it with the clustered one.
+  # Units without which nothing is left to compare: the result rests on them alone
+  if (anyNA(without$slope)) print(without[is.na(slope), .(nothing_left_without = left_out)])
+
+  # The scatter of the slopes gives a standard error. Compare it with the clustered one. Both are
+  # NA if a slope is missing.
   number <- nrow(without)
   jackknife <- without[, sqrt((number - 1) / number *
     sum((slope - coef(own_adjusted)[["exposure"]])^2))]
   print(c(clustered = se(own_adjusted)[["exposure"]], jackknife = jackknife))
+
+  # The interval of the typical change with the standard error of the jackknife
+  print((coef(own_adjusted)[["exposure"]] + c(-1, 1) * qt(0.975, number - 1) * jackknife) *
+    own_change)
+} else {
+  print("More than 300 units: the jackknife was left out.")
 }
 ```
 
-With fewer than about 50 units, or a few that dominate the shares, the clustered interval may be too narrow. [The jackknife is usually more reliable then, unless very few units change their exposure.]{.C55} Report the number of units and the largest shares. For a yes/no outcome, the slope is a difference in the probability.
+With fewer than about 50 units, or a few that dominate the shares, the clustered interval may be too narrow. [The jackknife is usually more reliable then, unless very few units change their exposure, or very few do not.]{.C55} Report the number of units and the largest shares. For a yes/no outcome, the slope is a difference in the probability.

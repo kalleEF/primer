@@ -41,7 +41,7 @@ Many people cycle in town C, which can explain its many lanes and its many injur
 All other deviations are 0. The slope is the sum of the products divided by the sum of the squares: −20 / 10 = −2.
 :::
 
-In words: in years in which a town has one kilometre more than its average, it has 2 injured cyclists fewer than its average.
+In words: with one kilometre more than its average, a town has 2 injured cyclists fewer than its average.
 
 :::check
 Town D has 10 km of lanes in all three years, and 25, 19 and 22 injured cyclists. How does the estimate change when you add D?
@@ -81,7 +81,7 @@ The simple regression, often called pooled, uses both comparisons at once. [Its 
 
 $$\tfrac{54}{64} \times 1.33 + \tfrac{10}{64} \times (-2) = 0.81$$
 
-Most variation lies between the towns, so the simple regression mainly shows how they differ.
+So the simple regression mainly shows how the towns differ.
 
 ## What goes, what stays {#removed}
 
@@ -95,7 +95,7 @@ Fixed effects remove a confounder if both it and its influence stay the same.
 | Lanes that are built because many cyclists were injured the year before | [No. The outcome influences the exposure (reverse causality).]{C8} |
 | Lengths of lanes that are recorded inaccurately | [No. Random errors usually weigh more heavily than in the simple regression.]{C9} |
 
-So the estimate is an effect of the lanes only under a condition called strict exogeneity: [nothing else that matters for the outcome changes in step with the exposure, past outcomes do not influence the exposure, and past exposure does not act on later outcomes.]{C4} [The longer a study lasts, the fewer things stay constant.]{C10}
+So the estimate is an effect of the lanes only under a condition called strict exogeneity: [nothing else that matters for the outcome changes in step with the exposure, past outcomes do not influence the exposure, and past exposure does not act on later outcomes.]{C4} [In long studies, fewer things stay constant.]{C10}
 
 [Put into the model what changes along with the exposure and influences the outcome. Leave out what follows from the exposure: it carries a part of the effect.]{C54}
 
@@ -109,7 +109,7 @@ Childhood poverty and genetic risk, if their influence on the symptoms stays the
 
 ## Years that hit every town {#years}
 
-Suppose e-bikes spread, and every town has 3 more injured cyclists per 10,000 with each year. The deviations of the injured are now −1 and 1 in B, 1 and −1 in C. The products add up to 2 − 4 = −2, and the estimate is −2 / 10 = −0.2, although the lanes work as before. They get the blame for the e-bikes.
+Suppose e-bikes spread, and every town has 3 more injured cyclists per 10,000 with each year. The deviations of the injured are now −1 and 1 in B, 1 and −1 in C. The products add up to 2 − 4 = −2, and the estimate is −2 / 10 = −0.2, although the lanes work as before. Lanes and e-bikes grow over the same years, so the lanes get the blame.
 
 A second set of fixed effects solves this, one for each year:
 
@@ -118,7 +118,7 @@ $$y_{it} = \alpha_i + \gamma_t + \beta x_{it} + u_{it}$$
 [The year effect $\gamma_t$ takes out what changes in all units in the same way.]{C11} In a complete table, you also subtract the mean of each year. With both sets, called two-way fixed effects, the estimate is −2 again. Now town A is useful: it builds nothing and shows what a year does without new lanes. [This works if, without new lanes, all towns would have changed in the same way (common or parallel trends), and if the effect of a kilometre stays the same over the years.]{C32}
 
 :::formal The calculation with both sets (optional, 2 minutes)
-Without the means of the towns, the injured are −3, 0, 3 in A, −1, 0, 1 in B, and 1, 0, −1 in C. The means of the three years are −1, 0 and 1. Subtract them as well, and do the same with the lanes:
+With the e-bikes, and without the means of the towns, the injured are −3, 0, 3 in A, −1, 0, 1 in B, and 1, 0, −1 in C. The means of the three years are −1, 0 and 1. Subtract them as well, and do the same with the lanes:
 
 | Town | Lanes, what is left | Injured, what is left | Products | Squares of lanes |
 | :-- | :-- | :-- | --: | --: |
@@ -140,27 +140,25 @@ Three limits remain:
 
 ## Reading the coefficient {#reading}
 
-Answer three questions before you report the slope.
+**Who changes?** With town effects, the result describes units whose exposure changes: B, and above all C, which contributes 8 to the sum of 10. Whether A would benefit in the same way is an assumption. With year effects as well, A counts too.
 
-**Who changes?** With town effects, the result describes units whose exposure changes: B, and above all C, which contributes 8 to the sum of 10. Whether A would benefit in the same way is an assumption. With year effects as well, A counts too: it shows what a year does on its own.
+**How large is a realistic change?** The standard deviation of the lanes is 2.8 km over all nine values, 1.1 km for the deviations from the town means, and 0.7 km if the means of the years are taken out as well. [A change by one overall standard deviation often lies far beyond what units go through. Describe the effect for a change that is typical after the fixed effects of your model are taken out.]{C13}
 
-**How large is a realistic change?** The standard deviation of the lanes is 2.8 km over all nine values, 1.1 km for the deviations from the town means, and 0.7 km without the means of the years as well. [A change by one overall standard deviation often lies far beyond what units go through. Describe the effect for a change that is typical after the fixed effects of your model are taken out.]{C13}
-
-**How certain is it?** The less the exposure changes within units, the wider the interval. Also, years of a unit resemble each other. [Ordinary standard errors ignore this and can be far too small. Standard errors that are clustered by unit treat all years of a town as one block.]{C14} [They need many units, and none that dominates. Authors name limits between 20 and 50, and newer work trusts no fixed number.]{C15} [With few or unequal units, leave out one after the other and estimate again each time. The scatter of these slopes gives a standard error that is usually more reliable (jackknife), unless very few units change their exposure.]{C55}
+**How certain is it?** The less the exposure changes within units, the wider the interval. Years of a unit resemble each other. [Ordinary standard errors ignore this and can be far too small. Standard errors that are clustered by unit treat all years of a town as one block.]{C14} [They need many units, and none that dominates. Authors name limits between 20 and 50, and newer work trusts no fixed number.]{C15} [With few or unequal units, leave out one after the other and estimate again each time. The scatter of these slopes gives a standard error that is usually more reliable (jackknife), unless very few units change their exposure, or very few do not.]{C55}
 
 :::check
 "In a model with fixed effects for 300 people and for years, one more hour of sleep per night goes along with 0.4 fewer symptoms (95% CI 0.1 to 0.7)." The standard deviation of sleep is 1.2 hours overall and 0.5 after the fixed effects are taken out. What does the study compare, and which change would you describe?
 
 +++
 
-It compares people with themselves: years with more sleep than usual against years with less, after taking out what changed for everyone. Half an hour is a typical change. It goes along with 0.5 × 0.4 = 0.2 fewer symptoms (0.05 to 0.35).
+It compares people with themselves, in years with more and with less sleep than usual, after taking out what changed for everyone. Half an hour is a typical change. It goes along with 0.5 × 0.4 = 0.2 fewer symptoms (0.05 to 0.35).
 :::
 
 ## Fixed, random, or both? {#choose}
 
 A random effects model gives each unit its own intercept as well. [It treats these intercepts as random draws from one distribution.]{C47} If they have nothing to do with the exposure, the comparison between units may count too. The interval becomes narrower, and constant characteristics fit into the model.
 
-With one slope, [both comparisons are averaged, and the more certain one counts more]{C47}.
+With one slope, [both comparisons are averaged, and the more certain one counts more]{C47}, which gives another slope than the simple regression.
 
 | Model | Uses | When it fits |
 | :-- | :-- | :-- |
@@ -170,25 +168,28 @@ With one slope, [both comparisons are averaged, and the more certain one counts 
 
 [Effects of characteristics that never change, such as the distance to the sea, cannot be estimated with fixed effects for units.]{C17} The third model can. [It is a random effects model with two variables, the mean of each unit and the deviation from it.]{C23} [In a linear model, its within slope equals the one from fixed effects, if all variables that change are split in this way.]{C18} Its slope between units stays open to confounding.
 
-[The Hausman test, which reviewers often ask for, examines whether the slopes within and between units differ. It does not choose the model]{C19}, because this depends on your question.
+[The Hausman test, which is often used to choose a model, examines whether the slopes within and between units differ]{C19}. The choice depends on your question.
 
 :::check
-Which model fits? (1) Chance gives each of 300 patients one of two diets, and their weight is measured every month. (2) Do women and men differ in blood pressure, and does it change when somebody moves to a cooler region?
+Which model fits? (1) Chance gives each of 300 patients one of two diets, and their weight is measured every month. (2) Does mood improve in years with more sleep? (3) Do women and men differ in blood pressure, and does it change when somebody moves to a cooler region?
 
 +++
 
 1. Random effects: the diet never changes within a patient, and chance has made the patients comparable.
-2. The within-between model: sex never changes, the move does.
+2. Fixed effects are enough, because only changes within people matter.
+3. The within-between model: sex never changes, the move does.
 :::
 
-:::formal The dispute, and a confusing name (optional, 2 minutes)
-**Which model should be the default?** [Collischon and Eberl prefer fixed effects to models that also compare units with each other, in most cases, because the assumption about unmeasured characteristics is weaker.]{C48} [Bell and colleagues recommend the within-between model as a start, because it contains the other models as special cases.]{C49} For the slope within units, this makes no difference: [it is the same in both, if the model is linear.]{C18}
+:::formal Three slopes, a dispute, and a confusing name (optional, 2 minutes)
+**Three slopes.** The practice compares 48 US states over seven years: road deaths per 10,000 residents for one dollar more beer tax. The simple regression gives 0.36, random effects −0.09, and fixed effects −0.66.
+
+**Which model should be the default?** [Collischon and Eberl prefer fixed effects in most cases: models that also compare units with each other need a stronger assumption about unmeasured characteristics.]{C48} [Bell and colleagues recommend the within-between model as a start, because it contains the other models as special cases.]{C49} For the slope within units, this makes no difference: [it is the same in both, if the model is linear.]{C18}
 
 **The name** has several meanings. [In a fixed-effect meta-analysis, all studies are assumed to share one effect.]{C21} [In multilevel models, a fixed effect often is a slope that is the same for all groups. The statistician Andrew Gelman counted five definitions that contradict each other.]{C20} Write "with a separate intercept for each town" once, and nobody has to guess.
 :::
 
 ## Back to the lanes {#lanes}
 
-What do you tell the council? The 0.81 mostly shows that towns with many cyclists have both more lanes and more injuries. Within the towns that built, each further kilometre went along with 2 fewer injured cyclists. Whether this is an effect depends on what else changed, so ask about speed limits, campaigns, and what made the towns build. A study needs dozens of towns.
+The 0.81 mostly shows that towns with many cyclists have both more lanes and more injuries. Within the towns that built, each further kilometre went along with 2 fewer injured cyclists. Whether this is an effect depends on what else changed, so ask about speed limits, campaigns, and what made the towns build. A study needs dozens of towns.
 
 For a methods section: "We regressed injured cyclists on kilometres of protected lanes, both per 10,000 residents, with one set of intercepts for towns and one for years (two-way fixed effects) and standard errors clustered by town. We report the difference for one standard deviation of the lanes after both sets were taken out."
