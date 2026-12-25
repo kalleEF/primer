@@ -152,11 +152,16 @@ jobs:
         with:
           name: primer-windows
           path: results
+      # A release that was created on the website together with its tag receives the files.
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum *.exe > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Primer $GITHUB_REF_NAME" \
-            --notes "Run the setup file to install Primer for your user account. Windows may warn at the first start, because the program is not signed." \
-            *.exe SHA256SUMS.txt
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"; then
+            gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber *.exe SHA256SUMS.txt
+          else
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Primer $GITHUB_REF_NAME" \
+              --notes "Run the setup file to install Primer for your user account. Windows may warn at the first start, because the program is not signed." \
+              *.exe SHA256SUMS.txt
+          fi
