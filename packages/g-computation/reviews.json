@@ -2486,7 +2486,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Place: experiment 2 after the button, the name of the blocks ('The others') in the key, above the figure and in the head of the table. Problem: the name stays when the learner chooses another group under 'Whose average?'. With 'All 1,000 people', the page says 'The others' and gives −6.0 points, while the text above gives −3.0 for the others. With 'The people who were visited', it says 'The others' and gives −10.5. This was so before this round. I noticed it only now, when I played the experiment again because of the new function choose(). Why it matters: the experiment asks whose effect a number describes, and its switch is the first thing to try afterwards. I call it minor because the chosen option and the heading of the figure name the right people. Solution: one more line in choose(), after the one for the truth: else if (view.labels) view = { ...view, labels: [\"Your setting\", view.labels[1]] }; I tried this in a copy. The name changes with the first choice in experiment 2, experiment 3 keeps 'The report' and 'The truth', and 'Back to the experiment' brings the old name back.",
-      "resolution": "",
+      "resolution": "Changed in the shared part of the page. As soon as the learner changes something, the case of the experiment is called 'Your setting', in the key, above the figure and in the table. In experiment 3, report and truth change together and keep their names. 'Back to the experiment' brings the old name back. The template for later packages does the same. A line beside the controls now also names the solved tasks, as in the newer packages.",
       "settled": false
     },
     {
@@ -2496,7 +2496,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Place: 'Why a model?', new last sentence on the choice of variables, 'The distance to the nurses' office may be one.' Problem: 'one' stands for a variable that reaches the outcome only through the exposure, which was named two sentences earlier. Directly before it stands 'If unsure, keep it', so the distance can also be read as a variable that one keeps, and 'may be' supports this reading. Why it matters: this is the only example for the least familiar of the rules. It should show which variable is meant and what happens to it. Solution: say what makes it an example, for instance 'An example may be the distance to the nurses' office: it decides who is visited, and perhaps nothing else.'",
-      "resolution": "",
+      "resolution": "Changed: 'An example is the distance to the nurses' office, if it only decides who gets visits. If unsure, keep the variable.' The example now stands before the last rule and says what makes it one. Four short phrases elsewhere were shortened to stay within the length.",
       "settled": false
     },
     {
@@ -2506,7 +2506,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "Place: tutor.md, section 'Quiz'. Problem: the sentence 'Discuss a question only after it has been answered' was cut, and nothing else in the briefing tells the tutor to hold back an answer while a question is open. The section contains parts of answers, for example that in question 9 the chance in the outcomes 'enters with a new fit'. Why it matters: the learner can ask the tutor at any time, also with an open question on the screen. An answer that comes too early takes away the recall, and the statement of how sure the learner is loses its meaning. Solution: put the sentence back. If the app gives every tutor this rule, nothing is missing, and the author can say so.",
-      "resolution": "",
+      "resolution": "The briefing stays as it is. The application gives every tutor the rules of the skill (tutor-rules.md) together with the briefing. They say that an open quiz question gets hints only, from gentle to strong, and never the answer, even when the learner asks for it. A situation report with each message names the open question, and the key is withheld. The sentence was cut because it repeated this.",
       "settled": false
     },
     {
@@ -2516,7 +2516,7 @@
       "criterion": "tutoring",
       "severity": "minor",
       "finding": "tutor.md, 'Quiz': the first sentence, 'Discuss a question only after it has been answered.', has been taken out, and no answer to a finding mentions it. The tutor answers questions at any time, also while the quiz is open, and this section says what the answers have to contain, among them the key to Q9 ('it enters with a new fit'). Without the rule, learners who ask about a question before they have answered it can get the solution, and the quiz no longer shows them what they know. Solution: put the sentence back; it has nine words. If the app itself gives this rule to every tutor, say so in the answer, and the point is settled.",
-      "resolution": "",
+      "resolution": "The briefing stays as it is. The application gives every tutor the rules of the skill (tutor-rules.md) together with the briefing. They say that an open quiz question gets hints only, from gentle to strong, and never the answer, even when the learner asks for it. A situation report with each message names the open question, and the key is withheld. The sentence was cut because it repeated this.",
       "settled": false
     },
     {
@@ -2526,7 +2526,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "'Why a model?', second paragraph, new sentence: 'The distance to the nurses' office may be one.' It is meant as the example for a variable that stays out, and it stands behind 'If unsure, keep it.' With 'may', the distance looks like the unsure case, so the learner can conclude that it stays in, the opposite of what the example should show. The sentence also does not say why the distance is such a variable, which is the point to learn. Solution: place it before the last rule and give the reason: 'An example is the distance to the nurses' office, if it only decides who gets visits. If unsure, keep the variable.'",
-      "resolution": "",
+      "resolution": "Changed: 'An example is the distance to the nurses' office, if it only decides who gets visits. If unsure, keep the variable.' The example now stands before the last rule and says what makes it one. Four short phrases elsewhere were shortened to stay within the length.",
       "settled": false
     },
     {
@@ -2536,7 +2536,7 @@
       "criterion": "transfer",
       "severity": "minor",
       "finding": "'Your own data', comment on positivity, and the same advice in tutor.md: '\"contrasts\": leave this confounder out, or limit the question to the larger category'. The wording comes from my comment in the last round, and its second half is incomplete. Whoever keeps only the people of the larger category and leaves the confounder in my_confounders has a column with one value, and the script stops with the same message, already with the study itself (number 0). I ran this with a yes/no confounder with five people in one category. It works if the confounder leaves the model in both cases (effects of 3.52 and 3.51 kg). Solution in both places: 'leave this confounder out, alone or together with the few people of the smaller category'.",
-      "resolution": "",
+      "resolution": "Changed in the script and in the briefing. For a small second category, the comment now advises to limit the question to the larger category, with your two lines as an example. Leaving out the confounder alone is the second choice, with the reason: these people then confound the result. Tested with 120 people, 6 of them in the small category: the unchanged script stops with the message, and with the two lines it runs through.",
       "settled": false
     },
     {
@@ -2546,7 +2546,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "practice.Rmd, 'Your own data', new comment on the message on contrasts, and the same advice in tutor.md, item 'Own data': leave this confounder out, or limit the question to the larger category. The first way works, but it brings the confounding of these people back, and neither text says so. In a large study this hardly matters, because the message comes only if very few people belong to the category. In a small one it can. My example has 120 people. 6 have a severe disease, 5 of them among the 40 exposed; the disease raises the risk from 20 to 90 per cent, and the exposure does nothing. The script stops with the message on contrasts, and without the disease in the model it reports an effect of 6.2 points. The second way is the safe one (−0.7 points in the example), but it does not work with the one step that the comment names. If the learner keeps only the larger category, the confounder has one category left, and the script stops at once with the same message. If the learner deletes the confounder from my_confounders at the top, its column is not read, and the line that limits the table fails. Somebody who is still learning to code therefore ends up with the first way. The finding is minor, because the case is rare, the script stops visibly, and the package teaches what a missing confounder means. Solution, in both places: advise to limit the question to the larger category, with two lines as an example (tested below the comment, 500 repetitions): own <- own[diabetes == \"no\"] and my_confounders <- setdiff(my_confounders, \"diabetes\"). Leaving the confounder out alone can stand as a second choice, for a category that is too small to change the result.",
-      "resolution": "",
+      "resolution": "Changed in the script and in the briefing. For a small second category, the comment now advises to limit the question to the larger category, with your two lines as an example. Leaving out the confounder alone is the second choice, with the reason: these people then confound the result. Tested with 120 people, 6 of them in the small category: the unchanged script stops with the message, and with the two lines it runs through.",
       "settled": false
     }
   ]
