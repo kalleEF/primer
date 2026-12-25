@@ -52,7 +52,7 @@ The 95 per cent interval of the coefficient is −0.235 ± 1.96 × 0.095, from �
 
 [The change was largest for two markers of inflammation, albumin and CRP. None of the eight biomarkers changed significantly on its own, and the number of risky values gave the more precise estimate.]{C44}
 
-**What the design assumes.** The comparison supports a causal reading only if the health of both groups of mothers would have developed in the same way without the higher tax credit. The data cannot prove this. [A reform of welfare benefits came in the same years and affected mothers with one child as well.]{C68} The comparison removes its effect only if it was equally large in both groups.
+**What the design assumes.** The comparison supports a causal reading only if the health of both groups would have developed in the same way without the higher tax credit. The data cannot prove this. [A reform of welfare benefits came in the same years and affected mothers with one child as well.]{C68} The comparison removes its effect only if it was equally large in both groups.
 
 ## What both studies support {#limits}
 
@@ -61,14 +61,14 @@ The 95 per cent interval of the coefficient is −0.235 ± 1.96 × 0.095, from �
 | Rule | quartiles by sex and age | clinical limits |
 | Does the rule fit? | yes, within each city | yes, over time |
 
-Neither score measured stress. The first study found more signs of wear in neighbourhoods with more deprivation, the second fewer after families had received more money. [In a second survey (BRFSS) with the same selection of mothers, those with two or more children reported about 7 per cent fewer days with poor mental health (1 to 13) than expected from mothers with one child.]{C67} [Its question covers stress, depression and emotional problems together.]{C69}
+Neither score measured stress. The first study found more signs of wear in neighbourhoods with more deprivation, the second fewer after families had received more money. [In another survey (BRFSS) with the same limits for age and education, mothers with two or more children reported about 7 per cent fewer days with poor mental health than expected from mothers with one child (95 per cent interval 1 to 13).]{C67} [Its question covers stress, depression and emotional problems together.]{C69}
 
 [Neither article says how it counted people with medicines]{C66}, although both scores contain blood pressure and blood fats. If the least deprived fifth takes more medicines, the ratio of 1.15 overstates the difference in the burden that has built up.
 
 :::check
 A minister says: "The tax credit has reduced the stress of poor mothers." Write a sentence that the study supports.
 +++
-For example: "After the reform, mothers aged 21 to 40 with a high school degree at most and two or more children had about a fifth fewer risky biomarkers than expected from mothers with one child, who could receive less money. The data fit a fall of 5 to 34 per cent." Days with poor mental health need their own sentence.
+For example: "After the reform, mothers aged 21 to 40 with a high school degree at most and two or more children had about a fifth fewer risky biomarkers than expected from mothers with one child, who could receive less money. The data fit a fall of 5 to 34 per cent." Poor mental health needs its own sentence.
 :::
 
 ## Three questions for the next paper {#next}

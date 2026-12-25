@@ -2,7 +2,7 @@ A man of 45 has a check-up. His pulse is 84, his HDL cholesterol 41 mg/dL and hi
 
 ## From stress to wear {#idea}
 
-You run for a bus. Messengers such as adrenaline raise heart rate, blood pressure and blood sugar, and some minutes later all of this is over. [Allostasis is the name for this active adjustment: the body keeps its balance by changing.]{C1} [For a short time, the messengers help. If they stay high for years, they wear out heart and vessels.]{C3}
+You run for a bus. Messengers such as adrenaline raise heart rate, blood pressure and blood sugar, and some minutes later all this is over. [Allostasis is the name for this active adjustment: the body keeps its balance by changing.]{C1} [For a short time, the messengers help. If they stay high for years, they wear out heart and vessels.]{C3}
 
 [This wear and tear is called allostatic load.]{C2} [Four patterns lead to it:]{C4}
 
@@ -50,7 +50,7 @@ All four are secondary outcomes. They can be high because of stress, and also be
 
 1. **Quartiles of the sample**, as in the table.
 2. **Clinical limits.** A value counts if it lies beyond the limit in the last column. [The limits for waist and HbA1c come from guidelines]{C32 C33}, [the others from one study]{C34}. [Another takes 10 mg/L for CRP and 100 for the pulse.]{C63}
-3. **z-scores.** Each value becomes a distance from the mean in standard deviations. For HDL, the sign turns round: a high number means more risk. The score is the average of these distances.
+3. **z-scores.** Each value becomes a distance from the mean in standard deviations. For HDL, the sign turns round, so that a high number always means more risk. The score is the average of these distances.
 
 :::example Ana by all three rules
 1. Quartiles: CRP, HDL and waist belong to the two worst values. 3 points.
@@ -88,7 +88,7 @@ With quartiles he has 1 point, for HbA1c. With clinical limits he has 2, for HbA
 
 [Both counts lose information]{C17}: a value just beyond the cut-off gives the same point as an extreme one. [Comparisons of scoring rules suggest that this hardly matters for predicting health.]{C17 C56} For comparing samples, the rule decides. Experts disagree: [Duong and colleagues prefer quartiles, because they see no nationally accepted guidelines for the biomarkers of US scores]{C60}, and [McCrory and colleagues advise reporting both.]{C22}
 
-[If the cut-offs come from the sample itself, each biomarker gives a point to about a quarter of the people. With ten biomarkers, the mean score is then about 2.5, whatever the health of the sample.]{C18} With separate quartiles for women and men, both also have about the same mean. z-scores calculated within each sample always have the mean 0, so standardised does not mean comparable.
+[If the cut-offs come from the sample, each biomarker gives a point to about a quarter of the people. With ten biomarkers, the mean score is then about 2.5, whatever the health of the sample.]{C18} With separate quartiles for women and men, both also have about the same mean. z-scores calculated within each sample always have the mean 0, so standardised does not mean comparable.
 
 :::check
 Two surveys count ten biomarkers with the quartiles of their own sample. Students have a mean score of 2.5, retired people 2.6. A headline says: "Students are as worn out as retired people." What is wrong?
@@ -113,7 +113,7 @@ A subgroup has shares of its own, between 0 and 1. Groups within one sample can 
 **Which biomarkers?** [21 studies with the same US survey calculated the score in 18 ways.]{C11} Experts differ in what should decide:
 
 - [Johnson, Cavallaro and Leon start from the concept: only a score with a marker of the central stress axis (HPA axis), such as cortisol, should be called allostatic load.]{C23}
-- [McCrory and colleagues start from the link with health]{C22}. [In a pooled analysis of 13 cohorts, the five values of our table were measured almost everywhere and linked with health. Longer lists hardly predicted deaths better, except with a test of lung function.]{C21}
+- [McCrory and colleagues start from the link with health]{C22}. [In a pooled analysis of 13 cohorts, the five values of our table were measured almost everywhere and linked with health. Longer lists hardly predicted deaths better. Adding a test of lung function did.]{C21}
 - [Serviant-Fine and colleagues see a price: a sum serves prediction and explains less. Without markers of the stress response, it hardly differs from other risk scores.]{C24}
 
 :::formal What the data say on cortisol, single biomarkers and a shared factor (2 minutes)
@@ -150,7 +150,7 @@ For example: "We compare groups within one survey, so we use the quartiles of th
 0.59 / 0.051 = 11.6 years. On average, people with less education had the values of people almost 12 years older. This says nothing about life expectancy, and the number depends on the rule: [with clinical limits, the same study finds 7.3 years.]{C30}
 :::
 
-**The sum hides its parts.** Two people with the same score can carry different burdens, so show the single biomarkers as well.
+**The sum hides its parts.** Two people with the same score can carry different burdens, so show the single biomarkers too.
 
 ## Back to the man of 45 {#summary}
 
