@@ -3,7 +3,7 @@ title: "The concentration index in practice"
 output: html_document
 ---
 
-Is smoking in the United States concentrated among people with low incomes, and is this pattern stronger among men or among women? You will answer with survey data, from the raw table to a sentence that could stand in a report. The first session used ready-made groups. Real data add three things: sample weights, missing answers, and many people with the same income value.
+Is smoking in the United States concentrated among people with low incomes, and is this pattern stronger among men or among women? You will answer with survey data, from the raw table to a sentence that could stand in a report. The explainer used ready-made groups. Real data add three things: sample weights, missing answers, and many people with the same income value.
 
 ## The data {#data}
 
@@ -12,7 +12,11 @@ Is smoking in the United States concentrated among people with low incomes, and 
 - `income_ratio`: [family income divided by the official poverty guideline, so 1 is the poverty line. Values of 5 and more were recorded as 5 to protect the participants.]{.C46}
 - `smoker`: 1 for current smokers, 0 for everyone else. [Current smokers have smoked at least 100 cigarettes in their life and smoke now, every day or on some days.]{.C47}
 - `sample_weight`: [the number of people in the population that this person stands for. The weights correct for groups that were sampled more often and for people who did not take part.]{.C48}
-- `sex` and `survey`, the round of the survey. The columns `stratum` and `cluster` describe the sampling design and are needed for standard errors only.
+- `sex` and `survey`, the round of the survey. `stratum` and `cluster` describe the sampling design and are needed for standard errors only.
+
+Two limits apply to every result. [The weighted sample stands for civilians who live outside institutions.]{.C48} Soldiers and people in prisons or nursing homes are missing. And smoking is self-reported, which can miss smokers who hide it.
+
+The [terms of use](https://www.cdc.gov/nchs/policy/data-user-agreement.html) allow statistics only: no attempt to identify anyone, no linking with data that identify people, and no research on the methods that protect the participants.
 
 ```{r load-data}
 # data.table reads and summarises tables
@@ -28,7 +32,9 @@ people
 
 ## Who stays in the analysis {#complete}
 
-The ranking needs an income, and the index needs the smoking status. Before you remove rows, check how much is missing and whether people without an income value differ from the others.
+The ranking needs an income, and the index needs the smoking status. Before you remove rows, check how much is missing and whether people without an income differ from the others.
+
+The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups. `.()` collects results in a new table, `:=` adds a column to an existing one, and `keyby` is `by` with sorting.
 
 ```{r complete-answers}
 # Smoking among people with and without a known income, each person counted with the sample weight
@@ -44,16 +50,16 @@ adults <- people[!is.na(income_ratio) & !is.na(smoker)]
 1 - sum(adults$sample_weight) / sum(people$sample_weight)
 ```
 
-The analysis leaves out 7 per cent of the population. They smoke about as often as the rest, 20.0 and 20.1 per cent. This is reassuring, although their place in the income ranking stays unknown. A report should mention the exclusion.
+The analysis leaves out 7 per cent of the population. They smoke about as often as the rest (20.0 and 20.1 per cent), but their place in the ranking stays unknown. A report should mention this.
 
 ## The groups first {#groups}
 
-Look at the values before you summarise them in one number. The groups below follow the poverty line, so their sizes differ.
+Look at the values before you summarise them in one number. These groups follow the poverty line, so their sizes differ.
 
 ::: check
 Which sign do you expect for C, and on which side of the diagonal will the curve run?
 +++
-If smoking is concentrated among poorer people, C is negative. The curve then runs above the diagonal, because the poorest groups collect more than their share of all smokers.
+C is negative if smoking is concentrated among poorer people. The curve then runs above the diagonal.
 :::
 
 ```{r income-groups}
@@ -69,11 +75,11 @@ adults[, .(
 ), keyby = income_group]
 ```
 
-Smoking falls with every step, from 35 per cent below the poverty line to 10 per cent in the top group. A quarter of all adults belong to this top group, and all of them have the value 5. Their order is unknown, so they have to share one rank.
+Smoking falls with every step, from 35 per cent below the poverty line to 10 per cent in the top group. A quarter of all adults have the value 5. Their order is unknown, so they have to share one rank.
 
 ## Ranks with weights and ties {#ranks}
 
-[Everyone with the same income forms a group. Its rank is the share of the population with a lower income plus half of its own share.]{.C49} This is the middle of the range, the rule that the explainer used for income fifths.
+[Everyone with the same income forms a group. Its rank is the share of the population with a lower income plus half of its own share.]{.C49} This is the middle of its stretch, the rule of the explainer.
 
 Two kinds of weight meet here. The **sample weight** says how many people someone stands for. The **position weight** 2R − 1 says how far someone is from the middle of the ranking.
 
@@ -95,7 +101,7 @@ incomes[, position_weight := 2 * rank - 1]
 incomes
 ```
 
-The 464 income values give 464 groups. The last row is the quarter of all adults at the value 5. They fill the ranking from 0.749 to 1, and the middle of this range is their rank of 0.874.
+The last row is the quarter of all adults at the value 5. They fill the ranking from 0.749 to 1, so their rank is 0.874.
 
 ## The index {#index}
 
@@ -113,12 +119,20 @@ C <- GC / mean_smoking
 c(mean = mean_smoking, GC = GC, C = C)
 ```
 
-[C is −0.232, so smoking is concentrated among poorer adults.]{.C50} The share of smokers is 20.1 per cent. Is this plausible? [Another national survey, the National Health Interview Survey, found 19.3 per cent in 2010 and 19.0 per cent in 2011 among adults aged 18 or older.]{.C51}
+[C is −0.232, with a 95 per cent interval from −0.264 to −0.200.]{.C50} Smoking is concentrated among poorer adults, and chance is a poor explanation for this. The interval respects the survey design. The file `second_route.R` of this practice calculates it.
 
 ::: check
-Would C change if you divided all sample weights by two?
+How much is −0.232? Use the rule of 75, and say in which direction the smoking would have to move.
 +++
-No. Every step uses shares of the population, and these stay the same. [The official advice to divide the weights by the number of combined rounds]{.C52} matters for totals, such as the number of smokers in the country.
+About 17 per cent of all smoking (0.232 × 75) would have to move from the poorer to the richer half of the adults.
+:::
+
+The share of smokers is 20.1 per cent. Is this plausible? [Another national survey, the National Health Interview Survey, found 19.3 per cent in 2010 and 19.0 per cent in 2011 among adults aged 18 or older.]{.C51} Both surveys rely on what people say, so this comparison cannot reveal smokers who hide their habit.
+
+::: check
+[The official advice for combined rounds is to divide the weights by the number of rounds.]{.C52} Why can you skip this here?
++++
+Every step uses shares of the population, and these stay the same. The advice matters for totals, such as the number of smokers in the country.
 :::
 
 ## Check with a package {#package}
@@ -135,7 +149,9 @@ check <- ci(adults$income_ratio, adults$smoker, weights = adults$sample_weight,
 check$concentration_index
 ```
 
-Both routes agree. The next step leaves out `rank_function` and changes only the order of the rows.
+Both routes agree. Use `ci()` with one row per person. [For a table of group shares, the type CIc returns a wrong Erreygers index without a warning, because it divides by the range of the values in the table. Four times CIg is right.]{.C27}
+
+The next step leaves out `rank_function` and changes only the order of the rows.
 
 ::: check
 The same people with the same answers, sorted in two ways. Will the index differ?
@@ -162,7 +178,7 @@ c(smokers_first = first$concentration_index, smokers_last = last$concentration_i
 
 An index can hide a curve that crosses the diagonal, so look at the picture too.
 
-```{r curve, fig.width=5, fig.height=5, fig.alt="Concentration curve of smokers. It runs above the diagonal from the poorest to the richest adults. A point marks the poorest 20 per cent of adults, who include 34 per cent of all smokers. The last quarter of the curve is a straight line."}
+```{r curve, fig.width=5, fig.height=5, fig.alt="Concentration curve of smokers. It runs above the diagonal of equal spread from the poorest to the richest adults. A point marks the poorest 20 per cent of adults, who include 34 per cent of all smokers. The last quarter of the curve is a straight line."}
 # Cumulative shares of adults and of smokers, starting at zero
 adults_share <- c(0, cumsum(incomes$share))
 smokers_share <- c(0, cumsum(incomes$share * incomes$smoking) / mean_smoking)
@@ -174,16 +190,17 @@ poorest_fifth
 # Concentration curve, the diagonal of equal spread, and a point for the poorest fifth
 par(pty = "s", mar = c(4.5, 4.5, 1, 1))
 plot(adults_share, smokers_share, type = "l", lwd = 2, xaxs = "i", yaxs = "i",
-  xlab = "Share of adults, poorest first", ylab = "Share of smokers")
-abline(0, 1, lty = 2)
+  xlab = "Share of adults, poorest first", ylab = "Share of all smokers")
+abline(0, 1, col = "grey50")
+text(0.62, 0.55, "Equal spread", pos = 4)
 points(0.2, poorest_fifth, pch = 19)
 ```
 
-The point marks the poorest fifth of adults, who include 34 per cent of all smokers. The curve stays above the diagonal along the whole ranking, so no areas cancel out. The straight part on the right belongs to the quarter of adults with the same income value.
+The point marks the poorest fifth of adults, who include 34 per cent of all smokers. The table of groups showed something else: 35 per cent of the adults below the poverty line smoke. The curve stays above the diagonal everywhere, so no areas cancel out. The straight part on the right is the quarter of adults with the value 5.
 
 ## Tasks {#tasks}
 
-C looks at smokers in relative terms. Write the formulas for the non-smokers and for the two versions for yes/no outcomes. `C`, `GC` and `mean_smoking` are ready to use.
+C looks at smokers in relative terms. Write the formulas for the non-smokers, E and W. `C`, `GC` and `mean_smoking` are ready to use.
 
 ```{r other-views, exercise=TRUE, eval=FALSE}
 # Standard index of the non-smokers
@@ -197,7 +214,7 @@ W <- ____
 c(C_nonsmokers = C_nonsmokers, E = E, W = W)
 ```
 
-Now compare women and men from three sides: relative among smokers, relative among non-smokers, and absolute. Women are ranked among women, men among men. Make a guess first: will the three views agree on who is more unequal?
+Now compare women and men in three views: relative among smokers, relative among non-smokers, and absolute. Women are ranked among women, men among men. Will the three views agree on who is more unequal? Make a guess first.
 
 ```{r women-and-men, exercise=TRUE, eval=FALSE}
 # One row per income value for each sex
@@ -207,7 +224,7 @@ groups <- adults[, .(
 ), keyby = .(sex, income_ratio)]
 groups[, share := population / sum(population), by = sex]
 
-# Rank among people of the same sex
+# Rank among people of the same sex. The blank takes the formula, a comma and the grouping.
 groups[, rank := ____]
 
 # Mean and generalised index of each sex
@@ -218,7 +235,7 @@ by_sex[, `:=`(C = GC / mean, C_nonsmokers = -GC / (1 - mean), E = 4 * GC)]
 by_sex
 ```
 
-The draft of a press release says: "Among women, inequality in smoking fell by 15 per cent within two years." Calculate the change in C and in E, and the interval for the change in E. [People from the same area resemble each other, so formulas for a simple random sample usually give standard errors that are too small for this survey.]{.C54} [A standard error that respects the design is 0.030 for the difference in E.]{.C55} Decide what you would answer the press office before you read the explanation.
+The draft of a press release says: "Among women, inequality in smoking fell by 15 per cent within two years." Test this sentence in all three views, and ask whether chance could explain the change. [People from the same area resemble each other, so formulas for a simple random sample usually give standard errors that are too small.]{.C54} [The code contains standard errors that respect the design.]{.C55} Decide what you would answer the press office before you read the explanation.
 
 ```{r headline, exercise=TRUE, eval=FALSE}
 # Women in both rounds, one row per income value and round
@@ -227,31 +244,40 @@ women <- adults[sex == "female", .(
   smoking = sum(sample_weight * smoker) / sum(sample_weight)
 ), keyby = .(survey, income_ratio)]
 
-# Share, rank and both indices within each round
+# Share, rank, mean and generalised index within each round
 women[, share := population / sum(population), by = survey]
 women[, rank := cumsum(share) - share / 2, by = survey]
-by_round <- women[, .(mean = sum(share * smoking),
+rounds <- women[, .(mean = sum(share * smoking),
   GC = sum(share * smoking * (2 * rank - 1))), keyby = survey]
-by_round[, `:=`(C = GC / mean, E = 4 * GC)]
-by_round
 
-# Change in per cent of the first value. C[1] is the round 2009-2010, C[2] is 2011-2012.
-change <- by_round[, .(C = ____, E = ____)]
-change
+# The three views in both rounds, and the standard errors of the differences between them
+views <- data.table(
+  view = c("C", "C_nonsmokers", "E"),
+  first = rounds[1, c(GC / mean, -GC / (1 - mean), 4 * GC)],
+  second = rounds[2, c(GC / mean, -GC / (1 - mean), 4 * GC)],
+  standard_error = c(0.0445, 0.0095, 0.0303)
+)
 
-# Second round minus first round, then a 95 per cent interval.
-# The design leaves 33 degrees of freedom: 62 sampled areas minus 29 strata.
-difference <- by_round[, ____]
-difference + c(-1, 1) * qt(0.975, df = 33) * 0.030
+# Change in per cent of the first round
+views[, percent := ____]
+
+# Second round minus first round
+views[, difference := ____]
+
+# Half the width of a 95 per cent interval. The design leaves 33 degrees of freedom:
+# 62 sampled areas minus 29 strata.
+views[, margin := ____]
+views[, `:=`(lower = difference - margin, upper = difference + margin)]
+views
 ```
 
 ## Your own data {#own-data}
 
-The script repeats the complete analysis for any table with one row per person. It needs a column for the ranking that rises from poor to rich, an outcome coded 0 and 1, a sample weight and a group. The comments say what to write if you have no weights or groups. For an outcome with other values, delete the check of the codes and use only C and GC.
+The script repeats the analysis for any table with one row per person. It needs a column for the ranking that rises from poor to rich, an outcome coded 0 and 1, a sample weight and a group. The comments say what to do without weights or groups. For other outcomes, delete the check of the codes and use only C and GC.
 
-Before you trust a result, compare the number of rows and the mean with a published source. Standard errors are missing on purpose, since they need the sampling design of your survey.
+Before you report a result, compare the number of rows and the mean with a published source, and add intervals. They are missing here, because they need the sampling design of your survey.
 
-```{r own-data, own_data=TRUE, eval=FALSE, fig.width=5, fig.height=5}
+```{r own-data, own_data=TRUE, eval=FALSE, fig.width=5, fig.height=5, fig.alt="Two concentration curves of smokers, one for women and one for men, and a thin grey diagonal of equal spread. Both curves run above the diagonal and lie close together."}
 # Tables, and a second calculation as a check
 library(data.table)
 library(rineq)
@@ -263,11 +289,15 @@ my_outcome <- "smoker"
 my_weight <- "sample_weight"
 my_group <- "sex"
 
-# Short names for the analysis. Without sample weights, write weight = 1.
-# Without groups, write group = "all".
-own <- fread(my_file)
-own <- own[, .(group = get(my_group), income = get(my_income),
-  outcome = get(my_outcome), weight = as.numeric(get(my_weight)))]
+# Read the four columns and give them short names
+own <- fread(my_file, select = c(my_income, my_outcome, my_weight, my_group))
+setnames(own, c("income", "outcome", "weight", "group"))
+
+# No weights or no groups? Delete my_weight and "weight", or my_group and "group", in the two
+# lines above. Then write own[, weight := 1] or own[, group := "all"] here.
+
+# Weights as decimal numbers, because sums of large whole numbers can exceed the limit of R
+own[, weight := as.numeric(weight)]
 
 # Count the missing values, then keep the complete rows
 colSums(is.na(own))
@@ -294,9 +324,10 @@ own[, .(C_rineq = ci(income, outcome, weights = weight, method = "direct",
   rank_function = rank_gwt)$concentration_index), keyby = group]
 
 # One curve per group. A curve that crosses the diagonal needs a closer look.
+# With your own data, adapt the description of the plot (fig.alt) in the first line of this chunk.
 par(pty = "s", mar = c(4.5, 4.5, 1, 1))
-plot(c(0, 1), c(0, 1), type = "l", lty = 3, xaxs = "i", yaxs = "i",
-  xlab = "Share of people, poorest first", ylab = "Share of people with the outcome")
+plot(c(0, 1), c(0, 1), type = "l", col = "grey50", xaxs = "i", yaxs = "i",
+  xlab = "Share of people, poorest first", ylab = "Share of all people with the outcome")
 for (i in seq_len(nrow(result))) {
   # Cumulative shares of the people and of those with the outcome, starting at zero
   one <- ranks[group == result$group[i]]
@@ -304,5 +335,9 @@ for (i in seq_len(nrow(result))) {
   outcome_share <- c(0, cumsum(one$share * one$yes) / result$mean[i])
   lines(people_share, outcome_share, lwd = 2, lty = i)
 }
-legend("bottomright", legend = result$group, lwd = 2, lty = seq_len(nrow(result)))
+
+# The diagonal is thin and grey, so no group can be mistaken for it
+legend("bottomright", legend = c(result$group, "Equal spread"),
+  lwd = c(rep(2, nrow(result)), 1), lty = c(seq_len(nrow(result)), 1),
+  col = c(rep("black", nrow(result)), "grey50"))
 ```

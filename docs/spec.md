@@ -1,6 +1,6 @@
 # Primer: specification
 
-Status: 26 December 2026. Based on `concept-note.md`. The package format has its own document, `package-format.md`.
+Status: 25 December 2026. Based on `concept-note.md`. The package format has its own document, `package-format.md`.
 
 ## 1. Overview
 

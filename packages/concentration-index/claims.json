@@ -62,7 +62,7 @@
     },
     {
       "id": "C5",
-      "text": "For grouped data, the rank of a group is the middle of the range that the group covers in the ranking from 0 to 1. The absolute version of the index adds up population share times (2 × rank − 1) times group value, and the relative version divides this sum by the mean.",
+      "text": "For grouped data, the rank of a group is the middle of the stretch that the group covers in the ranking from 0 to 1. The absolute version of the index adds up population share times (2 × rank − 1) times group value, and the relative version divides this sum by the mean.",
       "kind": "definition",
       "support": [
         {
@@ -75,8 +75,8 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24",
-      "note": "The WHO review gives the rank and the formulas, the handbook gives the same rank for groups."
+      "note": "The WHO review gives the rank and the formulas, the handbook gives the same rank for groups.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C6",
@@ -93,7 +93,7 @@
     },
     {
       "id": "C7",
-      "text": "The index multiplied by 75 gives the percentage of the health variable that would have to move from the richer to the poorer half of the population, in a linear pattern, to bring a positive index to zero.",
+      "text": "The index multiplied by 75 gives the percentage of the health variable that would have to move from the richer to the poorer half of the population to bring a positive index to zero, if the amount grows evenly with the distance from the middle of the ranking. For a negative index, the direction turns round.",
       "kind": "interpretation",
       "support": [
         {
@@ -102,8 +102,8 @@
         }
       ],
       "basis": "full_text",
-      "note": "The handbook takes this result from Koolman and van Doorslaer 2004 (doi 10.1002/hec.884).",
-      "checked": "2026-12-24"
+      "note": "The handbook takes this result from Koolman and van Doorslaer 2004 (doi 10.1002/hec.884) and states it for an index that favours richer people. The reversed direction follows from the same formula.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C8",
@@ -181,33 +181,6 @@
       "checked": "2026-12-24"
     },
     {
-      "id": "C13",
-      "text": "In survey data from Cambodia, about 6.1 per cent of children died before their first birthday. The standard index by household wealth was −0.189 for deaths and 0.012 for survival.",
-      "kind": "number",
-      "support": [
-        {
-          "source": "S2",
-          "locator": "section 7, output for u1mr and u1sr"
-        }
-      ],
-      "basis": "full_text",
-      "note": "Births in the ten years before the survey of 2010.",
-      "checked": "2026-12-24"
-    },
-    {
-      "id": "C14",
-      "text": "In the same data, the Erreygers index was −0.046 for deaths and 0.046 for survival, and the Wagstaff index −0.201 and 0.201.",
-      "kind": "number",
-      "support": [
-        {
-          "source": "S2",
-          "locator": "section 7, output for u1mr and u1sr"
-        }
-      ],
-      "basis": "full_text",
-      "checked": "2026-12-24"
-    },
-    {
       "id": "C15",
       "text": "For a yes/no variable, the Erreygers index is four times the generalised index. It ranges from −1 to 1.",
       "kind": "definition",
@@ -215,10 +188,14 @@
         {
           "source": "S2",
           "locator": "section 3.2, equation 4, and section 7"
+        },
+        {
+          "source": "S4",
+          "locator": "draft of 2006, equation 34, p. 17"
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C16",
@@ -252,7 +229,7 @@
     },
     {
       "id": "C18",
-      "text": "For variables with a lower and an upper limit, no index of this family can be a purely relative measure and have the mirror property at the same time.",
+      "text": "For variables with a lower and an upper limit, no index that uses weights by rank can be a purely relative measure and have the mirror property at the same time.",
       "kind": "fact",
       "support": [
         {
@@ -265,11 +242,11 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C19",
-      "text": "If everyone's value rises by the same amount, the Erreygers index stays the same. The Wagstaff index can rise in this situation although relative differences become smaller.",
+      "text": "If everyone's value rises by the same amount, the Erreygers index stays the same. The Wagstaff index can rise in this situation, although relative differences among those who have the characteristic become smaller.",
       "kind": "fact",
       "support": [
         {
@@ -278,11 +255,11 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C20",
-      "text": "The Wagstaff index meets neither the relative nor the absolute criterion. It mixes the relative views on people with and on people without the characteristic. At a mean of one half it equals the Erreygers index, and for a mean close to zero it is close to the standard index.",
+      "text": "The Wagstaff index equals the standard index of the people with the characteristic minus the standard index of the people without it. It meets neither the relative nor the absolute criterion and mixes the relative views on both groups. At a mean of one half it equals the Erreygers index.",
       "kind": "fact",
       "support": [
         {
@@ -291,46 +268,56 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C21",
-      "text": "Erreygers holds that an index of health inequality should meet four requirements: transfer, level independence, cardinal invariance and mirror. He presents his corrected index as superior because it meets all four.",
+      "text": "Erreygers requires four properties of an index of health inequality: it reacts to transfers between richer and poorer people, it does not react to equal gains, it does not depend on the unit of measurement, and it has the mirror property. His index meets all four. He adds that its superiority depends on whether one accepts these requirements.",
       "kind": "position",
       "support": [
         {
           "source": "S4",
-          "locator": "abstract"
+          "locator": "draft of 2006, pp. 13-14 (requirements), p. 17 (properties of the versions) and pp. 24-25 (conclusion)"
         }
       ],
-      "basis": "abstract",
-      "checked": "2026-12-24"
+      "basis": "full_text",
+      "note": "Read in the free draft of 2006. The published abstract of 2009 names the same four requirements: transfer, level independence, cardinal invariance and mirror.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C22",
-      "text": "Wagstaff replies that the concentration index expresses a commitment to relative inequality, and that his version was never meant to measure absolute inequality. He concedes that it is no pure measure of relative inequality either.",
+      "text": "Wagstaff replies that the concentration index expresses a commitment to relative inequality. In his view, the properties that critics miss in his version are desirable only if the aim is to measure absolute inequality.",
       "kind": "position",
       "support": [
+        {
+          "source": "S18",
+          "locator": "section Conclusions, second paragraph"
+        },
         {
           "source": "S6",
           "locator": "abstract"
         }
       ],
-      "basis": "abstract",
-      "checked": "2026-12-24"
+      "basis": "full_text",
+      "note": "The commentary of 2015 was read in full, the comment of 2009 as an abstract. The abstract also concedes that his version is no pure measure of relative inequality.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C23",
-      "text": "Erreygers and Van Ourti consider the Wagstaff index hard to justify, because for some distributions it rises when relative differences shrink and absolute differences stay the same. They recommend accepting the mirror property and call this a value judgement that readers have to make for themselves.",
+      "text": "Erreygers and Van Ourti consider the Wagstaff index hard to justify, because for some distributions it rises when relative differences among those with the characteristic shrink and absolute differences stay the same. They recommend the mirror property and call this a value judgement that readers have to make for themselves.",
       "kind": "position",
       "support": [
         {
           "source": "S5",
           "locator": "sections 4.4, 5 and 6"
+        },
+        {
+          "source": "S17",
+          "locator": "points 2 and 4"
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C24",
@@ -373,12 +360,12 @@
     },
     {
       "id": "C27",
-      "text": "The R package rineq calculates all four versions with ci(). The argument type takes CI for the standard, CIg for the generalised, CIc for the Erreygers and CIw for the Wagstaff version. In Stata, conindex offers the same versions.",
+      "text": "The R package rineq calculates all four versions with ci(). The argument type takes CI for the standard, CIg for the generalised, CIc for the Erreygers and CIw for the Wagstaff version. For CIc, the function divides by the range of the values in the data. This is right for one row per person with the codes 0 and 1. For a table of group shares between 0 and 1, the Erreygers index is four times CIg. In Stata, conindex offers the same versions.",
       "kind": "fact",
       "support": [
         {
           "source": "S12",
-          "locator": "documentation of ci(), arguments"
+          "locator": "documentation of ci(), arguments, and source code of ci(), section on the types of the index"
         },
         {
           "source": "S2",
@@ -386,8 +373,8 @@
         }
       ],
       "basis": "full_text",
-      "note": "Documentation of rineq 0.3.0.",
-      "checked": "2026-12-24"
+      "note": "Documentation and source code of rineq 0.3.0. For the shares 0.2 to 0.6 of the explainer, CIc gives 0.80, while four times CIg gives the correct 0.32.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C28",
@@ -457,7 +444,7 @@
     },
     {
       "id": "C33",
-      "text": "Colorectal cancer screening in the target group: in France 53 per cent in the poorest fifth, 64 on average and 67 in the richest fifth, with a generalised index of 0.025. In Poland 16, 20 and 23 per cent, with a generalised index of 0.013.",
+      "text": "Colorectal cancer screening in the target group: in France 53 per cent in the poorest fifth, 64 on average and 67 in the richest fifth, with a generalised index of 0.025. In Romania 4, 6 and 8 per cent, with a generalised index of 0.009.",
       "kind": "number",
       "support": [
         {
@@ -466,21 +453,21 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C34",
-      "text": "From these values follow standard indices of 0.039 for France and 0.065 for Poland. Among people without screening they are −0.069 and −0.016. The Erreygers indices are 0.100 and 0.052, the Wagstaff indices 0.109 and 0.081.",
+      "text": "From the published values follow standard indices of 0.039 for France and 0.150 for Romania. Among people without screening they are −0.069 and −0.010. If the means are treated as known, the published intervals lead to 0.025 to 0.052 for the screened in France and 0.083 to 0.217 in Romania. For the unscreened, the sizes run from 0.044 to 0.092 and from 0.005 to 0.014.",
       "kind": "number",
       "support": [
         {
           "source": "S9",
-          "locator": "Annex Table 3.A.8"
+          "locator": "Annex Table 3.A.8 and Annex Figure 3.A.10"
         }
       ],
       "basis": "computed",
-      "note": "C = GCI / mean, C among people without screening = −GCI / (1 − mean), E = 4 × GCI, W = GCI / (mean × (1 − mean)). The order of the two countries stays the same for all values that round to the published ones.",
-      "checked": "2026-12-24"
+      "note": "C = GCI / mean, C among people without screening = −GCI / (1 − mean), and the same for the limits of the intervals. The order of the two countries stays the same for all values that round to the published ones.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C35",
@@ -536,17 +523,17 @@
     },
     {
       "id": "C39",
-      "text": "In survey data on 96,883 women in 28 European countries, the gradients in cervical cancer screening by income and by education were smaller in countries with a population-based programme for the whole country than in countries where screening is left to women and their physicians.",
+      "text": "In survey data on 96,883 women in 28 European countries, the gradients in cervical cancer screening by income and education were smaller where a population-based programme covered the whole country, above all in countries with easy access to health care or strong social protection. Where programmes were regional or still being introduced, some income gradients were larger than without a programme. The gradients were measured as odds ratios.",
       "kind": "fact",
       "support": [
         {
           "source": "S10",
-          "locator": "section Results, Magnitude of inequalities by context level, and Table 2, models 3 and 4"
+          "locator": "abstract, section Results, and Table 2, models 3 and 4"
         }
       ],
       "basis": "full_text",
-      "note": "Cross-sectional data from 2013 to 2015. The survey does not say who was invited, and the authors warn against conclusions about single countries. Where programmes were regional or still being introduced, some income gradients were larger than without a programme.",
-      "checked": "2026-12-24"
+      "note": "Data from 2013 to 2015, collected at one point in time. The survey does not say who was invited, and the authors warn against conclusions about single countries.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C40",
@@ -567,7 +554,7 @@
     },
     {
       "id": "C41",
-      "text": "Births attended by skilled staff in Indonesia, by wealth: the ACI fell from 12.9 in 1997 to 4.3 in 2017, and the RCI from 25.3 to 4.7, both on a scale multiplied by 100.",
+      "text": "Births attended by skilled staff in Indonesia, by household wealth: the ACI was 12.9 in 1997, 9.8 in 2007 and 4.3 in 2017, and the RCI was 25.3, 13.1 and 4.7, both on a scale multiplied by 100.",
       "kind": "number",
       "support": [
         {
@@ -576,21 +563,21 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C42",
-      "text": "From these values follow a coverage of about 51 per cent in 1997 and 91 per cent in 2017. The relative index among births without skilled staff moved from about −26 to about −51.",
+      "text": "The coverage was 51.0 per cent in 1997 and 91.6 per cent in 2017. The gap between the richest and the poorest fifth fell from 67.4 to 23.6 percentage points. From these values follows a relative index among births without skilled staff of about −26 in 1997 and −51 in 2017. The index among attended births could reach at most 49.0 in 1997 and 8.4 in 2017.",
       "kind": "number",
       "support": [
         {
           "source": "S8",
-          "locator": "Table A7 in the corrected version"
+          "locator": "section 4.2, Table A6, and Table A7 in the corrected version"
         }
       ],
       "basis": "computed",
-      "note": "Mean = ACI / RCI, index among births without skilled staff = −ACI / (1 − mean). Because the published values are rounded, the second value for 2017 can lie between about −40 and −67.",
-      "checked": "2026-12-24"
+      "note": "Index among births without skilled staff = −ACI / (1 − coverage). Largest value among attended births = 1 − coverage. Both are multiplied by 100 like the published values.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C43",
@@ -611,7 +598,7 @@
     },
     {
       "id": "C44",
-      "text": "For the probability of seeing a specialist within 12 months, adjusted for need, the index lies between 0.005 in Denmark and 0.137 in Bulgaria.",
+      "text": "Among the countries that asked about 12 months, the index for the probability of seeing a specialist, adjusted for need, lies between 0.005 in Denmark and 0.137 in Bulgaria.",
       "kind": "number",
       "support": [
         {
@@ -620,8 +607,8 @@
         }
       ],
       "basis": "full_text",
-      "note": "Without Chile, where the survey asks about three months.",
-      "checked": "2026-12-24"
+      "note": "The value for Denmark does not differ significantly from zero. Chile, with 0.176, asked about three months.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C45",
@@ -635,7 +622,7 @@
       ],
       "basis": "computed",
       "note": "Counted in the public-use files. The codebooks show an answer to the first smoking question for 6,218 and 5,559 of these adults; one entry is missing.",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C46",
@@ -669,7 +656,7 @@
     },
     {
       "id": "C48",
-      "text": "The sample weight of a participant is the number of people in the population whom this participant represents. The weights account for groups that were sampled more often, for people who did not take part, and for known totals of the population.",
+      "text": "The sample weight of a participant is the number of people in the population whom this participant represents. The weights account for groups that were sampled more often, for people who did not take part, and for known totals of the population. The weighted sample represents civilians in the United States who live outside institutions.",
       "kind": "definition",
       "support": [
         {
@@ -678,7 +665,7 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C49",
@@ -695,7 +682,7 @@
     },
     {
       "id": "C50",
-      "text": "Among US adults in NHANES 2009-2012, 20.1 per cent smoked. The standard index by income is −0.232 for smokers and 0.058 for non-smokers, the Erreygers index −0.187 and the Wagstaff index −0.291.",
+      "text": "Among US adults in NHANES 2009-2012, 20.1 per cent smoked. The standard index by income is −0.232, with a 95 per cent interval from −0.264 to −0.200.",
       "kind": "number",
       "support": [
         {
@@ -704,21 +691,21 @@
         }
       ],
       "basis": "computed",
-      "note": "Calculated in the steps of the practice and again with rineq in second_route.R. The weights of the examination, which NCHS offers as an alternative, change every value by less than 0.002.",
-      "checked": "2026-12-24"
+      "note": "Calculated in the steps of the practice and again with rineq in second_route.R. The interval comes from a jackknife that respects the survey design. The weights of the examination, which NCHS offers as an alternative, change the index by less than 0.002.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C51",
-      "text": "In the National Health Interview Survey, 19.3 per cent of US adults aged 18 or older were current smokers in 2010 and 19.0 per cent in 2011.",
+      "text": "In the National Health Interview Survey, 19.3 per cent of US adults aged 18 or older were current smokers in 2010 and 19.0 per cent in 2011. The answers are self-reported.",
       "kind": "number",
       "support": [
         {
           "source": "S16",
-          "locator": "Table, row Overall, and first paragraph of the results"
+          "locator": "Table, row Overall, and limitations in the Editorial Note"
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-24"
+      "checked": "2026-12-25"
     },
     {
       "id": "C52",
@@ -762,7 +749,7 @@
     },
     {
       "id": "C55",
-      "text": "Among women, the standard index was −0.2289 in 2009-2010 and −0.2299 in 2011-2012, and the Erreygers index −0.175 and −0.149. The standard error of the difference in the Erreygers index is 0.030, with 33 degrees of freedom.",
+      "text": "For the difference between the two rounds among women, the standard errors that respect the survey design are 0.0445 for the standard index, 0.0095 for the index of the non-smokers and 0.0303 for the Erreygers index, with 33 degrees of freedom.",
       "kind": "number",
       "support": [
         {
@@ -771,12 +758,12 @@
         }
       ],
       "basis": "computed",
-      "note": "Standard error from a jackknife that leaves out one of the 62 sampled areas at a time (second_route.R). A linearised variance estimate gives the same value.",
-      "checked": "2026-12-24"
+      "note": "From a jackknife that leaves out one of the 62 sampled areas at a time (second_route.R). A linearised variance estimate gives the same values.",
+      "checked": "2026-12-25"
     },
     {
       "id": "C56",
-      "text": "The standard index is −0.229 for women and −0.243 for men, the index of the non-smokers 0.049 and 0.072, and the Erreygers index −0.161 and −0.221. The 95 per cent intervals of the differences in size run from −0.035 to 0.063 for the standard index, from 0.010 to 0.035 for the non-smokers, and from 0.023 to 0.097 for the Erreygers index.",
+      "text": "The 95 per cent intervals of the differences in size between men and women run from −0.035 to 0.063 for the standard index, from 0.010 to 0.035 for the index of the non-smokers, and from 0.023 to 0.097 for the Erreygers index.",
       "kind": "number",
       "support": [
         {
@@ -785,8 +772,116 @@
         }
       ],
       "basis": "computed",
-      "note": "Intervals from the same jackknife as in C55, with 33 degrees of freedom.",
-      "checked": "2026-12-24"
+      "note": "Men minus women, from the same jackknife as in C55, with 33 degrees of freedom.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C57",
+      "text": "Each of n people covers a stretch of 1/n in the ranking from 0 to 1. The fractional rank of a person is the middle of this stretch, so person number i from the bottom has the rank (i − 0.5)/n.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "section 4, first paragraph, and section 5, last paragraph"
+        }
+      ],
+      "basis": "full_text",
+      "note": "The paper states the rank for tied incomes and the weights of the poorest and the richest person, (1 − n)/n and (n − 1)/n. With people who all have different incomes, both give this rule.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C58",
+      "text": "For a yes/no outcome with the mean μ, the largest possible size is 1 − μ for a positive standard index, μ(1 − μ) for the generalised, 4μ(1 − μ) for the Erreygers and 1 for the Wagstaff index. The Erreygers index reaches 1 only at a mean of one half, when the richer half has every yes.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S1",
+          "locator": "p. 97"
+        },
+        {
+          "source": "S2",
+          "locator": "section 3.2, equations 4 and 5"
+        },
+        {
+          "source": "S4",
+          "locator": "draft of 2006, equation 45, p. 18"
+        },
+        {
+          "source": "S19",
+          "locator": "section Indices for bounded health variables"
+        }
+      ],
+      "basis": "full_text",
+      "note": "The value for the generalised index is the ceiling of the standard index times the mean.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C59",
+      "text": "The concentration index is a measure for groups with a natural order, such as income or education. Regions have no such order and need other measures. The index takes all groups into account, while a difference or a ratio compares only two of them, usually the richest and the poorest.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S8",
+          "locator": "sections 3.1, 3.2, 3.2.1 and 3.2.2"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C60",
+      "text": "Wagstaff suggests his version for cases in which the relative views on people with and without the characteristic disagree. It solves the problem of the ceiling, has the mirror property, and can be seen as a compromise between both views.",
+      "kind": "position",
+      "support": [
+        {
+          "source": "S18",
+          "locator": "section Conclusions, second paragraph"
+        }
+      ],
+      "basis": "full_text",
+      "note": "For the compromise he cites Kjellsson and Gerdtham 2013 (doi 10.1016/j.jhealeco.2012.10.012).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C61",
+      "text": "The versions of the index rest on different conceptions of inequality. Values of different versions should therefore not be compared with each other.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S19",
+          "locator": "section Indices for bounded health variables, last paragraph"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C62",
+      "text": "For the probability of seeing a specialist within 12 months, the 95 per cent intervals of the standard index in Germany and in Poland do not overlap.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "Annex Figure 3.A.3"
+        }
+      ],
+      "basis": "full_text",
+      "note": "Read from the figure.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C63",
+      "text": "For colorectal cancer screening, the 95 per cent interval of the generalised index runs from about 0.016 to 0.033 in France and from about 0.005 to 0.013 in Romania.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S9",
+          "locator": "Annex Figure 3.A.10"
+        }
+      ],
+      "basis": "full_text",
+      "note": "Read from the figure, so the limits can be off by about 0.001.",
+      "checked": "2026-12-25"
     }
   ]
 }

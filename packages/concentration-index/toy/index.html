@@ -44,6 +44,7 @@ button, input { font: inherit; color: inherit; }
 
 .task { padding: 1.1rem 0 0.4rem; max-width: 46rem; min-height: 9.5rem; }
 .task p { margin-top: 0.35rem; }
+.task fieldset { margin-top: 0.8rem; }
 .choices { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 0.7rem; }
 .choices label {
   display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem;
@@ -74,20 +75,24 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .values thead th { color: var(--ink-soft); font-weight: 400; }
 .values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
-.legend { display: flex; gap: 1.4rem; margin-top: 0.9rem; }
-.legend + .figures { margin-top: 0.6rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
+.key.other { border: 2px solid var(--other); background: var(--paper); }
+.live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
+.live strong { font-size: 1.15rem; }
 
-.outcome { max-width: 46rem; margin-top: 1.2rem; padding: 0.9rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
+.outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
 .outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
+.outcome:focus { outline: none; }
 .outcome p + p { margin-top: 0.5rem; }
+.challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
+.challenges .solved strong { color: var(--right); }
 
 /* ---------- Content: parts that only this example needs ---------- */
 .bar { fill: var(--mark); }
-.bar.other { fill: var(--other); }
-.bar.moving { opacity: 0.85; }
+.bar.other { fill: var(--paper); stroke: var(--other); stroke-width: 2; }
 .column { fill: transparent; cursor: ns-resize; touch-action: none; }
 .curve { fill: none; stroke: var(--mark); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.curve.other { stroke: var(--other); }
+.curve.other { stroke: var(--other); stroke-dasharray: 7 5; }
 .wash { fill: var(--mark); opacity: 0.13; }
 .equal { stroke: var(--ink-soft); stroke-width: 1.5; }
 .point { fill: var(--mark); stroke: var(--paper); stroke-width: 2; }
@@ -103,18 +108,19 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 <body>
 
 <div class="tabs" role="tablist" aria-label="Experiments"></div>
-<div class="task" id="task" role="tabpanel" aria-live="polite"></div>
+<div class="task" id="task" role="tabpanel"></div>
 
 <div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
 <div class="figures">
   <div>
     <h3 id="bars-title">Share in each income fifth</h3>
-    <svg id="bars" viewBox="0 0 400 270" role="group" aria-labelledby="bars-title"></svg>
+    <svg id="bars" viewBox="0 0 400 270" role="img"></svg>
     <div class="inputs" id="inputs"></div>
   </div>
   <div>
     <h3 id="curve-title">Concentration curve</h3>
-    <svg id="curve" viewBox="0 0 400 330" role="group" aria-labelledby="curve-title"></svg>
+    <svg id="curve" viewBox="0 0 400 330" role="group"></svg>
     <p class="reading soft" id="reading"></p>
   </div>
 </div>
@@ -124,8 +130,6 @@ svg .strong { fill: var(--ink); font-weight: 600; }
   <thead><tr id="columns"></tr></thead>
   <tbody id="values"></tbody>
 </table>
-
-<div class="outcome" id="outcome" aria-live="polite" hidden></div>
 
 <!-- ---------- Model: only the calculation. The R script contains the same steps. ---------- -->
 <script id="toy-model">
@@ -140,9 +144,8 @@ globalThis.toyModel = {
     // Middle position of each group in the income ranking
     const rank = [0.1, 0.3, 0.5, 0.7, 0.9];
     const mean = share.reduce((sum, value) => sum + value, 0) / 5;
-    // Covariance between share and rank. The mean rank is 0.5.
-    const covariance = share.reduce((sum, value, group) => sum + (value - mean) * (rank[group] - 0.5), 0) / 5;
-    const generalised = 2 * covariance;
+    // Average of the weighted shares. The weights 2 × rank − 1 run from −0.8 to 0.8.
+    const generalised = share.reduce((sum, value, group) => sum + value * (2 * rank[group] - 1), 0) / 5;
     return {
       mean,
       C: generalised / mean,
@@ -150,6 +153,7 @@ globalThis.toyModel = {
       E: 4 * generalised,
       W: generalised / (mean * (1 - mean)),
       limit: 1 - mean,
+      limit_E: 4 * mean * (1 - mean),
     };
   },
 };
@@ -164,84 +168,114 @@ const INTRODUCTION = {
   title: "The figure",
   text: [
     "Five income groups of equal size, from the poorest to the richest fifth. Each bar shows how many per cent of the group use a service, for example a screening test. The numbers are invented.",
-    "The curve adds the groups up, poorest first, and shows how many of all users they contain. If every group used the service equally, the curve would lie on the straight line. Drag a bar or type a number and watch both.",
+    "The curve adds the groups up, poorest first, and shows how many of all users they contain. Equal use in all groups would put it on the diagonal. Drag a bar or type a number, and watch the curve and the indices.",
   ],
 };
 
 /* Each experiment asks for a prediction, changes the figure and then explains the result.
-   `before` and `after` are states of the model. `other` keeps a second distribution in grey. */
+   `before` and `after` are states of the model. `other` shows a second distribution as an outline.
+   `hide` keeps results secret until the learner has made a prediction. */
 const EXPERIMENTS = [
   {
-    title: "Ten points for everyone",
-    text: "A campaign raises the share in every group by 10 percentage points. The gaps between the groups stay as they are.",
-    question: "Which index keeps its value?",
-    options: ["The standard index C", "The Erreygers index E", "The Wagstaff index W"],
-    correct: 1,
-    button: "Add 10 points to every group",
-    before: { now: shares(20, 30, 40, 50, 60) },
-    after: { now: shares(30, 40, 50, 60, 70), other: shares(20, 30, 40, 50, 60), labels: ["After", "Before"] },
+    title: "Twenty more points",
+    text: "A campaign raises the share in every group by 20 percentage points. The gaps between the groups stay as they are.",
+    question: "Which index rises?",
+    options: ["The standard index C", "The Erreygers index E", "The Wagstaff index W", "None of the three"],
+    correct: 2,
+    button: "Add 20 points to every group",
+    before: { now: shares(30, 40, 50, 60, 70) },
+    after: { now: shares(50, 60, 70, 80, 90), other: shares(30, 40, 50, 60, 70), labels: ["After", "Before"] },
     explanation: [
-      "E is 0.320 both times. It measures differences in points, and these have not changed.",
-      "C divides by the mean. The mean rose from 40 to 50 per cent, so C fell from 0.200 to 0.160. W moved slightly, from 0.333 to 0.320, because it divides by the mean and by the distance to 100 per cent.",
+      "W rises from 0.320 to 0.381. E stays at 0.320, because the gaps in points are the same. C falls from 0.160 to 0.114, because it divides by the mean.",
+      "W adds up both ways of counting. Among the users, the relative differences shrink. Among the people without the service they grow, from 0.160 to 0.267 in size, because few are left and most of them belong to the two poorest fifths. This weighs more here. Some experts reject W for this behaviour, others see a fair compromise.",
     ],
   },
   {
     title: "Count the non-users",
-    text: "Two countries. In country A 20 per cent use the service, in country B 65 per cent. According to C, country A is more unequal: 0.200 against 0.123. Now count the people who do not use the service.",
+    text: "Two countries with the same gaps: 20 points lie between the poorest and the richest fifth. In country A 15 per cent use the service, in country B 70 per cent. Among the users, country A is more unequal, with a C of 0.267 against 0.057. Now count the people without the service.",
     question: "Which country has the larger C then, apart from the sign?",
-    options: ["Still country A", "Country B", "Both have the same"],
+    options: ["Country A", "Country B", "Both have the same"],
     correct: 1,
     button: "Count the people without the service",
-    before: { now: shares(45, 55, 65, 75, 85), other: shares(10, 15, 20, 25, 30), labels: ["Country B", "Country A"] },
+    before: { now: shares(60, 65, 70, 75, 80), other: shares(5, 10, 15, 20, 25), labels: ["Country B", "Country A"] },
     after: {
-      now: shares(45, 55, 65, 75, 85, "non-users"),
-      other: shares(10, 15, 20, 25, 30, "non-users"),
+      now: shares(60, 65, 70, 75, 80, "non-users"),
+      other: shares(5, 10, 15, 20, 25, "non-users"),
       labels: ["Country B", "Country A"],
     },
     explanation: [
-      "C is now −0.229 for country B and −0.050 for country A. The minus sign shows that non-users are concentrated among poorer people. The larger size belongs to country B, so the ranking has turned round.",
-      "Both countries are the same as before. C divides by the mean of whatever is counted: few people in A use the service, and few people in B go without it. E and W keep their size, change only their sign, and rank country B first both times.",
+      "C is now −0.133 for country B and −0.047 for country A, so the ranking has turned round. The minus sign shows that the people without the service are concentrated in the poorer groups.",
+      "The countries are the same as before. C divides by the mean of whoever is counted, and in country B only 30 per cent go without the service. E is 0.160 for both countries and changes only its sign. W also keeps its size and ranks country A first both times.",
     ],
   },
   {
     title: "The ceiling",
-    text: "In a third country everyone uses the service except the poorest fifth, where nobody does. No other pattern with the same mean could favour richer people more.",
+    text: "In a third country, nobody in the two poorest fifths uses the service and everyone else does. No pattern with the same mean could favour richer people more. The indices are hidden for now.",
     question: "How large is C?",
-    options: ["Close to 1", "About 0.5", "0.2"],
+    options: ["1.0", "0.6", "0.4"],
     correct: 2,
-    button: "Show this country",
-    before: { now: shares(80, 80, 80, 80, 80) },
-    after: { now: shares(0, 100, 100, 100, 100), other: shares(80, 80, 80, 80, 80), labels: ["This country", "Same mean, equal"] },
+    button: "Show the indices",
+    hide: ["C", "GC", "E", "W", "limit", "limit_E"],
+    before: { now: shares(0, 0, 100, 100, 100) },
+    after: { now: shares(0, 0, 100, 100, 100) },
     explanation: [
-      "C is 0.200, and more is impossible. For a yes/no outcome the largest value of C is 1 minus the mean, here 1 − 0.8 = 0.2.",
-      "W divides by this limit, so it shows 1.000: as unequal as the mean allows. E shows 0.640, because its own ceiling also depends on the mean. The same country therefore looks moderate, large or extreme, depending on the index.",
+      "C cannot be larger at a mean of 60 per cent, because its ceiling is 1 − 0.6 = 0.4.",
+      "E shows 0.960 and has reached its own ceiling: 4 × 0.6 × 0.4 = 0.96. Only W shows 1.000. The same country looks moderate by C and extreme by W, so a value needs its ceiling next to it.",
     ],
   },
   {
-    title: "An index of zero",
-    text: "In a fourth country the shares are 40, 60, 50, 40 and 50 per cent. The groups differ by up to 20 points.",
-    question: "What does C show?",
-    options: ["About 0.10", "About 0.05", "0"],
+    title: "A crossing curve",
+    text: "In a fourth country, the curve crosses the diagonal. The indices are hidden for now. Compare the areas, or use the weights −0.8, −0.4, 0, 0.4 and 0.8.",
+    question: "Is C positive, negative or zero?",
+    options: ["Positive", "Negative", "Zero"],
     correct: 2,
-    button: "Show this country",
-    before: { now: shares(48, 48, 48, 48, 48) },
-    after: { now: shares(40, 60, 50, 40, 50), other: shares(48, 48, 48, 48, 48), labels: ["This country", "Same mean, equal"] },
+    button: "Show the indices",
+    hide: ["C", "GC", "E", "W"],
+    before: { now: shares(20, 70, 60, 50, 30) },
+    after: { now: shares(20, 70, 60, 50, 30) },
     explanation: [
-      "C is 0.000 although the groups differ. The curve crosses the line of equality: it runs below it at the poor end, then above it, then below again. The areas cancel each other out.",
-      "An index of zero means that the differences do not favour richer or poorer people overall. Look at the curve or the group values before you call a distribution equal.",
+      "The weighted shares −16, −28, 0, 20 and 24 add up to 0. On the curve, the deep area on the left and the flat area on the right have the same size.",
+      "The groups differ by up to 50 points, and none of the indices shows it. Zero means that the differences favour neither richer nor poorer people overall. Look at the curve or the group values before you call a distribution equal.",
     ],
+  },
+];
+
+/* Goals for the learner's own trials. `solved` decides, `comment` names the idea, `example` is one solution. */
+const CHALLENGES = [
+  {
+    text: "Keep C at 0.200, with other shares than at the start.",
+    solved: (state, values) => state.count === "users" && Math.abs(values.C - 0.2) < 0.0005
+      && GROUPS.some((name, group) => state[`p${group + 1}`] !== toyModel.defaults[`p${group + 1}`]),
+    comment: "Many distributions share one index. C stays the same if all shares change by the same percentage, or if the weights cancel the changes.",
+    example: { p1: 10, p2: 15, p3: 20, p4: 25, p5: 30, count: "users" },
+  },
+  {
+    text: "Get C above 0.300 while E stays below 0.100.",
+    solved: (state, values) => values.C > 0.3 && values.E < 0.1,
+    comment: "At a low coverage, small gaps in points are large relative to the mean. A report could call the same country very unequal or nearly equal.",
+    example: { p1: 1, p2: 2, p3: 3, p4: 4, p5: 10, count: "users" },
+  },
+  {
+    text: "Make E and W equal, with a value above 0.100.",
+    solved: (state, values) => values.E > 0.1 && Math.abs(values.E - values.W) < 0.0005,
+    comment: "This happens at a mean of 50 per cent. Users and non-users then have the same C in size, so the choice of a version matters least.",
+    example: { p1: 40, p2: 45, p3: 50, p4: 55, p5: 60, count: "users" },
   },
 ];
 
 /* Rows of the table: key in the model, name, meaning, format */
 const ROWS = [
-  ["mean", "Mean", "Share in the whole population", (value) => `${(100 * value).toFixed(0)}%`],
+  ["mean", "Mean", "Share in the whole population", (value) => `${(100 * value).toFixed(1)}%`],
   ["C", "Standard index C", "Differences relative to the mean"],
-  ["GC", "Generalised index GC", "C × mean, differences in absolute terms"],
+  ["GC", "Generalised index GC", "C × mean, differences in points"],
   ["E", "Erreygers index E", "4 × GC for a yes/no outcome"],
   ["W", "Wagstaff index W", "C ÷ (1 − mean)"],
   ["limit", "Largest possible C", "1 − mean"],
+  ["limit_E", "Largest possible E", "4 × mean × (1 − mean)"],
 ];
+
+/* Keys of the rows that also stand above the figure */
+const LIVE = ["C", "E", "W"];
 
 /* ---------- Figure ---------- */
 
@@ -250,6 +284,7 @@ const barTop = (percent) => PLOT.top + PLOT.height * (1 - percent / 100);
 
 /* The percentage that the bar of a group shows */
 const counted = (state, group) => (state.count === "users" ? state[`p${group + 1}`] : 100 - state[`p${group + 1}`]);
+const who = (state) => (state.count === "users" ? "users" : "non-users");
 
 /* Sets a group to the percentage that its bar should show */
 function setGroup(group, percent) {
@@ -257,7 +292,14 @@ function setGroup(group, percent) {
   change({ [`p${group + 1}`]: now().count === "users" ? value : 100 - value });
 }
 
-function drawBars(now, other) {
+/* Describes one or two distributions in words, for people who do not see the figure */
+function describe({ now, other, labels = [] }, words) {
+  const named = (label, state) => `${label ? `${label}: ` : ""}${words(state)}`;
+  return [named(labels[0], now), ...(other ? [named(labels[1], other)] : [])].join(". ");
+}
+
+function drawBars(view) {
+  const { now, other } = view;
   const band = PLOT.width / 5;
   const parts = [];
   for (const tick of [0, 25, 50, 75, 100]) {
@@ -265,18 +307,24 @@ function drawBars(now, other) {
     parts.push(draw("text", { x: PLOT.left - 8, y: barTop(tick) + 4, "text-anchor": "end" }, `${tick}`));
   }
   parts.push(draw("text", { x: PLOT.left - 8, y: 8, "text-anchor": "end" }, "%"));
+  const label = (x, percent, name) => draw("text", { class: name, x: x + 11, y: barTop(percent) - 6, "text-anchor": "middle" }, percent.toFixed(0));
   GROUPS.forEach((name, group) => {
     const middle = PLOT.left + band * (group + 0.5);
     const value = counted(now, group);
-    const start = other ? middle + 1 : middle - 12;
-    if (other) parts.push(column(middle - 23, counted(other, group), "bar other"));
+    const start = other ? middle + 2 : middle - 12;
+    if (other) {
+      parts.push(column(middle - 24, counted(other, group), "bar other"));
+      parts.push(label(middle - 24, counted(other, group), "second"));
+    }
     parts.push(column(start, value, "bar"));
-    parts.push(draw("text", { class: "strong", x: start + 11, y: barTop(value) - 6, "text-anchor": "middle" }, value.toFixed(0)));
+    parts.push(label(start, value, "strong"));
     const handle = draw("rect", { class: "column", x: middle - band / 2, y: PLOT.top - 14, width: band, height: PLOT.height + 14 });
     handle.addEventListener("pointerdown", (event) => drag(event, group));
     parts.push(handle);
   });
-  document.getElementById("bars").replaceChildren(...parts);
+  const svg = document.getElementById("bars");
+  svg.replaceChildren(...parts);
+  svg.setAttribute("aria-label", `Bars from the poorest to the richest fifth, per cent. ${describe(view, (state) => GROUPS.map((name, group) => counted(state, group).toFixed(0)).join(", "))}`);
 }
 
 /* A bar with a rounded top that stands on the axis */
@@ -316,7 +364,8 @@ function cumulated(state) {
   return [0, ...values.map((value) => (total === 0 ? 0 : (sum += value) / total))];
 }
 
-function drawCurve(now, other) {
+function drawCurve(view) {
+  const { now, other, labels } = view;
   const side = 270, left = 50, top = 8;
   const x = (share) => left + side * share, y = (share) => top + side * (1 - share);
   const path = (points) => points.map((value, index) => `${index ? "L" : "M"}${x(index / 5)} ${y(value)}`).join("");
@@ -328,10 +377,21 @@ function drawCurve(now, other) {
     parts.push(draw("text", { x: x(tick), y: top + side + 18, "text-anchor": "middle" }, `${Math.round(100 * tick)}`));
   }
   parts.push(draw("text", { x: x(0.5), y: top + side + 40, "text-anchor": "middle" }, "% of people, poorest first"));
-  parts.push(draw("text", { x: 0, y: 0, transform: `translate(12 ${y(0.5)}) rotate(-90)`, "text-anchor": "middle" }, now.count === "users" ? "% of all users" : "% of all non-users"));
+  parts.push(draw("text", { x: 0, y: 0, transform: `translate(12 ${y(0.5)}) rotate(-90)`, "text-anchor": "middle" }, `% of all ${who(now)}`));
   parts.push(draw("path", { class: "wash", d: `${path(points)}Z` }));
   parts.push(draw("line", { class: "equal", x1: x(0), y1: y(0), x2: x(1), y2: y(1) }));
-  if (other) parts.push(draw("path", { class: "curve other", d: path(cumulated(other)) }));
+  // The label of the diagonal stands on the side that the curve leaves free
+  const above = points[1] > 0.2;
+  parts.push(draw("text", { transform: `translate(${x(0.27)} ${y(0.27)}) rotate(-45)`, y: above ? 17 : -8, "text-anchor": "middle" }, "Equal spread"));
+  if (other) {
+    parts.push(draw("path", { class: "curve other", d: path(cumulated(other)) }));
+    // Samples of both lines in the free corner
+    [["curve", labels[0]], ["curve other", labels[1]]].forEach(([name, text], index) => {
+      const from = above ? 0.05 : 0.6, height = above ? 0.94 - 0.08 * index : 0.15 - 0.08 * index;
+      parts.push(draw("path", { class: name, d: `M${x(from)} ${y(height)}h30` }));
+      parts.push(draw("text", { x: x(from) + 38, y: y(height) + 4 }, text));
+    });
+  }
   parts.push(draw("path", { class: "curve", d: path(points) }));
   points.slice(1, 5).forEach((value, index) => {
     parts.push(draw("circle", { class: "point", cx: x((index + 1) / 5), cy: y(value), r: 5 }));
@@ -340,7 +400,9 @@ function drawCurve(now, other) {
     for (const event of ["pointerenter", "focus"]) reach.addEventListener(event, () => read(index + 1));
     parts.push(reach);
   });
-  document.getElementById("curve").replaceChildren(...parts);
+  const svg = document.getElementById("curve");
+  svg.replaceChildren(...parts);
+  svg.setAttribute("aria-label", `Concentration curve. The poorest 20, 40, 60 and 80 per cent of people include these per cent of all ${who(now)}. ${describe(view, (state) => cumulated(state).slice(1, 5).map((value) => (100 * value).toFixed(1)).join(", "))}`);
   read(selectedPoint);
 }
 
@@ -350,8 +412,7 @@ function read(point) {
   document.getElementById("reading").textContent = sentence(now(), cumulated(now()), point);
 }
 function sentence(state, points, index) {
-  const who = state.count === "users" ? "users" : "non-users";
-  return `The poorest ${20 * index}% of people include ${(100 * points[index]).toFixed(1)}% of all ${who}.`;
+  return `The poorest ${20 * index}% of people include ${(100 * points[index]).toFixed(1)}% of all ${who(state)}.`;
 }
 
 /* ---------- Controls ---------- */
@@ -373,8 +434,8 @@ function buildControls() {
 }
 
 function drawFigure(view) {
-  drawBars(view.now, view.other);
-  drawCurve(view.now, view.other);
+  drawBars(view);
+  drawCurve(view);
   for (const input of document.querySelectorAll("#inputs input")) {
     input.value = Math.round(counted(view.now, Number(input.dataset.group)));
     input.disabled = locked();
@@ -408,13 +469,17 @@ function draw(name, attributes = {}, text) {
   return node;
 }
 
+const LAST = EXPERIMENTS.length + 1; // tab with the challenges
 let current = 0; // tab: 0 is the introduction
 let view = { now: { ...toyModel.defaults } }; // what the figure shows
 const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
+const solved = CHALLENGES.map(() => false);
 
 const now = () => view.now;
+/* The experiment on screen, or undefined in the introduction and the challenges */
+const experiment = () => EXPERIMENTS[current - 1];
 /* Before the first try of an experiment the controls rest, so that the prediction comes first */
-const locked = () => current > 0 && !progress[current - 1].tried;
+const locked = () => experiment() !== undefined && !progress[current - 1].tried;
 
 /* The learner moves a control */
 function change(part) {
@@ -423,15 +488,16 @@ function change(part) {
 }
 
 /* Moves smoothly to another view. Only numbers are animated. */
-let running = 0;
+let movement = null;
 function show(target) {
-  const run = ++running;
+  const run = (movement = {});
   const from = view.now, start = performance.now();
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || from.count !== target.now.count || document.hidden;
+  const texts = Object.keys(target.now).some((key) => typeof target.now[key] !== "number" && target.now[key] !== from[key]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || texts || document.hidden;
   view = target;
   if (still) return refresh();
   const step = (time) => {
-    if (run !== running) return;
+    if (run !== movement) return;
     const part = Math.min(1, Math.max(0, (time - start) / 600));
     if (part === 1) return refresh();
     const eased = part * part * (3 - 2 * part);
@@ -443,43 +509,62 @@ function show(target) {
   requestAnimationFrame(step);
 }
 
+/* Shows the view as it is and ends a movement */
 function refresh() {
+  movement = null;
+  checkChallenges();
   drawFigure(view);
   drawLegend();
+  drawLive();
   drawTable();
   report();
 }
+
+/* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
+document.addEventListener("focusin", (event) => {
+  if (movement && event.target.matches("input")) refresh();
+});
 
 function number(value) {
   return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";
 }
 
-/* Names both distributions as soon as there are two */
+/* Values that would give the answer away stay hidden until the learner has made a prediction */
+const secret = (key) => locked() && (experiment().hide ?? []).includes(key);
+
+/* Names what the figure shows. A second distribution is drawn as an outline. */
 function drawLegend() {
   const legend = document.getElementById("legend");
-  legend.hidden = !view.other;
-  if (view.other) legend.replaceChildren(
-    element("span", {}, element("span", { class: "key", style: "background: var(--other)" }), view.labels[1]),
-    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), view.labels[0]),
+  const [first, second] = view.labels ?? [];
+  legend.hidden = !first;
+  legend.replaceChildren(
+    ...(view.other ? [element("span", {}, element("span", { class: "key other" }), second)] : []),
+    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), first ?? ""),
   );
+}
+
+/* The main results stand above the figure, so that they can be watched while a control moves */
+function drawLive() {
+  const results = toyModel.compute(view.now);
+  document.getElementById("live").replaceChildren(...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+    element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))));
 }
 
 function drawTable() {
   const [first, second] = view.labels ?? ["Value", ""];
   const both = Boolean(view.other);
   const results = toyModel.compute(view.now), others = both ? toyModel.compute(view.other) : {};
-  const head = (label, key) => element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: `background: var(--${key})` })] : []), label);
   document.getElementById("columns").replaceChildren(
     element("th", { scope: "col" }, "Quantity"),
-    ...(both ? [head(second, "other")] : []),
-    head(first, "mark"),
+    ...(both ? [element("th", { scope: "col", class: "number" }, element("span", { class: "key other" }), second)] : []),
+    element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: "background: var(--mark)" })] : []), first),
     element("th", { scope: "col", class: "meaning", style: "padding-left: 1.6rem" }, "Meaning"),
   );
   document.getElementById("values").replaceChildren(...ROWS.map(([key, name, meaning, format = number]) =>
     element("tr", {},
       element("th", { scope: "row" }, name),
       ...(both ? [element("td", { class: "number" }, format(others[key]))] : []),
-      element("td", { class: "number" }, format(results[key])),
+      element("td", { class: "number" }, secret(key) ? "?" : format(results[key])),
       element("td", { class: "meaning soft", style: "padding-left: 1.6rem" }, meaning),
     ),
   ));
@@ -489,23 +574,27 @@ function openTab(index) {
   current = index;
   drawTabs();
   drawTask();
-  drawOutcome();
-  if (index === 0) show({ now: { ...toyModel.defaults } });
-  else show(progress[index - 1].tried ? EXPERIMENTS[index - 1].after : EXPERIMENTS[index - 1].before);
+  if (experiment()) show(progress[index - 1].tried ? experiment().after : experiment().before);
+  else show({ now: { ...toyModel.defaults } });
+}
+
+/* Opens a tab from a button. The keyboard goes on with the new tab. */
+function goTo(index) {
+  openTab(index);
+  document.querySelector('.tabs [aria-selected="true"]').focus();
 }
 
 function drawTabs() {
-  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((experiment, index) => `${index + 1} ${experiment.title}`)];
+  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((entry, index) => `${index + 1} ${entry.title}`), "Your turn"];
+  const done = (index) => (index === LAST ? solved.every(Boolean) : index > 0 && progress[index - 1].tried);
   document.querySelector(".tabs").replaceChildren(...names.map((name, index) =>
     element("button", {
       type: "button", role: "tab", "aria-selected": String(index === current), "aria-controls": "task",
-      tabindex: index === current ? 0 : -1, class: index > 0 && progress[index - 1].tried ? "tried" : null,
+      tabindex: index === current ? 0 : -1, class: done(index) ? "tried" : null,
       onclick: () => openTab(index),
       onkeydown: (event) => {
         const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-        if (!move) return;
-        openTab((index + move + names.length) % names.length);
-        document.querySelector('.tabs [aria-selected="true"]').focus();
+        if (move) goTo((index + move + names.length) % names.length);
       },
     }, name),
   ));
@@ -513,22 +602,37 @@ function drawTabs() {
 
 function drawTask() {
   const task = document.getElementById("task");
+  // Solved challenges are read out while the learner works on the figure
+  task.setAttribute("aria-live", current === LAST ? "polite" : "off");
   if (current === 0) {
     task.replaceChildren(
       ...INTRODUCTION.text.map((text) => element("p", {}, text)),
-      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => openTab(1) }, "Go to the first experiment")),
+      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => goTo(1) }, "Go to the first experiment")),
     );
-    return;
+  } else if (current === LAST) {
+    task.replaceChildren(
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears by itself."),
+      element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
+        element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          ...(solved[index] ? [element("strong", {}, " ✓ Solved. "), challenge.comment] : [])))),
+    );
+  } else {
+    task.replaceChildren(
+      element("p", {}, experiment().text),
+      progress[current - 1].tried ? outcome(experiment(), progress[current - 1]) : prediction(experiment(), progress[current - 1]),
+    );
   }
-  const experiment = EXPERIMENTS[current - 1], state = progress[current - 1];
-  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null || state.tried, onclick: () => tryIt() }, experiment.button);
-  task.replaceChildren(
-    element("p", {}, experiment.text),
+}
+
+/* Question and options. The button works as soon as an option is chosen. */
+function prediction(entry, state) {
+  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
+  return element("div", {},
     element("fieldset", {},
-      element("legend", { style: "font-weight: 600; margin-top: 0.6rem; padding: 0" }, `Predict first: ${experiment.question}`),
-      element("div", { class: "choices" }, ...experiment.options.map((option, index) =>
+      element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
+      element("div", { class: "choices" }, ...entry.options.map((option, index) =>
         element("label", {}, element("input", {
-          type: "radio", name: `prediction-${current}`, checked: state.prediction === index, disabled: state.tried,
+          type: "radio", name: `prediction-${current}`, checked: state.prediction === index,
           onchange: () => { state.prediction = index; start.disabled = false; report(); },
         }), option),
       )),
@@ -537,35 +641,42 @@ function drawTask() {
   );
 }
 
+/* The answer takes the place of the question, so that it appears where the learner looks */
+function outcome(entry, state) {
+  const right = state.prediction === entry.correct;
+  return element("div", { id: "outcome", class: right ? "outcome" : "outcome missed", tabindex: -1 },
+    element("p", {}, element("strong", {}, `${entry.question} ${entry.options[entry.correct]}.`), right ? " You predicted this." : ` You predicted: ${entry.options[state.prediction]}.`),
+    ...entry.explanation.map((text) => element("p", {}, text)),
+    element("div", { class: "actions" }, element("button", { type: "button", class: "button", onclick: () => goTo(current + 1) }, current + 1 < LAST ? "Next experiment" : "Your turn")),
+  );
+}
+
 function tryIt() {
   progress[current - 1].tried = true;
   drawTabs();
   drawTask();
-  drawOutcome();
-  show(EXPERIMENTS[current - 1].after);
+  document.getElementById("outcome").focus({ preventScroll: true });
+  show(experiment().after);
 }
 
-function drawOutcome() {
-  const box = document.getElementById("outcome");
-  const experiment = EXPERIMENTS[current - 1], state = progress[current - 1];
-  box.hidden = !state?.tried;
-  if (box.hidden) return;
-  const right = state.prediction === experiment.correct;
-  box.classList.toggle("missed", !right);
-  box.replaceChildren(
-    element("p", {}, element("strong", {}, right ? "Your prediction was right. " : `You predicted: ${experiment.options[state.prediction]}. The answer is: ${experiment.options[experiment.correct]}. `)),
-    ...experiment.explanation.map((text) => element("p", {}, text)),
-    element("div", { class: "actions" }, current < EXPERIMENTS.length
-      ? element("button", { type: "button", class: "button", onclick: () => { openTab(current + 1); document.querySelector('.tabs [aria-selected="true"]').focus(); } }, "Next experiment")
-      : element("span", { class: "soft" }, "That was the last experiment. The figure stays open for your own trials.")),
-  );
+/* Compares the figure with every challenge that is still open */
+function checkChallenges() {
+  if (current !== LAST) return;
+  const values = toyModel.compute(view.now);
+  const before = solved.filter(Boolean).length;
+  CHALLENGES.forEach((challenge, index) => { solved[index] ||= challenge.solved(view.now, values); });
+  if (solved.filter(Boolean).length === before) return;
+  drawTabs();
+  drawTask();
 }
 
 /* Tells the application what the learner sees */
 function report() {
-  const experiment = EXPERIMENTS[current - 1], state = progress[current - 1];
-  const note = !experiment ? "Introduction and free exploration"
-    : `Experiment ${current} "${experiment.title}". Prediction: ${state.prediction === null ? "none yet" : experiment.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`;
+  const entry = experiment(), state = progress[current - 1];
+  const numbers = solved.flatMap((done, index) => (done ? [index + 1] : []));
+  const note = entry
+    ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
+    : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
   const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
   if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
   parent.postMessage(message, "*");

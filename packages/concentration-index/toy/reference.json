@@ -1,17 +1,25 @@
 {
   "tolerance": 1e-9,
   "cases": [
-    {"case": "default", "state": {"p1": 20, "p2": 30, "p3": 40, "p4": 50, "p5": 60, "count": "users"}, "values": {"mean": 0.4, "C": 0.2, "GC": 0.08, "E": 0.32, "W": 0.3333333333333333, "limit": 0.6}},
-    {"case": "campaign", "state": {"p1": 30, "p2": 40, "p3": 50, "p4": 60, "p5": 70, "count": "users"}, "values": {"mean": 0.5, "C": 0.16, "GC": 0.08, "E": 0.32, "W": 0.32, "limit": 0.5}},
-    {"case": "country_a", "state": {"p1": 10, "p2": 15, "p3": 20, "p4": 25, "p5": 30, "count": "users"}, "values": {"mean": 0.2, "C": 0.2, "GC": 0.04, "E": 0.16, "W": 0.25, "limit": 0.8}},
-    {"case": "country_b", "state": {"p1": 45, "p2": 55, "p3": 65, "p4": 75, "p5": 85, "count": "users"}, "values": {"mean": 0.65, "C": 0.12307692307692308, "GC": 0.08, "E": 0.32, "W": 0.3516483516483517, "limit": 0.35}},
-    {"case": "ceiling", "state": {"p1": 0, "p2": 100, "p3": 100, "p4": 100, "p5": 100, "count": "users"}, "values": {"mean": 0.8, "C": 0.2, "GC": 0.16, "E": 0.64, "W": 1.0, "limit": 0.2}},
-    {"case": "zero", "state": {"p1": 40, "p2": 60, "p3": 50, "p4": 40, "p5": 50, "count": "users"}, "values": {"mean": 0.48, "C": 0.0, "GC": 0.0, "E": 0.0, "W": 0.0, "limit": 0.52}},
-    {"case": "default_non_users", "state": {"p1": 20, "p2": 30, "p3": 40, "p4": 50, "p5": 60, "count": "non-users"}, "values": {"mean": 0.6, "C": -0.13333333333333333, "GC": -0.08, "E": -0.32, "W": -0.3333333333333333, "limit": 0.4}},
-    {"case": "campaign_non_users", "state": {"p1": 30, "p2": 40, "p3": 50, "p4": 60, "p5": 70, "count": "non-users"}, "values": {"mean": 0.5, "C": -0.16, "GC": -0.08, "E": -0.32, "W": -0.32, "limit": 0.5}},
-    {"case": "country_a_non_users", "state": {"p1": 10, "p2": 15, "p3": 20, "p4": 25, "p5": 30, "count": "non-users"}, "values": {"mean": 0.8, "C": -0.05, "GC": -0.04, "E": -0.16, "W": -0.25, "limit": 0.2}},
-    {"case": "country_b_non_users", "state": {"p1": 45, "p2": 55, "p3": 65, "p4": 75, "p5": 85, "count": "non-users"}, "values": {"mean": 0.35, "C": -0.22857142857142856, "GC": -0.08, "E": -0.32, "W": -0.3516483516483517, "limit": 0.65}},
-    {"case": "ceiling_non_users", "state": {"p1": 0, "p2": 100, "p3": 100, "p4": 100, "p5": 100, "count": "non-users"}, "values": {"mean": 0.2, "C": -0.8, "GC": -0.16, "E": -0.64, "W": -1.0, "limit": 0.8}},
-    {"case": "zero_non_users", "state": {"p1": 40, "p2": 60, "p3": 50, "p4": 40, "p5": 50, "count": "non-users"}, "values": {"mean": 0.52, "C": 0.0, "GC": 0.0, "E": 0.0, "W": 0.0, "limit": 0.48}}
+    {"case": "default", "state": {"p1": 20, "p2": 30, "p3": 40, "p4": 50, "p5": 60, "count": "users"}, "values": {"mean": 0.4, "C": 0.2, "GC": 0.08, "E": 0.32, "W": 0.3333333333333333, "limit": 0.6, "limit_E": 0.96}},
+    {"case": "before", "state": {"p1": 30, "p2": 40, "p3": 50, "p4": 60, "p5": 70, "count": "users"}, "values": {"mean": 0.5, "C": 0.16, "GC": 0.08, "E": 0.32, "W": 0.32, "limit": 0.5, "limit_E": 1.0}},
+    {"case": "after", "state": {"p1": 50, "p2": 60, "p3": 70, "p4": 80, "p5": 90, "count": "users"}, "values": {"mean": 0.7, "C": 0.11428571428571428, "GC": 0.08, "E": 0.32, "W": 0.38095238095238093, "limit": 0.3, "limit_E": 0.84}},
+    {"case": "country_a", "state": {"p1": 5, "p2": 10, "p3": 15, "p4": 20, "p5": 25, "count": "users"}, "values": {"mean": 0.15, "C": 0.26666666666666666, "GC": 0.04, "E": 0.16, "W": 0.3137254901960784, "limit": 0.85, "limit_E": 0.51}},
+    {"case": "country_b", "state": {"p1": 60, "p2": 65, "p3": 70, "p4": 75, "p5": 80, "count": "users"}, "values": {"mean": 0.7, "C": 0.05714285714285714, "GC": 0.04, "E": 0.16, "W": 0.19047619047619047, "limit": 0.3, "limit_E": 0.84}},
+    {"case": "ceiling", "state": {"p1": 0, "p2": 0, "p3": 100, "p4": 100, "p5": 100, "count": "users"}, "values": {"mean": 0.6, "C": 0.4, "GC": 0.24, "E": 0.96, "W": 1.0, "limit": 0.4, "limit_E": 0.96}},
+    {"case": "crossing", "state": {"p1": 20, "p2": 70, "p3": 60, "p4": 50, "p5": 30, "count": "users"}, "values": {"mean": 0.46, "C": 0.0, "GC": 0.0, "E": 0.0, "W": 0.0, "limit": 0.54, "limit_E": 0.9936}},
+    {"case": "same_c", "state": {"p1": 10, "p2": 15, "p3": 20, "p4": 25, "p5": 30, "count": "users"}, "values": {"mean": 0.2, "C": 0.2, "GC": 0.04, "E": 0.16, "W": 0.25, "limit": 0.8, "limit_E": 0.64}},
+    {"case": "low_coverage", "state": {"p1": 1, "p2": 2, "p3": 3, "p4": 4, "p5": 10, "count": "users"}, "values": {"mean": 0.04, "C": 0.4, "GC": 0.016, "E": 0.064, "W": 0.4166666666666667, "limit": 0.96, "limit_E": 0.1536}},
+    {"case": "one_half", "state": {"p1": 40, "p2": 45, "p3": 50, "p4": 55, "p5": 60, "count": "users"}, "values": {"mean": 0.5, "C": 0.08, "GC": 0.04, "E": 0.16, "W": 0.16, "limit": 0.5, "limit_E": 1.0}},
+    {"case": "default_non_users", "state": {"p1": 20, "p2": 30, "p3": 40, "p4": 50, "p5": 60, "count": "non-users"}, "values": {"mean": 0.6, "C": -0.13333333333333333, "GC": -0.08, "E": -0.32, "W": -0.3333333333333333, "limit": 0.4, "limit_E": 0.96}},
+    {"case": "before_non_users", "state": {"p1": 30, "p2": 40, "p3": 50, "p4": 60, "p5": 70, "count": "non-users"}, "values": {"mean": 0.5, "C": -0.16, "GC": -0.08, "E": -0.32, "W": -0.32, "limit": 0.5, "limit_E": 1.0}},
+    {"case": "after_non_users", "state": {"p1": 50, "p2": 60, "p3": 70, "p4": 80, "p5": 90, "count": "non-users"}, "values": {"mean": 0.3, "C": -0.26666666666666666, "GC": -0.08, "E": -0.32, "W": -0.38095238095238093, "limit": 0.7, "limit_E": 0.84}},
+    {"case": "country_a_non_users", "state": {"p1": 5, "p2": 10, "p3": 15, "p4": 20, "p5": 25, "count": "non-users"}, "values": {"mean": 0.85, "C": -0.047058823529411764, "GC": -0.04, "E": -0.16, "W": -0.3137254901960784, "limit": 0.15, "limit_E": 0.51}},
+    {"case": "country_b_non_users", "state": {"p1": 60, "p2": 65, "p3": 70, "p4": 75, "p5": 80, "count": "non-users"}, "values": {"mean": 0.3, "C": -0.13333333333333333, "GC": -0.04, "E": -0.16, "W": -0.19047619047619047, "limit": 0.7, "limit_E": 0.84}},
+    {"case": "ceiling_non_users", "state": {"p1": 0, "p2": 0, "p3": 100, "p4": 100, "p5": 100, "count": "non-users"}, "values": {"mean": 0.4, "C": -0.6, "GC": -0.24, "E": -0.96, "W": -1.0, "limit": 0.6, "limit_E": 0.96}},
+    {"case": "crossing_non_users", "state": {"p1": 20, "p2": 70, "p3": 60, "p4": 50, "p5": 30, "count": "non-users"}, "values": {"mean": 0.54, "C": 0.0, "GC": 0.0, "E": 0.0, "W": 0.0, "limit": 0.46, "limit_E": 0.9936}},
+    {"case": "same_c_non_users", "state": {"p1": 10, "p2": 15, "p3": 20, "p4": 25, "p5": 30, "count": "non-users"}, "values": {"mean": 0.8, "C": -0.05, "GC": -0.04, "E": -0.16, "W": -0.25, "limit": 0.2, "limit_E": 0.64}},
+    {"case": "low_coverage_non_users", "state": {"p1": 1, "p2": 2, "p3": 3, "p4": 4, "p5": 10, "count": "non-users"}, "values": {"mean": 0.96, "C": -0.016666666666666666, "GC": -0.016, "E": -0.064, "W": -0.4166666666666667, "limit": 0.04, "limit_E": 0.1536}},
+    {"case": "one_half_non_users", "state": {"p1": 40, "p2": 45, "p3": 50, "p4": 55, "p5": 60, "count": "non-users"}, "values": {"mean": 0.5, "C": -0.08, "GC": -0.04, "E": -0.16, "W": -0.16, "limit": 0.5, "limit_E": 1.0}}
   ]
 }

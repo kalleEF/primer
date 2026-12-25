@@ -1,77 +1,50 @@
-# Second route: calculates every expected value of tasks.json in a different way.
+# Second route: calculates every expected value of tasks.json in a different way, and all intervals.
+#
 # The indices come from the package rineq, which works with single persons.
 # The standard errors come from a jackknife: leave out one sampled area at a time, give its share to
 # the other areas of the same stratum, repeat the calculation, and see how much the result moves.
+# This respects the survey design, because people from the same area enter and leave together.
+# The end of this file shows how the data file was made.
 library(data.table)
 library(rineq)
 
 # The same data, read with base R
 people <- read.csv("data/nhanes.csv")
 adults <- people[complete.cases(people[, c("income_ratio", "smoker")]), ]
+nonsmoker <- 1 - adults$smoker
+
+# Groups of rows that are compared
+everyone <- rep(TRUE, nrow(adults))
 women <- adults$sex == "female"
-second <- adults$survey == "2011-2012"
+men <- adults$sex == "male"
+first <- women & adults$survey == "2009-2010"
+second <- women & adults$survey == "2011-2012"
 
 # One index for the chosen rows. `counted` is 1 for the people who are counted.
 index <- function(rows, type, counted = adults$smoker, weight = adults$sample_weight) {
   ci(adults$income_ratio[rows], counted[rows], weights = weight[rows], type = type,
     method = "direct", rank_function = rank_gwt)$concentration_index
 }
-everyone <- rep(TRUE, nrow(adults))
 
-# Task 3: both rounds of the survey among women
-C_first <- index(women & !second, "CI")
-C_second <- index(women & second, "CI")
-E_first <- index(women & !second, "CIc")
-E_second <- index(women & second, "CIc")
-
-# One row for each check of tasks.json: first the whole population, counted in three ways
-other_views <- data.table(
-  task = "other-views",
-  check = c("C of the non-smokers", "Erreygers index", "Wagstaff index"),
-  value = c(
-    index(everyone, "CI", counted = 1 - adults$smoker), index(everyone, "CIc"),
-    index(everyone, "CIw")
-  )
-)
-
-# Women and men
-women_and_men <- data.table(
-  task = "women-and-men",
-  check = c("C for women", "C for men", "E for women", "E for men"),
-  value = c(index(women, "CI"), index(!women, "CI"), index(women, "CIc"), index(!women, "CIc"))
-)
-
-# Change among women in per cent of the first round, and as a difference
-headline <- data.table(
-  task = "headline",
-  check = c("Change in C, per cent", "Change in E, per cent", "Difference in E"),
-  value = c(
-    100 * (C_second - C_first) / C_first, 100 * (E_second - E_first) / E_first,
-    E_second - E_first
-  )
-)
-
-# All results in one table
-results <- rbind(other_views, women_and_men, headline)
-results
-
-# Differences that the texts report. `weight` changes in the jackknife below.
-differences <- function(weight) {
-  nonsmokers <- 1 - adults$smoker
+# All results that the texts report with an interval. `weight` changes in the jackknife below.
+estimates <- function(weight) {
   c(
-    # Men minus women, for smokers, non-smokers and in absolute terms
-    sexes_C = index(!women, "CI", weight = weight) - index(women, "CI", weight = weight),
-    sexes_C_nonsmokers = index(!women, "CI", nonsmokers, weight) -
-      index(women, "CI", nonsmokers, weight),
-    sexes_E = index(!women, "CIc", weight = weight) - index(women, "CIc", weight = weight),
-    # Women: second round minus first round
-    rounds_C = index(women & second, "CI", weight = weight) -
-      index(women & !second, "CI", weight = weight),
-    rounds_E = index(women & second, "CIc", weight = weight) -
-      index(women & !second, "CIc", weight = weight)
+    # The whole population
+    C = index(everyone, "CI", weight = weight),
+    # Men minus women in three views. C and E are negative, so a negative difference means a
+    # larger size among men.
+    sexes_C = index(men, "CI", weight = weight) - index(women, "CI", weight = weight),
+    sexes_C_nonsmokers = index(men, "CI", nonsmoker, weight) -
+      index(women, "CI", nonsmoker, weight),
+    sexes_E = index(men, "CIc", weight = weight) - index(women, "CIc", weight = weight),
+    # Women: second round minus first round in three views
+    rounds_C = index(second, "CI", weight = weight) - index(first, "CI", weight = weight),
+    rounds_C_nonsmokers = index(second, "CI", nonsmoker, weight) -
+      index(first, "CI", nonsmoker, weight),
+    rounds_E = index(second, "CIc", weight = weight) - index(first, "CIc", weight = weight)
   )
 }
-estimate <- differences(adults$sample_weight)
+estimate <- estimates(adults$sample_weight)
 
 # Sampled areas: clusters within strata
 areas <- unique(adults[, c("stratum", "cluster")])
@@ -85,18 +58,67 @@ for (i in seq_len(nrow(areas))) {
   weight <- adults$sample_weight
   weight[same_stratum] <- weight[same_stratum] * number / (number - 1)
   weight[left_out] <- 0
-  variance <- variance + (number - 1) / number * (differences(weight) - estimate)^2
+  variance <- variance + (number - 1) / number * (estimates(weight) - estimate)^2
 }
 
 # Degrees of freedom: sampled areas minus strata
 freedom <- nrow(areas) - length(unique(areas$stratum))
+standard_error <- sqrt(variance)
 
 # Standard errors and 95 per cent intervals
 uncertainty <- data.table(
-  difference = names(estimate),
+  result = names(estimate),
   estimate = estimate,
-  standard_error = sqrt(variance),
-  lower = estimate - qt(0.975, freedom) * sqrt(variance),
-  upper = estimate + qt(0.975, freedom) * sqrt(variance)
+  standard_error = standard_error,
+  lower = estimate - qt(0.975, freedom) * standard_error,
+  upper = estimate + qt(0.975, freedom) * standard_error
 )
 uncertainty
+
+# One row for each check of tasks.json
+E_first <- index(first, "CIc")
+C_nonsmokers_first <- index(first, "CI", nonsmoker)
+results <- data.table(
+  task = rep(c("other-views", "women-and-men", "headline"), c(3, 4, 4)),
+  # The labels of the checks, task by task
+  check = c(
+    "C of the non-smokers", "Erreygers index", "Wagstaff index",
+    "C for women", "C for men", "E for women", "E for men",
+    "Change in E, per cent", "Change in C of the non-smokers, per cent",
+    "Difference in E", "Upper limit of the interval for E"
+  ),
+  # The values in the same order
+  value = c(
+    # The whole population, counted in three ways
+    index(everyone, "CI", nonsmoker), index(everyone, "CIc"), index(everyone, "CIw"),
+    # Women and men
+    index(women, "CI"), index(men, "CI"), index(women, "CIc"), index(men, "CIc"),
+    # Women in both rounds. The task gives the standard error with four digits.
+    100 * estimate[["rounds_E"]] / E_first,
+    100 * estimate[["rounds_C_nonsmokers"]] / C_nonsmokers_first,
+    estimate[["rounds_E"]],
+    estimate[["rounds_E"]] + qt(0.975, freedom) * round(standard_error[["rounds_E"]], 4)
+  )
+)
+results
+
+# How data/nhanes.csv was made from the table NHANESraw of the R package NHANES 2.1.4.
+# To repeat it, copy these lines into a new script, remove the first # of each line, and compare.
+#
+#   library(data.table)
+#   library(NHANES)
+#   raw <- as.data.table(NHANESraw)
+#   file <- raw[Age >= 20, .(
+#     survey = fifelse(SurveyYr == "2009_10", "2009-2010", "2011-2012"),
+#     sex = as.character(Sex),
+#     income_ratio = Poverty,
+#     smoker = fcase(
+#       Smoke100 == "No", 0L,
+#       Smoke100 == "Yes" & SmokeNow == "No", 0L,
+#       Smoke100 == "Yes" & SmokeNow == "Yes", 1L
+#     ),
+#     sample_weight = round(WTINT2YR),
+#     stratum = SDMVSTRA,
+#     cluster = SDMVPSU
+#   )]
+#   all.equal(file, fread("data/nhanes.csv"), check.attributes = FALSE)

@@ -38,19 +38,28 @@ women <- adults[sex == "female", .(
   smoking = sum(sample_weight * smoker) / sum(sample_weight)
 ), keyby = .(survey, income_ratio)]
 
-# Share, rank and both indices within each round
+# Share, rank, mean and generalised index within each round
 women[, share := population / sum(population), by = survey]
 women[, rank := cumsum(share) - share / 2, by = survey]
-by_round <- women[, .(mean = sum(share * smoking),
+rounds <- women[, .(mean = sum(share * smoking),
   GC = sum(share * smoking * (2 * rank - 1))), keyby = survey]
-by_round[, `:=`(C = GC / mean, E = 4 * GC)]
-by_round
 
-# Change in per cent of the first value: new value divided by old value, minus 1, times 100
-change <- by_round[, .(C = 100 * (C[2] / C[1] - 1), E = 100 * (E[2] / E[1] - 1))]
-change
+# The three views in both rounds, and the standard errors of the differences between them
+views <- data.table(
+  view = c("C", "C_nonsmokers", "E"),
+  first = rounds[1, c(GC / mean, -GC / (1 - mean), 4 * GC)],
+  second = rounds[2, c(GC / mean, -GC / (1 - mean), 4 * GC)],
+  standard_error = c(0.0445, 0.0095, 0.0303)
+)
 
-# Second round minus first round, then a 95 per cent interval.
-# The design leaves 33 degrees of freedom: 62 sampled areas minus 29 strata.
-difference <- by_round[, E[2] - E[1]]
-difference + c(-1, 1) * qt(0.975, df = 33) * 0.030
+# Change in per cent of the first round: new value divided by old value, minus 1, times 100
+views[, percent := 100 * (second / first - 1)]
+
+# Second round minus first round
+views[, difference := second - first]
+
+# Half the width of a 95 per cent interval. The design leaves 33 degrees of freedom:
+# 62 sampled areas minus 29 strata.
+views[, margin := qt(0.975, df = 33) * standard_error]
+views[, `:=`(lower = difference - margin, upper = difference + margin)]
+views

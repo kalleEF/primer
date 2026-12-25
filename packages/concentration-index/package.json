@@ -13,11 +13,11 @@
     "note": "Knows the idea and has a solid foundation in statistics, but the details have faded. Wants to compute and interpret the index, choose a version for yes/no outcomes and spot value judgements in reports."
   },
   "minutes": {
-    "explainer": 15,
-    "toy": 15,
-    "case": 12,
-    "quiz": 18,
-    "practice": 30
+    "explainer": 20,
+    "toy": 12,
+    "case": 14,
+    "quiz": 20,
+    "practice": 35
   },
   "goals": [
     {
@@ -49,14 +49,23 @@
     {
       "term": "Income fifth",
       "explanation": "One of five groups of equal size after sorting people by income. Reports also call it a quintile group."
+    },
+    {
+      "term": "95 per cent interval",
+      "explanation": "A range around an estimate from a sample. If the interval of a difference includes zero, the data cannot tell the direction of the difference."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar in short before it is needed."
     }
   ],
   "scope": {
     "includes": [
       "Concentration curve and concentration index for groups and for individual people",
       "Meaning of sign, size and zero",
-      "Moving ceiling and missing mirror property of the standard index for yes/no outcomes",
+      "Moving ceiling and the two ways of counting a yes/no outcome",
       "Generalised, Erreygers and Wagstaff versions, and the debate about them",
+      "When the index is the right tool, and how to justify a version",
       "Reading an OECD report on access to care with a critical eye",
       "Calculation from survey data in R, with sample weights, missing values and tied incomes"
     ],
@@ -105,5 +114,13 @@
       "why": "Lets you decide how much weight the poorest groups receive, and makes this decision visible.",
       "relation": "next_step"
     }
+  ],
+  "open_points": [
+    "Which version is best remains disputed. The package explains the views and recommends none.",
+    "The indices derived for France, Romania and Indonesia come from rounded published values. The order of the countries and the direction of the trends hold for every value that rounds to the published ones. The last digit can differ.",
+    "The intervals for France and Romania were read from a figure of the report, and the means were treated as known. The limits can be off by a few thousandths.",
+    "Erreygers' four requirements were read in his free draft of 2006. The published abstract of 2009 names the same four. Wagstaff's articles of 2005 and 2009 were read as abstracts, and his reasoning comes from the handbook of 2008 and his commentary of 2015.",
+    "The survey in the practice leaves out 7 per cent of the adults, mostly because their income is unknown. Their place in the income ranking could change the index a little.",
+    "The documentation of the survey recommends the weights of the examination for the smoking questions of 2011-2012. The practice uses the interview weights, which fit questions asked at home. The choice changes every index by less than 0.002."
   ]
 }

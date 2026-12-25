@@ -264,16 +264,16 @@ function change(part) {
 }
 
 /* Moves smoothly to another view. Only numbers are animated. */
-let running = 0;
+let movement = null;
 function show(target) {
-  const run = ++running;
+  const run = (movement = {});
   const from = view.now, start = performance.now();
   const texts = Object.keys(target.now).some((key) => typeof target.now[key] !== "number" && target.now[key] !== from[key]);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches || texts || document.hidden;
   view = target;
   if (still) return refresh();
   const step = (time) => {
-    if (run !== running) return;
+    if (run !== movement) return;
     const part = Math.min(1, Math.max(0, (time - start) / 600));
     if (part === 1) return refresh();
     const eased = part * part * (3 - 2 * part);
@@ -285,7 +285,9 @@ function show(target) {
   requestAnimationFrame(step);
 }
 
+/* Shows the view as it is and ends a movement */
 function refresh() {
+  movement = null;
   checkChallenges();
   drawFigure(view);
   drawLegend();
@@ -293,6 +295,11 @@ function refresh() {
   drawTable();
   report();
 }
+
+/* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
+document.addEventListener("focusin", (event) => {
+  if (movement && event.target.matches("input")) refresh();
+});
 
 function number(value) {
   return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";

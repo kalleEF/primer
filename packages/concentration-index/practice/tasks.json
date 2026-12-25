@@ -1,25 +1,28 @@
 {
-  "packages": ["data.table", "rineq"],
+  "packages": [
+    "data.table",
+    "rineq"
+  ],
   "tasks": [
     {
       "chunk": "other-views",
       "title": "Three more views of the same data",
       "goal": "G3",
       "hints": [
-        "The explainer has a table with all versions, and its section on two problems shows what happens when you count the people without the characteristic.",
-        "What changes if you count the non-smokers? Their share is 1 - mean_smoking, and they are concentrated on the other side of the ranking.",
-        "E starts from GC, W starts from C. W divides C by the largest size that C can reach at this mean."
+        "Each smoker less is a non-smoker more. What does this mean for the direction of the concentration, and by which mean does the index of the non-smokers divide?",
+        "The explainer has a table with all versions. E starts from GC, and W starts from C.",
+        "The share of the non-smokers is 1 - mean_smoking. W divides C by the largest size that C can reach at this mean."
       ],
       "checks": [
         {
           "label": "C of the non-smokers",
           "value": "C_nonsmokers",
           "needs": "a number `C_nonsmokers`",
-          "expected": 0.05837967,
+          "expected": 0.05837972,
           "tolerance": 0.0005,
           "slips": [
             {
-              "value": -0.05837967,
+              "value": -0.05837972,
               "feedback": "The size is right. If smokers are concentrated among poorer people, the non-smokers are concentrated among richer people, so the sign has to change."
             },
             {
@@ -45,7 +48,7 @@
             },
             {
               "value": -0.04665829,
-              "feedback": "This is the generalised index. The Erreygers index is four times as large, so that it ranges from -1 to 1."
+              "feedback": "This is the generalised index. The Erreygers index is four times as large."
             }
           ]
         },
@@ -53,7 +56,7 @@
           "label": "Wagstaff index",
           "value": "W",
           "needs": "a number `W`",
-          "expected": -0.29076581,
+          "expected": -0.29076583,
           "tolerance": 0.0005,
           "slips": [
             {
@@ -61,7 +64,7 @@
               "feedback": "C was multiplied by 1 - mean. W divides by it, because this is the largest size that C can reach."
             },
             {
-              "value": -0.05837967,
+              "value": -0.05837972,
               "feedback": "GC was divided by 1 - mean. W starts from C."
             },
             {
@@ -71,12 +74,18 @@
           ]
         }
       ],
-      "explanation": "All numbers describe the same people. C has the size 0.232 for smokers and only 0.058 for non-smokers, although each smoker less is a non-smoker more. E and W have the same size for both ways of counting. At a mean of 20 per cent, C could reach a size of 0.8. W expresses C as a share of this limit, which gives 0.291. Which number leads a report depends on the view of inequality you choose, so name the view next to the number.",
-      "claims": ["C12", "C15", "C16", "C17", "C50"]
+      "explanation": "All numbers describe the same people. C has the size 0.232 for smokers and only 0.058 for non-smokers, although each smoker less is a non-smoker more. E and W have the same size for both ways of counting. Is this much? At a mean of 20 per cent, C can reach a size of 0.80 and E one of 0.64. Both use 29 per cent of this limit, and this share is W. Which number leads a report depends on the view of inequality you choose, so name the view next to the number.",
+      "claims": [
+        "C12",
+        "C15",
+        "C16",
+        "C17",
+        "C58"
+      ]
     },
     {
       "chunk": "women-and-men",
-      "title": "Women and men",
+      "title": "Women and men in three views",
       "goal": "G1",
       "hints": [
         "The steps \"ranks\" and \"index\" above contain both formulas. The difference is that everything now happens within each sex.",
@@ -88,12 +97,12 @@
           "label": "C for women",
           "value": "by_sex[sex == \"female\", C]",
           "needs": "a table `by_sex` with the columns `sex` and `C`",
-          "expected": -0.2289349,
+          "expected": -0.22893495,
           "tolerance": 0.0005,
           "slips": [
             {
               "value": -0.1991596,
-              "feedback": "The rank is the end of each group's range. Subtract half of the group's share to reach the middle."
+              "feedback": "The rank is the end of each group's stretch. Subtract half of the group's share to reach the middle."
             },
             {
               "value": 0.3855325,
@@ -105,16 +114,16 @@
           "label": "C for men",
           "value": "by_sex[sex == \"male\", C]",
           "needs": "a table `by_sex` with the columns `sex` and `C`",
-          "expected": -0.2430506,
+          "expected": -0.24305057,
           "tolerance": 0.0005,
           "slips": [
             {
               "value": 1.7569494,
-              "feedback": "The ranks of the men continue after the last woman and run from 1 to 2. The count has to start again within each sex."
+              "feedback": "The ranks of the men continue after the last woman and run from 1 to 2. The count has to start again within each sex: add by = sex."
             },
             {
               "value": -0.2057533,
-              "feedback": "The rank is the end of each group's range. Subtract half of the group's share to reach the middle."
+              "feedback": "The rank is the end of each group's stretch. Subtract half of the group's share to reach the middle."
             },
             {
               "value": 0.3784747,
@@ -126,79 +135,79 @@
           "label": "E for women",
           "value": "by_sex[sex == \"female\", E]",
           "needs": "a table `by_sex` with the columns `sex` and `E`",
-          "expected": -0.1610527,
+          "expected": -0.16105274,
           "tolerance": 0.0005
         },
         {
           "label": "E for men",
           "value": "by_sex[sex == \"male\", E]",
           "needs": "a table `by_sex` with the columns `sex` and `E`",
-          "expected": -0.2212533,
+          "expected": -0.22125304,
           "tolerance": 0.0005
         }
       ],
-      "explanation": "All three views put men first, so the order does not depend on the value judgement. The size of the gap does: the index is 6 per cent larger among men by C and 37 per cent larger by E, because more men smoke, 23 against 18 per cent. How certain is this? The 95 per cent intervals that respect the survey design run from 0.023 to 0.097 for the gap of 0.060 in E, and from 0.010 to 0.035 for the gap of 0.023 among non-smokers. For the gap of 0.014 in C they run from -0.035 to 0.063, so it could be chance. A careful sentence for a report: smoking is concentrated among poorer adults of both sexes, and absolute inequality is larger among men. For relative inequality among smokers, these data leave the comparison open.",
-      "claims": ["C26", "C56"]
+      "explanation": "The estimates put men first in all three views, so the order does not depend on the value judgement. The size of the gap does. By C, the index is 6 per cent larger among men, by E 37 per cent, and among non-smokers 47 per cent. The reason is that more men smoke, 23 against 18 per cent. How certain is this? The 95 per cent intervals respect the survey design. For the gap in E they run from 0.023 to 0.097, and for the gap among non-smokers from 0.010 to 0.035. For the gap in C among smokers they run from -0.035 to 0.063, so it could be chance. A careful sentence for a report: \"Smoking is concentrated among poorer adults of both sexes. In percentage points and among non-smokers, inequality is larger for men. For smokers in relative terms, the data leave the comparison open.\"",
+      "claims": [
+        "C26",
+        "C56"
+      ]
     },
     {
       "chunk": "headline",
       "title": "A headline under test",
       "goal": "G4",
       "hints": [
-        "A change in per cent compares the new value with the old one: new divided by old, minus 1, times 100.",
-        "Inside by_round, C[1] and E[1] belong to the first round, C[2] and E[2] to the second."
+        "A change in per cent asks how large the difference is compared with the old value. Which column holds the old value?",
+        "An interval is the estimate plus and minus a margin. The margin depends on the standard error and on how many degrees of freedom are left to estimate it.",
+        "For a 95 per cent interval, 2.5 per cent lie beyond each end. The function qt() gives the critical value of the t distribution, and the margin is this value times the standard error."
       ],
       "checks": [
         {
-          "label": "Change in C, per cent",
-          "value": "change$C",
-          "needs": "a table `change` with the column `C`",
-          "expected": 0.4466604,
+          "label": "Change in E, per cent",
+          "value": "views[view == \"E\", percent]",
+          "needs": "a table `views` with the columns `view` and `percent`",
+          "expected": -14.95008503,
           "tolerance": 0.05,
           "slips": [
             {
-              "value": 0.0044666,
+              "value": -0.14950085,
               "feedback": "This is the change as a share. Multiply it by 100."
             },
             {
-              "value": -0.0010222,
-              "feedback": "This is the difference between the two values. Divide it by the first value and multiply by 100."
+              "value": 85.04991497,
+              "feedback": "This is the second value in per cent of the first. Subtract 100 to get the change."
             },
             {
-              "value": 100.4466604,
-              "feedback": "This is the second value in per cent of the first. Subtract 100 to get the change."
+              "value": -17.578013,
+              "feedback": "The difference was divided by the second value. The press release compares with the first round."
             }
           ]
         },
         {
-          "label": "Change in E, per cent",
-          "value": "change$E",
-          "needs": "a table `change` with the column `E`",
-          "expected": -14.9500853,
+          "label": "Change in C of the non-smokers, per cent",
+          "value": "views[view == \"C_nonsmokers\", percent]",
+          "needs": "a table `views` with the columns `view` and `percent`",
+          "expected": -17.91709569,
           "tolerance": 0.05,
           "slips": [
             {
-              "value": -0.1495009,
+              "value": -0.17917096,
               "feedback": "This is the change as a share. Multiply it by 100."
             },
             {
-              "value": 0.0261146,
-              "feedback": "This is the difference between the two values. Divide it by the first value and multiply by 100."
-            },
-            {
-              "value": 85.0499147,
+              "value": 82.08290431,
               "feedback": "This is the second value in per cent of the first. Subtract 100 to get the change."
             },
             {
-              "value": -17.5780133,
-              "feedback": "The difference was divided by the second value. The headline compares with the first round."
+              "value": -21.828048,
+              "feedback": "The difference was divided by the second value. The press release compares with the first round."
             }
           ]
         },
         {
           "label": "Difference in E",
-          "value": "difference",
-          "needs": "a number `difference`",
+          "value": "views[view == \"E\", difference]",
+          "needs": "a table `views` with the columns `view` and `difference`",
           "expected": 0.0261146,
           "tolerance": 0.0005,
           "slips": [
@@ -207,10 +216,40 @@
               "feedback": "This is the first round minus the second. Take the second round minus the first, so that the sign shows the direction of the change."
             }
           ]
+        },
+        {
+          "label": "Upper limit of the interval for E",
+          "value": "views[view == \"E\", upper]",
+          "needs": "a table `views` with the columns `view` and `upper`",
+          "expected": 0.08776041,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.08550151,
+              "feedback": "The margin uses the normal distribution (1.96). With only 33 degrees of freedom, take the critical value of the t distribution: qt(0.975, df = 33)."
+            },
+            {
+              "value": 0.0564146,
+              "feedback": "The margin is one standard error. Multiply the standard error by the critical value of the t distribution."
+            },
+            {
+              "value": 0.07739312,
+              "feedback": "This is a 90 per cent interval. For 95 per cent, 2.5 per cent lie beyond each end, so the critical value is qt(0.975, df = 33)."
+            },
+            {
+              "value": 2.0606299,
+              "feedback": "The margin is only the critical value. Multiply it by the standard error."
+            }
+          ]
         }
       ],
-      "explanation": "The headline holds for one view only. E, the absolute view, is 15 per cent smaller in the second round. C, the relative view, hardly moved. Smoking became rarer by about 15 per cent, the relative gradient stayed the same, and E shrinks with the mean. The second problem is chance: the interval for the difference in E runs from -0.035 to 0.087 and includes zero. The data fit no change at all as well as a much larger fall. An honest answer to the press office names the view and the uncertainty, for example: \"In relative terms, inequality in smoking among women was the same in both periods. In percentage points it was smaller in the second period, and this difference could be chance.\"",
-      "claims": ["C9", "C15", "C55"]
+      "explanation": "The press release leaves out two things. The first is the view. In percentage points (E), the estimate is 15 per cent smaller in the second round, and among non-smokers it is 18 per cent smaller. Among smokers, C is almost the same in both rounds, -0.229 and -0.230. E and the index of the non-smokers follow the share of smokers, which was 19 per cent in the first sample and 16 per cent in the second. The second thing is chance. All three intervals include zero: -0.092 to 0.090 for C, -0.029 to 0.010 for the non-smokers and -0.036 to 0.088 for E. The survey is too small to say whether inequality among women fell, rose or stayed as it was, and similar values of C are no proof that nothing changed. An answer for the press office: \"Smoking was concentrated among poorer women in both periods. The estimates point to a smaller gap in percentage points and among non-smokers, and to hardly any change among smokers. None of these changes can be told apart from chance.\"",
+      "claims": [
+        "C9",
+        "C12",
+        "C15",
+        "C55"
+      ]
     }
   ]
 }
