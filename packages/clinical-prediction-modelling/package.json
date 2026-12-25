@@ -1,0 +1,136 @@
+{
+  "format": "primer-package",
+  "format_version": 2,
+  "id": "clinical-prediction-modelling",
+  "version": "1.0.0",
+  "title": "Clinical prediction modelling",
+  "subtitle": "How to judge, repair and use a model that gives each person a risk, and why a model that sorts well can still do harm",
+  "field": "Epidemiology and biostatistics",
+  "language": "en-GB",
+  "created": "2026-12-25",
+  "learner": {
+    "level": "rusty",
+    "note": "Uses regression models in public health research and reads articles that develop or test risk scores."
+  },
+  "minutes": {
+    "explainer": 24,
+    "toy": 15,
+    "case": 12,
+    "quiz": 23,
+    "practice": 45
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Say which question a prediction model answers, and why its coefficients do not tell what a change would bring"
+    },
+    {
+      "id": "G2",
+      "text": "Calculate and interpret the C statistic and the ratio of observed to expected outcomes, and read a calibration plot"
+    },
+    {
+      "id": "G3",
+      "text": "Explain why models disappoint in new people, and choose between testing, updating and developing a model"
+    },
+    {
+      "id": "G4",
+      "text": "Calculate the net benefit at a threshold, and decide with it whether a model is worth using"
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Risk and odds",
+      "explanation": "A risk of 20 per cent means one of five people. Its odds are 0.20 / 0.80 = 1/4: one person with the outcome for four without it."
+    },
+    {
+      "term": "Logistic regression",
+      "explanation": "A regression for yes/no outcomes. It adds up the predictors on the scale of the log odds and returns a probability. The first box of the explainer shows the formula."
+    },
+    {
+      "term": "Confidence interval",
+      "explanation": "The 95 per cent interval shows how precise an estimate is. It takes about two standard errors in both directions."
+    },
+    {
+      "term": "True and false positives",
+      "explanation": "People who are selected and get the outcome, and people who are selected and do not get it."
+    },
+    {
+      "term": "Confounder",
+      "explanation": "A variable that influences the outcome and goes along with the exposure, so that the exposure seems to have an effect."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar briefly before it is needed."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Models for a yes/no outcome, now or within a fixed time",
+      "Prediction and causes: two questions that are often mixed up",
+      "Order (C statistic), size (O/E, calibration slope and plot) and use (net benefit and decision curve)",
+      "Overfitting, optimism and the bootstrap, and the size of a study",
+      "External validation, and how to update a model for another place or time",
+      "How British general practice changed its score for the risk of heart attack and stroke",
+      "An analysis in R: develop a model for death within ten years, test it in later surveys, repair it and judge its use"
+    ],
+    "excludes": [
+      {
+        "topic": "Survival times and competing risks",
+        "reason": "Scores such as QRISK are based on them. The three steps are the same, the calculations need a package of their own."
+      },
+      {
+        "topic": "How machine learning works",
+        "reason": "Such models are judged in the same way. Their techniques are a follow-up topic."
+      },
+      {
+        "topic": "Multiple imputation",
+        "reason": "The package says when it is needed. The method is a topic of its own."
+      },
+      {
+        "topic": "Trials that test the use of a model",
+        "reason": "Whether patients do better with a model is a question about causes, with its own designs."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Prognostic models for survival times",
+      "why": "Most scores for ten-year risks are developed from people who were observed for different times.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Machine learning for tables of health data",
+      "why": "Penalised regression, random forests and boosting, judged with the three steps of this package.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Decision analysis: from net benefit to costs and quality of life",
+      "why": "Net benefit weighs with one number, the threshold. Decision models work out where this number comes from.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Fairness of prediction models",
+      "why": "A model can be right for all people together and wrong for women, for a region or for people with little education.",
+      "relation": "next_step"
+    },
+    {
+      "title": "G-computation",
+      "why": "Uses the same regressions for the other question: what would happen if something were changed?",
+      "relation": "alternative"
+    },
+    {
+      "title": "Multiple imputation",
+      "why": "Keeps people with missing values in the development of a model.",
+      "relation": "background"
+    }
+  ],
+  "open_points": [
+    "For a few people in the data of the practice, the agency replaced the time or the cause of death by an artificial value. The number of deaths within ten years may differ slightly from the true one.",
+    "The practice leaves out the survey weights and all people with missing values. Its risks describe the participants with complete examinations, who were healthier than the others, and no population.",
+    "Blood pressure and blood values were measured with other devices and laboratory methods in the later surveys. The package did not examine how much this contributes to the risks that are too high.",
+    "In the real-world example, the article reports the net benefits without confidence intervals. How sure the differences of five and two cases per 1,000 are remains open.",
+    "Of the article on SCORE2, the summary was read. The article on the size of a study was read in the manuscript of the authors, and several other texts in the parts that the package cites.",
+    "The textbook chapter has a correction of one page from September 2019 (doi 10.1007/978-3-319-99713-1_15), whose text could not be opened. Every statement that cites this chapter also has a second source.",
+    "The first session takes about 75 minutes and the practice about 45, more than an hour and half an hour, because every main idea comes with a question or a calculation. A good place for a break is after the toy example (40 minutes). The closed boxes of the explainer and the script for your own data can wait."
+  ]
+}

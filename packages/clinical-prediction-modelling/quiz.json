@@ -1,0 +1,587 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "A model predicts which children still have asthma at school age. \"Antibiotics in the first year\" has a large positive coefficient. Which statement follows from the model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Children given antibiotics have a higher predicted risk, whatever the reason.",
+          "correct": true,
+          "feedback": "Yes. The predictor carries information. Children with many infections or a wheezing cough get antibiotics more often, and this may explain it."
+        },
+        {
+          "id": "b",
+          "text": "Children who got antibiotics have asthma because of them, at least in part.",
+          "correct": false,
+          "feedback": "This is a statement about causes. A model for prediction gives no answer to it, because illnesses in the first year may lie behind both."
+        },
+        {
+          "id": "c",
+          "text": "Children would have asthma less often if doctors prescribed fewer antibiotics.",
+          "correct": false,
+          "feedback": "This asks what would happen after a change. A model for prediction does not answer such questions."
+        },
+        {
+          "id": "d",
+          "text": "Children need a model without this variable, since it may be no cause.",
+          "correct": false,
+          "feedback": "A predictor does not have to be a cause. It may stay if it is known at the time of the prediction and helps."
+        }
+      ],
+      "hints": [
+        "Does the model answer \"How likely is it for this child?\" or \"What would happen if we changed something?\"",
+        "Which children get antibiotics in their first year?"
+      ],
+      "explanation": "Something that goes along with the outcome helps to predict it, whether it is a cause, a sign or a companion of a cause. For the question whether antibiotics lead to asthma, a study has to deal with the reasons for the prescription. This is confounding, and it needs another analysis.",
+      "review": "explainer#purpose",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "text",
+      "goal": "G1",
+      "prompt": "A public health office has a model that predicts which families will miss the next vaccination. The strongest predictor is a move in the past year. A colleague says: \"So we should help families to stay where they live. The model shows that this raises vaccination.\" Answer in two to four sentences: what does the model show, what does it leave open, and what can the office do with it?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States that the model shows who is at risk, and that a coefficient does not tell what would happen if fewer families moved",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Names another reason why families who moved miss vaccinations, such as no family doctor yet, letters to the old address, or a difficult situation that led to the move",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Names a sensible use, such as contacting families with a high predicted risk, or says that the effect of a measure needs a study of its own",
+          "points": 1
+        }
+      ],
+      "model_answer": "The model shows that families who have moved are more likely to miss the vaccination. It does not say that the move is the cause: they may have no doctor yet, or the letter went to the old address. The office can call families with a high predicted risk. Whether help with housing raises vaccination is another question, which needs a study of its own.",
+      "hints": [
+        "What does the coefficient of a predictor tell, and what does it not tell?",
+        "Why might a family that has just moved miss an appointment?"
+      ],
+      "explanation": "The model is useful for finding families, and this does not require a cause. The step from \"predicts\" to \"if we changed it\" is the frequent mistake. It leads to programmes that change a sign and leave the reason as it is.",
+      "review": "explainer#purpose",
+      "claims": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "Six people were examined. Three got the outcome, with predicted risks of 40, 30 and 10 per cent. Three did not, with 30, 20 and 5 per cent. Calculate the C statistic. A tie counts one half.",
+      "answer": 0.722,
+      "tolerance": 0.006,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.667,
+          "feedback": "The tie of 30 and 30 is missing. It counts one half."
+        },
+        {
+          "value": 0.778,
+          "feedback": "The tie of 30 and 30 was counted as a full pair. It counts one half."
+        },
+        {
+          "value": 0.278,
+          "feedback": "This is the share of pairs in the wrong order. Count the pairs in which the person with the outcome has the higher risk."
+        },
+        {
+          "value": 0.833,
+          "feedback": "One pair too many. The person with 10 per cent has a higher risk than only one of the three others."
+        }
+      ],
+      "hints": [
+        "Which pairs have to be compared, and how many are there?",
+        "Compare each person with the outcome with each one without it, 3 × 3 = 9 pairs. How many are in the right order for the person with 40 per cent?",
+        "40 per cent is higher than all three others: 3 pairs. For 30 per cent, there is a tie with 30."
+      ],
+      "explanation": "Nine pairs. 40 is higher than 30, 20 and 5: 3. 30 is higher than 20 and 5 and ties with 30: 2.5. 10 is higher than 5 only: 1.\n\nC = (3 + 2.5 + 1) / 9 = 6.5 / 9 = 0.72. In 72 of 100 pairs, the person who gets the outcome has the higher risk.",
+      "review": "explainer#order",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "![Calibration plot of a model for falls in hospital. Predicted risk on the horizontal axis, observed share on the vertical axis. Five points: 5 per cent predicted and 13 observed, 15 and 19, 30 and 28, 50 and 37, 70 and 46. A dotted diagonal marks equal values.](figures/falls.svg)\n\nA model predicts falls during a stay in hospital. What does the calibration plot in a new hospital show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The risks are too extreme: low ones are too low, high ones too high.",
+          "correct": true,
+          "feedback": "Yes. The line is flatter than the diagonal, so the calibration slope is below 1."
+        },
+        {
+          "id": "b",
+          "text": "The risks are too moderate: low ones are too high, high ones too low.",
+          "correct": false,
+          "feedback": "This would give a line that is steeper than the diagonal, with a slope above 1."
+        },
+        {
+          "id": "c",
+          "text": "The risks are too high for all patients, so a new intercept is enough.",
+          "correct": false,
+          "feedback": "Then all points would lie below the diagonal. At 5 and 15 per cent, they lie above it."
+        },
+        {
+          "id": "d",
+          "text": "The risks put the patients into the wrong order, so the model is useless.",
+          "correct": false,
+          "feedback": "The line rises from group to group: patients with higher predicted risks fall more often. The order is right."
+        }
+      ],
+      "hints": [
+        "What is the observed share where the model predicts 5 per cent, and where it predicts 70?",
+        "How does the line compare with the diagonal: flatter, steeper, or shifted?"
+      ],
+      "explanation": "Where 5 per cent were predicted, 13 per cent fell. Where 70 were predicted, 46 fell. Such a flat line is typical of a model that was developed with too few patients for its many predictors. A new intercept alone would not help. The coefficients have to be reduced as well.",
+      "review": "explainer#size",
+      "claims": [
+        "C8",
+        "C6"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "A screening programme uses a model. In three groups with predicted risks of 2, 8 and 20 per cent, there are 3,000, 1,500 and 500 people. 30, 96 and 84 of them get the disease. Calculate O/E for all people together.",
+      "answer": 0.75,
+      "tolerance": 0.006,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 1.333,
+          "feedback": "This is the expected number divided by the observed one. O/E has the observed number on top."
+        },
+        {
+          "value": 0.713,
+          "feedback": "This is the plain mean of the three ratios. Add up the observed and the expected numbers of all groups first."
+        },
+        {
+          "value": 0.42,
+          "feedback": "The mean of the three risks, 10 per cent, was used for everybody. The groups differ in size, so calculate the expected number in each group."
+        }
+      ],
+      "hints": [
+        "How many people does the model expect to get the disease in each group?",
+        "In the first group, 2 per cent of 3,000 people are 60. Do the same for the others, then add up."
+      ],
+      "explanation": "Expected: 0.02 × 3,000 + 0.08 × 1,500 + 0.20 × 500 = 60 + 120 + 100 = 280. Observed: 30 + 96 + 84 = 210. O/E = 210 / 280 = 0.75.\n\nThe model predicts a third more cases than there are (280 / 210 = 1.33). A programme that plans its staff with this model would employ too many people.",
+      "review": "explainer#size",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A team develops a model for sepsis with 60 predictors from 400 patients, of whom 45 had sepsis. In these 400 patients, C is 0.93. What do you expect in the next 400 patients of the same hospital?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A clearly lower C, and risks that are too extreme",
+          "correct": true,
+          "feedback": "Yes. With 60 predictors for 45 cases, the model has learnt chance, and new patients do not repeat it."
+        },
+        {
+          "id": "b",
+          "text": "The same C, because the patients come from the same hospital",
+          "correct": false,
+          "feedback": "The people are different ones, also in the same hospital. What the model has learnt by chance is lost."
+        },
+        {
+          "id": "c",
+          "text": "A clearly lower C, and risks that are right",
+          "correct": false,
+          "feedback": "The risks suffer as well. Overfitting pushes them towards 0 and 1."
+        },
+        {
+          "id": "d",
+          "text": "The same C, because the model leaves out little",
+          "correct": false,
+          "feedback": "Many predictors make the result in the own data look better. For new patients, they add chance."
+        }
+      ],
+      "hints": [
+        "How many patients with sepsis are there for each predictor?",
+        "What happens to the C statistic and to the calibration slope when a model meets new people after overfitting?"
+      ],
+      "explanation": "C in the data of the development describes how well the model fits these 400 patients. This apparent performance is too good, and the more so, the fewer cases there are for each coefficient. The bootstrap would have shown the optimism before the first new patient came.",
+      "review": "explainer#new",
+      "claims": [
+        "C11",
+        "C12"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A model predicts who will need care at home within two years. It was developed in a city with 20,000 people. In 900 people from rural districts, C is 0.78 (0.79 in the city), O/E is 0.60 and the calibration slope 1.0. A colleague wants to develop a new model from the 900 rural people. What do you advise, and why? Answer in two to four sentences.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Advises to keep the model and to update its average with a new intercept (recalibration), because the order and the spread are right and only the average risk is too high",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains that a new model from only 900 people would be less reliable, because it would learn chance (overfitting) and give up what the 20,000 people have taught",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Names a sensible next step, such as checking the updated model in further rural people, asking why fewer people need care there, or repeating the check over time",
+          "points": 1
+        }
+      ],
+      "model_answer": "Keep the model. It sorts rural people as well as people in the city, and the spread of its risks is right. Only the average is too high, and a new intercept corrects this. A new model from 900 people would learn chance and throw away the information of 20,000. I would then check O/E in further rural people and ask why fewer of them need care.",
+      "hints": [
+        "What do C, O/E and slope each say about the model in the rural districts?",
+        "Which part of the model has to change, if only the average is wrong?"
+      ],
+      "explanation": "C and slope say that order and spread have survived the move to the country. O/E of 0.60 says that the model expects far too many cases. One new number, the intercept, solves this, and 900 people are enough to estimate it. A question remains: do fewer rural people need care, or do fewer of them get it? This decides which average is the right one.",
+      "review": "explainer#new",
+      "claims": [
+        "C19",
+        "C11",
+        "C15"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "number",
+      "goal": "G4",
+      "prompt": "A clinic regards a further examination as worthwhile from a risk of 10 per cent. In a test with 2,000 people, the model selects 500 at this threshold. 90 of them have the disease. Calculate the net benefit per 1,000 people.",
+      "answer": 22.2,
+      "tolerance": 0.15,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 24.5,
+          "feedback": "The false positives were multiplied by 0.10. The weight is the odds of the threshold, 0.10 / 0.90 = 1/9."
+        },
+        {
+          "value": -160,
+          "feedback": "Here, a false positive counts as much as a true one. Multiply the false positives by the odds of the threshold."
+        },
+        {
+          "value": 44.4,
+          "feedback": "This is the net benefit among 2,000 people. The question asks for 1,000."
+        },
+        {
+          "value": 45,
+          "feedback": "These are the true positives per 1,000 people. The false positives still have to be subtracted, with their weight."
+        },
+        {
+          "value": 17.2,
+          "feedback": "All 500 selected people were counted as false positives. 90 of them have the disease, so 410 are false positives."
+        }
+      ],
+      "hints": [
+        "How many of the 500 are true positives, and how many are false positives?",
+        "The weight of a false positive is the odds of the threshold. What are the odds of 10 per cent?",
+        "Per 1,000 people, there are 45 true and 205 false positives."
+      ],
+      "explanation": "True positives: 90 of 2,000, or 45 per 1,000. False positives: 500 − 90 = 410 of 2,000, or 205 per 1,000. Odds of the threshold: 0.10 / 0.90 = 1/9.\n\nNet benefit = 45 − 205 / 9 = 45 − 22.8 = 22.2 per 1,000 people. This is as good as finding 22 people with the disease without a single unnecessary examination. Whether the model is worth using depends on the comparison with examining everybody and nobody.",
+      "review": "explainer#use",
+      "claims": [
+        "C22",
+        "C23"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A clinic takes a skin sample if the risk of a melanoma is 4 per cent or more. It tests a model. Its net benefit is much higher than that of a sample from everybody at thresholds between 15 and 30 per cent. At 4 per cent, both curves lie on top of each other. What follows for the clinic?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The model adds nothing for this clinic, which decides at 4 per cent.",
+          "correct": true,
+          "feedback": "Yes. The clinic decides at 4 per cent. There, the model does no better than a sample from everybody."
+        },
+        {
+          "id": "b",
+          "text": "The model is worth using, if the clinic moves its threshold to 20 per cent.",
+          "correct": false,
+          "feedback": "The threshold expresses how the clinic weighs a missed melanoma against a small operation. It does not follow from the curve."
+        },
+        {
+          "id": "c",
+          "text": "The model is worth using, because it is better at most of the thresholds.",
+          "correct": false,
+          "feedback": "Only thresholds that are reasonable for the decision count. For a melanoma, 15 to 30 per cent would mean to miss many."
+        },
+        {
+          "id": "d",
+          "text": "The model does harm here, because its risks must be too high at 4 per cent.",
+          "correct": false,
+          "feedback": "Equal net benefit means neither harm nor gain. The curves alone do not show whether the risks are too high."
+        }
+      ],
+      "hints": [
+        "At which threshold does the clinic decide?",
+        "Where does a threshold come from: from the performance of a model, or from the weighing of benefit and harm?"
+      ],
+      "explanation": "A net benefit has to be compared at the thresholds that fit the decision. A small operation is a low price for finding a melanoma early, so the threshold is low, and at a low threshold, a sample from everybody is hard to beat. To move the threshold to where the model looks best would mean to accept more missed melanomas for the sake of the model.",
+      "review": "explainer#use",
+      "claims": [
+        "C24",
+        "C25"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A company offers your hospital a model: \"Our artificial intelligence predicts falls with an AUC of 0.86, tested in 50,000 patients.\" Name three things that you want to know before you decide, and say for each one why. Two to four sentences are enough.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Asks for the calibration in patients like the own ones (O/E, slope or plot), because an AUC says nothing about the size of the risks",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Asks for the net benefit at the threshold of the own decision, compared with an intervention for everyone and for nobody (or with the present practice)",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Asks in whom the model was tested: whether the patients took part in the development, and whether they come from a similar hospital and from recent years",
+          "points": 1
+        }
+      ],
+      "model_answer": "I want to see the calibration in a hospital like ours, because an AUC describes the order only, and risks that are too high would send help to the wrong patients. I want to know whether the 50,000 patients also took part in the development, and from which hospitals and years they come. And I want the net benefit at the threshold at which we would act, compared with precautions for everybody and with none.",
+      "hints": [
+        "What does an AUC say, and what does it leave open?",
+        "Go through order, size and use. What is missing in the offer?"
+      ],
+      "explanation": "The offer names the order only. An AUC of 0.86 can go along with risks that are twice too high, and then the model selects too many patients. The number of patients does not help if they are the ones from whom the model has learnt. The questions are the same for artificial intelligence and for a regression with four predictors.",
+      "review": "explainer#summary",
+      "claims": [
+        "C4",
+        "C15",
+        "C24",
+        "C26"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Which of these questions can a prediction model answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which of these patients will probably need a care home within two years?",
+          "correct": true,
+          "feedback": "Yes. The model combines what is known about each patient into a risk."
+        },
+        {
+          "id": "b",
+          "text": "Would exercise classes keep some of these patients out of a care home?",
+          "correct": false,
+          "feedback": "This asks for the effect of a change. It needs a trial or a study of causes."
+        },
+        {
+          "id": "c",
+          "text": "Do patients move to a care home because of falls or because of dementia?",
+          "correct": false,
+          "feedback": "This asks for causes. Both can be good predictors, and the model does not separate their effects."
+        },
+        {
+          "id": "d",
+          "text": "How many places in care homes will the city need if it builds more lifts?",
+          "correct": false,
+          "feedback": "This asks what would change after a decision. The coefficients of a prediction model do not tell."
+        }
+      ],
+      "hints": [
+        "Which of the questions is about the future of single persons, without any change by us?",
+        "Look for the word \"would\", for \"because\" and for \"if\"."
+      ],
+      "explanation": "A prediction model describes how likely an outcome is under the care that people get today. Questions with \"what if\" need knowledge about causes, also if the same variables appear in them.",
+      "review": "explainer#purpose",
+      "claims": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "In a new region, a model predicts a risk of 8 per cent on average for 2,500 people. 250 of them get the outcome. Calculate O/E.",
+      "answer": 1.25,
+      "tolerance": 0.006,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.8,
+          "feedback": "This is the expected number divided by the observed one. O/E has the observed number on top."
+        },
+        {
+          "value": 0.1,
+          "feedback": "This is the observed risk. Divide it by the predicted one."
+        }
+      ],
+      "hints": [
+        "How many people does the model expect to get the outcome?",
+        "8 per cent of 2,500 people are the expected number."
+      ],
+      "explanation": "Expected: 0.08 × 2,500 = 200. Observed: 250. O/E = 250 / 200 = 1.25. Above 1, the model predicts too little risk, here in a region where people are perhaps older or sicker than those from whom it has learnt.",
+      "review": "explainer#size",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A model for heart attacks has a C statistic of 0.80 among people aged 30 to 84. Among people aged 65 to 69, C is 0.66, while O/E and calibration slope are 1.0. What explains the lower C?",
+      "options": [
+        {
+          "id": "a",
+          "text": "These people are alike in age, so the model has less to sort by.",
+          "correct": true,
+          "feedback": "Yes. In the whole population, age alone separates many pairs. Among people of nearly the same age, this help is gone."
+        },
+        {
+          "id": "b",
+          "text": "The model has learnt chance, so it fails in this age group.",
+          "correct": false,
+          "feedback": "Then the slope would be below 1. Here, the risks have the right size and spread."
+        },
+        {
+          "id": "c",
+          "text": "The risks are too high in this age group, and this damages the order.",
+          "correct": false,
+          "feedback": "O/E is 1.0, so the risks are right on average. Besides, risks that are too high for all would leave the order as it is."
+        },
+        {
+          "id": "d",
+          "text": "The model needs a new intercept for this age group.",
+          "correct": false,
+          "feedback": "A new intercept changes the average, and the average is right. It never changes C."
+        }
+      ],
+      "hints": [
+        "Which predictor sorts people best when they are between 30 and 84 years old?",
+        "What do O/E and slope of 1.0 rule out?"
+      ],
+      "explanation": "C depends on how different the people are. A lower value in a narrower group is no sign of a worse model, as long as the risks are right. For the same reason, C statistics from studies with different ages cannot be compared directly.",
+      "review": "explainer#order",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Authors have 600 patients, 80 of them with the outcome. They draw 400 patients at random to develop a model and test it in the other 200. C is 0.82 in the first group and 0.73 in the second. What would you have advised?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Develop the model with all 600 and correct its optimism with the bootstrap",
+          "correct": true,
+          "feedback": "Yes. All patients help to develop the model, and the bootstrap still shows how much too good it looks."
+        },
+        {
+          "id": "b",
+          "text": "Draw the two groups again until the C statistics in both are close to each other",
+          "correct": false,
+          "feedback": "This selects a lucky draw. The model becomes no better, only its report."
+        },
+        {
+          "id": "c",
+          "text": "Use 300 patients for each group, so that the test is more precise",
+          "correct": false,
+          "feedback": "The test becomes more precise, and the model worse, because even fewer patients are left for its development."
+        },
+        {
+          "id": "d",
+          "text": "Report the 0.82 only, because more patients stand behind this number",
+          "correct": false,
+          "feedback": "This is the apparent performance, in the patients from whom the model has learnt. It is too good."
+        }
+      ],
+      "hints": [
+        "How many patients with the outcome are left for the development after the split?",
+        "Which method uses all patients for both tasks?"
+      ],
+      "explanation": "The split leaves about 53 patients with the outcome for the development and 27 for the test. The model gets worse, and the test is so imprecise that 0.73 could be 0.63 or 0.83. The bootstrap repeats the whole development many times and uses all patients. A real test would need other people, for example from later years.",
+      "review": "explainer#new",
+      "claims": [
+        "C13",
+        "C14"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G4",
+      "prompt": "A vaccination centre offers a blood test to people with a predicted risk of at least 25 per cent. How many unneeded tests does it accept for one that is needed?",
+      "answer": 3,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "slips": [
+        {
+          "value": 4,
+          "feedback": "Four people are tested in all: one who needs it and three who do not."
+        },
+        {
+          "value": 0.33,
+          "feedback": "These are the odds, 0.25 / 0.75. They say how much an unneeded test counts. Take one divided by this number."
+        },
+        {
+          "value": 25,
+          "feedback": "This is the threshold in per cent. Among 100 people with this risk, how many need the test and how many do not?"
+        }
+      ],
+      "hints": [
+        "Of 100 people with a risk of exactly 25 per cent, how many need the test?",
+        "Compare the 25 who need it with the 75 who do not."
+      ],
+      "explanation": "At a risk of 25 per cent, one of four people needs the test and three do not. The odds are 25 / 75 = 1/3, so an unneeded test counts a third as much as a needed one. Whoever accepts more unneeded tests has a lower threshold.",
+      "review": "explainer#use",
+      "claims": [
+        "C23"
+      ]
+    }
+  ]
+}

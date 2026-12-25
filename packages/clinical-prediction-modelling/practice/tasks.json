@@ -1,0 +1,215 @@
+{
+  "packages": [
+    "data.table",
+    "survival"
+  ],
+  "tasks": [
+    {
+      "chunk": "order-new",
+      "title": "Order in new people",
+      "goal": "G2",
+      "hints": [
+        "The step \"Order\" calculated C for the first period. Which column holds the risks, and which table the people of the later period?",
+        "A formula has the outcome before the sign ~ and what sorts the people behind it. For the second C, age takes the place of the risk."
+      ],
+      "checks": [
+        {
+          "label": "C of the model",
+          "value": "c_model",
+          "needs": "a number `c_model`, the C statistic of the risks in the table `new`",
+          "expected": 0.77375247483,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.785597,
+              "feedback": "This is C in the first period. The table has to be `new`."
+            },
+            {
+              "value": 0.572063,
+              "feedback": "Outcome and risk have changed places. The outcome stands before the sign ~."
+            }
+          ]
+        },
+        {
+          "label": "C of age alone",
+          "value": "c_age",
+          "needs": "a number `c_age`, the C statistic of `age` in the table `new`",
+          "expected": 0.760822588185,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.773752,
+              "feedback": "This is the model again. Put `age` in the place of the risk."
+            },
+            {
+              "value": 0.769898,
+              "feedback": "This is age in the first period. The table has to be `new`."
+            },
+            {
+              "value": 0.603898,
+              "feedback": "This is blood pressure alone. The question is about age."
+            }
+          ]
+        }
+      ],
+      "explanation": "The model sorts the new people almost as well as those from whom it has learnt: C is 0.774 (95% confidence interval 0.763 to 0.785), compared with 0.786. With 1,501 deaths for four coefficients, there was little optimism to lose.\n\nAge alone reaches 0.761, so the other three predictors add little to the order. This is common for mortality in people of very different ages. If you compare models, ask what age alone would do.",
+      "claims": [
+        "C4",
+        "C5",
+        "C12"
+      ]
+    },
+    {
+      "chunk": "age-groups",
+      "title": "Right for everyone?",
+      "goal": "G3",
+      "hints": [
+        "Which column says who has died, and which one holds the risks after the correction?",
+        "The sum of all risks in a group is the number of deaths that the model expects there. The groups go behind the last comma.",
+        "The step \"A new intercept\" ends with the same two sums for all people together. Take them over, and add the column with the age groups."
+      ],
+      "checks": [
+        {
+          "label": "O/E for ages 40 to 49",
+          "value": "by_age[age_group == \"40-49\", ratio]",
+          "needs": "a table `by_age` with the columns `age_group` and `ratio`",
+          "expected": 1.339116104,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": 1.07649,
+              "feedback": "This uses the risks before the correction. Take the column `corrected`."
+            },
+            {
+              "value": 0.746761,
+              "feedback": "Observed and expected have changed places. O/E is the observed number divided by the expected one."
+            }
+          ]
+        },
+        {
+          "label": "O/E for ages 60 to 69",
+          "value": "by_age[age_group == \"60-69\", ratio]",
+          "needs": "a table `by_age` with the columns `age_group` and `ratio`",
+          "expected": 0.917721098,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": 0.772025,
+              "feedback": "This uses the risks before the correction. Take the column `corrected`."
+            },
+            {
+              "value": 1.089656,
+              "feedback": "Observed and expected have changed places. O/E is the observed number divided by the expected one."
+            }
+          ]
+        }
+      ],
+      "explanation": "The new intercept repairs the average and lowers all risks alike. But mortality has not fallen alike at all ages. In people aged 40 to 49, 162 died and 121 are now expected: O/E is 1.34 (95% confidence interval 1.15 to 1.56). Before the correction, their risks were about right. At 60 to 69, the risks are still a little too high, 0.92 (0.85 to 0.99).\n\nAn update that is right for all people together can be wrong for a group. Here, it would help to estimate the coefficient of age again. For the decision at 20 per cent, the error in the youngest group matters little, because their risks lie far below the threshold.",
+      "claims": [
+        "C19",
+        "C32"
+      ]
+    },
+    {
+      "chunk": "use-corrected",
+      "title": "The corrected risks",
+      "goal": "G4",
+      "hints": [
+        "The step \"Use\" calculated the same three numbers for the published risks. Which column takes the place of `risk`?",
+        "The mean of a condition is the share of people for whom it is true. For the second blank, two conditions have to be true at once, joined by &.",
+        "Unneeded visits are all visits minus the needed ones. Each of them counts with the odds of the threshold."
+      ],
+      "checks": [
+        {
+          "label": "Net benefit with the corrected risks",
+          "value": "net_corrected",
+          "needs": "a number `net_corrected`, per 1,000 people",
+          "expected": 51.441058351,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 47.858099,
+              "feedback": "These are the risks before the correction. Take the column `corrected`."
+            },
+            {
+              "value": -101.582802,
+              "feedback": "Here, an unneeded visit counts as much as a needed one. Multiply the unneeded visits by `weight`."
+            },
+            {
+              "value": 61.642649,
+              "feedback": "The unneeded visits were multiplied by the threshold, 0.20. Its odds are the weight, 0.20 / 0.80 = 0.25."
+            },
+            {
+              "value": 25.828805,
+              "feedback": "All visits were multiplied by the weight. Only the unneeded ones count, so subtract the needed ones first."
+            },
+            {
+              "value": 38.881014,
+              "feedback": "The unneeded visits are still those of the published risks. Calculate them from `visits_corrected` and `needed_corrected`."
+            }
+          ]
+        }
+      ],
+      "explanation": "The net benefit rises from 47.9 to 51.4 per 1,000 people, a gain of 3.6 before rounding (95% confidence interval 1.7 to 5.5). With the corrected risks, 306 people are visited, 59 fewer than before. Nine of these 59 would have been needed, 50 not.\n\nThe gain is small, because most people have a risk far from 20 per cent, and a shift of all odds by a fifth moves only those close to the threshold to the other side. The intercept was estimated in the same people in whom it is judged. For one number and 12,699 people, this optimism is negligible.",
+      "claims": [
+        "C22",
+        "C24"
+      ]
+    },
+    {
+      "chunk": "small-new",
+      "title": "The small study in new people",
+      "goal": "G3",
+      "hints": [
+        "For the risks, the step \"New people\" is the pattern: the same function, another model, another table and a new column.",
+        "C needs concordance() with the outcome and the new column. The slope needs glm() with family = binomial and qlogis() of the new column, as in the step \"Size\".",
+        "Line 1 begins with everything[, small_risk := predict( and line 2 with c_small <- concordance(. For the slope, store the regression first, then take the coefficient behind the intercept."
+      ],
+      "checks": [
+        {
+          "label": "C of the small study",
+          "value": "c_small",
+          "needs": "a number `c_small`, the C statistic of the small model in the table `everything`",
+          "expected": 0.750797831,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.848635,
+              "feedback": "This is C in the 150 people of the small study. The risks have to be calculated for the table `everything`."
+            },
+            {
+              "value": 0.77335,
+              "feedback": "These are the risks of the first model, the one with four predictors. Use `small_model` for the prediction."
+            }
+          ]
+        },
+        {
+          "label": "Calibration slope of the small study",
+          "value": "slope_small",
+          "needs": "a number `slope_small`, the coefficient for the log odds of the risks",
+          "expected": 0.556453555,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 4.129166,
+              "feedback": "The regression used the risks themselves. Turn them into log odds with qlogis()."
+            },
+            {
+              "value": 0.951618,
+              "feedback": "These are the risks of the first model, the one with four predictors. Use `small_model` for the prediction."
+            },
+            {
+              "value": 1.0,
+              "feedback": "This is the slope in the 150 people of the small study, where it is always 1. Use the table `everything`."
+            }
+          ]
+        }
+      ],
+      "explanation": "C falls from 0.85 to 0.75 (95% confidence interval 0.74 to 0.76), below the model with four predictors and 8,070 people. The slope is 0.56 (0.52 to 0.59): the risks are far too extreme. In the tenth of people with the lowest risks, 0.3 per cent were predicted and 3.8 per cent died. In the highest tenth, 59 per cent were predicted and 44 per cent died. With 26 deaths for nine predictors, the model has learnt chance, and the apparent C hid it.\n\nWas this bad luck? In 400 other samples of 150 people, C fell in 98 per cent of them, and the slope was below 1 in 99 per cent. At the threshold of 20 per cent, the net benefit hardly suffers, 39 per 1,000 people compared with 41 for the first model, because the errors are small around this risk. At a threshold of 5 per cent, it is 98 compared with 108.",
+      "claims": [
+        "C11",
+        "C12"
+      ]
+    }
+  ]
+}
