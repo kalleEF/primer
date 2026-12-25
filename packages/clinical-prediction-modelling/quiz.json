@@ -47,7 +47,7 @@
       "set": "core",
       "type": "text",
       "goal": "G1",
-      "prompt": "A public health office has a model that predicts which families will miss the next vaccination. The strongest predictor is a move in the past year. A colleague says: \"So we should help families to stay where they live. The model shows that this raises vaccination.\" Answer in two to four sentences: what does the model show, what does it leave open, and what can the office do with it?",
+      "prompt": "A public health office has a model that predicts which families will miss the next vaccination. The strongest predictor is a move in the past year. A colleague says: \"So we should help families to stay where they live. The model shows that this raises vaccination.\" Answer in two to four sentences: what does the model show and what not, what else could explain that these families miss the vaccination, and how can the office use the model?",
       "rubric": [
         {
           "id": "r1",
@@ -239,7 +239,7 @@
       "set": "core",
       "type": "text",
       "goal": "G3",
-      "prompt": "A model predicts who will need care at home within two years. It was developed in a city with 20,000 people. In 900 people from rural districts, C is 0.78 (0.79 in the city), O/E is 0.60 and the calibration slope 1.0. A colleague wants to develop a new model from the 900 rural people. What do you advise, and why? Answer in two to four sentences.",
+      "prompt": "A model predicts who will need care at home within two years. It was developed in a city with 20,000 people. In 900 people from rural districts, C is 0.78 (0.79 in the city), O/E is 0.60 and the calibration slope 1.0. A colleague wants to develop a new model from the 900 rural people. Answer in two to four sentences: what do you advise, why, and what would you check afterwards?",
       "rubric": [
         {
           "id": "r1",
@@ -361,7 +361,7 @@
       "set": "core",
       "type": "text",
       "goal": "G4",
-      "prompt": "A company offers your hospital a model: \"Our artificial intelligence predicts falls with an AUC of 0.86, tested in 50,000 patients.\" Name three things that you want to know before you decide, and say for each one why. Two to four sentences are enough.",
+      "prompt": "A company offers your hospital a model: \"Our artificial intelligence predicts falls with an AUC of 0.86, tested in 50,000 patients.\" What do you want to know about the performance of the model before you decide, and why? Name three things in two to four sentences.",
       "rubric": [
         {
           "id": "r1",
@@ -375,7 +375,7 @@
         },
         {
           "id": "r3",
-          "criterion": "Asks in whom the model was tested: whether the patients took part in the development, and whether they come from a similar hospital and from recent years",
+          "criterion": "Asks whether the test applies here, for example whether the 50,000 patients took part in the development, how similar their hospital and years are, or how the model does in single groups",
           "points": 1
         }
       ],
@@ -543,7 +543,7 @@
         "How many patients with the outcome are left for the development after the split?",
         "Which method uses all patients for both tasks?"
       ],
-      "explanation": "The split leaves about 53 patients with the outcome for the development and 27 for the test. The model gets worse, and the test is so imprecise that 0.73 could be 0.63 or 0.83. The bootstrap repeats the whole development many times and uses all patients. A real test would need other people, for example from later years.",
+      "explanation": "The split leaves about 53 patients with the outcome for the development and 27 for the test. The model gets worse, and the test is so imprecise that 0.73 could just as well be 0.62 or 0.84. The bootstrap repeats the whole development many times and uses all patients. A real test would need other people, for example from later years.",
       "review": "explainer#new",
       "claims": [
         "C13",

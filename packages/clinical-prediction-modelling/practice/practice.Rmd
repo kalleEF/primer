@@ -66,6 +66,8 @@ Four predictors that every practice knows are enough for a start.
 # glm() with family = binomial is logistic regression. The outcome stands before ~, the predictors
 # after it.
 model <- glm(died ~ age + sex + systolic + hba1c, family = binomial, data = old)
+
+# The coefficients: by how much the log odds change for one unit more of a predictor
 coef(model)
 
 # The predicted risk of one person: a woman of 60 with 130 mm Hg and an HbA1c of 5.5 per cent.
@@ -82,7 +84,7 @@ Her risk is 11.5 per cent. The coefficients describe how the model weighs its pr
 
 ## Order {#order}
 
-Compare everybody who died with everybody who survived, in how many pairs is the risk of the first one higher?
+If you compare everybody who died with everybody who survived, in how many pairs does the person who died have the higher risk?
 
 ```{r order}
 # outer() compares each of the 1,501 people who died with each of the 6,569 others, almost ten
@@ -130,7 +132,7 @@ c(model = c_model, age = c_age)
 new[, .(observed = sum(died), expected = sum(risk), ratio = sum(died) / sum(risk))]
 
 # Spread: logistic regression of the outcome on the log odds of the predicted risk. qlogis() turns
-# a risk into log odds.
+# a risk into log odds, and confint.default() adds and subtracts 1.96 standard errors.
 new[, log_odds := qlogis(risk)]
 spread <- glm(died ~ log_odds, family = binomial, data = new)
 coef(spread)[["log_odds"]]
@@ -139,11 +141,12 @@ confint.default(spread)["log_odds", ]
 
 ```{r size-plot, fig.width=6, fig.height=5, fig.alt="Calibration plot for the later period. Ten points and a smooth curve show the observed share of deaths against the predicted risk. Up to a predicted risk of 10 per cent, both lie on the diagonal. Above it, they lie below the diagonal, by about 7 percentage points at a predicted risk of 21 per cent."}
 # Ten groups of equal size, from the lowest to the highest risks. rank() gives each person a place,
-# and cut() divides the places.
+# and cut() divides the places. keyby works like by and sorts the groups.
 new[, tenth := cut(rank(risk, ties.method = "first"), breaks = 10, labels = FALSE)]
 tenths <- new[, .(predicted = 100 * mean(risk), observed = 100 * mean(died)), keyby = tenth]
 
-# The points, the diagonal (dashed), and lowess(), a smooth curve through all people
+# The points, the diagonal (dashed), and lowess(), a smooth curve through all people. iter = 0 suits
+# an outcome of 0 and 1. par() sets the margins (mar) and turns the numbers upright (las).
 par(mar = c(4.5, 4.5, 1, 1), las = 1)
 plot(tenths$predicted, tenths$observed, pch = 19, xlim = c(0, 60), ylim = c(0, 60),
   xlab = "Predicted risk (per cent)", ylab = "Observed deaths (per cent)")
@@ -269,7 +272,7 @@ Write three or four sentences for a report on the first model (the one with four
 
 ## Your own data {#own-data}
 
-The script develops a model for a yes/no outcome in a table with one row per person. It corrects its performance with the bootstrap and draws a calibration plot from risks that people get from models which have not seen them.
+The script develops a model for a yes/no outcome in a table with one row per person. The outcome has to be known for everybody: if people were observed for different times, you need a survival model. The script corrects the performance with the bootstrap and draws a calibration plot from risks that people get from models which have not seen them.
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.alt="Calibration plot for your own data: ten groups of people, their observed share with the outcome against the predicted risk, a smooth curve, and the diagonal on which both agree."}
 # Tables, the C statistic, and four digits in the output
@@ -308,12 +311,23 @@ for (name in names(own)[sapply(own, is.character)]) {
 # own[age == 999, age := NA]
 # stopifnot() ends the script with the text in quotation marks if its condition is not met.
 stopifnot("The outcome has to be 1 or 0." = own$outcome %in% c(0, 1, NA))
+stopifnot("Each name in my_curves has to stand in my_predictors." = my_curves %in% my_predictors)
+
+# TRUE and FALSE become 1 and 0
+own[, outcome := as.numeric(outcome)]
 
 # Rows with a missing value leave the analysis. Compare both numbers of rows and the share with
 # the outcome. If many rows are lost, impute the values, for example with the R package mice.
 own[, .(rows = .N, share = mean(outcome, na.rm = TRUE))]
 own <- na.omit(own)
 own[, .(rows = .N, share = mean(outcome), with_outcome = sum(outcome))]
+stopifnot("Some people need the outcome, and some have to be without it." =
+  uniqueN(own$outcome) == 2)
+
+# The bootstrap can miss a category with few people. table() counts how often each word occurs.
+for (name in names(own)[sapply(own, is.character)]) {
+  stopifnot("Combine categories with fewer than 10 people." = table(own[[name]]) >= 10)
+}
 
 # The formula: predictors, and a square for each curve. I() protects the square, and paste0() puts
 # the text together. reformulate() turns the names into a formula. With recycle0 = TRUE, nothing
@@ -329,8 +343,8 @@ my_parameters <- length(coef(my_model)) - 1
 my_r2 <- 1 - exp((my_model$deviance - my_model$null.deviance) / nrow(own))
 my_parameters / ((0.9 - 1) * log(1 - my_r2 / 0.9))
 
-# Apparent performance: order (C) and use (net benefit per 1,000 people). In its own data, the
-# slope of a logistic model is always 1.
+# Apparent performance: order (C) and use (net benefit per 1,000 people). fitted() returns the risks
+# of the people from whom the model has learnt. In its own data, the slope is always 1.
 own[, risk := fitted(my_model)]
 my_weight <- my_threshold / (1 - my_threshold)
 apparent_c <- concordance(outcome ~ risk, data = own)$concordance
@@ -338,8 +352,8 @@ apparent_net <- 1000 * own[, mean((risk >= my_threshold) * (outcome - (1 - outco
 
 # The bootstrap: every repetition draws as many people as there are, with replacement, and develops
 # the model again. This takes about half a minute here. With a large file, start with 20
-# repetitions. A message on "new levels" or "contrasts" means that a rare category was not drawn:
-# combine it with another one.
+# repetitions. Warnings about probabilities of 0 or 1 are a sign of too few outcomes for so many
+# predictors.
 set.seed(2026)
 my_repetitions <- 200
 optimism <- data.table(number = 1:my_repetitions, c = 0, net = 0, slope = 0)
@@ -369,7 +383,8 @@ for (r in 1:my_repetitions) {
   set(optimism, i = r, j = c("c", "net", "slope"),
     value = list(c_drawn - c_tested, net_drawn - net_tested, 1 - slope_tested))
 
-  # People who were not drawn get a risk from a model that has not seen them
+  # People who were not drawn get a risk from a model that has not seen them. setdiff() lists the
+  # rows that are missing in the sample.
   not_drawn <- setdiff(1:nrow(own), rows)
   own[not_drawn, unseen_risk := unseen_risk + tested[not_drawn]]
   own[not_drawn, unseen_times := unseen_times + 1]
@@ -410,4 +425,4 @@ my_final <- glm(outcome ~ 1 + offset(score), family = binomial, data = own)
 c(coef(my_final), my_slope * coef(my_model)[-1])
 ```
 
-If your own cohort has later years or another place, keep them for a test, as you did above. For outcomes with incomplete follow-up, you need a survival model.
+If your own cohort has later years or another place, keep them for a test, as you did above.

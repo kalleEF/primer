@@ -10,7 +10,7 @@
 - **A new intercept repairs a model.** It repairs the average. The order stays, and single groups can still be wrong {C19 C32}. In the practice, people in their forties are such a group.
 - **The best threshold is found in the data.** Ask: "How many unneeded calls would you accept for one that is needed?" The answer comes from people who know benefit and harm {C23 C25}.
 - **Net benefit shows that the calls work.** It shows whether the right people are called. Whether a call prevents a readmission is a question for a trial.
-- **Machine learning needs other rules.** The questions on order, size, use and sample are the same {C30}. Flexible methods usually need more people.
+- **Machine learning needs other rules.** The questions on order, size, use and sample are the same {C30}. The more complex a model, the more outcomes it needs, because it otherwise learns chance {C11}.
 
 ## Other explanations
 
@@ -62,7 +62,7 @@ The objects follow each other: `old`, `new`, `model`, then the columns `risk`, `
 - **The expected deaths are exactly 1,980.** The intercept was estimated so that both sums agree. This proves nothing about single groups.
 - **A slope of 1.** The model was judged in its own data, where the slope of a logistic model is always 1.
 - **Other numbers in the small study.** `set.seed(42)` has to run directly before the draw. Without it, everybody gets other people.
-- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. `factor ... has new levels` or `contrasts`: a rare category was not drawn, so combine it with another one. A warning about fitted probabilities of 0 or 1: too many predictors for too few outcomes, or one category without any outcome. A corrected slope far below 0.9 is a result and no error.
+- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. A warning about fitted probabilities of 0 or 1: too many predictors for too few outcomes, or one category without any outcome. A corrected slope far below 0.9 is a result and no error.
 
 ## Limits
 

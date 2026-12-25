@@ -94,7 +94,7 @@ For 20 parameters and $R^2 = 0.1$: $n = 20 / (-0.1 \times \ln(1 - 0.111)) = 20 /
 
 **The people are different.** [External validation applies the finished model to other people: from later years, other places or other settings.]{C15} [For 104 models of cardiovascular disease, the median C fell from 0.76 to 0.64.]{C16} [The size of the risks changes as well, because university hospitals treat other patients than regional ones, and treatment improves.]{C17} [EuroSCORE, a model for deaths after heart surgery, kept its C between 2001 and 2011. Observed mortality fell from 4.1 to 2.8 per cent, and the predicted risk rose from 5.6 to 7.6.]{C18}
 
-**What helps.** [If the order is right and the size is wrong, update the model. A new intercept corrects the average. The slope corrects the spread. With enough people, estimate the coefficients again or add predictors.]{C19} In your hospital, a new intercept turns 5, 10, 25 and 50 per cent into 2.1, 4.4, 12.1 and 29.2, close to the observed 2.5, 5, 12.5 and 25.
+**What helps.** [If the order is right and the size is wrong, update the model. A new intercept corrects the average. The slope corrects the spread. With enough people, estimate the coefficients again or add predictors.]{C19} In your hospital, a new intercept multiplies all odds by 0.41, so that 75 readmissions are expected. 5, 10, 25 and 50 per cent become 2.1, 4.4, 12.1 and 29.2, close to the observed 2.5, 5, 12.5 and 25.
 
 :::check
 What happens to the C statistic when your hospital replaces the intercept? And why can the slope of 0.87 stay as it is?
@@ -150,4 +150,4 @@ One in 20, so 5 per cent. The two upper groups get a message, 300 patients. 50 o
 
 The director has looked at the order only. The size is wrong by a factor of two, and at a threshold of 20 per cent, the published model does more harm than good. Replace the intercept with the data of last year, call from 20 per cent, and check O/E each year.
 
-For a methods section: "We applied the published model to 1,000 patients discharged last year. It discriminated similarly (C 0.74) and overestimated the risk (observed/expected 0.50, calibration slope 0.87). We estimated a new intercept. At a threshold of 20 per cent, the net benefit rose from −12.5 to 6.3 per 1,000 patients." A real report also gives confidence intervals: with 75 readmissions, all these numbers are uncertain.
+For a methods section: "We applied the published model to 1,000 patients discharged last year. It discriminated similarly (C 0.74) and overestimated the risk (observed/expected 0.50, calibration slope 0.87). We estimated a new intercept. At a threshold of 20 per cent, the net benefit rose from −12.5 to 6.3 per 1,000 patients." A real report also gives confidence intervals: with 75 readmissions, all these numbers are uncertain. The new intercept was judged in the patients from whom it comes, so the next year is its first real test.

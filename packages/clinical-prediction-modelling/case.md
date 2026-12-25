@@ -41,7 +41,7 @@ They worked with a threshold of about 15 per cent without knowing it. A risk tha
 
 ## Use {#use}
 
-[At a threshold of 20 per cent, QRISK2 did as well in men as a formula that finds five more cases per 1,000 than Framingham, without a single additional unnecessary treatment.]{C39} This is the difference between the two net benefits, 5 per 1,000 people. [In women, it was two more cases per 1,000 than without any formula. Framingham had no benefit there.]{C39}
+[At a threshold of 20 per cent, QRISK2 did as well in men as a formula that finds five more cases per 1,000 than Framingham, without a single additional unnecessary treatment.]{C39} This is the difference between the two net benefits, 5 per 1,000 people. A case is found if this person is offered a statin. How many events the statin prevents is another question. [In women, it was two more cases per 1,000 than without any formula. Framingham had no benefit there.]{C39}
 
 :::check
 At 20 per cent, how many unnecessary treatments count as much as one case that is found? Express the five cases in this way.
