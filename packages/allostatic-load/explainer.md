@@ -130,7 +130,7 @@ Do all biomarkers measure the same thing? [An analysis of 23 biomarkers found on
 
 **What about treatment?** A tablet lowers a value and leaves the history. [Some studies count treated people as high risk, some give half a point, some add a constant to the value, and some use the measured value.]{C20} If one group is treated more often, this choice moves the gap between groups.
 
-**What about missing values?** [In one British study, a missing biomarker counted as no risk, which can make scores too low.]{C29} [A Scottish study estimated missing biomarkers from the other variables (multiple imputation).]{C65} The practice leaves these people out, which is enough if they resemble the others.
+**What about missing values?** [In one British study, a missing biomarker counted as no risk, which can make scores too low.]{C29} [A Scottish study estimated missing biomarkers from the other variables (multiple imputation).]{C65} The practice leaves out people with gaps, which is enough if they resemble the others.
 
 :::check
 A team asks whether the signs of wear differ between income groups and between women and men in one German health survey. Which biomarkers, rule and cut-offs would you choose, and how do treated people and missing values count? Write the sentences for the methods section.
