@@ -109,7 +109,7 @@ Childhood poverty and genetic risk, if their influence on the symptoms stays the
 
 ## Years that hit every town {#years}
 
-Suppose e-bikes spread, and every town has 3 more injured cyclists per 10,000 each year. The deviations of the injured are now −1 and 1 in B, 1 and −1 in C. The products add up to 2 − 4 = −2, and the estimate is −2 / 10 = −0.2, although the lanes work as before. Lanes and e-bikes grow over the same years, so the lanes get the blame.
+Suppose e-bikes spread, and every town has 3 more injured cyclists per 10,000 with each year. The deviations of the injured are −1 and 1 in B, 1 and −1 in C. The products add up to 2 − 4 = −2, and the estimate is −2 / 10 = −0.2, although the lanes work as before. Lanes and e-bikes grow over the same years, so the lanes get the blame.
 
 A second set of fixed effects solves this, one for each year:
 
