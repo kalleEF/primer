@@ -18,14 +18,14 @@
 - **The photograph with the tallest child.** Heights are given relative to the shortest and the tallest child in each photograph. If the tallest child stays at home, all others seem taller, although nobody has grown.
 - **The thermometer in the city.** One thermometer per city says something about the city and little about a shady courtyard. This stands for the size of the areas and for the postcodes in Munich {C39 C64}.
 - **GISD or GIMD?** For the GISD: social position only, a score for every year, open data, a public recipe {C15 C16 C50}. For the GIMD: it covers further burdens of a place, such as security, environment and public revenue {C17}. Studies use its editions for 2010 and 2015, and the data come from the authors {C67}. The authors of the GISD see its strength in explaining health, and that of wider indices in showing the need for care {C68}. Neither contains a health domain. Ask first what the number stands for in the study.
-- **Which scale?** The table of the explainer names the price of each {C6 C7 C8}. Ask what the reader needs: distances, fixed ends or only the order. A logarithm or a cap is often the better answer to a single extreme value.
+- **Which scale?** Z-scores give extreme values more influence, 0 to 1 lets the lowest and the highest value set the scale, and ranks lose the distances {C6 C7 C8}. Ask what the reader needs: distances, fixed ends or only the order. A logarithm or a cap is often the better answer to a single extreme value.
 - **Both sides on the health domain.** For removing it: the reasoning is clean {C31}, Mohammed and colleagues advise it {C32}, and the documents of the English and the Welsh index describe how to do it {C77 C69}. Against: the full index is comparable with other studies, and Bradford and colleagues found almost the same results without the domain {C33}. In between: Adams and White saw hardly any change in England and still prefer to leave the domain out {C85}. In Wales, the odds ratio changed from 1.93 to 1.88 {C76}. Mohammed and colleagues consider this relevant. If you call it small, say that this is your reading.
 
 ## Toy example
 
 The state contains the unemployment of the five districts in per cent (`port`, `city`, `rural`, `town`, `suburb`) and `times`, the weight of unemployment. The values are the five scores and `reach`, the share of all unemployed people in the district with the highest score. Certificates and incomes stay fixed.
 
-1. Another weight: with a fourfold weight, the big city (0.533) passes the rural district (0.467).
+1. Another weight: with the weight 4, the big city (0.533) passes the rural district (0.467).
 2. A new extreme: unemployment of 22 per cent in the port city lowers the score of the big city from 0.467 to 0.367, although nothing has changed there. Step 6 of the script compares the three scales.
 3. Better everywhere: half the unemployment in all districts leaves all scores as they are.
 4. Places and people: the port city holds 19.4 per cent of all unemployed people, the big city 58.
@@ -36,7 +36,7 @@ If the learner is stuck with the second task under "Your turn", ask what happens
 
 - **What the learner calculates.** 0.73 − 0.29 = 0.44, times 7.2 years gives 3.2, compared with 3.5 in study B. The rest comes from different releases and years, and from a gradient that is not exactly a line.
 - **Study A resembles the slope index of inequality.** The slope index uses ranks from 0 to 1 in place of scores. Name the follow-up topic.
-- **The trend.** The score cannot separate the two developments in the answer. The practice looks at unemployment.
+- **The trend.** The score cannot separate two developments: one unit stands for larger differences than before, or the same difference matters more. The practice looks at unemployment.
 - **What is contested.** Whether 7.2 or 3.5 years should stand in a headline. Both are right for their distance {C41 C44}.
 
 ## Quiz
@@ -66,5 +66,4 @@ The objects follow each other: `districts`, `aligned`, `long`, `domains`, `index
 
 - The package recommends no index and no scale. It gives points to decide by, and the arguments on each side.
 - The practice simplifies the GISD. It uses equal weights within the domains and leaves out the adjustment for eastern Germany, which second_route.R adds.
-- Multilevel models, spatial statistics and measures of inequality across areas are outside the scope. Answer briefly and name the follow-up topic.
-- The English documents were read in part, Townsend's article of 1987 not at all.
+- If a topic is outside the scope, answer briefly and name the follow-up topic.

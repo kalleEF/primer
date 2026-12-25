@@ -53,7 +53,7 @@ aligned
 
 ## One scale {#scale}
 
-Per cent and logarithms of euros cannot be added. The z-score measures each value as distance from the mean, in standard deviations. It keeps the distances between the districts and gives every indicator the same spread. The finished domains then run from 0 to 1, so that each has the weight of one third.
+Per cent and logarithms of euros cannot be added. The z-score measures each value as distance from the mean, in standard deviations. It keeps the distances between the districts and gives every indicator the same spread.
 
 ```{r scale}
 # melt() puts the nine columns below each other: one row per district and indicator
@@ -98,7 +98,7 @@ domains[, score := (mean_z - min(mean_z)) / (max(mean_z) - min(mean_z)), by = do
 domains[district %in% c("01002", "07235")]
 ```
 
-Kiel has 0.66 in employment, so it lies two thirds of the way from the least to the most deprived district. Trier-Saarburg has 0.81, although few people there are unemployed: [the rate of employees leaves out residents who work abroad, and Luxembourg is near.]{.C86}
+Kiel has 0.66 in employment, so it lies two thirds of the way from the least to the most deprived district. Trier-Saarburg has 0.81, although few people there are unemployed: [the rate of employees leaves out residents who work abroad, and earnings at the place of work are the second lowest.]{.C86} The published index puts it into fifth 5, so look at the indicators before you interpret a single district.
 
 ```{r index}
 # Equal weights between the domains: add the three scores of each district
@@ -120,9 +120,11 @@ index <- merge(index, districts[, .(district, name, state, gisd_score, gisd_fift
 index[order(-score), .(name, state, score, fifth, gisd_score)][c(1:5, 396:400)]
 ```
 
-The five most deprived districts are western cities that have lost much of their old industry. [The authors of the GISD also name such regions, for example the Ruhr area.]{.C63} The five least deprived ones lie in Bavaria.
+The five most deprived districts are western cities that have lost much of their old industry. The five least deprived ones lie in Bavaria.
 
 ## Compare with the published index {#compare}
+
+The correlation will be 0.98. How many of the 400 districts will change their fifth?
 
 ```{r compare}
 # Correlation of both scores, and the number of districts in the same fifth
@@ -132,7 +134,7 @@ index[, .(correlation = cor(score, gisd_score), same_fifth = sum(fifth == gisd_f
 index[, table(own = fifth, published = gisd_fifth)]
 ```
 
-The correlation is 0.98, and still 84 districts, about one in five, lie in a neighbouring fifth.
+About one in five districts, 84, lie in a neighbouring fifth, because scores near the cut-offs are almost equal.
 
 ```{r ranks, fig.width=5, fig.height=5, fig.alt="Ranks of 400 districts in your index on the horizontal axis and in the published index on the vertical axis. The points follow the diagonal. Districts in eastern Germany, drawn as filled triangles, lie mostly above it, so the published index ranks them as more deprived."}
 # Ranks from 1 for the least to 400 for the most deprived district, the reverse of the English
@@ -158,7 +160,7 @@ legend("topleft", legend = c("East", "West"), pch = c(17, 1), col = c("black", "
 index[, .(districts = .N, change = mean(published_rank - own_rank)), keyby = east]
 ```
 
-On average, the published index ranks the 76 eastern districts 24 places closer to the most deprived end. [In eastern Germany, few employees lack vocational training, for historical reasons. The GISD therefore adds the mean difference between west and east to the eastern values.]{.C51} With this step, 332 districts lie in the same fifth. The rest comes from the weights within the domains. The code stands in `second_route.R`, which "Save a copy for RStudio" includes. The step contains a judgement: it assumes that this difference says nothing about deprivation.
+On average, the published index ranks the 76 eastern districts 24 places closer to the most deprived end. [Few employees there lack vocational training, for historical reasons, so the GISD adds the mean difference to the west.]{.C51} With this step, 332 districts lie in the same fifth. The rest comes from the weights within the domains. The code stands in `second_route.R`, which "Save a copy for RStudio" includes. The step contains a judgement: it assumes that this difference says nothing about deprivation.
 
 ## Weights from the data {#pca}
 
@@ -217,11 +219,14 @@ The real-world example leaves a question open: have the districts moved further 
 districts[, .(less_unemployment = sum(unemployment < unemployment_2005),
   higher_score = sum(gisd_score > gisd_score_2005))]
 
-# Standard deviation of unemployment across the districts in both years
-districts[, .(spread_2005 = sd(unemployment_2005), spread_2022 = sd(unemployment))]
+# Standard deviation of unemployment across the districts in both years, in percentage points, and
+# relative to the mean of the districts
+districts[, .(spread_2005 = sd(unemployment_2005), spread_2022 = sd(unemployment),
+  relative_2005 = sd(unemployment_2005) / mean(unemployment_2005),
+  relative_2022 = sd(unemployment) / mean(unemployment))]
 ```
 
-Unemployment fell in all 400 districts, and in 159 of them the score rose. Both are true, because the score compares the districts of one year. In percentage points, the districts have moved closer together. Relative to the mean, the spread is almost the same as before (0.41 and 0.40). So unemployment does not support the explanation that the districts have moved further apart. The other eight need the same check.
+Unemployment fell in all 400 districts, and in 159 of them the score rose. Both are true, because the score compares the districts of one year. In percentage points, the districts have moved closer together. Relative to the mean, the spread is almost the same as before. So unemployment does not support the explanation that the districts have moved further apart. The other eight need the same check.
 
 ## Tasks {#tasks}
 
@@ -301,7 +306,7 @@ A possible answer: "We used z-scores to keep the distances between the districts
 
 The script links the GISD of 2022 to any table with a column for the district, one row per person or per district. [The Robert Koch Institute offers other years and municipalities](https://github.com/robert-koch-institut/German_Index_of_Socioeconomic_Deprivation_GISD) in the file `GISD_Bund.tsv`, and three lines of the script read it. Leave `GISD_Bundesland.tsv` aside: [the scores in this file cannot be compared between states.]{.C74} For England, take file 7 of [the release of 2025](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025). [There, tenth 1 is the most deprived]{.C53}, and four lines of the script turn it round.
 
-As delivered, the outcome is unemployment. The strong gradient that you see is partly built in, because unemployment is one of the nine indicators. Check whether your own outcome is an indicator as well.
+As delivered, the outcome is unemployment, one of the nine indicators, so a part of the strong gradient is built in. Check whether your own outcome is an indicator as well.
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.width=6, fig.height=5, fig.alt="One point per district: the deprivation score on the horizontal axis, the mean of the outcome on the vertical axis, and a straight line through the points."}
 # Tables

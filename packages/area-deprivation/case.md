@@ -28,7 +28,7 @@ Study B found 3.5 years, so the two studies roughly agree: one gradient over two
 ![A straight line falls from the score 0 to the score 1 by 7.2 years. A shorter stretch between the scores 0.29 and 0.73, the means of the outer fifths, covers 3.2 years.](figures/gradient.svg)
 :::
 
-[The authors of study A name this effect themselves.]{C44} Their number describes the ends of the scale, where a single district lies on each side. The number of study B describes two groups of 80 districts, although not the ends. A report can use either one if it says which distance is meant.
+[The authors of study A name this effect themselves.]{C44} Their number describes the ends of the scale, where a single district lies on each side. The number of study B describes two groups of 80 districts. A report can use either one if it says which distance is meant.
 
 ## From districts to people {#people}
 
@@ -40,7 +40,7 @@ Study A compares districts: "On a straight line through the 400 districts, the l
 Study C supports a sentence on incomes: "The life expectancy of men with less than 60 per cent of the median income is 8.6 years lower than that of men with at least 150 per cent." This number is less certain, because it rests on a sample. [In such a survey, people in poor health stop taking part more often, so their deaths can be missed.]{C81}
 :::
 
-So only study C answers the question of the first line, for men with low incomes. For studies A and B, it has to ask: how much lower is the life expectancy of men in deprived districts?
+So only study C answers the question of the first line, for men with low incomes. Studies A and B answer another one: how much lower is it in deprived districts?
 
 [The authors of study A set this limit as well: their results describe places and allow no conclusions about individuals or causes.]{C47}
 
@@ -56,7 +56,7 @@ Studies B and C both compare groups, and the gaps between income groups are at l
 1. The districts have moved further apart in unemployment, education and incomes. One unit of the score then stands for a larger difference than before.
 2. The same difference in deprivation goes along with a larger difference in life expectancy than before.
 
-The score cannot tell the two apart. For that, one has to look at the indicators themselves. In the R practice, you will do so for unemployment.
+The score cannot tell the two apart. For that, look at the indicators themselves, as in the R practice.
 :::
 
 ## What the studies support {#limits}
@@ -76,8 +76,8 @@ The score cannot tell the two apart. For that, one has to look at the indicators
 Try them on an invented sentence: "By the English index, emergency admissions of children are twice as common in the most deprived tenth of neighbourhoods as in the least deprived tenth, and the gap has grown since 2019. Parents with low incomes should therefore receive advice."
 +++
 1. The sentence compares places, and its conclusion speaks about people. Many families in these neighbourhoods do not have low incomes, and many with low incomes live elsewhere. The data support a measure for the neighbourhoods.
-2. The distance runs between the outer tenths.
-3. [The releases form no time series.]{C23} Each one sorts the neighbourhoods anew, so the tenths of 2019 and 2025 can contain different places.
+2. The distance runs between the outer tenths, which usually makes a gap wider than between fifths.
+3. [The releases form no time series: the one of 2025 has other indicators and boundaries.]{C23} Each sorts the neighbourhoods anew, so the outer tenths of 2019 and 2025 can contain different places. To test the claim, follow the places of one release.
 4. [The health domain counts emergency admissions]{C19}, so a second analysis has to leave it out.
 :::
 

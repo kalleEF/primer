@@ -74,6 +74,8 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .values th { font-weight: 600; }
 .values thead th { color: var(--ink-soft); font-weight: 400; }
 .values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Names of cases may need two lines in a narrow window */
+.values thead .number { white-space: normal; }
 .key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
 .key.other { border: 2px solid var(--other); background: var(--paper); }
@@ -213,7 +215,8 @@ const EXPERIMENTS = [
     correct: 0,
     button: "Count unemployment four times",
     before: { now: rates(12, 8, 4, 6, 2) },
-    after: { now: rates(12, 8, 4, 6, 2, 4), other: rates(12, 8, 4, 6, 2), labels: ["Four times", "Once"] },
+    // Here, the two sides are two weights, so another weight belongs to one side only
+    after: { now: rates(12, 8, 4, 6, 2, 4), other: rates(12, 8, 4, 6, 2), labels: ["Weight 4", "Weight 1"], compares: "times" },
     explanation: [
       "The big city rises from 0.467 to 0.533 and moves up to rank 2. The rural district falls from 0.733 to 0.467, because low incomes and missing certificates now count less, and its unemployment is low.",
       "Both rankings describe the same data. Whoever sets the weights decides which problem comes first, so a report names the weights and tests others.",
@@ -293,11 +296,12 @@ const CHALLENGES = [
 /* The share stays open until the learner has predicted it in experiment 4 */
 const shareIsOpen = () => !progress[3].tried && current !== LAST;
 const share = (value) => (shareIsOpen() ? "open" : `${value.toFixed(1)}%`);
-/* The weight of unemployment, in words */
-const often = (times) => (times === 0 ? "not at all" : times === 1 ? "once, like the others" : `${String(Number(times.toFixed(2)))} times`);
+/* The weight of unemployment beside those of the others */
+const weight = (times) => String(Number(times.toFixed(2)));
+const often = (times) => (times === 1 ? "1, like the others" : `${weight(times)} (the others have 1)`);
 
 /* The state in words. A tick says with which state a challenge was solved. */
-const inWords = (state) => `${KEYS.map((key) => Number(state[key].toFixed(1))).slice(0, -1).join(", ")} and ${Number(state.suburb.toFixed(1))} per cent, counted ${often(state.times).replace(", like the others", "")}`;
+const inWords = (state) => `${KEYS.map((key) => Number(state[key].toFixed(1))).slice(0, -1).join(", ")} and ${Number(state.suburb.toFixed(1))} per cent, with the weight ${weight(state.times)}`;
 
 /* Rows of the table: key in the model, name, meaning, optional format */
 const ROWS = [
@@ -314,7 +318,8 @@ const WATCHED = [["port", "city"], ["city", "rural"], ["city"], ["port", "city"]
 const LIVE = { includes: (key) => (WATCHED[current] ?? []).includes(key) };
 
 function buildControls() {
-  document.getElementById("times").addEventListener("input", (event) => change({ times: Number(event.target.value) }));
+  // The weight decides how the index is calculated, so it changes on both sides
+  document.getElementById("times").addEventListener("input", (event) => (view.compares === "times" ? change : changeBoth)({ times: Number(event.target.value) }));
   document.getElementById("inputs").replaceChildren(...KEYS.map((key) =>
     element("label", {}, NAMES[key], element("input", {
       id: `rate-${key}`, type: "number", min: 0, max: 100, step: 1,

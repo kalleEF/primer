@@ -2726,7 +2726,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "Q7, new first sentence. It solves the earlier point, because the two groups are named. But it now contains the sentence that the learner is asked to write, almost word for word: the model answer only adds 'who live'. Two of the five points can be copied, and they stand for the skill of goal G4, to correct a sentence that goes too far. Solution: give the result as numbers, for example a small table with 6 and 3 admissions per 1,000 children in the most and in the least deprived fifth of 400 districts. The groups are then named, and the learner has to find the words.",
-      "resolution": "",
+      "resolution": "Changed. The prompt gives numbers: 40 of 10,000 children a year in the most deprived fifth of the districts, 20 in the least deprived. The learner has to find the words.",
       "settled": false
     },
     {
@@ -2736,7 +2736,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Section 'Building an index step by step', new first sentence: 'Which of these invented districts is the most deprived?' The explainer never answers it. The example gives the score of the big city (0.467) and the check that of the rural district (0.733), so the rural district seems to come first. By the recipe of the text, it is the port city with (1 + 0.8 + 0.9) / 3 = 0.9, and the learner sees this only on the first tab of the toy example. A question that opens a section should be closed there, all the more because the answer is instructive: the port city leads in one of the three indicators only. Solution: one sentence at the end of the answer, for example 'The port city has the highest score, 0.9, although it leads in unemployment only.'",
-      "resolution": "",
+      "resolution": "Changed. The answer of the check ends with 'The port city comes first with 0.900, high in all three.'",
       "settled": false
     },
     {
@@ -2746,7 +2746,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "The four jobs of the number, and step 1 of 'Choosing an index'. (1) The new job 'Signpost to the highest need' says only 'This also needs numbers of people.' It has neither an example nor a reason, and its meaning becomes clear only in experiment 4 and in Q4, where the most deprived place holds few of the people concerned. Solution: 'as for the check-ups above. A score does not say how many people in need live there, so the decision also needs their number.' (2) Step 1 says that the job decides about the level and gives a rule for two of the four jobs. For the covariate, the former sentence ('The rules of a stand-in apply') was cut in this version. For the signpost, the rule stands only in the explanation of Q14: the level of the data should fit the level of the decision. This matters for goal G3, because many studies use an index to adjust a model. Solution: 'the smallest areas for a stand-in or a covariate, the area in which it works for a feature of the place, and the level of the decision for a signpost'.",
-      "resolution": "",
+      "resolution": "Changed. (1) 'This also needs the number of people concerned, which no score contains.' (2) The step now gives a rule for three jobs and the stand-in ('for a stand-in or covariate the smallest areas, for a feature of the place the area in which it works, and for a signpost the level of the decision') and one for the GISD: 'take the municipality, or the district (Kreis) if the data contain no more'. The one in four people who would move come 'partly because the cut-offs differ'. C82 says how large this part is: 6 of the 24 points live in independent cities, whose data are the same on both levels. I get 6.4.",
       "settled": false
     },
     {
@@ -2756,7 +2756,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Box 'Does the health domain matter? Three studies', new second point. For Wales and Scotland, the box gives the position of the authors. For Adams and White, it gives only the result, hardly any change in two health measures. Between the other two points, this sounds like a vote for keeping the domain. The note of C85 and tutor.md say otherwise: the authors prefer to leave the domain out, and other measures of health may give other results. A learner who looks for a reference for a methods section could cite the study for the wrong side. package.json also promises the positions of three studies. Solution: 'In England, Adams and White found hardly any change for two health measures from the census, and still prefer to leave the domain out.'",
-      "resolution": "",
+      "resolution": "Changed. The box adds 'Their abstract still calls leaving it out probably the best practice', and C85 has the sentence with the note that the article was read as abstract. The feedback of Q9 names England beside Scotland.",
       "settled": false
     },
     {
@@ -2766,7 +2766,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Over time', new sentence: relative to the mean, the spread is almost the same as before, '0.41 and 0.40'. No output shows these numbers, and the text does not say how to get them. I first divided the printed standard deviations (3.538 and 1.695) by the two rates that stand above the step, 8.9 and 4.6, and got 0.40 and 0.37, which looks like a fall. The numbers of the text are right, but they need the unweighted means of the 400 districts, 8.60 and 4.21. A learner who checks the text will look for a mistake of their own. Solution: calculate them in the step, for example with relative_2005 = sd(unemployment_2005) / mean(unemployment_2005), and the same for 2022.",
-      "resolution": "",
+      "resolution": "Changed. The step now calculates both relative spreads, so the output shows 0.41 and 0.40, and the text no longer repeats them.",
       "settled": false
     },
     {
@@ -2776,7 +2776,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Last check, third point of the answer: each release sorts the neighbourhoods anew, so the tenths of 2019 and 2025 can contain different places. The answer stops there. What follows for the claim that the gap has grown? Is it wrong, open, or right on a condition? The section 'The trend' accepts growing gaps for an index that is rescaled every year, so the answer should name the consequence here. Solution: one more sentence, such as 'So a growing gap can come from other places in the outer tenths. To test it, follow the neighbourhoods of one release.'",
-      "resolution": "",
+      "resolution": "Changed. Answer 3 names the other indicators and boundaries of the release of 2025, says that the outer tenths can contain different places, and ends with 'To test the claim, follow the places of one release.' Answer 2 says that a gap between the outer tenths is usually wider than one between fifths. C23 has the reasons from paragraphs 3.4.2 and 3.4.3 of the research report, which I read: 55 indicators in place of 39, another method for small numbers, boundaries of 2021 in place of 2011.",
       "settled": false
     },
     {
@@ -2786,7 +2786,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "The weight of unemployment has several names. The slider says 'Weight of unemployment: once, like the others', 'not at all' or '2.5 times', which does not fit the word weight. The legend and the table of experiment 1 say only 'Once' and 'Four times', so the line above the figure reads 'Four times: Score of the big city: 0.533' and can be taken for four times the score. After I had changed a value, the pair was 'Once' and 'Your setting', and nothing named what counts once. Solution: one form in all places, 'Weight 1' and 'Weight 4', and for the slider 'Weight of unemployment: 4 (the others have 1)'.",
-      "resolution": "",
+      "resolution": "Changed. One form in all places: the legend, the line above the figure and the table say 'Weight 1' and 'Weight 4', the slider says 'Weight of unemployment: 4 (the others have 1)'. In the other experiments, the weight now changes both sides, so 'Before' and 'After' stay comparable.",
       "settled": false
     },
     {
@@ -2796,7 +2796,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Four small wordings. (1) Section on weights: 'dimensions' was cut after 'domains', and the next point still says 'A dimension with many indicators'. Better: 'A domain with many indicators'. (2) Step 1 of the recipe says that a value should mean the same everywhere, and then that few employees in eastern Germany lack vocational training. The sentence stops before its point. Better with the addition 'so a low share there is no sign of little deprivation'. (3) First section: 'linked with health at an equal social position of the individuals' needs a second reading. Better: 'among people of the same social position'. (4) 'From places to people': the abbreviation MAUP stands behind the underestimated inequalities, as if it meant this. C29 is more exact: the term stands for results that depend on the size of the areas.",
-      "resolution": "",
+      "resolution": "Changed. 'A domain with many indicators', 'among people of the same social position', and 'a part of the modifiable areal unit problem (MAUP)'. The sentence on eastern Germany ends with 'whatever the deprivation'. The pitfall has two sentences again.",
       "settled": false
     },
     {
@@ -2806,7 +2806,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Q7, new prompt: its first sentence says that children in the most deprived fifth of the districts are admitted twice as often as those in the least deprived fifth. The model answer asks for nearly the same words. So the learner can copy the sentence from the prompt and mark two of the five points, in the only question of the main quiz in which a sentence has to be corrected, the second half of G4. Solution: give the result as numbers, for example 'In the most deprived fifth of 400 districts, 40 of 10,000 children a year are admitted to hospital with asthma, in the least deprived fifth 20.' Then the learner has to find the words.",
-      "resolution": "",
+      "resolution": "Changed. The prompt gives numbers: 40 of 10,000 children a year in the most deprived fifth of the districts, 20 in the least deprived. The learner has to find the words.",
       "settled": false
     },
     {
@@ -2816,7 +2816,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "#choosing, point 1: 'the district can replace the municipality' and 'one in four people would move to another of the published fifths' pull in opposite directions. The learner hears neither why so many move although the municipalities of a district hardly differ, nor what to do. The correlation of 0.97, which made the first half plausible, has been cut. A part of the change comes from the cut-offs: each level has its own published fifths, and with fifths of the population only 16 to 17 per cent move (note of C82). This is the choice that G3 asks for. Solution: '... to another of the published fifths, partly because each level has its own cut-offs. So name the level, and test the other one', which is also the advice in the explanation of Q8.",
-      "resolution": "",
+      "resolution": "Changed. The step now gives a rule for three jobs and the stand-in ('for a stand-in or covariate the smallest areas, for a feature of the place the area in which it works, and for a signpost the level of the decision') and one for the GISD: 'take the municipality, or the district (Kreis) if the data contain no more'. The one in four people who would move come 'partly because the cut-offs differ'. C82 says how large this part is: 6 of the 24 points live in independent cities, whose data are the same on both levels. I get 6.4.",
       "settled": false
     },
     {
@@ -2826,7 +2826,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "#compare: the result that teaches most in this practice, a correlation of 0.98 and still 84 districts in another fifth, has lost the guess before it, and no text gives the reason for it. The reason stood in #reading of the explainer, where the sentence on areas close to a cut-off has been cut as well; C25 is now linked only below task 1, whose text does not mention it. tutor.md lists exactly this misunderstanding. In my run, the last district of a fifth and the first of the next differ by about 0.001 in the score or less, and 59 of the 84 districts lie within 20 ranks of a cut-off. Solution: ask before the step 'The correlation will be 0.98. How many of the 400 districts will still lie in another fifth?', and add behind the result 'because the cut-offs run between districts with almost the same score'.",
-      "resolution": "",
+      "resolution": "Changed. A question before the step asks for a guess, and the text behind the result gives the reason: 'because scores near the cut-offs are almost equal'. The explanation of the first task says that 39 of the 50 districts lie within 20 ranks of a cut-off, where the fifth is uncertain in any case (C25). I get 59 of 84 and 39 of 50.",
       "settled": false
     },
     {
@@ -2836,7 +2836,7 @@
       "criterion": "transfer",
       "severity": "minor",
       "finding": "#index, new sentence on Trier-Saarburg: it shows well how an indicator can mislead, and it stops before the consequence. The published index puts this district into the most deprived fifth as well (score 0.67, rank 333 of 400 in the file of the practice), although it has less unemployment than 362 districts and a higher household income than 288. The learner uses the GISD in research and can take the problem for a flaw of the simplified recipe. Solution: one sentence after the next output, such as 'The published GISD also places it in fifth 5, so look at the indicators before you interpret a single district.'",
-      "resolution": "",
+      "resolution": "Changed. The text names both reasons, 'and earnings at the place of work are the second lowest', and the consequence: 'The published index puts it into fifth 5, so look at the indicators before you interpret a single district.' C86 has the earnings as well.",
       "settled": false
     },
     {
@@ -2846,7 +2846,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "#building opens with a good question, which of the five districts is the most deprived, and never answers it. The example and the check give 0.467 for the big city and 0.733 for the rural district. The port city, which comes first with 0.900, gets no score before the first tab of the toy example, and nothing says so. After the check, the learner can take the rural district for the answer. Solution: one sentence behind the check, such as 'The port city comes first with 0.900: it is high in all three indicators.'",
-      "resolution": "",
+      "resolution": "Changed. The answer of the check ends with 'The port city comes first with 0.900, high in all three.'",
       "settled": false
     },
     {
@@ -2856,7 +2856,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "#choosing, box on the health domain: the text above says that studies disagree, and the box promises three. For England it gives only a result (hardly any change) and leaves out what the authors advise. The briefing and the note of C85 have it: they still prefer to leave the domain out. Without this half, the learner counts the study among those who call the risk negligible and loses a good argument for a reviewer. The feedback of Q9, a question about England, still names Wales and Scotland only. Solution: add 'They still advise leaving it out' to the box, and name the study in the feedback of Q9.",
-      "resolution": "",
+      "resolution": "Changed. The box adds 'Their abstract still calls leaving it out probably the best practice', and C85 has the sentence with the note that the article was read as abstract. The feedback of Q9 names England beside Scotland.",
       "settled": false
     },
     {
@@ -2866,7 +2866,7 @@
       "criterion": "transfer",
       "severity": "minor",
       "finding": "Explainer, #summary: the last line has been cut. It asked the learner to take the methods section of their last paper with an index and to look for the missing points. It was the only place where this learner, who uses both indices in research, held the five points against own work, and the page now ends with a bare list. Solution: bring back one line, such as 'Which of the five points is missing in your last paper with an index?', here or behind Q8.",
-      "resolution": "",
+      "resolution": "Changed. The question stands behind Q8, whose explanation ends with 'which of the five points under \"What a report needs\" is missing in your last paper with an index?' The learner has just written such a section there.",
       "settled": false
     },
     {
@@ -2876,7 +2876,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "#next, new closing question: two of the four answers name the problem and stop there. Answer 2 says that the distance runs between the outer tenths, and not that such a gap is usually wider than one between fifths, which is the lesson of #distance. Answer 3 says that the tenths of 2019 and 2025 can contain different places, and not what follows for the claim that the gap has grown. A learner who works alone cannot tell whether a short answer of their own is complete. Solution: half a sentence each, for example 'so the gap is wider than one between fifths' and 'so a wider gap need not mean that the same places have drifted apart'.",
-      "resolution": "",
+      "resolution": "Changed. Answer 3 names the other indicators and boundaries of the release of 2025, says that the outer tenths can contain different places, and ends with 'To test the claim, follow the places of one release.' Answer 2 says that a gap between the outer tenths is usually wider than one between fifths. C23 has the reasons from paragraphs 3.4.2 and 3.4.3 of the research report, which I read: 55 indicators in place of 39, another method for small numbers, boundaries of 2021 in place of 2011.",
       "settled": false
     },
     {
@@ -2886,7 +2886,7 @@
       "criterion": "tutoring",
       "severity": "minor",
       "finding": "tutor.md, two shortened entries no longer stand on their own. 'The trend' speaks of 'the two developments in the answer' and does not name them, and 'Which scale?' sends the tutor to the table of the explainer in place of the arguments. A tutor who answers from this briefing cannot help with either. Solution: name the two developments (one unit of the score can stand for larger differences, or the same difference can matter more), and give the weak point of each scale in a few words.",
-      "resolution": "",
+      "resolution": "Changed. Both entries stand on their own: the two developments are named, and so is the weak point of each scale. The list of topics outside the scope has gone, because the tutor receives it from package.json.",
       "settled": false
     },
     {
@@ -2896,7 +2896,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "Four wordings that have changed in this round need a second reading. (1) #people: the bracket 'modifiable areal unit problem, MAUP' stands behind the sentence on underestimation and reads as its name. The problem is wider, because results depend on the size of the areas and on where their borders run, and the learner will use the term with reviewers. Better: 'one side of the modifiable areal unit problem, MAUP'. (2) #weights: 'A dimension with many indicators' uses a word whose explanation has just been cut. Better: 'domain'. (3) Pitfall: 'A survey without incomes receives the GISD fifth' is harder to read than the two short sentences before the change. (4) #idea: 'remained linked with health at an equal social position of the individuals'. Better: 'among people of the same social position'.",
-      "resolution": "",
+      "resolution": "Changed. 'A domain with many indicators', 'among people of the same social position', and 'a part of the modifiable areal unit problem (MAUP)'. The sentence on eastern Germany ends with 'whatever the deprivation'. The pitfall has two sentences again.",
       "settled": false
     },
     {
@@ -2906,7 +2906,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "explainer.md, 'Choosing an index', point 1 (Level): the step says that with the GISD the district 'can replace' the municipality, and then that one in four people would move to another published fifth. The recommendation is stronger than before, the number against it is larger, and the correlation that supported it has gone. The learner gets no rule for the choice, although the section before says that coarser areas underestimate inequalities (C29). A learner who knows the municipalities could drop to the districts without need (goal G3). Solution: 'Use the municipality if the data contain it. If they contain the district only, the content stays similar: … Still, one in four people would move to another of the published fifths, so name the level and, if you can, test the other one.' The explanation of the question on stroke already says this. The note of C82 could add what the number contains: 6 of the 24 points live in 16 independent cities, where both levels rest on the same data (Berlin alone 4.4). They move only because the cut-offs are drawn among 10,775 municipalities or among 400 districts.",
-      "resolution": "",
+      "resolution": "Changed. The step now gives a rule for three jobs and the stand-in ('for a stand-in or covariate the smallest areas, for a feature of the place the area in which it works, and for a signpost the level of the decision') and one for the GISD: 'take the municipality, or the district (Kreis) if the data contain no more'. The one in four people who would move come 'partly because the cut-offs differ'. C82 says how large this part is: 6 of the 24 points live in independent cities, whose data are the same on both levels. I get 6.4.",
       "settled": false
     },
     {
@@ -2916,7 +2916,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "Box 'How the GISD is built', step 1, linked to C58: the box now says 'employees with German social insurance' and 'gross earnings at the place of work'. C58 contains neither, and the table of the documentation that it names has no word on the place of work. The facts are right: the sheet 'Metadaten' of the raw file A_Bruttoverdienst.xls says that the earnings are those paid by the businesses of the area. A learner who follows the link in order to cite this does not find it. Solution: add both conditions to C58, with the two raw files A_Beschaeftigtenquote.xls and A_Bruttoverdienst.xls (sheet Metadaten) as a further place in S4.",
-      "resolution": "",
+      "resolution": "Changed. C58 contains the German social insurance and the earnings paid by the businesses in the area, and names the sheets Metadaten of both files, which I read.",
       "settled": false
     },
     {
@@ -2926,7 +2926,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "Last check of 'Choosing an index', answer on depression: 'The GIMD adds security, environment and social capital to the domains of the GISD.' This reads like a complete list, and public revenue is missing, with 15 per cent the heaviest of the four additional domains (C17 and the table on the same page). It matters here, because the learner is asked to choose between both indices for a question on the place, and the money of a municipality is a feature of the place. Solution: 'The GIMD adds public revenue, social capital, environment and security.'",
-      "resolution": "",
+      "resolution": "Changed: 'The GIMD adds public revenue, social capital, environment and security.'",
       "settled": false
     },
     {
@@ -2936,7 +2936,7 @@
       "criterion": "depth",
       "severity": "minor",
       "finding": "Section 'Reading scores, ranks and fifths': the sentence that an area close to a cut-off could as well belong to the next group (C25) has gone, and no other text for the learner says it. C25 is still listed for the first task of the practice, whose explanation does not mention it. The learner sees three times that many districts change their fifth (84, 50 and 67) and does not hear what this says about a single district near a cut-off (goal G2). Solution: one sentence in the explanation of the first task, where C25 is linked already. My calculation supports it: 39 of the 50 districts lie within 20 ranks of a cut-off, for example 'Most of them lie close to a cut-off, where the fifth is uncertain in any case.'",
-      "resolution": "",
+      "resolution": "Changed. A question before the step asks for a guess, and the text behind the result gives the reason: 'because scores near the cut-offs are almost equal'. The explanation of the first task says that 39 of the 50 districts lie within 20 ranks of a cut-off, where the fifth is uncertain in any case (C25). I get 59 of 84 and 39 of 50.",
       "settled": false
     },
     {
@@ -2946,7 +2946,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "case.md, last check, answer 3: the releases form no time series because 'each one sorts the neighbourhoods anew'. This is right and only a part of the reason. The research report puts others first (S6, 3.4.2 and 3.4.3): the index of 2025 has 55 indicators in place of 39, with 20 new and 14 clearly changed ones, another method for small numbers, and neighbourhoods with the boundaries of 2021 in place of 2011. No text of the package says this. A learner who works with the English index could believe that it is enough to keep the same places in both years, while the yardstick itself has changed (goal G2). Solution: 'Each one sorts the neighbourhoods anew, with other indicators and boundaries, so the tenths of 2019 and 2025 can contain different places. For a trend, use one release for both years.' Add the reasons to C23, with S6, 3.4.2 and 3.4.3.",
-      "resolution": "",
+      "resolution": "Changed. Answer 3 names the other indicators and boundaries of the release of 2025, says that the outer tenths can contain different places, and ends with 'To test the claim, follow the places of one release.' Answer 2 says that a gap between the outer tenths is usually wider than one between fifths. C23 has the reasons from paragraphs 3.4.2 and 3.4.3 of the research report, which I read: 55 indicators in place of 39, another method for small numbers, boundaries of 2021 in place of 2011.",
       "settled": false
     },
     {
@@ -2956,7 +2956,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "tasks.json, explanation of 'Income counts twice': 'four sets of weights hardly changed the rank correlation with premature mortality (0.70 to 0.77)'. The study tested five sets, and the fifth, chosen to make the correlation as high as possible, reached 0.83 (S16, Table 4; C54 says so). The judgement 'hardly' is new in this version and rests on leaving out the result that fits least. The authors also call the differences small, but for the whole range. A learner may quote this sentence in a paper. Solution: 'In a study of the GIMD, four sets of weights gave rank correlations between 0.70 and 0.77 with premature mortality, and a fifth, chosen for the highest correlation, 0.83. The authors call the association stable.'",
-      "resolution": "",
+      "resolution": "Changed. The explanation gives all five results, 0.70 to 0.77 and 0.83, and the judgement of the authors.",
       "settled": false
     },
     {
@@ -2966,7 +2966,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "practice.Rmd, text after the step 'domains': the score of 0.81 for Trier-Saarburg in employment is explained with residents who work abroad. This is the larger of two reasons. The district also has the second-lowest gross earnings of all 400, because they are measured at the place of work. With an average rate of employees, its score would be 0.50, and with average earnings 0.66 (my calculation, ends of the scale unchanged). The output shows the finished domain only, so the learner cannot see this. Solution: '…, and the gross earnings, measured at the place of work, are the second lowest of all districts.'",
-      "resolution": "",
+      "resolution": "Changed. The text names both reasons, 'and earnings at the place of work are the second lowest', and the consequence: 'The published index puts it into fifth 5, so look at the indicators before you interpret a single district.' C86 has the earnings as well.",
       "settled": false
     }
   ]
