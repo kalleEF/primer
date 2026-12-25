@@ -388,10 +388,11 @@ const WATCHED = [["crude_diff", "diff"], ["crude_diff", "diff"], ["risk_with", "
 const LIVE = { includes: (key) => WATCHED[current].includes(key) };
 
 /* The learner changes something. If the comparison is the truth, it belongs to the same town, so it changes
-   as well. */
+   as well, and both keep their names. */
 function choose(part) {
-  if (view.other?.model === "truth") view = { ...view, other: { ...view.now, ...part, model: "truth" } };
-  change(part);
+  if (view.other?.model !== "truth") return change(part);
+  view = { ...view, now: { ...view.now, ...part }, other: { ...view.now, ...part, model: "truth" } };
+  refresh();
 }
 
 function buildControls() {
@@ -551,9 +552,16 @@ const experiment = () => EXPERIMENTS[current - 1];
 /* Before the first try of an experiment the controls rest, so that the prediction comes first */
 const locked = () => experiment() !== undefined && !progress[current - 1].tried;
 
-/* The learner moves a control */
+/* The learner moves a control. The figure then no longer shows the case that the experiment has named. */
 function change(part) {
-  view = { ...view, now: { ...view.now, ...part } };
+  view = { ...view, now: { ...view.now, ...part }, ...(view.labels ? { labels: ["Your setting", ...view.labels.slice(1)] } : {}) };
+  refresh();
+}
+
+/* The same for a control that decides how something is counted or shown. It changes the comparison as well,
+   and both keep their names. */
+function changeBoth(part) {
+  view = { ...view, now: { ...view.now, ...part }, ...(view.other ? { other: { ...view.other, ...part } } : {}) };
   refresh();
 }
 
@@ -778,6 +786,9 @@ function report() {
   const note = entry
     ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
     : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
+  // Beside the controls, a line names the solved challenges, because their ticks may be out of sight
+  const beside = document.getElementById("solved") ?? document.getElementById("tools").appendChild(element("span", { id: "solved", class: "soft" }));
+  beside.textContent = current === LAST ? `Solved: ${numbers.join(", ") || "none yet"}` : "";
   const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
   if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
   parent.postMessage(message, "*");

@@ -410,8 +410,12 @@ own <- own[complete.cases(own[, !"outcome"])]
 # number. An empty cell needs a decision: combine categories, or limit the question. Combine rare
 # categories as well: if nobody of a category has a known outcome in one of the repetitions,
 # predict() stops with a message on "new levels". With two categories in all, the message speaks of
-# "contrasts": leave this confounder out, or limit the question to the larger category. For two
-# confounders at once:
+# "contrasts". Then limit the question to the larger category, and take the confounder off the
+# list, because only one value is left. For a column diabetes that few people answer with "yes":
+# own <- own[diabetes == "no"]
+# my_confounders <- setdiff(my_confounders, "diabetes")
+# Everyone without this confounder is the second choice: these people then confound the result.
+# For two confounders at once:
 # own[, .(without = sum(exposure == 0), with = sum(exposure == 1)), keyby = .(sex, education)]
 # setdiff() keeps the confounders that are no numbers, intersect() those that are.
 for (name in setdiff(my_confounders, numerical)) {

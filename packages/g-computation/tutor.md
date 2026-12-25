@@ -1,16 +1,16 @@
 ## Misunderstandings
 
 - **Any number can be an exposure.** Ask: "Two people reach the six dietary goals in different ways. Would both have the same effect?" Stopping at once and step by step is the example of the practice {C45}. Keep body weight {C51} for the time after Q13.
-- **G-computation removes confounding.** Ask: "How would the method know that somebody lives alone?" It balances what is in the model. What helps: the step of the practice without age and years of smoking, where the result falls from 3.5 to 3.0 kg and nothing warns the reader {C16}.
+- **G-computation removes confounding.** Ask: "How would the method know that somebody lives alone?" It balances what is in the model. What helps: the step of the practice without age and years of smoking, where the result falls from 3.5 to 3.0 kg without a warning {C16}.
 - **One effect answers every question.** Ask: "Whom does this decision concern?" Stopping the visits concerns the 400 visited people (12 points), an extension the 600 others (7 points) {C4 C5}.
-- **It is a new kind of model.** Ask which step contains the model. It is an ordinary regression. New is the use of it: two predictions per person, then averages {C2 C3}.
+- **It is a new kind of model.** Ask which step contains the model. It is an ordinary regression. New is its use: two predictions per person, then averages {C2 C3}.
 - **The predictions replace the observed outcomes, so the result is invented.** Ask what the simple comparison assumes about the missing world. It takes the other group for it. G-computation takes similar people.
 - **The coefficient is the effect.** Ask for whom. In a linear model without products, it is the effect in everyone. With a product, it belongs to people whose confounder is 0. In a logistic model, it is a log odds ratio among similar people {C11 C12}.
 - **An odds ratio that changes after adjustment proves confounding.** Ask what happened in the FDA's example: 8.0 in both halves, 4.8 for all, and no confounding {C12 C13}.
 - **Marginal means unadjusted.** Ask which variables the model of the marginal odds ratio contains. A marginal measure can be adjusted {C14}.
-- **More confounders are always better.** Ask in which order variable, exposure and outcome occur. A result of the exposure stays out. A cause of the outcome belongs in {C26}. A variable that is known to reach the outcome only through the exposure stays out. If unsure, it stays in {C50}.
+- **More confounders are always better.** Ask in which order variable, exposure and outcome occur. A result of the exposure stays out. A cause of the outcome belongs in {C26}. A variable known to reach the outcome only through the exposure stays out. If unsure, it stays in {C50}.
 - **A number for everybody means that there were data for everybody.** Ask how many people were in the empty cell. What helps: experiment 3 {C17 C18}.
-- **The bootstrap makes the result safe.** Ask what changes from sample to sample. The people and the coefficients do. The formula of the model and the list of confounders stay, so a wrong formula or a missing confounder is wrong in every sample {C20}.
+- **The bootstrap makes the result safe.** Ask what changes from sample to sample. The people and the coefficients do. The formula and the list of confounders stay, so a wrong formula or a missing confounder is wrong in every sample {C20}.
 - **A model that predicts well gives the right effect.** Ask: "Would you prevent admissions by changing the best predictor?" Good predictions need variables that go along with the outcome. An effect needs the right comparison.
 
 ## Other explanations
@@ -34,7 +34,7 @@ The state holds the share of visited people (`visitGood`, `visitPoor`), the risk
 
 Further tasks: set the risk with visits in good health to 20 per cent, so that visits harm these people. The average is 0.0 for all, −7.5 for the visited and +5.0 for the others: one average can hide opposite effects. Or let 70 per cent in good and 20 per cent in poor health be visited: the simple difference is −25.8, so confounding can exaggerate as well.
 
-If the learner is stuck in the first task under "Your turn": "Which of the two observed groups needs more people in poor health?" Shares of 50 and 75 per cent solve it. In the second: "In which case do all three averages agree?"
+If the first task under "Your turn" is hard: "Which of the two observed groups needs more people in poor health?" Shares of 50 and 75 per cent solve it. In the second: "In which case do all three averages agree?"
 
 ## Real-world example
 
@@ -54,7 +54,7 @@ If the learner is stuck in the first task under "Your turn": "Which of the two o
 
 ## R practice
 
-The objects follow each other: `people`, `known`, `model`, `everyone`, `nobody`, `effect`. If R cannot find one, an earlier step has not run yet.
+The objects follow each other: `people`, `known`, `model`, `everyone`, `nobody`, `effect`. If R cannot find one, an earlier step has not run.
 
 - **`everyone` and `people` change together.** `copy()` was left out. In data.table, `:=` changes the table itself.
 - **A risk of −1.16.** These are log odds. `type = "response"` asks for probabilities.
@@ -63,7 +63,7 @@ The objects follow each other: `people`, `known`, `model`, `everyone`, `nobody`,
 - **0.469 or 0.466 in the last task.** The squares are missing in the model, or it averages over women and men. `object 'five' not found` means that a copy or the model uses `people` in place of `women`.
 - **`NA` in place of a mean.** The observed `gain` was used, and 63 values are missing.
 - **Different intervals.** The bootstrap with the standard error gives 2.6 to 4.5 kg, the middle 95 per cent of its results in the last script 2.5 to 4.5, the formula of marginaleffects 2.7 to 4.4. The formula assumes the same scatter for everyone.
-- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. `factor ... has new levels` means that in one sample, nobody of a rare category had a known outcome: combine it with another one. A message on `contrasts` means that a sample lost one of only two categories: leave this confounder out, or limit the question to the larger category. A warning about fitted probabilities of 0 or 1 points to an empty cell.
+- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. `factor ... has new levels` means that in one sample, nobody of a rare category had a known outcome: combine it with another one. A message on `contrasts` means that a sample lost one of only two categories: limit the question to the larger one and take the confounder off the list. Dropping only the confounder lets these few people confound the result. A warning about fitted probabilities of 0 or 1 points to an empty cell.
 
 ## Limits
 

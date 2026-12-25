@@ -10,7 +10,7 @@ The nurses went to people in poor health first. So the table also shows health:
 | Poor (400 people) | 280 | 35% | 120 | 50% |
 | All | 400 | 26% | 600 | 18% |
 
-In both rows, the visited do better. Over all rows, they do worse, because most of them were in poor health from the start. The simple comparison mixes the visits with the health of the people who got them. This is confounding.
+In both rows, the visited do better. Over all rows, they do worse, because most of them were in poor health. The simple comparison mixes the visits with the health of the people who got them. This is confounding.
 
 Do the visits work? [Think of two worlds with the same 1,000 people: in one, everyone is visited, in the other, nobody is. The difference between the two is the average effect of the visits.]{C1} Each person lives in only one of them. G-computation uses a model to describe both.
 
@@ -22,7 +22,7 @@ Do the visits work? [Think of two worlds with the same 1,000 people: in one, eve
 4. **Average and compare.** [Take the mean of each copy, then the difference or the ratio of the two means.]{C2}
 
 :::example Both worlds of the town
-The model gives each person two risks, also for the world that was observed. For example:
+The model gives each person two risks, also for the observed world. For example:
 
 | Health | In reality | Risk with visits | Risk without |
 | :-- | :-- | --: | --: |
@@ -80,7 +80,7 @@ The rest of this box uses three conditions that "What has to hold" explains, so 
 
 One confounder with two levels fits into a table. [The practice adjusts for nine, among them age, weight and years of smoking. They form millions of combinations, and most contain nobody.]{C9} A regression fills the gaps: it assumes a shape, such as a curve for age, and learns from similar people.
 
-Which variables belong in it? The confounders: they influence the outcome and go along with the exposure. Other causes of the outcome help as well: [in a simulation study, models with all of them did best.]{C26} Leave out what the exposure itself changes, such as health after the visits. [If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure, keep it.]{C50} The distance to the nurses' office may be one.
+Which variables belong in it? The confounders: they influence the outcome and go along with the exposure. Other causes of the outcome help as well: [in a simulation study, models with all of them did best.]{C26} Leave out what the exposure itself changes, such as health after the visits. [If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders.]{C50} An example is the distance to the nurses' office, if it only decides who gets visits. [If unsure, keep the variable.]{C50}
 
 [Texts use several names for the method: g-computation, (parametric) g-formula, and marginal or regression standardisation.]{C10}
 
@@ -169,5 +169,5 @@ Five questions for your own study:
 1. Which two worlds do you compare, and for whom? [It helps to describe the trial that you would run]{C27}, and [the guideline TARGET says how to report it.]{C49}
 2. Which confounders are in the model, and which are missing?
 3. Are there people with and without the exposure at every level?
-4. Do you report both risks, and which measure do you form from them?
+4. Do you report both risks, and which measure do you form?
 5. Do the intervals repeat all steps, and what does a second method say?
