@@ -6,7 +6,7 @@ Every outcome here is a yes/no question, such as a visit to a specialist within 
 
 ## Seeing a specialist {#specialists}
 
-Adjusted for need:
+Adults over 18, adjusted for need:
 
 | [Saw a specialist, %]{C32} | Poorest | 2nd | 3rd | 4th | Richest | Published C |
 | :-- | --: | --: | --: | --: | --: | --: |
@@ -28,14 +28,14 @@ Do the same for Poland. Compare both countries in points and among people withou
 2. In points, Poland has 4.16 and Germany 1.76.
 3. Among people without a visit, the size is 4.16 / 45.0 = 0.092 in Poland and 1.76 / 35.4 = 0.050 in Germany.
 
-Poland comes first in every view, so this ranking does not depend on a choice between them.
+Poland comes first in every view, so the choice does not matter.
 :::
 
 Both values are positive: at equal need, people with higher incomes are more likely to see a specialist. [The 95 per cent intervals of Germany and Poland do not overlap,]{C62} so chance is a poor explanation for the difference. [The report found an advantage of people with higher incomes in 29 of the 32 countries with data.]{C40}
 
 ## Cancer screening in France and Romania {#screening}
 
-Share of people screened for colorectal cancer, without adjustment for need. [Screened means a stool test within 2 years or a colonoscopy within 10, among people aged 50 to 74.]{C71}
+Colorectal cancer, without adjustment for need. [Screened means a stool test within 2 years or a colonoscopy within 10, among people aged 50 to 74.]{C71}
 
 | [Screened, %]{C33} | Poorest | Mean | Richest | Published GCI | [95% interval]{C63} |
 | :-- | --: | --: | --: | --: | --: |
@@ -52,7 +52,7 @@ The GCI equals C times the mean. Calculate C of the screened and C of the unscre
 | C of the screened | GCI / μ | 0.039 | 0.150 | Romania |
 | C of the unscreened | −GCI / (1 − μ) | −0.069 | −0.010 | France |
 
-It depends on who is counted. Between the poorest and the richest fifth lie 14 points in France and 4 points in Romania. The 4 points are two thirds of Romania's mean of 6 per cent. The 14 points are about a fifth of France's mean of 64 per cent, but more than a third of its 36 per cent without screening.
+It depends on who is counted. This is experiment 1 of the toy example, with Romania as country A and France as country B. Between the poorest and the richest fifth lie 14 points in France and 4 points in Romania. The 4 points are two thirds of Romania's mean of 6 per cent. The 14 points are about a fifth of France's mean of 64 per cent, but more than a third of its 36 per cent without screening.
 :::
 
 :::check
@@ -66,7 +66,7 @@ Could chance or rounding explain your result? For chance, divide the limits of t
 The countries stay apart in both rows. Rounding matters little: 0.009 can stand for 0.0085 to 0.0095, and 6 per cent for 5.5 to 6.5. So C of the screened in Romania lies between 0.0085 / 0.065 = 0.13 and 0.0095 / 0.055 = 0.17.
 :::
 
-A headline such as "France is more unequal than Romania" leaves out the view. The report itself contains two. [Its main interest is absolute inequality. It calls both views equally valid and says that every comparison needs a value judgement.]{C72} For doctor visits, it uses C, a relative view. [It explains the use of concentration indices by comparison with earlier studies.]{C72}
+A headline such as "France is more unequal than Romania" leaves out the view. The report itself contains two. [Its main interest is absolute inequality. It calls both views equally valid and says that every comparison needs a value judgement.]{C72} For doctor visits, it uses C, a relative view. [It uses concentration indices so that its results can be compared with earlier studies.]{C72}
 
 ## High in Spain, low in Sweden {#signs}
 
@@ -78,7 +78,7 @@ A headline such as "France is more unequal than Romania" leaves out the view. Th
 :::check
 [The report describes the inequality as high in Spain and low in Sweden. For this wording, it sorted the countries into three groups by the value of the index.]{C36} Which judgement do you find in it?
 +++
-In this order, a negative value counts as low. Yet the poorest fifth in Sweden was screened about twice as often as the richest fifth, and the two indices are almost equal in size. The wording counts only an advantage of richer people as inequality. A report that takes this view has to name it.
+In this order, a negative value counts as low. Yet the poorest fifth in Sweden was screened about twice as often as the richest fifth, and the two indices are almost equal in size. The wording counts only an advantage of richer people as inequality, and the report should say so.
 :::
 
 [By convention, a positive index is called pro-rich and a negative one pro-poor. The words say among whom something is concentrated.]{C43}
@@ -87,9 +87,9 @@ In this order, a negative value counts as low. Yet the poorest fifth in Sweden w
 
 **The direction does not depend on the version.** [In 18 of the 32 countries with data, people with higher incomes have a significant advantage in colorectal screening. In 12 there is no significant difference, and in Sweden and the United Kingdom the distribution favours people with lower incomes.]{C37} As long as the same people are counted, the sign is the same in every version. For the 12 countries, the data leave the direction open.
 
-**Inequality is half of the message.** [The report advises judging coverage and inequality together, because raising a low coverage can be more urgent than reducing inequality.]{C38} The poorest fifth in France is screened far more often than the richest fifth in Romania.
+**Inequality is half of the message.** [The report advises judging coverage and inequality together, because raising a low coverage can be more urgent than reducing inequality.]{C38} The poorest fifth in France is screened far more often than the richest in Romania.
 
-**Causes stay open.** An index measures a gradient at one point in time and does not say what has produced it. People report their tests themselves, and the definition of screening does not ask why a test was done. In Sweden, colonoscopies because of symptoms could therefore raise the share among poorer people.
+**Causes stay open.** An index does not say what has produced a gradient. People report their tests themselves, and the definition of screening does not ask why a test was done. In Sweden, colonoscopies because of symptoms could therefore raise the share among poorer people.
 
 ## Three questions for the next report {#next}
 
@@ -107,4 +107,4 @@ Try them on an invented sentence: "Inequality in smoking has grown. The concentr
 W, which mixes both relative views, rises in size from 0.21 to 0.25. The sentence is right for one view and wrong for two. A fair version names the view and gives the values of the poorest and the richest group.
 :::
 
-The quiz can wait until tomorrow.
+This is a good place to stop. Tomorrow, the quiz shows what has stayed.

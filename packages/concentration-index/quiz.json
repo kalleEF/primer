@@ -114,7 +114,7 @@
           "id": "b",
           "text": "0.17",
           "correct": false,
-          "feedback": "This follows if the cumulative shares are taken for the values of the groups. The 62 at the second point counts both of the poorest groups together."
+          "feedback": "The curve runs above the diagonal, so C has to be negative. The size follows if the cumulative shares are taken for the values of the groups. The 62 at the second point counts both of the poorest groups together."
         },
         {
           "id": "c",
@@ -124,9 +124,9 @@
         },
         {
           "id": "d",
-          "text": "−0.80",
+          "text": "−0.14",
           "correct": false,
-          "feedback": "The sign is right. With five groups of equal size, this value means that everyone with the disease belongs to the poorest fifth. The curve would reach 100 at the first point."
+          "feedback": "The sign is right. This is the area between the curve and the diagonal, and C is twice this area."
         }
       ],
       "hints": [
@@ -234,6 +234,49 @@
       "claims": [
         "C3",
         "C6"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "In a survey, people in 16 regions rate their health from 1 (very good) to 5 (very poor). A colleague ranks them by the name of their region, from A to Z, and calculates C of the answers. What has to change before C has a meaning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both the ranking and the outcome",
+          "correct": true,
+          "feedback": "Names have no natural order, so rank the regions by something like their deprivation. The answers have no true zero and no fixed distances, so cut them into yes and no, for example into poor health and all others."
+        },
+        {
+          "id": "b",
+          "text": "Only the ranking, because the answers are numbers",
+          "correct": false,
+          "feedback": "The ranking does have to change. The numbers of the answers are only codes: with 11 to 15 in place of 1 to 5, the mean is larger, and C is closer to zero for the same answers."
+        },
+        {
+          "id": "c",
+          "text": "Only the outcome, because every region has a place in the line",
+          "correct": false,
+          "feedback": "The outcome does have to change. The places from A to Z say nothing about social position, so C would describe the alphabet."
+        },
+        {
+          "id": "d",
+          "text": "Neither, as long as large regions count with more people",
+          "correct": false,
+          "feedback": "Weights for the number of people are right, and they solve neither of the two problems."
+        }
+      ],
+      "hints": [
+        "What does it say about a person to stand at the beginning of this line?",
+        "What happens to the mean, by which C divides, if the same answers are coded 11 to 15?"
+      ],
+      "explanation": "The index needs a ranking with a natural order, such as income, education or deprivation, and an outcome with a true zero. Ordered answers need a cut into yes and no, or numbers with fixed distances. Another cut can give another result, so test it. Software calculates C in all these cases and gives no warning.",
+      "review": "explainer#choosing",
+      "claims": [
+        "C59",
+        "C65"
       ]
     },
     {

@@ -1,4 +1,4 @@
-In one country, 20 per cent of the poorest fifth and 60 per cent of the richest fifth take part in a free screening test. In a second country, every group reaches 10 points more: 30 and 70 per cent. Which country is more unequal? Make a guess. The concentration index answers with a single number, yet three careful researchers could give three answers.
+In one country, 20 per cent of the poorest fifth and 60 per cent of the richest fifth take part in a free screening test. In a second country, every group reaches 10 points more: 30 and 70 per cent. Which country is more unequal? Make a guess. The concentration index answers with a single number, yet three careful researchers could give three.
 
 ## The idea {#idea}
 
@@ -74,7 +74,7 @@ The area is therefore $A = \sum_j \frac{h_j}{5\mu}\,(1 - R_j)$. The shares $h_j/
 
 ## Reading sign and size {#reading}
 
-Say what was counted: screening or disease.
+Say what was counted: a positive index means more screening, or more disease, among richer people.
 
 For the size, imagine that everyone in the richer half gives something away, and more the further they stand from the middle of the line. [To reach zero, C × 75 per cent of the variable would have to move to the poorer half in this way.]{C7} With C = 0.2, this is 15 per cent of all screenings. For a negative index, the direction turns round.
 
@@ -102,10 +102,10 @@ The weighted average, 8 points or 0.08, is also an index. [This generalised conc
 
 ## Two surprises of yes/no outcomes {#binary}
 
-**The ceiling moves.** [For a yes/no outcome with the mean μ, C can only lie between μ − 1 and 1 − μ.]{C11} At a coverage of 10 per cent, C can reach 0.9, at 95 per cent only 0.05, because even the most unequal pattern leaves out only the poorest 5 per cent. [Some experts therefore hesitate to compare places with different coverage. Others accept this as part of a relative view.]{C73}
+**The ceiling moves.** [In general, C lies between −1 and 1. For a yes/no (binary) outcome with the mean μ, it can only lie between μ − 1 and 1 − μ.]{C11} At a coverage of 10 per cent, C can reach 0.9, at 95 per cent only 0.05, because even the most unequal pattern leaves out only the poorest 5 per cent. [Experts disagree on whether C can still compare places with different coverage.]{C73}
 
 :::check
-Now count the unscreened of the first country, in the same ranking. What is their C, and why does it have another size?
+Now count the unscreened of the first country. What is their C, and why does it have another size?
 +++
 The weighted average keeps its 8 points and only changes its sign. C divides it by the mean of whoever is counted: 8 / 40 = 0.200 for the screened and −8 / 60 = −0.133 for the others.
 :::
@@ -126,10 +126,10 @@ Three other versions have the mirror property: the same size with the opposite s
 | :-- | :-- | --: | :-- | :-- | :-- |
 | Standard, C | see above | 0.200 | no | 1 − μ | relative index, RCI, CI |
 | Generalised, GC | C × μ | 0.080 | yes | μ(1 − μ) | absolute index, ACI, GCI, CIg |
-| Erreygers, E | 4 × GC / width of the scale (1 for shares, 100 for per cent) | 0.320 | yes | 4μ(1 − μ) | CIc |
+| Erreygers, E | 4 × GC / width of the outcome's scale (1 for shares, 100 for per cent) | 0.320 | yes | 4μ(1 − μ) | CIc |
 | Wagstaff, W | C / (1 − μ) | 0.333 | yes | 1 | CIw |
 
-[For shares, E is 4 × GC.]{C15} [It reaches 1 only at a mean of 50 per cent.]{C58} [W divides C by its largest possible value and covers the range at every mean.]{C16} [Papers call both E and W "corrected" or "normalised", so look for the formula.]{C75}
+[For shares, E is 4 × GC.]{C15} [It reaches 1 only at a mean of 50 per cent.]{C58} [W divides C by its largest possible value, so it can reach −1 and 1 at every mean.]{C16} [Papers call both E and W "corrected" or "normalised", so look for the formula.]{C75}
 
 [Each version has its own scale, so never compare values of different versions.]{C61} E has no unit: 0.320 is not 32 points.
 
@@ -143,7 +143,7 @@ Three other versions have the mirror property: the same size with the opposite s
 | Relative, among the screened: their share grows by the same percentage everywhere | 20 and 60% screened become 22 and 66% | C of the screened |
 | Relative, among the unscreened: their share shrinks by the same percentage everywhere | 80 and 40% unscreened become 72 and 36% | C of the unscreened |
 
-Usually, W changes under all three. [It adds up both sizes of C, 0.200 + 0.133, and so mixes the two relative views.]{C20}
+[Papers call the two relative views attainment-relative and shortfall-relative.]{C25} Usually, W changes under all three. [It adds up both sizes of C, 0.200 + 0.133, and so mixes the two relative views.]{C20}
 
 :::check
 Vaccination rises by a quarter in every group, for example from 40 to 50 and from 80 to 100 per cent. Which view calls inequality unchanged?
@@ -153,23 +153,21 @@ The relative view of the vaccinated: their C stays the same. The gap has grown f
 
 [No index with weights by rank can be purely relative and have the mirror property.]{C18} Experts differ:
 
-- [Erreygers requires four properties: a reaction when health moves from a richer to a poorer person, none when everyone gains the same amount, the same result in shares and in per cent, and the mirror property. E meets all four.]{C21}
+- [Erreygers requires four properties: the index reacts if health moves from a richer to a poorer person, ignores equal gains, is the same in shares and in per cent, and has the mirror property. E meets all four.]{C21}
 - [If the two relative views disagree, Wagstaff suggests W for its fixed ceiling and mirror property.]{C60} [W reacts to equal gains. To his critics he replies that this matters only if the aim is absolute inequality.]{C22}
 - [Erreygers and Van Ourti find W hard to justify, because it can rise while relative differences among the screened shrink and absolute ones stay the same.]{C23}
-- [In 2022, Ataguba named a weakness of E and of W. Neither falls steadily while a service spreads from the richest downwards: E rises until half of the people are reached, and W stays at 1. Erreygers expects a rise and had criticised this. Wagstaff defended it, because no pattern could be more unequal at this coverage, with some sympathy for the view that the index should fall.]{C68}
+- [In 2022, Ataguba named a weakness of E and W. If a service spreads from the richest downwards, C falls. E rises until half of the people are reached, and W stays at 1. Erreygers had criticised this constant 1: from the richest 10 to the richest 20 per cent, he expects a rise. Wagstaff defended it, because no pattern could be more unequal at this coverage, with some sympathy for a fall.]{C68}
 - [Kjellsson, Gerdtham and Petrie see no single best measure and advise showing all three views.]{C24}
-
-[While the index is positive, all versions count it as less inequality if health moves from a richer to a poorer person, even if the richer one is sicker.]{C70}
 
 ## Choosing a version {#choosing}
 
-**Is it the right tool?** [The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, so compare only indices with the same ranking and the same groups. Groups hide the differences inside them.
+**Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, so compare only indices with the same ranking and the same groups. Groups hide the differences inside them.
 
 **Which view fits the purpose?**
 
 - C of those with a yes: who benefits, or who carries the burden?
 - C of those with a no: who is left behind, or who is spared?
-- GC or E: how large are the differences in points?
+- GC or E, which always rank alike: how large are the differences in points?
 - W: how much of the possible inequality has occurred?
 
 :::check
@@ -180,7 +178,7 @@ For example: "Our target is set in points, so we take an absolute view: inequali
 
 **Does the ranking hold?** [If one population is more unequal by both relative views, it is also more unequal in absolute terms.]{C26} So calculate C for both ways of counting. If they agree, every version gives this ranking. Chance is another question.
 
-:::formal Two rules and their reasons: mirror property and ranking (optional, 3 minutes)
+:::formal Three rules: mirror property, ranking and transfers (optional, 3 minutes)
 **No relative index with weights by rank has the mirror property.** The versions divide the weighted average by a function of the mean: C by μ, E by a quarter, W by μ(1 − μ). A common factor disappears only if this function is μ times a fixed number. Such an index is C times a fixed number, so it is enough to test C.
 
 Take the first country and multiply all screened shares by 1.25: 20 to 60 per cent becomes 25 to 75. The index of the screened stays the same. If the mirror property held, the index of the unscreened would stay the same as well.
@@ -188,6 +186,8 @@ Take the first country and multiply all screened shares by 1.25: 20 to 60 per ce
 Now reduce all unscreened shares by a fifth. The index of the unscreened stays the same, so with the mirror property the index of the screened would have to do so too. The screened shares are now 40 to 80 per cent. This is the first country plus 20 points, and C has fallen from 0.200 to 0.133.
 
 **If both relative views agree, the ranking holds in every version.** Suppose place P is more unequal than place Q among the screened and among the unscreened. GC is C of the screened times their share, and its size is also C of the unscreened times theirs. The two shares add up to 1, so at least one of them is not smaller in P than in Q. So the GC of P is larger, and with it E. W adds up both sizes of C, so it is larger too.
+
+**All versions reward transfers to poorer people.** [While the index is positive, all versions count it as less inequality if health moves from a richer to a poorer person, even if the richer one is sicker.]{C70}
 :::
 
 :::check
