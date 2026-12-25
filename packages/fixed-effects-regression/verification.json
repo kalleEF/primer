@@ -1,10 +1,30 @@
 {
-  "completed": "",
+  "completed": "2026-12-25",
   "steps": [
-    { "id": "identity", "result": "open", "details": "TODO which registry confirmed how many sources, and what was found on corrections." },
-    { "id": "support", "result": "open", "details": "TODO how many statements were compared with their source, and how many were changed." },
-    { "id": "numbers", "result": "open", "details": "TODO how the figure, the R script and the reference values were compared." },
-    { "id": "quiz", "result": "open", "details": "TODO how many questions were solved without the key, and what was corrected." },
-    { "id": "structure", "result": "open", "details": "TODO what validate_package.py reports, and how the pages were looked at." }
+    {
+      "id": "identity",
+      "result": "passed",
+      "details": "15 of 15 sources match their entry: 11 in Crossref and 4 on the page of the publisher. None is marked as retracted or corrected."
+    },
+    {
+      "id": "support",
+      "result": "passed_with_notes",
+      "details": "All statements were compared with the source at the stated place. The textbooks, the guide on clustered standard errors, the working paper on difference in differences, the documentation of the R package and the review on alcohol taxes were read in the parts that the package cites. The signs in one table were checked with an earlier version of the article."
+    },
+    {
+      "id": "numbers",
+      "result": "passed",
+      "details": "The figure and the R script of the toy example reproduce 45 reference values, which were calculated separately with exact fractions. The practice was run in an empty session: the results of the four tasks and the intervals in the text agree with a second calculation with matrices in base R, and the two main slopes with a textbook that uses the same data."
+    },
+    {
+      "id": "quiz",
+      "result": "passed_with_notes",
+      "details": "All 16 questions were answered from the texts, and all calculations and typical errors were repeated with a script. The author of the questions did this check, so an ambiguous wording may have gone unnoticed. The independent reviewers work through the questions again."
+    },
+    {
+      "id": "structure",
+      "result": "passed",
+      "details": "Both validators accept the package. All parts were opened in the application, the four experiments and the three tasks of the figure were played through, and every step and task of the practice was run."
+    }
   ]
 }

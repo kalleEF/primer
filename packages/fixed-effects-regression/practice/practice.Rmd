@@ -79,7 +79,8 @@ roads[, sum(tax_within * rate_within) / sum(tax_within^2)]
 The sign has turned. In years in which the tax of a state lies one dollar above its own mean, 0.66 fewer people per 10,000 die than in an average year of this state.
 
 ```{r figure, fig.width=9, fig.height=4.4, fig.alt="Two scatter plots of the death rate against the beer tax, with 336 points each. Left, the observed values: the tax runs from 0 to 2.7 dollars and the line rises. Right, the deviations from the mean of each state: almost all taxes lie within 0.2 dollars of zero, and the line falls."}
-# mfrow = c(1, 2) puts two plots side by side, mar sets the margins, las = 1 turns the numbers upright
+# mfrow = c(1, 2) puts two plots side by side, mar sets the margins, las = 1 keeps the numbers
+# upright
 par(mfrow = c(1, 2), mar = c(4.5, 4.5, 2, 1), las = 1)
 
 # Left: all observations with the line of the simple regression
@@ -97,7 +98,7 @@ Look at the horizontal axes. The states differ by up to 2.7 dollars, while withi
 
 ## The same with a package {#package}
 
-[In `fixest`, the fixed effects stand after a vertical bar.]{.C43}
+In `fixest`, [the fixed effects stand after a vertical bar in the formula.]{.C43}
 
 ```{r state-effects}
 # rate ~ beer_tax | state means: one slope for the tax, and a separate intercept for each state
@@ -111,7 +112,7 @@ confint(states_only)
 se(feols(rate ~ beer_tax | state, data = roads, vcov = "iid"))
 ```
 
-The slope is yours, −0.66. The interval goes from −1.24 to −0.07. Without the clusters, the standard error would be 0.19 instead of 0.29, and the interval far too narrow: the seven years of a state are not seven independent pieces of information. [A textbook with the same data reports −0.656, with a standard error of 0.289.]{.C44} [Programs correct clustered standard errors in slightly different ways.]{.C45}
+The slope is yours, −0.66. The interval goes from −1.24 to −0.07. Without the clusters, the standard error would be 0.19 instead of 0.29, and the interval far too narrow: the seven years of a state are not seven independent pieces of information. [A textbook with the same data arrives at the same slope, with a standard error of 0.289.]{.C44} The small difference has a reason: [programs correct clustered standard errors in slightly different ways.]{.C45}
 
 ## What happened in all states {#years}
 
@@ -247,8 +248,10 @@ my_population <- "population"
 my_confounders <- c("unemployment", "income")
 
 # Read the columns and give the four main ones fixed names
-own <- fread(my_file, select = c(my_unit, my_time, my_outcome, my_exposure, my_population, my_confounders))
-setnames(own, c(my_unit, my_time, my_outcome, my_exposure), c("unit", "time", "outcome", "exposure"))
+own <- fread(my_file, select = c(my_unit, my_time, my_outcome, my_exposure, my_population,
+  my_confounders))
+setnames(own, c(my_unit, my_time, my_outcome, my_exposure),
+  c("unit", "time", "outcome", "exposure"))
 
 # Turn a count into a rate per 10,000 residents
 if (length(my_population) == 1) {
@@ -271,7 +274,8 @@ own[, .(times = .N), by = unit][, .(units = .N), keyby = times]
 # Units with one row or without a change in the exposure add nothing to the slope within units
 own[, exposure_mean := mean(exposure), by = unit]
 own[, exposure_within := exposure - exposure_mean]
-own[, .(range = max(exposure) - min(exposure)), by = unit][, .(units = .N, unchanged = sum(range == 0))]
+ranges <- own[, .(range = max(exposure) - min(exposure)), by = unit]
+ranges[, .(units = .N, unchanged = sum(range == 0))]
 
 # Standard deviation of the exposure overall and within units
 own[, .(overall = sd(exposure), within = sd(exposure_within))]

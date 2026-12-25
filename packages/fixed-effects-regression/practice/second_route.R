@@ -2,7 +2,7 @@
 # errors and intervals that the texts quote.
 #
 # It uses matrices in base R: indicator variables for states and years instead of deviations, and
-# clustered standard errors with the sandwich formula of Cameron and Miller (2015, equations 10 to 12).
+# clustered standard errors with the formula of Cameron and Miller (2015, equations 10 to 12).
 # The end of this file shows how the data file was made.
 library(data.table)
 
@@ -16,12 +16,15 @@ year <- factor(roads$year)
 # `counted` is the number of coefficients that the small-sample correction counts, the constant
 # included. Effects for states are left out, because each of them lies within one cluster.
 fit <- function(x, y, counted) {
+  # Coefficients and residuals
   bread <- solve(crossprod(x))
   b <- bread %*% crossprod(x, y)
   e <- (y - x %*% b)[, 1]
+  # Products of x and the residuals, added up within each state
   scores <- rowsum(x * e, state)
   g <- nrow(scores)
   n <- nrow(x)
+  # Variance with the small-sample correction, then the interval with g - 1 degrees of freedom
   v <- bread %*% crossprod(scores) %*% bread * g / (g - 1) * (n - 1) / (n - counted)
   half <- qt(0.975, g - 1) * sqrt(diag(v))
   cbind(slope = b[, 1], se = sqrt(diag(v)), lower = b[, 1] - half, upper = b[, 1] + half)
@@ -55,10 +58,8 @@ both[c("lower", "upper")] * typical
 mean(rate) * 5e6 / 1e4
 
 # Task economy
-economy <- fit(
-  cbind(tax = roads$beer_tax, roads$unemployment, log(roads$income), model.matrix(~ 0 + state + year)),
-  rate, 3 + 6 + 1
-)["tax", ]
+terms <- cbind(tax = roads$beer_tax, roads$unemployment, log(roads$income))
+economy <- fit(cbind(terms, model.matrix(~ 0 + state + year)), rate, 3 + 6 + 1)["tax", ]
 economy
 
 # Task both-comparisons: the slope between the states from 48 means
@@ -70,13 +71,15 @@ between <- cov(mean_tax, mean_rate) / var(mean_tax)
 sum(resid(lm(roads$beer_tax ~ state))^2) / sum((roads$beer_tax - mean(roads$beer_tax))^2)
 
 # Expected values of all tasks
+within <- states_only[["slope"]]
 results <- data.table(
   task = c("two-years", "realistic-change", "realistic-change", "economy", "both-comparisons",
     "both-comparisons"),
+  # The names as in tasks.json, then the values in the same order
   check = c("Slope of the line through the changes", "Change per 10,000 residents",
     "Deaths per year in a state with 5 million residents", "Slope of the tax",
     "Slope within the states", "Slope between the states"),
-  value = c(two_years, effect, effect * 5e6 / 1e4, economy[["slope"]], states_only[["slope"]], between)
+  value = c(two_years, effect, effect * 5e6 / 1e4, economy[["slope"]], within, between)
 )
 results
 

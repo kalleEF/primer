@@ -5,47 +5,656 @@
       "set": "core",
       "type": "choice",
       "goal": "G1",
-      "prompt": "TODO question with one clearly correct answer",
+      "prompt": "A health insurance follows 2,000 patients with diabetes for six years. A model with a fixed effect for each patient relates blood sugar to the number of visits to the practice. Which comparison does its slope describe?",
       "options": [
-        { "id": "a", "text": "TODO correct answer", "correct": true, "feedback": "TODO why this is correct" },
-        { "id": "b", "text": "TODO plausible wrong answer", "correct": false, "feedback": "TODO the misunderstanding behind it" },
-        { "id": "c", "text": "TODO plausible wrong answer", "correct": false, "feedback": "TODO the misunderstanding behind it" }
+        {
+          "id": "a",
+          "text": "Years with more visits against years with fewer visits of the same patient",
+          "correct": true,
+          "feedback": "Yes. The fixed effect takes out the mean of each patient, so only the changes within a patient are left."
+        },
+        {
+          "id": "b",
+          "text": "Patients with many visits against patients with few visits in the same year",
+          "correct": false,
+          "feedback": "This is the comparison between patients. It mixes the visits with everything in which patients differ, and the fixed effects take it out."
+        },
+        {
+          "id": "c",
+          "text": "Patients whose visits change against patients whose visits stay the same",
+          "correct": false,
+          "feedback": "Patients whose visits stay the same have deviations of 0 and add nothing to the slope. Each patient is compared with himself or herself."
+        },
+        {
+          "id": "d",
+          "text": "The first year of each patient against the last year",
+          "correct": false,
+          "feedback": "All years count. Each one is compared with the mean of the patient over the six years."
+        }
       ],
-      "hints": ["TODO the relevant idea", "TODO the first step"],
-      "explanation": "TODO why the answer is correct",
-      "review": "explainer#definition",
-      "claims": ["C1"]
+      "hints": [
+        "Which part of the data is left after the mean of each patient has been subtracted?",
+        "Think of one single patient over six years. What varies?"
+      ],
+      "explanation": "A fixed effect per patient removes everything in which patients differ on average. What remains are the ups and downs of the same person: in years with more visits than usual, is blood sugar higher or lower than usual?",
+      "review": "explainer#two-comparisons",
+      "claims": [
+        "C1"
+      ]
     },
     {
       "id": "Q2",
       "set": "core",
       "type": "number",
       "goal": "G1",
-      "prompt": "TODO small calculation with all numbers in the question",
-      "answer": 1.5,
-      "tolerance": 0.05,
+      "prompt": "Two clinics record hours of training per nurse and falls per 1,000 patient days in two years.\n\n| Clinic | Training, year 1 | Training, year 2 | Falls, year 1 | Falls, year 2 |\n| :-- | --: | --: | --: | --: |\n| North | 2 | 4 | 10 | 7 |\n| South | 6 | 12 | 20 | 17 |\n\nCalculate the slope of falls on training with a fixed effect for each clinic.",
+      "answer": -0.6,
+      "tolerance": 0.04,
       "decimals": 1,
-      "slips": [{ "value": 3, "feedback": "TODO the step that leads to this result" }],
-      "hints": ["TODO the relevant idea", "TODO the first step"],
-      "explanation": "TODO the calculation, line by line",
-      "review": "explainer#definition",
-      "claims": ["C1"]
+      "slips": [
+        {
+          "value": -1.0,
+          "feedback": "You took the plain mean of the two slopes, −1.5 and −0.5. Add up the products and the squares of both clinics first, then divide. South counts more, because its training changes more."
+        },
+        {
+          "value": 0.857,
+          "feedback": "This is the simple regression through all four points. Subtract the mean of each clinic first."
+        },
+        {
+          "value": 1.667,
+          "feedback": "This is the slope between the means of the two clinics. The fixed effects take out this difference."
+        },
+        {
+          "value": 0.6,
+          "feedback": "The size is right, the sign is not: in both clinics, falls go down when training goes up."
+        },
+        {
+          "value": -1.5,
+          "feedback": "This is the slope in clinic North alone. South changes as well."
+        },
+        {
+          "value": -0.5,
+          "feedback": "This is the slope in clinic South alone. North changes as well."
+        }
+      ],
+      "hints": [
+        "Which mean do you subtract from the 2 hours of clinic North in year 1?",
+        "North has a mean of 3 hours and 8.5 falls, South of 9 hours and 18.5 falls. Write down the four pairs of deviations.",
+        "For North, the products are −1.5 and −1.5, and the squares 1 and 1. Do the same for South, then divide the sums."
+      ],
+      "explanation": "Deviations of North: −1 and 1 hours, 1.5 and −1.5 falls. Products −1.5 and −1.5, squares 1 and 1.\n\nDeviations of South: −3 and 3 hours, 1.5 and −1.5 falls. Products −4.5 and −4.5, squares 9 and 9.\n\nThe slope is (−3 − 9) / (2 + 18) = −12 / 20 = −0.6 falls per hour of training. It lies closer to the −0.5 of South than to the −1.5 of North, because the training changes more in South.",
+      "review": "explainer#within",
+      "claims": [
+        "C1",
+        "C3"
+      ]
     },
     {
       "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "For ten years, 200 municipalities report their green space per resident and the prescriptions of antidepressants. The regression line through all rows rises. In a model with a fixed effect for each municipality, the line falls. What explains the difference?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Greener municipalities have something constant that goes along with more prescriptions, such as an older population.",
+          "correct": true,
+          "feedback": "Yes. This difference shapes the line through all rows, and the fixed effects take it out."
+        },
+        {
+          "id": "b",
+          "text": "One of the two models contains an error, because a relationship has only one sign.",
+          "correct": false,
+          "feedback": "Both can be calculated correctly. They answer different questions: how municipalities differ, and what happens within one."
+        },
+        {
+          "id": "c",
+          "text": "The fixed effects have removed the influence of green space and left only chance.",
+          "correct": false,
+          "feedback": "They remove the constant part of green space. Its changes within each municipality remain, and the falling line describes them."
+        },
+        {
+          "id": "d",
+          "text": "Municipalities without a change in green space pull the second line downwards.",
+          "correct": false,
+          "feedback": "Without a change, their deviations are 0. They add nothing to the second line."
+        }
+      ],
+      "hints": [
+        "Which comparison dominates a line through all rows if green space differs a lot between municipalities and hardly changes within them?",
+        "Look for something that is the same in every year of a municipality."
+      ],
+      "explanation": "The line through all rows is an average of the slopes between and within the municipalities. Green space differs far more between places than it changes in ten years, so the comparison between places dominates. A constant characteristic such as the age of the population can turn its sign. Whether the falling line is an effect of green space is another question: something may have changed along with it.",
+      "review": "explainer#pooled",
+      "claims": [
+        "C1",
+        "C2",
+        "C5"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "A study with fixed effects for 150 cities and for years finds: with 1 microgram more fine dust per cubic metre, a city has 0.8 more hospital admissions per 10,000 residents. The standard deviation of the fine dust is 5 micrograms over all rows and 0.6 within cities. How many more admissions per 10,000 go along with a typical change within a city?",
+      "answer": 0.48,
+      "tolerance": 0.011,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 4.0,
+          "feedback": "This uses the standard deviation over all rows. Such a difference exists between cities, and hardly any city went through it."
+        },
+        {
+          "value": 0.8,
+          "feedback": "This is the change for 1 microgram. A typical change within a city is smaller."
+        },
+        {
+          "value": 1.33,
+          "feedback": "You divided the slope by the change. The slope is given per microgram, so multiply."
+        },
+        {
+          "value": 0.75,
+          "feedback": "You divided the change by the slope. The slope is given per microgram, so multiply."
+        }
+      ],
+      "hints": [
+        "Which of the two standard deviations describes what a single city goes through?",
+        "The slope is given for 1 microgram. What does it mean for 0.6?"
+      ],
+      "explanation": "0.8 × 0.6 = 0.48 admissions per 10,000 residents. The standard deviation over all rows, 5 micrograms, mainly describes how cities differ. The estimate comes from changes of about half a microgram, and nobody has observed what 5 micrograms more would do in one city.",
+      "review": "explainer#reading",
+      "claims": [
+        "C13"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "A study follows 400 employees for four years, with fixed effects for employees and years. One more night shift per month goes along with a systolic blood pressure that is 1.5 mm Hg higher (95% confidence interval 0.4 to 2.6). Explain this result to colleagues without knowledge of statistics in two to four sentences, and name the main condition for calling it an effect of the night shifts.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States that the study compares the same employees with themselves, in years with more and with fewer night shifts",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Gives the size with its unit per night shift, and says that it is uncertain or gives the interval",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Names the condition that nothing else that raises blood pressure changed together with the night shifts, or gives an example such as stress, weight or a new position",
+          "points": 1
+        }
+      ],
+      "model_answer": "The study compares employees with themselves: in years in which somebody works more night shifts than usual, his or her blood pressure is higher than usual. The difference is about 1.5 mm Hg for one more night shift per month, and the data fit anything between 0.4 and 2.6. This is an effect of the shifts only if nothing else changed at the same time, for example the workload or the weight of these people.",
+      "hints": [
+        "Who is compared with whom?",
+        "Say in your own words what a fixed effect for each employee and for each year takes out, and what it leaves."
+      ],
+      "explanation": "The sentence that matters most is the one on the comparison. Many readers will otherwise believe that people with many night shifts were compared with people without any. The second point is honesty about size and uncertainty, the third about what could change along with the shifts.",
+      "review": "explainer#reading",
+      "claims": [
+        "C1",
+        "C4",
+        "C7"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Is breastfeeding related to weight at school age? A study compares siblings, with a fixed effect for each family. Which confounder does this remove?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Income and education of the parents, if they are the same for all siblings",
+          "correct": true,
+          "feedback": "Yes. Here, the family is the unit and the children take the place of the years. What all siblings share is removed."
+        },
+        {
+          "id": "b",
+          "text": "The birth weight, because it was measured for each child",
+          "correct": false,
+          "feedback": "Birth weight differs between siblings, so the fixed effect leaves it. Since it was measured, it can go into the model as a variable."
+        },
+        {
+          "id": "c",
+          "text": "An illness of the mother during one of her pregnancies",
+          "correct": false,
+          "feedback": "It concerns one of the siblings, so it differs within the family and stays."
+        },
+        {
+          "id": "d",
+          "text": "A poor weight gain of a baby that made the mother stop early",
+          "correct": false,
+          "feedback": "Here, the weight influences the breastfeeding. Fixed effects do not solve reverse causality."
+        }
+      ],
+      "hints": [
+        "What is the unit in this study, and what varies within it?",
+        "A family effect removes what is equal for all children of the family."
+      ],
+      "explanation": "Fixed effects work for every kind of group with several members. With siblings, the family is the unit: genes and habits that the children share, the home and the education of the parents are removed, whether somebody measured them or not. What differs between the siblings stays, and this is also the reason why one of them was breastfed for longer.",
+      "review": "explainer#removed",
+      "claims": [
+        "C2",
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "Two towns report admissions for asthma per 10,000 residents. Town East bans old diesel cars between the two years: 30 before and 24 after. Town West has no ban: 28 before and 26 after. Which effect of the ban does a model with fixed effects for towns and for years report, in admissions per 10,000?",
+      "answer": -4,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "slips": [
+        {
+          "value": -6,
+          "feedback": "This is the change in East alone. The admissions also fell in West, where nothing was banned. The year effect takes this part out."
+        },
+        {
+          "value": -2,
+          "feedback": "This compares both towns after the ban. East started with more admissions, and the town effect takes this difference out."
+        },
+        {
+          "value": 4,
+          "feedback": "The size is right. A minus sign says that the ban goes along with fewer admissions."
+        },
+        {
+          "value": -8,
+          "feedback": "You added the two changes. The change in West shows what the year did on its own, so it is subtracted."
+        }
+      ],
+      "hints": [
+        "How much did the admissions change in the town without a ban?",
+        "Calculate the change in each town, then subtract the one without a ban from the one with it."
+      ],
+      "explanation": "East changed by 24 − 30 = −6 and West by 26 − 28 = −2. The year brought −2 to both, so −6 − (−2) = −4 remain for the ban. With two groups and two periods, two-way fixed effects are the difference in differences. The result is an effect of the ban if East would have changed like West without it.",
+      "review": "explainer#years",
+      "claims": [
+        "C11",
+        "C22"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A country bans smoking in restaurants, on the same day in all of its 16 regions. Researchers have data on heart attacks for 12 years and use fixed effects for regions and for years. What does their model say about the ban?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because the year effects take out what changes in all regions at once",
+          "correct": true,
+          "feedback": "Yes. The ban is the same for all regions in every year, so nothing of it is left after the year effects."
+        },
+        {
+          "id": "b",
+          "text": "Its effect, because each region is compared with itself before and after",
+          "correct": false,
+          "feedback": "This would hold with fixed effects for regions alone. The ban would then be mixed with everything else that changed in these years, and with year effects nothing of it is left."
+        },
+        {
+          "id": "c",
+          "text": "Its effect without the general trend, because the year effects remove the trend",
+          "correct": false,
+          "feedback": "The year effects cannot tell the trend from the ban, since both are the same in all regions. They remove both."
+        },
+        {
+          "id": "d",
+          "text": "Its effect in regions with many restaurants, because the ban changed more there",
+          "correct": false,
+          "feedback": "The variable for the ban is 0 or 1 at the same time everywhere. A comparison by the number of restaurants would need another model, with a product of both."
+        }
+      ],
+      "hints": [
+        "What does the variable for the ban look like in each region and year?",
+        "Subtract the mean of each year from this variable. What is left?"
+      ],
+      "explanation": "In every year, the ban is either in force in all 16 regions or in none. After the mean of each year is subtracted, 0 is left everywhere, and without variation there is no slope. A study needs regions with different dates, a country without a ban as a comparison, or groups that the ban touches to different degrees.",
+      "review": "explainer#years",
+      "claims": [
+        "C6",
+        "C11"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Researchers follow 5,000 people for eight years. First, does health differ between people who were born abroad and people born in the country? Second, does it change when a person moves to a quieter street? Which model answers both questions at once?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A within-between model with the country of birth, the mean noise of each person and the deviation from it",
+          "correct": true,
+          "feedback": "Yes. The deviation answers the second question as fixed effects would, and the model still has room for what never changes."
+        },
+        {
+          "id": "b",
+          "text": "Fixed effects for people, with noise and country of birth as variables",
+          "correct": false,
+          "feedback": "The country of birth never changes, so the fixed effect of each person already contains it. The model cannot estimate its slope."
+        },
+        {
+          "id": "c",
+          "text": "Fixed effects for people and for years, with noise as the variable",
+          "correct": false,
+          "feedback": "This answers the second question only. Year effects do not help with a characteristic that stays the same in a person."
+        },
+        {
+          "id": "d",
+          "text": "A random effects model with one slope for the noise and the country of birth",
+          "correct": false,
+          "feedback": "It keeps the country of birth. Its single slope for noise mixes the moves of a person with the differences between people in quiet and in loud streets."
+        }
+      ],
+      "hints": [
+        "Which of the two variables changes within a person?",
+        "Which model keeps constant characteristics and still separates the comparison within people?"
+      ],
+      "explanation": "The country of birth stays the same, so the first question needs a comparison between people. The second one needs a comparison within people. The within-between model contains both and keeps them apart. Its answer to the first question is as open to confounding as any comparison between people.",
+      "review": "explainer#choose",
+      "claims": [
+        "C16",
+        "C17",
+        "C18",
+        "C23"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A study uses monthly data from 60 hospitals over five years, with fixed effects for hospitals and months. The exposure is the number of nurses per ward, which changes slowly. Which standard errors fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clustered by hospital, because the months of a hospital resemble each other",
+          "correct": true,
+          "feedback": "Yes. Good and bad phases of a hospital last for several months, also after its mean has been taken out."
+        },
+        {
+          "id": "b",
+          "text": "Ordinary ones, because the fixed effects have removed the similarity",
+          "correct": false,
+          "feedback": "They remove the mean of the hospital. Phases that last for several months stay and make the rows resemble each other."
+        },
+        {
+          "id": "c",
+          "text": "Ordinary ones, because 3,600 rows are a large sample",
+          "correct": false,
+          "feedback": "The number of rows does not help if they repeat each other. What counts here is the number of hospitals."
+        },
+        {
+          "id": "d",
+          "text": "Clustered by month, because hospitals share the season",
+          "correct": false,
+          "feedback": "What all hospitals share in a month is taken out by the month effects. The similarity within a hospital would be ignored."
+        }
+      ],
+      "hints": [
+        "Which rows of the data resemble each other?",
+        "Is the January of a hospital a new piece of information, if you know its December?"
+      ],
+      "explanation": "The 60 months of a hospital are far from 60 independent pieces of information, above all for an exposure that changes slowly. Ordinary standard errors would be too small. Clustering by hospital allows for any kind of similarity within a hospital, and 60 hospitals are enough for it.",
+      "review": "explainer#reading",
+      "claims": [
+        "C14",
+        "C15"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "After outbreaks of hepatitis, some cities open programmes that exchange used needles for clean ones. A study follows 40 cities for ten years, with fixed effects for cities and years. It reports more infections in years with a programme and concludes that the programmes do harm. What is wrong with this conclusion, and what would you look at next?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains that the infections influence the programme: outbreaks come first, and cities react to them (reverse causality)",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "States that fixed effects for cities and years do not remove this, because an outbreak is neither constant in a city nor the same in all cities",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Proposes a sensible next step, such as looking at the infections in the years before a programme began, comparing with cities that had an outbreak and no programme, or finding out why and when programmes were opened",
+          "points": 1
+        }
+      ],
+      "model_answer": "The programmes were opened because infections had risen, so years with a programme are years after an outbreak. Fixed effects do not help: the outbreak happens in single cities and in single years. I would plot the infections before and after the start of each programme and compare them with cities that had an outbreak and opened no programme.",
+      "hints": [
+        "What came first in these cities, the programme or the infections?",
+        "Is an outbreak constant within a city? Is it the same in all cities?"
+      ],
+      "explanation": "Here, the outcome drives the exposure. The estimate can point in the wrong direction although the calculation is correct. Reverse causality can make fixed effects worse than a simple regression, because they rest entirely on the changes over time. The course of infections before the start shows the problem in one picture.",
+      "review": "explainer#removed",
+      "claims": [
+        "C4",
+        "C8"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "Three schools report portions of vegetables per child and week, and days of sick leave per child, in two years.\n\n| School | Portions, year 1 | Portions, year 2 | Sick days, year 1 | Sick days, year 2 |\n| :-- | --: | --: | --: | --: |\n| Elm | 1 | 3 | 9 | 5 |\n| Oak | 2 | 2 | 6 | 8 |\n| Pine | 4 | 5 | 10 | 7 |\n\nCalculate the slope of sick days on portions with a fixed effect for each school.",
+      "answer": -2.2,
+      "tolerance": 0.06,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": -2.5,
+          "feedback": "You took the plain mean of the slopes of Elm (−2) and Pine (−3). Add up the products and the squares of all schools first, then divide."
+        },
+        {
+          "value": 0.6,
+          "feedback": "This is the slope between the means of the three schools. The fixed effects take it out."
+        },
+        {
+          "value": -0.046,
+          "feedback": "This is the simple regression through all six points. Subtract the mean of each school first."
+        },
+        {
+          "value": 2.2,
+          "feedback": "The size is right, the sign is not: where portions go up, sick days go down."
+        }
+      ],
+      "hints": [
+        "Which of the three schools adds nothing, and why?",
+        "Write down the deviations from the mean of each school, for Elm −1 and 1 portions, 2 and −2 days."
+      ],
+      "explanation": "Elm: deviations −1 and 1 portions, 2 and −2 days, products −2 and −2, squares 1 and 1. Oak: no change in portions, so 0 in both sums. Pine: deviations −0.5 and 0.5 portions, 1.5 and −1.5 days, products −0.75 and −0.75, squares 0.25 and 0.25.\n\nThe slope is (−4 − 1.5) / (2 + 0.5) = −5.5 / 2.5 = −2.2 sick days per portion.",
+      "review": "explainer#within",
+      "claims": [
+        "C1",
+        "C6"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "An article with fixed effects for 90 countries writes: \"If a country raises its health spending by 5 per cent of national income, which is one standard deviation, 3 fewer infants per 1,000 die.\" Within countries, the standard deviation is 0.5 per cent. Which comment is most useful?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hardly any country went through such a change. For 0.5 per cent, the same slope gives 0.3 fewer deaths.",
+          "correct": true,
+          "feedback": "Yes. The slope comes from small changes, and the sentence should describe one of them."
+        },
+        {
+          "id": "b",
+          "text": "The sentence is fine, because the slope is the same for a change of any size.",
+          "correct": false,
+          "feedback": "The line is straight by assumption. Whether it holds for changes ten times larger than usual was not observed."
+        },
+        {
+          "id": "c",
+          "text": "With so little variation within countries, the model is wrong and should not be used.",
+          "correct": false,
+          "feedback": "Little variation makes the estimate uncertain, which its interval shows. The model still answers the question for small changes."
+        },
+        {
+          "id": "d",
+          "text": "The article should use the slope between countries, because 5 per cent is a difference between countries.",
+          "correct": false,
+          "feedback": "The slope between countries mixes spending with everything in which countries differ."
+        }
+      ],
+      "hints": [
+        "Which standard deviation describes what one country goes through?",
+        "Translate the slope: 3 deaths for 5 per cent are how many for 0.5 per cent?"
+      ],
+      "explanation": "The slope is 3 / 5 = 0.6 deaths per 1,000 infants for 1 per cent of national income. A typical change within a country, 0.5 per cent, goes along with 0.3 fewer deaths. The standard deviation of 5 per cent mostly describes how rich and poor countries differ.",
+      "review": "explainer#reading",
+      "claims": [
+        "C13"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A study asks whether the mental health of people changes with their income, over eight years and with a fixed effect for each person. Which problem becomes larger than in a simple regression?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Random errors, because many people only guess their income in each interview",
+          "correct": true,
+          "feedback": "Yes. Subtracting the mean removes much of the true differences in income and leaves the errors, so the slope moves towards 0."
+        },
+        {
+          "id": "b",
+          "text": "Differences in childhood between people with high and with low incomes",
+          "correct": false,
+          "feedback": "Childhood is the same in all eight years, so the fixed effects remove it."
+        },
+        {
+          "id": "c",
+          "text": "People who always report an income that is 10 per cent too low",
+          "correct": false,
+          "feedback": "An error that is the same in every year goes into the mean of the person and disappears, as long as the income is used as a logarithm. In euros, most of it disappears."
+        },
+        {
+          "id": "d",
+          "text": "Lasting differences in income between regions",
+          "correct": false,
+          "feedback": "For people who stay in their region, such differences are constant, so the fixed effects remove them."
+        }
+      ],
+      "hints": [
+        "What remains after subtracting the mean, and what goes?",
+        "Compare the size of true changes within a person with the size of the errors."
+      ],
+      "explanation": "Incomes differ a lot between people and change little within a person. Random errors stay as large as before, so they make up a larger part of what is left. The slope is pulled towards 0 more strongly than in the simple regression.",
+      "review": "explainer#removed",
+      "claims": [
+        "C2",
+        "C9"
+      ]
+    },
+    {
+      "id": "Q15",
       "set": "refresh",
       "type": "text",
-      "goal": "G1",
-      "prompt": "TODO ask for an explanation in the learner's own words",
+      "goal": "G4",
+      "prompt": "You report a within-between model of physical activity and body weight in 800 people over five years. A reviewer writes: \"The Hausman test is significant, so only a fixed effects model is allowed.\" Answer in two to four sentences.",
       "rubric": [
-        { "id": "r1", "criterion": "TODO an idea that the answer has to contain", "points": 2 },
-        { "id": "r2", "criterion": "TODO a second idea", "points": 1 }
+        {
+          "id": "r1",
+          "criterion": "States that the within slope of this (linear) model is the same as with fixed effects, so nothing is lost",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "States that the test only shows that the slopes within and between people differ, which the model displays with two slopes",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Names what the model offers in addition: the slope between people, or characteristics that never change",
+          "points": 1
+        }
       ],
-      "model_answer": "TODO two to four sentences that earn full points",
-      "hints": ["TODO the relevant idea"],
-      "explanation": "TODO what a good answer has to connect",
-      "review": "explainer#reading",
-      "claims": ["C1"]
+      "model_answer": "In a linear model, the slope for the deviation from the mean of each person equals the one from fixed effects, so the within-between model contains the result that you ask for. The Hausman test says that the slopes within and between people differ. This is a reason against a random effects model with a single slope, and our model gives each comparison its own slope. In addition, it shows how people with different activity differ, and it can contain sex or year of birth.",
+      "hints": [
+        "What does the Hausman test compare?",
+        "Which slope of the within-between model equals the fixed effects estimate?"
+      ],
+      "explanation": "The test speaks against a random effects model with one slope for both comparisons. A within-between model does not make this assumption. It gives the fixed effects result and shows the difference that the test has found.",
+      "review": "explainer#choose",
+      "claims": [
+        "C16",
+        "C18",
+        "C19"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Six of 20 provinces raise the tax on sugary drinks. In the same month, each of the six starts a campaign on healthy eating. A model with fixed effects for provinces and months shows that sales fall by 9 per cent. What does this number describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tax and the campaign together",
+          "correct": true,
+          "feedback": "Yes. Both start in the same provinces at the same time, so no calculation with these data can separate them."
+        },
+        {
+          "id": "b",
+          "text": "The tax alone, because the effects for months remove the campaign",
+          "correct": false,
+          "feedback": "Effects for months remove what happens in all provinces. The campaign runs in six of them."
+        },
+        {
+          "id": "c",
+          "text": "The tax alone, because the effects for provinces remove the campaign",
+          "correct": false,
+          "feedback": "Effects for provinces remove what stays the same. The campaign starts during the study."
+        },
+        {
+          "id": "d",
+          "text": "Neither of them, because the provinces differed before",
+          "correct": false,
+          "feedback": "Constant differences between the provinces are removed. What starts together with the tax remains."
+        }
+      ],
+      "hints": [
+        "Is the campaign constant within a province? Is it the same in all provinces?",
+        "What else would you need to know to tell the two apart?"
+      ],
+      "explanation": "The campaign is a confounder that changes together with the tax. It is neither constant in a province nor common to all of them, so it stays. A province with a tax and no campaign, or the other way round, would help.",
+      "review": "explainer#years",
+      "claims": [
+        "C7",
+        "C11"
+      ]
     }
   ]
 }
