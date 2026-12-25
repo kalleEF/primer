@@ -63,7 +63,7 @@ The objects follow each other: `people`, `known`, `model`, `everyone`, `nobody`,
 - **0.469 or 0.466 in the last task.** The squares are missing in the model, or it averages over women and men. `object 'five' not found` means that a copy or the model uses `people` in place of `women`.
 - **`NA` in place of a mean.** The observed `gain` was used, and 63 values are missing.
 - **Different intervals.** The bootstrap with the standard error gives 2.6 to 4.5 kg, the middle 95 per cent of its results in the last script 2.5 to 4.5, the formula of marginaleffects 2.7 to 4.4. The formula assumes the same scatter for everyone.
-- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. `factor ... has new levels` means that in one sample, nobody of a rare category had a known outcome: combine it with another one. A message on `contrasts` means that a sample lost one of only two categories: limit the question to the larger one and take the confounder off the list. Dropping only the confounder lets these few people confound the result. A warning about fitted probabilities of 0 or 1 points to an empty cell.
+- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. `factor ... has new levels` means that in one sample, nobody of a rare category had a known outcome: combine it with another one. A message on `contrasts` means that a sample lost one of only two categories: limit the question to the larger one and take the confounder off both lists. Dropping only the confounder lets these few people confound the result. A warning about fitted probabilities of 0 or 1 points to an empty cell.
 
 ## Limits
 

@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "d857800fe8e340e9f2b178377298501034cfd134df66bb1e8fd0d92ba9860c15",
-      "approach": "I read changes.diff (8 files) and every changed passage in its place. The new package without this diff equals the version that I judged in the last round, so nothing else has changed. I answered question 9 again from the explainer and checked each of its options. I ran toy.R and the model of the page against the 99 reference values, and toy.R three more times with an empty cell (averaged over all, the visited and the others). I played experiment 3 in a browser with seven further settings of the controls, and experiments 2 and 4 and the first challenge once more, because the function behind the controls is new. In the practice, only comments and text have changed, so I did not repeat the worked steps; I tested the comment on rare categories with two changed tables. Not checked: the functions of the R package survey (it is not installed here), the sources, the look in the app, and everything that has not changed.",
-      "verdict": "All five open findings are solved: the truth in experiment 3 belongs to the town on the screen in every setting that I tried, toy.R and the page agree on the empty cell, question 9 no longer points at its answer, and the advice for surveys covers areas and weights. No serious finding is open and every rating reaches 3, so I approve this version. Three minor findings are new: a label in experiment 2 that does not follow the learner's choice (it was so before, and I noticed it only now), the example for variables that stay out of the model, and a rule on the quiz that was cut from the briefing. For the role that judges the content: I could not run svyglm() and svypredmeans(). As far as I know, they get the standard error from a formula by default and not from a bootstrap, so 'does this' in the scope holds for the design only.",
+      "content": "59e1a6d11b720615c0e3e64dd4b674dc1cb6ca7a86d430e3bda6969bfa4666fe",
+      "approach": "I read changes.diff (five files, 13 places) and every changed passage in its place. Because the paragraph on the choice of variables had changed, I read the whole explainer once more around it. I ran the practice with the solutions as a flat script, and the script for own data in four variants with a rare category (four of 1,629 people), to test the new advice line by line. I played the toy example in Chrome: all four experiments, each with other people, the other model and another risk, the way back by mouse and by keyboard, the three challenges, and one experiment on a narrow, dark screen. I searched the other parts for places that the changes should have reached, decided on three earlier findings and wrote two new ones, both minor.",
+      "verdict": "The changes settle the three earlier findings. The toy example now names the learner's own setting in every experiment, and the new advice on a rare category is right: in my test the script runs again with both new lines, and not with the first one alone. Two small points remain, a comment in the script for own data that can be read as its opposite, and a rule in the explainer that can be taken for a general one. Neither blocks a goal or changes a result, so I approve this version.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "d857800fe8e340e9f2b178377298501034cfd134df66bb1e8fd0d92ba9860c15",
-      "approach": "I judged the changes only: 20 passages in 8 files, each read in its place. I made a copy and confirmed that all other files are identical to the version that I checked in the last round. On the copy, I ran toy.R against the 99 reference values and with three further settings of the empty cell, played experiment 3 in a browser with ten changes of its controls, looked at the introduction, the other experiments and the first open task for side effects, and ran the script for own data four times to test the new advice on 'contrasts'. I went through Q9 with its new stem and its four options; the diff and my last round had shown me the marked option, so this was no blind answer. I decided on the eight open findings. Of the 27 ratings, I raised two (toy, teaching practice and coherence) and lowered none; I rewrote 19 reasons. I did not run the whole practice again, because its code has not changed, and I did not open sources, pictures of the app or unchanged questions.",
-      "verdict": "All eight open findings are solved and no serious finding is open, so the package can be used as it stands. The change in experiment 3 does more than the finding asked for: the truth now follows what the learner changes, and so shows that the data look the same whatever the unobserved risk is. Three new points are minor: the tutor has lost the rule to discuss a question only after it has been answered, the new example for a variable that stays out can be read the wrong way round, and one half of the advice on 'contrasts', which I had worded myself, leads back to the same message. For the role on correctness, from memory and not checked: svyglm() and svypredmeans() calculate their standard errors with a formula for the design, and not with the bootstrap that package.json names just before them.",
+      "content": "59e1a6d11b720615c0e3e64dd4b674dc1cb6ca7a86d430e3bda6969bfa4666fe",
+      "approach": "I read changes.diff (5 files, 13 changed passages) and each passage in its place, together with the complete explainer and briefing and the section on own data. I ran the script for own data with 120 people from the study and an added yes/no confounder that 6 of them have, four times with 500 repetitions: unchanged, with the two new lines, with the first line only, and with the confounder taken off the list only. In Chrome, I played experiments 1 to 3 and the first open task, moved the controls after each result, and tested widths of 360 and 500 pixels. I searched the other parts for the changed statements and decided on the 3 earlier findings: all are settled. I add 1 minor finding.",
+      "verdict": "The three earlier findings are solved, and the changes are small and right. The example of the distance now shows which rule it belongs to, and the advice for a small second category works when it is carried out. I approve the package: every rating reaches 3, and no serious finding is open. One new sentence in the script for own data can be read as its opposite and should be reworded: 'Everyone without this confounder is the second choice'.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "d857800fe8e340e9f2b178377298501034cfd134df66bb1e8fd0d92ba9860c15",
-      "approach": "A look at the changes only. I read the diff (8 files), confirmed against my copy of the last version that nothing else has changed, and read each changed passage in its place. I decided on the three earlier findings by testing the repaired state itself. In experiment 3, I moved the controls of the page in 19 states and compared the truth with a calculation by hand. I compared the other experiments and the three challenges between the old and the new page (58 states), the 99 reference values in R and JavaScript, and toy.R with seven cases of my own against the page. I ran all steps, the solutions and the script for own data, and tested the new comment on contrasts with four files. The code of the page ran on a small imitation of the DOM in Node and not in a browser; I also looked at the picture of experiment 3. I opened no web page in this round.",
-      "verdict": "All three findings are solved. In experiment 3, the truth now follows every control, toy.R and the page agree on an empty cell, and the advice on survey weights is right in both places. No serious finding is open, and I approve this version. One minor finding is new: after a message on contrasts, the script and the tutor advise to leave a confounder out, which can bring its confounding back in a small study, and the other way does not work with the one step that they name. For the other roles: in the explainer, 'may be one' after 'If unsure, keep it' can be read as an example of what to keep, and tutor.md no longer says that a question is discussed only after it has been answered.",
+      "content": "59e1a6d11b720615c0e3e64dd4b674dc1cb6ca7a86d430e3bda6969bfa4666fe",
+      "approach": "I read changes.diff and every changed passage in its place: four passages of the explainer, one comment of the practice, seven lines of tutor.md, the toy and the version number. I compared the statement on variables that act through the exposure alone (C50) with S18. I ran all 12 worked steps, the three solutions, the step for own data and toy.R in empty sessions, and tested the new advice on small categories with an invented study of 120 people in five variants. I played the toy in Chrome and compared 378 shown values in 24 states, and the 99 reference values, with my own calculation in Python. The case and the quiz have not changed, so I did not judge them again. No changed statement needed a web page, so I opened none.",
+      "verdict": "The changes are small and right, and the earlier finding on small categories is solved: the script now names the safe way first, with two lines that work. Two small points are open. In the script for own data, the sentence on the second choice can be read in the opposite sense, and the advice does not mention the list my_products, through which the same confounder stops the script again. In the toy, the comparison keeps all 1,000 people when the learner asks for the visited only. Neither point touches a result of the package, so I approve this version.",
       "approved": true
     }
   ],
@@ -33,13 +33,13 @@
       "artifact": "explainer",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The changed passages can be followed at the first reading, with one exception. The rule on odds ratios names both kinds: conditional ones only between models with the same variables, marginal ones if the populations are alike and each model covers the confounding. The choice of variables says in one sentence each what goes in, what stays out and what to do if one is unsure, and the warning on weighting names both reasons for a gap. Unchanged since the earlier round: the first table says which group was admitted, the table on coefficients carries the numbers of the town (−5 − 10 × 0.4 = −9), and −12 points, 4.8 and 33 per cent follow from the text alone. Missing for a 4: the new example ('may be one') follows directly after 'If unsure, keep it' and does not say whether the distance to the office is kept or left out."
+      "reason": "The example that kept this rating from a 4 is solved: the distance to the nurses' office is an example 'if it only decides who gets visits', and it stands directly behind its rule. I read the whole text once more and could follow it at the first reading. The first table says which group was admitted, the table on coefficients carries the numbers of the town (−5 − 10 × 0.4 = −9), the rule on odds ratios names conditional and marginal ones, and −12 points, 4.8 and 33 per cent follow from the text alone. Missing for a 4: 'If unsure, keep the variable' now closes the paragraph on all variables, apart from the rule to which it belongs. It can be read as the rule for every doubtful variable, also for one that the exposure may have changed."
     },
     {
       "artifact": "toy",
       "criterion": "clarity",
-      "rating": 3,
-      "reason": "Experiment 3 compares report and truth for the same town, and this now holds in every setting that I tried: −15.0 and −15.0 for the visited, −2.5 and −6.1 for the others, 0.0 and −8.6 if visits harm the people whom nobody visits. The sentence in brackets names the one risk that nobody can observe, and toy.R gives no result for an empty cell where the page shows no data. Unchanged: heading, block labels, average lines and key can be read without guessing, question marks hide what would give the answer away, and the question of experiment 4 has one reading. The guided part can be used as it is. Missing for a 4: in experiment 2, the blocks keep the name 'The others' when the learner chooses all 1,000 people or the visited."
+      "rating": 4,
+      "reason": "Raised from 3, because the names no longer contradict the figure, which was the one thing missing. I chose other people, the other model and another risk in all four experiments. In 1, 2 and 4, the key, the line above the figure and the head of the table then say 'Your setting', and 'Back to the experiment' brings 'Lots', 'The others' or 'Errors with medicines' back. In 3, report and truth belong to the same town and keep their names: −8.6 and −6.0 for all, −15.0 and −15.0 for the visited, −6.1 and −2.5 for the others, −8.6 and 0.0 if visits harm the people whom nobody visits. Heading, average lines and key can be read without guessing, question marks hide what would give the answer away, hatched blocks show where nobody was observed, and the question of experiment 4 has one reading. A line beside the button names the solved challenges. I would show this page to colleagues as it is."
     },
     {
       "artifact": "case",
@@ -57,13 +57,13 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The gap of the last round is closed: the section on own data says that sampled areas or households have to be drawn as a whole, that weights belong in model and averages, and which package does both. Step 0 has code in the solution and a place in the first hint, the smaller effect without age comes with its reason, and the request to write down the four steps says where to compare. Each function of the script is explained where it appears first, now also which() and own[[name]]. The two messages on rare categories appear as the comment says; I tested both. Missing for a 4: the comment before the tables of categories has grown to eight lines with five topics, from the empty cell over two error messages to two functions, which is much to keep in mind before the code comes."
+      "reason": "I ran the practice as a script, and nothing failed. The new advice on a category that is missing in a sample is right, and it is complete: in my test, both new lines are needed to make the message on contrasts disappear. The rest is as the earlier round found it. The section on own data says that sampled areas or households have to be drawn as a whole, Step 0 has code in the solution and a place in the first hint, and each function of the script is explained where it appears first. What is missing for a 4 has grown: the comment before the tables of categories has 12 lines after 8. Its new last sentence, 'Everyone without this confounder is the second choice', can be read as its opposite, and 'For two confounders at once' stands far from the count that it continues."
     },
     {
       "artifact": "explainer",
       "criterion": "level",
-      "rating": 3,
-      "reason": "The text starts from percentages in a table and from regression, both known. It lets the learner calculate the effect in the visited people before it calls it ATT, and the formula, the weights of the town and changing exposures stand in optional boxes. The advice on variables fits an own analysis: leave a variable out if you know that it reaches the outcome only through the exposure, and keep it if you are unsure. This rule has an example now, the distance to the nurses' office. Missing for a 4: half a sentence on why this distance is one, because it decides who is visited and perhaps nothing else. Somebody who has not met the idea has to find this alone."
+      "rating": 4,
+      "reason": "Raised from 3, because the half sentence that was missing is there: the distance to the office counts as an example 'if it only decides who gets visits', so somebody who meets such a variable for the first time sees what makes it one. The text starts from percentages in a table and from regression, both known. It lets the learner calculate the effect in the visited people before it calls it ATT, and the formula, the weights of the town and changing exposures stand in optional boxes. The steps, the averages, the coefficients, the conditions and the weights all use the same 1,000 people, so only the example on odds ratios brings new numbers, and it needs them. The main text has 1,946 words, one more than before."
     },
     {
       "artifact": "toy",
@@ -87,7 +87,7 @@
       "artifact": "practice",
       "criterion": "level",
       "rating": 3,
-      "reason": "Worked steps of 2 to 14 lines of code suit somebody who uses regression and is still learning to code. The tasks climb: one difference and two conditions, then two blanks, then all four steps without a template, with three hints and feedback for ten typical errors. The count in the last task has code to compare with. The script for own data remains a jump (75 lines of code and 48 of comments), but only its first lines have to change: in the last round, a yes/no outcome and an exposure in words, with 'unknown' and empty cells, worked with the one line that the comment gives. Its code has not changed since then."
+      "reason": "Worked steps of 2 to 14 lines of code suit somebody who uses regression and is still learning to code. The tasks climb: one difference and two conditions, then two blanks, then all four steps without a template, with three hints and feedback for ten typical errors. The count in the last task has code to compare with. The script for own data remains a jump (75 lines of code and now 52 of comments), but only its first lines have to change: in an earlier round, a yes/no outcome and an exposure in words, with 'unknown' and empty cells, worked with the one line that the comment gives, and in this round a rare category worked with the two new lines. Its code has not changed since then."
     },
     {
       "artifact": "explainer",
@@ -123,13 +123,13 @@
       "artifact": "package",
       "criterion": "pace",
       "rating": 3,
-      "reason": "The changes hardly touch the length: one word less in the explainer, four more in the case, eleven in the quiz, and 35 in the practice, all of them in comments. The estimates of the earlier round therefore still hold against the stated minutes: explainer 25 and 25, toy 17 and 16, case 12 and 12 (with the second part 15 and 17), quiz 29 and 27 for the 11 questions of the first session, practice 54 and 45. All differ by a fifth or less. The package ends when the goals are reached. The first session of about 80 minutes is longer than the hour that the learner asked for; the open points say so clearly, give a reason and name what can wait."
+      "reason": "The changes hardly touch the length: one word more in the explainer and about 40 more in the practice, all of them in the script for own data, which the stated time leaves out. The estimates of the earlier round therefore still hold against the stated minutes: explainer 25 and 25, toy 17 and 16, case 12 and 12 (with the second part 15 and 17), quiz 29 and 27 for the 11 questions of the first session, practice 54 and 45. All differ by a fifth or less. The package ends when the goals are reached. The first session of about 80 minutes is longer than the hour that the learner asked for; the open points say so clearly, give a reason and name what can wait."
     },
     {
       "artifact": "explainer",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The text starts from the decision of the council, lets 26 against 18 per cent turn round in a table, gives the four steps with both worlds calculated (170 and 260 admissions), and only then asks the learner to calculate alone (the 400 visited people, −12 points). The formula comes after the numbers and is optional. The rule on odds ratios is clear: conditional ones are compared between models with the same variables, because a further cause of the outcome changes them without any confounding, and the example of the FDA just above shows this. The rule on a variable that acts only through the exposure has an example from the town now. What is missing for a 4: this example says 'may be one' and stands behind 'If unsure, keep it', so it does not tell the learner which rule it illustrates, see the finding. One sentence before the table on coefficients would also help, such as 'Only in the first row is the coefficient the result of g-computation.'"
+      "reason": "The text starts from the decision of the council, lets 26 against 18 per cent turn round in a table, gives the four steps with both worlds calculated (170 and 260 admissions), and only then asks the learner to calculate alone (the 400 visited people, −12 points). The formula comes after the numbers and is optional. The rule on odds ratios is clear: conditional ones are compared between models with the same variables, because a further cause of the outcome changes them without any confounding, and the example of the FDA just above shows this. The gap of the earlier review is closed: the distance to the nurses' office follows directly on the rule that it illustrates, and the words 'if it only decides who gets visits' say what makes it such a variable. The rule for unsure cases comes last. Missing for a 4: one sentence before the table on coefficients would help, such as 'Only in the first row is the coefficient the result of g-computation.'"
     },
     {
       "artifact": "toy",
@@ -165,7 +165,7 @@
       "artifact": "toy",
       "criterion": "teaching_practice",
       "rating": 4,
-      "reason": "Each experiment asks for a prediction, repeats it in the answer and gives the reason. Two states stand side by side as blocks, outlines and columns of the table. The wrong options are real expectations: in experiment 4, that the odds ratio behaves like the difference. The trap in experiment 3 is gone, and something better has taken its place, because the truth follows what the learner changes. I set the risk with visits in good health to 5, 10 and 20 per cent: the observed numbers and the report (−8.6) stayed the same, while the truth went from −9.0 to −6.0 and 0.0. This shows directly that the data of this town cannot decide between the three. For the visited people, both agree at −15.0. I would show this experiment to colleagues as a model."
+      "reason": "Each experiment asks for a prediction, repeats it in the answer and gives the reason. Two states stand side by side as blocks, outlines and columns of the table. The wrong options are real expectations: in experiment 4, that the odds ratio behaves like the difference. In experiment 3, the truth follows what the learner changes. I set the risk with visits in good health to 20 per cent: the observed numbers and the report (−8.6) stayed the same, while the truth went from −6.0 to 0.0. This shows directly that the data of this town cannot decide between the two. For the visited people, both agree at −15.0. New: in the other experiments, the names of the case give way to 'Your setting' as soon as the learner changes something, so nobody takes own numbers for those of the town with lots. I would show this figure to colleagues as a model."
     },
     {
       "artifact": "case",
@@ -188,14 +188,14 @@
     {
       "artifact": "explainer",
       "criterion": "coherence",
-      "rating": 3,
-      "reason": "One town carries the text from the first line to the methods paragraph, and the opening question gets its answer with 48 and 42 admissions; the 90 for everyone stand in the box with both worlds. ATE, ATT and ATU return in the first task of the practice and in the comments of the script. What changes a conditional odds ratio is called a further cause of the outcome, in agreement with the definition of a confounder. The rule on variables is the same in tutor.md, and 'A second opinion' names the same reasons for a gap between two methods as Q15. The question that the section on the coefficient asked and never answered is gone. What is missing for a 4: in 'The distance to the nurses' office may be one', the reader has to look for the noun behind 'one' two sentences earlier, across 'If unsure, keep it'."
+      "rating": 4,
+      "reason": "One town carries the text from the first line to the methods paragraph, and the opening question gets its answer with 48 and 42 admissions; the 90 for everyone stand in the box with both worlds. I recalculated these numbers and the three averages (−9, −12 and −7), and they agree. ATE, ATT and ATU return in the first task of the practice and in the comments of the script. What changes a conditional odds ratio is called a further cause of the outcome, in agreement with the definition of a confounder. The rule on variables is the same in tutor.md, and 'A second opinion' names the same reasons for a gap between two methods as Q15. The one gap of the earlier review is closed: the example names the distance directly behind its rule, so nobody has to search for the noun behind a pronoun. I looked in the changed passages for a statement that another part contradicts and found none."
     },
     {
       "artifact": "toy",
       "criterion": "coherence",
       "rating": 4,
-      "reason": "Town, words and numbers are those of the explainer. The model of the page and toy.R agree with the reference in all 99 values of the 11 cases; I compared them again. The last difference between page and script is gone: for groups with their own effects and an empty cell, both have no result for all people and for the others, and −15.0 for the visited. Text, figure, table and the description in words of experiment 3 tell the same story, also after the learner has changed the population or a risk, and tutor.md names the same numbers. The comparisons of the other three experiments stay as they were. I found nothing that does not fit."
+      "reason": "Town, words and numbers are those of the explainer. The model of the page has not changed since the earlier review compared it with toy.R and the reference in all 99 values of the 11 cases. Text, figure, table and the description in words of experiment 3 tell the same story, also after the learner has changed the population or a risk, and tutor.md names the same numbers. The names fit what is shown after each step that I tried: 'The truth' and 'The report' stay, because both belong to the same town, and 'Lots' or 'The others' become 'Your setting', because the figure then shows another case. The table, the values above the figure and the description for screen readers use the same names. I found nothing that does not fit."
     },
     {
       "artifact": "case",
@@ -213,13 +213,13 @@
       "artifact": "practice",
       "criterion": "coherence",
       "rating": 4,
-      "reason": "Sections carry the names of the four steps, objects have telling names (everyone, nobody, effect), and in the last round I compared the numbers in the text with the output of my run, from the 63 missing weights to the interval of 2.6 to 4.5 kg: all agreed. Since then, only comments and two short paragraphs have changed; the lines of code are the same. The intervals that come from second_route.R I took over from an earlier round. Solutions, hints and tasks.json agree with each other. The advice on surveys says the same in the practice and in package.json, and the advice on 'new levels' and 'contrasts' the same in the script and in tutor.md. I would show this agreement of text, code, hints and solutions to colleagues as a model."
+      "reason": "Sections carry the names of the four steps, objects have telling names (everyone, nobody, effect), and an earlier round compared the numbers in the text with the output of a complete run, from the 63 missing weights to the interval of 2.6 to 4.5 kg: all agreed. The intervals from second_route.R were taken over from the round before. Since then, only comments have changed; the lines of code are the same. Solutions, hints and tasks.json agree with each other. The advice on surveys says the same in the practice and in package.json. The advice on 'contrasts' now gives the same first choice (the larger category), the same second choice and the same reason in the script and in tutor.md, and the script behaves as the comment says: I ran both ways. I would show this agreement of text, code, hints and solutions to colleagues as a model."
     },
     {
       "artifact": "explainer",
       "criterion": "accessibility",
-      "rating": 3,
-      "reason": "The figure has a text alternative with its numbers and its message, a sentence before it explains height, width and line, and the blocks carry the words 'good' and 'poor'. The two columns with risks in the first table have different names ('Visited: admitted', 'Not visited: admitted'), so a reader who hears the table can tell them apart. Sentences are short, and people are named by what matters here, without judgement. In the sentences on odds ratios, each pronoun has one possible reference only. For a 4, the new example would have to be as clear for readers whose first language is another one: 'may be one' does not say one of what, and it leaves open whether the distance stays in or out."
+      "rating": 4,
+      "reason": "The figure has a text alternative with its numbers and its message, a sentence before it explains height, width and line, and the blocks carry the words 'good' and 'poor'. The two columns with risks in the first table have different names ('Visited: admitted', 'Not visited: admitted'), so a reader who hears the table can tell them apart. Sentences are short, and people are named by what matters here, without judgement. In the sentences on odds ratios, each pronoun has one possible reference only. The example that was hard for readers with another first language is clear now: it says what the distance does, and the rule before it says that it stays out. The shortened phrases can be followed without the words that were cut. I looked in the changed passages for a phrase that has to be read twice and found none."
     },
     {
       "artifact": "toy",
@@ -243,7 +243,7 @@
       "artifact": "practice",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The plot has a text alternative with numbers and message, separates the groups by symbol and line type, and shows the label −4 to which the text refers. The column on race has a clear and respectful note. Comments explain even small signs such as ! and |, and the loop on empty words now explains own[[name]], which() and set() where they are used for the first time. I listed all functions of the practice and compared them with the comments: what the others do can be read from their names or from the comment beside them. What is missing for a 4: unlist() in the table of results is the one function left whose purpose no comment tells."
+      "reason": "The plot has a text alternative with numbers and message, separates the groups by symbol and line type, and shows the label −4 to which the text refers. The column on race has a clear and respectful note. Comments explain even small signs such as ! and |, and the loop on empty words explains own[[name]], which() and set() where they are used for the first time. The new advice on a small second category comes with two lines that can be copied and with a concrete column, diabetes. Missing for a 4: the sentence behind it, 'Everyone without this confounder is the second choice', can be read as everyone without diabetes, which is the first choice (finding). In addition, unlist() in the table of results is the one function whose purpose no comment tells."
     },
     {
       "artifact": "quiz",
@@ -273,7 +273,7 @@
       "artifact": "package",
       "criterion": "transfer",
       "rating": 3,
-      "reason": "The explainer ends with a methods paragraph and five questions for the learner's own study. The practice adds a results paragraph and a script for own data, which also gives the effects in the exposed and in the unexposed. In the last round I ran it as delivered and with awkward files, and its lines of code have not changed since. Both gaps are closed: the message on 'contrasts' is named in the script and in tutor.md, and for surveys the learner reads what has to be drawn as a whole, where the weights belong, and which functions to look for. What is missing for a 4: one of the two ways out of the message on 'contrasts' leads back to the same message, see the finding."
+      "reason": "The explainer ends with a methods paragraph and five questions for the learner's own study. The practice adds a results paragraph and a script for own data, which also gives the effects in the exposed and in the unexposed. The gap of the earlier review is closed: both ways out of the message on 'contrasts' work, which I tested with 120 people and 6 of them in the small category, and the comment says that the question is then limited to the larger category. For surveys, the learner reads what has to be drawn as a whole, where the weights belong, and which package to look for. Missing for a 4: at this very place, the sentence on the second choice is ambiguous, and learners with own data have to decide there without help, because the tutor sees neither their code nor their output (finding)."
     },
     {
       "artifact": "package",
@@ -284,20 +284,20 @@
     {
       "artifact": "package",
       "criterion": "tutoring",
-      "rating": 3,
-      "reason": "tutor.md names twelve misunderstandings, each with a question or prompt and a response, five explanations that differ from the text, the numbers of all experiments, typical errors of the practice and clear limits. The entry on Q9 is clear now, the numbers on experiment 3 include the visited people (−15.0, as on the page), and the message on 'contrasts' is explained. The rule on variables that act only through the exposure stands there with C50, and the first entry asks about the dietary goals, so Q13 is not given away. Weaker: the sentence 'Discuss a question only after it has been answered' has gone from the section on the quiz, while this section says what the answers have to contain, see the finding."
+      "rating": 4,
+      "reason": "tutor.md names twelve misunderstandings, each with a question or prompt and a response, five explanations that differ from the text, the numbers of all experiments, typical errors of the practice and clear limits. The entry on Q9 is clear, the numbers on experiment 3 include the visited people (−15.0, as on the page), and the message on 'contrasts' is explained with both choices and the reason for their order. The rule on variables that act only through the exposure stands there with C50, and the first entry asks about the dietary goals, so Q13 is not given away. The one weak point of the earlier review is settled by the author's answer: the application gives every tutor the rule that an open question gets hints only. I read the whole briefing, compared its changed sentences with the explainer and the script, and found nothing that contradicts them or that I would miss when teaching from it."
     },
     {
       "artifact": "explainer",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The changed sentences are right. I tested the one on the average person with a linear model of the practice data: without curves and products of confounders, both numbers are 5.0614, and with a curve they are 6.19 and 5.06. The distance to the nurses' office is a fitting example of a variable that may act through the visits alone, and 'may' leaves open what only knowledge can decide. The numbers and the advice on odds ratios that I recalculated in the last look are unchanged."
+      "reason": "The four changed passages are right. Of the 400 visited people, 280 were in poor health, so 'most of them' holds without the words 'from the start', and the table above still says 'Health at the start'. The distance to the nurses' office is a fitting example of a variable that acts through the visits alone, now with its condition: only if it decides nothing but who gets visits. The advice for the unsure case stands directly behind it. The numbers of the town, the odds ratios and the sentence on the average person are unchanged and were confirmed in earlier looks."
     },
     {
       "artifact": "toy",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The comparison in experiment 3 now belongs to the town that the figure shows. I moved the controls themselves in 19 states: other people, other risks, other shares, the other model, back to the experiment, another tab and back. 'The truth' agreed each time with my calculation by hand, for example −15.0 for the visited, −2.5 for the others and −9.0 with a risk with visits of 5 per cent in good health, and the observed rows stay equal. The bracket names the one risk that nobody can observe. The other experiments, the three challenges and all 99 reference values are as before."
+      "reason": "I played all four experiments, settings of my own and the three challenges in Chrome: 378 shown values in 24 states agree with my own calculation, also for the logistic model without a product, and so do the 99 reference values. In experiment 3, report and truth belong to the same town in every state, for example −15.0 and −15.0 for the visited, −6.1 and −2.5 for the others, and −8.6 and −9.0 if visits help people in good health. The new names are right: a moved control is called 'Your setting', report and truth keep their names, and 'Back to the experiment' restores the rest. The page raised no error."
     },
     {
       "artifact": "case",
@@ -315,19 +315,19 @@
       "artifact": "practice",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The script for own data changed in its comments only, and its output for the file of the practice is identical, as are all steps and solutions. The new comments are right: which() gives the numbers of rows, and with two categories in all the script stops with a message on contrasts, both if a sample contains nobody of the rare category and if their outcomes are unknown. The sentences on sampled areas, households and weights are now right. The advice that follows the message on contrasts is rated under rigour."
+      "reason": "Only a comment of the step for own data has changed, and what it says is right. In my test with 120 people, 6 of them in the small category, the unchanged script stops with the message on contrasts, and with both new lines it runs to the end. The exposure does nothing in this example. Without diabetes in the model, the script reports 10.8 points in place of 3.7, so the reason given against the second way holds. All 12 worked steps, the three solutions and the unchanged script for own data ran in empty sessions and give the printed output."
     },
     {
       "artifact": "package",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The changed passages of tutor.md are right: for the visited, report and truth agree at −15.0 on the page, the message on contrasts has the reason that the text names, and the note on Q9 agrees with the key. The entry on surveys in package.json now lets the weights enter the model and the averages. Numbers and rules that did not change were checked in the last look. The advice after the message on contrasts is rated with the practice."
+      "reason": "The seven changed lines of tutor.md are right. The advice after the message on contrasts agrees with the script and with my test: limiting the question works, and dropping only the confounder lets the few people confound the result. The other six lines are only shorter, for example on the bootstrap, whose formula and list of confounders stay the same in every sample. package.json has a new version number and no other change."
     },
     {
       "artifact": "explainer",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "No statement and no locator changed. The example of the distance to the nurses' office belongs to the invented town, stands outside the linked sentence and is put with care, so it needs no source. The comparison of C50 with S18 and of C52 with S7 from the last look still holds, because both texts are the same."
+      "reason": "C50 now carries two linked sentences, and S18 supports both. It advises to discard a variable that is known to act through the exposure alone, because adjusting for it can make the bias from an unmeasured confounder worse. It also says that this needs considerable knowledge, which will often be missing, and asks otherwise to control for every cause of the exposure. So 'If unsure, keep the variable' is a fair short form. The example of the nurses' office stands outside the links and belongs to the invented town. No other statement and no locator has changed."
     },
     {
       "artifact": "toy",
@@ -357,13 +357,13 @@
       "artifact": "explainer",
       "criterion": "method_rigour",
       "rating": 4,
-      "reason": "The changes are small and keep all limits. The rule on variables that act through the exposure alone still asks for knowledge, and the new example is put with 'may'. The unchanged parts limit the interval to chance, compare marginal odds ratios under two conditions only, and tie the 48 admissions to the condition on confounding."
+      "reason": "The example of the distance to the nurses' office now names its condition, so the rule on variables that act through the exposure alone is neither too wide nor without an example, and the advice for the unsure case follows at once. The shorter sentences drop no limit. The unchanged parts restrict the interval to chance, compare marginal odds ratios under two conditions only, and tie the 48 admissions to the condition on confounding."
     },
     {
       "artifact": "toy",
       "criterion": "method_rigour",
-      "rating": 4,
-      "reason": "Experiment 3 now shows the limit of the method for any group of people. For the visited, the report is right although a cell is empty; for the others, it is off by 3.6 points; and if visits help people in good health, the truth moves while the report stays. This is what the explainer says about extrapolation and about the effect in the visited. The explanation ends with the advice to count the people in each cell."
+      "rating": 3,
+      "reason": "Experiment 3 still shows the limit of the method for any group of people, and its comparison now keeps the names 'The report' and 'The truth', which is right, because both belong to the same town. In the other experiments, 'Your setting' tells the learner that the figure has left the case of the text. What keeps it from a 4: 'Whose average?' changes the learner's side only. In experiments 1 and 4, the comparison goes on showing all 1,000 people without saying so, and −9.0 for everyone stands next to −9.0 for the visited, where −12.0 would belong (see the finding)."
     },
     {
       "artifact": "case",
@@ -380,20 +380,20 @@
     {
       "artifact": "practice",
       "criterion": "method_rigour",
-      "rating": 3,
-      "reason": "The text now names the right way for sampled areas, households and weights, and the limits of the script stand before it. What is missing for 4: after a message on contrasts, the script advises to leave the confounder out, or to limit the question. The first way brings the confounding of these people back, and the text does not say so (6.2 points in my example with 120 people and no true effect). The second needs one more step than the comment names."
+      "rating": 4,
+      "reason": "The gap of the last look is closed. After the message on contrasts, the script names the safe way first, with two lines that work, and gives the price of the second way: the people of the small category confound the result. My test shows this price (10.8 in place of 3.7 points without any true effect). The text still names the right way for sampled areas, households and weights, and the limits of the script stand before it. The wording of the comment is rated under code transparency."
     },
     {
       "artifact": "toy",
       "criterion": "code_transparency",
       "rating": 4,
-      "reason": "The gap of the last look is closed. In an empty cell, 'own' has no prediction in toy.R, and a comment says so. With cases of my own (nobody in good health visited; averages over all, the visited and the others), R and the page agree. The average leaves out cells without weight, and the comment gives the reason. The script runs in an empty session without a message. In the page, choose() has four lines and a comment that says why it exists."
+      "reason": "choose() now handles the one case in which the comparison belongs to the same town and passes every other change on to change(). Both have a comment that gives the reason. changeBoth() belongs to the shell that the toys share, and no control of this page uses it. toy.R has not changed, runs in an empty session and gives the 99 reference values. In an empty cell, 'own' has no prediction there either, and a comment says so."
     },
     {
       "artifact": "practice",
       "criterion": "code_transparency",
-      "rating": 4,
-      "reason": "The new comments explain own[[name]], which() and set() at the first place where they are used, which is right for somebody who is learning to code. Code and output are unchanged, and all steps, the three solutions and the script for own data run without a message. The missing step in the advice on contrasts is counted under rigour."
+      "rating": 3,
+      "reason": "The new comment gives two complete lines with an example column, which a learner can take over, and says why the confounder has to leave the list. Two things keep it from a 4: its last sentence can be read in the opposite sense, and it does not name the second list, my_products, in which the confounder may stand as well (see the finding). Code and output are unchanged, all steps run without a message, and the comments on own[[name]], which() and set() stand where these are first needed."
     },
     {
       "artifact": "package",
@@ -2487,7 +2487,7 @@
       "severity": "minor",
       "finding": "Place: experiment 2 after the button, the name of the blocks ('The others') in the key, above the figure and in the head of the table. Problem: the name stays when the learner chooses another group under 'Whose average?'. With 'All 1,000 people', the page says 'The others' and gives −6.0 points, while the text above gives −3.0 for the others. With 'The people who were visited', it says 'The others' and gives −10.5. This was so before this round. I noticed it only now, when I played the experiment again because of the new function choose(). Why it matters: the experiment asks whose effect a number describes, and its switch is the first thing to try afterwards. I call it minor because the chosen option and the heading of the figure name the right people. Solution: one more line in choose(), after the one for the truth: else if (view.labels) view = { ...view, labels: [\"Your setting\", view.labels[1]] }; I tried this in a copy. The name changes with the first choice in experiment 2, experiment 3 keeps 'The report' and 'The truth', and 'Back to the experiment' brings the old name back.",
       "resolution": "Changed in the shared part of the page. As soon as the learner changes something, the case of the experiment is called 'Your setting', in the key, above the figure and in the table. In experiment 3, report and truth change together and keep their names. 'Back to the experiment' brings the old name back. The template for later packages does the same. A line beside the controls now also names the solved tasks, as in the newer packages.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F209",
@@ -2497,7 +2497,7 @@
       "severity": "minor",
       "finding": "Place: 'Why a model?', new last sentence on the choice of variables, 'The distance to the nurses' office may be one.' Problem: 'one' stands for a variable that reaches the outcome only through the exposure, which was named two sentences earlier. Directly before it stands 'If unsure, keep it', so the distance can also be read as a variable that one keeps, and 'may be' supports this reading. Why it matters: this is the only example for the least familiar of the rules. It should show which variable is meant and what happens to it. Solution: say what makes it an example, for instance 'An example may be the distance to the nurses' office: it decides who is visited, and perhaps nothing else.'",
       "resolution": "Changed: 'An example is the distance to the nurses' office, if it only decides who gets visits. If unsure, keep the variable.' The example now stands before the last rule and says what makes it one. Four short phrases elsewhere were shortened to stay within the length.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F210",
@@ -2507,7 +2507,7 @@
       "severity": "minor",
       "finding": "Place: tutor.md, section 'Quiz'. Problem: the sentence 'Discuss a question only after it has been answered' was cut, and nothing else in the briefing tells the tutor to hold back an answer while a question is open. The section contains parts of answers, for example that in question 9 the chance in the outcomes 'enters with a new fit'. Why it matters: the learner can ask the tutor at any time, also with an open question on the screen. An answer that comes too early takes away the recall, and the statement of how sure the learner is loses its meaning. Solution: put the sentence back. If the app gives every tutor this rule, nothing is missing, and the author can say so.",
       "resolution": "The briefing stays as it is. The application gives every tutor the rules of the skill (tutor-rules.md) together with the briefing. They say that an open quiz question gets hints only, from gentle to strong, and never the answer, even when the learner asks for it. A situation report with each message names the open question, and the key is withheld. The sentence was cut because it repeated this.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F211",
@@ -2517,7 +2517,7 @@
       "severity": "minor",
       "finding": "tutor.md, 'Quiz': the first sentence, 'Discuss a question only after it has been answered.', has been taken out, and no answer to a finding mentions it. The tutor answers questions at any time, also while the quiz is open, and this section says what the answers have to contain, among them the key to Q9 ('it enters with a new fit'). Without the rule, learners who ask about a question before they have answered it can get the solution, and the quiz no longer shows them what they know. Solution: put the sentence back; it has nine words. If the app itself gives this rule to every tutor, say so in the answer, and the point is settled.",
       "resolution": "The briefing stays as it is. The application gives every tutor the rules of the skill (tutor-rules.md) together with the briefing. They say that an open quiz question gets hints only, from gentle to strong, and never the answer, even when the learner asks for it. A situation report with each message names the open question, and the key is withheld. The sentence was cut because it repeated this.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F212",
@@ -2527,7 +2527,7 @@
       "severity": "minor",
       "finding": "'Why a model?', second paragraph, new sentence: 'The distance to the nurses' office may be one.' It is meant as the example for a variable that stays out, and it stands behind 'If unsure, keep it.' With 'may', the distance looks like the unsure case, so the learner can conclude that it stays in, the opposite of what the example should show. The sentence also does not say why the distance is such a variable, which is the point to learn. Solution: place it before the last rule and give the reason: 'An example is the distance to the nurses' office, if it only decides who gets visits. If unsure, keep the variable.'",
       "resolution": "Changed: 'An example is the distance to the nurses' office, if it only decides who gets visits. If unsure, keep the variable.' The example now stands before the last rule and says what makes it one. Four short phrases elsewhere were shortened to stay within the length.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F213",
@@ -2537,7 +2537,7 @@
       "severity": "minor",
       "finding": "'Your own data', comment on positivity, and the same advice in tutor.md: '\"contrasts\": leave this confounder out, or limit the question to the larger category'. The wording comes from my comment in the last round, and its second half is incomplete. Whoever keeps only the people of the larger category and leaves the confounder in my_confounders has a column with one value, and the script stops with the same message, already with the study itself (number 0). I ran this with a yes/no confounder with five people in one category. It works if the confounder leaves the model in both cases (effects of 3.52 and 3.51 kg). Solution in both places: 'leave this confounder out, alone or together with the few people of the smaller category'.",
       "resolution": "Changed in the script and in the briefing. For a small second category, the comment now advises to limit the question to the larger category, with your two lines as an example. Leaving out the confounder alone is the second choice, with the reason: these people then confound the result. Tested with 120 people, 6 of them in the small category: the unchanged script stops with the message, and with the two lines it runs through.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F214",
@@ -2547,6 +2547,56 @@
       "severity": "minor",
       "finding": "practice.Rmd, 'Your own data', new comment on the message on contrasts, and the same advice in tutor.md, item 'Own data': leave this confounder out, or limit the question to the larger category. The first way works, but it brings the confounding of these people back, and neither text says so. In a large study this hardly matters, because the message comes only if very few people belong to the category. In a small one it can. My example has 120 people. 6 have a severe disease, 5 of them among the 40 exposed; the disease raises the risk from 20 to 90 per cent, and the exposure does nothing. The script stops with the message on contrasts, and without the disease in the model it reports an effect of 6.2 points. The second way is the safe one (−0.7 points in the example), but it does not work with the one step that the comment names. If the learner keeps only the larger category, the confounder has one category left, and the script stops at once with the same message. If the learner deletes the confounder from my_confounders at the top, its column is not read, and the line that limits the table fails. Somebody who is still learning to code therefore ends up with the first way. The finding is minor, because the case is rare, the script stops visibly, and the package teaches what a missing confounder means. Solution, in both places: advise to limit the question to the larger category, with two lines as an example (tested below the comment, 500 repetitions): own <- own[diabetes == \"no\"] and my_confounders <- setdiff(my_confounders, \"diabetes\"). Leaving the confounder out alone can stand as a second choice, for a category that is too small to change the result.",
       "resolution": "Changed in the script and in the briefing. For a small second category, the comment now advises to limit the question to the larger category, with your two lines as an example. Leaving out the confounder alone is the second choice, with the reason: these people then confound the result. Tested with 120 people, 6 of them in the small category: the unchanged script stops with the message, and with the two lines it runs through.",
+      "settled": true
+    },
+    {
+      "id": "F215",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Script for own data, comment before the tables of categories (12 lines, 8 before). Three things made me stop. First, the new last sentence: 'Everyone without this confounder is the second choice'. I read 'everyone without this confounder' as the people without diabetes. By the code line above, these are the first choice, so the sentence seemed to contradict it. 'These people' in its second half then points to everyone, although the few people with diabetes are meant. Second, 'For two confounders at once' continues the count from the first sentence. Now seven lines on rare categories stand between them, and it reads like advice for two rare confounders. Third, the block has six topics before the code comes. This matters because somebody comes back to this comment when their own data have just produced an error. Solution: put the line for two confounders directly behind the first sentence, and make the advice on the two messages a block of its own that ends with 'The second choice is to keep everyone and to take only the confounder off the list. The few people with diabetes can then confound the result.' The briefing of the tutor already says it in this way.",
+      "resolution": "Changed. The line for two confounders follows the first sentence. The advice on rare categories is a block of its own behind the tables and ends with 'The second choice is to keep everybody and to use the last two lines only. The few people with \"yes\" can then confound the result.' A third line takes the confounder out of my_products. With invented data (120 people, 4 with diabetes, product with diabetes), the script stops without these lines and runs with all three as well as with the last two.",
+      "settled": false
+    },
+    {
+      "id": "F216",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Why a model?', last sentence of the paragraph on the choice of variables: 'If unsure, keep the variable.' It belongs to the rule on variables that reach the outcome only through the exposure. In this version, the example of the distance stands between the two, 'it' has become 'the variable', and the sentence closes a paragraph with four rules. So it can be read as the rule for every doubtful variable, also for one that the exposure may have changed, such as health after the visits. There, it would lead to the mistake that the paragraph warns of three sentences earlier. The learner will choose the variables of own studies with this paragraph. Solution: 'If unsure whether a variable is of this kind, keep it.'",
+      "resolution": "Changed. The advice follows the rule directly: 'If unsure about this, keep it.' The example comes afterwards: 'The distance to the nurses' office is such a variable, if it only decides who gets visits.'",
+      "settled": false
+    },
+    {
+      "id": "F217",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "practice/practice.Rmd, #own-data, comment on positivity, new sentence: 'Everyone without this confounder is the second choice: these people then confound the result.' The confounder of the example just above is diabetes, so 'everyone without this confounder' can be read as everyone without diabetes. This is the first choice, which the two lines of code carry out. 'These people' has no clear reference either; the few people with diabetes are meant. Why it matters: the sentence stands where learners with own data have to decide after an error message, and the tutor sees neither their code nor their output. Read the wrong way, it turns the first and the second choice round. Solution of similar length: 'The second choice is to keep everybody and to take only the confounder off the list. The few people with diabetes then confound the result.' The briefing already says it clearly.",
+      "resolution": "Changed. The line for two confounders follows the first sentence. The advice on rare categories is a block of its own behind the tables and ends with 'The second choice is to keep everybody and to use the last two lines only. The few people with \"yes\" can then confound the result.' A third line takes the confounder out of my_products. With invented data (120 people, 4 with diabetes, product with diabetes), the script stops without these lines and runs with all three as well as with the last two.",
+      "settled": false
+    },
+    {
+      "id": "F218",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "practice.Rmd, step own-data, end of the new comment on the message on contrasts: 'Everyone without this confounder is the second choice: these people then confound the result.' The sentence can be read in the opposite sense. 'Everyone without this confounder' can also mean the people who do not have diabetes, and these are the people whom the two lines above keep, so the first choice. 'These people' then points to them as well. What is meant: keep everyone, and leave the confounder out of the model. A second point: the comment does not name my_products, in which the same confounder may stand. In my test with 120 people, 6 of them with diabetes, the two lines work if my_products is empty. With my_products <- \"diabetes\", the script stops with the same message after both lines, because the product is still in the formula. Why it matters: somebody who is learning to code follows these comments word for word and works alone. The finding is minor, because the case is rare, the script stops visibly, and tutor.md words the second way clearly. Solution: 'If it stands in my_products, take it off there as well.' And: 'The second choice is to keep everyone and to take only the confounder off the list. The few people with \"yes\" then confound the result.'",
+      "resolution": "Changed. The line for two confounders follows the first sentence. The advice on rare categories is a block of its own behind the tables and ends with 'The second choice is to keep everybody and to use the last two lines only. The few people with \"yes\" can then confound the result.' A third line takes the confounder out of my_products. With invented data (120 people, 4 with diabetes, product with diabetes), the script stops without these lines and runs with all three as well as with the last two.",
+      "settled": false
+    },
+    {
+      "id": "F219",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "toy/index.html, experiments 1 and 4, control 'Whose average?': the choice changes the learner's side only. The comparison keeps all 1,000 people, and nothing says so. Legend and table name 'Choice of the nurses' and 'Your setting', and the rows speak of 'them'. With 'The people who were visited' in experiment 1, both columns show −9.0 by g-computation, but the first is the average over everyone. For the visited, the choice of the nurses gives −12.0, as the explainer says. Why it matters: the learner may conclude that the visits did the same for the visited people of both towns, although the nurses reached more people in poor health, who benefit most. This is the point of the package that an effect needs a population. The page has a function for a control that decides how something is counted, changeBoth(), but no control uses it. The behaviour is older than this change, and the experiments themselves are right, so the finding is minor. Solution: let 'Whose average?' change both sides, except in experiment 2, where the groups are compared, or name the people in the legend, for example 'Choice of the nurses, all 1,000 people'. 'Which model?' has the same gap.",
+      "resolution": "Changed. 'Whose average?' and 'Which model?' now change both sides, and both keep their names. In experiment 2, which compares two groups of people, the choice of the people still belongs to one side.",
       "settled": false
     }
   ]

@@ -300,7 +300,8 @@ const EXPERIMENTS = [
     correct: 1,
     button: "Average over the others",
     before: { now: state({ withGood: 10, who: "visited" }) },
-    after: { now: state({ withGood: 10, who: "others" }), other: state({ withGood: 10, who: "visited" }), labels: ["The others", "The visited"] },
+    // Here, the two sides are two groups of people, so the choice of the people belongs to one side only
+    after: { now: state({ withGood: 10, who: "others" }), other: state({ withGood: 10, who: "visited" }), labels: ["The others", "The visited"], compares: "who" },
     explanation: [
       "It is −3.0 points. Only 120 of the 600 others are in poor health, and only they benefit. The past success of the programme says little about an extension.",
       "Visits do the same for the same kind of person in both groups. The averages differ, because the groups consist of different people. An effect needs a population, and the question names it.",
@@ -388,11 +389,14 @@ const WATCHED = [["crude_diff", "diff"], ["crude_diff", "diff"], ["risk_with", "
 const LIVE = { includes: (key) => WATCHED[current].includes(key) };
 
 /* The learner changes something. If the comparison is the truth, it belongs to the same town, so it changes
-   as well, and both keep their names. */
+   as well. The model and the people of the average decide how both sides are calculated, so they change on
+   both sides, too. In these cases, both keep their names. */
 function choose(part) {
-  if (view.other?.model !== "truth") return change(part);
-  view = { ...view, now: { ...view.now, ...part }, other: { ...view.now, ...part, model: "truth" } };
-  refresh();
+  if (view.other?.model === "truth") {
+    view = { ...view, now: { ...view.now, ...part }, other: { ...view.now, ...part, model: "truth" } };
+    refresh();
+  } else if ("model" in part || ("who" in part && view.compares !== "who")) changeBoth(part);
+  else change(part);
 }
 
 function buildControls() {

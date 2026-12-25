@@ -407,21 +407,25 @@ colSums(is.na(own))
 own <- own[complete.cases(own[, !"outcome"])]
 
 # Positivity: people without (0) and with (1) the exposure in each category, and the range of each
-# number. An empty cell needs a decision: combine categories, or limit the question. Combine rare
-# categories as well: if nobody of a category has a known outcome in one of the repetitions,
-# predict() stops with a message on "new levels". With two categories in all, the message speaks of
-# "contrasts". Then limit the question to the larger category, and take the confounder off the
-# list, because only one value is left. For a column diabetes that few people answer with "yes":
-# own <- own[diabetes == "no"]
-# my_confounders <- setdiff(my_confounders, "diabetes")
-# Everyone without this confounder is the second choice: these people then confound the result.
-# For two confounders at once:
+# number. An empty cell needs a decision: combine categories, or limit the question. This line shows
+# two confounders at once:
 # own[, .(without = sum(exposure == 0), with = sum(exposure == 1)), keyby = .(sex, education)]
 # setdiff() keeps the confounders that are no numbers, intersect() those that are.
 for (name in setdiff(my_confounders, numerical)) {
   print(table(own[[name]], own$exposure, dnn = c(name, "exposure")))
 }
 own[, lapply(.SD, range), keyby = exposure, .SDcols = intersect(my_confounders, numerical)]
+
+# Rare categories can stop the repetitions below, because some samples then contain nobody of a
+# category with a known outcome. The message speaks of "new levels", or of "contrasts" if there are
+# two categories in all. With three or more, combine the rare category with another one. With two,
+# limit the question to the people of the larger category, and take the confounder off both lists,
+# because only one value is left. For a column diabetes to which few people answered "yes":
+# own <- own[diabetes == "no"]
+# my_confounders <- setdiff(my_confounders, "diabetes")
+# my_products <- setdiff(my_products, "diabetes")
+# The second choice is to keep everybody and to use the last two lines only. The few people with
+# "yes" can then confound the result.
 
 # A square lets the model bend. Each confounder with more than five different numbers gets one.
 # set() adds a column whose name is put together by paste0().
