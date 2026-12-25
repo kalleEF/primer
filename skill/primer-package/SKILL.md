@@ -7,7 +7,7 @@ description: Turns a scientific concept into a verified learning package for the
 
 Version 1.1.0 of the skill, for package format 2.
 
-A Primer package teaches one concept in two sessions: about 60 minutes for explainer, toy example, real-world example and quiz, and about 30 minutes for an R practice with real data. It is a folder that the Primer app on the user's Windows PC presents. A tutor in the app discusses the package with the learner.
+A Primer package teaches one concept in two sessions: 60 to 80 minutes for explainer, toy example, real-world example and quiz, and 30 to 45 minutes for an R practice with real data. The learner has asked for about 60 and 30. Three goals keep a package closer to this than four. It is a folder that the Primer app on the user's Windows PC presents. A tutor in the app discusses the package with the learner.
 
 The learner cannot notice errors in a topic that is new to them. Everything here follows from this: statements come before prose, each statement has a place in a source that you have opened, numbers are calculated by independent routes, what remains uncertain is written down for the learner to see, and people who did not write the package decide whether it opens.
 
@@ -19,7 +19,7 @@ A public health researcher with a solid foundation in statistics, who works in R
 
 ## Choose the task
 
-- **A wish to learn that names no package**: ask whether a short explanation in the conversation is enough, or whether it should become a package. Building one is a long process with several agents; the result is about 90 minutes of checked material that can be refreshed later.
+- **A wish to learn that names no package**: ask whether a short explanation in the conversation is enough, or whether it should become a package. Building one is a long process with several agents; the result is about two hours of checked material that can be refreshed later.
 - **New package**: work through the stages below.
 - **Refreshing**: if a package on the topic exists, the app offers its refresh questions at any time. Without the app, teach from the package as a tutor and ask the refresh questions of `quiz.json` one by one.
 - **Missing texts have arrived**: put them into the work folder, read them, check every statement that rests on them, change the texts of the package where the full text says more, then continue with stage 6. The files themselves stay in the work folder.
