@@ -139,9 +139,10 @@ test("the tutor marks an answer while the learner goes on", async () => {
   await browser.click("#next");
   await browser.type("#text", "Each value counts [slow].");
   await browser.click("[data-confidence='certain']");
-  await browser.click("#check");
-  await browser.sees("The tutor is reading your answer", ".question");
-  await browser.click("#stop-marking");
+  // Both clicks at once: the first request to stop arrives before the program has started the tutor
+  await browser.run(() => {
+    for (const id of ["#check", "#stop-marking"]) document.querySelector(id).click();
+  });
   await browser.until("the way back", () => document.querySelector("#check:not(:disabled)") !== null);
   assert.equal(await browser.value("#text"), "Each value counts [slow].");
 

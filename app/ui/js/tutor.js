@@ -1,7 +1,7 @@
 // @ts-check
 /** The tutor panel: conversation, suggestions and questions about a passage or a step in R. */
 
-import { api } from "./api.js";
+import { api, stop } from "./api.js";
 import { app, listen, PARTS, problemBox } from "./app.js";
 import { byId, fill, h, rendered, symbol } from "./dom.js";
 import { connectCites } from "./evidence.js";
@@ -59,6 +59,8 @@ class Talk {
     /** @type {Subject | null} */
     this.subject = null;
     this.running = false;
+    /** Number of questions so far, which tells the running reply from the next. */
+    this.asked = 0;
     /** Whether the stored conversation has changed since it was read. */
     this.outdated = true;
 
@@ -79,7 +81,14 @@ class Talk {
         },
       })
     );
-    const press = () => (this.running ? api.stopTutor(this.id) : this.ask(this.input.value));
+    const press = () => {
+      if (!this.running) return this.ask(this.input.value);
+      const number = this.asked;
+      return stop(
+        () => api.stopTutor(this.id),
+        () => this.running && this.asked === number,
+      );
+    };
     this.send = h("button.button.primary.small", { type: "button", id: "send", onclick: press }, "Ask");
     this.element = h(
       "div.talk",
@@ -200,6 +209,7 @@ class Talk {
       step: subject?.step ?? null,
     };
     this.running = true;
+    this.asked += 1;
     this.send.textContent = "Stop";
     this.input.value = "";
     this.choose(null);

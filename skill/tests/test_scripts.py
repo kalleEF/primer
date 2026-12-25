@@ -506,15 +506,15 @@ class Review(unittest.TestCase):
         self.answer("F1", "The symbol is explained now.")
         self.append("explainer.md", "One more sentence.\n")
 
-        # Who has not approved judges everything again. The others look at the small change.
+        # Everybody has judged the complete package, so all look at the small change
         code, output = self.start()
         self.assertEqual(code, 0)
-        self.assertIn("learner (complete package)", output)
-        self.assertIn("teaching (changes in explainer.md)", output)
+        for reviewer in primer_format.REVIEWERS:
+            self.assertIn(f"{reviewer} (changes in explainer.md)", output)
         folder = self.work / "round-2" / "learner"
         self.assertIn("+One more sentence.", (folder / "changes.diff").read_text(encoding="utf-8"))
         brief = (folder / "brief.md").read_text(encoding="utf-8")
-        self.assertIn("The round before", brief)
+        self.assertIn("judge the changes", brief)
         self.assertIn("Findings that are still open", brief)
         for reviewer in primer_format.REVIEWERS:
             self.report(2, reviewer)
@@ -525,6 +525,25 @@ class Review(unittest.TestCase):
             self.assertEqual(run(seal_package, self.folder)[0], 0)
         self.assertEqual(primer_format.validate(self.folder), [])
         self.assertIn("All reviewers have approved", self.start()[1])
+
+    def test_a_large_change_or_an_unread_statement_needs_the_complete_task(self) -> None:
+        def unread(report: dict) -> None:
+            report["work"]["statements"][0]["result"] = "not_opened"
+            report["approved"] = False
+
+        self.start()
+        for reviewer in primer_format.REVIEWERS:
+            self.report(1, reviewer, unread if reviewer == "method" else None)
+        self.collect(1)
+        self.append("explainer.md", "One more sentence.\n")
+        output = self.start()[1]
+        self.assertIn("method (complete package)", output)
+        self.assertIn("teaching (changes in explainer.md)", output)
+        brief = (self.work / "round-2" / "method" / "brief.md").read_text(encoding="utf-8")
+        self.assertIn("The round before", brief)
+        self.assertIn("teaching (complete package)", self.start("--full")[1])
+        self.append("explainer.md", "One more sentence. " * 120 + "\n")
+        self.assertIn("teaching (complete package)", self.start()[1])
 
     def test_minor_findings_leave_the_approval_valid(self) -> None:
         self.start()

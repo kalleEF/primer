@@ -130,3 +130,20 @@ export const api = {
   /** @returns {Promise<void>} */
   openDataFolder: () => invoke("open_data_folder"),
 };
+
+/** Milliseconds between two requests to stop. */
+const PAUSE = 250;
+
+/**
+ * Stops running work. A request that arrives before the program has registered the work changes
+ * nothing there, so it is repeated until the work has ended.
+ *
+ * @param {() => Promise<void>} request
+ * @param {() => boolean} running
+ */
+export async function stop(request, running) {
+  while (running()) {
+    await request();
+    await new Promise((resolve) => setTimeout(resolve, PAUSE));
+  }
+}

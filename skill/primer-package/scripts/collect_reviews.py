@@ -131,7 +131,7 @@ def main() -> int:
             if finding["reviewer"] == name and not finding["settled"]
         ]
         report, reason = read_report(options.round / name / "report.json")
-        only = round_["changes_only"].get(name, [])
+        only = round_["changes_only"].get(name)
         wrong = [reason] if reason else list(problems(report, name, content, known, data, only))
         if wrong:
             failed = True

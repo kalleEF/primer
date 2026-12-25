@@ -159,12 +159,12 @@ def entries(report: dict, name: str, schema: dict, place: str) -> Iterator[tuple
 
 
 def problems(
-    report: dict, reviewer: str, content: str, known: list[dict], data: dict, changed: list[str]
+    report: dict, reviewer: str, content: str, known: list[dict], data: dict, changed: list[str] | None
 ) -> Iterator[str]:
     """Everything that is missing or wrong in a report.
 
     `known` contains the open findings of this role, `data` the JSON files of the package, and `changed`
-    the files that a reviewer who only looks at changes has to check.
+    the files that a reviewer who only looks at changes has to check. It is `None` for the complete task.
     """
     if report.get("reviewer") != reviewer:
         yield f"the report belongs to {report.get('reviewer')}"
@@ -250,14 +250,14 @@ def rating_problems(report: dict, reviewer: str, objections: list[dict]) -> Iter
 
 
 def work_problems(
-    report: dict, reviewer: str, findings: list[dict], data: dict, changed: list[str]
+    report: dict, reviewer: str, findings: list[dict], data: dict, changed: list[str] | None
 ) -> Iterator[str]:
     """The part of the report that shows the work itself."""
-    expected = {"changes"} if changed else set(work_form(reviewer, data))
+    expected = {"changes"} if changed is not None else set(work_form(reviewer, data))
     work = report.get("work")
     if not isinstance(work, dict) or set(work) != expected:
         yield f"work needs the fields {', '.join(sorted(expected))}"
-    elif changed:
+    elif changed is not None:
         yield from change_problems(work, changed)
     elif reviewer == "learner":
         yield from answer_problems(work, data)

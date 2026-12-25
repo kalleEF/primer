@@ -10,9 +10,10 @@ without the records of the author, the quiz without and with its key, and a prep
     --wishes FILE   what the learner has asked for, as a short text
     --zip           also pack each folder, for reviews in separate conversations
 
-A reviewer who has approved the current content is left out. If little has changed since a reviewer
-approved an earlier version, the brief asks for the changes only; `--full` prevents that. Everybody else
-judges the complete package and finds the open findings of the role with the answers of the author.
+A reviewer who has approved the current content is left out. If little has changed since a reviewer in
+the same role judged the complete package, the brief asks for the changes only; `--full` prevents that.
+Everybody else judges the complete package. Each role finds its open findings with the answers of the
+author.
 
 While important texts are missing, only the reviewers `learner` and `teaching` are prepared. The method
 reviewer compares every statement with its source and starts when the texts are there.
@@ -140,8 +141,9 @@ def open_findings(package: Path, reviewer: str) -> list[dict]:
 
 def prepare(
     package: Path, round_: Path, reviewer: str, options: argparse.Namespace, missing: list[str]
-) -> list[str]:
-    """Creates the folder of one reviewer. Returns the changed files if only these are to be judged."""
+) -> list[str] | None:
+    """Creates the folder of one reviewer. Returns the changed files if only these are to be judged, and
+    `None` for the complete package."""
     target = round_ / reviewer
     files, _ = read_files(package)
     data = {name: read_json(content.decode("utf-8")) for name, content in files.items() if is_json(name)}
@@ -155,14 +157,16 @@ def prepare(
 
     findings = open_findings(package, reviewer)
     work, ratings = work_form(reviewer, data), rating_form(reviewer)
-    task, context, only = section(reviewer), "", []
+    task, context, only = section(reviewer), "", None
     if before := last_round(options.workfolder, reviewer):
         report = load_json(before / reviewer / "report.json")
         names = changed_files(before / "content", round_ / "content")
         text = difference(before / "content", round_ / "content", names)
         (target / "changes.diff").write_text(text, encoding="utf-8", newline="\n")
         few = changed_words(before / "content", round_ / "content", names) <= SMALL_CHANGE
-        if report["approved"] and few and not options.full:
+        # A statement that nobody has compared with its source needs the complete task
+        unread = any(entry["result"] == "not_opened" for entry in report["work"].get("statements", []))
+        if few and not unread and not options.full:
             only = names
             work = {"changes": [{"file": name, "checked": "TODO what you checked"} for name in names]}
             ratings = report["ratings"]
@@ -270,11 +274,13 @@ def main() -> int:
     changes_only = {}
     for reviewer in reviewers:
         only = prepare(options.folder, round_, reviewer, options, missing)
-        if only:
+        if only is not None:
             changes_only[reviewer] = only
         if options.zip:
             shutil.make_archive(str(round_ / reviewer), "zip", round_, reviewer)
-        extent = f"changes in {', '.join(only)}" if only else "complete package"
+        extent = "complete package" if only is None else "answers to the open findings"
+        if only:
+            extent = f"changes in {', '.join(only)}"
         print(f"{reviewer} ({extent}): {round_ / reviewer / 'brief.md'}")
     save_json(
         round_ / "round.json",

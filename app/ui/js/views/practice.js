@@ -1,7 +1,7 @@
 // @ts-check
 /** The R practice: text, code cells, tasks and the learner's own data. R runs in the program. */
 
-import { api } from "../api.js";
+import { api, stop } from "../api.js";
 import { announce, asProblem, notify, openPackage, PARTS, problemBox } from "../app.js";
 import { fill, h, rendered, symbol } from "../dom.js";
 import { codeEditor } from "../editor.js";
@@ -45,6 +45,8 @@ class PracticeView {
     this.cells = new Map();
     /** Cell whose code runs at the moment. @type {Cell | null} */
     this.running = null;
+    /** Number of runs so far, which tells the running one from the next. */
+    this.runs = 0;
     /** @type {Map<string, ReturnType<typeof setTimeout>>} */
     this.timers = new Map();
     /** The R session whose results the cells show. @type {string | null} */
@@ -189,13 +191,18 @@ class PracticeView {
   /** @param {string} names */
   async install(names) {
     const log = h("div.output", { role: "log" });
+    let installing = true;
     fill(
       this.state,
       h(
         "div.actions",
         {},
         h("p.soft", {}, `Installing ${names}. This can take a few minutes the first time.`),
-        h("button.button.small", { type: "button", onclick: () => api.stopStep() }, "Stop"),
+        h(
+          "button.button.small",
+          { type: "button", onclick: () => stop(api.stopStep, () => installing) },
+          "Stop",
+        ),
       ),
       log,
     );
@@ -216,6 +223,8 @@ class PracticeView {
       }
     } catch (error) {
       fill(this.state, this.explain(error), log);
+    } finally {
+      installing = false;
     }
   }
 
@@ -258,6 +267,7 @@ class PracticeView {
   /** @param {Cell} cell */
   async run(cell) {
     if (this.running) return;
+    this.runs += 1;
     this.setRunning(cell);
     cell.prepare();
     try {
@@ -274,6 +284,12 @@ class PracticeView {
     } finally {
       this.setRunning(null);
     }
+  }
+
+  /** Stops the code of the running cell. */
+  stopRun() {
+    const number = this.runs;
+    return stop(api.stopStep, () => this.running !== null && this.runs === number);
   }
 
   /** @param {Cell | null} cell */
@@ -402,7 +418,7 @@ class Cell {
       active
         ? h(
             "button.button.small",
-            { type: "button", "data-action": "run", onclick: () => api.stopStep() },
+            { type: "button", "data-action": "run", onclick: () => view.stopRun() },
             "Stop",
           )
         : h(

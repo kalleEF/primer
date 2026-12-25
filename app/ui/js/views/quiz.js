@@ -1,7 +1,7 @@
 // @ts-check
 /** Quiz and refresher. The program marks every answer; this view only shows the results. */
 
-import { api } from "../api.js";
+import { api, stop } from "../api.js";
 import {
   address,
   announce,
@@ -72,6 +72,8 @@ class SessionView {
     this.busy = false;
     /** Question that the tutor is marking. @type {string | null} */
     this.marking = null;
+    /** Number of markings so far, which tells the running one from the next. */
+    this.markings = 0;
     /** Input that waits to be saved. @type {(() => Promise<unknown>) | null} */
     this.unsaved = null;
     /** @type {ReturnType<typeof setTimeout> | undefined} */
@@ -505,10 +507,12 @@ class SessionView {
       /** @type {() => void} */ onclick,
     ) => h("button.button", { type: "button", id, class: id === "check" ? "primary" : "", onclick }, text);
     if (this.marking === question.id) {
+      const number = this.markings;
+      const running = () => this.marking !== null && this.markings === number;
       fill(
         this.actions,
         h("p.soft", { role: "status" }, "The tutor is reading your answer…"),
-        button("stop-marking", "Stop", () => api.stopMarking(this.id)),
+        button("stop-marking", "Stop", () => stop(() => api.stopMarking(this.id), running)),
       );
       return;
     }
@@ -575,6 +579,7 @@ class SessionView {
       return;
     }
     this.marking = id;
+    this.markings += 1;
     this.draw();
     try {
       await this.save();
