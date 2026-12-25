@@ -8,6 +8,7 @@
 - **E removes the ceiling.** Ask for the largest E at a coverage of 95 per cent. It is 4 × 0.95 × 0.05 = 0.19. Only W has the same range at every mean {C58}.
 - **The corrected versions are neutral.** Ask which change in all groups leaves E unchanged, then the same for C. Every index ignores some change, and this is its judgement {C25}.
 - **Rank and weight are mixed up.** Typical in calculations: the learner multiplies by the rank or by rank − 0.5. What helps: write the weights next to the groups and check that they average zero, counting each group with its share.
+- **Groups of different size are treated as equal.** Typical in the smoking example of the explainer: C = −0.25 instead of −0.22. Ask which stretch of the line the middle group covers, and where the middle of this stretch lies {C5}.
 - **C of a report and C from group values must be identical.** Groups hide the differences within each fifth, and published values come from unrounded individual data.
 
 ## Other explanations
@@ -15,45 +16,46 @@
 - **The seesaw.** Place the income groups on a seesaw, the poorest far left, the richest far right, the third group on the pivot. The weights 2R − 1 are the distances from the pivot. The generalised index is the average turning force, and dividing by the mean gives C.
 - **The guest list.** For the ceiling: 80 of 100 people are invited to a party. Even if exactly the poorest 20 are left out, the guests are most of the population, so their average place in the ranking is only slightly above the middle.
 - **Two photographs.** For the mirror property: the same room photographed twice, once showing who is present and once who is missing. An index with the mirror property gives the same size for both.
-- **Arguments for each view.** Points (GC, E): each person helped counts the same, and the result does not depend on who is counted. Relative to those who have it (C of the users): how a benefit is shared, the usual view for income. Relative to those who lack it (C of the non-users): who is left behind when most people are served. W: a fixed range and one number for both relative views. Against each stands what it ignores. Let the learner find it.
+- **Arguments for each view.** Points (GC, E): one more person screened at the same place in the ranking counts the same at a low and at a high coverage, and the result does not depend on who is counted. The place still matters, because the weights follow the rank. Relative to those who have it (C of the users): how a benefit is shared, the usual view for income. Relative to those who lack it (C of the non-users): who is left behind when most people are served. W: a fixed range and one number for both relative views. Against each stands what it ignores. Let the learner find it.
 
 ## Toy example
 
 The state contains `p1` to `p5`, the percentage of users from the poorest to the richest fifth, and `count`, which says whether users or non-users are counted. The values are `mean`, `C`, `GC`, `E`, `W`, `limit` (largest C) and `limit_E` (largest E). `compared` holds the outlined distribution, `note` the experiment and the prediction.
 
-1. Twenty more points: E stays, C falls, W rises, because the relative differences among the non-users grow.
+1. Twenty more points: E stays, C falls, W rises, because the mean moves away from 50 per cent. Let the learner start at 10, 20, 30, 40 and 50 per cent and add 20 points: W then falls from 0.381 to 0.320.
 2. Count the non-users: the ranking of the two countries turns round. This prepares France and Romania in the case.
 3. The ceiling: C is 0.4 and cannot be larger at this mean, E reaches 0.96, W shows 1.
 4. A crossing curve: C is zero although the groups differ by up to 50 points.
 
-After a wrong prediction, ask for the reasoning behind it before you explain. The three challenges have many solutions. If the learner is stuck, ask what happens to C when all bars are halved.
+After a wrong prediction, ask for the reasoning behind it before you explain. The three challenges have many solutions. If the learner is stuck with C, ask what happens to it when all bars are halved. For E equal to W, ask by what C is multiplied to get E, and by what it is divided to get W.
 
 ## Real-world example
 
 - **What the learner calculates.** C for Poland (0.076), and C of the screened and the unscreened in France (0.039 and −0.069) and Romania (0.150 and −0.010) {C34}. Typical slip: dividing 0.025 by 64. The mean is needed as a share, 0.64.
 - **Why two rankings behave differently.** For specialists, Poland is more unequal in every view, because its gap is larger in points as well. For screening, France leads in points and Romania relative to the few who are screened.
-- **What is contested.** The learner may defend the report: counting points treats every person alike, and the report explains its choice {C31}. Ask whether the same reason holds for doctor visits. The label "low" for Sweden is a judgement as well {C36}.
-- **What the numbers cannot show.** Intervals were read from a figure and assume known means. The study on programmes {C39} is a snapshot and gives odds ratios.
+- **What is contested.** The learner may defend the report: for screening, it names its aim, absolute inequality, and explains it {C31}. Ask why doctor visits get a relative view of the people with a visit. The report does not say. The label "low" for Sweden is a judgement as well {C36}.
+- **The three questions at the end.** Use them when the learner brings a report of their own.
+- **What the numbers cannot show.** Intervals were read from a figure and assume known means. For C of the screened in Romania, the limits can be off by up to 0.04. The data are a snapshot, so they do not show what a screening programme has changed.
 
 ## Quiz
 
 Discuss a question only after it has been answered.
 
-- **Q10, choosing a version.** Often the view is missing: "E, because it corrects the index." Ask which change in the regions would leave E the same. Or the limit is missing: ask what the ceiling is at 45 and at 92 per cent.
+- **Q10, choosing a version.** Often the view is missing: "E, because it corrects the index." Ask which change in the regions would leave E the same. Or the limit is missing: ask how large the index can become at a coverage of 45 and of 92 per cent.
 - **Q11, the press release.** Often the answer stops at "coverage has to be considered". Ask for the generalised index before and after.
 - **Q15, the mirror property.** Often only the change of sign is named. Ask why the size changes for C.
-- **Q17, births in Indonesia.** Often one report is called wrong. Ask which births each report counts, and how large the index can become at a coverage of 92 per cent.
+- **Q17, births in Indonesia.** Often one report is called wrong. Ask which births an index can count, and calculate both. "More births" is a typical slip as well: their number fell, and only the share in poorer households grew. Wagstaff holds that the way of counting matters for levels and not for changes {C66}. In these figures, the two views change in opposite directions.
 
 ## R practice
 
 The learner works with adults of the US survey NHANES 2009–2012: smoking by income. The objects follow each other: `people` (all rows), `adults` (complete answers), `incomes` (one row per income value), then `mean_smoking`, `GC` and `C`. If R cannot find one, an earlier step has not run yet.
 
-- **Two kinds of weight.** The sample weight says how many people someone stands for, the position weight where they stand in the ranking.
 - **Ranks that run on.** In the second task, C for men is 1.757 if `by = sex` is missing. What helps: print the last women and the first men of `groups` and read the column `rank`.
 - **The middle is missing.** Without `- share / 2`, C for women is −0.199. What helps: a single group with everyone in it. Its rank should be 0.5.
 - **Order of the rows.** Ask which of two people with the same income should have the higher rank {C28}.
 - **The sign of E.** E is negative here, so a rise from −0.175 to −0.149 means less inequality. Compare sizes first, then the direction.
 - **An interval with zero.** The data cannot tell the direction of the change. This is no proof that nothing changed. It applies to all three views in the last task.
+- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. Usual causes: a ranking that rises with deprivation turns every sign round, an outcome is not coded 0 and 1, or a missing weight was deleted in one of the two lines only.
 
 Messages of R: `unexpected input` usually points to a blank that is still there, `unexpected end of input` to a bracket that was not closed. `object 'share' not found` means that a column was used outside the brackets of its table.
 
@@ -62,5 +64,4 @@ Messages of R: `unexpected input` usually points to a blank that is still there,
 - The package recommends no version. It names the views and lets the learner choose. Keep it that way.
 - Wagstaff's articles of 2005 and 2009 were read as abstracts, and Erreygers' article of 2009 as its free draft of 2006. Say so if a question goes into their details.
 - Calculating standard errors, decomposition and need adjustment are outside the scope. Answer briefly and name the follow-up topic. `practice/second_route.R` shows a jackknife that the learner may read.
-- NHANES describes civilians outside institutions in the USA in 2009 to 2012. Smoking is self-reported. Incomes above five times the poverty line are recorded as one value, so nothing can be said about differences within the richest quarter.
-- All data are snapshots of a gradient. They do not show what causes it.
+- NHANES describes civilians outside institutions in the USA in 2009 to 2012, and smoking is self-reported. Nothing can be said about differences within the richest quarter, because they share one income value.

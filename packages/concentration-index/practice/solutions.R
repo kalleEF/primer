@@ -27,7 +27,8 @@ groups[, rank := cumsum(share) - share / 2, by = sex]
 by_sex <- groups[, .(mean = sum(share * smoking), GC = sum(share * smoking * (2 * rank - 1))),
   keyby = sex]
 
-# Three views of the same inequality
+# Three views of the same inequality. `:=`() adds several columns at once. Its name consists of
+# signs, so it needs the backticks.
 by_sex[, `:=`(C = GC / mean, C_nonsmokers = -GC / (1 - mean), E = 4 * GC)]
 by_sex
 
@@ -44,22 +45,19 @@ women[, rank := cumsum(share) - share / 2, by = survey]
 rounds <- women[, .(mean = sum(share * smoking),
   GC = sum(share * smoking * (2 * rank - 1))), keyby = survey]
 
-# The three views in both rounds, and the standard errors of the differences between them
-views <- data.table(
-  view = c("C", "C_nonsmokers", "E"),
-  first = rounds[1, c(GC / mean, -GC / (1 - mean), 4 * GC)],
-  second = rounds[2, c(GC / mean, -GC / (1 - mean), 4 * GC)],
-  standard_error = c(0.0445, 0.0095, 0.0303)
-)
+# Three rows per round, one for each view: C, C of the non-smokers, and E
+views <- rounds[, .(view = c("C", "C_nonsmokers", "E"),
+  value = c(GC / mean, -GC / (1 - mean), 4 * GC)), keyby = survey]
 
-# Change in per cent of the first round: new value divided by old value, minus 1, times 100
-views[, percent := 100 * (second / first - 1)]
+# Within each view, value[1] is the first round and value[2] the second. The change in per cent
+# is the new value divided by the old one, minus 1, times 100.
+changes <- views[, .(percent = 100 * (value[2] / value[1] - 1),
+  difference = value[2] - value[1]), keyby = view]
 
-# Second round minus first round
-views[, difference := second - first]
-
-# Half the width of a 95 per cent interval. The design leaves 33 degrees of freedom:
-# 62 sampled areas minus 29 strata.
-views[, margin := qt(0.975, df = 33) * standard_error]
-views[, `:=`(lower = difference - margin, upper = difference + margin)]
-views[, .(view, first, second, percent, difference, lower, upper)]
+# Half the width of a 95 per cent interval: the critical value of the t distribution times the
+# standard errors for C, C_nonsmokers and E. 62 sampled areas minus 29 strata leave 33 degrees
+# of freedom.
+changes[, margin := qt(0.975, df = 33) * c(0.0445, 0.0095, 0.0303)]
+changes[, `:=`(lower = difference - margin, upper = difference + margin)]
+views
+changes

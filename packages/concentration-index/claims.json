@@ -32,7 +32,7 @@
     },
     {
       "id": "C3",
-      "text": "The concentration index is twice the area between the concentration curve and the diagonal of equality. It is negative if the curve lies above the diagonal and positive if it lies below.",
+      "text": "Twice the area that lies between the concentration curve and the diagonal is the concentration index. It is negative if the curve lies above the diagonal and positive if it lies below.",
       "kind": "definition",
       "support": [
         {
@@ -229,7 +229,7 @@
     },
     {
       "id": "C18",
-      "text": "For variables with a lower and an upper limit, no index that uses weights by rank can be a purely relative measure and have the mirror property at the same time.",
+      "text": "An index that uses weights by rank cannot be purely relative and have the mirror property at the same time, if the variable has a lower and an upper limit.",
       "kind": "fact",
       "support": [
         {
@@ -286,7 +286,7 @@
     },
     {
       "id": "C22",
-      "text": "Wagstaff replies that the concentration index expresses a commitment to relative inequality. In his view, the properties that critics miss in his version are desirable only if the aim is to measure absolute inequality.",
+      "text": "Wagstaff replies that the concentration index expresses a commitment to relative inequality. In his view, the properties that critics miss in his version are desirable only for a measure of absolute inequality.",
       "kind": "position",
       "support": [
         {
@@ -347,7 +347,7 @@
     },
     {
       "id": "C26",
-      "text": "If one population is more unequal than another by both relative measures, it is also more unequal by the absolute measure.",
+      "text": "A population that is more unequal than another by both relative measures is also more unequal by the absolute measure.",
       "kind": "fact",
       "support": [
         {
@@ -360,12 +360,12 @@
     },
     {
       "id": "C27",
-      "text": "The R package rineq calculates all four versions with ci(). The argument type takes CI for the standard, CIg for the generalised, CIc for the Erreygers and CIw for the Wagstaff version. For CIc, the function divides by the range of the values in the data. This is right for one row per person with the codes 0 and 1. For a table of group shares between 0 and 1, the Erreygers index is four times CIg. In Stata, conindex offers the same versions.",
+      "text": "The function ci() of the R package rineq calculates the standard (CI), generalised (CIg), Erreygers (CIc) and Wagstaff (CIw) version for data with one row per person. For a table of groups, results can be wrong without a warning: CIc divides by the range of the values in the data, which is smaller than 1 for group shares, and all methods except \"direct\" are exact for equal weights only. In Stata, conindex offers the same versions.",
       "kind": "fact",
       "support": [
         {
           "source": "S12",
-          "locator": "documentation of ci(), arguments, and source code of ci(), section on the types of the index"
+          "locator": "documentation of ci(), arguments, and source code of ci(), sections on the methods and on the types of the index"
         },
         {
           "source": "S2",
@@ -373,7 +373,7 @@
         }
       ],
       "basis": "full_text",
-      "note": "Documentation and source code of rineq 0.3.0. For the shares 0.2 to 0.6 of the explainer, CIc gives 0.80, while four times CIg gives the correct 0.32.",
+      "note": "Documentation and source code of rineq 0.3.0, and own calculations. For the shares 0.2 to 0.6 of the explainer, CIc gives 0.80 where 0.32 is right. For the education table of the explainer, four times CIg gives −0.249 with the default method and −0.232 with \"direct\", which agrees with the formula.",
       "checked": "2026-12-25"
     },
     {
@@ -418,7 +418,7 @@
     },
     {
       "id": "C31",
-      "text": "The report gives a reason for the generalised index: it ranks countries in the same way whether one measures who received a service or who did not. It also notes that at equal relative inequality, the country with more users counts as more unequal.",
+      "text": "For preventive services, the report uses the generalised index in order to measure absolute inequality and to take the overall level into account. At equal relative inequality, the country with more users then counts as more unequal. The report also notes that the ranking of countries is the same whether one measures who received a service or who did not.",
       "kind": "fact",
       "support": [
         {
@@ -520,20 +520,6 @@
       ],
       "basis": "full_text",
       "checked": "2026-12-24"
-    },
-    {
-      "id": "C39",
-      "text": "In survey data on 96,883 women in 28 European countries, the gradients in cervical cancer screening by income and education were smaller where a population-based programme covered the whole country, above all in countries with easy access to health care or strong social protection. Where programmes were regional or still being introduced, some income gradients were larger than without a programme. The gradients were measured as odds ratios.",
-      "kind": "fact",
-      "support": [
-        {
-          "source": "S10",
-          "locator": "abstract, section Results, and Table 2, models 3 and 4"
-        }
-      ],
-      "basis": "full_text",
-      "note": "Data from 2013 to 2015, collected at one point in time. The survey does not say who was invited, and the authors warn against conclusions about single countries.",
-      "checked": "2026-12-25"
     },
     {
       "id": "C40",
@@ -709,7 +695,7 @@
     },
     {
       "id": "C52",
-      "text": "When several two-year rounds of NHANES from 2001 onwards are combined, the official advice is to divide the weights by the number of rounds.",
+      "text": "When several two-year rounds of NHANES from 2001 onwards are combined, the official advice is to divide the weights by the number of rounds. The survey names exceptions with other factors, such as the file for 2017 to March 2020 and combinations that include 1999-2000.",
       "kind": "fact",
       "support": [
         {
@@ -817,12 +803,16 @@
     },
     {
       "id": "C59",
-      "text": "The concentration index is a measure for groups with a natural order, such as income or education. Regions have no such order and need other measures. The index takes all groups into account, while a difference or a ratio compares only two of them, usually the richest and the poorest.",
+      "text": "The concentration index is a measure for groups with a natural order, such as income or education. Regions that are only names have no such order and need other measures. The index takes all groups into account, while a difference or a ratio compares only two of them, usually the richest and the poorest.",
       "kind": "fact",
       "support": [
         {
           "source": "S8",
           "locator": "sections 3.1, 3.2, 3.2.1 and 3.2.2"
+        },
+        {
+          "source": "S2",
+          "locator": "section 3.1"
         }
       ],
       "basis": "full_text",
@@ -881,6 +871,72 @@
       ],
       "basis": "full_text",
       "note": "Read from the figure, so the limits can be off by about 0.001.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C64",
+      "text": "The function ci() of rineq has no argument for strata or sampled areas, so its intervals ignore them. Its documentation says that the standard errors of the method \"direct\" do not treat weights properly. For the standard index in these data, confint() gives −0.250 to −0.214.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "documentation of ci(), usage and argument method"
+        },
+        {
+          "source": "S13",
+          "locator": "data file of the practice, adults with known income and smoking status"
+        }
+      ],
+      "basis": "computed",
+      "note": "Calculated with confint() from rineq 0.3.0 for the index of the step \"package\". The interval that respects the survey design runs from −0.264 to −0.200 (C50).",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C65",
+      "text": "The standard index needs an outcome on a ratio scale: zero stands for complete absence, and there are no negative values. Answers in ordered categories, such as self-rated health, cannot be used directly, because the differences between the categories have no fixed size. Values of the generalised index can be compared only if the outcome has the same unit.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "section 2, on measurement scales, and section 5"
+        },
+        {
+          "source": "S1",
+          "locator": "pp. 96-97"
+        },
+        {
+          "source": "S2",
+          "locator": "section 2, on variables with a ratio scale"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C66",
+      "text": "Wagstaff argues that the choice between people with and people without a characteristic matters for the level of relative inequality, and that it does not matter for changes in inequality.",
+      "kind": "position",
+      "support": [
+        {
+          "source": "S18",
+          "locator": "section Conclusions, second paragraph"
+        }
+      ],
+      "basis": "full_text",
+      "note": "His argument looks at changes that leave inequality the same in one view. In the figures of Q11 and Q17, the relative inequality of both groups changes, in opposite directions.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C67",
+      "text": "According to Kjellsson, Gerdtham and Petrie, the relative view of the people who have something is close to the usual view of income inequality. The relative view of those who lack it may fit the principle of treating people in proportion to their disadvantage.",
+      "kind": "interpretation",
+      "support": [
+        {
+          "source": "S7",
+          "locator": "text after Figure 3, on the two relative value judgements"
+        }
+      ],
+      "basis": "full_text",
       "checked": "2026-12-25"
     }
   ]

@@ -86,6 +86,10 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .outcome p + p { margin-top: 0.5rem; }
 .challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
 .challenges .solved strong { color: var(--right); }
+/* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
+.challenges .comment { min-height: 3.1rem; }
+/* Only for screen readers */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---------- Content: parts that only this example needs ---------- */
 .bar { fill: var(--mark); }
@@ -126,6 +130,8 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 </div>
 <div class="actions" id="tools"></div>
 
+<!-- ---------- Shell: results for screen readers, and the table ---------- -->
+<p class="unseen" id="spoken" role="status"></p>
 <table class="values">
   <thead><tr id="columns"></tr></thead>
   <tbody id="values"></tbody>
@@ -187,7 +193,7 @@ const EXPERIMENTS = [
     after: { now: shares(50, 60, 70, 80, 90), other: shares(30, 40, 50, 60, 70), labels: ["After", "Before"] },
     explanation: [
       "W rises from 0.320 to 0.381. E stays at 0.320, because the gaps in points are the same. C falls from 0.160 to 0.114, because it divides by the mean.",
-      "W adds up both ways of counting. Among the users, the relative differences shrink. Among the people without the service they grow, from 0.160 to 0.267 in size, because few are left and most of them belong to the two poorest fifths. This weighs more here. Some experts reject W for this behaviour, others see a fair compromise.",
+      "W adds up both ways of counting. Among the users, the relative differences shrink. Among the people without the service they grow, from 0.160 to 0.267 in size, because few are left and most of them belong to the two poorest fifths. Equal gains raise W if the mean moves away from 50 per cent, as here, and lower it on the way towards 50 per cent. Some experts reject W for this behaviour, others see a fair compromise.",
     ],
   },
   {
@@ -210,7 +216,7 @@ const EXPERIMENTS = [
   },
   {
     title: "The ceiling",
-    text: "In a third country, nobody in the two poorest fifths uses the service and everyone else does. No pattern with the same mean could favour richer people more. The indices are hidden for now.",
+    text: "In a third country, nobody in the two poorest fifths uses the service and everyone else does. No pattern with the same mean could favour richer people more. Answer before you look at the indices.",
     question: "How large is C?",
     options: ["1.0", "0.6", "0.4"],
     correct: 2,
@@ -225,7 +231,7 @@ const EXPERIMENTS = [
   },
   {
     title: "A crossing curve",
-    text: "In a fourth country, the curve crosses the diagonal. The indices are hidden for now. Compare the areas, or use the weights −0.8, −0.4, 0, 0.4 and 0.8.",
+    text: "In a fourth country, the curve crosses the diagonal. Before you look at the indices, compare the areas, or use the weights −0.8, −0.4, 0, 0.4 and 0.8.",
     question: "Is C positive, negative or zero?",
     options: ["Positive", "Negative", "Zero"],
     correct: 2,
@@ -244,8 +250,8 @@ const EXPERIMENTS = [
 const CHALLENGES = [
   {
     text: "Keep C at 0.200, with other shares than at the start.",
-    solved: (state, values) => state.count === "users" && Math.abs(values.C - 0.2) < 0.0005
-      && GROUPS.some((name, group) => state[`p${group + 1}`] !== toyModel.defaults[`p${group + 1}`]),
+    solved: (state, values) => Math.abs(values.C - 0.2) < 0.0005
+      && GROUPS.some((name, group) => counted(state, group) !== toyModel.defaults[`p${group + 1}`]),
     comment: "Many distributions share one index. C stays the same if all shares change by the same percentage, or if the weights cancel the changes.",
     example: { p1: 10, p2: 15, p3: 20, p4: 25, p5: 30, count: "users" },
   },
@@ -258,10 +264,13 @@ const CHALLENGES = [
   {
     text: "Make E and W equal, with a value above 0.100.",
     solved: (state, values) => values.E > 0.1 && Math.abs(values.E - values.W) < 0.0005,
-    comment: "This happens at a mean of 50 per cent. Users and non-users then have the same C in size, so the choice of a version matters least.",
+    comment: "This happens at a mean of 50 per cent, where users and non-users have the same C in size. In a comparison, the version can change the ranking as soon as the means differ. If all places have the same mean, every version gives the same ranking.",
     example: { p1: 40, p2: 45, p3: 50, p4: 55, p5: 60, count: "users" },
   },
 ];
+
+/* The state in words. A tick says with which shares a challenge was solved. */
+const inWords = (state) => `${GROUPS.map((name, group) => counted(state, group).toFixed(0)).join(", ").replace(/, (\d+)$/, " and $1")} per cent${state.count === "users" ? "" : " without the service"}`;
 
 /* Rows of the table: key in the model, name, meaning, format */
 const ROWS = [
@@ -324,7 +333,7 @@ function drawBars(view) {
   });
   const svg = document.getElementById("bars");
   svg.replaceChildren(...parts);
-  svg.setAttribute("aria-label", `Bars from the poorest to the richest fifth, per cent. ${describe(view, (state) => GROUPS.map((name, group) => counted(state, group).toFixed(0)).join(", "))}`);
+  svg.setAttribute("aria-label", `Per cent ${view.now.count === "users" ? "who use the service" : "without the service"}, from the poorest to the richest fifth. ${describe(view, (state) => GROUPS.map((name, group) => counted(state, group).toFixed(0)).join(", "))}`);
 }
 
 /* A bar with a rounded top that stands on the axis */
@@ -409,7 +418,7 @@ function drawCurve(view) {
 let selectedPoint = 2;
 function read(point) {
   selectedPoint = point;
-  document.getElementById("reading").textContent = sentence(now(), cumulated(now()), point);
+  document.getElementById("reading").textContent = nameOfView() + sentence(now(), cumulated(now()), point);
 }
 function sentence(state, points, index) {
   return `The poorest ${20 * index}% of people include ${(100 * points[index]).toFixed(1)}% of all ${who(state)}.`;
@@ -428,9 +437,16 @@ function buildControls() {
     ),
   );
   document.getElementById("tools").replaceChildren(
-    element("button", { type: "button", class: "button", id: "switch", onclick: () => change({ count: now().count === "users" ? "non-users" : "users" }) }),
+    element("button", { type: "button", class: "button", id: "switch", onclick: switchCount }),
     element("button", { type: "button", class: "button", onclick: () => show({ now: { ...toyModel.defaults } }) }, "Start values"),
   );
+}
+
+/* Counts the users or the people without the service, in both distributions */
+function switchCount() {
+  const count = now().count === "users" ? "non-users" : "users";
+  if (view.other) view = { ...view, other: { ...view.other, count } };
+  change({ count });
 }
 
 function drawFigure(view) {
@@ -473,7 +489,7 @@ const LAST = EXPERIMENTS.length + 1; // tab with the challenges
 let current = 0; // tab: 0 is the introduction
 let view = { now: { ...toyModel.defaults } }; // what the figure shows
 const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
-const solved = CHALLENGES.map(() => false);
+const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
 
 const now = () => view.now;
 /* The experiment on screen, or undefined in the introduction and the challenges */
@@ -510,14 +526,16 @@ function show(target) {
 }
 
 /* Shows the view as it is and ends a movement */
+let pause = 0;
 function refresh() {
   movement = null;
-  checkChallenges();
   drawFigure(view);
   drawLegend();
   drawLive();
   drawTable();
   report();
+  clearTimeout(pause);
+  pause = setTimeout(rest, 1000);
 }
 
 /* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
@@ -543,11 +561,17 @@ function drawLegend() {
   );
 }
 
+/* With a comparison, the results belong to one of two states, so its name stands in front of them */
+const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
+
 /* The main results stand above the figure, so that they can be watched while a control moves */
 function drawLive() {
   const results = toyModel.compute(view.now);
-  document.getElementById("live").replaceChildren(...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
-    element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))));
+  document.getElementById("live").replaceChildren(
+    ...(view.other ? [element("span", {}, nameOfView())] : []),
+    ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+      element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
+  );
 }
 
 function drawTable() {
@@ -611,10 +635,10 @@ function drawTask() {
     );
   } else if (current === LAST) {
     task.replaceChildren(
-      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears by itself."),
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
       element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
         element("li", { class: solved[index] ? "solved" : null }, challenge.text,
-          ...(solved[index] ? [element("strong", {}, " ✓ Solved. "), challenge.comment] : [])))),
+          element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
     );
   } else {
     task.replaceChildren(
@@ -659,15 +683,20 @@ function tryIt() {
   show(experiment().after);
 }
 
-/* Compares the figure with every challenge that is still open */
-function checkChallenges() {
+/* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
+   compared with the figure. A value on the way to another one therefore does not count. */
+function rest() {
+  const results = toyModel.compute(view.now);
+  const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
+  document.getElementById("spoken").textContent = nameOfView()
+    + rows.map(([key, name, , format = number]) => `${name} ${format(results[key])}`).join(", ");
   if (current !== LAST) return;
-  const values = toyModel.compute(view.now);
-  const before = solved.filter(Boolean).length;
-  CHALLENGES.forEach((challenge, index) => { solved[index] ||= challenge.solved(view.now, values); });
-  if (solved.filter(Boolean).length === before) return;
+  const found = CHALLENGES.map((challenge, index) => !solved[index] && challenge.solved(view.now, results));
+  if (!found.includes(true)) return;
+  found.forEach((reached, index) => { if (reached) solved[index] = inWords(view.now); });
   drawTabs();
   drawTask();
+  report();
 }
 
 /* Tells the application what the learner sees */

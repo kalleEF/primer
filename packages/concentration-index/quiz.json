@@ -72,6 +72,10 @@
           "feedback": "The weighted shares were added up. Their average is needed, so divide the sum by the five groups."
         },
         {
+          "value": 0.225,
+          "feedback": "This comes from cov() in R, which divides by n − 1. With only five groups, the result is too large. Multiply it by 4/5."
+        },
+        {
           "value": 0.38,
           "feedback": "You took the end of each group's stretch as its rank (0.2, 0.4, 0.6, 0.8 and 1). The middle counts: 0.1, 0.3, 0.5, 0.7 and 0.9."
         },
@@ -97,7 +101,7 @@
       "set": "core",
       "type": "choice",
       "goal": "G2",
-      "prompt": "The curve shows untreated tooth decay among adults, ranked by income. The numbers at the points are cumulative shares in per cent.\n\n![Concentration curve above the diagonal of equal spread. The poorest 20 per cent of adults include 36 per cent of all adults with untreated tooth decay, the poorest 40 per cent include 62, the poorest 60 per cent 80 and the poorest 80 per cent 92.](figures/quiz-curve.svg)\n\nWhich value of C fits this curve?",
+      "prompt": "The curve shows chronic lung disease among adults, ranked by income. The numbers at the points are cumulative shares in per cent.\n\n![Concentration curve above the diagonal of equal spread. The poorest 20 per cent of adults include 36 per cent of all adults with chronic lung disease, the poorest 40 per cent include 62, the poorest 60 per cent 80 and the poorest 80 per cent 92.](figures/quiz-curve.svg)\n\nWhich value of C fits this curve?",
       "options": [
         {
           "id": "a",
@@ -109,7 +113,7 @@
           "id": "b",
           "text": "−0.05",
           "correct": false,
-          "feedback": "The sign is right. With this value, the curve would run close to the diagonal. Here, the poorest 40 per cent of adults include 62 per cent of all people with untreated decay."
+          "feedback": "The sign is right. With this value, the curve would run close to the diagonal. Here, the poorest 40 per cent of adults include 62 per cent of all people with the disease."
         },
         {
           "id": "c",
@@ -121,7 +125,7 @@
           "id": "d",
           "text": "−0.80",
           "correct": false,
-          "feedback": "The sign is right. With five groups of equal size, this value means that everyone with untreated decay belongs to the poorest fifth. The curve would reach 100 at the first point."
+          "feedback": "The sign is right. With five groups of equal size, this value means that everyone with the disease belongs to the poorest fifth. The curve would reach 100 at the first point."
         }
       ],
       "hints": [
@@ -129,8 +133,8 @@
         "The index is twice the area between the curve and the diagonal. Compare this area with a triangle over the whole diagonal that touches the point furthest away.",
         "This point lies 22 points above the diagonal. Twice the area of the triangle is therefore 0.22, and the curve encloses a little more."
       ],
-      "explanation": "You can also calculate the value. The fifths have 36, 26, 18, 12 and 8 per cent of all people with untreated decay. Multiplied by the weights −0.8, −0.4, 0, 0.4 and 0.8, these shares add up to −0.28. By the rule of 75, about 21 per cent would have to move from the poorer to the richer half to reach zero.",
-      "review": "explainer#reading",
+      "explanation": "You can also calculate the value. The fifths have 36, 26, 18, 12 and 8 per cent of all people with the disease. Multiplied by the weights −0.8, −0.4, 0, 0.4 and 0.8, these shares add up to −0.28. By the rule of 75, about 21 per cent would have to move from the poorer to the richer half to reach zero.",
+      "review": "explainer#idea",
       "claims": [
         "C2",
         "C3",
@@ -142,7 +146,7 @@
       "set": "core",
       "type": "number",
       "goal": "G1",
-      "prompt": "Four people are sorted from the poorest to the richest. The poorest has no regular dentist, and the other three have one. The values are 0, 1, 1 and 1. Calculate C.",
+      "prompt": "Four people are sorted from the poorest to the richest. The poorest has no family doctor, and the other three have one. The values are 0, 1, 1 and 1. Calculate C.",
       "answer": 0.25,
       "tolerance": 0.005,
       "decimals": 2,
@@ -161,7 +165,7 @@
         },
         {
           "value": 0.3333,
-          "feedback": "You spread the ranks from 0 to 1. Each person covers a quarter of the line and has its middle as rank: 0.125, 0.375, 0.625 and 0.875."
+          "feedback": "This value has two common causes. If you spread the ranks from 0 to 1: each person covers a quarter of the line and has its middle as rank, so 0.125, 0.375, 0.625 and 0.875. If you used cov() in R: it divides by n − 1, so multiply the result by 3/4."
         },
         {
           "value": 0.625,
@@ -181,7 +185,7 @@
         "The first person covers the stretch from 0 to 0.25 and has the rank 0.125. The weight is 2 × rank − 1.",
         "With two people and the values 0 and 1, the ranks are 0.25 and 0.75, the weights −0.5 and 0.5. The weighted average is 0.25, the mean 0.5, and C is 0.5."
       ],
-      "explanation": "The ranks are 0.125, 0.375, 0.625 and 0.875, so the weights are −0.75, −0.25, 0.25 and 0.75. The weighted values 0, −0.25, 0.25 and 0.75 average 0.1875. The mean is 0.75, and C = 0.1875 / 0.75 = 0.25. This is the ceiling at this mean, 1 − 0.75, because the only person without a dentist is the poorest.",
+      "explanation": "The ranks are 0.125, 0.375, 0.625 and 0.875, so the weights are −0.75, −0.25, 0.25 and 0.75. The weighted values 0, −0.25, 0.25 and 0.75 average 0.1875. The mean is 0.75, and C = 0.1875 / 0.75 = 0.25. This is the ceiling at this mean, 1 − 0.75, because the only person without a family doctor is the poorest.",
       "review": "explainer#calculation",
       "claims": [
         "C4",
@@ -236,38 +240,38 @@
       "set": "core",
       "type": "choice",
       "goal": "G3",
-      "prompt": "You compare dental check-ups in two regions with a coverage of 30 and 85 per cent. Your index should keep its value if every income group of a region gains the same number of percentage points. Which index fits?",
+      "prompt": "You compare two regions where 15 and 40 per cent of adults smoke. Your index should keep its value if smoking falls by the same number of percentage points in every income group of a region. Which index fits?",
       "options": [
         {
           "id": "a",
           "text": "The Erreygers index E",
           "correct": true,
-          "feedback": "E is four times the average of the weighted values. The weights add up to zero, so equal gains cancel out."
+          "feedback": "E is four times the average of the weighted values. The weights add up to zero, so equal changes cancel out."
         },
         {
           "id": "b",
-          "text": "The standard index C of people with a check-up",
+          "text": "The standard index C of the smokers",
           "correct": false,
-          "feedback": "C divides by the mean. If everyone gains the same number of points, the mean rises and C falls."
+          "feedback": "C divides by the share of smokers. If this share falls by the same number of points everywhere, C grows in size."
         },
         {
           "id": "c",
-          "text": "The standard index C of people without a check-up",
+          "text": "The standard index C of the non-smokers",
           "correct": false,
-          "feedback": "This index divides by the share of people without a check-up. If everyone gains the same number of points, this share falls and the index grows in size."
+          "feedback": "This index divides by the share of non-smokers. If this share grows by the same number of points everywhere, the index gets smaller."
         },
         {
           "id": "d",
           "text": "The Wagstaff index W",
           "correct": false,
-          "feedback": "W divides by the mean and by the distance of the mean from 100 per cent. Equal gains change this product, so W can rise or fall."
+          "feedback": "W is C divided by 1 minus the mean, and C already contains a division by the mean. Equal changes in points alter both, so W can rise or fall."
         }
       ],
       "hints": [
-        "Which of the three views does the requirement describe: equal points, equal percentages for people with a check-up, or equal percentages for people without one?",
-        "Take the average of the weighted group values. What happens to it if 5 points are added to each group?"
+        "Which of the three views does the requirement describe: equal points, equal percentages for smokers, or equal percentages for non-smokers?",
+        "Take the average of the weighted group values. What happens to it if 5 points are taken from each group?"
       ],
-      "explanation": "Equal gains in points leave absolute differences as they are, and E and the generalised index follow this view. This does not make the two regions fully comparable. At a coverage of 30 and 85 per cent, E can reach at most 0.84 and 0.51, and C at most 0.70 and 0.15. A report should therefore show the coverage as well.",
+      "explanation": "Equal changes in points leave absolute differences as they are, and E and the generalised index follow this view. This does not make the two regions fully comparable. With 15 and 40 per cent smokers, E can reach at most 0.51 and 0.96, and C at most 0.85 and 0.60. A report should therefore show the share of smokers as well.",
       "review": "explainer#views",
       "claims": [
         "C9",
@@ -281,7 +285,7 @@
       "set": "core",
       "type": "number",
       "goal": "G3",
-      "prompt": "In a region, 70 per cent of adults saw a dentist within a year, and the standard index C is 0.12. Calculate the Wagstaff index W.",
+      "prompt": "In a region, 70 per cent of older adults had an eye test within two years, and the standard index C is 0.12. Calculate the Wagstaff index W.",
       "answer": 0.4,
       "tolerance": 0.005,
       "decimals": 2,
@@ -323,7 +327,7 @@
       "set": "core",
       "type": "choice",
       "goal": "G4",
-      "prompt": "A report ranks countries by the generalised concentration index of dental visits. Which judgement does this choice contain?",
+      "prompt": "A report ranks countries by the generalised concentration index of blood pressure checks. Which judgement does this choice contain?",
       "options": [
         {
           "id": "a",
@@ -333,9 +337,9 @@
         },
         {
           "id": "b",
-          "text": "Inequality stays the same if visits grow by the same percentage in every group",
+          "text": "Inequality stays the same if checks grow by the same percentage in every group",
           "correct": false,
-          "feedback": "This is the relative view behind the standard index C of people with a visit."
+          "feedback": "This is the relative view behind the standard index C of the people who were checked."
         },
         {
           "id": "c",
@@ -345,9 +349,9 @@
         },
         {
           "id": "d",
-          "text": "None, because the ranking is the same for visits and for missing visits",
+          "text": "None, because the ranking is the same for people with and without a check",
           "correct": false,
-          "feedback": "The mirror property settles one question, whether visits or missing visits are counted. The decision for differences in points remains."
+          "feedback": "The mirror property settles one question, whether people with or without a check are counted. The decision for differences in points remains."
         }
       ],
       "hints": [
@@ -406,11 +410,11 @@
       "set": "core",
       "type": "text",
       "goal": "G3",
-      "prompt": "A health ministry compares four regions with a survey. The outcome is whether a child had a dental check-up within a year, and the coverage lies between 45 and 92 per cent. The aim of the ministry: \"No child should miss a check-up because the family has a low income.\" Choose a version of the index and justify it in two to four sentences, as you would in a methods section.",
+      "prompt": "A health ministry compares four regions with a survey. The outcome is whether a child had the health check before school, and the coverage lies between 45 and 92 per cent. The aim of the ministry: \"No child should miss the check because the family has a low income.\" Choose a version of the index and justify it in three to five sentences, as you would in a methods section. Name its view, your reason, one limit in this comparison, and how you would test the ranking.",
       "rubric": [
         {
           "id": "r1",
-          "criterion": "Names a version and the change that leaves inequality the same in its view, for example equal gains in percentage points for E, or an equal percentage fall in the share of children without a check-up for their standard index C. For W, a mixture of both relative views is accepted as well",
+          "criterion": "Names a version and the change that leaves inequality the same in its view, for example equal gains in percentage points for E, or an equal percentage fall in the share of children without the check for their standard index C. For W, a mixture of both relative views is accepted as well",
           "points": 2
         },
         {
@@ -429,13 +433,13 @@
           "points": 1
         }
       ],
-      "model_answer": "We use the standard index of the children without a check-up, because the aim is about those who miss out. This index stays the same if their share falls by the same percentage in every income group. Its largest possible size equals the coverage, which differs between the regions, so we report the coverage as well. We test the ranking with the index of the children with a check-up.",
+      "model_answer": "We use the standard index of the children without the check, because the aim is about those who miss out. This index stays the same if their share falls by the same percentage in every income group. Its largest possible size is 1 minus the share of children without the check. This is the coverage, which differs between the regions, so we report it as well. We test the ranking with the index of the children who had the check.",
       "hints": [
         "Who or what does the ministry care about: the children who benefit, the children who miss out, or the gap in percentage points?",
         "Which version stays the same under the change that you regard as neutral? The table in the section on views links each version to such a change.",
-        "A complete justification names the version, its view, the reason for it, one limit, and a second view as a test."
+        "A parallel case, on places in rehabilitation: \"We ask how a scarce service is shared, so we use the standard index of the people who receive it. It stays the same if places grow by the same percentage in every income group. Its largest size falls as more people are served, so we add their share, and we test the ranking with the Erreygers index.\""
       ],
-      "explanation": "Several choices can be defended. The index of the children without a check-up looks at those who miss out. E looks at the gap in percentage points. The index of the children with a check-up looks at how the benefit is shared, and W at how much of the possible inequality has occurred. What counts is that the text names the view, fits it to the aim, and tests the ranking.",
+      "explanation": "Several choices can be defended. The index of the children without the check looks at those who miss out. E looks at the gap in percentage points. The index of the children with the check looks at how the benefit is shared, and W at how much of the possible inequality has occurred. What counts is that the text names the view, fits it to the aim, and tests the ranking.",
       "review": "explainer#choosing",
       "claims": [
         "C20",
@@ -487,50 +491,58 @@
       "set": "refresh",
       "type": "number",
       "goal": "G1",
-      "prompt": "The table shows obesity by education in three groups of different size.\n\n| Education | Share of adults | With obesity, % |\n| :-- | --: | --: |\n| Low | 0.2 | 30 |\n| Middle | 0.6 | 20 |\n| High | 0.2 | 10 |\n\nCalculate the standard concentration index C.",
-      "answer": -0.16,
+      "prompt": "The table shows obesity by education in three groups of different size.\n\n| Education | Share of adults | With obesity, % |\n| :-- | --: | --: |\n| Low | 0.1 | 40 |\n| Middle | 0.5 | 20 |\n| High | 0.4 | 15 |\n\nCalculate the standard concentration index C.",
+      "answer": -0.15,
       "tolerance": 0.005,
       "decimals": 2,
       "slips": [
         {
-          "value": 0.16,
+          "value": 0.15,
           "feedback": "The size is right. The ranking starts with the lowest education, which has a negative weight, so the index is negative."
         },
         {
-          "value": -0.032,
+          "value": -0.03,
           "feedback": "This is the generalised index. Divide it by the mean of 0.20."
         },
         {
-          "value": -3.2,
+          "value": -3,
           "feedback": "This is the weighted average in percentage points. Divide it by the mean of 20."
         },
         {
-          "value": -0.08,
+          "value": -0.075,
           "feedback": "The weights were half as large as they should be. They are 2 × rank − 1."
         },
         {
           "value": -0.2222,
-          "feedback": "You treated the groups as equally large. The shares 0.2, 0.6 and 0.2 decide about the ranks and about the averages."
+          "feedback": "You treated the groups as equally large. The shares 0.1, 0.5 and 0.4 decide about the ranks and about the averages."
         },
         {
-          "value": -0.8,
+          "value": -1.65,
           "feedback": "The shares of the groups are missing in the average. Multiply each group value by its share of the adults and by its weight."
         },
         {
-          "value": 0.28,
-          "feedback": "You took the end of each group's stretch as its rank (0.2, 0.8 and 1). The middle counts: 0.1, 0.5 and 0.9."
+          "value": -0.33,
+          "feedback": "Two steps are missing: the shares of the groups in the average, and the division by the mean."
         },
         {
-          "value": 0.42,
+          "value": 0.24,
+          "feedback": "You took the end of each group's stretch as its rank (0.1, 0.6 and 1). The middle counts: 0.05, 0.35 and 0.8."
+        },
+        {
+          "value": 0.1,
+          "feedback": "You spread the ranks from 0 to 1. Each group has the middle of its stretch as rank: 0.05, 0.35 and 0.8."
+        },
+        {
+          "value": 0.425,
           "feedback": "You multiplied by the ranks. The weight is 2 × rank − 1, which is negative in the lower half."
         }
       ],
       "hints": [
         "The groups lie one after another on a line from 0 to 1, and each covers as much of it as its share. Where is the middle of each stretch?",
-        "The ranks are 0.1, 0.5 and 0.9, and the weight is 2 × rank − 1.",
+        "The ranks are 0.05, 0.35 and 0.8, and the weight is 2 × rank − 1.",
         "The generalised index is the sum of share × weight × group value. The mean also takes the shares into account."
       ],
-      "explanation": "Mean: 0.2 × 30 + 0.6 × 20 + 0.2 × 10 = 20. The weights are −0.8, 0 and 0.8. Weighted average: 0.2 × 30 × (−0.8) + 0 + 0.2 × 10 × 0.8 = −3.2. C = −3.2 / 20 = −0.16. Obesity is concentrated among people with less education.",
+      "explanation": "Mean: 0.1 × 40 + 0.5 × 20 + 0.4 × 15 = 20. The weights are −0.9, −0.3 and 0.6. Weighted average: 0.1 × 40 × (−0.9) + 0.5 × 20 × (−0.3) + 0.4 × 15 × 0.6 = −3. C = −3 / 20 = −0.15. Obesity is concentrated among people with less education.",
       "review": "explainer#calculation",
       "claims": [
         "C4",
@@ -602,7 +614,7 @@
           "id": "c",
           "text": "The colleague should have used E, which has the same range at every coverage",
           "correct": false,
-          "feedback": "The ceiling of E moves as well. It is 0.19 in X and 0.96 in Y. Only W has the same range at every mean, and it has a view of its own."
+          "feedback": "The ceiling of E moves as well. It is 0.19 in X and 0.96 in Y. Only W has the same range at every mean, and it mixes the two relative views."
         },
         {
           "id": "d",
@@ -648,7 +660,7 @@
         "By what does the standard index divide in each case?"
       ],
       "explanation": "The generalised, Erreygers and Wagstaff versions have the property for yes/no outcomes. The price is that none of them can be a purely relative measure.",
-      "review": "explainer#binary",
+      "review": "explainer#versions",
       "claims": [
         "C12",
         "C17",
@@ -701,16 +713,16 @@
       "set": "refresh",
       "type": "text",
       "goal": "G4",
-      "prompt": "In Indonesia, the share of births attended by skilled staff rose from 51 per cent in 1997 to 92 per cent in 2017. The gap between the richest and the poorest fifth fell from 67 to 24 percentage points. The relative concentration index fell from 25.3 to 4.7 among attended births, and it grew in size from 26 to 51 among births without skilled staff (all multiplied by 100). Report A writes: \"Relative inequality has fallen by four fifths.\" Report B writes: \"Relative inequality has almost doubled.\" Explain how both can be correct, and write a fair version in one or two sentences.",
+      "prompt": "In Indonesia, the share of births attended by skilled staff rose from 51.0 per cent in 1997 to 91.6 per cent in 2017. The gap between the richest and the poorest fifth fell from 67 to 24 percentage points. The relative concentration index of the attended births, multiplied by 100, fell from 25.3 to 4.7. Report A writes: \"Relative inequality has fallen by four fifths.\" Report B uses the same data and writes: \"Relative inequality has almost doubled.\" Explain how both can be correct, support it with a calculation, and write a fair version in one or two sentences.",
       "rubric": [
         {
           "id": "r1",
-          "criterion": "Explains that the reports take different relative views: one counts attended births, the other counts births without skilled staff",
+          "criterion": "Explains that the reports count different births: report A the attended ones, report B the births without skilled staff",
           "points": 2
         },
         {
           "id": "r2",
-          "criterion": "Gives a reason for the opposite trends, for example that the index among attended births cannot exceed about 8 at a coverage of 92 per cent, or that the few remaining births without skilled staff are concentrated in poorer households",
+          "criterion": "Supports this with a calculation, for example that the index of the births without skilled staff grew in size from about 26 to about 51, or that the index of the attended births cannot exceed about 8 at a coverage of 91.6 per cent",
           "points": 1
         },
         {
@@ -719,20 +731,20 @@
           "points": 1
         }
       ],
-      "model_answer": "Report A counts attended births, and report B counts births without skilled staff. At a coverage of 92 per cent, the index among attended births cannot exceed 8, so its fall partly reflects the higher coverage. Births without skilled staff have become rare, and more of them occur in poorer households. A fair version: \"Coverage rose from 51 to 92 per cent, and the gap between the richest and the poorest fifth shrank from 67 to 24 points. The remaining births without skilled staff are increasingly concentrated in poorer households.\"",
+      "model_answer": "Report A counts the attended births, report B the births without skilled staff. The absolute index has the same size for both: 25.3 × 0.510 = 12.9 in 1997 and 4.7 × 0.916 = 4.3 in 2017. Divided by the share of births without skilled staff, this gives 12.9 / 0.490 = 26 and 4.3 / 0.084 = 51. A fair version: \"Coverage rose from 51 to 92 per cent, and the gap between the richest and the poorest fifth shrank from 67 to 24 points. Births without skilled staff have become rare, and a larger share of them now occurs in poorer households.\"",
       "hints": [
-        "Which births does each report count?",
-        "What is the largest value that the index among attended births can reach at a coverage of 92 per cent?",
+        "Which births does the index in report A count, and which other births could a report count?",
+        "The relative index times the coverage gives the absolute index. It has the same size for both ways of counting.",
         "A fair version gives the coverage, and it names the view or adds the values of the income groups."
       ],
-      "explanation": "Both reports are correct for the births they count. In points, inequality fell as well. A small index at a high coverage is still no sign of equality. The index among attended births used a little more than half of its possible size in both years: 25.3 of 49 in 1997 and 4.7 of about 8 in 2017.",
-      "review": "case#screening",
+      "explanation": "Both reports are correct for the births they count. In points, inequality fell as well. A small index at a high coverage is still no sign of equality. Wagstaff wrote in 2015 that the way of counting matters for the level of relative inequality and not for its change over time. These figures show a case in which it matters for the change as well.",
+      "review": "case#next",
       "claims": [
-        "C11",
         "C12",
         "C25",
         "C41",
-        "C42"
+        "C42",
+        "C66"
       ]
     }
   ]

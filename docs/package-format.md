@@ -93,7 +93,7 @@ The notation follows the bracketed spans of Pandoc and Quarto. Several identifie
 
 **Links.** Only `https://`, also between angle brackets.
 
-**Length.** Explainer: 900 to 1,800 words outside `formal` blocks, at most 700 words inside them. Case: 450 to 1,100 words. Numbers and formulas do not count.
+**Length.** Explainer: 900 to 1,800 words outside `formal` blocks, at most 700 words inside them. Case: 450 to 1,100 words. Numbers, formulas and descriptions of images do not count.
 
 ## 4. `claims.json`
 

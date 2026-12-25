@@ -63,7 +63,7 @@ shares[, weight := 2 * rank - 1]
 indices <- shares[, .(mean = mean(share), GC = mean(share * weight)), by = .(case, counted)]
 
 # Software often uses another form with the same result: twice the covariance between share and
-# rank. The mean rank is 0.5. The function cov() would divide by 4 instead of 5 groups and give a
+# rank. The mean rank is 0.5. The function cov() would divide by 4 rather than 5 groups and give a
 # value that is too large, so the covariance is written out here.
 by_covariance <- shares[
   , .(GC = 2 * mean((share - mean(share)) * (rank - 0.5))),

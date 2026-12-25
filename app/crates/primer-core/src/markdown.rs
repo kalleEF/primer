@@ -28,6 +28,7 @@ static FENCE: LazyLock<Regex> = LazyLock::new(|| pattern(r"(?s)```.*?```"));
 static DISPLAY_MATH: LazyLock<Regex> = LazyLock::new(|| pattern(r"(?s)\$\$.*?\$\$"));
 static INLINE_MATH: LazyLock<Regex> = LazyLock::new(|| pattern(r"\$[^$\n]+\$"));
 static BRACES: LazyLock<Regex> = LazyLock::new(|| pattern(r"\{[^}\n]*\}"));
+static IMAGE: LazyLock<Regex> = LazyLock::new(|| pattern(r"!\[[^\]\n]*\]\([^)\n]*\)"));
 static LINK_TARGET: LazyLock<Regex> = LazyLock::new(|| pattern(r"\]\([^)\n]*\)"));
 static WORD: LazyLock<Regex> = LazyLock::new(|| pattern(r"[^\W_]+(?:[\u{2019}'\-.,][^\W_]+)*"));
 
@@ -251,12 +252,13 @@ pub fn wrong_marks(text: &str) -> Vec<&str> {
         .collect()
 }
 
-/// Counts words the same way as the Python validator. Numbers are no words, so a text may contain
-/// calculations without using up its length.
+/// Counts words the same way as the Python validator. Numbers, formulas and descriptions of images
+/// are left out, so a text may contain them without using up its length.
 pub fn count_words(text: &str) -> usize {
     let text = FENCE.replace_all(text, " ").replace("\\$", " ");
     let text = DISPLAY_MATH.replace_all(&text, " ");
     let text = INLINE_MATH.replace_all(&text, " ");
+    let text = IMAGE.replace_all(&text, " ");
     let text = BRACES.replace_all(&text, " ");
     let text = LINK_TARGET.replace_all(&text, " ");
     WORD.find_iter(&text)
@@ -1371,5 +1373,6 @@ mod tests {
             count_words("Value 0.039 in [this table](https://example.org/a b), 3rd row."),
             6
         );
+        assert_eq!(count_words("See ![a curve](figures/curve.svg) below."), 2);
     }
 }

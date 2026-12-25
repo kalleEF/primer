@@ -42,7 +42,7 @@ Share of the target group screened for colorectal cancer, without adjustment for
 | France | 53 | 64 | 67 | 0.025 | 0.016 to 0.033 |
 | Romania | 4 | 6 | 8 | 0.009 | 0.005 to 0.013 |
 
-By the GCI, France is more unequal, and the intervals do not overlap. [The report explains its choice: the generalised index ranks countries in the same way whether one counts who was screened or who was not. It adds that at equal relative inequality, the country with more users counts as more unequal.]{C31} The first reason would fit doctor visits as well, because they are yes/no outcomes too. There, the report takes the relative view of people with a visit.
+By the GCI, France is more unequal, and the intervals, read from a figure of the report, do not overlap. [The report explains its choice. The index measures absolute inequality and takes the level into account, so at equal relative inequality, the country with more screening counts as more unequal. It also ranks countries in the same way whether one counts who was screened or who was not.]{C31} For doctor visits, which are yes/no outcomes too, the report uses C of the people with a visit, a relative view. It does not say why the view changes, and whoever compares the two sections compares two kinds of inequality.
 
 :::check
 The GCI equals C times the mean. Calculate C of the screened and C of the unscreened for both countries. Which country is more unequal?
@@ -55,9 +55,9 @@ The GCI equals C times the mean. Calculate C of the screened and C of the unscre
 It depends on who is counted. Between the poorest and the richest fifth lie 14 points in France and 4 points in Romania. Compared with a mean of 6 per cent, the 4 points weigh more than the 14 points do compared with 64 per cent.
 :::
 
-Could chance or rounding explain the reversal? [If you treat the means as known, the published intervals lead to 0.025 to 0.052 for the screened in France and 0.083 to 0.217 in Romania. For the unscreened, they lead to 0.044 to 0.092 and 0.005 to 0.014.]{C34} The two countries stay apart in both views. Rounding limits the precision: a published mean of 6 can stand for 5.5 to 6.5, so C for Romania lies between 0.13 and 0.17.
+Could chance or rounding explain the reversal? [If you treat the means as known, the intervals lead to 0.025 to 0.052 for the screened in France and 0.083 to 0.217 in Romania. For the unscreened, they lead to −0.092 to −0.044 and −0.014 to −0.005.]{C34} The two countries stay apart in both views. Rounding limits the precision: a published mean of 6 can stand for 5.5 to 6.5 and a GCI of 0.009 for 0.0085 to 0.0095, so C for Romania lies between 0.13 and 0.17.
 
-"France is more unequal than Romania" is therefore incomplete until the view is named.
+The report names its view. A headline that drops it, such as "France is more unequal than Romania", is incomplete.
 
 ## High in Spain, low in Sweden {#signs}
 
@@ -76,14 +76,24 @@ In this order, a negative value counts as low. Yet the poorest fifth in Sweden w
 
 ## What the report supports, and what stays open {#limits}
 
-**The direction is safe.** [In 18 of 32 countries, people with higher incomes have a significant advantage in colorectal screening. In 12 there is no significant difference, and in Sweden and the United Kingdom the distribution favours people with lower incomes.]{C37} As long as the same people are counted, the sign is the same in every version.
+**The direction does not depend on the version.** [In 18 of 32 countries, people with higher incomes have a significant advantage in colorectal screening. In 12 there is no significant difference, and in Sweden and the United Kingdom the distribution favours people with lower incomes.]{C37} As long as the same people are counted, the sign is the same in every version. Chance is a separate question, and for the 12 countries the data leave it open.
 
 **Inequality is half of the message.** [The report advises judging coverage and inequality together, because raising a low coverage can be more urgent than reducing inequality.]{C38} The poorest fifth in France is screened far more often than the richest fifth in Romania.
 
-**Causes stay open.** An index measures a gradient. It does not explain it.
+**Causes stay open.** An index measures a gradient at one point in time. It does not say whether incomes, screening programmes or something else have produced it.
+
+## Three questions for the next report {#next}
+
+1. **Who is counted?** People with or without the service, healthy or ill people.
+2. **Which change leaves the index the same?** Equal points, or equal percentages among the people who are counted.
+3. **Does the ranking hold in the other views?** The coverage and one index are enough to calculate them.
 
 :::check
-[A study of 96,883 women in 28 European countries looked at cervical screening in the same survey. Where a programme covered the whole country, the gradients by income and education were smaller, above all in countries with easy access to care or strong social protection. Where programmes were regional or still being introduced, some income gradients were larger than without a programme.]{C39} Does this show that national programmes reduce inequality?
+Try them on an invented sentence: "Inequality in smoking has grown. The concentration index moved from −0.15 to −0.20, while smoking fell from 30 to 20 per cent."
 +++
-It is a hint. The study observed the countries at one point in time, so other differences between them could explain the pattern. Data from before and after the start of a programme would tell more. The gradients are odds ratios, and these have a view of their own, like every index.
+1. The sentence counts smokers and uses the standard index C.
+2. C stays the same if smoking falls by the same percentage in every group. This is the relative view of the smokers.
+3. In points, the gap has become a little smaller: GC is −0.15 × 0.30 = −0.045 before and −0.20 × 0.20 = −0.040 after. Among non-smokers, C fell from 0.045 / 0.70 = 0.064 to 0.040 / 0.80 = 0.050.
+
+The sentence is right for one view and wrong for two. A fair version names the view and gives the share of smokers in the poorest and the richest group.
 :::

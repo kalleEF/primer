@@ -446,10 +446,11 @@ class Document:
 
 
 def count_words(text: str) -> int:
-    """Counts words without numbers, formulas, identifiers and link targets."""
+    """Counts words without numbers, formulas, identifiers, links and descriptions of images."""
     text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL).replace("\\$", " ")
     text = re.sub(r"\$\$.*?\$\$", " ", text, flags=re.DOTALL)
     text = re.sub(r"\$[^$\n]+\$", " ", text)
+    text = re.sub(r"!\[[^\]\n]*\]\([^)\n]*\)", " ", text)
     text = re.sub(r"\{[^}\n]*\}", " ", text)
     text = re.sub(r"\]\([^)\n]*\)", " ", text)
     return sum(any(sign.isalpha() for sign in word) for word in WORD.findall(text))

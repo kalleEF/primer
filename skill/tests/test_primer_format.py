@@ -82,6 +82,7 @@ class Words(unittest.TestCase):
         self.assertEqual(primer_format.count_words(text), 7)
         text = "Value 0.039 in [this table](https://example.org/a b), 3rd row."
         self.assertEqual(primer_format.count_words(text), 6)
+        self.assertEqual(primer_format.count_words("See ![a curve](figures/curve.svg) below."), 2)
 
 
 if __name__ == "__main__":

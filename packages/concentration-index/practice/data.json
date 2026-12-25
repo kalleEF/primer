@@ -4,7 +4,7 @@
       "file": "data/nhanes.csv",
       "title": "NHANES 2009-2010 and 2011-2012, adults aged 20 or older, one row per person",
       "source": "S13",
-      "licence": "Public domain (US federal agency). Conditions of the NCHS Data User Agreement: use for statistical reporting and analysis only, no attempt to identify a participant, no linking with data that identify people, no research on the methods that protect the participants.",
+      "licence": "Public domain (US federal agency), copied from the R package NHANES 2.1.4 (GPL, version 2 or later). NCHS Data User Agreement: statistical reporting and analysis only, no identification of participants, no linking with identifying data, no research on the protection methods.",
       "retrieved": "2026-12-24",
       "rows": 11778,
       "preparation": "Taken from the table NHANESraw of the R package NHANES 2.1.4, which contains the public-use files DEMO_F, SMQ_F, DEMO_G and SMQ_G of NCHS. Rows: age 20 or older. Columns renamed: SurveyYr to survey, with 2009_10 written as 2009-2010 and 2011_12 as 2011-2012, Sex to sex, Poverty to income_ratio, WTINT2YR to sample_weight, SDMVSTRA to stratum, SDMVPSU to cluster. The variable smoker combines Smoke100 (100 cigarettes in life) and SmokeNow (smoking now): 1 for yes in both, 0 for all others with an answer, empty without an answer. Sample weights were rounded to whole numbers. The script stands at the end of practice/second_route.R. The documentation of the R package says that its tables were adapted for teaching and advises researchers to use the original files. For this file, the numbers of adults, smokers, and missing and top-coded incomes were compared with the codebooks of NCHS and agree.",

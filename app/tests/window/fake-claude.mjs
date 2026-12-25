@@ -44,7 +44,7 @@ async function reply() {
     const tools = answer.includes("[tools]") ? ["Write", "StructuredOutput"] : ["StructuredOutput"];
     print({ type: "system", subtype: "init", tools, mcp_servers: [], model: "claude-test" });
     if (answer.includes("[limit]")) return failure("You've hit your session limit · resets 3pm");
-    if (answer.includes("[slow]")) await pause(2500);
+    if (answer.includes("[slow]")) await pause(5000);
     print({
       type: "result",
       subtype: "success",

@@ -76,16 +76,17 @@ uncertainty <- data.table(
 uncertainty
 
 # One row for each check of tasks.json
-E_first <- index(first, "CIc")
 C_nonsmokers_first <- index(first, "CI", nonsmoker)
+E_first <- index(first, "CIc")
+E_second <- index(second, "CIc")
 results <- data.table(
   task = rep(c("other-views", "women-and-men", "headline"), c(3, 4, 4)),
   # The labels of the checks, task by task
   check = c(
     "C of the non-smokers", "Erreygers index", "Wagstaff index",
     "C for women", "C for men", "E for women", "E for men",
-    "Change in E, per cent", "Change in C of the non-smokers, per cent",
-    "Difference in E", "Upper limit of the interval for E"
+    "C of the non-smokers, first round", "E, second round", "Change in E, per cent",
+    "Difference in E"
   ),
   # The values in the same order
   value = c(
@@ -93,11 +94,8 @@ results <- data.table(
     index(everyone, "CI", nonsmoker), index(everyone, "CIc"), index(everyone, "CIw"),
     # Women and men
     index(women, "CI"), index(men, "CI"), index(women, "CIc"), index(men, "CIc"),
-    # Women in both rounds. The task gives the standard error with four digits.
-    100 * estimate[["rounds_E"]] / E_first,
-    100 * estimate[["rounds_C_nonsmokers"]] / C_nonsmokers_first,
-    estimate[["rounds_E"]],
-    estimate[["rounds_E"]] + qt(0.975, freedom) * round(standard_error[["rounds_E"]], 4)
+    # Women in both rounds
+    C_nonsmokers_first, E_second, 100 * (E_second - E_first) / E_first, estimate[["rounds_E"]]
   )
 )
 results
