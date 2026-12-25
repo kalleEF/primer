@@ -692,6 +692,32 @@ class Finishing(unittest.TestCase):
             # Words of the code, such as the property "color", are no texts
             self.assertNotIn("toy/index.html", output)
 
+    def test_passages_copied_from_a_source_are_found(self) -> None:
+        with tempfile.TemporaryDirectory() as workspace:
+            folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "arithmetic-mean"))
+            texts = Path(workspace) / "texts"
+            texts.mkdir()
+            # A word that is divided at the end of a line, formatting, and a file without text
+            (texts / "S1.txt").write_text(
+                "Every obser-\nvation pulls on the balance point with its distance.", encoding="utf-8"
+            )
+            (texts / "S2.xml").write_text("<p>Six words in <i>a row</i> are common.</p>", encoding="utf-8")
+            (texts / "S3.rda").write_bytes(b"\x00")
+            with (folder / "case.md").open("a", encoding="utf-8") as file:
+                file.write("\nEvery observation pulls on the balance point with its distance.\n")
+                file.write("\nSix words in a row are no copy.\n")
+            _, output = run(check_style, folder, "--texts", texts)
+            self.assertIn("10 words in a row as in S1.txt: every observation pulls on", output)
+            self.assertNotIn("as in S2.xml", output)
+            self.assertIn("Compared with 2 texts: S1.txt, S2.xml", output)
+
+            (texts / "S4.pdf").write_bytes(b"%PDF-1.4")
+            with (
+                mock.patch.object(check_style.shutil, "which", return_value=None),
+                self.assertRaisesRegex(SystemExit, "pdftotext is needed to read S4.pdf"),
+            ):
+                run(check_style, folder, "--texts", texts)
+
     def test_unfinished_packages_are_not_sealed(self) -> None:
         with tempfile.TemporaryDirectory() as workspace, accepted_calculations():
             folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "arithmetic-mean"))

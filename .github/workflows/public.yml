@@ -1,0 +1,26 @@
+# This repository is public. It holds finished packages in own words, never the texts of sources.
+name: Public
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  files:
+    name: No texts of sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      # .gitignore names the file types that must not be here. This finds files that were added anyway.
+      - name: Look for files that .gitignore excludes
+        run: |
+          found=$(git ls-files --cached --ignored --exclude-standard)
+          if [ -n "$found" ]; then
+            echo "::error::Files that must not be public were added. Remove them from the branch and its history."
+            echo "$found"
+            exit 1
+          fi

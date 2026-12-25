@@ -22,6 +22,8 @@ Frequent errors: a condition was dropped, an association became a cause, a findi
 
 Judge from the source text instead of your memory. The reviewer for method repeats this check later without your notes.
 
+`check_style.py FOLDER --texts WORKFOLDER/texts` lists passages that follow the wording of a source. Rewrite them, because the package is public and has to stand in own words.
+
 Then read the texts once from the other side: is there an unmarked sentence that states a fact? Give it a statement or rephrase it. A fact in the toy example, in a quiz feedback or in the briefing also stands in the explainer or the case, where it carries its mark.
 
 ## 3. Numbers

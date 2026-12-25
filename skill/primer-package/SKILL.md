@@ -22,7 +22,7 @@ A public health researcher with a solid foundation in statistics, who works in R
 - **A wish to learn that names no package**: ask whether a short explanation in the conversation is enough, or whether it should become a package. Building one is a long process with several agents; the result is about 90 minutes of checked material that can be refreshed later.
 - **New package**: work through the stages below.
 - **Refreshing**: if a package on the topic exists, the app offers its refresh questions at any time. Without the app, teach from the package as a tutor and ask the refresh questions of `quiz.json` one by one.
-- **Missing texts have arrived**: read them, check every statement that rests on them, change the texts of the package where the full text says more, then continue with stage 6.
+- **Missing texts have arrived**: put them into the work folder, read them, check every statement that rests on them, change the texts of the package where the full text says more, then continue with stage 6. The files themselves stay in the work folder.
 - **Correction or extension**: see "Changing a package" at the end.
 - **Tutor**: read `references/tutor-rules.md` and the package folder, then teach in the conversation. There is no situation report, so ask where the learner is, and treat every question and task as open until the learner has answered it. Name sources in words, because the app is not there to turn identifiers into links.
 
@@ -34,7 +34,9 @@ Find the repository `kalleEF/primer`. Attach or clone it if the session allows t
 
 If there is no access, work in a normal folder and deliver a ZIP file.
 
-Set up a task list with the stages. Keep notes, downloaded texts, data and calculations in a work folder outside the package. Texts of others never enter the repository.
+Set up a task list with the stages. Keep notes, downloaded texts, data and calculations in a work folder outside the repository.
+
+**The repository is public.** It holds finished packages in own words and never the text of a source, whether the learner has sent it, a library has licensed it or everyone can read it. This covers PDF files, text extracted from them, longer excerpts, scans and figures, and it covers every branch, commit, issue, release and picture, because a public history cannot be taken back. Look at `git status` before each commit. `.gitignore` and the workflow "Packages" stop the usual file types, and `check_style.py --texts` finds copied passages.
 
 ## Stages
 
@@ -81,6 +83,7 @@ Read `references/verification.md`. Open every source again at the noted place an
 
 - `scripts/check_toy.py FOLDER --shots WORKFOLDER/results` compares page, R script and reference values, and plays through experiments and challenges. Look at every picture.
 - `scripts/check_practice.py FOLDER --out WORKFOLDER/results` runs every step, solution and check in R, and the script for own data alone. Read the output and look at every plot.
+- `scripts/check_style.py FOLDER --texts WORKFOLDER/texts` compares the package with the texts of the sources. Rewrite every passage that it lists, unless it is a name, a title or a formula.
 - Recalculate each number in the texts that you derived yourself.
 - Print the quiz with `scripts/quiz_sheet.py FOLDER`, solve it from the texts alone, and only then compare with `--key`.
 

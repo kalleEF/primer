@@ -118,6 +118,10 @@ The learner sees what matters for learning: which packages are ready, which text
 
 A package cannot do without some sources, such as the original paper of a method that it teaches. If such a text is closed, the skill looks for a free version, then asks for the PDF, and the package stays closed until the text has been read. The library names the text, says what it is needed for, and offers a ready-made message for the request. Closed texts of minor importance are listed as further reading. In the real-world example, a statement may rest on an abstract and then carries a visible note.
 
+### 5.6 What is public
+
+The repository is public. It holds finished packages in own words, together with the program and the skill, and never the text of a source. This applies to PDF files, excerpts, scans and figures of others, whether they are free or behind a paywall. A text that the learner sends is read for the checks and stays in the work folder of that conversation. Three measures support the rule: `.gitignore` excludes the usual file types, a workflow on GitHub looks for them after every push, and the skill compares each package with the texts of its sources and lists passages that follow their wording.
+
 ## 6. The tutor
 
 The tutor is Claude, reached through Claude Code on the learner's PC. It receives the package as its teaching material and has no tools that write files, so the content stays as verified. In the R practice, it sees the code and output of a step when the learner asks about it. The step for the learner's own data stays on the computer.

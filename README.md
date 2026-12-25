@@ -35,6 +35,8 @@ Ask Claude: "Create a Primer package on …". The skill `primer-package` guides 
 
 **Packages in preparation.** A package opens when all important sources have been read and the independent review is passed. If the author cannot reach a text, the library names it. Send it to Claude, for example as a PDF, and Claude completes the package.
 
+**Texts of sources stay private.** This repository is public. It holds finished packages, written in own words, and never the text of a source. A PDF that you send to Claude is read for the checks only.
+
 ## What is in this repository
 
 | Folder | Content |
@@ -46,6 +48,15 @@ Ask Claude: "Create a Primer package on …". The skill `primer-package` guides 
 | `docs` | [Concept note](docs/concept-note.md), [specification](docs/spec.md), [package format](docs/package-format.md) |
 
 Your progress and your code stay on your computer in `%LOCALAPPDATA%\io.github.kalleef.primer`, in open text formats.
+
+## Licence
+
+Copyright 2026 Karl Emmert-Fees.
+
+- **Program and skill:** [MIT licence](LICENSE). You may use, change and pass on the code if you keep the copyright notice.
+- **Learning packages in `packages` and texts in `docs`:** [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). You may use, change and pass them on if you name the author, the title and this repository, and say what you have changed.
+- **Data of the practices:** the terms in `practice/data.json` of each package apply.
+- **Components of others in the program:** their licences are listed in `app/ui/licences.txt` and in the settings of Primer.
 
 ## Development
 

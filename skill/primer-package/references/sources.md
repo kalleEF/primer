@@ -43,7 +43,7 @@ Record in `read` what you have opened: `full_text`, `part`, `abstract` or `not_r
 - **Numbers need the original.** A tool that summarises web pages is fine for orientation. Read figures from tables in the raw page or file, for example through a browser tool that returns the table itself.
 - **Quote the source that says it.** If a paper reports a finding of another paper, open the other one or name both.
 
-Keep the texts you have read in the work folder. The support check needs them again.
+Keep the texts you have read in `texts/` in the work folder, named after the identifier of the source. The support check, the search for copied passages and the method reviewer need them again.
 
 ## Closed sources
 
@@ -55,7 +55,12 @@ Ask for the texts once and together, after you have looked for open versions. Gi
 
 ## Copyright
 
-Write everything in your own words, and keep away from the sentence structure of the source. Use at most one short phrase per source as a quotation, in quotation marks. The texts themselves stay in the work folder. Take single numbers from published tables with their place, and link to the original for the rest. Figures of others stay out, draw your own.
+Packages are public, the texts behind them are not. Four rules follow:
+
+- **Texts of sources stay in the work folder.** They never enter the package, the repository or anything else that is published, also not as an excerpt, a scan or an attachment of an issue. This holds above all for texts behind a paywall that the learner has sent for the checks.
+- **Own words.** Keep away from the sentence structure of the source as well. Use at most one short phrase per source as a quotation, in quotation marks. `check_style.py FOLDER --texts WORKFOLDER/texts` lists every passage that shares eight or more words in a row with a source.
+- **Single numbers** from published tables are fine, with their place. Link to the original for the rest.
+- **Figures** of others stay out. Draw your own.
 
 ## Disagreement
 

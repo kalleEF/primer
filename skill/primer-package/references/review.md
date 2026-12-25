@@ -20,7 +20,7 @@ The yardstick is the best teaching of a leading research university. A release n
    python review_brief.py FOLDER WORK/review --texts WORK/texts --results WORK/results --wishes WORK/wishes.md
    ```
 
-   `--texts` gives the method reviewer the texts of the sources, `--results` gives everybody the pictures and the printed output of your checks, and `--wishes` tells them what the learner has asked for.
+   `--texts` gives the method reviewer the texts of the sources, `--results` gives everybody the pictures and the printed output of your checks, and `--wishes` tells them what the learner has asked for. The work folder of the review therefore contains texts of others and stays outside the repository.
 
    While important texts are missing, the script prepares only the reviewers `learner` and `teaching`. Such an early round saves time later. The method reviewer starts when all texts have been read, and the others look again.
 

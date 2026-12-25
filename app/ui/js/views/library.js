@@ -195,8 +195,10 @@ function missingSources(sources) {
       "p.facts",
       {},
       sources.length === 1
-        ? "One important text is missing. If you have access to it, send it to Claude."
-        : `${sources.length} important texts are missing. If you have access to them, send them to Claude.`,
+        ? "One important text is missing. If you have access to it, send it to Claude for the checks. " +
+            "The text itself is never published."
+        : `${sources.length} important texts are missing. If you have access to them, send them to Claude for ` +
+            "the checks. The texts themselves are never published.",
     ),
     h(
       "ul.missing",
@@ -222,7 +224,10 @@ function missingSources(sources) {
  */
 function requestFor(title, sources) {
   const texts = sources.map((source) => `- ${source.reference}`).join("\n");
-  return `Please finish my Primer package "${title}". I attach the texts that are missing:\n${texts}`;
+  return (
+    `Please finish my Primer package "${title}". I attach the texts that are missing:\n${texts}\n` +
+    "They are for the checks only and never go into the package or the public repository."
+  );
 }
 
 /** @param {T.PackageCard} entry */

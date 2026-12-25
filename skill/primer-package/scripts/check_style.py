@@ -1,23 +1,34 @@
 """Finds passages whose wording deserves a second look.
 
     python check_style.py FOLDER
+    python check_style.py FOLDER --texts WORK/texts    also look for passages copied from a source
 
 The script reads every text that the learner sees, comments in the code included, and lists dashes
 used as punctuation, negative contrasts ("not X but Y"), long sentences and American spelling. Each
 hit is a suggestion. A sentence that has to state what something is not, such as a warning, may stay,
 and so may a name such as World Health Organization or a program that runs on a computer.
+
+With `--texts`, the script compares the package with the texts of the sources and lists every passage
+that shares several words in a row with one of them. Packages are public and written in own words, so
+each of these passages is rewritten, unless it is a name, a title or a formula. The folder may contain
+text files, web pages, articles as XML, and PDF files if pdftotext is installed.
 """
 
 from __future__ import annotations
 
 import argparse
+import html
 import re
+import shutil
+import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 from primer_format import load_json, require_package
 
 LONGEST_SENTENCE = 35  # words
+SHARED_WORDS = 8  # so many words in a row, the same as in a source, are reported
 
 PATTERNS = {
     "dash as punctuation": re.compile(r"—| – "),
@@ -114,11 +125,61 @@ def passages(folder: Path) -> list[tuple[str, str, bool]]:
     return found
 
 
+def words_of(text: str) -> list[str]:
+    """The words of a text without case, punctuation and the notation of the package."""
+    return re.findall(r"[^\W_]+", text.casefold())
+
+
+def source_text(path: Path) -> str | None:
+    """The plain text of a source, or nothing if the file is of another kind."""
+    kind = path.suffix.lower()
+    if kind == ".pdf":
+        if not shutil.which("pdftotext"):
+            sys.exit(f"pdftotext is needed to read {path.name}. Install poppler, or save the text as .txt.")
+        command = ["pdftotext", str(path), "-"]
+        content = subprocess.run(command, capture_output=True, check=True).stdout.decode("utf-8", "replace")
+    elif kind in (".txt", ".md", ".html", ".htm", ".xml"):
+        content = path.read_bytes().decode("utf-8", "replace")
+    else:
+        return None
+    if kind in (".html", ".htm", ".xml"):
+        content = html.unescape(re.sub(r"<[^>]*>", " ", content))
+    return re.sub(r"(?<=\w)[-\u00ad]\n(?=\w)", "", content)  # words divided at the end of a line
+
+
+def read_sources(folder: Path) -> dict[str, set[tuple[str, ...]]]:
+    """For each text, all sequences of SHARED_WORDS words."""
+    sources = {}
+    for path in sorted(path for path in folder.rglob("*") if path.is_file()):
+        if content := source_text(path):
+            words = words_of(content)
+            sequences = zip(*(words[start:] for start in range(SHARED_WORDS)), strict=False)
+            sources[path.relative_to(folder).as_posix()] = set(sequences)
+    return sources
+
+
+def shared_passages(text: str, sequences: set[tuple[str, ...]]) -> Iterator[list[str]]:
+    """The longest sequences of words that a text shares with a source."""
+    words = words_of(text)
+    start = None
+    for index in range(len(words) - SHARED_WORDS + 2):
+        same = tuple(words[index : index + SHARED_WORDS]) in sequences
+        if same and start is None:
+            start = index
+        elif not same and start is not None:
+            yield words[start : index + SHARED_WORDS - 1]
+            start = None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Find wording that deserves a second look.")
     parser.add_argument("folder", type=Path, help="package folder")
+    parser.add_argument("--texts", type=Path, metavar="DIR", help="texts of the sources, to find copies")
     options = parser.parse_args()
     require_package(options.folder)
+    if options.texts and not options.texts.is_dir():
+        parser.error(f"{options.texts} is no folder")
+    sources = read_sources(options.texts) if options.texts else {}
 
     hits = 0
     for place, text, prose in passages(options.folder):
@@ -129,10 +190,15 @@ def main() -> int:
             for sentence in re.split(r"(?<=[.!?])\s+", text):
                 if len(sentence.split()) > LONGEST_SENTENCE:
                     found.append((f"{len(sentence.split())} words", sentence[:70] + "…"))
+        for name, sequences in sources.items():
+            for shared in shared_passages(text, sequences):
+                found.append((f"{len(shared)} words in a row as in {name}", " ".join(shared)))
         for name, words in found:
             print(f"{place}  {name}: {words.strip()}")
             hits += 1
     print(f"{hits} suggestions")
+    if options.texts:
+        print(f"Compared with {len(sources)} texts: {', '.join(sources) or 'none found'}")
     return 0
 
 

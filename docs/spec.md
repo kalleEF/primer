@@ -32,6 +32,8 @@ Repository layout:
 | `fixtures` | A small valid package and a list of faults for the tests of both validators |
 | `docs` | Concept note, this specification, package format |
 
+The repository is public: program and skill under the MIT licence, packages and documents under CC BY 4.0. Texts of sources never enter it (concept note, section 5.6). `.gitignore` names the excluded file types, and the workflow `public.yml` fails if one of them was added.
+
 ## 2. Skill
 
 The skill works through eight stages. A stage starts when the previous one is complete.
@@ -43,7 +45,7 @@ The skill works through eight stages. A stage starts when the previous one is co
 | 3. Scope | Three to five learning goals, exclusions, follow-up topics; told to the learner in conversation |
 | 4. Statements | `claims.json` with exact places, written before the prose |
 | 5. Parts | Toy example with R script, explainer, case, R practice with data, quiz, tutor briefing |
-| 6. Own checks | Every statement compared with its source; `check_toy.py` and `check_practice.py` recalculate all numbers; the quiz solved without the key; `validate_package.py` |
+| 6. Own checks | Every statement compared with its source; `check_style.py --texts` finds passages that follow the wording of a source; `check_toy.py` and `check_practice.py` recalculate all numbers; the quiz solved without the key; `validate_package.py` |
 | 7. Independent review | Three separate agents judge the package. `review_brief.py` prepares their folders without the author's notes, `collect_reviews.py` takes their reports over. Rounds follow until all three approve; `seal_package.py` then releases the package. |
 | 8. Delivery | Push to `packages/<id>/`, or a ZIP file if GitHub is not available |
 
