@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "86f5908b46846bdf9c57b55a71139fa2581044c7d4010e6555d9f21afffb427d",
-      "approach": "I read changes.diff and the changed passages in their place, and for this the explainer and the practice from beginning to end. I tested the new advice on rare categories in a copy with 120 invented people, 4 of them with diabetes, and a product with diabetes: without the lines, with all three, with the last two, and with the middle one only, and then with a region of three people in place of diabetes. I also ran the script as delivered. In the toy example, I chose other people, the other model and another risk in each of the four experiments, 24 trials in all, solved the three open tasks, and looked at it in Chrome on a wide and on a narrow screen. Then I compared tutor.md with the new advice and decided on the two earlier findings.",
-      "verdict": "Both findings of the last round are solved. The advice on rare categories can be followed at the first reading and works in my tests, also for a confounder that stands in a product. The rule on variables that work only through the exposure now ends with 'If unsure about this, keep it', so nobody can apply it to other variables. In the toy example, another model or another choice of people changes both sides, and all names stay right. I have no new finding and approve the package.",
+      "content": "0be005d17c015b5a56ec17dad0b979bb81239485a5b78325208301fac9943e33",
+      "approach": "Short task on one changed sentence. I read it in its paragraph, then the whole explainer, tutor.md and the quiz key, and the parts of the case and of the practice that name the variables of the models. I compared the sentence with statement C50 and with the briefing of the tutor, and searched all parts for the distance, for variables that reach the outcome only through the exposure, and for the words 'stays out'. By reversing the diff in a copy, I restored the former version and counted the words of both. There is no earlier finding to decide on. No code and no number has changed, so I ran no code of the package.",
+      "verdict": "The change is an improvement. 'Stays out' says what to do with the distance to the nurses' office, while the former 'such a variable' followed directly on the advice for doubtful variables and could point to them. The condition behind 'if' is the one of the rule, and the tutor and statement C50 agree with it. I found no other place that the change should have reached, and I approve this version without a finding.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "86f5908b46846bdf9c57b55a71139fa2581044c7d4010e6555d9f21afffb427d",
-      "approach": "I read the brief, the whole diff and each changed passage in its place: one paragraph of the explainer, the block of comments on rare categories in the script for own data, eleven lines of the toy example and one entry of the briefing. I ran all steps of the practice with the three solutions, and the script for own data five times with invented data: 120 people, 4 of them with diabetes, and a product with diabetes, without the new lines, with all three, with the last two and with the first two, and once with a rare category among three. In a browser, I played all four experiments, changed the people and the model in each of them, and opened all six tabs at six widths from 320 to 1,200 pixels. The quiz and the case have not changed. Then I decided on the one earlier finding.",
-      "verdict": "Approved. The earlier finding is settled: the block on rare categories says what to do first, what the second choice is and what it costs, and the script behaves as the comments say. In the toy example, another choice of people or of the model now applies to both sides where both have to be calculated in the same way, and the names stay right. One small finding is new: in the explainer, the rule for unsure cases has moved between the rule on variables that act only through the exposure and its only example, so the distance to the nurses' office can be taken for a variable to keep.",
+      "content": "0be005d17c015b5a56ec17dad0b979bb81239485a5b78325208301fac9943e33",
+      "approach": "I read changes.diff (1 changed sentence in explainer.md) and the section #model around it. To see whether the sentence fits the rest and whether the change should have reached other places, I then read the whole explainer, tutor.md, package.json and the quiz with its key, compared the sentence with C50, with the entry in tutor.md and with Q6, and searched 12 files of the package for the example and for the rule. Nothing else has changed, so I ran no code. I decided on 1 earlier finding and rewrote 2 reasons (explainer, didactic quality and accessibility); no rating changes. All other ratings and reasons are those of the earlier reviewer.",
+      "verdict": "The one change does what the earlier finding asked for: the example now says that the distance to the nurses' office stays out, so nobody can take it for a variable to keep. The sentence agrees with the rule before it, with C50, with the briefing of the tutor and with Q6, and no other part needed a change. I approve this version without a finding.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-25",
-      "content": "86f5908b46846bdf9c57b55a71139fa2581044c7d4010e6555d9f21afffb427d",
-      "approach": "I judged the changes and what they touch, in four files. I compared the changed passage on confounders with S18 in sources/. All 15 steps of the practice with the solutions and the unchanged script for own data ran in empty sessions and give the printed numbers. I tested the new advice on rare categories with two invented tables of 120 people in nine variants of the script: without the new lines, with all three, with the last two, with the first two only, with three categories, and with the rare category combined. In Chrome I tried every choice of 'Whose average?' and other models and numbers in all four experiments, and the three tasks (796 shown values in 49 states against my own model with a fit of its own), and opened the tables at four widths. The case, the quiz and toy.R have not changed, and I searched them for the changed terms.",
-      "verdict": "The version can be used. Both open findings are solved: the advice on rare categories is clear, complete and works as it says, and the choice of the people and of the model now counts for both sides of a comparison, except where two groups of people are compared. The shorter passage on confounders keeps what its source says. I found nothing in the changes that should be corrected.",
+      "content": "0be005d17c015b5a56ec17dad0b979bb81239485a5b78325208301fac9943e33",
+      "approach": "I read the diff (one changed sentence in explainer.md) and the passage on the choice of variables in its place, and searched the case, the quiz with its key, the practice and tutor.md for the same rule. I compared the passage with C50 and C26 and with the text of S18 (principles of confounder selection, on instruments, and the conclusion). With my own R code, I tested the rule in 40 simulated towns in which the distance to the office decides who gets visits: 20 with a missing confounder and 20 in which the distance also raises the risk itself. There were no earlier findings, and I have no new one. I did not repeat the checks of unchanged parts; their ratings and reasons are those of the earlier reviewer.",
+      "verdict": "The changed sentence is right and clearer than before. It says what happens to the distance to the nurses' office, it stays out of the model, and keeps the condition under which this holds. The former 'such a variable' could be read as an example of a doubtful variable, which the sentence before it treats. The rule agrees with its source, with tutor.md and with my simulation. I have no finding.",
       "approved": true
     }
   ],
@@ -33,7 +33,7 @@
       "artifact": "explainer",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The sentence that kept this rating from a 4 is solved: 'If unsure about this, keep it' follows its rule directly, so it can no longer be read as the rule for every doubtful variable, and the distance to the nurses' office comes afterwards as the example. I read the whole page once more. The first table says which group was admitted, the table on coefficients carries the numbers of the town (−5 − 10 × 0.4 = −9), the rule on odds ratios names conditional and marginal ones, and −12 points, 4.8 and 33 per cent follow from the text alone. One place needed a second reading, and it is what is missing for a 4: 'a further cause of the outcome changes them without any confounding' does not point to the invented drug just above, whose biomarker shows exactly this."
+      "reason": "The rule on variables that reach the outcome only through the exposure now ends with an instruction: the distance to the nurses' office 'stays out', if it only decides who gets visits. The former 'such a variable' followed on the advice for doubtful variables and could point to them. I read the whole page once more. The first table says which group was admitted, the table on coefficients carries the numbers of the town (−5 − 10 × 0.4 = −9), the rule on odds ratios names conditional and marginal ones, and −12 points, 4.8 and 33 per cent follow from the text alone. One place still needs a second reading, and it is what is missing for a 4: 'a further cause of the outcome changes them without any confounding' does not point to the invented drug just above, whose biomarker shows exactly this."
     },
     {
       "artifact": "toy",
@@ -63,7 +63,7 @@
       "artifact": "explainer",
       "criterion": "level",
       "rating": 4,
-      "reason": "Raised from 3, because the half sentence that was missing is there: the distance to the office counts as an example 'if it only decides who gets visits', so somebody who meets such a variable for the first time sees what makes it one. The text starts from percentages in a table and from regression, both known. It lets the learner calculate the effect in the visited people before it calls it ATT, and the formula, the weights of the town and changing exposures stand in optional boxes. The steps, the averages, the coefficients, the conditions and the weights all use the same 1,000 people, so only the example on odds ratios brings new numbers, and it needs them. The main text has 1,946 words, one more than before."
+      "reason": "The rating of the last round holds. The distance to the office is an example with its condition, 'if it only decides who gets visits', so somebody who meets such a variable for the first time sees what makes it one, and now also what follows from it. The text starts from percentages in a table and from regression, both known. It lets the learner calculate the effect in the visited people before it calls it ATT, and the formula, the weights of the town and changing exposures stand in optional boxes. The steps, the averages, the coefficients, the conditions and the weights all use the same 1,000 people, so only the example on odds ratios brings new numbers, and it needs them. The change makes the main text two words shorter."
     },
     {
       "artifact": "toy",
@@ -123,13 +123,13 @@
       "artifact": "package",
       "criterion": "pace",
       "rating": 3,
-      "reason": "The changes do not touch the length. By my count for both versions, the visible explainer has 1,961 words and the text of the practice 1,382, before and after. Three more lines of comment stand in the script for own data, which the stated time leaves out. The estimates of the earlier round therefore still hold against the stated minutes: explainer 25 and 25, toy 17 and 16, case 12 and 12 (with the second part 15 and 17), quiz 29 and 27 for the 11 questions of the first session, practice 54 and 45. All differ by a fifth or less. The package ends when the goals are reached. The first session of about 80 minutes is longer than the hour that the learner asked for; the open points say so clearly, give a reason and name what can wait."
+      "reason": "The change does not touch the length. By my count, the visible explainer has 1,938 words after 1,940, and the text of the practice 1,374 in both versions. The estimates of the earlier rounds therefore still hold against the stated minutes: explainer 25 and 25, toy 17 and 16, case 12 and 12 (with the second part 15 and 17), quiz 29 and 27 for the 11 questions of the first session, practice 54 and 45. All differ by a fifth or less. The package ends when the goals are reached. The first session of about 80 minutes is longer than the hour that the learner asked for; the open points say so clearly, give a reason and name what can wait."
     },
     {
       "artifact": "explainer",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The text starts from the decision of the council, lets 26 against 18 per cent turn round in a table, gives the four steps with both worlds calculated (170 and 260 admissions), and only then asks the learner to calculate alone (the 400 visited people, −12 points). The formula comes after the numbers and is optional. The rule on odds ratios is clear: conditional ones are compared between models with the same variables, because a further cause of the outcome changes them without any confounding, and the example of the FDA just above shows this. The words 'if it only decides who gets visits' say what makes the distance to the nurses' office a variable to leave out. Missing for a 4: since this round, the rule for unsure cases stands between this example and its rule (finding). One sentence before the table on coefficients would help as well, such as 'Only in the first row is the coefficient the result of g-computation.'"
+      "reason": "The text starts from the decision of the council, lets 26 against 18 per cent turn round in a table, gives the four steps with both worlds calculated (170 and 260 admissions), and only then asks the learner to calculate alone (the 400 visited people, −12 points). The formula comes after the numbers and is optional. The rule on odds ratios is clear: conditional ones are compared between models with the same variables, because a further cause of the outcome changes them without any confounding, and the example of the FDA just above shows this. The gap of the earlier review is closed: the least intuitive rule of the section, to leave out what acts only through the exposure, has an example that names the consequence ('stays out') and the condition ('if it only decides who gets visits'). Missing for a 4: one sentence before the table on coefficients, such as 'Only in the first row is the coefficient the result of g-computation.'"
     },
     {
       "artifact": "toy",
@@ -219,7 +219,7 @@
       "artifact": "explainer",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The figure has a text alternative with its numbers and its message, a sentence before it explains height, width and line, and the blocks carry the words 'good' and 'poor'. The two columns with risks in the first table have different names ('Visited: admitted', 'Not visited: admitted'), so a reader who hears the table can tell them apart. Sentences are short, and people are named by what matters here, without judgement. In the sentences on odds ratios, each pronoun has one possible reference only. What keeps this from a 4 is new: in the paragraph on the variables, 'such a variable' follows directly on 'If unsure about this, keep it', although it refers to the sentence before, so the example has to be read twice (finding)."
+      "reason": "The figure has a text alternative with its numbers and its message, a sentence before it explains height, width and line, and the blocks carry the words 'good' and 'poor'. The two columns with risks in the first table have different names ('Visited: admitted', 'Not visited: admitted'), so a reader who hears the table can tell them apart. By my count, 8 of 146 sentences (5 per cent) have more than 25 words, and no dash stands as punctuation. People are named by what matters here, without judgement. The gap of the earlier review is closed: the example of the nurses' office says itself what to do and needs no look back. Missing for a 4: the answer on the odds ratio for everyone puts twelve numbers (risks, odds, an odds ratio and differences) into four sentences, and the step from the risks to the odds of 1.1 is left to the reader."
     },
     {
       "artifact": "toy",
@@ -291,7 +291,7 @@
       "artifact": "explainer",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The one changed passage is right. A variable that reaches the outcome only through the exposure stays out if this is known, and stays in if it is not. The distance to the nurses' office is such a variable under the condition that the text names. The sentences on the two kinds of variables that belong in the model are shorter and say the same. The numbers of the town, the odds ratios and the sentence on the average person are unchanged and were confirmed in earlier looks."
+      "reason": "The one changed sentence is right. The distance to the nurses' office stays out of the model if it only decides who gets visits, because it then reaches the outcome through the exposure alone. My simulated towns agree with the rule: with a missing confounder, the model that contains the distance is further from the truth in 20 of 20 towns. If the distance raises the risk itself, the model without it is the worse one, so the condition in the sentence is needed. The numbers of the town, the odds ratios and the sentence on the average person are unchanged and were confirmed in earlier looks."
     },
     {
       "artifact": "toy",
@@ -327,7 +327,7 @@
       "artifact": "explainer",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "C50 now carries both sentences in one link, and S18 supports them: it excludes a variable that is known to be an instrument, names the larger bias from an unmeasured confounder as the reason, and otherwise asks to control for every cause of the exposure or the outcome. 'If unsure about this, keep it' is a fair short form of this rule. The example of the nurses' office stands outside the link and belongs to the invented town. C26 stands at the same sentence as before. No other statement and no locator has changed."
+      "reason": "C50 carries the rule and the advice for a doubtful variable in one link, and S18 supports both: it excludes a variable that is known to be an instrument, names the larger bias from an unmeasured confounder as the reason, and otherwise asks to control for every cause of the exposure or the outcome. The changed sentence on the distance stands outside the link and applies the rule to the invented town, so it needs no source of its own. C26 stands at the same sentence as before. No statement and no locator has changed."
     },
     {
       "artifact": "toy",
@@ -357,7 +357,7 @@
       "artifact": "explainer",
       "criterion": "method_rigour",
       "rating": 4,
-      "reason": "The rule on variables that act through the exposure alone now has its reason, the way to deal with doubt and an example with its condition in this order, and 'about this' keeps the advice from being read as a general rule for doubtful variables. The passage still says first what a result of the exposure is and that it stays out. The unchanged parts restrict the interval to chance, compare marginal odds ratios under two conditions only, and tie the 48 admissions to the condition on confounding."
+      "reason": "The passage gives the rule, its reason, the way to deal with doubt and an example with its condition in this order. The example now says what to do, 'stays out', in place of 'such a variable', which could also point to the doubtful variables of the sentence before it. The passage still says first what a result of the exposure is and that it stays out. The unchanged parts restrict the interval to chance, compare marginal odds ratios under two conditions only, and tie the 48 admissions to the condition on confounding."
     },
     {
       "artifact": "toy",
@@ -2607,7 +2607,7 @@
       "severity": "minor",
       "finding": "explainer.md, #model, paragraph on the variables, shortened in this round: the rule for unsure cases has moved between the rule and its example. The text now runs '... leave it out too: it can worsen bias from missing confounders. If unsure about this, keep it. The distance to the nurses' office is such a variable, if it only decides who gets visits.' 'Such a variable' follows directly on 'keep it', so the distance can be taken for a variable to keep. Before this round, the example followed its rule. Why it matters: this is the only example for the least intuitive rule of the section, and learners apply the rule to their own data. A distance of this kind is exactly what many would add to the model. Solution: say what follows, 'The distance to the nurses' office is such a variable and stays out, if it only decides who gets visits', or put this sentence before 'If unsure about this, keep it.'",
       "resolution": "Changed. The example says what follows: 'The distance to the nurses' office stays out, if it only decides who gets visits.'",
-      "settled": false
+      "settled": true
     }
   ]
 }
