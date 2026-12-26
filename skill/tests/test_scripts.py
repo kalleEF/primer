@@ -19,6 +19,7 @@ SKILL = ROOT / "skill" / "primer-package"
 EXAMPLE = ROOT / "fixtures" / "valid" / "arithmetic-mean"
 sys.path.insert(0, str(SKILL / "scripts"))
 
+import areas  # noqa: E402
 import check_practice  # noqa: E402
 import check_refs  # noqa: E402
 import check_style  # noqa: E402
@@ -370,6 +371,12 @@ class PracticeRun(unittest.TestCase):
         found = self.problems_after("tasks.json", '"tolerance": 0.005', '"tolerance": 3')
         self.assertIn("the typical error 5 would count as right", found)
 
+    def test_the_lines_of_the_cheat_sheet_have_to_run_and_to_agree(self) -> None:
+        found = self.problems_after("sheet_test.R", "expected = c(mean(sorted)", "expected = c(2")
+        self.assertIn("The R lines of the cheat sheet miss an expected value: 1.5", found)
+        found = self.problems_after("sheet_test.R", "value = visits", "count = visits")
+        self.assertIn("01-cheat-sheet: error: object 'value' not found", found)
+
     def test_a_deviating_second_route_is_reported(self) -> None:
         found = self.problems_after("tasks.json", '"expected": 8', '"expected": 9')
         self.assertIn("Mean of group B: the second route gives 8.0, expected is 9", found)
@@ -549,6 +556,24 @@ class Review(unittest.TestCase):
         self.assertIn("The round before", brief)
         with mock.patch.object(review_brief, "SMALL_CHANGE", 0):
             self.assertIn("teaching (complete package)", self.start()[1])
+
+    def test_a_criterion_that_is_new_stays_open(self) -> None:
+        def older(report: dict) -> None:
+            report["ratings"] = [entry for entry in report["ratings"] if entry["artifact"] != "sheet"]
+
+        self.start()
+        for reviewer in primer_format.REVIEWERS:
+            self.report(1, reviewer)
+        self.collect(1)
+        path = self.work / "round-1" / "learner" / "report.json"
+        report = json.loads(path.read_text(encoding="utf-8"))
+        older(report)
+        path.write_text(json.dumps(report), encoding="utf-8")
+        self.append("explainer.md", "One more sentence.\n")
+        self.start()
+        ratings = primer_format.load_json(self.work / "round-2" / "learner" / "report.json")["ratings"]
+        empty = [(entry["artifact"], entry["criterion"]) for entry in ratings if entry["rating"] is None]
+        self.assertEqual(empty, [("sheet", "clarity")])
 
     def test_a_moved_paragraph_is_no_change(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -796,6 +821,37 @@ class Finishing(unittest.TestCase):
                 code, output = run(seal_package, folder)
             self.assertEqual((code, "the solution gives 9" in output), (1, True))
             self.assertFalse((folder / "seal.json").exists())
+
+
+class Areas(unittest.TestCase):
+    """The roadmap of all topics."""
+
+    def setUp(self) -> None:
+        self.content = primer_format.load_json(ROOT / "packages" / "areas.json")
+
+    def test_the_repository_has_a_topic_for_every_package(self) -> None:
+        code, output = run(areas, ROOT / "packages")
+        self.assertEqual(code, 0, output)
+        self.assertIn("The concentration index (concentration-index): ready, core", output)
+
+    def test_mistakes_are_reported(self) -> None:
+        first = self.content["areas"][0]
+        first["topics"][1]["id"] = first["topics"][0]["id"]
+        first["topics"][2]["why"] = "x" * 201
+        self.content["next"][0] = "unknown-topic"
+        self.content["next"][1] = "concentration-index"
+        found = "\n".join(areas.problems(self.content, ["concentration-index", "new-package"]))
+        for text in [
+            "concentration-index stands there 2 times",
+            "why needs 1 to 200 characters",
+            "The package new-package belongs to no area",
+            "next names the unknown topic unknown-topic",
+            "next names concentration-index, which has a package",
+        ]:
+            with self.subTest(text):
+                self.assertIn(text, found)
+        del self.content["next"]
+        self.assertEqual(list(areas.problems(self.content, [])), ['the file lacks the field "next"'])
 
 
 class Documents(unittest.TestCase):

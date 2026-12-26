@@ -4,7 +4,7 @@ use super::model::{
     Claims, DataFiles, Manifest, Question, QuestionKind, Quiz, Reference, Reviews, SealFile,
     Sources, Tasks, Verification,
 };
-use super::{Issue, IssueCode, Package, Seal, seal, strict};
+use super::{Issue, IssueCode, Package, Seal, Sheet, seal, strict};
 use crate::markdown::{claims_in, render_document};
 use crate::practice::{Practice, StepKind};
 use serde::Deserialize;
@@ -14,10 +14,10 @@ use std::fs;
 use std::path::Path;
 
 /// Version of the package format that this program reads.
-pub const FORMAT_VERSION: u32 = 2;
+pub const FORMAT_VERSION: u32 = 3;
 
 /// Files that every package contains.
-pub const FILES: [&str; 16] = [
+pub const FILES: [&str; 18] = [
     "package.json",
     "explainer.md",
     "toy/index.html",
@@ -29,9 +29,11 @@ pub const FILES: [&str; 16] = [
     "practice/tasks.json",
     "practice/solutions.R",
     "practice/second_route.R",
+    "practice/sheet_test.R",
     "practice/data.json",
     "sources.json",
     "claims.json",
+    "sheet.md",
     "tutor.md",
     "verification.json",
 ];
@@ -64,6 +66,8 @@ struct Parsed {
     sources: Option<Sources>,
     quiz: Option<Quiz>,
     practice: Option<Practice>,
+    sheet: Option<String>,
+    sheet_test: Option<String>,
     verification: Option<Verification>,
     reviews: Option<Reviews>,
     seal: Option<SealFile>,
@@ -107,6 +111,8 @@ impl Package {
             sources: json(&files, "sources.json", &mut issues),
             quiz: json(&files, "quiz.json", &mut issues),
             practice: practice(&files, &mut issues),
+            sheet: text(&files, "sheet.md", &mut issues),
+            sheet_test: text(&files, "practice/sheet_test.R", &mut issues),
             verification: json(&files, "verification.json", &mut issues),
             reviews: json(&files, "reviews.json", &mut issues),
             seal: json(&files, "seal.json", &mut issues),
@@ -199,6 +205,8 @@ fn assemble(
         sources: parsed.sources?.sources,
         questions: parsed.quiz?.questions,
         practice: parsed.practice?,
+        sheet: Sheet::parse(&parsed.sheet?),
+        sheet_test: parsed.sheet_test?,
         verification: parsed.verification?,
         reviews: parsed.reviews,
         content: seal::content(&checksums),
@@ -435,6 +443,22 @@ fn check_references(package: &Package, issues: &mut Vec<Issue>) {
             unknown(
                 "tutor.md",
                 format!("The text refers to the unknown statement {id}."),
+            );
+        }
+    }
+    for id in package.sheet.summary().claims {
+        if !claims.contains(id.as_str()) {
+            unknown(
+                "sheet.md",
+                format!("The text refers to the unknown statement {id}."),
+            );
+        }
+    }
+    for id in package.sheet.references() {
+        if !sources.contains(id) {
+            unknown(
+                "sheet.md",
+                format!("The references name the unknown source {id}."),
             );
         }
     }

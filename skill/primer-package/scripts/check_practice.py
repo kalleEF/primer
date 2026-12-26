@@ -8,7 +8,9 @@
 2. Each task runs in its own session: the worked steps before it, then its solution. The checks of the
    task have to accept the results, and no typical error may count as right.
 3. `second_route.R` runs alone and has to reach the same results.
-4. RStudio's converter turns `practice.Rmd` into a page.
+4. The R lines of the cheat sheet run with the data of the practice, as `sheet_test.R` prepares them, and
+   have to reach the values that the script expects.
+5. RStudio's converter turns `practice.Rmd` into a page.
 
 Exit code: 0 all checks passed, 1 a check failed or stayed open.
 Needs Rscript with the packages of the practice; the last check needs rmarkdown and Pandoc.
@@ -26,7 +28,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from practice_format import OWN_DATA, TASK, WORKED, Step, read_sections, read_worksheet
-from primer_format import load_json, require_package
+from primer_format import SHEET_TEST, load_json, read_sheet, require_package
 
 # Runs numbered files in one session. Each file gets its own plots; the last one also the values that
 # a check needs. Printed text goes to the screen. local() hides the variables of this script, so that
@@ -193,6 +195,42 @@ def check_second_route(practice: Path, tasks: list[dict]) -> list[str]:
     return problems
 
 
+# Largest relative difference between a result of the cheat sheet and its expected value
+SHEET_TOLERANCE = 1e-6
+
+
+def check_sheet_lines(folder: Path) -> tuple[list[str], str]:
+    """Runs the R lines of the cheat sheet between the two sections of `sheet_test.R`. Returns the
+    problems and the printed output."""
+    practice = folder / "practice"
+    code = read_sheet((folder / "sheet.md").read_text(encoding="utf-8")).code
+    test = dict(read_sections((practice / "sheet_test.R").read_text(encoding="utf-8")))
+    if code is None or list(test) != SHEET_TEST:
+        return ["The R lines of the cheat sheet or the sections of sheet_test.R are missing."], ""
+    script = "\n".join([test["before"], code, test["after"], "print(results)"])
+    checks = [
+        "nrow(results)",
+        "max(abs(results$value - results$expected) / pmax(1, abs(results$expected)))",
+    ]
+    session = run_session(practice, [Step("cheat-sheet", WORKED, script)], checks, None)
+    problems = [f"Step {note}" for note in session.notes]
+    if not problems:
+        count, difference = session.values
+        if not count.isdigit() or int(count) == 0:
+            problems.append("The table results of sheet_test.R has no rows.")
+        elif not is_close(difference):
+            problems.append(f"The R lines of the cheat sheet miss an expected value: {difference}")
+    return problems, session.printed
+
+
+def is_close(difference: str) -> bool:
+    """Whether the largest difference is a number within the tolerance."""
+    try:
+        return float(difference) <= SHEET_TOLERANCE
+    except ValueError:
+        return False
+
+
 def check_document(practice: Path, out: Path | None) -> list[str]:
     """Converts the document as RStudio does."""
     with tempfile.TemporaryDirectory() as workspace:
@@ -214,7 +252,7 @@ def check_document(practice: Path, out: Path | None) -> list[str]:
 
 
 def check_practice(folder: Path, out: Path | None) -> list[str]:
-    """Runs all four checks and returns the problems."""
+    """Runs all checks and returns the problems."""
     practice = folder / "practice"
     sheet = read_worksheet((practice / "practice.Rmd").read_text(encoding="utf-8"))
     tasks = load_json(practice / "tasks.json")["tasks"]
@@ -246,6 +284,9 @@ def check_practice(folder: Path, out: Path | None) -> list[str]:
         problems += check_task(task, session.values)
         printed.append(session.printed[session.printed.rfind("\n#### ") :])
     problems += check_second_route(practice, tasks)
+    found, lines = check_sheet_lines(folder)
+    problems += found
+    printed.append(lines)
     problems += check_document(practice, out)
     if out:
         (out / "printed.txt").write_text("\n".join(printed), encoding="utf-8", newline="\n")
@@ -258,9 +299,10 @@ def main() -> int:
     parser.add_argument("--out", type=Path, metavar="DIR", help="keep printed output, plots and the document")
     options = parser.parse_args()
     require_package(options.folder)
-    for name in ("practice.Rmd", "tasks.json", "solutions.R", "second_route.R"):
-        if not (options.folder / "practice" / name).exists():
-            parser.error(f"practice/{name} is missing in {options.folder}")
+    scripts = ("practice.Rmd", "tasks.json", "solutions.R", "second_route.R", "sheet_test.R")
+    for name in ("sheet.md", *(f"practice/{script}" for script in scripts)):
+        if not (options.folder / name).exists():
+            parser.error(f"{name} is missing in {options.folder}")
 
     problems = check_practice(options.folder, options.out)
     if problems:
@@ -268,7 +310,7 @@ def main() -> int:
         for problem in problems:
             print(f"  {problem}")
         return 1
-    print("Every step runs, all solutions pass, and the second route agrees.")
+    print("Every step runs, all solutions pass, and second route and cheat sheet agree.")
     if options.out:
         print(f"Read the output and look at the plots in {options.out}.")
     return 0

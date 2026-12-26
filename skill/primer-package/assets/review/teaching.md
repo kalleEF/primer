@@ -4,13 +4,14 @@ Take the role of an experienced course designer at a leading university.
 2. Judge each part with the criteria below. The parts are `explainer.md`, `toy/index.html` with `toy.R`, `case.md`, `quiz.json`, and the folder `practice/`.
 3. Check every quiz question and every task: does it test the goal it names, is exactly one answer defensible, does each wrong option come from a real misunderstanding, does the feedback explain the reason, do the hints lead step by step without giving the answer away?
 4. Check accessibility: text alternatives of figures and plots (`fig.alt`, `![...]`), labels at the marks, information that is carried by colour alone, use without a mouse, short sentences for readers whose first language is not English, respectful and precise words for groups of people.
-5. Read `tutor.md` as if you had to teach the package tomorrow with nothing else.
+5. Read `sheet.md` against the parts. It repeats what they teach, in the same terms and symbols, and adds nothing new. Does it hold what a person needs who comes back to the method after months, and nothing else?
+6. Read `tutor.md` as if you had to teach the package tomorrow with nothing else.
 
 | Criterion | Ask | A rating of 3 requires |
 | :-- | :-- | :-- |
 | `didactic_quality` | Does the part build understanding step by step? | It starts from a problem or an example, moves from the concrete to the abstract, shows a complete worked example before it asks for independent work, and reduces support gradually. |
 | `teaching_practice` | Does the part use what is known to help learning? | Prior knowledge is activated, examples contrast with each other, typical misunderstandings are named and resolved, words and pictures complement each other, decoration and repetition are absent. |
-| `coherence` | Is there one thread within the part and between the parts? | Terms, symbols, names and numbers are the same everywhere. Each section prepares the next. Nothing contradicts another part. |
+| `coherence` | Is there one thread within the part and between the parts? | Terms, symbols, names and numbers are the same everywhere. Each section prepares the next. Nothing contradicts another part. For `sheet`: it says the same as the parts, the choice of another method agrees with the explainer, and nothing essential is missing. |
 | `accessibility` | Can everyone use the part, and does it speak of people with respect? | Every figure has a text alternative that conveys its message, colour is never the only carrier, language is plain, groups are named precisely and without judgement. |
 | `assessment` | Do questions, wrong options, hints and feedback show and improve understanding? | Questions test application and judgement with new cases, only one answer is defensible, wrong options stem from real misunderstandings, feedback says why. |
 | `alignment` | Do goals, teaching and tests belong together, and do they deliver what the learner asked for? | Each goal is observable, taught, practised and tested on the level that it names. Nothing is tested that was not taught. Every wish of the learner is met, or its absence is explained. |

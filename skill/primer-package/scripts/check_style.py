@@ -108,7 +108,7 @@ def passages(folder: Path) -> list[tuple[str, str, bool]]:
         return [(f"{name}:{number}", line, prose) for number, line in enumerate(content.split("\n"), 1)]
 
     found = []
-    for name in ("explainer.md", "case.md", "practice/practice.Rmd", "tutor.md"):
+    for name in ("explainer.md", "case.md", "practice/practice.Rmd", "sheet.md", "tutor.md"):
         found += numbered(name, readable(source(name)), True)
     for name in (
         "package.json",
@@ -120,7 +120,8 @@ def passages(folder: Path) -> list[tuple[str, str, bool]]:
         for place, text in texts_in(load_json(folder / name)):
             found.append((f"{name}{place}", readable(text), True))
     found += numbered("toy/index.html", visible(source("toy/index.html")), False)
-    for name in ("toy/toy.R", "practice/practice.Rmd", "practice/solutions.R", "practice/second_route.R"):
+    scripts = ("practice.Rmd", "solutions.R", "second_route.R", "sheet_test.R")
+    for name in ("toy/toy.R", *(f"practice/{script}" for script in scripts)):
         found += numbered(name, comments(source(name)), False)
     return found
 

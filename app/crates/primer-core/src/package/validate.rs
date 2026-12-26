@@ -8,14 +8,14 @@ use super::model::{
     QuestionKind, QuestionSet, ReadDepth, ReviewCriterion, Reviews, Severity, Source, SourceKind,
     StepId, StepResult, Task,
 };
-use super::{Issue, IssueCode, Package, Seal};
+use super::{Issue, IssueCode, Package, Seal, SheetField};
 use crate::markdown::{
     Problem, Rendered, count_words, render_fragment, render_prompt, wrong_marks,
 };
 use crate::practice::code::{
     Allowed, draws_a_plot, is_refused_package, safety_problems, style_problems,
 };
-use crate::practice::{Practice, StepKind, has_blank};
+use crate::practice::{Practice, StepKind, has_blank, sections};
 use jiff::civil::Date;
 use regex::Regex;
 use std::collections::BTreeSet;
@@ -89,6 +89,7 @@ pub fn validate_folder(folder: &Path, stage: Stage) -> Vec<Issue> {
     report.issues.extend(check_safety(&package));
     check_toy(&package, &mut report);
     check_practice(&package, &files, &mut report);
+    check_sheet(&package, &mut report);
     check_briefing(&package.tutor, &mut report);
     check_verification(&package, &mut report);
     let locked = check_missing_sources(&package, &mut report);
@@ -382,8 +383,8 @@ fn check_missing_sources(package: &Package, report: &mut Report) -> bool {
     !missing.is_empty()
 }
 
-fn check_claims(package: &Package, report: &mut Report) {
-    const FILE: &str = "claims.json";
+/// Statements that are used in a part. The cheat sheet and the briefing only repeat them.
+fn used_in_parts(package: &Package) -> BTreeSet<String> {
     let mut used: BTreeSet<String> = BTreeSet::new();
     let same = |path: &str| path.to_owned();
     used.extend(package.render_explainer(&same).claims);
@@ -392,10 +393,17 @@ fn check_claims(package: &Package, report: &mut Report) {
     let tasks = package.practice.tasks.tasks.iter();
     used.extend(tasks.flat_map(|task| task.claims.iter().cloned()));
     let questions = package.questions.iter();
+    used.extend(questions.flat_map(|question| question.claims.iter().cloned()));
+    used
+}
+
+fn check_claims(package: &Package, report: &mut Report) {
+    const FILE: &str = "claims.json";
+    let used = used_in_parts(package);
+    let questions = package.questions.iter();
     let answers: BTreeSet<&str> = questions
         .flat_map(|question| question.claims.iter().map(String::as_str))
         .collect();
-    used.extend(answers.iter().map(|&id| id.to_owned()));
 
     for claim in &package.claims {
         let id = &claim.id;
@@ -812,7 +820,7 @@ fn check_worksheet(practice: &Practice, report: &mut Report) {
     );
 }
 
-/// Code that runs on the learner's computer: file, place and text. The last value says whether the
+/// Code that is meant for the learner's R: file, place and text. The last value says whether the
 /// learner names the data file.
 fn code_of(package: &Package) -> Vec<(&'static str, String, &str, bool)> {
     let practice = &package.practice;
@@ -833,6 +841,11 @@ fn code_of(package: &Package) -> Vec<(&'static str, String, &str, bool)> {
         &practice.second_route,
         false,
     ));
+    code.push((SHEET_TEST, "script".to_owned(), &package.sheet_test, false));
+    // A missing block is a problem of the cheat sheet
+    if let Some(lines) = package.sheet.code() {
+        code.push((SHEET, "In R".to_owned(), lines, false));
+    }
     code
 }
 
@@ -1073,6 +1086,118 @@ fn check_data_file(
             "{name} has {rows} rows and the columns {}. The entry has to state the same.",
             header.join(", ")
         ),
+    );
+}
+
+/// Section for the cheat sheet, and the test of its R lines.
+const SHEET: &str = "sheet.md";
+const SHEET_TEST: &str = "practice/sheet_test.R";
+
+/// Largest number of R lines on a cheat sheet, and their longest length in characters.
+const SHEET_LINES: usize = 16;
+const SHEET_LINE_LENGTH: usize = 80;
+
+fn check_sheet(package: &Package, report: &mut Report) {
+    let sheet = &package.sheet;
+    let headings = SheetField::ORDER.map(SheetField::heading);
+    report.require(
+        sheet
+            .sections
+            .iter()
+            .map(|(heading, _)| heading.as_str())
+            .eq(headings)
+            && !sheet.stray,
+        IssueCode::Sheet,
+        SHEET,
+        format!(
+            "The cheat sheet needs the headings {} in this order and no text before them.",
+            headings.join(", ")
+        ),
+    );
+    for (heading, text) in &sheet.sections {
+        if let Some(field) = SheetField::ORDER
+            .iter()
+            .find(|field| field.heading() == heading)
+        {
+            report.length(SHEET, heading, text, field.limit());
+        }
+    }
+    let text = sheet.summary();
+    report.problems(SHEET, "", &text.problems);
+    report.require(
+        (120..=350).contains(&text.words.main),
+        IssueCode::WordCount,
+        SHEET,
+        format!(
+            "{} words outside code and references; allowed are 120 to 350.",
+            text.words.main
+        ),
+    );
+    let used = used_in_parts(package);
+    let mut only_here = text.claims.clone();
+    only_here.retain(|id| !used.contains(id));
+    report.require(
+        !text.claims.is_empty() && only_here.is_empty(),
+        IssueCode::Sheet,
+        SHEET,
+        format!(
+            "The cheat sheet needs at least one supported passage, and it repeats what another part teaches. Only here: {}",
+            if only_here.is_empty() { "none".to_owned() } else { only_here.join(", ") }
+        ),
+    );
+    check_sheet_fields(package, report);
+}
+
+/// Rules for the fields that are more than a text, and for the test of the R lines.
+fn check_sheet_fields(package: &Package, report: &mut Report) {
+    let sheet = &package.sheet;
+    report.require(
+        sheet.code().is_some_and(|code| {
+            code.split('\n').count() <= SHEET_LINES
+                && code
+                    .split('\n')
+                    .all(|line| line.chars().count() <= SHEET_LINE_LENGTH)
+        }),
+        IssueCode::Sheet,
+        SHEET,
+        format!(
+            "In R holds one code block with the language r, at most {SHEET_LINES} lines of {SHEET_LINE_LENGTH} characters."
+        ),
+    );
+    let entries = sheet
+        .text(SheetField::Mistakes)
+        .split('\n')
+        .filter(|line| line.starts_with("- "))
+        .count();
+    report.require(
+        (2..=5).contains(&entries),
+        IssueCode::Sheet,
+        SHEET,
+        "Typical mistakes is a list with two to five entries.",
+    );
+    let references: Vec<&str> = sheet.references().collect();
+    let different: BTreeSet<&str> = references.iter().copied().collect();
+    report.require(
+        (1..=4).contains(&references.len())
+            && different.len() == references.len()
+            && references.iter().all(|id| {
+                package
+                    .source(id)
+                    .is_some_and(|source| source.read != ReadDepth::NotRead)
+            }),
+        IssueCode::Sheet,
+        SHEET,
+        "References names one to four different sources that were read.",
+    );
+    let test = sections(&package.sheet_test);
+    report.require(
+        test.iter().map(|(label, _)| label.as_str()).eq(["before", "after"])
+            && test
+                .last()
+                .is_some_and(|(_, code)| code.contains("data.table(") && code.contains("results")),
+        IssueCode::Sheet,
+        SHEET_TEST,
+        "The script needs the sections \"## ---- before ----\" and \"## ---- after ----\". The second one creates the table results.",
     );
 }
 

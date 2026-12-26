@@ -1,4 +1,4 @@
-"""Rules of the Primer package format (version 2).
+"""Rules of the Primer package format (version 3).
 
 The module reads a package folder and checks it against `references/package-format.md`. The
 application contains the same rules in Rust. Both use the same problem codes, and the examples in
@@ -32,8 +32,8 @@ from practice_format import (
     safety_problems,
 )
 
-FORMAT_VERSION = 2
-SKILL_VERSION = "1.1.1"
+FORMAT_VERSION = 3
+SKILL_VERSION = "1.2.0"
 FILES = [
     "package.json",
     "explainer.md",
@@ -46,9 +46,11 @@ FILES = [
     "practice/tasks.json",
     "practice/solutions.R",
     "practice/second_route.R",
+    "practice/sheet_test.R",
     "practice/data.json",
     "sources.json",
     "claims.json",
+    "sheet.md",
     "tutor.md",
     "verification.json",
 ]
@@ -65,6 +67,22 @@ BRIEFING_SECTIONS = [
     "## R practice",
     "## Limits",
 ]
+
+# Headings of the cheat sheet, each with the largest number of characters
+SHEET_SECTIONS = {
+    "Question": 200,
+    "You need": 300,
+    "You get": 300,
+    "Another method": 400,
+    "Formula": 900,
+    "In R": 1400,
+    "Reading the result": 700,
+    "Typical mistakes": 900,
+    "In a paper": 700,
+    "References": 30,
+}
+SHEET_LINES, SHEET_LINE_LENGTH = 16, 80
+SHEET_TEST = ["before", "after"]
 VERIFICATION_STEPS = ["identity", "support", "numbers", "quiz", "structure"]
 BLOCK_TYPES = {"formal", "example", "pitfall", "check"}
 
@@ -93,16 +111,17 @@ class Criterion:
 
 REVIEWERS = ("learner", "teaching", "method")
 PARTS = ("explainer", "toy", "case", "quiz", "practice")
+SHEET = ("sheet",)
 WHOLE = ("package",)
-ARTIFACTS = PARTS + WHOLE
+ARTIFACTS = PARTS + SHEET + WHOLE
 CRITERIA = {
-    "clarity": Criterion("learner", PARTS),
+    "clarity": Criterion("learner", PARTS + SHEET),
     "level": Criterion("learner", PARTS),
     "engagement": Criterion("learner", PARTS),
     "pace": Criterion("learner", WHOLE),
     "didactic_quality": Criterion("teaching", PARTS),
     "teaching_practice": Criterion("teaching", PARTS),
-    "coherence": Criterion("teaching", PARTS),
+    "coherence": Criterion("teaching", PARTS + SHEET),
     "accessibility": Criterion("teaching", PARTS),
     "assessment": Criterion("teaching", ("quiz", "practice")),
     "alignment": Criterion("teaching", WHOLE),
@@ -112,10 +131,10 @@ CRITERIA = {
     "tutoring": Criterion("teaching", WHOLE),
     # The learner cannot notice errors, so facts and evidence have to be flawless. The whole package
     # stands for the texts outside the parts: briefing, prerequisites, follow-ups and open points.
-    "correctness": Criterion("method", PARTS + WHOLE, required=4),
-    "evidence": Criterion("method", PARTS, required=4),
+    "correctness": Criterion("method", PARTS + SHEET + WHOLE, required=4),
+    "evidence": Criterion("method", PARTS + SHEET, required=4),
     "method_rigour": Criterion("method", PARTS),
-    "code_transparency": Criterion("method", ("toy", "practice")),
+    "code_transparency": Criterion("method", ("toy", "practice", *SHEET)),
     "depth": Criterion("method", WHOLE),
     "responsibility": Criterion("method", WHOLE),
 }
@@ -485,6 +504,59 @@ def read_practice_text(sheet: Worksheet) -> Document:
     return document
 
 
+@dataclass
+class Sheet:
+    """`sheet.md`, split at its headings."""
+
+    sections: list[tuple[str, str]] = field(default_factory=list)
+    stray: bool = False  # text before the first heading
+    text: Document = field(default_factory=Document)
+
+    def section(self, name: str) -> str:
+        """Text of a section, empty if it is missing."""
+        return next((text for heading, text in self.sections if heading == name), "")
+
+    @property
+    def code(self) -> str | None:
+        """The R lines, or None if the section holds anything but one block."""
+        found = R_BLOCK.fullmatch(self.section("In R"))
+        return found[1] if found and "```" not in found[1] else None
+
+    @property
+    def references(self) -> list[str]:
+        """Identifiers of the sources to cite."""
+        return self.section("References").split()
+
+
+R_BLOCK = re.compile(r"```r\n(.*?)\n```", re.DOTALL)
+
+
+def read_sheet(source: str) -> Sheet:
+    """Reads the section for the cheat sheet. A line inside a code block is no heading."""
+    sheet = Sheet()
+    sections: list[tuple[str, list[str]]] = []
+    in_fence = False
+    for line in source.split("\n"):
+        trimmed = line.strip()
+        if trimmed.startswith("```"):
+            in_fence = not in_fence
+        if not in_fence and line.startswith("## "):
+            sections.append((line[3:].strip(), []))
+        elif sections:
+            sections[-1][1].append(line)
+        else:
+            sheet.stray = sheet.stray or bool(trimmed)
+        if not in_fence and trimmed.startswith(":::"):
+            message = f'The cheat sheet contains no blocks such as "{trimmed}".'
+            sheet.text.problems.append(("block", message))
+    sheet.sections = [(name, "\n".join(lines).strip()) for name, lines in sections]
+    for name, text in sheet.sections:
+        if name not in ("In R", "References"):
+            read_text(text, sheet.text, fragment=True, images=False, passages=True)
+            sheet.text.words_main += count_words(text)
+    return sheet
+
+
 def read_fragment(source: str, *, images: bool = False) -> Document:
     """Reads a hint, an option, an explanation or similar. Only quiz questions contain images."""
     document = Document()
@@ -570,8 +642,14 @@ def check_lines(source: str, document: Document) -> None:
         after_text = bool(trimmed)
 
 
-def read_text(source: str, document: Document, *, fragment: bool, images: bool = True) -> None:
-    """Checks passages, links, images, formulas, headings and HTML of a text without blocks."""
+def read_text(
+    source: str, document: Document, *, fragment: bool, images: bool = True, passages: bool | None = None
+) -> None:
+    """Checks passages, links, images, formulas, headings and HTML of a text without blocks.
+
+    A fragment has no headings. It has supported passages only if `passages` says so.
+    """
+    passages = not fragment if passages is None else passages
 
     def problem(code: str, message: str) -> None:
         document.problems.append((code, message))
@@ -637,7 +715,7 @@ def read_text(source: str, document: Document, *, fragment: bool, images: bool =
                         problem("passage", f"The passage with {found[0]} contains another passage.")
                     if any(other > start for other in code):
                         problem("passage", f"The passage with {found[0]} contains code.")
-                    if fragment:
+                    if not passages:
                         problem("passage", "This text cannot contain supported passages.")
                     spans.append((start, found.end()))
                     for name in found[1].split(" "):
@@ -773,6 +851,7 @@ class Package:
     case: Document
     worksheet: Worksheet
     practice: Document
+    sheet: Sheet
 
     @property
     def tasks(self) -> list[dict]:
@@ -782,6 +861,11 @@ class Package:
     @property
     def taught_claims(self) -> set[str]:
         """Statements that the learner is supposed to take away."""
+        return self.taught_elsewhere | set(self.sheet.text.claims)
+
+    @property
+    def taught_elsewhere(self) -> set[str]:
+        """Statements that the parts teach. The cheat sheet only repeats them."""
         return {
             *self.explainer.claims,
             *self.practice.claims,
@@ -924,6 +1008,7 @@ def load(folder: Path) -> tuple[Package | None, list[Issue]]:
         read_document(texts["case.md"]),
         worksheet,
         read_practice_text(worksheet),
+        read_sheet(texts["sheet.md"]),
     )
     issues = check_id(package) + check_references(package)
     return (None, issues) if issues else (package, [])
@@ -1022,6 +1107,12 @@ def check_references(package: Package) -> list[Issue]:
         for claim in re.findall(r"C\d+", found[1]):
             if claim not in claim_ids:
                 unknown("tutor.md", f"The text refers to the unknown statement {claim}.")
+    for claim in package.sheet.text.claims:
+        if claim not in claim_ids:
+            unknown("sheet.md", f"The text refers to the unknown statement {claim}.")
+    for source in package.sheet.references:
+        if source not in source_ids:
+            unknown("sheet.md", f"The references name the unknown source {source}.")
     check_practice_references(package, goal_ids, source_ids, claim_ids, unknown)
     for question in questions:
         message = field_problem(question)
@@ -1149,6 +1240,7 @@ def validate(folder: Path | str, stage: str = SEALED) -> list[Issue]:
     check_quiz(package, report)
     check_toy(package, report)
     check_practice(package, report)
+    check_sheet(package, report)
     check_briefing(package.texts["tutor.md"], report)
     check_verification(package.data["verification.json"], report)
     locked = check_missing_sources(package, report)
@@ -1325,7 +1417,7 @@ def check_claims(package: Package, report: Report) -> None:
     file = "claims.json"
     claims = package.data["claims.json"]["claims"]
     sources = {source["id"]: source for source in package.data["sources.json"]["sources"]}
-    used = package.taught_claims | set(package.case.claims)
+    used = package.taught_elsewhere | set(package.case.claims)
     answers = {claim for question in package.data["quiz.json"]["questions"] for claim in question["claims"]}
     for claim in claims:
         identifier = claim["id"]
@@ -1606,7 +1698,10 @@ def check_practice(package: Package, report: Report) -> None:
         *((document, step.label, step.code, None if step.kind == OWN_DATA else files) for step in steps),
         *(("practice/solutions.R", label, solution, files) for label, solution in solutions),
         ("practice/second_route.R", "script", second_route, files),
+        ("practice/sheet_test.R", "script", package.texts["practice/sheet_test.R"], files),
     ]
+    if package.sheet.code:  # a missing block is a problem of the cheat sheet
+        scripts.append(("sheet.md", "In R", package.sheet.code, files))
     for name in packages:
         report.require(
             name not in REFUSED_PACKAGES,
@@ -1737,6 +1832,74 @@ def check_data(package: Package, report: Report) -> None:
             file,
             f"{name} has {rows} rows and the columns {', '.join(columns)}. The entry has to state the same.",
         )
+
+
+def check_sheet(package: Package, report: Report) -> None:
+    file, sheet = "sheet.md", package.sheet
+    names = [name for name, _ in sheet.sections]
+    report.require(
+        names == list(SHEET_SECTIONS) and not sheet.stray,
+        "sheet",
+        file,
+        f"The cheat sheet needs the headings {', '.join(SHEET_SECTIONS)} in this order and no text before "
+        "them.",
+    )
+    for name, text in sheet.sections:
+        if limit := SHEET_SECTIONS.get(name):
+            report.length(file, name, text, limit)
+    for code, message in sheet.text.problems:
+        report.add(code, file, message)
+    report.require(
+        120 <= sheet.text.words_main <= 350,
+        "word-count",
+        file,
+        f"{sheet.text.words_main} words outside code and references; allowed are 120 to 350.",
+    )
+    elsewhere = package.taught_elsewhere | set(package.case.claims)
+    unknown = [claim for claim in sheet.text.claims if claim not in elsewhere]
+    report.require(
+        bool(sheet.text.claims) and not unknown,
+        "sheet",
+        file,
+        "The cheat sheet needs at least one supported passage, and it repeats what another part teaches."
+        + (f" Only here: {', '.join(unknown)}." if unknown else ""),
+    )
+
+    lines = (sheet.code or "").split("\n")
+    report.require(
+        sheet.code is not None
+        and len(lines) <= SHEET_LINES
+        and all(len(line) <= SHEET_LINE_LENGTH for line in lines),
+        "sheet",
+        file,
+        f"In R holds one code block with the language r, at most {SHEET_LINES} lines of "
+        f"{SHEET_LINE_LENGTH} characters.",
+    )
+    entries = [line for line in sheet.section("Typical mistakes").split("\n") if line.startswith("- ")]
+    report.require(
+        2 <= len(entries) <= 5, "sheet", file, "Typical mistakes is a list with two to five entries."
+    )
+    sources = {source["id"]: source for source in package.data["sources.json"]["sources"]}
+    references = sheet.references
+    report.require(
+        1 <= len(references) <= 4
+        and len(set(references)) == len(references)
+        and all(sources[name]["read"] != "not_read" for name in references),
+        "sheet",
+        file,
+        "References names one to four different sources that were read.",
+    )
+    test = package.texts["practice/sheet_test.R"]
+    sections = read_sections(test)
+    report.require(
+        [label for label, _ in sections] == SHEET_TEST
+        and "data.table(" in sections[1][1]
+        and "results" in sections[1][1],
+        "sheet",
+        "practice/sheet_test.R",
+        'The script needs the sections "## ---- before ----" and "## ---- after ----". The second one '
+        "creates the table results.",
+    )
 
 
 # Longest text of a reviewer, in characters

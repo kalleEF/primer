@@ -121,7 +121,7 @@ def form(reviewer: str, content: str, work: dict, ratings: list[dict], earlier: 
         "earlier": earlier,
         "findings": [
             {
-                "artifact": "TODO explainer, toy, case, quiz, practice or package",
+                "artifact": f"TODO {', '.join(ARTIFACTS[:-1])} or {ARTIFACTS[-1]}",
                 "criterion": "TODO one of your criteria",
                 "severity": "TODO serious or minor",
                 "finding": "TODO where, what, why it matters, what would solve it",

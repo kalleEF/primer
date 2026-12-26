@@ -210,7 +210,7 @@ def prepare(
             unread = [entry["id"] for entry in statements if entry["result"] == "not_opened"]
             only = names + [f"claims.json, {name}" for name in unread]
             work = {"changes": [{"file": name, "checked": "TODO what you checked"} for name in only]}
-            ratings = report["ratings"]
+            ratings = with_new_criteria(report["ratings"], ratings)
             task = section("changes")
             if unread:
                 task += section("unread", statements=", ".join(unread))
@@ -236,6 +236,12 @@ def prepare(
     (target / "brief.md").write_text(brief + task, encoding="utf-8", newline="\n")
     save_json(target / "report.json", form(reviewer, content_checksum(files), work, ratings, findings))
     return only
+
+
+def with_new_criteria(earlier: list[dict], form: list[dict]) -> list[dict]:
+    """The ratings of an earlier round. Pairs of criterion and artifact that did not exist then stay open."""
+    rated = {(entry["artifact"], entry["criterion"]): entry for entry in earlier}
+    return [rated.get((entry["artifact"], entry["criterion"]), entry) for entry in form]
 
 
 def is_json(name: str) -> bool:

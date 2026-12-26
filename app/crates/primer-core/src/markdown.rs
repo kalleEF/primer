@@ -112,14 +112,25 @@ enum Kind {
     Fragment,
     /// Quiz question: like a fragment, with images.
     Prompt,
+    /// Field of a cheat sheet: like a fragment, with supported passages.
+    Note,
     /// Reply of the tutor: tolerant, identifiers become links to the evidence.
     Reply,
 }
 
 impl Kind {
-    /// Whether the text is a part of a question or a task.
-    fn is_fragment(self) -> bool {
+    /// Whether the text has no headings, because it belongs to something that has one.
+    fn has_no_headings(self) -> bool {
+        matches!(self, Self::Fragment | Self::Prompt | Self::Note)
+    }
+
+    /// Whether the text has no supported passages, because statements are named beside it.
+    fn has_no_passages(self) -> bool {
         matches!(self, Self::Fragment | Self::Prompt)
+    }
+
+    fn has_no_images(self) -> bool {
+        matches!(self, Self::Fragment | Self::Note | Self::Reply)
     }
 }
 
@@ -199,6 +210,13 @@ pub fn render_fragment(source: &str) -> Rendered {
 /// `figure_address` turns a path such as `figures/curve.svg` into an address the window can load.
 pub fn render_prompt(source: &str, figure_address: &dyn Fn(&str) -> String) -> Rendered {
     render_part(source, Kind::Prompt, figure_address)
+}
+
+/// Renders a field of a cheat sheet, which can contain supported passages.
+pub fn render_note(source: &str) -> Rendered {
+    let mut out = render_part(source, Kind::Note, &|path| path.to_owned());
+    out.words.main = count_words(source);
+    out
 }
 
 fn render_part(source: &str, kind: Kind, figure_address: &dyn Fn(&str) -> String) -> Rendered {
@@ -811,7 +829,7 @@ fn render_into(
         mark_passages(source, first)
     };
     *passage_counter += marked.passages.len();
-    if kind.is_fragment() && !marked.passages.is_empty() {
+    if kind.has_no_passages() && !marked.passages.is_empty() {
         out.problem(
             IssueCode::Passage,
             "This text cannot contain supported passages.",
@@ -855,7 +873,7 @@ fn render_into(
                     id: id.map(|id| id.to_string()),
                     title: String::new(),
                 });
-                if kind.is_fragment() {
+                if kind.has_no_headings() {
                     out.problem(IssueCode::Heading, "This text cannot contain headings.");
                 }
                 let current = heading.as_ref().and_then(|heading| heading.id.clone());
@@ -903,7 +921,7 @@ fn render_into(
                 title,
                 id,
             }) => {
-                if matches!(kind, Kind::Fragment | Kind::Reply) {
+                if kind.has_no_images() {
                     out.problem(IssueCode::Image, "This text cannot contain images.");
                 }
                 description = Some(String::new());

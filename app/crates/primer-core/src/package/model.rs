@@ -36,7 +36,7 @@ impl Part {
 pub struct Manifest {
     /// Always `primer-package`.
     pub format: String,
-    /// Always `2` in this version of the format.
+    /// Always `3` in this version of the format.
     pub format_version: u32,
     /// Identifier, equal to the folder name.
     pub id: String,
@@ -733,18 +733,21 @@ pub enum Artifact {
     Quiz,
     /// Part 5.
     Practice,
+    /// The section for the cheat sheet.
+    Sheet,
     /// The package as a whole.
     Package,
 }
 
 impl Artifact {
-    /// The parts and the whole.
-    pub const ALL: [Self; 6] = [
+    /// The parts, the cheat sheet and the whole.
+    pub const ALL: [Self; 7] = [
         Self::Explainer,
         Self::Toy,
         Self::Case,
         Self::Quiz,
         Self::Practice,
+        Self::Sheet,
         Self::Package,
     ];
 }
@@ -855,10 +858,14 @@ impl ReviewCriterion {
             | Self::Depth
             | Self::Responsibility => artifact == Artifact::Package,
             Self::Assessment => matches!(artifact, Artifact::Quiz | Artifact::Practice),
-            Self::CodeTransparency => matches!(artifact, Artifact::Toy | Artifact::Practice),
+            Self::CodeTransparency => matches!(
+                artifact,
+                Artifact::Toy | Artifact::Practice | Artifact::Sheet
+            ),
             // The whole package stands for the texts outside the parts, such as the briefing
             Self::Correctness => true,
-            _ => artifact != Artifact::Package,
+            Self::Clarity | Self::Coherence | Self::Evidence => artifact != Artifact::Package,
+            _ => !matches!(artifact, Artifact::Sheet | Artifact::Package),
         }
     }
 

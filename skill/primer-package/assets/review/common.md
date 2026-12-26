@@ -28,6 +28,7 @@ The learner uses an app that presents these files, so some things look different
 - The quiz shows one question at a time, mixes the order of the options, and asks how sure the learner is before it marks the answer. Hints open on request.
 - The practice runs in the learner's own R. The text after a worked step opens only when the step has run. A task compares the results with `tasks.json`, shows the feedback for typical errors, opens hints on request and a solution after the first attempt, and gives the explanation in the end.
 - A tutor with the knowledge of `tutor.md` answers questions at any time.
+- `sheet.md` is the section of the package on the cheat sheet of its area. It opens when the learner has reached 75 per cent in the quiz and has finished the practice, and it is meant for looking things up months later. The app shows its ten fields one below the other, with the R lines and the model text ready to copy. "Question", "You need" and "You get" also stand in a table that compares all methods of the area.
 - `open_points` in `package.json` tell the learner what stays uncertain.
 
 ## How to judge
@@ -35,7 +36,7 @@ The learner uses an app that presents these files, so some things look different
 1. Work through your task below in the given order, completely. Fill in `work` in `report.json` while you go. It shows what you have done, and a script checks that nothing is missing.
 2. Rate each criterion for each part in `report.json`. State the evidence in `reason`: name the place and what you found there. Quote at most a few words.
 3. Write a finding for each problem, including small ones. Say where it is, why it matters for the learner, and what would solve it. A finding is `serious` if it misleads the learner, leaves a question or task without one defensible answer, blocks a learning goal, or makes the code fail. Otherwise it is `minor`.
-4. A finding names one of your criteria and the part where the problem lies, even if you do not rate this criterion there. The part `package` stands for everything outside the five parts: goals, prerequisites, scope, follow-up topics, open points, and the briefing in `tutor.md`. If you notice a problem that belongs to another role, mention it in `verdict`.
+4. A finding names one of your criteria and the part where the problem lies, even if you do not rate this criterion there. `sheet` is the cheat sheet. `package` stands for everything else outside the five parts: goals, prerequisites, scope, follow-up topics, open points, and the briefing in `tutor.md`. If you notice a problem that belongs to another role, mention it in `verdict`.
 5. Give `approach` (what you did, with counts) and `verdict` (your judgement in two to five sentences).
 6. Set `approved` to `true` if every rating reaches 3, `correctness` and `evidence` reach 4, and no serious finding is open. Minor findings may stay open; the author improves them or gives a reason. If you have no finding, delete the example entry in `findings`.
 7. Set `independent` to `true` if you have not taken part in writing the package and have seen neither the author's notes nor the report of another role.

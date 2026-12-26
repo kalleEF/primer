@@ -1,4 +1,4 @@
-# Package format, version 2
+# Package format, version 3
 
 A package is a folder with fixed file names. The skill writes it, two validators check it (Python in the skill, Rust in the application), and the application presents it. Both validators run against the same example packages in `fixtures/`, which keeps them in agreement.
 
@@ -19,10 +19,12 @@ concentration-index/          folder name = package id
 │   ├── tasks.json            packages, hints and checks of the tasks
 │   ├── solutions.R           one solution for each task
 │   ├── second_route.R        the expected values, calculated in another way
+│   ├── sheet_test.R          test of the R lines on the cheat sheet
 │   ├── data.json             origin and variables of the data
 │   └── data/                 the data (.csv)
 ├── sources.json              every source, with its identity check
 ├── claims.json               every checked statement, with its place in the source
+├── sheet.md                  section for the cheat sheet of the area
 ├── tutor.md                  briefing for the tutor
 ├── verification.json         record of the author's checks
 ├── reviews.json              independent review: verdicts, ratings and findings
@@ -41,8 +43,8 @@ General rules:
 **Release.** The application opens a package only after its release. Three conditions apply:
 
 1. No important source is missing (section 5).
-2. The independent review is passed, and it is about the current content (section 11).
-3. The seal fits the files (section 12).
+2. The independent review is passed, and it is about the current content (section 12).
+3. The seal fits the files (section 13).
 
 Until then, the library lists the package under "In preparation" and names the missing texts. It shows neither ratings nor findings, because they are made for the author. A package that waits for a text needs neither `reviews.json` nor a seal, since both follow after the text has been read. All other rules apply to it. A package whose code breaks the safety rules of section 8 stays closed in every case.
 
@@ -50,9 +52,9 @@ Until then, the library lists the package under "In preparation" and names the m
 
 | Field | Rule |
 | :-- | :-- |
-| `format`, `format_version` | `"primer-package"`, `2` |
+| `format`, `format_version` | `"primer-package"`, `3` |
 | `id` | Lower-case letters, digits and single hyphens, at most 60 characters, equal to the folder name |
-| `version` | `MAJOR.MINOR.PATCH`. Corrections raise PATCH, new or changed questions raise MINOR. |
+| `version` | `MAJOR.MINOR.PATCH`. Corrections raise PATCH, new parts and new or changed questions raise MINOR. |
 | `title`, `subtitle`, `field` | At most 80, 160 and 80 characters |
 | `language` | Language tag such as `en-GB` |
 | `created` | Date |
@@ -153,7 +155,7 @@ A source that is no key source and has `read: "not_read"` is further reading. So
 **Missing texts.** An important text is missing, and the package is therefore closed, in both of these cases:
 
 - A key source was not read in full text (`read` is `abstract` or `not_read`). `part` is enough, since it means that the relevant parts of the full text were read.
-- A statement rests on an abstract although it is a definition or a position, is used in the explainer or in the practice, or supports an answer key.
+- A statement rests on an abstract although it is a definition or a position, is used in the explainer, in the practice or on the cheat sheet, or supports an answer key.
 
 A statement in the real-world example may rest on an abstract. The application marks it.
 
@@ -297,7 +299,43 @@ The data are open: everyone may use and pass them on. `files` contains one entry
 | `preparation` | How the file was made from the original: selected rows and columns, new names, removed values |
 | `variables` | `name` and `description` of every column, in the order of the file |
 
-## 9. `tutor.md`
+## 9. Cheat sheet
+
+Each package brings one section for the cheat sheet of its area (section 14). The application opens the section once the learner has reached 75 per cent in the quiz and has finished the practice. It is a reminder for someone who has learned the method, so it contains nothing that the parts do not teach.
+
+### `sheet.md`
+
+Ten headings in this order, each with content:
+
+| Heading | Content | Longest text |
+| :-- | :-- | :-- |
+| `## Question` | The question that the method answers, in one sentence | 200 characters |
+| `## You need` | Data and conditions | 300 characters |
+| `## You get` | The result with its scale or unit | 300 characters |
+| `## Another method` | When another method fits better, and which one | 400 characters |
+| `## Formula` | The formula with the meaning of every symbol | 900 characters |
+| `## In R` | One code block with the language `r` | 16 lines of 80 characters |
+| `## Reading the result` | Sign, size and uncertainty | 700 characters |
+| `## Typical mistakes` | A list with two to five entries | 900 characters |
+| `## In a paper` | A model text for the methods section | 700 characters |
+| `## References` | One to four identifiers of sources that were read, such as `S1 S4` | |
+
+- The texts have 120 to 350 words in total. Code, formulas, numbers and identifiers do not count.
+- The dialect of section 3 applies, without blocks, images and further headings.
+- Supported passages name their statements, as in `[text]{C3}`. The sheet contains at least one, and every statement on it is also used in another part.
+- The first three fields also stand in the table "Which method for which question", which compares all methods of an area. They have to be understandable on their own.
+- The R lines use plain names that the learner replaces, such as a table `dt` with the columns `health` and `income`. They start with a comment that says what they expect. The rules for code in section 8 apply.
+
+### `practice/sheet_test.R`
+
+This script shows that the R lines work. It has two sections:
+
+1. `## ---- before ----` prepares the objects that the lines expect, from the data of the practice.
+2. `## ---- after ----` leaves a `data.table` named `results` with the columns `quantity`, `value` (what the lines of the sheet have given) and `expected` (the same quantity from another calculation).
+
+`check_practice.py` runs the first section, the lines of the sheet and the second section in an empty session, and compares both columns.
+
+## 10. `tutor.md`
 
 Seven sections, 350 to 1,500 words in total:
 
@@ -311,7 +349,7 @@ Seven sections, 350 to 1,500 words in total:
 
 Identifiers such as `{C3}` lead the tutor to a statement. Unknown identifiers are errors, as in the other texts.
 
-## 10. `verification.json`
+## 11. `verification.json`
 
 | Field | Rule |
 | :-- | :-- |
@@ -320,7 +358,7 @@ Identifiers such as `{C3}` lead the tutor to a statement. Unknown identifiers ar
 
 An open step blocks the review. The record is a list for the author; the learner reads the open points in `package.json`.
 
-## 11. `reviews.json`
+## 12. `reviews.json`
 
 Three reviewers judge the complete package: one works through it as the learner, one judges the teaching, one checks method and code. They work separately, have not taken part in writing the package, and know neither the author's notes nor the reports of the other roles. `review.md` in the skill explains their work and the meaning of each rating.
 
@@ -344,18 +382,20 @@ Fields of a reviewer:
 
 | Criterion | Reviewer | Artifacts | Lowest rating for a release |
 | :-- | :-- | :-- | :-- |
-| `clarity`, `level`, `engagement` | learner | every part | 3 |
+| `clarity` | learner | every part, `sheet` | 3 |
+| `level`, `engagement` | learner | every part | 3 |
 | `pace` | learner | `package` | 3 |
-| `didactic_quality`, `teaching_practice`, `coherence`, `accessibility` | teaching | every part | 3 |
+| `coherence` | teaching | every part, `sheet` | 3 |
+| `didactic_quality`, `teaching_practice`, `accessibility` | teaching | every part | 3 |
 | `assessment` | teaching | `quiz`, `practice` | 3 |
 | `alignment`, `focus`, `transfer`, `self_regulation`, `tutoring` | teaching | `package` | 3 |
-| `correctness` | method | every part, `package` | 4 |
-| `evidence` | method | every part | 4 |
+| `correctness` | method | every part, `sheet`, `package` | 4 |
+| `evidence` | method | every part, `sheet` | 4 |
 | `method_rigour` | method | every part | 3 |
-| `code_transparency` | method | `toy`, `practice` | 3 |
+| `code_transparency` | method | `toy`, `practice`, `sheet` | 3 |
 | `depth`, `responsibility` | method | `package` | 3 |
 
-The parts are `explainer`, `toy`, `case`, `quiz` and `practice`; `package` stands for the whole and for everything outside the parts: goals, prerequisites, scope, follow-up topics, open points and the briefing in `tutor.md`. Ratings: 1 harms learning, 2 needs work, 3 meets the standard of a course at a leading university, 4 exemplary, or for `correctness` and `evidence` without any error.
+The parts are `explainer`, `toy`, `case`, `quiz` and `practice`. `sheet` is the section for the cheat sheet. `package` stands for the whole and for everything else: goals, prerequisites, scope, follow-up topics, open points and the briefing in `tutor.md`. Ratings: 1 harms learning, 2 needs work, 3 meets the standard of a course at a leading university, 4 exemplary, or for `correctness` and `evidence` without any error.
 
 Fields of a finding:
 
@@ -363,7 +403,7 @@ Fields of a finding:
 | :-- | :-- |
 | `id` | `F1`, `F2`, … in the order of their arrival |
 | `reviewer`, `criterion` | A criterion of the table and its reviewer |
-| `artifact` | Any part or `package`, also where this criterion is not rated |
+| `artifact` | Any part, `sheet` or `package`, also where this criterion is not rated |
 | `severity` | `serious` if it misleads the learner, leaves a question without one defensible answer, blocks a learning goal or makes the code fail; otherwise `minor` |
 | `finding` | The objection |
 | `resolution` | Answer of the author: what was changed, why nothing was changed, or that the user has decided the point |
@@ -374,7 +414,7 @@ For a release, every serious finding is settled. Minor findings may stay open.
 
 Texts of the reviewers have at most 5,000 characters.
 
-## 12. `seal.json`
+## 13. `seal.json`
 
 ```json
 {
@@ -386,3 +426,41 @@ Texts of the reviewers have at most 5,000 characters.
 ```
 
 `files` lists every file of the package except `seal.json`, with paths in forward-slash notation. The application compares the list and the checksums with the folder. A package with a difference stays closed until the released files are back.
+
+## 14. Areas: `packages/areas.json`
+
+This file lies beside the packages and belongs to none of them. It orders all topics by area. The application makes two things from it: the roadmap, which shows what is ready and what could come next, and one cheat sheet for each area.
+
+```json
+{
+  "next": ["slope-and-relative-index-of-inequality"],
+  "areas": [
+    {
+      "id": "health-inequality",
+      "title": "Health inequality",
+      "description": "Which measure fits, and which value judgement it contains.",
+      "topics": [
+        {
+          "id": "concentration-index",
+          "title": "The concentration index",
+          "why": "Measures inequality along the whole income ranking in one number.",
+          "core": true
+        }
+      ]
+    }
+  ]
+}
+```
+
+| Field | Rule |
+| :-- | :-- |
+| `next` | Identifiers of planned topics, in the order in which they are meant to be prepared |
+| `areas` | Entries with `id`, `title` (at most 80 characters), `description` (at most 160) and `topics` |
+| `topics` | Entries with `id`, `title` (at most 80 characters), `why` (one sentence, at most 200) and `core` |
+
+- The `id` of a topic is the identifier of its package, also before the package exists.
+- A topic stands in one area only. Every package of the repository belongs to a topic.
+- `core` marks the topics that an area cannot do without. The table "Which method for which question" opens when all of them are completed.
+- The repository is public, so the file describes topics in general words.
+
+`scripts/areas.py` of the skill checks the file and prints the roadmap. The application ignores fields that it does not know. Packages without a topic appear under "Further topics".

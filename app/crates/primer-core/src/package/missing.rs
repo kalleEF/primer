@@ -77,7 +77,7 @@ impl Package {
     }
 
     /// Statements that need the full text of a source and have only its abstract: definitions,
-    /// positions, and everything in the explainer, the practice or an answer key.
+    /// positions, and everything in the explainer, the practice, the cheat sheet or an answer key.
     fn weak_statements(&self, source: &Source) -> Vec<&Claim> {
         let taught = self.taught_statements();
         self.claims
@@ -99,6 +99,7 @@ impl Package {
         let mut taught: BTreeSet<String> = BTreeSet::new();
         taught.extend(self.render_explainer(&|path| path.to_owned()).claims);
         taught.extend(self.practice.render().1.claims);
+        taught.extend(self.sheet.summary().claims);
         taught.extend(
             self.practice
                 .tasks

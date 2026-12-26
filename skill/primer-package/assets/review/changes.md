@@ -7,4 +7,4 @@ A reviewer in your role has judged the complete package in an earlier round. Lit
 5. If `earlier` in `report.json` contains findings, decide on each of them. They can be the reason why the package was not approved.
 6. State in `work`, for each changed file, what you checked and with which result.
 
-The ratings and reasons of the earlier reviewer are already filled in. Correct a rating and its reason, upwards or downwards, if the changes alter them. Then decide about the approval of the current version. If you see that the change is larger than it seemed, or that something else is wrong, write a finding.
+The ratings and reasons of the earlier reviewer are already filled in. If a rating is still empty, the criterion or the part is new since then: judge it now. Correct a rating and its reason, upwards or downwards, if the changes alter them. Then decide about the approval of the current version. If you see that the change is larger than it seemed, or that something else is wrong, write a finding.

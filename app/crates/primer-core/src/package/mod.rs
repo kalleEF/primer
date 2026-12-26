@@ -6,6 +6,7 @@ mod model;
 mod reference;
 mod release;
 mod seal;
+mod sheet;
 mod strict;
 mod validate;
 
@@ -16,6 +17,7 @@ pub use model::*;
 pub use release::Release;
 pub(crate) use seal::checksum;
 pub use seal::{Seal, SealDifference};
+pub use sheet::{Sheet, SheetField};
 pub use validate::{Stage, validate_folder};
 
 use crate::markdown::Rendered;
@@ -51,6 +53,10 @@ pub struct Package {
     pub questions: Vec<Question>,
     /// Folder `practice/`
     pub practice: Practice,
+    /// `sheet.md`
+    pub sheet: Sheet,
+    /// `practice/sheet_test.R`, which shows that the R lines of the sheet work.
+    pub sheet_test: String,
     /// `verification.json`
     pub verification: Verification,
     /// `reviews.json`. It is missing while the package waits for sources.
@@ -312,6 +318,8 @@ issue_codes! {
     PracticeSolution => "practice-solution",
     /// The description of the data does not fit the files.
     PracticeData => "practice-data",
+    /// The cheat sheet lacks a field, or a field breaks its rules.
+    Sheet => "sheet",
     /// The tutor briefing lacks a section or has the wrong length.
     TutorBriefing => "tutor-briefing",
     /// The verification steps are incomplete.
