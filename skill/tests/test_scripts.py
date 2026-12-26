@@ -817,12 +817,12 @@ class Finishing(unittest.TestCase):
         with tempfile.TemporaryDirectory() as workspace:
             folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "arithmetic-mean"))
             _, output = run(check_style, folder)
-            self.assertNotIn("depends on another part", output)
+            self.assertNotIn("points to another part", output)
             quiz = primer_format.load_json(folder / "quiz.json")
             quiz["questions"][0]["hints"][0] = "Think of the example in the explainer."
             primer_format.save_json(folder / "quiz.json", quiz)
             _, output = run(check_style, folder)
-            self.assertIn("quiz.json.Q1.hints[0]  depends on another part: the explainer", output)
+            self.assertIn("quiz.json.Q1.hints[0]  points to another part: the explainer", output)
 
     def test_finished_standard_errors_are_reported(self) -> None:
         with tempfile.TemporaryDirectory() as workspace:

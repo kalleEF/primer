@@ -5,9 +5,9 @@ output: html_document
 
 Is smoking in the United States concentrated among people with low incomes, and more strongly among men or among women? And is bad health more unequal in Germany or in the Netherlands? The practice takes about 70 minutes. A good place for a break is before "How certain is the index?", about halfway.
 
-The survey comes from the United States, because everybody may use its file with single persons. The last task turns to Europe with published numbers.
+The survey comes from the United States, because its file with single persons is open. The last task turns to Europe.
 
-Which steps lead from the values to C? Say them from memory. The survey adds missing answers, many people with the same income, and sample weights.
+Which steps lead from the values to C? Say them from memory. The survey adds missing answers, equal incomes and sample weights.
 
 ## The data {#data}
 
@@ -144,7 +144,7 @@ The weights of both rounds can stay as they are, because every step uses shares.
 
 ## Your turn: three more indices {#more-views}
 
-Write the formulas for C of the non-smokers, E and W. `C`, `GC` and `mean_smoking` are ready to use.
+Write the formulas for C of the non-smokers, for the Erreygers index E and for the Wagstaff index W. `C`, `GC` and `mean_smoking` are ready to use. If you start with the practice, the hints say what the three indices are.
 
 ```{r other-views, exercise=TRUE, eval=FALSE}
 # Standard index of the non-smokers
@@ -172,7 +172,7 @@ C of the smokers stays at −0.232, because every group and the mean shrink by t
 # rineq calculates concentration indices
 library(rineq)
 
-# rank_gwt gives tied incomes the same rank. "direct" uses the formula of the explainer and is
+# rank_gwt gives tied incomes the same rank. "direct" uses the formula from above and is
 # exact for weights of any size.
 check <- ci(ineqvar = adults$income_ratio, outcome = adults$smoker,
   weights = adults$sample_weight, type = "CI", method = "direct", rank_function = rank_gwt)
@@ -308,7 +308,7 @@ cbind(difference = coef(difference), confint(difference, df = degf(design)))
 [For E, the difference is −0.060, with an interval from −0.097 to −0.023.]{.C56} Zero lies outside, although the intervals of both sexes overlap. So always look at the interval of the difference itself.
 
 ::: check
-Write a short report on women and men with the five points under "What a report needs" in the explainer.
+Write a short report on women and men with five points: what you count and how you rank people, the mean and the outer groups, the version and its view, the other views, and the interval of the difference.
 +++
 A possible answer: "In NHANES 2009 to 2012, 23 per cent of men aged 20 or older smoked (39 in the poorest fifth, 11 in the richest) and 18 per cent of women (30 and 8). We ranked each sex by family income, without adjustment for age. Neither curve crosses the diagonal: smoking is concentrated among poorer people. For planning, the number of people counts, so we take an absolute view. The Erreygers index is −0.221 for men and −0.161 for women, a difference of −0.060 (95 per cent interval −0.097 to −0.023). The standard index gives the same order, whether smokers or non-smokers are counted. For smokers, the interval of its difference includes zero."
 
@@ -351,7 +351,7 @@ The 15 per cent come from E, so the draft takes the absolute view without saying
 
 The file `eurostat_income.csv` holds a table of Eurostat for nine countries in 2024. [It shows how many people aged 16 or older rate their health as bad or very bad, by income fifth. The numbers come from the European survey EU-SILC.]{.C80} `fifth` runs from 1, the lowest incomes, to 5. `bad_health` is the share in per cent, and `total` the published value for everybody.
 
-Is bad health more unequal in Germany or in the Netherlands? Write the code yourself. The groups have the same size, so the ranks are those of the explainer.
+Is bad health more unequal in Germany or in the Netherlands? Write the code yourself. The groups have the same size, so no weights are needed.
 
 ```{r two-countries, exercise=TRUE, eval=FALSE}
 # Nine countries, one row per country and income fifth

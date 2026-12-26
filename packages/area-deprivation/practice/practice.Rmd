@@ -226,7 +226,7 @@ Why can the same indicator have two such different loadings?
 
 ## Over time {#time}
 
-The real-world example leaves a question open: have the districts moved further apart? [Between 2005 and 2022, unemployment in Germany fell from 8.9 to 4.6 per 100 residents of working age.]{.C62}
+[The gap in life expectancy between the outer fifths of the districts has grown since 2003.]{.C42} Have the districts themselves moved further apart? [Between 2005 and 2022, unemployment in Germany fell from 8.9 to 4.6 per 100 residents of working age.]{.C62}
 
 ```{r spread}
 # sum() of a condition counts the rows for which it is true: districts with less unemployment than
@@ -360,8 +360,8 @@ published <- fread("data/districts.csv", select = c("district", "gisd_score", "g
 
 # England: read three columns of the CSV file, the code of the neighbourhood, and the score and the
 # tenth of the domain income. Its score is a share of people, so equal distances mean the same. The
-# score of the whole index is a sum of stretched ranks and contains health, see the explainer. Put
-# the names of the columns into the first line. Then the tenths become fifths with 5 for the most
+# score of the whole index is a sum of stretched ranks, and one of its domains is health. Put the
+# names of the columns into the first line. Then the tenths become fifths with 5 for the most
 # deprived, and the score runs from 0 to 1.
 # published <- fread("file_7.csv", select = c("name of code", "name of score", "name of tenth"))
 # setnames(published, c("district", "gisd_score", "gisd_fifth"))
@@ -403,8 +403,8 @@ fifths[fifth == 5, mean] - fifths[fifth == 1, mean]
 by_district <- own[, .(weight = sum(weight), mean = sum(weight * outcome) / sum(weight)),
   by = .(district, score)]
 
-# Distance 2: from the score 0 to the score 1 on a straight line, as in study A of the
-# real-world example. weights lets districts count with their weight. Study A mentions no weights.
+# Distance 2: from the score 0 to the score 1 on a straight line, as in Hoebel and colleagues
+# (2025). weights lets districts count with their weight. Their article mentions no weights.
 line <- lm(mean ~ score, data = by_district, weights = weight)
 coef(line)[["score"]]
 

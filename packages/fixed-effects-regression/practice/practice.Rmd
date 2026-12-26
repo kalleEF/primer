@@ -3,7 +3,7 @@ title: "Fixed effects in practice"
 output: html_document
 ---
 
-Do higher taxes on beer go along with fewer deaths on the road? You compare US states with each other, then each state with itself. The last task turns to Europe, with one row per country and year. The practice takes about 65 minutes. A good place for a break is after the first of the five tasks.
+Do higher taxes on beer go along with fewer deaths on the road? You compare US states with each other, then each state with itself. The data are from the United States, because [a textbook works with them]{.C44} and you can compare your slopes. The last task turns to Europe, with one row per country and year. The practice takes about 65 minutes. A good place for a break is after the first of the five tasks.
 
 Before you start, write down the three steps of the within estimate from memory. Compare them with the comments in "Each state with itself".
 
@@ -71,7 +71,7 @@ One dollar more goes along with 0.36 more deaths per 10,000 residents. States wi
 
 ## Each state with itself {#within}
 
-Now the three steps of the explainer. Which sign do you expect?
+Now each state is compared with itself, in three steps. Which sign do you expect?
 
 ```{r within}
 # Step 1: the mean of each state. by = state calculates it separately for each of them.
@@ -258,7 +258,7 @@ tax_slope <- coef(economy)[["beer_tax"]]
 
 ## Random effects {#random}
 
-What do the other two models of the explainer say about the tax? Both give each state a random intercept.
+What do two other models say about the tax? Both give each state a random intercept. The first has one slope for all comparisons, the second (the within-between model) one slope for each of the two.
 
 ```{r random-effects}
 # lme() fits random effects models. random = ~ 1 | state gives each state its own intercept, drawn

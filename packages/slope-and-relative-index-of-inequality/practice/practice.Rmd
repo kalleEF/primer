@@ -121,7 +121,7 @@ According to the line, 5.6 per cent smoke at the very top of the education ranki
 
 ## Intervals {#intervals}
 
-[NHANES samples people in clusters. Software that assumes a simple random sample gives standard errors that are generally too small.]{.C39} [The package survey takes strata, clusters and weights into account. Its standard errors are always robust in the sense of the explainer.]{.C43}
+[NHANES samples people in clusters. Software that assumes a simple random sample gives standard errors that are generally too small.]{.C39} [The package survey takes strata, clusters and weights into account. Its standard errors are always robust: they take the variance from the data and no longer from the model.]{.C43}
 
 ```{r slope-with-interval}
 # Give each person the rank of their group: look education up in groups, and copy the column rank

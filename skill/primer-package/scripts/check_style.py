@@ -5,11 +5,11 @@
 
 The script reads every text that the learner sees, comments in the code included, and lists dashes
 used as punctuation, negative contrasts ("not X but Y"), long sentences and American spelling. It also
-lists questions that need another part of the package, because the learner may start with the quiz, and
-standard errors or limits that a script contains as finished numbers, because the learner is supposed
-to calculate them. Each hit is a suggestion. A sentence that has to state what something is not, such
-as a warning, may stay, and so may a name such as World Health Organization or a program that runs on a
-computer.
+lists places in the quiz and the practice that point to another part, because the learner may start
+with either of them, and standard errors or limits that a script contains as finished numbers, because
+the learner is supposed to calculate them. Each hit is a suggestion. A sentence that has to state what
+something is not, such as a warning, may stay, and so may a name such as World Health Organization or a
+program that runs on a computer.
 
 With `--texts`, the script compares the package with the texts of the sources and lists every passage
 that shares several words in a row with one of them. Packages are public and written in own words, so
@@ -51,8 +51,10 @@ PATTERNS = {
 }
 PLACEHOLDER = re.compile(r"\bTODO\b")
 OTHER_PART = re.compile(
-    r"\b(?:the|this) (?:explainer|toy example|real-world example|cheat sheet|package|section on)\b"
-    r"|\bas (?:above|before|in the (?:text|practice|figure))\b",
+    r"\b(?:the|this) (?:explainer|toy example|real-world example|cheat sheet)\b", re.IGNORECASE
+)
+OUTSIDE_THE_QUIZ = re.compile(  # in addition, for questions
+    r"\b(?:the|this) (?:package|practice|section on)\b|\bas (?:above|in the (?:text|practice|figure))\b",
     re.IGNORECASE,
 )
 FINISHED_NUMBER = re.compile(  # 1.96 is a factor for intervals and may stay
@@ -138,13 +140,18 @@ def passages(folder: Path) -> list[tuple[str, str, bool]]:
     return found
 
 
-def dependent_questions(folder: Path) -> Iterator[tuple[str, str]]:
-    """Places in the quiz that nobody understands without another part of the package."""
+def dependent_places(folder: Path) -> Iterator[tuple[str, str]]:
+    """Places in quiz and practice that point to another part. Somebody who starts there has to
+    understand them without it."""
+    practice = (folder / "practice" / "practice.Rmd").read_text(encoding="utf-8")
+    for number, line in enumerate(practice.split("\n"), 1):
+        yield from ((f"practice/practice.Rmd:{number}", hit.group()) for hit in OTHER_PART.finditer(line))
     fields = ("prompt", "hints", "options", "rubric")
     for question in load_json(folder / "quiz.json")["questions"]:
         shown = {name: question[name] for name in fields if name in question}
         for place, text in texts_in(shown, f"quiz.json.{question['id']}"):
-            yield from ((place, found.group()) for found in OTHER_PART.finditer(text))
+            for rule in (OTHER_PART, OUTSIDE_THE_QUIZ):
+                yield from ((place, found.group()) for found in rule.finditer(text))
 
 
 def finished_numbers(folder: Path) -> Iterator[tuple[str, str]]:
@@ -228,7 +235,7 @@ def main() -> int:
             print(f"{place}  {name}: {words.strip()}")
             hits += 1
     for name, places in {
-        "depends on another part": dependent_questions(options.folder),
+        "points to another part": dependent_places(options.folder),
         "finished number": finished_numbers(options.folder),
     }.items():
         for place, words in places:
