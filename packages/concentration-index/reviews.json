@@ -4,28 +4,28 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "f4b5350c677fd404bf318ca18ccfbb2be6ea91ae77e3adc00aad3c622d2f2dcf",
-      "approach": "I read changes.diff and the new sheet.md in the form in which the learner meets it: three pictures of the window, the printed page and the output of the R lines. I read it twice, once as somebody with a survey table on the screen and once as somebody who writes a methods section, both half a year after the primer. For each of the ten fields I noted the words that I could not follow without the explainer, and compared these places with the explainer, the practice and the quiz. I ran the R lines with the test of the package and with seven tables of my own: the survey with missing incomes and with missing answers, the five groups and the education table of the explainer, income as labels, a plain data frame, and a count. I also ran second_route.R, because the model text speaks of its intervals. I did not work through the rest of the package again, since only the version numbers changed there.",
-      "verdict": "The sheet does its main job: with it I would count the right people, read the sign correctly, handle equal incomes, report the mean and the groups, and test a ranking by counting both ways. The R lines can be pasted and give the values of rineq. What it does less well is the decision for which it will be opened most often, the choice of a version: the table holds the criterion but does not say so. I would also not paste the sentence on the confidence intervals, because the sheet neither calculates them nor says where the pattern stands. Six minor findings, none of which leads to a wrong number if the comments are followed, so I approve the version.",
+      "content": "e1946bef85a660447848992fbd6f80b3084c6004031e168dfc611a14476a4b00",
+      "approach": "I read changes.diff, my six findings with their answers, and the rewritten section in its place, in the four pictures of the window and on the printed page. Only sheet.md and its test have changed; I compared the package with the last round to be sure. I ran the new lines with the test of the package and with eight tables of my own: the five groups and the education table of the explainer, the latter with and without the sizes of the groups, a ranking by deprivation in both directions, weights of zero, very large weights, and four people of whom only the richest has a yes. With these tables I checked every cell of the new table of versions, what each version ignores and its largest size. Then I went through the task of a reader again: choose a version, paste the lines, write the methods section.",
+      "verdict": "All six findings are settled, five by the change and one by the change and a good reason. The sheet now leads from the question to a version with one sentence and a table whose cells I could confirm by calculation, and I would copy the model text as it is. One new minor finding stays open: the comment on the columns does not say in which direction the ranking has to run, which matters now that deprivation is among the examples, and it does not say that the weight of a group is its size. Both mistakes give a wrong index without a message. The direction stands in two other fields of the sheet, so I approve the version.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "f4b5350c677fd404bf318ca18ccfbb2be6ea91ae77e3adc00aad3c622d2f2dcf",
-      "approach": "The change adds one part, the section for the cheat sheet, and its test. I read changes.diff and then sheet.md line by line beside the explainer, the case, tutor.md, the practice with its solutions, tasks.json, the texts of the toy example and the quiz with its key. I compared the 18 linked statements of the sheet with claims.json, its table of versions with the two tables of the explainer (#versions and #views), and its model text with the five points of 'What a report needs' and with the marking of Q10. I ran the R lines three times in a copy: with the data of the practice, with the five equal groups of the first country, and with the three unequal groups of the check on education. I read the three pictures of the window and the printed page, and I counted the words of every replacement that I propose. I did not work through the other parts again and left their ratings as they are.",
-      "verdict": "The sheet can be used: names, symbols, formulas, signs and numbers are those of the package, nothing on it is untaught, and the R lines give the values of the practice. It serves the first two goals best. For the choice of a version it is thinner than the package: the table lacks the view of the people without the outcome, although the R lines print it, and the model text gives no reason for the version. All eight findings are minor, and each can be solved with a replacement of about the same length. Nothing in the other five parts has to change.",
+      "content": "e1946bef85a660447848992fbd6f80b3084c6004031e168dfc611a14476a4b00",
+      "approach": "I judged the rewritten section, its test and the answers to my eight findings. I read changes.diff and then the new sheet.md line by line beside the explainer, tutor.md, the practice, tasks.json and the quiz, which have not changed since the last round. I ran the R lines in a copy as they are tested, with the five equal groups of the first country, and twice with the table on education, once with the share of people as weight and once with the weight 1. I tested the columns 'Ignores' and 'Largest size' for all five versions with three changes of the first country and with the most unequal pattern. I looked at three of the four renewed pictures of the window and at the printed page. By my count, the section has 413 words and 16 lines of R.",
+      "verdict": "The section is clearly better than in the last round and serves all four goals. The table now says which change each version ignores, how large it can become and what other texts call it, and the sentence above it turns this into a rule for the choice. The model text gives a reason, the mean, the weights and the source of the intervals. Seven of the eight findings are settled. F464 stays open with a small remainder: the comment on the weight can still lead to the wrong value for groups of unequal size, and the solution is two characters shorter.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "f4b5350c677fd404bf318ca18ccfbb2be6ea91ae77e3adc00aad3c622d2f2dcf",
-      "approach": "I read the brief, changes.diff, the new sheet with its test, and the places in explainer.md, practice.Rmd, second_route.R, tutor.md and claims.json that the sheet shortens. I compared the 18 linked passages with their statements, and the unlinked sentences with the explainer. For the sign, the rule of 75, the value of zero, the versions, the order in both ways of counting and the views, I also checked the sources (pp. 95, 96 and 98 of the handbook through the web reader, sections 1 to 3 of S2, S7 and S19). I ran sheet_test.R in a copy: all four values agree with rineq to ten digits. Then I ran the R lines on 14 small tables of my own, among them four people with known ranks, both group tables of the explainer, a weight of zero, labels in place of numbers, a missing income, everybody or nobody with the outcome, and a data.frame, and on 200 random tables with ties, weights and uneven groups against a calculation that repeats each person by the weight. I looked at the four pictures of the section and calculated my proposals for the lines with the same data.",
-      "verdict": "The formula, the table of versions and the R lines are right, and the test uses a calculation of its own. One sentence is wrong as it stands: GC and E share one view of inequality, as the table on the same sheet shows. One link leads to a statement that does not contain the sign. The lines return nothing usable if one income has a total weight of zero, and they sort labels by the alphabet without a warning. The sentences for a paper leave out weights, age and the way to the intervals. All five findings are minor, and each can be solved with as many words as the sheet has now. With the first two solved, I would approve the package.",
-      "approved": false
+      "content": "e1946bef85a660447848992fbd6f80b3084c6004031e168dfc611a14476a4b00",
+      "approach": "I raised the five open findings in the last round, and I judged only the changes and the answers now. I read the brief, changes.diff, the whole sheet in its new form and its test, and compared the 18 linked passages with claims.json and the unlinked ones with explainer.md, practice.Rmd and tutor.md. I ran the R lines with their test in a copy (six values, equal to rineq to ten digits). Then I ran them on tables of my own: four people with known ranks, both group tables of the explainer, 300 random tables with ties, whole-number weights and weights of zero against a calculation that repeats each person by the weight, an income with a total weight of zero, and the education table of the explainer with the weight 1 for each group. I checked the new table of versions with numbers: what each version ignores, and the largest size at four means. Last, I ranked the 400 districts of the package on area deprivation by a deprivation score, because the sheet now names deprivation as a ranking. I also looked at the printed page.",
+      "verdict": "All five findings are solved, and the sheet is right as it stands. The new table is a gain: it says which change each version ignores and how large it can become, and my calculations confirm its entries. One minor point is new: the comment in R leaves open in which direction the ranking has to run and what the weight of a group is, and both can give a wrong number without a message. The two lines of the comment have room for this. I approve the package.",
+      "approved": true
     }
   ],
   "ratings": [
@@ -63,7 +63,7 @@
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Judged for the first time. I read the section as if the primer lay half a year back, with a survey table and a methods section in mind. 'Question', 'You need', 'You get' and 'Another method' I understood at once. The sign can be read without thinking. The comment 'everyone with a lower income plus half of those with the same income' explains the rank better than any other place in the package. The third mistake tells me exactly what to do with two places: count both ways, and if both agree, the absolute order is settled. The lines ran unchanged with the survey and gave −0.232, 0.058, −0.187 and −0.291. Four places made me stop, and that is why I give no 4. 'The stretch' under 'Formula' and 'the curve' and 'the diagonal' under 'Reading the result' are words of the explainer that the sheet never introduces. The table says what leaves each version the same, but not that this is the way to choose one, so the row of W ('neither of the two') reads like a dead end. The names RCI, ACI and GCI, under which I meet these indices in reports, are missing. And I would not paste the last sentence of the model text, because nothing on the sheet calculates an interval. For a 4, a reader has to get from the question to a justified version without opening the primer."
+      "reason": "The changes solve what had made me stop. 'The share of people below, plus half of those in the same place' says in one line what the rank is, 'deviations in both directions cancel' needs no curve, and |C| has its sign where it belongs. The table is now the best part: 'Choose the version that ignores a change that you call neutral' tells me what the third column is for, the largest size shows why anybody uses W, and with RCI, ACI, CIc and CIw I find the names of reports and of rineq. The model text gives the reason for the version, the weights, the missing adjustment and the method of the intervals, and the last comments say where the jackknife stands. I would paste both boxes. It is close to a 4. What is missing stands in one comment line: 'a number that ranks' does not say that a higher number has to mean better off, which matters now that deprivation is among the examples, and the weight of a group is not explained. A ranking by a deprivation score turned my sign round without a message."
     },
     {
       "artifact": "explainer",
@@ -225,7 +225,7 @@
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Names and symbols are those of the explainer (C, GC, E, W, μ, the rank in the middle of a stretch), the four formulas are those of #versions, and 'Stays the same after' follows #views. The R lines repeat the steps 'ranks' and 'index' of the practice and give its values: -0.232, 0.058, -0.187 and -0.291 in my run. Sign, the rule of 75, the two meanings of zero and the ceiling 1 - μ are complete and keep their conditions. I looked for something that the package has not taught and found nothing, and nothing on the sheet belongs in the primer instead. Missing for a 4: the table keeps two of the three views, and the third one, C of the people without the outcome, appears only as `others` in the output. The reason of the first typical mistake (each version rests on another view) contradicts the table, where GC and E share one. The model text gives no reason for the version, which 'What a report needs' and Q10 ask for. In the table of methods, 'income ranking' hides that education and area deprivation can rank people as well."
+      "reason": "The section agrees with the explainer, the practice, the quiz and tutor.md in names, symbols and numbers, and I found nothing untaught. The table contains all three views of #views, with C of the others as a row of its own, the names RCI, ACI, CIc and CIw of #versions, and the largest sizes, which I confirmed for all five versions. The rule above it, to choose the version that ignores a neutral change, is the one that Q8 and Q10 ask for. The reason of the first typical mistake now holds for GC and E as well. The model text contains the five points of 'What a report needs' as far as they apply to one population. The lines print the mean and GC and point to the jackknife. Missing for a 4: the lines are offered for groups, but the comment says 'weight (1 if there is none)' and not that the weight is the size of the group. With the weight 1, the table on education gives -0.25 in place of -0.22, the slip that tutor.md names."
     },
     {
       "artifact": "explainer",
@@ -332,8 +332,8 @@
     {
       "artifact": "sheet",
       "criterion": "correctness",
-      "rating": 3,
-      "reason": "One sentence is wrong as it stands. Under 'Typical mistakes', each version is said to rest on another view of inequality. GC and E share one view: in the table above, both stay the same after 'the same amount more for all', E is 4 × GC, and tutor.md says that both take the same view. All else is right. The lines give the known results for four people (−0.5, −1, −1), for both group tables of the explainer (0.200, 0.320, 0.333, −0.133, and −0.223 for education) and for 200 random tables with ties and uneven weights. The formulas of E and W, the row 'Stays the same after', the rule of 75, the ceiling 1 − μ, and the two sentences on ranking places agree with S1, S2 and S7. For a 4, the one sentence has to change."
+      "rating": 4,
+      "reason": "I checked every sentence, the formula, the table and the lines of the new version and found no error. The sentence that was wrong now gives the scale as the reason, which holds for GC and E as well. 'Shares of people replace 1/n' closes the gap between formula and groups. In the table, I recalculated each entry with the first country of the explainer and with the most unequal pattern at four means. The rule of 75 with |C|, the two reasons for a zero, and 'GC and E agree with them' follow C7, C6 and C26. The text for a paper describes what the lines and second_route.R do, with weights, age, ties, view and intervals. A weight of zero no longer disturbs the result. That the ranking has to run from worst to best off stands under 'You need' and in the formula; the comment in R should repeat it, which is a finding on code_transparency."
     },
     {
       "artifact": "package",
@@ -374,8 +374,8 @@
     {
       "artifact": "sheet",
       "criterion": "evidence",
-      "rating": 3,
-      "reason": "17 of the 18 linked passages say what their statement says, and the three references are the ones that the model text needs. The sentence on the sign ('negative if the outcome is concentrated among poorer people and positive ...') is linked to C1, and C1 only says that the index measures how strongly something is concentrated. The source behind it does contain the sign (S1, p. 95), and so do the statements C3 and C43. Somebody who opens the link to make sure of the sign, the most frequent reason to look it up, does not find it. The unlinked sentences are advice or arithmetic and agree with the explainer."
+      "rating": 4,
+      "reason": "All 18 linked passages say what their statement says. The sentence on the sign links to C43, which explains pro-rich and pro-poor. C58 stands at the head of the column with the largest sizes and contains four of the five; the fifth, μ for the people without the outcome, is the same rule with their mean 1 − μ. C5 and C57 give the rank as the middle of a stretch, which is what 'plus half of those in the same place' means. C61 advises against comparing values of different versions, and the scale itself follows from the table (E is 4 × GC). The three references fit the text for a paper."
     },
     {
       "artifact": "explainer",
@@ -423,7 +423,7 @@
       "artifact": "sheet",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The 13 lines follow the formula step by step, the names say what they contain, and the comments give the rule for ties. Ties, weights and uneven groups are treated correctly. The first comment does not name three conditions that the script for own data checks: a weight above zero (one income with a total weight of zero turns all four results into NaN), numbers as ranking (labels are sorted by the alphabet, which turns the sign for the education table of the explainer from −0.223 to 0.146 without a warning), and a data.table (a data.frame stops with 'unused argument (keyby = income)'). For a 4, the comment names them, or the lines do without the division."
+      "reason": "The lines follow the formula in the order rank, mean, GC, C, versions, and each step has a comment. The first comment now names the columns, groups with shares, and complete rows, and a weight of zero does no harm. The last comments tell where intervals come from and which setting rineq needs. For a 4, the first comment has to answer two questions that decide about the result. Which end of the ranking has the low numbers? 'Income (a number that ranks)' also fits a score that rises with deprivation, and then all signs turn round. And what is the weight of a group? '1 if there is none' treats groups of unequal size as equal."
     },
     {
       "artifact": "package",
@@ -4997,7 +4997,7 @@
       "severity": "minor",
       "finding": "'Formula', table of versions. The sheet will be opened most often for the question 'which version do I take?', and this is where it leaves me alone. The third column holds the criterion, but no word says that one chooses by it. For W it says 'neither of the two', so half a year later I cannot tell why anybody would use W. The largest size is given for C only, although the model text also reports E, whose limit is 4μ(1 − μ), 0.64 in the survey. Solution: end the sentence above the table with 'choose the version that stays the same after a change that you call neutral' in place of 'and these versions are in use'. Add the column 'Largest size' from the explainer (1 − μ, μ(1 − μ), 4μ(1 − μ), 1), which shows what W is good for, and delete the last sentence of 'Reading the result', which it replaces. 'All shares × 1.1' and 'all shares + 0.1' can be read faster than 'the same percentage more for all' and 'the same amount more for all'.",
       "resolution": "Changed. The sentence above the table says how to choose: 'Choose the version that ignores a change that you call neutral.' The table has five rows, with C of the people without the outcome, the names of other texts (RCI, ACI, CIc, CIw) and the column 'Largest size'. The changes read 'all shares × 1.1' and 'all shares + 0.1'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F457",
@@ -5007,7 +5007,7 @@
       "severity": "minor",
       "finding": "'In a paper', last sentence, and 'In R'. The text to copy says that 'the 95 per cent confidence intervals respect the survey design', but the R lines give no interval and no field says where to get one. Months later, the obvious way is confint() of rineq, which knows nothing of sampled areas (−0.250 to −0.214 in place of −0.264 to −0.200, as the practice says). The pasted sentence would then be untrue. It also does not name the method, which a methods section has to do. Solution: 'The 95 per cent confidence intervals come from a jackknife over the sampled areas of the survey.' This is what second_route.R does. Add one comment at the end of the R lines: '# Intervals for surveys: jackknife in second_route.R of the practice'.",
       "resolution": "Changed. Three comments at the end of the R lines point to the jackknife in second_route.R, say that confint() of rineq ignores the sampled areas, and that ci() of rineq needs rank_function = rank_gwt. The text for a paper now names the jackknife.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F458",
@@ -5017,7 +5017,7 @@
       "severity": "minor",
       "finding": "'In a paper', first sentence. The version is named ('the standard concentration index, a relative measure') but not justified, although the explainer lists 'the version, its view, and why it fits the purpose' among the things that a report needs, and goal 3 asks for the reason. Somebody who copies the text leaves out the point that the primer trains. Solution, with seven more words: 'measured inequality in smoking with the standard concentration index, a relative measure, because we ask who carries the burden'. The reason comes from the list 'Which view fits the purpose?' in the explainer.",
       "resolution": "Changed. The text names the weights, the missing adjustment for age, the reason for the version ('We ask who carries the burden'), the mean ('the share of smokers overall and in each income fifth') and the method of the intervals ('a jackknife over the sampled areas').",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F459",
@@ -5027,7 +5027,7 @@
       "severity": "minor",
       "finding": "'In R', first comment. 'Nothing missing' does not say what happens otherwise. I left the adults without a known income in the table: keyby puts them before the lowest income, so they count as the poorest, and C is −0.199 in place of −0.232, without a warning. The comment also speaks of persons with 0 or 1 only, although 'You need' promises groups. The lines do work for groups: the shares 0.2 to 0.6 with the weight 1 give the 0.200 of the explainer. Solution: '# dt: data.table, one row per person (outcome 0/1) or group (outcome = share, weight = people)', then the line 'dt <- na.omit(dt, cols = c(\"outcome\", \"income\", \"weight\"))' with the comment '# A missing income would count as the poorest'. I ran this with the complete file and got −0.232 again.",
       "resolution": "Changed as proposed. The first comment asks for a data.table with one row per person or group and nothing missing, and names the three columns, with the share as the outcome of a group, a number that ranks, and the weight 1. The lines add up weight times outcome, so a weight of zero does no harm. The rank is calculated from the sums. A line that leaves out incomplete rows does not fit into the 16 lines, so the comment says 'nothing missing'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F460",
@@ -5037,7 +5037,7 @@
       "severity": "minor",
       "finding": "Words of the explainer that the sheet does not introduce. Under 'Formula', the rank lies 'in the middle of the stretch that a person or an income group covers': without the picture of the line, I asked myself which stretch. Under 'Reading the result', 'the curve crosses the diagonal' is the first and only mention of a curve on the sheet, and '(without the sign)' stands behind 'outcome' although it belongs to C. In print, the line even breaks between '75' and '× C'. Solution: 'the share of people with a lower income plus half of those with the same income' (as in the R comment), 'Zero can also hide a pattern, such as most cases in the middle, so look at the groups as well', and '75 × |C| per cent of the outcome would have to move', with fixed spaces. The length stays the same.",
       "resolution": "Changed. The rank is 'the share of people below, plus half of those in the same place'. 'Zero can also mean that deviations in both directions cancel' does without the curve, and the size of C is written |C|.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F461",
@@ -5047,7 +5047,7 @@
       "severity": "minor",
       "finding": "'Formula', first column of the table. In reports I do not meet C and GC but RCI and ACI (WHO, question 16 of the quiz) and GCI (OECD, the case of this package), and in rineq CI, CIg, CIc and CIw. The explainer has a column 'Other names' for this, the sheet has nothing, so I would have to open the primer to find out which of the four a paper used. Solution: write 'Standard, C (RCI)' and 'Generalised, GC (ACI, GCI)'. These are three more words, and the names of E and W need none.",
       "resolution": "Changed. The sentence above the table says how to choose: 'Choose the version that ignores a change that you call neutral.' The table has five rows, with C of the people without the outcome, the names of other texts (RCI, ACI, CIc, CIw) and the column 'Largest size'. The changes read 'all shares × 1.1' and 'all shares + 0.1'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F462",
@@ -5057,7 +5057,7 @@
       "severity": "minor",
       "finding": "Formula, table of versions. The explainer (#views) names three common answers to the question which change leaves inequality the same, and the sheet keeps two. The relative view of the people without the outcome is missing, although Q8 and the model answer of Q10 rest on it and the R lines print it as `others`. Whoever asks months later 'who is left behind?' finds no version for this question. The names in papers and software (RCI, ACI, CIc, CIw), which one looks up while reading, are missing too. Solution: five rows, 'Standard, C (RCI) | as above | the same percentage more', 'Standard, others | −GC / (1 − μ) | the same percentage fewer of them', 'Generalised, GC (ACI) | C × μ | the same amount more', 'Erreygers, E (CIc) | 4 × GC for shares | the same amount more', 'Wagstaff, W (CIw) | C / (1 − μ) | none of these'. This takes eight words more. 'You get' can save six: 'One number, in general between −1 and 1: negative if the outcome is concentrated among poorer people, positive if among richer people.'",
       "resolution": "Changed. The sentence above the table says how to choose: 'Choose the version that ignores a change that you call neutral.' The table has five rows, with C of the people without the outcome, the names of other texts (RCI, ACI, CIc, CIw) and the column 'Largest size'. The changes read 'all shares × 1.1' and 'all shares + 0.1'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F463",
@@ -5067,7 +5067,7 @@
       "severity": "minor",
       "finding": "In a paper. The text names the version and its view and gives no reason for the choice. 'What a report needs' asks 'why it fits the purpose', the third goal says 'justify the choice', and the marking of Q10 gives a point for it. The text also leaves out the mean, although the last typical mistake on the same sheet is an index without the mean. The learner copies these sentences into a manuscript, so the gap goes with them. Solution, seven words longer: 'We ranked adults by family income relative to the poverty line. People with the same income share one rank. We ask who carries the burden, so we use the standard concentration index of the smokers, a relative measure. We also report the share of smokers, overall and by income fifth, and the Erreygers index as an absolute measure. The 95 per cent confidence intervals respect the survey design.' The reason uses the words of #choosing.",
       "resolution": "Changed. The text names the weights, the missing adjustment for age, the reason for the version ('We ask who carries the burden'), the mean ('the share of smokers overall and in each income fifth') and the method of the intervals ('a jackknife over the sampled areas').",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F464",
@@ -5076,8 +5076,9 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "Formula. 'You need' allows groups with their share of people and sample weights, but the formula divides by n, and no sentence says where the shares go. For the table on education in the explainer (shares 0.2, 0.5 and 0.3), the right value is −0.22. Whoever treats the three groups as equal gets −0.25, the slip that tutor.md lists as a typical misunderstanding. The first goal names tables of income groups. Solution: after 'covers', add 'With groups or sample weights, shares of people replace 1/n.', and shorten the next sentence to 'For a yes/no outcome, μ is the share with a yes. The versions:'. This takes four words more. The first comment of the R lines can add that a table of groups works as well, with the share of people as weight and the outcome as a share: I ran the lines with both tables of the explainer and got 0.200 and −0.223.",
-      "resolution": "Changed: 'With groups or sample weights, shares of people replace 1/n.' The first comment of the R lines says that a table of groups works as well.",
-      "settled": false
+      "resolution": "Changed. The first comment gives the direction ('low numbers = worse off') and the weight ('sample weight, group size or 1').",
+      "settled": false,
+      "reply": "The formula is solved. In the R lines, a remainder is left: the first comment offers them for groups and says 'weight (1 if there is none)'. A learner with three groups of unequal size has no sample weights and takes 1. For the table on education, the lines then give −0.25 in place of −0.22, the slip that this finding was about. Write 'weight (group size, or 1)', which is two characters shorter and fits into the same line."
     },
     {
       "id": "F465",
@@ -5087,7 +5088,7 @@
       "severity": "minor",
       "finding": "Typical mistakes, first bullet. The reason 'Each rests on another view of inequality' contradicts the table on the same page, where GC and E stay the same after the same change. The explainer says that GC and E always rank alike, and tutor.md that both take the same view. Their values cannot be compared either, because one is four times the other. The explainer (#versions) has the reason that holds for all of them. Solution, two words shorter: 'Comparing values of different versions. Each has its own scale.'",
       "resolution": "Changed: 'Comparing values of different versions. Each has its own scale.' This is the reason of the explainer and holds for GC and E as well.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F466",
@@ -5097,7 +5098,7 @@
       "severity": "minor",
       "finding": "In R, last two lines. The lines calculate the mean `mu` and the generalised index `GC` and print neither. The sheet itself calls an index without the mean a typical mistake, its table contains GC, and the step 'index' of the practice prints mean, GC and C together. A learner who copies the lines therefore gets an incomplete result. Solution without a word of text: begin the last vector with `mean = mu, GC = GC`, and add the two values to sheet_test.R.",
       "resolution": "Changed. The result begins with the mean and GC, and sheet_test.R compares both.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F467",
@@ -5107,7 +5108,7 @@
       "severity": "minor",
       "finding": "In a paper, last sentence, and Typical mistakes, second bullet. The model text promises intervals that respect the survey design, and the sheet does not say where they come from. The practice warns that `confint()` of rineq ignores the sampled areas (−0.250 to −0.214 in place of −0.264 to −0.200) and points to second_route.R. The bullet on the order of the rows does not say either that `ci()` of rineq does this unless `rank_function = rank_gwt` is set. Both are needed in the middle of an analysis. Solution: two comments at the end of the R lines, for example '# Intervals: second_route.R of the practice, because rineq ignores the survey design' and '# ci() of rineq needs rank_function = rank_gwt, so that equal incomes share one rank'.",
       "resolution": "Changed. Three comments at the end of the R lines point to the jackknife in second_route.R, say that confint() of rineq ignores the sampled areas, and that ci() of rineq needs rank_function = rank_gwt.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F468",
@@ -5117,7 +5118,7 @@
       "severity": "minor",
       "finding": "Question and You need. 'Over the whole income ranking' and 'ranks from poor to rich' tie the method to income. The explainer (#choosing) allows every ranking with a natural order and names income, education and the deprivation of an area, and its own check ranks people by education. In the table that compares the methods of the area, a learner with education or an index of deprivation would pass this method by. Solution with the same number of words: 'over the whole social ranking' in the question, and 'the outcome, a ranking from worst to best off (income, education, deprivation), and sample weights if any' in 'You need'. The direction has to stay, because a ranking that rises with deprivation turns every sign round.",
       "resolution": "Changed: 'over the whole social ranking' in the question, and 'a ranking from worst to best off (income, education, deprivation)' under 'You need'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F469",
@@ -5127,7 +5128,7 @@
       "severity": "minor",
       "finding": "Typical mistakes, third bullet, last sentence. The words 'the absolute order' appear nowhere else in the package, and they can be read as 'exactly the same order'. The learner needs to know what the agreement of both ways of counting allows. Solution with the same number of words and the names of the table: 'If both ways of counting agree, GC and E agree with them.' This is what the linked statement C26 supports.",
       "resolution": "Changed as proposed: 'If both ways of counting agree, GC and E agree with them.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F470",
@@ -5137,7 +5138,7 @@
       "severity": "minor",
       "finding": "'Typical mistakes', first point: 'Each rests on another view of inequality.' This is not true for GC and E. The table on the same sheet says for both that they stay the same after the same amount more for all, and tutor.md answers 'GC or E? Both take the same view.' They differ in scale only (E is 4 × GC). A reader who has 0.080 from one paper and 0.320 from another gets a wrong reason, or concludes from the table that this pair may be compared. Solution with three more words: '[They take different views]{C61}, and each has its own scale.' The explainer gives the scale as the reason as well.",
       "resolution": "Changed: 'Comparing values of different versions. Each has its own scale.' This is the reason of the explainer and holds for GC and E as well.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F471",
@@ -5147,7 +5148,7 @@
       "severity": "minor",
       "finding": "'You get': the sentence on the sign is linked to C1, whose text says how strongly something is concentrated and nothing about negative and positive. Somebody who looks the sign up months later and opens the link does not find it. Solution: {C43} (positive is called pro-rich, negative pro-poor, and the words say among whom the variable is concentrated) or {C3}, alone or beside C1. The page of the handbook behind C1 (p. 95) contains the sign, so nothing has to be read again.",
       "resolution": "Changed. The sentence on the sign links to C43.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F472",
@@ -5157,7 +5158,7 @@
       "severity": "minor",
       "finding": "'In R', first comment and the lines for steps, mu and GC. A table can meet the comment and still fail. (1) A person with the weight 0 and an income of their own gives 0 / 0, and all four results become NaN. Surveys contain such weights, and the script for own data removes them for this reason. (2) If the ranking consists of labels, keyby sorts them by the alphabet. The education table of the explainer then gives 0.146 in place of −0.223, without a warning. (3) A data.frame stops with 'unused argument'. Solution without a further line: 'steps <- dt[, .(w = sum(weight), y = sum(weight * outcome)), keyby = income]', then 'mu <- steps[, sum(y) / sum(w)]' and 'GC <- steps[, sum(y * (2 * rank - 1)) / sum(w)]'. I tested this: the four values for the survey are identical, and a weight of zero does no harm. The line that becomes free can go to the comment: '# dt: data.table with one row per person or group, nothing missing. Columns:' and '# outcome (0/1, or the share), income (a number), weight (1 if there is none)'.",
       "resolution": "Changed as proposed. The first comment asks for a data.table with one row per person or group and nothing missing, and names the three columns, with the share as the outcome of a group, a number that ranks, and the weight 1. The lines add up weight times outcome, so a weight of zero does no harm. The rank is calculated from the sums.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F473",
@@ -5167,7 +5168,7 @@
       "severity": "minor",
       "finding": "'You need' offers a table of groups with their shares of people, and sample weights. The formula has 1/n, which holds for persons who count equally, and no sentence says what replaces it. With the education table of the explainer (shares 0.2, 0.5 and 0.3), 1/n gives −0.25 in place of −0.22, the slip that tutor.md lists under 'Groups of different size are treated as equal'. The R lines do it right, because they use shares. Solution, ten words behind the explanation of the rank: 'With groups or sample weights, shares of people replace 1/n.' To make room, 'usually the poorest and the richest' can go, and 'and these versions are in use' can become 'Versions:'.",
       "resolution": "Changed: 'With groups or sample weights, shares of people replace 1/n.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F474",
@@ -5177,6 +5178,26 @@
       "severity": "minor",
       "finding": "'In a paper': a referee would ask four things that the package itself names. The sample weights, which the lines use, are not mentioned. Nothing says that the values are not adjusted for age, which point 2 of 'What a report needs' in the explainer asks for. 'The intervals respect the survey design' claims a quality and does not name the method. And the lines above give no interval, so a reader who copies the text has nothing behind this sentence. Solution with the same 61 words: 'We ranked adults by family income relative to the poverty line, with one rank for equal incomes. With sample weights and without adjustment for age, we report the standard concentration index of smoking (relative), the Erreygers index (absolute) and the share of smokers in each income fifth. The 95 per cent confidence intervals come from a jackknife over the sampled areas.' One of the three free lines in R can say '# Intervals: the jackknife in second_route.R of the practice'.",
       "resolution": "Changed. The text names the weights, the missing adjustment for age, the reason for the version ('We ask who carries the burden'), the mean ('the share of smokers overall and in each income fifth') and the method of the intervals ('a jackknife over the sampled areas').",
+      "settled": true
+    },
+    {
+      "id": "F475",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'In R', second comment line. 'Income (a number that ranks)' does not say in which direction. 'You need' now names deprivation as an example, and a deprivation score such as the GISD rises towards the worst off. I put such a score into the lines: C was 0.22 in place of −0.22, without a message, so the outcome seems concentrated among richer people. The tutor names this as a usual cause of errors with own data. 'Weight (1 if there is none)' has a second gap: for a table of groups, the weight is the size of the group. With 1 for each group, the education table of the explainer gives −0.25 in place of −0.22. Solution, still two lines of at most 80 characters: '# dt: data.table, one row per person or group, nothing missing. outcome: 0/1 or' and '# share; income: higher = better off; weight: sample weight, group size, or 1'.",
+      "resolution": "Changed. The first comment gives the direction ('low numbers = worse off') and the weight ('sample weight, group size or 1').",
+      "settled": false
+    },
+    {
+      "id": "F476",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "'In R', first comment, together with 'You need': two tables meet the comment and give a wrong result without a message. (1) The sheet now offers deprivation as a ranking, and the comment asks for 'income (a number that ranks)'. A deprivation score is such a number, but the worst off have the highest ones. I tried it with the 400 districts of the package on area deprivation: unemployment, ranked by the published GISD, gives C = 0.12, which reads as 'concentrated among richer people'. With the score turned round, C is −0.12. The script for own data warns of this case ('The ranking has to rise from poor to rich'), and tutor.md names it first among the usual causes. (2) The sheet offers groups with their share of people, and the comment says 'weight (1 if there is none)'. Whoever has the education table of the explainer and no sample weights writes 1 and gets −0.25 in place of −0.22, the slip that tutor.md lists. This wording was my own proposal in the last round, and it left the case open. Solution in the same two lines, 80 characters each: '# dt: data.table, one row per person or group, nothing missing. outcome: 0/1, or' and '# share. income: low numbers = worse off. weight: sample weight, group size or 1'.",
+      "resolution": "Changed. The first comment gives the direction ('low numbers = worse off') and the weight ('sample weight, group size or 1').",
       "settled": false
     }
   ]

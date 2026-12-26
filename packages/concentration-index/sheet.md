@@ -31,8 +31,8 @@ $h_i$ is the outcome of person $i$, $\mu$ the mean, and $R_i$ the rank from 0 (w
 ## In R
 
 ```r
-# dt: data.table, one row per person or group, nothing missing. Columns: outcome
-# (0/1, or the share), income (a number that ranks), weight (1 if there is none)
+# dt: data.table, one row per person or group, nothing missing. outcome: 0/1, or
+# share. income: low numbers = worse off. weight: sample weight, group size or 1
 steps <- dt[, .(w = sum(weight), y = sum(weight * outcome)), keyby = income]
 # Rank: share of people with a lower income plus half of the own income group
 steps[, rank := (cumsum(w) - w / 2) / sum(w)]
