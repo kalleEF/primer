@@ -4,28 +4,28 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "36e0152b6323fca9d059a62dbdba7b07c77f2e99ef0d775380909833b2e8d07c",
-      "approach": "I read changes.diff and the new sheet.md as the learner meets it: three pictures of the window, the printed page and the output of the R lines. I had two studies in mind, half a year after the primer: towns with an exposure in numbers, and regions with a policy that is there or not. For each of the ten fields I noted the words that stopped me and the decisions that I could not take, and compared them with the explainer, the practice, the claims and tutor.md. I ran the R lines with the test of the package and then in five variants: missing values in the confounder, an exposure of 0 and 1 (an invented policy in half of the states from 1985 on), an exposure that never changes, ten states only, and effects for units alone, which I compared with the calculation by subtracted means. I tried the example sentence of 'Reading the result' on the three towns of the explainer. I also calculated the interval of the typical change and compared the model text with the lines sentence by sentence.",
-      "verdict": "I could use this sheet with little help: the model text describes exactly what the lines do, all four references belong to a statement of the sheet, and the lines are short enough to adapt in a minute. It serves an exposure in numbers better than a policy, because for 0 and 1 the typical change is a fraction of the policy and has no meaning. The choice between fixed and random effects, which goal 4 names and every reviewer asks for, is missing, and 'be careful with few units' does not say what to do. The example sentence for a result leaves out that the common changes of all towns have been taken out. Seven minor findings, none of which leads to a wrong conclusion about the effect, so I approve the version.",
+      "content": "d483de7de020111e5ec03738ce96b30eb26208903c3cd749193b04e0ff326d28",
+      "approach": "I read changes.diff, my seven findings with their answers, and the rewritten section in its place, in the three pictures of the window and on the printed page. Only sheet.md and its test have changed; I compared the package with the last round to be sure. I ran the new lines with the test of the package and then in three variants: an invented policy of 0 and 1 with 'typical <- 1', as the comment says, 200 families with three children and no years, which 'You need' now names, and the same families with effects for families alone. I compared the new sentences on random effects, the Hausman test, the conditions for an effect and the few units with the explainer and the claims. Then I went through my two studies again, towns with an exposure in numbers and regions with a policy.",
+      "verdict": "All seven findings are settled. The sheet now works for a policy as well, the example sentence for a result is true for a model with effects for units and years, and the lines give the number and the interval that the model text reports. Two new minor findings stay open, both easy to solve: 'as after a decision by chance' does not say what was decided, and the advice to add a jackknife does not say where one finds it, although three lines of R are free. Nothing on the sheet leads to a wrong result, so I approve the version.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "36e0152b6323fca9d059a62dbdba7b07c77f2e99ef0d775380909833b2e8d07c",
-      "approach": "The change adds the section for the cheat sheet with its test. I read changes.diff and then sheet.md line by line beside the explainer, the case, tutor.md, the practice with its solutions, tasks.json, the texts of the toy example and the quiz with its key. I compared the 16 linked statements of the sheet with claims.json and with the notes there, its conditions with the table in #removed and with #years, and its model text with the sentence in #lanes. I ran the R lines in a copy as they are tested, then with the interval for the typical change, with 100 missing values in the confounder, and with a jackknife over the 48 states. I read the three pictures of the window and the printed page and counted the words of every replacement. I did not work through the other parts again and left their ratings as they are.",
-      "verdict": "The sheet can be used: model, symbols, comparison and model text are those of the package, and the R lines are right. It is strongest on the wording of a result and on the typical change. It serves the fourth goal in part only, because random effects are missing among the methods to choose from. Three short sentences have lost a condition or a rule that the explainer gives; they hold for the usual case and need a few words for the others. All seven findings are minor, and the sheet is shorter than most, so there is room for the most important additions.",
+      "content": "d483de7de020111e5ec03738ce96b30eb26208903c3cd749193b04e0ff326d28",
+      "approach": "Second round, limited to the changes and to my seven open findings. I read changes.diff, the new section and the author's seven answers, and looked at the three pictures of the window and the printed page. I compared all 19 linked statements of the section with the claims behind them, and the sentences on random effects, the Hausman test, strict exogeneity and few units with the explainer, tutor.md and the script for own data. In a copy, I ran the lines with the data of the practice, with the three towns of the explainer and with the two towns of Q7, where the exposure is yes or no. I counted 449 words and 13 lines of R.",
+      "verdict": "All seven findings of the last round are solved, most of them in the words that I had proposed, and I have no new one. The section now serves all four goals of the package: random effects and the Hausman test are on it, the condition on the influence of constant characteristics is stated, and strict exogeneity has its three parts. The lines end with the number that the text for a paper reports, together with its interval. The section says nothing that the primer does not teach.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "36e0152b6323fca9d059a62dbdba7b07c77f2e99ef0d775380909833b2e8d07c",
-      "approach": "I read the brief, changes.diff, the new sheet with its test, and claims.json, explainer.md, case.md, practice.Rmd and tutor.md where the sheet shortens them. I compared the 16 linked passages with their statements and the unlinked sentences with the explainer. For the advice on a typical change, I checked through the web reader what its source (S5) says about exposures of 0 and 1. I ran sheet_test.R in a copy: slope −0.53976900 and typical change −0.02807221 on both routes. I calculated the clustered standard error (0.3287652) and the interval (−1.201 to 0.122) once more with matrices. Then I ran the R lines on seven tables: the three towns of the explainer without and with e-bikes, the road data with missing confounders and with missing outcomes, 300 units with a single year, an invented policy in 24 of 48 states, and 2,000 people with years of unemployment. I looked at the four pictures of the section and tested my proposals.",
-      "verdict": "The model, the slope, the clustered errors and the list of mistakes are right, and the lines give −2 for the towns of the explainer with and without e-bikes. One thing is wrong for a large group of studies: if the exposure is yes or no, such as a policy or unemployment, the last line in R and the last sentence for a paper report a fraction of the effect as a typical change. The source, the case and the script for own data treat such exposures separately. Three further points are gaps: the typical change has no interval, one condition for an effect is missing, and the comment does not ask for complete rows. All four findings are minor. With the first one solved, I would approve the package.",
-      "approved": false
+      "content": "d483de7de020111e5ec03738ce96b30eb26208903c3cd749193b04e0ff326d28",
+      "approach": "I raised the four open findings in the last round, and I judged only the changes and the answers now. I read the brief, changes.diff, the whole sheet in its new form and its test, and compared the 19 linked passages (21 statements, five of them new on the sheet) with claims.json and the others with explainer.md, tutor.md, case.md and the practice. I ran the R lines with their test in a copy, with the three towns of the explainer, and with an invented policy of 0 and 1 in 24 of 48 states, for which I followed the new comment and wrote typical <- 1. For the new advice on the jackknife below about 50 units, I read C15 and C55 again and simulated five kinds of studies, 600 times each. I also looked at the printed page.",
+      "verdict": "All four findings are solved, and the sheet is right as it stands. It now names the exception for a yes/no exposure, gives the interval of the change that the text reports, states all three conditions for an effect, and warns against the Hausman test. One minor point is new: the advice to add a jackknife 'below about 50 units' names a number, while the statement behind it says that no fixed number can be trusted if a few units carry the result. A few other words solve it. I approve the package.",
+      "approved": true
     }
   ],
   "ratings": [
@@ -63,7 +63,7 @@
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Judged for the first time, as somebody who opens it half a year later. The question fits into one line and says what the method is about, the own change. Under 'Formula', I found at once what each set of intercepts takes out, in words that I could give to a colleague. 'Reading the result' starts with a sentence that I can fill in with my own variables ('in years with more ... than usual'), although it needs an addition for the model of the sheet, which also contains years. The R lines calculate the typical change that the field recommends. Lines and model text describe the same analysis, so both can be pasted together. In the data of the states, the difference matters: one standard deviation of all values is nine times what is left within the states. What is missing for a 4: 'unit' means a town and a step of the exposure in the same sentence of 'You get', so I read it twice. The typical change does not work for a policy of 0 and 1, and the sheet does not say so. Random effects do not appear, although they are the usual alternative. The most important R line, the one with feols(), has no comment, and 'be careful with few units' names neither a number nor a way out."
+      "reason": "The changes solve all places that had stopped me. 'Higher by 1' and 'years of a town, children of a family' leave no doubt what a unit is. The example sentence for a result now ends with 'after taking out what changed in all towns', so it fits the model above it, and I would fill in my own words and use it. For a yes/no exposure, text and comment both say 'the whole step'. The comment on the bar explains the one sign in the lines that one forgets, and the last two lines give what the model text reports. The mistake with the Hausman test answers a question that reviewers like to ask. Lines and text still describe the same analysis. For a 4, two half sentences are missing. 'As after a decision by chance' has to say that chance decided about the exposure, because the choice of a random effects model hangs on it. And 'add a jackknife' should say where to find one."
     },
     {
       "artifact": "explainer",
@@ -225,7 +225,7 @@
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Model and symbols are those of #model and #years, the sentence on years with more lanes than usual is the reading that #within teaches, the typical change is taken after both sets of effects, as in #reading and in the second task, and the model text repeats the sentence of #lanes. The lines are those of the practice with a confounder, and my run agrees with a regression with indicator variables. I looked for something untaught and found nothing, and nothing belongs in the primer instead. Missing for a 4: the fourth goal is served in part, because random effects, the right answer to Q9, do not appear. The sentence on the intercept of a unit leaves out that the influence has to stay the same as well, so the hills of the table in #removed would get the wrong answer. Strict exogeneity has two of its three parts. 'Be careful with few units' names neither a limit nor the jackknife. In 'You get', the word unit has two meanings in one sentence."
+      "reason": "Model and symbols are those of #model and #years. The new sentences keep the conditions of the explainer: the influence has to stay the same (#removed), strict exogeneity has three parts, and random effects with one slope need equal slopes within and between units (#choose, Q9). The word `typical` means the change of the exposure, as in the second task, and the lines give the reported difference with its interval. With the three towns of the explainer, they give the slope of -2 and a typical change of 0.7 km, the numbers printed there, and with Q7 the whole step of -5. The simple regression and its other sign, the puzzle of the opening, are on the sheet as well. I looked for something untaught and found nothing. Missing for a 4: the text for a paper fits an exposure in amounts only, although the sheet itself asks for the whole step if the exposure is yes or no, and the jackknife is named without a hint that its lines stand in the script for own data."
     },
     {
       "artifact": "explainer",
@@ -332,8 +332,8 @@
     {
       "artifact": "sheet",
       "criterion": "correctness",
-      "rating": 3,
-      "reason": "The formula, both intercepts, the slope, the clustered errors and the interval are right: the lines give −2 for the towns of the explainer, also with e-bikes, and my own matrices give the same standard error for the road data. One comment and one sentence do not hold for exposures of 0 and 1. 'Change in the outcome for a typical change of the exposure' multiplies the slope by the standard deviation of what is left. For a policy, this is 0.27, although the policy can only be there or not. The text for a paper then tells the reader to report this fraction. The sheet speaks of a policy itself, and the case of the package is about unemployment, where 'the step ... already is a whole and realistic change'. For a 4, the sheet has to name this case."
+      "rating": 4,
+      "reason": "I checked every changed sentence and the lines and found no error. The exception for a yes/no exposure stands under 'Reading the result' and in the comment, and it gives the right change and interval in my example. The intercept of a unit takes out constant characteristics 'as long as [their] influence stays the same too', which is the note of C2. The three conditions are those of C4. That the slope of a simple regression can have the other sign is what the explainer shows. Random effects with one slope need equal slopes within and between units, and chance gives this on average. The quoted sentence on cycle lanes now belongs to a model with years, like the formula. The text for a paper names model, clusters, interval and the size of the change."
     },
     {
       "artifact": "package",
@@ -375,7 +375,7 @@
       "artifact": "sheet",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "All 16 linked passages say what their statement says, and none claims more. C6 keeps its condition (only units have fixed effects), C12 has both of its conditions, C32 stands as a further need of a model with years, and C15 is worded as a caution without a fixed number. C4 has three conditions, and the sheet names two of them with 'only if', which stays true. C13 agrees with S5, whose own exception for exposures of 0 and 1 stands neither in C13 nor on the sheet. The four references are those behind model, typical change, clustered errors and software, which is what the text for a paper needs."
+      "reason": "All 19 linked passages say what their statement says. Among the new ones, C16 carries the condition of random effects, C5 the mixture in a simple regression, C10 the constant characteristic with a changing influence, and C19 the limit of the Hausman test. C32 now has its usual name, common trends. The number 50 is the upper of the limits that C15 collects from different authors, so it is a careful choice; that the same statement trusts no fixed number is a finding on method_rigour. The four references are those behind the model, the typical change, the clustered errors and the software."
     },
     {
       "artifact": "explainer",
@@ -422,8 +422,8 @@
     {
       "artifact": "sheet",
       "criterion": "code_transparency",
-      "rating": 3,
-      "reason": "The lines are short and use one package. The names of the columns say what belongs into them, the fixed effects stand behind the bar, and the comments explain what is left of the exposure. For a 4, two things are missing. The first comment does not ask for complete rows: with a missing confounder, the model leaves rows out and the calculation of the typical change keeps them (224 against 336 in my test, −0.0346 against −0.0337), without a message that connects both. And the last number is printed without an interval, although the slope above it has one."
+      "rating": 4,
+      "reason": "The first comment asks for a data.table with nothing missing and names the five columns, so the model and the typical change rest on the same rows. The second explains the bar and the clusters, and the third says what the typical change is and what to write for an exposure of 0 and 1. I followed this comment word by word, and it works. The product and its interval stand in two lines that look alike, so the reader sees that the interval belongs to the same change. Somebody who learns to code can adapt the lines by changing names only."
     },
     {
       "artifact": "package",
@@ -2027,7 +2027,7 @@
       "severity": "minor",
       "finding": "'Reading the result', 'In R' and the last sentence of 'In a paper'. All three describe one standard deviation of what is left of the exposure. For an exposure of 0 and 1, such as a policy, this has no meaning, and 'Another method' shows that policies are meant as well. I tried it with an invented policy in half of the states: the slope was −0.13, and 'typical' printed −0.03, a quarter of the policy. The script for own data in the practice takes the whole step in this case, the sheet does not mention it. Solution: one sentence after 'Describe a change that is typical within units': 'For an exposure of 0 and 1, report the slope itself.' These are eleven words, and the comment above 'typical' can carry '(not for 0/1)'.",
       "resolution": "Changed. 'Describe a change that is typical within units, and for a yes/no exposure the whole step.' The comment in the lines says the same, with typical <- 1.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F160",
@@ -2037,7 +2037,7 @@
       "severity": "minor",
       "finding": "'Reading the result', first sentence. 'In years with more lanes than usual, a town has fewer injured cyclists than usual' is the reading of a model with effects for units alone. Formula, R lines and model text have effects for years as well, so what changed in all towns has been taken out, and the sentence does not say so. With the e-bikes of the explainer, it is untrue: town B has 14, 15 and 16 injured cyclists while its lanes grow, and the slope is still −2. I would copy this sentence into a results section, because it is the only model for one. Solution: add 'after taking out what changed in all towns' to the example, eight more words. The answer to the check on sleep in the explainer has the same addition.",
       "resolution": "Changed: 'more cycle lanes than usual' and 'after taking out what changed in all towns'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F161",
@@ -2047,7 +2047,7 @@
       "severity": "minor",
       "finding": "'You get'. 'One unit more of the exposure, compared within units' uses the same word for a step of the exposure and for a town or person. Everywhere else on the sheet, a unit is a town or person, so I first read the sentence as one more town. This field also stands in the table that compares the methods, where nothing around it helps. Solution: 'One slope: the change in the outcome that goes along with an exposure higher by 1, such as one dollar, compared within units.' This needs three more words.",
       "resolution": "Changed: 'Several rows for each unit (years of a town, children of a family)' and 'the change in the outcome when the exposure is higher by 1'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F162",
@@ -2057,7 +2057,7 @@
       "severity": "minor",
       "finding": "'Another method'. The random effects model is missing. It is the alternative that comes to mind first and that a reviewer asks for, and goal 4 wants the learner to choose between the three models. The field also speaks of 'the two-way estimate' before the sheet has said what this is; the explanation comes only in the model text. Solution: 'If chance has decided about the exposure, a random effects model may use both comparisons', as in the check of the explainer, and 'the estimate with effects for units and years is biased'. This costs about 15 words; the sheet has about 390 by my count, without headings and R lines.",
       "resolution": "Changed: 'Random effects with one slope need both to be equal, as after a decision by chance.' The mistakes have 'Choosing with the Hausman test. It only compares the slopes within and between units.' The bias is said of 'the model below', which has effects for units and years.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F163",
@@ -2067,7 +2067,7 @@
       "severity": "minor",
       "finding": "'Typical mistakes', third point. 'Be careful with few units' is advice that I cannot follow, because it says neither how many are few nor what careful means. The explainer has both: authors name limits between 20 and 50, and the jackknife leaves out one unit after the other. Solution: 'Cluster the standard errors by unit, and with fewer than about 50 units, add a jackknife.' These are four more words, and the last paragraph of the practice supports them.",
       "resolution": "Changed: 'below about 50 units, add a jackknife' (C15, C55).",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F164",
@@ -2077,7 +2077,7 @@
       "severity": "minor",
       "finding": "'In R'. The line with feols() has no comment, although the learner asks for code that is commented in full and the vertical bar is what one forgets first. The lines also give an interval for the slope but none for the typical change, which is the number that the model text reports. Solution: '# The fixed effects stand after the bar. cluster: the years of a unit belong together' above the line, and 'confint(model)[\"exposure\", ] * sd(left)' as the last line. I ran it: −0.06 to 0.01 for the change of −0.03. 'Nothing missing' in the first comment would make sure that both calls of feols() use the same rows.",
       "resolution": "Changed. A comment explains the bar and the clusters. Changed. The lines end with the change in the outcome for the typical change and its interval (−0.028, from −0.062 to 0.006, in the test), and the text for a paper names the interval. 'typical' is the change of the exposure, as in the practice.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F165",
@@ -2087,7 +2087,7 @@
       "severity": "minor",
       "finding": "'Reading the result', first and last sentence. 'More lanes than usual' comes from the towns of the explainer, and without them I first thought of lanes for cars. 'Units that would otherwise all have changed in the same way' describes the common trends without the name, which I need for a search, a paper and the answer to a reviewer. Solution: 'more cycle lanes than usual' and '... in the same way (common trends)'. Together, these are three more words.",
       "resolution": "Changed: 'cycle lanes', and 'units that would otherwise all have changed in the same way (common trends)'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F166",
@@ -2097,7 +2097,7 @@
       "severity": "minor",
       "finding": "Another method. The fourth goal is to choose between three models, and the sheet names two of them. Random effects do not appear, although they fill one of the three rows in #choose and are the right answer to Q9. The Hausman test is missing as well. The explainer, tutor.md and Q15 deal with it because reviewers ask for it, and a letter from a reviewer is a typical moment to open the sheet. Solution: '[Random effects with one slope fit if the slopes within and between units agree]{C16}, as when chance decides about the exposure.' (21 words). By my count, this sheet is about 20 words shorter than most of the others. The last typical mistake, whose advice the model text follows anyway, can give its place to 'Choosing with the Hausman test. [It only compares the slopes within and between units.]{C19}' (two words more).",
       "resolution": "Changed: 'Random effects with one slope need both to be equal, as after a decision by chance.' The mistakes have 'Choosing with the Hausman test. It only compares the slopes within and between units.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F167",
@@ -2107,7 +2107,7 @@
       "severity": "minor",
       "finding": "Formula: 'The intercept takes out everything about the unit that stays the same, measured or not.' The condition that decides the third goal is lost. The explainer says in #removed that a confounder goes 'if both it and its influence stay the same', and its table answers No for hills that matter less since e-bikes have spread. By the sentence on the sheet, these hills would be gone. The same short sentence stands in #model, where the next section adds the condition, and the sheet has no next section. The note to C2 and tutor.md name it too, and in long studies it is easily broken. Solution, nine words longer: '[The intercept takes out everything about the unit that stays the same, measured or not]{C2}, as long as its influence stays the same too.'",
       "resolution": "Changed as proposed: 'as long as its influence stays the same too'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F168",
@@ -2117,7 +2117,7 @@
       "severity": "minor",
       "finding": "Reading the result, conditions for an effect. In the explainer, strict exogeneity has three parts, and the sheet keeps two. The third one, that past exposure does not act on later outcomes, is missing. It fails for every exposure with a delayed effect, which is common in public health. The sentence says 'only if', so a learner takes the list for complete. Solution, eight words longer: '[nothing else that matters changes along with the exposure, past outcomes do not influence it, and past exposure does not act on later outcomes]{C4}'.",
       "resolution": "Changed. The sentence has all three conditions of C4. Confounders stay 'if they, or their influence, change over time' (C7, C10).",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F169",
@@ -2127,7 +2127,7 @@
       "severity": "minor",
       "finding": "In R, last lines. The model text reports the difference for one standard deviation of what is left of the exposure, and the lines give this number without an interval: `confint(model)` belongs to a change by 1, which hardly any unit went through. The solution of the second task multiplies the interval by the typical change. The name `typical` also has another meaning than in the practice, where it is the change of the exposure (0.052 dollars) and not that of the outcome. Solution without a word of text: `typical <- sd(left)`, `coef(model)[[\"exposure\"]] * typical` and `confint(model, parm = \"exposure\") * typical`. With the data of the test, this gives −0.028 (−0.062 to 0.006). The first comment should also say 'nothing missing'. With 100 missing values in the confounder, the model used 236 rows and `left` all 336.",
       "resolution": "Changed. The lines end with the change in the outcome for the typical change and its interval (−0.028, from −0.062 to 0.006, in the test), and the text for a paper names the interval. 'typical' is the change of the exposure, as in the practice. Changed. The first comment asks for a data.table with nothing missing and names the columns.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F170",
@@ -2137,7 +2137,7 @@
       "severity": "minor",
       "finding": "Typical mistakes, third bullet: 'be careful with few units' names neither a limit nor a step. The package has both: authors name limits between 20 and 50, and with few or unequal units, the jackknife gives a standard error that is usually more reliable (#reading, end of the practice). This is what a learner looks up. It matters even with the 48 states of the practice: for the model on the sheet, the jackknife gives a standard error of 0.38 in place of 0.33. Solution, two words longer: 'Cluster the standard errors by unit, and [below about 50 units, add a jackknife]{C15 C55}.'",
       "resolution": "Changed: 'below about 50 units, add a jackknife' (C15, C55).",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F171",
@@ -2147,7 +2147,7 @@
       "severity": "minor",
       "finding": "You need and You get, which also stand alone in the table of all methods. 'One unit more of the exposure, compared within units' uses the word unit for a kilometre and for a town in one sentence. 'Several years for each unit' covers one of the two structures that the package teaches: a unit can also be a family with several children (#two-comparisons, Q6). The area is described as 'which model fits which outcome and which structure of the data', so a learner with siblings would pass this method by. Solution, five words longer in all: 'Several rows for each unit (years of a town, children of a family), with the outcome, the exposure and the confounders that change within units.' and 'One slope: the change in the outcome when the exposure is higher by 1, [compared within units]{C1}.'",
       "resolution": "Changed: 'Several rows for each unit (years of a town, children of a family)' and 'the change in the outcome when the exposure is higher by 1'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F172",
@@ -2157,7 +2157,7 @@
       "severity": "minor",
       "finding": "Reading the result. The second goal begins with the reason why results between and within units differ, and the explainer opens with this puzzle (0.81 against −2). The sheet does not mention the simple regression at all. Readers of a manuscript who see both results ask for this reason first. Solution, 18 words: '[A simple regression averages the comparisons between and within units]{C5}, so its slope can have the other sign.' If words are short, this sentence is worth more than 'One standard deviation of all values can lie far beyond it.', whose advice stands in the sentence before.",
       "resolution": "Changed: 'A simple regression mixes the comparisons between and within units, so its slope can have the other sign.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F173",
@@ -2167,7 +2167,7 @@
       "severity": "minor",
       "finding": "'In R', last comment with the line typical, and the last sentence of 'In a paper': both describe the effect for one standard deviation of what is left of the exposure. For an exposure of 0 and 1, such as a policy or unemployment, there is no such change. I tried an invented policy that starts between 1984 and 1987 in 24 of 48 states and has the effect −1: the lines print −0.26 as the typical change. For 2,000 people and an effect of unemployment of −0.05, they print −0.02. Whoever copies lines and text reports a quarter or 40 per cent of the effect. The package knows the exception: the script for own data takes the whole step, and the case calls the step into unemployment 'a whole and realistic change'. The source S5 says as well that steps of one unit make more sense for such exposures. Solution: after the sentence on one standard deviation, ten more words, 'For a yes/no exposure, the whole step is this change.' And in R: '# Outcome for a typical change of the exposure. If it is 0 or 1, take the slope'.",
       "resolution": "Changed. 'Describe a change that is typical within units, and for a yes/no exposure the whole step.' The comment in the lines says the same, with typical <- 1.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F174",
@@ -2177,7 +2177,7 @@
       "severity": "minor",
       "finding": "'In R' and 'In a paper': the text reports the difference for a typical change, and the lines give this number without an interval. The interval above belongs to one whole unit of the exposure (−1.20 to 0.12 for one dollar), and a reader can put it beside the wrong number. In the practice, the report on the beer tax gives the interval of the typical change. Solution: one more line in R, 'confint(model)[\"exposure\", ] * sd(left)', which gives −0.062 to 0.006 for the example, and at the end of the text 'with its 95 per cent confidence interval'. Five lines are free.",
       "resolution": "Changed. The lines end with the change in the outcome for the typical change and its interval (−0.028, from −0.062 to 0.006, in the test), and the text for a paper names the interval. 'typical' is the change of the exposure, as in the practice.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F175",
@@ -2187,7 +2187,7 @@
       "severity": "minor",
       "finding": "'Reading the result': 'The slope is an effect only if nothing else that matters changes along with the exposure, and past outcomes do not influence it.' C4 and the explainer name a third condition, that past exposure does not act on later outcomes. A reader takes the two for the complete list, and the third can easily fail in public health, for example if a tax or a job loss acts for years. Solution, eight more words: '..., past outcomes do not influence it, and past exposure does not act on later outcomes'. In the same way, 'Confounders that change over time stay' leaves out constant ones whose influence changes (C10, the hills and the e-bikes): 'Confounders stay if they, or their influence, change over time', with {C7 C10}, costs four words.",
       "resolution": "Changed. The sentence has all three conditions of C4. Confounders stay 'if they, or their influence, change over time' (C7, C10).",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F176",
@@ -2197,6 +2197,36 @@
       "severity": "minor",
       "finding": "'In R', first comment: it does not say that nothing may be missing. feols() leaves out rows with a missing outcome or confounder, and the second call, which explains the exposure alone, keeps them. In my test with a missing confounder in 16 of 48 states, the model has 224 rows and 'left' 336, so the typical change does not belong to the people or states of the model. The script for own data removes incomplete rows first, and the sheets on the concentration index and on g-computation say 'nothing missing' at this place. Solution in two lines: '# dt: one row per unit and year, nothing missing: unit, year, outcome, exposure,' and '# one or more confounders'.",
       "resolution": "Changed. The first comment asks for a data.table with nothing missing and names the columns.",
+      "settled": true
+    },
+    {
+      "id": "F177",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Another method', second sentence. 'Random effects with one slope need both to be equal, as after a decision by chance' does not say what was decided. At the first reading, I thought of the choice between the models. The explainer has the missing words, 'as when chance decides about the exposure'. The sentence matters, because it is the only place on the sheet that says when a random effects model fits. Solution: 'as in a randomised trial' in place of 'as after a decision by chance'. It is one word shorter.",
+      "resolution": "Changed: 'as in a randomised trial'.",
+      "settled": false
+    },
+    {
+      "id": "F178",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Typical mistakes', third point, and 'In R'. 'Below about 50 units, add a jackknife' is the right advice, but the sheet says neither what to leave out nor where the loop stands. The lines show no jackknife, and studies of regions or countries often have fewer than 50 units, so many readers will need it. The script for own data in the practice has the complete loop. Solution: one comment at the end of the lines, which have 13 of 16: '# Fewer than about 50 units: jackknife in the script for own data (practice)'. No word of the text has to go.",
+      "resolution": "Changed. A comment at the end of the lines says where the loop of the jackknife stands.",
+      "settled": false
+    },
+    {
+      "id": "F179",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "'Typical mistakes', third point: 'below about 50 units, add a jackknife'. The number is the upper of the limits in C15, but the same statement adds that newer work 'trusts no fixed number', because a few units that dominate have the same consequence. The practice says it too ('or a few that dominate the shares'). A reader with 200 towns, of which three have introduced a policy, concludes from the sheet that clustered errors are enough. I simulated this case 600 times: the 95 per cent interval contained the truth in 77 per cent of the studies with clustered errors and in 87 per cent with the jackknife, which helps but, as C55 says, still shows too much certainty. With 24 of 48 towns, both reached 94 per cent. So the number of units alone does not tell whether the interval is right. Solution: 'with few units, or a few that dominate, add a jackknife' (four more words). For it, 'as after a decision by chance' under 'Another method' can become 'as after randomisation' (three fewer), which is also easier to understand, and the last 'too' in 'as long as its influence stays the same too' can go.",
+      "resolution": "Changed: 'with few units, or a few that dominate, add a jackknife'.",
       "settled": false
     }
   ]
