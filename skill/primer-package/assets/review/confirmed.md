@@ -1,0 +1,2 @@
+
+**Statements.** In `work`, the result is already filled in for {{NUMBER}} statements. A reviewer in your role has compared them with their sources in an earlier round, and neither the statement nor its place has changed since then. Choose at least ten of them, those on which answer keys, code and disputed points rest, and compare them again. If you disagree with one, correct its entry and check the others as well. All other statements are new or have changed: compare each of them with its source.

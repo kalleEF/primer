@@ -618,6 +618,23 @@ class Review(unittest.TestCase):
             text = review_brief.difference(before, after, [name])
             self.assertEqual(text, f"The data file {name} has changed: 0 rows before, 500 rows now.\n")
 
+    def test_confirmed_statements_are_carried_over_while_they_stay_the_same(self) -> None:
+        self.start()
+        for reviewer in primer_format.REVIEWERS:
+            self.report(1, reviewer)
+        self.collect(1)
+        path = self.folder / "claims.json"
+        claims = primer_format.load_json(path)
+        claims["claims"][0]["note"] = "A new condition."
+        primer_format.save_json(path, claims)
+        self.start("--full")
+        report = primer_format.load_json(self.work / "round-2" / "method" / "report.json")
+        first, *others = report["work"]["statements"]
+        self.assertIn("TODO", first["result"])
+        self.assertEqual({entry["result"] for entry in others}, {"supported"})
+        brief = (self.work / "round-2" / "method" / "brief.md").read_text(encoding="utf-8")
+        self.assertIn(f"already filled in for {len(others)} statements", brief)
+
     def test_a_new_reader_means_a_new_look_by_the_learner(self) -> None:
         self.start()
         for reviewer in primer_format.REVIEWERS:

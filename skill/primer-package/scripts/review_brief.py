@@ -87,6 +87,29 @@ def last_round(workfolder: Path, reviewer: str) -> Path | None:
     return rounds[-1] if rounds else None
 
 
+def confirmed_statements(workfolder: Path, claims: list[dict]) -> dict[str, dict]:
+    """Results for statements that an earlier round has found supported and that are still the same."""
+
+    def content(claim: dict) -> list:
+        return [claim.get(name) for name in ("text", "kind", "support", "basis", "note")]
+
+    now = {claim["id"]: content(claim) for claim in claims}
+    confirmed = {}
+    for folder in collected_rounds(workfolder):
+        report = folder / "method" / "report.json"
+        if not report.exists():
+            continue
+        then = {
+            claim["id"]: content(claim) for claim in load_json(folder / "content" / "claims.json")["claims"]
+        }
+        for entry in load_json(report)["work"].get("statements", []):
+            name = entry["id"]
+            confirmed.pop(name, None)
+            if entry["result"] == "supported" and name in now and then.get(name) == now[name]:
+                confirmed[name] = entry
+    return confirmed
+
+
 # ------------------------------------------------------------------------------------------------
 # Changes
 # ------------------------------------------------------------------------------------------------
@@ -261,6 +284,10 @@ def prepare(
         else:
             save_json(target / "earlier-ratings.json", {"ratings": report["ratings"]})
             context += section("next-round")
+            if reviewer == "method":
+                confirmed = confirmed_statements(options.workfolder, data["claims.json"]["claims"])
+                work["statements"] = [confirmed.get(entry["id"], entry) for entry in work["statements"]]
+                context += section("confirmed", number=str(len(confirmed)))
     if findings:
         context += section("earlier-findings")
     if missing:
