@@ -18,7 +18,7 @@ Two groups: difference and ratio. [Groups without an order: mean difference from
 
 $$x_j = \text{share of people in front} + \tfrac{1}{2}\,p_j \qquad \text{SII} = \text{bottom} - \text{top} \qquad \text{RII} = \frac{\text{bottom}}{\text{top}}$$
 
-[$p_j$ is the share of group $j$ in the population, $x_j$ its rank]{C2}, here from the top (0) to the bottom (1). Top and bottom are predictions of a regression for 0 and 1. $b$ is the coefficient of the rank. Each group counts with its share: from a table of groups, `lm(value ~ rank, data = groups, weights = p)`.
+[$p_j$ is the share of group $j$ in the population, $x_j$ its rank]{C2}, here from the top (0) to the bottom (1). Top and bottom are predictions of a regression for 0 and 1. $b$ is the coefficient of the rank. Each group counts with its share: from a table of groups, `lm(value ~ rank, data = groups, weights = size)`.
 
 | Model | SII | RII | Suits |
 | :-- | :-- | :-- | :-- |
@@ -35,8 +35,8 @@ $$x_j = \text{share of people in front} + \tfrac{1}{2}\,p_j \qquad \text{SII} = 
 # group: a factor, top level first. Income: factor(-income). weight: 1 if none.
 library(data.table); library(survey)  # missing values: script of the practice
 stopifnot(is.factor(dt$group), dt$outcome %in% 0:1, !anyNA(dt))  # one year only
-groups <- dt[, .(p = sum(weight), value = weighted.mean(outcome, weight)),
-  keyby = group][, p := p / sum(p)][, rank := cumsum(p) - p / 2]
+groups <- dt[, .(size = sum(weight), value = weighted.mean(outcome, weight)),
+  keyby = group][, size := size / sum(size)][, rank := cumsum(size) - size / 2]
 dt[groups, on = "group", rank := i.rank]; groups  # look at the groups first
 design <- svydesign(ids = ~cluster, strata = ~stratum, weights = ~weight,
   data = dt, nest = TRUE)  # no clusters: ids = ~1, delete strata = ~stratum
@@ -46,7 +46,7 @@ logistic <- svyglm(outcome ~ rank, design, family = quasibinomial())
 100 * c(SII = coef(line)[["rank"]], confint(line)["rank", ])
 exp(c(RII = coef(curve_model)[["rank"]], confint(curve_model)["rank", ]))
 sapply(list(line, curve_model, logistic), predict, data.frame(rank = 0:1),
-  type = "response")  # top and bottom, without age. With age: svypredmeans()
+  type = "response")  # top and bottom. With age: explainer, box on age
 ```
 
 ## Reading the result
