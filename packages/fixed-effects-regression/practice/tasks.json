@@ -214,6 +214,70 @@
         "C18",
         "C23"
       ]
+    },
+    {
+      "chunk": "europe",
+      "title": "Unemployment in Europe, without a template",
+      "goal": "G3",
+      "hints": [
+        "The steps \"States with each other\", \"The same with a package\" and \"What happened in all states\" contain the three models. Only the names of the table and of the columns change.",
+        "In fixest, the fixed effects stand behind a vertical bar, and a plus sign joins two sets of them.",
+        "The rows of a country belong together, so write cluster = ~country in each model. confint() gives the interval."
+      ],
+      "checks": [
+        {
+          "label": "Slope within the countries",
+          "value": "coef(country_eu)[[\"unemployment\"]]",
+          "needs": "a model `country_eu` with `unemployment`",
+          "expected": 0.0395637688,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.1021901,
+              "feedback": "This is the simple regression. The fixed effect for each country stands behind the bar: | country."
+            },
+            {
+              "value": 0.08716,
+              "feedback": "These are fixed effects for the years. Put the country behind the bar."
+            }
+          ]
+        },
+        {
+          "label": "Slope with effects for countries and years",
+          "value": "coef(two_way_eu)[[\"unemployment\"]]",
+          "needs": "a model `two_way_eu` with `unemployment`",
+          "expected": -0.0698419216,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.0395637688,
+              "feedback": "The effects for the years are missing. Write | country + year."
+            },
+            {
+              "value": 0.08716,
+              "feedback": "The effects for the countries are missing. Write | country + year."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the interval",
+          "value": "interval_eu[[2]]",
+          "needs": "the interval `interval_eu` from confint()",
+          "expected": 0.0216706494,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": -0.02956,
+              "feedback": "The standard error treats the 11 years of a country as independent. Add cluster = ~country to the model."
+            }
+          ]
+        }
+      ],
+      "explanation": "The three slopes are 0.10, 0.04 and −0.07. Each model makes another comparison.\n\nThe simple regression mixes everything that differs between countries. With a fixed effect for each country, the slope is close to zero. But road deaths fell in the whole European Union, from 8.2 per 100,000 in the average country in 2009 to 5.3 in 2019, and after 2013 unemployment fell as well. Two things that fall together look connected. The effects for the years take this shared development out, and the sign turns: where unemployment rose more than elsewhere, deaths developed a little better.\n\nThe interval goes from −0.16 to 0.02. It includes zero, and with 27 countries it is probably a little too narrow. In the 48 US states of the 1980s, the same model gives −0.97 per 100,000 residents, a far larger number. Road deaths were also more than three times as frequent there.",
+      "claims": [
+        "C11",
+        "C14"
+      ]
     }
   ]
 }

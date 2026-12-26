@@ -25,6 +25,10 @@ Many people cycle in town C, which can explain its many lanes and its many injur
 
 ## The within estimate, step by step {#within}
 
+:::skip
+Skip this section if you can calculate a slope from three towns with three years each after subtracting the mean of each town.
+:::
+
 1. Calculate the mean of each town, for the lanes and for the injured.
 2. Subtract it from the values of this town.
 3. Put a regression line through the deviations.
@@ -155,6 +159,10 @@ It compares people with themselves, in years with more and with less sleep than 
 :::
 
 ## Fixed, random, or both? {#choose}
+
+:::skip
+Skip this section if you can say what a random effects model averages, and which two slopes a within-between model reports.
+:::
 
 A random effects model gives each unit its own intercept as well. [It treats these intercepts as random draws from one distribution.]{C47} If they have nothing to do with the exposure, the comparison between units may count too. The interval becomes narrower, and constant characteristics fit into the model.
 

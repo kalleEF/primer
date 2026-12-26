@@ -62,3 +62,23 @@ confint(split_model)
 within_slope <- coef(split_model)[[2]]
 between_slope <- coef(split_model)[[3]]
 c(within = within_slope, between = between_slope)
+
+## ---- europe ----
+# One row per country and year: unemployment in per cent, death_rate per 100,000 residents
+europe <- fread("data/europe.csv")
+
+# All rows, without fixed effects
+simple_eu <- feols(death_rate ~ unemployment, data = europe, cluster = ~country)
+
+# A fixed effect for each country: each one is compared with itself
+country_eu <- feols(death_rate ~ unemployment | country, data = europe, cluster = ~country)
+
+# Fixed effects for countries and years: what each year changed in all countries goes as well
+two_way_eu <- feols(death_rate ~ unemployment | country + year, data = europe,
+  cluster = ~country)
+interval_eu <- confint(two_way_eu)
+
+# The three slopes side by side, and the interval
+c(simple = coef(simple_eu)[["unemployment"]], countries = coef(country_eu)[["unemployment"]],
+  both = coef(two_way_eu)[["unemployment"]])
+interval_eu

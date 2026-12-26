@@ -255,32 +255,6 @@
       "checked": "2026-12-25"
     },
     {
-      "id": "C54",
-      "text": "For the total effect of an exposure, common causes of the exposure and the outcome belong in the model. Variables on the pathway from the exposure to the outcome stay out, because the model would otherwise take away a part of the effect.",
-      "kind": "fact",
-      "support": [
-        {
-          "source": "S23",
-          "locator": "Principles of confounder selection, and Principles of confounder selection and confounder timing"
-        }
-      ],
-      "basis": "full_text",
-      "checked": "2026-12-25"
-    },
-    {
-      "id": "C55",
-      "text": "Two methods are usually more reliable with few or unequal clusters. The jackknife leaves out one cluster after the other, estimates again each time, and takes the standard error from the scatter of the results. The other one is the wild cluster bootstrap. If very few clusters change their exposure, or very few do not, both can mislead: the jackknife then still finds too much certainty, and the bootstrap almost never finds a difference from zero.",
-      "kind": "fact",
-      "support": [
-        {
-          "source": "S18",
-          "locator": "pp. 6-7, 14, 26, 28, 33-34 and 36-37"
-        }
-      ],
-      "basis": "full_text",
-      "checked": "2026-12-25"
-    },
-    {
       "id": "C16",
       "text": "A random effects model with one slope for an exposure rests on the assumption that the slopes within and between units are equal.",
       "kind": "fact",
@@ -387,20 +361,6 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-25"
-    },
-    {
-      "id": "C32",
-      "text": "The two-way estimate is an effect if, without the policy, all groups would have changed in the same way over time (common or parallel trends), and if the effect does not change over time.",
-      "kind": "fact",
-      "support": [
-        {
-          "source": "S7",
-          "locator": "pp. 11-13 and 17-18"
-        }
-      ],
-      "basis": "full_text",
-      "note": "This is sufficient. Strictly, a weighted average of the differences in trend has to be zero.",
       "checked": "2026-12-25"
     },
     {
@@ -513,6 +473,102 @@
       "checked": "2026-12-25"
     },
     {
+      "id": "C32",
+      "text": "The two-way estimate is an effect if, without the policy, all groups would have changed in the same way over time (common or parallel trends), and if the effect does not change over time.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S7",
+          "locator": "pp. 11-13 and 17-18"
+        }
+      ],
+      "basis": "full_text",
+      "note": "This is sufficient. Strictly, a weighted average of the differences in trend has to be zero.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C40",
+      "text": "A review for the US Community Guide counted eleven studies on alcohol prices or taxes and crashes. Most US studies in the review followed states over time and used fixed or random effects. The authors see strong evidence that higher alcohol taxes reduce drinking and its harms.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "pp. 221-223 and 226"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C41",
+      "text": "The data set Fatalities has one row for each of 48 US states (without Alaska and Hawaii) and each year from 1982 to 1988. The deaths come from the reporting system of the US Department of Transportation. The beer tax is given per case. The help page names the online material of the textbook by Stock and Watson (2007) as its source and refers to an article by Ruhm (1996).",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "help page Fatalities"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C42",
+      "text": "The beer tax of the data is expressed in dollars of 1988.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "section 10.1"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C43",
+      "text": "In the R package fixest, the function feols() takes the fixed effects after a vertical bar in the formula. The argument cluster or vcov sets the standard errors.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S14",
+          "locator": "vignettes fixest_walkthrough and standard_errors"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C44",
+      "text": "A textbook with the same data arrives at the same two slopes as the practice, with effects for states and with effects for states and years. It reports standard errors of 0.289 and 0.350.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "sections 10.3 and 10.4"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C45",
+      "text": "Programs correct clustered standard errors for the number of clusters and coefficients in slightly different ways, so the same model can show slightly different standard errors.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S14",
+          "locator": "vignette standard_errors, small sample correction"
+        },
+        {
+          "source": "S6",
+          "locator": "p. 9, equation 12"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
       "id": "C46",
       "text": "If units receive different amounts of an exposure, common trends are not enough to read the two-way slope as an effect. Units with a large amount may react differently from units with a small one, and the comparison between amounts then contains this difference. A stronger assumption on the trends rules it out.",
       "kind": "fact",
@@ -605,71 +661,6 @@
       "checked": "2026-12-25"
     },
     {
-      "id": "C40",
-      "text": "A review for the US Community Guide counted eleven studies on alcohol prices or taxes and crashes. Most US studies in the review followed states over time and used fixed or random effects. The authors see strong evidence that higher alcohol taxes reduce drinking and its harms.",
-      "kind": "fact",
-      "support": [
-        {
-          "source": "S15",
-          "locator": "pp. 221-223 and 226"
-        }
-      ],
-      "basis": "full_text",
-      "checked": "2026-12-25"
-    },
-    {
-      "id": "C41",
-      "text": "The data set Fatalities has one row for each of 48 US states (without Alaska and Hawaii) and each year from 1982 to 1988. The deaths come from the reporting system of the US Department of Transportation. The beer tax is given per case. The help page names the online material of the textbook by Stock and Watson (2007) as its source and refers to an article by Ruhm (1996).",
-      "kind": "fact",
-      "support": [
-        {
-          "source": "S13",
-          "locator": "help page Fatalities"
-        }
-      ],
-      "basis": "full_text",
-      "checked": "2026-12-25"
-    },
-    {
-      "id": "C42",
-      "text": "The beer tax of the data is expressed in dollars of 1988.",
-      "kind": "number",
-      "support": [
-        {
-          "source": "S2",
-          "locator": "section 10.1"
-        }
-      ],
-      "basis": "full_text",
-      "checked": "2026-12-25"
-    },
-    {
-      "id": "C43",
-      "text": "In the R package fixest, the function feols() takes the fixed effects after a vertical bar in the formula. The argument cluster or vcov sets the standard errors.",
-      "kind": "fact",
-      "support": [
-        {
-          "source": "S14",
-          "locator": "vignettes fixest_walkthrough and standard_errors"
-        }
-      ],
-      "basis": "full_text",
-      "checked": "2026-12-25"
-    },
-    {
-      "id": "C44",
-      "text": "A textbook with the same data arrives at the same two slopes as the practice, with effects for states and with effects for states and years. It reports standard errors of 0.289 and 0.350.",
-      "kind": "number",
-      "support": [
-        {
-          "source": "S2",
-          "locator": "sections 10.3 and 10.4"
-        }
-      ],
-      "basis": "full_text",
-      "checked": "2026-12-25"
-    },
-    {
       "id": "C53",
       "text": "In the R package nlme, the function lme() fits random effects models. The argument random = ~ 1 | state gives each state its own intercept.",
       "kind": "fact",
@@ -683,21 +674,47 @@
       "checked": "2026-12-25"
     },
     {
-      "id": "C45",
-      "text": "Programs correct clustered standard errors for the number of clusters and coefficients in slightly different ways, so the same model can show slightly different standard errors.",
+      "id": "C54",
+      "text": "For the total effect of an exposure, common causes of the exposure and the outcome belong in the model. Variables on the pathway from the exposure to the outcome stay out, because the model would otherwise take away a part of the effect.",
       "kind": "fact",
       "support": [
         {
-          "source": "S14",
-          "locator": "vignette standard_errors, small sample correction"
-        },
-        {
-          "source": "S6",
-          "locator": "p. 9, equation 12"
+          "source": "S23",
+          "locator": "Principles of confounder selection, and Principles of confounder selection and confounder timing"
         }
       ],
       "basis": "full_text",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "C55",
+      "text": "Two methods are usually more reliable with few or unequal clusters. The jackknife leaves out one cluster after the other, estimates again each time, and takes the standard error from the scatter of the results. The other one is the wild cluster bootstrap. If very few clusters change their exposure, or very few do not, both can mislead: the jackknife then still finds too much certainty, and the bootstrap almost never finds a difference from zero.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S18",
+          "locator": "pp. 6-7, 14, 26, 28, 33-34 and 36-37"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "C56",
+      "text": "Eurostat publishes the unemployment rate of people aged 15 to 74, in per cent of the labour force, and the deaths in road traffic per 100,000 residents for every country of the European Union. People who die up to 30 days after an accident are counted.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S24",
+          "locator": "dataset une_rt_a, both sexes, 15 to 74 years"
+        },
+        {
+          "source": "S25",
+          "locator": "dataset sdg_11_40, total, description of the indicator"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
     }
   ]
 }

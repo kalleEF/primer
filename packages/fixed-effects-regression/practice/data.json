@@ -9,13 +9,61 @@
       "rows": 336,
       "preparation": "Data set Fatalities of the R package AER 1.2-17. Its help page names the online material of Stock and Watson, Introduction to Econometrics (2007), as source, and Ruhm (1996) as reference; road deaths come from the US Department of Transportation, and the origin of the beer tax is not named. The file has 7 of its 34 columns, all rows, sorted by state and year. Renamed: fatal to deaths, pop to population, beertax to beer_tax, unemp to unemployment. The two letters for a state were replaced by its name. population and income were rounded to whole numbers, beer_tax to six decimals and unemployment to one. The script stands at the end of practice/second_route.R.",
       "variables": [
-        { "name": "state", "description": "Name of the state, without Alaska and Hawaii" },
-        { "name": "year", "description": "Year, 1982 to 1988" },
-        { "name": "deaths", "description": "People who died in road traffic in this year" },
-        { "name": "population", "description": "Residents of the state" },
-        { "name": "beer_tax", "description": "Tax on a case of beer, in dollars at prices of 1988" },
-        { "name": "unemployment", "description": "Unemployment rate, per cent" },
-        { "name": "income", "description": "Personal income per resident, in dollars at prices of 1987" }
+        {
+          "name": "state",
+          "description": "Name of the state, without Alaska and Hawaii"
+        },
+        {
+          "name": "year",
+          "description": "Year, 1982 to 1988"
+        },
+        {
+          "name": "deaths",
+          "description": "People who died in road traffic in this year"
+        },
+        {
+          "name": "population",
+          "description": "Residents of the state"
+        },
+        {
+          "name": "beer_tax",
+          "description": "Tax on a case of beer, in dollars at prices of 1988"
+        },
+        {
+          "name": "unemployment",
+          "description": "Unemployment rate, per cent"
+        },
+        {
+          "name": "income",
+          "description": "Personal income per resident, in dollars at prices of 1987"
+        }
+      ]
+    },
+    {
+      "file": "data/europe.csv",
+      "title": "Eurostat, unemployment and road deaths, 27 countries of the European Union from 2009 to 2019, one row per country and year",
+      "source": "S24",
+      "licence": "Creative Commons Attribution 4.0 (CC BY 4.0). Source: Eurostat, datasets une_rt_a (doi 10.2908/UNE_RT_A) and sdg_11_40 (doi 10.2908/SDG_11_40), retrieved on 26 December 2026. Both tables were joined, and no value was changed.",
+      "retrieved": "2026-12-26",
+      "rows": 297,
+      "preparation": "Read from the dissemination interface of Eurostat. unemployment: dataset une_rt_a, both sexes, 15 to 74 years, per cent of the labour force. death_rate: dataset sdg_11_40, all types of roads, deaths per 100,000 residents. As a check, the numbers of deaths of the 27 countries were added up. They give the published total of the European Union in each year. Some values carry flags of Eurostat for a break in the time series or an estimate, for example the rates of Poland from 2015 on.",
+      "variables": [
+        {
+          "name": "country",
+          "description": "Name of the country"
+        },
+        {
+          "name": "year",
+          "description": "Year, 2009 to 2019"
+        },
+        {
+          "name": "unemployment",
+          "description": "Unemployed people aged 15 to 74 in per cent of the labour force"
+        },
+        {
+          "name": "death_rate",
+          "description": "People who died in road traffic per 100,000 residents, up to 30 days after the accident"
+        }
       ]
     }
   ]

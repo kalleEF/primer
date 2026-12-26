@@ -1,23 +1,22 @@
 {
   "format": "primer-package",
-  "format_version": 3,
+  "format_version": 4,
   "id": "fixed-effects-regression",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "Fixed effects regression",
   "subtitle": "How to compare people, towns or countries with themselves over time, and what this comparison can and cannot show",
   "field": "Epidemiology and econometrics",
   "language": "en-GB",
   "created": "2026-12-25",
   "learner": {
-    "level": "rusty",
-    "note": "Uses regression models in public health research and works with repeated observations of people, regions or countries."
+    "note": "Knows linear regression, confounding and confidence intervals from a first course in statistics or epidemiology. Does not know fixed effects models, or has forgotten which comparison they make."
   },
   "minutes": {
     "explainer": 25,
     "toy": 15,
     "case": 12,
     "quiz": 23,
-    "practice": 45
+    "practice": 60
   },
   "goals": [
     {
@@ -71,7 +70,7 @@
       "Confounders that go and problems that stay: changes over time, reverse causality, measurement error",
       "Realistic changes, units that carry the result, and clustered standard errors",
       "Random effects, the within-between model, and how to choose",
-      "Two studies on unemployment and health, and an analysis of beer taxes and road deaths in R"
+      "Two studies on unemployment and health, and analyses of road deaths in the United States and in Europe in R"
     ],
     "excludes": [
       {
@@ -130,6 +129,7 @@
     "The European study gives a standard error of 0.010 in its Table 3 and of 0.012 in the abstract. The package uses 0.010.",
     "In the practice, clustered standard errors rest on 48 states. This is just below the strictest limit that authors name (50), and three states hold more than half of the information. If one state after the other is left out, the interval of the main result goes from −1.45 to 0.17 in place of −1.36 to 0.08.",
     "In 30 of the 48 states of the practice, the real value of the beer tax fell by the same share, probably because the amount on paper was the same in 1988 as in 1982 while prices had risen. This was concluded from the numbers; no source was found that says so. The slope averages three comparisons that do not all point in the same direction, so a causal reading stays open.",
-    "The first session takes about 75 minutes and the practice about 45, more than an hour and half an hour, because every main idea comes with a question or a calculation. A good place for a break is after the toy example (40 minutes). The closed boxes of the explainer and the script for your own data can wait."
+    "In the European task, the standard errors rest on 27 countries, and Greece holds 23 per cent of what is left of unemployment after both sets of effects. The rates are published with one decimal, and some years carry the flag of a break in the series, mostly because population numbers were revised. The task shows the method and is no study of its own.",
+    "The first session takes about 75 minutes and the practice about 60, because every main idea comes with a question or a calculation. A good place for a break is after the toy example (40 minutes). The closed boxes of the explainer and the script for your own data can wait."
   ]
 }

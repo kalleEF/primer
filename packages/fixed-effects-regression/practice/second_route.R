@@ -111,6 +111,34 @@ paper <- sweep(paper, 2, apply(paper[same, ], 2, median), "/")
 round(paper[same & apply(abs(paper - 1), 1, max) > 0.01, ], 2)
 range(paper[!same, "1988"])
 
+# Task europe: a table with one row per country and one column per year. Subtracting the means of
+# the rows takes out the effects for the countries, subtracting those of the columns the effects for
+# the years. This works because the table is complete.
+europe <- read.csv("data/europe.csv")
+jobs <- tapply(europe$unemployment, list(europe$country, europe$year), sum)
+dead <- tapply(europe$death_rate, list(europe$country, europe$year), sum)
+by_country <- function(m) m - rowMeans(m)
+both_ways <- function(m) sweep(by_country(m), 2, colMeans(by_country(m)))
+slope_eu <- function(x, y) sum(x * y) / sum(x^2)
+eu_country <- slope_eu(by_country(jobs), by_country(dead))
+eu_both <- slope_eu(both_ways(jobs), both_ways(dead))
+
+# The clustered standard error: products of exposure and residual, added up within each country.
+# The correction counts the slope, ten effects for years and the constant.
+rest_eu <- both_ways(dead) - eu_both * both_ways(jobs)
+se_eu <- sqrt(sum(rowSums(both_ways(jobs) * rest_eu)^2)) / sum(both_ways(jobs)^2) *
+  sqrt(27 / 26 * 296 / (297 - 12))
+eu_upper <- eu_both + qt(0.975, 26) * se_eu
+
+# What the text says about a typical change, about Greece, and about the average country
+spread <- sqrt(sum(both_ways(jobs)^2) / 296)
+c(spread = spread, effect = spread * eu_both, upper = spread * eu_upper,
+  lower = spread * (eu_both - qt(0.975, 26) * se_eu))
+sum(both_ways(jobs)["Greece", ]^2) / sum(both_ways(jobs)^2)
+others <- rownames(jobs) != "Greece"
+slope_eu(both_ways(jobs[others, ]), both_ways(dead[others, ]))
+colMeans(dead)[c("2009", "2019")]
+
 # The jackknife: the slope without one state after the other, its standard error and the interval
 jackknife <- function(rows) {
   # The slope for a selection of rows, after both sets of effects have been taken out
@@ -171,12 +199,14 @@ fit(cbind(1, within = roads$unemployment - mean_of_state, between = mean_of_stat
 # Expected values of all tasks
 results <- data.table(
   task = c("two-years", "realistic-change", "realistic-change", "economy", "both-comparisons",
-    "both-comparisons"),
+    "both-comparisons", "europe", "europe", "europe"),
   # The names as in tasks.json, then the values in the same order
   check = c("Slope of the line through the changes", "Change per 10,000 residents",
     "Deaths per year in a state with 5 million residents", "Slope of the tax",
-    "Slope within the states", "Slope between the states"),
-  value = c(two_years, effect, effect * 5e6 / 1e4, economy[["slope"]], within, between)
+    "Slope within the states", "Slope between the states", "Slope within the countries",
+    "Slope with effects for countries and years", "Upper limit of the interval"),
+  value = c(two_years, effect, effect * 5e6 / 1e4, economy[["slope"]], within, between,
+    eu_country, eu_both, eu_upper)
 )
 results
 
