@@ -647,7 +647,7 @@
     },
     {
       "id": "C50",
-      "text": "With quartiles as cut-offs, the mean score is 0.41 points higher among adults with low incomes than among adults with high incomes (95 per cent interval 0.27 to 0.54). With z-scores, the difference is 0.20 (0.12 to 0.28).",
+      "text": "With quartiles as cut-offs, the mean score is 0.41 points higher among adults with low incomes than among adults with high incomes (95 per cent interval 0.28 to 0.54). With z-scores, the difference is 0.20 (0.12 to 0.28).",
       "kind": "number",
       "support": [
         {
@@ -656,8 +656,8 @@
         }
       ],
       "basis": "computed",
-      "note": "Low: below 1.3 times the poverty line. High: at least 3.5 times. The intervals come from a jackknife that leaves out one of the 31 sampled areas at a time and calculates the cut-offs again each time (second_route.R).",
-      "checked": "2026-12-25"
+      "note": "Low: below 1.3 times the poverty line. High: at least 3.5 times. The intervals come from a jackknife that leaves out one of the 31 sampled areas at a time, as in the practice.",
+      "checked": "2026-12-26"
     },
     {
       "id": "C51",
@@ -679,7 +679,7 @@
     },
     {
       "id": "C52",
-      "text": "For the results of the tasks, the standard errors that respect the survey design are 0.053 for the income gap with clinical limits, 0.070 for the income gap at equal age, 0.036 and 0.031 for the difference between women and men with shared and with separate cut-offs, and 0.059 for the income gap with separate cut-offs. They have 16 degrees of freedom.",
+      "text": "If the cut-offs are calculated anew in each round of the jackknife, the interval of the income gap runs from 0.27 to 0.54 points in place of 0.28 to 0.54.",
       "kind": "number",
       "support": [
         {
@@ -688,8 +688,8 @@
         }
       ],
       "basis": "computed",
-      "note": "Jackknife as in C50. 31 sampled areas minus 15 strata leave 16 degrees of freedom.",
-      "checked": "2026-12-25"
+      "note": "Calculated in second_route.R with matrices in base R. 31 sampled areas minus 15 strata leave 16 degrees of freedom. With separate cut-offs for women and men, the repeated calculation gives a narrower interval for the difference between the sexes (−0.06 to 0.07 in place of −0.08 to 0.09), because each new pair of cut-offs brings both means back to about 1.25.",
+      "checked": "2026-12-26"
     },
     {
       "id": "C53",

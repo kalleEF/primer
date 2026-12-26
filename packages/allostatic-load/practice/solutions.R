@@ -41,11 +41,25 @@ cells[ages, on = "age_group", share := i.share]
 same_age <- cells[, .(score = sum(share * mean)), keyby = income]
 same_age
 
-# Gap between low and high incomes, and half the width of its 95 per cent interval: the critical
-# value of the t distribution times the standard error
+# Gap between low and high incomes
 gap_same_age <- same_age[income == "low", score] - same_age[income == "high", score]
-margin <- qt(0.975, df = 16) * 0.070
-c(gap = gap_same_age, lower = gap_same_age - margin, upper = gap_same_age + margin)
+
+# The same steps as a function of the weights w, for the jackknife. data.table() makes a copy.
+same_age_gap <- function(w, data) {
+  one <- data.table(data)[, w := w][!is.na(income)]
+  shares <- one[, .(share = sum(w)), keyby = age_group]
+  means <- one[, .(mean = sum(w * score) / sum(w)), keyby = .(income, age_group)]
+
+  # The shares have to add up to 1. Then the weighted mean of each income group, and the gap.
+  means[shares, on = "age_group", share := i.share / sum(shares$share)]
+  result <- means[, .(score = sum(share * mean)), keyby = income]
+  result[income == "low", score] - result[income == "high", score]
+}
+
+# The 95 per cent interval. The sets of weights are built again, because the table scores has the
+# age group now.
+interval_same_age <- confint(withReplicates(sets_of_weights(scores), same_age_gap), df = 16)
+c(gap = gap_same_age, lower = interval_same_age[[1]], upper = interval_same_age[[2]])
 
 ## ---- own-cutoffs ----
 # Share of the population within each biomarker and sex: the count starts again for the men
@@ -60,23 +74,21 @@ long[cutoffs_sex, on = .(marker, sex), cutoff_sex := i.cutoff_sex]
 own_scores <- long[, .(own = sum(risk >= cutoff_sex)), by = person]
 scores[own_scores, on = "person", own := i.own]
 
-# Women and men with both kinds of cut-offs
-by_sex <- scores[, .(
-  shared = sum(sample_weight * score) / sum(sample_weight),
-  own = sum(sample_weight * own) / sum(sample_weight)
-), keyby = sex]
-by_sex
+# Three differences as a function of the weights: women minus men with shared and with own cut-offs,
+# then low minus high incomes with own cut-offs
+three_gaps <- function(w, data) {
+  # c() joins the three numbers and gives them names
+  c(
+    sexes_shared = average(w, data, "score", data$sex == "female") -
+      average(w, data, "score", data$sex == "male"),
+    # The same with the cut-offs of each sex
+    sexes_own = average(w, data, "own", data$sex == "female") -
+      average(w, data, "own", data$sex == "male"),
+    incomes_own = average(w, data, "own", data$income == "low") -
+      average(w, data, "own", data$income == "high")
+  )
+}
 
-# Three differences: women minus men with shared and with own cut-offs, and low minus high
-# incomes with own cut-offs
-sex_shared <- by_sex[sex == "female", shared] - by_sex[sex == "male", shared]
-sex_own <- by_sex[sex == "female", own] - by_sex[sex == "male", own]
-income_own <- scores[income == "low", sum(sample_weight * own) / sum(sample_weight)] -
-  scores[income == "high", sum(sample_weight * own) / sum(sample_weight)]
-
-# With half the width of each interval, as in the last task
-data.table(
-  comparison = c("sexes, shared", "sexes, own", "incomes, own"),
-  difference = c(sex_shared, sex_own, income_own),
-  margin = qt(0.975, df = 16) * c(0.036, 0.031, 0.059)
-)
+# With their 95 per cent intervals. scores has a new column, so the sets of weights are built again.
+gaps <- withReplicates(sets_of_weights(scores), three_gaps)
+cbind(difference = coef(gaps), confint(gaps, df = 16))

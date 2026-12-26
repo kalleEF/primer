@@ -4,11 +4,10 @@
 # leave out one sampled area at a time, give its share to the other areas of the same stratum,
 # repeat the whole calculation, and see how much the result moves. The cut-offs are part of this,
 # because they come from the same data. This respects the survey design, because people from the
-# same area enter and leave together.
+# same area enter and leave together. The practice treats the cut-offs as known, so its intervals
+# differ a little.
 # To use it for your own survey, adapt the name of the file, the columns in `markers`, the limits,
-# the groups `income` and `age_group`, and the columns stratum, cluster and sample_weight. A survey
-# without areas needs another way of drawing the replicates, for example leaving out groups of
-# people.
+# the groups `income` and `age_group`, and the columns stratum, cluster and sample_weight.
 # The end of this file shows how the data file was made.
 library(data.table)
 
@@ -96,52 +95,83 @@ estimates <- function(weight) {
     incomes_men = mean_of(shared, weight, low & !women) - mean_of(shared, weight, high & !women)
   )
 }
-estimate <- estimates(adults$sample_weight)
 
-# Sampled areas: clusters within strata
+# Sampled areas: clusters within strata. Degrees of freedom: areas minus strata.
 areas <- unique(adults[, c("stratum", "cluster")])
-variance <- 0
-for (i in seq_len(nrow(areas))) {
-  same_stratum <- adults$stratum == areas$stratum[i]
-  left_out <- same_stratum & adults$cluster == areas$cluster[i]
-  number <- sum(areas$stratum == areas$stratum[i])
+freedom <- nrow(areas) - length(unique(areas$stratum))
 
-  # Weights without this area. The rest of the stratum takes over its share.
-  weight <- adults$sample_weight
-  weight[same_stratum] <- weight[same_stratum] * number / (number - 1)
-  weight[left_out] <- 0
-  variance <- variance + (number - 1) / number * (estimates(weight) - estimate)^2
+# The jackknife for any function that starts from the weights
+jackknife <- function(calculate) {
+  estimate <- calculate(adults$sample_weight)
+  variance <- 0
+  for (i in seq_len(nrow(areas))) {
+    same_stratum <- adults$stratum == areas$stratum[i]
+    left_out <- same_stratum & adults$cluster == areas$cluster[i]
+    number <- sum(areas$stratum == areas$stratum[i])
+
+    # Weights without this area. The rest of the stratum takes over its share.
+    weight <- adults$sample_weight
+    weight[same_stratum] <- weight[same_stratum] * number / (number - 1)
+    weight[left_out] <- 0
+    variance <- variance + (number - 1) / number * (calculate(weight) - estimate)^2
+  }
+
+  # Standard errors and 95 per cent intervals
+  standard_error <- sqrt(variance)
+  data.table(result = names(estimate), estimate = estimate, standard_error = standard_error,
+    lower = estimate - qt(0.975, freedom) * standard_error,
+    upper = estimate + qt(0.975, freedom) * standard_error)
 }
 
-# Degrees of freedom: sampled areas minus strata
-freedom <- nrow(areas) - length(unique(areas$stratum))
-standard_error <- sqrt(variance)
-
-# Standard errors and 95 per cent intervals
-uncertainty <- data.table(
-  result = names(estimate),
-  estimate = estimate,
-  standard_error = standard_error,
-  lower = estimate - qt(0.975, freedom) * standard_error,
-  upper = estimate + qt(0.975, freedom) * standard_error
-)
+# With cut-offs that are calculated anew in each round
+uncertainty <- jackknife(estimates)
 uncertainty
+
+# With the cut-offs of all people as known values, as in the practice
+everyone <- rep(TRUE, nrow(risk))
+shared_points <- points(adults$sample_weight, everyone)
+own_points <- ifelse(women, points(adults$sample_weight, women),
+  points(adults$sample_weight, !women))
+
+# The gap between low and high incomes with the ages of the population, and the other differences
+known_cutoffs <- function(weight) {
+  standard <- weight
+  for (i in 1:3) for (a in 1:3) {
+    cell <- known & income == i & age_group == a
+    share <- sum(weight[known & age_group == a]) / sum(weight[known])
+    standard[cell] <- weight[cell] / sum(weight[cell]) * share
+  }
+
+  # A function for each comparison of two groups
+  between <- function(x, w, one, two) mean_of(x, w, one) - mean_of(x, w, two)
+
+  # Low minus high incomes, then women minus men, then low minus high with own cut-offs
+  c(gap = between(shared_points, weight, low, high),
+    gap_same_age = between(shared_points, standard, low, high),
+    sexes_shared = between(shared_points, weight, women, !women),
+    sexes_own = between(own_points, weight, women, !women),
+    incomes_own = between(own_points, weight, low, high))
+}
+as_in_practice <- jackknife(known_cutoffs)
+as_in_practice
 
 # One row for each check of tasks.json
 results <- data.table(
-  task = rep(c("clinical-limits", "same-age", "own-cutoffs"), c(2, 2, 3)),
+  task = rep(c("clinical-limits", "same-age", "own-cutoffs"), c(2, 3, 3)),
   # The labels of the checks, task by task
   check = c(
     "Mean score", "Gap between low and high incomes",
-    "Low incomes, same ages", "Gap at the same age",
+    "Low incomes, same ages", "Gap at the same age", "Upper limit of the interval",
     "Women minus men, shared cut-offs", "Women minus men, own cut-offs",
     "Low minus high incomes, own cut-offs"
   ),
   # The values in the same order
-  value = unname(estimate[c(
-    "mean_clinical", "gap_clinical", "low_same_age", "gap_same_age",
-    "sexes_shared", "sexes_own", "incomes_own"
-  )])
+  value = c(
+    uncertainty[match(c("mean_clinical", "gap_clinical", "low_same_age", "gap_same_age"),
+      result), estimate],
+    as_in_practice[result == "gap_same_age", upper],
+    uncertainty[match(c("sexes_shared", "sexes_own", "incomes_own"), result), estimate]
+  )
 )
 results
 

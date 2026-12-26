@@ -57,6 +57,8 @@ The objects follow each other: `people`, `adults`, `long`, `cutoffs`, `scores`. 
 - **The mean with clinical limits is 1.66.** HDL counts on the wrong side. With 0.86 or 1.86, nobody or everybody has a point for HDL, because `risk` was compared in place of `value`.
 - **The gap at the same age stays at 0.41.** The old scores were compared. The result has to come from `same_age`.
 - **The difference between the sexes stays at 0.08.** The share was calculated for each biomarker only, or `high` was added up again. With 0.11 (and 0.36 for the incomes), the tables were joined by biomarker only.
+- **What is the jackknife?** Leave out one of the 31 areas, let the others of its stratum take over its weight, and calculate the gap again. If it hardly changes, it depends little on the choice of the areas. `withReplicates()` hands over new weights in each round, so the function has to start from the weights.
+- **The interval in the task differs from the one in `second_route.R`.** The practice treats the cut-offs as known, the other file calculates them anew each time {C52}. For the income gap, the difference is 0.01.
 - **Both differences with own cut-offs are `NA`.** With `by = sex` alone, the count runs through all five biomarkers together, and three of them get no cut-off.
 - **`object 'clinical' not found`** in the first task: a blank is still open, so the column does not exist yet. `unexpected input` usually points to a blank.
 - **Why weights everywhere?** Without them, groups that were sampled more often count too much. The gap between low and high incomes would be 0.38 in place of 0.41. The mean score hardly moves (1.30 in place of 1.29), because the rule fixes it.

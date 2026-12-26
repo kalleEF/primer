@@ -35,6 +35,10 @@ All four are secondary outcomes. They can be high because of stress, and also be
 
 ## From values to a score {#score}
 
+:::skip
+Skip this section if you can give eight people a score from five biomarkers, with the riskiest quarter as cut-off.
+:::
+
 [The first score used ten measures, four of them primary mediators.]{C7} [For each measure, the quarter of the sample with the highest risk gets one point, and the points are added up.]{C8} Eight invented adults and five biomarkers show how it works. A quarter of eight is two, so the two worst values of each row count (in bold). Finn's column is left for you. For HDL cholesterol, low values are the risk.
 
 | | Ana | Ben | Carla | Dan | Eva | Finn | Greta | Hugo | [Clinical limit]{C32 C33 C34} |
@@ -79,6 +83,10 @@ With quartiles he has 1 point, for HbA1c. With clinical limits he has 2, for HbA
 :::
 
 ## What each rule can compare {#rules}
+
+:::skip
+Skip this section if you can say why quartiles cannot compare two surveys, and which rule can.
+:::
 
 | Rule | Choose it to compare | Strength | Weakness |
 | :-- | :-- | :-- | :-- |

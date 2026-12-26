@@ -42,7 +42,7 @@ for (marker in markers) {
   # One point for each value from the cut-off on
   dt[dt[[marker]] >= cutoff, score := score + 1]
 }
-# Mean scores. Equal age: add age groups to keyby. Intervals: second_route.R
+# Mean scores. Equal age: add age groups to keyby. Intervals: see the practice
 means <- dt[, .(score = sum(weight * score) / sum(weight)), keyby = group]
 means
 ```

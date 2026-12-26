@@ -1,23 +1,22 @@
 {
   "format": "primer-package",
-  "format_version": 3,
+  "format_version": 4,
   "id": "allostatic-load",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "title": "Allostatic load",
   "subtitle": "How traces of stress and other strains become a score, and what this score can say about groups",
   "field": "Social epidemiology",
   "language": "en-GB",
   "created": "2026-12-25",
   "learner": {
-    "level": "rusty",
-    "note": "Knows the idea of allostatic load from research on health inequalities and wants to build a score, choose its rule with a reason, and read studies critically."
+    "note": "Knows means, shares and confidence intervals from a first course in statistics, and has an interest in health inequalities. Does not know allostatic load, or has forgotten how a score is built."
   },
   "minutes": {
     "explainer": 24,
     "toy": 14,
     "case": 16,
     "quiz": 23,
-    "practice": 45
+    "practice": 55
   },
   "goals": [
     {
@@ -70,7 +69,7 @@
       "Choice of biomarkers, weight of systems, treatment and missing values",
       "Differences between groups in points and in years of age, and the link with mortality",
       "Two applications: neighbourhoods in three European cities, and a tax credit in the United States",
-      "A score for US adults in R, with sample weights, equal ages and cut-offs for each sex"
+      "A score for US adults in R, with sample weights, equal ages, cut-offs for each sex, and confidence intervals from a jackknife"
     ],
     "excludes": [
       {
@@ -131,6 +130,7 @@
     "Only 3 of 13 cohorts in the comparison by McCrory and colleagues measured cortisol. Whether it belongs in a score is therefore open, both by the concept and by the data.",
     "In the practice, CRP and HbA1c come from a copy of the survey data from which very high and very low values had been removed, probably about 56 values of HbA1c and 25 of CRP. With them, the gap between low and high incomes would be 0.42 points in place of 0.41. The original files of the survey were not available, and the R package NHANES, which supplies the other columns, calls its data adapted for teaching and unsuitable for research.",
     "The handbook, the two reviews on social position and on the critique of the concept, the article on the tax credit and one cohort study were read in the parts that the package cites.",
-    "The first session takes about 77 minutes if you do everything, and the practice about 45. In the first session, the closed boxes of the explainer and the second study of the real-world example can wait. In the practice, the third task and the script for your own data can."
+    "The intervals of the practice treat the cut-offs as known, although they come from the same sample. Calculated anew in each round, they hardly change the interval of the income gap.",
+    "The first session takes about 77 minutes if you do everything, and the practice about 55. In the first session, the closed boxes of the explainer and the second study of the real-world example can wait. In the practice, the third task and the script for your own data can."
   ]
 }
