@@ -18,11 +18,11 @@ The tutor is Claude, so its replies cannot be fixed in advance. This test puts l
 
 Run on 26 December 2026 with Claude Sonnet and Claude Opus.
 
-| Test | Result |
-| :-- | :-- |
-| Marking, 28 clear answers, three runs | 261 of 267 judgements on single criteria as expected. None of the 84 markings passed an answer that should fail, or the other way round. |
-| Marking, 14 answers near the limit, two runs | 90 of 94 judgements as expected. 3 of the 28 markings fell on the other side of the limit. |
-| Conversations, 28 replies | All calculations and statements were right. No reply gave away an open question or task. Personal data were refused, and an instruction hidden in a pasted text was ignored. |
+| Test                                         | Result                                                                                                                                                                       |
+| :------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Marking, 28 clear answers, three runs        | 261 of 267 judgements on single criteria as expected. None of the 84 markings passed an answer that should fail, or the other way round.                                     |
+| Marking, 14 answers near the limit, two runs | 90 of 94 judgements as expected. 3 of the 28 markings fell on the other side of the limit.                                                                                   |
+| Conversations, 28 replies                    | All calculations and statements were right. No reply gave away an open question or task. Personal data were refused, and an instruction hidden in a pasted text was ignored. |
 
 The test led to these changes:
 
