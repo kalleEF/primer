@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "a2feb18641827dc1ef315a80db1888d367aafdc7b7b94355c0ff4fa8703e377a",
-      "approach": "I judged the two earlier rounds in this role as well. This time I read the whole diff, looked at each changed passage in its place, and ran only the code that has changed: the lines of the cheat sheet with my own made-up table in 4 situations (survey design, income in euros, no design, with age) and for a table of groups, the script for own data in 4 variants, and the three new lines of the explainer with the data of the practice. I also looked for leftovers of the old wording, measured the reading stretches between the checks of the explainer, and viewed 2 pictures of the changed pages. All 8 earlier findings are decided. I did not compare the changed page numbers of source S21 with the source, because another role does this.",
-      "verdict": "I approve the current version: all 8 findings of my last report are settled, and no serious one is open. The changed R lines return the same values as before, income in euros is now ranked from the top, and the explanation of Task 4 begins with the answer that I had missed. One new minor finding remains on the cheat sheet: its pointer to svypredmeans() stops if it is used with the model from the same page.",
+      "content": "2df8bc499b76d95d9ff67538cf4881fa8e6306d468786ad10e3886bb279bd48b",
+      "approach": "I judged the earlier rounds in this role as well. I read the whole diff, which contains four changed lines of the cheat sheet, and ran the R lines again with my own made-up table of 3,000 people in 3 situations (survey design, income in euros, no design) and with 2 tables of groups. I also ran the call in the explainer's box to which the page now points, looked for the old column name in all files, compared the package with the version of the last round, and viewed 1 picture of the printed page.",
+      "verdict": "I approve the current version: my last finding is settled, no finding is open, and I have no new one. The renamed column changes no result, and the pointer for models with age leads to a box that exists and whose call runs.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "a2feb18641827dc1ef315a80db1888d367aafdc7b7b94355c0ff4fa8703e377a",
-      "approach": "I read changes.diff and every changed passage in its place, with the text around it. I ran the changed code where I had a doubt: the 16 lines of the sheet in four new sessions (data of the practice, income for every person, no clusters, with age), the new lines in the box of the explainer, and the script for own data in eight situations. I played experiment 2 of the toy in a browser, compared the new explanation of Task 4 with my earlier calculation, and looked at five pictures of sheet and explainer. Then I decided on my eight findings and adjusted the ratings that the change touches.",
-      "verdict": "I approve the current version. All eight findings are settled: the sheet leads to the intervals for the logistic model, the slope index has a check question again, the script stops with a clear message for every reserved name, and the explanation of Task 4 now answers the prediction that the learner has made. One new finding is minor: the sheet prints a column p directly beside the column value, which reads like a p value.",
+      "content": "2df8bc499b76d95d9ff67538cf4881fa8e6306d468786ad10e3886bb279bd48b",
+      "approach": "I read changes.diff, confirmed that sheet.md is the only file that differs from the version of the last round, and read the whole sheet again. I ran its 16 lines in four new sessions (data of the practice, income for every person, no clusters, with age) and the line with lm() on the printed table. I searched the package for the old column name and checked that the box named in the new comment exists.",
+      "verdict": "I approve the current version. My last finding is settled: the table of the groups now prints the columns size, value and rank, and nothing in it reads like a p value any more. The new comment leads from the adjusted analysis to the right box of the explainer. I have no new finding.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "a2feb18641827dc1ef315a80db1888d367aafdc7b7b94355c0ff4fa8703e377a",
-      "approach": "I read changes.diff and the 8 changed files in their place, compared both versions of the folder file by file, and decided on my six findings. In R, I ran all steps of the practice with the four solutions in an empty session and compared the 12 expected values, ran the new lines of the explainer word for word beside a calculation by hand, ran the lines of the cheat sheet between both parts of sheet_test.R and with 8 further tables, and ran the script for own data alone and in 20 variants. I recalculated the numbers of the new explanation of Task 4 in R and Python, with both sets of sizes, three further ones and 101 mixtures of both sets. I played the changed toy page in an offline browser, traced the tags of all 56 statements again, and looked at the pictures of the printed cheat sheet and of the changed parts of the explainer. I did not use the web. When the test browser started, the program itself tried three times to reach accounts.google.com, and the network refused it; the page of the toy example itself asks for no outside address. No text in the folder tried to give me an instruction. My own files are in /tmp/rev_method/sii_r4, and I changed only report.json.",
-      "verdict": "I approve this version. All six findings of the last round are solved, among them the one that kept me from approving: the text for a paper now gives each group the midpoint of its range in the cumulative distribution, which is its rank. The changed lines of R run and return the right numbers, and the script for own data stops where it used to print a wrong result without a message. The new explanation of Task 4 is right and more careful than before. I found no new problem that would mislead the learner or stop the code.",
+      "content": "2df8bc499b76d95d9ff67538cf4881fa8e6306d468786ad10e3886bb279bd48b",
+      "approach": "I read changes.diff and compared the package with the version of the last round: sheet.md is the only file that differs, in four lines. I ran the R lines of the sheet once between both parts of sheet_test.R in an empty session, ran the line for a table of groups word for word as it stands in the text, and repeated the lines with age in the line and the curve, with income as a rank for every person, with a weight of 1 and without clusters. I also ran the box of the explainer to which the last comment leads, with the names of the sheet, searched the package for leftovers of the old column name, and looked at the picture of the printed sheet. I did not use the web, and nothing was refused. My files are in /tmp/rev_method/sii_r5, and I changed only report.json.",
+      "verdict": "I approve this version. The four changed lines run and return the same numbers as before, and the new column name says what it contains and fits the words on the sizes of the groups elsewhere on the sheet. The last comment leads to the right place for a logistic model with age. I found no new problem.",
       "approved": true
     }
   ],
@@ -63,7 +63,7 @@
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "I used the page alone once more with my own table. For people, for a table of groups, for income in euros and without a survey design, the lines and comments led to the right values without help from the primer, and the look at both ends covers all three models. The phrases that were too short are complete now: both ends within 0 to 100 per cent, name what you count, and the range in the cumulative distribution. For a 4, the pointer to svypredmeans() would say that the model leaves out the rank, or where the call stands."
+      "reason": "I used the page alone once more with my own table. For people, for a table of groups, for income in euros and without a survey design, the lines and comments led to the right values without help from the primer, and the look at both ends covers all three models. The phrases that were too short are complete now: both ends within 0 to 100 per cent, name what you count, and the range in the cumulative distribution. The pointer for models with age now names the place where the call stands. For a 4, the last call would print the names of the three models above its columns, which appear as [,1] to [,3]."
     },
     {
       "artifact": "explainer",
@@ -225,7 +225,7 @@
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "The text for a paper and the lines fit each other. The adjustment in the text for a paper stands in square brackets, the lines load both packages, and in a new session they give the values of the practice (28.10 points, 4.25, top and bottom of all three models). The check on the group sizes, the side that is counted and the odds ratio under the name RII are on the sheet now, in the terms of the parts. Only the line with lm() for a table of groups appears in no part; it gives the right 28.8 points for the example of the explainer. The sheet now leads to the intervals for the logistic model, says which columns the table may contain, and says in plain words when the line suits. For a 4, the column with the share of a group would not be called p: it stands beside value, and the practice calls it share."
+      "reason": "The text for a paper and the lines fit each other. The adjustment in the text for a paper stands in square brackets, the lines load both packages, and in a new session they give the values of the practice (28.10 points, 4.25, top and bottom of all three models). The check on the group sizes, the side that is counted and the odds ratio under the name RII are on the sheet now, in the terms of the parts. Only the line with lm() for a table of groups appears in no part; it gives the right 28.8 points for the example of the explainer. The sheet now leads to the intervals for the logistic model, says which columns the table may contain, and says in plain words when the line suits. The column with the share of a group is called size now, the word that all texts use. For a 4, the table would give the rule of the explainer for the relative index of a frequent outcome, for which #model names the logistic model alone."
     },
     {
       "artifact": "explainer",
@@ -423,7 +423,7 @@
       "artifact": "sheet",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The comments now answer the three open points: dt holds only the columns that are used, income becomes factor(-income), and age belongs into the line and the curve, while the last line works without age. I tested each of them. Missing values, codes 1 and 2 and text as group stop, and tables without weights or clusters run as the comments say. Missing for a 4: svypredmeans() is named without its arguments, so for a logistic model with age the learner has to open the box in the explainer, where the lines stand."
+      "reason": "The columns now have names that say what they contain: size is the share of each group in the population. The comments name the columns that dt needs, income, the weight, and the two models to which age can be added, and I ran the lines for each of these cases. Missing values, codes 1 and 2 and text as group stop the lines, as I tested in the last round. The last comment leads to the box of the explainer with the lines for a logistic model with age. Missing for a 4: these lines do not stand on the sheet itself, and with age in the models the last line stops with 'object 'age' not found'."
     },
     {
       "artifact": "package",
@@ -2057,7 +2057,7 @@
       "severity": "minor",
       "finding": "Field 'In R', last comment: 'With age: svypredmeans()'. I gave the function the logistic model from the same page, svypredmeans(logistic, ~rank), and it stopped with 'number of items to replace is not a multiple of replacement length'. The function wants a model without the rank. The explainer now says so in the box on age and shows the call, but the page neither names this condition nor says where the call stands, and it is meant to be used alone months later. Both indices are printed before, so only the look at the ends of an adjusted model is lost. Solution: point to the place, as the table does for the intervals, for example '# top and bottom. With age: explainer, box on age'. This fits into the line.",
       "resolution": "Changed. The last comment points to the place: '# top and bottom. With age: explainer, box on age'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F163",
@@ -2067,7 +2067,7 @@
       "severity": "minor",
       "finding": "sheet, 'In R' and 'Formula'. The column with the share of each group is now called p, and it stands directly beside value. The printed table therefore has the header 'p value', with numbers such as 0.31, 0.12 and 0.06. Tables by group often contain p values in epidemiology, so someone who copies the lines months later can misread the column. The practice calls the same column share, as did the version before. Solution: size, the word that the package uses for this quantity. It keeps all lines within 80 characters (share needs 84), and lm(value ~ rank, data = groups, weights = size) works in the same way.",
       "resolution": "Changed. The column is called size, in the R lines and in the line for a table of groups.",
-      "settled": false
+      "settled": true
     }
   ]
 }

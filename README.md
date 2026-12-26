@@ -15,6 +15,7 @@ A tutor in the program answers questions about the page you are reading. A prime
 | :-- | :-- | :-- |
 | The concentration index | Health and income in the US survey NHANES, 2009 to 2012 | rineq |
 | Indices of area deprivation | Indicators of the German index GISD for 400 districts | none |
+| Slope and relative index of inequality | Smoking by education in NHANES, 2009 to 2012 | survey |
 | Allostatic load | Biomarkers in NHANES, 2009 to 2010 | none |
 | G-computation | Smoking cessation and weight in the US cohort NHEFS | none |
 | Fixed effects regression | Traffic deaths in 48 US states, 1982 to 1988 | fixest, nlme |
