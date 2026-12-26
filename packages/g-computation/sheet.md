@@ -4,15 +4,15 @@ What would the average outcome be if everyone were exposed, and what if nobody w
 
 ## You need
 
-One row per person with the outcome, the exposure and all confounders. [At every level of the confounders, there have to be people with and without the exposure.]{C17}
+One row per person with the outcome, the exposure and all confounders, and a model of the outcome. [At every level of the confounders, there have to be people with and without the exposure.]{C17}
 
 ## You get
 
-The average outcome or risk in both worlds, [for everyone, for the exposed or for the unexposed]{C4}. From the two averages, you can form a difference, a ratio or an odds ratio.
+The average outcome or risk in both worlds, [for everyone (ATE), for the exposed (ATT) or for the unexposed (ATU)]{C4}, and from both a difference, a ratio or an odds ratio.
 
 ## Another method
 
-[Inverse probability weighting models who is exposed. A large difference between both results is a warning.]{C21} [Doubly robust methods combine the two models.]{C22} [If confounders change over time and depend on earlier exposure, ordinary regression cannot handle them]{C23}, and neither can these four steps. Such data need an extension, the parametric g-formula.
+[Inverse probability weighting models who is exposed. A large difference between both results is a warning.]{C21} [Doubly robust methods combine the two models and need only one of them to be right.]{C22} [Ordinary regression fails if confounders change over time and depend on earlier exposure]{C23}, and so do these four steps. Such data need the g-formula for exposures that change over time.
 
 ## Formula
 
@@ -23,7 +23,8 @@ $\hat{E}[Y^{a}]$ is the average outcome if all have the exposure $a$. $\hat{m}(a
 ## In R
 
 ```r
-# dt: one row per person, nothing missing. Outcome and exposure are 0 or 1
+# dt: data.table, nothing missing. Exposure and outcome are 0 or 1. For an
+# outcome in numbers, write gaussian in place of binomial
 # 1. Model with all confounders (here age, sex), plausible curves and products
 model <- glm(outcome ~ exposure * age + I(age^2) + sex, binomial, data = dt)
 # 2. Two copies of the data: everybody exposed, nobody exposed
@@ -32,17 +33,17 @@ none_exposed <- copy(dt)[, exposure := 0]
 # 3. Each person's risk in both worlds
 dt[, risk_1 := predict(model, all_exposed, type = "response")]
 dt[, risk_0 := predict(model, none_exposed, type = "response")]
-# 4. Average: everyone, then exposed (1) and unexposed (0) people
-everyone <- dt[, .(risk_1 = mean(risk_1), risk_0 = mean(risk_0))]
-groups <- dt[, .(risk_1 = mean(risk_1), risk_0 = mean(risk_0)), by = exposure]
-everyone
-groups
-# Interval: repeat all four steps in 1,000 samples drawn with replacement
+# 4. Average and compare. For the exposed only: dt[exposure == 1, .(...)]
+effect <- dt[, .(risk_1 = mean(risk_1), risk_0 = mean(risk_0))]
+effect[, `:=`(difference = risk_1 - risk_0, ratio = risk_1 / risk_0)]
+effect[]
+# Interval: repeat all steps in 1,000 samples drawn with replacement, or use
+# avg_comparisons(model, variables = "exposure") of the package marginaleffects
 ```
 
 ## Reading the result
 
-Name both averages and the people they stand for. [The difference counts the cases that are due to the exposure, the ratio says how many times higher the risk is.]{C48} [If the exposure has an effect, the odds ratio from the two averages (marginal) lies closer to 1 than the one from the coefficient of a logistic model (conditional)]{C14}, also without confounding. [Both averages show an effect only if no confounder is missing, the exposure is well defined and the model is right.]{C16}
+Name both averages and the people they stand for. [The difference counts the cases that are due to the exposure, the ratio says how many times higher the risk is.]{C48} [It is an effect only if no confounder is missing, the exposure is well defined and the model is right.]{C16} In a logistic model without products, the coefficient gives the odds ratio among similar people (conditional). [The one from the two averages (marginal) lies closer to 1]{C14}, also without confounding. With a product, as above, the coefficient belongs to people whose confounder is 0.
 
 ## Typical mistakes
 
@@ -54,8 +55,8 @@ Name both averages and the people they stand for. [The difference counts the cas
 
 ## In a paper
 
-We estimated the risk of the outcome with and without the exposure by g-computation. A logistic model contained the exposure, sex, age with a square, and the product of exposure and age. We predicted both risks for each person and averaged them over all participants. The 95 per cent confidence intervals come from 1,000 bootstrap samples, each with all steps. In a second analysis, we used inverse probability weighting.
+By g-computation, we estimated the risk of the outcome with and without the exposure, their difference and their ratio. A logistic model contained the exposure, sex, age, age squared, and the product of exposure and age. We assume that sex and age cover all confounding. We predicted both risks for each person and averaged them over all participants. The 95 per cent confidence intervals come from 1,000 bootstrap samples, each repeating all steps. In a second analysis, we used inverse probability weighting.
 
 ## References
 
-S1 S2 S17
+S1 S2 S7
