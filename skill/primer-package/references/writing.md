@@ -76,7 +76,7 @@ The app shows images from `figures/` across the full width of the text on a whit
 - **In a paper**: the sentences for a methods section, with the choices that a reader has to know. Take the study of the practice or of the real-world example, so that nothing is invented.
 - **References**: the one to four sources that a manuscript would cite for the method.
 
-`practice/sheet_test.R` proves the lines: the first section makes their objects from the data of the practice, the second compares the results with another calculation. Test what the lines are for, such as each version of an index, and the case that is easy to get wrong.
+`practice/sheet_test.R` proves the lines: the first section makes their objects from the data of the practice, the second compares the results with another calculation. Test what the lines are for, such as each version of an index, and the case that is easy to get wrong. Then run every variant that a comment, "You need" or the formula promises, for example a further variable in the model, no weights, or a table of groups. Use a table that also has gaps and columns of its own. If a variant needs more than its comment can say, the comment names the place that explains it.
 
 ## Tutor briefing
 

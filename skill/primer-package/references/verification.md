@@ -48,6 +48,6 @@ Estimate the minutes from the content and round up: 150 words a minute for texts
 
 ## The record
 
-`verification.json` is your list for the repository, with one short entry for each step. `details` contains facts: "58 of 58 statements were compared with the source. Four were reworded, one was removed." `passed_with_notes` applies when something limits the check, for example a statement that rests on an abstract.
+`verification.json` is your list for the repository, with one short entry for each step. Write an entry only after the check has been made, and say what it did not cover. `details` contains facts: "58 of 58 statements were compared with the source. Four were reworded, one was removed." `passed_with_notes` applies when something limits the check, for example a statement that rests on an abstract.
 
 `open_points` in `package.json` is written for the learner: what remains uncertain, why, and what would settle it. Typical entries: a derived value limited by rounding, a debate without agreement, a check that could not run. The reviewers judge them with the package.
