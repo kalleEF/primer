@@ -19,5 +19,5 @@ dt[, rest := rest - mean(rest), by = year]
 results <- data.table(
   quantity = c("slope", "typical change"),
   value = c(coef(model)[["exposure"]], typical),
-  expected = c(coef(dummies)[["exposure"]], coef(dummies)[["exposure"]] * sd(dt$rest))
+  expected = c(coef(dummies)[["exposure"]], sd(dt$rest))
 )
