@@ -46,9 +46,9 @@ In the English example, the groups are areas. The slope index says nothing about
 
 - **women:** the usual error is `cumsum(share)` without `- share / 2`. The rank is then the lower end of the group. An `SII_women` of 0.281 means that `groups` was used in place of `women`.
 - **logistic:** `ends[1]` belongs to rank 0. An index below zero or a ratio of 0.23 means that the order was turned round, 6.2 that `exp_b` was taken.
-- **young-and-old:** without `by = age_group`, the older people are ranked behind all younger ones. The message "Supplied 10 items to be assigned to..." points to a wrong grouping.
-- **group-sizes:** the blank takes the condition for the rows, `age_group == "25 to 44"`. Both tables have the same order of the groups, because `keyby` has sorted them.
-- `svydesign` stops with "Clusters not nested in strata" if `nest = TRUE` is missing. The message "Stratum has only one PSU" names a stratum with a single sampled area. The script for own data contains an option for this case.
+- **young-and-old:** without `by = age_group`, the older people are ranked behind all younger ones, and their ranks lie above 1.
+- **group-sizes:** the blank takes the condition for the rows, `age_group == "25 to 44"`. Without it, R stops with "Supplied 10 items to be assigned to 5 items of column 'share'". Both tables have the same order of the groups, because `keyby` has sorted them.
+- `svydesign` stops with "Clusters not nested in strata" if `nest = TRUE` is missing. The message "has only one PSU at stage 1" names a stratum with a single sampled area. The script for own data contains an option for this case.
 - "non-integer #successes in a binomial glm!" is a warning of `binomial()` with weights. `quasibinomial()` gives the same estimates without it.
 - With own data, most errors come from `my_order`: a group written in another way, or the order from the bottom to the top. The second one turns the sign of the slope index round.
 
