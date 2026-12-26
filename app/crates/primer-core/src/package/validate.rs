@@ -1127,11 +1127,11 @@ fn check_sheet(package: &Package, report: &mut Report) {
     let text = sheet.summary();
     report.problems(SHEET, "", &text.problems);
     report.require(
-        (120..=400).contains(&text.words.main),
+        (120..=450).contains(&text.words.main),
         IssueCode::WordCount,
         SHEET,
         format!(
-            "{} words outside code and references; allowed are 120 to 400.",
+            "{} words outside code and references; allowed are 120 to 450.",
             text.words.main
         ),
     );

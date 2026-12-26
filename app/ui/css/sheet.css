@@ -286,8 +286,8 @@
 
   .cheat-sheet .fields {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    column-gap: 1.6rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.4rem;
   }
 
   .cheat-sheet .fields > div {
@@ -300,13 +300,27 @@
   }
 
   .cheat-sheet .fields > :is([data-field="needs"], [data-field="gives"], [data-field="alternative"]) {
-    grid-column: span 2;
+    grid-column: span 4;
   }
 
-  .cheat-sheet
-    .fields
-    > :is([data-field="formula"], [data-field="reading"], [data-field="mistakes"], [data-field="paper"]) {
-    grid-column: span 3;
+  .cheat-sheet .fields > [data-field="formula"] {
+    grid-column: span 7;
+  }
+
+  .cheat-sheet .fields > [data-field="reading"] {
+    grid-column: span 5;
+  }
+
+  .cheat-sheet .fields > [data-field="code"] {
+    grid-column: span 8;
+  }
+
+  .cheat-sheet .fields > [data-field="mistakes"] {
+    grid-column: span 4;
+  }
+
+  .cheat-sheet .fields > :is([data-field="paper"], [data-field="references"]) {
+    grid-column: span 6;
   }
 
   .cheat-sheet .fields > :is([data-field="question"], [data-field="needs"]) {

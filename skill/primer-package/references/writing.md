@@ -64,7 +64,7 @@ The app shows images from `figures/` across the full width of the text on a whit
 
 ## Cheat sheet
 
-`sheet.md` is the section of this primer on the sheet of its area. The learner opens it months later, in the middle of an analysis or a manuscript, and looks for one thing. Write for this moment: 120 to 400 words in ten fields, and on paper the section fills one page.
+`sheet.md` is the section of this primer on the sheet of its area. The learner opens it months later, in the middle of an analysis or a manuscript, and looks for one thing. Write for this moment: 120 to 450 words in ten fields, and on paper the section fills one page.
 
 - **Nothing new.** Each statement also stands in another part, where it was explained and checked. The sheet shortens it, and a condition that changes the reading stays.
 - **Question, You need, You get** stand side by side with the other methods of the area once its core is complete. Word them so that a reader can choose between methods: what the method answers, one row per what, which scale the result has.

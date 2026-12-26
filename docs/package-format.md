@@ -320,7 +320,7 @@ Ten headings in this order, each with content:
 | `## In a paper` | A model text for the methods section | 700 characters |
 | `## References` | One to four identifiers of sources that were read, such as `S1 S4` | |
 
-- The texts have 120 to 400 words in total. Code, formulas, numbers and identifiers do not count.
+- The texts have 120 to 450 words in total. Code, formulas, numbers and identifiers do not count.
 - The dialect of section 3 applies, without blocks, images and further headings.
 - Supported passages name their statements, as in `[text]{C3}`. The sheet contains at least one, and every statement on it is also used in another part.
 - The first three fields also stand in the table "Which method for which question", which compares all methods of an area. They have to be understandable on their own.

@@ -1855,10 +1855,10 @@ def check_sheet(package: Package, report: Report) -> None:
     for code, message in sheet.text.problems:
         report.add(code, file, message)
     report.require(
-        120 <= sheet.text.words_main <= 400,
+        120 <= sheet.text.words_main <= 450,
         "word-count",
         file,
-        f"{sheet.text.words_main} words outside code and references; allowed are 120 to 400.",
+        f"{sheet.text.words_main} words outside code and references; allowed are 120 to 450.",
     )
     elsewhere = package.taught_elsewhere | set(package.case.claims)
     unknown = [claim for claim in sheet.text.claims if claim not in elsewhere]
