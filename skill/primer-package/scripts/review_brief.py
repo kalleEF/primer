@@ -137,6 +137,13 @@ def words_of(path: Path) -> list[str]:
     return re.findall(r"\S+", text_of(path))
 
 
+def words_in(package: Path) -> int:
+    """Words of a package without the data of the practice. A long table makes every change look small."""
+    data = package / "practice" / "data"
+    files = (path for path in package.rglob("*") if path.is_file() and data not in path.parents)
+    return sum(len(words_of(path)) for path in files)
+
+
 def paragraphs_of(text: str) -> Counter[str]:
     return Counter(part.strip() for part in re.split(r"\n\s*\n", text) if part.strip())
 
@@ -203,8 +210,8 @@ def prepare(
         names = changed_files(before / "content", round_ / "content")
         text = difference(before / "content", round_ / "content", names)
         (target / "changes.diff").write_text(text, encoding="utf-8", newline="\n")
-        words = sum(len(words_of(path)) for path in (round_ / "content").rglob("*") if path.is_file())
-        few = changed_words(before / "content", round_ / "content", names) <= SMALL_CHANGE * words
+        changed = changed_words(before / "content", round_ / "content", names)
+        few = changed <= SMALL_CHANGE * words_in(round_ / "content")
         if few and not options.full:
             statements = report["work"].get("statements", [])
             unread = [entry["id"] for entry in statements if entry["result"] == "not_opened"]
