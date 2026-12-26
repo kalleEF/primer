@@ -23,8 +23,8 @@ $\hat{E}[Y^{a}]$ is the average outcome if all have the exposure $a$. $\hat{m}(a
 ## In R
 
 ```r
-# dt: data.table, nothing missing. Exposure and outcome are 0 or 1. For an
-# outcome in numbers, write gaussian in place of binomial
+# dt: data.table, nothing missing. Exposure and outcome are 0 or 1. An outcome
+# in numbers needs gaussian in place of binomial (no ratio if it can be below 0)
 # 1. Model with all confounders (here age, sex), plausible curves and products
 model <- glm(outcome ~ exposure * age + I(age^2) + sex, binomial, data = dt)
 # 2. Two copies of the data: everybody exposed, nobody exposed
@@ -37,13 +37,13 @@ dt[, risk_0 := predict(model, none_exposed, type = "response")]
 effect <- dt[, .(risk_1 = mean(risk_1), risk_0 = mean(risk_0))]
 effect[, `:=`(difference = risk_1 - risk_0, ratio = risk_1 / risk_0)]
 effect[]
-# Interval: repeat all steps in 1,000 samples drawn with replacement, or use
-# avg_comparisons(model, variables = "exposure") of the package marginaleffects
+# Interval: 1,000 samples, all steps (loop: script for own data, practice), or
+# avg_comparisons(model, variables = "exposure"), marginaleffects (delta method)
 ```
 
 ## Reading the result
 
-Name both averages and the people they stand for. [The difference counts the cases that are due to the exposure, the ratio says how many times higher the risk is.]{C48} [It is an effect only if no confounder is missing, the exposure is well defined and the model is right.]{C16} In a logistic model without products, the coefficient gives the odds ratio among similar people (conditional). [The one from the two averages (marginal) lies closer to 1]{C14}, also without confounding. With a product, as above, the coefficient belongs to people whose confounder is 0.
+Name both averages and the people they stand for. [The difference counts the cases that are due to the exposure, the ratio says how many times higher the risk is.]{C48} [It is an effect only if no confounder is missing, the exposure is well defined and the model is right.]{C16} In a logistic model without products, exp(coefficient) is the odds ratio among similar people (conditional). [The one from the two averages (marginal) lies closer to 1]{C14}, also without confounding. With a product, as above, the coefficient belongs to people whose confounder is 0.
 
 ## Typical mistakes
 
