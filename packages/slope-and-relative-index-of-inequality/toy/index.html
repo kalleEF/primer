@@ -90,6 +90,7 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .challenges .solved strong { color: var(--right); }
 /* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
 .challenges .comment { min-height: 3.1rem; }
+.challenges summary { width: fit-content; color: var(--ink-soft); cursor: pointer; }
 /* Only for screen readers */
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -107,7 +108,8 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .level { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 4 4; }
 .border { fill: var(--ink-soft); stroke: var(--paper); stroke-width: 1.5; }
 .grip { fill: transparent; cursor: ew-resize; touch-action: none; }
-svg .value { fill: var(--ink); font-weight: 600; }
+svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+.verdict { min-height: 1.6rem; margin-top: 0.4rem; color: var(--pen); }
 .inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem 0.8rem; margin-top: 0.6rem; }
 .inputs label { display: grid; align-content: end; gap: 0.15rem; color: var(--ink-soft); font-size: 0.9rem; }
 .inputs input { width: 100%; min-width: 0; }
@@ -130,13 +132,14 @@ svg .value { fill: var(--ink); font-weight: 600; }
 <div class="live" id="live"></div>
 <div class="figures">
   <div class="wide">
-    <h3 id="ranking-title">Smokers in four education groups, in per cent</h3>
+    <h3 id="ranking-title"></h3>
     <svg id="ranking" viewBox="0 0 430 300" role="img"></svg>
-    <div class="group-title">Smokers, per cent of the group</div>
+    <div class="group-title" id="shares-title"></div>
     <div class="inputs" id="shares"></div>
     <div class="group-title">Borders between the groups, per cent of the people</div>
     <div class="inputs borders" id="borders"></div>
     <div class="models" role="radiogroup" aria-label="Model" id="models"></div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
   </div>
 </div>
 <div class="actions" id="tools"></div>
@@ -153,7 +156,7 @@ svg .value { fill: var(--ink); font-weight: 600; }
 globalThis.toyModel = {
   // Four education groups from the highest (1) to the lowest (4): size in per cent of the population
   // (n1 to n4, together 100) and smokers in per cent of the group (y1 to y4). `model` is "line" for
-  // a straight line and "log" for a model on a log scale.
+  // a straight line, "log" for a model on a log scale and "logistic" for a logistic model.
   defaults: { n1: 25, n2: 25, n3: 25, n4: 25, y1: 12, y2: 20, y3: 28, y4: 36, model: "line" },
 
   compute(state) {
@@ -181,23 +184,32 @@ globalThis.toyModel = {
     let top = mean - slope / 2;
     let bottom = mean + slope / 2;
 
-    // Log scale: smoking = exp(a + b * rank), the Poisson model for shares. Newton's method starts
-    // from a flat curve and improves a and b until they stand still.
-    if (state.model === "log") {
-      let a = Math.log(mean), b = 0;
+    // The other two models are curves. Log scale (Poisson): smoking = exp(a + b * rank). Logistic:
+    // smoking = 100 / (1 + exp(-a - b * rank)). Newton's method starts from a flat curve and
+    // improves a and b until they stand still.
+    if (state.model !== "line") {
+      const logistic = state.model === "logistic";
+      const value = (height) => (logistic ? 100 / (1 + Math.exp(-height)) : Math.exp(height));
+      let a = logistic ? Math.log(mean / (100 - mean)) : Math.log(mean), b = 0;
       for (let round = 0; round < 60; round++) {
-        const curve = ranks.map((rank) => Math.exp(a + b * rank));
+        const curve = ranks.map((rank) => value(a + b * rank));
+        // How steeply the curve reacts to a change of a and b
+        const tilt = curve.map((share) => (logistic ? share * (1 - share / 100) : share));
         const g0 = over((group) => smoking[group] - curve[group]);
         const g1 = over((group) => (smoking[group] - curve[group]) * ranks[group]);
-        const h00 = over((group) => curve[group]);
-        const h01 = over((group) => curve[group] * ranks[group]);
-        const h11 = over((group) => curve[group] * ranks[group] ** 2);
+        const h00 = over((group) => tilt[group]);
+        const h01 = over((group) => tilt[group] * ranks[group]);
+        const h11 = over((group) => tilt[group] * ranks[group] ** 2);
         const size = h00 * h11 - h01 ** 2;
-        a += (h11 * g0 - h01 * g1) / size;
-        b += (h00 * g1 - h01 * g0) / size;
+        const stepA = (h11 * g0 - h01 * g1) / size;
+        const stepB = (h00 * g1 - h01 * g0) / size;
+        // A long step is cut short, so that the curve cannot run away
+        const part = Math.min(1, 3 / Math.max(Math.abs(stepA), Math.abs(stepB), 1e-9));
+        a += part * stepA;
+        b += part * stepB;
       }
-      top = Math.exp(a);
-      bottom = Math.exp(a + b);
+      top = value(a);
+      bottom = value(a + b);
     }
 
     return {
@@ -223,11 +235,16 @@ const state4 = (sizes, smoking, model = "line") => ({
 });
 const EQUAL = [25, 25, 25, 25];
 
+/* What the bars show. An experiment can name another outcome. */
+const SMOKING = { title: "Smokers in four education groups, in per cent", field: "Smokers, per cent of the group", people: "smokers" };
+const DISEASE = { title: "A rare disease in four education groups, in per cent", field: "People with the disease, per cent of the group", people: "people with the disease" };
+
 const INTRODUCTION = {
   title: "The figure",
   text: [
     "All adults stand in one line, from the highest education on the left (rank 0) to the lowest on the right (rank 1). Each bar is as wide as its group and as high as its share of smokers. The numbers are invented, and they are those of the explainer.",
-    "The line runs through the middles of the four groups. Its two ends give both indices: the slope index is their difference, the relative index their ratio. Drag a bar up or down, or drag a dot between two bars to change the sizes. The fields below do the same.",
+    "The line runs as close as possible to the middles of the four groups. Its values at rank 0 and rank 1 give both indices: the slope index is their difference, the relative index their ratio. Drag a bar up or down, or drag a dot between two bars to change the sizes. The fields below do the same.",
+    "Try it before you start: turn the shares round, with 36, 28, 20 and 12 per cent. The slope index becomes −32.0 and the relative index 0.20. A report that ranks from the lowest education gives these two numbers for the start values.",
   ],
 };
 
@@ -244,7 +261,7 @@ const EXPERIMENTS = [
     after: { now: state4(EQUAL, [8, 16, 24, 32]), other: state4(EQUAL, [12, 20, 28, 36]), labels: ["After", "Before"] },
     explanation: [
       "The whole line moves down by 4 points, so the distance between its ends stays at 32.0 points. The relative index divides by the end at the top, and this end has fallen from 8.0 to 4.0 per cent. The ratio therefore rises from 5.00 to 9.00.",
-      "Equal gains in points are neutral for the slope index and unequal for the relative index. Equal gains in per cent would do the opposite.",
+      "If every group falls by the same number of points, the slope index stays and the relative index rises. If every group falls by the same percentage, the relative index stays and the slope index falls.",
     ],
   },
   {
@@ -257,8 +274,8 @@ const EXPERIMENTS = [
     before: { now: state4([10, 20, 30, 40], [12, 20, 28, 36]), labels: ["Older"] },
     after: { now: state4([40, 30, 20, 10], [12, 20, 28, 36]), other: state4([10, 20, 30, 40], [12, 20, 28, 36]), labels: ["Younger", "Older"] },
     explanation: [
-      "No group smokes more or less. The slope index is 28.8 points in both generations, because the sizes are mirrored. More people now belong to the groups that smoke rarely, so the mean falls from 28.0 to 20.0 per cent and takes the line with it. The end at the top falls from 13.6 to 5.6, and the relative index doubles from 3.12 to 6.14.",
-      "With other sizes, the slope index changes as well, usually less. Compare the sizes of the groups before you compare two generations or two countries.",
+      "No group smokes more or less. More people now belong to the groups that smoke rarely, so the mean falls from 28.0 to 20.0 per cent and takes the line with it. At the top of the ranking, the line falls from 13.6 to 5.6 per cent, and the relative index doubles from 3.12 to 6.14.",
+      "The slope index is 28.8 points in both generations, because the sizes are mirrored and the shares rise evenly. With 12, 12, 12 and 36 per cent in the groups, it would be 38.4 points in the older and 14.4 in the younger generation. So compare the sizes of the groups before you compare two generations or two countries.",
     ],
   },
   {
@@ -272,33 +289,34 @@ const EXPERIMENTS = [
     before: { now: state4(EQUAL, [12, 20, 28, 36]), labels: ["Country 1"] },
     after: { now: state4(EQUAL, [12, 12, 12, 36]), other: state4(EQUAL, [12, 20, 28, 36]), labels: ["Country 2", "Country 1"] },
     explanation: [
-      "It is 28.8 points. The outer groups pull hardest on the line, and they are the same in both countries. The relative index is even larger, 9.00 against 5.00, because the mean and with it the end at the top is lower.",
+      "It is 28.8 points. The outer groups pull hardest on the line, and they are the same in both countries. The relative index is even larger, 9.00 against 5.00, because the mean is lower, and with it the value at the top of the ranking.",
       "None of the numbers says where the gap lies. In country 2, help for group D would close it. In country 1, the same programme would leave a gap between A, B and C. This is why the values of the groups belong in every report.",
     ],
   },
   {
     title: "A rare outcome",
-    text: "Now the bars show a rare outcome: 1, 2, 4 and 9 per cent.",
+    text: "Now the bars show a rare disease in the same four groups: 1, 2, 4 and 9 per cent.",
     still: "The line is not drawn yet.",
     question: "Which share will the straight line give for the very top of the ranking?",
     options: ["1 per cent, as in group A", "About 0.5 per cent", "Less than 0 per cent"],
     correct: 2,
     button: "Draw the line",
     hide: ["top", "bottom", "SII", "RII"],
-    before: { now: state4(EQUAL, [1, 2, 4, 9]) },
-    after: { now: state4(EQUAL, [1, 2, 4, 9]) },
+    before: { now: state4(EQUAL, [1, 2, 4, 9]), outcome: DISEASE },
+    after: { now: state4(EQUAL, [1, 2, 4, 9]), outcome: DISEASE },
     explanation: [
-      "The line ends at −1.2 per cent. No group can have such a share, and no ratio can be calculated from it. The slope index of 10.4 points still describes the tilt of the line, which misses the bend in the bars.",
-      "Choose \"Log scale\" under the figure. The curve stays above zero: 0.6 per cent at the top, 12.9 at the bottom, a relative index of 19.91. With such a small share at the top, real data would give a wide interval.",
+      "At the top of the ranking, the line stands at −1.2 per cent. No share can be below zero, and no ratio can be calculated from it. The slope index of 10.4 points still describes the tilt of the line, which misses the bend in the bars.",
+      "Choose \"Log scale\" under the figure, and then \"Logistic\". Both curves stay above zero. On the log scale, they run from 0.6 to 12.9 per cent, a relative index of 19.91. The logistic model gives nearly the same (0.6 to 12.5 per cent), because the disease is rare. With such a small share at the top, real data would give a wide interval.",
     ],
   },
 ];
 
-/* Goals for the learner's own trials. `solved` decides, `comment` names the idea, `example` is one solution. */
+/* Goals for the learner's own trials. `solved` decides, `hint` opens on request, `comment` names the idea, `example` is one solution. */
 const CHALLENGES = [
   {
     text: "With the straight line: a slope index above 36 points together with a relative index below 4.",
     solved: (state, values) => state.model === "line" && values.SII > 36 && values.RII > 0 && values.RII < 4,
+    hint: "What happens to the ratio of both ends if the whole line moves up?",
     comment: "This happens if the outcome is frequent. When it becomes more frequent, the gap in points can grow while the ratio shrinks, the reverse of what is typical for a decline.",
     example: state4(EQUAL, [30, 40, 50, 60]),
   },
@@ -306,20 +324,21 @@ const CHALLENGES = [
     text: "A slope index of 0.0, although two groups differ by at least 10 points.",
     solved: (state, values) => Math.abs(values.SII) < 0.05
       && Math.max(state.y1, state.y2, state.y3, state.y4) - Math.min(state.y1, state.y2, state.y3, state.y4) >= 10,
-    comment: "If the middle of the ranking differs from both ends, the pulls on the line cancel. An index of zero says that nothing rises or falls along the ranking overall. It does not say that the groups are equal.",
+    hint: "Which way does the line tilt if both outer groups are high and the groups between them low?",
+    comment: "If the middle of the ranking differs from both ends, the pulls on the line cancel. An index of zero says that nothing rises or falls along the ranking overall. The groups can still differ, so look at their values.",
     example: state4(EQUAL, [20, 10, 10, 20]),
   },
   {
-    text: "Groups of equal size, 12 per cent in group A and 36 in group D as at the start, and with the straight line a slope index above 36.",
-    solved: (state, values) => state.model === "line" && [state.n1, state.n2, state.n3, state.n4].every((size) => size === 25)
-      && state.y1 === 12 && state.y4 === 36 && values.SII > 36,
-    comment: "The outer groups are the same as at the start, and the middle groups make the line steeper. Both indices use every group. A difference or ratio of the outer groups sees only two.",
-    example: state4(EQUAL, [12, 12, 36, 36]),
+    text: "With \"Log scale\": a share above 100 per cent at one end of the ranking.",
+    solved: (state, values) => state.model === "log" && Math.max(values.top, values.bottom) > 100,
+    hint: "The curve rises by the same factor from step to step. For which shares does this lead too far?",
+    comment: "The curve has no upper limit, so it fails if the outcome is frequent. Choose \"Logistic\" for the same bars: this model always stays between 0 and 100 per cent. So look at both ends before you choose a model.",
+    example: state4(EQUAL, [50, 65, 80, 90], "log"),
   },
 ];
 
 /* The state in words. A tick says with which state a challenge was solved. */
-const inWords = (state) => `${[state.y1, state.y2, state.y3, state.y4].map((value) => value.toFixed(0)).join(", ").replace(/, (\d+)$/, " and $1")} per cent`
+const inWords = (state) => `${state.model === "line" ? "" : `"${state.model === "log" ? "Log scale" : "Logistic"}", `}${[state.y1, state.y2, state.y3, state.y4].map((value) => value.toFixed(0)).join(", ").replace(/, (\d+)$/, " and $1")} per cent`
   + ([state.n1, state.n2, state.n3, state.n4].every((size) => size === 25) ? "" : ` in groups of ${[state.n1, state.n2, state.n3, state.n4].map((value) => value.toFixed(0)).join(", ").replace(/, (\d+)$/, " and $1")} per cent`);
 
 /* Formats of the table: per cent and points with one digit, ratios with two */
@@ -330,7 +349,7 @@ const ratio = (value) => (value > 0 ? value.toFixed(2) : "none");
 
 /* Rows of the table: key in the model, name, meaning, format */
 const ROWS = [
-  ["mean", "Mean", "Smokers in the whole population", percent],
+  ["mean", "Mean", "Share in the whole population", percent],
   ["top", "Top of the ranking", "Value of the model at rank 0", percent],
   ["bottom", "Bottom of the ranking", "Value of the model at rank 1", percent],
   ["SII", "Slope index", "Bottom minus top, in points", points],
@@ -369,11 +388,27 @@ function chooseScale(view) {
   scale = { low, high };
 }
 
-/* The model as a path. The curve of the log scale consists of many short pieces. */
+/* The model as a path. The two curves consist of many short pieces. On a log scale the share changes by the
+   same factor from piece to piece, in a logistic model the odds do. */
 function fitted(state) {
   const { top, bottom } = toyModel.compute(state);
   if (state.model === "line") return `M${x(0)} ${y(top)}L${x(1)} ${y(bottom)}`;
-  return Array.from({ length: 41 }, (_, step) => `${step ? "L" : "M"}${x(step / 40)} ${y(top * (bottom / top) ** (step / 40))}`).join("");
+  const odds = (share) => share / (100 - share);
+  const share = (rank) => {
+    if (state.model === "log") return top * (bottom / top) ** rank;
+    const here = odds(top) * (odds(bottom) / odds(top)) ** rank;
+    return (100 * here) / (1 + here);
+  };
+  return Array.from({ length: 41 }, (_, step) => `${step ? "L" : "M"}${x(step / 40)} ${y(share(step / 40))}`).join("");
+}
+
+/* Says whether a share at one end of the ranking is impossible */
+function verdict(state) {
+  const { top, bottom } = toyModel.compute(state);
+  const wrong = [["top", top], ["bottom", bottom]].find(([, share]) => share < 0 || share > 100);
+  if (!wrong) return "";
+  const name = state.model === "line" ? "line" : "curve";
+  return `At the ${wrong[0]} of the ranking, the ${name} stands ${wrong[1] < 0 ? "below 0" : "above 100"} per cent. No share can be so ${wrong[1] < 0 ? "low" : "high"}, so this model does not fit.`;
 }
 
 function drawRanking(view) {
@@ -445,7 +480,11 @@ function drawRanking(view) {
 
   const svg = document.getElementById("ranking");
   svg.replaceChildren(...parts);
-  const words = (state) => `groups of ${sizesOf(state).map((size) => size.toFixed(0)).join(", ")} per cent with ${smokingOf(state).map((value) => value.toFixed(0)).join(", ")} per cent smokers`;
+  const outcome = view.outcome ?? SMOKING;
+  const words = (state) => `groups of ${sizesOf(state).map((size) => size.toFixed(0)).join(", ")} per cent with ${smokingOf(state).map((value) => value.toFixed(0)).join(", ")} per cent ${outcome.people}`;
+  document.getElementById("ranking-title").textContent = outcome.title;
+  document.getElementById("shares-title").textContent = outcome.field;
+  document.getElementById("verdict").textContent = visible ? verdict(now) : "";
   svg.setAttribute("aria-label", `From the highest to the lowest education: ${words(now)}.`
     + (visible ? ` The ${now.model === "line" ? "line" : "curve"} runs from ${percent(results.top)} at rank 0 to ${percent(results.bottom)} at rank 1.` : "")
     + (other ? ` For comparison, ${view.labels[1]}: ${words(other)}.` : ""));
@@ -470,7 +509,7 @@ function drag(event, follow) {
   move(event);
 }
 
-/* Whole numbers from 1 to 90 per cent. Without anybody who smokes, no ratio could be formed. */
+/* Whole numbers from 1 to 90 per cent, because the two curves need shares above 0 and below 100 */
 function setShare(group, value) {
   change({ [`y${group + 1}`]: Math.round(Math.min(90, Math.max(1, value || 1))) });
 }
@@ -488,7 +527,7 @@ function buildControls() {
   const names = ["A, highest", "B", "C", "D, lowest"];
   document.getElementById("shares").replaceChildren(...names.map((name, group) =>
     element("label", {}, name, element("input", {
-      type: "number", min: 1, max: 90, step: 1, "data-group": group, "aria-label": `Smokers in group ${name}, per cent`,
+      type: "number", min: 1, max: 90, step: 1, "data-group": group, "aria-label": `Share in group ${name}, per cent`,
       onchange: (event) => setShare(group, Number(event.target.value)),
     }))));
   document.getElementById("borders").replaceChildren(...[0, 1, 2].map((index) =>
@@ -498,7 +537,7 @@ function buildControls() {
     }))));
   document.getElementById("models").replaceChildren(
     element("span", { style: "font-weight: 600" }, "Model:"),
-    ...[["line", "Straight line"], ["log", "Log scale"]].map(([value, name]) =>
+    ...[["line", "Straight line"], ["log", "Log scale"], ["logistic", "Logistic"]].map(([value, name]) =>
       element("label", {}, element("input", { type: "radio", name: "model", value, onchange: () => changeBoth({ model: value }) }), name)));
   document.getElementById("tools").replaceChildren(
     element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
@@ -726,6 +765,7 @@ function drawTask() {
       element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
       element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
         element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          ...(challenge.hint && !solved[index] ? [element("details", {}, element("summary", {}, "Hint"), challenge.hint)] : []),
           element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
     );
   } else {

@@ -10,7 +10,7 @@ groups <- c("college degree", "some college", "high school", "grades 9 to 11", "
 people$level <- match(people$education, groups)
 
 # Task women: rank from the weights of single people. Everyone in a higher group counts in full,
-# everyone in the own group by half.
+# everyone in the same group by half.
 women <- people[people$sex == "female", ]
 total <- tapply(women$sample_weight, women$level, sum)
 in_front <- outer(1:5, 1:5, function(own, other) (other < own) + (other == own) / 2)

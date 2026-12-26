@@ -58,7 +58,7 @@
     },
     {
       "id": "C4",
-      "text": "In one definition, the relative index of inequality is the ratio of the values that the regression model gives for the two ends of the ranking. It is 1 if there is no gradient.",
+      "text": "In one definition, the relative index of inequality is the ratio of the values that the regression model gives for the two ends of the ranking. It is 1 if there is no gradient. Renard and colleagues call the ratio from a straight line the relative index of Kunst and Mackenbach.",
       "kind": "definition",
       "support": [
         {
@@ -67,7 +67,7 @@
         },
         {
           "source": "S5",
-          "locator": "Methods, equation 2"
+          "locator": "Methods, Population-level inequality indices, with equation 2"
         },
         {
           "source": "S4",
@@ -79,7 +79,7 @@
     },
     {
       "id": "C5",
-      "text": "In another definition, the relative index is the slope index divided by the mean of the outcome. It is 0 if there is no gradient. Wagstaff and colleagues describe this version with reference to Pamuk, and the Scottish public health service uses it with a linear model.",
+      "text": "In another definition, the relative index is the slope index divided by the mean of the outcome. It is 0 if there is no gradient. Wagstaff and colleagues describe this version and name Pamuk as its author. The Scottish public health service uses it with a linear model.",
       "kind": "definition",
       "support": [
         {
@@ -161,12 +161,12 @@
     },
     {
       "id": "C10",
-      "text": "For a yes/no outcome in a cross-sectional study, log-binomial regression and Poisson regression with robust standard errors estimate the ratio of the shares directly. The odds ratio of a logistic model can strongly overestimate this ratio if the outcome is frequent.",
+      "text": "For yes/no outcomes, log-binomial regression and Poisson regression with robust standard errors estimate the ratio of the shares directly. The log-binomial model can fail to converge, above all with a continuous variable. A Poisson model assumes a larger variance than yes/no data have, so its intervals are too wide without robust errors. The odds ratio of a logistic model can strongly overestimate the ratio if the outcome is frequent.",
       "kind": "fact",
       "support": [
         {
           "source": "S10",
-          "locator": "Background, Results (Tables 7 to 9) and Conclusions"
+          "locator": "Background, Methods (paragraphs on Cox, Poisson and log-binomial regression), Results (Tables 7 to 9) and Discussion"
         }
       ],
       "basis": "full_text",
@@ -187,12 +187,20 @@
     },
     {
       "id": "C12",
-      "text": "The standard errors of both indices should be robust to a wrong model, because the regression line is only an approximation. A bootstrap over the people is an alternative.",
+      "text": "The standard errors of both indices should be robust to a wrong model, because the regression line is only an approximation. For a Poisson model of a yes/no outcome, robust errors also correct the variance.",
       "kind": "fact",
       "support": [
         {
           "source": "S6",
           "locator": "electronic appendix, part A"
+        },
+        {
+          "source": "S10",
+          "locator": "Methods, paragraphs on Cox and Poisson regression, and Discussion"
+        },
+        {
+          "source": "S16",
+          "locator": "help page of svyglm(), Note"
         }
       ],
       "basis": "full_text",
@@ -230,7 +238,7 @@
     },
     {
       "id": "C15",
-      "text": "The choice between an absolute and a relative measure contains a value judgement. For Barros and Victora, a relative measure gives an idea of the degree of unfairness, an absolute one of the effort needed to close the gap.",
+      "text": "The choice between an absolute and a relative measure contains a value judgement. In the view of Barros and Victora, a ratio tells how unfair a situation is, and a difference how much has to be done until the gap is closed.",
       "kind": "interpretation",
       "support": [
         {
@@ -288,10 +296,6 @@
         {
           "source": "S1",
           "locator": "p. 550"
-        },
-        {
-          "source": "S3",
-          "locator": "Box 21.2"
         }
       ],
       "basis": "full_text",
@@ -316,7 +320,7 @@
     },
     {
       "id": "C21",
-      "text": "Behind a gap can stand different patterns. If only the poorest group lags behind, Barros and Victora recommend measures for the poor. If only the richest group is ahead, they recommend measures for the whole population.",
+      "text": "Behind a gap can stand different patterns. If only the poorest group lags behind, Barros and Victora recommend programmes for the poor. If only the richest group is ahead, they recommend programmes for the whole population.",
       "kind": "fact",
       "support": [
         {
@@ -433,12 +437,12 @@
     },
     {
       "id": "C30",
-      "text": "In England in 2022 to 2024, the slope index of life expectancy at birth was 10.4 years for men and 8.0 years for women, across ten groups of areas ranked by the Index of Multiple Deprivation 2025. Life expectancy of men was 73.2 years in the most and 83.6 years in the least deprived tenth.",
+      "text": "In England in 2022 to 2024, the slope index of life expectancy at birth was 10.4 years for men and 8.0 years for women, across ten groups of areas ranked by the Index of Multiple Deprivation 2025.",
       "kind": "number",
       "support": [
         {
           "source": "S9",
-          "locator": "sections 1 and 2"
+          "locator": "section 2"
         }
       ],
       "basis": "full_text",
@@ -616,12 +620,12 @@
     },
     {
       "id": "C43",
-      "text": "The R package survey fits regression models to data from complex samples, with sample weights and with standard errors that respect strata and clusters.",
+      "text": "The R package survey fits regression models to data from complex samples, with sample weights and with standard errors that respect strata and clusters. These errors are always robust to a wrong model, so a Poisson model can be used for a ratio of shares.",
       "kind": "fact",
       "support": [
         {
           "source": "S16",
-          "locator": "help pages of svydesign() and svyglm(), version 4.5"
+          "locator": "help pages of svydesign() and svyglm() (Note), version 4.5"
         }
       ],
       "basis": "full_text",
@@ -667,13 +671,110 @@
       "checked": "2026-12-26"
     },
     {
-      "id": "C47",
-      "text": "If simple measures, such as a difference or a ratio of two groups, and complex measures lead to the same conclusion, the WHO review generally advises to report the simple ones. They are easier to understand.",
+      "id": "C48",
+      "text": "A model on a log scale can predict shares above 100 per cent. For Poisson models of a yes/no outcome, Barros and Hirakata name this problem, above all with a continuous explanatory variable, and advise to look at the predicted shares.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S10",
+          "locator": "Methods, paragraph on log-binomial regression, and Discussion"
+        }
+      ],
+      "basis": "full_text",
+      "note": "Shares below 0 cannot occur, because the exponential function is always positive.",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C49",
+      "text": "After a logistic regression with further variables, marginal standardisation averages the predicted shares over the people. It is the suitable method for statements on the whole population.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S20",
+          "locator": "abstract"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C50",
+      "text": "The relative index and other ratios belong on a logarithmic axis. A value of 2 and its reciprocal 0.5 then lie equally far from 1.",
       "kind": "fact",
       "support": [
         {
           "source": "S2",
-          "locator": "section 5, Discussion"
+          "locator": "section 3.2.1, Relative Index of Inequality"
+        },
+        {
+          "source": "S3",
+          "locator": "section Regression-based measures"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C51",
+      "text": "For groups without a natural order, such as regions within a country, there are measures of their own. One of them is the mean difference from mean, the average distance of the groups from the average of the population.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "section 3.2.2, Non-Ordered Measures"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C52",
+      "text": "The slope of the line depends above all on the groups at both ends of the ranking, because their ranks lie far from the mean of the ranks. The groups between them have less influence.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S5",
+          "locator": "Methods, Population-level inequality indices"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C53",
+      "text": "Among adults aged 25 to 69 in Germany, the group with low education shrank from 37.5 to 28.6 per cent between 2003 and 2012, and the group with high education grew from 15.6 to 20.1. From the published shares without sport follows a relative index of 3.8 for 2012, and of 3.6 with the group sizes of 2003.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S12",
+          "locator": "Tables 1 and 2"
+        }
+      ],
+      "basis": "computed",
+      "note": "Poisson model with a log scale on the three crude shares (high, medium, low): 16.6, 30.2 and 48.4 per cent in 2012. The published index is adjusted for age and sex.",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C54",
+      "text": "If rounds of NHANES are combined, the sample weights are divided by the number of rounds. This matters for numbers of people. Shares and means stay the same.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "Weighting Module, section When and How to Construct Weights When Combining Survey Cycles"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C55",
+      "text": "For the analysis of a subgroup of NHANES, the design is defined with all records, and the subgroup is selected afterwards, in R with a subset of the design. Otherwise the uncertainty can be underestimated.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "Variance Estimation Module, section Analyzing Subgroups in NHANES"
         }
       ],
       "basis": "full_text",

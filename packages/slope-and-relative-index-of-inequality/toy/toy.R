@@ -5,7 +5,7 @@ library(data.table)
 # ---- 1. The cases -------------------------------------------------------------------------------
 # One row per case and education group, from the highest (A) to the lowest education (D).
 # size = per cent of the population, smoking = smokers in per cent of the group.
-# The model is a straight line or a curve on a log scale.
+# The model is a straight line, a curve on a log scale or a logistic curve.
 cases <- rbindlist(list(
   data.table(case = "default", model = "line", size = 25, smoking = c(12, 20, 28, 36)),
   data.table(case = "four points less", model = "line", size = 25, smoking = c(8, 16, 24, 32)),
@@ -17,10 +17,16 @@ cases <- rbindlist(list(
     smoking = c(12, 12, 12, 36)),
   data.table(case = "rare outcome", model = "line", size = 25, smoking = c(1, 2, 4, 9)),
   data.table(case = "rare outcome, log scale", model = "log", size = 25, smoking = c(1, 2, 4, 9)),
+  data.table(case = "rare outcome, logistic", model = "logistic", size = 25,
+    smoking = c(1, 2, 4, 9)),
   data.table(case = "frequent outcome", model = "line", size = 25, smoking = c(30, 40, 50, 60)),
   data.table(case = "both ends high", model = "line", size = 25, smoking = c(20, 10, 10, 20)),
-  data.table(case = "middle groups apart", model = "line", size = 25, smoking = c(12, 12, 36, 36)),
+  data.table(case = "very frequent outcome, log scale", model = "log", size = 25,
+    smoking = c(50, 65, 80, 90)),
+  data.table(case = "very frequent outcome, logistic", model = "logistic", size = 25,
+    smoking = c(50, 65, 80, 90)),
   data.table(case = "start, log scale", model = "log", size = 25, smoking = c(12, 20, 28, 36)),
+  data.table(case = "start, logistic", model = "logistic", size = 25, smoking = c(12, 20, 28, 36)),
   data.table(case = "younger generation, log scale", model = "log", size = c(40, 30, 20, 10),
     smoking = c(12, 20, 28, 36))
 ))
@@ -31,7 +37,7 @@ cases[, group := rep(c("A", "B", "C", "D"), times = .N / 4)]
 cases[, share := size / sum(size), by = case]
 
 # The rank is everyone in front plus half of the group itself. cumsum() includes the group, so half
-# of it goes off again.
+# of its share is subtracted.
 cases[, rank := cumsum(share) - share / 2, by = case]
 
 # ---- 3. The straight line -----------------------------------------------------------------------
@@ -47,20 +53,29 @@ lines <- cases[model == "line", .(
 lines[, top := mean - slope / 2]
 lines[, bottom := mean + slope / 2]
 
-# ---- 4. The model on a log scale ----------------------------------------------------------------
-# glm() with the Poisson family draws a curve that rises by the same factor from step to step.
-# quasipoisson() accepts shares, and epsilon lets the calculation run until nothing changes.
-curves <- cases[model == "log", {
-  fit <- glm(smoking ~ rank, family = quasipoisson(link = "log"), weights = share,
-    control = glm.control(epsilon = 1e-15, maxit = 100))
-  # exp() leads back from the log scale: the intercept belongs to rank 0, both coefficients
-  # together belong to rank 1
+# ---- 4. The two curves --------------------------------------------------------------------------
+# epsilon lets glm() run until nothing changes any more
+exact <- glm.control(epsilon = 1e-15, maxit = 100)
+
+# The Poisson family draws a curve that rises by the same factor from step to step. The "quasi" in
+# the name accepts shares. exp() leads back from the log scale: the intercept belongs to rank 0,
+# both coefficients together belong to rank 1.
+log_curves <- cases[model == "log", {
+  fit <- glm(smoking ~ rank, family = quasipoisson(), weights = share, control = exact)
   .(mean = sum(share * smoking), top = exp(coef(fit)[[1]]), bottom = exp(sum(coef(fit))))
 }, by = case]
 
+# The binomial family draws the logistic curve. It needs shares between 0 and 1, so the per cent
+# are divided by 100. plogis() turns log odds into a share.
+logistic_curves <- cases[model == "logistic", {
+  fit <- glm(smoking / 100 ~ rank, family = quasibinomial(), weights = share, control = exact)
+  .(mean = sum(share * smoking), top = 100 * plogis(coef(fit)[[1]]),
+    bottom = 100 * plogis(sum(coef(fit))))
+}, by = case]
+
 # ---- 5. Both indices ----------------------------------------------------------------------------
-# From here on, line and curve are treated alike: both have a value at the top and at the bottom
-ends <- rbind(lines[, .(case, mean, top, bottom)], curves)
+# From here on, line and curves are treated alike: each has a value at the top and at the bottom
+ends <- rbind(lines[, .(case, mean, top, bottom)], log_curves, logistic_curves)
 
 # Slope index: the difference of both ends, in percentage points
 ends[, SII := bottom - top]

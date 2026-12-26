@@ -19,19 +19,22 @@ last <- cumsum(as.numeric(check$weight)) / sum(check$weight)
 first <- c(0, last[-length(last)])
 check$own_rank <- (ave(first, check$group, FUN = min) + ave(last, check$group, FUN = max)) / 2
 
-# Both models without the design of the survey. It changes the intervals and leaves the
+# The three models without the design of the survey. It changes the intervals and leaves the
 # coefficients as they are.
 own_line <- lm(outcome ~ own_rank, data = check, weights = weight)
 check$unit <- check$weight / mean(check$weight)
 own_curve <- glm(outcome ~ own_rank, data = check, weights = unit, family = quasipoisson())
+own_logistic <- glm(outcome ~ own_rank, data = check, weights = unit, family = quasibinomial())
 
-# Rank of a group in the middle, and both indices
+# Rank of a group in the middle, both indices, and the ratio of the shares in the logistic model
 results <- data.table(
-  quantity = c("rank of the third group", "SII", "RII"),
+  quantity = c("rank of the third group", "SII", "RII", "ratio in the logistic model"),
   # From the lines of the cheat sheet
-  value = c(groups[3, rank], coef(line)[["rank"]], exp(coef(curve)[["rank"]])),
+  value = c(groups[3, rank], coef(line)[["rank"]], exp(coef(curve_model)[["rank"]]),
+    plogis(sum(coef(logistic))) / plogis(coef(logistic)[[1]])),
   # From the second calculation
   expected = c(check$own_rank[match("high school", check$group)], coef(own_line)[["own_rank"]],
-    exp(coef(own_curve)[["own_rank"]]))
+    exp(coef(own_curve)[["own_rank"]]),
+    plogis(sum(coef(own_logistic))) / plogis(coef(own_logistic)[[1]]))
 )
 results

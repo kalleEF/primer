@@ -10,7 +10,7 @@
       "goal": "G1",
       "hints": [
         "What do you need for the rank of a group, and what for the slope of a line through weighted points?",
-        "The rank is everyone in front plus half of the own group: cumsum() adds up the shares, the own group included. The slope is a fraction with the same distances from 0.5 above and below the bar.",
+        "The rank is everyone in front plus half of the group itself: cumsum() adds up the shares, including the group. The slope is a fraction, and the distances of the ranks from 0.5 stand in the numerator and in the denominator.",
         "In the step \"The slope index by hand\", you find numerator and denominator for all adults. Write both into one expression, with women_mean as the mean."
       ],
       "checks": [
@@ -23,11 +23,11 @@
           "slips": [
             {
               "value": 0.8201932,
-              "feedback": "This is the lower end of the group. Half of the own share has to go off again: cumsum(share) - share / 2."
+              "feedback": "This is where the group ends in the ranking. Subtract half of its share: cumsum(share) - share / 2."
             },
             {
               "value": 0.6172774,
-              "feedback": "This is the upper end of the group: only the people in front. Half of the own share comes on top."
+              "feedback": "This is where the group begins in the ranking: only the people in front. Add half of its share."
             },
             {
               "value": 0.7112549,
@@ -48,11 +48,11 @@
             },
             {
               "value": 0.2114625,
-              "feedback": "The slope belongs to the lower ends of the groups. The rank needs half of the own share: cumsum(share) - share / 2."
+              "feedback": "This slope uses the places where the groups end. The rank is the middle of a group: cumsum(share) - share / 2."
             },
             {
               "value": 0.1692131,
-              "feedback": "The slope belongs to the upper ends of the groups. The rank needs half of the own share: cumsum(share) - share / 2."
+              "feedback": "This slope uses the places where the groups begin. The rank is the middle of a group: cumsum(share) - share / 2."
             },
             {
               "value": 0.0176176,
@@ -73,7 +73,7 @@
       "goal": "G2",
       "hints": [
         "At which two places of the ranking do both indices look at the model?",
-        "The top has the rank 0 and the bottom the rank 1, so newdata needs both numbers in one vector. ends[1] is then the share at the top.",
+        "The top has the rank 0 and the bottom the rank 1, so newdata needs both numbers in one vector, the top first.",
         "The slope index is the share at the bottom minus the share at the top, the relative index the first divided by the second."
       ],
       "checks": [
@@ -99,7 +99,7 @@
           "slips": [
             {
               "value": 6.2150525,
-              "feedback": "This is exp(b), an odds ratio. Divide the predicted shares: ends[2] / ends[1]."
+              "feedback": "This is exp(b), an odds ratio. Divide the predicted shares: share_bottom / share_top."
             },
             {
               "value": 0.2309329,
@@ -108,7 +108,7 @@
           ]
         }
       ],
-      "explanation": "The logistic model gives 27.8 points and 4.33. Both agree well with the line (28.1) and with the model on a log scale (4.25). The exponentiated coefficient, 6.2, is an odds ratio. \"At the bottom, people smoke 6.2 times as often\" would be wrong: 36.1 per cent smoke there and 8.3 per cent at the top, which is 4.3 times as many.",
+      "explanation": "The logistic model gives 27.8 points and 4.33. Both agree well with the line (28.1) and with the model on a log scale (4.25). The exponentiated coefficient, 6.2, is an odds ratio. \"At the bottom, people smoke 6.2 times as often\" would be wrong: 36.1 per cent smoke there and 8.3 per cent at the top, which is 4.3 times as many. The intervals are 24.1 to 31.5 points and 3.5 to 5.3.",
       "claims": [
         "C8",
         "C10"
@@ -121,7 +121,7 @@
       "hints": [
         "For whom does the ranking hold: for all people in the table, or for people of the same age?",
         "The first blank is the formula of the rank, followed by a comma and by = age_group. For the second, remember where the line stands at the ranks 0 and 1.",
-        "The line passes through the mean at rank 0.5. Its lower end is mean + SII / 2, its upper end mean - SII / 2."
+        "The line passes through the mean at rank 0.5. At the bottom of the ranking (rank 1), it stands at mean + SII / 2, at the top (rank 0) at mean - SII / 2. The bottom is the numerator."
       ],
       "checks": [
         {
@@ -133,7 +133,7 @@
           "slips": [
             {
               "value": 0.7844725,
-              "feedback": "The rank lacks a part: subtract half of the own share."
+              "feedback": "The rank lacks a part: subtract half of the share of the group."
             }
           ]
         },
@@ -150,7 +150,7 @@
             },
             {
               "value": 0.2248673,
-              "feedback": "The rank lacks a part: subtract half of the own share."
+              "feedback": "The rank lacks a part: subtract half of the share of the group."
             }
           ]
         },
@@ -163,7 +163,7 @@
           "slips": [
             {
               "value": 0.1145147,
-              "feedback": "This is the top divided by the bottom. The bottom belongs above the bar."
+              "feedback": "This is the top divided by the bottom. The bottom is the numerator."
             },
             {
               "value": 1.589006,
@@ -184,7 +184,7 @@
           "slips": [
             {
               "value": 0.1856602,
-              "feedback": "This is the top divided by the bottom. The bottom belongs above the bar."
+              "feedback": "This is the top divided by the bottom. The bottom is the numerator."
             },
             {
               "value": 1.373648,
@@ -193,7 +193,7 @@
           ]
         }
       ],
-      "explanation": "The slope index is 38.2 points among the younger and 11.7 points among the older adults. The ratio of both ends is 8.7 and 5.4. Both lines come close to zero at the top (4.9 and 2.7 per cent), so the ratios are uncertain. The question below shows what this means for a headline.",
+      "explanation": "The slope index is 38.2 points among the younger and 11.7 points among the older adults. The ratio of both ends is 8.7 and 5.4. Both lines come close to zero at the top of the ranking (4.9 and 2.7 per cent), so the ratios are uncertain. The next task shows what else is behind them.",
       "claims": [
         "C4",
         "C7"
@@ -204,9 +204,9 @@
       "title": "What the sizes of the groups do",
       "goal": "G4",
       "hints": [
-        "Whose group sizes are asked for?",
-        "The blank selects rows of by_age, as in the first line of this step.",
-        "Compare the column age_group with the name of the younger group."
+        "Whose group sizes are asked for? And which two shares does the relative index compare?",
+        "The first blank selects rows of by_age, as in the first line of this step. The second one is the same fraction as in the task before, now with swap_mean and SII_swap.",
+        "Compare the column age_group with the name of the younger group. The bottom of the ranking is at swap_mean + SII_swap / 2, the top at swap_mean - SII_swap / 2."
       ],
       "checks": [
         {
@@ -232,11 +232,19 @@
             {
               "value": 5.3861834,
               "feedback": "These are the sizes of the older group, so nothing has changed. Take those of the younger adults."
+            },
+            {
+              "value": 0.11131,
+              "feedback": "This is the top divided by the bottom. The bottom is the numerator."
+            },
+            {
+              "value": 1.59936,
+              "feedback": "This is the slope index divided by the mean, another definition. Here, both ends of the line are asked for."
             }
           ]
         }
       ],
-      "explanation": "With the group sizes of the younger adults, the relative index of the older people rises from 5.4 to 9.0, and nobody's smoking has changed. The value of the younger is 8.7, so the sizes explain the whole difference. The slope index hardly moves (11.7 and 12.1). This is the effect against which Renard and colleagues warn. The numbers also show how fragile the ratio of the ends is: the line now ends at 1.5 per cent at the top. If it ended at 2.5 per cent, the ratio would be about 5. Compare the sizes of the groups before you compare indices, and prefer a model on a log scale or a logistic one if the line comes close to zero.",
+      "explanation": "With the group sizes of the younger adults, the relative index of the older people rises from 5.4 to 9.0, although nobody smokes more or less. The younger adults have 8.7, so with equal sizes the difference disappears. The exchange also works the other way round: with the group sizes of the older people, the ratio of the younger ones would be 3.4 and their slope index 28.6 in place of 38.2 points. This is the effect against which Renard and colleagues warn. The ratio of a line is fragile as well. Here, the line stands at 1.5 per cent at the top of the ranking. With 2.5 per cent there, the ratio would be 5.4 in place of 9.0. So compare the sizes of the groups before you compare indices, and take a log scale or a logistic model for the ratio if the line comes close to zero.",
       "claims": [
         "C17"
       ]

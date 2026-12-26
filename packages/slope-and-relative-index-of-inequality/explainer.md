@@ -9,9 +9,13 @@ Two surveys, ten years apart, ask adults whether they smoke. Each education grou
 | third | 28% | 20% |
 | lowest | 36% | 27% |
 
-Smoking has become rarer in every group. Has inequality become smaller as well? Decide now, and note your reason. The answer stands at the end.
+:::check
+Smoking has become rarer in every group. Has inequality become smaller as well? Decide, and note your reason.
++++
+Two simple measures contradict each other. The difference between the outer groups fell from 24 to 21 percentage points, while their ratio rose from 3.0 to 4.5. The last section answers the question.
+:::
 
-The usual numbers contradict each other. The difference between the outer groups fell from 24 to 21 percentage points, and their ratio rose from 3.0 to 4.5. Both also leave out half of the population, the two groups in the middle. [The slope index and the relative index of inequality use all groups and their sizes.]{C20}
+Difference and ratio also leave out the two groups in the middle, half of the population. [The slope index and the relative index of inequality use all groups and their sizes.]{C20} Health reports describe social gradients with them.
 
 ## From groups to ranks {#rank}
 
@@ -19,7 +23,7 @@ Imagine all adults in one line, from the highest to the lowest education. [Each 
 
 $$\text{rank} = \text{share of people in front} + \tfrac{1}{2} \cdot \text{own share}$$
 
-In the example, the highest group covers the stretch from 0 to 0.25 and has the rank 0.125. The others follow with 0.375, 0.625 and 0.875. Nobody knows who stands first within a group, so the middle stands for all of its members.
+In the example, the highest group covers the stretch from 0 to 0.25 and has the rank 0.125. The others follow with 0.375, 0.625 and 0.875. Nobody knows the order within a group, so the middle stands for all of its members.
 
 :::check
 In a country, 50 per cent of the people have a high, 30 a medium and 20 a low education. Which ranks do the three groups get?
@@ -28,7 +32,7 @@ High: 0.50 ÷ 2 = 0.25. Medium: 0.50 in front plus 0.15 gives 0.65. Low: 0.80 in
 :::
 
 :::pitfall Where does the ranking start?
-Here, 0 is the top and 1 the bottom of the ranking. [The German KiGGS study does the same. The World Health Organization starts with the most disadvantaged group, also for the concentration index.]{C3} The other direction changes the sign of the slope index, and it turns a ratio of 5 into 1 ÷ 5 = 0.2. The inequality is the same, so look for the start of the ranking before you read a value.
+Here, 0 is the top and 1 the bottom of the ranking. [The German KiGGS study does the same. The World Health Organization starts with the most disadvantaged group.]{C3} Look for the start of the ranking before you read an index.
 :::
 
 ## The slope index {#slope}
@@ -43,119 +47,161 @@ $$\text{SII} = 40 - 8 = 32 \text{ percentage points}$$
 
 In a sentence: "According to the line, the share of smokers is 32 percentage points higher at the very bottom of the education ranking than at the very top." The outer groups differ by only 24 points, because their middles lie 0.75 apart. The line continues to both ends.
 
-Real shares rarely lie on a line. The line with the smallest squared distances is taken then, and [each group counts with its size]{C2}.
+The line always passes through the mean at rank 0.5. Half of the SII therefore lies on each side of the mean. With a mean of 24 per cent, the top is at 24 − 16 = 8 and the bottom at 24 + 16 = 40.
+
+Real shares rarely lie on a line. Then the line with the smallest squared distances is taken, and [each group counts with its size]{C2}. The box shows this calculation, which you need in the quiz and the practice.
 
 :::formal The slope by hand
-With the share $p_j$ of group $j$, its rank $x_j$ and its value $y_j$:
+In an older generation, the same four shares of smokers belong to groups of 10, 20, 30 and 40 per cent of the people. Group $j$ has the share $p_j$ of the population, the rank $x_j$ and the value $y_j$:
 
-$$\text{SII} = \frac{\sum_j p_j\,(x_j - \bar{x})(y_j - \bar{y})}{\sum_j p_j\,(x_j - \bar{x})^2}$$
+$$\text{SII} = \frac{\sum_j p_j\,(x_j - 0.5)(y_j - \bar{y})}{\sum_j p_j\,(x_j - 0.5)^2}$$
 
-The weighted mean of the ranks, $\bar{x}$, is always 0.5. The mean of the outcome, $\bar{y}$, is 24 here.
+The mean of the ranks is always 0.5. The mean of the outcome is $\bar{y}$ = 0.1 × 12 + 0.2 × 20 + 0.3 × 28 + 0.4 × 36 = 28.
 
-- Distances of the ranks from 0.5: −0.375, −0.125, 0.125, 0.375
-- Distances of the shares from 24: −12, −4, 4, 12
-- Numerator: 0.25 × (4.5 + 0.5 + 0.5 + 4.5) = 2.5
-- Denominator: 0.25 × (0.1406 + 0.0156 + 0.0156 + 0.1406) = 0.0781
-- SII = 2.5 ÷ 0.0781 = 32
+| Group | Share | Rank | Rank − 0.5 | Value − 28 | Part of the numerator | Part of the denominator |
+| :-- | --: | --: | --: | --: | --: | --: |
+| highest | 0.1 | 0.05 | −0.45 | −16 | 0.72 | 0.02025 |
+| second | 0.2 | 0.20 | −0.30 | −8 | 0.48 | 0.01800 |
+| third | 0.3 | 0.45 | −0.05 | 0 | 0 | 0.00075 |
+| lowest | 0.4 | 0.80 | 0.30 | 8 | 0.96 | 0.03600 |
+| sum | 1 | | | | 2.16 | 0.07500 |
 
-The line passes through the mean at rank 0.5. So half of the SII lies on each side: 24 − 16 = 8 and 24 + 16 = 40.
+The first group contributes 0.1 × (−0.45) × (−16) = 0.72 to the numerator and 0.1 × 0.45² = 0.02025 to the denominator. The result is SII = 2.16 ÷ 0.075 = 28.8 points.
+
+Two remarks help later:
+
+- In the numerator, every value is multiplied by the share of its group and by its distance from the middle of the ranking. This product is the pull of a group on the line. Large groups pull hard, and so do groups near the ends.
+- Some texts write $y_j$ in place of $y_j - \bar{y}$. The result is the same, because the weighted distances of the ranks from 0.5 add up to 0.
 :::
 
 :::check
-Five income groups of equal size. Obesity is 8 percentage points more frequent in the lowest than in the highest fifth, and the shares rise evenly. A report gives an SII of 10 points. Is this a mistake?
+Obesity rises evenly over five income groups of equal size, by 8 percentage points from the highest to the lowest fifth. Why does the report give an SII of 10 points?
 +++
-No. The outer fifths have the ranks 0.1 and 0.9, so their middles are 0.8 apart. A rise of 8 points over 0.8 is a rise of 10 points over the whole ranking.
+The outer fifths have the ranks 0.1 and 0.9, so their middles are 0.8 apart. A rise of 8 points over 0.8 is a rise of 10 points over the whole ranking.
 :::
 
 ## The relative index {#relative}
 
-The **relative index of inequality** (RII) puts the gap in relation to the level. Three definitions share this name:
+The SII describes **absolute** inequality, in the unit of the outcome. The **relative index of inequality** (RII) puts the gap in relation to the level. Three definitions share this name:
 
 | Definition | In the example | Without inequality |
 | :-- | :-- | --: |
-| [Ratio of the values at both ends]{C4} | 40 ÷ 8 = 5.0 | 1 |
-| [Ratio from a model on a log scale]{C6} | 4.0 | 1 |
-| [SII divided by the mean]{C5} | 32 ÷ 24 = 1.33 | 0 |
+| [Ratio of both ends of the line, often named after Kunst and Mackenbach]{C4} | 40 ÷ 8 = 5.0 | 1 |
+| [Ratio of both ends in a model on a log scale]{C6} | 4.0 | 1 |
+| [SII divided by the mean, after Pamuk]{C5} | 32 ÷ 24 = 1.33 | 0 |
 
-The first says: at the very bottom, smoking is five times as frequent as at the very top. The second asks for the same ratio with another model: the line expects equal differences from step to step, the log scale equal ratios. On the original scale, this is a curve. The third compares the gap with the average: it amounts to 133 per cent of the mean.
+The first says: at the very bottom, smoking is five times as frequent as at the very top. The second asks for the same ratio with a curve in place of the line (next section). The third compares the gap with the average: 133 per cent of the mean.
 
-An "RII of 1.4" therefore says little on its own. As a ratio, it means 40 per cent more at the bottom than at the top. As SII divided by the mean, it means a gap of 1.4 times the average, which is far more. Name the definition in every report.
+Both indices also have a direction. An SII below 0 or a ratio below 1 has one of two reasons:
 
-Name also what you count. Among the people who do not smoke, the ends are 92 and 60 per cent. The SII keeps its size of 32 points, while the larger end is only 1.5 times the smaller one.
+- The outcome is less frequent at the bottom. For not smoking, the line falls from 92 to 60 per cent: the SII is −32 points and the RII 60 ÷ 92 = 0.65.
+- [The ranking starts at the bottom.]{C3} For smoking, the SII is then −32 points and the RII 8 ÷ 40 = 0.2, the reciprocal of 5.
 
 :::check
 A study reports a mean of 15 per cent, an SII of 21 points and an RII of 1.4. Which definition was used?
 +++
-21 ÷ 15 = 1.4, so the SII was divided by the mean. The line goes from 15 − 10.5 = 4.5 to 15 + 10.5 = 25.5 per cent, and the ratio of these ends would be 5.7.
+21 ÷ 15 = 1.4, so the SII was divided by the mean. As a ratio, 1.4 would mean 40 per cent more at the bottom than at the top. The line of this study runs from 15 − 10.5 = 4.5 to 15 + 10.5 = 25.5 per cent, a ratio of 5.7. So name the definition in every report.
 :::
 
 ## Which model? {#model}
 
-With data on people, everyone gets the rank of the own group, and a regression with the rank as explanatory variable gives both indices. It can also contain age and sex, if they differ between the groups. For a yes/no outcome, three models are common:
+With data on people, each person gets the rank of their group. A regression on the rank then predicts a share for the top (rank 0) and one for the bottom (rank 1), and both indices follow from these two shares. For a yes/no outcome, three models are common:
 
-| Model | SII | RII |
-| :-- | :-- | :-- |
-| Linear | coefficient of the rank | ratio of the ends |
-| Log scale (log-binomial, or Poisson with robust standard errors) | difference of the predicted shares | $e^b$, with the coefficient $b$ of the rank |
-| Logistic | difference of the predicted shares | ratio of the predicted shares |
+| Model | Expects from step to step | Top and bottom | SII | RII |
+| :-- | :-- | :-- | --: | --: |
+| Linear | equal differences | 8.0% and 40.0% | 32.0 = $b$ | 5.0 |
+| Log scale (Poisson) | equal ratios | 11.2% and 44.4% | 33.2 | 4.0 = $e^b$ |
+| Logistic | equal ratios of the odds | 10.6% and 42.4% | 31.8 | 4.0 |
 
-"Predicted" means: at the ranks 0 and 1.
+In two cases, the coefficient $b$ of the rank gives an index directly.
 
-[A line expects an even rise, and for rare or very frequent outcomes it can leave the range from 0 to 100 per cent.]{C7} Close to zero, the ratio of its ends becomes arbitrary. [For the coverage of health services, Barros and Victora strongly advise the logistic model.]{C8} [In their example, measles vaccination in Nigeria, the ratio of the ends is 10.6 with a line and 6.4 with a logistic model.]{C9} [The KiGGS study takes the SII from a linear and the RII from a log-binomial model.]{C27} Both ways are defensible, and the methods section has to say which one was used.
+![The four shares of smokers with the fitted line and the dashed curve of the model on a log scale. The line runs from 8.0 to 40.0 per cent, the curve from 11.2 to 44.4 per cent. They lie close together at the four groups and part at both ends.](figures/models.svg)
 
-:::pitfall The coefficient of a logistic model
-In a logistic model, $e^b$ is an odds ratio. In the example it is 6.2, while the ratio of the shares is 4.0. [The odds ratio exaggerates the ratio of the shares if the outcome is frequent.]{C10} [Among men in South Korea, of whom more than half smoked, the ratio of the shares rose from 1.31 to 1.58 between 1999 and 2006. The odds ratio hardly moved, from 2.7 to 2.8.]{C11} So calculate the predicted shares at rank 0 and 1, and divide them.
+The SII hardly depends on the model here. The RII does, because a small number stands below the fraction bar: 8.0 or 11.2.
+
+**Which model fits?** Look at the predicted top and bottom first. [A line can leave the range from 0 to 100 per cent if the outcome is rare or very frequent.]{C7} [A curve on a log scale stays above 0, but it can pass 100 per cent.]{C48} Only the logistic model always stays in the range.
+
+- **Shares far from 0 and 100 per cent:** all three.
+- **Rare, or one end close to 0:** log scale or logistic. The ratio of a line would rest on a tiny number.
+- **Frequent, or one end close to 100 per cent:** logistic.
+
+[The KiGGS study takes a line for the SII and a log scale for the RII]{C27}, because a line works with differences and a log scale with ratios. [For the coverage of health services, Barros and Victora strongly advise the logistic model for both.]{C8} Name your model in the methods section. The box covers Poisson, standard errors and age.
+
+:::check
+Which models would you consider for shares around 0.5 per cent, around 25 and around 95?
++++
+- Around 0.5: log scale or logistic, which hardly differ for rare outcomes. A line could end below 0.
+- Around 25: all three, as long as both ends stay in the range.
+- Around 95: logistic, because line and log scale can pass 100 per cent.
 :::
 
-Data from a sample need confidence intervals. [Robust standard errors are advisable, because the model is an approximation.]{C12}
+:::pitfall The coefficient of a logistic model
+In a logistic model, $e^b$ is an odds ratio. In the example it is 6.2, while the ratio of the shares is 42.4 ÷ 10.6 = 4.0. [The odds ratio exaggerates the ratio of the shares if the outcome is frequent.]{C10} So calculate the shares at the ranks 0 and 1, and divide them.
+:::
+
+:::formal Poisson, standard errors and age
+**Why Poisson, although nothing is counted?** [The log-binomial model is made for yes/no data and works on a log scale, but its calculation can fail with a continuous variable such as the rank. A Poisson model draws the same kind of curve. It assumes the variance of counts, which is too large for yes/no data, so its intervals would be too wide.]{C10} Robust standard errors correct this.
+
+**What do robust standard errors do?** They take the variance from the data and no longer from the model. [They are advisable for all three models, because each is only an approximation of the real shares.]{C12}
+
+**What if the groups differ in age?** Put age into the model. In the linear model and on the log scale, the coefficient of the rank is still all you need. In a logistic model, the shares now depend on age as well. [Predict everybody's share at rank 0 and again at rank 1, and compare the two averages.]{C49} The primer on g-computation shows the steps.
+:::
 
 ## Reading a trend {#trend}
 
-Back to the two surveys. The second line runs from 2.5 to 30.5 per cent.
+Back to the two surveys. In the second one, the line runs from 2.5 to 30.5 per cent and the curve from 6.0 to 35.8.
 
 | | First survey | Second survey |
 | :-- | --: | --: |
 | SII, linear model | 32 points | 28 points |
-| RII, ratio of the ends | 5.0 | 12.2 |
+| RII, ratio of both ends of the line | 5.0 | 12.2 |
 | RII, model on a log scale | 4.0 | 6.0 |
 
-The gap in points has shrunk, and relative to the level it has grown. The lowest group gained most in points (9 against 6), the highest most in per cent (half against a quarter).
+Absolute inequality has shrunk, relative inequality has grown. In points, the share fell most in the lowest group (9 against 6 in the highest), in per cent in the highest (by a half against a quarter). The line now starts close to 0, so the log scale gives the better ratio.
 
-[When an outcome becomes rarer, the difference can shrink while the ratio rises. When it becomes more frequent, the difference can grow while the ratio falls. The measures then answer different questions.]{C13} [The choice between them contains a value judgement. For Barros and Victora, a ratio gives an idea of how unfair a situation is, a difference of the effort that closes the gap.]{C15} [Report both views with one measure each, and say how they moved together.]{C14}
+[When an outcome becomes rarer, the difference can shrink while the ratio rises. When it becomes more frequent, the difference can grow while the ratio falls.]{C13} [The choice between them contains a value judgement. For Barros and Victora, a ratio gives an idea of how unfair a situation is, and a difference shows how much effort it takes to close the gap.]{C15} [Report both views, and say how they moved together.]{C14} [Draw relative indices on a logarithmic axis, because 2 and 0.5 are equally far from 1.]{C50}
 
 :::check
-An outcome falls by 30 per cent in every group, for example from 10 to 7 and from 40 to 28 per cent. What happens to both indices?
+An outcome falls by 30 per cent in every group. What happens to both indices?
 +++
-All values are multiplied by 0.7, and so is the line. The SII falls by 30 per cent. The RII stays the same in all three definitions.
+All values are multiplied by 0.7, and so are both ends. The SII falls by 30 per cent, the RII stays the same.
 :::
 
 ## When the groups change their size {#sizes}
 
-Education rises from one generation to the next. Suppose the four shares of smokers stay at 12, 20, 28 and 36 per cent, while the highest group grows from 25 to 40 per cent of the population and the lowest shrinks from 25 to 10. Nobody's group smokes more. The SII falls from 32 to 30 points, and the RII (ratio of the ends) rises from 5.0 to 6.3.
+Education rises from one generation to the next. Suppose the four shares of smokers stay the same, while the highest group grows from 25 to 40 per cent of the population and the lowest shrinks from 25 to 10. Still, the SII falls from 32 to 30 points, and the RII of the line rises from 5.0 to 6.3.
+
+The ranks are the reason. The middle of the highest group moves from 0.125 to 0.2. The line reaches the 12 per cent of this group later, so it starts lower, at 5.6 in place of 8.0 per cent.
 
 Experts disagree on what follows:
 
 - [Wagstaff, Paci and van Doorslaer require an index to react to the sizes of the groups. Without this, comparisons over time or between countries can mislead.]{C16}
 - [Renard and colleagues warn against both indices when the social structure changes, because more education can then look like more inequality.]{C17} [In their example with constant death rates, the RII rose by 31 per cent.]{C18}
 
-In practice, [show the values and the sizes of all groups next to the indices]{C46}. Groups that are defined by the ranking itself, such as fifths of income, keep their size, so this problem does not arise.
+In practice, [show the values and the sizes of all groups next to the indices]{C46}.
 
 ## When to use them {#when}
 
-Both indices need [groups with a natural order]{C20}, such as education, income or deprivation of the area. With two groups, difference and ratio are enough. [They also suit a broad audience, if they lead to the same conclusion as the indices.]{C47}
+Both indices need three or more [groups with a natural order]{C20}, such as education, income or deprivation of the area. Neighbouring cases need other measures:
 
-Look at the groups before you look at the index. [If only the lowest group lags behind, measures for this group fit. If only the highest is ahead, most people need them.]{C21} The indices do not tell these patterns apart. Look at the sizes, too: a small group hardly moves the line, however far behind it is.
+- Two groups: difference and ratio.
+- Groups without an order, such as regions: [for example the mean difference from the average of the population.]{C51}
+- A rank for every person, as with income in euros: the concentration index.
 
-:::formal Relation to the concentration index
+Look at the groups before you look at the index. [If only the lowest group lags behind, programmes for this group fit. If only the highest is ahead, most people need support.]{C21} The indices do not tell these patterns apart.
+
+Look at the sizes, too. [Groups near the ends of the ranking have most influence on the line]{C52}, so even a small one counts. Suppose the lowest of four groups holds 5 per cent of the people and smokes 24 points more than the other three, which are equally large. The SII is 7.6 points. This is much for the size of the group and little for its distance: the index does not show how far behind it is.
+
+:::formal Relation to the concentration index (optional)
 [The concentration index $C$ contains the third definition of the RII: with the variance $\sigma_x^2$ of the ranks and the mean $\mu$ of the outcome,]{C19}
 
 $$C = 2\,\sigma_x^2 \cdot \frac{\text{SII}}{\mu}$$
 
-For the example, the variance is 0.0781 (the denominator above), so $C$ = 2 × 0.0781 × 1.33 = 0.21. Ranked from the worst off, as is usual for $C$, the sign is negative: −0.21. With a rank of its own for everybody, the variance is $\tfrac{1}{12}$, and $C$ is a sixth of SII ÷ mean.
+In the first survey, the ranks 0.125, 0.375, 0.625 and 0.875 have the variance 0.0781, so $C$ = 2 × 0.0781 × 1.33 = 0.21. Ranked from the worst off, as is usual for $C$, the sign is negative: −0.21. If everybody has a rank of their own, the variance is $\tfrac{1}{12}$, and $C$ is one sixth of SII ÷ mean.
 :::
 
 ## In short {#summary}
 
-Has inequality in smoking become smaller? In points yes: the SII fell from 32 to 28. Relative to the level no: the RII rose from 5.0 to 12.2, or from 4.0 to 6.0 in a model on a log scale. The sizes of the groups have not changed, so they explain nothing here. A report that gives only one of the two answers takes sides without saying so.
+Has inequality in smoking become smaller? In points yes: the SII fell from 32 to 28. Relative to the level no: the RII rose from 4.0 to 6.0 on the log scale. The groups have kept their sizes, so the sizes explain nothing here. Whoever reports only one of the two answers takes sides.
 
-For your own analysis: order the groups, calculate the ranks, look at the group values, choose the model, and take difference and ratio at the ranks 0 and 1. Report the start of the ranking, the definition of the RII, the intervals and the sizes of the groups.
+For your own analysis: order the groups, calculate the ranks, look at values and sizes, and choose a model with possible shares at both ends. Report the start of the ranking, the definition of the RII, the model, the intervals and the sizes of the groups.
