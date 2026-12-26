@@ -529,9 +529,16 @@ test("the section belongs to the record of progress, and the tutor never sees it
   await browser.click(".section-head a", "Open the primer");
   await browser.sees("This primer is completed", "#cheat-sheet");
   await browser.click(".tab", "R practice");
-  // The learner leaves before the program has answered, which must not cause a message
+  // On a slow computer, the learner can be on the next page before the program has stored the part
   await browser.sees("Mark as open again", ".end-of-part button");
   await browser.run(() => {
+    const { fetch } = window;
+    window.fetch = async (address, options) => {
+      if (!String(address).endsWith("mark_part")) return fetch(address, options);
+      window.fetch = fetch;
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      return fetch(address, options);
+    };
     [...document.querySelectorAll(".end-of-part button")]
       .find((button) => button.textContent === "Mark as open again")
       .click();

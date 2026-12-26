@@ -6,6 +6,9 @@
 // @ts-ignore Tauri provides this object.
 const { invoke, Channel } = window.__TAURI__.core;
 
+/** Parts that are being marked. The program has not confirmed them yet. @type {Set<Promise<T.Part[]>>} */
+const marking = new Set();
+
 export const api = {
   /** @returns {Promise<T.Start>} */
   start: () => invoke("start"),
@@ -28,7 +31,16 @@ export const api = {
   /** @param {string} area @returns {Promise<T.Sheet>} */
   cheatSheet: (area) => invoke("cheat_sheet", { area }),
   /** @param {string} id @param {T.Part} part @param {boolean} done @returns {Promise<T.Part[]>} */
-  markPart: (id, part, done) => invoke("mark_part", { id, part, done }),
+  markPart: (id, part, done) => {
+    /** @type {Promise<T.Part[]>} */
+    const change = invoke("mark_part", { id, part, done });
+    const end = () => marking.delete(change);
+    marking.add(change);
+    change.then(end, end);
+    return change;
+  },
+  /** Waits until all marked parts are stored. Whatever reads the progress afterwards is up to date. */
+  partsStored: () => Promise.allSettled(marking),
 
   /** @param {string} id @param {T.Mode} mode @param {boolean} fresh @returns {Promise<T.Session>} */
   openSession: (id, mode, fresh) => invoke("open_session", { id, mode, fresh }),

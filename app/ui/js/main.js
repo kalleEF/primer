@@ -76,6 +76,8 @@ async function show() {
   positions.set(onScreen, desk.scrollTop);
   const { view, id, part, section } = readAddress();
   const own = ++current;
+  await api.partsStored();
+  if (own !== current) return;
   app.situation = nowhere();
   app.pressKey = null;
   app.scroll = null;
