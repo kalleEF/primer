@@ -70,6 +70,12 @@ def state(folder: Path) -> str:
     return "ready" if (folder / "seal.json").exists() else "in preparation"
 
 
+def data_of(folder: Path) -> list[str]:
+    """Titles of the data files in the practice. They show from which countries the examples come."""
+    path = folder / "practice" / "data.json"
+    return [file["title"] for file in load_json(path)["files"]] if path.exists() else []
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the areas and print the roadmap.")
     parser.add_argument("packages", type=Path, help="folder that holds the packages and areas.json")
@@ -87,7 +93,10 @@ def main() -> int:
         for topic in area["topics"]:
             titles[topic["id"]] = topic["title"]
             kind = "core" if topic["core"] else "beyond the core"
-            print(f"  {topic['title']} ({topic['id']}): {state(options.packages / topic['id'])}, {kind}")
+            folder = options.packages / topic["id"]
+            print(f"  {topic['title']} ({topic['id']}): {state(folder)}, {kind}")
+            for title in data_of(folder):
+                print(f"      data: {title}")
     print("\nNext topics:")
     for number, name in enumerate(content["next"], start=1):
         print(f"  {number}. {titles[name]} ({name})")

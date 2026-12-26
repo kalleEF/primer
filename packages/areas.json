@@ -8,6 +8,7 @@
     "staggered-policies",
     "bayesian-thinking",
     "hierarchical-models",
+    "hierarchical-related-regression",
     "multiparameter-evidence-synthesis"
   ],
   "areas": [
@@ -467,6 +468,49 @@
           "id": "fairness-of-prediction-models",
           "title": "Fairness of prediction models",
           "why": "Examines whether a model serves all groups, and why criteria of fairness can contradict each other.",
+          "core": false
+        }
+      ]
+    },
+    {
+      "id": "reproducible-computing",
+      "title": "Reproducible computing",
+      "description": "How an analysis can be repeated, checked and passed on.",
+      "topics": [
+        {
+          "id": "version-control",
+          "title": "Version control with Git",
+          "why": "Keeps every state of an analysis with the reason for each change, so that a result leads back to its code.",
+          "core": true
+        },
+        {
+          "id": "functions-and-tests",
+          "title": "Functions and tests",
+          "why": "Turn repeated steps into one tested piece of code, so that a change cannot break a result unnoticed.",
+          "core": true
+        },
+        {
+          "id": "project-structure-and-pipelines",
+          "title": "Project structure and pipelines",
+          "why": "Connect raw data, scripts and results, so that one command repeats the analysis and skips what has not changed.",
+          "core": true
+        },
+        {
+          "id": "package-versions-and-containers",
+          "title": "Package versions and containers",
+          "why": "Fix the software behind an analysis, from the versions of R packages to a complete Docker image.",
+          "core": true
+        },
+        {
+          "id": "simulation-studies",
+          "title": "Simulation studies of methods",
+          "why": "Test a method on data whose truth is known, and plan enough repetitions for a clear answer.",
+          "core": false
+        },
+        {
+          "id": "fast-and-parallel-code",
+          "title": "Fast and parallel code",
+          "why": "Finds the slow step first, and then uses vectors, several cores or C++, with random numbers that can be repeated.",
           "core": false
         }
       ]

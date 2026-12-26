@@ -17,11 +17,18 @@ Each rule has a reason that helps to decide in cases the rule does not cover.
 - **Mistakes are teaching material.** A `pitfall` describes a situation, the consequence, and the way out.
 - **Close the circle.** The last section answers the opening question and the goals in a few sentences.
 
-| Level | Adaptation |
-| :-- | :-- |
-| `new` | Explain prerequisites inside the text, use more steps, keep formulas few |
-| `rusty` | Explain everything once, briskly, and point out where memory usually fails |
-| `experienced` | Go quickly to assumptions, choices and debates, move basics into `formal` blocks or prerequisites |
+## One level for everybody
+
+Every package is written for the same reader: basic knowledge in the area, no memory of the topic. This holds for subjects that the user works with every day, too.
+
+- **Take nothing for granted.** A term beyond a first course in statistics or epidemiology is explained where it first appears, in the text or in the list of prerequisites. Read the finished text once with this question only: which word would somebody have to look up?
+- **Depth stays.** One level means that everything is explained. It does not mean that assumptions, choices and debates are left out. They come later in the text, after the basics.
+- **Offer a way past.** At least two sections of the explainer start with a skip note, and so does the section on data.table in the practice. The note names an ability that the reader can test in ten seconds, best with numbers: "Skip this section if you can give the ranks of three groups that hold 50, 30 and 20 per cent of the people." A note such as "if you know ranks" helps nobody, because knowing a word feels like knowing the thing. What follows a section with a note has to be understandable for somebody who has the ability and has skipped the section: names and numbers that come up again are introduced outside of it.
+- **The learner note** in `package.json` has the form "Knows …, from a first course in …. Does not know …, or has forgotten …."
+
+## One curriculum
+
+The explainer names the released packages of the same area where they matter, in its main text and not in a closed box: what both methods have in common, what each one answers, and how to translate if names, signs or the order of a ranking differ. Calculate both methods for one small example, so that the reader sees the relation in numbers. The cheat sheet of the area puts the packages side by side, so every difference in names will be noticed there.
 
 ## Style
 
@@ -41,7 +48,7 @@ A passage in square brackets with `{C3}` tells the learner that a source support
 
 ## Explainer
 
-900 to 1,800 words. Leave about 50 of them free in the first version, because corrections need room. A structure that works for most methods: the question, the idea in words, the definition, a worked example, reading the result, where it goes wrong, the versions and how to choose, when to use it, in short. Derivations go into `formal` blocks that open on request.
+900 to 2,200 words. About 1,500 come close to the target of 60 minutes for the first session. Leave about 50 free below the limit in the first version, because corrections need room. A structure that works for most methods: the question, the idea in words, the definition, a worked example, reading the result, where it goes wrong, the versions and how to choose, when to use it, in short. Derivations go into `formal` blocks that open on request.
 
 Say that a result from a sample needs a measure of its uncertainty, even if the package leaves its calculation out.
 
@@ -49,7 +56,7 @@ If a text sends the learner back to an earlier figure or question, the answer ha
 
 ## Real-world example
 
-450 to 1,100 words about one study or document:
+450 to 1,300 words about one study or document:
 
 1. **Question and data.** Who asked, about whom, measured how, and why it mattered.
 2. **Published numbers.** A small table with the few values that carry the example. Name the table in the original.

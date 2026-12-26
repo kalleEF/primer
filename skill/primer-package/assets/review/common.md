@@ -16,6 +16,7 @@ The yardstick is the best teaching that you know from a leading research univers
 | `quiz.md`, `quiz-key.md` | The quiz without and with answers. Options have numbers in both. |
 | `results/` | Pictures of the toy example, plots and printed output of the practice, if the author has added them |
 | `sources/` | Texts that the author has collected, if there are any |
+| `neighbours/` | Cheat sheets of the released packages in the same area, if there are any |
 | `report.json` | Your report. All fields are prepared; replace every `null` and every `TODO`. |
 
 `package/toy/index.html` is the interactive figure. Its texts, experiments and model are readable in the file. If you can open a page in a browser, play through it.
@@ -24,6 +25,7 @@ The yardstick is the best teaching that you know from a leading research univers
 
 The learner uses an app that presents these files, so some things look different from the raw text:
 
+- Before the first page, the learner chooses what to work through: everything, the quiz first, only the quiz, only the practice, or a selection of parts. A note at the start of some sections says who can skip them.
 - Answers of check questions are hidden until the learner asks for them. An identifier such as `{C3}` becomes a link to the statement and its source.
 - The quiz shows one question at a time, mixes the order of the options, and asks how sure the learner is before it marks the answer. Hints open on request.
 - The practice runs in the learner's own R. The text after a worked step opens only when the step has run. A task compares the results with `tasks.json`, shows the feedback for typical errors, opens hints on request and a solution after the first attempt, and gives the explanation in the end.

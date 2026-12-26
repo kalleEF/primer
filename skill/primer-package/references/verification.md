@@ -38,13 +38,15 @@ Then read the texts once from the other side: is there an unmarked sentence that
 
 ## 4. Quiz
 
-Blind test as described in `quiz.md`. Record how many questions were changed.
+Blind test and test of the marking as described in `quiz.md`. Record how many questions were changed, how many sample answers were marked, and how many verdicts differed from yours.
 
 ## 5. Structure and minutes
 
 `validate_package.py --draft` reports no problems. Look at the pictures of the toy example and at the plots of the practice. If the app is available, open the package there once, read it as the learner would, and follow a few evidence notes.
 
-Estimate the minutes from the content and round up: 150 words a minute for texts with new ideas, one to two minutes for each check question, table and figure, three minutes for each experiment and challenge, one to two for a choice or number question, three for a question in own words, three for each worked step in R, and five for each task. The learner reviewer estimates independently, and the numbers have to agree within a third.
+State honest minutes. `validate_package.py` prints an estimate next to them: 150 words a minute for texts with new ideas, one and a half minutes for each check question, table and figure, three for each experiment and challenge, one and a half for a choice question, two for a number, three for a question in own words, three for each worked step in R, five for a task with a template and ten for one without. Take over the estimate, and round the practice to five minutes. A smaller number would only please, because the learner plans an evening with it. The learner reviewer estimates independently, and the numbers have to agree within a third.
+
+If the estimate is far above the target of 60 and 30 minutes, look for parts that serve no goal, for a fourth goal that could become a package of its own, and for boxes that can be closed.
 
 ## The record
 

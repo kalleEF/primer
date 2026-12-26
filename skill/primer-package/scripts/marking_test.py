@@ -8,7 +8,8 @@ agents and compares their marking with the expected one.
     python marking_test.py prepare PACKAGES SAMPLES FOLDER [--seed 1]
     python marking_test.py compare PACKAGES SAMPLES FOLDER [FOLDER ...]
 
-PACKAGES is the folder with the packages. SAMPLES is a JSON file outside the repository:
+PACKAGES is the folder with the packages. SAMPLES is a JSON file. The samples of released packages stand
+in `app/tests/tutor/answers.json` of the repository:
 
     {"samples": [{"package": "g-computation", "question": "Q8", "note": "complete, in other words",
                   "answer": "...", "verdicts": {"r1": "met", "r2": "partly", "r3": "missing"}}]}

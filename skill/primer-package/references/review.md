@@ -22,7 +22,7 @@ The yardstick is the best teaching of a leading research university. A release n
    python review_brief.py FOLDER WORK/review --texts WORK/texts --results WORK/results --wishes WORK/wishes.md
    ```
 
-   `--texts` gives the method reviewer the texts of the sources, `--results` gives everybody the pictures and the printed output of your checks, and `--wishes` tells them what the learner has asked for. The work folder of the review therefore contains texts of others and stays outside the repository.
+   `--texts` gives the method reviewer the texts of the sources, `--results` gives everybody the pictures and the printed output of your checks, and `--wishes` tells them what the learner has asked for in this package. The standing wishes for all packages are always part of the brief. If the draft lies outside the folder with the packages, add `--packages` with that folder, so that the reviewers receive the cheat sheets of the neighbours. The work folder of the review therefore contains texts of others and stays outside the repository.
 
    While important texts are missing, the script prepares only the reviewers `learner` and `teaching`. Such an early round saves time later. The method reviewer starts when all texts have been read, and the others look again.
 
@@ -40,7 +40,11 @@ The yardstick is the best teaching of a leading research university. A release n
 
 4. **Collect.** `python collect_reviews.py FOLDER WORK/review/round-1` checks the reports, writes `reviews.json` and lists what is open. If a report is incomplete, send its agent the messages of the script. Do not change the package before the reports are collected.
 
-5. **Improve.** Work through the findings, serious ones first. Look for the cause, because one weak definition can lead to several findings. A finding can be wrong; then keep the text and give the reason. Write your answer to each finding into `resolution`: what you changed, or why you did not. Never touch ratings, verdicts or `settled`. Then repeat the checks of stage 6, because corrections break numbers and code more often than one expects. Many findings of later rounds come from cuts that a correction forced at the word limit: shorten wordings first, and before you remove a sentence, look for the check, question or answer that rests on it.
+5. **Improve.** Work through the findings, serious ones first. Look for the cause, because one weak definition can lead to several findings. A finding can be wrong; then keep the text and give the reason. Write your answer to each finding into `resolution`: what you changed, or why you did not. Never touch ratings, verdicts or `settled`.
+
+   **A finding on a wish of the learner cannot be answered with an explanation.** Length, level, uncertainty, own work, data, and the fit with other packages are wishes. Either the package changes, or the user decides, and `resolution` states the decision. The first seven packages show why: reviewers objected to their length in every single one, the author explained the reasons seven times, and nobody asked the user. If the same finding comes up in a second package, the instructions of this skill are the cause. Tell the user, and change them.
+
+   Then repeat the checks of stage 6, because corrections break numbers and code more often than one expects. Many findings of later rounds come from cuts that a correction forced at the word limit: shorten wordings first, and before you remove a sentence, look for the check, question or answer that rests on it.
 
 6. **Repeat.** `review_brief.py` prepares the next round. After a small change (the added and removed words make up at most a tenth of the package, not counting the data of the practice; a paragraph or a question that has only moved does not count), each role judges the changes and its open findings only, together with statements whose source nobody could open in the round before. After a larger one, each role judges the complete package again and needs a new agent. Reviews use much of the user's allowance, so solve everything that is open before you start a round, and keep the corrections small. For a look at the changes, the agent of the round before may go on, because it knows the package.
 

@@ -40,13 +40,13 @@ The skill works through eight stages. A stage starts when the previous one is co
 
 | Stage | Result |
 | :-- | :-- |
-| 1. Intake | Prior knowledge, up to three things the learner wants to be able to do, preferred example |
+| 1. Intake | Up to three things the learner wants to be able to do, preferred example. The level is the same for every package: basic knowledge in the area. |
 | 2. Sources | Candidate list for each required kind of source; identity confirmed by `check_refs.py`, which also lists open versions; one request for all closed key sources |
-| 3. Scope | Three to five learning goals, exclusions, follow-up topics; told to the learner in conversation |
+| 3. Scope | Three to five learning goals, exclusions, follow-up topics; told to the learner in conversation. Names, signs and orders follow the released packages of the area. |
 | 4. Statements | `claims.json` with exact places, written before the prose |
 | 5. Parts | Toy example with R script, explainer, case, R practice with data, quiz, section for the cheat sheet, tutor briefing |
-| 6. Own checks | Every statement compared with its source; `check_style.py --texts` finds passages that follow the wording of a source; `check_toy.py` and `check_practice.py` recalculate all numbers; the quiz solved without the key; `validate_package.py` |
-| 7. Independent review | Three separate agents judge the package. `review_brief.py` prepares their folders without the author's notes, `collect_reviews.py` takes their reports over. Rounds follow until all three approve; `seal_package.py` then releases the package. |
+| 6. Own checks | Every statement compared with its source; `check_style.py --texts` finds passages that follow the wording of a source; `check_toy.py` and `check_practice.py` recalculate all numbers; the quiz solved without the key; `marking_test.py` tests the rubrics with sample answers; `validate_package.py` also estimates the minutes |
+| 7. Independent review | Three separate agents judge the package. `review_brief.py` prepares their folders without the author's notes and adds the standing wishes of the learner and the cheat sheets of the neighbouring packages. `collect_reviews.py` takes the reports over. Rounds follow until all three approve; `seal_package.py` then releases the package. |
 | 8. Delivery | Place of the topic in `packages/areas.json`, push to `packages/<id>/`, or a ZIP file if GitHub is not available |
 
 **Review.** The reviewers `learner`, `teaching` and `method` rate 20 criteria, together 68 ratings, on a scale from 1 to 4. `package-format.md` lists the criteria, `skill/primer-package/references/review.md` the procedure and the sources of the standard. While an important text is missing, an early round is possible. The release needs a round after the text has been read.
@@ -69,6 +69,7 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 | `areas` | Areas with their topics, and the order of the next topics |
 | `library` | Package folders, ZIP import, Git commands |
 | `tutor` | Teaching instructions, command line, stream parser, rubric marking |
+| `remarks` | Remarks on passages, and the message that takes them to Claude |
 | `settings` | User settings |
 
 **`primer-app`** connects the core to the window. Long operations (Git, tutor, R) run in the background and report through channels.
@@ -88,7 +89,10 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 ### 4.2 Package
 
 - Navigation: overview, explainer, toy example, real-world example, quiz, R practice, evidence. Each part shows whether it is done and its expected duration.
-- **Overview**: learning goals, the two sessions, what still opens the section on the cheat sheet, scope, exclusions with reasons, prerequisites, follow-up topics. A follow-up topic that has a package leads to it.
+- **Overview**: learning goals, the way on, the parts with their minutes, what still opens the section on the cheat sheet, scope, exclusions with reasons, prerequisites, follow-up topics. A follow-up topic that has a package leads to it.
+- **Plan.** At the first visit, the overview asks what the learner wants to work through: the full primer, quiz first, only the quiz, only the R practice, or an own choice of parts, each with its minutes. The plan decides which part the program suggests next. It can be changed at any time, and every part stays open.
+- After a finished quiz, the overview lists the sections behind the mistakes, so that whoever started with the quiz reads only what is missing.
+- **Notes on skipping.** A section can start with a note that says who can pass it. Its button leads to the next section.
 - **Explainer and real-world example**: reading column with formulas. Sources appear in the margin beside each supported passage. "Show evidence" marks all supported passages, so that unsupported text is visible as such. Pointing at a passage or its margin note highlights both. The note opens the full record: statement, source, exact location, what was read. Numbers that the package has calculated itself are labelled as own calculation.
 - **Toy example**: the interactive figure, below it the R script with a copy button. The script stays closed until the learner opens it, because it contains solutions to the tasks of the figure.
 - **Evidence**: what remains uncertain, all sources with terms of use of the data, all statements, version and date of the release.
@@ -162,7 +166,13 @@ An interrupted session can be continued, also with an answer that was not sent y
 - **On paper.** "Print or save as PDF" uses a layout of its own. The limits of the package format let each section fit on one page A4.
 - The tutor does not receive the sheet, because its R lines contain solutions of tasks.
 
-### 4.9 Settings
+### 4.9 Remarks
+
+- "Mark as wrong or unclear" appears at every selected passage of a package or a cheat sheet, and in the navigation for the whole page. The form asks for the kind (wrong, unclear, something else) and an optional comment. It keeps the version of the package, the place in words, and the passage. Nothing of the step for own data can be marked.
+- The page "Remarks" lists them, first those that were not passed on yet. "Copy for Claude" puts one message with all of them on the clipboard. It names the skill and asks for a check against the sources. A remark can be deleted, and it leads back to its place.
+- The program sends the remarks nowhere and never changes a package.
+
+### 4.10 Settings
 
 GitHub address and state of the library, path and state of Claude Code, model, web search on or off, folder and state of R, appearance (system, light, dark), text size, and the location of the data folder.
 
@@ -198,7 +208,7 @@ Each message starts with a short situation report: visible part and section, sel
 
 ### 5.3 Marking of text answers
 
-A separate call without tools and without a stored conversation receives the question, rubric, model answer and learner's answer, and returns JSON according to a schema: for each criterion a verdict, a short reason and the part of the answer it refers to, plus one suggestion for improvement. The application accepts it only if the first event lists no tool besides the form for the result (`StructuredOutput`). It then checks the reply and calculates the points.
+The rules for marking stand in `marking-rules.md` of the skill, and the application contains the same file. A separate call without tools and without a stored conversation receives the question, rubric, model answer and learner's answer, and returns JSON according to a schema: for each criterion a verdict, a short reason and the part of the answer it refers to, plus one suggestion for improvement. The application accepts it only if the first event lists no tool besides the form for the result (`StructuredOutput`). It then checks the reply and calculates the points.
 
 ### 5.4 Errors
 
@@ -241,11 +251,12 @@ The data folder is `%LOCALAPPDATA%\io.github.kalleef.primer\`. The program itsel
 | File | Content |
 | :-- | :-- |
 | `settings.json` | Settings |
-| `progress.jsonl` | One JSON object per line for each learning event: part completed, answer, recall text, solved task, session start and end |
+| `progress.jsonl` | One JSON object per line for each learning event: plan chosen, part completed, answer, recall text, solved task, session start and end |
 | `sessions/<package>.quiz.json`, `sessions/<package>.refresher.json` | Latest quiz or refresher, with answers that were not sent yet |
 | `practice/<package>.json` | The learner's code, hints and results of the tasks |
 | `practice/<package>/` | Working folder of R with a copy of the data |
 | `conversations/<package>.json` | Conversation with the tutor |
+| `remarks.json` | Remarks on passages, with the time at which they were copied |
 | `instructions/<package>.md` | Teaching material that the tutor receives, written before each question |
 | `tutor/` | Empty working folder of the tutor |
 
@@ -282,6 +293,8 @@ Files are written to a temporary file first and then renamed, so an interruption
 | Build of the installer and the portable program | Windows |
 | Window tests of the installed program with a stand-in for Claude Code: the path of a learner from the first fetch to the refresher, and interruptions and faults such as lost connections, damaged files, unsent answers and foreign packages | Windows (WebView2), during development also Linux (WebKit) |
 
+`app/tests/tutor` holds a test of the tutor with invented learners and of the marking with sample answers. It needs Claude and a reader who judges the replies, so it runs by hand, whenever the rules for the tutor or the marking change.
+
 The checks run for the main branch, for pull requests and for version tags. A version tag also publishes a release, provided that it names the version in `Cargo.toml`.
 
 The Windows installer works for the current user without administrator rights. The program is not signed.
@@ -303,3 +316,5 @@ The Windows installer works for the current user without administrator rights. T
 13. The code and output of the step for own data never reach the tutor.
 14. A section of a cheat sheet opens with 75 per cent in the quiz and a finished practice. The interface receives nothing of a closed section except its title.
 15. The R lines of every cheat sheet run on the data of the practice and agree with another calculation.
+16. The learner can start with any part. No choice closes a part, and the choice survives a restart.
+17. Every passage of a package can be marked as wrong or unclear. The message for Claude contains each remark with package, version, place, passage and comment, and nothing of the step for own data.

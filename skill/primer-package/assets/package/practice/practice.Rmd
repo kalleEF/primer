@@ -3,7 +3,7 @@ title: "{{TITLE}} in practice"
 output: html_document
 ---
 
-TODO Two or three sentences: the question that the learner answers with these data, and what the practice adds to the first session.
+TODO Two or three sentences: the question that the learner answers with these data, how long it takes, and where a break fits. If the data come from outside of Europe, the reason.
 
 ## The data {#data}
 
@@ -17,6 +17,18 @@ library(data.table)
 people <- fread("data/example.csv")
 people
 ```
+
+## Reading data.table {#grammar}
+
+::: skip
+Skip this section if you can say what `.()`, `.N` and `keyby` do.
+:::
+
+The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups. Three signs:
+
+- `.()` collects results in a new table.
+- `.N` is the number of rows.
+- `keyby` repeats a calculation for each group and sorts the result.
 
 ## Step by step {#by-hand}
 
@@ -41,6 +53,22 @@ TODO The answer with its reason.
 barplot(sort(people$value), xlab = "People", ylab = "Value")
 ```
 
+## How certain is it? {#interval}
+
+TODO What the interval has to take into account, such as the sampling design, and what it says.
+
+```{r interval}
+# TODO why this method fits. Here the bootstrap: draw the rows again and again, and calculate the
+# mean each time. set.seed() gives the same draws in every run.
+set.seed(1)
+draws <- replicate(500, mean(sample(people$value, replace = TRUE)))
+
+# The middle 95 per cent of the repetitions
+quantile(draws, c(0.025, 0.975))
+```
+
+TODO What the interval means for the question.
+
 ## Tasks {#tasks}
 
 TODO The first task and why it is worth solving.
@@ -51,11 +79,12 @@ by_group <- people[, .(mean = ____), keyby = group]
 by_group
 ```
 
-TODO The second task. It asks for a judgement or a variation.
+TODO The second task has no template: the question, the names of the results, at most a plan in words. Ten minutes are normal.
 
 ```{r second-task, exercise=TRUE, eval=FALSE}
-# TODO the step that the learner completes
-mean_without <- people[____, mean(value)]
+# TODO a plan in words, and the name of the result: `mean_without`
+____
+
 mean_without
 ```
 

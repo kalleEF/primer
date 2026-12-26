@@ -5,7 +5,8 @@ The practice is the second session. The learner applies the concept to real data
 ## Data
 
 1. **Open to everyone.** Use data that anyone may use and pass on, such as works of the US government, CC0, CC BY or the Open Government Licence. Read the terms on the page of the publisher and write all conditions into `licence`. If they bind the user, the text names them where the file is loaded. Data about persons have to be an official public-use file.
-2. **Close to the learner's work.** Real people, regions or countries, and a question that the learner could meet at work. Good places: NHANES and NHIS of the CDC, Eurostat, OECD, WHO Global Health Observatory, World Bank, GENESIS of Destatis, data packages on CRAN.
+2. **Germany and Europe first.** The learner works with German and European data. Look there before anywhere else: Eurostat, GENESIS of Destatis, open data of the Robert Koch Institute, OECD, WHO European Region, official public-use files, data packages on CRAN with German or European studies. Data with single persons are rarely open in Europe. If the main analysis therefore needs a survey from elsewhere, such as NHANES, the practice says so in a sentence, and a task turns to European data, for example with published numbers for countries or groups. `scripts/areas.py packages` lists the data of all practices: do not add a further one from a country that already dominates.
+   Real people, regions or countries, and a question that the learner could meet at work, matter more than a famous data set.
 3. **Known limits.** Find out how the data were collected: target population, sampling design, weights, self-reports, missing values. Some data packages contain a version made for teaching, for example with drawn or duplicated rows. The text says who is not covered and what follows from each limit.
 4. **A small file.** Keep the rows and columns that the practice needs, at most 1 MB, in UTF-8. Give columns plain names and codes in words. Keep missing values, because handling them belongs to the lesson. `preparation` describes every change from the original to the file, new names of values included, so that a colleague can repeat it. Compare counts with the published codebook.
 
@@ -15,23 +16,27 @@ The data set is a source of the type `data` in `sources.json`.
 
 | Step | Purpose |
 | :-- | :-- |
+| Reading data.table | A short section with a skip note that explains `table[rows, columns, by]` and the signs of this practice |
 | Load and look | What a row means, how many there are, what is missing |
 | Prepare | Decisions such as exclusions and codes, each with its reason |
 | Calculate | The formula of the explainer, one term per step, with the same names |
 | Check | The same number from an established package or a second formula |
 | Look at it | A plot that answers the question, with `fig.alt` that states its message |
-| Tasks | Two to five, from completing a step to a judgement or a variation |
+| How certain? | The interval of the main result, calculated by the learner, and the interval of a difference if the method is used for comparisons |
+| Tasks | Two to five, from completing a step to a problem without a template |
 | Own data | The complete analysis as one script. As delivered it uses the data of the practice, so it runs at once. It loads its packages itself, because the learner takes it along. |
 
 A step uses objects from earlier steps only, never from a task, because the learner may skip one.
 
 **The script for own data** meets tables that nobody has seen. The text before it names its limits, such as one row per person or complete follow-up. `stopifnot()` explains frequent errors in plain words. Run it with ten or more tables of your own: missing values and empty texts (`fread()` keeps a quoted "" as a text), words and TRUE/FALSE, a category with one person, a unit or a time with one row, names that the script uses itself, a variable that never changes, very few and very many rows.
 
-Between the steps, 350 to 1,300 words say what comes next, why, and what the number means: its sign, its size and its uncertainty. Ask for a prediction before a result that surprises.
+Between the steps, 350 to 1,800 words say what comes next, why, and what the number means: its sign, its size and its uncertainty. Ask for a prediction before a result that surprises.
 
 The app opens the text after a worked step, up to the next heading, only when the step has run. The learner reads the output first and then compares. Put the meaning of the result there, and everything that the step needs above it. A text that prepares a surprise, such as a question about the next step, also belongs after the step before it.
 
-**Honest results.** A main result from a survey needs an interval, or a sentence that says why it is missing. A difference that chance could explain is no difference that was shown, and it is no proof of equality either. If the explainer teaches several versions or views, the practice reports all of them before it draws a conclusion.
+**Uncertainty belongs to the learner.** The learner calculates the interval of every main result in the practice. A standard error or an interval that the script contains as a finished number teaches nothing and leaves the learner without the step that the own paper needs. If a survey has a design, use the survey package: `svydesign()`, then `as.svrepdesign()` and `withReplicates()` for an index that no function covers. Without a design, use the bootstrap. If two groups, countries or years are compared, calculate the interval of the difference, because two intervals side by side do not answer whether they differ. If the interval cannot be calculated from the data, for example from published percentages, the text says why, and what would be needed.
+
+**Honest results.** A difference that chance could explain is no difference that was shown, and it is no proof of equality either. If the explainer teaches several versions or views, the practice reports all of them before it draws a conclusion.
 
 ## Code that teaches
 
@@ -48,7 +53,10 @@ The app opens the text after a worked step, up to the next heading, only when th
 
 ## Tasks
 
-A task has one to three blanks (`____`), and each asks for an idea. If a blank also takes the grouping or another part of the grammar, a comment says so. The code around the blanks fixes the names that the checks need. The order goes from support to independence: complete a step, transfer it to another group or variable, then judge a result or choose a version.
+The order goes from support to independence: complete a step, transfer it to another group or variable, judge a result or choose a version, and solve a problem without a template.
+
+- **With a template**, a task has one to three blanks (`____`), and each asks for an idea. If a blank also takes the grouping or another part of the grammar, a comment says so. The code around the blanks fixes the names that the checks need.
+- **Without a template**, the task states the question, the names of the results and at most a plan in words, and a line with nothing but `____` stands for the code. At least one task has this form, because filling blanks trains recognition, and the learner's own work starts with an empty page. It repeats the core of the method with new data. A new trick of the grammar is given, since it would be a guessing game. Its text says that ten minutes are normal.
 
 - **Checks** compare numbers. Take the expected value from the solution with full precision: enter 0, run `check_practice.py`, and copy the value from its message. The tolerance covers rounding and excludes every typical error.
 - **Slips** are the results of typical errors. Make the error yourself, note the number, and write feedback that explains it.

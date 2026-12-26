@@ -8,6 +8,8 @@ Draw a table of goals and types first. Every goal appears in at least two core q
 
 Ask yourself what a person does who has reached the goal, and let the learner do that: calculate from a new small table, choose a method for a described study and defend the choice, judge a sentence from a report. The verb of the goal decides. A question that only asks for a number tests no judgement. If the goal says "choose", the explainer has a rule for the choice, the toy example or the practice lets the learner choose, and the core set tests it.
 
+**The quiz stands on its own.** The learner may start with it, or come back to it after a year. Every question, option and hint can be understood without the other parts: it defines its symbols, brings its numbers, and never says "the explainer" or "as in the practice". Only `review` points to a section. `check_style.py` lists the places that break this rule.
+
 Use new numbers and settings. A question that repeats a sentence of the explainer tests recognition, and the same calculation three times tests one skill once: vary the number of groups, their sizes and the direction. A prompt may show an image from `figures/`, for example a curve that the learner has to read.
 
 ## Types
@@ -16,7 +18,18 @@ Use new numbers and settings. A question that repeats a sentence of the explaine
 
 **Number.** The prompt contains every input. The calculation takes less than three minutes with paper and calculator. The tolerance covers reasonable rounding on the way, which is usually one to two units of the last requested decimal. Go through the calculation and ask at each step what else someone could do: the end of a range where its middle counts, the rank where the weight counts, a mean over groups of unequal size. Calculate each of these results and list them as `slips` with helpful feedback.
 
-**Text.** Ask for a reason, a comparison or a judgement in two to four sentences. The rubric has two to four criteria. Each names one idea that can be judged without the others, in the form "States that ..." or "Explains why ...". The prompt asks for everything that earns points, and it does not hint that something is missing. Give 2 points to the central idea. If several answers are defensible, the rubric accepts each of them. The model answer earns full points and is no longer than you expect from the learner. If a question asks for another explanation of a relation, only something that lies before the exposure counts. A consequence of the exposure says how it acts, and the rubric has to tell the two apart.
+**Text.** Ask for a reason, a comparison or a judgement in two to four sentences. The rubric has two to four criteria. Each names one idea that can be judged without the others, in the form "States that ..." or "Explains why ...". The prompt asks for everything that earns points, and it does not hint that something is missing. Give 2 points to the central idea. If several answers are defensible, the rubric accepts each of them. The criterion says what is enough: whether the reason has to be named or only the choice, and what earns half of the points. The model answer earns full points and is no longer than you expect from the learner. If a question asks for another explanation of a relation, only something that lies before the exposure counts. A consequence of the exposure says how it acts, and the rubric has to tell the two apart.
+
+## Test of the marking
+
+In the app, Claude marks the answers in own words with the rules in `marking-rules.md` and your rubric. Whether a rubric is clear shows only in use. Test it before the review:
+
+1. Write at least five answers for each question, as learners write them: a complete one in other words than the model answer, one with a typical gap, one with the misunderstanding that the question is about, and two that lie close to 75 per cent of the points. Note for each criterion which verdict you expect.
+2. `python marking_test.py prepare PACKAGES SAMPLES FOLDER` writes one file for each answer without your notes. Prepare a second folder with another `--seed`.
+3. Start one agent for each folder with this message only: "Read instructions.md in <folder> and carry it out for every numbered file. Work in this folder only."
+4. `python marking_test.py compare PACKAGES SAMPLES FOLDER FOLDER` shows every difference. If both agents disagree with you, the rubric or your expectation is wrong. If they disagree with each other, the criterion is ambiguous. Reword it, and test the changed questions again.
+
+A learner who fails a good answer loses trust, and one who passes a wrong answer keeps an error. Near the limit, single differences remain. In the test for version 1.3 of the app, 3 of 28 markings of such answers fell on the other side, and none of 84 for clear answers.
 
 ## Hints, explanations, places
 
@@ -31,4 +44,4 @@ Refresh questions come months later. They need no memory of the package's exampl
 
 ## Blind test
 
-Print the sheet with `quiz_sheet.py`, answer all questions from the texts alone, and note doubts. Then compare with `--key`. A difference, or a second defensible answer, means that the question changes. Also check that no question gives away the answer to another one, and that no two questions contradict each other.
+Print the sheet with `quiz_sheet.py`, answer all questions from the texts alone, and note doubts. Then compare with `--key`. Do this once more as somebody who starts with the quiz and has read nothing else: every question has to be understandable, even if the answer is unknown. A difference, or a second defensible answer, means that the question changes. Also check that no question gives away the answer to another one, and that no two questions contradict each other.

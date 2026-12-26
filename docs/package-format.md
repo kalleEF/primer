@@ -1,4 +1,4 @@
-# Package format, version 3
+# Package format, version 4
 
 A package is a folder with fixed file names. The skill writes it, two validators check it (Python in the skill, Rust in the application), and the application presents it. Both validators run against the same example packages in `fixtures/`, which keeps them in agreement.
 
@@ -52,14 +52,14 @@ Until then, the library lists the package under "In preparation" and names the m
 
 | Field | Rule |
 | :-- | :-- |
-| `format`, `format_version` | `"primer-package"`, `3` |
+| `format`, `format_version` | `"primer-package"`, `4` |
 | `id` | Lower-case letters, digits and single hyphens, at most 60 characters, equal to the folder name |
 | `version` | `MAJOR.MINOR.PATCH`. Corrections raise PATCH, new parts and new or changed questions raise MINOR. |
 | `title`, `subtitle`, `field` | At most 80, 160 and 80 characters |
 | `language` | Language tag such as `en-GB` |
 | `created` | Date |
-| `learner` | `level` is `new`, `rusty` or `experienced`; `note` is one sentence |
-| `minutes` | `explainer`, `toy`, `case`, `quiz` as whole numbers, 40 to 80 in total; `practice` with 15 to 45 |
+| `learner` | `note`: what the reader knows and does not know, in at most 300 characters. All packages are written for somebody with basic knowledge in the area. |
+| `minutes` | `explainer`, `toy`, `case`, `quiz` as whole numbers, 40 to 100 in total; `practice` with 15 to 75 |
 | `goals` | Three to five entries with `id` (`G1`, `G2`, …) and `text`. Each text starts with a verb that can be observed, such as "calculate" or "explain". |
 | `prerequisites` | Up to six entries with `term` and `explanation` |
 | `scope` | `includes` is a list of topics; `excludes` is a list of entries with `topic` and `reason` |
@@ -90,12 +90,15 @@ The notation follows the bracketed spans of Pandoc and Quarto. Several identifie
 | `:::example Title` | Worked example | Open |
 | `:::pitfall Title` | Typical mistake | Open |
 | `:::check` | Short question; a line with only `+++` separates question and answer | Answer hidden until requested |
+| `:::skip` | Tells the reader when to pass a section | Beside the heading, with a button that leads to the next section |
+
+A skip note stands directly below a second-level heading. It is one paragraph of at most 240 characters, starts with "Skip this section if you ", names an ability that the reader can check, and contains no supported passage. The explainer has at least two of them; the case and the practice may have some.
 
 **Images.** `![description](figures/name.svg)`. Only files from `figures/`. The description says what the image shows, for people who cannot see it.
 
 **Links.** Only `https://`, also between angle brackets.
 
-**Length.** Explainer: 900 to 1,800 words outside `formal` blocks, at most 700 words inside them. Case: 450 to 1,100 words. Numbers, formulas and descriptions of images do not count.
+**Length.** Explainer: 900 to 2,200 words outside `formal` blocks, at most 900 words inside them. Case: 450 to 1,300 words. Numbers, formulas and descriptions of images do not count.
 
 ## 4. `claims.json`
 
@@ -228,14 +231,14 @@ output: html_document
 ---
 ```
 
-**Text.** The same dialect as in section 3, with three differences, so that Pandoc can read the file as well. A dot precedes each identifier of a statement (`[text]{.C3}`), `check` is the only block type, and inline R code is not allowed. 350 to 1,300 words.
+**Text.** The same dialect as in section 3, with three differences, so that Pandoc can read the file as well. A dot precedes each identifier of a statement (`[text]{.C3}`), `check` and `skip` are the only block types (written `::: check` and `::: skip`), and inline R code is not allowed. 350 to 1,800 words.
 
 **Code.** Every chunk starts with a label in lower-case letters, digits and hyphens. There are three kinds:
 
 | Kind | Header | Purpose |
 | :-- | :-- | :-- |
 | Worked step | `{r prepare-data}` | Complete code that the learner runs, reads and changes. At least three. |
-| Task | `{r women-and-men, exercise=TRUE, eval=FALSE}` | Code with blanks (`____`) that the learner completes. Two to five. |
+| Task | `{r women-and-men, exercise=TRUE, eval=FALSE}` | Code with blanks (`____`) that the learner completes. Two to five. In at least one of them, a line with nothing but `____` stands for a step without a template. |
 | Own data | `{r own-data, own_data=TRUE, eval=FALSE}` | The complete analysis with places for a file path and names of variables. Exactly one, at the end. It contains the line `my_file <- "..."`, in which the application enters the file that the learner chooses. As delivered, it uses a file of the practice, so that it runs at once. |
 
 `fig.width` and `fig.height` set the size of a plot in inches. `fig.alt` describes the plot for people who cannot see it; every chunk that draws one needs it.
@@ -337,7 +340,7 @@ This script shows that the R lines work. It has two sections:
 
 ## 10. `tutor.md`
 
-Seven sections, 350 to 1,500 words in total:
+Seven sections, 350 to 1,800 words in total:
 
 1. `## Misunderstandings` lists typical wrong ideas, a question that reveals each one, and a response that helps.
 2. `## Other explanations` offers alternatives to the explainer's wording.

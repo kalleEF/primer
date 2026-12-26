@@ -6,7 +6,8 @@ Take the role of a subject expert who has to answer for every number and sentenc
 4. **Code.** Run `toy/toy.R` and the practice in a copy: all worked steps in order, each solution in the place of its task, the step for own data alone in an empty session, then `second_route.R`. Compare with `toy/reference.json` and `tasks.json`. Run the R lines of `sheet.md` between the two sections of `practice/sheet_test.R`, and look for tables on which they would give a wrong number without a message. Read the code as a colleague who has to maintain it. Does it do only what its comments say, without other files, programs or addresses?
 5. **Quiz.** Solve `quiz.md` before you open `quiz-key.md`. A second defensible answer is a serious finding.
 6. **Sources.** Is `key` set for every source that carries the package: the original paper of the method, unless a later text by the same author with the same reasoning was read in full, and every source behind a definition, a position or an answer key? Look for corrections or retractions, for positions that are missing, and for newer guidance that changes a statement.
-7. **Data.** Check origin, terms of use and preparation in `practice/data.json`. Ask what the data can show and what they cannot, for example because of the design, weights, missing values or self-reports.
+7. **Uncertainty.** List the results that a paper with this method would report, and find for each one the place where the learner calculates its interval. If the method is used to compare groups, countries or years, find the interval of a difference as well. A result without one is a finding.
+8. **Data.** Check origin, terms of use and preparation in `practice/data.json`. Ask what the data can show and what they cannot, for example because of the design, weights, missing values or self-reports.
 
 | Criterion | Ask | A release requires |
 | :-- | :-- | :-- |

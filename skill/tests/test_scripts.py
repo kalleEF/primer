@@ -25,11 +25,13 @@ import check_refs  # noqa: E402
 import check_style  # noqa: E402
 import check_toy  # noqa: E402
 import collect_reviews  # noqa: E402
+import marking_test  # noqa: E402
 import new_package  # noqa: E402
 import primer_format  # noqa: E402
 import quiz_sheet  # noqa: E402
 import review_brief  # noqa: E402
 import seal_package  # noqa: E402
+import validate_package  # noqa: E402
 
 
 def run(script, *arguments: object) -> tuple[int, str]:
@@ -51,6 +53,12 @@ def accepted_calculations(practice: tuple[str, ...] = ()) -> AbstractContextMana
     context.enter_context(toy)
     context.enter_context(script)
     return context
+
+
+def packages_file(folder: Path) -> Path:
+    """Place of the areas in a new folder for packages."""
+    folder.mkdir()
+    return folder / "areas.json"
 
 
 def source(**changes: object) -> dict:
@@ -692,6 +700,21 @@ class Review(unittest.TestCase):
             self.start("--texts", self.work.parent / "nowhere")
         self.assertFalse((self.work / "round-2").exists())
 
+    def test_every_reviewer_knows_the_standing_wishes_and_the_neighbours(self) -> None:
+        packages = self.work.parent / "packages"
+        topics = [{"id": name} for name in ("arithmetic-mean", "median", "mode")]
+        primer_format.save_json(packages_file(packages), {"areas": [{"topics": topics}], "next": []})
+        for name in ("median", "mode"):
+            shutil.copytree(EXAMPLE, packages / name)
+        (packages / "mode" / "seal.json").unlink()  # in preparation, so it is no neighbour yet
+        self.start("--packages", packages)
+        for reviewer in primer_format.REVIEWERS:
+            folder = self.work / "round-1" / reviewer
+            brief = (folder / "brief.md").read_text(encoding="utf-8")
+            self.assertIn("**One level.**", brief)
+            self.assertNotIn("{{", brief)
+            self.assertEqual([path.name for path in (folder / "neighbours").iterdir()], ["median.md"])
+
     def test_empty_reports_are_refused(self) -> None:
         def short(report: dict) -> None:
             report["ratings"][0]["reason"] = "ok"
@@ -790,6 +813,34 @@ class Finishing(unittest.TestCase):
             # Words of the code, such as the property "color", are no texts
             self.assertNotIn("toy/index.html", output)
 
+    def test_a_quiz_that_needs_other_parts_is_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as workspace:
+            folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "arithmetic-mean"))
+            _, output = run(check_style, folder)
+            self.assertNotIn("depends on another part", output)
+            quiz = primer_format.load_json(folder / "quiz.json")
+            quiz["questions"][0]["hints"][0] = "Think of the example in the explainer."
+            primer_format.save_json(folder / "quiz.json", quiz)
+            _, output = run(check_style, folder)
+            self.assertIn("quiz.json.Q1.hints[0]  depends on another part: the explainer", output)
+
+    def test_finished_standard_errors_are_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as workspace:
+            folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "arithmetic-mean"))
+            with (folder / "practice" / "solutions.R").open("a", encoding="utf-8") as file:
+                file.write("standard_error <- 0.031\nx + c(lower = -1.96, upper = 1.96) * se\n")
+            _, output = run(check_style, folder)
+            self.assertEqual(output.count("finished number"), 1)
+            self.assertIn("finished number: standard_error <- 0.031", output)
+
+    def test_the_minutes_are_estimated(self) -> None:
+        minutes = validate_package.estimated_minutes(EXAMPLE)
+        self.assertEqual(sorted(minutes), ["case", "explainer", "practice", "quiz", "toy"])
+        self.assertEqual((minutes["quiz"], minutes["practice"]), (16, 25.5))
+        _, output = run(validate_package, EXAMPLE)
+        # The figure of the example does not follow the template, so nothing can be counted there
+        self.assertIn("explainer 15 (11), toy 15, case 12 (3), quiz 18 (16), practice 25 (26)", output)
+
     def test_passages_copied_from_a_source_are_found(self) -> None:
         with tempfile.TemporaryDirectory() as workspace:
             folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "arithmetic-mean"))
@@ -847,6 +898,46 @@ class Finishing(unittest.TestCase):
             self.assertFalse((folder / "seal.json").exists())
 
 
+class Marking(unittest.TestCase):
+    """The test of the rubrics with sample answers."""
+
+    def test_differences_are_found(self) -> None:
+        packages = EXAMPLE.parent
+        quiz = primer_format.load_json(EXAMPLE / "quiz.json")
+        question = next(entry for entry in quiz["questions"] if entry["type"] == "text")
+        good = {entry["id"]: "met" for entry in question["rubric"]}
+        samples = [
+            {
+                "package": EXAMPLE.name,
+                "question": question["id"],
+                "note": note,
+                "answer": note,
+                "verdicts": given,
+            }
+            for note, given in (("complete", good), ("empty", dict.fromkeys(good, "missing")))
+        ]
+        with tempfile.TemporaryDirectory() as workspace:
+            path, folder = Path(workspace) / "samples.json", Path(workspace) / "agent"
+            primer_format.save_json(path, {"samples": samples})
+            run(marking_test, "prepare", packages, path, folder)
+            self.assertIn("Judge every criterion", (folder / "instructions.md").read_text(encoding="utf-8"))
+            for file in sorted(folder.glob("0*.md")):
+                message = file.read_text(encoding="utf-8")
+                self.assertNotIn("met", message.split("<learner_answer>")[1])  # the expectation stays hidden
+                criteria = [{"id": name, "verdict": "met"} for name in good]
+                primer_format.save_json(file.with_suffix(".json"), {"criteria": criteria})
+            code, output = run(marking_test, "compare", packages, path, folder)
+        self.assertEqual(code, 1)
+        self.assertIn("ok    arithmetic-mean", output)
+        self.assertIn("1 of 2 answers were wrongly passed or failed", output)
+
+    def test_the_samples_of_the_repository_fit_the_packages(self) -> None:
+        samples = primer_format.load_json(ROOT / "app" / "tests" / "tutor" / "answers.json")["samples"]
+        for sample in samples:
+            with self.subTest(sample["package"], question=sample["question"], note=sample["note"]):
+                marking_test.read_question(ROOT / "packages", sample)
+
+
 class Areas(unittest.TestCase):
     """The roadmap of all topics."""
 
@@ -857,6 +948,7 @@ class Areas(unittest.TestCase):
         code, output = run(areas, ROOT / "packages")
         self.assertEqual(code, 0, output)
         self.assertIn("The concentration index (concentration-index): ready, core", output)
+        self.assertIn("      data: NHANES 2009-2010", output)
 
     def test_mistakes_are_reported(self) -> None:
         first = self.content["areas"][0]

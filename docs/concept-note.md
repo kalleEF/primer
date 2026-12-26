@@ -15,6 +15,7 @@ The measure of success is the learner's progress. After about one hour with a pa
 ## 2. The learner and the setting
 
 - A public health researcher with a solid foundation in statistics who works mainly in R, is still learning to code well, and wants to learn from every line.
+- Learns topics that are new, and refreshes those that are known. All packages therefore have one level: they are written for somebody with basic knowledge in the area who meets the topic for the first time or has forgotten it.
 - Wants concise and critical explanations in which every step can be followed.
 - Requests packages in Claude, often from a phone, and works through them on a Windows PC.
 - Uses the material alone, without a class or teacher. The tutor and the quiz feedback fill that gap.
@@ -35,30 +36,32 @@ Each part of a package has one job. The table links the job to published evidenc
 | Quiz questions ask for explanations in the learner's own words | Explaining to oneself deepens understanding | Prompts for self-explanation improved learning outcomes in a meta-analysis (g = 0.55) [9]. |
 | The toy example asks for a prediction before each experiment | A prediction shows what one has understood, and the result can correct it | In a university course in physics, students who watched demonstrations passively understood no more than students who had not seen them. Those who first predicted the outcome understood significantly more [16]. |
 | The R practice leads from worked steps over tasks with blanks to a script for the learner's own data | Support fades step by step, and the concept meets a real problem | A review of cognitive load theory describes worked examples, completion problems and guidance that fades as expertise grows [14]. Principles shared by several instructional theories include real problems, demonstration, application and integration into the learner's world [15]. |
-| A short intake sets the level of each package | Support that helps beginners can hinder experienced learners | The expertise reversal effect [10]. |
+| Every package explains everything, notes on skipping name the ability that makes a section unnecessary, and the learner chooses at the start what to work through | Support that helps beginners can hinder experienced learners, so whoever knows a part passes it | The expertise reversal effect [10]. |
 | The tutor gives hints before solutions and closes each explanation with a check question | Keeps the thinking with the learner | In a field experiment with nearly a thousand pupils, unrestricted access to GPT-4 lowered later unaided results by 17 per cent. A version with safeguards largely avoided this [11]. A randomised trial found that a carefully designed AI tutor led to more learning in less time than an active-learning class [12]. |
 
 Two limits deserve attention. Many of these studies worked with pupils or students, so transfer to an experienced researcher is an assumption. The two tutor studies tested specific designs, and Primer's tutor is a different one.
 
 ## 4. The learning package
 
-A package covers one concept and takes two sessions: about 60 minutes for the first four parts, and about 30 minutes for the R practice on another day. The first six packages take 74 to 80 and 40 to 45 minutes. Three to five learning goals define its scope. Whatever goes beyond them becomes a suggested follow-up topic.
+A package covers one concept and takes two sessions. The target is 60 minutes for the first four parts and 30 minutes for the R practice on another day. More is accepted if every part serves a goal. The first seven packages take 83 to 99 and 60 to 75 minutes, estimated from the length of the texts and the number of questions and steps. Three to five learning goals define the scope. Whatever goes beyond them becomes a suggested follow-up topic.
 
 | Part | Job | Content | Time |
 | :-- | :-- | :-- | :-- |
-| Explainer | Build a correct mental model | Intuition, definition, worked example by hand, interpretation, typical mistakes, points of disagreement. Formal derivations sit in sections that open on request. | 15 to 20 min |
-| Toy example | Let the learner experiment | An interactive figure with a few controls, three to four guided experiments in the order predict, try, explain, two or three challenges for free exploration, and a fully commented R script (data.table, top to bottom) that reproduces the same numbers. | 10 to 15 min |
-| Real-world example | Show how the concept works in practice | A published study or policy document: the question, the data, the published numbers, how to read them, what they support and what they leave open. The learner calculates and judges part of it. | 12 to 15 min |
-| Quiz | Test progress | Multiple choice, calculations, explanations in the learner's own words, and a confidence rating for each answer. Ten questions at first, five more reserved for refreshers. | 18 to 20 min |
-| R practice | Bring the concept into the learner's work | Real open data, from the raw table to an interpreted result: worked steps, tasks with blanks that the application checks, and the complete analysis as a script for the learner's own data. | 30 min, second session |
+| Explainer | Build a correct mental model | Intuition, definition, worked example by hand, interpretation, typical mistakes, points of disagreement. Formal derivations sit in sections that open on request. | 27 to 35 min |
+| Toy example | Let the learner experiment | An interactive figure with a few controls, three to four guided experiments in the order predict, try, explain, two or three challenges for free exploration, and a fully commented R script (data.table, top to bottom) that reproduces the same numbers. | 20 min |
+| Real-world example | Show how the concept works in practice | A published study or policy document: the question, the data, the published numbers, how to read them, what they support and what they leave open. The learner calculates and judges part of it. | 15 to 22 min |
+| Quiz | Test progress | Multiple choice, calculations, explanations in the learner's own words, and a confidence rating for each answer. Ten questions at first, five more reserved for refreshers. | 20 to 23 min |
+| R practice | Bring the concept into the learner's work | Real open data, if possible from Germany or Europe, from the raw table to an interpreted result: worked steps, the interval of each main result, tasks that the application checks, at least one of them without a template, and the complete analysis as a script for the learner's own data. | 60 to 75 min, second session |
 
 The practice runs in the R installation of the learner's computer. It is an R Markdown document, so it also opens in RStudio.
+
+**Choice.** Before the first part, the learner decides what to work through: the full primer, the quiz first and then only the sections behind the mistakes, only the quiz, only the practice, or a selection of parts. Quiz and practice are therefore understandable without the other parts. Every part stays open, whatever the choice.
 
 Each package also carries its sources, a list of all checked statements, a verification record, the record of the independent review, a briefing for the tutor, and a section for the cheat sheet of its area.
 
 ### 4.1 Areas, roadmap and cheat sheets
 
-Concepts belong together: fixed effects regression, multilevel models and splines are neighbours in regression modelling. Primer therefore orders all topics by area and shows them as a **roadmap**, with the topics that come next in an agreed order. Each area has a few core topics. Together they let the learner choose between the methods of the area.
+Concepts belong together: fixed effects regression, multilevel models and splines are neighbours in regression modelling. The packages of an area use the same names, signs and orders, and each explainer says how its method is related to those that are already there. Primer therefore orders all topics by area and shows them as a **roadmap**, with the topics that come next in an agreed order. Each area has a few core topics. Together they let the learner choose between the methods of the area.
 
 Each area has one **cheat sheet**, a page for looking things up during an analysis or while writing. It grows with the learner. A primer is completed with at least 75 per cent of the points in its quiz and with a finished R practice. It then opens its section: the question that the method answers, what it needs and gives, the formula, a few lines of R, how to read the result, typical mistakes, sentences for a methods section, and references. When the core of an area is complete, a table of all its methods opens as well: which method for which question.
 
@@ -84,7 +87,7 @@ Language models can produce references that look right and do not exist. In a 20
 1. **Identity.** A registry (Crossref, OpenAlex, DataCite or PubMed) confirms that each reference exists and matches in title, first author and year. The same check reports retractions and corrections.
 2. **Support.** Each factual statement becomes an entry in a list with its source and the exact place in that source. A separate check reads the source and decides whether it supports the statement. Statements without support are removed or reworded until they have it.
 3. **Numbers.** The toy example is computed twice, in the interactive figure and in R. Every result of the R practice is computed a second time by another route. The results have to agree. Figures from publications are compared with the original table.
-4. **Quiz.** Each question is solved without sight of the answer key. Differences lead to a correction of the question or the key.
+4. **Quiz.** Each question is solved without sight of the answer key. Differences lead to a correction of the question or the key. For questions in own words, sample answers of known quality are marked with the rules of the application, so that ambiguous criteria come to light.
 5. **Structure.** Two validators check the format, all references inside the package, and the rules for its code.
 
 What remains uncertain after these steps is written down as an open point and shown to the learner.
@@ -102,6 +105,8 @@ The author of a text reads what was meant. Three reviewers who have not taken pa
 The yardstick is the best teaching of a leading research university. Correctness and evidence have to be without fault, and every serious objection has to be settled before the release. Any change of the content requires a new look.
 
 Ratings alone would not show that somebody has done the work. The learner therefore answers every question and task in writing, the teaching reviewer locates where each goal is taught, practised and tested, and the reviewer for method states for every statement what the source says.
+
+The reviewers also receive the wishes that the learner has for every package, such as one level, honest minutes, own calculation of every interval, and data from Germany or Europe. A wish that is not met leads to a change or to a question to the learner. A reason written by the author does not settle it.
 
 Eight criteria were named by the learner for whom Primer is made: didactic quality, coherence, correctness, good teaching practice, method rigour, clarity, engagement and code transparency. Published guidance of leading universities and research on learning suggested the others.
 
@@ -140,13 +145,17 @@ The tutor is Claude, reached through Claude Code on the learner's PC. It receive
 
 **Marking.** For answers in the learner's own words, the tutor applies a rubric stored in the package. It judges each criterion separately, and the application calculates the points.
 
+**Remarks.** The learner can mark any passage as wrong or unclear. The application collects these remarks and hands them to Claude as one message. The package is corrected there and passes the review again, so neither the tutor nor the application ever changes a text.
+
+**Test.** Invented learners with difficult questions and sample answers of known quality show whether tutor and marking follow the rules. Method, results and limits stand in `app/tests/tutor/README.md`.
+
 ## 7. From request to refresher
 
-1. The learner names a concept in Claude and answers a short intake: prior knowledge, goals, preferred example.
+1. The learner names a concept in Claude and answers a short intake: goals and preferred example.
 2. Claude searches, proposes the scope, asks for closed sources if needed, writes the parts and verifies them.
 3. Three independent reviewers judge the package. Claude solves their objections until all three approve, and then releases and seals the package.
 4. The package goes to the GitHub repository `kalleEF/primer`, and the application fetches it when it starts.
-5. The learner works through the parts, asks the tutor, and takes the quiz. The R practice follows in a second session. Whoever passes both opens the section on the cheat sheet.
+5. The learner chooses what to work through, asks the tutor, and takes the quiz. The R practice follows in a second session. Whoever passes both opens the section on the cheat sheet. Remarks on passages go back to Claude.
 6. Later, a refresher of about ten minutes starts with free recall, continues with five questions chosen from earlier weak points and unused questions, and names the sections to read again.
 
 ## 8. Principles for the application
@@ -168,7 +177,8 @@ The tutor is Claude, reached through Claude Code on the learner's PC. It receive
 | An important source cannot be read | The package stays closed and names the missing text |
 | Code in the practice harms the computer or its files | Rules for code that two validators check, functions that are blocked while the code runs, a separate working folder, R runs only on request |
 | The learner relies on the tutor and thinks less | Hints before solutions, check questions, refreshers that start without help |
-| Packages grow too large | Three to five learning goals, word limits, follow-up list |
+| Packages grow too large | Three to five learning goals, word limits, follow-up list, an estimate of the minutes from the content |
+| Author and reviewers are the same language model and share blind spots | Statements are compared with their sources, numbers are calculated by several routes, and the learner reports what the reviews have missed |
 | Claude Code changes its interface | The connection sits in one small module with its own tests, and all other parts work without it |
 | R or its packages are missing | The application says what is missing, installs packages from CRAN on request, and all other parts work without R |
 | Unsigned program on a university computer | Installation for the current user without administrator rights. Windows may show a warning at first start. |

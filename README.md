@@ -2,10 +2,12 @@
 
 Primer teaches one scientific concept at a time. Claude creates a learning package, checks every statement against its source, and has the package judged by three independent reviewers. A Windows program presents the released package in two sessions:
 
-1. **60 to 80 minutes:** a short explainer, an interactive toy example with an R script, a real-world example from published research or policy, and a quiz.
-2. **About 45 minutes, on another day:** a practice with real open data in your own R, with worked steps, tasks that the program checks, and a script for your own data.
+1. **About an hour and a half:** an explainer, an interactive toy example with an R script, a real-world example from published research or policy, and a quiz.
+2. **About an hour, on another day:** a practice with real open data in your own R, with worked steps, tasks that the program checks, and a script for your own data.
 
-A tutor in the program answers questions about the page you are reading. A primer that you complete, with 75 per cent in the quiz and the finished practice, opens its section on the cheat sheet of its area: formula, R lines, typical mistakes and sentences for a paper on one page.
+Every package is written for somebody with basic knowledge in the area. If you know a topic, choose at the start what you want: everything, the quiz first, only the practice, or your own selection. Notes at the start of some sections say who can skip them.
+
+A tutor in the program answers questions about the page you are reading. If a passage seems wrong or unclear, mark it. The program collects your remarks for Claude, which checks and corrects the package. A primer that you complete, with 75 per cent in the quiz and the finished practice, opens its section on the cheat sheet of its area: formula, R lines, typical mistakes and sentences for a paper on one page.
 
 ![The explainer of the first package with its evidence margin](docs/pictures/explainer.png)
 
@@ -13,13 +15,13 @@ A tutor in the program answers questions about the page you are reading. A prime
 
 | Concept | What the practice works with | R packages besides data.table |
 | :-- | :-- | :-- |
-| The concentration index | Health and income in the US survey NHANES, 2009 to 2012 | rineq |
-| Indices of area deprivation | Indicators of the German index GISD for 400 districts | none |
-| Slope and relative index of inequality | Smoking by education in NHANES, 2009 to 2012 | survey |
-| Allostatic load | Biomarkers in NHANES, 2009 to 2010 | none |
-| G-computation | Smoking cessation and weight in the US cohort NHEFS | none |
-| Fixed effects regression | Traffic deaths in 48 US states, 1982 to 1988 | fixest, nlme |
-| Clinical prediction modelling | Deaths within ten years in NHANES, 1988 to 2008 | survival |
+| The concentration index | Smoking and income in the US survey NHANES, 2009 to 2012; health by income in Germany and the Netherlands (Eurostat) | rineq, survey |
+| Slope and relative index of inequality | Smoking by education in NHANES, 2009 to 2012; health by education in Germany and Italy (Eurostat) | survey |
+| Indices of area deprivation | Indicators of the German index GISD for 400 districts | survey |
+| Allostatic load | Biomarkers in NHANES, 2009 to 2010 | survey |
+| Fixed effects regression | Traffic deaths in 48 US states, 1982 to 1988, and in 27 EU countries, 2009 to 2019 (Eurostat) | fixest, nlme |
+| Clinical prediction modelling | Deaths within ten years in NHANES, 1988 to 2008; breast cancer in Rotterdam and Germany | survival |
+| G-computation | Smoking cessation and weight in the US cohort NHEFS; bronchitis in a factory in Munich | none |
 
 nlme and survival come with R. Each package starts with goals and prerequisites, names what stays uncertain, and suggests what to learn next.
 
@@ -45,7 +47,7 @@ The tutor can search the web and read web pages. It has no tools to change files
 
 ## Get a new package
 
-Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the release. The finished package arrives in this repository, and Primer fetches it at its next start. The roadmap in the program lists the planned topics by area and offers a ready-made request for each.
+Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the release. To correct one, paste the remarks that the program has collected. The finished package arrives in this repository, and Primer fetches it at its next start. The roadmap in the program lists the planned topics by area and offers a ready-made request for each.
 
 **Packages in preparation.** A package opens when all important sources have been read and the independent review is passed. If the author cannot reach a text, the library names it. Send it to Claude, for example as a PDF, and Claude completes the package.
 
@@ -69,7 +71,7 @@ Copyright 2026 Karl Emmert-Fees.
 
 - **Program and skill:** [MIT licence](LICENSE). You may use, change and pass on the code if you keep the copyright notice.
 - **Learning packages in `packages` and texts in `docs`:** [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). You may use, change and pass them on if you name the author, the title and this repository, and say what you have changed.
-- **Data of the practices:** the terms in `practice/data.json` of each package apply. The [GNU General Public License](LICENSES/GPL-3.0.txt) covers data files that were taken from an R package under this licence, for example the road data of the package on fixed effects regression.
+- **Data of the practices:** the terms in `practice/data.json` of each package apply. Data files that were taken from an R package keep its licence: the road data of the package on fixed effects regression the [GNU General Public License](LICENSES/GPL-3.0.txt), the factory data of the package on g-computation [version 2](LICENSES/GPL-2.0.txt) of it, and the breast cancer data of the package on clinical prediction modelling the [GNU Lesser General Public License](LICENSES/LGPL-2.1.txt).
 - **Components of others in the program:** their licences are listed in `app/ui/licences.txt` and in the settings of Primer.
 
 ## Development
@@ -83,6 +85,6 @@ npx tauri dev               start the program with live changes
 npx tauri build             build the installer (Windows)
 ```
 
-The scripts of the skill are checked with `ruff check skill`, `ruff format --check skill` and `python3 -m unittest discover -s skill/tests`. `check_practice.py` runs the practice of a package in R and needs the packages it names, rmarkdown and Pandoc.
+`app/tests/tutor` describes the test of the tutor and of the marking. The scripts of the skill are checked with `ruff check skill`, `ruff format --check skill` and `python3 -m unittest discover -s skill/tests`. `check_practice.py` runs the practice of a package in R and needs the packages it names, rmarkdown and Pandoc.
 
 `npm run window` tests the complete program. It needs R with data.table, and `tauri-driver` on Linux or the matching Edge driver on Windows, see `.github/workflows/app.yml`. A tag such as `v1.1.0` publishes a release. If you create the release on the website together with its tag, the workflow adds the programs about ten minutes later.

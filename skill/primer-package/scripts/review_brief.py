@@ -1,13 +1,17 @@
 """Prepares the independent review of a package.
 
-    python review_brief.py FOLDER WORKFOLDER [--texts DIR] [--results DIR] [--wishes FILE] [--zip]
+    python review_brief.py FOLDER WORKFOLDER [--texts DIR] [--results DIR] [--wishes FILE]
+                           [--packages DIR] [--zip]
 
 The script creates WORKFOLDER/round-N with one folder for each reviewer: a brief, a copy of the package
 without the records of the author, the quiz without and with its key, and a prepared report.
 
     --texts DIR     texts of the sources, for the method reviewer
     --results DIR   pictures and printed output of check_toy.py and check_practice.py
-    --wishes FILE   what the learner has asked for, as a short text
+    --wishes FILE   what the learner has asked for in this package, as a short text. The wishes for all
+                    packages stand in assets/review/standing-wishes.md, and every reviewer reads them.
+    --packages DIR  folder with all packages and areas.json, by default the folder around the package.
+                    The reviewers receive the cheat sheets of the released packages in the same area.
     --zip           also pack each folder, for reviews in separate conversations
 
 A reviewer who has approved the current content is left out. If little has changed since a reviewer in
@@ -174,6 +178,17 @@ def section(name: str, **values: str) -> str:
     return text
 
 
+def neighbours(packages: Path, name: str) -> list[Path]:
+    """Released packages in the same area of the roadmap."""
+    path = packages / "areas.json"
+    if not path.exists():
+        return []
+    areas = [[topic["id"] for topic in area["topics"]] for area in load_json(path)["areas"]]
+    same = next((topics for topics in areas if name in topics), [])
+    folders = [packages / topic for topic in same if topic != name]
+    return [folder for folder in folders if (folder / "seal.json").exists()]
+
+
 def open_findings(package: Path, reviewer: str) -> list[dict]:
     """The unsettled findings of a role, prepared for a decision."""
     path = package / "reviews.json"
@@ -201,6 +216,13 @@ def prepare(
         shutil.copytree(options.texts, target / "sources")
     if options.results:
         shutil.copytree(options.results, target / "results")
+    name = data["package.json"]["id"]
+    for neighbour in neighbours(options.packages or package.resolve().parent, name):
+        path = target / "neighbours" / f"{neighbour.name}.md"
+        path.parent.mkdir(exist_ok=True)
+        title = load_json(neighbour / "package.json")["title"]
+        text = (neighbour / "sheet.md").read_text(encoding="utf-8")
+        path.write_text(f"# {title}\n\n{text}", encoding="utf-8", newline="\n")
 
     findings = open_findings(package, reviewer)
     work, ratings = work_form(reviewer, data), rating_form(reviewer)
@@ -230,14 +252,17 @@ def prepare(
         context += section("missing-texts", texts="\n".join(f"- {text}" for text in missing))
 
     learner = data["package.json"]["learner"]
-    wishes = options.wishes.read_text(encoding="utf-8").strip() if options.wishes else ""
+    wishes = section("standing-wishes")
+    if options.wishes:
+        special = options.wishes.read_text(encoding="utf-8").strip()
+        wishes += f"\nFor this package, the learner has also asked for the following:\n\n{special}\n"
     brief = section(
         "common",
         title=data["package.json"]["title"],
         reviewer=reviewer,
         role=ROLES[reviewer],
-        learner=f"{learner['note']} Familiarity with the topic: {learner['level']}.",
-        wishes=f"\nThis is what the learner has asked for:\n\n{wishes}\n" if wishes else "",
+        learner=learner["note"],
+        wishes=f"\n{wishes}",
         context=context,
     )
     (target / "brief.md").write_text(brief + task, encoding="utf-8", newline="\n")
@@ -280,11 +305,12 @@ def read_options() -> argparse.Namespace:
     parser.add_argument("--texts", type=Path, metavar="DIR", help="texts of the sources")
     parser.add_argument("--results", type=Path, metavar="DIR", help="pictures and output of your checks")
     parser.add_argument("--wishes", type=Path, metavar="FILE", help="what the learner has asked for")
+    parser.add_argument("--packages", type=Path, metavar="DIR", help="folder with all packages")
     parser.add_argument("--full", action="store_true", help="judge everything, even after a small change")
     parser.add_argument("--zip", action="store_true", help="also pack the folder of each reviewer")
     options = parser.parse_args()
     require_package(options.folder)
-    for folder in filter(None, (options.texts, options.results)):
+    for folder in filter(None, (options.texts, options.results, options.packages)):
         if not folder.is_dir():
             parser.error(f"{folder} is no folder")
     if options.wishes and not options.wishes.is_file():
