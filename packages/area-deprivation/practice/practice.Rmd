@@ -164,6 +164,10 @@ On average, the published index ranks the 76 eastern districts 24 places closer 
 
 ## Weights from the data {#pca}
 
+::: skip
+Skip this section if you want to work with equal weights only. No later step needs it.
+:::
+
 You gave equal weights. Do the indicators also have equal influence?
 
 ```{r influence}
@@ -309,8 +313,9 @@ The script links the GISD of 2022 to any table with a column for the district, o
 As delivered, the outcome is unemployment, one of the nine indicators, so a part of the strong gradient is built in. Check whether your own outcome is an indicator as well.
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.width=6, fig.height=5, fig.alt="One point per district: the deprivation score on the horizontal axis, the mean of the outcome on the vertical axis, and a straight line through the points."}
-# Tables
+# Tables, and intervals for people who live in the same districts
 library(data.table)
+library(survey)
 
 # Replace the file and the names of the columns with your own
 my_file <- "data/districts.csv"
@@ -392,6 +397,16 @@ by_district <- own[, .(weight = sum(weight), mean = sum(weight * outcome) / sum(
 line <- lm(mean ~ score, data = by_district, weights = weight)
 coef(line)[["score"]]
 
+# Intervals for both distances. People of one district resemble each other, so each district is one
+# block (cluster). The coefficients are the distances from above.
+design <- svydesign(ids = ~district, weights = ~weight, data = own)
+outer_fifths <- svyglm(outcome ~ I(fifth == 5), design = subset(design, fifth %in% c(1, 5)))
+whole_line <- svyglm(outcome ~ score, design = design)
+rbind(
+  outer_fifths = c(distance = coef(outer_fifths)[[2]], confint(outer_fifths)[2, ]),
+  ends_of_the_line = c(distance = coef(whole_line)[[2]], confint(whole_line)[2, ])
+)
+
 # The points show how well the line describes the districts. In the copy for RStudio, adapt the
 # description of the plot (fig.alt) in the first line.
 par(mar = c(4.5, 4.5, 1, 1))
@@ -403,4 +418,4 @@ plot(by_district$score, by_district$mean, col = "grey40",
 abline(line, lwd = 2)
 ```
 
-Both distances compare people by where they live. Before you report a distance, add an interval that takes into account that people of one district resemble each other (cluster-robust confidence interval, multilevel model).
+Both distances compare people by where they live. The intervals treat each district as one block, because its people resemble each other (cluster-robust intervals). They need many districts in each fifth. If your table holds all people of a country and no sample, chance plays a smaller part, and an interval says less.

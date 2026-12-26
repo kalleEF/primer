@@ -9,9 +9,13 @@ The number has one of four jobs:
 - **Stand-in (proxy) for people.** [Many health data contain neither income nor education. The index of the home area then makes social inequalities visible.]{C3}
 - **Feature of the place (context).** Do people in deprived neighbourhoods sleep worse at the same personal income? This also needs data on the people, and an index for the right area: the neighbourhood for noise, a whole district for access to a hospital. [In German studies, regional deprivation mostly remained linked with health among people of the same social position.]{C30}
 - **Signpost to the highest need.** This also needs the number of people concerned, which no score contains.
-- **Covariate.** The index corrects a model for social differences (confounding). Differences between people in one area remain.
+- **Covariate.** A study of something else, such as noise, adds the index to its model. The model then compares areas with a similar social position, so that social differences do not distort the result (confounding). Differences between people in one area remain.
 
 ## Building an index step by step {#building}
+
+:::skip
+Skip this section if you can calculate a score from three indicators on a scale from 0 to 1, with one of them turned round.
+:::
 
 Which of these invented districts is the most deprived? The three indicators disagree:
 
@@ -47,7 +51,7 @@ For step 3, three scales are common:
 
 | Scale | The 8 per cent of the big city | Weak point | Fits when |
 | :-- | :-- | :-- | :-- |
-| z‑score | 0.42: distance from the mean in standard deviations | [extreme values have more influence]{C6} | distances matter and no single value dominates |
+| z‑score | 0.42: distance from the mean in standard deviations, (8 − 6.4) / 3.85 | [extreme values have more influence]{C6} | distances matter and no single value dominates |
 | 0 to 1 | 0.6: as in the example | [the lowest and the highest value set the scale]{C7} | readers need fixed ends |
 | Rank | second highest of five | [distances are lost]{C8} | only the order matters |
 
@@ -59,7 +63,7 @@ For an extreme value, take logarithms first, cap it, or use ranks.
 
 - **Equal weights for all indicators.** [A domain with many indicators then counts more than one with few.]{C37}
 - **Weights from theory.** [The weights of the English domains go back to the literature on poverty and to the robustness of the indicators.]{C55}
-- **Weights from the data.** [A principal component analysis gives large weights to indicators that move together. The weights show overlap and do not measure importance.]{C10} [They also differ between years and places.]{C11} The German index GISD uses them within its domains.
+- **Weights from the data.** [A principal component analysis looks for the weighted sum of the indicators that differs most between the areas.]{C56} [It gives large weights to indicators that move together. The weights show overlap and do not measure importance.]{C10} [They also differ between years and places.]{C11} The German index GISD uses them within its domains.
 
 :::check
 An index contains household income, debts, income tax, unemployment and school certificates. Each counts one fifth. How much does money count, and what could you do about it?
@@ -109,6 +113,10 @@ Compare two areas in two domains with equal weights. Area A is the most deprived
 :::
 
 ## Reading scores, ranks and fifths {#reading}
+
+:::skip
+Skip this section if you can say why a score of 0.6 is not twice the deprivation of 0.3, and why the scores of two years cannot be compared.
+:::
 
 **In one year.** A GISD score of 0.6 is not twice the deprivation of 0.3: 0 only marks the least deprived district. [Ranks tell which of two areas is more deprived and not by how much. Rank 1,000 is not half as deprived as rank 500.]{C20} A fifth of the areas need not be a fifth of the people: [the least deprived fifth of the German districts holds 24 per cent of the population.]{C66}
 
