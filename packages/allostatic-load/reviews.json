@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "711c53ca11e5471e7163a7fa01f6d53b203e25efa07e8d776417c7eabee32416",
-      "approach": "I read changes.diff and the new sheet.md as the learner meets it: four pictures of the window, the printed page and the output of the R lines. I imagined two situations half a year after the primer: a survey table with five biomarkers on the screen, and a methods section that has to be written from the sheet alone. For each of the ten fields I noted the words that stopped me and the decisions that I could not take, and compared them with the explainer, the case, the practice and the claims. I ran the R lines with the test of the package and then in eight variants: missing values left in the table, HDL not turned round, age groups in keyby, women and men with shared and with separate cut-offs, clinical limits in the same loop, no weights, and an invented column for treated people. Then I compared the model text sentence by sentence with what the lines calculate. The rest of the package I read only where the sheet or the shortened follow-up topics refer to it.",
-      "verdict": "The sheet names the four mistakes that spoil most scores, and its table answers the main question, which rule allows which comparison, in one look. The R lines can be pasted and changed, and one of my variants gave the result of the first task of the practice. Its weak side is the last step to the paper: the model text describes treated people and clinical limits, but the lines leave treated people out, and no field gives the limits. Seven minor findings, no serious one, so I approve the version. The first finding should be solved first, because somebody who copies both boxes would describe a step that the lines do not contain.",
+      "content": "14be33dd432fdaf56bf9a84011ace27f4b6537ac80fc8c66611ea364409bf62a",
+      "approach": "I read changes.diff, my seven findings with their answers, and the rewritten section in its place, in the pictures of the window and on the printed page. This time the practice has changed as well, so I read the four changed passages there, too. I ran the new lines with the test of the package, then with the eight adults of the explainer, with the old and with the new rule for the cut-off, with the clinical limits from the comment, and with HDL values that were converted from mmol/L. I ran the whole practice with its solutions and compared the seven results with tasks.json, then the script for own data and second_route.R. I searched the package for other places with the old rule. Finally I compared the model text once more with the lines and with the mistakes, as somebody who wants to paste both.",
+      "verdict": "All seven findings are settled. The lines can no longer count a missing value as low risk, the clinical limits stand on the sheet, and the new rule for the cut-off gives the eight adults of the explainer exactly the points of its table, which the old one did not. Three new minor findings stay open. The limit −39 is right only for HDL in whole numbers, the mistakes recommend to count treated people as high risk while the model text does the opposite, and nothing says where the jackknife intervals of the text come from. None of them changes the main result of the lines, so I approve the version.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "711c53ca11e5471e7163a7fa01f6d53b203e25efa07e8d776417c7eabee32416",
-      "approach": "The change adds the section for the cheat sheet with its test, and package.json has small changes. I read changes.diff and then sheet.md line by line beside the explainer, the case, tutor.md, the practice with its solutions, tasks.json, the texts of the toy example and the quiz with its key. I compared the eight linked statements of the sheet with claims.json, its table of rules with #rules, and its model text with the five questions for a methods section and with the sample answer in #decisions. I ran the R lines in a copy in six versions: as they are tested, with people of unknown income, with clinical limits in two ways, with treated people, and separately for women and men. I compared the results with the practice and with the typical errors in tasks.json. I read the four pictures of the window and the printed page and counted the words of every replacement. I did not work through the other parts again and left their ratings as they are.",
-      "verdict": "The sheet is sound: the score, the symbols and the three rules with their comparisons are those of the explainer, the R lines give the values of the practice, and nothing on it is untaught. Its best part is the link between a rule and what it can compare. Three gaps matter in the middle of an analysis: the clinical limits that the model text announces are neither listed nor counted, the weight of the systems is missing, and the model text leaves out missing values. One sentence on years of age has lost the condition that it holds for groups only. All six findings are minor and can be solved within the length of the sheet.",
+      "content": "14be33dd432fdaf56bf9a84011ace27f4b6537ac80fc8c66611ea364409bf62a",
+      "approach": "I judged the rewritten section, the new rule for the cut-off in the practice and the answers to my six findings. I read changes.diff and then every changed passage beside the explainer, the toy example, the case, the quiz and tutor.md, which have not changed since the last round. I ran the complete practice with its solutions and the script for own data, compared the seven expected values, and ran second_route.R. I ran the lines of the section as they are tested, with everybody of the practice, with the clinical limits of the comment and with the eight adults of the explainer, there also with the old rule. I looked at two of the four renewed pictures of the window and at the printed page. By my count, the section has about 450 words and 16 lines of R.",
+      "verdict": "The section now carries all three rules with their limits, the weight of the systems, the condition behind the years of age and a model text that says how missing values and treated people count. The new rule for the cut-off is a real gain: it gives the points that the explainer shows for its eight adults, and no number of the practice changes. Five of the six findings are settled. F216 stays open with a small remainder, which goes back to my own proposal: the limit -39 for HDL is right for whole numbers only.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "711c53ca11e5471e7163a7fa01f6d53b203e25efa07e8d776417c7eabee32416",
-      "approach": "I read the brief, changes.diff, the new sheet with its test, and claims.json, explainer.md, practice.Rmd, second_route.R, toy.R and tutor.md where the sheet shortens them. I compared the 8 linked passages with their statements and the unlinked sentences with the explainer. I ran sheet_test.R in a copy (low incomes 1.512669, high incomes 1.107055 on both routes). Then I ran the R lines on the eight adults of the explainer, whose scores are printed there, on random samples of 5 to 200 people against the rule of toy.R, on samples of up to 5,000 people with equal weights, on women and men with shared and with separate cut-offs, and on the survey data after a second run of the comment that turns HDL round. I tested the lines that I propose with the same tables and looked at the five pictures of the section.",
-      "verdict": "Most of the sheet is right and careful: the formula, the fixed mean, the sentences on stress, medicines and missing values, and the separate cut-offs for the sexes. One sign in the R lines is wrong at the border: with the eight adults of the explainer, the lines give Ana 5 points in place of 3. The table of rules can be read as if clinical limits did not allow a comparison of groups, and the text for a paper does exactly this comparison. Two further points concern the turned HDL and a rule for treated people that the lines do not apply. All four findings are minor, and three of them cost a sign, a word or a name. After the first two, I would approve the package.",
+      "content": "14be33dd432fdaf56bf9a84011ace27f4b6537ac80fc8c66611ea364409bf62a",
+      "approach": "I raised the four open findings in the last round, and I judged only the changes and the answers now. I read the brief, changes.diff, the whole sheet in its new form and the changed places of the practice, and compared the 10 linked passages with claims.json and the others with explainer.md, tutor.md and the practice. The new rule for the cut-off concerns five files, so I ran the practice with its solutions, the script for own data and second_route.R in the old and in the new version and compared the printed output (166, 26 and 23 lines). I ran the lines of the sheet with their test, with the eight adults of the explainer, with the clinical limits of the comment put in in two ways, with missing values, with HDL in decimals and with samples of 8 to 200 people. For the sentence on separate cut-offs, I calculated the difference between women and men under four rules. I also looked at the printed page.",
+      "verdict": "All four findings are solved: the new cut-off gives the table of the explainer, stands in every place of the package, and leaves all results of the practice as they were. One sentence is not right as it stands: separate cut-offs for women and men remove their difference if they are quartiles, but with clinical limits the difference can grow. The word 'quartiles' in place of 'cut-offs' solves it. Two more points are small: the clinical limits have no link to their sources, and the comment in R does not show how to put them into the lines. With the one word changed, I would approve the package.",
       "approved": false
     }
   ],
@@ -63,7 +63,7 @@
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Judged for the first time, as somebody who opens it half a year later. The table under 'Formula' is the best part: three rules, and beside each what it can compare, so I would not compare two surveys with quartiles of their own. The first sentences of 'Reading the result' give the reason in words that I understood at once, the mean of a quarter of the number of biomarkers, whatever the health. Each mistake is one line with its consequence. The two comments at the head of the R lines say what the table has to look like, and turning HDL round is worth its place: without it, the gap in the survey falls from 0.41 to 0.22. What keeps it from a 4: I read 'on the side of the risk from the cut-off onwards' twice, and 'a difference divided by the rise per year of age becomes a number of years' makes sense only with the example of the explainer. 'Clinical limits' come without a single number. 'Primary mediator' appears in the text that I would paste, and nowhere does the sheet say what it is. Above all, model text and R lines do not describe the same score, because the lines know nothing of treated people. I could use the sheet as it is, but I would have to open the primer for the limits and for this step."
+      "reason": "The places that had stopped me are clear now. The point goes to 'a high-risk value', and the table below says what that is: 'Quartiles' has its name, the clinical limits have their numbers, and z-scores have a condition. '0.59 points, at 0.051 points per year of age in the same score, are 11.6 years' can be repeated with other numbers. 'Primary mediator' has cortisol as its example, on the sheet and in the text. A line leaves out incomplete rows, so the fourth mistake cannot happen by accident. Lines and model text describe the same score. Three small things keep it from a 4. The comment with the clinical limits gives −39 for HDL below 40, which loses people as soon as HDL has decimals. The third mistake tells me to count treated people as high risk, and the text that I would paste counts them with their measured values and gives no reason. And the text promises jackknife intervals, for which the sheet names no source."
     },
     {
       "artifact": "explainer",
@@ -219,13 +219,13 @@
       "artifact": "practice",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Same five biomarkers, limits and direction as before, and each step uses the object that the last one made. All numbers in the text and the tasks match my run, among them the 0.76 and 0.24 with other limits. The names centre and spread are the same in the step, in the script for own data and in second_route.R. The exercise on the results section now stands directly behind the task whose explanation names the 0.37 points with clinical limits at the same age. Missing for a 4: the learner has still not calculated this number and has to take it from there."
+      "reason": "Same five biomarkers, limits and direction as before, and each step uses the object that the last one made. New in this round: the cut-off is the first value beyond three quarters of the people. Step, third task, script for own data, solutions, hint and second route say so in the same words, and the rule now gives the points of the explainer's table for its eight adults, which the old one missed for Ana, Finn and Hugo. All seven expected values and the numbers in the text match my run. The names centre and spread are the same in the step, in the script for own data and in second_route.R. The exercise on the results section stands directly behind the task whose explanation names the 0.37 points with clinical limits at the same age. Missing for a 4: the learner has still not calculated this number and has to take it from there."
     },
     {
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "The formula with S, h and k is that of the box in #rules, HDL is turned round as in the practice, and the table says for each rule what it can compare, with the condition that all use the same limits. 'Whatever its health' repeats experiment 3, 'biological risk' is the safe wording of the practice, and single biomarkers for one system is the advice of #summary. The lines give the mean of 1.294 and the gap of 0.407 of the practice in my run. I looked for something untaught and found nothing. Missing for a 4: of the three rules in the second goal, only quartiles are calculated, although the model text announces clinical limits, and HDL below 40 does not fit 'from the cut-off onwards'. The second of the four decisions, how much each system counts, is absent, although the case and two quiz questions rest on it. The sentence on years of age has lost 'for groups only', the condition that Q15 tests. The model text uses 'primary mediator', which the sheet does not explain."
+      "reason": "The section agrees with the other parts in names, symbols, limits and numbers, and I found nothing untaught. The table gives each rule with its limits and its comparison, the weight of the systems stands behind the formula, and the years of age carry their condition and an example from #meaning. 'This removes the difference' says what Q5 and the practice show. The term primary mediator is explained where it first appears. The lines give the explainer's points for its eight adults and the values of the practice. The model text names the comparison, missing values, treated people, the wording and three further analyses. Missing for a 4: the comment lists the clinical limits as numbers and leaves the step to a line of code to the learner, and '-39 (HDL below 40)' loses values between 39 and 40 if HDL has decimals."
     },
     {
       "artifact": "explainer",
@@ -327,13 +327,13 @@
       "artifact": "practice",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "All steps with the three solutions ran in an empty session, and the output is identical with that of the author. The seven expected values are right, and both new typical mistakes arise from the error that their feedback names (0.523805 and 0.157089, a third of the right values). The new lines of the script for own data do what their comments say: empty groups count as missing, and the number of treated people shows a wrong code. The numbers in the check on the results section are right."
+      "reason": "The cut-off is now the first value beyond three quarters of the population, in three steps, in the solution and in the second route, and the comments and one hint say the same. I ran the steps with the three solutions, the script for own data and second_route.R before and after this change: the printed output is identical, so the seven expected values and the numbers in the texts still hold. For own data without weights, the new rule gives exactly a quarter of the people a point where the old one gave more. Both typical mistakes arise from the error that their feedback names (0.523805 and 0.157089, a third of the right values). The script for own data does what its comments say: empty groups count as missing, and the number of treated people shows a wrong code."
     },
     {
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 3,
-      "reason": "Two places are not right as they stand. The cut-off in the R lines is the first value at which three quarters are reached (>=). If a quarter of the people is a whole number and all count equally, more than a quarter gets a point: 3 of 8, 26 of 100. For the eight adults of the explainer, the mean becomes 1.875 in place of 1.25. With survey weights or thousands of people, the difference vanishes, which is why the test does not show it. And the table says that the rule decides what can be compared, and gives only 'samples or years' for clinical limits, although groups within one sample can be compared as well. All else is right: the formula, the range from 0 to the number of biomarkers, the mean of about a quarter of the number, the comparison at equal age, the difference in years, and the loss of the gap between women and men with separate cut-offs (0.077 becomes 0.003). For a 4, the sign and the table line have to change."
+      "reason": "Both errors of the last round are corrected. The lines give the quarter with the highest risk for whole numbers of people too, and the table says 'also samples or years'. The formula, the clinical limits, the sentence on systems with many biomarkers, the example with 11.6 years and the text for a paper are right. One sentence does not hold for one of the rules in the table. 'Using separate cut-offs for women and men … This removes the difference' is true for quartiles: 0.077 becomes 0.003 points in the data of the practice. With clinical limits, a separate limit for HDL (below 50 mg/dL for women, 40 for men) takes the difference from 0.04 to 0.26. For a 4, the sentence has to say 'separate quartiles', as the explainer does."
     },
     {
       "artifact": "package",
@@ -375,7 +375,7 @@
       "artifact": "sheet",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "All 8 linked passages say what their statement says: the position of Johnson and colleagues is marked as theirs (C23), C8 has the quarter with the highest risk, C15 has the condition of the same limits, C18 the mean of a quarter, C30 the rise with age, C5 the other causes, C20 the ways to treat medicines, and C29 the missing value that counts as no risk. The unlinked sentences follow from the definition or repeat the explainer. The references are the article of 2001 from which the package takes the rule of the quarter, the largest comparison and the review behind the position on the name, which fits the text for a paper."
+      "reason": "All 10 linked passages say what their statement says. The position of Johnson and colleagues is marked as theirs, and the cortisol example now stands outside the link with its own explanation. C19 covers the new sentence on systems with many biomarkers, C30 has the three numbers of the example in one study, C15 the condition of the same limits, and C20 the ways to treat medicines. The advice to count treated people as high risk is the one of the explainer. The five clinical limits are right, and the statements behind them exist (C32, C33, C34), but the cell has no link, which is a minor finding. The references fit the text for a paper."
     },
     {
       "artifact": "explainer",
@@ -423,7 +423,7 @@
       "artifact": "sheet",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The 14 lines are a loop that can be read aloud, each comment says what a step does, and the hint on age groups in keyby is useful. Two things can trap somebody who learns to code. 'dt[, hdl := -hdl]' changes the column in place under its old name. If the line runs a second time, HDL counts on the wrong side again, and the gap between low and high incomes falls from 0.41 to 0.22 without a message. And the comment does not say that dt has to be a data.table, nor what to write without weights. For a 4, the turned column has a name of its own."
+      "reason": "The lines can be read aloud: leave out incomplete people, find the cut-off, give a point, average by group. The turned column has a name of its own, so a second run does no harm, the comment asks for a data.table, and na.omit() says what happens to unknown values. That the clinical limits now stand beside the rule is a good idea. For a 4, the comment has to show the line that uses them. It gives five numbers for a loop that needs one at a time, and whoever writes all five into cutoff can get wrong scores without a warning. Also, -39 stands for 'below 40' only if HDL has whole numbers."
     },
     {
       "artifact": "package",
@@ -2527,7 +2527,7 @@
       "severity": "minor",
       "finding": "'In a paper' against 'In R'. The model text says 'People treated for diabetes count as high risk for HbA1c'. The R lines do not do this, and no comment says so. Whoever copies both boxes describes a step that is missing in the calculation. The text is also silent on missing values, although the fourth mistake and the explainer ask for them. Solution: one line in the loop below the one that gives the point, 'if (marker == \"hba1c\") dt[treated == 1 & hba1c < cutoff, score := score + 1]', with the comment '# Treated people get this point as well'. I ran it with an invented column, and all treated people had the point. If there is no space, the sentence has to say what the lines do: 'People treated for diabetes count with their measured value.' Add 'We left out people with missing values.'",
       "resolution": "Changed. The text says what the lines do: people without missing values, treated people with their measured values, intervals from a jackknife, clinical limits and equal weights for the three systems as further analyses. It begins with the reason for the rule.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F210",
@@ -2537,7 +2537,7 @@
       "severity": "minor",
       "finding": "'Formula', row 'Clinical limits'. The numbers are missing, and they are what I would look up: the model text promises to 'repeat the analysis with clinical limits', and a methods section has to name them. The explainer has them in the table of the eight adults. The other two rows both say 'groups within one sample', so I also cannot see when to take z-scores. Solution: 'Clinical limits, such as CRP 3 mg/L, pulse 90, HDL below 40 mg/dL, waist/height 0.60, HbA1c 6.5 per cent', and in the last row 'groups within one sample, if distances matter'. With 'cutoff <- limits[[marker]]' in place of the two lines on the cut-off, the same loop gives the second score. I got the gap of the practice, 0.32 points, with −39.9 as the limit for the HDL that has been turned round.",
       "resolution": "Changed. The table names the five limits (CRP from 3 mg/L, pulse from 90, HDL below 40 mg/dL, waist/height from 0.60, HbA1c from 6.5 per cent). A comment in the loop gives them in the order of the markers, with −39 for HDL below 40. The row on z-scores says 'if the distance matters'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F211",
@@ -2547,7 +2547,7 @@
       "severity": "minor",
       "finding": "'Reading the result', last sentence. 'A difference divided by the rise per year of age becomes a number of years' has no number and no example. Half a year later, I did not know which rise is meant or what to write. The field also gives no example for reading the means that the lines return. Solution, with the same length: 'Points become years of age: 0.59 points at 0.051 per year are 12 years.' These are the Scottish numbers of the explainer. For the means, one more sentence would help: 'A gap of 0.4 means 40 high-risk values more in 100 people.'",
       "resolution": "Changed: 'Differences between groups become years: 0.59 points, at 0.051 points per year of age in the same score, are 11.6 years. This holds for no single person.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F212",
@@ -2557,7 +2557,7 @@
       "severity": "minor",
       "finding": "'In R', first comment. 'Nothing missing' is the only protection against the fourth mistake of the same sheet. I left the missing values in the table: the lines ran without a message, and 727 of 5,410 people got a score in which a missing value counts as no risk. Solution: one line below 'markers', 'dt <- na.omit(dt, cols = c(\"group\", \"weight\", markers))', with the comment '# A missing value would count as no risk'. The words 'nothing missing' can then go. I ran it with the whole file and got the means of the sheet. It makes the mistake impossible.",
       "resolution": "Changed. A line leaves out rows with missing values, so the lines cannot count them as low risk. The test starts from all 5,410 adults.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F213",
@@ -2567,7 +2567,7 @@
       "severity": "minor",
       "finding": "'Formula', definition of the point. 'Lies on the side of the risk from the cut-off onwards' has to be read twice, because side and onwards say the same thing in two ways. 'The rule decides' follows without saying which rule, and the first rule of the table has the name 'quartiles' only further down, under 'Reading the result'. Solution: '1 if the value of biomarker j lies at the cut-off or on its risky side, and 0 otherwise', then 'The rule for the cut-off decides what can be compared', and in the table 'Quartiles: quarter of the sample with the highest risk'. These are two more words.",
       "resolution": "Changed. The point goes to 'a high-risk value', and the table with 'The rule for high risk decides what can be compared' says what that is. Its first row begins with 'Quartiles'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F214",
@@ -2577,7 +2577,7 @@
       "severity": "minor",
       "finding": "'In a paper': 'None of the five is a primary mediator, so we speak of biological risk.' The sheet does not explain 'primary mediator', and under 'You need' it uses another word for a similar thing, 'a marker of the central stress axis'. Months later, I would paste a term that I could not explain to a reviewer. Solution: 'None of the five is a messenger of the stress response (primary mediator), such as cortisol, so we speak of biological risk.' This is clear on the sheet and in the paper, with eight more words.",
       "resolution": "Changed. 'You need' explains the term with cortisol, and the text for a paper says 'a primary mediator, such as cortisol'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F215",
@@ -2587,7 +2587,7 @@
       "severity": "minor",
       "finding": "'Typical mistakes', third point. 'Passing over medicines' made me stop, because 'passing over' can mean handing something on. 'Name your rule' then leaves me without a rule: the sheet does not say which ones exist or when they fit, although the model text uses one of them. Solution: 'Ignoring medicines. Count treated people as high risk if the score should show the burden that has built up, and name your rule.' The reason is the one of the model answer in the explainer. It needs ten more words.",
       "resolution": "Changed: 'Ignoring medicines. Studies treat them in different ways. Count treated people as high risk to show the burden that has built up, and name your rule.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F216",
@@ -2596,8 +2596,9 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "Formula and In R, the second rule. The model text announces that the analysis is repeated with clinical limits, and the sheet gives neither the limits nor a way to count with them. These numbers are what a learner will look up (CRP from 3, pulse from 90, waist to height from 0.60, HbA1c from 6.5, HDL below 40). One sentence also leads to a wrong count: a value gets its point 'from the cut-off onwards', but HDL counts below 40, so 40 itself gives no point (table in #score, Q2). Whoever puts −40 into the lines of the sheet gets a mean of 1.092 and a gap of 0.327 with the data of the practice. This is a typical error that the first task names; right are 1.067 and 0.322. Solution without a word of text: two comments below the line with the cut-off, '# Clinical limits instead: c(crp = 3, pulse = 90, hdl = -39, waist = 0.6, hba1c = 6.5)[[marker]]' and '# HDL counts below 40, and waist is divided by height'. With these limits, the lines give 1.067 and 0.322 in my run.",
-      "resolution": "Changed. The table names the five limits (CRP from 3 mg/L, pulse from 90, HDL below 40 mg/dL, waist/height from 0.60, HbA1c from 6.5 per cent). A comment in the loop gives them in the order of the markers, with −39 for HDL below 40. The formula speaks of high-risk values, so 'from the cut-off onwards' is gone.",
-      "settled": false
+      "resolution": "Changed as proposed. The comment gives the line itself, with -39.99 for HDL: cutoff <- c(3, 90, -39.99, 0.6, 6.5)[markers == marker].",
+      "settled": false,
+      "reply": "The limits are there, and the sentence on the cut-off is gone. A remainder is left, which goes back to my own proposal. '-39 (HDL below 40)' holds for whole numbers, as second_route.R says. With decimals, for example after a conversion from mmol/L, values between 39 and 40 get no point: in my run with random decimals, 17.9 in place of 20.4 per cent of the people count. The comment can also give the line itself, in the same two lines and without more characters: '# Cut-off: the first value beyond three quarters of the people. Clinical' and '# limits: cutoff <- c(3, 90, -39.99, 0.6, 6.5)[markers == marker]'. I ran it: 1.067 and 0.322, as in the first task, and the right share with decimals."
     },
     {
       "id": "F217",
@@ -2607,7 +2608,7 @@
       "severity": "minor",
       "finding": "Formula, the weight of the systems. A sum gives more weight to a system with many biomarkers. This is the second decision in #decisions, the second of the three questions of the case ('Who has the votes?'), the subject of Q12 and Q14 and a misunderstanding in tutor.md, and the sheet does not mention it. In its own list, metabolism has three of five votes. The fourth goal asks whether the biomarkers of a study fit its comparison, and counting the votes is the test for it. Solution, six words after the sentence on HDL: '[Systems with many biomarkers count more.]{C19}' 'You get' can save four of them: 'A score for each person and a mean for each group. A count runs from 0 to the number of biomarkers.'",
       "resolution": "Changed as proposed: 'Systems with many biomarkers count more' stands behind the formula, with C19.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F218",
@@ -2617,7 +2618,7 @@
       "severity": "minor",
       "finding": "In a paper. Held against the five questions for the next methods section, the text leaves three points open: how missing values count, how much each system counts, and why this rule was chosen. The sheet itself lists missing values among the typical mistakes, and this learner wants to choose a rule with a reason. The sample answer in #decisions contains all three. The learner copies this text into a manuscript. Solution, fifteen words longer: 'We compare groups within one sample, so we counted how many of five biomarkers (CRP, resting pulse, HDL cholesterol, waist-to-height ratio, HbA1c) lay in its quarter with the highest risk. Women and men share the cut-offs. People treated for diabetes count as high risk for HbA1c. We left out people with missing values. None of the five is a primary mediator, so we speak of biological risk. We compare people of equal age and repeat the analysis with clinical limits and with equal weights for the three systems.' The lines of R also lack the step for treated people. A comment can show it: '# Treated people: dt[[marker]] >= cutoff | (marker == \"hba1c\" & treated == 1)'.",
       "resolution": "Changed. The text says what the lines do: people without missing values, treated people with their measured values, intervals from a jackknife, clinical limits and equal weights for the three systems as further analyses. It begins with the reason for the rule.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F219",
@@ -2627,7 +2628,7 @@
       "severity": "minor",
       "finding": "Reading the result, last sentence: 'A difference divided by the rise per year of age becomes a number of years.' The shortened sentence has lost two conditions. tutor.md says that points become years only for averages of groups, and lists the opposite ('ten years older inside') as a misunderstanding; Q15 tests it. The rise also has to come from the same score, because the number depends on the rule (11.6 or 7.3 years in the same study). Solution, nine words longer: 'A difference between groups, divided by the rise of the same score per year of age, becomes years. This holds for no single person.'",
       "resolution": "Changed: 'Differences between groups become years: 0.59 points, at 0.051 points per year of age in the same score, are 11.6 years. This holds for no single person.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F220",
@@ -2637,7 +2638,7 @@
       "severity": "minor",
       "finding": "You need and In a paper. 'You need' speaks of 'a marker of the central stress axis, such as cortisol', and the model text says that none of the five biomarkers is 'a primary mediator'. The sheet does not say that the first is an example of the second. A learner who opens it months later cannot tell why the text avoids the name allostatic load, and the first goal is to place a biomarker on the way from a challenge to disease. Solution, three words: 'such as cortisol, a primary mediator'.",
       "resolution": "Changed: 'such as cortisol, a primary mediator'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F221",
@@ -2647,7 +2648,7 @@
       "severity": "minor",
       "finding": "Typical mistakes, second bullet: separate cut-offs for women and men remove 'most of the difference'. The explainer says that both then have about the same mean, Q5 that a real difference would disappear, and the practice finds 0.00 and calls it 'no finding'. In my run, the means are 1.295 and 1.292. With 'most', a reader can take the small rest for a real difference. Solution, two words shorter: 'This removes the difference.'",
       "resolution": "Changed: 'This removes the difference.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F222",
@@ -2657,7 +2658,7 @@
       "severity": "minor",
       "finding": "'In R', the line with cutoff: 'cumsum(weight) >= 0.75 * sum(weight)' takes the first value at which three quarters are reached. If everybody counts equally and a quarter of the people is a whole number, this value still belongs to the lower three quarters, and more than a quarter gets a point. The eight adults of the explainer show it: Ana gets 5 points in place of 3, Finn 2 in place of 1, Hugo 3 in place of 1, and the mean is 1.875 in place of 1.25. Of 100 people, 26 count. This contradicts the rule in the table above ('Quarter of the sample with the highest risk') and toy.R. Solution: one sign, '> 0.75' in place of '>= 0.75', and the comment '# Cut-off: the first value beyond three quarters of the people'. I tested it: the lines then repeat the table of the explainer and agree with the rule of toy.R for all samples of 5 to 200 people, also with equal values (now for 147 of 196 sizes), and the results of the survey stay the same to ten digits. In sheet_test.R, '<' in place of '<=' fits the comment there. The same condition stands in practice.Rmd (cutoffs, own-cutoffs, own-data), solutions.R and second_route.R. It changes nothing with the weights of the survey, but matters for own data without weights.",
       "resolution": "Changed on the sheet, in its test, and in the practice (three steps, solution, second route, one hint): the cut-off is the first value beyond three quarters of the people. All printed results of the practice are the same as before.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F223",
@@ -2667,7 +2668,7 @@
       "severity": "minor",
       "finding": "'Formula', table: 'The rule decides what can be compared', and the line for clinical limits says 'samples or years, if all use the same limits'. Read as it stands, clinical limits do not serve a comparison of groups within one sample. They do, and the text for a paper on the same sheet compares groups and repeats the analysis with clinical limits. In the explainer, the head of the column is 'Choose it to compare', which leaves this open. Solution with one word: 'also samples or years, if all use the same limits'.",
       "resolution": "Changed as proposed: 'also samples or years, if all use the same limits'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F224",
@@ -2677,7 +2678,7 @@
       "severity": "minor",
       "finding": "'In R', first comment: 'dt[, hdl := -hdl]' turns the column round in place and keeps its name. Somebody who runs the script twice in one session turns HDL back. I did this with the data of the practice: the means become 1.43, 1.34 and 1.21 in place of 1.51, 1.38 and 1.11, the gap between low and high incomes falls from 0.41 to 0.22, and no message appears. A column hdl with negative values also misleads months later. Solution: a new name, as the sheet on area deprivation does with low_income. '# dt: data.table, one row per person with group, weight and the markers, nothing' and '# missing. High values mean risk: turn others round, dt[, low_hdl := -hdl]', with \"low_hdl\" in markers and in sheet_test.R. This also says that dt is a data.table.",
       "resolution": "Changed. The turned column has a name of its own, low_hdl, in the comment, the lines and the test, and the comment asks for a data.table.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F225",
@@ -2687,6 +2688,66 @@
       "severity": "minor",
       "finding": "'In a paper': the text and the lines above it do not fit together, and a choice is missing. The text says that people treated for diabetes count as high risk for HbA1c. The lines count the measured value of everybody, as the practice does (C62). Whoever copies both reports a rule that was not used. The text also does not say what happened to missing values, although question 4 of the explainer asks for both, and it names no interval. Solution: 'For each person without a missing value, we counted ...', 'Women and men share the cut-offs, and treated people count with their measured values', and 'We compare groups at equal age, with intervals from a jackknife, and repeat ...' (80 words in place of 73). If the rule for treated people shall stay, one line behind the loop applies it, because the last cut-off belongs to HbA1c: 'dt[treated == 1 & hba1c < cutoff, score := score + 1]'. I tested this line, and two lines are free.",
       "resolution": "Changed. The text says what the lines do: people without missing values, treated people with their measured values, intervals from a jackknife, clinical limits and equal weights for the three systems as further analyses. It begins with the reason for the rule.",
+      "settled": true
+    },
+    {
+      "id": "F226",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'In R', comment on the clinical limits. '-39 (HDL below 40)' holds only for whole numbers. Laboratories often give HDL in mmol/L, and converted values have decimals, such as 39.4. I converted the HDL of the survey in this way: with −39, 18 per cent of the people got a point, although 23 per cent lie below 40, and no message appeared. The comment also lists five numbers without a line that uses them, which is hard for somebody who still learns to code. Solution with the same two lines: '# Cut-off: the first value beyond three quarters of the people. With clinical' and '# limits: cutoff <- c(3, 90, -39.99, 0.6, 6.5)[markers == marker]'. I ran it and got the gap of the practice, 0.32.",
+      "resolution": "Changed as proposed. The comment gives the line itself, with -39.99 for HDL: cutoff <- c(3, 90, -39.99, 0.6, 6.5)[markers == marker].",
+      "settled": false
+    },
+    {
+      "id": "F227",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Typical mistakes', third point, against 'In a paper'. The mistake says 'count treated people as high risk to show the burden that has built up', which is what the question of the sheet asks for. The model text says 'treated people count with their measured values' and gives no reason. Each sentence follows one of my own proposals, but together they contradict each other, and I would not know which rule is right for my paper. Solution with the same number of words: 'Ignoring medicines. Name your rule: counting treated people as high risk shows the burden that has built up, their measured values show the state of today.' The text can then stay as it is.",
+      "resolution": "Changed: 'Name your rule: treated people as high risk show the burden that has built up, their measured values the state of today.' The text for a paper follows the second rule and names it.",
+      "settled": false
+    },
+    {
+      "id": "F228",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'In a paper', last sentence. The text now promises 'jackknife intervals' and a repetition 'with equal weights for the three systems'. The lines give neither, and no comment says where they stand, so I could not keep the promise without searching the primer. The sheet on the concentration index solves this with one comment. Solution without a further line: '# Mean scores. Equal age: add age groups to keyby. Intervals: second_route.R' in place of the comment above the means (76 characters). The equal weights stand in the script for own data; without space for a pointer, the eight words about them can go.",
+      "resolution": "Changed: '# Mean scores. Equal age: add age groups to keyby. Intervals: second_route.R'. The script for own data in the practice has the equal weights for the systems.",
+      "settled": false
+    },
+    {
+      "id": "F229",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "'Typical mistakes', second point: 'Using separate cut-offs for women and men in a comparison of women and men. This removes the difference.' This holds for quartiles. In the data of the practice, the difference in the mean score falls from 0.077 to 0.003 points. It does not hold for clinical limits, the other rule in the table of the sheet. Common definitions have a separate limit for HDL cholesterol, for example below 50 mg/dL for women and below 40 for men. With it, women minus men goes from 0.04 to 0.26 points in the same data, so the difference grows. Somebody who uses clinical limits looks for the wrong effect. The explainer says 'separate quartiles for women and men'. In the last round, I let the milder wording ('removes most of the difference') pass and did not think of clinical limits. Solution with the same number of words: 'Using separate quartiles for women and men in a comparison of women and men. This removes the difference.'",
+      "resolution": "Changed: 'separate quartiles for women and men'.",
+      "settled": false
+    },
+    {
+      "id": "F230",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "'Formula', table, line on clinical limits: the five limits are new on the sheet and have no link, although the cells around them have one. The explainer links the same limits to C32, C33 and C34. The sources matter at this place, because the limits differ in their standing: those for waist and HbA1c come from guidelines, the other three from one study, and another study takes 10 mg/L for CRP and 100 for the pulse (C63). Somebody who writes a methods section months later has to cite them. Solution without a further word: '[Clinical limits: CRP from 3 mg/L, pulse from 90, HDL below 40 mg/dL, waist/height from 0.60, HbA1c from 6.5 per cent]{C32 C33 C34}'.",
+      "resolution": "Changed: the limits link to C32, C33 and C34.",
+      "settled": false
+    },
+    {
+      "id": "F231",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "'In R', comment in the loop: 'As clinical limits, in the order of markers: 3, 90, -39 (HDL below 40), 0.6, 6.5'. Two things can go wrong. (1) The comment gives five numbers and does not show the line for them. The loop needs one number at a time. Somebody who still learns to code writes cutoff <- c(3, 90, -39, 0.6, 6.5), and R then compares the first person with 3, the second with 90, and so on. I did this with 4,680 people of the practice: the means are 2.25, 2.21 and 2.18 in place of 1.24, 1.16 and 0.92, and no warning appears, because 4,680 is a multiple of five. (2) -39 means 'below 40' only for whole numbers, as in the survey; second_route.R names this condition. Values converted from mmol/L have decimals: 1.01 to 1.03 mmol/L are 39.1 to 39.8 mg/dL and get no point. Solution in the same two lines, 79 and 72 characters, tested: '# Cut-off: the first value beyond three quarters of the people. With clinical' and '# limits: cutoff <- c(3, 90, -39.99, 0.6, 6.5)[match(marker, markers)]'. A slip in sheet_test.R: the comment says that a value counts 'if at most a quarter of the population has a higher one', and the code has '<', so 'if less than a quarter' is right.",
+      "resolution": "Changed as proposed. The comment gives the line itself, with -39.99 for HDL: cutoff <- c(3, 90, -39.99, 0.6, 6.5)[markers == marker]. The comment in sheet_test.R says 'if less than a quarter'.",
       "settled": false
     }
   ]

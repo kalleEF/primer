@@ -12,7 +12,7 @@ dt <- people[, .(
 )]
 
 ## ---- after ----
-# The same points from the share of people with a lower risk: a value counts if at most a quarter
+# The same points from the share of people with a lower risk: a value counts if less than a quarter
 # of the population has a higher one
 complete <- dt[, .(crp, pulse, low_hdl, waist_height, hba1c)]
 points <- sapply(complete, function(x) {

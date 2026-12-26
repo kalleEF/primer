@@ -23,7 +23,7 @@ $S_i$ is the score of person $i$, and $k$ the number of biomarkers. $h_{ij}$ is 
 | Rule | Compare |
 | :-- | :-- |
 | [Quartiles: the quarter of the sample with the highest risk]{C8} | groups within one sample |
-| Clinical limits: CRP from 3 mg/L, pulse from 90, HDL below 40 mg/dL, waist/height from 0.60, HbA1c from 6.5 per cent | [also samples or years, if all use the same limits]{C15} |
+| [Clinical limits: CRP from 3 mg/L, pulse from 90, HDL below 40 mg/dL, waist/height from 0.60, HbA1c from 6.5 per cent]{C32 C33 C34} | [also samples or years, if all use the same limits]{C15} |
 | z-scores: average distance from the mean | groups within one sample, if the distance matters |
 
 ## In R
@@ -35,14 +35,14 @@ markers <- c("crp", "pulse", "low_hdl", "waist_height", "hba1c")
 dt <- na.omit(dt, cols = c("group", "weight", markers))  # unknown: left out
 dt[, score := 0]
 for (marker in markers) {
-  # Cut-off: the first value beyond three quarters of the people. As clinical
-  # limits, in the order of markers: 3, 90, -39 (HDL below 40), 0.6, 6.5
+  # Cut-off: the first value beyond three quarters of the people. With clinical
+  # limits: cutoff <- c(3, 90, -39.99, 0.6, 6.5)[markers == marker]
   setorderv(dt, marker)
   cutoff <- dt[cumsum(weight) > 0.75 * sum(weight)][[marker]][1]
   # One point for each value from the cut-off on
   dt[dt[[marker]] >= cutoff, score := score + 1]
 }
-# Mean score of each group. Add age groups to keyby to compare at equal age
+# Mean scores. Equal age: add age groups to keyby. Intervals: second_route.R
 means <- dt[, .(score = sum(weight * score) / sum(weight)), keyby = group]
 means
 ```
@@ -54,8 +54,8 @@ Compare only groups with the same cut-offs. [With the quartiles of its own sampl
 ## Typical mistakes
 
 - Calling a score a measure of stress. [Genes, diet, alcohol, tobacco and exercise contribute to the same values.]{C5}
-- Using separate cut-offs for women and men in a comparison of women and men. This removes the difference.
-- Ignoring medicines. [Studies treat them in different ways.]{C20} Count treated people as high risk to show the burden that has built up, and name your rule.
+- Using separate quartiles for women and men in a comparison of women and men. This removes the difference.
+- Ignoring medicines. [Studies treat them in different ways.]{C20} Name your rule: treated people as high risk show the burden that has built up, their measured values the state of today.
 - [Counting a missing value as no risk.]{C29} The score is then too low if the value was high.
 
 ## In a paper
