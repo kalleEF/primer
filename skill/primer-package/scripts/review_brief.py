@@ -16,6 +16,8 @@ without the records of the author, the quiz without and with its key, and a prep
 
 A reviewer who has approved the current content is left out. If little has changed since a reviewer in
 the same role judged the complete package, the brief asks for the changes only; `--full` prevents that.
+If the description of the learner has changed, the reviewer `learner` works through everything again,
+because the question whether each part fits this reader is open again.
 Everybody else judges the complete package. Each role finds its open findings with the answers of the
 author.
 
@@ -52,6 +54,7 @@ from review_report import form, rating_form, work_form
 
 BRIEFS = Path(__file__).resolve().parents[1] / "assets" / "review"
 SMALL_CHANGE = 0.1  # added and removed words, as a share of all words, for a look at the changes only
+DATA = "practice/data/"  # tables would hide a change in the texts, or look like one
 
 ROLES = {
     "learner": "You work through the package exactly as the learner would and report what that is like.",
@@ -131,6 +134,10 @@ def difference(before: Path, after: Path, names: list[str]) -> str:
     """All changes in the usual notation: a minus marks the old line, a plus the new one."""
     lines: list[str] = []
     for name in names:
+        if name.startswith(DATA):
+            rows = [max(0, len(text_of(root / name).splitlines()) - 1) for root in (before, after)]
+            lines.append(f"The data file {name} has changed: {rows[0]} rows before, {rows[1]} rows now.")
+            continue
         old, new, notes = in_the_same_order(before / name, after / name)
         texts = [text.splitlines() for text in (old, new)]
         lines += [*notes, *difflib.unified_diff(*texts, f"before/{name}", f"after/{name}", lineterm="")]
@@ -153,9 +160,10 @@ def paragraphs_of(text: str) -> Counter[str]:
 
 
 def changed_words(before: Path, after: Path, names: list[str]) -> int:
-    """How many words were added or removed. A paragraph or a question that has only moved does not count."""
+    """How many words were added or removed, without the data of the practice. A paragraph or a question
+    that has only moved does not count."""
     count = 0
-    for name in names:
+    for name in (name for name in names if not name.startswith(DATA)):
         old_text, new_text, _ = in_the_same_order(before / name, after / name)
         first, second = paragraphs_of(old_text), paragraphs_of(new_text)
         old, new = (" ".join(part.elements()).split() for part in (first - second, second - first))
@@ -187,6 +195,11 @@ def neighbours(packages: Path, name: str) -> list[Path]:
     same = next((topics for topics in areas if name in topics), [])
     folders = [packages / topic for topic in same if topic != name]
     return [folder for folder in folders if (folder / "seal.json").exists()]
+
+
+def described_learner(package: Path) -> str:
+    """For whom the package is written."""
+    return load_json(package / "package.json")["learner"]["note"]
 
 
 def open_findings(package: Path, reviewer: str) -> list[dict]:
@@ -234,6 +247,8 @@ def prepare(
         (target / "changes.diff").write_text(text, encoding="utf-8", newline="\n")
         changed = changed_words(before / "content", round_ / "content", names)
         few = changed <= SMALL_CHANGE * words_in(round_ / "content")
+        if reviewer == "learner":
+            few = few and described_learner(before / "content") == described_learner(package)
         if few and not options.full:
             statements = report["work"].get("statements", [])
             unread = [entry["id"] for entry in statements if entry["result"] == "not_opened"]

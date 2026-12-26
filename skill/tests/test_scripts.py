@@ -607,6 +607,30 @@ class Review(unittest.TestCase):
             (package / "practice" / "data" / "people.csv").write_text("a\n" * 500, encoding="utf-8")
             self.assertEqual(review_brief.words_in(package), 5)
 
+    def test_new_data_are_named_and_not_counted(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            before, after = Path(folder, "before"), Path(folder, "after")
+            name = "practice/data/people.csv"
+            before.mkdir()
+            (after / name).parent.mkdir(parents=True)
+            (after / name).write_text("value\n" + "1\n" * 500, encoding="utf-8")
+            self.assertEqual(review_brief.changed_words(before, after, [name]), 0)
+            text = review_brief.difference(before, after, [name])
+            self.assertEqual(text, f"The data file {name} has changed: 0 rows before, 500 rows now.\n")
+
+    def test_a_new_reader_means_a_new_look_by_the_learner(self) -> None:
+        self.start()
+        for reviewer in primer_format.REVIEWERS:
+            self.report(1, reviewer)
+        self.collect(1)
+        path = self.folder / "package.json"
+        manifest = primer_format.load_json(path)
+        manifest["learner"]["note"] = "Knows nothing about means."
+        primer_format.save_json(path, manifest)
+        _, output = self.start()
+        self.assertIn("learner (complete package)", output)
+        self.assertIn("teaching (changes in package.json)", output)
+
     def test_a_moved_paragraph_is_no_change(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             before, after = Path(folder, "before"), Path(folder, "after")
