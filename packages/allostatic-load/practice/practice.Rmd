@@ -92,8 +92,8 @@ setorder(long, marker, risk)
 # Share of the population up to each row. cumsum() adds up the weights row by row.
 long[, share := cumsum(sample_weight) / sum(sample_weight), by = marker]
 
-# The cut-off is the first value at which three quarters of the population are reached
-cutoffs <- long[share >= 0.75, .(cutoff = risk[1]), by = marker]
+# The cut-off is the first value beyond three quarters of the population
+cutoffs <- long[share > 0.75, .(cutoff = risk[1]), by = marker]
 cutoffs
 ```
 
@@ -315,7 +315,7 @@ The one between women and men: each sex gives points to its own riskiest quarter
 long[, share_sex := cumsum(sample_weight) / sum(sample_weight), by = ____]
 
 # One cut-off per biomarker and sex
-cutoffs_sex <- long[share_sex >= 0.75, .(cutoff_sex = risk[1]), by = .(marker, sex)]
+cutoffs_sex <- long[share_sex > 0.75, .(cutoff_sex = risk[1]), by = .(marker, sex)]
 dcast(cutoffs_sex, marker ~ sex, value.var = "cutoff_sex")
 
 # Now without a template. Each biomarker has two cut-offs, one per sex. Add the column cutoff_sex
@@ -437,7 +437,7 @@ my_long[, risk := fifelse(side == "low", -value, value)]
 # they can be compared.
 setorder(my_long, marker, risk)
 my_long[, share := cumsum(sample_weight) / sum(sample_weight), by = marker]
-my_cutoffs <- my_long[share >= 0.75, .(cutoff = risk[1]), by = marker]
+my_cutoffs <- my_long[share > 0.75, .(cutoff = risk[1]), by = marker]
 my_long[my_cutoffs, on = "marker", cutoff := i.cutoff]
 my_long[, high := as.numeric(risk >= cutoff)]
 

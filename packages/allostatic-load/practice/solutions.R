@@ -52,7 +52,7 @@ c(gap = gap_same_age, lower = gap_same_age - margin, upper = gap_same_age + marg
 long[, share_sex := cumsum(sample_weight) / sum(sample_weight), by = .(marker, sex)]
 
 # One cut-off per biomarker and sex
-cutoffs_sex <- long[share_sex >= 0.75, .(cutoff_sex = risk[1]), by = .(marker, sex)]
+cutoffs_sex <- long[share_sex > 0.75, .(cutoff_sex = risk[1]), by = .(marker, sex)]
 dcast(cutoffs_sex, marker ~ sex, value.var = "cutoff_sex")
 
 # A point for every value at the cut-off for the person's own sex or beyond

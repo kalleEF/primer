@@ -4,40 +4,42 @@ Do groups of people differ in the traces that long strain leaves in several syst
 
 ## You need
 
-Several biomarkers for each person, from more than one system, with age and medicines. [Johnson and colleagues want the name allostatic load for scores that include a marker of the central stress axis, such as cortisol.]{C23}
+Several biomarkers for each person, from more than one system, with age and medicines. [Johnson and colleagues want the name allostatic load for scores that include a marker of the central stress axis]{C23}, such as cortisol, a primary mediator.
 
 ## You get
 
-A score for each person and a mean for each group. If it counts high-risk values, it runs from 0 to the number of biomarkers.
+A score for each person and a mean for each group. A count of high-risk values runs from 0 to the number of biomarkers.
 
 ## Another method
 
-For a single system, or for the way from stress to a disease, use the single biomarkers. For a statement about stress itself, collect data on the challenges that people face.
+Single biomarkers for one system, or for the way from stress to a disease. Data on the challenges themselves for a statement about stress.
 
 ## Formula
 
 $$S_i = \sum_{j=1}^{k} h_{ij}$$
 
-$S_i$ is the score of person $i$, and $k$ the number of biomarkers. $h_{ij}$ is 1 if the value of biomarker $j$ lies on the side of the risk from the cut-off onwards, and 0 otherwise. For HDL cholesterol, low values are the risk. The rule decides what can be compared:
+$S_i$ is the score of person $i$, and $k$ the number of biomarkers. $h_{ij}$ is 1 for a high-risk value of biomarker $j$, and 0 otherwise. [Systems with many biomarkers count more.]{C19} The rule for high risk decides what can be compared:
 
 | Rule | Compare |
 | :-- | :-- |
-| [Quarter of the sample with the highest risk]{C8} | groups within one sample |
-| Clinical limits | [samples or years, if all use the same limits]{C15} |
-| Average of the z-scores, without a cut-off | groups within one sample |
+| [Quartiles: the quarter of the sample with the highest risk]{C8} | groups within one sample |
+| Clinical limits: CRP from 3 mg/L, pulse from 90, HDL below 40 mg/dL, waist/height from 0.60, HbA1c from 6.5 per cent | [also samples or years, if all use the same limits]{C15} |
+| z-scores: average distance from the mean | groups within one sample, if the distance matters |
 
 ## In R
 
 ```r
-# dt: one row per person with group, weight and the markers, nothing missing.
-# High values have to mean risk: turn others round first, dt[, hdl := -hdl]
-markers <- c("crp", "pulse", "hdl", "waist", "hba1c")
+# dt: data.table, one row per person with group, weight and the markers. High
+# values mean risk: turn others round, dt[, low_hdl := -hdl]
+markers <- c("crp", "pulse", "low_hdl", "waist_height", "hba1c")
+dt <- na.omit(dt, cols = c("group", "weight", markers))  # unknown: left out
 dt[, score := 0]
 for (marker in markers) {
-  # Cut-off: the first value at which three quarters of the people are reached
+  # Cut-off: the first value beyond three quarters of the people. As clinical
+  # limits, in the order of markers: 3, 90, -39 (HDL below 40), 0.6, 6.5
   setorderv(dt, marker)
-  cutoff <- dt[cumsum(weight) >= 0.75 * sum(weight)][[marker]][1]
-  # One point for each value at the cut-off or beyond
+  cutoff <- dt[cumsum(weight) > 0.75 * sum(weight)][[marker]][1]
+  # One point for each value from the cut-off on
   dt[dt[[marker]] >= cutoff, score := score + 1]
 }
 # Mean score of each group. Add age groups to keyby to compare at equal age
@@ -47,18 +49,18 @@ means
 
 ## Reading the result
 
-Compare only groups that share the same cut-offs. [With the quartiles of its own sample, each sample has a mean score of about a quarter of the number of biomarkers, whatever its health.]{C18} [Scores rise with age]{C30}, so compare people of the same age. A difference divided by the rise per year of age becomes a number of years.
+Compare only groups with the same cut-offs. [With the quartiles of its own sample, each sample has a mean score of about a quarter of the number of biomarkers, whatever its health.]{C18} [Scores rise with age]{C30}, so compare people of the same age. Differences between groups become years: [0.59 points, at 0.051 points per year of age in the same score, are 11.6 years.]{C30} This holds for no single person.
 
 ## Typical mistakes
 
 - Calling a score a measure of stress. [Genes, diet, alcohol, tobacco and exercise contribute to the same values.]{C5}
-- Using separate cut-offs for women and men in a comparison of women and men. This removes most of the difference.
-- Passing over medicines. [Studies treat them in different ways]{C20}, so name your rule.
+- Using separate cut-offs for women and men in a comparison of women and men. This removes the difference.
+- Ignoring medicines. [Studies treat them in different ways.]{C20} Count treated people as high risk to show the burden that has built up, and name your rule.
 - [Counting a missing value as no risk.]{C29} The score is then too low if the value was high.
 
 ## In a paper
 
-For each person, we counted how many of five biomarkers (CRP, resting pulse, HDL cholesterol, waist-to-height ratio, HbA1c) lay in the quarter of the whole sample with the highest risk. Women and men share the cut-offs. People treated for diabetes count as high risk for HbA1c. None of the five is a primary mediator, so we speak of biological risk. We compare groups at equal age and repeat the analysis with clinical limits.
+We compare groups within one sample. For each person without missing values, we counted how many of five biomarkers (CRP, resting pulse, HDL cholesterol, waist-to-height ratio, HbA1c) lay in the quarter of the sample with the highest risk. Women and men share the cut-offs, and treated people count with their measured values. None of the five is a primary mediator, such as cortisol, so we speak of biological risk. We compare people of equal age, with jackknife intervals, and repeat the analysis with clinical limits and with equal weights for the three systems.
 
 ## References
 

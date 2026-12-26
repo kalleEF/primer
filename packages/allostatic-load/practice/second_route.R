@@ -41,11 +41,11 @@ mean_of <- function(x, weight, rows) sum(x[rows] * weight[rows]) / sum(weight[ro
 points <- function(weight, rows) {
   total <- rep(0, nrow(risk))
   for (marker in markers) {
-    # The first value at which three quarters of these people are reached
+    # The first value beyond three quarters of these people
     sorted <- order(risk[, marker])
     sorted <- sorted[rows[sorted] & weight[sorted] > 0]
     reached <- cumsum(weight[sorted]) / sum(weight[sorted])
-    cutoff <- risk[sorted[which(reached >= 0.75)[1]], marker]
+    cutoff <- risk[sorted[which(reached > 0.75)[1]], marker]
     total <- total + (risk[, marker] >= cutoff)
   }
   total
