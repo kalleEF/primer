@@ -30,13 +30,14 @@ Challenges, with a solution each: slope index above 36 with a relative index bel
 Further tasks with results (line, equal groups):
 
 - 40, 48, 56 and 64 per cent: slope index 32.0 as at the start, relative index 1.89 in place of 5.00. The same gap in points weighs less if the outcome is frequent.
-- 12, 12, 12 and 36 per cent, and the borders at 32, 64 and 95: slope index 7.6.
 
 ## Real-world example
 
-The learner calculates the slope index from three shares: (28.9 − 9.0) ÷ 0.8 = 24.9 and (17.9 − 2.6) ÷ 0.8 = 19.1. The shortcut works because the middle group lies at rank 0.5. It fails if the outer groups have different sizes. The top and the bottom of the second line, 0.7 and 19.9, give a ratio of about 28, and the article has 6.78. Lead to the question of which model was used {C27}. With the three points, a model on a log scale gives 3.6 and 6.7 {C32}.
+The learner calculates the slope index from three shares: (28.9 − 9.0) ÷ 0.8 = 24.9 and (17.9 − 2.6) ÷ 0.8 = 19.1. The shortcut works because the middle group lies at rank 0.5. It fails if the outer groups have different sizes. The top and the bottom of the second line, 0.7 and 19.9, give a ratio of about 28, and the article has 6.78. Ask which model was used {C27}. With the three points, a model on a log scale gives 3.6 and 6.7 {C32}.
 
 Contested is the reading: some see progress, because the gap in points has shrunk, others a setback, because children in a good position gained more in per cent. Let the learner argue for both. The numbers cannot show why consumption fell, and the questions differed a little between the surveys {C29}. "Low" means the lowest fifth of its time.
+
+Participation fell from 66.6 to 40.1 per cent {C58}. If children with many soft drinks are missing from the low group, its share is too low and the line too flat. Weights repair this only as far as the missing families resemble the others with the same education.
 
 ## Quiz
 
@@ -54,9 +55,9 @@ Contested is the reading: some see progress, because the gap in points has shrun
 - **logistic:** the top has rank 0 and comes first. An index below zero or a ratio of 0.23 means that the order was reversed, 6.2 that `exp_b` was taken. The intervals treat the ranks as known.
 - **young-and-old:** without `by = age_group`, the older people are ranked behind all younger ones, and their ranks lie above 1.
 - **group-sizes:** the first blank takes both columns, `.(smoking_of, sizes_of)`. With one of them, `cumsum()` runs over two rankings, and some ranks lie above 1. "Whose sizes are the right ones?" None: the standard is a choice, as in the standardisation for age. If the answer depends on it, both belong in the report.
-- `svydesign` stops with "Clusters not nested in strata" if `nest = TRUE` is missing. The message "has only one PSU at stage 1" names a stratum with a single sampled area.
-- **Own data:** most errors come from `my_order`: a group written in another way, or the order from the bottom to the top, which changes the sign of the slope index. Variables such as age belong into `my_adjust`. With `"age"`, the example gives 30.6 points and 4.81.
+- `svydesign` stops with "Clusters not nested in strata" if `nest = TRUE` is missing.
+- **Own data:** most errors come from `my_order`: a group written in another way, or the order from the bottom to the top, which changes the sign of the slope index. Variables such as age belong into `my_adjust`.
 
 ## Limits
 
-The primer covers yes/no outcomes from surveys. For death rates, a Poisson model with person-years is common, and for years of life or scores a linear one. After a logistic model with further variables, both indices come from averaged predictions {C49}: send the learner to the primer on g-computation. Questions on causes behind the gradient belong to decomposition, those on the choice between education, income and deprivation to measures of social position. Both indices also work with a rank for every person, such as income in euros {C57}. In R, every distinct income is then a group of its own, sorted from the highest: `factor(income, levels = sort(unique(income), decreasing = TRUE))`. The other lines stay the same. The concentration index is an alternative {C19}. The primer names what each model needs and leaves the choice between suitable models to the learner. It does not test whether two indices differ.
+The primer covers yes/no outcomes from surveys. For death rates, a Poisson model with person-years is common, and for years of life or scores a linear one. After a logistic model with further variables, both indices come from averaged predictions {C49}. In R, `svypredmeans()` gives them, with a model that leaves out the rank. The primer on g-computation explains the idea. Questions on causes behind the gradient belong to decomposition, those on the choice between education, income and deprivation to measures of social position. Both indices also work with a rank for every person, such as income in euros {C57}. In R, every distinct income is then a group of its own, sorted from the highest: `factor(income, levels = sort(unique(income), decreasing = TRUE))`. The other lines stay the same. The concentration index is an alternative {C19}. The primer does not test whether two indices differ.

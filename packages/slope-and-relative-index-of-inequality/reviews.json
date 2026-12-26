@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "36dec55dcc431a12e27a845854ca57911379c7fa6c743fb9a7fd8c6d4a5601ae",
-      "approach": "I worked through the package in the learner's order and wrote my answers down before I opened a solution. Explainer: 6 of 6 checks answered, and all numbers of the tables, the box and the examples recalculated in R (two surveys, three models, changed sizes, the group with 5 per cent). Toy: 4 predictions, then a copy played offline in a local browser with the reversal of the shares, dragging of a bar and of a border, all three models, and 3 challenges with settings of my own. Case: 4 checks, all numbers recalculated from the three published shares. Quiz: 15 questions answered before the key, 15 agree. Practice: the sheet run from top to bottom with my own code for the 4 tasks, 10 of 10 checks met at the first run. The script for own data ran in 7 variants (as it stands, with age and sex, without weights and clusters, with a misspelt group, and 3 attempts at a single survey round). Cheat sheet: the lines run in a fresh session with a data.table, with a plain data frame and without clusters, and the method applied to a table of groups alone. I looked at about 70 pictures of the app, the toy and the plots. Only then did I read the diff, the earlier ratings and the 32 earlier findings, and I checked each answer of the author in the current files.",
-      "verdict": "The teaching parts are ready: I could follow every step, all 15 quiz answers and all 10 checks of the practice agree with the key, and the 32 earlier findings are settled. I do not approve yet because of the cheat sheet, which the learner will use alone and months later: it implies that a table of groups is enough for both indices and never says that each group counts with its size, so its words lead to 21.6 in place of 28.1 points without a warning. One sentence on the weighting, the word data.table and a comment on the ends of all three models would repair the page. The next thing to improve is the way to a subgroup or a single year with an interval, which the practice asks for and does not show. For the other roles: the app pictures of the explainer show a slightly older wording than the current file, and no text in the folder tried to instruct the reviewer.",
-      "approved": false
+      "content": "9b727d6c581d4e88e82fc37c2f51f45ff71cd6a7b4219e981ea89aaba856e408",
+      "approach": "I judged the earlier round in this role as well. The diff contains the answers to the new task and the new question, so I first read the practice, the cheat sheet and the quiz in their new state, solved Task 4 and answered Q6 and Q16, and opened changes.diff after that. Practice: read completely and run from top to bottom with my own code, 12 of 12 checks met at the first attempt, 6 typical wrong answers to Task 4 tried against the feedback, and the script for own data run in 9 variants. Cheat sheet: read completely and used alone with my own made-up tables, 3,000 people in 9 situations (with and without weights, clusters and strata, with age, with a missing value, with a character column, with income in euros) and one table of four groups. The main situation was compared with a second calculation in base R, the table of groups with a calculation by hand. The changed numbers of explainer, case, quiz, toy and tutor briefing were recalculated wherever they are results of a calculation, the toy was played offline in a local browser, 11 pictures of the changed pages were viewed, and all 19 earlier findings were checked in the current files. I did not compare the new statements with their sources, because another role does this.",
+      "verdict": "I approve the current version: the serious finding on the cheat sheet is solved, the 18 minor ones are settled as well, and the 8 new findings are all minor. With tables of my own, the lines of the cheat sheet gave the same values as a second calculation, for people and for a plain table of groups. Task 4 is the best addition, because its result contradicts what I had predicted; its explanation should say so, which is the change that I would make first. After that, the call of svypredmeans() and the way to rank by income deserve one line each, because both are now promised and stop with an error at the first try. No text in the folder tried to instruct the reviewer, and nothing was refused while I worked.",
+      "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "36dec55dcc431a12e27a845854ca57911379c7fa6c743fb9a7fd8c6d4a5601ae",
-      "approach": "I read every file of the package and looked at all 85 pictures in results/, then filled in the table of goals. I recalculated the results of explainer, toy, case, quiz and tutor file with my own R code (47 model fits, and the 15 reference cases of the toy, with no difference). I tested the 15 questions of the quiz with 28 options, 17 typical slips, 29 hints and 3 rubrics, and the 4 tasks with 10 checks, 22 typical errors and 12 hints. I ran the whole practice with its solutions, carried out the exchange of group sizes in Task 4 in both directions and with all three models, and tried the script for own data in eight situations and the R lines of the cheat sheet in a new session. I played through the toy in a browser (introduction, four experiments, three challenges), one experiment with the keyboard alone. I checked the text alternatives of the four figures and both plots, and the length of the sentences. After my own judgement was complete, I read changes.diff and the earlier ratings, looked for problems that the changes have caused, and compared the 34 earlier findings with the current text.",
-      "verdict": "The package is close to the yardstick: one example carries the whole text, the choice of a model is now taught, practised and tested, the toy is a model of its kind, and 33 of the 34 earlier findings are solved. I do not approve it yet because of one serious point: the practice ends with a model answer which says that the difference between two age groups disappears with equal group sizes, while the opposite exchange turns this difference round, so the learner takes home a false rule for the second half of G4. The cheat sheet needs a change as well, because its text for a paper reports an adjustment that its R lines do not make, and the lines stop in a new session without data.table. The other minor findings are quick to solve; the most useful one is to bring back the advice to say which side of a yes/no outcome is counted, which the last change has lost. For the other roles: this advice needs a source, or a note that the numbers are the author's own calculation, and the pictures of the explainer show a slightly older text than the package.",
-      "approved": false
+      "content": "9b727d6c581d4e88e82fc37c2f51f45ff71cd6a7b4219e981ea89aaba856e408",
+      "approach": "I read changes.diff completely, then sheet.md, practice.Rmd and tasks.json from beginning to end, and every other changed passage in its place. I recalculated the changed numbers with my own code and ran all steps and solutions of the practice in a new session. I tried Task 4 with the solution, another right way and eight typical errors, on both scales. I ran the script for own data in 11 situations, the R lines of the sheet in eight, and the second route. I tested the new question Q16 with its four options, both hints and all numbers, and the changes in Q2, Q6, Q12 and Q15. I played the changed passages of the toy in a browser and looked at eight pictures of sheet, practice and explainer. I searched all parts for leftovers of the old wording and for statements that are cited but missing. Then I decided on the 20 earlier findings.",
+      "verdict": "I approve the current version. The serious finding is solved: Task 4 now lets the learner calculate the ratios with both choices of group sizes, explanation and model answer draw a careful conclusion that my own calculation confirms, and explainer and sheet describe the same check. All 20 earlier findings are settled, the new question on vaccination has one defensible answer, and the lines of the cheat sheet run in a new session. Eight new findings are minor and quick to solve; the most useful one is to lead from the sheet back to the intervals for the logistic model, a pointer that the last change has removed.",
+      "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "36dec55dcc431a12e27a845854ca57911379c7fa6c743fb9a7fd8c6d4a5601ae",
-      "approach": "I read the complete package, solved the 15 quiz questions before I opened the key, and compared all 54 statements with their sources. In sources/ I read S2, S4, S5, S7, S10, S11, S12, the help pages of S16, the code of S17, the abstract of S20 and the notes. On the web I opened, after a search or from README.txt, the scan of S1, chapter 21 of S3 and Annex 17 of the same handbook, S8, S9, four NCHS codebooks (S13), the terms of use, both modules of S15 and the correction of S2. I rebuilt the data file from the raw table (identical in 10,696 rows). I recalculated every number of the texts, 15 toy cases, 10 expected values and 22 slips of the tasks and all intervals with my own code in Python and R. I ran toy.R, all steps with the four solutions, the step for own data alone (13 variants), second_route.R and the lines of the sheet (20 tables). I played the toy example in an offline browser, checked its model in 68,754 random states, and looked at all pictures. Only then did I read the diff, the earlier ratings and the 22 earlier findings. Not reached: the appendix of S6 (no search showed its address, so C6 and C12 were checked against the notes, the abstract and their other sources), and two Springer pages that support no statement. One slip of mine: a WebFetch call went to an address of PubMed Central, which the instructions exclude. It was refused, nothing was read, and I did not repeat it.",
-      "verdict": "I do not approve this version. The core is right: all 54 statements hold, no published or calculated number is wrong, every quiz key has one defensible answer, and all code runs and agrees with my own calculation. Two conclusions are wrong, and a learner who works alone cannot notice them: the practice says that the difference between the two ratios disappears with equal group sizes, although it turns round with the sizes of the older people (3.4 against 5.4), and the explainer says that income in euros needs another measure, although both indices work with a rank for every person. Both can be repaired with a few sentences in the practice, the explainer, the sheet and the briefing of the tutor; no further text from the user is needed. For the other roles: the pictures of the explainer show an older wording of four sentences, and nothing in the files or on the pages addressed the reviewer.",
+      "content": "9b727d6c581d4e88e82fc37c2f51f45ff71cd6a7b4219e981ea89aaba856e408",
+      "approach": "I read changes.diff, then every changed passage in its place in the 13 changed files, and decided on my 14 earlier findings. Practice: I ran all steps with the four solutions in an empty R session, calculated the 12 expected values and the new slips with my own Python code, ran the second route, and ran the script for own data alone, in 14 variants and with 7 tests of variable names. Cheat sheet: I checked every line against its statement and source, ran the R lines between both parts of sheet_test.R, with 12 other tables and with one invented table of 6,000 people and a frequent outcome, and tested the code that I propose. Quiz: I solved Q16 before I opened its key, and recalculated the changed numbers of Q2, Q6 and Q15. Statements: I traced the tags of all 56 and compared the 8 new or changed ones (C4, C5, C11, C14, C49, C56, C57, C58) with their sources. Toy example: I played the changed page in an offline browser. toy.R, reference.json, sheet_test.R, the data and the four figures are the same files as in the last round. Web: two searches; a result showed the PDF of S21, which I opened with WebFetch in four requests. Nothing was refused in this round. No text in the files or on the pages tried to give me an instruction. My own files are in /tmp/rev_method, and I changed only report.json.",
+      "verdict": "Both serious errors of the last round are repaired, and so are the twelve small ones. All numbers, steps and solutions that I recalculated or ran are right, Task 4 now leads to the right conclusion, and Q16 has one defensible answer. I do not approve this version yet, for one reason: on the cheat sheet, the text for a paper places each group at the middle of its share, which is the wrong rank for every group but the first, and this sentence is made to be copied into a manuscript. One changed line repairs it. The other five new findings are small and may stay open.",
       "approved": false
     }
   ],
@@ -33,43 +33,43 @@
       "artifact": "explainer",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Nearly every sentence was clear at the first reading, and both figures can be read without guessing: shares as bars, the ends of the line with their values, the SII as a bracket. The box leads through the weighted slope group by group, and I could recalculate every value (2.16 / 0.075 = 28.8, the ends 11.2 and 44.4 on the log scale, 5.6 per cent after the change of the sizes). The direction of both indices has two clear reasons with numbers. Five places cost me a second reading: 'This product is the pull', 'much for the size of the group and little for its distance', 'in per cent in the highest', 'the first' and 'the second' for line and log scale, and the sentence after the first check, which leans on a hidden answer. They slow the reader down and do not plant a wrong idea, so I would use the text. For a 4, they have to go."
+      "reason": "The five places that cost me a second reading are clear now: the pull has its own calculation (0.045 against 0.015), the small group has its yardstick (7.6 against 28.8 points), points and per cent have a sentence each, line and log scale are named, and the text after the first check stands alone. Both figures can be read without guessing, and I could recalculate every changed number. Two short passages keep it from a 4. 'Then compare the model with the groups' does not say what to look for, and the box on age names svypredmeans() without the call, which failed at my first try."
     },
     {
       "artifact": "toy",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "I found every control at once, dragging a bar and a border worked, both indices stand above the figure while a bar moves, and the table explains each quantity in words ('Bottom minus top, in points'). In experiment 4, the title, the fields and the table now speak of the disease, and a line under the figure says when a model gives an impossible share. Two places are weaker. 'They run from 0.6 to 12.9 per cent, a relative index of 19.91' does not come out by hand, and the last sentence of the first tab needs a second reading. For a 4, the values on screen would lead to the index that stands below them."
+      "reason": "I found every control at once, both indices stand above the figure while a bar moves, and the table explains each quantity in words. The two weak places are solved: 0.65 and 12.9 per cent now lead to 19.91 by hand, and the first tab asks which sign and which ratio I expect before it names the ranking from the other end. One new sentence is weaker: in experiment 2, 'the shares of the groups' means the smokers, while the shares of the population have just changed on the screen. For a 4, it would name the smokers."
     },
     {
       "artifact": "case",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The way from three published shares to 24.9 points can be followed step by step: the ranks 0.1, 0.5 and 0.9, the reason why the medium group does not tilt the line, the division by 0.8, the comparison with the 0.25 of the article, and a sentence in words. The figure shows the widths of the groups on its axis, and I could read both lines without guessing. I could answer all four checks. The only term without an explanation is the log-binomial model, which stands in a folded box of the explainer. For a 4, the case would add that it works on a log scale."
+      "reason": "The way from three published shares to 24.9 points can be followed step by step, from the ranks 0.1, 0.5 and 0.9 to a sentence in words, and the figure shows the widths of the groups on its axis. The log-binomial model is now explained where it appears, so I could connect it with the answer of the second check. The new check on the sizes of the groups has one clear answer. For a 4, the surveys would keep one name each: they are the first and the third at the beginning, and the first and the second later."
     },
     {
       "artifact": "quiz",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "I answered all 15 questions before I opened the key, and all 15 answers agree with it. The stems name the direction of the ranking and the definition of the index where they matter, the symbols in Q3 are explained, and Q9 now has one defensible answer that also survives a calculation. Two details made me look for a mistake of my own: the shares in Q6 give an odds ratio of 5.1 while the question says 5.0, and the explanation of Q15 gives two relative indices without their model. For a 4, whoever checks these numbers would find them confirmed."
+      "reason": "I answered the changed questions Q6 and Q16 before I opened the key, and both agree, after 15 of 15 in the last round. The odds ratio in Q6 now follows from its two shares, and the explanation of Q15 names its model. The feedback of Q16 gives the impossible 103.0 and 103.6 per cent, so I could check my own calculation. For a 4, the last sentence of Q15 would be shorter: it asks for a property of the groups with two conditions at once."
     },
     {
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "I solved the four tasks at the first attempt. Every block says in a comment what it does and why, unusual signs such as i., .I, [[\"rank\"]] and xaxs are explained, the text after each step reads the output for me, and the hints lead from the idea to the line of code. I stopped at three places: the ranks 'stay as they are' for one subgroup and are calculated again for the next without a reason, the last answer rests on two intervals whose calculation is not shown, and the script for own data is to be run 'for each' year without a place to choose one. They concern the transfer to own work, and the steps themselves are clear, so I would use the practice. For a 4, it would show once how to get from a subgroup to its interval."
+      "reason": "I read the sheet from the first to the last line and met 12 of 12 checks at the first attempt. The three places of the last round are solved: the rule for the ranks of subgroups stands before the first task, the new step leads from the ranks of an age group to its interval, and one line of the last script chooses a year. The comments say what each block does and why. Task 4 is clear as code. Its explanation gives the right numbers and leaves open the two questions that were asked before the task. For a 4, it would begin with their answer."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
-      "rating": 2,
-      "reason": "I used the page alone, as if three months had passed. For a data.table of persons it works: the lines gave 28.1 and 4.25 as in the practice, and they also ran without clusters when I followed the comment word by word. The sentence for reading the result, the column 'Suits' and the text for a paper are what I would look for. Four things keep the page below a 3. 'You need' implies that a table of groups is enough, but no field says that the groups are weighted in the regression, and I got 21.6 in place of 28.1 points. The comment does not say that dt has to be a data.table, and a data frame stops with a message that does not name the cause. The look at both ends that the page demands is given for the logistic model only. 'You need' does not name the outcome. A few words in each of these fields would be enough."
+      "rating": 3,
+      "reason": "I used the page alone again, this time with tables of my own. For 3,000 made-up people, the lines gave both indices and the ends of all three models exactly as a second calculation in base R, and they ran without weights, clusters and strata when I followed the comments. For a table of four groups, the new sentence on the weighting and its line led to 24.6 points, as by hand. The outcome, the type of dt and the population behind p_j are named, and a wrong column or a missing value stops the lines at once. So the trap of the last round is closed, and I would use the page. For a 4, it would show the way for income that it promises, two lines would run as printed, and three phrases would be a few words longer."
     },
     {
       "artifact": "explainer",
       "criterion": "level",
       "rating": 3,
-      "reason": "The text starts from the regression line that I know and adds one idea per section: rank, slope, ratio, model, trend, sizes. What a user of linear and logistic regression does not know stands in a box: why Poisson is used although nothing is counted, and what robust standard errors do. After 'Which model?' I could name models for shares around 0.5, 25 and 95 per cent, as goal G2 asks. This section is still the steepest one, with three models in five columns, a second figure, a rule, two sources, a check, a pitfall and a box in about 580 words. For a 4, the rule for the choice would come first and the habits of single studies after the check."
+      "reason": "The text starts from the regression line that I know and adds one idea per section: rank, slope, ratio, model, trend, sizes. What a user of linear and logistic regression does not know stands in a box. The three rules now separate the two indices for rare outcomes, so I could say why a line may serve the SII while the log scale serves the RII. This section is still the steepest one, with three models in five columns, a second figure, a rule, two sources, a check, a pitfall and a box in about 610 words. For a 4, the rule for the choice would come first and the habits of single studies after the check."
     },
     {
       "artifact": "toy",
@@ -81,25 +81,25 @@
       "artifact": "case",
       "criterion": "level",
       "rating": 3,
-      "reason": "The study comes from the learner's own field and country, the groups are fifths, and the division by 0.8 repeats what the check on obesity has trained. New elements come one at a time: 0.25 for 25 points, adjusted results, two models in one article, and in an optional section an index in years. The second check is the most demanding one, because it combines the rule for the ends with the choice of the model, and I could solve it with what the explainer had given me. For a 4, the learner would work on a second outcome without guidance, for example on smoking."
+      "reason": "The study comes from the learner's own field and country, the groups are fifths, and the division by 0.8 is explained once before I had to repeat it. New elements come one at a time: 0.25 for 25 points, adjusted results, two models in one article, and who took part. The second check is the most demanding one, because it combines the rule for the ends with the choice of the model, and I could solve it with what the explainer had given me. For a 4, the learner would work on a second outcome without guidance, for example on smoking."
     },
     {
       "artifact": "quiz",
       "criterion": "level",
-      "rating": 3,
-      "reason": "The ten questions of the session cover all four goals and rise from a rank (Q2) to a weighted slope (Q3), to two unknown ends (Q7) and to a judgement on a press release (Q10). The listed slips are those that I would make, such as 15 for the outer fifths in Q3. Only the choice of a model stays below the level of the package: Q12 can be solved by elimination, and a frequent outcome never appears. For a 4, one question would ask for a model for a coverage close to 100 per cent."
+      "rating": 4,
+      "reason": "The ten questions of the session cover all four goals and rise from a rank (Q2) to a weighted slope (Q3), to two unknown ends (Q7) and to a judgement on a press release (Q10). The new Q16 closes the gap of the last round. All four groups lie between 80 and 98 per cent, and I had to work out that a line would stand at 103 per cent at the top before I could choose. Its wrong options are errors that I could have made, such as trusting a line because every group lies below 100 per cent. The question on a rare disease comes back in the refresher, so both halves of the rule are practised. The listed slips of the numbers are plausible, and nothing is asked that the package has not taught."
     },
     {
       "artifact": "practice",
       "criterion": "level",
       "rating": 3,
-      "reason": "Two sentences recall the grammar of data.table, and the first task repeats what a worked step has shown. The support then fades: the third task leaves the grouping and the ratio to me, the fourth the condition and the ratio, and the check at the end a whole paragraph. The steepest place is the end of the second task, where svycontrast(), quote(), names in backticks and degrees of freedom come together in two lines. These lines are given and commented, so they do not block the task. For a 4, the learner would calculate one interval for a subgroup, which is the next step at work."
+      "reason": "Two sentences recall the grammar of data.table, and the first task repeats what a worked step has shown. The support then fades: the third task leaves the grouping and the ratio to me, the fourth a grouping by two columns and the ratio, and the last check a whole paragraph. The interval for a subgroup, which I missed in the last round, is now a step of its own. The steepest places are the merge() of Task 4 and the two lines with svycontrast(). Both are given and commented, so they do not block a task. For a 4, Task 4 would print the joined table before the blank, so that I can see the four rankings, and would drop allow.cartesian, which these 20 rows do not need."
     },
     {
       "artifact": "explainer",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The first question (has the gap become smaller?) is one that the learner meets at work. It asks for a decision before the contradiction is shown, and the last section answers it with both views. Six checks ask for a calculation, a diagnosis (which definition gives 1.4?) or a choice, and the examples are worth thinking about, such as an SII of 10 points for a difference of 8. After the check on the fall by 30 per cent, about 570 words on sizes, use and summary follow without a question. For a 4, the learner would predict which way the SII moves when the highest group grows, before the text says it."
+      "reason": "The first question (has the gap become smaller?) is one that the learner meets at work. It asks for a decision before the contradiction is shown, and the last section answers it with both views. Five checks ask for a calculation, a diagnosis (which definition gives 1.4?) or a choice of models. They stand less evenly than before: since the check on obesity has gone, the section on the slope index asks nothing, and about 690 words lie between two checks. For a 4, this section would have a question again, and the learner would predict which way the SII moves when the highest group grows."
     },
     {
       "artifact": "toy",
@@ -111,331 +111,331 @@
       "artifact": "case",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The case asks me to calculate, to explain why the line gives 28 and the article 6.78, and to write the sentences that I would need for a report. This is the use that the learner wants. The bullet on smoking shows that another outcome of the same study gives another answer, and it tells the result at once. For a 4, the learner would judge this second outcome before reading on, or argue for one of the two readings (progress or setback) that the notes for the tutor describe."
+      "reason": "The case asks me to calculate, to explain why the line gives 28 and the article 6.78, to rule out the sizes of the groups as an explanation, and to write the sentences that I would need for a report. This is the use that the learner wants. The new bullet on participation made me think about which way the gap could be wrong. For a 4, the learner would judge the second outcome, smoking, before reading its result, or argue for one of the two readings that the notes for the tutor describe."
     },
     {
       "artifact": "quiz",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The questions come from situations at work: a report that ranks the other way round, a colleague's sentence, a ministry's plan, a press release. Q7 made me work back from two indices to the ends of both lines, and Q6 and Q10 made me write a better sentence, which is the skill that I need. The explanations add something after a right answer, such as the index of 0 after a successful programme in Q9. For a 4, the options of Q12 would tempt somebody who has understood half of the matter."
+      "reason": "The questions come from situations at work: a report that ranks the other way round, a colleague's sentence, a ministry's plan, a press release, a vaccination that nearly everybody gets. Q7 made me work back from two indices to the ends of both lines, and Q6 and Q10 made me write a better sentence, which is the skill that I need. The explanations add something after a right answer, such as the ratio above 20 in Q16 if the children without the vaccine are counted. For a 4, the options of Q12 in the refresher would tempt as well as those of Q16."
     },
     {
       "artifact": "practice",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The question about younger and older adults runs from the first line to the last check, and the data hold surprises: the lowest group smokes less than its neighbours, 6 per cent of the people take 7 points off the slope index, and the sizes alone lift the ratio of the older people from 5.4 to 9.0. A question from memory, three predictions and a paragraph for a report keep the learner active. For a 4, the intervals that settle the opening question would be the learner's own result."
+      "reason": "The question about younger and older adults runs from the first line to the last check, and I can now answer it with intervals that I have calculated myself. Task 4 surprised me: I had predicted that the younger adults keep the larger ratio, and with equal sizes they never do. A question from memory, three predictions and a paragraph for a report keep the learner active. For a 4, the explanation of Task 4 would take up the prediction, so that the surprise is used."
     },
     {
       "artifact": "package",
       "criterion": "pace",
       "rating": 3,
-      "reason": "My estimates, with 150 words a minute and time for checks, calculations and code: explainer 26 minutes (stated 25), toy 18 (20), case 16 (15), quiz 25 (20), practice 48 (45). The largest difference is 25 per cent, in the quiz, where the weighted slope, the puzzle of Q7 and two texts to write take their time. All parts stay within a third. The package ends when the goals are reached, and one box and one section are marked as optional. The sum of 125 stated minutes is above the 90 that the learner has asked for. The overview shows the minutes before the start, and the open points give the reason."
+      "reason": "My estimates for the new state, with 150 words a minute and time for checks, calculations and code: explainer 26 minutes (stated 25), toy 18 (20), case 18 (15), quiz 26 (20), practice 52 (45). The case has one more check and a bullet, the practice a longer Task 4 and one more step. The largest difference is 30 per cent, in the quiz, so all parts stay within a third, but the quiz has no room left for another question. The introduction of the practice says that the script for own data comes on top. The sum of 125 stated minutes is above the 90 that the learner has asked for, and the open points give the reason."
     },
     {
       "artifact": "explainer",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The text starts with two surveys and a decision of the learner (#question) and returns to it in #summary. Four groups with 12, 20, 28 and 36 per cent lead from people in a line to ranks, from the figure to the slope, and on to ratio, model and trend. #model now shows both predicted ends and both indices for each model, so every ratio can be followed (42.4 ÷ 10.6). The box 'The slope by hand' is a complete worked example with unequal groups, one row per group, and the text says that quiz and practice need it. I recalculated it (28.8 points). For a 4, the hardest idea needs a picture or a pointer to experiment 2 of the toy: #sizes explains in words alone why the line starts lower when the groups change. The last paragraph of #when packs two opposite lessons into one sentence."
+      "reason": "The text starts with two surveys and a decision of the learner (#question) and returns to it in #summary. Four groups with 12, 20, 28 and 36 per cent lead from people in a line to ranks, from the figure to the slope, and on to ratio, model and trend. #model shows both predicted ends and both indices for each model, and its rule now holds per index. The box 'The slope by hand' is a complete worked example with unequal groups, and its remark on the pull of a group has numbers now. #sizes says how to check what the sizes explain, and #when gives the yardstick of 28.8 points for the small group. For a 4, #sizes needs a picture or a pointer to experiment 2 of the toy, and #slope a check of its own again."
     },
     {
       "artifact": "toy",
       "criterion": "didactic_quality",
       "rating": 4,
-      "reason": "I played through the introduction, the four experiments and the three challenges in a browser. The start values are those of the explainer. Each experiment changes one thing (equal points, group sizes, pattern, rarity) and ends with the reason for what the figure shows. The order goes from a simple shift of the line to a line below zero. Then the learner works alone, with a hint on request for each challenge. The third challenge lets the learner drive the log scale above 100 per cent and leads from there to the logistic model, so the rule of the explainer becomes a discovery. I would show this structure to colleagues."
+      "reason": "I played through the introduction, the four experiments and the three challenges in a browser. The start values are those of the explainer. Each experiment changes one thing (equal points, group sizes, pattern, rarity) and ends with the reason for what the figure shows. The order goes from a simple shift of the line to a line below zero. Then the learner works alone, with a hint on request for each challenge. The third challenge lets the learner drive the log scale above 100 per cent and leads from there to the logistic model, so the rule of the explainer becomes a discovery. The changes of this round concern three sentences and the number of digits and leave this structure as it is."
     },
     {
       "artifact": "case",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The case goes from the question of the study to its table and figure, calculates the slope index of the first survey completely (24.9 points) and leaves the second one to the learner (19.1). The next check asks for both ends of the line and for the reason why their ratio of 28 is far from the published 6.78, and the last one for sentences in a report. The help decreases step by step. For a 4, #limits would ask where it now tells: whether group sizes can explain the rise of the relative index is a question that the learner could answer here, and it belongs to G4."
+      "reason": "The case goes from the question of the study to its table and figure, calculates the slope index of the first survey completely (24.9 points) and leaves the second one to the learner (19.1). The next checks ask for both ends of the line and the reason why their ratio of 28 is far from the published 6.78, for sentences in a report, and now also whether the sizes of the groups can explain the rise, the question that I missed before. The help decreases step by step. For a 4, the new point on participation in #limits would be a question as well: it packs a chain of thought (who is missing, which share is then too low, what this does to the gap) into one sentence."
     },
     {
       "artifact": "quiz",
       "criterion": "didactic_quality",
-      "rating": 3,
-      "reason": "The ten core questions begin with one number and its direction (Q1), go over rank and slope (Q2, Q3) to definitions and models (Q4, Q12, Q6), then to trend and group sizes (Q7, Q8), and end with a figure and a press release (Q9, Q10). Q3 is the first full calculation that the learner does alone. It supplies the formula, the denominator and two hints, which is a fair step after the worked box. The explanations show the calculation. For a 4, a question on a frequent outcome is missing, the case in which the rule of #model leaves only one model."
+      "rating": 4,
+      "reason": "The ten core questions begin with one number and its direction (Q1), go over rank and slope (Q2, Q3) to definitions (Q4), to the choice of a model for a frequent outcome (Q16) and the odds ratio (Q6), then to trend and group sizes (Q7, Q8), and end with a figure and a press release (Q9, Q10). Q16 closes the gap that I named in the last round, and Q12 on a rare disease comes back in the refresher, so both ends of the rule for the models are covered. Q3 is the first full calculation that the learner does alone, with the formula, the denominator and two hints, a fair step after the worked box. Every explanation shows the calculation."
     },
     {
       "artifact": "practice",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The steps go from the table of the groups over the ranks to the slope by hand, and only then to the regression that returns the same 0.281. Interval, log scale, plot and the test with the small group follow, and the text after each step reads the result. Then blanks replace code: rank and slope in Task 1, the two ranks and both indices in Task 2, grouping and ratio in Task 3, condition and ratio in Task 4, and a paragraph for a report at the end. I ran everything from top to bottom without an error. Weaker: after Task 2, the learner chooses a model without seeing both ends of two of the three models."
+      "reason": "The steps go from the table of the groups over the ranks to the slope by hand, and only then to the regression that returns the same 0.281. Interval, log scale, plot and the test with the small group follow. Then blanks replace code in four tasks, and a paragraph for a report ends the practice. Both ends of all three models are now printed before the learner chooses one, and a new step calculates intervals for each age group before the question on the headline. I ran everything from top to bottom without an error. For a 4, the support in Task 4 would decrease further: its first blank can be copied from the line that calculates the table result."
     },
     {
       "artifact": "explainer",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Two pitfalls name real errors (start of the ranking, exponentiated coefficient of a logistic model) and resolve them with numbers. The tables contrast three definitions by their value without inequality and three models by what they expect from step to step. The second figure shows line and curve on the same bars, so words and picture support each other. The opening question now hides its answer, so the learner can commit to one. One misunderstanding stays open: #relative gives 0.65 for not smoking beside 0.2 as the reciprocal of 5, and the advice to name what is counted has been lost with the last change."
+      "reason": "Two pitfalls name real errors (start of the ranking, exponentiated coefficient of a logistic model) and resolve them with numbers. The tables contrast three definitions by their value without inequality and three models by what they expect from step to step. The misunderstanding that stayed open before is resolved: #relative sets 0.65 for not smoking against 5.0 for smoking and asks to name the side that is counted. A new weakness: #slope has lost its only check, so the explainer no longer tests the first misunderstanding of the briefing, that the slope index is the difference between the outer groups."
     },
     {
       "artifact": "toy",
       "criterion": "teaching_practice",
-      "rating": 3,
-      "reason": "The controls stay locked until the learner has chosen a prediction, the old state remains as a dashed line beside the new one, and the explanation repeats what was predicted. The wrong options are errors that people make, for example that a gap at one end gives a third of the index. The logistic model and the line of text that says when a model does not fit make the comparison of the models quick. The introduction leaves this path: it asks the learner to turn the shares round and gives both results in the next sentence, so the only practice on direction needs no thought."
+      "rating": 4,
+      "reason": "The controls stay locked until the learner has chosen a prediction, the old state remains as a dashed line beside the new one, and the explanation repeats what was predicted. The wrong options are errors that people make, for example that a gap at one end gives a third of the index. The logistic model and the line of text that says when a model does not fit make the comparison of the models quick. The introduction, the weak point of the last round, now asks for sign and ratio and leaves the numbers to the figure. I tried it: 36, 28, 20 and 12 per cent give −32.0 and 0.20. So every trial that the page proposes starts with a prediction."
     },
     {
       "artifact": "case",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "The three checks build on the explainer and ask for a calculation, an explanation and a text. The contrast with smoking, where only the slope index moves clearly, keeps the learner from making a rule out of one outcome. The ratio of 28 turns the warning about a line close to zero into an experience with published data. The figure now shows the widths of 20, 60 and 20 per cent on which the calculation rests. #limits keeps description and cause apart. The section on official statistics is marked as optional and asks where its ranking starts."
+      "reason": "Four checks build on the explainer and ask for a calculation, an explanation, a text and a judgement on the group sizes. The contrast with smoking, where only the slope index moves clearly, keeps the learner from making a rule out of one outcome. The ratio of 28 turns the warning about a line close to zero into an experience with published data. The figure shows the widths of 20, 60 and 20 per cent on which the calculation rests. The new point on participation shows that a trend can also come from who answers, and #limits keeps description and cause apart. The section on official statistics is marked as optional and asks where its ranking starts."
     },
     {
       "artifact": "quiz",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Each question uses a new outcome or new numbers, and five of the 15 questions come back later as a refresher. Wrong options and slips are known errors: points read as per cent, outer groups taken for the ends, 1 taken for no inequality in every definition, the end of a group taken for its rank, a negative share set to zero. The explanation of Q9 now teaches that the slope index can fall to 0 while half of the people stay behind. For a 4, the quiz would contrast the log scale with the logistic model, and Q11 and Q14 would ask for more than the checks of the explainer with other numbers."
+      "reason": "Each question uses a new outcome or new numbers, and six of the 16 questions come back later as a refresher. Wrong options and slips are known errors: points read as per cent, outer groups taken for the ends, 1 taken for no inequality in every definition, the end of a group taken for its rank, and in Q16 the look at the groups in place of the ends of the model. Q16 contrasts the log scale with the logistic model, as I had asked, and its explanation counts the opposite outcome as well. For a 4, Q14 would ask for more than the check in #trend with another percentage."
     },
     {
       "artifact": "practice",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Real data show what the invented example cannot: the lowest group breaks the pattern, and the step 'A small group at the end' asks for a prediction and then shows that 6 per cent of the people take 7 points off the slope index. Questions before the log scale and before Task 4 make the learner commit as well. Women and all adults, younger and older adults are contrasted. The comments say why a step is done. The recall at the start is a good idea, but it has no answer to compare with."
+      "reason": "Real data show what the invented example cannot: the lowest group breaks the pattern, and one step asks for a prediction and then shows that 6 per cent of the people take 7 points off the slope index. The recall at the start now has an answer and names the sections to go back to. Task 4 contrasts both choices of group sizes, the strongest lesson of the practice: the order of the ratios depends on the choice, the order of the gaps in points does not. The comments say why a step is done. For a 4, the explanation of Task 4 would come back to the prediction that the text before it asks for."
     },
     {
       "artifact": "explainer",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "I recalculated the running example in three models, for both surveys and for the changed group sizes. The results agree with each other and with toy, sheet and tutor file. The symbols of the box are those of Q3 and of the sheet, and top and bottom are used throughout. Two places need a sentence: the paragraph after the first check continues an answer that is hidden, and the rule for the choice of a model does not say for which index it holds, while #trend takes the slope index from a line that starts close to 0."
+      "reason": "I recalculated the changed numbers: 0.65 and 5.0, the pull of 0.045 and 0.015, up to 1.7 points between curve and shares in the second survey, 7.6 and 28.8 points for the small group. They agree with toy, tutor file and practice. The paragraph after the first check stands on its own now, and the rule for the models says for which index it holds, so it fits what #trend and the case do. For a 4, one rule for frequent outcomes would stand in explainer and sheet: #model names the logistic model alone, while the sheet still admits the line."
     },
     {
       "artifact": "toy",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Direction, values and names are those of the explainer, and the calculation of the page has not changed since I compared its 15 reference cases with my own. Shares below 1 per cent now have two digits in text, table and text alternative (0.65 and 0.63), so the learner can recalculate the ratio of 19.91. One new sentence breaks the thread and takes away the 4: experiment 2 changes the sizes of the groups, and its explanation begins with 'The shares of the groups have not changed'. In explainer, sheet and R code, the share of a group is its size."
+    },
+    {
+      "artifact": "case",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "The three breaks of the last round are gone: the model answer names both periods, the text says about eleven years, and 'policies' and 'programmes' replace 'measures'. Shares, indices and intervals agree between text, table, figure and tutor file, and the log-binomial model is now tied to the log scale of the explainer. The check on the group sizes says the same as #sizes. One new break: #data speaks of the first survey and the third, while the model answer and #limits call the same survey the second."
+    },
+    {
+      "artifact": "quiz",
       "criterion": "coherence",
       "rating": 4,
-      "reason": "Direction, values and names are those of the explainer: the start gives 32.0 and 5.00, the older generation is the example of the box 'The slope by hand' (28.8), and both ends are called top and bottom. I recalculated the 15 reference cases with my own code, compared them with page, R script, explanations and tutor file, and found no difference. Experiment 4 now names its disease in title, fields and text alternative. The explanation of experiment 2 says why the slope index stays the same here and when it would not, which keeps it in line with explainer#sizes."
-    },
-    {
-      "artifact": "case",
-      "criterion": "coherence",
-      "rating": 3,
-      "reason": "Shares, indices and intervals agree between text, table, figure and tutor file, and my recalculation gives the same values (24.9 and 19.1 points, ends of 0.7 and 19.9, a ratio of 6.7 on a log scale). The direction is that of the explainer, and the optional section now asks where the ranking of the official statistics starts. Small breaks remain: the model sentence says 'now' for data that end in 2017, ten years stand for about eleven, and 'measures' means policies here and indices elsewhere."
-    },
-    {
-      "artifact": "quiz",
-      "criterion": "coherence",
-      "rating": 3,
-      "reason": "I recalculated the answers of all 15 questions and the numbers in their explanations, and they agree with explainer, toy and case. Q3 uses the symbols of the box and says why the mean can be left out. Q9 and Q12 no longer contradict the toy. Top and bottom are used as in the text. One small mismatch remains in Q6: shares of 12 and 41 per cent give an odds ratio of 5.1, and the question says 5.0."
+      "reason": "I recalculated the changed questions: 5.1 in Q6, and in Q16 103.0 per cent with the line, 103.6 on the log scale, 98.8 and 72.1 with the logistic model, and 1.2 and 27.9 per cent for the children without the vaccine, a ratio of 22.5. The mismatch in Q6 was the last one that I knew. The numbers of the other questions were right in the last round and have not changed. Terms, direction and rules agree with explainer, toy, case and sheet, and every question names a section of the explainer that exists."
     },
     {
       "artifact": "practice",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Names, order and direction follow the explainer, and both ways to the slope index give 0.281. The numbers in the texts agree with my run, for example 28.1 points with 24.4 to 31.8, 4.25, 35.2 points without the lowest group, and 30.6 points and 4.81 with age. The hints now say top and bottom, and the formula without the mean is explained where it first appears. One passage contradicts its own numbers, the conclusion on equal group sizes. I count it under assessment, because it stands in a model answer and in the explanation of a task."
+      "reason": "The passage that contradicted its own numbers is gone: the explanation of Task 4 and the last model answer agree with each other, with my calculation on both scales and with the second route. Names, order and direction follow the explainer, and Task 4 carries out the check that #sizes and the sheet describe. One small break is left: the text quotes the advice to define the design with everybody, but the first steps have already left out 26 people without an answer, and the sentence that said why this does no harm has been removed. The script for own data does it right."
     },
     {
       "artifact": "sheet",
       "criterion": "coherence",
-      "rating": 2,
-      "reason": "Much is right: terms and symbols are those of the parts (rank, share, top, bottom, b), the table of models has a column with the outcomes that each one suits, the other methods are those of explainer#when, and nothing is new. The lines give the values of the practice if dt is a data.table (28.10 points, 4.25, 8.3 and 36.1 per cent). Two things need a change, because the sheet is made for copying. The text for a paper reports an adjustment for age and sex, and the lines beside it do not make one. In a new session, the lines stop at the fourth line, because data.table is neither loaded nor named. In addition, the lines show both ends for the logistic model only, although the sheet asks for a look at top and bottom, and the check on group sizes, half of G4, is missing."
+      "rating": 3,
+      "reason": "Both reasons for the last rating are gone. The adjustment in the text for a paper stands in square brackets, the lines load both packages, and in a new session they give the values of the practice (28.10 points, 4.25, top and bottom of all three models). The check on the group sizes, the side that is counted and the odds ratio under the name RII are on the sheet now, in the terms of the parts. Only the line with lm() for a table of groups appears in no part; it gives the right 28.8 points for the example of the explainer. For a 4, the sheet would lead to intervals for the logistic model, accept tables with gaps in other columns, and say in plain words when the line suits."
     },
     {
       "artifact": "explainer",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "Both figures have a text alternative with all values and the message, for example that line and curve part at both ends. Labels stand at the marks, and the curve is dashed and named, so nothing depends on colour. The upper edges of the bars are now drawn in a strong blue. Sentences have 9 to 16 words on average in each section, and groups are named by education, income or region without judgement. Some places slow down a reader whose first language is not English: the last paragraph of #when, 'below the fraction bar' and 'Neighbouring cases'."
+      "reason": "Both figures have a text alternative with all values and the message, labels stand at the marks, and the curve is dashed and named, so nothing depends on colour. Sentences have 10 to 16 words on average in each section. The places that I named are plain now: a small denominator, two cases for other measures, and two numbers in place of the double lesson on the small group. Groups are named by education, income or region without judgement. For a 4, the second paragraph of #trend would give its four points one by one."
     },
     {
       "artifact": "toy",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "I went through experiment 2 with the keyboard alone: tabs, options, button, fields, sliders and models respond, and the focus moves to the explanation. The figure has a text alternative with sizes, shares and both ends that follows each change and hides the ends before the prediction in experiment 4. A status line speaks both indices, and a sentence says when a model leaves the possible range. Dashes and outlines support the colours in both themes. For a 4: 'groups that smoke rarely' is imprecise, and a narrow window drops the column that explains the rows of the table."
+      "reason": "In the last round I went through experiment 2 with the keyboard alone: tabs, options, button, fields, sliders and models respond, and the focus moves to the explanation. This part has not changed. The figure has a text alternative with sizes, shares and both ends that follows each change and now gives small shares with two digits. A status line speaks both indices, and a sentence says when a model leaves the possible range. Dashes and outlines support the colours in both themes. The text now speaks of groups with few smokers. For a 4, a narrow window would keep the column that explains the rows of the table."
     },
     {
       "artifact": "case",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The text alternative of the figure names the ranks that each group covers, all six values, and the message that the second line almost reaches zero at the top. Open and filled circles, a dashed and a solid line and direct labels tell the surveys apart without colour. The groups are called by their social position, as in the study, and the text says that groups of areas are not people. The sentences in #limits are longer than elsewhere, about 19 words on average, but clear."
+      "reason": "The text alternative of the figure names the ranks that each group covers, all six values, and the message that the second line almost reaches zero at the top. Open and filled circles, a dashed and a solid line and direct labels tell the surveys apart without colour. The groups are called by their social position, as in the study, and the text says that groups of areas are not people. The sentences in #limits have about 18 words on average, but are clear. One phrase in the new point on participation can be read as a remark on alcohol ('who drink a lot') and needs another wording."
     },
     {
       "artifact": "quiz",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The figure of Q9 has a text alternative with four values and both ends of the line, which is enough to answer the question without seeing it, and its bars now have a strong upper edge. The page offers keys for options, confidence and the check. The questions are short, except Q10 and Q15, which need their numbers. People are named with respect ('people with obesity', 'people with diabetes'). The text of Q3 explains each symbol of the formula in words."
+      "reason": "The figure of Q9 has a text alternative with four values and both ends of the line, which is enough to answer the question without seeing it, and its bars have a strong upper edge. Q16 gives its four shares in the text and needs no figure. The page offers keys for options, confidence and the check. The questions are short, except Q10 and Q15, which need their numbers. People are named with respect ('people with obesity', 'people with diabetes'). The text of Q3 explains each symbol of the formula in words."
     },
     {
       "artifact": "practice",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "Both plots have a text alternative, and the one for the study data carries the message that the bar of the lowest group ends far below both models. Line types separate line and curve without colour. Nearly every step has a comment in short sentences, and .I, the double brackets and the settings of the plot are now explained. The origin of the people in the lowest group is named precisely and without judgement. Weaker: the bars carry no names, and the plot of the script for own data has no legend."
+      "reason": "The weak points of the last round are solved: the bars carry the numbers of the rows in the table of the groups, the text names the lowest group as number 5, and the plot of the script has a legend. Both plots have a text alternative, and line types separate line and curve without colour. Nearly every step has a comment in short sentences, also merge() and the list of columns in Task 4. The origin of the people in the lowest group is named precisely and without judgement. For a 4, the text alternative of the plot in the script would mention numbers and legend."
     },
     {
       "artifact": "quiz",
       "criterion": "assessment",
       "rating": 3,
-      "reason": "I tested 28 options, 17 slips, 29 hints and 3 rubrics. Each question has one defensible answer, each number agrees with my own calculation, and the feedback gives a reason for every wrong option. Q7, Q9, Q10 and Q15 ask for judgement with new cases. In most pairs of hints, the first points to the idea and the second to the step. Q6, Q9, Q12 and Q15 no longer have the weaknesses of the last round. Open: no marked question separates the log scale from the logistic model, and the feedback for the answer 0.1 in Q2 names only one of its two causes."
+      "reason": "I tested the new question and the changed ones. Q16 has one defensible answer by the rule of #model, because line and log scale pass 100 per cent at the top. Its wrong options are real errors, and their feedback names the impossible share. The first hint points to the ends, the second to the limit. The feedback for 0.1 in Q2 names both causes now. So both open points of the last round are closed. In total there are 32 options, 17 slips, 31 hints and 3 rubrics, and I found no wrong number. For a 4: one option of Q9 gives itself away ('no other information'), and Q14 repeats the check of #trend with another percentage."
     },
     {
       "artifact": "practice",
       "criterion": "assessment",
-      "rating": 2,
-      "reason": "Much is good: the blanks are the ideas of the package, the 10 checks compare values, so other correct ways are accepted, and I recalculated all 22 typical errors, which belong to the causes that their feedback names. The hints lead from the question to the formula in three steps. Two things need a change before a learner sees this part. The explanation of Task 4 and the model answer at the end conclude that the difference between the two ratios disappears with equal group sizes. With the sizes of the older people it turns round (3.4 against 5.4). In addition, two checks ask for a judgement whose numbers appear only in the answer."
+      "rating": 3,
+      "reason": "The serious finding is solved. Task 4 makes the learner calculate the ratios for both choices of group sizes, and explanation and model answer draw only the conclusion that both support. I tried its blanks with the solution, another right way and eight errors: the checks accept both right ways, reject every error, and answer the four most likely ones with their cause. The checks on the models and on the headline now have their numbers on the screen before they ask for a judgement. For a 4: the first blank of Task 4 stands ready to copy a few lines below, and the new step shows the grouping that Task 3 asks for."
     },
     {
       "artifact": "package",
       "criterion": "alignment",
       "rating": 3,
-      "reason": "All four goals are observable, and each is taught, practised and tested (see the table in work). The gaps of the last round are closed: the choice of a model has a table, a rule, several places to practise and Q12 in the core quiz, and Q1 tests a ranking that starts at the bottom. The wishes are met: real studies, an interactive figure, commented data.table code in a flat script, a cheat sheet, open points, British spelling and no dashes as punctuation. The open points explain the longer time. Thin: the check on group sizes in G4 is taught only inside Task 4, and frequent outcomes appear in no marked question."
+      "reason": "All four goals are observable, taught, practised and tested. The two thin places of the last round are closed: explainer#sizes, the sheet and the case now teach the check on the group sizes that Task 4 carries out, and Q16 tests the model for a frequent outcome. The wishes are met: real studies, an interactive figure, commented data.table code in a flat script, a cheat sheet, open points, British spelling and no dashes as punctuation. The open points explain the longer time. For a 4, the explainer would let the learner practise the slope index, half of G1, and a task of the practice would carry G3."
     },
     {
       "artifact": "package",
       "criterion": "focus",
       "rating": 3,
-      "reason": "The scope is bounded to ordered groups and yes/no outcomes. Three exclusions have a reason that holds, and the four follow-up topics continue the path or offer an alternative. The revision has removed passages without a goal, such as a second analogy for trends, the advice for a broad audience and one repeated division by the distance of the middles. The box on the concentration index and the section on official statistics are marked as optional. I could assign every other passage to a goal."
+      "reason": "The scope is bounded to ordered groups and yes/no outcomes. Three exclusions have a reason that holds, and the four follow-up topics continue the path or offer an alternative. The box on the concentration index and the section on official statistics are marked as optional. The additions of this round serve a goal: Q16 the choice of a model, the step with intervals and the new Task 4 the judgement of a comparison, the point on participation the reading of a trend. The explainer has kept its length, because an example and a check have left it. I could assign every other passage to a goal."
     },
     {
       "artifact": "package",
       "criterion": "transfer",
       "rating": 3,
-      "reason": "#when names the conditions and other methods, #model the choice of the model, #summary and the sheet what to report, and case and practice contain sentences for a report. The script for own data worked without weights, strata and clusters, with age and sex as further variables, with numbers as codes of the groups, with an outcome coded 1 and 2 after the line in the comment, and with a frequent outcome. It stopped with a clear message for wrong codes. It prints both ends of all three models. Missing for a trend: a place to pick one year or one age group from a file that holds several."
+      "reason": "#when names the conditions and other methods, #model the choice of the model per index, #summary and the sheet what to report, and case and practice contain sentences for a report. The script for own data can now select one year, one country or a subgroup: the example of its comment works, and one round of the survey gives the same indices and intervals as a file that contains this round alone. It also ran without weights, strata and clusters and with a further variable. For a 4, the sheet would lead to intervals for the logistic model, and the script would check all names of further variables."
     },
     {
       "artifact": "package",
       "criterion": "self_regulation",
       "rating": 3,
-      "reason": "The learner decides at the start of the explainer without seeing the answer, predicts in four experiments and three times in the practice, and finds 13 check questions. The app asks for confidence, every question of the quiz names a section to go back to, and typical errors are answered with their cause. The open points say what stays uncertain. The recall at the start of the practice has no answer and no way back, so the learner cannot notice a gap there."
+      "reason": "The learner decides at the start of the explainer without seeing the answer, predicts in the introduction and the four experiments of the toy and three times in the practice, and finds 14 check questions. The recall at the start of the practice now has an answer and names the sections to read again. The app asks for confidence, every question of the quiz names a section to go back to, and typical errors are answered with their cause. The open points say what stays uncertain. For a 4, the section on the slope index would let the learner test themselves again."
     },
     {
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 3,
-      "reason": "Seven misunderstandings come with a revealing question or with numbers that resolve them, and the other explanations go beyond the text (the queue, plus 8 points against times 1.4, both sides of the dispute). The briefing now holds values and results of both surveys, the experiments, the challenges with solutions, help for eight questions, and the typical errors and messages of the practice. Its results agree with my recalculation. Limits and next topics are named. With this page alone I could not help with direction and unit, the content of Q1, nor with the opposite outcome or the exchange of group sizes in both directions."
+      "reason": "Ten misunderstandings come with a revealing question or with numbers that resolve them. The gaps of the last round are closed: direction, unit, the side that is counted and the choice of the group sizes have an entry of their own. The other explanations go beyond the text (the queue, plus 8 points against times 1.4, both sides of the dispute). The page holds values and results of both surveys, experiments and challenges with solutions, help for nine questions, and typical errors of the practice, and I found no wrong number. For a 4, two changes would have reached it: who took part in the surveys of the case, and svypredmeans() for a logistic model with age."
     },
     {
       "artifact": "explainer",
       "criterion": "correctness",
-      "rating": 2,
-      "reason": "All numbers hold in my own calculation: ranks, 32 and 28 points, 5.0 and 12.2, 4.0 and 6.0, 28.8 in the box with its partial products, 30 points and 6.3 after the change of sizes, 7.6 points, odds ratio 6.2, concentration index 0.21. One rule in 'When to use them' is wrong: a rank for every person, as with income in euros, is said to need another measure. Both indices work there, as Annex 17 of the WHO handbook shows and as the explainer's own box on the concentration index implies. The first check also says that difference and ratio contradict each other, which S4 refutes."
+      "rating": 4,
+      "reason": "Both errors of the last round are gone. 'When to use them' says that both indices also work with a rank for every person, which Annex 17 of the WHO handbook and my own run with 10,647 incomes confirm, and the first check says that the two measures point in opposite directions. The new numbers hold in my calculation: pulls of 0.045 and 0.015, a line from 92 to 60 per cent with a ratio of 0.65 for not smoking, 7.6 and 28.8 points for the small group, and a curve that misses the four shares by 1.3 to 1.7 points. The sentence on svypredmeans() holds as well: with age in the model, it gives 7.7 and 37.9 per cent for the data of the practice, the same as averaging by hand."
     },
     {
       "artifact": "toy",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "All 15 cases of reference.json agree with toy.R, with the model of the page and with my own code to less than 1e-12, and the page solves the model equations in 68,754 random states. I played it in an offline browser: the four experiments, the three challenges and the further tasks of the tutor show exactly the numbers of the texts (9.00; 28.8 with 3.12 and 6.14; 28.8 against 32.0; -1.2 and 19.91; 102.1 and 92.3). No script error and no request to another address."
+      "reason": "The changed texts are right. In an offline browser, the shares turned round give −32.0 and 0.20, and the ranking from the lowest education gives the same two numbers. The rare disease runs from 0.65 to 12.9 per cent on the log scale, with a ratio of 19.91, and from 0.63 to 12.5 in the logistic model. The new format shows a second digit below 1 per cent and leaves the other values as they were. The model of the page, toy.R and reference.json have not changed since the last round, when all 15 cases agreed with my own code to less than 1e-12."
     },
     {
       "artifact": "case",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "Every share, index, interval and p value stands in Tables 2 to 4 of S7 as printed, and 10.4 and 8.0 years stand in section 2 of S9. The recalculated numbers are right: 24.9 and 19.1 points, 0.7 and 19.9 per cent, a ratio of about 28, 6.7 on the log scale, 38 and 71 per cent. Points and lines of the figure have the right coordinates. The new check on the positive sign is right as well: S9 ranks from the most deprived areas."
+      "reason": "The new numbers hold: 66.6 and 40.1 per cent took part, the weights cover age, sex, region, citizenship and the education of the parents, and the groups hold 20, 60 and 20 per cent in both surveys (S7, sections 2.1 and 2.3, Table 1). The answer to the new check is right, because fifths keep their size by definition. The direction of the possible bias is right too: if families in a low position with high consumption are missing in the later survey, its gap is too small. Tables, intervals and recalculated numbers were checked in the last round and have not changed."
     },
     {
       "artifact": "quiz",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "I solved all 15 questions before I opened the key and had the same answers: five numbers (0.90, 13.5, 7.0, 12, 2.5), seven choices and three texts. No option has a second defensible reading. Q9 and Q15, which were open in the last round, now have one answer each. The 17 slips and the numbers in the explanations are right, for example 67.5 and 1.1 in Q3, 2.6 in Q4, 5.3 in Q5, and 3.8 against 3.6 in Q15."
+      "reason": "I solved Q16 before I opened its key and had the same answer. Line and curve pass 100 per cent at the top (103.0 and 103.6), so only the logistic model gives possible shares, and no other option can be defended. The numbers of its explanation agree with my fits: 98.8 and 72.1 per cent, −26.6 points, 0.73, and 1.2 and 27.9 per cent for the other side. In Q6, 5.1 now fits the shares of 12 and 41 per cent (5.096). The feedback on 0.1 in Q2 describes the slip correctly, and Q15 names the model behind 3.8 and 3.6. The other questions are as I solved them in the last round."
     },
     {
       "artifact": "practice",
       "criterion": "correctness",
-      "rating": 2,
-      "reason": "All steps, the four solutions, 10 expected values and 22 slips agree with my own calculation, and so do the numbers of the text (28.1 with 24.4 to 31.8, 4.25 with 3.47 to 5.22, 35.2 and 6.23, 30.6 and 4.81, 33.6 for men). The conclusion of the last task is wrong, in the explanation and in the model answer: the difference between 8.7 and 5.4 is said to disappear if both age groups get the same sizes. With the sizes of the older people it turns round, 3.4 against 5.4."
+      "rating": 4,
+      "reason": "The conclusion of Task 4 is now right, in the explanation and in the model answer: with the sizes of the younger adults the ratios are 8.7 and 9.0, with those of the older adults 3.4 and 5.4, so the ratio does not show for whom relative inequality is larger. My own code gives the 12 expected values, the new slips, and the values on the log scale (5.0 and 5.1, 3.0 and 4.1). All steps ran in order in an empty session. The numbers of the text agree with the output, among them the ends of the curve and both intervals of the new step."
     },
     {
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 3,
-      "reason": "Formula, table of models, reading aid, typical mistakes and model text agree with S2, S5, S7 and S10. The R lines return 28.1 (24.4 to 31.8), 4.25 (3.47 to 5.22), 8.3 and 36.1 per cent, as in my calculation. One line is wrong in content: 'Another method' sends a rank for every person, as with income in euros, to the concentration index, although the same regression gives both indices there."
+      "reason": "Formula, table of models, reading aid and typical mistakes agree with S2, S5, S7, S10 and S21. The wrong advice on ranks for single people is corrected, and the R lines return the right numbers (28.1 with 24.4 to 31.8, 4.25 with 3.47 to 5.22, and the ends of three models). I am between 3 and 4 and choose the lower one because of 'In a paper'. There, each group stands at the middle of its share. Taken at its word, this is half of the share, which equals the rank of the first group only (0.147 against 0.458 for the second). Missing for a 4: the words on the cumulative distribution, which the previous version had."
     },
     {
       "artifact": "package",
       "criterion": "correctness",
-      "rating": 3,
-      "reason": "Goals, the five prerequisites, scope and open points are right. In tutor.md I checked the toy tasks (1.89, 7.6, 3.91), the R messages, 30.6 and 4.81 with age, and the values for Nigeria, South Korea and KiGGS. Two places repeat the wrong boundary of the explainer: 'Limits' in tutor.md sends ranks for single people to the concentration index, and the follow-up topic presents a rank for every person as a property of that index alone."
+      "rating": 4,
+      "reason": "Goals, the five prerequisites, scope, follow-up topics and open points are right. The briefing now says that both indices work with a rank for every person, and its line of R for income gives the same result as my own calculation (13.8 points and 2.02). I recalculated its new numbers: −32.0 and 0.20, 60 per cent, 0.65 and 0.71 for not smoking, and ranks above 1 if one column is missing in by. The follow-up topic describes the concentration index by what it measures."
     },
     {
       "artifact": "explainer",
       "criterion": "evidence",
-      "rating": 3,
-      "reason": "I compared every tagged sentence with its source, and all claims hold. The dispute on group sizes shows both sides with S1 and S5, and the value judgement is credited to S4. Three sentences go further than their sources: the bullet on a rank for every person has no claim and stands against the WHO handbook, the logarithmic axis is advised for all relative indices although S2 and S3 speak of ratios, and 'three definitions' leaves out the odds ratio that S11 publishes as RII."
+      "rating": 4,
+      "reason": "I compared the changed sentences with their sources, and none says more than its source. C56 rests on Table D of S21: ten points with either event, while the relative difference changes its size and even the direction of its trend. C57 agrees with Annex 17 and Box 21.2 of the WHO handbook, C49 with the abstract of S20 and the help page of svypredmeans(). The advice on the logarithmic axis is limited to ratios, as in S2 and S3, and the odds ratio under the name RII is credited to S11. C4 and C5 hold; only the pages of S21 in them need a correction, which stands as a finding on the package."
     },
     {
       "artifact": "toy",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The numbers are invented and marked as such, and the explanations follow from them by arithmetic that I repeated. The few general sentences agree with sources that I read: equal losses in points or per cent with S4 (Trends in Inequalities), the pull of the outer groups with S5 (Methods), a curve above 100 per cent with S10 (Discussion). The wide interval for a rare outcome is worded as an expectation for real data. Nothing goes further than this."
+      "reason": "The numbers are invented and marked as such, and the explanations follow from them by arithmetic that I repeated, also in the new sentence on a ranking that starts with the lowest education. The few general sentences agree with sources that I read: equal losses in points or per cent with S4 (Trends in Inequalities), the pull of the outer groups with S5 (Methods), a curve above 100 per cent with S10 (Discussion). The wide interval for a rare outcome is worded as an expectation for real data. Nothing goes further than this."
     },
     {
       "artifact": "case",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "C3 and C22 to C33 were checked in S7 and on the page of S9 at the stated places, and the text says no more than they do. It keeps the caution of the authors: questions that differed between the surveys, no attribution to single measures, proposals that are under discussion. The gap between 19.1 and 20 points is now explained as a possibility, and own calculations are marked as such."
+      "reason": "C58 agrees with S7: participation in section 2.1, the variables of the weights in section 2.3. The sentence on a possible bias is worded as a condition and carries no tag, so it is clear that the study does not say it. The sizes of the groups follow from C24. C3 and C22 to C33 were checked in the last round, and the text still says no more than they do: it keeps the changed questions, makes no attribution to single policies, and marks its own calculations."
     },
     {
       "artifact": "quiz",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The published numbers are right, with their intervals and p values: Q10 (S7, Tables 2 and 4), Q12 (S4: 10.6 and 6.4), Q6 (S11, Table 3) and Q15 (S12, Tables 1, 2, 4 and 5). The linked claims cover the explanations: C48 for the upper limit of the log scale, C21 for the patterns, C53 for the sizes. That WHO ranks from the poorest agrees with S2 and S3."
+      "reason": "The statements behind Q16 carry its explanation: C7 and C48 for the limits of line and log scale, C8 for the advice of Barros and Victora, C56 for the change of sides. The question works with given numbers and claims no study. Q15 now says that 3.8 and 3.6 come from a model through the published shares, so nobody takes them for results of S12. The published numbers in Q6 (S11, Table 3), Q10 (S7, Tables 2 and 4), Q12 (S4) and Q15 (S12) were right in the last round and are unchanged."
     },
     {
       "artifact": "practice",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "C8, C17, C34 to C43, C52, C54 and C55 hold. I opened four codebooks, both NCHS modules and the terms of use, compared counts (1,346 and 1,108 current smokers) and rebuilt the file from the raw table. The numbers on origin in C41 are right (838 of 1,284, 57 per cent, 14 and 26). The false conclusion on equal sizes misreads an own calculation and no source, so it is rated under correctness."
+      "reason": "C17 carries the explanation of Task 4, because S5 warns that both indices react to the sizes of the groups. C42 holds the two relative indices with their intervals, which I calculated again. The advice to divide the weights by 2 for numbers of people is now tagged with C54 in full. The 26 people without an answer agree with the file (10,696 and 10,670 rows). C8, C34 to C43, C52, C54 and C55 were compared with codebooks, NCHS modules and the raw table in earlier rounds, and the text on them is the same."
     },
     {
       "artifact": "sheet",
       "criterion": "evidence",
-      "rating": 3,
-      "reason": "The tagged sentences rest on C2 to C7, C10, C13, C17, C21, C48 and C50 to C52, which hold. The references now support the model text: S10 for the Poisson model, S16 for the design-based errors, S2 and S5 for ranks and sizes. The sentence on the concentration index in 'Another method' still has no claim, as the last round noted, and the WHO handbook speaks against it."
+      "rating": 4,
+      "reason": "The sentence on the concentration index is now linked to C57, which rests on Annex 17 and Box 21.2 of the WHO handbook. The new sentences on the side that is counted (C56) and on odds ratios under the name RII (C11) go no further than Table D of S21 and the discussion of S11. The advice to exchange the sizes follows from C17 and from Task 4. The references at the end support the model text: S10 for the Poisson model, S16 for the errors from the design, S2 and S5 for ranks and sizes."
     },
     {
       "artifact": "explainer",
       "criterion": "method_rigour",
       "rating": 3,
-      "reason": "Unit, start of the ranking, definition, limits of the three models, robust errors, adjustment for age and the influence of sizes stand where they matter, and the rule to look at both ends first is sound. Missing for a 4: in 'Reading a trend' the log scale is called better without a criterion, although the four shares lie exactly on the line and the curve misses them by up to 1.7 points."
+      "reason": "The choice of the model now has an order: possible ends first, no ratio of a line if its top is tiny, and a slope index of the line that stays usable. In 'Reading a trend', the ratio of the log scale is called steadier, and the price is named. The exchange of group sizes is advised in both directions, and the report has to name the side that is counted. Missing for a 4: 'Then compare the model with the groups' does not say how, for example by looking for a group that lies far from line and curve, as the plot of the practice shows."
     },
     {
       "artifact": "toy",
       "criterion": "method_rigour",
       "rating": 3,
-      "reason": "A prediction comes before each result, sizes, shares and model can be changed one at a time, a comparison keeps the same model on both sides, and the page says when a share at one end is impossible. The conclusions stay with the invented cases. Missing for a 4: that real shares come with intervals is named in experiment 4 only."
+      "reason": "A prediction comes before each result, now also in the text at the start. Sizes, shares and model can be changed one at a time, a comparison keeps the same model on both sides, and the page says when a share at one end is impossible. The conclusions stay with the invented cases. Missing for a 4: that real shares come with intervals is named in experiment 4 only."
     },
     {
       "artifact": "case",
       "criterion": "method_rigour",
-      "rating": 3,
-      "reason": "Models, adjustment, intervals and p values of the article are named, the calculation with three shares is called a check, a second outcome shows that the result is not general, causal language is avoided, and areas are kept apart from people. Missing for a 4: the fall in participation from 66.6 to 40.1 per cent and the self-reports, which matter for a trend in inequality."
+      "rating": 4,
+      "reason": "The missing point of the last round is there: 'Who answered, and how?' names both rates of participation, the self-reports, a possible bias with its direction, and what the weights cannot correct. The sizes of the groups have become a question of their own, with the hint that groups by education need the comparison. Models, adjustment, intervals and p values are named, a second outcome shows that the result is not general, causal language is avoided, and areas are kept apart from people."
     },
     {
       "artifact": "quiz",
       "criterion": "method_rigour",
       "rating": 4,
-      "reason": "Q1, Q6 and Q12 ask for the reading of the model, Q7 says that the sizes are unchanged, Q8 and Q15 treat the sizes as a condition, and Q10 and Q15 give intervals and p values and ask for both views. Units belong to the answers, and Q3 names the formula. I found no condition that a careful learner would miss."
+      "reason": "Q16 asks for a choice between models by the shares at both ends, which is the rule of the explainer, and its explanation adds that a report has to name the side that it counts. Q1, Q6 and Q12 ask for the reading of a model, Q7 says that the sizes are unchanged, Q8 and Q15 treat the sizes as a condition, and Q10 and Q15 give intervals and p values and ask for both views. I found no condition that a careful learner would miss."
     },
     {
       "artifact": "practice",
       "criterion": "method_rigour",
-      "rating": 2,
-      "reason": "Weights, strata, clusters, subgroups, missing answers, self-reports, the missing adjustment and ranks that are treated as known are all named, and my linearisation and the jackknife confirm the intervals. One result is generalised beyond its design: the exchange of group sizes uses one standard, the sizes of the younger adults, and the text speaks of equal sizes in general. The question of how much of the difference comes from the sizes has no single answer, and the page does not say so."
+      "rating": 3,
+      "reason": "Task 4 names the choice of the sizes before it asks, uses both sets, and ends with the rule to give both results if the answer depends on them. The new step takes ranks among people of the same age, the design with everybody and subset(), and gives an interval for each age group. Missing for a 4: the model answer for the report speaks of equal group sizes without saying whose. The gap is 3.2 or 2.5 times as large with the two sets of the task, and 1.7 times with five equally large groups."
     },
     {
       "artifact": "toy",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "toy.R runs in an empty session with data.table alone, in seven steps whose comments give the reason, and its 105 values equal reference.json. The model in the page has the same steps and comments. Missing for a 4: the column RII uses 0 for 'no ratio'. The comment explains it, but NA would be safer for somebody who reuses the table."
+      "reason": "toy.R has not changed: it runs in an empty session with data.table alone, in seven steps whose comments give the reason, and its 105 values equal reference.json. In the page, the comment on the new format says why a share below 1 per cent gets a second digit. Missing for a 4: the column RII uses 0 for 'no ratio'. The comment explains it, but NA would be safer for somebody who reuses the table."
     },
     {
       "artifact": "practice",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "A flat script in data.table without other files, programs or addresses. Each step has a comment with its reason, options such as nest, quasipoisson() and svycontrast() are explained, and names say what they contain. The step for own data ran alone in an empty session and in 13 variants, and stops with clear messages for other codes, a forgotten group and missing strata. Missing for a 4: in 'group-sizes' a column is copied by position, and only the solution says that both tables have the same order."
+      "reason": "The new lines have comments with a reason: why merge() makes more rows, what a list of columns in by does, and why the design has to be built again. Copying a column by its position has gone. The script for own data ran alone in an empty session and in 14 variants, now with a condition for one year or a subgroup, and stops with clear messages for other codes and a forgotten group. Missing for a 4: its check of names overlooks rank and complete, two columns that the script makes later, so the indices can come out unadjusted without a message."
     },
     {
       "artifact": "sheet",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The lines run between both parts of sheet_test.R and work for 0/1 and TRUE/FALSE, for weights that add up to 24 billion and for data without clusters. The comment says what the table has to look like. In 20 test tables, text in place of a factor and missing values in the three main columns stop with a message. Missing values in a further variable such as age change both indices without one."
+      "reason": "The lines ran between both parts of sheet_test.R and with 12 other tables. Missing values and codes such as 1 and 2 now stop with a message, a comment leads to the script for own data, and TRUE and FALSE, a weight of 1 and data without clusters work. Missing for a 4: the comments do not say that a missing value in an unused column stops the lines as well, that the last line stops if age is in all three models, and how income becomes a rank."
     },
     {
       "artifact": "package",
       "criterion": "depth",
-      "rating": 3,
-      "reason": "The learner sees why the method works: the slope by hand with the pull of each group, the mean at rank 0.5, line and curve in one figure, four experiments on level, sizes, pattern and rare outcomes, and the step without the lowest group. Limits come with examples, and the neighbouring measures are named. The boundary to the concentration index is drawn in the wrong place, and the odds ratio that some articles publish as RII is missing."
+      "rating": 4,
+      "reason": "Both gaps of the last round are closed: the boundary to the concentration index is right, and the odds ratio that some articles publish as RII is named and shown with real numbers. The learner sees why the method works: the slope by hand with the pull of each group, the mean at rank 0.5, line and curve in one figure, and experiments on level, sizes, pattern and rare outcomes. New are the side that is counted, with 5.0 and 0.65 from the same data, and the exchange of sizes in both directions, which shows when a ratio gives no clear answer. What is left out, such as a test between two indices, is named with its reason."
     },
     {
       "artifact": "package",
       "criterion": "responsibility",
-      "rating": 3,
-      "reason": "The NHANES files may be used and passed on, the terms are named and linked, high ages are top-coded, and nothing in the file identifies a person. Origin explains one pattern and is described without judgement. The wording is the author's own, C15 is now free of the phrases of S4, value judgements are credited, and programmes are discussed without causal claims. Missing for a 4: sources.json says that S20 was read in full, while only the abstract was collected."
+      "rating": 4,
+      "reason": "sources.json now says what was read: S21 in full, S20 in part, S18 and S19 not at all, and the open point names the early papers behind both indices that were not read. The NHANES files may be used and passed on, the terms are named and linked, high ages are top-coded, and nothing in the file identifies a person. Origin explains one pattern and is described without judgement. Value judgements are credited to their authors, and programmes are discussed without causal claims."
     }
   ],
   "findings": [
@@ -1047,8 +1047,7 @@
       "severity": "minor",
       "finding": "Explanation of Task 4. 'The sizes explain the whole difference' and 'the slope index hardly moves' come from one exchange. The opposite exchange, the younger adults with the group sizes of the older ones, gives a ratio of 3.4 instead of 8.7 and a slope index of 28.6 instead of 38.2 points. So the slope index can move by a quarter, and in both directions the effect of the sizes is larger than the difference that it is said to explain. Solution: limit the sentence to what was done ('with the group sizes of the younger adults, the difference disappears') and mention the other direction.",
       "resolution": "Changed. Task 4 now combines the smoking of each age group with the sizes of each age group, so the learner calculates all four ratios. The text before the task names the choice of the sizes and asks for a prediction. The explanation says: with the sizes of the younger adults, both ratios are about 9 (8.7 and 9.0), with those of the older adults 3.4 and 5.4, so the ratio does not show for whom relative inequality is larger. The gap in points is more than twice as large among the younger adults with either set. It ends with the rule: if the answer depends on whose sizes you take, give both. The model answer of the last check says the same. The second route repeats the exchange with regressions on the rows of the people.",
-      "settled": false,
-      "reply": "The other direction is mentioned now, but the conclusion is not limited to the exchange that was made. The explanation still says that the difference disappears 'with equal sizes' and that the exchange 'also works the other way round', and it leaves out that 3.4 has to be compared with 5.4, so that the order turns round. The new model answer of the last check repeats the general sentence. See the serious finding."
+      "settled": true
     },
     {
       "id": "F62",
@@ -1298,8 +1297,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'In a paper' and 'References': the text that the learner copies describes a Poisson model for a yes/no outcome, with standard errors that respect the design. The four references copied with it do not support this choice, and S4 strongly advises a logistic model for coverage. S10 is the source for it, and S16 for the software. A reviewer of a manuscript will ask for exactly this reference. Also, 'the concentration index is the relative' in 'Another method' has no reference and can be read as the relative index. Solution: add S10 (and S16), and write that the concentration index is closely related and also works with a rank for each person, with a link to C19.",
       "resolution": "Changed. The sheet says 'Economists often prefer the concentration index', linked to the new statement C57. The part on SII ÷ mean has gone, and a rank for every person stands under 'You need'.",
-      "settled": false,
-      "reply": "Solved: S10 and S16 support the model text, and the sentence can be understood. Still missing: the sentence on the concentration index has no claim. Its new content also reverses the proposal. The proposal was that this index works with a rank for each person as well; the sheet now says that such a rank calls for this index. See the findings on the sheet and the explainer."
+      "settled": true
     },
     {
       "id": "F87",
@@ -1329,7 +1327,7 @@
       "severity": "serious",
       "finding": "Fields 'You need' and 'Formula'. 'You need' asks for the groups and their shares of the population, and for one row per person only 'for intervals', so a table of groups is enough for the indices themselves. 'Formula' then says that top and bottom are what 'a regression on the rank' predicts. No field says that each group counts with its size in this regression: p_j appears only in the formula of the rank, and the R lines hide the weighting, because they work with persons. I followed the page word by word with the table of five groups from the practice and got 21.6 points and a ratio of 3.60. The right values are 28.1 and 5.97. For the last example of the explainer (a lowest group with 5 per cent of the people) I got 23.2 in place of 7.6 points. R gives no warning, and nobody corrects the number months later, although reading a published table is what the case trains. The version before asked for one row per person, so the change has opened this trap. Solution: add 'each group counts with its share p_j' to 'Formula', and name the way for a table of groups, for example 'from a table of groups: lm(value ~ rank, weights = share)'. I tested this line, and it returns 28.1 points.",
       "resolution": "Changed. 'Formula' says that each group counts with its share in the regression, and gives the line for a table of groups: lm(value ~ rank, weights = share). 'You need' names the sizes of the groups.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F90",
@@ -1339,7 +1337,7 @@
       "severity": "minor",
       "finding": "Field 'In R', first comment: it no longer says that dt has to be a data.table. The version before began with '# dt: data.table, one row per person'. With a data frame, as read.csv() returns it, the lines stop with 'could not find function \".\"', which does not name the cause. library(data.table) is missing as well, while library(survey) is there. The learner meets this in the middle of an analysis and has only this page. Solution: begin the comment with 'dt: a data.table with one row per person'.",
       "resolution": "Changed. The first comment says that dt is a data.table of people with outcome 0 or 1, both packages are loaded, the check covers the codes of the outcome and missing values in every column, and the last line gives top and bottom of all three models. The comment behind the first model says '+ age in all three models'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F91",
@@ -1349,7 +1347,7 @@
       "severity": "minor",
       "finding": "Field 'Typical mistakes' warns against 'trusting a model without a look at top and bottom', and the column 'Suits' makes the choice depend on them. The R lines show both ends only for the logistic model, and this is the one model that cannot leave the range. For the line and for the log scale, I had to find out myself that predict(line, data.frame(rank = 0:1)) does the same. Solution: change the last comment to '# top, bottom; the same with line and curve_model'.",
       "resolution": "Changed. The first comment says that dt is a data.table of people with outcome 0 or 1, both packages are loaded, the check covers the codes of the outcome and missing values in every column, and the last line gives top and bottom of all three models. The comment behind the first model says '+ age in all three models'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F92",
@@ -1359,7 +1357,7 @@
       "severity": "minor",
       "finding": "Fields 'You need', 'Formula' and 'Reading the result', wording. 'You need' no longer names the outcome. That it is yes or no stands only in a comment of the R lines, although this field also goes into the table that compares all methods of the area, where it decides whether the method fits. In 'Formula', 'the share of group j' means the population, and 'the shares that a regression on the rank predicts' means the outcome. 'So give the sizes' does not say of what. After three months I would need a second reading at each place. Solution: 'A yes/no outcome, and three or more groups in a natural order', 'p_j is the share of group j in the population', and 'So give the sizes of the groups'.",
       "resolution": "Changed. 'You need' begins with 'A yes/no outcome', the share of group j is its share in the population, the predictions are called top and bottom, and the text speaks of group sizes.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F93",
@@ -1369,7 +1367,7 @@
       "severity": "minor",
       "finding": "Fields 'In R' and 'In a paper' do not fit together. The text to copy says that both models are adjusted for age and sex. The lines to copy are not adjusted, and the comment '# adjusted: outcome ~ rank + age' stands only behind the linear model. Whoever copies both reports an adjustment that has not been made, or has made it for the slope index alone. Solution: let the comment speak of all models ('adjusted: + age + sex in every formula'), and put the words on the adjustment in the text into brackets.",
       "resolution": "Changed. The adjustment stands in square brackets, and the comment in the code says that further variables belong into all three models.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F94",
@@ -1379,7 +1377,7 @@
       "severity": "minor",
       "finding": "Step 'A small group at the end', comment in the code: subset() is 'the right way to a subgroup in survey data. The ranks stay as they are.' The next task then calculates new ranks for women, who are a subgroup too. No sentence says when ranks stay and when they are calculated again, and I stopped here. It matters: with the first rule, the ratio of the line is 7.4 for the ages 25 to 44 and 7.1 from 65 on. With ranks of their own it is 8.7 and 5.4, so the wrong rule would hide the difference that the practice is about. Solution: 'The ranks stay as they are here, because we want to see the pull of this group on the same ranking. People who are compared among themselves, such as women or one age group, get ranks of their own.'",
       "resolution": "Changed. The comment in the step says that the ranks stay, to show the pull of one group. The text before the next task gives the rule: people who are compared among themselves, such as women or one age group, get ranks of their own.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F95",
@@ -1389,7 +1387,7 @@
       "severity": "minor",
       "finding": "Last check (the headline), answer: the relative indices 5.0 (3.7 to 6.8) and 4.1 (2.4 to 6.9) on a log scale decide that there is 'no clear relative difference'. The learner has not calculated them, and no step shows how. The tasks give only the ratios of the line, 8.7 and 5.4, without an interval. So the question from the first line of the practice is answered with numbers from outside, and the interval for a subgroup, which the learner needs at work, is never shown. Solution: a short step before the check that copies the ranks of by_age to the people (adults[by_age, on = .(age_group, education), age_rank := i.rank]), defines the design again, selects one age group with subset() and fits the model with age_rank. I tested this, and it returns the quoted values.",
       "resolution": "Changed. The step 'The relative index' and the second task print top and bottom of their models. A new step after Task 4 calculates the relative index on a log scale with its interval for each age group: ranks among people of the same age, the design with everybody, and subset().",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F96",
@@ -1399,7 +1397,7 @@
       "severity": "minor",
       "finding": "Section 'Your own data', last sentence before the script: 'To compare two years or two countries, run it for each'. If both years stand in one file, as the two rounds in the file of this practice, the script has no place to choose one. My first two attempts stopped. A filter behind fread() gave \"Object 'survey' not found\", because only the named columns are read, and the column in my_adjust gave \"contrasts can be applied only to factors with 2 or more levels\". It worked after I had added the column to select and the condition to the line with complete.cases(). A trend is a main use for this learner, who is still learning to code. Solution: one commented line at these two places, for example '# Only one year: add its column to select, and write complete.cases(own) & survey == \"2009-2010\"'.",
       "resolution": "Changed. The script reads the whole file and has a line own[, chosen := TRUE] with the example survey == \"2011-2012\" & age >= 65. The design keeps everybody, and subset() selects the chosen complete rows. I tested it with a file of two years: the result for one year is the same as with a file that contains this year alone.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F97",
@@ -1409,7 +1407,7 @@
       "severity": "minor",
       "finding": "Section 'When to use them', last paragraph: 'This is much for the size of the group and little for its distance'. I needed several readings. The yardstick for 'much' is missing, because the value for four equal groups comes only later, in the toy example. 'Distance' has meant the distance from the middle of the ranking so far, and here it means the 24 points. The paragraph also turns round: it starts with a small group that counts a lot and ends with an index that hides it. Solution: 'With four equal groups, the same gap would give 28.8 points. So 5 per cent of the people still move the index by 7.6 points, and yet it does not show that they are 24 points behind.'",
       "resolution": "Changed. The text names the yardstick: this small group alone gives an SII of 7.6 points, and with four equal groups the same distance would give 28.8, so the index hides how far behind a small group is. 'Smokes 24 points more' is now 'its share of smokers is 24 points higher'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F98",
@@ -1419,7 +1417,7 @@
       "severity": "minor",
       "finding": "Box 'The slope by hand', first remark: 'every value is multiplied by the share of its group and by its distance from the middle of the ranking. This product is the pull of a group on the line.' Does the value belong to the product? The column 'Part of the numerator' suggests it, and then the third group, with 30 per cent of the people, would have a pull of 0. The word carries the third experiment and the step on the small group in the practice. Solution: 'Share times distance is the pull of a group on the line: 0.1 × 0.45 = 0.045 for the highest group, and only 0.3 × 0.05 = 0.015 for the third, although it is three times as large.'",
       "resolution": "Changed as proposed: 'Share times distance from 0.5 is the pull of a group on the line', with 0.045 for the highest group and 0.015 for the third.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F99",
@@ -1429,7 +1427,7 @@
       "severity": "minor",
       "finding": "Section 'Reading a trend': two sentences need a second reading. 'In points, the share fell most in the lowest group (9 against 6 in the highest), in per cent in the highest (by a half against a quarter)' packs two comparisons into one sentence, and this is the reason for the contradiction that the package is about. 'Draw relative indices on a logarithmic axis, because 2 and 0.5 are equally far from 1' is true only on this axis. Solution: 'In points, the share fell most in the lowest group: by 9, against 6 in the highest. In per cent, it fell most in the highest group: by a half, against a quarter in the lowest.' And: 'On a logarithmic axis, 2 and 0.5 lie equally far from 1, so draw relative indices there.'",
       "resolution": "Changed as proposed. Each comparison has a sentence of its own, and the sentence on the axis begins with 'On a logarithmic axis'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F100",
@@ -1439,7 +1437,7 @@
       "severity": "minor",
       "finding": "First section, sentence after the first check: 'Difference and ratio also leave out the two groups in the middle'. Which difference and which ratio are meant stands in the hidden answer, and 'also' refers to the contradiction described there. Whoever notes a decision and reads on without opening the answer meets both words here for the first time. The numbers moved behind the answer in the last change, and this sentence stayed. Solution: let it stand alone, for example 'The difference and the ratio of the outer groups leave out the two groups in the middle, half of the population.'",
       "resolution": "Changed. The paragraph begins on its own: 'The difference and the ratio of the outer groups leave out the two groups in the middle, half of the population.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F101",
@@ -1449,7 +1447,7 @@
       "severity": "minor",
       "finding": "Section 'Which model?', paragraph after the three rules: 'A line works with differences, a log scale with ratios. The KiGGS study takes the first for the SII and the second for the RII.' I had to go back one sentence to see what 'the first' and 'the second' are, at the only place where the text gives the reason for two models in one study. The pictures of the app show an older wording that names both and was clear at once. Solution: 'The KiGGS study takes the line for the SII and the log scale for the RII.'",
       "resolution": "Changed as proposed: 'The KiGGS study takes the line for the SII and the log scale for the RII.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F102",
@@ -1459,7 +1457,7 @@
       "severity": "minor",
       "finding": "Experiment 4, second paragraph: 'On the log scale, they run from 0.6 to 12.9 per cent, a relative index of 19.91.' 'They' are the two curves, and only one of them is meant. The page says that the numbers are small enough to follow by hand, so I divided: 12.9 ÷ 0.6 = 21.5. The table repeats the problem, with 0.6%, 12.9%, 19.91 and 'Bottom ÷ top' below each other. The value at the top is 0.648, and this is the very place where the learner should see what a small number below the fraction bar does. Solution: 'On the log scale, the curve runs from 0.65 to 12.9 per cent, a relative index of about 20', and two decimals in the table for shares below 1 per cent.",
       "resolution": "Changed. The text says 'the curve runs from 0.65 to 12.9 per cent', and the table shows two decimals below 1 per cent.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F103",
@@ -1469,7 +1467,7 @@
       "severity": "minor",
       "finding": "Tab 'The figure', last sentence: 'A report that ranks from the lowest education gives these two numbers for the start values.' I had just turned the shares round and now had to put them back in my head and turn the ranking instead. Only at the second reading did I see that both lead to the same picture. The direction of the ranking is the central pitfall of this topic, and the toy example should not begin it with a stumble. Solution: 'The same two numbers come out if the shares stay as they were and the ranking starts with the lowest education.'",
       "resolution": "Changed as proposed. The introduction asks for the sign and the ratio, and then says that the same two numbers come out if the shares stay as they were and the ranking starts with the lowest education.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F104",
@@ -1479,7 +1477,7 @@
       "severity": "minor",
       "finding": "Section 'Published numbers': 'the relative index from a log-binomial model'. The term is explained only in a folded box of the explainer ('Poisson, standard errors and age'). The second check then asks why the published index is so much smaller, and its answer speaks of 'a model on a log scale'. A learner who left the box closed cannot see that both are the same model, and misses the reason that the check is after. Solution: 'the relative index from a log-binomial model, which works on a log scale'.",
       "resolution": "Changed as proposed: 'a log-binomial model, which works on a log scale'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F105",
@@ -1489,7 +1487,7 @@
       "severity": "minor",
       "finding": "Q6: the exponentiated coefficient is 5.0, and the shares are 12 and 41 per cent. Whoever wants to show that 5.0 is an odds ratio calculates (0.41 ÷ 0.59) ÷ (0.12 ÷ 0.88) = 5.1. I looked for an error of my own, and the explanation ('is five times') does not mention the rounding. Solution: write 5.1 in the question, the rubric and the explanation, or take shares that give 5.0, such as 15 and 47 per cent (ratio 3.1).",
       "resolution": "Changed. The question, the hint, the rubric and the explanation now say 5.1.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F106",
@@ -1499,7 +1497,7 @@
       "severity": "minor",
       "finding": "Q15, last sentence of the explanation: 'the relative index of 2012 is 3.8, and 3.6 with the sizes of 2003' does not say which definition and which model stand behind the two numbers, although the package asks every report for this. With the straight line, the published shares (16.6, 30.2 and 48.4 per cent) give 4.7 and 4.3, and the published index in the question is 3.44, so the learner cannot tell whether a difference comes from the adjustment or from the model. Solution: 'calculated with a model on a log scale from the published shares, without adjustment for age and sex, ...'.",
       "resolution": "Changed. The explanation says that a model on a log scale through the published shares, without adjustment for age and sex, gives 3.8, and 3.6 with the sizes of 2003.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F107",
@@ -1509,7 +1507,7 @@
       "severity": "minor",
       "finding": "Q12 is the only question in which the learner chooses a model, and it can be solved by elimination: dividing by 0, calling a minus sign reversed inequality and dropping the top group fail on common sense. No question, neither in the session nor in the refresher, asks about a frequent outcome, where line and log scale can pass 100 per cent and the logistic model is left. So the learner can reach full marks without the second half of the rule that goal G2 promises. Solution: for example a vaccination that reaches 98, 96, 93 and 88 per cent of four equal groups from the top to the bottom, with the three models as options. At the top, the line gives 100.4, the log scale 100.5 and the logistic model 98.4 per cent.",
       "resolution": "Changed. The new question Q16 of the session shows a vaccination with 98, 96, 90 and 80 per cent in four income groups and asks for the model. The feedback names the impossible 103.0 and 103.6 per cent, and the explanation also counts the children without the vaccine. Q12 on the rare disease has moved to the refresher.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F108",
@@ -1519,7 +1517,7 @@
       "severity": "serious",
       "finding": "practice.Rmd#ages, model answer of the check on the headline, and tasks.json, explanation of Task 4 (group-sizes). The model answer says that the difference between the two ratios (8.7 and 5.4) 'disappears if both age groups get the same sizes'. The explanation says the same of 'equal sizes' and adds that the exchange 'also works the other way round'. This holds for one choice of sizes only. With the sizes of the younger adults, the ratios are 8.7 (younger) and 9.0 (older). With the sizes of the older adults, they are 3.4 and 5.4: the difference is about as large as before (a factor of 1.6) and points the other way. With the average of both sizes, they are 5.1 and 6.9. The model on a log scale shows the same pattern (5.0 and 5.1, then 3.0 and 4.1). The package prints the 3.4 without the 5.4 beside it, so the learner cannot see the contradiction. Why it matters: this is the only place where the learner carries out the second half of G4, the check whether group sizes explain a difference, and it ends with a sentence to use in a report. The learner takes home the rule 'exchange once, the values meet, so the sizes explain it', which the opposite exchange refutes. The result that does hold is missing: in points, the gap is more than twice as large among the younger adults with either set of sizes (38 against 12, or 29 against 12). Solution: give both exchanges with both values in the explanation, and say that the order turns round in the second one. In the model answer, for example: 'Which age group has the larger ratio depends on the sizes of the education groups. The gap in points is more than twice as large among the younger adults with either set of sizes.' The learner can do the second exchange in Task 4 by swapping the names of the two age groups.",
       "resolution": "Changed. Task 4 now combines the smoking of each age group with the sizes of each age group, so the learner calculates all four ratios. The text before the task names the choice of the sizes and asks for a prediction. The explanation says: with the sizes of the younger adults, both ratios are about 9 (8.7 and 9.0), with those of the older adults 3.4 and 5.4, so the ratio does not show for whom relative inequality is larger. The gap in points is more than twice as large among the younger adults with either set. It ends with the rule: if the answer depends on whose sizes you take, give both. The model answer of the last check says the same. The second route repeats the exchange with regressions on the rows of the people.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F109",
@@ -1529,7 +1527,7 @@
       "severity": "minor",
       "finding": "Two new checks ask for a judgement, and the numbers for it appear only in the answer. (1) The check after Task 2 asks which of three models to report. The rule of the explainer is to look at the predicted top and bottom first. The steps print both ends for the line, only the top for the curve (8.8 per cent) and neither end for the logistic model, although its code holds share_top and share_bottom. (2) The check on the headline asks for the relative gap between the age groups. The model answer rests on a log scale with intervals (5.0 and 4.1), which no step calculates. The version before gave these values in the question. With the numbers on the screen, 8.7 and 5.4 without an interval, a learner cannot reach the answer that the data show no clear relative difference. Solution: print both ends in the step 'The relative index' and in Task 2. Put the two values with their intervals into the question, or better add a short step that calculates them with subset() of the design. This step would also show how to get intervals for a subgroup, which the learner needs at work.",
       "resolution": "Changed. The step 'The relative index' and the second task print top and bottom of their models. A new step after Task 4 calculates the relative index on a log scale with its interval for each age group: ranks among people of the same age, the design with everybody, and subset().",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F110",
@@ -1539,7 +1537,7 @@
       "severity": "minor",
       "finding": "explainer#relative, first reason for a ratio below 1, and #summary. The text gives an RII of 0.65 for not smoking, and next to it 0.2 as the reciprocal of 5. The two bullets raise the question why 0.65 is not the reciprocal as well, and nothing answers it. The version before had the lesson ('Name also what you count'). It was lost when the sentence was rephrased. The lesson matters for trends. In the two surveys, the ratio for smoking rises (4.0 to 6.0 on the log scale), while the ratio for not smoking moves from 0.65 to 0.71 and so closer to 1 (60 ÷ 92 and 69.5 ÷ 97.5). Relative inequality grows in one view and shrinks in the other. Only the slope index keeps its size. The last section answers 'Relative to the level no' without this condition. The learner meets the choice at work: sport or no sport, vaccinated or not vaccinated. Solution: two sentences in #relative or #trend, and the words 'say which side of the outcome you count' in #summary and on the sheet, with a source, or with a note that the numbers are the author's own calculation.",
       "resolution": "Changed. #relative says that a relative measure depends on which side of the outcome is counted (0.65 against 5.0) and asks to name the side. The new statement C56 rests on S21, a report by Keppel, Pamuk and others with the example of mammography. The summary, the sheet and Q16 have the same point, and the briefing has the change between the two surveys (0.65 to 0.71).",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F111",
@@ -1549,7 +1547,7 @@
       "severity": "minor",
       "finding": "explainer#model, the three bullets under 'Which model fits?', and the column 'Suits' of the sheet. The rule does not say for which index it holds. The bullet on rare outcomes gives a reason for the ratio only. Read as a rule for both indices, it rejects what the package does itself: #trend takes the slope index of the second survey from a line that starts at 2.5 per cent and calls this 'close to 0', and in the case, the study takes it from a linear model although a line through the published shares starts at 0.7 per cent. The words 'Look at the predicted top and bottom first' also announce a second look that never comes: whether line or curve pass near the values of the groups. The practice shows a group for which no model does. Why it matters: a learner with a rare outcome does not know whether the linear slope index may stay in the report. Solution: 'For the RII, leave the line as soon as one end comes close to 0. For the SII, the line is usable as long as both ends are possible shares. Then compare line or curve with the values of the groups.'",
       "resolution": "Changed. The rule now holds per index: for the RII, leave the line if one end is close to 0. The SII of the line stays usable as long as both ends are possible shares. Then compare the model with the groups. The column 'Suits' of the sheet follows it.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F112",
@@ -1559,7 +1557,7 @@
       "severity": "minor",
       "finding": "explainer#question. The first paragraph after the check continues the hidden answer: 'Difference and ratio also leave out the two groups in the middle'. A learner who decides and leaves the answer closed has met neither of these measures, and 'also' refers to nothing on the screen (results/app, explainer-0 and explainer-1). The change that hid the answer has caused this, and it happens in the first minute. Solution: a first sentence that stands on its own, for example 'The simplest measures are the difference and the ratio of the outer groups. They leave out the two groups in the middle, half of the population.'",
       "resolution": "Changed. The paragraph begins on its own: 'The difference and the ratio of the outer groups leave out the two groups in the middle, half of the population.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F113",
@@ -1569,7 +1567,7 @@
       "severity": "minor",
       "finding": "explainer#when, last paragraph. The example of the group with 5 per cent of the people ends with 'much for the size of the group and little for its distance'. Two opposite lessons stand in one sentence, and the numbers that would show them are missing, so the reader cannot tell with what the 7.6 points should be compared. 'Smokes 24 points more' also describes a share as if a group smoked. Solution: two sentences with numbers. With four groups of equal size, the same distance gives 28.8 points, so the index hides how far behind a small group is. A group of the same size exactly in the middle of the ranking would not move the slope at all, so the place at the end is what makes it count.",
       "resolution": "Changed. The text names the yardstick: this small group alone gives an SII of 7.6 points, and with four equal groups the same distance would give 28.8, so the index hides how far behind a small group is. 'Smokes 24 points more' is now 'its share of smokers is 24 points higher'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F114",
@@ -1579,7 +1577,7 @@
       "severity": "minor",
       "finding": "G4, second half: 'check whether the sizes of the groups explain it'. The explainer (#sizes) tells the learner to show the sizes, the sheet says 'So give the sizes', and the case gives the answer itself ('The sizes of the groups play no part'). The check, to calculate again with the group sizes of the other year or group, appears for the first time in the text above Task 4 and nowhere else. Months later, the learner finds the warning on the sheet and no way to act on it. Solution: one or two sentences in explainer#sizes with a pointer to experiment 2 of the toy, which shows the effect as a picture; one sentence on the sheet, for example 'To check, calculate one year again with the group sizes of the other, in both directions'; and in the case a question in place of the statement: 'Can the sizes of the groups explain the rise of the relative index here?'",
       "resolution": "Changed. #sizes says how to check the sizes: calculate each year with the group sizes of the other as well, and give both results. The sheet has the same check. In the case, a question replaces the statement: 'Can the sizes of the groups explain why the relative index has risen?'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F115",
@@ -1589,7 +1587,7 @@
       "severity": "minor",
       "finding": "No marked question separates the log scale from the logistic model. Q12 shows a rare disease, and its correct option accepts both models. The rule for frequent outcomes, for which only the logistic model is left, appears in the check of explainer#model, in the third challenge of the toy and in the explanation of Q12. A learner can pass quiz and practice without it. For coverage, screening or vaccination, this is the decision at work. Solution: a question with a new case, for example a vaccination coverage of 98, 96, 90 and 80 per cent from the highest to the lowest of four equal income groups. A line starts at 103.0 per cent and a log scale at 103.6, while the logistic model runs from 98.8 to 72.1.",
       "resolution": "Changed. The new question Q16 of the session shows a vaccination with 98, 96, 90 and 80 per cent in four income groups and asks for the model. The feedback names the impossible 103.0 and 103.6 per cent, and the explanation also counts the children without the vaccine. Q12 on the rare disease has moved to the refresher.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F116",
@@ -1599,7 +1597,7 @@
       "severity": "minor",
       "finding": "Q2, feedback for the answer 0.1. It says that the ranking was started at the bottom. The same number results if half of the group's share is taken and the people in front are forgotten (0.20 ÷ 2), and this is at least as likely after the formula of the explainer. The learner then looks for a mistake that was not made. Solution: name both causes, for example 'This is half of the share of the group. The 80 per cent in front are missing. You also get 0.1 if you start the ranking at the bottom.'",
       "resolution": "Changed. The feedback names both causes: half of the share without the 80 per cent in front, or a ranking that starts at the bottom.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F117",
@@ -1609,7 +1607,7 @@
       "severity": "minor",
       "finding": "Q6. The question gives 5.0 as the exponentiated coefficient, with shares of 12 and 41 per cent. These shares give an odds ratio of 5.1 (0.695 ÷ 0.136). A careful learner who checks the number, as the question invites, finds a small contradiction and may doubt a correct calculation. Solution: 5.1 in the question, the rubric, the hint and the explanation, or a share of 12.2 per cent.",
       "resolution": "Changed. The question, the hint, the rubric and the explanation now say 5.1.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F118",
@@ -1619,7 +1617,7 @@
       "severity": "minor",
       "finding": "Plots of the practice (results/practice, 07-plot-01 and 01-own-data-01). The bars carry no names, so the learner has to count from the left to find the group that breaks the pattern, while the figures of the explainer label each bar. The plot of the script for own data has no legend either: only a comment in the code says what the dashed curve is. A figure that goes into a report cannot be read without the code. Solution: short names or numbers of the groups at the bars, and the legend of the first plot in the second one as well.",
       "resolution": "Changed. The bars carry the numbers of the rows in the table of the groups, and the plot of the script has a legend.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F119",
@@ -1629,7 +1627,7 @@
       "severity": "minor",
       "finding": "practice#own-data. The text says 'To compare two years or two countries, run it for each'. The script reads only the columns that it names, so it cannot pick one year from a file that holds several. This is the usual form of survey data, and also that of the file of the practice (column survey). I tried what a learner would write: own[survey == \"2011-2012\"] after setnames() stops with 'Object survey not found', and with the column in my_adjust the models stop with 'contrasts can be applied only to factors with 2 or more levels'. Trends and comparisons are the purpose of G4. Solution: two lines at the top, for example my_part <- \"survey\" and my_value <- \"2011-2012\" (NULL for everybody), which read the column and select these rows, with a comment that a subgroup of one sample belongs into subset() of the design.",
       "resolution": "Changed. The script reads the whole file and has a line own[, chosen := TRUE] with the example survey == \"2011-2012\" & age >= 65. The design keeps everybody, and subset() selects the chosen complete rows. I tested it with a file of two years: the result for one year is the same as with a file that contains this year alone.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F120",
@@ -1639,7 +1637,7 @@
       "severity": "minor",
       "finding": "sheet, 'In a paper' and 'In R'. The text to copy reports an adjustment for age and sex. The lines to copy calculate both indices without an adjustment, and a comment shows it for the linear model only. Whoever copies both in the middle of a manuscript reports something that was not done. The text of the version before had no adjustment, so the change has caused this. Solution: put the adjustment into square brackets or into a sentence of its own ('If adjusted: ...'), and let the comment cover both models.",
       "resolution": "Changed. The adjustment stands in square brackets, and the comment in the code says that further variables belong into all three models.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F121",
@@ -1649,7 +1647,7 @@
       "severity": "minor",
       "finding": "sheet, 'In R'. (1) The lines load survey but not data.table, and the first comment no longer says that dt has to be a data.table, as it did before. In a new session with a table from readRDS(), the fourth line stops with 'could not find function \".\"'. The learner works with data.table and the error produces no wrong result, so I count this as minor, but the message gives no clue. (2) The sheet warns against trusting a model without a look at top and bottom, and its lines show both ends for the logistic model only. Solution: load both packages in one line, write 'dt: a data.table with one row per person', and replace the last line by one that shows the ends of all three models. This works in my test: sapply(list(line, curve_model, logistic), function(m) coef(predict(m, data.frame(rank = 0:1), type = \"response\"))).",
       "resolution": "Changed. The first comment says that dt is a data.table of people with outcome 0 or 1, both packages are loaded, the check covers the codes of the outcome and missing values in every column, and the last line gives top and bottom of all three models. The comment behind the first model says '+ age in all three models'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F122",
@@ -1659,7 +1657,7 @@
       "severity": "minor",
       "finding": "tutor.md, 'Misunderstandings' and 'Quiz'. G3 begins with direction and unit, and Q1 tests exactly these two, but the briefing has no misunderstanding, no revealing question and no help for either. The version before contained the reversed example (36, 28, 20 and 12 per cent give −32.0 and 0.20), which has gone. The opposite outcome and the exchange of group sizes in both directions are missing as well. With nothing else, a tutor would have to invent the answers. Solution: one line each. 'A negative index means an error, or less inequality': ask which end has the rank 0, and which end has more of the outcome. '12 points are 12 per cent more': ask how many points and how many per cent lie between 20 and 32 per cent.",
       "resolution": "Changed. The briefing has new entries on a negative index (with the shares 36, 28, 20 and 12 per cent), on points and per cent, on the side that is counted, and on the question whose group sizes are the right ones.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F123",
@@ -1669,7 +1667,7 @@
       "severity": "minor",
       "finding": "practice.Rmd, second paragraph. The learner is asked to say from memory what a rank consists of and where on the line both indices are found. Recall at the start of a new session is the right idea, but neither an answer nor a way back follows. The learner cannot tell whether the memory was right, and a wrong one goes into Task 1. Solution: a check block with an answer of two sentences and the sections to go back to (explainer#rank and explainer#slope).",
       "resolution": "Changed. The question is a check with an answer, and it names the two sections of the explainer to go back to.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F124",
@@ -1679,7 +1677,7 @@
       "severity": "minor",
       "finding": "Introduction of the toy, third paragraph. The page asks the learner to turn the shares round and gives the result in the next sentence (−32.0 and 0.20). This is the only place in the toy that practises the direction of the indices, and the only trial without a prediction, although the page opens with the advice to predict first. Solution: ask 'Which sign and which ratio do you expect?', and let the figure show the numbers. The remark on reports that rank from the lowest education can stay as the explanation.",
       "resolution": "Changed. The introduction asks which sign and which ratio the learner expects, and leaves the numbers to the figure.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F125",
@@ -1689,7 +1687,7 @@
       "severity": "minor",
       "finding": "case#data, the model answer in #reading, and #limits. The sentence for a report says that high consumption 'is now' about seven times as frequent, but the data end in 2017. The text speaks of ten years, while about eleven lie between 2003–2006 and 2014–2017. The check trains exact reporting, so its best sentence should name the period. In #limits, 'measures' stands for policies three times, while the explainer uses the word for difference and ratio; 'Which measure would close the gap' can be misread. Solution: 'In 2014–2017, it was about seven times as frequent, in 2003–2006 about three times', 'about eleven years', and 'programmes' or 'policies'.",
       "resolution": "Changed. The model answer names both periods, the text says 'about eleven years', and 'policies' and 'programmes' replace 'measures' in #limits.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F126",
@@ -1699,7 +1697,7 @@
       "severity": "minor",
       "finding": "Some literal translations and imprecise words are left. 'Below the fraction bar' (explainer#model, practice#relative) stands beside 'numerator' and 'denominator' in other places. 'Groups that smoke rarely' and 'the lowest group smokes rarely' (toy, experiment 2; explanation of Task 1) describe how often people smoke, while the text means how many of them do. Further examples: 'Neighbouring cases need other measures' (explainer#when), 'the report' without a report before it (check in explainer#slope), 'comes on top' (feedback in Q2), 'they run' for one curve (toy, experiment 4), 'lost without a word' and 'It is no trend' (practice). In the box 'The slope by hand', it stays open whether the pull of a group contains its value. Readers whose first language is not English stop at such places. Solution: 'a small denominator', 'groups with few smokers', 'Similar questions need other measures', 'a report', 'add half of its share', 'the curve runs', 'silently', 'It is not a trend', and 'share times distance is the pull of a group'.",
       "resolution": "Changed at all places that you name.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F127",
@@ -1709,7 +1707,7 @@
       "severity": "serious",
       "finding": "practice.Rmd, model answer of the check after the task 'group-sizes', and tasks.json, explanation of the same task: the difference between the ratios of the younger and the older adults (8.7 and 5.4) is said to disappear if both age groups get the same sizes. This holds for the sizes of the younger adults only (8.7 and 9.0). With the sizes of the older people, the ratios are 3.4 for the younger and 5.4 for the older, so the difference turns round and is about as large as before. The explanation even gives the 3.4 and says that the exchange also works the other way round, but does not compare it with 5.4. I repeated the exchange in R and Python with other common sizes: 6.4 and 7.6 with the sizes of all adults, 5.1 and 6.9 with the mean of both groups, 2.2 and 4.5 with five equal groups. So the older adults never have the smaller ratio, and in four of the five cases theirs is clearly larger. The learner is asked to write this conclusion into a report, it answers the main question of the practice, and goal 4 is to check whether the sizes explain a comparison. Solution, in both places: 'With the group sizes of the younger adults, both ratios are about 9. With those of the older people, they are 3.4 and 5.4, and the older adults have the larger ratio. So the ratio of the line does not show for whom relative inequality is larger.' The sentence on the log scale can stay.",
       "resolution": "Changed. Task 4 now combines the smoking of each age group with the sizes of each age group, so the learner calculates all four ratios. The text before the task names the choice of the sizes and asks for a prediction. The explanation says: with the sizes of the younger adults, both ratios are about 9 (8.7 and 9.0), with those of the older adults 3.4 and 5.4, so the ratio does not show for whom relative inequality is larger. The gap in points is more than twice as large among the younger adults with either set. It ends with the rule: if the answer depends on whose sizes you take, give both. The model answer of the last check says the same. The second route repeats the exchange with regressions on the rows of the people.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F128",
@@ -1719,7 +1717,7 @@
       "severity": "serious",
       "finding": "explainer.md, 'When to use them', third bullet (new in this round): a rank for every person, as with income in euros, stands among the cases that need another measure, the concentration index. This is wrong. Both indices work with a rank for every person, by the same regression. The handbook behind S3 does exactly this: Annex 17 (https://whoequity.github.io/book_2024/5_annexes/Annex17.html) gives each child a rank from a continuous wealth score and takes SII and RII from the predictions at 1 and 0. The box below the bullet contradicts it as well, because it relates C to SII ÷ mean for the case that everybody has a rank of their own. I gave the adults of the practice an invented income with 10,652 different values: both indices and their intervals come out of the same lines. The learner works with surveys that contain income and would drop the two indices of this package, or cut income into fifths without need. What separates the two families is the habit of the field: S3, Box 21.2, says that public health prefers the regression-based indices for their unit, and economists the concentration index. Solution: keep two bullets for other measures, and write: 'With a rank for every person, as with income in euros, both indices work in the same way. Health economists often use the concentration index then.' Add a claim with Annex 17 and Box 21.2. One line of R covers both cases (tested): sort from the top, take (cumsum(weight) - weight / 2) / sum(weight), and average it over people with the same value. For groups, this returns the ranks of the practice.",
       "resolution": "Changed. #when says that both indices also work if every person has a rank of their own, as with income in euros, and that economists often prefer the concentration index. The new statement C57 rests on S3 (Annex 17 and Box 21.2). The briefing explains the ranks for single people with a line of R, which I tested with an invented income of 780 different values, and the description of the follow-up topic says what the concentration index measures.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F129",
@@ -1729,7 +1727,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'Another method', last sentence: for a rank for every person, as with income in euros, the sheet names the concentration index. The same regression gives SII and RII there (see the finding on the explainer). The wording is softer than in the explainer, but the learner reads this page months later, with a table that contains income. 'You need' lists groups only and supports the wrong idea. Solution: 'A rank for every person, as with income in euros: the same regression works, and the concentration index is an alternative.' Add 'or a rank for every person' to 'You need'.",
       "resolution": "Changed. 'You need' says 'or a rank for every person, as with income', and 'Another method' only says that economists often prefer the concentration index.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F130",
@@ -1739,7 +1737,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'Another method': the sentence on the concentration index still has no claim behind it, although F86 asked for one. C19 would carry the part 'related to SII ÷ mean'. Nothing in claims.json carries the advice to change the method for a rank for every person, and Annex 17 of the WHO handbook speaks against it. A learner who opens the evidence of the sheet finds nothing for this advice. Solution: correct the sentence, and link it to C19 and to the new claim that the explainer needs.",
       "resolution": "Changed. The sentence is linked to the new statement C57, which rests on S3 (Annex 17 and Box 21.2).",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F131",
@@ -1749,7 +1747,7 @@
       "severity": "minor",
       "finding": "tutor.md, 'Limits', sends questions on ranks for single people to the concentration index, and package.json, follow_ups, introduces this index as the one that gives every person a rank of their own. Both repeat the wrong boundary of the explainer, so the tutor would defend it when the learner asks about income in euros. C19, which stands behind the sentence, says only how both measures are related, and S2 calculates the concentration index for groups. Solution: tell the tutor that SII and RII work with individual ranks as well, with the line for the rank, and describe the follow-up topic by what it measures, for example how far the cases are concentrated at one end of the ranking.",
       "resolution": "Changed. #when says that both indices also work if every person has a rank of their own, as with income in euros, and that economists often prefer the concentration index. The new statement C57 rests on S3 (Annex 17 and Box 21.2). The briefing explains the ranks for single people with a line of R, which I tested with an invented income of 780 different values, and the description of the follow-up topic says what the concentration index measures.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F132",
@@ -1759,7 +1757,7 @@
       "severity": "minor",
       "finding": "practice.Rmd, question before the task 'group-sizes': how much of the difference between the two ratios comes from the sizes of the education groups? This has no single answer. As in every standardisation, the result depends on the sizes that serve as the standard: with those of the younger adults the whole difference is gone, with those of the older people it turns round. The task calculates one of them and does not say that this is a choice. The learner will meet the same problem in decompositions, the first follow-up topic. Solution: name the choice in the question, let the learner repeat the last lines for the younger adults with the sizes of the older people, or show this result, and end with a rule: if the answer depends on the standard, give both, together with the values and the sizes of the groups.",
       "resolution": "Changed. Task 4 now combines the smoking of each age group with the sizes of each age group, so the learner calculates all four ratios. The text before the task names the choice of the sizes and asks for a prediction. The explanation says: with the sizes of the younger adults, both ratios are about 9 (8.7 and 9.0), with those of the older adults 3.4 and 5.4, so the ratio does not show for whom relative inequality is larger. The gap in points is more than twice as large among the younger adults with either set. It ends with the rule: if the answer depends on whose sizes you take, give both. The model answer of the last check says the same. The second route repeats the exchange with regressions on the rows of the people.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F133",
@@ -1769,7 +1767,7 @@
       "severity": "minor",
       "finding": "explainer.md, answer to the first check: two simple measures 'contradict each other'. S4, Trends in Inequalities, shows the opposite: both kinds of measure complement each other and only seem to disagree, and C13 calls them consistent. The clause that said so in 'Reading a trend' (they answer different questions) was cut in this round, so the explainer never takes the word back. tutor.md lists exactly this idea as a misunderstanding, that one of the two indices must be wrong. Solution: 'Two simple measures point in opposite directions', and one clause in 'Reading a trend' that both are right, because they describe two sides of the same change.",
       "resolution": "Changed. The answer says 'point in opposite directions', and #trend says that both are right, because they describe two sides of the same change.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F134",
@@ -1779,7 +1777,7 @@
       "severity": "minor",
       "finding": "explainer.md, 'Reading a trend': the advice to draw relative indices on a logarithmic axis goes further than its sources. S2, 3.2.1, and S3 give it for the RII as a ratio, the only one that they define. The explainer has introduced a third definition, SII ÷ mean, which is 0 without inequality and can be negative. Such values have no place on a logarithmic axis, and R drops them with a warning. Solution: 'Draw ratios on a logarithmic axis', as the sheet already says.",
       "resolution": "Changed. The advice is limited to ratios: 'On a logarithmic axis, 2 and 0.5 lie equally far from 1, so draw ratios there.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F135",
@@ -1789,7 +1787,7 @@
       "severity": "minor",
       "finding": "explainer.md, 'The relative index': three definitions are said to share this name. A fourth use occurs in published articles, among them a source of the package: S11 publishes the odds ratio of the rank from a logistic model as RII (2.69 and 2.83 in Table 3) and cites six earlier studies that did the same. Explainer and sheet warn against reading the coefficient of one's own logistic model as a ratio of shares. They do not say that a published RII can be such an odds ratio. The learner wants to read reports and would take 2.8 for a ratio of shares that was 1.6. Q6 gives these numbers without this point. Solution: one sentence in the pitfall, for example that some articles publish this odds ratio as the RII, with C11, and the same clause in the first typical mistake on the sheet.",
       "resolution": "Changed. The pitfall ends with 'Some articles publish the odds ratio under the name RII' (C11, which now mentions the earlier studies that S11 cites), and the sheet has the same clause.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F136",
@@ -1799,7 +1797,7 @@
       "severity": "minor",
       "finding": "explainer.md, 'Reading a trend': the line now starts close to 0, so the log scale 'gives the better ratio'. Better has no criterion here. The four shares of the second survey (6, 13, 20 and 27) lie exactly on the line, and the curve misses them by 1.3 to 1.7 points (7.5, 11.7, 18.3 and 28.6). What the curve offers is a steadier ratio: if the top moves by one point, the ratio of the line goes from 12.2 to 8.7 or 20.3, that of the curve from 6.0 to 5.1 or 7.2. The learner should know that the steadiness has a price, a worse fit and a size of the RII that comes from the model. Solution: write 'the steadier ratio' and name the price in one clause.",
       "resolution": "Changed. #trend says that the ratio of the log scale is steadier, although the curve misses the four shares by up to 1.7 points.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F137",
@@ -1809,7 +1807,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'In R': the comment that shows the adjusted model leads to a wrong number without a message if age has missing values. stopifnot() looks at outcome, group and weight only. svyglm() drops the incomplete rows in silence, while the ranks and the table of the groups still count everybody. Test: with 1,460 of 10,670 ages missing, all in the two lowest groups, the lines give 32.1 points and 5.47; with the ranks of the people who are in the model, it is 30.4 and 5.20. The script for own data handles this case. Codes 1 and 2 print -28.1 and 0.86 before the logistic model stops. Solution: say in the comment that age has to stand in the check above as well, add all(dt$outcome %in% 0:1) to the same check (tested), and point to the script for own data for tables with missing values, because it keeps all sampled areas, as C55 asks.",
       "resolution": "Changed. The check stops at missing values in any column and at other codes of the outcome, and a comment sends tables with missing values to the script of the practice.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F138",
@@ -1819,7 +1817,7 @@
       "severity": "minor",
       "finding": "sources.json, claims.json and open_points: the record of what was read is inexact in three places. (1) S20 has read: full_text and C49 has basis: full_text, while sources/ holds the abstract only and C49 cites the abstract. (2) S19 (Pamuk 1985) has key: false. By the rule of this review the original paper carries the flag, unless a later text by the same author was read in full, and none was. The open point says openly that these papers were not read, and the flag should agree with it. The open point also leaves out Kunst and Mackenbach, after whom the explainer names the first definition; S18 was not read, the name comes from S5. (3) S17 is said to serve as a second route for the results of the practice, but second_route.R works in base R and the package healthequal does not appear in it. The learner reads these entries as evidence and has to rely on them. Solution: set S20 and C49 to the abstract, set the flag of S19, add the two names to the open point, and drop the sentence on S17 or add the comparison (its functions return 27.8 points and 4.33, as in the task).",
       "resolution": "Changed. (1) S20 is recorded as read in part. Its notes from the primer on g-computation are now among the texts, and C49 also rests on the help page of svypredmeans(). (2) S19 stays further reading, because a later text by the same author is now read and cited: S21, the report by Keppel, Pamuk and others (2005), with the slope index and both relative indices on one example. The formulas of the package give its nine values. The open point names all early papers that were not read, Kunst and Mackenbach among them. (3) The sentence on S17 now says what the help pages show.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F139",
@@ -1829,6 +1827,226 @@
       "severity": "minor",
       "finding": "case.md, 'What the study cannot show': the list names the changed questions and the missing attribution and stops there. S7, section 2.1, also gives the participation, 66.6 per cent in 2003 to 2006 and 40.1 per cent in 2014 to 2017, and the outcome rests on reports by parents or by the young people themselves (C23). If families in a low position dropped out more often, and among them those with a high consumption, the gap of the second survey is biased. The weights correct for age, sex, region, citizenship and parental education only. This is the first question that a reviewer asks about a trend in inequality, and the learner should see it asked here. Solution: one sentence with both rates, the self-reports and the weighting.",
       "resolution": "Changed. #limits has a point 'Who answered, and how?' with both rates of participation, the self-reports, a possible bias and what the weights cover (C58).",
+      "settled": true
+    },
+    {
+      "id": "F140",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Task 4 ('What the sizes of the groups do'), explanation. Before the task I was asked whether the sizes explain why the two ratios differ, and whether the younger adults will have the larger ratio each time. The explanation gives the right numbers and answers neither question. With equal sizes, the younger adults never have the larger ratio: 8.7 against 9.0, and 3.4 against 5.4. So their lead in the task before (8.7 against 5.4) does come from the sizes. The next sentence, that the ratio 'does not show' who has the larger relative inequality, then seems to contradict the table, in which the older adults are level or ahead both times. The reason is missing: the size of their lead depends on the sizes that you take, and the intervals of the next step are wide. This is the lesson of goal G4. Solution: begin with the answer, for example 'No. With equal sizes, the younger adults never have the larger ratio: 8.7 against 9.0, and 3.4 against 5.4. Their lead came from the sizes of the groups. Whether the older adults are ahead stays open, because the difference is 0.3 with one set of sizes and 2.0 with the other, and the intervals are wide.'",
+      "resolution": "Changed. The explanation begins with the answer: with the same sizes, the younger adults never have the larger ratio, so their lead comes from the sizes. Whether the older adults are ahead stays open, because their lead depends on the sizes, and the intervals are wide.",
+      "settled": false
+    },
+    {
+      "id": "F141",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Box 'Poisson, standard errors and age', last paragraph: 'The R package survey has svypredmeans() for this'. The paragraph has just put age into the model with the rank, so I passed this model to the function. It stopped with 'number of items to replace is not a multiple of replacement length', which names no cause. The function wants the model without the rank, and the two ranks in an argument of their own. An adjusted logistic model is an everyday case for this learner, and no other part shows the call. Solution: add it, for example svypredmeans(svyglm(outcome ~ age, design, family = quasibinomial()), ~rank, predictat = 0:1), with the words 'the model contains age only, and the function adds the rank'. I tested this with the data of the practice: 7.7 and 37.9 per cent, the same as the averages of everybody's predictions by hand.",
+      "resolution": "Changed. The box shows three lines of R with a model that contains age only and svypredmeans(), which adds the rank. They give 7.7 and 37.9 per cent.",
+      "settled": false
+    },
+    {
+      "id": "F142",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Fields 'You need' and 'In R': the page now says that 'a rank for every person, as with income' is enough, but not how to get it. With income in euros in the column group, the lines stop with 'is.factor(dt$group) is not TRUE'. My next try, factor(income), ran and turned the ranking round, because R sorts from the lowest income: -26.3 points and 0.28 in place of 26.3 and 3.56 in my own table. The line that does it right stands only in the notes for the tutor. Solution: add to the first comment 'income: group = factor(-income)'. I tested it, and it starts with the highest income.",
+      "resolution": "Changed. The first two comments say that the table contains only the columns used here, that income becomes factor(-income), and that the weight is 1 if there is none. The comment on age names line and curve_model, for which the coefficient is enough, and the last comment says that top and bottom are shown without age and that svypredmeans() gives them with age. I ran the lines with income, with age, without weights and clusters, with a gap and with the codes 1 and 2.",
+      "settled": false
+    },
+    {
+      "id": "F143",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Two lines stop with an error if they are followed word by word. The line for a table of groups, lm(value ~ rank, weights = share), gives \"object 'value' not found\", because data = groups is missing. The comment '+ age in all three models' leads to \"object 'age' not found\" in the last call, which predicts from the rank alone. Its comment 'unadjusted: top and bottom of each model' is meant as the warning, and I read it as a description of the output. Both indices are printed before, so only the look at the ends is lost, but this is the look that the page demands. Solution: write data = groups into the first line, and behind the last one '# top and bottom of each model, only without age'.",
+      "resolution": "Changed. The line for a table of groups has data = groups and runs with the table from the R lines. The last comment says that top and bottom are shown without age.",
+      "settled": false
+    },
+    {
+      "id": "F144",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Three phrases have become too short for a page that is read months later. Column 'Suits', row 'Linear': 'SII: possible ends' leaves open what makes an end possible. 'Reading the result': 'so name the side' follows a sentence on the start of the ranking and can be read as a side of the ranking. 'In a paper': 'each group at the midpoint of its share in the population' has lost the words 'cumulative distribution', which tell the readers of an article that the groups are lined up. Solution: 'SII: both ends between 0 and 100%', 'so say which of the two you count', and 'each group at the midpoint of its share in the cumulative distribution of the population'. The printed page has free space below both texts.",
+      "resolution": "Changed. The table says 'both ends within 0 to 100%', the reading aid 'so name what you count', and the text for a paper 'the midpoint of its range in the cumulative distribution of the population'.",
+      "settled": false
+    },
+    {
+      "id": "F145",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Experiment 2, first sentence of the explanation: 'The shares of the groups have not changed.' The shares of smokers are meant. In the explainer, the practice and the sheet, the share of a group is its share of the population, and these shares have just changed from 10, 20, 30 and 40 to 40, 30, 20 and 10 per cent on the screen. Read with the words of the package, the sentence denies what the experiment shows, and only the next one puts it right. Solution: 'The share of smokers has not changed in any group.'",
+      "resolution": "Changed: 'In every group, the share of smokers is the same as before.'",
+      "settled": false
+    },
+    {
+      "id": "F146",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "The later survey has two names. The first section speaks of 'the first survey (2003–2006) and the third (2014–2017)'. The new bullet 'Who answered, and how?' says 'in the second 40.1 per cent', and the model answer for a report 'in the second'. There was a survey in between, which a public health researcher in Germany is likely to know, so the 40.1 per cent can be taken for that one. Solution: name the years in both places, for example 'In 2003–2006, 66.6 per cent of the invited took part, in 2014–2017 40.1 per cent.'",
+      "resolution": "Changed. Both places name the years 2003–2006 and 2014–2017, and the sentence speaks of families 'whose children have many soft drinks'.",
+      "settled": false
+    },
+    {
+      "id": "F147",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Section 'The slope index': since the check on obesity has gone, the central section of the explainer asks nothing of the learner. About 690 words lie between the check on the ranks and the one on the three definitions, against 480 before. The rule that half of the SII lies on each side of the mean is stated here and needed soon afterwards, in the answer on the RII of 1.4 and in the second check of the case, and I never tried it out where it stands. Solution: a short check behind this rule, for example 'With a mean of 20 per cent and an SII of 30 points, where does the line stand at the top and at the bottom of the ranking?' (5 and 35 per cent).",
+      "resolution": "Changed. The sentence on the 24 points is now a check: 'The outer groups differ by 24 points. Why is the SII 32 points?' The answer divides by the distance of 0.75.",
+      "settled": false
+    },
+    {
+      "id": "F148",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "sheet, table of models and 'In R'. The pointer to the intervals for the logistic model (second task of the practice) has been removed, and nothing replaces it. For a frequent outcome, the case of Q16, the logistic model is the only one that the sheet leaves. Its lines print top and bottom without an interval, while the text for a paper promises 95 per cent intervals. If the learner adds age to all three models, as the comment says, the last line stops with 'object 'age' not found', so the adjusted ends are out of reach as well. Why it matters: months later, nothing on the page says that the practice has the answer. Solution: bring the pointer back, or use lines that cover both cases. This works in my test: ends <- svypredmeans(svyglm(outcome ~ 1, design, family = quasibinomial()), ~rank, predictat = 0:1), then confint(svycontrast(ends, quote(`1` - `0`)), df = degf(design) - 1), and the same with log(`1` / `0`). It returns the values of Task 2 (27.8 points with 24.1 to 31.5, 4.33 with 3.5 to 5.3), and with outcome ~ age the adjusted ones (30.2 points and 4.91). The box in explainer#model names svypredmeans() too. It should add that the model leaves out the rank: with the rank in it, R stops with a message that does not help.",
+      "resolution": "Changed. The row of the logistic model leads to the intervals in the second task of the practice, and the last comment in the code names svypredmeans() for a model with age. The box in the explainer says that the model leaves out the rank.",
+      "settled": false
+    },
+    {
+      "id": "F149",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "sheet, 'In R', third line. !anyNA(dt) now looks at every column of the table, while the version before looked at outcome, group and weight. Survey files nearly always have gaps somewhere, so the lines stop although the columns that they use are complete. I added a column for body mass index with 200 gaps, and R stopped with '!anyNA(dt) is not TRUE'. The comment above sends the reader to another script for a problem that the analysis does not have. A second gap in the same place: 'You need' now admits a rank for every person, as with income, but the sheet does not say how income becomes the column group. The obvious factor(income) begins with the lowest income and reverses the result (−11.1 points and 0.57 in place of 11.1 and 1.76 in my test). The right line stands only in the briefing of the tutor. Solution: 'dt: a data.table of people with the columns used here' in the first comment, or a line that selects them, and a short comment for income: factor(-income) puts the highest income first.",
+      "resolution": "Changed. The first two comments say that the table contains only the columns used here, that income becomes factor(-income), and that the weight is 1 if there is none. The comment on age names line and curve_model, for which the coefficient is enough, and the last comment says that top and bottom are shown without age and that svypredmeans() gives them with age. I ran the lines with income, with age, without weights and clusters, with a gap and with the codes 1 and 2.",
+      "settled": false
+    },
+    {
+      "id": "F150",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "sheet, table of models, column 'Suits'. 'SII: possible ends; RII: ends far from 0%' is hard to decode after months. 'Possible ends' means that both predicted ends lie between 0 and 100 per cent, and nothing on the page says so. The row is also wider than the rule of the explainer: for frequent outcomes, #model names the logistic model alone, while this row admits the line, for example for people who do not smoke, with a line from 94 to 66 per cent. Why it matters: this column is the place where the learner looks up the choice of a model. Solution: 'SII: both ends between 0 and 100%. RII: both ends also far from 0%', and the same rule for frequent outcomes in both places.",
+      "resolution": "Changed. The row of the linear model says: 'SII: both ends within 0 to 100%; RII: also far from 0%'. In the explainer, the sentence on the SII of the line now stands behind all three rules, so both places say the same.",
+      "settled": false
+    },
+    {
+      "id": "F151",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "toy, experiment 2, first sentence of the explanation: 'The shares of the groups have not changed.' This experiment changes exactly what the package calls the share of a group, its part of the population (p_j in the explainer and on the sheet, the column share in R). Read literally, the sentence says the opposite of what the figure shows, and it stands at the start of the most difficult lesson. The change has caused this; the version before spoke of smoking. Solution: 'In every group, the share of smokers is the same as before.'",
+      "resolution": "Changed: 'In every group, the share of smokers is the same as before.'",
+      "settled": false
+    },
+    {
+      "id": "F152",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "case#limits, 'Who answered, and how?', and the model answer in #reading. (1) 'Families in a low position who drink a lot' stands without the words soft drinks. In English, 'drink a lot' without an object means alcohol, so a sentence on survey participation can be read as a judgement on poorer families. (2) #data speaks of the first survey and the third (2014–2017). The new passages and the sentence for a report call the same survey the second. The study has another survey between these two, so a reader who knows it may think of the wrong one. Solution: 'families in a low social position whose children have many soft drinks', and 'in 2014–2017' in place of 'in the second'.",
+      "resolution": "Changed. Both places name the years 2003–2006 and 2014–2017, and the sentence speaks of families 'whose children have many soft drinks'.",
+      "settled": false
+    },
+    {
+      "id": "F153",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "explainer#slope. The check on obesity in five income groups has been removed. The section on the slope index, the core of G1, is now without a question, while #question, #rank, #relative, #model and #trend have one each. The learner works alone and cannot notice here whether the main misunderstanding is still there, that the slope index is the difference between the outer groups. With the check, the division by the distance of the middles has left the explainer as well, and the case uses it in its first calculation. Solution without more text: turn the sentence on the 24 points into a check. 'The outer groups differ by 24 points. Why is the SII 32?' Answer: 'Their middles lie 0.75 apart, and the index covers the whole ranking: 24 ÷ 0.75 = 32.'",
+      "resolution": "Changed. The sentence on the 24 points is now a check: 'The outer groups differ by 24 points. Why is the SII 32 points?' The answer divides by the distance of 0.75.",
+      "settled": false
+    },
+    {
+      "id": "F154",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "practice#own-data, the check of my_adjust. The script stops if a further variable has a name that it uses itself, but the check comes before the lines that fill in missing weights, strata and clusters. In data without sample weights, a further variable called weight, a usual name for body weight, is overwritten with 1. No message appears, and the result is not adjusted: 20.1 points and 2.69 in my test, while the same column under another name gives 39.2 and 6.97. A variable called rank stops the script with 'subscript out of bounds'. The combination is rare, but the learner cannot notice it, and the message of the check suggests that all names are covered. Solution: compare with the full list of names, for example !any(my_adjust %in% c(\"chosen\", \"group\", \"outcome\", \"weight\", \"stratum\", \"cluster\", \"complete\", \"rank\")).",
+      "resolution": "Changed. The script compares my_adjust with the full list of the names that it uses itself, before it reads the columns. I tested it with rank, complete, and weight in data without weights. A condition that selects nobody has a message of its own.",
+      "settled": false
+    },
+    {
+      "id": "F155",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "tutor.md. Two changes have not reached the briefing. (1) The case now names the participation in both surveys (66.6 and 40.1 per cent) and says in one sentence that the gap could look too small. A learner may well ask why, and whether the weights repair it. The page has nothing on this. (2) The section on limits sends questions on a logistic model with age to the primer on g-computation and does not name svypredmeans(), which the explainer now recommends. Solution: one line each. 'If children with many soft drinks are missing from the low group, its share is too low and the line too flat. Weights repair this only as far as the missing families resemble the others with the same education.' And the call of svypredmeans() with a model that leaves out the rank.",
+      "resolution": "Changed. The briefing explains why missing families with many soft drinks make the line too flat, and how far weights repair this. The section on limits names svypredmeans() with a model that leaves out the rank.",
+      "settled": false
+    },
+    {
+      "id": "F156",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "sheet.md, 'In a paper', first sentence: each group is placed 'at the midpoint of its share'. Taken at its word, this is half of the share, and it equals the rank of the first group only. In the data of the practice, half of the share is 0.155, 0.147, 0.106, 0.059 and 0.032, while the ranks are 0.155, 0.458, 0.711, 0.876 and 0.968. The formula further up on the sheet is right, so the learner calculates correctly. But this sentence is copied into a manuscript, where the formula is missing: a reader who wants to repeat the analysis gets a wrong definition of the rank, and a reviewer will object. The previous version had the right words and lost them when the text was shortened. S2 (3.2.1), S5 (Methods) and S11 all speak of the range of a group in the cumulative distribution. Solution: 'each group at the midpoint of its range in the cumulative distribution of the population'. This is the only point that keeps me from approving the version.",
+      "resolution": "Changed. The text for a paper says 'each group at the midpoint of its range in the cumulative distribution of the population'.",
+      "settled": false
+    },
+    {
+      "id": "F157",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "sheet.md, 'In R' and 'You need': the lines work, but three comments leave the learner alone with a table that differs from the example. (1) The check !anyNA(dt) looks at every column. A missing value in a column that is not used at all stops the lines with '!anyNA(dt) is not TRUE'. The first comment names outcome and group, but not weight, cluster and stratum, and it does not say that dt should hold the used columns only. (2) The comment on the adjusted model asks for age in all three models. The last line then stops with 'object 'age' not found'. It is marked as unadjusted, but the learner is left with an adjusted logistic model and no way to its two indices. (3) 'You need' promises a rank for every person, and the line that turns income into groups stands only in the briefing of the tutor. Months later, the learner has only this page. Solution, with code that I tested: name the five columns in the first comment, with the word only; add for the logistic model with age svypredmeans(svyglm(outcome ~ age, design, family = quasibinomial()), ~rank, predictat = 0:1), which gives the shares at both ends (7.7 and 37.9 per cent in the data of the practice); and add dt[, group := factor(income, levels = sort(unique(income), decreasing = TRUE))] for income.",
+      "resolution": "Changed. The first two comments say that the table contains only the columns used here, that income becomes factor(-income), and that the weight is 1 if there is none. The comment on age names line and curve_model, for which the coefficient is enough, and the last comment says that top and bottom are shown without age and that svypredmeans() gives them with age. I ran the lines with income, with age, without weights and clusters, with a gap and with the codes 1 and 2.",
+      "settled": false
+    },
+    {
+      "id": "F158",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "sheet.md, table of models and R lines: for a frequent outcome such as vaccination, the sheet leads to the logistic model, but gives intervals only for line and log scale. I tried it with 6,000 invented people and shares near 98, 96, 90 and 80 per cent. The last line shows 102.7 and 103.2 per cent at the top for line and curve, so both are ruled out, and these two are the only ones that print an index with an interval (−23.6 points and 0.77). The logistic model runs from 98.6 to 72.7 per cent and has none. The pointer to the second task of the practice was removed in this round, although the learner looks things up here in the middle of an analysis and needs an interval for the report. Solution: put the pointer back, or add the lines of that task, which work here (tested): ends <- predict(logistic, data.frame(rank = 0:1), type = \"response\", vcov = TRUE), then confint(svycontrast(ends, quote(`2` - `1`))) for the slope index and exp(confint(svycontrast(ends, quote(log(`2` / `1`))))) for the ratio. They return −29.3 to −22.7 points and 0.70 to 0.77.",
+      "resolution": "Changed. The row of the logistic model leads to the intervals in the second task of the practice, and the last comment in the code names svypredmeans() for a model with age.",
+      "settled": false
+    },
+    {
+      "id": "F159",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "practice.Rmd, model answer of the check after Task 4: with 'equal group sizes', the gap in points is said to be still more than twice as large among the younger adults. The answer does not say whose sizes. It holds for the two sets of the task: 38.2 against 12.1 points with the sizes of the younger adults (3.2 times) and 28.6 against 11.7 with those of the older adults (2.5 times). With five equally large groups, which is what equal size means in the explainer and in the quiz, it is 19.8 against 11.9 points, 1.7 times. The learner has just read that the choice of the sizes belongs in the report, and this model answer for a report leaves it out. Solution: 'With the same group sizes in both age groups, those of the younger or those of the older adults, it is still more than twice as large.'",
+      "resolution": "Changed as proposed: 'With the same group sizes in both age groups, those of the younger or those of the older adults, it is still more than twice as large.'",
+      "settled": false
+    },
+    {
+      "id": "F160",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "practice.Rmd, script for own data, the check with the message 'my_adjust has a name that this script uses': it runs before the script makes its columns rank and complete, so it misses these two names. I gave the column age other names and put it into my_adjust. Under the name complete, or under the name rank with decimal numbers, the script overwrites it and prints 28.1 points and 4.25, the unadjusted indices, in place of 30.6 and 4.81, without a message. With whole numbers under the name rank, it ends with 'subscript out of bounds'. This will happen rarely, but the learner relies on the check, and a wrong number without a message is the worst case. Solution (tested): !anyDuplicated(c(names(own), \"rank\", \"complete\")). Both names then stop with the message, and age still gives 30.6 and 4.81.",
+      "resolution": "Changed. The script compares my_adjust with the full list of the names that it uses itself, before it reads the columns. I tested it with rank, complete, and weight in data without weights. A condition that selects nobody has a message of its own.",
+      "settled": false
+    },
+    {
+      "id": "F161",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "claims.json, C4 and C5: the pages of S21 are wrong. C4 cites p. 12 for the ratio of both ends, and C5 p. 11 for the slope index divided by the mean. In the PDF (https://stacks.cdc.gov/view/cdc/6654/cdc_6654_DS1.pdf), the slope index, both relative indices and Table H follow the running head of page 10. Page 11 reads the results, and page 12 deals with the concentration curve and the concentration index. I read the file through WebFetch, and two requests gave the same running heads, so one look at the pages is enough to settle it. The content of both statements is right, and my formulas return the nine numbers of Table H. A learner who wants to cite the definition would find another topic on the given page. Solution: p. 10 in both statements.",
+      "resolution": "Changed. A new look at the running heads confirms page 10 for the slope index, both relative indices and Table H. It also gives pages 5 and 6 for the section on favourable and adverse events with Table D, so C56 is corrected as well.",
       "settled": false
     }
   ]

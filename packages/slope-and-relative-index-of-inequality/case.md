@@ -45,7 +45,7 @@ Half of the slope index lies on each side: 10.3 − 9.6 = 0.7 per cent at the to
 :::check
 Has inequality in soft drinks grown or shrunk? Write a few sentences for a report that names both views.
 +++
-A possible answer: "Between 2003–2006 and 2014–2017, the share of children who drink at least half a litre a day fell in all social groups. In percentage points, the gap between the bottom and the top of the social ranking became smaller (25 to 20 points). The ratio doubled: at the bottom, high consumption was about three times as frequent as at the top in the first survey, and about seven times as frequent in the second."
+A possible answer: "Between 2003–2006 and 2014–2017, the share of children who drink at least half a litre a day fell in all social groups. In percentage points, the gap between the bottom and the top of the social ranking became smaller (25 to 20 points). The ratio doubled: at the bottom, high consumption was about three times as frequent as at the top in 2003–2006, and about seven times as frequent in 2014–2017."
 :::
 
 :::check
@@ -58,7 +58,7 @@ No. Low, medium and high are defined as fifths of the ranking, so the groups hol
 
 - **All three groups gained, in different proportions.** [In the low group, the share fell by 11.0 percentage points or 38 per cent, in the high group by 6.4 points or 71 per cent.]{C33} That is why the two indices move in opposite directions. Chance is a poor explanation for either trend: [the p values are 0.009 for the slope index and below 0.001 for the relative index.]{C26}
 - **Another outcome, another answer.** [Smoking among adolescents fell from 21.6 to 7.2 per cent. The slope index fell from 0.16 to 0.04, and the relative index shows no clear change (2.04 and 1.78, p = 0.388).]{C28}
-- **Who answered, and how?** [In the first survey, 66.6 per cent of the invited took part, in the second 40.1 per cent.]{C58} The answers are self-reports or come from the parents. If families in a low position who drink a lot took part less often in the second survey, the gap would look too small. [The weights adjust for age, sex, region, citizenship and the education of the parents]{C58}, and for nothing else.
+- **Who answered, and how?** [In 2003–2006, 66.6 per cent of the invited took part, in 2014–2017 40.1 per cent.]{C58} The answers are self-reports or come from the parents. If families in a low position whose children have many soft drinks took part less often in 2014–2017, the gap would look too small. [The weights adjust for age, sex, region, citizenship and the education of the parents]{C58}, and for nothing else.
 - **What the study cannot show.** [The questions on soft drinks were not identical in both surveys. The authors do not attribute the change to single policies.]{C29}
 - **For policy,** [the authors note that children from the low status group do not benefit equally from the existing programmes, and they name a tax on sugary drinks and limits on advertising to children as proposals under discussion.]{C29} The indices describe the task. Which policy would close the gap is a question for other studies.
 

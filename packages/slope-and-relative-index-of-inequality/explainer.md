@@ -45,7 +45,13 @@ The shares rise evenly, and a line through them runs from 8 to 40 per cent.
 
 $$\text{SII} = 40 - 8 = 32 \text{ percentage points}$$
 
-In a sentence: "According to the line, the share of smokers is 32 percentage points higher at the very bottom of the education ranking than at the very top." The outer groups differ by only 24 points, because their middles lie 0.75 apart. The line continues to both ends.
+In a sentence: "According to the line, the share of smokers is 32 percentage points higher at the very bottom of the education ranking than at the very top."
+
+:::check
+The outer groups differ by 24 points. Why is the SII 32 points?
++++
+The middles of the outer groups lie 0.75 apart. The SII covers the whole ranking, a distance of 1: 24 ÷ 0.75 = 32.
+:::
 
 The line always passes through the mean at rank 0.5. Half of the SII therefore lies on each side of the mean. With a mean of 24 per cent, the top is at 24 − 16 = 8 and the bottom at 24 + 16 = 40.
 
@@ -116,10 +122,10 @@ The SII hardly depends on the model here. The RII does, because its denominator 
 **Which model fits?** Look at the predicted top and bottom first. [A line can leave the range from 0 to 100 per cent if the outcome is rare or very frequent.]{C7} [A curve on a log scale stays above 0, but it can pass 100 per cent.]{C48} Only the logistic model always stays in the range.
 
 - **Shares far from 0 and 100 per cent:** all three.
-- **Rare, or one end close to 0:** log scale or logistic for the RII, because the ratio of a line would rest on a tiny number. The SII of the line stays usable as long as both ends are possible shares.
+- **Rare, or one end close to 0:** log scale or logistic for the RII, because the ratio of a line would rest on a tiny number.
 - **Frequent, or one end close to 100 per cent:** logistic.
 
-Then compare the model with the groups.
+The SII of the line stays usable as long as both ends are possible shares. Then compare the model with the groups.
 
 A line works with differences, a log scale with ratios. [The KiGGS study takes the line for the SII and the log scale for the RII.]{C27} [For the coverage of health services, Barros and Victora strongly advise the logistic model for both.]{C8}
 
@@ -140,7 +146,13 @@ In a logistic model, $e^b$ is an odds ratio. In the example it is 6.2, while the
 
 **What do robust standard errors do?** They take the variance from the data and no longer from the model. [They are advisable for both indices, because every model is only an approximation of the real shares.]{C12}
 
-**What if the groups differ in age?** Put age into the model. In the linear model and on the log scale, the coefficient of the rank is still all you need. In a logistic model, the shares now depend on age as well. [Predict everybody's share at rank 0 and again at rank 1, and compare the two averages.]{C49} The R package survey has svypredmeans() for this, and the primer on g-computation explains the idea.
+**What if the groups differ in age?** Put age into the model. In the linear model and on the log scale, the coefficient of the rank is still all you need. In a logistic model, the shares now depend on age as well. [Predict everybody's share at rank 0 and again at rank 1, and compare the two averages.]{C49} The primer on g-computation explains the idea. The R package survey does it in one step. The model contains age only, and the function adds the rank:
+
+```r
+model <- svyglm(smoker ~ age, design,
+  family = quasibinomial())
+svypredmeans(model, ~rank, predictat = c(0, 1))
+```
 :::
 
 ## Reading a trend {#trend}

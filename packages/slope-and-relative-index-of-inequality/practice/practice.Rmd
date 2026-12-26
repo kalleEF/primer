@@ -3,7 +3,7 @@ title: "Slope and relative index of inequality in practice"
 output: html_document
 ---
 
-How large is the gap in smoking along the education ranking in the United States, and is it larger among younger or among older adults? The practice takes about 45 minutes, without the script for your own data at the end.
+How large is the gap in smoking along the education ranking in the United States, and is it larger among younger or among older adults? The practice takes about 45 minutes, without the script for your own data.
 
 ::: check
 From memory: what does the rank of a group consist of, and where on the line do you find both indices?
@@ -13,7 +13,7 @@ Rank: the share of all people in front plus half of the group's own share. Slope
 
 ## The data {#data}
 
-[The National Health and Nutrition Examination Survey (NHANES) interviews a sample of the US population at home. The file contains all 10,696 adults aged 25 or older from the rounds 2009–2010 and 2011–2012.]{.C34} At this age, most people have finished their education. Each row is one person, with these columns:
+[The National Health and Nutrition Examination Survey (NHANES) interviews a sample of the US population at home. The file contains all 10,696 adults aged 25 or older from the rounds 2009–2010 and 2011–2012.]{.C34} Each row is one person, with these columns:
 
 - `education`: [the highest level completed, in five groups.]{.C35}
 - `smoker`: 1 for current smokers, 0 for everyone else. [Current smokers have smoked at least 100 cigarettes in their life and smoke now, every day or on some days.]{.C36}
@@ -340,7 +340,7 @@ exp(c(RII = coef(older)[["age_rank"]], confint(older)["age_rank", ]))
 ::: check
 A headline says: "Inequality in smoking is largest among young adults." Write a short paragraph for a report: on the absolute gap, on the relative gap, and on the sizes of the groups.
 +++
-A possible answer: "In percentage points, the gap between the bottom and the top of the education ranking is about three times as large at the ages 25 to 44 as from 65 on (38 against 12 points). With equal group sizes, it is still more than twice as large. Smoking is also almost three times as frequent among the younger adults (24 against 8 per cent). [The relative index on a log scale is 5.0 (95 per cent interval 3.7 to 6.8) and 4.1 (2.4 to 6.9)]{.C42}, and which of the two is larger depends on the sizes of the education groups. So the data do not show for whom relative inequality is larger." This compares two age groups at one time. It is not a trend.
+A possible answer: "In percentage points, the gap between the bottom and the top of the education ranking is about three times as large at the ages 25 to 44 as from 65 on (38 against 12 points). With the same group sizes in both age groups, those of the younger or those of the older adults, it is still more than twice as large. Smoking is also almost three times as frequent among the younger adults (24 against 8 per cent). [The relative index on a log scale is 5.0 (95 per cent interval 3.7 to 6.8) and 4.1 (2.4 to 6.9)]{.C42}, and which of the two is larger depends on the sizes of the education groups. So the data do not show for whom relative inequality is larger." This compares two age groups at one time.
 :::
 
 ## Your own data {#own-data}
@@ -374,12 +374,16 @@ own <- fread(my_file)
 # with columns of your file, for example own[, chosen := survey == "2011-2012" & age >= 65].
 own[, chosen := TRUE]
 
+# The script uses these names itself, so a variable in my_adjust needs another one
+reserved <- c("chosen", "group", "outcome", "weight", "stratum", "cluster", "complete", "rank")
+stopifnot("Rename a variable in my_adjust, see reserved" = !any(my_adjust %in% reserved))
+stopifnot("The condition at chosen selects nobody" = any(own$chosen, na.rm = TRUE))
+
 # Keep the columns named above and give the first ones short names. c() leaves out every NULL.
 my_columns <- c(group = my_group, outcome = my_outcome, weight = my_weight, stratum = my_stratum,
   cluster = my_cluster)
 own <- own[, c("chosen", my_columns, my_adjust), with = FALSE]
 setnames(own, c("chosen", names(my_columns), my_adjust))
-stopifnot("my_adjust has a name that this script uses, rename it" = !anyDuplicated(names(own)))
 
 # Fill in what is missing: everybody counts once, belongs to the same stratum, and is a cluster of
 # their own (.I is the number of the row)
