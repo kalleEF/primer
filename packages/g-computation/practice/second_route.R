@@ -63,16 +63,6 @@ estimates <- function(rows) {
   each <- v[k + 1] + v[k + 2] * cigarettes + v[k + 3] * age + v[k + 4] * age^2
   over_64 <- people$age[rows] > 64
 
-  # Women only: a gain of 5 kg or more. The column on sex is constant for them and leaves the table.
-  female <- people$sex[rows] == "female"
-  zw <- z[female, colnames(z) != "sexmale"]
-  aw <- a[female]
-  yw <- y[female]
-  gw <- logistic(cbind(zw, aw)[!is.na(yw), ], as.numeric(yw[!is.na(yw)] >= 5))
-  line_women <- (zw %*% gw[seq_len(ncol(zw))])[, 1]
-  women_1 <- mean(plogis(line_women + gw[ncol(zw) + 1]))
-  women_0 <- mean(plogis(line_women))
-
   # Logistic model for a gain of 10 kg or more. qlogis() and plogis() turn risks into log odds and
   # back.
   g <- logistic(cbind(z, a)[seen, ], as.numeric(y[seen] >= 10))
@@ -97,9 +87,7 @@ estimates <- function(rows) {
     risk_stopped = risk_1, risk_smoking = risk_0, risk_difference = risk_1 - risk_0,
     risk_ratio = risk_1 / risk_0,
     odds_ratio = exp(qlogis(risk_1) - qlogis(risk_0)), odds_ratio_conditional = exp(g[k + 1]),
-    weighting = weighted,
-    # Women with a gain of 5 kg or more
-    women_stopped = women_1, women_smoking = women_0, women_difference = women_1 - women_0
+    weighting = weighted
   )
 }
 everybody <- seq_len(nrow(people))
@@ -125,24 +113,40 @@ uncertainty <- data.table(
 )
 uncertainty
 
-# Women with up to 40 cigarettes a day, for the explanation of the last task
-few <- which(people$sex == "female" & people$cigarettes <= 40)
-x_few <- cbind(exposure = people$stopped[few], confounders[few, colnames(confounders) != "sexmale"])
-gain_few <- people$gain[few]
-b_few <- logistic(x_few[!is.na(gain_few), ], as.numeric(gain_few[!is.na(gain_few)] >= 5))
-# Both worlds for these women, and the difference between their risks
-x_few[, "exposure"] <- 1
-risk_few <- mean(1 / (1 + exp(-(x_few %*% b_few))))
-x_few[, "exposure"] <- 0
-risk_few - mean(1 / (1 + exp(-(x_few %*% b_few))))
+# The factory in Munich: the same way with matrices. The last column of the table is the exposure.
+workers <- read.csv("data/munich.csv")
+munich <- function(rows) {
+  # The model for the chosen rows
+  one <- workers[rows, ]
+  x <- cbind(1, one$dust, one$dust^2, one$years, one$years^2, one$smoker)
+  b <- logistic(x, one$bronchitis)
+
+  # Both worlds, the difference between them, and the difference from today
+  base <- (x[, 1:5] %*% b[1:5])[, 1]
+  nobody <- mean(plogis(base))
+  everybody <- mean(plogis(base + b[6]))
+
+  # Three comparisons: between both worlds, and between today and a world without smoking
+  c(nobody = nobody, everybody = everybody, difference = everybody - nobody,
+    avoided = mean(one$bronchitis) - nobody)
+}
+all_workers <- seq_len(nrow(workers))
+factory <- munich(all_workers)
+
+# The middle 95 per cent of 1,000 repetitions, and the avoided part of all cases
+set.seed(2026)
+factory_draws <- replicate(1000, munich(sample(all_workers, replace = TRUE)))
+rbind(estimate = factory, apply(factory_draws, 1, quantile, c(0.025, 0.975)))
+factory[["avoided"]] / mean(workers$bronchitis)
 
 # One row for each check of tasks.json
 results <- data.table(
-  task = rep(c("effect-exposed", "large-gain", "own-steps"), each = 2),
+  task = rep(c("effect-exposed", "large-gain", "munich"), c(2, 2, 3)),
   check = c("Average for the clinic", "Average for the ministry", "Risk if everyone had stopped",
-    "Odds ratio for the population", "Women, all of them stopped", "Women, none of them stopped"),
-  value = uncertainty[match(c("exposed", "unexposed", "risk_stopped", "odds_ratio",
-    "women_stopped", "women_smoking"), result), estimate]
+    "Odds ratio for the population", "Risk if nobody smoked", "Risk if everybody smoked",
+    "Avoided, compared with today"),
+  value = c(uncertainty[match(c("exposed", "unexposed", "risk_stopped", "odds_ratio"), result),
+    estimate], factory[["nobody"]], factory[["everybody"]], factory[["avoided"]])
 )
 results
 

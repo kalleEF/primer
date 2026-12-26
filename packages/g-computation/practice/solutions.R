@@ -38,28 +38,27 @@ c(stopped = risk_stopped, smoking = risk_smoking, difference = risk_difference,
 # ratio into an odds ratio.
 exp(coef(model_large)["stopped"])
 
-## ---- own-steps ----
-# A table with the women only, and 1 for a gain of 5 kg or more. Use this table in all steps.
-women <- people[sex == "female"]
-women[, five := as.numeric(gain >= 5)]
+## ---- munich ----
+# One row per employee
+workers <- fread("data/munich.csv")
 
-# Step 0: women with more than 40 cigarettes a day, without (0) and with (1) the exposure
-women[cigarettes > 40, .N, keyby = stopped]
+# Step 0: smokers (1) and others (0) by dust. Above 10 mg, only one person does not smoke.
+workers[, .(others = sum(smoker == 0), smokers = sum(smoker == 1)),
+  keyby = cut(dust, c(0, 1, 5, 10, 25))]
 
-# Step 1: the model, without `sex`
-model_women <- glm(five ~ stopped + cigarettes + I(cigarettes^2) + race + age + I(age^2) +
-  education + years_smoked + I(years_smoked^2) + exercise + activity + weight + I(weight^2),
-  family = binomial, data = women)
+# Step 1: the model
+model_munich <- glm(bronchitis ~ smoker + dust + I(dust^2) + years + I(years^2),
+  family = binomial, data = workers)
 
 # Step 2: two copies, one per world
-all_women <- copy(women)[, stopped := 1]
-no_woman <- copy(women)[, stopped := 0]
+all_smoke <- copy(workers)[, smoker := 1]
+none_smokes <- copy(workers)[, smoker := 0]
 
-# Step 3: two risks for each woman
-women[, risk_stopped := predict(model_women, newdata = all_women, type = "response")]
-women[, risk_smoking := predict(model_women, newdata = no_woman, type = "response")]
+# Steps 3 and 4: a risk for each person in both worlds, and the averages
+risk_everybody <- mean(predict(model_munich, newdata = all_smoke, type = "response"))
+risk_nobody <- mean(predict(model_munich, newdata = none_smokes, type = "response"))
 
-# Step 4: the averages
-women_stopped <- women[, mean(risk_stopped)]
-women_smoking <- women[, mean(risk_smoking)]
-c(stopped = women_stopped, smoking = women_smoking, difference = women_stopped - women_smoking)
+# What the factory could avoid, compared with today
+avoided <- workers[, mean(bronchitis)] - risk_nobody
+c(nobody = risk_nobody, everybody = risk_everybody, observed = workers[, mean(bronchitis)],
+  avoided = avoided)

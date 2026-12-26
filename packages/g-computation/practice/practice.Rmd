@@ -3,7 +3,7 @@ title: "G-computation in practice"
 output: html_document
 ---
 
-How much weight do people gain because they stop smoking? You will answer with the four steps, look at the model, and calculate an interval. Three tasks follow: for whom, with which measure, and the four steps on your own. Up to the first task, this takes about 25 minutes, which is a good place for a break. If you close R there, run the steps again.
+How much weight do people gain because they stop smoking? You will answer with the four steps, look at the model, and calculate an interval. Three tasks follow: for whom, with which measure, and the four steps on your own with data from a factory in Munich. The practice takes about 50 minutes. Up to the first task, these are 25, which is a good place for a break. If you close R there, run the steps again.
 
 Before you start, write down the four steps from memory. Compare them with the headings below.
 
@@ -27,13 +27,19 @@ people <- fread("data/smokers.csv")
 people
 ```
 
-## Who is missing? {#missing}
+## Reading data.table {#grammar}
+
+::: skip
+Skip this section if you can say what `.()`, `.N` and `:=` do.
+:::
 
 The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups. Three signs:
 
 - `.()` collects results in a new table.
 - `.N` is the number of rows.
 - `:=` adds a column to an existing table.
+
+## Who is missing? {#missing}
 
 ```{r missing}
 # Number of people with and without the exposure, and those without a weight at the second visit.
@@ -322,30 +328,45 @@ c(weighting = effect_weighting, g_computation = effect)
 
 The weighted groups have the same age and smoked as much, as if chance had decided who stops. The effect is 3.4 kg, against 3.5 kg from g-computation. Two different models agree, which is a good sign for both. They share the nine confounders, so both would miss a tenth one.
 
-## Your turn: the four steps {#own-steps}
-
-Now without a template. What share of the women would gain 5 kg or more if all of them stopped, and what share if none did? Count first, as before: how many women with more than 40 cigarettes a day are in each group?
-
-```{r own-steps, exercise=TRUE, eval=FALSE}
-# A table with the women only, and 1 for a gain of 5 kg or more. Use this table in all steps.
-women <- people[sex == "female"]
-women[, five := as.numeric(gain >= 5)]
-
-# Step 0: women with more than 40 cigarettes a day, without and with the exposure.
-# Step 1: a logistic model of `five` with stopped and the confounders and squares of the last task.
-#         `sex` is the same for all women, so leave it out.
-# Step 2: two copies of `women`.
-# Step 3: two predictions, as risks.
-# Step 4: their averages, with the names women_stopped and women_smoking.
-____
-
-c(stopped = women_stopped, smoking = women_smoking, difference = women_stopped - women_smoking)
-```
-
 ::: check
 Write three sentences for the results section of a paper: the two worlds, the effect with its interval, and what the reader should know about the assumptions.
 +++
 A possible answer: "If all 1,629 people had stopped smoking, their mean gain of weight over about ten years would have been 5.2 kg; if none had, 1.7 kg. The difference was 3.5 kg (95 per cent interval 2.6 to 4.5), and inverse probability weighting gave 3.4 kg. This assumes that the nine characteristics from the first visit cover all confounding; diet and new illnesses, for example, were not in the model."
+:::
+
+## Your turn: a factory in Munich {#munich}
+
+Now the four steps with other data, and without a template. The file is `munich.csv`. [It describes 1,246 employees of a factory in Munich]{.C50}, from a German study on chronic bronchitis:
+
+- `bronchitis`: 1 for a chronic bronchial reaction, 0 for none.
+- `smoker`: 1 for people who smoke, 0 for all others, [including those who had stopped]{.C51}.
+- `dust`: concentration of dust at the workplace, [in mg per cubic metre]{.C51}.
+- `years`: years since the exposure to dust began.
+
+The factory asks: how many of our employees would have a chronic bronchial reaction if nobody smoked? Count first: do smokers and others occur at every level of dust?
+
+```{r munich, exercise=TRUE, eval=FALSE}
+# One row per employee
+workers <- fread("data/munich.csv")
+
+# Step 0: smokers and others by dust, for example with cut(dust, c(0, 1, 5, 10, 25))
+# Step 1: a logistic model of bronchitis with smoker, dust, years, and the squares of dust and years
+# Step 2: two copies of `workers`
+# Step 3: two predictions, as risks
+# Step 4: their averages, risk_nobody (nobody smokes) and risk_everybody (all smoke)
+# Then `avoided`: the observed share with bronchitis minus risk_nobody
+____
+
+c(nobody = risk_nobody, everybody = risk_everybody, observed = workers[, mean(bronchitis)],
+  avoided = avoided)
+```
+
+::: check
+Which of the two differences answers the question of the factory: between both worlds, or between today and the world without smoking? And name one confounder that is missing, and one problem of a study that sees only people who are employed.
++++
+The second one. Not everybody smokes today, so a factory without smoking could avoid 7.6 cases among 100 employees. The 10.2 points between both worlds say what smoking does on average to a person who would otherwise not smoke.
+
+Age is missing. Older people may cough more often and may have other habits of smoking, and the years of exposure stand in for a part of this only. People who left the factory because of their lungs are missing as well, so the risks may be too low. And if some stopped smoking because of a cough, the group of the others contains ill people, and the difference looks smaller.
 :::
 
 ## Your own data {#own-data}

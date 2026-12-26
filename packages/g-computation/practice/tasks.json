@@ -141,75 +141,80 @@
       ]
     },
     {
-      "chunk": "own-steps",
-      "title": "The four steps on your own",
+      "chunk": "munich",
+      "title": "What if nobody smoked? Without a template",
       "goal": "G1",
       "hints": [
         "Which of the code above can you reuse for each step? The counting stands in \"Both groups at every level?\", the model in the last task, the copies in \"Steps 2 and 3\".",
-        "Replace `people` by `women` everywhere: in the model, in copy(), and in the averages. The model has the outcome `five` and no `sex`.",
-        "Step 1 starts with glm(five ~ stopped + cigarettes + I(cigarettes^2) + race + age, family = binomial, data = women), with the other confounders added. Step 2: copy(women)[, stopped := 1]."
+        "Step 1 is glm(bronchitis ~ smoker + dust + I(dust^2) + years + I(years^2), family = binomial, data = workers). Every step works with the table workers.",
+        "Step 2: copy(workers)[, smoker := 0] is the world in which nobody smokes. predict() needs type = \"response\" for a risk."
       ],
       "checks": [
         {
-          "label": "Women, all of them stopped",
-          "value": "women_stopped",
-          "needs": "a number `women_stopped`",
-          "expected": 0.47630313,
+          "label": "Risk if nobody smoked",
+          "value": "risk_nobody",
+          "needs": "a number `risk_nobody`",
+          "expected": 0.1588232571,
           "tolerance": 0.0005,
           "slips": [
             {
-              "value": -0.140995,
+              "value": -1.78475267,
               "feedback": "This is an average of log odds. Ask predict() for type = \"response\"."
             },
             {
-              "value": 0.468714,
-              "feedback": "The squares of cigarettes, age, years of smoking and weight are missing in the model."
+              "value": 0.156923077,
+              "feedback": "This is the observed share among people who do not smoke. Predict for all 1,246 employees in the world in which nobody smokes."
             },
             {
-              "value": 0.466457,
-              "feedback": "This is the average over women and men. Use the table `women` in all steps."
+              "value": 0.156760458,
+              "feedback": "The squares of dust and years are missing in the model."
             },
             {
-              "value": 0.470163,
-              "feedback": "The model was fitted for women and men together. This is another reasonable model. For this task, use the table `women` in all steps."
-            },
-            {
-              "value": 0.471907,
-              "feedback": "This is a linear model of the yes/no outcome. The result is close. For this task, use glm() with family = binomial."
-            },
-            {
-              "value": 0.478798,
-              "feedback": "The average leaves out the women without a second weight. Predict for all 830 women."
-            },
-            {
-              "value": 0.500287,
-              "feedback": "The model contains a product of stopped and cigarettes. Leave it out, as in the last task."
-            },
-            {
-              "value": 0.442623,
-              "feedback": "This is the observed share among women who had stopped. Predict for all women in the world in which all of them stop."
+              "value": 0.260611155,
+              "feedback": "This is the world in which everybody smokes. Set smoker to 0."
             }
           ]
         },
         {
-          "label": "Women, none of them stopped",
-          "value": "women_smoking",
-          "needs": "a number `women_smoking`",
-          "expected": 0.294598714,
+          "label": "Risk if everybody smoked",
+          "value": "risk_everybody",
+          "needs": "a number `risk_everybody`",
+          "expected": 0.260611155,
           "tolerance": 0.0005,
           "slips": [
             {
-              "value": -0.977775,
+              "value": -1.1285223,
               "feedback": "This is an average of log odds. Ask predict() for type = \"response\"."
             },
             {
-              "value": 0.304348,
-              "feedback": "This is the observed share among women who went on smoking. Predict for all women in the world in which none of them stops."
+              "value": 0.261672096,
+              "feedback": "This is the observed share among people who smoke. Predict for all 1,246 employees in the world in which everybody smokes."
+            }
+          ]
+        },
+        {
+          "label": "Avoided, compared with today",
+          "value": "avoided",
+          "needs": "a number `avoided`",
+          "expected": 0.0755266627,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.1017878979,
+              "feedback": "This is the difference between both worlds. The factory asks for the difference between today and the world in which nobody smokes."
+            },
+            {
+              "value": -0.0755266627,
+              "feedback": "The size is right. Subtract the world without smoking from today, so that avoided cases become a positive number."
+            },
+            {
+              "value": 0.322281581,
+              "feedback": "This is the avoided part of all cases. The task asks for the difference between two shares."
             }
           ]
         }
       ],
-      "explanation": "If all women had stopped smoking, 47.6 per cent would have gained 5 kg or more, and if none had, 29.5 per cent. The difference is 18.2 points (95 per cent interval 9.9 to 26.4).\n\nThe interval is wide: the model learns 19 coefficients (with the constant) from the 804 women with a known second weight, of whom 183 had stopped. With fewer women, a simpler model would be the better choice. Of the 12 women with more than 40 cigarettes a day, 10 went on smoking and 2 had stopped, so the model fills in much for them. Without these 12, the difference is 18.6 points, and the answer holds for women with up to 40 cigarettes.\n\nYou now have the pattern for your own work: one table, one model, two copies, two predictions, two averages. The script below adds the intervals.",
+      "explanation": "If nobody smoked, 15.9 per cent of the employees would have a chronic bronchial reaction, and if everybody did, 26.1. Today it is 23.4 per cent, because three of four employees smoke. A factory without smoking would have 7.6 cases fewer among 100 employees (95 per cent interval 4.2 to 11.2), almost a third of all cases.\n\nThe simple comparison gives nearly the same: 15.7 per cent among the others and 26.2 among smokers. Both groups worked in similar dust and for a similar time, so these two variables confound little. This says nothing about age, which nobody recorded in this file. Above 10 mg of dust, the data contain seven smokers and one other person, so the model fills in much there.\n\nYou now have the pattern for your own work: one table, one model, two copies, two predictions, two averages. The script below adds the intervals.",
       "claims": [
         "C2",
         "C8"

@@ -16,6 +16,10 @@ Do the visits work? [Think of two worlds with the same 1,000 people: in one, eve
 
 ## Four steps {#steps}
 
+:::skip
+Skip this section if you can name the four steps and carry them out for a small table with two groups by hand.
+:::
+
 1. **Model.** [Describe how the outcome depends on the exposure and the confounders.]{C2} In our town, the four percentages for good and poor health are the model.
 2. **Copy.** Take the data of all 1,000 people twice. In one copy, set everyone to visited, in the other nobody. Leave everything else as it is.
 3. **Predict.** [Let the model give every person a risk in both copies.]{C2}
@@ -85,6 +89,10 @@ Which variables belong in it? Confounders: they influence the outcome and go alo
 [Texts use several names for the method: g-computation, (parametric) g-formula, and marginal or regression standardisation.]{C10}
 
 ## What the coefficient says {#coefficient}
+
+:::skip
+Skip this section if you know when the coefficient of a regression equals the average effect, and when it does not.
+:::
 
 | Model | Coefficient of the exposure | G-computation |
 | :-- | :-- | :-- |
