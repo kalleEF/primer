@@ -115,97 +115,12 @@
       ]
     },
     {
-      "chunk": "young-and-old",
-      "title": "Younger and older adults",
-      "goal": "G4",
-      "hints": [
-        "For whom does the ranking hold: for all people in the table, or for people of the same age?",
-        "The first blank is the formula of the rank, followed by a comma and by = age_group. For the second, remember where the line stands at the ranks 0 and 1.",
-        "The line passes through the mean at rank 0.5. At the bottom of the ranking (rank 1), it stands at mean + SII / 2, at the top (rank 0) at mean - SII / 2. The bottom is the numerator."
-      ],
-      "checks": [
-        {
-          "label": "SII, 25 to 44",
-          "value": "ages[age_group == \"25 to 44\", SII]",
-          "needs": "a table `ages` with the columns `age_group` and `SII`",
-          "expected": 0.3815637,
-          "tolerance": 0.001,
-          "slips": [
-            {
-              "value": 0.7844725,
-              "feedback": "The rank lacks a part: subtract half of the share of the group."
-            }
-          ]
-        },
-        {
-          "label": "SII, 65 and older",
-          "value": "ages[age_group == \"65 and older\", SII]",
-          "needs": "a table `ages` with the columns `age_group` and `SII`",
-          "expected": 0.1165894,
-          "tolerance": 0.001,
-          "slips": [
-            {
-              "value": 0.0871974,
-              "feedback": "The older people were ranked behind the younger ones, because the grouping is missing. Write by = age_group behind the formula of the rank."
-            },
-            {
-              "value": 0.2248673,
-              "feedback": "The rank lacks a part: subtract half of the share of the group."
-            }
-          ]
-        },
-        {
-          "label": "RII, 25 to 44",
-          "value": "ages[age_group == \"25 to 44\", RII]",
-          "needs": "a table `ages` with the columns `age_group` and `RII`",
-          "expected": 8.732503,
-          "tolerance": 0.05,
-          "slips": [
-            {
-              "value": 0.1145147,
-              "feedback": "This is the top divided by the bottom. The bottom is the numerator."
-            },
-            {
-              "value": 1.589006,
-              "feedback": "This is the slope index divided by the mean, another definition. Here, both ends of the line are asked for."
-            },
-            {
-              "value": -4.395551,
-              "feedback": "The ends lie half of the slope index above and below the mean. You have used the whole index on both sides."
-            }
-          ]
-        },
-        {
-          "label": "RII, 65 and older",
-          "value": "ages[age_group == \"65 and older\", RII]",
-          "needs": "a table `ages` with the columns `age_group` and `RII`",
-          "expected": 5.3861834,
-          "tolerance": 0.05,
-          "slips": [
-            {
-              "value": 0.1856602,
-              "feedback": "This is the top divided by the bottom. The bottom is the numerator."
-            },
-            {
-              "value": 1.373648,
-              "feedback": "This is the slope index divided by the mean, another definition. Here, both ends of the line are asked for."
-            }
-          ]
-        }
-      ],
-      "explanation": "The slope index is 38.2 points among the younger and 11.7 points among the older adults. The ratio of both ends is 8.7 and 5.4. Both lines come close to zero at the top of the ranking (4.9 and 2.7 per cent), so the ratios are uncertain. The next task shows what else is behind them.",
-      "claims": [
-        "C4",
-        "C7"
-      ]
-    },
-    {
       "chunk": "group-sizes",
       "title": "What the sizes of the groups do",
       "goal": "G4",
       "hints": [
         "A rank holds within one ranking. How many rankings does the table exchange contain, and which columns tell them apart?",
-        "Each of the four rankings belongs to one entry of smoking_of and one of sizes_of. The second blank is the same fraction as in the task before.",
+        "Each of the four rankings belongs to one entry of smoking_of and one of sizes_of. The second blank is the ratio of both ends, as in the step above.",
         "The grouping is a list of these two columns in .(), as in the line that calculates result. The bottom of the ranking is at mean + SII / 2, the top at mean - SII / 2."
       ],
       "checks": [
@@ -278,9 +193,166 @@
           ]
         }
       ],
-      "explanation": "With the same sizes, the younger adults never have the larger ratio: 8.7 against 9.0 with their own sizes, and 3.4 against 5.4 with those of the older adults. So their lead in the last task (8.7 against 5.4) comes from the sizes of the groups. Whether the older adults are ahead stays open, because their lead depends on the sizes that you take, and the intervals of the next step are wide. A model on a log scale tells the same story: 5.0 against 5.1, and 3.0 against 4.1. The slope index does give an answer: with either set of sizes, the gap is more than twice as large among the younger adults (38 against 12 points, and 29 against 12). Renard and colleagues warn that both indices react to the sizes of the groups. As a rule for your reports: if the answer depends on whose sizes you take, give both.",
+      "explanation": "With the same sizes, the younger adults never have the larger ratio: 8.7 against 9.0 with their own sizes, and 3.4 against 5.4 with those of the older adults. So their lead in the last step (8.7 against 5.4) comes from the sizes of the groups. Whether the older adults are ahead stays open, because their lead depends on the sizes that you take, and the intervals of the next step are wide. A model on a log scale tells the same story: 5.0 against 5.1, and 3.0 against 4.1. The slope index does give an answer: with either set of sizes, the gap is more than twice as large among the younger adults (38 against 12 points, and 29 against 12). Renard and colleagues warn that both indices react to the sizes of the groups. As a rule for your reports: if the answer depends on whose sizes you take, give both.",
       "claims": [
         "C17"
+      ]
+    },
+    {
+      "chunk": "relative-difference",
+      "title": "Is the relative gap smaller as well?",
+      "goal": "G4",
+      "hints": [
+        "The formula is the same as in the linear model above. Only the family changes.",
+        "coef() returns four numbers. Which of them says how the gradient changes from the younger to the older adults?",
+        "The coefficient is on the log scale. exp() turns it into a ratio, and both limits of the interval as well."
+      ],
+      "checks": [
+        {
+          "label": "Ratio of the two relative indices",
+          "value": "ratio",
+          "needs": "a number `ratio`",
+          "expected": 0.80991,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": -0.21083,
+              "feedback": "This is the coefficient on the log scale. exp() turns it into a ratio."
+            },
+            {
+              "value": 5.02451,
+              "feedback": "This is the relative index of the younger adults, the coefficient of age_rank. The product is the last coefficient."
+            },
+            {
+              "value": 0.40186,
+              "feedback": "This compares both age groups at the top of the ranking. The product is the last coefficient."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the interval",
+          "value": "ratio_interval[[2]]",
+          "needs": "the two limits in `ratio_interval`",
+          "expected": 1.50108,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 0.40619,
+              "feedback": "This limit is on the log scale. exp() turns both limits into ratios."
+            },
+            {
+              "value": 6.8256,
+              "feedback": "This is the limit for the younger adults. Take the row of the product, the last one."
+            }
+          ]
+        }
+      ],
+      "explanation": "The relative index of the older adults is 0.81 times the one of the younger: 4.07 divided by 5.02. The interval runs from 0.44 to 1.50 and includes 1, the value for equal ratios. So the data fit a relative gap that is less than half as large among the older adults, and one that is half as large again. This is no proof that both are equal. The survey is too small to tell.\n\nCompare this with the slope index: 26.5 points, with an interval far from zero. The same data give a clear answer in points and none for the ratio.",
+      "claims": [
+        "C6",
+        "C59"
+      ]
+    },
+    {
+      "chunk": "two-countries",
+      "title": "Two countries, without a template",
+      "goal": "G2",
+      "hints": [
+        "Join the two files by country and education. In which order do the three groups have to stand before you add up their sizes?",
+        "R sorts words by the alphabet: high, low, medium. factor() with levels sets the order from the top to the bottom, and setkey() sorts the table.",
+        "Within .() and by = country, you can write coef(lm(bad_health ~ rank, weights = share))[[\"rank\"]]. The model on a log scale is glm() with family = quasipoisson(), and exp() turns its coefficient into a ratio."
+      ],
+      "checks": [
+        {
+          "label": "SII for Germany",
+          "value": "countries[country == \"Germany\", SII]",
+          "needs": "a table `countries` with the columns `country` and `SII`",
+          "expected": 13.09851,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": -13.09851,
+              "feedback": "The size is right. The ranking starts at the bottom here. Rank 0 has to be the group with high education."
+            },
+            {
+              "value": 6.85589,
+              "feedback": "The groups stand in the order of the alphabet: high, low, medium. Set the order with factor() before you calculate the ranks."
+            },
+            {
+              "value": 12.46521,
+              "feedback": "The rank is the end of each group's stretch. Subtract half of the group's size."
+            },
+            {
+              "value": 13.51064,
+              "feedback": "The three groups count equally here. Add weights = the sizes to the regression."
+            }
+          ]
+        },
+        {
+          "label": "SII for Italy",
+          "value": "countries[country == \"Italy\", SII]",
+          "needs": "a table `countries` with the columns `country` and `SII`",
+          "expected": 3.97756,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -3.97756,
+              "feedback": "The size is right. The ranking starts at the bottom here. Rank 0 has to be the group with high education."
+            },
+            {
+              "value": 0.28321,
+              "feedback": "The groups stand in the order of the alphabet: high, low, medium. Set the order with factor() before you calculate the ranks."
+            },
+            {
+              "value": 3.64279,
+              "feedback": "The rank is the end of each group's stretch. Subtract half of the group's size."
+            }
+          ]
+        },
+        {
+          "label": "RII for Germany",
+          "value": "countries[country == \"Germany\", RII]",
+          "needs": "a table `countries` with the columns `country` and `RII`",
+          "expected": 5.1851,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": 8.85168,
+              "feedback": "This is the ratio of both ends of the line. The line comes close to 0 at the top, so the task asks for the model on a log scale."
+            },
+            {
+              "value": 1.64579,
+              "feedback": "This is the coefficient on the log scale. exp() turns it into a ratio."
+            },
+            {
+              "value": 1.59398,
+              "feedback": "This is the slope index divided by the mean, another definition. Here, the ratio of both ends is asked for."
+            }
+          ]
+        },
+        {
+          "label": "RII for Italy",
+          "value": "countries[country == \"Italy\", RII]",
+          "needs": "a table `countries` with the columns `country` and `RII`",
+          "expected": 6.38811,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": 14.82919,
+              "feedback": "This is the ratio of both ends of the line. The line comes close to 0 at the top, so the task asks for the model on a log scale."
+            },
+            {
+              "value": 1.85444,
+              "feedback": "This is the coefficient on the log scale. exp() turns it into a ratio."
+            }
+          ]
+        }
+      ],
+      "explanation": "In points, the gap is more than three times as large in Germany: 13.1 against 4.0. As a ratio, Italy is a little ahead, 6.4 against 5.2. Bad health is far rarer in Italy, 2.3 against 8.2 per cent, so a small gap in points makes a large ratio.\n\nWith the ends of the line, the ratios would be 8.9 and 14.8. The line stands at 1.7 per cent at the top in Germany and at 0.3 in Italy, and such small denominators blow up the ratio. For Austria, France and Poland, the line even ends below 0. The slope index of a line is still usable for Germany and Italy, because both ends are possible shares.",
+      "claims": [
+        "C1",
+        "C6",
+        "C7"
       ]
     }
   ]

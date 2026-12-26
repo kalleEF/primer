@@ -327,6 +327,49 @@
       ]
     },
     {
+      "id": "Q17",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A survey from 2010 and one from 2020 are analysed in one Poisson model with a log scale. It contains the year (0 for 2010, 1 for 2020), the rank, and the product of both. The exponentiated coefficients are 2.0 for the rank and 1.5 for the product (95 per cent interval 1.1 to 2.0). What does the 1.5 say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The relative index in 2020 is 1.5 times the one in 2010: 3.0 against 2.0.",
+          "correct": true,
+          "feedback": "Yes. The product changes the slope in 2020. On a log scale, slopes add up, so ratios multiply: 2.0 × 1.5 = 3.0."
+        },
+        {
+          "id": "b",
+          "text": "The relative index in 2020 is 1.5, so inequality has become smaller.",
+          "correct": false,
+          "feedback": "The product alone is no index. It says how the index of 2010 changes, and 2.0 becomes 3.0."
+        },
+        {
+          "id": "c",
+          "text": "The outcome was 1.5 times as frequent in 2020 as in 2010.",
+          "correct": false,
+          "feedback": "The coefficient of the year describes how frequent the outcome is, at the top of the ranking. The product describes the gradient."
+        },
+        {
+          "id": "d",
+          "text": "The slope index has grown by 1.5 percentage points since 2010.",
+          "correct": false,
+          "feedback": "A log scale works with ratios. The change of the slope index comes from the product in a linear model."
+        }
+      ],
+      "hints": [
+        "Which year does the coefficient of the rank belong to, if the year is 0 for 2010?",
+        "What does the model add to the slope of the rank in 2020? On a log scale, adding means multiplying."
+      ],
+      "explanation": "With the product, each year has its own curve. The rank stands for the gradient in 2010, a relative index of 2.0. The product changes it for 2020: 2.0 × 1.5 = 3.0. The interval from 1.1 to 2.0 leaves out 1, the value for equal ratios, so chance is a poor explanation for the rise. Whether the gap in points has grown as well needs the linear model.",
+      "review": "explainer#trend",
+      "claims": [
+        "C59",
+        "C6"
+      ]
+    },
+    {
       "id": "Q9",
       "set": "core",
       "type": "choice",

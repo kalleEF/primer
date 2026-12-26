@@ -40,22 +40,6 @@ c(SII = SII_logistic, RII = RII_logistic, exp_b = exp_b)
 confint(svycontrast(ends, quote(`2` - `1`)), df = degf(design) - 1)
 exp(confint(svycontrast(ends, quote(log(`2` / `1`))), df = degf(design) - 1))
 
-## ---- young-and-old ----
-# Rank among people of the same age
-by_age[, rank := cumsum(share) - share / 2, by = age_group]
-
-# Mean and slope index of each age group. The mean of smoking can be left out of the numerator,
-# because the weighted distances of the ranks from 0.5 add up to 0.
-ages <- by_age[, .(
-  mean = sum(share * smoking),
-  SII = sum(share * (rank - 0.5) * smoking) / sum(share * (rank - 0.5)^2)
-), keyby = age_group]
-
-# Relative index as the ratio of both ends of the line: half of the slope index lies on each side
-# of the mean, and the bottom of the ranking is the numerator
-ages[, RII := (mean + SII / 2) / (mean - SII / 2)]
-ages
-
 ## ---- group-sizes ----
 # merge() joins two tables: here, every row with the smoking of an age group meets both possible
 # sizes of the same education group. This makes more rows than before, and allow.cartesian = TRUE
@@ -79,3 +63,41 @@ result <- exchange[, .(
 ), by = .(smoking_of, sizes_of)]
 result[, RII := (mean + SII / 2) / (mean - SII / 2)]
 result
+
+## ---- relative-difference ----
+# The same model on a log scale
+curve_ages <- svyglm(smoker ~ age_group * age_rank, design = both, family = quasipoisson())
+
+# Relative index of the older divided by the relative index of the younger adults, and its interval.
+# The product is the last of the four coefficients.
+ratio <- exp(coef(curve_ages)[[4]])
+ratio_interval <- exp(confint(curve_ages)[4, ])
+c(ratio = ratio, ratio_interval)
+
+## ---- two-countries ----
+# One row per country and level of education in both files
+health <- fread("data/eurostat_health.csv")
+sizes <- fread("data/eurostat_education.csv")
+
+# Join both files: look the size of each group up, and copy it from the table inside the brackets
+groups_eu <- copy(health)
+groups_eu[sizes, on = c("country", "education"), share := i.share]
+
+# The order runs from the highest to the lowest education, so rank 0 is the top
+groups_eu[, education := factor(education, levels = c("high", "medium", "low"))]
+setkey(groups_eu, country, education)
+
+# Sizes that add up to 1 in each country, and the rank: everyone in front plus half of the group
+groups_eu[, share := share / sum(share), by = country]
+groups_eu[, rank := cumsum(share) - share / 2, by = country]
+
+# Weighted mean and both indices, one country after the other. The slope of the line is the slope
+# index. exp() turns the coefficient on the log scale into a ratio.
+countries <- groups_eu[, .(
+  mean = sum(share * bad_health),
+  total = total[1],
+  SII = coef(lm(bad_health ~ rank, weights = share))[["rank"]],
+  RII = exp(coef(glm(bad_health ~ rank, weights = share, family = quasipoisson()))[["rank"]])
+), by = country]
+
+countries[country %in% c("Germany", "Italy")]

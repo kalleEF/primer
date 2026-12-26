@@ -31,7 +31,7 @@ logistic <- glm(smoker ~ rank, data = people, weights = unit, family = quasibino
 top <- plogis(coef(logistic)[[1]])
 bottom <- plogis(sum(coef(logistic)))
 
-# Task young-and-old: one line per age group, with ranks among people of the same age
+# Younger and older adults: one line per age group, with ranks among people of the same age
 young <- people[people$age < 45, ]
 old <- people[people$age >= 65, ]
 young_total <- tapply(young$sample_weight, young$level, sum)
@@ -65,26 +65,88 @@ old_new <- exchange_sizes(old, old_total, young_total)
 young_new <- exchange_sizes(young, young_total, old_total)
 rbind(old_with_sizes_of_young = old_new, young_with_sizes_of_old = young_new)
 
+# Task relative-difference: one curve per age group in base R. The relative index of the older
+# adults is divided by the one of the younger adults.
+young$unit <- young$sample_weight / mean(young$sample_weight)
+old$unit <- old$sample_weight / mean(old$sample_weight)
+strict <- glm.control(epsilon = 1e-12)
+
+# exp() of the difference between both slopes on the log scale is the ratio
+young_curve <- glm(smoker ~ rank, data = young, weights = unit, family = quasipoisson(),
+  control = strict)
+old_curve <- glm(smoker ~ rank, data = old, weights = unit, family = quasipoisson(),
+  control = strict)
+log_ratio <- coef(old_curve)[["rank"]] - coef(young_curve)[["rank"]]
+
+# The standard error by hand. Each person moves the coefficients a little: the residual times the
+# explanatory variables, divided by the information in the data. These influences are added up in
+# each sampled area. Their spread within the strata is the variance.
+influence <- function(data, curve) {
+  x <- cbind(1, data$rank)
+  expected <- fitted(curve)
+  information <- t(x) %*% (x * data$unit * expected)
+  (x * data$unit * (data$smoker - expected)) %*% solve(information)
+}
+
+# The influence of everybody on the difference: older minus younger adults
+moves <- rbind(
+  data.frame(old[, c("stratum", "cluster")], move = influence(old, old_curve)[, 2]),
+  data.frame(young[, c("stratum", "cluster")], move = -influence(young, young_curve)[, 2])
+)
+per_area <- aggregate(move ~ stratum + cluster, data = moves, FUN = sum)
+variance <- sum(tapply(per_area$move, per_area$stratum, function(m) length(m) * var(m)))
+
+# 62 areas minus 29 strata are 33, and the model has three coefficients besides the intercept
+upper_limit <- exp(log_ratio + qt(0.975, df = 30) * sqrt(variance))
+
+# Task two-countries: the slope index with the formula of the explainer, and the relative index as
+# the solution of the two equations of a Poisson model
+two_countries <- function(country) {
+  # Both files
+  health <- read.csv("data/eurostat_health.csv")
+  sizes <- read.csv("data/eurostat_education.csv")
+
+  # Values and sizes from the highest to the lowest education
+  order <- c("high", "medium", "low")
+  y <- health$bad_health[health$country == country][match(order,
+    health$education[health$country == country])]
+  p <- sizes$share[sizes$country == country][match(order,
+    sizes$education[sizes$country == country])]
+
+  # Sizes that add up to 1, and the ranks
+  p <- p / sum(p)
+  x <- c(p[1] / 2, p[1] + p[2] / 2, 1 - p[3] / 2)
+
+  # For a slope b, the intercept follows from the mean. The right slope makes the residuals
+  # independent of the ranks.
+  gap <- function(b) sum(p * x * (y - exp(b * x) * sum(p * y) / sum(p * exp(b * x))))
+  c(SII = sum(p * (x - 0.5) * y) / sum(p * (x - 0.5)^2),
+    RII = exp(uniroot(gap, c(0, 10), tol = 1e-12)$root))
+}
+germany <- two_countries("Germany")
+italy <- two_countries("Italy")
+
 # All values in the order of the tasks. A line has its ends at the intercept (rank 0) and at the
 # sum of both coefficients (rank 1).
 results <- data.table(
-  task = c("women", "women", "logistic", "logistic", rep("young-and-old", 4),
-    rep("group-sizes", 4)),
+  task = c("women", "women", "logistic", "logistic", rep("group-sizes", 4),
+     rep("relative-difference", 2), rep("two-countries", 4)),
 
   # Names of the checks, as in tasks.json
   check = c("Rank of women with a high school diploma", "SII for women",
     "SII from the logistic model", "RII from the logistic model",
-    "SII, 25 to 44", "SII, 65 and older", "RII, 25 to 44", "RII, 65 and older",
     "RII of the older adults with the sizes of the younger",
     "RII of the younger adults with the sizes of the older",
     "SII of the older adults with the sizes of the younger",
-    "SII of the younger adults with the sizes of the older"),
+    "SII of the younger adults with the sizes of the older",
+    "Ratio of the two relative indices", "Upper limit of the interval",
+    "SII for Germany", "SII for Italy", "RII for Germany", "RII for Italy"),
 
   # Ranks, slopes, and ratios of the ends
   value = c(women_ranks[3], coef(women_line)[["rank"]], bottom - top, bottom / top,
-    young_line[["rank"]], old_line[["rank"]], sum(young_line) / young_line[[1]],
-    sum(old_line) / old_line[[1]], old_new[["RII"]], young_new[["RII"]], old_new[["SII"]],
-    young_new[["SII"]])
+    old_new[["RII"]], young_new[["RII"]], old_new[["SII"]],
+    young_new[["SII"]], exp(log_ratio), upper_limit, germany[["SII"]], italy[["SII"]],
+    germany[["RII"]], italy[["RII"]])
 )
 results
 

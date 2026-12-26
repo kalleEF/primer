@@ -19,6 +19,10 @@ The difference and the ratio of the outer groups leave out the two groups in the
 
 ## From groups to ranks {#rank}
 
+:::skip
+Skip this section if you can give the ranks of three education groups that hold 50, 30 and 20 per cent of the people.
+:::
+
 Imagine all adults in one line, from the highest to the lowest education. [Each group covers a stretch that is as wide as its share of the population. Its **rank** is the middle of this stretch, on a scale from 0 to 1.]{C2}
 
 $$\text{rank} = \text{share of people in front} + \tfrac{1}{2} \cdot \text{own share}$$
@@ -157,6 +161,10 @@ svypredmeans(model, ~rank, predictat = c(0, 1))
 
 ## Reading a trend {#trend}
 
+:::skip
+Skip this section if you can explain how the slope index can fall while the relative index rises.
+:::
+
 Back to the two surveys. In the second one, the line runs from 2.5 to 30.5 per cent and the curve from 6.0 to 35.8.
 
 | | First survey | Second survey |
@@ -168,6 +176,8 @@ Back to the two surveys. In the second one, the line runs from 2.5 to 30.5 per c
 Absolute inequality has shrunk, relative inequality has grown. In points, the share fell most in the lowest group: by 9, against 6 in the highest. In per cent, it fell most in the highest group: by a half, against a quarter in the lowest. The line now starts close to 0, so its ratio reacts to every tenth of a point. The ratio of the log scale is steadier, although the curve misses the four shares by up to 1.7 points.
 
 [When an outcome becomes rarer, the difference can shrink while the ratio rises. When it becomes more frequent, the difference can grow while the ratio falls. Both are right, because they describe two sides of the same change.]{C13} [The choice between them contains a value judgement. For Barros and Victora, a ratio gives an idea of how unfair a situation is, and a difference shows how much effort it takes to close the gap.]{C15} [Report both views, and say how they moved together.]{C14} [On a logarithmic axis, 2 and 0.5 lie equally far from 1, so draw ratios there.]{C50}
+
+**Is a change larger than chance?** Two samples give two indices, and these nearly always differ. [Studies put both years into one model and add the product of year and rank, an interaction.]{C59} In the linear model, its coefficient is the difference between the two slope indices. On a log scale, its exponent is the ratio of the two relative indices. The interval of this number answers the question, and the practice shows how to get it.
 
 :::check
 An outcome falls by 30 per cent in every group. What happens to both indices?
@@ -199,13 +209,21 @@ Look at the groups before you look at the index. [If only the lowest group lags 
 
 [Groups near the ends of the ranking have most influence on the line]{C52}, so even a small one counts. Suppose the lowest of four groups holds 5 per cent of the people, and its share of smokers is 24 points higher than in the other three, which are equally large. This small group alone gives an SII of 7.6 points. With four equal groups, the same distance would give 28.8, so the index hides how far behind a small group is.
 
-:::formal Relation to the concentration index (optional)
-[The concentration index $C$ contains the third definition of the RII: with the variance $\sigma_x^2$ of the ranks and the mean $\mu$ of the outcome,]{C19}
+## Its sister, the concentration index {#concentration-index}
 
-$$C = 2\,\sigma_x^2 \cdot \frac{\text{SII}}{\mu}$$
+[Economists often prefer the concentration index C]{C57}, so you will meet both in reports. C asks how strongly an outcome is concentrated at one end of the ranking. [In 2024, these shares of people in Germany aged 16 or older rated their health as bad or very bad:]{C60}
 
-In the first survey, the ranks 0.125, 0.375, 0.625 and 0.875 have the variance 0.0781, so $C$ = 2 × 0.0781 × 1.33 = 0.21. Ranked from the worst off, as is usual for $C$, the sign is negative: −0.21. If everybody has a rank of their own, the variance is $\tfrac{1}{12}$, and $C$ is one sixth of SII ÷ mean.
-:::
+| Income fifth | Richest | 2nd | 3rd | 4th | Poorest | Mean |
+| :-- | --: | --: | --: | --: | --: | --: |
+| Rank | 0.1 | 0.3 | 0.5 | 0.7 | 0.9 | |
+| Bad or very bad health, % | 4.2 | 6.9 | 10.0 | 13.5 | 19.8 | 10.9 |
+
+- [The SII is 18.9 points:]{C61} along the line, bad health is 18.9 points more frequent at the bottom of the income ranking than at the top.
+- [C is −0.28:]{C61} bad health is concentrated among people with low incomes.
+
+[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean:]{C19} 2 × 0.08 × 18.9 ÷ 10.9 = 0.28. So C is a relative measure and belongs to the third definition of the RII.
+
+The signs differ because the ranking starts at different ends. [For C, it is usual to begin with the worst off]{C3}, and an outcome that is more frequent among them gets a negative value. With this ranking, the SII would be −18.9 points as well.
 
 ## In short {#summary}
 

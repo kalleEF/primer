@@ -3,7 +3,9 @@ title: "Slope and relative index of inequality in practice"
 output: html_document
 ---
 
-How large is the gap in smoking along the education ranking in the United States, and is it larger among younger or among older adults? The practice takes about 45 minutes, without the script for your own data.
+How large is the gap in smoking along the education ranking in the United States, and is it larger among younger or among older adults? And is the gap in bad health larger in Germany or in Italy? The practice takes about 70 minutes, without the script for your own data. A good place for a break is before "Younger and older adults", after 40 minutes.
+
+The survey comes from the United States, because everybody may use its file with single persons. The last task turns to Europe with published numbers.
 
 ::: check
 From memory: what does the rank of a group consist of, and where on the line do you find both indices?
@@ -37,9 +39,15 @@ people <- fread("data/nhanes.csv")
 people
 ```
 
-## The groups first {#groups}
+## Reading data.table {#grammar}
+
+::: skip
+Skip this section if you can say what `.N`, `:=` and `keyby` do.
+:::
 
 The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups. `.()` collects results in a new table, `.N` is the number of rows, `:=` adds a column to an existing table, and `keyby` is `by` with sorting.
+
+## The groups first {#groups}
 
 ```{r groups}
 # Keep everyone with both answers. An unknown education is an empty text.
@@ -274,9 +282,9 @@ by_age[, .(age_group, education, share, smoking)]
 
 In every education group, fewer of the older people smoke. They also have less education: 24 per cent have a college degree, against 34 per cent of the younger adults. Both can change the indices.
 
-```{r young-and-old, exercise=TRUE, eval=FALSE}
-# Rank among people of the same age. The blank takes the formula, a comma and the grouping.
-by_age[, rank := ____]
+```{r both-ages}
+# Rank among people of the same age: by = age_group starts the count again in each age group
+by_age[, rank := cumsum(share) - share / 2, by = age_group]
 
 # Mean and slope index of each age group. The mean of smoking can be left out of the numerator,
 # because the weighted distances of the ranks from 0.5 add up to 0.
@@ -285,12 +293,15 @@ ages <- by_age[, .(
   SII = sum(share * (rank - 0.5) * smoking) / sum(share * (rank - 0.5)^2)
 ), keyby = age_group]
 
-# Relative index as the ratio of both ends of the line
-ages[, RII := ____]
+# Relative index as the ratio of both ends of the line. Half of the slope index lies on each side
+# of the mean.
+ages[, RII := (mean + SII / 2) / (mean - SII / 2)]
 ages
 ```
 
-Do the sizes of the education groups explain why your two ratios differ? For a fair comparison, both age groups need the same sizes: those of the younger or those of the older adults. Try both. Predict first: will the younger adults have the larger ratio each time?
+The slope index is 38.2 points among the younger and 11.7 points among the older adults, and the ratio of both ends 8.7 and 5.4. Both lines come close to zero at the top of the ranking (4.9 and 2.7 per cent), so the ratios are uncertain.
+
+Do the sizes of the education groups explain why the two ratios differ? For a fair comparison, both age groups need the same sizes: those of the younger or those of the older adults. Try both. Predict first: will the younger adults have the larger ratio each time?
 
 ```{r group-sizes, exercise=TRUE, eval=FALSE}
 # merge() joins two tables: here, every row with the smoking of an age group meets both possible
@@ -320,8 +331,7 @@ result
 The ratios of the line come without intervals. For an age group, these need three steps: ranks among people of the same age, the design with everybody, and `subset()`.
 
 ```{r intervals-by-age}
-# Ranks within each age group, copied to the people. The columns in on have to agree.
-by_age[, rank := cumsum(share) - share / 2, by = age_group]
+# Copy the ranks within each age group to the people. The columns in on have to agree.
 adults[by_age, on = c("age_group", "education"), age_rank := i.rank]
 
 # The design again, because it does not know the new column yet
@@ -337,15 +347,76 @@ exp(c(RII = coef(younger)[["age_rank"]], confint(younger)["age_rank", ]))
 exp(c(RII = coef(older)[["age_rank"]], confint(older)["age_rank", ]))
 ```
 
+## Is the difference real? {#difference}
+
+Two intervals side by side do not say whether two gaps differ. The question is about the difference, so the difference needs an interval of its own. [Studies put both groups into one model and add the product of group and rank, an interaction.]{.C59}
+
+```{r difference}
+# People of both age groups. This design knows the ranks within each age group.
+both <- subset(design, !is.na(age_group))
+
+# group * rank gives each age group a line with its own start and its own slope
+line_ages <- svyglm(smoker ~ age_group * age_rank, design = both)
+coef(line_ages)
+
+# The last coefficient is the product. It says how much the slope changes from the younger to the
+# older adults. In percentage points, with its interval:
+100 * c(difference = coef(line_ages)[[4]], confint(line_ages)[4, ])
+```
+
+[The slope index is 26.5 points smaller from 65 on than at the ages 25 to 44, with an interval from 18.7 to 34.3.]{.C62} Zero lies far away, so chance is a poor explanation.
+
+And the relative index? On a log scale, the coefficient of the product is a difference of logarithms. Its exponent is therefore a ratio: the relative index of the older adults divided by the one of the younger adults. Which value of this ratio means "no difference"?
+
+```{r relative-difference, exercise=TRUE, eval=FALSE}
+# The same model on a log scale
+curve_ages <- svyglm(____, design = both, family = quasipoisson())
+
+# Relative index of the older divided by the relative index of the younger adults, and its interval
+ratio <- ____
+ratio_interval <- ____
+c(ratio = ratio, ratio_interval)
+```
+
 ::: check
 A headline says: "Inequality in smoking is largest among young adults." Write a short paragraph for a report: on the absolute gap, on the relative gap, and on the sizes of the groups.
 +++
-A possible answer: "In percentage points, the gap between the bottom and the top of the education ranking is about three times as large at the ages 25 to 44 as from 65 on (38 against 12 points). With the same group sizes in both age groups, those of the younger or those of the older adults, it is still more than twice as large. Smoking is also almost three times as frequent among the younger adults (24 against 8 per cent). [The relative index on a log scale is 5.0 (95 per cent interval 3.7 to 6.8) and 4.1 (2.4 to 6.9)]{.C42}, and which of the two is larger depends on the sizes of the education groups. So the data do not show for whom relative inequality is larger." This compares two age groups at one time.
+A possible answer: "In percentage points, the gap between the bottom and the top of the education ranking is about three times as large at the ages 25 to 44 as from 65 on: 38 against 12 points, a difference of 26.5 points (95 per cent interval 18.7 to 34.3). With the same group sizes in both age groups, it is still more than twice as large. Smoking is also almost three times as frequent among the younger adults (24 against 8 per cent). [The relative index on a log scale is 5.0 (3.7 to 6.8) and 4.1 (2.4 to 6.9)]{.C42}. The interval of their ratio contains 1, and which of the two is larger depends on the sizes of the education groups. So the data leave open for whom relative inequality is larger." This compares two age groups at one time.
+:::
+
+## Germany and Italy {#countries}
+
+[Eurostat publishes how many people aged 25 to 64 rate their health as bad or very bad, by education]{.C60}, and [in another table how many people have a low, medium or high education]{.C63}. Two files hold the numbers of seven countries for 2024, in per cent. In `eurostat_health.csv`, `total` is the published value for everybody.
+
+Is the gap larger in Germany or in Italy? Write the code yourself. Bad health is rare at the top of the ranking, so take the line for the slope index and a model on a log scale for the relative index.
+
+```{r two-countries, exercise=TRUE, eval=FALSE}
+# One row per country and level of education in both files
+health <- fread("data/eurostat_health.csv")
+sizes <- fread("data/eurostat_education.csv")
+
+# Build a table `countries` with one row per country and these columns:
+#   country  as in the files
+#   mean     weighted with the sizes of the groups. Compare it with total.
+#   SII      slope index in percentage points, from the line
+#   RII      relative index from the model on a log scale, a ratio
+# lm() and glm() take a table of groups if you add weights = the sizes.
+____
+
+countries[country %in% c("Germany", "Italy")]
+```
+
+::: check
+Answer the question in two or three sentences, as in a report. Then look at all seven countries: for which of them do the two files not fit together well, and what do these numbers leave open?
++++
+A possible answer: "In 2024, bad health was more frequent in Germany than in Italy among people aged 25 to 64 (8.2 against 2.3 per cent). The gap between the bottom and the top of the education ranking is about 13 percentage points in Germany and 4 points in Italy. Relative to the level, the gap is similar or a little larger in Italy (relative index 6.4 against 5.2)."
+
+In the Netherlands, the weighted mean is 6.2 per cent and the published value 5.7. The two surveys seem to see the education groups in different sizes, so treat this country with care. The numbers have no intervals, so chance stays open. [Culture can also influence how people answer such a question.]{.C64}
 :::
 
 ## Your own data {#own-data}
 
-The script calculates both indices for any table with one row per person, ordered groups and a yes/no outcome. It ends with what a report needs: the table of the groups with their sizes, the slope index and the relative index with intervals, and a look at the ends of all three models. A condition at `chosen` selects one year, one country or a subgroup. To compare two of them, run the script for each, and compare the sizes of the groups first.
+The script calculates both indices for any table with one row per person, ordered groups and a yes/no outcome. It ends with what a report needs: the table of the groups with their sizes, the slope index and the relative index with intervals, and a look at the ends of all three models. A condition at `chosen` selects one year, one country or a subgroup. With a column at `my_compare`, such as the year or sex, the script also tests whether the gaps of two groups differ. Compare the sizes of the groups first.
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.width=7, fig.height=4.6, fig.alt="Shares of the outcome in the groups as bars as wide as the groups, with the fitted line and the dashed curve of the model on a log scale."}
 # Tables, and regression models for complex samples
@@ -364,6 +435,9 @@ my_cluster <- "cluster"
 # Further variables for both models, for example c("age", "sex"). NULL means none.
 my_adjust <- NULL
 
+# Two groups or two years whose gaps you want to compare: the name of the column, or NULL
+my_compare <- "sex"
+
 # Your groups from the top (rank 0) to the bottom (rank 1), written as in the file
 my_order <- c("college degree", "some college", "high school", "grades 9 to 11", "grade 8 or less")
 
@@ -375,13 +449,14 @@ own <- fread(my_file)
 own[, chosen := TRUE]
 
 # The script uses these names itself, so a variable in my_adjust needs another one
-reserved <- c("chosen", "group", "outcome", "weight", "stratum", "cluster", "complete", "rank")
+reserved <- c("chosen", "group", "outcome", "weight", "stratum", "cluster", "complete", "rank",
+  "compare", "own_rank")
 stopifnot("Rename a variable in my_adjust, see reserved" = !any(my_adjust %in% reserved))
 stopifnot("The condition at chosen selects nobody" = any(own$chosen, na.rm = TRUE))
 
 # Keep the columns named above and give the first ones short names. c() leaves out every NULL.
 my_columns <- c(group = my_group, outcome = my_outcome, weight = my_weight, stratum = my_stratum,
-  cluster = my_cluster)
+  cluster = my_cluster, compare = my_compare)
 own <- own[, c("chosen", my_columns, my_adjust), with = FALSE]
 setnames(own, c("chosen", names(my_columns), my_adjust))
 
@@ -412,7 +487,8 @@ stopifnot("Nobody in the data has the outcome" = any(own$outcome == 1, na.rm = T
 # analysis: chosen, and without a missing value.
 colSums(is.na(own))
 own <- own[weight > 0]
-own[, complete := chosen %in% TRUE & complete.cases(own)]
+needed <- c("group", "outcome", "stratum", "cluster", my_adjust)
+own[, complete := chosen %in% TRUE & complete.cases(.SD), .SDcols = needed]
 
 # Table of the groups: number of people, share of the population, rank, share of the outcome
 groups <- own[complete == TRUE, .(
@@ -481,4 +557,37 @@ points(groups$rank, 100 * groups$value, pch = 19)
 text(groups$rank, 0.04 * highest, seq_len(nrow(groups)))
 legend(if (b_line[[2]] > 0) "topleft" else "topright", c("Line", "Log scale"), lwd = 2,
   lty = c(1, 2), bty = "n")
+
+# Do the gaps of two groups differ? copy() leaves the table of the models above untouched.
+if (!is.null(my_compare)) {
+  # The first two groups in the order of the alphabet, or the first two years
+  pair <- sort(unique(own[complete == TRUE & !compare %in% c(NA, ""), compare]))[1:2]
+  two <- copy(own)[, compare := factor(compare, levels = pair)]
+
+  # Everybody gets a rank among people of the same group
+  sizes <- two[complete == TRUE & !is.na(compare), .(weight_sum = sum(weight)),
+    keyby = .(compare, group)]
+  sizes[, share := weight_sum / sum(weight_sum), by = compare]
+  sizes[, own_rank := cumsum(share) - share / 2, by = compare]
+  two[sizes, on = c("compare", "group"), own_rank := i.own_rank]
+
+  # The sizes of the groups side by side, because they influence both indices
+  print(dcast(sizes, group ~ compare, value.var = "share"))
+
+  # One model for both groups. The product compare * own_rank gives each group its own gradient.
+  two_groups <- subset(svydesign(ids = ~cluster, strata = ~stratum, weights = ~weight,
+    data = two, nest = TRUE), complete & !is.na(compare))
+  product_formula <- reformulate(c(my_adjust, "compare * own_rank"), response = "outcome")
+  line_both <- svyglm(product_formula, design = two_groups)
+  curve_both <- svyglm(product_formula, design = two_groups, family = quasipoisson())
+
+  # The product is the last coefficient: second group minus first group in percentage points, and
+  # relative index of the second group divided by the one of the first
+  last <- length(coef(line_both))
+  print(pair)
+  print(rbind(
+    SII_difference = 100 * c(estimate = coef(line_both)[[last]], confint(line_both)[last, ]),
+    RII_ratio = exp(c(estimate = coef(curve_both)[[last]], confint(curve_both)[last, ]))
+  ))
+}
 ```
