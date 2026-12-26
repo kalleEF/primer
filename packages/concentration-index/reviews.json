@@ -4,438 +4,438 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "5513583768c507dba9a75a8335633308862a239903e80823d6c427f6972390f8",
-      "approach": "I read changes.diff, my open finding with its answer, and the two changed comment lines in their place, in the window and on the printed page. Only sheet.md has changed; I compared the package with the last round to be sure. I ran the lines with the test of the package and with two tables that my finding was about: a ranking by deprivation, turned as the comment now asks, and the education table with the sizes of its groups.",
-      "verdict": "My last finding is settled: the comment gives the direction of the ranking and says what the weight of a group is. With both, a deprivation score leads to the right sign (−0.22) and the education table to its −0.22. Nothing on the sheet is wrong or misleading for me, so I approve the version.",
-      "approved": true
+      "content": "c595ab3a20cf83f9ebc1daf675d5b77418394f988d16a218cb94aa203199202b",
+      "approach": "Worked in the learner's order: goals and prerequisites, explainer with its 7 check questions answered before reading on, the toy example played in headless Chrome (4 predictions, all right; challenges and figure read), the case with its 5 checks, all 18 quiz questions answered before the key (all 14 choice and number answers agreed), the 4 practice tasks solved in R before reading solutions and hints, then every practice chunk and the own-data script run, and the sheet read and its interval instruction tried in R. Only then read the changes and earlier ratings.",
+      "verdict": "The core teaching works: one running example, honest predictions, a case with real judgements, and every number I recalculated agreed. I do not approve it, because the cheat sheet's instruction for confidence intervals, followed literally, returns a standard error of 0 without any warning, and because one new skip note leaves a later check without its data. Both are small to repair; the other findings are about any-start reading, density and length.",
+      "approved": false
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "5513583768c507dba9a75a8335633308862a239903e80823d6c427f6972390f8",
-      "approach": "Third round, limited to the changes and to my one open finding. I read the two changed comment lines in their place, compared the direction of the ranking and the meaning of the weight with the explainer, the practice and tutor.md, and looked at the printed page. In a copy, I ran the test of the section (six values) and the lines with the table on education of the explainer, with three different sets of weights.",
-      "verdict": "The open finding is solved. The first comment now says which end of the ranking low numbers stand for and that the weight is the sample weight, the size of the group or 1. With this comment, a learner gets the -0.22 of the explainer from the table on education. The change contradicts nothing in the primer, and I have no new finding.",
-      "approved": true
+      "content": "c595ab3a20cf83f9ebc1daf675d5b77418394f988d16a218cb94aa203199202b",
+      "approach": "Read package.json, explainer.md, case.md, all 18 quiz questions with options, typical slips, hints and feedback (quiz-key.md), sheet.md, tutor.md, practice.Rmd, the 4 tasks in tasks.json, solutions.R, data.json and the 3 neighbour cheat sheets. Recalculated the quiz numbers and worked examples by hand. Ran the practice with the solutions inserted, toy.R, and the own-data script in its default form and 2 variants, all without error. Played the toy in a headless browser through its 4 experiments, opened the challenge tab and checked a 380 px window. Checked the tasks' expected values against the printed output. Only then read earlier-ratings.json and changes.diff and looked again at the changed passages (level, slope index section, skip notes, jackknife, Eurostat task). Sources were not compared, as another role does that.",
+      "verdict": "The calculations, the toy example, the feedback on typical slips and the code are strong, and I found no numerical error that would mislead. The package now addresses a learner who has never met the index, but the practice still opens by asking for the steps from memory and never says what the concentration index or the curve is, so the wish that the practice stands on its own is not met. A short opening box would remove this; the other points are minor.",
+      "approved": false
     },
     {
       "id": "method",
       "independent": true,
-      "completed": "2026-12-26",
-      "content": "5513583768c507dba9a75a8335633308862a239903e80823d6c427f6972390f8",
-      "approach": "One finding of mine was open, and the two lines of the first comment in R have changed. I read changes.diff and both lines in their place, compared the package with the last round (no other file differs), and ran the lines with their test in a copy: six values, equal to rineq to ten digits. Then I followed the new comment as a reader would, with three tables: the education table of the explainer with shares and with numbers of people as weights, and the 400 districts of the package on area deprivation with the score turned round. I also looked at the printed page.",
-      "verdict": "The finding is solved: the comment now says which end of the ranking has the low numbers and what the weight of a group is. Whoever follows it gets the right result in both cases that went wrong before. No line of the calculation has changed, and I found nothing that is wrong or misleading. I approve the package.",
-      "approved": true
+      "completed": "2026-12-27",
+      "content": "c595ab3a20cf83f9ebc1daf675d5b77418394f988d16a218cb94aa203199202b",
+      "approach": "I solved the 18 questions before I opened the key: all 14 closed answers agree with it. I compared the 17 new or changed statements with their sources and 38 of the 65 others again (C4, C5, C7 to C10, C12, C16 to C20, C22 to C24, C26 to C28, C34, C43, C45, C49, C53, C57 to C61, C64 to C67, C69, C70, C73, C75 to C77). I ran toy.R, the 14 steps of the practice with the four solutions in one empty session, the script for own data alone and on ten other tables, second_route.R, and the lines of the sheet between the two sections of its test, on 17 other tables and in six forms as a function for intervals. I repeated all results with own code in Python and R, including the jackknife, and made the 38 typical slips of the quiz and the 33 of the tasks again from their descriptions. The rules on web access changed while I worked. Until then I had opened S22, S23, S24, the page of S25 and the data browser of Eurostat with its description. After that I used the texts in sources/ only, because the results of WebSearch showed titles and no passages. No browser was available for the toy example at that point, so I played it in Node with the page's own scripts and a stand-in for the document. I read changes.diff and the earlier ratings last.",
+      "verdict": "I do not approve version 1.4.0 yet. The results of the practice, the quiz key, the toy example and the case are right, but the only instruction for intervals on the cheat sheet leads to a standard error of 0 or to a wrong index (serious), and some new sentences say more than their source or the learner's own table allows. The repairs are short, and the findings name wording or code that I have tested. For the next round, an extract of S9 with Table 3.1 and Annex Table 3.A.4 in sources/ would let a reviewer without web access read C32 at its place. For the other roles: the practice uses the rule of 75 without explaining it, which a learner who starts there will miss.",
+      "approved": false
     }
   ],
   "ratings": [
     {
       "artifact": "explainer",
       "criterion": "clarity",
-      "rating": 4,
-      "reason": "Raised from 3, because the three places that had kept the rating there are solved. The point on Ataguba now says that E and W can hide that a service reaches 'poorer and poorer people', and its example shows this: while the service spreads through the richer half, E rises, and W stays at 1. The pointer names 'the table of the versions', where the column with the largest sizes stands. The advice to compare only the same groups has its reason again. I read the whole page once more, recalculated the checks that contain numbers, and had to read nothing twice. The formula of E stands in one place, with the width for shares and for per cent, and both give 0.320. The numbers of the running example can all be recalculated from its first table. I would show the page to colleagues as it is."
+      "rating": 3,
+      "reason": "Each symbol of the formula is explained under it, the first country is calculated in four numbered steps, and the curve figure names both axes. I recalculated all checks and the slope-index line (0.28). One second reading remained in the expert list (the Ataguba point), and 'relative index' as a name for C collides with the relative index of inequality of the released package."
     },
     {
       "artifact": "toy",
       "criterion": "clarity",
-      "rating": 4,
-      "reason": "Raised from 3, because the step that the reader had to find alone is now written out: before the campaign, 2.3 times as many of the poorest as of the richest fifth went without the service, afterwards five times as many, although both gaps are 40 points. I played the four experiments, the three challenges and both ways of counting in Chrome, on a wide and on a narrow screen. Text and figure agree (0.114 + 0.267 = 0.381, −0.133 and −0.047, 0.960 and 1.000). As soon as I moved a bar, the case was called 'Your setting' in the key, above the figure, at the curve and in the table. Counting the other side kept the names, and 'Back to the experiment' brought them back. Both diagrams name their axes and units, values that would give an answer away stay hidden, and a line beside the buttons names the solved challenges. I would show the page to colleagues as it is."
+      "rating": 3,
+      "reason": "Both figures name axes and units, the table explains each quantity, and predictions hide the values that would give them away (seen in Chrome). One sentence in the result of experiment 3, on a group served in part and users spread evenly within it, needed a second reading."
     },
     {
       "artifact": "case",
       "criterion": "clarity",
-      "rating": 4,
-      "reason": "Raised from 3, because the one sentence that was missing is exact now: 'so the choice does not change the ranking'. I read the case from beginning to end and recalculated its answers: 0.027 and 0.076, 1.76 and 4.16 points, 0.039 and 0.150, −0.069 and −0.010, and for smoking −0.045 and −0.040. Each table says what was counted, among whom and in which unit, the text says which numbers are adjusted for need, and each step from a published number to a judgement is written out. The pointer to experiment 1 of the toy example is right, because the ranking turns round there in the same way. I had to read nothing twice and would show the case to colleagues as it is."
+      "rating": 3,
+      "reason": "Each table states what is counted and each calculation can be followed (1.76/64.6, 4.16/55, GCI/0.64). One claim cannot be checked on the page: the intervals of Germany and Poland are said not to overlap, but no interval is shown for them."
     },
     {
       "artifact": "quiz",
       "criterion": "clarity",
       "rating": 4,
-      "reason": "The earlier round worked out the choice and number questions before opening the key and confirmed each of the 38 typical wrong values. In this round I derived the two changed answers from the questions and the explainer before opening it. In Q3, the area under the curve is 0.64, so C is −0.28, as in the key. The new option −0.14 is the area between curve and diagonal, and its reply says that C is twice this area; the reply on 0.17 now begins with the sign. Q9 is new. I chose both, the ranking and the outcome, and this is the only answer that can be defended: names of regions have no order, and the codes 1 to 5 have no true zero. The reply with the codes 11 to 15 is right, because the weighted average stays and the mean grows. Its other replies begin with the half that is right. The number questions state the decimals, and figures and tables carry their units."
+      "reason": "All 18 prompts could be answered at the first reading: decimals are stated, the Q3 curve labels both axes and each point, and the scale of the Indonesian indices (times 100) is given. My 14 choice and number answers agreed with the key, and each typical slip I checked matched its reply."
     },
     {
       "artifact": "practice",
       "criterion": "clarity",
-      "rating": 4,
-      "reason": "Raised from 3, because the one gap is closed. After the guess on the order of the rows, the text gives the reason: smokers who come first count as poorer than others with the same income. Together with the printed values, −0.262 and −0.203, this explains the result and shows what to look for in one's own data. The rest holds as the earlier rounds found it, because no code has changed: the numbers in the text agree with the printed output, comments say what each step of the code does, and the model report on women and men does what its question asks. The three views now have the same names in the task and in its explanation. I would show the practice to colleagues as it is."
+      "rating": 3,
+      "reason": "Code and comments run from top to bottom without error and the printed numbers match the text. Two places are weaker: the report on women and men asks for outer groups that no earlier output shows, and the printed table of standard errors shows 0.00 for the non-smokers because of rounding."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
-      "rating": 4,
-      "reason": "Raised from 3, because the one gap is closed. 'Low numbers = worse off' and 'group size or 1' now stand where I adapt the lines to my own table, so neither a deprivation score nor a table of groups can go wrong without my noticing. The rest holds as I found it in the last round. 'Choose the version that ignores a change that you call neutral' leads through the table of the versions, I could confirm each of its cells by calculation, and the largest size shows what W is good for. The rank is explained in one line, the names RCI, ACI, CIc and CIw lead to reports and to rineq, and the mistakes say what to do with two places. The model text gives the reason for the version, the weights, the missing adjustment and the method of the intervals, and the last comments say where the jackknife stands. I can get from the question to a justified version and a text without opening the primer, which was my condition for a 4. I would show this sheet to colleagues."
+      "rating": 2,
+      "reason": "Question, formula, version table and point estimates in R can be used as they stand. The interval instruction in 'In R' cannot: design is never defined, the survey and data.table packages are never loaded, and putting 'these lines' into f(w, data) as told returns standard errors of exactly 0, which I reproduced with the practice data."
     },
     {
       "artifact": "explainer",
       "criterion": "level",
-      "rating": 3,
-      "reason": "It asks for what I have, a weighted average, a covariance and a share as a mean, and repeats none of them at length. The new ideas come one after the other: curve, weights, size, relative and absolute, ceiling, the other side, versions, views. All of them use the same invented country, so no new numbers have to be learnt on the way. The proofs wait in closed boxes and need no more than sums and fractions. The load still rises sharply at one place: between the table of views and the choice of a version stand five positions of experts in about 190 words, followed by the conditions for the use of the index in about 100. The point on Ataguba is easier than it was, because it begins with what the weakness is and its example now fits. Five positions are still more than one can keep in mind at once, and neither the check questions nor the quiz need them all. That is why I give no 4."
+      "rating": 2,
+      "reason": "One new idea at a time, built on shares and means, with boxes for proofs. The new skip note on 'Calculating it by hand' hides the only table of the first country's five shares and its mean of 40, which the later check on the unscreened needs; with 'Relative and absolute' skipped as well, that check cannot be answered from what was read."
     },
     {
       "artifact": "toy",
       "criterion": "level",
       "rating": 3,
-      "reason": "The shares are round numbers, so I could work out each result before I clicked, and each experiment isolates one idea: who is counted, equal gains, the ceiling, and a zero that hides differences. The later ones build on the earlier ones, because the sum behind W needs the index of the non-users. The three open tasks lead from an index back to the shares, which is harder, and accept many solutions; mine were 10 to 30, 1 to 9 and 30 to 70 per cent. The answer to the second experiment is the one place with too much at a time: it explains the rise of W as a sum, then through mean × (1 − mean), and adds the dispute about it. One explanation would be enough here, so it is a 3."
+      "reason": "Round invented numbers, one idea per experiment (who is counted, equal gains, ceiling, crossing curve) and three open goals that build on them. Nothing needs more than the explainer gives; only experiment 2 carries three explanations at once."
     },
     {
       "artifact": "case",
       "criterion": "level",
       "rating": 3,
-      "reason": "The calculations are those of the explainer with real numbers, so the new part is the judgement, and this is what a case should add. The help is withdrawn step by step: a worked index, the same index alone, a change of view, limits and rounding, a judgement about one word, and an unknown sentence with three questions. Reading an interval is among the prerequisites, and the adjustment for need is named without its method, which has a package of its own. The question on chance and rounding is the heaviest, with eight divisions and a range of values in one go. With the limits for the screened alone it would teach the same in half the time, so I stay at 3."
+      "reason": "The help is withdrawn step by step, from a worked index for Germany to an invented sentence with no numbers prepared. Adjustment for need is named and left out, which suits this learner."
     },
     {
       "artifact": "quiz",
       "criterion": "level",
       "rating": 3,
-      "reason": "The core questions start with the reading of a value, go on to calculations for five groups, four people and two areas, and end with two written tasks from work. None needs knowledge from outside the package, and round numbers keep the arithmetic light. The difficulty lies where it should: Q7 does not name the version that is needed, and Q10 and Q11 ask for a choice and for a test. The changes help. Q3 now tests the size as well as the sign, because −0.14 has the right sign and half the size. Q9 is new and asks whether the index fits the data at all, which goal 3 now promises; one has to find two problems, and two tempting options see only one of them. The later set changes the context and adds a real step in Q16, the coverage behind two published indices. For a 4 I still miss groups of unequal size in the core set, although tables by education usually have them, and Q6 and Q8 ask for no more than one row of a table in the explainer."
+      "reason": "The questions use only what the package teaches, with small round numbers; harder steps such as unequal group sizes and deriving the coverage from two indices sit in the later set."
     },
     {
       "artifact": "practice",
       "criterion": "level",
       "rating": 3,
-      "reason": "Compared with the explainer, the survey brings three new things, missing answers, sample weights and shared incomes, and each has a step to itself. The code that the learner writes grows slowly: one formula per blank, then rank and index within each sex, then three views in two rounds. Between the last two now stands a report in words, which needs no new code and gives the results time to settle. The standard errors are given, which keeps a topic of its own out, and the first paragraph says which parts can wait. The last task is the hardest for someone who is still learning to code, because value[1] and value[2], three entries in one blank and the t distribution appear together; the hint now says plainly that the table already has a column C. The script for own data is long, now 54 lines of code and about 640 words of comments, although it is meant as a tool for later. Its new condition is worth the lines, because rankings with few values, such as education, are common. The last task and the long script keep me at 3."
+      "reason": "The data.table grammar has its own skippable section and the learner's blanks are short. The jackknife function and the 140 lines of the own-data script are a clear step up in R, but they are given complete and commented."
     },
     {
       "artifact": "explainer",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "A question about two countries opens the text, and the last check question closes it: each country can be called the more unequal one, and in points they are equal. The opening promises three answers, which is the tension that carries the reader to this point. In between come questions with a calculation and two with a text to write, so the first two thirds keep a steady rhythm of a new idea and something to do with it. The health department is a task that this learner has at work. The test for a ranking, two calculations that settle all versions, can be used the next day. Two things are missing for a 4: the text does not say at which point of the work the learner needs the index, and the 360 words or so before the health department, among them the dispute of the experts, contain no question."
+      "reason": "It opens with a guess on two countries and returns to it, and check questions come in most sections. The expert positions and the new slope-index section are read passively, with no question of their own."
     },
     {
       "artifact": "toy",
       "criterion": "engagement",
-      "rating": 4,
-      "reason": "Nothing moves before one has chosen an answer, and in each experiment at least one option follows from a natural but mistaken idea, for example that the most unequal pattern has to give 1, or that equal gains leave every index as it is. The explanation then works with the numbers on the screen. The figure invites further trials: I counted the other side after the campaign, moved the ceiling, and could return to the start with one button. The open tasks recognise any solution, quote it, and add a thought that the experiments had not given, such as that all versions rank alike at equal means. The reversal in experiment 1 pays off in the case, where real countries show it. I would use this as a model of how to let people predict, try and then explain."
+      "rating": 3,
+      "reason": "Every experiment asks for a prediction first and the challenges make me search for shares myself. Experiments 2 and 3 are easy to predict after the explainer, which has just shown the same effect."
     },
     {
       "artifact": "case",
       "criterion": "engagement",
       "rating": 4,
-      "reason": "The first sentence is a question that matters outside statistics, and four of the six sections contain something to decide. The answers differ, so habit does not help: Poland is more unequal in every view, France and Romania change places, and for Spain and Sweden the problem lies in a single word of the report. The check against chance and rounding is what a careful reader of such tables does at work. The three questions at the end can be taken to any other report; I tried them on the sentence about smoking, and they led to the answer without further help. The learner wanted to spot value judgements in reports, and here three published comparisons are tested for them. I would use the case in a seminar as it stands."
+      "reason": "It starts from a policy question, and each of the five checks makes the learner decide something that matters in real reports: whether a ranking holds, what a headline hides, which judgement the word 'low' carries. The closing invented sentence transfers all of it."
     },
     {
       "artifact": "quiz",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "Many questions are set in situations that this learner meets: a team that finds 0.12 small, a ministry that compares regions, a press release that claims a success, and now a colleague who ranks regions from A to Z. Software lets this last mistake pass without a warning, as the explanation says, so it is worth a question. Each wrong option has a reply of its own, and in Q1 and Q9 every reply first says what was right. In Q5 and Q13 a small value and a zero hide a pattern, and this makes one think longer than the calculation does. I stay at 3 because nine of the eleven core questions ask for a choice or a number, and the two written tasks, which train goals 3 and 4 most directly, come last. For someone who goes on without a break, this is after the hour that was planned; the last line of the case now says that this is a good place to stop."
+      "reason": "Choices, numbers and short methods texts set in plausible situations, with replies to each wrong option that say what was right and what was not. Some choice questions, such as Q18, are answered quickly by elimination."
     },
     {
       "artifact": "practice",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "A real question opens the practice, and the second task answers it: the order of men and women holds in all three views, while the size of the gap runs from 6 to 47 per cent. The learner now says the steps from memory before the first line of code, and the order of the rows is a question again, so −0.262 and −0.203 come as the answer to a guess. The report on women and men is written before a model text opens, and this is the text that is needed at work. The questions on the city and on the press office ask for a position and not for a number. The first third is still the weaker one: five finished steps to run, so the first formula of one's own comes after about a quarter of an hour. That is why it is a 3."
+      "reason": "A concrete question opens it, the row-order step and the overlapping intervals are real surprises, and the Germany and Netherlands task has no template. The first third is mostly running given code."
     },
     {
       "artifact": "package",
       "criterion": "pace",
       "rating": 3,
-      "reason": "The changes leave the length as it was. By my count, the explainer without its boxes has 1,989 words in both versions, the case 1,248 and the text of the practice 1,372. The estimates of the earlier rounds therefore still hold, with the stated minutes in brackets: explainer 24 (23), toy example 15 (14), case 19 (17), the eleven core questions 27 (25), practice 50 (45). The largest difference is an eighth. The package ends when the four goals are reached. The open points name both sessions, 79 and 45 minutes against the planned 60 and 30, with a break in each. What is missing for a 4 is the length itself."
+      "reason": "My estimates are 32, 17, 21, 25 and 70 minutes against stated 33, 21, 22, 23 and 70, so each is within a third. The total of about 165 minutes is far above the target of 90, and not every part is needed for the four goals."
     },
     {
       "artifact": "explainer",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The opening puzzle (20 and 60 against 30 and 70 per cent, make a guess) is solved by the last check in #choosing, which ends with the conclusion that a report has to name its view. In between, one country carries the whole text: a walk along a line, the curve, the area, the ranks of four people, a table worked out in four steps. The checks then change one thing at a time: 10 points more, groups of unequal size with the first rank given, the unscreened. The bullet on Ataguba derives its three patterns from one fact, that each index always has its largest size; I recalculated them for eight coverages. The gap of the earlier review is closed: the advice in #choosing to compare only indices with the same ranking and groups has a reason for each half. Missing for a 4: the table gives Erreygers' factor 4 without a reason, although half a sentence would do, because the 4 is what lets E reach 1 at a mean of 50 per cent."
+      "reason": "It opens with the two-country puzzle, goes from the walk along the line to the curve, the weights and a full worked table, then asks for two calculations in check boxes, and returns to the puzzle before #slope-index. To be exemplary, #views ('Experts differ') would need an example for each objection instead of five compressed positions."
     },
     {
       "artifact": "toy",
       "criterion": "didactic_quality",
-      "rating": 4,
-      "reason": "Each of the four experiments changes one thing, the number fields rest until a prediction is made, and three tasks then leave the learner alone with the figure. Experiment 1 teaches the way of counting that experiment 2 needs for the sum 0.114 + 0.267 = 0.381. Experiment 2 now also says how large the relative differences among the people without the service are: the poorest fifth went without it 2.3 times as often as the richest before, and five times as often after. I played experiments 1 and 2, the first one with a wrong prediction, and all three tasks in the current file; experiments 3 and 4 have not changed. I looked in the new texts for a result without a reason and found none."
+      "rating": 3,
+      "reason": "'The figure' explains bars and curve, and four experiments lead from a ranking that turns round to a crossing curve, each with a prediction before the change. I played all four. The introduction never says in words what C, E and W measure, which appears only in the table below the figure, so it is not quite a model."
     },
     {
       "artifact": "case",
       "criterion": "didactic_quality",
       "rating": 4,
-      "reason": "A question of policy opens the case, and the paragraph after the check on Poland answers it. Support falls step by step: Germany is worked out in three lines, Poland is left to the learner together with two further views, France and Romania come with one formula, chance and rounding with one worked limit, Spain and Sweden ask for a judgement, and the invented sentence on smoking asks for all three questions at once. What need means now stands in the paragraph on the data, where the word first appears. I recalculated every derived value, among them the eight limits of the intervals, the bounds 0.13 and 0.17 and the values of W, 0.21 and 0.25. I looked for a step that needs more than the explainer teaches and found none."
+      "reason": "It starts from a policy question (use at equal need), gives a complete worked calculation for Germany, asks the same for Poland, and then raises the judgement step by step: screening in France and Romania, the wording 'high' and 'low' for Spain and Sweden, and an invented sentence on smoking that the learner tests alone."
     },
     {
       "artifact": "quiz",
       "criterion": "didactic_quality",
-      "rating": 4,
-      "reason": "The eleven core questions rise from reading one value (Q1) through equal groups (Q2), a curve (Q3), four single people (Q4) and two areas (Q5) to the conditions of the index (Q9), a required property (Q6), a purpose with a calculation (Q7), a hidden judgement (Q8), a written justification (Q10) and a press release (Q11). Q9 is new and stands where the choice of a version begins, so the learner first asks whether the index fits at all, in the order of #choosing. Its two hints lead to one problem each and give neither away. The other hints begin with a question, go on to the rule and end with a parallel case. The refresher returns to all four goals with harder material: unequal groups in Q12, two published indices in Q16, two opposite reports in Q17. I looked in the changed questions for something untaught and found nothing."
+      "rating": 3,
+      "reason": "The questions move from reading a sign (Q1) and computing (Q2, Q4) to judging reports (Q10, Q11, Q17). Feedback shows the working, for example the weighted shares in Q2 and Q12. Q18 sends the learner to #summary, which holds one line on differences and does not build the idea that the question tests."
     },
     {
       "artifact": "practice",
       "criterion": "didactic_quality",
-      "rating": 3,
-      "reason": "One question, smoking among men and women, stands in the first sentence and is answered in the second task. Eight steps add one difficulty at a time: the data, missing answers, groups of unequal size, weights and equal incomes, the index, a package, the order of the rows, the curve. The first task asks for three formulas, the second for a rank within groups and a sum, the third for a comparison of two rounds, and the script for own data repeats the path. I ran all steps with the solutions from top to bottom, and the printed values agree with the text. The gap of the earlier review is closed: the second paragraph asks for the steps from memory. Missing for a 4: it names no place where the learner can compare the answer, such as 'Calculating it by hand' in the explainer."
+      "rating": 2,
+      "reason": "Worked steps come first and support then falls, ending in the two-countries task without a template. But the opening assumes that the index is known ('Say them from memory'), and neither the index nor the concentration curve is said in words before the first check asks on which side of the diagonal the curve will run."
     },
     {
       "artifact": "explainer",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Contrast is the motor of the text: two countries with the same gaps, 20 per cent of the poorest fifth beside 10 per cent of all screened people in step 4, three kinds of change applied to the same two groups in the table of #views. Prior knowledge is called up by the sentence on the Lorenz curve and the Gini coefficient. Seven checks ask before the text answers. Misunderstandings are met where they arise: E = 0.320 is not 32 points, a zero can come from a crossing curve, and values of different versions are never compared. New: the bullet on Ataguba takes up the moving ceiling, so the fall of C, a surprise in #binary, returns in #views as the behaviour that he misses in E and W. Missing for a 4: no check asks for the weakness of a version, although Q10 gives a point for it."
+      "reason": "Prediction at the start, check boxes after each idea, two contrasting countries, a pitfall box on the direction of the SII, and a figure that matches the first table. The three optional formal boxes add about 950 words, and #relative and #slope-index give little to do: #slope-index has no check."
     },
     {
       "artifact": "toy",
       "criterion": "teaching_practice",
       "rating": 4,
-      "reason": "Each experiment aims at one misunderstanding: the ranking is the same for whoever is counted, equal gains leave every index alone, C can always reach 1, zero means equality. The options contain these errors, and the learner's own prediction stays visible beside the result. One change can be followed in bars, a curve, three large values and a table with the formulas. New: as soon as the learner moves a bar, legend, values and table say 'Your setting', so nobody takes own numbers for those of country B, while 'Count the non-users' changes both distributions and keeps their names. A line beside the controls names the solved tasks, whose ticks can be out of sight. The tasks accept other solutions than the prepared ones: the example of the briefing, 20, 35, 30, 55 and 60 per cent, solves the first one. I looked in the changed parts for a prediction that needs no thought and for a wrong choice without an explanation, and found neither."
+      "reason": "Every experiment requires a prediction, contrasts two states in the same figure (outline against filled bars, dashed against solid curve), shows what was predicted and explains the reason from the formula. The third challenge brings back when the versions agree. I found no decoration and no repetition that could go."
     },
     {
       "artifact": "case",
       "criterion": "teaching_practice",
       "rating": 4,
-      "reason": "Three pairs of countries form a series of contrasts: Poland leads in every view, France and Romania change places, Spain and Sweden have nearly the same size with opposite signs. The last pair meets the misunderstanding that a negative index means low inequality in the wording of a real report. The answer on France and Romania makes the reversal plausible with shares: 4 points are two thirds of a mean of 6 per cent, 14 points are a fifth of 64. The gap of the earlier review is closed: this answer names experiment 1 and says which country is which, so the learner meets the same pattern again in real data and can go back to its picture. I compared both: in the figure and in the report, the place with the low coverage leads among the people with the service and the other one among the people without. I looked for a result without a contrast or a reason and found none."
+      "reason": "Germany and Poland against France and Romania make a sharp contrast: a ranking that holds in every view and one that turns round. The misreading of a negative index as 'low' is named and resolved in #signs, and #next gives three questions that the learner applies at once."
     },
     {
       "artifact": "quiz",
       "criterion": "teaching_practice",
       "rating": 4,
-      "reason": "Known ideas return in new cases: dental check-ups, lung disease, family doctors, eye tests, blood pressure, births in Indonesia, and now regions from A to Z. The gap of the earlier review is closed: the feedback on 0.17 begins with the side of the curve and the sign, and then names the source of the size. The new option −0.14 is the area without the doubling, and its feedback says so. In Q9, the feedback on the two half-right options first says what is right and then shows what is missing; the codes 11 to 15 make the problem of a missing zero visible, and with invented answers I got −0.06 for the codes 1 to 5 and −0.01 for 11 to 15. The explanations add a thought in place of repeating the feedback, for example that software gives no warning. The program asks for confidence before it marks. I looked in both changed questions for a wrong option without a cause of its own and found none."
+      "reason": "Number questions carry feedback for each likely slip (end of stretch as rank, cov() dividing by n − 1, missing group shares), Q18 tackles reading overlapping intervals, and Q11 and Q17 show that one data set supports opposite headlines. The sets 'core' and 'refresh' allow spaced repetition."
     },
     {
       "artifact": "practice",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "The learner predicts the sign and the side of the diagonal, whether the curve crosses, whether three views agree, and which order of the rows gives the larger size. The gap of the earlier review is closed: the strongest surprise, −0.262 and −0.203 for the same people, is followed by its reason, that smokers who come first count as poorer than others with the same income, and by the way to avoid it. The learner also decides which number fits the aim of a city, writes a report before a model appears, and tests a press release in three views. Confusions are taken apart where they arise: sample weight and position weight, 34 per cent of all smokers and 35 per cent who smoke. Missing for a 4: one surprise still comes without a reason. Smoking falls from 25 to 6 per cent with age, and yet an adjustment for age changes C by less than 0.01. A reader will ask why, and half a sentence on how incomes differ by age would answer it."
+      "reason": "It asks for recall and predictions, contrasts three views, shows the tie problem of ci() by reordering rows, and explains the slips in each task. The closing own-data script, with functions, loops and branches, is far from the flat scripts that the learner asked for and is hard to learn from."
     },
     {
       "artifact": "explainer",
       "criterion": "coherence",
-      "rating": 4,
-      "reason": "'Poorer and poorer people' holds for E as well as for W: in my recalculation of the last round, E rises from 0.36 to 1 while the service spreads within the richer half, and W is 1 at every coverage. 'The table of the versions' leads to the only table with largest sizes. The numbers in and next to the changed passages are right (C 0.200 and 0.160, E 0.320 from shares and from per cent, W 0.333, the sum 0.200 + 0.133) and agree with the toy example, the briefing and the quiz. New: the statements behind the links say what the text says. C15 contains the width of the scale, as the table does, and C76 gives the size of what groups hide. I read the explainer from the first to the last line against the case, the practice, the quiz and tutor.md, looked for a number, a name or a statement that another part contradicts, and found none."
+      "rating": 3,
+      "reason": "C, GC, E and W, the running numbers 0.200 and 0.160 and the direction of the ranking agree with toy, sheet and tutor, and the SII pitfall agrees with the neighbour sheet on the slope index. The thread loosens in #versions and #views, where nine other names, three views and five expert positions arrive close together."
     },
     {
       "artifact": "toy",
       "criterion": "coherence",
       "rating": 4,
-      "reason": "The figure starts with the first country of the explainer and experiment 2 with the second. Countries A and B have the pattern of Romania and France, and the case now says so itself. Names and symbols of the indices are those of the table in #versions, and E is 4 × GC, the formula of this table for shares. The model in the page has not changed since the earlier review compared it with reference.json in all 20 cases. The numbers in the texts, such as 0.267, −0.133 and −0.047, appear in the figure as they are printed, and the briefing describes the experiments in the same order and with the same numbers. After a change by the learner, the name in legend, table and status line still fits what is shown. I looked for a name, a symbol or a number that differs from the other parts and found none."
+      "reason": "I checked the four experiments against the explainer and toy.R: the second country (30 to 70 per cent), C 0.200, GC 0.080, E 0.320, W 0.333 and the non-user values agree, and names and signs are the same in bars, curve, legend and table."
     },
     {
       "artifact": "case",
       "criterion": "coherence",
-      "rating": 4,
-      "reason": "Weights, formulas and names are those of the explainer, GCI stands in its table of names, and the derived values agree with tutor.md, the evidence and the open points: 0.039 and 0.150, −0.069 and −0.010, 0.13 to 0.17. The case and C72 give the same reason for the concentration indices of the report. The last lines fit the open point that names the place before the quiz as a good place to stop. The gap of the earlier review is closed: Poland comes first in every view, 'so the choice does not change the ranking', which is what the calculation shows and what the practice says for women and men. I recalculated Germany, Poland, France, Romania, the limits of the intervals and the invented sentence on smoking, looked for a number or a conclusion that another part contradicts, and found none."
+      "rating": 3,
+      "reason": "Names and numbers agree with the explainer (GC as GCI, C 0.076 for Poland). The answer on France and Romania calls the comparison 'experiment 1 of the toy example', although that experiment has equal gaps in points and France and Romania have 14 and 4 points."
     },
     {
       "artifact": "quiz",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Symbols, names, signs and rounding follow the explainer, and the changed numbers in Q3 are right (−0.28, 0.17 and the area of 0.14). Q9 uses the words of #choosing (natural order, true zero, fixed distances), its link leads there, and it fits the new beginning of the third goal. The link of Q1 leads to #reading, which says again what the sign means. ACI and RCI in Q16 stand in the table of names, and pro-poor in Q1 has been introduced in the case. The label of W in #choosing still leads to W as the only answer of Q7. Missing for a 4: the feedback of Q1 uses the generalised index times 75, a rule that only a closed box of the explainer derives. The feedback explains this rule itself."
+      "reason": "Symbols and names match the explainer, and Q16 and Q17 use the WHO terms ACI and RCI that the versions table lists. Q18 relies on a rule about overlapping intervals that the explainer, its review target, does not state; only the practice does."
     },
     {
       "artifact": "practice",
       "criterion": "coherence",
-      "rating": 4,
-      "reason": "I ran all steps with the three solutions, the script for own data as delivered, and second_route.R: the 11 expected values, the seven intervals and the numbers in the texts agree, among them the new ones in the model report (39 and 11 per cent of men and 30 and 8 per cent of women in the outer fifths). The gap of the earlier review is closed: the explanations of all three tasks now point to 'the question below the task'. The script for own data, run unchanged, prints the shares and draws the curves that the explanation promises, and neither curve crosses the diagonal. The 35 and 10 minutes of the first paragraph are those of the open points. I looked for a number, a name or a pointer that does not fit another part and found none."
+      "rating": 3,
+      "reason": "Objects run through from people to the indices, and the values agree with tasks.json and the printed output. It names 'rule of 75' and 'generalised index' as if known and offers no sentence that ties its code back to the curve for a learner who starts here."
     },
     {
       "artifact": "sheet",
       "criterion": "coherence",
-      "rating": 4,
-      "reason": "The section agrees with the explainer, the practice, the quiz and tutor.md in names, symbols and numbers, and I found nothing untaught. The table contains all three views of #views, with C of the others as a row of its own, the names RCI, ACI, CIc and CIw of #versions, and the largest sizes, which I confirmed for all five versions. The rule above it, to choose the version that ignores a neutral change, is the one that Q8 and Q10 ask for. The lines print every version of the table and the mean, and point to the jackknife of the practice. The model text contains the points of 'What a report needs' that apply to one population. The last gap is closed: the comment names the direction of the ranking and the size of the group as weight, so that the lines give the values of both tables in the explainer, 0.200 for the first country and -0.223 for education."
+      "rating": 3,
+      "reason": "Formula, versions table, signs and the start of the ranking agree with the explainer and the neighbour sheets, and its R lines gave the expected values. It leaves out two points that the parts teach: judge a difference by its own interval, and compare indices only with the same ranking and groups."
     },
     {
       "artifact": "explainer",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The figure has a text alternative with the four points of the curve, the shaded area and its meaning, and the labels stand at the marks, so colour carries nothing alone. The four tables have header rows, and each symbol of the formula has a line of its own. By my count, 10 of 189 sentences (5 per cent) have more than 25 words, and no dash stands as punctuation. The gap of the earlier review is closed: 'the table of the versions' names its target, and every changed line can be followed at first reading. Missing for a 4: in this table, the formula of the standard index is 'see above', which means a place four sections earlier; 'weighted average / μ' would fit into the cell."
+      "reason": "The figure has a full alt text with all points of the curve and nothing depends on colour. Most sentences are short, but the Ataguba bullet in #views and the formal boxes are dense for a reader whose first language is not English."
     },
     {
       "artifact": "toy",
       "criterion": "accessibility",
-      "rating": 4,
-      "reason": "The code of the page changed in one rule of style, so I tested the layout again: heads of the table may take two lines, and at six widths from 320 to 1,200 pixels, no tab is wider than the window, before and after the button. In the earlier review, the keyboard alone was enough to open an experiment, to choose, to run it and to change a bar, and the status line and the text alternative of the curve then spoke of 'Your setting'. Both graphics have a text alternative with all values of both distributions. The second distribution differs by outline, dashes, numbers and legend, so colour is never the only carrier. The contrast is at least 6.3 to 1 for soft text. I looked for a head of the table that is cut off or hard to read and found none."
+      "rating": 3,
+      "reason": "Bars differ by fill and outline, curves by solid and dashed lines, values can be typed instead of dragged, tabs work with arrow keys, figures carry aria-labels and a status line reads results; the narrow window stays usable. Explanations of experiment 2 are long blocks with several ratios in one sentence."
     },
     {
       "artifact": "case",
       "criterion": "accessibility",
-      "rating": 4,
-      "reason": "Nothing depends on colour or on a picture, and the five tables have header rows. Need is defined in four plain terms at its first mention, and pro-rich and pro-poor are explained by what they describe. The calculation for Germany is a numbered list that can be read aloud in order. People are described without blame, for example 'people with lower incomes' or 'people without a visit'. The one sentence with two readings is clear now: the report uses concentration indices so that its results can be compared with earlier studies. The two short lines above the tables are clear with the title above and the column headers below them. I looked in the changed lines for a phrase that has to be read twice and found none."
+      "rating": 3,
+      "reason": "No figures, small tables with clear headers, and groups are named neutrally ('people with higher incomes'). Several answers pack four or five numbers and two views into running text, for example the answer on France and Romania."
     },
     {
       "artifact": "quiz",
       "criterion": "accessibility",
-      "rating": 4,
-      "reason": "Q3 can be solved from its text alternative, which gives the four cumulative values, and in the figure these values stand at the points. Q5 describes the place and the size of both areas in words. The tables of Q12 and Q17 have header rows, and the picture of the program shows letters for the options and words for the confidence. People are named by what they have or did not get, for example 'adults with chronic lung disease' or 'births without skilled staff'. The new question Q9 has 47 words in three sentences and explains both ends of the scale from 1 to 5. The new feedback texts in Q3 have one thought per sentence. I looked in the changed texts for a phrase that has to be read twice and found none."
+      "rating": 3,
+      "reason": "The curve of Q3 has an alt text with all cumulative shares and printed labels at the marks, and tables are used for Q12 and Q17. The stem of Q18 packs three intervals into one paragraph; a small table would help."
     },
     {
       "artifact": "practice",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "Both plots have a text alternative, and the one for all adults gives the value at 20 per cent and the shape of the last quarter. Line types separate the groups in the script for own data, and a comment names the limit of six. Comments explain unusual signs, among them the backticks around the sign for new columns. 'Your own data' and 'belongs to the report' read well now. The paragraph on the intervals puts each difference beside its interval and says which one includes zero, so it can be followed at first reading. Missing for a 4: three results of the worked steps (the share left out, C from the package, the poorest fifth) appear as a bare [1] without a name, which is hard to follow with a screen reader."
+      "reason": "The curve step has an informative fig.alt and the own-data plot separates groups by line type. The fig.alt of the own-data plot only names what is drawn and not what the curves show, also when it runs on the supplied survey."
     },
     {
       "artifact": "quiz",
       "criterion": "assessment",
-      "rating": 4,
-      "reason": "Both changed questions have one defensible answer. I solved Q3 before I saw the key: the steps 36, 26, 18, 12 and 8 per cent give −0.28, and the rule of the triangle excludes every size below 0.22, so also the new option −0.14. This option has the right sign and stands for a real slip, so the side of the diagonal alone no longer gives the answer, and the size is tested as well. In Q9, I tried to defend each wrong option and could not: names have no order, codes from 1 to 5 have no true zero, and weights for large regions solve neither problem. The question tests conditions that were taught and never used before. The answers of the other questions are unchanged since the earlier review, which recalculated all of them, and Q10 rewards the choice, its reason, a weakness and a test. I looked for a second defensible answer in the changed questions and found none."
+      "rating": 3,
+      "reason": "I solved all 18 questions; each has one defensible answer, wrong options come from real mistakes and feedback explains why. Q13 turns on the word 'Only' in one option whose shares do give zero, and hint 3 of Q3 leaves little to do."
     },
     {
       "artifact": "practice",
       "criterion": "assessment",
       "rating": 3,
-      "reason": "The second route gives the same 11 expected values. The 30 prepared errors are unchanged since an earlier review, which reproduced all of them. The learner writes a report before a model appears; the question names the section with the five points, and the model has all of them, among them the reason for the absolute view and the values of the outer fifths, so learners can check their own text point by point. The judgement is asked for in the questions below the first and the third task. New: the question on the order of the rows has an answer in words. Missing for a 4: the question at the beginning, which steps lead from the values to C, still has none, so learners cannot tell whether their list was complete."
+      "reason": "Four tasks with checks, slip feedback and graded hints, one without template; the expected values match the run output. The two-countries task asks for no judgement in the checks themselves, which is left to a check question with a model answer that the learner compares alone."
     },
     {
       "artifact": "package",
       "criterion": "alignment",
-      "rating": 3,
-      "reason": "The four goals are observable, and each is taught, practised and tested on its level: calculation in Q2, Q4, Q12 and the second task, reading in Q1, Q3, Q5 and Q13, choice in Q6, Q7, Q9, Q10, Q14 and Q15, judgement in Q8, Q11, Q16, Q17 and the third task. The third goal begins with the decision whether the index fits the data, #choosing teaches the conditions, and Q9 asks for them. The wishes of the learner are met: flat and commented scripts with data.table, a policy report, visible steps, named open points. Missing for a 4: the time. The two sessions take 79 and 45 minutes in place of about 60 and 30. The open points now name both overruns and a place to stop in each session."
+      "rating": 2,
+      "reason": "Each goal is taught, practised and tested (see work). Two wishes are not met: the practice does not stand on its own for somebody new to the index, and most explainer sections a learner may know carry no skip note. The criterion requires every wish to be met."
     },
     {
       "artifact": "package",
       "criterion": "focus",
       "rating": 3,
-      "reason": "The scope is bounded, and each of the five exclusions has a reason. Adjustment for age stands among them, and the practice says what it would change here. The five follow-up topics start where the package stops: decomposition, standard errors, standardisation, slope index, extended index. I found no section that serves no goal. The two cuts that had taken away a reason are repaired, and the additions of this round are paid for with words that the learner can do without: the formula of E for shares, which the table contains, an example in the terms of use, and a pointer. Missing for a 4: the scope is at its upper limit, because the first session takes 19 minutes more than the learner asked for."
+      "reason": "Exclusions are named with reasons and follow-ups continue the path. The stated 99 minutes for the first four parts and 70 for practice are far above 60 and 30; the repeated recalculation of C for the other side (explainer, toy, case, quiz) could be thinned."
     },
     {
       "artifact": "package",
       "criterion": "transfer",
       "rating": 3,
-      "reason": "The package says when the index fits, which purpose leads to which version, how to test a ranking and what a report needs. The names attainment-relative, shortfall-relative and binary help the learner to recognise these ideas in papers. The gap of the earlier review is closed: the model report is now a full pattern for the learner's own reports, with the groups, the view and its reason, the other views and an interval. The script for own data gives the average of each income fifth, or of each level if there are few. I ran it as delivered, and C agreed with rineq. Missing for a 4: for intervals with own data, the learner has to change second_route.R in four places, which is demanding for somebody who is still learning to code."
+      "reason": "#choosing says when the index fits and which view suits which purpose, #summary lists what a report needs, the sheet gives a model text, and the own-data script ran on the supplied file and in variants without weights or groups and with a continuous outcome."
     },
     {
       "artifact": "package",
       "criterion": "self_regulation",
       "rating": 3,
-      "reason": "The learner guesses in the opening, predicts in four experiments, meets 16 checks with hidden answers (7 in the explainer, 5 in the case, 4 in the practice), states confidence in the quiz and returns in the refresher with other cases. One of the checks asks for a whole report, and the practice now begins with the steps from memory. Every quiz question leads back to a section, and seven open points say what stays uncertain, mostly with the size of the effect. The boxes are marked as optional, and each session has a place to stop. Missing for a 4: after a wrong prediction, the toy example explains the result and names no section to read again."
+      "reason": "Opening guess, predictions in the toy, check boxes, confidence before marking in the quiz and review links tell the learner where they stand. The link of Q18 leads to a list that does not explain the point that was missed."
     },
     {
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 3,
-      "reason": "I read the briefing as if I had to teach from it alone. It names eleven misunderstandings, each with a question or a small calculation that reveals it. The gaps of the earlier review are closed: the new entry on numbers as answers works with the codes 11 to 15 (with invented answers, I got −0.06 for 1 to 5 and −0.01 for 11 to 15), and the practice has a line on what a report often lacks. The seesaw is an explanation that the text does not have. The list of excluded topics has gone, and the briefing refers to the follow-up topics, which stand in package.json. Missing for a 4: it does not use the names attainment-relative and shortfall-relative, and a learner will ask which of the two the index of the smokers is."
+      "reason": "tutor.md names a dozen misunderstandings with a revealing question and a remedy, gives other explanations (the seesaw), the toy state, slips in the practice and the limits. The example offered against 'difference between rich and poor' does not address that error."
     },
     {
       "artifact": "explainer",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "Since my last check, the text has changed by one link only, and what I confirmed then still holds. If only the richest 10, 20, 50, 80 or 90 per cent have a yes, C is 0.9, 0.8, 0.5, 0.2 and 0.1, GC is 0.09, 0.16, 0.25, 0.16 and 0.09, E is 0.36, 0.64, 1, 0.64 and 0.36, and W is 1, so the point on Ataguba is right. The formula of E gives 0.320 with shares and with per cent. Groups do hide the differences inside them: in the data of the practice, C shrinks from −0.232 with single incomes to −0.222 with five groups. The other numbers were confirmed in earlier rounds."
+      "reason": "I recalculated every number: C 0.200 and 0.160, others −0.133 and −0.160, E 0.320, W 0.333 and 0.320, the education table (26, −5.8, −0.22), the curve 10, 25, 45 and 70, the box on the 75 (a = 25, 30 of 200 points), the two steps on the mirror property (0.200 to 0.133), the three examples of the table of views, and the ceilings with 1,000 people at five means. The new section on the slope index is right as well: C −0.278, 18.9 points, variance 0.08, and 2 × 0.08 × 18.9 / 10.9 = 0.277. I derived the covariance form, the ceiling and the factor between both ways of counting again and found no error."
     },
     {
       "artifact": "toy",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The calculations have not changed. I played all four experiments, both ways of counting, settings of my own and the three challenges in Chrome: 200 shown values in 21 states agree with my own model. The names are right in each state: a changed bar is called 'Your setting', 'Count the non-users' changes both distributions and keeps their names, and 'Back to the experiment' restores them. The new rule only lets the names of the cases wrap, and no number loses its place."
+      "reason": "toy.R and the model of the page give all 140 values of reference.json, and so does my own calculation from the area under the curve. I played the four experiments, the remarks that invite further settings and the three challenges with the page's own scripts. Each number of the texts appears in the table, such as 0.267 and 0.057, −0.133 and −0.047, 0.381 and 0.114, 0.960 and 1.000, and 0.200 after the second fifth is set to 100. In 2.2 million states, no tick contradicts the text of its challenge."
     },
     {
       "artifact": "case",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "Two sentences have changed and no number. I recalculated the values around them: 1.76, 64.6 and 0.027 for Germany, 4.16, 55.0 and 0.076 for Poland, 0.050 and 0.092 without a visit. Poland comes first in all three views, so the choice does not change the ranking, which is more exact than the former wording. That the published value rests on unrounded individual data is right as well. The other values were confirmed in earlier rounds."
+      "reason": "I recalculated the tables and answers: 1.76, 64.6 and 0.027 for Germany, 4.16, 55.0 and 0.076 for Poland, 0.050 and 0.092 without a visit, 0.039 and 0.150, −0.069 and −0.010, the converted intervals, the range of 0.13 to 0.17 that rounding allows, and the values of the sentence on smoking (−0.045, −0.040, 0.064, 0.050, 0.21 and 0.25). Poland comes first in every view, and France and Romania change places. I found no error."
     },
     {
       "artifact": "quiz",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "I answered the two changed questions before I opened the key. Q3: the steps 36, 26, 18, 12 and 8 give −0.28. The new option −0.14 is the area between curve and diagonal without the factor 2, as its feedback says, and nobody can defend it. The value 0.17 follows from the stated slip (63.2 / 370), and the feedback now names the wrong sign as well. Q9 (new): both the ranking and the outcome have to change, which is the key. No other option can be defended, because names give no order and the codes 1 to 5 have no true zero. With 11 to 15, C does move towards zero (in an example of mine from −0.062 to −0.013). The other 15 questions were confirmed in earlier rounds."
+      "reason": "I solved the 18 questions before I opened the key. All 14 closed answers agree: 0.18, 0.25, 0.06, 0.40, −0.15 and 39 for the numbers, and the same option in all eight choices. I found no second defensible answer. In the new Q18, the three intervals fit each other: standard errors of 0.031 give −0.185 to −0.015 for the difference. I made all 38 typical slips again from their descriptions, and the values in the rubrics of Q11 and Q17 are right."
     },
     {
       "artifact": "practice",
       "criterion": "correctness",
-      "rating": 4,
-      "reason": "Only sentences have changed. The eight worked steps ran in an empty session and print the author's numbers. With my own code from the data file, I get every value beside the changed sentences: 7.4 per cent of the population left out, 20.0 and 20.1 per cent smokers, and −0.262 or −0.203 if smokers come first or last. The new reason for this is right, because smokers who come first get the lower ranks among people with the same income. The three views of the task give −0.229, 0.049 and −0.161 for women and −0.243, 0.072 and −0.221 for men. The solutions, the script for own data and second_route.R have not changed and were confirmed in earlier rounds."
+      "rating": 3,
+      "reason": "All steps, the four solutions, the script for own data and second_route.R run in empty sessions, and I get every printed value and all 15 expected values with own code, among them −0.264 to −0.200 for C and −0.097 to −0.023 for the difference in E. What is missing for a 4 is in the new section on two countries: it says that the five groups have the same size, and the file contradicts this for Austria, France, Czechia and Sweden. The answers for Germany and the Netherlands are right."
     },
     {
       "artifact": "sheet",
       "criterion": "correctness",
-      "rating": 4,
-      "reason": "No sentence, formula or line of the calculation has changed since the last round, in which I checked all of them: the table of versions with numbers (what each version ignores, and the largest sizes at four means), the rule of 75, the two reasons for a zero, and the lines with 300 random tables with ties and uneven weights. The new comment is right. Low numbers for the worse off give a negative index if the outcome is concentrated among them, as 'You get' says, and the size of a group as its weight does what the formula asks for with 'shares of people replace 1/n'."
+      "rating": 3,
+      "reason": "The formula, the table of versions with what each ignores and its largest size, the rule of 75, the two meanings of zero and the lines for the indices are right: they agree with rineq in the test and with my values for the tables of the explainer. What is missing for a 4: the comment on intervals names confint() without the degrees of freedom, so the sheet leads to a narrower interval than the practice. What the first half of this comment does is treated under code_transparency."
     },
     {
       "artifact": "package",
       "criterion": "correctness",
-      "rating": 4,
-      "reason": "The new open point on the times is right: 54 minutes before the quiz, 79 with it, 45 for the practice, of which 35 up to the report. The new entry in tutor.md on numbers as answers is right, because a constant added to all answers raises the mean and leaves the weighted average as it is. The shortened formulas in tutor.md are the ones of the explainer. The other open points, goals and scope have not changed and were confirmed in earlier rounds, among them −0.20, −0.31 and −0.09 for the people without a known income."
+      "rating": 3,
+      "reason": "Goals, prerequisites, scope and open points are right, and I get the values of the open points again (−0.20, −0.31, −0.09, 0.005, 0.13 to 0.17 and up to 0.04). The numbers in tutor.md are right as well, such as 1.757, −0.199, 0.64 and −0.25. One entry of tutor.md is out of date: it describes the script for own data of version 1.3.0, with two lines to edit and results that are missing, and the new script has neither."
     },
     {
       "artifact": "explainer",
       "criterion": "evidence",
-      "rating": 4,
-      "reason": "The finding of the last round is solved: C15 now contains the division by the width of the scale and both cases, as equation 4 of S2 and equation 34 of S4 have it, so the cell with the formula of E is covered in full. The half-sentence on groups links to C76, which S19 and my own calculation support. The place of C68 in S20 names the criticism by Erreygers, which stands in section 3.1, and Wagstaff's answer of 2011 has its place in S17 (point 5). C25 has the right place in S7. The other links were confirmed in earlier rounds."
+      "rating": 3,
+      "reason": "The new sentences agree with their sources: C78 with Box 21.2 of S22, C79 and C81 with pp. 548 and 550 of S23, C80 with the data browser of Eurostat. The debate shows both sides with their own texts: S5 and S17 against S18, then S20 and S7. I compared C18 to C20, C22 to C24, C60, C61, C70 and C73 again, and they hold. What is missing for a 4 is an exact place for C82: the info box of S24 stands in section 2.3, and the statement names section 2.2."
     },
     {
       "artifact": "toy",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The shares are invented, and the page says so. The rules behind the experiments rest on statements that I confirmed: C12 and C17 for experiment 1, C8, C9, C19 and C20 for 2, C11, C16, C58 and the behaviour of W in C68 for 3, and C6 for 4. That some experts reject W for its behaviour and others see a compromise agrees with S5, section 5, and S17, point 4, on one side and with S18, Conclusions, on the other. I found no factual sentence on the page without such a basis."
+      "reason": "The page says that its numbers are invented. What it states about the indices rests on confirmed statements: C12 and C17 in experiment 1, C8, C9, C19 and C20 in 2, C11, C16, C58 and C68 in 3, and C6 in 4. That some experts reject W for its behaviour agrees with point 4 of S17, where the critics call it unacceptable, and that others see a compromise agrees with the Conclusions of S18."
     },
     {
       "artifact": "case",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The table on specialists now names its population, and it is right: the notes to Table 3.1 on the page of the report restrict the analysis to people over 18 years unless a preventive service has an age group of its own, and give 50 to 74 years for colorectal screening. They also list the need variables of the case. The shorter sentence on why the report uses concentration indices says the same as C72. I did not open Box 1.1 again, because its address does not stand in the package in full. It was confirmed in the last round, and C72 has not changed. The other statements were confirmed in earlier rounds."
+      "reason": "The text of the case has not changed since the last round, and its statements on S9 were confirmed there and in earlier rounds. I could not open S9 again in this round. I compared what is possible without it: the published indices for Germany and Poland lie inside the range that the rounded shares allow, the convention on pro-rich and pro-poor stands in section 4.1 of S5, and C34 follows from C33 and C63. Judgements such as the one on the word low for Sweden are marked as the reader's task."
     },
     {
       "artifact": "quiz",
       "criterion": "evidence",
-      "rating": 4,
-      "reason": "The new question Q9 rests on C59 and C65, and both hold: S8 keeps ordered measures for groups with a natural order and names regions as groups without one (sections 3.2.1 and 3.2.2), and S5 excludes ordinal answers unless they are turned into numbers with fixed distances (section 2). The feedback on Q3 is arithmetic. The statements behind the other questions were confirmed in earlier rounds. The only published data are the births in Indonesia, from section 4.2 and the corrected Table A7 of S8."
+      "rating": 3,
+      "reason": "The questions on versions, views and ceilings rest on statements that I compared again (C8, C9, C11, C12, C16 to C20, C58, C59, C65, C66). What is missing for a 4 is a basis for the key of the new Q18. It links to C12 and C50. C12 is about counting people with or without a characteristic, and C50 gives one interval for all adults. Neither says that two intervals can overlap although the interval of the difference leaves out zero."
     },
     {
       "artifact": "practice",
       "criterion": "evidence",
-      "rating": 4,
-      "reason": "The changed sentences keep their statements. C53 stands at the two values for the order of the rows, which I recalculated, and the sentence behind it is reasoning that my ranks confirm. The two statements on the terms of use agree with the page of NCHS that the text links to. The other statements were confirmed in earlier rounds: equal incomes are ranked in the order of the rows (C28), totals follow other rules (C52), an adjustment for age changes C by less than 0.01 (C77), and the intervals of the report are those of C56. The codebooks, the modules of S15 and the rebuilt data file were confirmed as well, and the sentences on them have not changed."
+      "rating": 3,
+      "reason": "The numbers of C50, C55, C56, C64, C76, C77 and C85 come out of my own calculation, all values of the new file agree with the data browser of Eurostat, and C84 agrees with the help pages. Two new sentences go further than their basis. A country with more older people does not always have more people in bad health, as the answer on the two countries says, and C83 only says that it can. The 62 areas have no source, and the public file holds masked units in their place."
     },
     {
       "artifact": "sheet",
       "criterion": "evidence",
-      "rating": 4,
-      "reason": "The 18 linked passages have not changed, and in the last round each of them said what its statement says: C43 on the sign, C5 and C57 on the rank, C58 on the largest sizes, C8, C9, C15, C16, C19 and C20 in the table, and C6, C7, C12, C26, C28 and C61 in the text below. The changed comment needs no link. It follows from the definition of the rank and agrees with the advice in the script for own data."
+      "rating": 3,
+      "reason": "The links hold for the sign (C43), the rank (C5, C57), the largest sizes (C58), the table (C8, C9, C15, C16, C19, C20) and the mistakes (C12, C26, C28, C61). One of the two new sentences goes further than its statement: many reports are said to rank the slope index from the top, and C82 names a single study that does so next to two texts of WHO that begin at the bottom."
     },
     {
       "artifact": "explainer",
       "criterion": "method_rigour",
-      "rating": 4,
-      "reason": "The point on Ataguba says under which condition E and W behave like this, a service that spreads from the richest downwards, and what follows for a reader: they can hide that it reaches poorer and poorer people. The advice to compare only indices with the same ranking and groups now has a reason for each of its two halves. Conditions stand where they matter: the general range before the narrower one, a true zero and no negative values for C, the width of the outcome's scale in the formula of E, 'usually' in the sentence on W, and chance as a question of its own."
+      "rating": 3,
+      "reason": "Conditions stand where they matter: the narrower range for yes/no outcomes, the width of the scale in the formula of E, a true zero, equal rankings and groups in comparisons, and the interval of the difference in the list for reports. One condition is missing in #slope-index. The formula that links both indices holds for a straight line fitted to the groups. WHO, which the next box names, takes the slope index from a curve, and there the formula gives another number."
     },
     {
       "artifact": "toy",
       "criterion": "method_rigour",
       "rating": 4,
-      "reason": "The page says that the five groups have equal size, that people use a service or do not, and that the numbers are invented, so sampling error does not arise. 'Count the non-users' changes both distributions together, so users are never compared with non-users. Experiment 2 names the condition under which equal gains raise W and the one under which they lower it, and now shows with two ratios why the relative differences among the non-users grow. Experiment 3 says why W is lower if a group is served in part, and experiment 4 what a value of zero hides."
+      "reason": "The groups have equal size by design, and the page says so. Both countries are always counted in the same way, because the switch changes both distributions. Experiment 2 names the condition under which equal gains raise W (the mean moves away from 50 per cent) and the one under which they lower it. Experiment 3 explains why W is a little lower if a group is served in part (0.960 with 50 per cent in the third fifth), and experiment 4 says what a zero hides."
     },
     {
       "artifact": "case",
       "criterion": "method_rigour",
       "rating": 4,
-      "reason": "The gap of the last round is closed: the table in #specialists names its population, adults over 18, as the table on screening does. The case treats value judgement, chance and rounding separately, converts the intervals for both ways of counting, says that the means are treated as known, and gives the range that rounding allows. It uses intervals that do not overlap for a difference between two countries only, and leaves the direction open for the 12 countries without a significant difference. #limits names self-report, the unknown reason for a test and open causes. The check on Spain and Sweden names the judgement behind the wording and says that the report should state it."
+      "reason": "Value judgement, chance and rounding are treated one after another. The converted intervals say that the means are treated as known, intervals without overlap are used for two independent countries only, and the direction stays open for the 12 countries without a significant difference. The section on limits names self-reports, the unknown reason for a test and open causes, and it draws no causal conclusion from an index."
     },
     {
       "artifact": "quiz",
       "criterion": "method_rigour",
       "rating": 4,
-      "reason": "The new question Q9 tests two conditions that software does not check, a ranking with an order and an outcome with a true zero, and its explanation asks for a test with another cut. Ceilings, views, zero, groups of unequal size and changes over time are treated with their conditions, and the scale is given where it matters, such as the factor 100 in Q16 and Q17. The rubric of Q10 counts a confidence interval that respects the survey design. Q11, Q14 and Q17 treat published values as exact, which fits their questions on views and ceilings."
+      "reason": "Q9 tests the two conditions that software does not check, an order in the ranking and a true zero. Q14 keeps inequality and coverage apart, Q5 and Q13 show what a small value or a zero can hide, and Q12 has groups of unequal size. Q18 adds uncertainty: it separates a large ratio, an interval of one group and the interval of the difference, and its explanation says that the result holds for one view only."
     },
     {
       "artifact": "practice",
       "criterion": "method_rigour",
-      "rating": 4,
-      "reason": "The gap of the last round is closed. The model report now follows the five points of the explainer: who is counted and ranked by what, the means with the values of the poorest and the richest fifth, no adjustment for age, no crossing curve, the view with its reason, the order in the other views, and an interval. It says for which index the interval includes zero. Sample weights, tied and missing incomes, the shared top value, self-report, the survey design and the missing adjustment for age are named and treated as before."
+      "rating": 3,
+      "reason": "Every result that a paper would report now has an interval that the learner calculates: C, C of the non-smokers and E for all adults, the difference between men and women, the change between two rounds, and the mean and W in the script for own data. The design is respected, ties and missing incomes are treated openly, and an interval with zero is read correctly. The report on two countries leaves out who was asked, and the text says rightly that the table cannot separate the difference from chance."
     },
     {
       "artifact": "toy",
       "criterion": "code_transparency",
       "rating": 4,
-      "reason": "The change is one rule of the style sheet with a comment that gives its reason. The rest is as before: a moved figure is called 'Your setting', controls that count differently change both distributions, and each function says in a comment what it does and why. toy.R runs from top to bottom, explains each step, and its values can be compared with reference.json. The page raised no error and requested no other address while I played through it."
+      "reason": "toy.R runs from top to bottom in an empty session. Each step has a comment with its reason, the covariance form is calculated as a second way and compared by stopifnot(), and the names of cases and quantities are those of reference.json. The page separates the model from the drawing, loads nothing from outside, and hides results and rests its controls until a prediction is made, which I checked for all four experiments."
     },
     {
       "artifact": "practice",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The comment on the new table now explains ceiling() with a number (0.35 gives 1.75, so the 2nd fifth) and says when fifths and when single levels appear. as.character() in the legend repairs the stop with dates as groups, which I tested. All steps run in empty sessions, the new lines have comments with their reason, and the names say what they contain. For a 4, the pattern for intervals in second_route.R would name the columns in one place. The learner still has to change them at the top, in index(), in estimates() and in the lines below, and the list of these four places makes this possible but laborious."
+      "reason": "The scripts are flat, each step has a comment with its reason, and the function for the index repeats the steps that the learner has just seen. The script for own data worked on ten other tables: it calculated or stopped with a message that names the problem, also with a stratum of one area, without weights and with costs as outcome, and its bootstrap agrees with my own. For a 4, the step on intervals would print standard errors that one can read. It shows 0.00 for the non-smokers."
     },
     {
       "artifact": "sheet",
       "criterion": "code_transparency",
-      "rating": 4,
-      "reason": "The first comment now answers each question that decides about the result: what a row is, what the outcome of a person and of a group is, which end of the ranking has the low numbers, and what to write as weight in a survey, in a table of groups or without weights. The lines follow the formula in the order rank, mean, GC, C, versions. The last comments say where intervals come from and which setting rineq needs for equal incomes."
+      "rating": 2,
+      "reason": "The lines for the indices are clear, and the first comment says what the table has to look like. The last comment has to change before a learner sees it. It sends the learner to a function f(w, data) and does not say that w has to become the column weight of the table. Of six ways to follow it, five give wrong intervals: a standard error of 0 without a warning, or a C of −0.169 in place of −0.232. The lines also have no check for tables on which they go wrong in silence."
     },
     {
       "artifact": "package",
       "criterion": "depth",
       "rating": 3,
-      "reason": "The boxes derive the weights and the covariance form from the area, the 75, the ceiling and the factor between both ways of counting. Limits are shown with examples: a crossing curve, moving ceilings, reversed rankings, tied and missing incomes. The debate on yes/no outcomes now also says what E and W can hide. For a 4, it would show with numbers how one step is judged in three ways, such as C from 0.9 to 0.8, E from 0.36 to 0.64 and W at 1, which only the note of C68 does, and one sentence would relate C to the slope index."
+      "reason": "The boxes derive the weights and the covariance from the area, the 75, the ceiling, the factor between both ways of counting, and the reason why no relative index has the mirror property. Limits are shown with examples: a crossing curve, moving ceilings, reversed rankings, ties and missing incomes. The new section relates the index to the slope index with numbers. For a 4, the practice would show how the 62 results become a standard error. It says that their spread leads to it, and only second_route.R writes the step out."
     },
     {
       "artifact": "package",
       "criterion": "responsibility",
       "rating": 4,
-      "reason": "The data are public and contain no direct identifiers. The terms of use stand where the learner loads the file. The page of NCHS has four conditions. The text now names two of them, statistics only and no attempt to learn an identity, and links to all. The rule against linking with identifying data has left the text and still stands in data.json, whose title the app shows in the box 'About the data'. data.json also names origin, licence, each step of the preparation and the advice to use the original files for research. Texts are paraphrased and quotations short, the figures show the package's own numbers, causes stay open where the design cannot show them, and value judgements are marked. The tutor asks for error messages and never for rows of data."
+      "reason": "The survey file is public, holds no direct identifiers, and I could make it again from its source line by line. The terms of use stand where the learner loads it. The table of Eurostat names dataset, date and licence (CC BY 4.0), and no value was changed. Quotations are short, the wording is the author's own, the figures show the package's own numbers, and the texts draw no causal conclusions from an index. Value judgements are marked as such, and the tutor never asks for rows of the learner's data."
     }
   ],
   "findings": [
@@ -5198,6 +5198,386 @@
       "finding": "'In R', first comment, together with 'You need': two tables meet the comment and give a wrong result without a message. (1) The sheet now offers deprivation as a ranking, and the comment asks for 'income (a number that ranks)'. A deprivation score is such a number, but the worst off have the highest ones. I tried it with the 400 districts of the package on area deprivation: unemployment, ranked by the published GISD, gives C = 0.12, which reads as 'concentrated among richer people'. With the score turned round, C is −0.12. The script for own data warns of this case ('The ranking has to rise from poor to rich'), and tutor.md names it first among the usual causes. (2) The sheet offers groups with their share of people, and the comment says 'weight (1 if there is none)'. Whoever has the education table of the explainer and no sample weights writes 1 and gets −0.25 in place of −0.22, the slip that tutor.md lists. This wording was my own proposal in the last round, and it left the case open. Solution in the same two lines, 80 characters each: '# dt: data.table, one row per person or group, nothing missing. outcome: 0/1, or' and '# share. income: low numbers = worse off. weight: sample weight, group size or 1'.",
       "resolution": "Changed. The first comment gives the direction ('low numbers = worse off') and the weight ('sample weight, group size or 1').",
       "settled": true
+    },
+    {
+      "id": "F477",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "serious",
+      "finding": "'In R', last two comment lines: 'put these lines into a function f(w, data)', then withReplicates(as.svrepdesign(design), f). The lines read dt and dt$weight and never use w or data. A learner who does as told gets standard errors of exactly 0 and intervals of zero width, with no warning (reproduced with nhanes.csv: C -0.232386, SE 0). design is defined nowhere on the sheet, and library(data.table) and library(survey) are missing. Three months later this misleads. Give a complete runnable block: svydesign(...), a function that builds its table from w and data, withReplicates and confint, as the released slope-index sheet does with its design line.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F478",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "The skip note on 'Calculating it by hand' (and the one on 'Relative and absolute'): the check 'Now count the unscreened of the first country' needs the mean of 40 and the weighted average of 8, which appear only in these two sections; the figure above gives cumulative shares and C only. A learner who skips both, as the notes invite, cannot answer it. Restate in the check itself: shares 20 to 60 per cent, mean 40, weighted average 8.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F479",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Any start (learner's wish): a learner who begins with the practice is asked at the top to say the steps to C from memory, and in 'The groups first' on which side of the diagonal the curve will run, but the concentration curve, the diagonal and the meaning of sign are not explained before that. Add three sentences on the curve, the diagonal and the two weights before the first check, or make the recall line conditional.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F480",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Check 'Write a short report on women and men': it asks for the mean and the outer groups, and the model answer adds that neither curve crosses the diagonal. Nothing the learner has run shows the groups or curves by sex; only a note inside the hidden answer sends the learner to the own-data script. Put that instruction into the question, or print the two small tables in the step before.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F481",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'How certain is the index?': the printed result shows 'SE 0.00' for C_nonsmokers (digits = 4 rounds it away), which looks like a number without uncertainty, and 'standard error' itself is not explained, although the prerequisites name only intervals. Print with more decimals or show only estimate and interval, and gloss the term once.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F482",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Choosing' and 'Which change leaves inequality the same?', the Ataguba point: six sentences on spreading services, ceilings from another table, C falling, E rising to the halfway mark, W staying at 1 and Wagstaff's defence. I read it twice. Keep the weakness and one number, and move the rest into a closed box.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F483",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Versions table, column 'Other names': C is called 'relative index'. The learner has read the released slope and relative index of inequality, where the relative index is the RII, another quantity. Write 'relative concentration index'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F484",
+      "reviewer": "learner",
+      "artifact": "package",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "One curriculum: follow_ups still offers 'Slope and relative index of inequality' as something to take later, although the learner has that released package, and 'Its sister, the slope index' neither points to it nor says that it ranks from the top (0) to the bottom, as its sheet does. It cites KiGGS and WHO instead. Name the released package and its direction, and drop or reword the follow-up.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F485",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Seeing a specialist': 'The 95 per cent intervals of Germany and Poland do not overlap' carries the conclusion on chance, but the table gives no intervals, unlike the France and Romania table. Add the two intervals. The practice also teaches that the interval of the difference decides, so say why non-overlap is enough here.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F486",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Experiment 3, last sentence of the result: 'If a group is served in part, W lies a little lower, because the figure spreads the users evenly within the group.' It is hard to follow and the figure shows nothing of it. Say that users and non-users inside one fifth share the same rank in this calculation, or remove the sentence.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F487",
+      "reviewer": "learner",
+      "artifact": "package",
+      "criterion": "pace",
+      "severity": "minor",
+      "finding": "Explainer, toy, case and quiz take about 95 minutes against a target of 60, and the practice 70 against 30. The stated minutes are honest, but parts go beyond the four goals: the five expert positions, the slope-index section and the 140-line own-data script. Move them into closed or clearly optional blocks and state the minutes without them.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F488",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "severity": "serious",
+      "finding": "Opening of practice.Rmd and #groups. The learner may choose only the practice and does not know the index. The text asks to say the steps to C 'from memory', never says in words what the concentration index measures, what the curve plots, what the diagonal stands for or what zero means, and then asks on which side of the diagonal the curve will run. 'Concentration curve' appears only in code comments and alt text much later. The wish that the practice can be understood without the other parts is not met, and G2 cannot be reached on this route. Solve it with a short opening box: the curve in one sentence, C as twice the area, sign, zero and the three steps (rank, weighted average, divide by mean); make the recall request conditional on having read the explainer.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F489",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "Skip notes exist only at #calculation, #relative and, in the practice, at 'Reading data.table'. The learner asked for optional skips depending on the level. Somebody who knows the concentration curve, the reading of signs or the versions E and W finds no note at #idea, #reading, #binary, #versions, #views, #choosing or #slope-index. Add a one-line note with a test ('Skip this section if you can ...') to each section that a learner may already know.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F490",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "case.md, answer to the first check in #screening: 'This is experiment 1 of the toy example'. Experiment 1 compares countries with the same gap of 20 points and therefore equal E and GC. France and Romania have gaps of 14 and 4 points and differ in the absolute index, so a learner may think the absolute view ties them too, and one who skipped the toy does not know what is meant. Say 'the ranking turns round as in experiment 1, although here the gaps in points differ', or drop the sentence.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F491",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "self_regulation",
+      "severity": "minor",
+      "finding": "Q18 refers back to explainer#summary, which only says to give the interval of a difference. Why two overlapping intervals do not settle the question is taught only in the practice (#intervals), which by default comes after the quiz. A learner who fails Q18 has nowhere to learn the point. Add two sentences on this to #summary or to the case (which argues from non-overlapping intervals in #specialists), or point the review link to the practice.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F492",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q13, option 'Only equal shares, such as 32 per cent in every group'. The stem asks which shares fit a result of 0.00, and 32 per cent everywhere does fit; the option is wrong only because of the word 'Only', which tests careful reading more than the idea of zero. A learner in a second language is likely to trip. Ask instead which statement about the groups is right, or replace the option by shares that do not give zero and keep the point in the feedback.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F493",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q3, hint 3 states the five shares and the weights and says that no average and no division are needed, so only five multiplications remain and the reading of the curve, which the question tests (G2), is done for the learner. Stop the hint after 'multiply each step by its weight' or ask the learner to read off the steps themselves.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F494",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "#own-data is a script of about 150 lines with a function defined inside calls, a for loop over groups, several if branches and stopifnot checks. The learner asked for flat scripts that run from top to bottom and are comfortable to learn from. Comments are good, but the block reads as a tool. Split it into several steps with a sentence before each, or write the common case flat and move the variants to comments.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F495",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "#own-data plot: fig.alt says 'One concentration curve per group and a thin grey diagonal' and gives no message. On the supplied file both curves run above the diagonal and lie close together. A learner using a screen reader gets no result from the picture. Print a sentence after the plot that states per group on which side the curve runs and whether it crosses, computed from ranks.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F496",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "sheet.md, 'Typical mistakes' and 'Reading the result'. Two points that the parts teach and that a returning reader needs are missing: judging a difference between groups by two overlapping intervals instead of its own interval (practice, Q18; the neighbour sheet on the slope index lists it), and comparing indices only with the same ranking variable and the same groups (#choosing). Add both as one line each.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F497",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "tutor.md, first misunderstanding ('a difference between rich and poor'). The suggested shares 20, 35, 30, 55 and 60 have the same poorest and richest fifth, and the same C, as the first country, so they show that the middle groups can change and do not show that C differs from the gap. Use an example with another gap and the same C, for example 25, 25, 35, 55 and 60 per cent (gap 35 points, C 0.200).",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F498",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "focus",
+      "severity": "minor",
+      "finding": "package.json states 33, 21, 22 and 23 minutes (99 against a target of 60) and 70 for the practice (target 30), with the optional boxes on top. The learner accepts more if every part serves a goal. The recalculation of the index of the other side recurs in the explainer checks, toy experiment 1, case #screening and #next, and Q11, Q14 and Q17, and the Ataguba and transfer passages go beyond G3. Move the latter to an optional box and trim one of the repeats.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F499",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "package.json, prerequisites. They do not name variance, which #slope-index uses to link C and the SII, or standard error, which the practice uses in #intervals and the own-data step, although the learner was promised that the prerequisites name everything else that is needed. Add one-line explanations of both.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F500",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "serious",
+      "finding": "In R, last comment: 'put these lines into a function f(w, data)'. Whoever follows this word by word gets wrong intervals, and so do most ways of filling the gap: five of the six that I tried fail. In the data of the practice, C is −0.232 with a standard error of 0.0158 and an interval from −0.264 to −0.200. If the lines stay as they are, or with dt <- data, or with dt <- data.table(data, weight = w) while the table already has a column weight, each set of weights gives the same result: the standard error is 0 and the interval runs from −0.232 to −0.232, without a warning. If the learner writes w for weight in the first line, data.table takes the whole vector w in every income group: C becomes −0.169 with an interval from −0.171 to −0.168, and R only warns about lengths. The sheet is meant for use months later, and this comment is its only way to an interval. Solution, tested: f <- function(w, data) { dt <- data.table(outcome = data$outcome, income = data$income, weight = w), then the lines with versions as the last one, }. This is the pattern of the practice and gives its values.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F501",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "In R, last comment: confint() is named without its argument df. It then uses the normal distribution and gives −0.263 to −0.202 for C, while the practice gives −0.264 to −0.200 with df = degf(design). With 33 degrees of freedom the gap is small. With 10, the right interval is 14 per cent wider than the one of the sheet. Solution: write confint(..., df = degf(design)), as in the practice.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F502",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Another method: 'Many reports rank from the top there' links to C82. This statement names one study that begins at the top (KiGGS) and two texts of WHO that begin at the bottom, so it does not support a quantity. A learner would take the top as the rule. tutor.md says the same under 'C and the slope index contradict each other'. Solution: write 'Some reports' in both places, or add a source for 'many'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F503",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "In R: three tables that the first comment excludes give a wrong number without a message. A row with an unknown income counts as the poorest group (first country with one unknown income: C 0.180). A ranking in words is sorted by the alphabet (education table of the explainer: 0.146 in place of −0.223). An outcome in per cent gives 0.205 for the others, 32 for E and −0.005 for W. After months, a check is safer than a comment, and the sheet on the slope index has one. Solution: a line such as stopifnot(!anyNA(dt), !is.character(dt$income)) before steps, and dt$outcome <= 1 for yes/no outcomes.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F504",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Section Germany and the Netherlands: 'The groups have the same size, so no weights are needed', and again in the first hint of the task. The learner's own file contradicts this. With equal groups, the average of the five shares could differ from the published total by 0.1 at most because of rounding. It is 0.24 higher in Austria (8.54 and 8.3), 0.18 in France, and 0.12 in Czechia and in Sweden. The task asks the learner to compare mean with total, and nothing explains what they then see. A likely reason: Eurostat cuts all members of private households into fifths, children included, and asks people aged 16 or older about their health. For Germany and the Netherlands the average fits, and their order holds in each view. Solution: write that the groups have about the same size, give the reason, and name a difference of up to 0.24 points as expected.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F505",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Section Germany and the Netherlands, answer to the check: 'a country with more older people has more people in bad health'. C83 and its source say that such a country can have fewer people in good health. As a rule, the sentence is wrong, and the learner's own table shows it: Italy has the highest share of people aged 65 or older in the EU and the lowest total of the nine countries (5.8 per cent). Solution: keep the condition, for example 'older people report poorer health, so a part of the difference between two countries can come from age'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F506",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Section How certain is the index?: 'The sample contains 62 areas' has no source and is not literally right. What follows is from my own knowledge of the survey, because I could not open its pages in this round. The codebooks of S13 call the two variables masked pseudo-stratum and pseudo-PSU: NCHS forms these units from the sampled places in order to protect the participants. The survey visits 15 counties a year, so 60 places in four years. The file holds 31 units per round, as I counted. The calculation is right. A learner who takes the sentence into a paper would report a wrong number of places. Solution: 'The file contains 62 units that stand for the sampled areas', with a statement that links to the codebook, and the same wording for cluster in data.json.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F507",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "Section How certain is the index?, step intervals: the line all_adults prints the standard errors 0.02, 0.00 and 0.01. The cause is options(digits = 4) from the first step. The values are 0.0158, 0.0046 and 0.0141. The text has just announced the standard error, and the learner meets a 0.00 next to an interval from 0.049 to 0.068. Solution, tested: cbind(estimate = coef(all_adults), SE = SE(all_adults)) shows the values with four digits.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F508",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Section Germany and the Netherlands, possible answer: it speaks of 'the people in Germany', and the shares describe people aged 16 or older in private households. The report on women and men in the same practice names its population, so this model falls behind it. Two points are missing among the things that stay open: people in institutions such as nursing homes are outside this survey, and nothing is adjusted for age. Solution: name the population in the first sentence of the answer, and add both points.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F509",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "C82, behind the box 'The two can start at opposite ends': the place for S24 is 'section 2.2, info box'. The info box on both indices stands in section 2.3, Statistical methods, on p. 20. Section 2.2 describes the indicators. The content is right (0 for the highest and 1 for the lowest status). A learner who looks it up searches in the wrong section. Solution: 'section 2.3, info box, p. 20'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F510",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Section on the slope index: 'C is twice the variance of the ranks times the SII divided by the mean' holds if the slope index comes from a straight line that is fitted with the sizes of the groups. The next box names WHO, and WHO takes the slope index from a model with a curve (S8, section 3.2.1, logit link). With the values of S8 for births in Indonesia in 1997 (72.9 points, mean 51.0), the formula gives at most 22.9, and S8 reports 25.3. For 2017 it gives 5.5, and S8 reports 4.7. A learner who tries the rule on such a report would look for an own mistake. Solution: add 'for a straight line', and half a sentence that many models use a curve.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F511",
+      "reviewer": "method",
+      "artifact": "quiz",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Q18: the key says that the interval of the difference decides, and the explanation that two intervals can overlap although the difference is clear. The linked statements C12 and C50 do not contain this. The package has its own example in C56 and C85, where the intervals of E for men and women overlap and the interval of the difference leaves out zero. Solution: link Q18 to C56 and C85, and add a statement with a source for the general rule.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F512",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "tutor.md, R practice, 'Own data': the entry describes the script of version 1.3.0. It names a weight that was deleted 'in one of the two lines only', and the new script has one line for the weight, which takes NULL. It says that C is NaN if nobody in a group has the outcome, and that W is NA if everybody has it. The new script stops in both cases with a message of its own (I ran both). The tutor would look for a cause that cannot occur and announce results that the learner never sees. Solution: list the five messages of the script and say for each what to change.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F513",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "tutor.md, R practice, 'Germany and the Netherlands': the sentence that bad health is almost twice as frequent in Germany links to C86. This statement holds C and the slope index of Germany only. The shares of both countries, 10.9 and 6.0 per cent, stand in C80. Solution: link to C80.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F514",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "sources.json, S21: the reference carries the year 2022, while the package uses values for 2024 from the update of 16 December 2026, read on 26 December 2026. A learner who copies the reference would cite data from 2024 with a source from 2022. For S15, a page without a date, the package gives the year of the visit. Solution: do the same here, with the date of the update.",
+      "resolution": "",
+      "settled": false
     }
   ]
 }
