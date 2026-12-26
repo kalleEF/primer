@@ -262,6 +262,8 @@ export function endOfPart(part) {
                 view.parts = await api.markPart(id, part, true);
                 announce("parts");
                 if (part === "practice") await tellCompletion(id);
+                // The learner may have left meanwhile
+                if (!problem.isConnected) return;
               }
               if (next) go("package", id, next);
               else go("package", id);
@@ -280,9 +282,8 @@ export function endOfPart(part) {
               onclick: async () => {
                 view.parts = await api.markPart(id, part, false);
                 announce("parts");
-                // The learner may have left meanwhile. A page that comes back is drawn afresh.
-                if (app.package?.manifest.id !== id) return;
-                problem.closest(".end-of-part")?.replaceWith(endOfPart(part));
+                // A page that the learner has left is drawn afresh when it comes back
+                if (problem.isConnected) problem.closest(".end-of-part")?.replaceWith(endOfPart(part));
               },
             },
             "Mark as open again",
