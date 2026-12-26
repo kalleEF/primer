@@ -312,7 +312,7 @@ fn check_texts(package: &Package, files: &FileMap, report: &mut Report) {
             ),
         );
     };
-    check("explainer.md", &explainer, (900, 2200), 900);
+    check("explainer.md", &explainer, (900, 2300), 900);
     check("case.md", &case, (450, 1300), 900);
     report.require(
         explainer.skips >= 2,
@@ -1113,7 +1113,7 @@ const SHEET: &str = "sheet.md";
 const SHEET_TEST: &str = "practice/sheet_test.R";
 
 /// Largest number of R lines on a cheat sheet, and their longest length in characters.
-const SHEET_LINES: usize = 20;
+const SHEET_LINES: usize = 24;
 const SHEET_LINE_LENGTH: usize = 80;
 
 fn check_sheet(package: &Package, report: &mut Report) {

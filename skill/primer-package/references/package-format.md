@@ -98,7 +98,7 @@ A skip note stands directly below a second-level heading. It is one paragraph of
 
 **Links.** Only `https://`, also between angle brackets.
 
-**Length.** Explainer: 900 to 2,200 words outside `formal` blocks, at most 900 words inside them. Case: 450 to 1,300 words. Numbers, formulas, descriptions of images and skip notes do not count.
+**Length.** Explainer: 900 to 2,300 words outside `formal` blocks, at most 900 words inside them. Case: 450 to 1,300 words. Numbers, formulas, descriptions of images and skip notes do not count.
 
 ## 4. `claims.json`
 
@@ -317,7 +317,7 @@ Ten headings in this order, each with content:
 | `## You get` | The result with its scale or unit | 300 characters |
 | `## Another method` | When another method fits better, and which one | 400 characters |
 | `## Formula` | The formula with the meaning of every symbol | 900 characters |
-| `## In R` | One code block with the language `r` | 20 lines of 80 characters |
+| `## In R` | One code block with the language `r` | 24 lines of 80 characters |
 | `## Reading the result` | Sign, size and uncertainty | 700 characters |
 | `## Typical mistakes` | A list with two to five entries | 900 characters |
 | `## In a paper` | A model text for the methods section | 700 characters |

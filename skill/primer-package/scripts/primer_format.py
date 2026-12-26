@@ -76,13 +76,13 @@ SHEET_SECTIONS = {
     "You get": 300,
     "Another method": 400,
     "Formula": 900,
-    "In R": 1400,
+    "In R": 1920,  # 24 lines of 80 characters
     "Reading the result": 700,
     "Typical mistakes": 900,
     "In a paper": 700,
     "References": 30,
 }
-SHEET_LINES, SHEET_LINE_LENGTH = 20, 80
+SHEET_LINES, SHEET_LINE_LENGTH = 24, 80
 SHEET_TEST = ["before", "after"]
 VERIFICATION_STEPS = ["identity", "support", "numbers", "quiz", "structure"]
 BLOCK_TYPES = {"formal", "example", "pitfall", "check", "skip"}
@@ -1354,7 +1354,7 @@ def check_unfinished(package: Package, report: Report) -> None:
 
 def check_texts(package: Package, report: Report) -> None:
     for file, document, low, high in [
-        ("explainer.md", package.explainer, 900, 2200),
+        ("explainer.md", package.explainer, 900, 2300),
         ("case.md", package.case, 450, 1300),
     ]:
         for code, message in document.problems:

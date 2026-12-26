@@ -30,6 +30,7 @@ import new_package  # noqa: E402
 import primer_format  # noqa: E402
 import quiz_sheet  # noqa: E402
 import review_brief  # noqa: E402
+import review_report  # noqa: E402
 import seal_package  # noqa: E402
 import validate_package  # noqa: E402
 
@@ -806,6 +807,11 @@ class Review(unittest.TestCase):
         code, output = self.collect(1)
         self.assertEqual((code, "answered Q2 differently: I divided" in output), (0, True), output)
 
+    def test_a_number_may_be_written_as_text(self) -> None:
+        for answer, number in {" 0.48 ": 0.48, "−2": -2, "3": 3, "about 3": "about 3"}.items():
+            self.assertEqual(review_report.plain_number(answer), number)
+        self.assertIs(type(review_report.plain_number("3")), int)
+
     def test_every_statement_and_goal_needs_a_result(self) -> None:
         def unopened(report: dict) -> None:
             report["work"]["statements"][0]["result"] = "not_opened"
@@ -895,6 +901,20 @@ class Finishing(unittest.TestCase):
         _, output = run(validate_package, EXAMPLE)
         # The figure of the example does not follow the template, so nothing can be counted there
         self.assertIn("explainer 15 (11), toy 15, case 12 (3), quiz 18 (16), practice 25 (26)", output)
+
+    def test_an_important_source_without_a_statement_is_named(self) -> None:
+        already = validate_package.unused_key_sources(EXAMPLE)
+        with tempfile.TemporaryDirectory() as workspace:
+            folder = Path(workspace) / "package"
+            shutil.copytree(EXAMPLE, folder)
+            claims = json.loads((folder / "claims.json").read_text(encoding="utf-8"))
+            sources = json.loads((folder / "sources.json").read_text(encoding="utf-8"))["sources"]
+            keys = [source["id"] for source in sources if source["key"]]
+            key = next(name for name in keys if name not in already)
+            for claim in claims["claims"]:
+                claim["support"] = [entry for entry in claim["support"] if entry["source"] != key]
+            (folder / "claims.json").write_text(json.dumps(claims), encoding="utf-8")
+            self.assertEqual(set(validate_package.unused_key_sources(folder)), {key, *already})
 
     def test_passages_copied_from_a_source_are_found(self) -> None:
         with tempfile.TemporaryDirectory() as workspace:

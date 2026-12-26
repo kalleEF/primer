@@ -66,7 +66,7 @@ impl SheetField {
             Self::Needs | Self::Gives => 300,
             Self::Alternative => 400,
             Self::Formula | Self::Mistakes => 900,
-            Self::Code => 1400,
+            Self::Code => 1920, // 24 lines of 80 characters
             Self::Reading | Self::Paper => 700,
             Self::References => 30,
         }

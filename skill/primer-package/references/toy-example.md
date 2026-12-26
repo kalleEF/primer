@@ -10,7 +10,7 @@ The toy example lets the learner form a prediction, test it, and see why it was 
 4. **Set two or three challenges** for free exploration, such as "Build a second table with the same index". The learner changes the figure until a condition is met, and the page says when it is reached.
 5. **Write `compute`**, then the reference values, then the R script, then the figure, and the texts last.
 
-**New numbers.** The explainer uses the start of the figure. Experiments that repeat its other numbers test memory, so give every experiment a case that no text has answered before.
+**New numbers.** The explainer uses the start of the figure. Experiments that repeat its other numbers test memory, so give every experiment a case that no text has answered before. New numbers are not enough if the rule was just taught. Ask for what follows from it: after "the mean score stays the same", the question about the gap between two groups makes the learner think.
 
 **Reference values.** Take them from a third route: exact fractions, a published example, or an established package. Two versions written from the same idea can share the same error. `reference.json` covers the start, every state of the experiments and every example of the challenges.
 
@@ -28,7 +28,7 @@ The toy example lets the learner form a prediction, test it, and see why it was 
 | `ROWS` | Rows of the table of values |
 | `buildControls`, `drawFigure` | Controls and figure. Controls stay locked until the prediction has been tested. |
 
-Figures use the colour variables: `--mark` for the current state, `--other` for the comparison, `--ink-soft` for axes and labels. Label values at the marks and lines at their end, for the comparison as well. Two lines that may lie on each other differ in more than colour. Give every control a visible name. A control calls `change`, which also renames the case of the experiment to "Your setting". A control that decides how something is counted, calculated or shown, such as a rule, a weight or a threshold, changes both states of a comparison and calls `changeBoth`. The exception is the experiment that compares exactly this choice. Everything that can be dragged also needs a field or a button for the keyboard. The page has to work at 320 pixels width. This is what a window of 1,280 pixels leaves at a magnification of 400 per cent.
+Figures use the colour variables: `--mark` for the current state, `--other` for the comparison, `--ink-soft` for axes and labels. Label values at the marks and lines at their end, for the comparison as well. Two lines that may lie on each other differ in more than colour. Give every control a visible name. A control calls `change`, which also renames the case of the experiment to "Your setting". A control that decides how something is counted, calculated or shown, such as a rule, a weight or a threshold, changes both states of a comparison and calls `changeBoth`. The exception is the experiment that compares exactly this choice. Everything that can be dragged also needs a field or a button for the keyboard. What the experiments rely on, such as cut-offs and names, stays in view at 600 pixels without scrolling. The page has to work at 320 pixels width. This is what a window of 1,280 pixels leaves at a magnification of 400 per cent.
 
 **Good questions.** The answer follows from the explainer, and one wrong option is tempting for a reason you can name. The situation describes what will change without revealing the result. All options have the same form, so that wording gives nothing away.
 

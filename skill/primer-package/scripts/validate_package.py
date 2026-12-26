@@ -2,8 +2,9 @@
 
 With `--draft`, the independent review and the seal may still be missing.
 
-For each valid package, the script also prints the number of sources and statements, and the minutes of
-each part next to an estimate from its content. Both are remarks for the author.
+For each valid package, the script also prints the number of sources and statements, important sources
+that no statement cites, and the minutes of each part next to an estimate from its content. These are
+remarks for the author.
 
 Exit code: 0 every package is valid or only waits for an important text, 1 there are problems.
 """
@@ -46,6 +47,14 @@ def extent(folder: Path) -> str:
         remark = "" if count in usual else f" (usual are {usual.start} to {usual.stop - 1})"
         parts.append(f"{count} {'statements' if name == 'claims' else name}{remark}")
     return ", ".join(parts)
+
+
+def unused_key_sources(folder: Path) -> list[str]:
+    """Sources that are marked as important although no statement cites them."""
+    claims = load_json(folder / "claims.json").get("claims", [])
+    cited = {support["source"] for claim in claims for support in claim["support"]}
+    sources = load_json(folder / "sources.json").get("sources", [])
+    return [source["id"] for source in sources if source["key"] and source["id"] not in cited]
 
 
 def estimated_minutes(folder: Path) -> dict[str, float]:
@@ -93,6 +102,8 @@ def main() -> int:
             print(f"  {issue}")
         if locked or not issues:
             print(f"  {extent(folder)}")
+            if unused := unused_key_sources(folder):
+                print(f"  Important sources that no statement cites: {', '.join(unused)}")
             stated = load_json(folder / "package.json")["minutes"]
             minutes = [
                 f"{part} {stated[part]}" + (f" ({value:.0f})" if value else "")
