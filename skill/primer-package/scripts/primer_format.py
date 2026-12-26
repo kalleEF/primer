@@ -505,7 +505,10 @@ def check_skip(text: str, above: str, document: Document) -> None:
         message = "A skip note stands directly below the heading of its section."
         document.problems.append(("skip", message))
     if not text.startswith(SKIP_START) or "\n\n" in text or len(text) > SKIP_LIMIT:
-        message = f'A skip note is one paragraph of at most {SKIP_LIMIT} characters that starts with "{SKIP_START}".'
+        message = (
+            f"A skip note is one paragraph of at most {SKIP_LIMIT} characters that starts with "
+            f'"{SKIP_START}".'
+        )
         document.problems.append(("skip", message))
 
 
