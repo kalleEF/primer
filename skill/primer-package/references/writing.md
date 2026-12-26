@@ -8,7 +8,7 @@ Each rule has a reason that helps to decide in cases the rule does not cover.
 - **Concrete before abstract.** Start with a situation or a small set of numbers. The formula then names something the learner has already seen.
 - **One running example.** Use the start of the toy example throughout. New numbers cost attention that the concept needs.
 - **Show every step.** In a worked example, each line follows from the line above by one operation. State what is done and why.
-- **Meaning with every symbol.** Explain a symbol in the sentence in which it first appears. Keep one name for one thing. If the literature uses several names, list them once in a table.
+- **Meaning with every symbol.** Explain a symbol in the sentence in which it first appears. Keep one name for one thing. If the literature uses several names, list them once in a table. Name a place in a figure by its meaning ("the top of the ranking"), because "the upper end" can be the opposite on the page.
 - **Rules hold for a stated case.** Give a rule for single people and for groups if the learner will meet both. A rule of thumb needs its condition, and the direction for negative values.
 - **Interpretation is part of the calculation.** Each result ends in a sentence that a colleague outside the field would understand, on its direction and on its size.
 - **Name what each version solves.** If a method has versions, a table shows for each one what it corrects, what it leaves, and which values it can take. Show one justified choice in two sentences, as they would stand in a methods section.
@@ -76,7 +76,7 @@ The app shows images from `figures/` across the full width of the text on a whit
 - **In a paper**: the sentences for a methods section, with the choices that a reader has to know. Take the study of the practice or of the real-world example, so that nothing is invented.
 - **References**: the one to four sources that a manuscript would cite for the method.
 
-`practice/sheet_test.R` proves the lines: the first section makes their objects from the data of the practice, the second compares the results with another calculation. Test what the lines are for, such as each version of an index, and the case that is easy to get wrong.
+`practice/sheet_test.R` proves the lines: the first section makes their objects from the data of the practice, the second compares the results with another calculation. Test what the lines are for, such as each version of an index, and the case that is easy to get wrong. Then run every variant that a comment, "You need" or the formula promises, for example a further variable in the model, no weights, or a table of groups. Use a table that also has gaps and columns of its own. If a variant needs more than its comment can say, the comment names the place that explains it.
 
 ## Tutor briefing
 

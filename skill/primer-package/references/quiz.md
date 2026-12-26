@@ -6,7 +6,7 @@ The quiz shows the learner what they can do, and its feedback teaches. Ten core 
 
 Draw a table of goals and types first. Every goal appears in at least two core questions and one refresh question. The core set has at least three `choice`, two `number` and two `text` questions. Begin with an easier question and end with one that connects several ideas.
 
-Ask yourself what a person does who has reached the goal, and let the learner do that: calculate from a new small table, choose a method for a described study and defend the choice, judge a sentence from a report. The verb of the goal decides. A question that only asks for a number tests no judgement.
+Ask yourself what a person does who has reached the goal, and let the learner do that: calculate from a new small table, choose a method for a described study and defend the choice, judge a sentence from a report. The verb of the goal decides. A question that only asks for a number tests no judgement. If the goal says "choose", the explainer has a rule for the choice, the toy example or the practice lets the learner choose, and the core set tests it.
 
 Use new numbers and settings. A question that repeats a sentence of the explainer tests recognition, and the same calculation three times tests one skill once: vary the number of groups, their sizes and the direction. A prompt may show an image from `figures/`, for example a curve that the learner has to read.
 

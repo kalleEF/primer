@@ -590,6 +590,15 @@ class Review(unittest.TestCase):
         empty = [(entry["artifact"], entry["criterion"]) for entry in ratings if entry["rating"] is None]
         self.assertEqual(empty, [("sheet", "clarity")])
 
+    def test_the_data_do_not_hide_a_change(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            package = Path(folder)
+            (package / "practice" / "data").mkdir(parents=True)
+            (package / "explainer.md").write_text("One two three.\n", encoding="utf-8")
+            (package / "practice" / "practice.Rmd").write_text("Four five.\n", encoding="utf-8")
+            (package / "practice" / "data" / "people.csv").write_text("a\n" * 500, encoding="utf-8")
+            self.assertEqual(review_brief.words_in(package), 5)
+
     def test_a_moved_paragraph_is_no_change(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             before, after = Path(folder, "before"), Path(folder, "after")
