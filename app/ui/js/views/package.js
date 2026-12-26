@@ -21,6 +21,8 @@ import { conditions, openedNote } from "../completion.js";
 import { byId, fill, h, rendered } from "../dom.js";
 import { addNotes, connectCites } from "../evidence.js";
 import { codeBlock } from "../highlight.js";
+import { duration, nextPart, planOf, PLANS, planWith, shortDuration } from "../plan.js";
+import { radioGroup } from "../radios.js";
 
 /** @import * as T from "../types.js" */
 
@@ -28,9 +30,6 @@ import { codeBlock } from "../highlight.js";
 export function overviewView(page) {
   const view = openPackage();
   const { manifest } = view;
-  const next = ORDER.find((part) => !view.parts.includes(part));
-  const { practice, ...first } = manifest.minutes;
-  const minutes = Object.values(first).reduce((sum, value) => sum + value, 0);
   fill(
     page,
     h("h1", {}, manifest.title),
@@ -45,28 +44,27 @@ export function overviewView(page) {
         manifest.goals.map((goal) => h("li", {}, goal.text)),
       ),
     ),
-    h(
-      "div.actions.block-of-page",
-      {},
-      next
-        ? h(
-            "button.button.primary",
-            { type: "button", onclick: () => go("package", manifest.id, next) },
-            view.parts.length === 0
-              ? `Start with the ${partInSentence(next)}`
-              : `Continue with the ${partInSentence(next)}`,
-          )
-        : h(
-            "button.button.primary",
-            { type: "button", onclick: () => go("package", manifest.id, "refresher", "new") },
-            "Refresh this concept",
+    view.plan === null && view.parts.length === 0 ? chooser() : wayOn(),
+    view.revisit.length > 0
+      ? h(
+          "section.block-of-page",
+          { id: "revisit" },
+          h("h2", {}, "Worth reading after your last quiz"),
+          h("p", {}, "These sections stand behind your wrong and unsure answers."),
+          h(
+            "ul.bullets",
+            {},
+            view.revisit.map(({ part, section, title }) =>
+              h(
+                "li",
+                {},
+                h("a", { href: address("package", manifest.id, part, section) }, title),
+                ` (${partInSentence(part)})`,
+              ),
+            ),
           ),
-      h(
-        "span.soft",
-        {},
-        `First session: about ${minutes} minutes. Second session, R practice: about ${practice} minutes.`,
-      ),
-    ),
+        )
+      : null,
     cheatSheet(manifest.id, view.completion),
     manifest.prerequisites.length > 0
       ? h(
@@ -139,6 +137,128 @@ export function overviewView(page) {
   );
 }
 
+/** What comes next in the plan, and the way to another plan. */
+function wayOn() {
+  const view = openPackage();
+  const { id, minutes } = view.manifest;
+  const plan = planOf(view);
+  const next = nextPart(view);
+  const rest = ORDER.filter((part) => !plan.includes(part) && !view.parts.includes(part));
+  const place = h("div.actions.block-of-page", { id: "way-on" });
+  const change = h(
+    "button.button.plain",
+    { type: "button", id: "change-plan", onclick: () => place.replaceWith(chooser()) },
+    "Change the plan",
+  );
+  if (next) {
+    place.append(
+      h(
+        "button.button.primary",
+        { type: "button", onclick: () => go("package", id, next) },
+        `${view.parts.length === 0 ? "Start" : "Continue"} with the ${partInSentence(next)}`,
+      ),
+      h("span.soft", {}, `Your plan: ${planWith(plan).title.toLowerCase()}. ${duration(plan, minutes)}`),
+      change,
+    );
+  } else {
+    place.append(
+      h(
+        "button.button.primary",
+        { type: "button", onclick: () => go("package", id, "refresher", "new") },
+        "Refresh this concept",
+      ),
+      ...(rest.length > 0
+        ? [h("span.soft", {}, `You have finished your plan. Still open: ${inWords(rest)}.`), change]
+        : []),
+    );
+  }
+  return place;
+}
+
+/** Names of parts as a list in a sentence. @param {T.Part[]} parts */
+function inWords(parts) {
+  const names = parts.map(partInSentence);
+  const last = names.pop();
+  return names.length > 0 ? `${names.join(", ")} and ${last}` : String(last);
+}
+
+/** The choice of what to work through. */
+function chooser() {
+  const view = openPackage();
+  const { id, minutes } = view.manifest;
+  const chosen = view.plan ? PLANS.indexOf(planWith(view.plan)) : 0;
+  let plan = PLANS[chosen];
+
+  const boxes = ORDER.map((part) => {
+    const checked = planOf(view).includes(part);
+    const box = /** @type {HTMLInputElement} */ (h("input", { type: "checkbox", value: part, checked }));
+    box.addEventListener("change", () => draw());
+    return h(
+      "label.part-box",
+      {},
+      box,
+      h("span", {}, PARTS[part]),
+      h("span.soft", {}, `${minutes[part]} min`),
+    );
+  });
+  const own = h("div.own-parts", { role: "group", "aria-label": "Parts" }, boxes);
+  const parts = () =>
+    plan.parts ??
+    ORDER.filter((_, index) => /** @type {HTMLInputElement} */ (boxes[index].querySelector("input")).checked);
+
+  const cards = PLANS.map(({ title, about, parts: fixed }) =>
+    h(
+      "button.option.plan",
+      { type: "button" },
+      h("span.key", { "aria-hidden": "true" }),
+      h("span", {}, h("strong", {}, title), h("span.about", {}, about)),
+      fixed ? h("span.time", {}, shortDuration(fixed, minutes)) : null,
+    ),
+  );
+  const start = h("button.button.primary", { type: "button", id: "start-plan", onclick: () => begin() });
+  const problem = h("div");
+  const draw = () => {
+    own.hidden = plan.parts !== null;
+    const [first] = parts().filter((part) => !view.parts.includes(part));
+    start.textContent = first ? `Start with the ${partInSentence(first)}` : "Keep this plan";
+    start.toggleAttribute("disabled", parts().length === 0);
+  };
+  const begin = async () => {
+    try {
+      view.plan = await api.choosePlan(id, parts());
+      announce("parts");
+      const next = nextPart(view);
+      if (next) go("package", id, next);
+      else section.replaceWith(wayOn());
+    } catch (error) {
+      problem.replaceChildren(problemBox(error));
+    }
+  };
+  const group = radioGroup("div.options", "How to start", cards, {
+    chosen,
+    onChoose: (index) => {
+      plan = PLANS[index];
+      draw();
+    },
+  });
+  const section = h(
+    "section.block-of-page.chooser",
+    { id: "chooser" },
+    h("h2", {}, view.plan ? "Change your plan" : "How do you want to start?"),
+    group.element,
+    own,
+    h(
+      "div.actions",
+      {},
+      start,
+      h("span.soft", {}, "You can change this at any time. Every part stays open."),
+    ),
+    problem,
+  );
+  draw();
+  return section;
+}
+
 /** Way to the section on the cheat sheet. @param {string} id @param {T.CompletionView} view */
 function cheatSheet(id, view) {
   if (!view.area) return null;
@@ -208,6 +328,7 @@ export function documentView(page, part, section) {
   );
   addNotes(prose);
   connectLinks(prose);
+  connectSkips(prose, document_.sections);
   followSections(document_.sections);
   if (section) document.getElementById(`sec-${section}`)?.scrollIntoView({ block: "start" });
 }
@@ -219,6 +340,28 @@ export function documentView(page, part, section) {
  */
 function connectLinks(root) {
   for (const link of root.querySelectorAll("a")) link.setAttribute("rel", "noreferrer");
+}
+
+/**
+ * Adds the way to the next section to each note on skipping one.
+ *
+ * @param {HTMLElement} root
+ * @param {{ id: string, title: string }[]} sections Sections of the whole page.
+ */
+export function connectSkips(root, sections) {
+  for (const note of root.querySelectorAll(".skip-note")) {
+    const heading = note.previousElementSibling;
+    const index = sections.findIndex((section) => heading?.id === `sec-${section.id}`);
+    const next = sections[index + 1];
+    if (index < 0 || !next) continue;
+    const jump = () => {
+      const target = document.getElementById(`sec-${next.id}`);
+      target?.scrollIntoView({ block: "start" });
+      target?.setAttribute("tabindex", "-1");
+      target?.focus({ preventScroll: true });
+    };
+    note.append(h("button.skip-button", { type: "button", onclick: jump }, `Go to “${next.title}”`));
+  }
 }
 
 /**
@@ -242,7 +385,7 @@ export function followSections(sections) {
 export function endOfPart(part) {
   const view = openPackage();
   const id = view.manifest.id;
-  const next = ORDER.at(ORDER.indexOf(part) + 1);
+  const next = nextPart(view, part);
   const target = next ? partInSentence(next) : "overview";
   const done = view.parts.includes(part);
   const problem = h("div");

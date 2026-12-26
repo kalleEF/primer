@@ -37,6 +37,11 @@ impl DataFolder {
         self.root.join("progress.jsonl")
     }
 
+    /// The learner's remarks on all packages.
+    pub fn remarks(&self) -> PathBuf {
+        self.root.join("remarks.json")
+    }
+
     /// Latest quiz or refresher of a package.
     pub fn session(&self, package: &str, mode: Mode) -> PathBuf {
         let mode = match mode {

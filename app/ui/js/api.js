@@ -39,6 +39,8 @@ export const api = {
     change.then(end, end);
     return change;
   },
+  /** @param {string} id @param {T.Part[]} parts @returns {Promise<T.Part[]>} */
+  choosePlan: (id, parts) => invoke("choose_plan", { id, parts }),
   /** Waits until all marked parts are stored. Whatever reads the progress afterwards is up to date. */
   partsStored: () => Promise.allSettled(marking),
 
@@ -138,6 +140,17 @@ export const api = {
   stopTutor: (id) => invoke("stop_tutor", { id }),
   /** @param {string} id @returns {Promise<void>} */
   clearConversation: (id) => invoke("clear_conversation", { id }),
+
+  /** @returns {Promise<T.Remark[]>} */
+  remarks: () => invoke("remarks"),
+  /** @param {T.RemarkEntry} entry @returns {Promise<T.Remark[]>} */
+  addRemark: (entry) => invoke("add_remark", { entry }),
+  /** @param {string} id @returns {Promise<T.Remark[]>} */
+  deleteRemark: (id) => invoke("delete_remark", { id }),
+  /** @param {string[]} ids @returns {Promise<string>} */
+  remarksMessage: (ids) => invoke("remarks_message", { ids }),
+  /** @param {string[]} ids @returns {Promise<T.Remark[]>} */
+  noteCopied: (ids) => invoke("note_copied", { ids }),
 
   /** @param {T.Settings} settings @returns {Promise<T.Settings>} */
   saveSettings: (settings) => invoke("save_settings", { settings }),

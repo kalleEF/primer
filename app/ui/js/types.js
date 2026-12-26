@@ -30,8 +30,8 @@
  *
  * @typedef {{ at: string, mode: Mode, score: number, total: number }} SessionRecord
  * @typedef {{
- *   id: string, title: string, subtitle: string, field: string, minutes: number,
- *   practice_minutes: number, origin: "git_hub" | "imported", release: Release | null,
+ *   id: string, title: string, version: string | null, subtitle: string, field: string,
+ *   minutes: number, practice_minutes: number, origin: "git_hub" | "imported", release: Release | null,
  *   parts: Part[], last_session: SessionRecord | null, last_activity: string | null,
  *   issues: Issue[], upcoming: Upcoming | null
  * }} PackageCard
@@ -86,7 +86,7 @@
  *   toy: { address: string, script: string }, claims: Claim[], sources: Source[],
  *   follow_ups: { title: string, why: string, package: string | null }[],
  *   completion: CompletionView, data: DataFile[], open_points: string[], released: string, parts: Part[],
- *   sessions: SessionRecord[]
+ *   plan: Part[] | null, sessions: SessionRecord[], revisit: Review[]
  * }} PackageView
  *
  * @typedef {{
@@ -150,6 +150,15 @@
  *   id: string, mode: Mode, questions: Question[], recall: { text: string, compared: boolean },
  *   goals: Goal[], summary: Summary | null
  * }} Session
+ *
+ * @typedef {"wrong" | "unclear" | "other"} RemarkKind
+ * @typedef {{
+ *   package: string, part: string, section: string | null, place: string, passage: string | null,
+ *   kind: RemarkKind, comment: string
+ * }} RemarkEntry
+ * @typedef {{
+ *   id: string, at: string, title: string, version: string, copied: string | null
+ * } & RemarkEntry} Remark
  *
  * @typedef {{ kind: "search" | "page", value: string }} WebUse
  * @typedef {{

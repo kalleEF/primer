@@ -42,6 +42,8 @@ pub struct PackageCard {
     pub id: String,
     /// Title, or the identifier if the package cannot be read.
     pub title: String,
+    /// Version, or `None` if the package cannot be read.
+    pub version: Option<String>,
     /// Subtitle.
     pub subtitle: String,
     /// Field of the concept.
@@ -142,6 +144,7 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
                 PackageCard {
                     id: entry.id.clone(),
                     title: entry.title(),
+                    version: package.map(|package| package.manifest.version.clone()),
                     subtitle: package
                         .map(|package| package.manifest.subtitle.clone())
                         .unwrap_or_default(),
@@ -213,8 +216,12 @@ pub struct PackageView {
     pub released: String,
     /// Parts that are done.
     pub parts: BTreeSet<Part>,
+    /// Parts that the learner wants to work through, or `None` before the choice.
+    pub plan: Option<BTreeSet<Part>>,
     /// Completed quizzes and refreshers.
     pub sessions: Vec<SessionRecord>,
+    /// Sections behind the wrong and unsure answers of the last finished quiz.
+    pub revisit: Vec<quiz::Review>,
 }
 
 /// Topic that could follow a package.
@@ -362,8 +369,26 @@ pub fn package(state: &AppState, package: &Package) -> Result<PackageView> {
             Seal::Missing => package.verification.completed.clone(),
         },
         parts: history.parts.keys().copied().collect(),
+        plan: history.plan,
         sessions: history.sessions,
+        revisit: revisit(state, package)?,
     })
+}
+
+/// Sections to read again after the last finished quiz, wrong answers first, each section once.
+fn revisit(state: &AppState, package: &Package) -> Result<Vec<quiz::Review>> {
+    let session = state.session(package, Mode::Quiz)?;
+    let Some(session) = session.filter(Session::is_finished) else {
+        return Ok(Vec::new());
+    };
+    let points = quiz::summarise(package, &session, &|path| path.to_owned()).revisit;
+    let mut sections: Vec<quiz::Review> = Vec::new();
+    for point in points {
+        if !sections.contains(&point.review) {
+            sections.push(point.review);
+        }
+    }
+    Ok(sections)
 }
 
 /// Topics that could follow a package, with the packages that exist already.

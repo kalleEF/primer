@@ -22,6 +22,8 @@ export const app = {
   pressKey: null,
   /** What the view on screen does when the learner scrolls. @type {(() => void) | null} */
   scroll: null,
+  /** Remarks on passages that are wrong or unclear. @type {T.Remark[]} */
+  remarks: [],
 };
 
 /** Situation before the learner has opened a part. @returns {T.Situation} */
@@ -52,7 +54,8 @@ const events = new EventTarget();
  * Tells other views that something has happened:
  *
  * - `ask`: a question for the tutor
- * - `parts`: a part was marked as done or open
+ * - `parts`: a part was marked as done or open, or the plan has changed
+ * - `remarks`: a remark was added, copied or deleted
  * - `situation`: the learner sees another question
  * - `new-session`: a quiz or refresher has started, and the tutor may have forgotten the conversation
  * - `theme`: colours or text size have changed
@@ -80,6 +83,20 @@ export function listen(name, handler) {
  */
 export function address(...parts) {
   return `#/${parts.map(encodeURIComponent).join("/")}`;
+}
+
+/**
+ * Splits the address on screen, such as `#/package/concentration-index/explainer/binary`. The section
+ * `new` belongs to the refresher and starts another one. `#/sheet/health-inequality/concentration-index`
+ * leads to a section of a cheat sheet.
+ */
+export function readAddress() {
+  const [view = "library", id, part, section] = location.hash
+    .replace(/^#\/?/, "")
+    .split("/")
+    .filter(Boolean)
+    .map(decodeURIComponent);
+  return { view, id, part, section };
 }
 
 /**

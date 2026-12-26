@@ -245,7 +245,7 @@ test("the learner's own data stay on this computer", async () => {
       selection.removeAllRanges();
       selection.addRange(range);
       return new Promise((done) =>
-        setTimeout(() => done(!document.querySelector("#ask-selection").hidden), 200),
+        setTimeout(() => done(!document.querySelector("#selection-tools").hidden), 200),
       );
     }, selector);
   assert.equal(await offered('[data-step="own-data"]'), true, "the paragraph before the step");
@@ -253,13 +253,25 @@ test("the learner's own data stay on this computer", async () => {
 
   const refused = await browser.runAsync(async (id) => {
     const { invoke, Channel } = window.__TAURI__.core;
-    const situation = { part: "practice", selection: "Your own data\n1: Erika Muster 47" };
-    try {
-      await invoke("ask_tutor", { id, situation, text: "Hello", updates: new Channel() });
-      return "accepted";
-    } catch (problem) {
-      return problem.message;
+    const passage = "Your own data\n1: Erika Muster 47";
+    const situation = { part: "practice", selection: passage };
+    const entry = {
+      ...{ package: id, part: "practice", section: null, place: "R practice" },
+      ...{ passage, kind: "wrong", comment: "" },
+    };
+    const messages = [];
+    for (const [command, input] of [
+      ["ask_tutor", { id, situation, text: "Hello", updates: new Channel() }],
+      ["add_remark", { entry }],
+    ]) {
+      try {
+        await invoke(command, input);
+        messages.push(`${command} was accepted`);
+      } catch (problem) {
+        messages.push(problem.message);
+      }
     }
+    return messages.join("\n");
   }, ID);
   assert.match(refused, /stays on this computer/);
   assert.ok(!calls().some((call) => call.message.includes("Erika")));

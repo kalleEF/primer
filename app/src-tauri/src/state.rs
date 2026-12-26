@@ -8,6 +8,7 @@ use primer_core::library::{self, Entry, Origin};
 use primer_core::practice::{Private, StepKind, Workbook};
 use primer_core::progress::{Event, EventKind, History, Record};
 use primer_core::quiz::{Mode, Session};
+use primer_core::remarks::Remark;
 use primer_core::settings::Settings;
 use primer_core::storage::{self, DataFolder};
 use primer_core::tutor::Conversation;
@@ -323,6 +324,20 @@ impl AppState {
         change(&mut workbook)?;
         storage::write_json(&self.data.workbook(package), &workbook)?;
         Ok(workbook)
+    }
+
+    /// All remarks of the learner in the order of their arrival.
+    pub fn remarks(&self) -> Result<Vec<Remark>> {
+        self.read(&self.data.remarks(), "The list of your remarks")
+    }
+
+    /// Changes the remarks and stores them. The result is the new list.
+    pub fn change_remarks(&self, change: impl FnOnce(&mut Vec<Remark>)) -> Result<Vec<Remark>> {
+        let _changing = self.changing.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut remarks = self.remarks()?;
+        change(&mut remarks);
+        storage::write_json(&self.data.remarks(), &remarks)?;
+        Ok(remarks)
     }
 
     fn running(&self) -> MutexGuard<'_, HashMap<String, Arc<Notify>>> {

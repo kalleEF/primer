@@ -750,7 +750,7 @@ class SessionView {
         h(
           "a",
           { href: address("package", this.id, review.part, review.section) },
-          `Read again: ${review.title}`,
+          `${verbOf(review.part)}: ${review.title}`,
         ),
       ),
     );
@@ -977,7 +977,7 @@ class SessionView {
       h(
         "div.actions",
         {},
-        h("a", { href: address("package", this.id, part, section) }, `Read again: ${title}`),
+        h("a", { href: address("package", this.id, part, section) }, `${verbOf(part)}: ${title}`),
         h("button.button.plain.small", { type: "button", onclick: () => this.show(index) }, "Show my answer"),
       ),
     );
@@ -1023,6 +1023,11 @@ class SessionView {
     else return;
     event.preventDefault();
   }
+}
+
+/** Whoever starts with the quiz has not read the part yet. @param {T.Part} part */
+function verbOf(part) {
+  return app.package?.parts.includes(part) ? "Read again" : "Read";
 }
 
 /** Letter of an option. @param {number} index */

@@ -269,6 +269,34 @@
   margin-top: 0.7em;
 }
 
+/* When a section can be passed */
+
+.skip-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.9em;
+  color: var(--ink-soft);
+  font: 400 0.95rem/1.5 var(--interface);
+}
+
+.skip-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pen);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.skip-button:hover {
+  color: var(--pen-strong);
+}
+
 .reading-tools {
   display: flex;
   flex-wrap: wrap;
@@ -342,9 +370,18 @@
   margin-top: 1rem;
 }
 
-#ask-selection {
+#selection-tools {
   position: fixed;
   z-index: 12;
+  display: flex;
+  gap: 0.4rem;
+}
+
+#selection-tools[hidden] {
+  display: none;
+}
+
+#selection-tools .button {
   box-shadow: var(--shadow);
 }
 

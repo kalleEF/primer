@@ -239,13 +239,7 @@ fn render_skip(body: &str, above: &str, out: &mut Rendered) {
     }
     out.skips += 1;
     out.html.push_str(r#"<aside class="skip-note">"#);
-    render_into(
-        text,
-        Kind::Fragment,
-        &|path| path.to_owned(),
-        &mut 0,
-        out,
-    );
+    render_into(text, Kind::Fragment, &|path| path.to_owned(), &mut 0, out);
     out.html.push_str("</aside>\n");
 }
 

@@ -7,7 +7,7 @@ import { fill, h, rendered, symbol } from "../dom.js";
 import { codeEditor } from "../editor.js";
 import { addNotes, connectCites } from "../evidence.js";
 import { codeBlock } from "../highlight.js";
-import { endOfPart, followSections } from "./package.js";
+import { connectSkips, endOfPart, followSections } from "./package.js";
 
 /** @import * as T from "../types.js" */
 
@@ -74,6 +74,7 @@ class PracticeView {
         if (block.type === "text") {
           const prose = rendered("div.prose", block.html);
           addNotes(prose);
+          connectSkips(prose, this.practice.sections);
           before?.holdBack(prose);
           return prose;
         }

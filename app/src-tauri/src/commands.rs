@@ -22,15 +22,18 @@ use primer_core::progress::{self, EventKind};
 use primer_core::quiz::{
     self, Answer, AnswerError, Confidence, CriterionResult, Marker, Marking, Mode, Session,
 };
+use primer_core::remarks::{self, Entry, Remark};
 use primer_core::settings::Settings;
 use primer_core::tutor::{Conversation, Situation};
 use primer_core::{Package, library as core_library};
 use serde::Serialize;
+use std::collections::BTreeSet;
 use std::path::PathBuf;
 use tauri::ipc::Channel;
 use tauri::{AppHandle, State, WebviewWindow};
 use tauri_plugin_dialog::{DialogExt, FilePath};
 use tauri_plugin_opener::OpenerExt;
+use uuid::Uuid;
 
 type App<'a> = State<'a, AppState>;
 
@@ -154,6 +157,22 @@ pub fn mark_part(state: App<'_>, id: String, part: Part, done: bool) -> Result<V
     let package = state.package(&id)?;
     state.note(&package, EventKind::PartMarked { part, done })?;
     Ok(state.history(&id)?.parts.into_keys().collect())
+}
+
+/// Stores which parts the learner wants to work through. The other parts stay open.
+#[tauri::command]
+pub fn choose_plan(state: App<'_>, id: String, parts: BTreeSet<Part>) -> Result<BTreeSet<Part>> {
+    if parts.is_empty() {
+        return Err(Problem::new(Kind::Input, "Choose at least one part."));
+    }
+    let package = state.package(&id)?;
+    state.note(
+        &package,
+        EventKind::PlanChosen {
+            parts: parts.clone(),
+        },
+    )?;
+    Ok(parts)
 }
 
 /// Continues the latest quiz or refresher, or starts a new one. With `fresh`, it always starts a
@@ -618,6 +637,59 @@ pub fn stop_tutor(state: App<'_>, id: String) {
 pub fn clear_conversation(state: App<'_>, id: String) -> Result<()> {
     state.package(&id)?;
     state.change_conversation(&id, Conversation::clear)
+}
+
+/// Returns all remarks.
+#[tauri::command]
+pub fn remarks(state: App<'_>) -> Result<Vec<Remark>> {
+    state.remarks()
+}
+
+/// Stores a remark on a passage or a page of a package.
+#[tauri::command]
+pub fn add_remark(state: App<'_>, entry: Entry) -> Result<Vec<Remark>> {
+    let package = state.package(&entry.package)?;
+    // Remarks are made to be passed on, so they cannot contain the learner's own data.
+    if let Some(passage) = &entry.passage
+        && state.contains_own_data(&package, passage)?
+    {
+        return Err(Problem::new(
+            Kind::Input,
+            "The step with your own data stays on this computer, so its code and output cannot be part of a remark.",
+        ));
+    }
+    let manifest = &package.manifest;
+    let remark = Remark::new(&manifest.title, &manifest.version, entry)
+        .map_err(|error| Problem::new(Kind::Input, error))?;
+    state.change_remarks(|remarks| remarks.push(remark))
+}
+
+/// Deletes a remark.
+#[tauri::command]
+pub fn delete_remark(state: App<'_>, id: Uuid) -> Result<Vec<Remark>> {
+    state.change_remarks(|remarks| remarks.retain(|remark| remark.id != id))
+}
+
+/// Writes the message for Claude with the chosen remarks.
+#[tauri::command]
+pub fn remarks_message(state: App<'_>, ids: Vec<Uuid>) -> Result<String> {
+    let remarks = state.remarks()?;
+    let chosen: Vec<&Remark> = remarks
+        .iter()
+        .filter(|remark| ids.contains(&remark.id))
+        .collect();
+    Ok(remarks::message(&chosen))
+}
+
+/// Notes that the learner has copied the message with these remarks.
+#[tauri::command]
+pub fn note_copied(state: App<'_>, ids: Vec<Uuid>) -> Result<Vec<Remark>> {
+    let now = jiff::Timestamp::now();
+    state.change_remarks(|remarks| {
+        for remark in remarks.iter_mut().filter(|remark| ids.contains(&remark.id)) {
+            remark.copied = Some(now);
+        }
+    })
 }
 
 /// Stores the settings.

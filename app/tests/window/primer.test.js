@@ -63,16 +63,96 @@ test("the roadmap orders all topics by area", async () => {
   await browser.click(".tab", "Library");
 });
 
-test("the overview shows goals and scope", async () => {
+test("the overview shows goals and scope, and the learner chooses how to start", async () => {
   await browser.click(".package button", "Start");
   await browser.sees("What you can do afterwards");
   await browser.sees("Explain why single extreme values shift the mean.", ".goals");
   await browser.sees("Needs its own package.");
-  await browser.sees("Second session, R practice: about 25 minutes.");
   await browser.sees("Quiz with at least 75 per cent of the points, not taken yet", "#cheat-sheet");
   await browser.sees("R practice, not done yet", "#cheat-sheet");
+  await browser.sees("How do you want to start?", "#chooser");
+  await browser.sees("60 + 25 min", "#chooser .plan");
   await picture("04-overview");
-  await browser.click("button", "Start with the explainer");
+  const button = () => browser.run(() => document.querySelector("#start-plan").innerText);
+  assert.equal(await button(), "Start with the explainer");
+
+  await browser.click(".plan", "My own choice");
+  await browser.click(".part-box", "Explainer");
+  assert.equal(await button(), "Start with the toy example");
+  await browser.click(".plan", "Quiz first");
+  assert.equal(await browser.run(() => document.querySelector(".own-parts").checkVisibility()), false);
+  await browser.click("#start-plan", "Start with the quiz");
+  await browser.sees("Question 1 of 8");
+  assert.deepEqual(events().at(-2).parts ?? events().at(-1).parts, ["quiz", "practice"]);
+
+  await browser.click(".tab", "Overview");
+  await browser.sees(
+    "Your plan: quiz first. Quiz: about 18 minutes. R practice: about 25 minutes.",
+    "#way-on",
+  );
+  const optional = await browser.run(() =>
+    [...document.querySelectorAll(".tab.optional > span:nth-child(2)")].map((name) => name.innerText),
+  );
+  assert.deepEqual(optional, ["Explainer", "Toy example", "Real-world example"]);
+  await browser.click("#change-plan");
+  await browser.click(".plan", "The full primer");
+  await browser.click("#start-plan", "Start with the explainer");
+});
+
+test("a section can be skipped", async () => {
+  await browser.sees("Skip this section if you can say what one very large value does", ".skip-note");
+  await browser.click(".skip-button", "Go to “When to use it”");
+  await browser.until("the next section", () => document.activeElement?.id === "sec-use");
+});
+
+test("a passage can be marked as wrong or unclear", async () => {
+  await browser.run(() => {
+    const paragraph = [...document.querySelectorAll(".prose .supported")].find((passage) =>
+      passage.textContent.startsWith("One extreme value"),
+    );
+    paragraph.scrollIntoView({ block: "center" });
+    getSelection().selectAllChildren(paragraph);
+  });
+  await browser.until(
+    "the buttons beside the passage",
+    () => !document.querySelector("#selection-tools").hidden,
+  );
+  await picture("04b-selection");
+  await browser.click("#mark-selection");
+  await browser.sees("Explainer, section “Extreme values”", "#remark");
+  await browser.sees("One extreme value can move the mean far away", "#remark .passage");
+  await browser.click("#remark [role='radio']", "Wrong");
+  await browser.type("#remark-comment", "What does far away mean?");
+  await picture("04c-remark");
+  await browser.click("#remark button", "Save the remark");
+  await browser.sees("The remark is saved.", ".notice");
+
+  await browser.click("#mark-page");
+  await browser.click("#remark button", "Save the remark");
+  await browser.sees("Select a passage or write what is wrong or unclear.", "#remark .problem");
+  await browser.type("#remark-comment", "An example from public health is missing.");
+  await browser.click("#remark button", "Save the remark");
+  await browser.until("the closed form", () => !document.querySelector("#remark").open);
+
+  await browser.click(".tab", "Remarks");
+  await browser.sees("Copy all 2 for Claude", "#waiting-remarks");
+  await browser.sees("What does far away mean?", ".remark");
+  await picture("04d-remarks");
+  const copied = await browser.runAsync(async () => {
+    const texts = [];
+    navigator.clipboard.writeText = async (text) => void texts.push(text);
+    document.querySelector("#copy-remarks").click();
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    return texts[0];
+  });
+  assert.match(copied, /^Here are my remarks on Primer packages/);
+  assert.match(copied, /## Arithmetic mean \(arithmetic-mean, version 1\.0\.0\)/);
+  assert.match(copied, /1\. Wrong\. Explainer, section “Extreme values” \(explainer#extreme\)/);
+  assert.match(copied, /Passage: "One extreme value can move the mean/);
+  await browser.sees("Copied", "#copied-remarks h2");
+  await browser.click(".remark button", "Delete");
+  await browser.until("one remark less", () => document.querySelectorAll(".remark").length === 1);
+  await browser.click(".remark a", "Arithmetic mean");
 });
 
 test("the explainer links every supported passage to its evidence", async () => {

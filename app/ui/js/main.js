@@ -13,13 +13,18 @@ import {
   openPackage,
   PARTS,
   problemBox,
+  readAddress,
 } from "./app.js";
 import { byId, h } from "./dom.js";
+import { planOf } from "./plan.js";
+import { waitingRemarks } from "./remarks.js";
+import { markPage } from "./selection.js";
 import { connectTutor, drawContext, toggleTutor, tutorIsOpen } from "./tutor.js";
 import { libraryView } from "./views/library.js";
 import { documentView, evidenceView, overviewView, sendTheme, toyView } from "./views/package.js";
 import { practiceView } from "./views/practice.js";
 import { quizView } from "./views/quiz.js";
+import { remarksView } from "./views/remarks.js";
 import { roadmapView } from "./views/roadmap.js";
 import { settingsView } from "./views/settings.js";
 import { sheetsView, sheetView } from "./views/sheets.js";
@@ -28,20 +33,6 @@ import { sheetsView, sheetView } from "./views/sheets.js";
 
 const page = byId("page");
 const desk = byId("desk");
-
-/**
- * Splits an address such as `#/package/concentration-index/explainer/binary`. The section `new`
- * belongs to the refresher and starts another one. `#/sheet/health-inequality/concentration-index` leads
- * to a section of a cheat sheet.
- */
-function readAddress() {
-  const [view = "library", id, part, section] = location.hash
-    .replace(/^#\/?/, "")
-    .split("/")
-    .filter(Boolean)
-    .map(decodeURIComponent);
-  return { view, id, part, section };
-}
 
 /** Counts the views, so that a slow view cannot draw over a newer one. */
 let current = 0;
@@ -98,6 +89,7 @@ async function show() {
       page.replaceChildren(sheet);
       if (view === "settings") settingsView(sheet);
       else if (view === "roadmap") await roadmapView(sheet);
+      else if (view === "remarks") await remarksView(sheet);
       else if (view === "sheets") await sheetsView(sheet);
       else if (view === "sheet" && id) await sheetView(sheet, id, part);
       else await libraryView(sheet);
@@ -178,12 +170,17 @@ function drawContents() {
    * @param {string} name
    * @param {string} target
    * @param {boolean} active
-   * @param {{ done?: boolean, minutes?: number }} [extra]
+   * @param {{ done?: boolean, minutes?: number, optional?: boolean, count?: number }} [extra]
    */
   const tab = (name, target, active, extra = {}) =>
     h(
       "a.tab",
-      { href: target, "aria-current": active ? "page" : null },
+      {
+        href: target,
+        class: extra.optional ? "optional" : "",
+        title: extra.optional ? "Not part of your plan" : null,
+        "aria-current": active ? "page" : null,
+      },
       extra.done === undefined
         ? h("span")
         : h("span.tick", {
@@ -193,6 +190,7 @@ function drawContents() {
           }),
       h("span", {}, name),
       extra.minutes ? h("span.time", {}, `${extra.minutes} min`) : null,
+      extra.count ? h("span.time", {}, extra.count) : null,
     );
 
   const brand = h("a.brand", { href: address(), "aria-label": "Primer, library" });
@@ -203,6 +201,7 @@ function drawContents() {
   if (open) {
     const { id, title, minutes } = open.manifest;
     const done = (/** @type {T.Part} */ name) => open.parts.includes(name);
+    const plan = planOf(open);
     tabs.push(
       h("h2", {}, title),
       h(
@@ -214,14 +213,15 @@ function drawContents() {
           return tab(label, address("package", id, name), part === name, {
             done: done(key),
             minutes: minutes[key],
+            optional: !plan.includes(key),
           });
         }),
         tab("Refresher", address("package", id, "refresher"), part === "refresher"),
         tab("Evidence", address("package", id, "evidence"), part === "evidence"),
       ),
       h(
-        "div.actions",
-        { style: "margin: 1.5rem 1.1rem 0 0.6rem" },
+        "div.actions.of-package",
+        {},
         h(
           "button.button",
           {
@@ -229,10 +229,14 @@ function drawContents() {
             id: "tutor-switch",
             "aria-expanded": String(tutorIsOpen()),
             "aria-controls": "tutor",
-            style: "width: 100%",
             onclick: () => toggleTutor(!tutorIsOpen()),
           },
           "Ask the tutor",
+        ),
+        h(
+          "button.button",
+          { type: "button", id: "mark-page", onclick: markPage },
+          "Mark as wrong or unclear",
         ),
       ),
     );
@@ -246,6 +250,7 @@ function drawContents() {
       tab("Library", address(), !open && view === "library"),
       tab("Roadmap", address("roadmap"), view === "roadmap"),
       tab("Cheat sheets", address("sheets"), view === "sheets" || view === "sheet"),
+      tab("Remarks", address("remarks"), view === "remarks", { count: waitingRemarks() }),
       tab("Settings", address("settings"), view === "settings"),
     ),
   );
@@ -287,6 +292,7 @@ listen("updated", async () => {
 });
 
 listen("parts", drawContents);
+listen("remarks", drawContents);
 listen("situation", drawContext);
 listen("theme", applyAppearance);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => announce("theme"));
@@ -302,6 +308,7 @@ desk.addEventListener(
 );
 
 app.start = await api.start();
+app.remarks = await api.remarks();
 applyAppearance();
 try {
   await show();

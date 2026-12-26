@@ -7,7 +7,7 @@ use crate::package::Part;
 use crate::quiz::{Answer, Confidence, Mode, Outcome, Session};
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{self, OpenOptions};
 use std::io::{self, Write};
 use std::path::PathBuf;
@@ -37,6 +37,11 @@ pub enum EventKind {
         part: Part,
         /// Whether it is done.
         done: bool,
+    },
+    /// The learner chose which parts to work through.
+    PlanChosen {
+        /// The chosen parts.
+        parts: BTreeSet<Part>,
     },
     /// A quiz or refresher began.
     SessionStarted {
@@ -210,6 +215,8 @@ pub struct Completion {
 pub struct History {
     /// Parts that are done.
     pub parts: BTreeMap<Part, Timestamp>,
+    /// Parts that the learner wants to work through, or `None` before the choice.
+    pub plan: Option<BTreeSet<Part>>,
     /// Completed sessions in order.
     pub sessions: Vec<SessionRecord>,
     /// Time of the last event.
@@ -230,6 +237,7 @@ impl History {
                 EventKind::PartMarked { part, done: false } => {
                     history.parts.remove(part);
                 }
+                EventKind::PlanChosen { parts } => history.plan = Some(parts.clone()),
                 EventKind::Answered {
                     question,
                     correct,
@@ -467,6 +475,29 @@ mod tests {
         assert_eq!(history.sessions.len(), 1);
         assert_eq!(history.last_activity, Timestamp::from_second(6).ok());
         assert_eq!(History::of(&events, "other"), History::default());
+    }
+
+    #[test]
+    fn the_latest_choice_of_parts_counts() {
+        let chosen = |parts: &[Part]| EventKind::PlanChosen {
+            parts: parts.iter().copied().collect(),
+        };
+        assert_eq!(History::of(&[], "test").plan, None);
+        let events = [
+            event(1, chosen(&Part::ORDER)),
+            event(2, chosen(&[Part::Practice, Part::Quiz])),
+        ];
+        let plan = History::of(&events, "test").plan.expect("chosen");
+        // The parts keep the order of learning, whatever the order of the choice
+        assert_eq!(
+            plan.into_iter().collect::<Vec<_>>(),
+            [Part::Quiz, Part::Practice]
+        );
+        let line = serde_json::to_string(&events[1]).expect("JSON");
+        assert!(
+            line.contains(r#""event":"plan_chosen","parts":["quiz","practice"]"#),
+            "{line}"
+        );
     }
 
     #[test]

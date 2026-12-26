@@ -9,7 +9,6 @@ import { connectCites } from "./evidence.js";
 /** @import * as T from "./types.js" */
 
 const panel = byId("tutor");
-const askSelection = byId("ask-selection");
 
 /** Suggestions for each part. A quiz question gets suggestions that leave the answer open. */
 const SUGGESTIONS = /** @type {Record<string, string[]>} */ ({
@@ -441,65 +440,7 @@ listen("new-session", async (/** @type {string} */ id) => {
   await affected.load();
 });
 
-// Questions about a passage -----------------------------------------------------------------------
-
-/** Texts that the learner can ask about. */
-const SUITABLE = ".prose, .prompt, .explanation, .script, .output, .reply";
-
-let selected = "";
-
-/**
- * Whether a selection contains anything of the step for own data, which stays on this computer.
- *
- * @param {Range} range
- */
-function touchesOwnData(range) {
-  const { commonAncestorContainer: root } = range;
-  const element = root instanceof Element ? root : root.parentElement;
-  if (element?.closest(".cell.own-data")) return true;
-  // A selection of a whole paragraph ends at the start of the next element. The copy of its content
-  // then holds this element without any text.
-  return [...range.cloneContents().querySelectorAll(".cell.own-data")].some(
-    (cell) => cell.textContent?.trim() !== "",
-  );
-}
-
-document.addEventListener("selectionchange", () => {
-  const selection = getSelection();
-  const text = selection?.toString().trim() ?? "";
-  const node = selection?.anchorNode;
-  const element = node instanceof Element ? node : node?.parentElement;
-  const suitable = text.length >= 3 && element?.closest(SUITABLE) && !touchesSelection(selection);
-  if (!suitable || !selection || selection.rangeCount === 0) {
-    askSelection.hidden = true;
-    return;
-  }
-  selected = text;
-  const box = selection.getRangeAt(0).getBoundingClientRect();
-  askSelection.hidden = false;
-  const { width, height } = askSelection.getBoundingClientRect();
-  askSelection.style.left = `${Math.min(Math.max(8, box.left), innerWidth - width - 8)}px`;
-  askSelection.style.top = `${box.bottom + height + 16 < innerHeight ? box.bottom + 8 : Math.max(8, box.top - height - 8)}px`;
-});
-
-/** @param {Selection | null} selection */
-function touchesSelection(selection) {
-  for (let index = 0; index < (selection?.rangeCount ?? 0); index += 1) {
-    if (selection && touchesOwnData(selection.getRangeAt(index))) return true;
-  }
-  return false;
-}
-
-// The selection has to survive the click.
-askSelection.addEventListener("pointerdown", (event) => event.preventDefault());
-askSelection.addEventListener("click", () => {
-  talk?.choose({ text: selected, step: null });
-  getSelection()?.removeAllRanges();
-  toggleTutor(true);
-});
-byId("desk").addEventListener("scroll", () => {
-  askSelection.hidden = true;
-});
+// Questions from other views ----------------------------------------------------------------------
 
 /**
  * Other views ask here: `about` is a passage or the name of a step, `step` its code and output, and
