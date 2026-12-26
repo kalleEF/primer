@@ -280,6 +280,8 @@ export function endOfPart(part) {
               onclick: async () => {
                 view.parts = await api.markPart(id, part, false);
                 announce("parts");
+                // The learner may have left meanwhile. A page that comes back is drawn afresh.
+                if (app.package?.manifest.id !== id) return;
                 problem.closest(".end-of-part")?.replaceWith(endOfPart(part));
               },
             },

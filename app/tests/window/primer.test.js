@@ -529,9 +529,16 @@ test("the section belongs to the record of progress, and the tutor never sees it
   await browser.click(".section-head a", "Open the primer");
   await browser.sees("This primer is completed", "#cheat-sheet");
   await browser.click(".tab", "R practice");
-  await browser.click("button", "Mark as open again");
-  await browser.click(".tab", "Cheat sheets");
+  // The learner leaves before the program has answered, which must not cause a message
+  await browser.sees("Mark as open again", ".end-of-part button");
+  await browser.run(() => {
+    [...document.querySelectorAll(".end-of-part button")]
+      .find((button) => button.textContent === "Mark as open again")
+      .click();
+    location.hash = "#/sheets";
+  });
   await browser.sees("Still closed: Arithmetic mean", ".package");
+  assert.equal(await browser.run(() => document.querySelectorAll(".notice").length), 0);
   await browser.run(() => history.back());
   await browser.click("button", "Done, go to the overview");
   await browser.sees("Its section on the cheat sheet “Averages” is open.", ".notice");
