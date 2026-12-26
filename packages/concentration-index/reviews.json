@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "e1946bef85a660447848992fbd6f80b3084c6004031e168dfc611a14476a4b00",
-      "approach": "I read changes.diff, my six findings with their answers, and the rewritten section in its place, in the four pictures of the window and on the printed page. Only sheet.md and its test have changed; I compared the package with the last round to be sure. I ran the new lines with the test of the package and with eight tables of my own: the five groups and the education table of the explainer, the latter with and without the sizes of the groups, a ranking by deprivation in both directions, weights of zero, very large weights, and four people of whom only the richest has a yes. With these tables I checked every cell of the new table of versions, what each version ignores and its largest size. Then I went through the task of a reader again: choose a version, paste the lines, write the methods section.",
-      "verdict": "All six findings are settled, five by the change and one by the change and a good reason. The sheet now leads from the question to a version with one sentence and a table whose cells I could confirm by calculation, and I would copy the model text as it is. One new minor finding stays open: the comment on the columns does not say in which direction the ranking has to run, which matters now that deprivation is among the examples, and it does not say that the weight of a group is its size. Both mistakes give a wrong index without a message. The direction stands in two other fields of the sheet, so I approve the version.",
+      "content": "5513583768c507dba9a75a8335633308862a239903e80823d6c427f6972390f8",
+      "approach": "I read changes.diff, my open finding with its answer, and the two changed comment lines in their place, in the window and on the printed page. Only sheet.md has changed; I compared the package with the last round to be sure. I ran the lines with the test of the package and with two tables that my finding was about: a ranking by deprivation, turned as the comment now asks, and the education table with the sizes of its groups.",
+      "verdict": "My last finding is settled: the comment gives the direction of the ranking and says what the weight of a group is. With both, a deprivation score leads to the right sign (−0.22) and the education table to its −0.22. Nothing on the sheet is wrong or misleading for me, so I approve the version.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "e1946bef85a660447848992fbd6f80b3084c6004031e168dfc611a14476a4b00",
-      "approach": "I judged the rewritten section, its test and the answers to my eight findings. I read changes.diff and then the new sheet.md line by line beside the explainer, tutor.md, the practice, tasks.json and the quiz, which have not changed since the last round. I ran the R lines in a copy as they are tested, with the five equal groups of the first country, and twice with the table on education, once with the share of people as weight and once with the weight 1. I tested the columns 'Ignores' and 'Largest size' for all five versions with three changes of the first country and with the most unequal pattern. I looked at three of the four renewed pictures of the window and at the printed page. By my count, the section has 413 words and 16 lines of R.",
-      "verdict": "The section is clearly better than in the last round and serves all four goals. The table now says which change each version ignores, how large it can become and what other texts call it, and the sentence above it turns this into a rule for the choice. The model text gives a reason, the mean, the weights and the source of the intervals. Seven of the eight findings are settled. F464 stays open with a small remainder: the comment on the weight can still lead to the wrong value for groups of unequal size, and the solution is two characters shorter.",
+      "content": "5513583768c507dba9a75a8335633308862a239903e80823d6c427f6972390f8",
+      "approach": "Third round, limited to the changes and to my one open finding. I read the two changed comment lines in their place, compared the direction of the ranking and the meaning of the weight with the explainer, the practice and tutor.md, and looked at the printed page. In a copy, I ran the test of the section (six values) and the lines with the table on education of the explainer, with three different sets of weights.",
+      "verdict": "The open finding is solved. The first comment now says which end of the ranking low numbers stand for and that the weight is the sample weight, the size of the group or 1. With this comment, a learner gets the -0.22 of the explainer from the table on education. The change contradicts nothing in the primer, and I have no new finding.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "e1946bef85a660447848992fbd6f80b3084c6004031e168dfc611a14476a4b00",
-      "approach": "I raised the five open findings in the last round, and I judged only the changes and the answers now. I read the brief, changes.diff, the whole sheet in its new form and its test, and compared the 18 linked passages with claims.json and the unlinked ones with explainer.md, practice.Rmd and tutor.md. I ran the R lines with their test in a copy (six values, equal to rineq to ten digits). Then I ran them on tables of my own: four people with known ranks, both group tables of the explainer, 300 random tables with ties, whole-number weights and weights of zero against a calculation that repeats each person by the weight, an income with a total weight of zero, and the education table of the explainer with the weight 1 for each group. I checked the new table of versions with numbers: what each version ignores, and the largest size at four means. Last, I ranked the 400 districts of the package on area deprivation by a deprivation score, because the sheet now names deprivation as a ranking. I also looked at the printed page.",
-      "verdict": "All five findings are solved, and the sheet is right as it stands. The new table is a gain: it says which change each version ignores and how large it can become, and my calculations confirm its entries. One minor point is new: the comment in R leaves open in which direction the ranking has to run and what the weight of a group is, and both can give a wrong number without a message. The two lines of the comment have room for this. I approve the package.",
+      "content": "5513583768c507dba9a75a8335633308862a239903e80823d6c427f6972390f8",
+      "approach": "One finding of mine was open, and the two lines of the first comment in R have changed. I read changes.diff and both lines in their place, compared the package with the last round (no other file differs), and ran the lines with their test in a copy: six values, equal to rineq to ten digits. Then I followed the new comment as a reader would, with three tables: the education table of the explainer with shares and with numbers of people as weights, and the 400 districts of the package on area deprivation with the score turned round. I also looked at the printed page.",
+      "verdict": "The finding is solved: the comment now says which end of the ranking has the low numbers and what the weight of a group is. Whoever follows it gets the right result in both cases that went wrong before. No line of the calculation has changed, and I found nothing that is wrong or misleading. I approve the package.",
       "approved": true
     }
   ],
@@ -62,8 +62,8 @@
     {
       "artifact": "sheet",
       "criterion": "clarity",
-      "rating": 3,
-      "reason": "The changes solve what had made me stop. 'The share of people below, plus half of those in the same place' says in one line what the rank is, 'deviations in both directions cancel' needs no curve, and |C| has its sign where it belongs. The table is now the best part: 'Choose the version that ignores a change that you call neutral' tells me what the third column is for, the largest size shows why anybody uses W, and with RCI, ACI, CIc and CIw I find the names of reports and of rineq. The model text gives the reason for the version, the weights, the missing adjustment and the method of the intervals, and the last comments say where the jackknife stands. I would paste both boxes. It is close to a 4. What is missing stands in one comment line: 'a number that ranks' does not say that a higher number has to mean better off, which matters now that deprivation is among the examples, and the weight of a group is not explained. A ranking by a deprivation score turned my sign round without a message."
+      "rating": 4,
+      "reason": "Raised from 3, because the one gap is closed. 'Low numbers = worse off' and 'group size or 1' now stand where I adapt the lines to my own table, so neither a deprivation score nor a table of groups can go wrong without my noticing. The rest holds as I found it in the last round. 'Choose the version that ignores a change that you call neutral' leads through the table of the versions, I could confirm each of its cells by calculation, and the largest size shows what W is good for. The rank is explained in one line, the names RCI, ACI, CIc and CIw lead to reports and to rineq, and the mistakes say what to do with two places. The model text gives the reason for the version, the weights, the missing adjustment and the method of the intervals, and the last comments say where the jackknife stands. I can get from the question to a justified version and a text without opening the primer, which was my condition for a 4. I would show this sheet to colleagues."
     },
     {
       "artifact": "explainer",
@@ -224,8 +224,8 @@
     {
       "artifact": "sheet",
       "criterion": "coherence",
-      "rating": 3,
-      "reason": "The section agrees with the explainer, the practice, the quiz and tutor.md in names, symbols and numbers, and I found nothing untaught. The table contains all three views of #views, with C of the others as a row of its own, the names RCI, ACI, CIc and CIw of #versions, and the largest sizes, which I confirmed for all five versions. The rule above it, to choose the version that ignores a neutral change, is the one that Q8 and Q10 ask for. The reason of the first typical mistake now holds for GC and E as well. The model text contains the five points of 'What a report needs' as far as they apply to one population. The lines print the mean and GC and point to the jackknife. Missing for a 4: the lines are offered for groups, but the comment says 'weight (1 if there is none)' and not that the weight is the size of the group. With the weight 1, the table on education gives -0.25 in place of -0.22, the slip that tutor.md names."
+      "rating": 4,
+      "reason": "The section agrees with the explainer, the practice, the quiz and tutor.md in names, symbols and numbers, and I found nothing untaught. The table contains all three views of #views, with C of the others as a row of its own, the names RCI, ACI, CIc and CIw of #versions, and the largest sizes, which I confirmed for all five versions. The rule above it, to choose the version that ignores a neutral change, is the one that Q8 and Q10 ask for. The lines print every version of the table and the mean, and point to the jackknife of the practice. The model text contains the points of 'What a report needs' that apply to one population. The last gap is closed: the comment names the direction of the ranking and the size of the group as weight, so that the lines give the values of both tables in the explainer, 0.200 for the first country and -0.223 for education."
     },
     {
       "artifact": "explainer",
@@ -333,7 +333,7 @@
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "I checked every sentence, the formula, the table and the lines of the new version and found no error. The sentence that was wrong now gives the scale as the reason, which holds for GC and E as well. 'Shares of people replace 1/n' closes the gap between formula and groups. In the table, I recalculated each entry with the first country of the explainer and with the most unequal pattern at four means. The rule of 75 with |C|, the two reasons for a zero, and 'GC and E agree with them' follow C7, C6 and C26. The text for a paper describes what the lines and second_route.R do, with weights, age, ties, view and intervals. A weight of zero no longer disturbs the result. That the ranking has to run from worst to best off stands under 'You need' and in the formula; the comment in R should repeat it, which is a finding on code_transparency."
+      "reason": "No sentence, formula or line of the calculation has changed since the last round, in which I checked all of them: the table of versions with numbers (what each version ignores, and the largest sizes at four means), the rule of 75, the two reasons for a zero, and the lines with 300 random tables with ties and uneven weights. The new comment is right. Low numbers for the worse off give a negative index if the outcome is concentrated among them, as 'You get' says, and the size of a group as its weight does what the formula asks for with 'shares of people replace 1/n'."
     },
     {
       "artifact": "package",
@@ -375,7 +375,7 @@
       "artifact": "sheet",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "All 18 linked passages say what their statement says. The sentence on the sign links to C43, which explains pro-rich and pro-poor. C58 stands at the head of the column with the largest sizes and contains four of the five; the fifth, μ for the people without the outcome, is the same rule with their mean 1 − μ. C5 and C57 give the rank as the middle of a stretch, which is what 'plus half of those in the same place' means. C61 advises against comparing values of different versions, and the scale itself follows from the table (E is 4 × GC). The three references fit the text for a paper."
+      "reason": "The 18 linked passages have not changed, and in the last round each of them said what its statement says: C43 on the sign, C5 and C57 on the rank, C58 on the largest sizes, C8, C9, C15, C16, C19 and C20 in the table, and C6, C7, C12, C26, C28 and C61 in the text below. The changed comment needs no link. It follows from the definition of the rank and agrees with the advice in the script for own data."
     },
     {
       "artifact": "explainer",
@@ -422,8 +422,8 @@
     {
       "artifact": "sheet",
       "criterion": "code_transparency",
-      "rating": 3,
-      "reason": "The lines follow the formula in the order rank, mean, GC, C, versions, and each step has a comment. The first comment now names the columns, groups with shares, and complete rows, and a weight of zero does no harm. The last comments tell where intervals come from and which setting rineq needs. For a 4, the first comment has to answer two questions that decide about the result. Which end of the ranking has the low numbers? 'Income (a number that ranks)' also fits a score that rises with deprivation, and then all signs turn round. And what is the weight of a group? '1 if there is none' treats groups of unequal size as equal."
+      "rating": 4,
+      "reason": "The first comment now answers each question that decides about the result: what a row is, what the outcome of a person and of a group is, which end of the ranking has the low numbers, and what to write as weight in a survey, in a table of groups or without weights. The lines follow the formula in the order rank, mean, GC, C, versions. The last comments say where intervals come from and which setting rineq needs for equal incomes."
     },
     {
       "artifact": "package",
@@ -5077,8 +5077,7 @@
       "severity": "minor",
       "finding": "Formula. 'You need' allows groups with their share of people and sample weights, but the formula divides by n, and no sentence says where the shares go. For the table on education in the explainer (shares 0.2, 0.5 and 0.3), the right value is −0.22. Whoever treats the three groups as equal gets −0.25, the slip that tutor.md lists as a typical misunderstanding. The first goal names tables of income groups. Solution: after 'covers', add 'With groups or sample weights, shares of people replace 1/n.', and shorten the next sentence to 'For a yes/no outcome, μ is the share with a yes. The versions:'. This takes four words more. The first comment of the R lines can add that a table of groups works as well, with the share of people as weight and the outcome as a share: I ran the lines with both tables of the explainer and got 0.200 and −0.223.",
       "resolution": "Changed. The first comment gives the direction ('low numbers = worse off') and the weight ('sample weight, group size or 1').",
-      "settled": false,
-      "reply": "The formula is solved. In the R lines, a remainder is left: the first comment offers them for groups and says 'weight (1 if there is none)'. A learner with three groups of unequal size has no sample weights and takes 1. For the table on education, the lines then give −0.25 in place of −0.22, the slip that this finding was about. Write 'weight (group size, or 1)', which is two characters shorter and fits into the same line."
+      "settled": true
     },
     {
       "id": "F465",
@@ -5188,7 +5187,7 @@
       "severity": "minor",
       "finding": "'In R', second comment line. 'Income (a number that ranks)' does not say in which direction. 'You need' now names deprivation as an example, and a deprivation score such as the GISD rises towards the worst off. I put such a score into the lines: C was 0.22 in place of −0.22, without a message, so the outcome seems concentrated among richer people. The tutor names this as a usual cause of errors with own data. 'Weight (1 if there is none)' has a second gap: for a table of groups, the weight is the size of the group. With 1 for each group, the education table of the explainer gives −0.25 in place of −0.22. Solution, still two lines of at most 80 characters: '# dt: data.table, one row per person or group, nothing missing. outcome: 0/1 or' and '# share; income: higher = better off; weight: sample weight, group size, or 1'.",
       "resolution": "Changed. The first comment gives the direction ('low numbers = worse off') and the weight ('sample weight, group size or 1').",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F476",
@@ -5198,7 +5197,7 @@
       "severity": "minor",
       "finding": "'In R', first comment, together with 'You need': two tables meet the comment and give a wrong result without a message. (1) The sheet now offers deprivation as a ranking, and the comment asks for 'income (a number that ranks)'. A deprivation score is such a number, but the worst off have the highest ones. I tried it with the 400 districts of the package on area deprivation: unemployment, ranked by the published GISD, gives C = 0.12, which reads as 'concentrated among richer people'. With the score turned round, C is −0.12. The script for own data warns of this case ('The ranking has to rise from poor to rich'), and tutor.md names it first among the usual causes. (2) The sheet offers groups with their share of people, and the comment says 'weight (1 if there is none)'. Whoever has the education table of the explainer and no sample weights writes 1 and gets −0.25 in place of −0.22, the slip that tutor.md lists. This wording was my own proposal in the last round, and it left the case open. Solution in the same two lines, 80 characters each: '# dt: data.table, one row per person or group, nothing missing. outcome: 0/1, or' and '# share. income: low numbers = worse off. weight: sample weight, group size or 1'.",
       "resolution": "Changed. The first comment gives the direction ('low numbers = worse off') and the weight ('sample weight, group size or 1').",
-      "settled": false
+      "settled": true
     }
   ]
 }

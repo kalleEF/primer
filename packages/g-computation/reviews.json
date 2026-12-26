@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "b2059220d0c4a5591d97a4b2ffb11bfdf3ad6da7eec0ab83919264ca1973378a",
-      "approach": "I read changes.diff, my eight findings with their answers, and the rewritten section in its place, in the three pictures of the window and on the printed page. Only sheet.md and its test have changed; I compared the package with the last round to be sure. I ran the new lines with the test of the package, whose second route now calculates the model without glm(), and then in three variants: the exposed only, as the comment says, an outcome in kg with gaussian, and the model without the product. For the serious finding, I calculated both odds ratios again, with and without the product, and compared them with the three new sentences. Then I went through my task once more: a result, its interval, and the text for a paper.",
-      "verdict": "The serious finding is solved: the three new sentences are true for the model of the sheet and for a model without products, and I could confirm both by calculation. The seven minor ones are settled as well, two of them with a reason that I accept. One new minor finding stays open: the comment offers avg_comparisons() for the interval, which uses the delta method, while the text to copy says that the intervals come from a bootstrap. The sheet can be used from the question to the text for a paper, so I approve the version.",
+      "content": "d9e569d7b718643b74a741296dca933a7b4a3420dc24e999e434af4bc9440185",
+      "approach": "I read changes.diff, my open finding with its answer, and the changed passages in their place, in the window and on the printed page. Only sheet.md has changed; I compared the package with the last round to be sure. I ran the lines with the test of the package, checked that the script for own data has the loop that the comment names, and compared the new words on the ratio and on exp(coefficient) with the practice and with my calculations of the last round.",
+      "verdict": "My last finding is settled: the comment says that avg_comparisons() uses the delta method and where the loop of the bootstrap stands, so nobody pastes a text on a method that was not used. The two further changes, exp(coefficient) and the note on the ratio, make the sheet more exact. Nothing on it is wrong or misleading, so I approve the version.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "b2059220d0c4a5591d97a4b2ffb11bfdf3ad6da7eec0ab83919264ca1973378a",
-      "approach": "I judged the rewritten section, its new test and the answers to my five findings. I read changes.diff and then the new sheet.md line by line beside the explainer, the case, tutor.md, the practice, the toy example and the marking of Q10, which have not changed since the last round. I ran the R lines in a copy as they are tested, for the exposed and the unexposed as the comment on step 4 says, and with gaussian for the gain in kg. I calculated the odds ratio from the coefficient and from the two averages, with and without the product. I looked at two of the three renewed pictures of the window and at the printed page. By my count, the section has 444 words and 16 lines of R.",
-      "verdict": "The section can open now. The rule on the two odds ratios has its condition back, and the next sentence says to whom the coefficient belongs in a model with a product, such as the one on the sheet. The table of methods can separate this method from weighting, the quantities have their names, and the model text reaches all five points of Q10. All five findings are settled. One new minor finding is left, which goes back to my own wording: the sentence on the coefficient lacks the step exp().",
+      "content": "d9e569d7b718643b74a741296dca933a7b4a3420dc24e999e434af4bc9440185",
+      "approach": "Third round, limited to the changes and to my one open finding. I read the changed sentence and the three changed comments in their place, and compared them with #coefficient in the explainer, the passage on the bootstrap, the script for own data and the closing text of the practice. In a copy, I ran the test of the section (five values) and compared the coefficient, its exponential and the odds ratio from the two averages in a model without products. I looked at the printed page.",
+      "verdict": "The open finding is solved: the odds ratio among similar people is now exp(coefficient), as in the explainer and the practice. The new comments say when a ratio makes sense, where the loop for the bootstrap stands and which method marginaleffects uses, and all three statements stand in the practice. I have no new finding.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "b2059220d0c4a5591d97a4b2ffb11bfdf3ad6da7eec0ab83919264ca1973378a",
-      "approach": "I raised the four open findings in the last round, one of them serious, and I judged only the changes and the answers now. I read the brief, changes.diff, the whole sheet in its new form and its test, and compared the 11 linked passages with claims.json and the others with explainer.md, tutor.md, package.json and the practice. I ran the R lines with their test in a copy (five values, equal on both routes). Then I ran the two new hints in the comments: avg_comparisons() of marginaleffects 0.18.0 for everyone and for the exposed, and gaussian for the gain in kg. I tried gaussian in older people as well, whose average gain is below zero without the exposure. I compared the interval of avg_comparisons() with my own bootstrap of all steps (1,000 samples), and I calculated the odds ratios with and without the product again, because the serious finding was about them. I also looked at the printed page.",
-      "verdict": "All four findings are solved, among them the serious one: the sentence on odds ratios now names its condition, a logistic model without products, and says what the coefficient means in the model of the sheet itself. The lines give the difference and the ratio, and the hints on the exposed, on outcomes in numbers and on intervals work as written. One minor point is new: for an outcome in numbers that can be negative, the lines also print a ratio, which then has no meaning; the practice names this condition. The text for a paper names the measures and the assumption. I approve the package.",
+      "content": "d9e569d7b718643b74a741296dca933a7b4a3420dc24e999e434af4bc9440185",
+      "approach": "One finding of mine was open, and two comments in R and one sentence under 'Reading the result' have changed. I read changes.diff and the changed places with the text around them, and compared them with C14, with tutor.md and with the script for own data, to which the comment on intervals now points. No other file differs from the last round. No line of the calculation has changed. I ran the test (five values, equal on both routes), avg_comparisons() as the comment writes it, and my bootstrap of all steps again (1,000 samples), and I calculated the odds ratios without the product. I also looked at the printed page.",
+      "verdict": "The finding is solved: the first comment now says when the ratio has no meaning. The other changes are right as well: exp(coefficient) is the odds ratio, the script for own data contains the loop with all steps, and marginaleffects uses the delta method. I found nothing that is wrong or misleading, and I approve the package.",
       "approved": true
     }
   ],
@@ -62,8 +62,8 @@
     {
       "artifact": "sheet",
       "criterion": "clarity",
-      "rating": 3,
-      "reason": "Raised from 2, because the sentence that had to change is right now. 'In a logistic model without products, the coefficient gives the odds ratio among similar people', and 'with a product, as above, the coefficient belongs to people whose confounder is 0': I tried both with the lines above, and they agree with the results. The rest has gained as well. The lines end with the effect, as a difference and a ratio, the names ATE, ATT and ATU stand where the methods are compared, one learns why anybody would want a doubly robust method, and the text for a paper names the measures and the assumption. The comments with the four steps remain the best part, because they can be learnt by heart. What is missing for a 4 is the interval. The comment names two ways and does not say that the shorter one is no bootstrap, so the text below it can become untrue, and nobody learns that the loop is ready in the practice."
+      "rating": 4,
+      "reason": "Raised from 3, because the interval was the last thing that I had missed. The comment now offers two ways, says which one is the delta method, and names the place of the loop, so text and calculation fit together whichever way I take. 'No ratio if it can be below 0' prevents a mistake that I could have made with a gain in kg. The rest holds as before. The comments with the four steps can be learnt by heart, the formula explains every symbol, the names ATE, ATT and ATU stand where methods are compared, and the sentences on the odds ratios are true for a model with and without a product; I had confirmed both by calculation. The mistakes are the ones that happen in practice, and the text for a paper names measures, model, assumption, interval and second analysis. I can get from my table to a result and a text without opening the primer, and I would show this sheet to colleagues."
     },
     {
       "artifact": "explainer",
@@ -225,7 +225,7 @@
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "The change that was necessary has been made. 'Reading the result' now ties the conditional odds ratio to a model without products and says that, with a product as in the lines, the coefficient belongs to people whose confounder is 0, as #coefficient, the practice and tutor.md teach it. 'You need' names the model of the outcome, 'You get' the quantities ATE, ATT and ATU, and the extension carries the name of the case and of the follow-up topic. The lines finish the fourth step with the difference and the ratio and point to two ways to an interval, both from the practice. The model text names the two worlds, the people, the measures, the assumption on the confounders, the bootstrap and a second method, all points of Q10. I found nothing untaught. Missing for a 4: the coefficient of a logistic model is a log odds ratio in the explainer, and the section lets it give the odds ratio without the step exp()."
+      "reason": "The section agrees with the explainer, the practice and tutor.md in terms, symbols and numbers, and I found nothing untaught. 'Reading the result' ties the conditional odds ratio to exp(coefficient) and to a model without products, and says that, with a product as in the lines, the coefficient belongs to people whose confounder is 0, as #coefficient, the practice and tutor.md teach it. 'You need' names the model of the outcome, 'You get' the quantities ATE, ATT and ATU, and the extension carries the name of the case and of the follow-up topic. The lines finish the fourth step with the difference and the ratio, say when a ratio makes sense, and point to two ways to an interval, both from the practice. The model text contains all points of Q10. Missing for a 4: 'You get' also promises an odds ratio from the two averages, and the lines print the difference and the ratio only."
     },
     {
       "artifact": "explainer",
@@ -333,7 +333,7 @@
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The serious error is corrected. The sheet now says that the coefficient gives a conditional odds ratio only in a logistic model without products, and that in the model of the lines it belongs to people whose confounder is 0. My calculation agrees: 3.50 and 3.37 without products, 0.84 and 3.29 with the product. All other changes are right as well: the average over the exposed in comment 4, the difference and the ratio of two risks, gaussian for an outcome in numbers, the interval of avg_comparisons() beside the bootstrap, the sentence on doubly robust methods, and ordinary regression that fails if confounders depend on earlier exposure. To be exact, the odds ratio is the exponential of the coefficient. The sheet leaves this step out, as many texts do, and a reader who works with logistic models knows it, so I do not count it as an error."
+      "reason": "The changed sentence is more exact than before: the exponential of the coefficient is the odds ratio among similar people, in a logistic model without products. With the data of the practice, this is 3.50, and the two averages give 3.37. The model of the lines has a product, and the last sentence says what its coefficient means. The comment on the ratio is right: with the gain in kg of older people, one of the averages lies below 0, and a ratio means nothing. Formula, lines, the sentence on doubly robust methods and the list of mistakes have not changed, and I found no error in them in the last round."
     },
     {
       "artifact": "package",
@@ -375,7 +375,7 @@
       "artifact": "sheet",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "All 11 linked passages say what their statement says. The link to C14 now covers only the comparison of both odds ratios, and the sentence before it names the assumption that stands in the note of C14. The condition that the exposure has an effect is no longer there; without an effect both odds ratios are 1, so nobody is misled. C22 carries 'need only one of them to be right', C4 the three averages, whose short names stand in the explainer, C23 the failure of ordinary regression, and C16 the conditions for an effect. The g-formula for exposures that change over time is now a name of its own, which no longer clashes with C10. S7, the article behind the sentence on odds ratios, has replaced the reporting guideline in the references. That fits, because the text for a paper needs this source more."
+      "reason": "The 11 linked passages have not changed, and each says what its statement says. The changed sentence stands in front of the link to C14 and names the assumption in the note of this statement, one odds ratio for all. Bootstrap and delta method are the two ways to an interval in C20. The three references fit the text for a paper: the textbook, the article with a worked example, and the one behind the sentence on odds ratios."
     },
     {
       "artifact": "explainer",
@@ -422,8 +422,8 @@
     {
       "artifact": "sheet",
       "criterion": "code_transparency",
-      "rating": 3,
-      "reason": "The lines are the four steps with their numbers, and the result is one table with both averages, the difference and the ratio. The first comment asks for a data.table without missing values, says how both variables are coded, and names the one word to change for an outcome in numbers. Comment 4 shows how to get the exposed only, and the last one gives two ways to an interval. I tried each hint as somebody would who copies it, and all of them work. copy() keeps the exposure in dt as it was, and type = \"response\" stands where the mistake would happen. For a 4, the comment on outcomes in numbers has to say when the ratio in the last line means nothing: with the gain in kg of people from 50 on, the lines print −4.4."
+      "rating": 4,
+      "reason": "The first comment says how exposure and outcome are coded, what to change for an outcome in numbers, and when to leave out the ratio. The four steps have their numbers, and the result is one table. The last comment is short, but it names both ways to an interval and where to find them: the loop in the script for own data, and one line for marginaleffects, which works as written. type = \"response\" stands where the mistake would happen."
     },
     {
       "artifact": "package",
@@ -2817,7 +2817,7 @@
       "severity": "minor",
       "finding": "'In R', last comment, against 'In a paper'. For the interval, the comment offers the bootstrap or avg_comparisons() of marginaleffects. The second way is one line, so I would take it. It calculates the standard error with the delta method, as the end of the practice says, but the comment does not mention this, and the text to copy says that the intervals 'come from 1,000 bootstrap samples, each repeating all steps'. Whoever pastes both describes a method that was not used. The comment also does not say that the loop is ready in the script for own data. Solution with the same two lines: '# Interval: 1,000 samples, all steps (loop: script for own data, practice), or' and '# avg_comparisons(model, variables = \"exposure\"), marginaleffects (delta method)', 78 and 80 characters.",
       "resolution": "Changed as proposed. The comment says where the loop stands and that avg_comparisons() uses the delta method.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F239",
@@ -2827,7 +2827,7 @@
       "severity": "minor",
       "finding": "Reading the result: 'In a logistic model without products, the coefficient gives the odds ratio among similar people (conditional).' The step exp() is missing, and it was missing in my own proposal as well. The explainer (#coefficient) and tutor.md call this coefficient a log odds ratio, and the practice turns it into an odds ratio with exp(). Neither the text nor the lines of the section show this step. In the data of the test, the coefficient is 1.25 and the odds ratio 3.50. Whoever takes the 1.25 for the odds ratio also sees the next sentence fail, because the 3.37 from the two averages does not lie closer to 1. Solution, one word shorter: 'In a logistic model without products, exp(coefficient) is the odds ratio among similar people (conditional).'",
       "resolution": "Changed: 'exp(coefficient) is the odds ratio among similar people (conditional)'.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F240",
@@ -2837,7 +2837,7 @@
       "severity": "minor",
       "finding": "'In R', first comment together with the last step: the comment now says 'For an outcome in numbers, write gaussian in place of binomial', and the lines now print a ratio of both averages. Each of the changes is right, but together they give a number without a meaning if the outcome can be negative, such as a change in weight. I ran the lines with the gain in kg of the practice. For everybody, they print 4.95, 1.84 and a ratio of 2.7. For people from 50 on, they print 2.39, −0.54 and a ratio of −4.4, and for people from 60 on −0.88, −2.94 and 0.30. The last one looks as if the exposed gained less, although their average is 2.1 kg higher. No message appears. The script for own data names the condition ('The ratio makes sense for risks and for outcomes that are always above zero'), and the sheet does not. My own proposal of the last round did not foresee this, because the lines had no ratio then. Solution in the same two lines: '# dt: data.table, nothing missing. Exposure and outcome are 0 or 1. An outcome' and '# in numbers needs gaussian in place of binomial (no ratio if it can be below 0)', 78 and 80 characters.",
       "resolution": "Changed as proposed: '(no ratio if it can be below 0)'.",
-      "settled": false
+      "settled": true
     }
   ]
 }
