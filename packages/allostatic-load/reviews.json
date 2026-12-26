@@ -4,138 +4,138 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "db473ddc1cfa878eca5d8ed348c313c092413b80b696ba8e56feee081646e4ab",
-      "approach": "I read changes.diff, my three open findings with their answers, and the changed passages in their place, in the window and on the printed page. Only sheet.md and one comment of its test have changed; I compared the package with the last round to be sure. I ran the lines with the test of the package. Then I put the line from the comment on the clinical limits into the loop, exactly as it stands there, and ran it with the HDL of the survey and with HDL values that were converted from mmol/L. I also looked for the scripts that the comments and the answers name.",
-      "verdict": "All three findings are settled. The line for the clinical limits can be pasted and is right for HDL with decimals as well, the rule for treated people no longer contradicts the text for a paper, and the comment says where the intervals come from. Nothing on the sheet is wrong or misleading, so I approve the version.",
-      "approved": true
+      "content": "3e0b5453fb04a76b82e8604391a4bf224ec839f898583c671728c97933bbc10b",
+      "approach": "Read package.json, explainer, toy file, case and quiz; answered all 12 closed and number questions before opening the key (all 12 agree). The answers to Q8, Q10 and Q15 were thought through before, but written into this report after I had seen the key. Solved all 3 practice tasks in my own script before opening solutions.R and tasks.json (values match), then ran all 13 chunks of the practice with the solutions from top to bottom without error. Played the toy in a local browser: 4 experiments, 3 open tasks, and a 600 px window. Rendered the figure, read the sheet, then the earlier ratings and changes.diff. Limits: the files show check answers and toy solutions openly, so my predictions there were not blind; I did not run the sheet's R lines myself and relied on the printed results.",
+      "verdict": "I do not approve this version yet. The calculations I repeated are right and the practice runs, but the new skip note on 'From values to a score' lets a learner jump over clinical limits and z-scores, and the 8 per cent from Scotland is printed without 'per point' right after a figure for three points. The sheet leaves the z-score and the years of age half explained, and the case needs a step about logarithms that neither text nor prerequisites give. All of this can be repaired with a few sentences. For another role: the explanation of task 1 quotes intervals and standardised gaps that the learner never calculates (my own script reproduces them).",
+      "approved": false
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "db473ddc1cfa878eca5d8ed348c313c092413b80b696ba8e56feee081646e4ab",
-      "approach": "Third round, limited to the changes and to my one open finding. I read the five changed places of the section and the changed comment of its test, and compared them with the explainer, experiment 4 of the toy example, the quiz question on medicines, the first task and second_route.R. In a copy, I ran the test (three values), compared the points of 4,683 people one by one with the rule in the new comment, and ran the lines with the clinical limits exactly as the comment gives them. I looked at the first window and at the printed page.",
-      "verdict": "The open finding is solved: the comment gives the complete line for the clinical limits, and it leads to the two expected values of the first task, also if HDL has decimals. The new sentence on medicines names both rules and what each one describes, as the toy example does. 'Separate quartiles' is more exact than 'separate cut-offs', because quartiles are what removes the difference. The changes contradict nothing in the primer, and I have no new finding.",
+      "content": "3e0b5453fb04a76b82e8604391a4bf224ec839f898583c671728c97933bbc10b",
+      "approach": "Review of the changes only. I read changes.diff and the changed passages in place, ran the practice with its solutions as one flat script, second_route.R and the script for own data (with and without a survey design) in a copy, reproduced the new check and its two slips, calculated the intervals that the text states without code, and searched the package for places that the changes should have reached. There were no earlier findings.",
+      "verdict": "The jackknife gives the learner what was asked for, the interval of a gap and of differences, and all code runs with the expected values. I found no serious problem and approve the current version. Four minor points remain: a skip note that names only one of three rules, intervals in the text from two methods, one unexplained piece of syntax and intervals for the first two groups only in the script for own data.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
-      "completed": "2026-12-26",
-      "content": "db473ddc1cfa878eca5d8ed348c313c092413b80b696ba8e56feee081646e4ab",
-      "approach": "Three findings of mine were open, and five places of the sheet and a comment in its test have changed. I read changes.diff and the changed places with the text around them, and compared them with C20, C32, C33 and C34, with the question on medicines in quiz.json and with second_route.R, to which the sheet now points. The line for clinical limits touches the calculation. I took it out of the comment as it stands and ran it in place of the other one: with the 4,683 people of the practice, with 4,680 of them, with the eight adults of the explainer, and I tried HDL in decimals. I ran the test (three values, equal on both routes) and looked at the printed page.",
-      "verdict": "All three findings are solved. The sentence on women and men speaks of quartiles, the clinical limits have their sources, and the comment gives the whole line for them, which works as it stands. The new sentence on medicines is an improvement, because it says what each way of counting shows, and it fits the text for a paper. I found nothing that is wrong or misleading, and I approve the package.",
-      "approved": true
+      "completed": "2026-12-27",
+      "content": "3e0b5453fb04a76b82e8604391a4bf224ec839f898583c671728c97933bbc10b",
+      "approach": "I read changes.diff and all 11 changed files in their place. I ran the practice with the solutions and second_route.R in empty sessions, evaluated the 8 checks of tasks.json (largest difference 0.0000001) and rebuilt adults.csv from the two source tables without a difference. With my own sets of weights, I calculated 9 differences and their intervals with known cut-offs, once with my own loop and once with the package survey, and compared them with the 12 intervals of second_route.R that calculate the cut-offs anew. I traced each interval in the texts to one of the two versions. I ran the changed script for own data in 8 settings (with and without weights, strata and areas, three income groups, a stratum with one area). I answered Q10 before I opened the key; in Q15, only a hint has changed, and I judged the hint. I opened no web page, so the codebook of NHANES could not be compared.",
+      "verdict": "Very close, but not yet. The learner now calculates every interval with withReplicates(), and this works: all expected values, slips and new intervals agree with my own jackknife. One number was left behind: the interval of the income gap among women (0.39 to 0.74) still comes from the version with recalculated cut-offs, while the package says that the practice treats them as known, which gives 0.41 to 0.73. The script for own data has an interval for the difference as sampled and none for the comparison at equal age, which the package recommends. For the other roles: in the task on equal age, the ready-made function below the blanks shows the answers to two of the three blanks.",
+      "approved": false
     }
   ],
   "ratings": [
     {
       "artifact": "explainer",
       "criterion": "clarity",
-      "rating": 4,
-      "reason": "Raised from 3, because the last open place is solved: 'so that a high number always means more risk' names the result of turning the sign and agrees with the sentence above the table and with the example of Ana below. I read every changed passage and then the whole page once more, and had to read nothing twice. 'Finn's column is left for you' explains the single bold value in the row HbA1c where the question comes up. The result on longer lists and its exception, the test of lung function, stand in two short sentences. All three rules are shown with the same eight adults, so points and distances can be recalculated from one table, and the man of the first paragraph gets his two scores at the end. I would show the page to colleagues as it is."
+      "rating": 2,
+      "reason": "Most sections read well: the eight adults, Ana by three rules and the figure with four boxes were clear at once. In 'What a score can tell', however, the Scottish 8 per cent has no unit: it follows a sentence about three points and begins with 'it was', so I had to go back to find that it is per point. 'For comparing samples, the rule decides' also needed a second reading."
     },
     {
       "artifact": "toy",
       "criterion": "clarity",
-      "rating": 4,
-      "reason": "Raised from 3, because the one instruction that could not be followed works now. At the end of experiment 1, the text says 'choose the z-scores and type 6.5 for Eva's HbA1c again'. I did so and saw the mean fall from 6.575 to 6.013 and the standard deviation from 1.914 to 0.710, less than half. Every other instruction of the four experiments and the three open tasks worked at the first reading. The first rule has the same name everywhere, controls that would show a later result rest and say from which experiment on they work, and mean and standard deviation have enough decimals to recalculate a distance: with 0.565 and 0.070, Ana's waist gives 1.36 as in the explainer. A changed value turns the label into 'Your setting', while another rule, and now also the counting of treated people, keeps the names, because both sides change. I would show the page to colleagues as it is."
+      "rating": 3,
+      "reason": "All four experiments and three open tasks worked at the first reading; cells, cut-off column, bars and the lines of the group means are readable, and z-scores, mean and standard deviation can be recalculated. In a 600 px window the cut-off column is pushed out of view and the figure's type becomes very small."
     },
     {
       "artifact": "case",
       "criterion": "clarity",
-      "rating": 4,
-      "reason": "Raised from 3, because the last open place is solved. 'In another survey (BRFSS) with the same limits for age and education' no longer sounds as if the same women had been asked again, and the interval from 1 to 13 now says what it is. The answer on Lausanne leaves open what the article leaves open. I could do every calculation from the text alone: 0.36 points, 21 per cent, 0.23 risky values, and a fall of 5 to 34 per cent. The seven, two and one votes can be counted from the list of biomarkers, difference in differences is described before it is named, and the table at the end says for each rule which comparison it fits. I would show the case to colleagues as it is."
+      "rating": 3,
+      "reason": "Both studies can be followed and the results 0.36 points, 21 per cent and 0.23 values come out of the text. Small stumbles remain: 'limits for age and education' beside 'clinical limits', the unexplained BRFSS and albumin, and a claim about Lausanne's metabolic points that the table cannot show."
     },
     {
       "artifact": "quiz",
       "criterion": "clarity",
-      "rating": 4,
-      "reason": "I answered the 12 closed and number questions before I opened the key, and all agree with it. My keywords for Q15 cover its criteria. Those for Q10 missed one of five points, the single biomarkers, to which the third hint leads. Q14 now asks for the difference between the mean scores of the two groups, so the last question that could be read in two ways is repaired. The criteria of Q8 say what each of its five points stands for. The tables of Q2 and Q4 need no further help, and the replies to typical slips name the step that went wrong, such as the sign of HDL in Q4. I had to read no question twice."
+      "rating": 3,
+      "reason": "Tables in Q2 and Q4 need no help, and no option had to be guessed at. Q3, Q9 and Q13 speak of 'the score' or 'each further point' without naming allostatic load, which matters when the quiz comes first, and the premise of Q7 can be read in two ways."
     },
     {
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Both gaps of the earlier look are closed, and I tested them. The comment on medicines says to replace the 1, and the new line shows the number: 404 treated people with the code 'Yes' in my invented column and 0 with a wrong code. With treated people whose values were normal, the share for HbA1c rose and the other four stayed. The comment on stopifnot() is enough to understand the four messages, and empty cells in the group count as missing, as the comment says. The nine worked steps equal the printed output. What is missing for a 4: in the script for own data, two constructs still have no explanation for somebody who learns to code, the combination of list() and lapply() in the tables of results and the $V1 in the last stopifnot()."
+      "reason": "Every step ran and the comments say what each line does; the figure of 'Which biomarkers carry the gap?' has a labelled axis, a legend and three distinct symbols. 'Primary mediators' appears only in a model answer without a meaning, and several intervals in the explanations cannot be traced to any step."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
-      "rating": 3,
-      "reason": "The three small things of the last round are solved. The comment on the clinical limits is now a line that I can paste, and I did so. The mistake on medicines gives two rules and says what each one shows, so the text for a paper no longer contradicts it. The comment above the means names the script with the intervals. The rest holds as before: the table of the rules answers the first question, which comparison is allowed, the lines leave out incomplete rows, and the example with 11.6 years can be repeated with other numbers. For a 4, one promise of the text still has no place on the sheet: how the three systems get equal weights stands only in the script for own data. 'Treated people as high risk show the burden' is also a little short for a first reading. I would use the sheet unchanged."
+      "rating": 2,
+      "reason": "After a three-month gap the table of rules and the R lines work. But 'Reading the result' speaks of '0.59 points ... in the same score' with no study, groups or score on the page; the z-score row never mentions the standard deviation; and 'Equal age: add age groups to keyby' does not give the standardised comparison of the practice."
     },
     {
       "artifact": "explainer",
       "criterion": "level",
-      "rating": 3,
-      "reason": "The text starts from what the learner knows from research on inequalities and brings one idea per section: pattern, level, rule, comparison, decision, meaning. The shared factor behind the biomarkers stands in a closed box, so the main text asks for one difficult idea less. The example of Ana shows two of her five distances, so the way to Finn's is clear. The HPA axis has its name but not its full form, which does no harm here. The way that leaves people with gaps out now has its condition. For a 4, the two other ways for missing values and the four for medicines would need one as well, because the last but one check asks to choose between them."
+      "rating": 2,
+      "reason": "One idea per section suits the learner. The first skip note, new in this version, names only the quartile score, while the section behind it is the only place in the explainer that defines clinical limits and z-scores and shows both by example. A learner who skips on that test meets both undefined and misses part of goal G2."
     },
     {
       "artifact": "toy",
       "criterion": "level",
       "rating": 3,
-      "reason": "The eight adults come from the explainer, so the first click needs no new knowledge, and each experiment changes one thing only. Experiments 1 and 3 ask me to apply a sentence that I have just read. The second and third open tasks demand more: I had to find values between a clinical limit and the second worst value, and then five values just inside their limits. This rise in difficulty fits the learner."
+      "reason": "The same eight adults as in the explainer, one change per experiment, and open tasks that rise from one typed value to five values just inside their limits. Nothing beyond the prerequisites is needed."
     },
     {
       "artifact": "case",
       "criterion": "level",
-      "rating": 3,
-      "reason": "Two studies with two rules suit somebody who reads such papers at work. The demands rise one by one: the origin of the cut-offs, a ratio turned into points, the votes of each system, a coefficient with its interval, and a sentence for a minister. The Poisson model gets one sentence, which was enough for me to take the exponential, and difference in differences is described before it is named."
+      "rating": 2,
+      "reason": "The check on the tax credit asks for a change in per cent from a Poisson coefficient. The only help is one sentence on the logarithm of the expected number. That e to the coefficient is a ratio is neither taught nor listed in the prerequisites, which name means, shares and intervals. Albumin and the direction of its risk are also assumed."
     },
     {
       "artifact": "quiz",
       "criterion": "level",
       "rating": 3,
-      "reason": "The first round has ten questions that cover all four goals, from recognising a pattern (Q11) over short sums (Q2, Q4, Q6) to planning a comparison of 2008 and 2023 (Q10). There, the pulse is missing among the measured values, so I could not copy the five biomarkers of the explainer and had to think again. The hints lead one step further without the result. The other five questions return later and repeat ideas with new numbers."
+      "reason": "Ten first-round questions cover all four goals with short sums and three written tasks; I could answer them from the explainer and case alone. Q10 asks for a transfer to two German surveys that is demanding and fair."
     },
     {
       "artifact": "practice",
       "criterion": "level",
       "rating": 3,
-      "reason": "Task 1 repeats a worked step with another condition, task 2 combines a weighted mean with a difference, and task 3 takes the template away for three lines, which is the right next step for somebody who still learns to code. The grammar of data.table comes before its first use. The script for own data is long, but it comes after the goals are reached, and most changes concern its first block with the names and the table of the decisions."
+      "reason": "Task 1 changes a condition, task 2 builds a weighted sum, task 3 changes the grouping. The jackknife is introduced in words before the code. Writing a function of weights and the backticked ':=' form are new for a basic R reader, but the tasks only ask to fill or copy them."
     },
     {
       "artifact": "explainer",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The man with three normal values and the promise of two different scores make a reader go on, and the end keeps the promise with 0 and 3 points. Six checks interrupt the text. The first asks the learner to explain two cases in their own words before the technical part begins, and it prepares Q11 with another case. The third leaves Finn's scores to the learner. The check on the German survey also asks for missing values, so it needs all four decisions. For a 4, the text would have to say when each way of dealing with missing values fits. It now does so for one of three."
+      "reason": "The man with three normal values and 'different scores' opens a question that the end answers with 0 and 3 points. Checks follow nearly every section and ask to explain, calculate and write a methods paragraph."
     },
     {
       "artifact": "toy",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The button works only after a prediction, and controls that would show the result of experiment 3 or 4 now rest until then, so the surprises stay surprises. The second experiment stays in the mind, because Carla's score falls although nothing has changed for her. I had to plan the three open tasks before I typed, and a line beside the button names the solved ones. For a 4, the gap that stays at 1.50 with quartiles after Finn's treatment would be a question of its own, because the text gives this result away before I have changed the rule."
+      "reason": "The prediction before each button and the surprise of Carla's score in experiment 2 held my attention, and the open tasks need planning. Experiments 1 and 3 are answered by sentences read minutes earlier, so they test recall more than thought."
     },
     {
       "artifact": "case",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "Five checks in about 1,200 words, and each asks for another kind of work: a decision about Lausanne, a ratio in points, a count of votes, a coefficient with its certainty, and a correction for a minister. The sentence on medicines leads to a consequence for the 1.15, which connects it with experiment 4. The three closing questions can be used on the next paper at once. The 21 per cent of the learner against the 23 per cent of the article shows why it pays to recalculate, and the reason stands beside it again. For a 4, the learner would be asked where the 23 come from before the text tells it."
+      "reason": "Six checks ask for a decision on Lausanne, a ratio in points, a count of votes, a coefficient with its interval and a sentence for a minister. The three closing questions can be used on the next paper."
     },
     {
       "artifact": "quiz",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The written questions are real tasks: correct a press release, write the methods for two German surveys, answer a friend with a test from the internet. Prepared answers meet likely slips, such as 0.167 in Q4 and 2.07 in Q13. The explanation of Q7 made me calculate again after a right answer, because its numbers turn the direction of the error round."
+      "reason": "The press release, the two surveys and the friend's internet test are situations from real work, and the replies to typical slips name the faulty step, for example the sign of HDL in Q4."
     },
     {
       "artifact": "practice",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "One question on low and high incomes runs through all steps, and three results reward the effort: the gap grows at the same age, the difference between women and men vanishes through the rule alone, and the gap is 0.57 points among women and 0.22 among men. The checks ask for a prediction before the numbers appear. The text for a results section now follows the second task, so somebody who leaves the third one for another day still writes it, with all its numbers at hand. For a 4, the learner would decide something in the guided part, for example which rule to report first, and see what follows."
+      "reason": "One question on income runs through all steps and pays off: the gap grows from 0.41 to 0.47 at equal age, and the sex difference disappears through the rule alone. Checks ask for a prediction first. No task is wholly without a template."
     },
     {
       "artifact": "package",
       "criterion": "pace",
       "rating": 3,
-      "reason": "The changes leave the length as it was. By my count, the main text of the explainer has 1,929 words in both versions, its closed boxes 422, and the case 1,176. The estimates of the earlier rounds therefore hold: 30 minutes for the explainer (24 stated), 16 for the toy example (14), 18 for the case (16), 24 for the ten questions of the first round (23), and 53 for the practice with all three tasks (45), each within a third of the stated time. The offer to stop before the tax credit sends the reader on to the three questions at the end, so whoever stops there still gets the conclusion of the case. The first session is longer than the hour that the learner has asked for. Without the closed boxes and the second study, it comes to about 63 of the stated 77 minutes."
+      "reason": "My estimates: explainer 30 (stated 29), toy 17 (21), case 18 (18), quiz 22 (20), practice 65 without own data (60). All lie within a third. The first session is about 87 minutes against a target of 60, which the learner accepts if the parts serve the goals; they do."
     },
     {
       "artifact": "explainer",
       "criterion": "didactic_quality",
-      "rating": 4,
-      "reason": "Starts with a man of 45 whose values all look harmless and returns to him in the last section. The way leads from a bus and eight adults in a table to Ana by all three rules, to Finn as the learner's own work, and only then to the formula of the mean in a box. The nurse has worked on an understaffed ward for years, so the question on allostasis and load names a challenge. The way that the practice takes with missing values stands there with its condition, and the test of lung function, the exception to the five values, stands in the open text behind its rule. The gap of the last review is closed: 'so that a high number always means more risk' gives the purpose of the change of sign, and Ana's HDL (0.88) shows it in the example that follows. I recalculated the points of the eight adults, the distances for HDL and the 11.6 years, looked in the whole explainer for a step without a reason or an example, and found none."
+      "rating": 3,
+      "reason": "Starts with a man of 45 whose values all look harmless and returns to him in the last section. The way leads from a bus and eight adults in a table to Ana by all three rules, to Finn as the learner's own work, and only then to the formula of the mean in a box. The nurse has worked on an understaffed ward for years, so the question on allostasis and load names a challenge. The way that the practice takes with missing values stands there with its condition, and the test of lung function, the exception to the five values, stands in the open text behind its rule. The gap of the last review is closed: 'so that a high number always means more risk' gives the purpose of the change of sign, and Ana's HDL (0.88) shows it in the example that follows. The earlier round recalculated the points of the eight adults, the distances for HDL and the 11.6 years, and these passages are unchanged. One of the two new skip notes keeps this from a 4: at #score it asks for the rule of quartiles only, so a learner may pass over the clinical limits and z-scores that the second goal names."
     },
     {
       "artifact": "toy",
@@ -159,7 +159,7 @@
       "artifact": "practice",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "Starts with a question on incomes, shows the way in worked steps, and then reduces the support: three blanks, two blanks, one blank and three lines without a template. All steps, the solutions and the script for own data ran in a copy. The exercise on writing a result now follows the second task, so a learner who stops there has done it, and the introduction needs no warning any more. Missing for a 4: the last and most demanding task ends without a question on its result; which cut-offs fit which comparison is told in the explanation."
+      "reason": "Starts with a question on incomes and shows the way in worked steps, now with the question whether chance could explain the gap and a jackknife that answers it. Support then falls: blanks in the first task, blanks and an interval in the second, three lines without a template and two differences to write in the third. All steps ran with the solutions. Missing for a 4: the last and most demanding task still ends without a question on its result; which cut-offs fit which comparison is told in the explanation."
     },
     {
       "artifact": "explainer",
@@ -189,7 +189,7 @@
       "artifact": "practice",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Three predictions come before results: which biomarkers pass a quarter, in which direction age moves the gap, which gap vanishes. The same people go through all three rules, and a plot opens the sum. Misunderstandings are met in place: the mean of 1.29 says nothing about health, and 0.00 between women and men 'is no finding'. The explanation of the first task now shows what other limits do to the result (0.76 and 0.24, which I confirmed). Missing for a 4: the third rule is only watched, so the learner never writes a distance or the change of sign in R."
+      "reason": "Three predictions come before results: which biomarkers pass a quarter, in which direction age moves the gap, which gap vanishes. The same people go through all three rules, and a plot opens the sum. Misunderstandings are met in place: the mean of 1.29 says nothing about health, and 0.00 between women and men 'is no finding'. The explanation of the first task shows what other limits do to the result, and the learner now builds the intervals of two tasks with the pattern of a worked step, which is good practice with support that falls. Missing for a 4: the third rule is only watched, so the learner never writes a distance or the change of sign in R."
     },
     {
       "artifact": "explainer",
@@ -219,7 +219,7 @@
       "artifact": "practice",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Same five biomarkers, limits and direction as before, and each step uses the object that the last one made. New in this round: the cut-off is the first value beyond three quarters of the people. Step, third task, script for own data, solutions, hint and second route say so in the same words, and the rule now gives the points of the explainer's table for its eight adults, which the old one missed for Ana, Finn and Hugo. All seven expected values and the numbers in the text match my run. The names centre and spread are the same in the step, in the script for own data and in second_route.R. The exercise on the results section stands directly behind the task whose explanation names the 0.37 points with clinical limits at the same age. Missing for a 4: the learner has still not calculated this number and has to take it from there."
+      "reason": "Same five biomarkers, limits and direction as before, and each step uses the object that the last one made. All eight expected values match my run, and tutor.md and the open point explain why the intervals differ a little from second_route.R. Missing for a 4: the explanation of the third task gives intervals for women and men separately that come from recalculated cut-offs, while every interval that the learner calculates treats them as known, and the 0.37 points of the sample answer are still not calculated by the learner."
     },
     {
       "artifact": "sheet",
@@ -255,7 +255,7 @@
       "artifact": "practice",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The plot is black on white with three different symbols, a dotted line and labels, and its text alternative gives the message with numbers; the printed table repeats all values. Code comments are full sentences, and the lines fit into the window. The sentence on the people who were left out now says what was done with the weights, and stopifnot() is explained where the script for own data first uses it. Missing for a 4: to count people with medicines, the learner has to change a long script in three places (the selected columns, three lines, one line after rule 2), which is demanding while still learning to code."
+      "reason": "The plot is black on white with three different symbols, a dotted line and labels, and its text alternative gives the message with numbers; the printed table repeats all values. Code comments are full sentences, and the lines fit into the window. The sentence on the people who were left out now says what was done with the weights, and stopifnot() is explained where the script for own data first uses it. The new steps have full comments, except for the backticked form of := in the step on the interval, which is explained only in the script for own data. Missing for a 4: to count people with medicines, the learner has to change a long script in three places (the selected columns, three lines, one line after rule 2), which is demanding while still learning to code."
     },
     {
       "artifact": "quiz",
@@ -267,43 +267,43 @@
       "artifact": "practice",
       "criterion": "assessment",
       "rating": 3,
-      "reason": "The expected values come from a second calculation, and my run of the solutions gives the same. I recalculated the new typical errors (0.5238 and 0.1571 for the average of the products) and four known ones (1.863, 0.863, 0.107 and 0.357), and each feedback fits its error. Hints lead from the idea to the columns and leave the last step to the learner, and the explanations interpret the numbers (one point means something else in each score, 0.30 and 0.33 standard deviations). Missing for a 4: the written result after the second task has a sample answer and no criteria, so the learner cannot tell which elements a good result needs."
+      "reason": "Eight checks with one defensible value each. The new one, the upper limit of the interval at equal age, has two slips that I reproduced (the old interval, and the normal distribution in place of t), and its hint names the form of the line. The solutions give all values, and the explanations interpret them. Missing for a 4: the written result after the second task has a sample answer and no criteria, so the learner cannot tell which elements a good result needs."
     },
     {
       "artifact": "package",
       "criterion": "alignment",
       "rating": 3,
-      "reason": "Four observable goals, all taught, practised and tested, and nothing is tested that was not taught. The gap in G1 is closed: a question in #idea asks for the way from a response to load in the learner's own words, and Q11 tests the patterns in the main quiz. The decision on missing values is now part of the exercise on a methods section. The wishes of the learner are met: papers behind the statements, flat and commented code with data.table, British English, open points. Missing for a 4: the wish for 60 and 30 minutes, against 77 and 45 in the package."
+      "reason": "Four observable goals, all taught, practised and tested, and nothing is tested that was not taught. The wish that the learner calculates estimate and interval is now met in the practice for the gaps and the three differences, and the practice says why the data come from the United States. The stated times (88 minutes for the first four parts, 60 for the practice) are well above 60 and 30, which the learner allows if every part serves a goal; they are called estimates. Missing for a 4: the interval of the z gap is still handed out."
     },
     {
       "artifact": "package",
       "criterion": "focus",
       "rating": 3,
-      "reason": "One concept, five parts that share eight adults and five biomarkers, exclusions with reasons, and follow-ups that continue the path (biological age, mediation, life course). Depth stands in closed boxes (which biomarkers 238 studies measured, the shared factor), so the main text keeps to what a reader of studies needs. The case says at the right place where to go on if the hour is over. Missing for a 4: neither the open point nor this line says how long the shorter path takes."
+      "reason": "One concept, five parts that share eight adults and five biomarkers, exclusions with reasons, and follow-ups that continue the path. The jackknife is new in the practice and serves a wish of the learner; depth stays in closed boxes, and new skip notes show what can wait. Missing for a 4: the practice has grown to a stated 60 minutes, and its step on the interval asks the learner to follow several new functions at once."
     },
     {
       "artifact": "package",
       "criterion": "transfer",
       "rating": 3,
-      "reason": "The step to own work is there: a methods section to write (explainer, Q10), a results section after the second task, five questions for a methods section, and a script that ran in the earlier review as delivered, with income groups, with empty cells in the group and with a medicine coded 'Yes'. A wrong code for the medicine shows itself, because the script counts the treated people. The table on the rules says which comparison each rule fits, now also for z-scores in clear words. Missing for a 4: for z-scores, no study question stands beside this advice as an example."
+      "reason": "The step to own work is there: a methods section to write (explainer, Q10), a results section after the second task, five questions for a methods section, and a script that now also gives an interval for a difference between two groups; I ran it as delivered and without weights, strata and areas. With three groups it compares only the first two. A wrong code for the medicine shows itself, because the script counts the treated people. The table on the rules says which comparison each rule fits, now also for z-scores in clear words. Missing for a 4: for z-scores, no study question stands beside this advice as an example."
     },
     {
       "artifact": "package",
       "criterion": "self_regulation",
       "rating": 3,
-      "reason": "Seven predictions (four in the figure, three in the practice), 16 checks before the answer opens, confidence in the quiz, and a link for review with every question. The first tab of the figure no longer lets out the results of experiments 3 and 4. Eight open points tell the learner what stays uncertain, and the last one helps to plan a shorter session, which a line in the case now repeats. Missing for a 4: the explanations of the three tasks name no section of the explainer to return to."
+      "reason": "Seven predictions (four in the figure, three in the practice), 16 checks before the answer opens, confidence in the quiz, and a link for review with every question. The first tab of the figure no longer lets out the results of experiments 3 and 4. Nine open points tell the learner what stays uncertain and how the minutes were estimated, with places for a break. Missing for a 4: the explanations of the three tasks name no section of the explainer to return to."
     },
     {
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 3,
-      "reason": "I could teach from it tomorrow: ten misunderstandings, each with a question that reveals it and a remedy, two good analogies (door, grade on a curve), further tasks for the figure, common errors of the practice, and clear limits. The three typical results that were missing are there with their causes (1.86, 0.11 and 0.36, reproduced), and the entry on the tax credit gives the reason for the 23 per cent that the case has lost. Missing for a 4: the two typical results that are new in this round (0.52 and 0.16 in the second task) and the new question on the nurse have not reached the briefing."
+      "reason": "I could teach from it tomorrow: misunderstandings with a question and a remedy, two good analogies, further tasks for the figure, common errors of the practice and clear limits, and two new entries that explain the jackknife and why two files give slightly different intervals. Missing for a 4: the typical results 0.52 and 0.16 of the second task and the question on the nurse, noted in the earlier round, are still not in the briefing."
     },
     {
       "artifact": "explainer",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The changed passages are right. With the turned sign for HDL, a value of 38 gives 0.88 and one of 74 gives −1.94, so a high number means more risk for every biomarker, and Ana's average is 0.91. Longer lists hardly predicted deaths better, and adding a test of lung function did: S5 reports a marginal loss of explained variance for the five biomarkers and a marked gain from this test. Quartiles of the sample give a point to about a quarter of the people, so ten biomarkers have a mean near 2.5. The unchanged numbers (1.30, 1.86, 11.6 years) were confirmed in earlier rounds."
+      "reason": "Only two notes on skipping are new, and both describe their section correctly. The passages around them have not changed: with the turned sign for HDL, a value of 38 gives 0.88, Ana's average is 0.91, quartiles of the sample give a point to about a quarter of the people, and ten biomarkers have a mean near 2.5."
     },
     {
       "artifact": "toy",
@@ -321,13 +321,13 @@
       "artifact": "quiz",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "I answered the changed questions before I opened the key, and both answers agree. Q14 now asks for the difference between two means, which removes the last doubt about what is compared. The rubric of Q8 gives one point for each half of the better sentence. I also solved the closed questions again and found the same keys (3 points, 0.83, 12.5 years, 1.75 and 1.73)."
+      "reason": "I answered Q10 before I opened the key. My answer (fixed limits, one rule for treated people, equal ages, single biomarkers) gets all points, and the criterion on age no longer depends on naming a reason. The points add up to 5. The new hint of Q15 points to the average difference between groups, which is what the answer needs. The other questions have not changed."
     },
     {
       "artifact": "practice",
       "criterion": "correctness",
-      "rating": 4,
-      "reason": "The cut-off is now the first value beyond three quarters of the population, in three steps, in the solution and in the second route, and the comments and one hint say the same. I ran the steps with the three solutions, the script for own data and second_route.R before and after this change: the printed output is identical, so the seven expected values and the numbers in the texts still hold. For own data without weights, the new rule gives exactly a quarter of the people a point where the old one gave more. Both typical mistakes arise from the error that their feedback names (0.523805 and 0.157089, a third of the right values). The script for own data does what its comments say: empty groups count as missing, and the number of treated people shows a wrong code."
+      "rating": 3,
+      "reason": "The new steps are right: I repeated the jackknife with my own weights and found the same intervals for the income gap (0.28 to 0.54), at equal age (0.33 to 0.61), for the sexes (0.00 to 0.15 and -0.08 to 0.09) and for clinical limits. The 8 checks, the two new slips and the data file agree as well. For a 4, one number is missing: in the explanation of the last task, the interval among women, 0.39 to 0.74, belongs to recalculated cut-offs. With the cut-offs as known, as everywhere else in the practice, it is 0.41 to 0.73."
     },
     {
       "artifact": "sheet",
@@ -339,7 +339,7 @@
       "artifact": "package",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The gap of the last round is closed: the briefing explains 0.86 and 1.86 together and adds 0.11 and 0.36 for tables that were joined by biomarker only, which are the values of tasks.json. The entries on the toy use the names of the page. The open points, goals and scope have not changed, and the times still add up to 77 minutes."
+      "reason": "The new open points are right: treating the cut-offs as known hardly changes the interval of the income gap, and the minutes are marked as estimates. The practice states the same 60 minutes and the same place for a break. The two new entries of the tutor explain the jackknife and the difference of 0.01 correctly. Goals and scope fit the content."
     },
     {
       "artifact": "explainer",
@@ -369,7 +369,7 @@
       "artifact": "practice",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "C45 now names the manual of the R package NHANES and BioAge and says which columns come from which. The two tables give the data file without a difference, so this is right. The manual could not be opened again, because CRAN refused the reading tool; an earlier round had read it. C63 stands in the list of the first task. The removed values are limited to CRP and HbA1c, as the script of S18 shows, and C61 describes what its calculation does."
+      "reason": "C48 supports both sentences of the new step: people are sampled in areas, and formulas for a simple random sample give standard errors that are too small. In these data, they would give 0.050 in place of 0.062. C50 and C52 describe two calculations that I repeated. What withReplicates() and as.svrepdesign() do agrees with their help pages in sources/. Not compared: whether the 31 units are real areas or masked groups, because the codebook cannot be opened here."
     },
     {
       "artifact": "sheet",
@@ -404,8 +404,8 @@
     {
       "artifact": "practice",
       "criterion": "method_rigour",
-      "rating": 4,
-      "reason": "Weights are used throughout, and the jackknife leaves out whole areas and calculates the cut-offs again each time. The text checks people left out, removed values and treated people with numbers. The check on the wording of a report now stands behind the task with the age adjustment, so the learner writes with the right numbers at hand. The script for own data asks for the code of a medicine and shows how many people it finds, which prevents a silent error."
+      "rating": 3,
+      "reason": "The learner now calculates the interval of each difference, with the sampling design, the right degrees of freedom and a plain sentence on what it ignores: the cut-offs come from the same people. The effect of this is shown (0.27 in place of 0.28), and the text says where it matters more. For a 4, the script for own data lacks one thing. It gives the means at equal age, but the interval only for the difference as sampled, although explainer and cheat sheet advise to compare people of the same age."
     },
     {
       "artifact": "toy",
@@ -416,8 +416,8 @@
     {
       "artifact": "practice",
       "criterion": "code_transparency",
-      "rating": 4,
-      "reason": "The script runs from top to bottom in an empty session, without hidden steps. The new comments say in plain words what stopifnot() does, why an empty cell has to become NA, and how to notice a wrong code for a medicine; I tried each of these cases. The three lines on medicines and the one after the second rule belong together, and the comments say so."
+      "rating": 3,
+      "reason": "The script runs from top to bottom in an empty session, and each new function has a comment that says what goes in and what comes out. For a 4, three things are missing. Functions of the learner's own are new here, and neither the text nor the prerequisites say how function(w, data) works. The line options(survey.lonely.psu = \"adjust\") has no comment. And the ready-made function in the task on equal age shows the two lines that the learner should write above it."
     },
     {
       "artifact": "sheet",
@@ -2748,6 +2748,266 @@
       "finding": "'In R', comment in the loop: 'As clinical limits, in the order of markers: 3, 90, -39 (HDL below 40), 0.6, 6.5'. Two things can go wrong. (1) The comment gives five numbers and does not show the line for them. The loop needs one number at a time. Somebody who still learns to code writes cutoff <- c(3, 90, -39, 0.6, 6.5), and R then compares the first person with 3, the second with 90, and so on. I did this with 4,680 people of the practice: the means are 2.25, 2.21 and 2.18 in place of 1.24, 1.16 and 0.92, and no warning appears, because 4,680 is a multiple of five. (2) -39 means 'below 40' only for whole numbers, as in the survey; second_route.R names this condition. Values converted from mmol/L have decimals: 1.01 to 1.03 mmol/L are 39.1 to 39.8 mg/dL and get no point. Solution in the same two lines, 79 and 72 characters, tested: '# Cut-off: the first value beyond three quarters of the people. With clinical' and '# limits: cutoff <- c(3, 90, -39.99, 0.6, 6.5)[match(marker, markers)]'. A slip in sheet_test.R: the comment says that a value counts 'if at most a quarter of the population has a higher one', and the code has '<', so 'if less than a quarter' is right.",
       "resolution": "Changed as proposed. The comment gives the line itself, with -39.99 for HDL: cutoff <- c(3, 90, -39.99, 0.6, 6.5)[markers == marker]. The comment in sheet_test.R says 'if less than a quarter'.",
       "settled": true
+    },
+    {
+      "id": "F232",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "level",
+      "severity": "serious",
+      "finding": "Explainer, 'From values to a score', skip note (added in this version): the test is only 'give eight people a score ... with the riskiest quarter'. The section also introduces clinical limits (column of the table, list item 2) and z-scores (list item 3, Ana's example, formal box), which the explainer defines nowhere else and which goal G2, the rules table and Q4 need. A learner who passes the test skips them. Solution: extend the test to 'with quartiles, clinical limits and z-scores', or move the note so that the three rules are not skipped.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F233",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "serious",
+      "finding": "Explainer, 'What a score can tell', 'It predicts death': after 'three points more mean ... 1.86 times the odds', the next sentence says that in Scotland 'it was' 8 per cent at equal age and 46 per cent without. Neither figure is called 'per point'. A learner can easily take 8 per cent as the Scottish figure for three points and compare it with 1.86, which misstates the size of the association. Solution: write 'each further point went along with an 8 per cent higher risk'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F234",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Explainer: 'For comparing samples, the rule decides' (rules section) needed a second reading; say that only fixed limits shared by all samples allow it. 'HPA axis', 'DHEA-S' and 'waist-hip ratio' appear without a meaning, and waist-hip ratio differs from the waist-to-height ratio used everywhere else, which I first took to be the same. A few words for each would solve it.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F235",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Toy, experiments 1 and 3: the explainer has just said that a value beyond the cut-off scores the same however extreme, and that quartiles fix the mean (table, paragraph, check and box). Both predictions are therefore recall. A twist would make them work, for example asking in experiment 1 whether the mean z-score of Eva turns positive at HbA1c 11, a result the explanation now simply tells.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F236",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Toy figure in a narrow window (I tested 600 px): the table of values keeps a minimum width, so the column 'Two worst' with the cut-offs is out of view and the names and numbers become very small. The experiments depend on the cut-offs. A narrower label column or cut-offs under the biomarker names would keep them visible.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F237",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "Case, 'A tax credit', check on per cent and certainty: the learner must know that e raised to a Poisson coefficient is a ratio of expected numbers. The sentence 'describes the logarithm of the expected number' leaves that step out, and logarithms are not in the prerequisites. Solution: add one sentence with the step (e to the power of the coefficient gives the ratio) before the check, or name it in the prerequisites.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F238",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Case: 'the same limits for age and education' (limits section) reads at first like clinical limits; write 'the same restrictions on age and education' and say what BRFSS is. 'Albumin' is called a marker of inflammation without saying that low values are the risk. 'Metabolism gives more points than this rule allows' cannot be checked from the table; give 2.15 observed against 1.75 expected.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F239",
+      "reviewer": "learner",
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Quiz, taken first or alone: Q3 ('The score is higher'), Q9 and Q13 ('each further point') and Q6 never name allostatic load, so a learner who starts here must guess which score and points are meant. Q7: 'High blood pressure is equally common' can mean the true condition or the measured values; say 'equally many, treated or not, have high blood pressure'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F240",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Practice, worked without the other parts: it never says in a sentence what allostatic load is, and 'primary mediators' appears only in the model answer on the results section, without a meaning. Add two sentences at the start: what the score stands for, and that messengers of the stress response such as cortisol are called primary mediators.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F241",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Practice, explanations and model answer: the intervals 0.21 to 0.44 (clinical limits), 0.26 to 0.49 (equal age) and those for women and men, and the standardised gaps 0.30 and 0.33, are printed although no step calculates them; the model results text even quotes one. The learner wishes to calculate intervals and cannot reproduce these (my own script gives the same values). Add the lines or a short optional step.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F242",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "Practice, 'Low and high incomes' to the last task: the estimate of the score, the mean of each group, never gets an interval; only differences do. The learner's wish is estimate, interval and interval of a difference. A report would give 1.52 and 1.11 with their intervals. average() and withReplicates() already allow this in two more lines.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F243",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Practice: the learner asks for at least one task without a template. All three tasks come with code; task 3 leaves three lines and two arguments open inside a given frame, the comment names the steps to copy and hint 3 writes them out. One short task with only a question and the names of the tables, for example the gap with 10 mg/L and 100 beats as limits, would meet the wish.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F244",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Sheet, 'Reading the result': '0.59 points, at 0.051 points per year of age in the same score, are 11.6 years' has no referent: no study, country, groups or score appears on the page. Months later I could take 0.051 as a general conversion factor. Say that it is one Scottish study, less against more education, and that the points per year have to come from one's own data and score.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F245",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Sheet, 'Formula', row z-scores: 'average distance from the mean' omits that each distance is divided by the standard deviation and that the sign of HDL is turned. Followed literally, one averages mg/dL with beats per minute. Write (value minus mean) divided by standard deviation. The R comment '-39.99' for HDL below 40 also needs a word.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F246",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Sheet, 'In R' and 'In a paper': 'Equal age: add age groups to keyby' yields a mean per group and age band, not the one comparison at equal age that the model text reports; the weighting with the age shares of all (direct standardisation) is missing. Equal weights for the three systems, also promised in the model text, have no line or formula.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F247",
+      "reviewer": "learner",
+      "artifact": "package",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "Curriculum: the released packages of this area are area deprivation, concentration index, and slope and relative index of inequality. Explainer, case and sheet do not say how a score relates to them; follow_ups names two, and the slope and relative index appears nowhere. The learner asks for an explanation of the relation. Two sentences would do: the score is an outcome, its gradient over income can be read with these measures, and the area index is an exposure.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F248",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "The new skip note of #score asks only whether the learner can give eight people a score with the riskiest quarter as cut-off. The section is also where clinical limits and z-scores are explained, with the turned sign for HDL and Finn's z-score; G2 names all three rules, and the quiz calculates a z-score (Q4). Someone who knows quartiles only as far as the note asks would skip them. Extend the condition: 'with quartiles, with clinical limits and with z-scores'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F249",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Third task, explanation: the gaps for women (0.57, 0.39 to 0.74) and men (0.22, 0.05 to 0.38) carry intervals with recalculated cut-offs from second_route.R. With the method that the learner has just used (cut-offs known), my run gives 0.41 to 0.73 and 0.05 to 0.38. A learner who checks the claim with three_gaps() finds other limits for women. Print the values of the practice method, or say that these come from the other one.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F250",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "Step 'How certain is the gap?': scores[adults, on = \"person\", `:=`(stratum = i.stratum, cluster = i.cluster)] is the first use of := as a function with backticks, and the comment explains only what the line is for. The skip section teaches := in its usual form only, and the explanation of the backticks stands much later in the script for own data. Add one sentence of comment at this place.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F251",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "Script for own data: the new intervals compare only the first two values of the group in sorting order. With the income groups of the example in its own comment (low, middle, high), it gives middle minus low and no interval for high against low, the gap that the practice is about. Let the learner name the two groups in a line such as pair <- c(\"low\", \"high\") at the top.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F252",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "tasks.json, last paragraph of the explanation for the task on separate cut-offs: the income gap is '0.57 points among women (0.39 to 0.74)'. This interval still comes from the version of second_route.R that calculates the cut-offs anew. All other intervals of the task, and the open point in package.json, treat the cut-offs as known. With the functions of the practice, the learner gets 0.41 to 0.73 (0.4073 to 0.7286), so the change has not reached this place. The interval among men, 0.05 to 0.38, is the same in both versions. Solution: 0.41 to 0.73, and both gaps in the table as_in_practice of second_route.R, so that the numbers can be traced.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F253",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "practice.Rmd, script for own data: the part 'Intervals for the difference between the first two groups' calculates the difference as sampled. The means at equal ages, a few lines above, get no interval, and no comment says that the interval belongs to the unadjusted comparison. The explainer and the sentence for a paper on the cheat sheet advise the comparison at equal age 'with jackknife intervals', and the learner wants every estimate with its interval. Solution: let my_difference() weight the means of the age groups, as same_age_gap() does in the task, or add a second function for this. With more than two groups, a line at the top should also choose the pair: with the three income groups, the script compares middle with low and never high with low.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F254",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "practice.Rmd, task 'At the same age': the ready-made function same_age_gap() stands below the first two blanks in the same field and contains their answers, sum(share * mean) and the row for low minus the row for high incomes. A learner who reads on before writing only has to copy, and two of the three checks no longer test anything. Solution: ask for the function itself, with these two places as blanks, or define it in a step after the task.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F255",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "practice.Rmd, step 'How certain is the gap?': the practice now works with functions that the learner sees for the first time (sets_of_weights, average, income_gap) and hands one of them over to withReplicates(). What function(w, data) means, that w and data are placeholders which withReplicates() fills in each round, stands nowhere before the code, and the prerequisites name only 'read table[rows, columns, by]'. Solution: two sentences before the step, for example with a function of one line, and one word in the prerequisites. The list of objects in tutor.md should name the functions as well, because the two later tasks need them.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F256",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "practice.Rmd, script for own data: options(survey.lonely.psu = \"adjust\") has no comment. I left out one area of a stratum: without this line, the script stops with an error about a single PSU, and with it, the script runs. A learner cannot guess this, and the choice belongs into a report. Solution: a comment such as 'If a stratum has only one area, all other strata take over its weight in the round without it', which is what the function does in a jackknife.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F257",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "practice.Rmd, step 'How certain is the gap?': 'This round contains 31 areas.' As far as I know, the public files of NHANES hold masked units for the calculation of variances (SDMVSTRA and SDMVPSU), which stand in for the sampled areas so that nobody can recognise a place. The 31 units would then not be the areas that were visited. I could not open the codebook here, so please compare it. If this is right, a learner should not write '31 areas' in a paper. Solution: 'The file divides the people into 31 units, which stand for the sampled areas', and the shorter word afterwards.",
+      "resolution": "",
+      "settled": false
     }
   ]
 }

@@ -98,7 +98,7 @@ A skip note stands directly below a second-level heading. It is one paragraph of
 
 **Links.** Only `https://`, also between angle brackets.
 
-**Length.** Explainer: 900 to 2,200 words outside `formal` blocks, at most 900 words inside them. Case: 450 to 1,300 words. Numbers, formulas and descriptions of images do not count.
+**Length.** Explainer: 900 to 2,200 words outside `formal` blocks, at most 900 words inside them. Case: 450 to 1,300 words. Numbers, formulas, descriptions of images and skip notes do not count.
 
 ## 4. `claims.json`
 

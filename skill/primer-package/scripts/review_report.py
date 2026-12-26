@@ -312,9 +312,11 @@ def answer_problems(work: dict, data: dict) -> Iterator[str]:
     expected = [entry["id"] for entry in work_form("learner", data)["answers"]]
     given = {entry.get("id"): entry for entry in work["answers"] if isinstance(entry, dict)}
     for name in expected:
-        entry = given.get(name)
-        answer = entry.get("answer") if entry else None
+        entry = given.get(name) or {}
         kind = questions[name]["type"] if name in questions else "code"
+        if kind in ("choice", "number"):
+            entry["answer"] = plain_number(entry.get("answer"))
+        answer = entry.get("answer")
         if kind == "choice":
             valid = answer in range(1, len(questions[name]["options"]) + 1) and not isinstance(answer, bool)
             wanted = "the number of an option in quiz.md"
@@ -329,6 +331,14 @@ def answer_problems(work: dict, data: dict) -> Iterator[str]:
             comment = text_problem(entry.get("comment"), "comment", f"work: the comment on {name}")
             if comment:
                 yield f"your answer to {name} differs from the key. Say why. {comment}"
+
+
+def plain_number(answer: object) -> object:
+    """Reviewers often write a number as text, such as "0.48". Everything else stays as it is."""
+    if isinstance(answer, str) and re.fullmatch(r"[-−]?\d+(\.\d+)?", answer.strip()):
+        value = float(answer.strip().replace("−", "-"))
+        return int(value) if value.is_integer() else value
+    return answer
 
 
 def is_right(question: dict, answer: float) -> bool:

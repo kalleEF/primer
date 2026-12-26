@@ -488,7 +488,7 @@ def read_document(*sources: str) -> Document:
         for kind, text in split_blocks(source, document):
             if kind == "formal":
                 document.words_formal += count_words(text)
-            else:
+            elif kind != "skip":  # a note on the way past a section is no part of the lesson
                 document.words_main += count_words(text)
             if kind == "skip":
                 check_skip(text.strip(), above, document)

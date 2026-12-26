@@ -179,12 +179,12 @@ fn render_segments(
                 render_into(&text, Kind::Document, figure_address, passages, out);
                 above = text;
             }
+            // A note on the way past a section is no part of the lesson, so its words do not count.
             Segment::Block {
                 kind: BlockKind::Skip,
                 body,
                 ..
             } => {
-                out.words.main += count_words(&body);
                 render_skip(&body, &above, out);
                 above.clear();
             }
