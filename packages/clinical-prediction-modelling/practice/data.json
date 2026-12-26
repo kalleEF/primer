@@ -105,6 +105,68 @@
           "description": "1 if the person died of any cause within 120 months after the examination, 0 if not"
         }
       ]
+    },
+    {
+      "file": "data/rotterdam.csv",
+      "title": "Rotterdam tumour bank, women with breast cancer in lymph nodes, one row per person",
+      "source": "S26",
+      "licence": "GNU Lesser General Public License, version 2 or later (https://www.gnu.org/licenses/), as part of the R package survival.",
+      "retrieved": "2026-12-26",
+      "rows": 1546,
+      "preparation": "Data set rotterdam of the R package survival 3.5-8, women with at least one affected lymph node (1,546 of 2,982), operated on from 1978 to 1993. The time to an event is the time to the return of the cancer, or to death if it did not return. event compares it with 730.5 days. Four women whose observation ended earlier have no value. Columns were renamed, and the groups of size got other names.",
+      "variables": [
+        {
+          "name": "age",
+          "description": "Age in years at surgery or at the start of the trial"
+        },
+        {
+          "name": "size",
+          "description": "Size of the tumour in mm: up to 20, 20 to 50 or over 50"
+        },
+        {
+          "name": "nodes",
+          "description": "Number of lymph nodes with cancer cells, at least 1"
+        },
+        {
+          "name": "pgr",
+          "description": "Progesterone receptors in the tumour, fmol/l"
+        },
+        {
+          "name": "event",
+          "description": "1 if the cancer came back or the woman died within two years, 0 if not, empty if the observation ended earlier without an event"
+        }
+      ]
+    },
+    {
+      "file": "data/germany.csv",
+      "title": "German Breast Cancer Study Group, women with breast cancer in lymph nodes, one row per person",
+      "source": "S26",
+      "licence": "GNU Lesser General Public License, version 2 or later (https://www.gnu.org/licenses/), as part of the R package survival.",
+      "retrieved": "2026-12-26",
+      "rows": 686,
+      "preparation": "Data set gbsg of the R package survival 3.5-8, all 686 women. The size in mm was put into the three groups of the other file: up to 20, 20 to 50 (more than 20 and up to 50) and over 50. event as in the other file, 63 women have no value.",
+      "variables": [
+        {
+          "name": "age",
+          "description": "Age in years at surgery or at the start of the trial"
+        },
+        {
+          "name": "size",
+          "description": "Size of the tumour in mm: up to 20, 20 to 50 or over 50"
+        },
+        {
+          "name": "nodes",
+          "description": "Number of lymph nodes with cancer cells, at least 1"
+        },
+        {
+          "name": "pgr",
+          "description": "Progesterone receptors in the tumour, fmol/l"
+        },
+        {
+          "name": "event",
+          "description": "1 if the cancer came back or the woman died within two years, 0 if not, empty if the observation ended earlier without an event"
+        }
+      ]
     }
   ]
 }

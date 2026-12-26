@@ -191,16 +191,35 @@ others <- t(sapply(1:400, function(number) {
 round(colMeans(others), 2)
 c(c_falls = mean(others[, 2] < others[, 1]), slope_below_1 = mean(others[, 3] < 1))
 
+# Task germany: the Dutch model in German women, with the functions from above
+dutch <- read.csv("data/rotterdam.csv")
+german <- read.csv("data/germany.csv")
+dutch <- dutch[!is.na(dutch$event), ]
+german <- german[!is.na(german$event), ]
+
+# The table of the predictors, with one column for each larger size of the tumour
+patients <- function(d) {
+  cbind(1, d$age, d$size == "20 to 50", d$size == "over 50", log(d$nodes), log(d$pgr + 1))
+}
+dutch_model <- logistic(patients(dutch), dutch$event)
+german_log_odds <- drop(patients(german) %*% dutch_model$b)
+
+# Order, average and spread in Germany
+c_german <- order_of(german_log_odds, german$event)[["value"]]
+ratio_german <- sum(german$event) / sum(1 / (1 + exp(-german_log_odds)))
+slope_german <- logistic(cbind(1, german_log_odds), german$event)$b[2]
+
 # All expected values, with the task and the label of the check in tasks.json
 results <- data.table(
   task = c("order-new", "order-new", "age-groups", "age-groups", "use-corrected", "small-new",
-    "small-new"),
+    "small-new", rep("germany", 3)),
   check = c("C of the model", "C of age alone", "O/E for ages 40 to 49", "O/E for ages 60 to 69",
     "Net benefit with the corrected risks", "C of the small study",
-    "Calibration slope of the small study"),
+    "Calibration slope of the small study", "C in Germany", "O/E in Germany",
+    "Calibration slope in Germany"),
   # The values come from the calculations above
   value = c(c_model[["value"]], c_age[["value"]], groups[["40"]], groups[["60"]], net[1],
-    c_small[["value"]], small_slope$b[2])
+    c_small[["value"]], small_slope$b[2], c_german, ratio_german, slope_german)
 )
 results
 

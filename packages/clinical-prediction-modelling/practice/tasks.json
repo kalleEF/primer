@@ -214,6 +214,88 @@
         "C11",
         "C12"
       ]
+    },
+    {
+      "chunk": "germany",
+      "title": "A Dutch model in German patients, without a template",
+      "goal": "G3",
+      "hints": [
+        "The steps \"Develop the model\", \"New people\", \"Order\" and \"Size\" contain all lines. Only the names of the tables and of the columns change.",
+        "The model comes from `rotterdam` alone. predict() with newdata = germany and type = \"response\" gives the risks of the German women.",
+        "O/E is sum(event) / sum(risk). The slope is the second coefficient of glm(event ~ qlogis(risk), family = binomial, data = germany)."
+      ],
+      "checks": [
+        {
+          "label": "C in Germany",
+          "value": "c_germany",
+          "needs": "a number `c_germany`",
+          "expected": 0.722912531,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.72691039,
+              "feedback": "This is C in the Dutch women, from whom the model has learnt. Use the risks of the German women."
+            },
+            {
+              "value": 0.689513034,
+              "feedback": "The model contains nodes and receptors as they are. Take the logarithms: log(nodes) and log(pgr + 1)."
+            },
+            {
+              "value": 0.277087469,
+              "feedback": "Outcome and risk have changed places, or 0 and 1 are exchanged. The outcome stands before the sign ~."
+            }
+          ]
+        },
+        {
+          "label": "O/E in Germany",
+          "value": "ratio_germany",
+          "needs": "a number `ratio_germany`",
+          "expected": 0.916473673,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": 1.09113882,
+              "feedback": "This is expected divided by observed. O/E has the observed events on top."
+            },
+            {
+              "value": 0.832726903,
+              "feedback": "The expected number contains the 63 women with an unknown outcome. Keep only the women whose outcome is known."
+            },
+            {
+              "value": 0.88868272,
+              "feedback": "The model contains nodes and receptors as they are. Take the logarithms: log(nodes) and log(pgr + 1)."
+            }
+          ]
+        },
+        {
+          "label": "Calibration slope in Germany",
+          "value": "slope_germany",
+          "needs": "a number `slope_germany`",
+          "expected": 1.0652185,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 5.17079672,
+              "feedback": "The regression used the risks themselves. Turn them into log odds with qlogis()."
+            },
+            {
+              "value": 0.89596878,
+              "feedback": "The model contains nodes and receptors as they are. Take the logarithms: log(nodes) and log(pgr + 1)."
+            },
+            {
+              "value": 1.0,
+              "feedback": "This is the slope in the women from whom the model has learnt, where it is always 1. Use the German women."
+            }
+          ]
+        }
+      ],
+      "explanation": "C hardly falls, from 0.727 in Rotterdam to 0.723 in Germany. The model expects 180 events, and 165 occur, an O/E of 0.92. The slope of 1.07 lies close to 1. With 466 events for five coefficients, the model had little opportunity to learn chance, and the German women resemble the Dutch ones: on average, both groups had about five affected nodes.\n\nThe shape matters as well. With nodes and receptors as they are, C falls to 0.69 and the slope to 0.90, because one more node counts more for a woman with one than for a woman with twenty.\n\nRoyston and Altman used the same two data sets to show how a model is tested in another country, with a model for survival times.",
+      "claims": [
+        "C4",
+        "C7",
+        "C8",
+        "C60"
+      ]
     }
   ]
 }

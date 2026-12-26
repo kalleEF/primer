@@ -64,6 +64,7 @@ The objects follow each other: `old`, `new`, `model`, the columns `risk`, `log_o
 - **Why does the plot leave the diagonal if the slope is 0.95?** All odds are too high by the same factor. This is 0.4 points at a risk of 2 per cent and 5.7 at 50.
 - **0.79 after the bootstrap, 0.75 in new people.** Ask how precise a C from 26 deaths can be: 0.76 to 0.94 in the study. In other people of the same survey, it is 0.76, so the later years explain only 0.01.
 - **Other numbers in the small study.** `set.seed(42)` has to run directly before the draw. Without it, everybody gets other people.
+- **From Rotterdam to Germany.** The model stays as it is, so the German women give their risks and nothing else. 0.83 as O/E means that the women with an unknown outcome are in the expected number. If the learner is disappointed by a test without a surprise: the result is a good one, and its intervals show how much a test with 165 events leaves open. The women were treated around 1985, so nobody should use these risks today.
 - **Own data.** Part 1 tests a published model, part 2 develops one. You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. "Fitted probabilities 0 or 1": too many predictors for too few outcomes, or a category without any outcome. A corrected slope far below 0.9 is a result and no error.
 
 ## Limits

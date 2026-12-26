@@ -40,6 +40,10 @@ A model is judged in three steps: does it put people into the right **order**, d
 
 ## Order: discrimination {#order}
 
+:::skip
+Skip this section if you can calculate a C statistic for two people with the outcome and three without it.
+:::
+
 [The C statistic is the probability that a randomly chosen person with the outcome has a higher predicted risk than a randomly chosen person without it. The value 0.5 is as good as chance, 1 is a perfect order. For yes/no outcomes, it equals the AUC, the area under the ROC curve.]{C4}
 
 :::example Five patients
@@ -133,6 +137,10 @@ Both stay, because all log odds move by the same step. Correcting the slope woul
 :::
 
 ## Use: net benefit {#use}
+
+:::skip
+Skip this section if you can say what an unneeded treatment counts at a threshold of 20 per cent, and compare a model with treating everybody.
+:::
 
 From which risk is a call worthwhile? Your hospital accepts four calls that were not needed for one that reaches a patient who would come back. So a call is worthwhile for a patient whose risk is at least one in five: the threshold is 20 per cent. [A threshold expresses this weighing. Its odds, here 0.2 / 0.8 = 1/4, say how much an unneeded call counts.]{C23}
 

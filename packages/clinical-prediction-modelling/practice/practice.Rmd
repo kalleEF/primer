@@ -3,7 +3,7 @@ title: "Clinical prediction modelling in practice"
 output: html_document
 ---
 
-A health service plans home visits for people with a high risk of dying within ten years, to find problems early. It counts a visit as needed if the person dies in this time, and it accepts four visits that were not needed for one that was (an invented rule). In the first part (about 30 minutes), you develop a model in an older survey, test it in later ones, repair it, and decide whether it is worth using. In the second part (about 15 minutes), you see what happens to a model from a small study. A good place for a break is between them.
+A health service plans home visits for people with a high risk of dying within ten years, to find problems early. It counts a visit as needed if the person dies in this time, and it accepts four visits that were not needed for one that was (an invented rule). In the first part (about 30 minutes), you develop a model in an older survey, test it in later ones, repair it, and decide whether it is worth using. In the second part (about 30 minutes), you see what happens to a model from a small study, and you test a Dutch model in German patients. A good place for a break is between them.
 
 Before you start, write down from memory the three steps in which a model is judged. You will meet them as headings.
 
@@ -319,6 +319,39 @@ ____
 
 c(C = c_small, slope = slope_small)
 ```
+
+## Task: from Rotterdam to Germany {#task-germany}
+
+The last test crosses a border. [The tumour bank of Rotterdam holds the records of women with breast cancer. The German Breast Cancer Study Group treated women whose cancer had reached the lymph nodes in a trial from 1984 to 1989.]{.C60} The files contain 1,546 Dutch women with affected lymph nodes and 686 German ones:
+
+- `age` in years, `size` of the tumour (`up to 20`, `20 to 50` or `over 50` mm)
+- `nodes`: number of affected lymph nodes, `pgr`: progesterone receptors (fmol/l)
+- `event`: 1 if the cancer came back or the woman died within two years, 0 if not. It is empty for 4 Dutch and 63 German women, because their observation ended earlier without an event.
+
+Develop a model in Rotterdam and test it in Germany. A few women have very many nodes or receptors, so use the logarithms `log(nodes)` and `log(pgr + 1)`. Predict first: which of order, average and spread will suffer most?
+
+```{r germany, exercise=TRUE, eval=FALSE}
+# One row per woman, and only women whose outcome is known
+rotterdam <- fread("data/rotterdam.csv")[!is.na(event)]
+germany <- fread("data/germany.csv")[!is.na(event)]
+
+# 1. rotterdam_model: event on age, size, log(nodes) and log(pgr + 1) in the Dutch women
+# 2. The risks of the German women, as a new column
+# 3. c_germany: the C statistic, ratio_germany: O/E, slope_germany: the calibration slope
+____
+
+c(C = c_germany, ratio = ratio_germany, slope = slope_germany)
+```
+
+:::check
+A German clinic wants to use this model next week. What do the three numbers support, how certain are they, and what does the clinic still need?
+
++++
+
+The model travels well: C is 0.72 in Germany (95% confidence interval 0.68 to 0.77) and 0.73 in Rotterdam, O/E is 0.92 (0.80 to 1.04), and the slope is 1.07 (0.81 to 1.32). The intervals are wide, because only 165 events occurred. So the model may expect up to a fifth too many events, and nobody can exclude it.
+
+The clinic needs a decision that the model should support, a threshold for it, and the net benefit. It also needs newer patients. These women were treated around 1985, and treatment has changed since then, so the average has to be checked first. And the 63 women with an unknown outcome are a problem of their own: women who had an event early are all in the data, while some without an event are missing. A model for survival times uses all of them.
+:::
 
 ## Your own data {#own-data}
 

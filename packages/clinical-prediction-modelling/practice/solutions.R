@@ -69,3 +69,31 @@ for (limit in c(0.20, 0.05)) {
     first_model = 1000 * mean((risk >= limit) * (died - (1 - died) * limit / (1 - limit))),
     everyone = 1000 * mean(died - (1 - died) * limit / (1 - limit)))])
 }
+
+## ---- germany ----
+# One row per woman, and only women whose outcome is known
+rotterdam <- fread("data/rotterdam.csv")[!is.na(event)]
+germany <- fread("data/germany.csv")[!is.na(event)]
+
+# 1. The model, developed in Rotterdam
+rotterdam_model <- glm(event ~ age + size + log(nodes) + log(pgr + 1), family = binomial,
+  data = rotterdam)
+
+# 2. The risks of the German women. The model stays as it is.
+germany[, risk := predict(rotterdam_model, newdata = germany, type = "response")]
+
+# 3. Order, average and spread
+c_test <- concordance(event ~ risk, data = germany)
+c_germany <- c_test$concordance
+ratio_germany <- germany[, sum(event) / sum(risk)]
+spread_germany <- glm(event ~ qlogis(risk), family = binomial, data = germany)
+slope_germany <- coef(spread_germany)[[2]]
+c(C = c_germany, ratio = ratio_germany, slope = slope_germany)
+
+# Their 95 per cent intervals, as in the steps "Order" and "Size"
+c_germany + c(-1.96, 1.96) * sqrt(c_test$var)
+ratio_germany * exp(c(-1.96, 1.96) * germany[, sqrt((1 - mean(event)) / sum(event))])
+confint.default(spread_germany)[2, ]
+
+# C in the Dutch women, for comparison
+concordance(rotterdam$event ~ fitted(rotterdam_model))$concordance
