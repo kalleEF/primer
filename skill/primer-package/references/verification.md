@@ -33,7 +33,7 @@ Then read the texts once from the other side: is there an unmarked sentence that
 - Recalculate derived numbers with a short script and test how much rounding of the published values could change the conclusion. Ask the same of sampling error.
 - Follow each worked step with the printed digits and a pocket calculator. If the result differs in the last digit, print one digit more.
 - An interval belongs to the quantity that the sentence names. The interval of a net benefit is another one than that of the gain between two models.
-- `check_practice.py` has to pass. Compare each number in the texts of the practice with its output, and the counts of the data with the published codebook.
+- `check_practice.py` has to pass, also for the R lines of the cheat sheet. Compare each number in the texts of the practice with its output, and the counts of the data with the published codebook.
 
 ## 4. Quiz
 

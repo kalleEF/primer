@@ -1,6 +1,6 @@
 # Primer: specification
 
-Status: 25 December 2026. Based on `concept-note.md`. The package format has its own document, `package-format.md`.
+Status: 26 December 2026. Based on `concept-note.md`. The package format has its own document, `package-format.md`.
 
 ## 1. Overview
 
@@ -44,12 +44,12 @@ The skill works through eight stages. A stage starts when the previous one is co
 | 2. Sources | Candidate list for each required kind of source; identity confirmed by `check_refs.py`, which also lists open versions; one request for all closed key sources |
 | 3. Scope | Three to five learning goals, exclusions, follow-up topics; told to the learner in conversation |
 | 4. Statements | `claims.json` with exact places, written before the prose |
-| 5. Parts | Toy example with R script, explainer, case, R practice with data, quiz, tutor briefing |
+| 5. Parts | Toy example with R script, explainer, case, R practice with data, quiz, section for the cheat sheet, tutor briefing |
 | 6. Own checks | Every statement compared with its source; `check_style.py --texts` finds passages that follow the wording of a source; `check_toy.py` and `check_practice.py` recalculate all numbers; the quiz solved without the key; `validate_package.py` |
 | 7. Independent review | Three separate agents judge the package. `review_brief.py` prepares their folders without the author's notes, `collect_reviews.py` takes their reports over. Rounds follow until all three approve; `seal_package.py` then releases the package. |
-| 8. Delivery | Push to `packages/<id>/`, or a ZIP file if GitHub is not available |
+| 8. Delivery | Place of the topic in `packages/areas.json`, push to `packages/<id>/`, or a ZIP file if GitHub is not available |
 
-**Review.** The reviewers `learner`, `teaching` and `method` rate 20 criteria, together 62 ratings, on a scale from 1 to 4. `package-format.md` lists the criteria, `skill/primer-package/references/review.md` the procedure and the sources of the standard. While an important text is missing, an early round is possible. The release needs a round after the text has been read.
+**Review.** The reviewers `learner`, `teaching` and `method` rate 20 criteria, together 68 ratings, on a scale from 1 to 4. `package-format.md` lists the criteria, `skill/primer-package/references/review.md` the procedure and the sources of the standard. While an important text is missing, an early round is possible. The release needs a round after the text has been read.
 
 The skill also offers a tutor mode for conversations in Claude. It follows the same `tutor-rules.md` that the application uses.
 
@@ -65,7 +65,8 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 | `markdown` | Conversion of the package dialect into safe HTML |
 | `quiz` | Sessions, marking, selection for refreshers, summary |
 | `practice` | Reader for the R Markdown document, rules for code, tasks and their marking, the learner's code, protocol for R |
-| `progress` | Append-only record of learning events |
+| `progress` | Append-only record of learning events, completion of a primer |
+| `areas` | Areas with their topics, and the order of the next topics |
 | `library` | Package folders, ZIP import, Git commands |
 | `tutor` | Teaching instructions, command line, stream parser, rubric marking |
 | `settings` | User settings |
@@ -76,18 +77,18 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 
 ### 4.1 Library
 
-- Lists all released packages with title, subtitle, completed parts, duration of both sessions, and last quiz result with date.
+- Lists all released packages by area, with title, subtitle, completed parts, duration of both sessions, and last quiz result with date. The heading of an area says how many sections of its cheat sheet are open and leads there.
 - **In preparation** lists packages that are not released, with their title and one sentence on what is outstanding. If a text is missing, the list names it with its reference, a link and its use, and "Copy request" puts a ready-made message for Claude on the clipboard. These packages cannot be opened. Ratings and findings of the review do not appear anywhere in the application.
 - **A new version in preparation** leaves the released one open. Its entry says that a new version is coming and which texts it still needs.
 - A package from a ZIP file is marked as such.
 - Actions: open, refresh, look for new packages, import a ZIP file.
-- Shows follow-up topics from all packages that are not yet in the library. "Copy request" works in the same way.
+- Shows the next three planned topics of the roadmap. "Copy request" works in the same way.
 - On first start it asks for the GitHub address of the library and offers to fetch it.
 
 ### 4.2 Package
 
 - Navigation: overview, explainer, toy example, real-world example, quiz, R practice, evidence. Each part shows whether it is done and its expected duration.
-- **Overview**: learning goals, the two sessions, scope, exclusions with reasons, prerequisites, follow-up topics.
+- **Overview**: learning goals, the two sessions, what still opens the section on the cheat sheet, scope, exclusions with reasons, prerequisites, follow-up topics. A follow-up topic that has a package leads to it.
 - **Explainer and real-world example**: reading column with formulas. Sources appear in the margin beside each supported passage. "Show evidence" marks all supported passages, so that unsupported text is visible as such. Pointing at a passage or its margin note highlights both. The note opens the full record: statement, source, exact location, what was read. Numbers that the package has calculated itself are labelled as own calculation.
 - **Toy example**: the interactive figure, below it the R script with a copy button. The script stays closed until the learner opens it, because it contains solutions to the tasks of the figure.
 - **Evidence**: what remains uncertain, all sources with terms of use of the data, all statements, version and date of the release.
@@ -145,7 +146,23 @@ An interrupted session can be continued, also with an answer that was not sent y
 - A reply that used the web carries a mark and a list of the pages.
 - Statement identifiers in a reply become the same evidence links as in the text.
 
-### 4.7 Settings
+### 4.7 Roadmap
+
+- First the agreed next topics in their order, then all areas with their topics. Core topics stand first in each area, followed by those beyond the core. An area opens at once if it contains a released package.
+- A topic is planned, in preparation, ready, started or completed. "Copy request" puts a request for a planned topic on the clipboard, with its identifier, so that the new package finds its place.
+- The order and the areas come from `packages/areas.json`. Packages without a topic there stand in an area of their own at the end. Without this file, all packages form one area.
+
+### 4.8 Cheat sheets
+
+- One page for each area with at least one released package. Each completed primer has a section with ten fields: question, what the method needs and gives, another method, formula, R lines, reading the result, typical mistakes, sentences for a paper, references.
+- **Completion.** A primer is completed when its best finished quiz reaches 75 per cent of the points and the R practice is marked as done. Refreshers do not count, because they repeat questions. Both conditions stand on the overview of the package, below the result of the quiz, and on the sheet. The program calculates the state from the record of progress. If the learner opens the practice again, the section closes again.
+- The program sends the interface only sections that are open. For the others it names the title and the missing conditions.
+- **Which method for which question.** When all core topics of an area are completed, a table on top of the sheet compares question, requirements and result of its methods.
+- "Copy the lines" and "Copy text and references" serve the work outside. "Evidence" opens the statements behind a section.
+- **On paper.** "Print or save as PDF" uses a layout of its own. The limits of the package format let each section fit on one page A4.
+- The tutor does not receive the sheet, because its R lines contain solutions of tasks.
+
+### 4.9 Settings
 
 GitHub address and state of the library, path and state of Claude Code, model, web search on or off, folder and state of R, appearance (system, light, dark), text size, and the location of the data folder.
 
@@ -210,7 +227,7 @@ The practice uses the R installation of the computer, version 4.1 or newer. The 
 ## 7. Library
 
 - **Location.** Inside the data folder (section 8), `library` for the copy of the repository, `kept` for released versions and `imported` for ZIP files. The folder lies outside OneDrive because synchronisation services can block Git files.
-- **First fetch.** `git clone --depth 1 --filter=blob:none --sparse`, restricted to `packages/`, into a folder of its own that moves to its place at the end. A copy without a valid state is fetched again.
+- **First fetch.** `git clone --depth 1 --filter=blob:none --sparse`, restricted to `packages/` with the packages and the areas, into a folder of its own that moves to its place at the end. A copy without a valid state is fetched again.
 - **Update.** At each start and on request: fetch, then set the copy to the state on GitHub. This also restores files that were changed or deleted. The copy only serves for reading.
 - **Kept versions.** Before a new state is taken over, the program copies all released packages to `kept`. A copy stays until the repository has a released version of the package again, or no longer contains it.
 - **Sign-in.** Handled by Git Credential Manager. The application stores no access data.
@@ -284,3 +301,5 @@ The Windows installer works for the current user without administrator rights. T
 11. The library names every missing text with its reference, link and use. No rating and no finding of the review appears in the application.
 12. Every step of the practice runs in the R of the computer, and every result is confirmed by a second route.
 13. The code and output of the step for own data never reach the tutor.
+14. A section of a cheat sheet opens with 75 per cent in the quiz and a finished practice. The interface receives nothing of a closed section except its title.
+15. The R lines of every cheat sheet run on the data of the practice and agree with another calculation.

@@ -5,9 +5,9 @@ description: Turns a scientific concept into a verified learning package for the
 
 # Primer package
 
-Version 1.1.1 of the skill, for package format 2.
+Version 1.2.0 of the skill, for package format 3.
 
-A Primer package teaches one concept in two sessions: 60 to 80 minutes for explainer, toy example, real-world example and quiz, and 30 to 45 minutes for an R practice with real data. The learner has asked for about 60 and 30. Three goals keep a package closer to this than four. It is a folder that the Primer app on the user's Windows PC presents. A tutor in the app discusses the package with the learner.
+A Primer package teaches one concept in two sessions: 60 to 80 minutes for explainer, toy example, real-world example and quiz, and 30 to 45 minutes for an R practice with real data. The learner has asked for about 60 and 30. Three goals keep a package closer to this than four. It is a folder that the Primer app on the user's Windows PC presents. A tutor in the app discusses the package with the learner. Whoever reaches 75 per cent in the quiz and finishes the practice has completed the primer, and its section on the cheat sheet of its area opens.
 
 The learner cannot notice errors in a topic that is new to them. Everything here follows from this: statements come before prose, each statement has a place in a source that you have opened, numbers are calculated by independent routes, what remains uncertain is written down for the learner to see, and people who did not write the package decide whether it opens.
 
@@ -20,6 +20,7 @@ A public health researcher with a solid foundation in statistics, who works in R
 ## Choose the task
 
 - **A wish to learn that names no package**: ask whether a short explanation in the conversation is enough, or whether it should become a package. Building one is a long process with several agents; the result is about two hours of checked material that can be refreshed later.
+- **What could come next**: `scripts/areas.py packages` prints the roadmap of the repository. Discuss the next topics, and change `packages/areas.json` when the user has decided.
 - **New package**: work through the stages below.
 - **Refreshing**: if a package on the topic exists, the app offers its refresh questions at any time. Without the app, teach from the package as a tutor and ask the refresh questions of `quiz.json` one by one.
 - **Missing texts have arrived**: put them into the work folder, read them, check every statement that rests on them, change the texts of the package where the full text says more, then continue with stage 6. The files themselves stay in the work folder.
@@ -30,7 +31,7 @@ A package needs a numerical model for the toy example and data for the practice.
 
 ## Before the first stage
 
-Find the repository `kalleEF/primer`. Attach or clone it if the session allows that. It contains the current version of this skill in `skill/primer-package`: if `SKILL.md` there names a higher version than the one above, follow the instructions, references, scripts and templates of the repository instead of this copy, because they belong to the current app. Read the titles and follow-up topics in `packages/*/package.json`. An existing package on the topic should be opened or extended. A released package there, one with a `seal.json`, shows what the result looks like.
+Find the repository `kalleEF/primer`. Attach or clone it if the session allows that. It contains the current version of this skill in `skill/primer-package`: if `SKILL.md` there names a higher version than the one above, follow the instructions, references, scripts and templates of the repository instead of this copy, because they belong to the current app. `packages/areas.json` is the roadmap: areas with their topics, and the topics that come next. Print it with `scripts/areas.py packages`. An existing package on the topic should be opened or extended. A released package there, one with a `seal.json`, shows what the result looks like.
 
 If there is no access, work in a normal folder and deliver a ZIP file.
 
@@ -52,7 +53,7 @@ The learner decides through conversation and does not want to review documents. 
 
 ### 2. Sources
 
-Create the folder with `scripts/new_package.py packages "Title"`. Every place that needs content is marked with TODO, and the validator reports each mark that is left. `references/package-format.md` defines all fields.
+Create the folder with `scripts/new_package.py packages "Title"`. If the topic stands on the roadmap, take the title from there and add `--id` with its identifier, so that the app connects the two. Every place that needs content is marked with TODO, and the validator reports each mark that is left. `references/package-format.md` defines all fields.
 
 Read `references/sources.md`. Collect the sources that cover the four required kinds, usually 8 to 20, enter them in `sources.json`, confirm each with `scripts/check_refs.py`, and read them. Mark the important ones with `key`. If one of them is closed and has no open version, ask for the text, once, for all of them together, and go on with the others.
 
@@ -73,7 +74,8 @@ Write in this order, since each part builds on the one before:
 3. Real-world example.
 4. R practice: data, steps, tasks, second route. Read `references/r-practice.md`.
 5. Quiz. Read `references/quiz.md`. Quiz and tasks together cover every goal on the level that it names.
-6. Tutor briefing in `tutor.md`, described at the end of `references/writing.md`.
+6. Section for the cheat sheet in `sheet.md`, with its test in `practice/sheet_test.R`. Read "Cheat sheet" in `references/writing.md`.
+7. Tutor briefing in `tutor.md`, described at the end of `references/writing.md`.
 
 Run `scripts/check_style.py` on the folder and look at each suggestion.
 
@@ -82,7 +84,7 @@ Run `scripts/check_style.py` on the folder and look at each suggestion.
 Read `references/verification.md`. Open every source again at the noted place and judge whether it supports the statement as it is worded. Then check numbers, code and quiz:
 
 - `scripts/check_toy.py FOLDER --shots WORKFOLDER/results` compares page, R script and reference values, and plays through experiments and challenges. Look at every picture.
-- `scripts/check_practice.py FOLDER --out WORKFOLDER/results` runs every step, solution and check in R, and the script for own data alone. Read the output and look at every plot.
+- `scripts/check_practice.py FOLDER --out WORKFOLDER/results` runs every step, solution and check in R, the script for own data alone, and the R lines of the cheat sheet. Read the output and look at every plot.
 - `scripts/check_style.py FOLDER --texts WORKFOLDER/texts` compares the package with the texts of the sources. Rewrite every passage that it lists, unless it is a name, a title or a formula.
 - Recalculate each number in the texts that you derived yourself.
 - Print the quiz with `scripts/quiz_sheet.py FOLDER`, solve it from the texts alone, and only then compare with `--key`.
@@ -97,15 +99,17 @@ The ratings and findings are for you. The learner hears that the package has pas
 
 ### 8. Delivery
 
+Give the package its place in `packages/areas.json`: a topic with the identifier of the package in the area where a reader would look for it, marked as `core` if the comparison of methods in this area would be incomplete without it. Take it out of `next`. The app shows this file, and it is public, so reasons speak about the method and never about the user's own projects.
+
 Commit the folder to `packages/<id>/` on a branch and push it. The workflow "Packages" on GitHub repeats every check, with the validator of the app as well. Merge into `main` when it has passed: the app fetches from there at its next start or on "Look for new packages". Without repository access, send a ZIP file of the folder, which the app imports.
 
 A package that waits for texts is delivered the same way: the app lists it as closed and names them. Never replace a released package on `main` by one that waits; keep the new version on its branch until it is released.
 
-Close with a short message: what the learner can do after the package, how long both sessions take, and what stayed uncertain. If texts are missing, name each one with its link and what it is needed for. The app shows the rest.
+Close with a short message: what the learner can do after the package, how long both sessions take, what stayed uncertain, and which topic comes next on the roadmap. If texts are missing, name each one with its link and what it is needed for. The app shows the rest.
 
 ## Changing a package
 
-A released version never changes. Read the package and the reason for the change. Correct the statement in `claims.json` first, then every text that rests on it, then quiz and tasks. Repeat the checks of stage 6. Raise the last digit of the version for corrections and the middle digit for new or changed questions and tasks. Then the new version goes through the independent review and is sealed again. The texts themselves describe the current state only.
+A released version never changes. Read the package and the reason for the change. Correct the statement in `claims.json` first, then every text that rests on it, then quiz, tasks and cheat sheet. Repeat the checks of stage 6. Raise the last digit of the version for corrections and the middle digit for new or changed questions and tasks. Then the new version goes through the independent review and is sealed again. The texts themselves describe the current state only.
 
 The tutor explains a package and never edits it. When the learner reports a possible error, treat it as a finding: check the source, then correct the package here.
 
@@ -114,13 +118,13 @@ The tutor explains a package and never edits it. When the learner reports a poss
 | File | Use |
 | :-- | :-- |
 | `references/sources.md` | Finding, confirming and reading sources; important sources |
-| `references/writing.md` | Explainer, real-world example, figures, tutor briefing |
+| `references/writing.md` | Explainer, real-world example, figures, cheat sheet, tutor briefing |
 | `references/toy-example.md` | Model, page and R script |
 | `references/r-practice.md` | Data, steps and tasks of the R practice |
 | `references/quiz.md` | Questions, hints, rubrics |
 | `references/verification.md` | Your own checks, record, open points |
 | `references/review.md` | Independent review and release |
-| `references/package-format.md` | All files and fields |
+| `references/package-format.md` | All files and fields, and the areas of the roadmap |
 | `references/tutor-rules.md` | How the tutor teaches |
 | `assets/package/` | Templates, used by `new_package.py` |
 | `assets/review/` | Instructions for the reviewers, used by `review_brief.py` |

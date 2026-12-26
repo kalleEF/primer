@@ -261,10 +261,7 @@ export function endOfPart(part) {
               if (!done) {
                 view.parts = await api.markPart(id, part, true);
                 announce("parts");
-                const { title: area, completion } = await api.completion(id);
-                if (part === "practice" && completion.complete) {
-                  notify(`This primer is completed. Its section on the cheat sheet “${area}” is open.`);
-                }
+                if (part === "practice") await tellCompletion(id);
               }
               if (next) go("package", id, next);
               else go("package", id);
@@ -292,6 +289,14 @@ export function endOfPart(part) {
     ),
     problem,
   );
+}
+
+/** Tells the learner that the practice was the last condition for the cheat sheet. @param {string} id */
+async function tellCompletion(id) {
+  const { title, completion } = await api.completion(id);
+  if (completion.complete) {
+    notify(`This primer is completed. Its section on the cheat sheet “${title}” is open.`);
+  }
 }
 
 /** @param {HTMLElement} page */

@@ -58,6 +58,8 @@ class PracticeView {
   /** Called whenever the page appears. */
   resume() {
     followSections(this.practice.sections);
+    // The practice may have been marked as done since the page was drawn
+    this.page.querySelector(".end-of-part")?.replaceWith(endOfPart("practice"));
     // Another practice may have ended this session of R in the meantime
     if (!this.running) this.connect();
   }

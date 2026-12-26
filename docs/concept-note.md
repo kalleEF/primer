@@ -1,6 +1,6 @@
 # Primer: concept note
 
-Status: 25 December 2026. This note explains what Primer is for, how it should help the learner, and which rules keep its content trustworthy. The technical specification in `spec.md` builds on it.
+Status: 26 December 2026. This note explains what Primer is for, how it should help the learner, and which rules keep its content trustworthy. The technical specification in `spec.md` builds on it.
 
 ## 1. Purpose
 
@@ -8,7 +8,7 @@ Primer helps one researcher learn new scientific concepts and refresh old ones. 
 
 1. **A skill** that Claude follows to turn a concept into a learning package. It works from textbooks, methods papers, teaching material and policy documents, it checks every statement against its source, and it has every package judged by independent reviewers.
 2. **A learning package**: a small, sealed folder with an explainer, a toy example, a real-world example, a quiz and an R practice with real data.
-3. **A Windows application**, written in Rust, that presents the released packages, runs the R practice, records progress, and offers a tutor who knows the package on screen.
+3. **A Windows application**, written in Rust, that presents the released packages, runs the R practice, records progress, collects what has been learned on cheat sheets, and offers a tutor who knows the package on screen.
 
 The measure of success is the learner's progress. After about one hour with a package, the learner can do what its learning goals say, in their own words and with numbers. After a second session of about 30 minutes, they can do it with data in R. A few months later, a short refresher shows what has stayed and what needs another look.
 
@@ -54,7 +54,15 @@ A package covers one concept and takes two sessions: about 60 minutes for the fi
 
 The practice runs in the R installation of the learner's computer. It is an R Markdown document, so it also opens in RStudio.
 
-Each package also carries its sources, a list of all checked statements, a verification record, the record of the independent review, and a briefing for the tutor.
+Each package also carries its sources, a list of all checked statements, a verification record, the record of the independent review, a briefing for the tutor, and a section for the cheat sheet of its area.
+
+### 4.1 Areas, roadmap and cheat sheets
+
+Concepts belong together: fixed effects regression, multilevel models and splines are neighbours in regression modelling. Primer therefore orders all topics by area and shows them as a **roadmap**, with the topics that come next in an agreed order. Each area has a few core topics. Together they let the learner choose between the methods of the area.
+
+Each area has one **cheat sheet**, a page for looking things up during an analysis or while writing. It grows with the learner. A primer is completed with at least 75 per cent of the points in its quiz and with a finished R practice. It then opens its section: the question that the method answers, what it needs and gives, the formula, a few lines of R, how to read the result, typical mistakes, sentences for a methods section, and references. When the core of an area is complete, a table of all its methods opens as well: which method for which question.
+
+The sheet comes last on purpose. Before the quiz, a summary would invite reading in place of remembering. Afterwards it saves the way back into the primer. Its content is a shortened form of what the primer has explained, contains no new statement, and passes the same checks and the same review.
 
 ## 5. Evidence standards
 
@@ -138,7 +146,7 @@ The tutor is Claude, reached through Claude Code on the learner's PC. It receive
 2. Claude searches, proposes the scope, asks for closed sources if needed, writes the parts and verifies them.
 3. Three independent reviewers judge the package. Claude solves their objections until all three approve, and then releases and seals the package.
 4. The package goes to the GitHub repository `kalleEF/primer`, and the application fetches it when it starts.
-5. The learner works through the parts, asks the tutor, and takes the quiz. The R practice follows in a second session.
+5. The learner works through the parts, asks the tutor, and takes the quiz. The R practice follows in a second session. Whoever passes both opens the section on the cheat sheet.
 6. Later, a refresher of about ten minutes starts with free recall, continues with five questions chosen from earlier weak points and unused questions, and names the sections to read again.
 
 ## 8. Principles for the application

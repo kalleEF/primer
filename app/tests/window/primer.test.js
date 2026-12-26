@@ -36,8 +36,31 @@ test("the first start fetches the library", async () => {
   await browser.sees("Arithmetic mean", ".package");
   await browser.sees("About 60 minutes, and 25 for the R practice.");
   assert.ok(existsSync(join(data, "library/packages/arithmetic-mean/quiz.json")));
-  await browser.sees("Weighted mean", ".topic");
+  await browser.sees("Averages", ".packages-of-area h2");
+  await browser.sees("Cheat sheet: 0 of 1 section open", ".packages-of-area");
+  await browser.sees("Weighted mean", "#next .topic");
   await picture("02-library");
+});
+
+test("the roadmap orders all topics by area", async () => {
+  await browser.click("#next a", "See the whole roadmap");
+  await browser.sees("2 areas with 3 topics.");
+  const planned = await browser.run(() =>
+    [...document.querySelectorAll(".in-line strong")].map((title) => title.innerText),
+  );
+  assert.deepEqual(planned, ["Weighted mean", "Variance"]);
+  await browser.sees("0 of 1 core topics completed", "#area-averages");
+  await browser.sees("Ready", "#area-averages .state-of-topic");
+  await browser.sees("Beyond the core", "#area-averages");
+  const open = await browser.run(() =>
+    [...document.querySelectorAll(".area")].map((area) => [area.id, area.open]),
+  );
+  assert.deepEqual(open, [
+    ["area-averages", true],
+    ["area-spread", false],
+  ]);
+  await picture("03-roadmap");
+  await browser.click(".tab", "Library");
 });
 
 test("the overview shows goals and scope", async () => {
@@ -46,7 +69,9 @@ test("the overview shows goals and scope", async () => {
   await browser.sees("Explain why single extreme values shift the mean.", ".goals");
   await browser.sees("Needs its own package.");
   await browser.sees("Second session, R practice: about 25 minutes.");
-  await picture("03-overview");
+  await browser.sees("Quiz with at least 75 per cent of the points, not taken yet", "#cheat-sheet");
+  await browser.sees("R practice, not done yet", "#cheat-sheet");
+  await picture("04-overview");
   await browser.click("button", "Start with the explainer");
 });
 
@@ -77,10 +102,10 @@ test("the explainer links every supported passage to its evidence", async () => 
   await browser.sees("The arithmetic mean is the sum of all values", "#evidence");
   await browser.sees("doi:10.1000/test.1", "#evidence");
   await browser.sees("The passage was checked in the full text. Checked on 24 December 2026.", "#evidence");
-  await picture("04-evidence-card");
+  await picture("05-evidence-card");
   await browser.press("Escape");
   await browser.click(".reading-tools input");
-  await picture("05-explainer-evidence");
+  await picture("06-explainer-evidence");
   await browser.click(".reading-tools input");
 });
 
@@ -98,7 +123,7 @@ test("the tutor receives what is on screen and has no other tools than the web",
     };
   });
   assert.deepEqual(reply, { cites: 1, scripts: 0 });
-  await picture("06-tutor");
+  await picture("07-tutor");
 
   const [call] = calls();
   assert.equal(call.apiKey, null, "the API key must not reach the process");
@@ -166,7 +191,7 @@ test("the toy example runs in its own closed area and reports its state", async 
   });
   assert.ok(closed, "the window must not share its origin with the toy example");
   await browser.sees("The same example in R");
-  await picture("07-toy");
+  await picture("08-toy");
   await browser.click("#tutor-switch");
   await ask("What do I see?");
   await browser.until("a reply", () => document.querySelector("#send").innerText === "Ask");
@@ -182,7 +207,7 @@ test("the toy example runs in its own closed area and reports its state", async 
 
 test("choice and number questions are marked, also with the keyboard", async () => {
   await browser.sees("Question 1 of 8");
-  await picture("08-quiz");
+  await picture("09-quiz");
   // The options are in random order, so the test looks for the letter of the right one.
   const letter = await browser.run(() =>
     [...document.querySelectorAll(".option")]
@@ -193,7 +218,7 @@ test("choice and number questions are marked, also with the keyboard", async () 
   await browser.press(letter, "4", "Enter");
   await browser.sees("Correct", ".verdict");
   await browser.sees("You were certain.", ".result");
-  await picture("09-quiz-right");
+  await picture("10-quiz-right");
   await browser.press("Enter");
 
   await browser.sees("Question 2 of 8");
@@ -205,7 +230,7 @@ test("choice and number questions are marked, also with the keyboard", async () 
   await browser.sees("Not correct", ".verdict");
   await browser.sees("This is the sum.", ".result");
   await browser.sees("You entered 33. The result is 11.0.", ".result");
-  await picture("10-quiz-wrong");
+  await picture("11-quiz-wrong");
   await browser.click("#next");
 });
 
@@ -217,7 +242,7 @@ test("the tutor marks a text answer with the rubric", async () => {
   await browser.sees("You name the full size of each value.", ".rubric");
   await browser.sees("Say that the number of values stays the same.", ".result");
   await browser.sees("0.83 of 1 point", ".result");
-  await picture("11-quiz-text");
+  await picture("12-quiz-text");
   const call = calls().at(-1);
   assert.equal(call.args[call.args.indexOf("--tools") + 1], "");
   assert.ok(call.args.includes("--no-session-persistence"));
@@ -244,7 +269,7 @@ test("without the tutor, the learner marks the text", async () => {
   await browser.sees("Example of a complete answer");
   await browser.click(".rubric li:nth-child(1) input[value='met']");
   await browser.click(".rubric li:nth-child(2) input[value='missing']");
-  await picture("12-own-marking");
+  await picture("13-own-marking");
   await browser.click("#save-marking");
   await browser.sees("Marked by yourself.", ".result");
   await browser.sees("Partly correct", ".verdict");
@@ -270,13 +295,14 @@ test("an interrupted quiz continues after a restart", async () => {
 test("the summary shows goals, confidence and points to revisit", async () => {
   // 1 + 0 + 0.8333 + 1 + 1 + 0.5 + 0 + 1
   await browser.sees("You reached 5.33 of 8 points.");
+  await browser.sees("The quiz is passed with 75 per cent of the points.", ".completion");
   const table = await browser.run(() =>
     [...document.querySelectorAll(".confidence-table td strong")].map((cell) => cell.innerText),
   );
   assert.deepEqual(table, ["4", "1", "1", "2"]);
   const first = await browser.run(() => document.querySelector(".revisit li").innerText);
   assert.match(first, /Calculate the mean of 1, 2 and 30\.\s+Wrong, although you were sure\./);
-  await picture("13-summary");
+  await picture("14-summary");
   const finished = events().filter((event) => event.event === "session_finished");
   assert.equal(finished.length, 1);
   assert.equal(events().filter((event) => event.event === "answered").length, 8);
@@ -297,7 +323,7 @@ test("a step runs in the R of this computer, after the steps before it", async (
   });
   await browser.until("the question about the plot", question);
   assert.equal(await browser.run(() => document.querySelector(".held-back")), null);
-  await picture("14-practice");
+  await picture("15-practice");
 });
 
 test("an error is shown at its step, and changes can be undone", async () => {
@@ -306,7 +332,7 @@ test("an error is shown at its step, and changes can be undone", async () => {
   await browser.sees("An earlier step has an error", cell("plot-visits", ".problem"));
   await browser.sees("Warning: odd", cell("mean-by-hand", ".output .warning"));
   await browser.sees("Error: broken", cell("mean-by-hand", ".output .error"));
-  await picture("15-practice-error");
+  await picture("16-practice-error");
   await browser.click(cell("mean-by-hand", "[data-action='reset']"));
   await browser.click(cell("mean-by-hand", "[data-action='run']"), "Run");
   await browser.sees("[1] 5", cell("mean-by-hand", ".output"));
@@ -326,7 +352,7 @@ test("a task gives hints, explains typical errors and shows its solution after a
   await browser.click(cell("group-means", "[data-action='run']"), "Run and check");
   await browser.sees("Not yet", cell("group-means", ".verdict"));
   await browser.sees("This is the mean of all people.", cell("group-means", ".checked"));
-  await picture("16-practice-task");
+  await picture("17-practice-task");
 
   await browser.click(cell("group-means", "[data-action='solution']"));
   await browser.click(cell("group-means", ".solution button"), "Put it into the cell");
@@ -342,7 +368,7 @@ test("a task gives hints, explains typical errors and shows its solution after a
   await browser.press("Escape");
   await browser.click(cell("without-extreme", "[data-action='run']"), "Run and check");
   await browser.sees("Solved", cell("without-extreme", ".verdict"));
-  await picture("17-practice-solved");
+  await picture("18-practice-solved");
   const solved = events().filter((event) => event.event === "task_solved");
   assert.deepEqual(
     solved.map(({ task, checks, hints, solution }) => ({
@@ -421,7 +447,7 @@ test("a long calculation can be stopped, and the code is kept", async () => {
 test("the refresher starts with recall and repeats weak points", async () => {
   await browser.click(".tab", "Refresher");
   await browser.type("#recall", "The sum divided by the number.");
-  await picture("18-recall");
+  await picture("19-recall");
   await browser.click("button", "Compare");
   await browser.sees("Compare with the learning goals");
   await browser.click("button", "Go to the questions");
@@ -441,7 +467,81 @@ test("the evidence page names sources, open points and statements", async () => 
   await browser.sees("further reading, not checked", ".sources");
   await browser.sees("Terms of use: CC0 1.0", ".sources");
   assert.equal(await browser.run(() => document.querySelectorAll(".statements li").length), 7);
-  await picture("19-evidence");
+  await picture("20-evidence");
+});
+
+test("the practice alone opens no section, and nothing of it reaches the window", async () => {
+  await browser.click(".tab", "Cheat sheets");
+  await browser.sees("Still closed: Arithmetic mean", ".package");
+  await browser.click(".package a", "Averages");
+  await browser.sees("Nothing is open yet");
+  await browser.sees("Quiz with at least 75 per cent of the points, best result 66 per cent", ".conditions");
+  await browser.sees("R practice, done", ".conditions");
+  const sheet = await browser.runAsync(
+    (area) => window.__TAURI__.core.invoke("cheat_sheet", { area }),
+    "averages",
+  );
+  assert.deepEqual([sheet.sections, sheet.comparison], [[], false]);
+  await picture("22-sheet-closed");
+});
+
+test("a passed quiz completes the primer and opens its section", async () => {
+  await browser.click(".conditions a", "Quiz with at least 75 per cent");
+  await browser.click("button", "Take the quiz again");
+  const answers = [
+    () => browser.click(".option[data-option='b']"),
+    () => browser.type("#number", "11"),
+    () => browser.type("#text", "Each value counts with its full size."),
+    () => browser.click(".option[data-option='a']"),
+    () => browser.type("#number", "9"),
+    () => browser.type("#text", "With skewed data."),
+    () => browser.click(".option[data-option='a']"),
+    () => browser.click(".option[data-option='b']"),
+  ];
+  for (const [index, answer] of answers.entries()) {
+    await browser.sees(`Question ${index + 1} of 8`);
+    await answer();
+    await browser.click("[data-confidence='certain']");
+    await browser.click("#check");
+    await browser.click("#next");
+  }
+  await browser.sees("This primer is completed", ".completion");
+  await browser.click(".completion a", "Averages");
+  await browser.sees("How large would each value be", ".sheet-section .leading");
+  const page = await browser.run(() => ({
+    fields: [...document.querySelectorAll(".fields dt")].map((name) => name.innerText),
+    formulas: document.querySelectorAll(".fields .katex").length > 0,
+    errors: document.querySelectorAll(".katex-error").length,
+    code: document.querySelector(".fields pre").innerText,
+    references: document.querySelectorAll(".cited li").length,
+  }));
+  assert.equal(page.fields.length, 10);
+  assert.deepEqual([page.formulas, page.errors, page.references], [true, 0, 2]);
+  assert.match(page.code, /^# dt: one row per person.*\nmean_value <- dt/);
+  await browser.sees("Arithmetic mean", ".comparison tbody th");
+  await picture("23-sheet");
+  await browser.click(".section-head button", "Evidence");
+  await browser.sees("The arithmetic mean is the sum of all values", "#evidence");
+  await browser.press("Escape");
+});
+
+test("the section belongs to the record of progress, and the tutor never sees it", async () => {
+  await browser.click(".section-head a", "Open the primer");
+  await browser.sees("This primer is completed", "#cheat-sheet");
+  await browser.click(".tab", "R practice");
+  await browser.click("button", "Mark as open again");
+  await browser.click(".tab", "Cheat sheets");
+  await browser.sees("Still closed: Arithmetic mean", ".package");
+  await browser.run(() => history.back());
+  await browser.click("button", "Done, go to the overview");
+  await browser.sees("Its section on the cheat sheet “Averages” is open.", ".notice");
+  await browser.click("#tutor-switch");
+  await ask("What is on the cheat sheet?");
+  await browser.until("a reply", () => document.querySelector("#send").innerText === "Ask");
+  assert.doesNotMatch(calls().at(-1).instructions, /median_value <- dt/);
+  await closeTutor();
+  await browser.click(".tab", "Library");
+  await browser.sees("Cheat sheet: 1 of 1 section open", ".packages-of-area");
 });
 
 test("a package without an important source stays closed and names the text", async () => {
@@ -456,7 +556,7 @@ test("a package without an important source stays closed and names the text", as
   await browser.sees("One important text is missing.", ".in-preparation");
   await browser.sees("An application for tests.", ".in-preparation .missing");
   await browser.sees("Copy request", ".in-preparation button");
-  await picture("20-in-preparation");
+  await picture("24-in-preparation");
   await browser.run(() => {
     location.hash = "#/package/geometric-mean/quiz";
   });
@@ -482,7 +582,7 @@ test("settings are applied and kept", async () => {
   await browser.sees("The tutor is ready", "#connection");
   await browser.sees("Claude Code 2.1.358, signed in as learner@example.org", "#connection");
   await browser.sees("was found", "#r-installation");
-  await picture("21-settings");
+  await picture("25-settings");
   await browser.click(".licences summary");
   await browser.sees("SIL Open Font License", ".licences pre");
   await browser.sees("tauri 2.", ".licences pre");
@@ -498,13 +598,13 @@ test("settings are applied and kept", async () => {
   await browser.until("the dark theme", () => document.documentElement.dataset.theme === "dark");
   await browser.until("the stored setting", () => true);
   await browser.click(".tab", "Library");
-  await browser.click(".package button", "Continue");
+  await browser.click(".package button", "Open");
   await browser.click(".tab", "Explainer");
   await browser.click(".reading-tools input");
-  await picture("22-chalkboard");
+  await picture("26-chalkboard");
   await browser.click(".tab", "R practice");
   await browser.click(cell("group-means", "[data-action='run']"), "Run and check");
   await browser.sees("Solved", cell("group-means", ".verdict"));
-  await picture("23-practice-chalkboard");
+  await picture("27-practice-chalkboard");
   assert.equal(JSON.parse(readFileSync(join(data, "settings.json"), "utf8")).theme, "dark");
 });

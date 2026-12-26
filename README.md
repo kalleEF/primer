@@ -5,7 +5,7 @@ Primer teaches one scientific concept at a time. Claude creates a learning packa
 1. **60 to 80 minutes:** a short explainer, an interactive toy example with an R script, a real-world example from published research or policy, and a quiz.
 2. **About 45 minutes, on another day:** a practice with real open data in your own R, with worked steps, tasks that the program checks, and a script for your own data.
 
-A tutor in the program answers questions about the page you are reading.
+A tutor in the program answers questions about the page you are reading. A primer that you complete, with 75 per cent in the quiz and the finished practice, opens its section on the cheat sheet of its area: formula, R lines, typical mistakes and sentences for a paper on one page.
 
 ![The explainer of the first package with its evidence margin](docs/pictures/explainer.png)
 
@@ -44,7 +44,7 @@ The tutor can search the web and read web pages. It has no tools to change files
 
 ## Get a new package
 
-Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the release. The finished package arrives in this repository, and Primer fetches it at its next start. The library page also offers follow-up topics as ready-made requests.
+Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the release. The finished package arrives in this repository, and Primer fetches it at its next start. The roadmap in the program lists the planned topics by area and offers a ready-made request for each.
 
 **Packages in preparation.** A package opens when all important sources have been read and the independent review is passed. If the author cannot reach a text, the library names it. Send it to Claude, for example as a PDF, and Claude completes the package.
 
@@ -54,7 +54,7 @@ Ask Claude: "Create a Primer package on …". The skill `primer-package` guides 
 
 | Folder | Content |
 | :-- | :-- |
-| `packages` | Learning packages, each sealed with checksums after its release |
+| `packages` | Learning packages, each sealed with checksums after its release, and `areas.json` with the roadmap |
 | `app` | The program: rules in `crates/primer-core`, window in `src-tauri`, interface in `ui` |
 | `skill` | The skill for Claude with its instructions, templates and checking scripts |
 | `fixtures` | A small test package and a list of faults that both validators have to find |

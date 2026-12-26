@@ -74,6 +74,28 @@ export function publish(change, id = "arithmetic-mean") {
   commit();
 }
 
+/** The roadmap of the replacement for GitHub: an area with the example, and one that is only planned. */
+const areas = {
+  next: ["weighted-mean", "variance"],
+  areas: [
+    {
+      id: "averages",
+      title: "Averages",
+      description: "One number that stands for many.",
+      topics: [
+        { id: "arithmetic-mean", title: "Arithmetic mean", why: "Shares a total equally.", core: true },
+        { id: "weighted-mean", title: "Weighted mean", why: "Lets some values count more.", core: false },
+      ],
+    },
+    {
+      id: "spread",
+      title: "Spread",
+      description: "How far values lie apart.",
+      topics: [{ id: "variance", title: "Variance", why: "Measures distances from the mean.", core: true }],
+    },
+  ],
+};
+
 /** Takes a package out of the replacement for GitHub. */
 export function withdraw(id) {
   rmSync(join(origin, "packages", id), { recursive: true, force: true });
@@ -221,6 +243,8 @@ export async function setUp(prepare) {
   git("init", "--quiet", "--initial-branch=main");
   writeFileSync(join(origin, ".gitattributes"), "packages/** -text\n");
   writeFileSync(join(origin, "README.md"), "Not needed by the program\n");
+  mkdirSync(join(origin, "packages"));
+  writeFileSync(join(origin, "packages", "areas.json"), JSON.stringify(areas));
   publish();
 
   // Git replaces the address of the test library by the local folder.

@@ -64,10 +64,11 @@ jobs:
           pipx run --spec ruff==0.16.9 ruff format --check skill
       - name: Tests of the skill scripts
         run: python3 -m unittest discover --start-directory skill/tests
-      - name: Validate all packages with both validators
+      - name: Validate all packages with both validators, and the areas
         run: |
           app/target/debug/primer-check packages/*/
           python3 skill/primer-package/scripts/validate_package.py packages/*/
+          python3 skill/primer-package/scripts/areas.py packages
       - name: Calculate all toy examples and practices again
         run: |
           for package in packages/*/; do

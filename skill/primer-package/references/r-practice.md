@@ -63,7 +63,7 @@ Results of tasks belong into the explanation, which opens after the solution. A 
 
 ## Check
 
-`check_practice.py FOLDER --out WORKFOLDER/results` runs all steps in an empty session, the script for own data alone, each task with its solution, the second route, and the conversion that RStudio uses. Then read `printed.txt` and look at every plot:
+`check_practice.py FOLDER --out WORKFOLDER/results` runs all steps in an empty session, the script for own data alone, each task with its solution, the second route, the R lines of the cheat sheet, and the conversion that RStudio uses. Then read `printed.txt` and look at every plot:
 
 - Does each number in the texts appear in the output?
 - Would the learner see what matters in the first ten lines of an output?

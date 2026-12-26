@@ -1,4 +1,4 @@
-# Explainer, real-world example, figures and briefing
+# Explainer, real-world example, figures, cheat sheet and briefing
 
 ## How to explain
 
@@ -61,6 +61,22 @@ Choose an example in which the concept changes the conclusion, and set it agains
 ## Figures
 
 The app shows images from `figures/` across the full width of the text on a white background, by day and by night. Draw an SVG with a width of 640 units, texts of at least 14 units, dark ink `#1b2c4f`, grey `#51607c` for axes, and blue `#2446c8` for what matters. Label lines and bars directly. The difference between two lines needs a second sign besides colour, such as a dash. The description between the square brackets states the message with its main numbers.
+
+## Cheat sheet
+
+`sheet.md` is the section of this primer on the sheet of its area. The learner opens it months later, in the middle of an analysis or a manuscript, and looks for one thing. Write for this moment: 120 to 400 words in ten fields, and on paper the section fills one page.
+
+- **Nothing new.** Each statement also stands in another part, where it was explained and checked. The sheet shortens it, and a condition that changes the reading stays.
+- **Question, You need, You get** stand side by side with the other methods of the area once its core is complete. Word them so that a reader can choose between methods: what the method answers, one row per what, which scale the result has.
+- **Another method** names the case in which this one is the wrong choice, and what to take then.
+- **Formula** with every symbol, or with the steps if the method is a procedure. A small table suits versions that are often confused.
+- **In R**: at most 16 lines that a colleague can paste. The first line says what the lines expect. Plain names such as `dt`, `outcome` and `weight` stand for the columns, and the last line prints the result. The lines cover the usual case and leave the rest to the script for own data.
+- **Reading the result**: direction, size, and what has to hold before it may be called an effect.
+- **Typical mistakes**: the two to five that cost most, each with its consequence or the way out.
+- **In a paper**: the sentences for a methods section, with the choices that a reader has to know. Take the study of the practice or of the real-world example, so that nothing is invented.
+- **References**: the one to four sources that a manuscript would cite for the method.
+
+`practice/sheet_test.R` proves the lines: the first section makes their objects from the data of the practice, the second compares the results with another calculation. Test what the lines are for, such as each version of an index, and the case that is easy to get wrong.
 
 ## Tutor briefing
 

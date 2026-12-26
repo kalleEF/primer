@@ -10,6 +10,8 @@ The user has asked for these separate agents as a fixed part of every package. S
 | `teaching` | Judges the course design | didactic quality, teaching practice, coherence, accessibility, assessment, alignment, focus, transfer, self-regulation, tutoring |
 | `method` | Checks every statement, number and line of code | correctness, evidence, method rigour, code transparency, depth, responsibility |
 
+They judge every part, the section of the cheat sheet included: whether it can be understood in the middle of work, whether it agrees with the other parts, and whether its statements and R lines are right.
+
 The yardstick is the best teaching of a leading research university. A release needs a rating of at least 3 of 4 everywhere, 4 for correctness and evidence, no serious finding that is open, and the approval of all three. `docs/concept-note.md` in the repository explains where the criteria come from.
 
 ## Steps
