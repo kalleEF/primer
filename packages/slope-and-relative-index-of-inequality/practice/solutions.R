@@ -24,6 +24,7 @@ logistic <- svyglm(smoker ~ rank, design = design, family = quasibinomial())
 ends <- predict(logistic, newdata = data.frame(rank = c(0, 1)), type = "response", vcov = TRUE)
 share_top <- coef(ends)[[1]]
 share_bottom <- coef(ends)[[2]]
+c(top = share_top, bottom = share_bottom)
 
 # Both indices from the two shares: bottom minus top, and bottom divided by top
 SII_logistic <- share_bottom - share_top
@@ -56,17 +57,25 @@ ages[, RII := (mean + SII / 2) / (mean - SII / 2)]
 ages
 
 ## ---- group-sizes ----
-# The five groups with the smoking of the older people
-swap <- by_age[age_group == "65 and older", .(education, smoking)]
+# merge() joins two tables: here, every row with the smoking of an age group meets both possible
+# sizes of the same education group. This makes more rows than before, and allow.cartesian = TRUE
+# permits it.
+exchange <- merge(
+  by_age[, .(smoking_of = age_group, education, smoking)],
+  by_age[, .(sizes_of = age_group, education, share)],
+  by = "education", allow.cartesian = TRUE
+)
 
-# Group sizes from the younger adults. Both tables have the same order of the groups.
-swap[, share := by_age[age_group == "25 to 44", share]]
+# Sort: smoking of one age group, sizes of one age group, education from the top to the bottom
+setkey(exchange, smoking_of, sizes_of, education)
 
-# Ranks and mean with the new sizes
-swap[, rank := cumsum(share) - share / 2]
-swap_mean <- swap[, sum(share * smoking)]
+# Rank within each of the four combinations of smoking and sizes
+exchange[, rank := cumsum(share) - share / 2, by = .(smoking_of, sizes_of)]
 
-# Slope index as before, and the ratio of both ends of the line
-SII_swap <- swap[, sum(share * (rank - 0.5) * smoking) / sum(share * (rank - 0.5)^2)]
-RII_swap <- (swap_mean + SII_swap / 2) / (swap_mean - SII_swap / 2)
-c(SII = SII_swap, RII = RII_swap)
+# Mean, slope index and ratio of both ends of the line, one row per combination
+result <- exchange[, .(
+  mean = sum(share * smoking),
+  SII = sum(share * (rank - 0.5) * smoking) / sum(share * (rank - 0.5)^2)
+), by = .(smoking_of, sizes_of)]
+result[, RII := (mean + SII / 2) / (mean - SII / 2)]
+result

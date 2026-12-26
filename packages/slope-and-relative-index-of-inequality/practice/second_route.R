@@ -41,30 +41,50 @@ old$rank <- (as.numeric(in_front %*% old_total) / sum(old_total))[old$level]
 young_line <- coef(lm(smoker ~ rank, data = young, weights = sample_weight))
 old_line <- coef(lm(smoker ~ rank, data = old, weights = sample_weight))
 
-# Task group-sizes: change the weights of the older people until their groups have the sizes of the
-# younger ones, then draw the line again
-sizes <- (young_total / sum(young_total)) / (old_total / sum(old_total))
-old$new_weight <- old$sample_weight * as.numeric(sizes)[old$level]
-new_total <- tapply(old$new_weight, old$level, sum)
-old$new_rank <- (as.numeric(in_front %*% new_total) / sum(new_total))[old$level]
-swap_line <- coef(lm(smoker ~ new_rank, data = old, weights = new_weight))
+# Task group-sizes: change the weights of one age group until its education groups have the sizes of
+# the other age group, then draw the line again. The curve on the log scale is for the explanation.
+exchange_sizes <- function(data, own_total, other_total) {
+  # By how much does each education group have to grow or shrink?
+  change <- (other_total / sum(other_total)) / (own_total / sum(own_total))
+  data$new_weight <- data$sample_weight * as.numeric(change)[data$level]
+
+  # Ranks with the new weights
+  new_total <- tapply(data$new_weight, data$level, sum)
+  data$new_rank <- (as.numeric(in_front %*% new_total) / sum(new_total))[data$level]
+  data$new_weight <- data$new_weight / mean(data$new_weight)
+
+  # Line and curve through the rows of the people
+  new_line <- coef(lm(smoker ~ new_rank, data = data, weights = new_weight))
+  new_curve <- coef(glm(smoker ~ new_rank, data = data, weights = new_weight,
+    family = quasipoisson()))
+
+  # Slope index, ratio of both ends of the line, and relative index on the log scale
+  c(SII = new_line[[2]], RII = sum(new_line) / new_line[[1]], RII_log_scale = exp(new_curve[[2]]))
+}
+old_new <- exchange_sizes(old, old_total, young_total)
+young_new <- exchange_sizes(young, young_total, old_total)
+rbind(old_with_sizes_of_young = old_new, young_with_sizes_of_old = young_new)
 
 # All values in the order of the tasks. A line has its ends at the intercept (rank 0) and at the
 # sum of both coefficients (rank 1).
 results <- data.table(
   task = c("women", "women", "logistic", "logistic", rep("young-and-old", 4),
-    "group-sizes", "group-sizes"),
+    rep("group-sizes", 4)),
 
   # Names of the checks, as in tasks.json
   check = c("Rank of women with a high school diploma", "SII for women",
     "SII from the logistic model", "RII from the logistic model",
     "SII, 25 to 44", "SII, 65 and older", "RII, 25 to 44", "RII, 65 and older",
-    "SII with the group sizes of the younger", "RII with the group sizes of the younger"),
+    "RII of the older adults with the sizes of the younger",
+    "RII of the younger adults with the sizes of the older",
+    "SII of the older adults with the sizes of the younger",
+    "SII of the younger adults with the sizes of the older"),
 
   # Ranks, slopes, and ratios of the ends
   value = c(women_ranks[3], coef(women_line)[["rank"]], bottom - top, bottom / top,
     young_line[["rank"]], old_line[["rank"]], sum(young_line) / young_line[[1]],
-    sum(old_line) / old_line[[1]], swap_line[["new_rank"]], sum(swap_line) / swap_line[[1]])
+    sum(old_line) / old_line[[1]], old_new[["RII"]], young_new[["RII"]], old_new[["SII"]],
+    young_new[["SII"]])
 )
 results
 

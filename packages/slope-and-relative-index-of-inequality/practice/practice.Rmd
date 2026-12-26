@@ -3,9 +3,13 @@ title: "Slope and relative index of inequality in practice"
 output: html_document
 ---
 
-How large is the gap in smoking along the education ranking in the United States, and is it larger among younger or among older adults? The steps up to the first task take about 20 minutes, the four tasks another 25. The script at the end is for the day when you use the method with your own data.
+How large is the gap in smoking along the education ranking in the United States, and is it larger among younger or among older adults? The practice takes about 45 minutes, without the script for your own data at the end.
 
-Before you start, say from memory: what does the rank of a group consist of, and where on the line do you find both indices?
+::: check
+From memory: what does the rank of a group consist of, and where on the line do you find both indices?
++++
+Rank: the share of all people in front plus half of the group's own share. Slope index: the bottom of the line (rank 1) minus its top (rank 0). Relative index: the bottom divided by the top. If you hesitated, read "From groups to ranks" and "The slope index" in the explainer again.
+:::
 
 ## The data {#data}
 
@@ -13,7 +17,7 @@ Before you start, say from memory: what does the rank of a group consist of, and
 
 - `education`: [the highest level completed, in five groups.]{.C35}
 - `smoker`: 1 for current smokers, 0 for everyone else. [Current smokers have smoked at least 100 cigarettes in their life and smoke now, every day or on some days.]{.C36}
-- `sample_weight`: [the number of people in the population that this person stands for. The weights correct for groups that were sampled more often and for people who did not take part.]{.C37} The file joins two rounds, so its weights count the population twice. This cancels out in shares. [For numbers of people, divide them by 2.]{.C54}
+- `sample_weight`: [the number of people in the population that this person stands for. The weights correct for groups that were sampled more often and for people who did not take part.]{.C37} [The file joins two rounds: for numbers of people, divide the weights by 2. Shares stay the same.]{.C54}
 - `sex`, `age` and `survey`, the round of the survey. [The age 80 stands for 80 and older.]{.C35} `stratum` and `cluster` describe the sampling design.
 
 [The weighted sample stands for civilians who live outside institutions.]{.C37} Smoking is self-reported.
@@ -57,7 +61,7 @@ groups[, share := weight_sum / sum(weight_sum)]
 groups[, .(education, n, share, smoking)]
 ```
 
-Smoking rises from 8 per cent with a college degree to 36 per cent with grades 9 to 11. The lowest group breaks the pattern with 19 per cent. [More than half of its members are of Mexican or other Hispanic origin. Among them 14 per cent smoke, among the others 26.]{.C41} Only 26 of the 10,696 people lack an answer to one of the two questions.
+Smoking rises from 8 per cent with a college degree to 36 per cent with grades 9 to 11. The lowest group breaks the pattern with 19 per cent. [More than half of its members are of Mexican or other Hispanic origin. Among them 14 per cent smoke, among the others 26.]{.C41} Only 26 people lack one of the two answers.
 
 ## Ranks {#ranks}
 
@@ -139,17 +143,17 @@ curve_model <- svyglm(smoker ~ rank, design = design, family = quasipoisson())
 exp(coef(curve_model)["rank"])
 exp(confint(curve_model)["rank", ])
 
-# Predicted share at the top: the intercept
-exp(coef(curve_model)["(Intercept)"])
+# Predicted shares at the top (the intercept) and at the bottom (the sum of both coefficients)
+exp(c(top = coef(curve_model)[[1]], bottom = sum(coef(curve_model))))
 ```
 
-[The relative index is 4.25, with a 95 per cent interval from 3.47 to 5.22.]{.C40} It is smaller than the ratio of the line, because the curve starts at 8.8 per cent at the top and the line at 5.6. A small number below the fraction bar decides, and a report has to name the model.
+[The relative index is 4.25, with a 95 per cent interval from 3.47 to 5.22.]{.C40} It is smaller than the ratio of the line, because the curve stands at 8.8 per cent at the top and the line at 5.6. The small denominator decides, so a report has to name the model.
 
-Neither index is adjusted for age. With age in both models, as in `smoker ~ rank + age`, the slope index would be 30.6 points and the relative index 4.81. The script at the end has a place for such variables.
+With age in both models, as in `smoker ~ rank + age`, the slope index would be 30.6 points and the relative index 4.81.
 
 ## Look at it {#plot}
 
-```{r plot, fig.width=7, fig.height=4.6, fig.alt="Share of smokers in five education groups, drawn as bars as wide as the groups, with the fitted line and the dashed curve of the log model. Both rise from the highest to the lowest education. The bar of the lowest group ends far below them."}
+```{r plot, fig.width=7, fig.height=4.6, fig.alt="Share of smokers in five education groups, drawn as numbered bars as wide as the groups, with the fitted line and the dashed curve of the log model. Both rise from the highest to the lowest education. The bar of the lowest group ends far below them."}
 # Narrow margins (mar), then an empty plot with the ranking on the horizontal axis. xaxs and yaxs
 # = "i" let the axes end exactly at the limits.
 par(mar = c(4.5, 4.5, 1, 1))
@@ -165,13 +169,15 @@ lines(c(0, 1), 100 * c(top, bottom), lwd = 2)
 ranks <- seq(0, 1, by = 0.01)
 lines(ranks, 100 * exp(coef(curve_model)[1] + coef(curve_model)[2] * ranks), lwd = 2, lty = 2)
 
-# Filled points (pch = 19) at the ranks of the groups, and a legend without a box (bty = "n")
+# Filled points (pch = 19) at the ranks of the groups, their numbers in the bars (the rows of the
+# table groups), and a legend without a box (bty = "n")
 points(groups$rank, 100 * groups$smoking, pch = 19)
+text(groups$rank, 1.5, seq_len(nrow(groups)))
 legend("topleft", c("Line (slope index)", "Log scale (relative index)"), lwd = 2, lty = c(1, 2),
   bty = "n")
 ```
 
-Four groups follow the gradient, more or less. The lowest one lies far below both models.
+Four groups follow the gradient, more or less. The lowest one, number 5, lies far below both models.
 
 ## A small group at the end {#small-group}
 
@@ -179,7 +185,7 @@ The lowest group holds only 6 per cent of the people. What do you expect if you 
 
 ```{r without-the-lowest}
 # subset() selects people from the design and keeps the information on all sampled areas. This is
-# the right way to a subgroup in survey data. The ranks stay as they are.
+# the right way to a subgroup in survey data. The ranks stay, to show the pull of one group.
 four_groups <- subset(design, education != "grade 8 or less")
 
 # Slope index and relative index without the lowest group. [["rank"]] takes the bare number.
@@ -189,11 +195,11 @@ exp(coef(svyglm(smoker ~ rank, design = four_groups, family = quasipoisson()))[[
 
 Without this group, the slope index would be 35.2 points and the relative index 6.23. So 6 per cent of the people take 7 points off the slope index. [Groups at the ends of the ranking pull hard on the line]{.C52}, because their distance from the middle counts. The lowest group is part of the population, so it stays in the analysis, and the report has to say how much it changes both indices.
 
-[NCHS asks to define the design with everybody and to select a subgroup afterwards]{.C55}, as `subset()` does here. The 26 people without an answer were left out before. This changes nothing, because all sampled areas are still in the file.
+[NCHS asks to define the design with everybody and to select a subgroup afterwards]{.C55}, as `subset()` does here.
 
 ## Tasks {#tasks}
 
-Calculate the slope index for women. They are ranked among women, so shares and ranks are calculated again.
+Calculate the slope index for women. People who are compared among themselves, such as women or one age group, get ranks of their own. So calculate shares and ranks again.
 
 ```{r women, exercise=TRUE, eval=FALSE}
 # One row per education group, women only
@@ -223,6 +229,7 @@ logistic <- svyglm(smoker ~ rank, design = design, family = quasibinomial())
 ends <- predict(logistic, newdata = data.frame(rank = ____), type = "response", vcov = TRUE)
 share_top <- coef(ends)[[1]]
 share_bottom <- coef(ends)[[2]]
+c(top = share_top, bottom = share_bottom)
 
 # Both indices from the two shares
 SII_logistic <- ____
@@ -242,7 +249,7 @@ exp(confint(svycontrast(ends, quote(log(`2` / `1`))), df = degf(design) - 1))
 ::: check
 You now have three models for the same data. Which one would you report for each index, and why?
 +++
-The line runs from 5.6 to 33.7 per cent, the curve from 8.8 to 37.5, the logistic model from 8.3 to 36.1. All ends are possible shares, so no model is ruled out. The slope index hardly depends on the choice (28.1, 28.7 and 27.8 points). The ratio does: 5.97 with the line, 4.25 and 4.33 with the others, because the line comes closest to zero at the top. A good answer is therefore the line for the slope index and the log scale for the relative index, or the logistic model for both. State which one you used.
+All predicted ends are possible shares, so no model is ruled out. The slope index hardly depends on the choice (28.1, 28.7 and 27.8 points). The ratio does: 5.97 with the line, 4.25 and 4.33 with the others, because the line comes closest to zero at the top. A good answer is therefore the line for the slope index and the log scale for the relative index, or the logistic model for both. State which one you used.
 :::
 
 ## Younger and older adults {#ages}
@@ -283,34 +290,62 @@ ages[, RII := ____]
 ages
 ```
 
-How much of the difference between your two ratios comes from the sizes of the education groups? Give the older people the group sizes of the younger ones, and leave their smoking as it is. Predict first: will the ratio of the older people rise or fall, and how close will it come to that of the younger ones?
+Do the sizes of the education groups explain why your two ratios differ? For a fair comparison, both age groups need the same sizes: those of the younger or those of the older adults. Try both. Predict first: will the younger adults have the larger ratio each time?
 
 ```{r group-sizes, exercise=TRUE, eval=FALSE}
-# The five groups with the smoking of the older people
-swap <- by_age[age_group == "65 and older", .(education, smoking)]
+# merge() joins two tables: here, every row with the smoking of an age group meets both possible
+# sizes of the same education group. This makes more rows than before, and allow.cartesian = TRUE
+# permits it.
+exchange <- merge(
+  by_age[, .(smoking_of = age_group, education, smoking)],
+  by_age[, .(sizes_of = age_group, education, share)],
+  by = "education", allow.cartesian = TRUE
+)
 
-# Group sizes from the younger adults: which rows of by_age hold them?
-swap[, share := by_age[____, share]]
+# Sort: smoking of one age group, sizes of one age group, education from the top to the bottom
+setkey(exchange, smoking_of, sizes_of, education)
 
-# Ranks and mean with the new sizes
-swap[, rank := cumsum(share) - share / 2]
-swap_mean <- swap[, sum(share * smoking)]
+# Rank within each of the four combinations. A list of columns in .() makes groups of all of them.
+exchange[, rank := cumsum(share) - share / 2, by = ____]
 
-# Slope index as before, and the ratio of both ends of the line
-SII_swap <- swap[, sum(share * (rank - 0.5) * smoking) / sum(share * (rank - 0.5)^2)]
-RII_swap <- ____
-c(SII = SII_swap, RII = RII_swap)
+# Mean, slope index and ratio of both ends of the line, one row per combination
+result <- exchange[, .(
+  mean = sum(share * smoking),
+  SII = sum(share * (rank - 0.5) * smoking) / sum(share * (rank - 0.5)^2)
+), by = .(smoking_of, sizes_of)]
+result[, RII := ____]
+result
+```
+
+The ratios of the line come without intervals. For an age group, these need three steps: ranks among people of the same age, the design with everybody, and `subset()`.
+
+```{r intervals-by-age}
+# Ranks within each age group, copied to the people. The columns in on have to agree.
+by_age[, rank := cumsum(share) - share / 2, by = age_group]
+adults[by_age, on = c("age_group", "education"), age_rank := i.rank]
+
+# The design again, because it does not know the new column yet
+design <- svydesign(ids = ~cluster, strata = ~stratum, weights = ~sample_weight,
+  data = adults, nest = TRUE)
+
+# Relative index on a log scale with its interval, for one age group after the other
+younger <- svyglm(smoker ~ age_rank, design = subset(design, age_group == "25 to 44"),
+  family = quasipoisson())
+older <- svyglm(smoker ~ age_rank, design = subset(design, age_group == "65 and older"),
+  family = quasipoisson())
+exp(c(RII = coef(younger)[["age_rank"]], confint(younger)["age_rank", ]))
+exp(c(RII = coef(older)[["age_rank"]], confint(older)["age_rank", ]))
 ```
 
 ::: check
 A headline says: "Inequality in smoking is largest among young adults." Write a short paragraph for a report: on the absolute gap, on the relative gap, and on the sizes of the groups.
 +++
-A possible answer: "In percentage points, the gap between the bottom and the top of the education ranking is about three times as large at the ages 25 to 44 as from 65 on (38 against 12 points). Smoking is also almost three times as frequent among the younger adults (24 against 8 per cent). [In a model on a log scale, the relative index is 5.0 (95 per cent interval 3.7 to 6.8) and 4.1 (2.4 to 6.9), so the data show no clear relative difference.]{.C42} The ratio of a straight line differs more (8.7 against 5.4). This difference disappears if both age groups get the same sizes of the education groups." The comparison shows two age groups at one time. It is no trend.
+A possible answer: "In percentage points, the gap between the bottom and the top of the education ranking is about three times as large at the ages 25 to 44 as from 65 on (38 against 12 points). With equal group sizes, it is still more than twice as large. Smoking is also almost three times as frequent among the younger adults (24 against 8 per cent). [The relative index on a log scale is 5.0 (95 per cent interval 3.7 to 6.8) and 4.1 (2.4 to 6.9)]{.C42}, and which of the two is larger depends on the sizes of the education groups. So the data do not show for whom relative inequality is larger." This compares two age groups at one time. It is not a trend.
 :::
 
 ## Your own data {#own-data}
 
-The script calculates both indices for any table with one row per person, ordered groups and a yes/no outcome. It ends with what a report needs: the table of the groups with their sizes, the slope index and the relative index with intervals, and a look at the ends of all three models. To compare two years or two countries, run it for each, and compare the sizes of the groups first.
+The script calculates both indices for any table with one row per person, ordered groups and a yes/no outcome. It ends with what a report needs: the table of the groups with their sizes, the slope index and the relative index with intervals, and a look at the ends of all three models. A condition at `chosen` selects one year, one country or a subgroup. To compare two of them, run the script for each, and compare the sizes of the groups first.
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.width=7, fig.height=4.6, fig.alt="Shares of the outcome in the groups as bars as wide as the groups, with the fitted line and the dashed curve of the model on a log scale."}
 # Tables, and regression models for complex samples
@@ -332,12 +367,19 @@ my_adjust <- NULL
 # Your groups from the top (rank 0) to the bottom (rank 1), written as in the file
 my_order <- c("college degree", "some college", "high school", "grades 9 to 11", "grade 8 or less")
 
-# Read these columns and give the first ones short names. c() leaves out every NULL.
-# If numbers with a decimal comma arrive as text, add dec = "," to fread().
+# Read the file. If numbers with a decimal comma arrive as text, add dec = "," to fread().
+own <- fread(my_file)
+
+# Whom to include: TRUE means everybody. For one year, one country or a subgroup, write a condition
+# with columns of your file, for example own[, chosen := survey == "2011-2012" & age >= 65].
+own[, chosen := TRUE]
+
+# Keep the columns named above and give the first ones short names. c() leaves out every NULL.
 my_columns <- c(group = my_group, outcome = my_outcome, weight = my_weight, stratum = my_stratum,
   cluster = my_cluster)
-own <- fread(my_file, select = c(unname(my_columns), my_adjust))
-setnames(own, unname(my_columns), names(my_columns))
+own <- own[, c("chosen", my_columns, my_adjust), with = FALSE]
+setnames(own, c("chosen", names(my_columns), my_adjust))
+stopifnot("my_adjust has a name that this script uses, rename it" = !anyDuplicated(names(own)))
 
 # Fill in what is missing: everybody counts once, belongs to the same stratum, and is a cluster of
 # their own (.I is the number of the row)
@@ -352,7 +394,7 @@ own[, .N, keyby = outcome]
 # The outcome has to be 1 for yes and 0 for no. For 1 = yes and 2 = no, write
 # own[, outcome := fcase(outcome == 1, 1, outcome == 2, 0)] here. Other codes become missing.
 
-# Every group of the file that is missing in my_order would be lost without a word
+# A group of the file that is missing in my_order would be lost silently
 unknown <- setdiff(own$group, c(my_order, "", NA))
 if (length(unknown) > 0) stop("Not in my_order: ", paste(unknown, collapse = ", "))
 own[, group := factor(group, levels = my_order)]
@@ -362,11 +404,11 @@ stopifnot("The weights have to be numbers" = is.numeric(own$weight))
 stopifnot("The outcome may contain 0 and 1 only" = own$outcome %in% c(0, 1, NA))
 stopifnot("Nobody in the data has the outcome" = any(own$outcome == 1, na.rm = TRUE))
 
-# Count the missing values. Then keep everybody with a weight above zero, and mark the rows
-# without a missing value.
+# Count the missing values. Then keep everybody with a weight above zero, and mark the rows for the
+# analysis: chosen, and without a missing value.
 colSums(is.na(own))
 own <- own[weight > 0]
-own[, complete := complete.cases(own)]
+own[, complete := chosen %in% TRUE & complete.cases(own)]
 
 # Table of the groups: number of people, share of the population, rank, share of the outcome
 groups <- own[complete == TRUE, .(
@@ -381,7 +423,7 @@ groups[, rank := cumsum(share) - share / 2]
 stopifnot("Both indices need at least three groups" = nrow(groups) > 2)
 groups[, .(group, n, share, rank, value)]
 
-# Ranks for the people. The design contains everybody, and subset() then selects the complete rows.
+# Ranks for the people. The design contains everybody, and subset() then selects the marked rows.
 # A stratum with a single cluster would stop the calculation. "adjust" compares it with the average
 # of all strata.
 own[groups, on = "group", rank := i.rank]
@@ -420,7 +462,7 @@ ends
 # Look at the groups before you use the indices. First the bars, on a scale that fits all values
 highest <- max(100 * groups$value, ends$top, ends$bottom)
 par(mar = c(4.5, 4.5, 1, 1))
-plot(NULL, xlim = c(0, 1), ylim = c(0, 1.1 * highest), xaxs = "i", yaxs = "i",
+plot(NULL, xlim = c(0, 1), ylim = c(0, 1.25 * highest), xaxs = "i", yaxs = "i",
   xlab = "Rank from the top (0) to the bottom (1)", ylab = "Outcome, per cent")
 rect(groups$rank - groups$share / 2, 0, groups$rank + groups$share / 2, 100 * groups$value,
   col = "grey88", border = "white")
@@ -430,4 +472,9 @@ abline(100 * b_line, lwd = 2)
 ranks <- seq(0, 1, by = 0.01)
 lines(ranks, 100 * exp(b_curve[1] + b_curve[2] * ranks), lwd = 2, lty = 2)
 points(groups$rank, 100 * groups$value, pch = 19)
+
+# The numbers of the groups in the table above, and a legend where the line is low
+text(groups$rank, 0.04 * highest, seq_len(nrow(groups)))
+legend(if (b_line[[2]] > 0) "topleft" else "topright", c("Line", "Log scale"), lwd = 2,
+  lty = c(1, 2), bty = "n")
 ```

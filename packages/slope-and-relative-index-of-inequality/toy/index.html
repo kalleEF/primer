@@ -244,7 +244,7 @@ const INTRODUCTION = {
   text: [
     "All adults stand in one line, from the highest education on the left (rank 0) to the lowest on the right (rank 1). Each bar is as wide as its group and as high as its share of smokers. The numbers are invented, and they are those of the explainer.",
     "The line runs as close as possible to the middles of the four groups. Its values at rank 0 and rank 1 give both indices: the slope index is their difference, the relative index their ratio. Drag a bar up or down, or drag a dot between two bars to change the sizes. The fields below do the same.",
-    "Try it before you start: turn the shares round, with 36, 28, 20 and 12 per cent. The slope index becomes −32.0 and the relative index 0.20. A report that ranks from the lowest education gives these two numbers for the start values.",
+    "Try it before you start: turn the shares round, with 36, 28, 20 and 12 per cent. Which sign and which ratio do you expect? The same two numbers come out if the shares stay as they were and the ranking starts with the lowest education.",
   ],
 };
 
@@ -274,7 +274,7 @@ const EXPERIMENTS = [
     before: { now: state4([10, 20, 30, 40], [12, 20, 28, 36]), labels: ["Older"] },
     after: { now: state4([40, 30, 20, 10], [12, 20, 28, 36]), other: state4([10, 20, 30, 40], [12, 20, 28, 36]), labels: ["Younger", "Older"] },
     explanation: [
-      "No group smokes more or less. More people now belong to the groups that smoke rarely, so the mean falls from 28.0 to 20.0 per cent and takes the line with it. At the top of the ranking, the line falls from 13.6 to 5.6 per cent, and the relative index doubles from 3.12 to 6.14.",
+      "The shares of the groups have not changed. More people now belong to the groups with few smokers, so the mean falls from 28.0 to 20.0 per cent and takes the line with it. At the top of the ranking, the line falls from 13.6 to 5.6 per cent, and the relative index doubles from 3.12 to 6.14.",
       "The slope index is 28.8 points in both generations, because the sizes are mirrored and the shares rise evenly. With 12, 12, 12 and 36 per cent in the groups, it would be 38.4 points in the older and 14.4 in the younger generation. So compare the sizes of the groups before you compare two generations or two countries.",
     ],
   },
@@ -306,7 +306,7 @@ const EXPERIMENTS = [
     after: { now: state4(EQUAL, [1, 2, 4, 9]), outcome: DISEASE },
     explanation: [
       "At the top of the ranking, the line stands at −1.2 per cent. No share can be below zero, and no ratio can be calculated from it. The slope index of 10.4 points still describes the tilt of the line, which misses the bend in the bars.",
-      "Choose \"Log scale\" under the figure, and then \"Logistic\". Both curves stay above zero. On the log scale, they run from 0.6 to 12.9 per cent, a relative index of 19.91. The logistic model gives nearly the same (0.6 to 12.5 per cent), because the disease is rare. With such a small share at the top, real data would give a wide interval.",
+      "Choose \"Log scale\" under the figure, and then \"Logistic\". Both curves stay above zero. On the log scale, the curve runs from 0.65 to 12.9 per cent, a relative index of 19.91. The logistic model gives nearly the same (0.63 to 12.5 per cent), because the disease is rare. With such a small share at the top, real data would give a wide interval.",
     ],
   },
 ];
@@ -341,9 +341,10 @@ const CHALLENGES = [
 const inWords = (state) => `${state.model === "line" ? "" : `"${state.model === "log" ? "Log scale" : "Logistic"}", `}${[state.y1, state.y2, state.y3, state.y4].map((value) => value.toFixed(0)).join(", ").replace(/, (\d+)$/, " and $1")} per cent`
   + ([state.n1, state.n2, state.n3, state.n4].every((size) => size === 25) ? "" : ` in groups of ${[state.n1, state.n2, state.n3, state.n4].map((value) => value.toFixed(0)).join(", ").replace(/, (\d+)$/, " and $1")} per cent`);
 
-/* Formats of the table: per cent and points with one digit, ratios with two */
+/* Formats of the table: per cent and points with one digit, ratios with two. A share below 1 per cent
+   gets a second digit, because a ratio reacts to it. */
 const signed = (text) => text.replace(/^-(0\.0+)$/, "$1").replace("-", "−");
-const percent = (value) => `${signed(value.toFixed(1))}%`;
+const percent = (value) => `${signed(value.toFixed(Math.abs(value) < 1 && Math.abs(value) >= 0.005 ? 2 : 1))}%`;
 const points = (value) => signed(value.toFixed(1));
 const ratio = (value) => (value > 0 ? value.toFixed(2) : "none");
 

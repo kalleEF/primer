@@ -61,7 +61,7 @@
           ]
         }
       ],
-      "explanation": "Among women, the slope index is 22.7 percentage points: 5.6 per cent smoke at the very top of the education ranking and 28.3 per cent at the very bottom, according to the line. For men, the same steps give 33.6 points. The difference between the lowest and the highest group is only 6.1 points for women, because the lowest group smokes rarely. A report that compares these two groups alone would miss most of the gradient.",
+      "explanation": "Among women, the slope index is 22.7 percentage points: 5.6 per cent smoke at the very top of the education ranking and 28.3 per cent at the very bottom, according to the line. For men, the same steps give 33.6 points. The difference between the lowest and the highest group is only 6.1 points for women, because few women in the lowest group smoke. A report that compares these two groups alone would miss most of the gradient.",
       "claims": [
         "C1",
         "C2"
@@ -204,47 +204,81 @@
       "title": "What the sizes of the groups do",
       "goal": "G4",
       "hints": [
-        "Whose group sizes are asked for? And which two shares does the relative index compare?",
-        "The first blank selects rows of by_age, as in the first line of this step. The second one is the same fraction as in the task before, now with swap_mean and SII_swap.",
-        "Compare the column age_group with the name of the younger group. The bottom of the ranking is at swap_mean + SII_swap / 2, the top at swap_mean - SII_swap / 2."
+        "A rank holds within one ranking. How many rankings does the table exchange contain, and which columns tell them apart?",
+        "Each of the four rankings belongs to one entry of smoking_of and one of sizes_of. The second blank is the same fraction as in the task before.",
+        "The grouping is a list of these two columns in .(), as in the line that calculates result. The bottom of the ranking is at mean + SII / 2, the top at mean - SII / 2."
       ],
       "checks": [
         {
-          "label": "SII with the group sizes of the younger",
-          "value": "SII_swap",
-          "needs": "a number `SII_swap`",
-          "expected": 0.1210744,
-          "tolerance": 0.0005,
-          "slips": [
-            {
-              "value": 0.1165894,
-              "feedback": "These are the sizes of the older group, so nothing has changed. Take those of the younger adults."
-            }
-          ]
-        },
-        {
-          "label": "RII with the group sizes of the younger",
-          "value": "RII_swap",
-          "needs": "a number `RII_swap`",
+          "label": "RII of the older adults with the sizes of the younger",
+          "value": "result[smoking_of == \"65 and older\" & sizes_of == \"25 to 44\", RII]",
+          "needs": "a table `result` with the columns `smoking_of`, `sizes_of` and `RII`",
           "expected": 8.9840026,
           "tolerance": 0.05,
           "slips": [
             {
-              "value": 5.3861834,
-              "feedback": "These are the sizes of the older group, so nothing has changed. Take those of the younger adults."
+              "value": 3.1790959,
+              "feedback": "The ranks were added up over two rankings. They need both columns in by: smoking_of and sizes_of."
             },
             {
-              "value": 0.11131,
+              "value": 0.111309,
               "feedback": "This is the top divided by the bottom. The bottom is the numerator."
             },
             {
-              "value": 1.59936,
+              "value": 1.5993591,
               "feedback": "This is the slope index divided by the mean, another definition. Here, both ends of the line are asked for."
+            }
+          ]
+        },
+        {
+          "label": "RII of the younger adults with the sizes of the older",
+          "value": "result[smoking_of == \"25 to 44\" & sizes_of == \"65 and older\", RII]",
+          "needs": "a table `result` with the columns `smoking_of`, `sizes_of` and `RII`",
+          "expected": 3.4185681,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": 3.0279327,
+              "feedback": "The ranks were added up over two rankings. They need both columns in by: smoking_of and sizes_of."
+            },
+            {
+              "value": 0.2925201,
+              "feedback": "This is the top divided by the bottom. The bottom is the numerator."
+            },
+            {
+              "value": 1.0947294,
+              "feedback": "This is the slope index divided by the mean, another definition. Here, both ends of the line are asked for."
+            }
+          ]
+        },
+        {
+          "label": "SII of the older adults with the sizes of the younger",
+          "value": "result[smoking_of == \"65 and older\" & sizes_of == \"25 to 44\", SII]",
+          "needs": "a table `result` with the columns `smoking_of`, `sizes_of` and `SII`",
+          "expected": 0.1210744,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.078946,
+              "feedback": "The ranks were added up over two rankings. They need both columns in by: smoking_of and sizes_of."
+            }
+          ]
+        },
+        {
+          "label": "SII of the younger adults with the sizes of the older",
+          "value": "result[smoking_of == \"25 to 44\" & sizes_of == \"65 and older\", SII]",
+          "needs": "a table `result` with the columns `smoking_of`, `sizes_of` and `SII`",
+          "expected": 0.2864407,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": 0.2634689,
+              "feedback": "The ranks were added up over two rankings. They need both columns in by: smoking_of and sizes_of."
             }
           ]
         }
       ],
-      "explanation": "With the group sizes of the younger adults, the relative index of the older people rises from 5.4 to 9.0, although nobody smokes more or less. The younger adults have 8.7, so with equal sizes the difference disappears. The exchange also works the other way round: with the group sizes of the older people, the ratio of the younger ones would be 3.4 and their slope index 28.6 in place of 38.2 points. This is the effect against which Renard and colleagues warn. The ratio of a line is fragile as well. Here, the line stands at 1.5 per cent at the top of the ranking. With 2.5 per cent there, the ratio would be 5.4 in place of 9.0. So compare the sizes of the groups before you compare indices, and take a log scale or a logistic model for the ratio if the line comes close to zero.",
+      "explanation": "With the sizes of the younger adults, both ratios are about 9 (8.7 and 9.0). With the sizes of the older adults, the ratio is 3.4 for the younger and 5.4 for the older. So the ratio does not show for whom relative inequality is larger. A model on a log scale tells the same story: 5.0 and 5.1 with the first sizes, 3.0 and 4.1 with the second. The slope index does give an answer: with either set of sizes, the gap is more than twice as large among the younger adults (38 against 12 points, and 29 against 12). Renard and colleagues warn that both indices react to the sizes of the groups. As a rule for your reports: if the answer depends on whose sizes you take, give both.",
       "claims": [
         "C17"
       ]

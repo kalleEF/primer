@@ -4,7 +4,7 @@
 
 [The social position of a family combines the education, occupation and income of the parents. The lowest fifth forms the low group, the highest fifth the high group, and the 60 per cent between them the medium group.]{C24}
 
-In these ten years, high consumption became much rarer. An average alone does not say whether the gap has become smaller. That is the job of the two indices. The shares of the groups show who has moved.
+About eleven years lie between the two surveys. In this time, high consumption became much rarer. An average alone does not say whether the gap has become smaller. That is the job of the two indices. The shares of the groups show who has moved.
 
 ## Published numbers {#numbers}
 
@@ -18,7 +18,7 @@ Share of children and adolescents aged 3 to 17 with at least 500 ml a day (Table
 | Slope index (95% interval) | [0.25 (0.22 to 0.29)]{C26} | [0.20 (0.17 to 0.23)]{C26} |
 | Relative index (95% interval) | [3.35 (2.86 to 3.94)]{C26} | [6.78 (5.04 to 9.10)]{C26} |
 
-[The slope index comes from a linear model, the relative index from a log-binomial model. Both are adjusted for age, sex and migration background.]{C27} [The ranking starts with the highest position.]{C3}
+[The slope index comes from a linear model, the relative index from a log-binomial model, which works on a log scale. Both are adjusted for age, sex and migration background.]{C27} [The ranking starts with the highest position.]{C3}
 
 ![Shares of children with 500 ml or more a day against the rank of their social group, with one line for each survey. The high group covers the ranks from 0 to 0.2, the medium group from 0.2 to 0.8 and the low group from 0.8 to 1. In 2003–2006, the three points are 9.0, 20.3 and 28.9 per cent, in 2014–2017 they are 2.6, 10.3 and 17.9 per cent. The second line is lower, a little flatter, and almost reaches zero at the top.](figures/softdrinks.svg)
 
@@ -45,16 +45,22 @@ Half of the slope index lies on each side: 10.3 − 9.6 = 0.7 per cent at the to
 :::check
 Has inequality in soft drinks grown or shrunk? Write a few sentences for a report that names both views.
 +++
-A possible answer: "The share of children who drink at least half a litre a day fell in all social groups. In percentage points, the gap between the bottom and the top of the social ranking became smaller (25 to 20 points). The ratio doubled: at the bottom, high consumption is now about seven times as frequent as at the top. Ten years earlier, it was about three times as frequent."
+A possible answer: "Between 2003–2006 and 2014–2017, the share of children who drink at least half a litre a day fell in all social groups. In percentage points, the gap between the bottom and the top of the social ranking became smaller (25 to 20 points). The ratio doubled: at the bottom, high consumption was about three times as frequent as at the top in the first survey, and about seven times as frequent in the second."
+:::
+
+:::check
+Can the sizes of the groups explain why the relative index has risen?
++++
+No. Low, medium and high are defined as fifths of the ranking, so the groups hold 20, 60 and 20 per cent of the children in both surveys. With groups by education, you would have to compare the sizes first.
 :::
 
 ## What the numbers support, and what stays open {#limits}
 
 - **All three groups gained, in different proportions.** [In the low group, the share fell by 11.0 percentage points or 38 per cent, in the high group by 6.4 points or 71 per cent.]{C33} That is why the two indices move in opposite directions. Chance is a poor explanation for either trend: [the p values are 0.009 for the slope index and below 0.001 for the relative index.]{C26}
-- **The sizes of the groups play no part.** Low, medium and high are defined as fifths of the ranking, so their shares of the population stay the same.
 - **Another outcome, another answer.** [Smoking among adolescents fell from 21.6 to 7.2 per cent. The slope index fell from 0.16 to 0.04, and the relative index shows no clear change (2.04 and 1.78, p = 0.388).]{C28}
-- **What the study cannot show.** [The questions on soft drinks were not identical in both surveys. The authors do not attribute the change to single measures.]{C29}
-- **For policy,** [the authors note that children from the low status group do not benefit equally from the existing measures, and they name a tax on sugary drinks and limits on advertising to children as proposals under discussion.]{C29} The indices describe the task. Which measure would close the gap is a question for other studies.
+- **Who answered, and how?** [In the first survey, 66.6 per cent of the invited took part, in the second 40.1 per cent.]{C58} The answers are self-reports or come from the parents. If families in a low position who drink a lot took part less often in the second survey, the gap would look too small. [The weights adjust for age, sex, region, citizenship and the education of the parents]{C58}, and for nothing else.
+- **What the study cannot show.** [The questions on soft drinks were not identical in both surveys. The authors do not attribute the change to single policies.]{C29}
+- **For policy,** [the authors note that children from the low status group do not benefit equally from the existing programmes, and they name a tax on sugary drinks and limits on advertising to children as proposals under discussion.]{C29} The indices describe the task. Which policy would close the gap is a question for other studies.
 
 ## Optional: the slope index in official statistics {#policy}
 

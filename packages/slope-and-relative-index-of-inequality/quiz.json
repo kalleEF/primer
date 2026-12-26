@@ -55,7 +55,7 @@
       "slips": [
         {
           "value": 0.8,
-          "feedback": "This is where the group begins. Its rank is the middle of its stretch, so half of its own share comes on top."
+          "feedback": "This is where the group begins. Its rank is the middle of its stretch, so add half of its share."
         },
         {
           "value": 1.0,
@@ -67,7 +67,7 @@
         },
         {
           "value": 0.1,
-          "feedback": "This is the rank if the ranking starts at the bottom. Here, 0 is the top."
+          "feedback": "This is half of the share of the group. The 80 per cent in front are missing. You also get 0.1 if you start the ranking at the bottom, but here 0 is the top."
         }
       ],
       "hints": [
@@ -162,47 +162,48 @@
       ]
     },
     {
-      "id": "Q12",
+      "id": "Q16",
       "set": "core",
       "type": "choice",
       "goal": "G2",
-      "prompt": "For a rare disease, a straight line through the social groups stands at −0.4 per cent at the top of the ranking. A colleague needs a relative index. What do you advise?",
+      "prompt": "In four income groups of equal size, from the highest to the lowest income, 98, 96, 90 and 80 per cent of the children are vaccinated against measles. You want to report both indices. Which model do you take?",
       "options": [
         {
           "id": "a",
-          "text": "Take a logistic model or one on a log scale, and divide the predicted shares at both ends.",
-          "correct": true,
-          "feedback": "Yes. Neither model can fall below zero."
+          "text": "A straight line, because the shares of all four groups lie below 100 per cent.",
+          "correct": false,
+          "feedback": "The shares of the groups do. The ends of the line do not: at the top, it stands at 103.0 per cent."
         },
         {
           "id": "b",
-          "text": "Set the negative end to 0 per cent, because a share cannot be negative, and then divide the ends.",
+          "text": "A model on a log scale, because its curve cannot leave the range of possible shares.",
           "correct": false,
-          "feedback": "Then you would divide by zero."
+          "feedback": "The curve stays above 0, but it has no upper limit. Here, it stands at 103.6 per cent at the top."
         },
         {
           "id": "c",
-          "text": "Leave out the highest group, so that the line does not reach below zero any more.",
-          "correct": false,
-          "feedback": "This removes the people at the top, whom the index has to compare with the bottom."
+          "text": "A logistic model, because it gives possible shares at both ends of the ranking.",
+          "correct": true,
+          "feedback": "Yes. It runs from 98.8 per cent at the top to 72.1 at the bottom."
         },
         {
           "id": "d",
-          "text": "Divide the ends as they are, and report the minus sign as a sign of reversed inequality.",
+          "text": "None of the three, because an outcome with more than 90 per cent is too frequent.",
           "correct": false,
-          "feedback": "The minus sign comes from the shape of the model. The disease is more frequent at the bottom."
+          "feedback": "The logistic model gives possible shares at both ends, and both indices follow from them."
         }
       ],
       "hints": [
-        "Why can a straight line fall below zero, although no group has a share below zero?",
-        "Which models cannot give a share below zero?"
+        "Both indices look at the two ends of the ranking. Which shares are possible there?",
+        "The shares rise towards the top of the ranking. Which of the three models has a limit at 100 per cent?"
       ],
-      "explanation": "A share below zero is impossible, and a ratio with it has no meaning. A model on a log scale stays above 0, a logistic model between 0 and 100 per cent. For a rare disease, both give usable shares at the two ends of the ranking. For a frequent outcome, the log scale can pass 100 per cent, and the logistic model is the safe choice. The model also matters if the line stays just above zero. An example is measles vaccination in Nigeria, ranked from the poorest to the richest fifth: the ratio is 10.6 with a line and 6.4 with a logistic model.",
+      "explanation": "At the top of the ranking, the line stands at 103.0 per cent and the curve on a log scale at 103.6. Both are impossible. The logistic model runs from 98.8 per cent at the top to 72.1 at the bottom, a slope index of about −27 points and a relative index of 0.73. If you count the children without the vaccine, the same model gives 1.2 and 27.9 per cent. The slope index keeps its size, while the ratio is above 20. So a report has to name the side that it counts.",
       "review": "explainer#model",
       "claims": [
         "C7",
         "C48",
-        "C9"
+        "C8",
+        "C56"
       ]
     },
     {
@@ -210,11 +211,11 @@
       "set": "core",
       "type": "text",
       "goal": "G2",
-      "prompt": "A colleague studies depressive symptoms. In her logistic regression, the exponentiated coefficient of the rank is 5.0. The model gives a share of 12 per cent at rank 0 and of 41 per cent at rank 1. She writes: \"At the bottom of the ranking, symptoms are five times as frequent as at the top.\" Explain the mistake. Say why 5.0 is so far from the ratio of the two shares, and write a correct sentence with the right number.",
+      "prompt": "A colleague studies depressive symptoms. In her logistic regression, the exponentiated coefficient of the rank is 5.1. The model gives a share of 12 per cent at rank 0 and of 41 per cent at rank 1. She writes: \"At the bottom of the ranking, symptoms are five times as frequent as at the top.\" Explain the mistake. Say why 5.1 is so far from the ratio of the two shares, and write a correct sentence with the right number.",
       "rubric": [
         {
           "id": "r1",
-          "criterion": "States that 5.0 is an odds ratio and not a ratio of shares.",
+          "criterion": "States that 5.1 is an odds ratio and not a ratio of shares.",
           "points": 2
         },
         {
@@ -228,12 +229,12 @@
           "points": 2
         }
       ],
-      "model_answer": "5.0 is an odds ratio. Symptoms are frequent here, so the odds are much larger than the shares, and their ratio exaggerates. The shares themselves give 41 ÷ 12 = 3.4. Correct: \"By the model, symptoms are 3.4 times as frequent at the bottom of the ranking as at the top (41 against 12 per cent).\"",
+      "model_answer": "5.1 is an odds ratio. Symptoms are frequent here, so the odds are much larger than the shares, and their ratio exaggerates. The shares themselves give 41 ÷ 12 = 3.4. Correct: \"By the model, symptoms are 3.4 times as frequent at the bottom of the ranking as at the top (41 against 12 per cent).\"",
       "hints": [
         "Which kind of ratio does a logistic model estimate?",
-        "Compare 5.0 with what the two shares give."
+        "Compare 5.1 with what the two shares give."
       ],
-      "explanation": "The exponentiated coefficient of a logistic model is an odds ratio: 0.41 ÷ 0.59 is five times 0.12 ÷ 0.88. For rare outcomes, odds and shares are nearly the same. With 41 per cent, the odds are 0.69 and much larger than the share, so the odds ratio exaggerates the ratio of the shares, which is 41 ÷ 12 = 3.4. It can even hide a trend. Among men in South Korea, of whom more than half smoked, the ratio of the shares rose from 1.31 to 1.58 between 1999 and 2006, while the odds ratio hardly moved (2.69 and 2.83).",
+      "explanation": "The exponentiated coefficient of a logistic model is an odds ratio: 0.41 ÷ 0.59 is 5.1 times 0.12 ÷ 0.88. For rare outcomes, odds and shares are nearly the same. With 41 per cent, the odds are 0.69 and much larger than the share, so the odds ratio exaggerates the ratio of the shares, which is 41 ÷ 12 = 3.4. It can even hide a trend. Among men in South Korea, of whom more than half smoked, the ratio of the shares rose from 1.31 to 1.58 between 1999 and 2006, while the odds ratio hardly moved (2.69 and 2.83).",
       "review": "explainer#model",
       "claims": [
         "C10",
@@ -477,6 +478,50 @@
       ]
     },
     {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "For a rare disease, a straight line through the social groups stands at −0.4 per cent at the top of the ranking. A colleague needs a relative index. What do you advise?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take a logistic model or one on a log scale, and divide the predicted shares at both ends.",
+          "correct": true,
+          "feedback": "Yes. Neither model can fall below zero."
+        },
+        {
+          "id": "b",
+          "text": "Set the negative end to 0 per cent, because a share cannot be negative, and then divide the ends.",
+          "correct": false,
+          "feedback": "Then you would divide by zero."
+        },
+        {
+          "id": "c",
+          "text": "Leave out the highest group, so that the line does not reach below zero any more.",
+          "correct": false,
+          "feedback": "This removes the people at the top, whom the index has to compare with the bottom."
+        },
+        {
+          "id": "d",
+          "text": "Divide the ends as they are, and report the minus sign as a sign of reversed inequality.",
+          "correct": false,
+          "feedback": "The minus sign comes from the shape of the model. The disease is more frequent at the bottom."
+        }
+      ],
+      "hints": [
+        "Why can a straight line fall below zero, although no group has a share below zero?",
+        "Which models cannot give a share below zero?"
+      ],
+      "explanation": "A share below zero is impossible, and a ratio with it has no meaning. A model on a log scale stays above 0, a logistic model between 0 and 100 per cent. For a rare disease, both give usable shares at the two ends of the ranking. For a frequent outcome, the log scale can pass 100 per cent, and the logistic model is the safe choice. The model also matters if the line stays just above zero. An example is measles vaccination in Nigeria, ranked from the poorest to the richest fifth: the ratio is 10.6 with a line and 6.4 with a logistic model.",
+      "review": "explainer#model",
+      "claims": [
+        "C7",
+        "C48",
+        "C9"
+      ]
+    },
+    {
       "id": "Q13",
       "set": "refresh",
       "type": "number",
@@ -579,7 +624,7 @@
         "Do both views agree here?",
         "What goes into the rank of a group?"
       ],
-      "explanation": "Both views agree: the gap has grown in points and as a ratio, because only people with high or medium education took up more sport. The ranks also depend on the sizes of the education groups, and these have changed: the low group shrank from 37.5 to 28.6 per cent of the people, and the high group grew from 15.6 to 20.1. This explains little: calculated from the published shares without adjustment for age and sex, the relative index of 2012 is 3.8, and 3.6 with the sizes of 2003.",
+      "explanation": "Both views agree: the gap has grown in points and as a ratio, because only people with high or medium education took up more sport. The ranks also depend on the sizes of the education groups, and these have changed: the low group shrank from 37.5 to 28.6 per cent of the people, and the high group grew from 15.6 to 20.1. This explains little: a model on a log scale through the published shares, without adjustment for age and sex, gives a relative index of 3.8 for 2012, and of 3.6 with the sizes of 2003.",
       "review": "explainer#sizes",
       "claims": [
         "C14",

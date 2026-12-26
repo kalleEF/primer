@@ -3,10 +3,13 @@
 - **"The slope index is the difference between the lowest and the highest group."** Ask: where do the middles of these two groups lie on the ranking? They are inside, so the line continues on both sides. With an even gradient and four equal groups, the index is the difference divided by 0.75, with five equal groups divided by 0.8 {C1 C2}.
 - **"A relative index of 1 means no inequality."** Ask: how was the index calculated? This is true for a ratio. If the slope index was divided by the mean, the value without inequality is 0 {C4 C5}. A quick test is to divide the published slope index by the published mean.
 - **"The exponentiated coefficient of the logistic model is the relative index."** Ask: which shares does the model give at rank 0 and at rank 1? Their ratio is the index. The coefficient gives an odds ratio, which lies further from 1 {C10}. For rare outcomes, both are close to each other.
+- **"A negative index is an error."** Ask: which end has the rank 0, and which end has more of the outcome? The shares 36, 28, 20 and 12 per cent give −32.0 points and a ratio of 0.20 {C3}.
+- **"12 points are 12 per cent."** Ask: how many points and how many per cent lie between 20 and 32 per cent? It is 12 and 60.
+- **"It does not matter which side is counted."** Let the learner calculate with people who do not smoke. The slope index changes only its sign, the ratio of the line is 0.65 in place of 5.0. Between the two surveys, it moves away from 1 for smoking (5.0 to 12.2) and towards 1 for not smoking (0.65 to 0.71) {C56}.
 - **"One of the two indices must be wrong if they move in opposite directions."** Ask: how many points did each end lose, and how many per cent? Both numbers describe the same change {C13}. Which one matters is a value judgement {C15}.
 - **"If the index changes, the groups have changed."** Ask: what else goes into the ranks? The sizes of the groups do {C17}.
-- **"A small group does not matter."** Ask: where does it stand in the ranking? Its pull is its share times its distance from the middle, so a small group at the end counts far more than its size suggests {C52}. In the practice, 6 per cent of the people take 7 points off the slope index.
-- **"A small index means that nobody is far behind."** If the lowest of four groups has 36 per cent smokers and holds 5 per cent of the people, and the others have 12 per cent, the slope index is 7.6 points. With four groups of equal size, it would be 28.8. Ask who is missing in the summary.
+- **"A small group does not matter."** Ask: where does it stand in the ranking? Its pull is its share times its distance from the middle {C52}. In the practice, 6 per cent of the people take 7 points off the slope index.
+- **"A small index means that nobody is far behind."** With 12, 12, 12 and 36 per cent and only 5 per cent of the people in the lowest group, the slope index is 7.6 points. With equal groups, it would be 28.8.
 
 ## Other explanations
 
@@ -22,21 +25,18 @@ The state holds the sizes of the groups A to D in per cent of the people (`n1` t
 
 Experiments: 1. minus 4 points in every group (slope index stays at 32.0, relative index 5.00 to 9.00). 2. Older and younger generation with the same shares (28.8 in both, 3.12 to 6.14). 3. A gap at one end (28.8 against 32.0). 4. A rare disease (the line stands at −1.2 per cent at the top).
 
-Challenges, with a solution each: slope index above 36 with a relative index below 4 (30, 40, 50 and 60 per cent). Slope index of 0 with different groups (20, 10, 10 and 20). Log scale above 100 per cent (50, 65, 80 and 90: 102.1 at the bottom, 92.3 with the logistic model). Give the hint of the page first, then ask which way the line tilts.
+Challenges, with a solution each: slope index above 36 with a relative index below 4 (30, 40, 50 and 60 per cent). Slope index of 0 with different groups (20, 10, 10 and 20). Log scale above 100 per cent (50, 65, 80 and 90: 102.1 at the bottom, 92.3 with the logistic model).
 
 Further tasks with results (line, equal groups):
 
 - 40, 48, 56 and 64 per cent: slope index 32.0 as at the start, relative index 1.89 in place of 5.00. The same gap in points weighs less if the outcome is frequent.
 - 12, 12, 12 and 36 per cent, and the borders at 32, 64 and 95: slope index 7.6.
-- 12, 26, 34 and 36 per cent: slope index 32.0 as at the start, although both middle groups have risen by 6 points. The mean rises to 27.0, so the relative index falls to 3.91.
 
 ## Real-world example
 
 The learner calculates the slope index from three shares: (28.9 − 9.0) ÷ 0.8 = 24.9 and (17.9 − 2.6) ÷ 0.8 = 19.1. The shortcut works because the middle group lies at rank 0.5. It fails if the outer groups have different sizes. The top and the bottom of the second line, 0.7 and 19.9, give a ratio of about 28, and the article has 6.78. Lead to the question of which model was used {C27}. With the three points, a model on a log scale gives 3.6 and 6.7 {C32}.
 
 Contested is the reading: some see progress, because the gap in points has shrunk, others a setback, because children in a good position gained more in per cent. Let the learner argue for both. The numbers cannot show why consumption fell, and the questions differed a little between the surveys {C29}. "Low" means the lowest fifth of its time.
-
-In the English example, the groups are areas. The slope index says nothing about the life expectancy of poorer and richer people {C31}.
 
 ## Quiz
 
@@ -45,7 +45,7 @@ In the English example, the groups are areas. The slope index says nothing about
 - **Q7:** let the learner write mean and ends for both surveys: difference 10 and ratio 3 give 5 and 15, difference 8 and ratio 5 give 2 and 10.
 - **Q9:** ask what the slope index would do if the programme succeeds. It falls to 0, and half of the people stay behind.
 - **Q10:** many repeat both indices without a judgement. Ask: "Which of the two has almost tripled, and what would a reader of the press release believe about the other?"
-- **Q12:** ask which share the line gives at the top, and which models can give such a share {C7 C48}.
+- **Q12 and Q16:** ask which share each model gives at the top, and which model has a limit there {C7 C48}.
 - **Q15:** if the third point is missing, ask what else has changed in Germany between 2003 and 2012 besides sport, and how it enters the ranks. The sizes explain little here {C53}.
 
 ## R practice
@@ -53,11 +53,10 @@ In the English example, the groups are areas. The slope index says nothing about
 - **women:** the usual error is `cumsum(share)` without `- share / 2`. The rank is then the place where the group ends. An `SII_women` of 0.281 means that `groups` was used in place of `women`.
 - **logistic:** the top has rank 0 and comes first. An index below zero or a ratio of 0.23 means that the order was reversed, 6.2 that `exp_b` was taken. The intervals treat the ranks as known.
 - **young-and-old:** without `by = age_group`, the older people are ranked behind all younger ones, and their ranks lie above 1.
-- **group-sizes:** the first blank takes the condition for the rows, `age_group == "25 to 44"`. Without it, R stops with "Supplied 10 items to be assigned to 5 items of column 'share'".
-- `svydesign` stops with "Clusters not nested in strata" if `nest = TRUE` is missing. The message "has only one PSU at stage 1" names a stratum with a single sampled area. The script for own data contains an option for this case.
-- "non-integer #successes in a binomial glm!" is a warning of `binomial()` with weights. `quasibinomial()` gives the same estimates without it.
+- **group-sizes:** the first blank takes both columns, `.(smoking_of, sizes_of)`. With one of them, `cumsum()` runs over two rankings, and some ranks lie above 1. "Whose sizes are the right ones?" None: the standard is a choice, as in the standardisation for age. If the answer depends on it, both belong in the report.
+- `svydesign` stops with "Clusters not nested in strata" if `nest = TRUE` is missing. The message "has only one PSU at stage 1" names a stratum with a single sampled area.
 - **Own data:** most errors come from `my_order`: a group written in another way, or the order from the bottom to the top, which changes the sign of the slope index. Variables such as age belong into `my_adjust`. With `"age"`, the example gives 30.6 points and 4.81.
 
 ## Limits
 
-The primer covers yes/no outcomes from surveys. For death rates, a Poisson model with person-years is common, and for years of life or scores a linear one. After a logistic model with further variables, both indices come from averaged predictions {C49}: send the learner to the primer on g-computation. Questions on causes behind the gradient belong to decomposition, those on the choice between education, income and deprivation to measures of social position, those on ranks for single people to the concentration index {C19}. The primer names what each model needs and leaves the choice between suitable models to the learner. It does not test whether two indices differ.
+The primer covers yes/no outcomes from surveys. For death rates, a Poisson model with person-years is common, and for years of life or scores a linear one. After a logistic model with further variables, both indices come from averaged predictions {C49}: send the learner to the primer on g-computation. Questions on causes behind the gradient belong to decomposition, those on the choice between education, income and deprivation to measures of social position. Both indices also work with a rank for every person, such as income in euros {C57}. In R, every distinct income is then a group of its own, sorted from the highest: `factor(income, levels = sort(unique(income), decreasing = TRUE))`. The other lines stay the same. The concentration index is an alternative {C19}. The primer names what each model needs and leaves the choice between suitable models to the learner. It does not test whether two indices differ.
