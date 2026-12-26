@@ -33,29 +33,46 @@ by_sex[, `:=`(C = GC / mean, C_nonsmokers = -GC / (1 - mean), E = 4 * GC)]
 by_sex
 
 ## ---- headline ----
-# Women in both rounds: the share of smokers, and C from the package
-rounds <- adults[sex == "female", .(
-  mean = sum(sample_weight * smoker) / sum(sample_weight),
-  C = ci(income_ratio, smoker, weights = sample_weight, type = "CI", method = "direct",
-    rank_function = rank_gwt)$concentration_index
-), keyby = survey]
+# The second round minus the first, among women. The function has the same form as above. Its last
+# line returns the result.
+second_minus_first <- function(w, data) {
+  first <- data$sex == "female" & data$survey == "2009-2010"
+  second <- data$sex == "female" & data$survey == "2011-2012"
+  index(w[second], data[second, ]) - index(w[first], data[first, ])
+}
 
-# The generalised index is C times the mean
-rounds[, GC := C * mean]
+# The change with its 95 per cent interval
+change <- withReplicates(replicates, second_minus_first)
+change_interval <- confint(change, df = degf(design))
+cbind(change = coef(change), change_interval)
 
-# Three rows per round, one for each view: C, C of the non-smokers, and E
-views <- rounds[, .(view = c("C", "C_nonsmokers", "E"),
-  value = c(C, -GC / (1 - mean), 4 * GC)), keyby = survey]
+# The three views in the first round, with the full weights
+women_first <- adults[sex == "female" & survey == "2009-2010"]
+first_round <- index(women_first$sample_weight, women_first)
+first_round
 
-# Within each view, value[1] is the first round and value[2] the second. The change in per cent
-# is the new value divided by the old one, minus 1, times 100.
-changes <- views[, .(percent = 100 * (value[2] / value[1] - 1),
-  difference = value[2] - value[1]), keyby = view]
+# The change in per cent of the first round. R calculates with all three views at once.
+percent <- 100 * coef(change) / first_round
+percent
 
-# Half the width of a 95 per cent interval: the critical value of the t distribution times the
-# standard errors of the three differences, in the order C, C_nonsmokers, E (from
-# second_route.R). 62 sampled areas minus 29 strata leave 33 degrees of freedom.
-changes[, margin := qt(0.975, df = 33) * c(0.0445, 0.0095, 0.0303)]
-changes[, `:=`(lower = difference - margin, upper = difference + margin)]
-views
-changes
+## ---- two-countries ----
+# Nine countries, one row per country and income fifth
+health <- fread("data/eurostat_income.csv")
+
+# The rank of each fifth is the middle of its stretch: 0.1, 0.3, 0.5, 0.7 and 0.9
+health[, rank := (fifth - 0.5) / 5]
+
+# One row per country: the mean, and the generalised index in percentage points
+countries <- health[, .(
+  mean = mean(bad_health),
+  GC = mean(bad_health * (2 * rank - 1)),
+  total = total[1]
+), by = country]
+
+# Three views. The outcome is in per cent, so all others make up 100 minus the mean, and E divides
+# by the width 100.
+countries[, C := GC / mean]
+countries[, C_others := -GC / (100 - mean)]
+countries[, E := 4 * GC / 100]
+
+countries[country %in% c("Germany", "Netherlands")]

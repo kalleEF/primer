@@ -663,8 +663,8 @@
         }
       ],
       "basis": "computed",
-      "note": "Calculated in the steps of the practice and again with rineq in second_route.R. The interval comes from a jackknife that respects the survey design. The practice uses the interview weights, as the survey advises for questions asked at home. The weights of the examination are meant for analyses with laboratory or examination values and would change the index by less than 0.002.",
-      "checked": "2026-12-25"
+      "note": "Calculated in the steps of the practice and again with rineq in second_route.R. The interval comes from a jackknife that respects the survey design, in the practice with the package survey and in second_route.R step by step. The practice uses the interview weights, as the survey advises for questions asked at home. The weights of the examination are meant for analyses with laboratory or examination values and would change the index by less than 0.002.",
+      "checked": "2026-12-26"
     },
     {
       "id": "C51",
@@ -721,7 +721,7 @@
     },
     {
       "id": "C55",
-      "text": "For the difference between the two rounds among women, the standard errors that respect the survey design are 0.0445 for the standard index, 0.0095 for the index of the non-smokers and 0.0303 for the Erreygers index, with 33 degrees of freedom.",
+      "text": "Among women, the 95 per cent interval of the change from the first to the second round includes zero for the standard index, for the index of the non-smokers and for the Erreygers index.",
       "kind": "number",
       "support": [
         {
@@ -730,12 +730,12 @@
         }
       ],
       "basis": "computed",
-      "note": "From a jackknife that leaves out one of the 62 sampled areas at a time (second_route.R). A linearised variance estimate gives the same values.",
-      "checked": "2026-12-25"
+      "note": "From the jackknife of the practice with 33 degrees of freedom, and again with a jackknife that is written out step by step (second_route.R).",
+      "checked": "2026-12-26"
     },
     {
       "id": "C56",
-      "text": "The 95 per cent intervals of the differences in size between men and women run from −0.035 to 0.063 for the standard index, from 0.010 to 0.035 for the index of the non-smokers, and from 0.023 to 0.097 for the Erreygers index.",
+      "text": "Men minus women, the difference is −0.014 for the standard index (95 per cent interval −0.063 to 0.035), 0.023 for the index of the non-smokers (0.010 to 0.035) and −0.060 for the Erreygers index (−0.097 to −0.023).",
       "kind": "number",
       "support": [
         {
@@ -744,8 +744,8 @@
         }
       ],
       "basis": "computed",
-      "note": "Men minus women, from the same jackknife as in C55, with 33 degrees of freedom.",
-      "checked": "2026-12-25"
+      "note": "From the same jackknife as in C55.",
+      "checked": "2026-12-26"
     },
     {
       "id": "C57",
@@ -1090,6 +1090,137 @@
       "basis": "computed",
       "note": "Own calculation with sample weights from the full table, because the file of the practice contains no age. Indirect standardisation in six age groups gives −0.225, a regression that contains income as well −0.236, compared with −0.232 without an adjustment.",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "C78",
+      "text": "The WHO handbook says that public health researchers tend to prefer the slope and relative index of inequality, whose values have a direct unit, and economists the concentration index.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S22",
+          "locator": "chapter 21, Box 21.2"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C79",
+      "text": "The slope index of inequality is the slope of a line fitted to the values of social groups along their relative ranks. It is the difference between the values of the model at the two ends of the ranking, in the unit of the outcome.",
+      "kind": "definition",
+      "support": [
+        {
+          "source": "S8",
+          "locator": "section 3.2.1, Slope Index of Inequality"
+        },
+        {
+          "source": "S23",
+          "locator": "p. 548"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C80",
+      "text": "Eurostat publishes the share of people aged 16 or older who rate their health as bad or very bad by income group, from the survey EU-SILC. In 2024, the shares in Germany were 19.8, 13.5, 10.0, 6.9 and 4.2 per cent from the lowest to the highest fifth, and 10.9 per cent of all. In the Netherlands, they were 11.6, 8.3, 4.7, 2.8 and 2.6 per cent, and 6.0 per cent of all. Each group holds a fifth of the population, ordered by equivalised disposable income.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S21",
+          "locator": "dataset hlth_silc_10, 2024, both sexes, 16 years or over, bad or very bad, income quintiles and total; reference metadata, sections on statistical concepts and unit"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C81",
+      "text": "The standard concentration index equals twice the variance of the ranks times the slope index divided by the mean of the outcome.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S23",
+          "locator": "p. 550"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C82",
+      "text": "Studies start the ranking of the slope index at different ends. The German KiGGS study gives 0 to the highest and 1 to the lowest social position. The review and the handbook of WHO start with the most disadvantaged group, also for the concentration index.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S24",
+          "locator": "section 2.2, info box"
+        },
+        {
+          "source": "S8",
+          "locator": "section 3.2.1"
+        },
+        {
+          "source": "S22",
+          "locator": "section Regression-based measures"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C83",
+      "text": "Differences in self-rated health between countries can be hard to interpret, because social and cultural factors may influence the answers. Older people report poorer health, so countries with a larger share of older people can have a lower share of people in good health.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S25",
+          "locator": "chapter Self-reported health and disability, paragraph on comparisons between countries"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C84",
+      "text": "The function as.svrepdesign() of the R package survey turns a design with strata and sampled areas into sets of replicate weights, by default with a jackknife for stratified designs. withReplicates() repeats a calculation with the full weights and with each set, and returns the result with its variance.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S26",
+          "locator": "help pages of as.svrepdesign() and withReplicates(), version 4.5"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C85",
+      "text": "For the Erreygers index of smoking by income in NHANES 2009-2012, the 95 per cent intervals run from −0.258 to −0.184 for men and from −0.193 to −0.129 for women.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S13",
+          "locator": "data file of the practice, adults with known income and smoking status"
+        }
+      ],
+      "basis": "computed",
+      "note": "From the same jackknife as in C55.",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "C86",
+      "text": "For bad or very bad health by income fifth in Germany in 2024, the standard concentration index is −0.278 and the slope index 18.9 percentage points.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S21",
+          "locator": "dataset hlth_silc_10, 2024, income quintiles"
+        }
+      ],
+      "basis": "computed",
+      "note": "Calculated from the published shares in C80. The slope index is the slope of the line through the five shares, ranked from the highest incomes. The variance of the five ranks is 0.08, and 2 × 0.08 × 18.9 / 10.88 gives 0.278 again.",
+      "checked": "2026-12-26"
     }
   ]
 }

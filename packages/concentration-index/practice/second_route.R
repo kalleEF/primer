@@ -1,9 +1,8 @@
 # Second route: calculates every expected value of tasks.json in a different way, and all intervals.
 #
-# The indices come from the package rineq, which works with single persons.
-# The standard errors come from a jackknife: leave out one sampled area at a time, give its share to
-# the other areas of the same stratum, repeat the calculation, and see how much the result moves.
-# This respects the survey design, because people from the same area enter and leave together.
+# The indices come from the package rineq, which works with single persons. The practice uses the
+# package survey for the jackknife. Here, every step of it is written out. The indices of the two
+# countries come from the area under the concentration curve.
 # The end of this file shows how the data file was made.
 library(data.table)
 library(rineq)
@@ -33,6 +32,9 @@ estimates <- function(weight) {
   c(
     # The whole population
     C = index(everyone, "CI", weight = weight),
+    # E for each sex
+    women_E = index(women, "CIc", weight = weight),
+    men_E = index(men, "CIc", weight = weight),
     # Men minus women in three views. C and E are negative, so a negative difference means a
     # larger size among men.
     sexes_C = index(men, "CI", weight = weight) - index(women, "CI", weight = weight),
@@ -47,22 +49,10 @@ estimates <- function(weight) {
   )
 }
 
-# The jackknife is a pattern for other surveys with sampled areas. Change these places:
-# 1. the file, the columns and the groups of rows at the top,
-# 2. the columns income_ratio, smoker and sample_weight in index(),
-# 3. the results in estimates(), which has to calculate each one from the weights alone, so that a
-#    weight of zero removes a person,
-# 4. the columns stratum, cluster and sample_weight in all lines below.
-# Everything after the table `uncertainty` belongs to the tasks of the practice. Delete it.
-
-# The results with the full weights
+# The jackknife of the practice, written out step by step: leave out one sampled area at a time,
+# and give its share to the other areas of the same stratum.
 estimate <- estimates(adults$sample_weight)
-
-# Sampled areas: clusters within strata
 areas <- unique(adults[, c("stratum", "cluster")])
-
-# A stratum with a single area would add nothing to the variance, and the intervals would become too
-# narrow. Join such a stratum with a similar one. This line stops the script if there is one.
 stopifnot(table(areas$stratum) > 1)
 
 # Sum of the squared changes over all sampled areas
@@ -70,9 +60,6 @@ variance <- 0
 for (i in seq_len(nrow(areas))) {
   same_stratum <- adults$stratum == areas$stratum[i]
   left_out <- same_stratum & adults$cluster == areas$cluster[i]
-
-  # Stop if a column name is wrong, because nobody would be left out then
-  stopifnot(any(left_out))
   number <- sum(areas$stratum == areas$stratum[i])
 
   # Weights without this area. The rest of the stratum takes over its share.
@@ -96,18 +83,29 @@ uncertainty <- data.table(
 )
 uncertainty
 
+# The two countries: C as 1 minus twice the area under the curve. The curve connects the cumulative
+# shares of the five groups, and each piece below it is a trapezoid with the width 0.2.
+health <- read.csv("data/eurostat_income.csv")
+area_index <- function(values) {
+  heights <- c(0, cumsum(values) / sum(values))
+  1 - 2 * sum(0.2 * (heights[-1] + heights[-6]) / 2)
+}
+germany <- health$bad_health[health$country == "Germany"]
+netherlands <- health$bad_health[health$country == "Netherlands"]
+
 # One row for each check of tasks.json
-C_nonsmokers_first <- index(first, "CI", nonsmoker)
 E_first <- index(first, "CIc")
 E_second <- index(second, "CIc")
 results <- data.table(
-  task = rep(c("other-views", "women-and-men", "headline"), c(3, 4, 4)),
+  task = rep(c("other-views", "women-and-men", "headline", "two-countries"), c(3, 4, 4, 4)),
   # The labels of the checks, task by task
   check = c(
     "C of the non-smokers", "Erreygers index", "Wagstaff index",
     "C for women", "C for men", "E for women", "E for men",
-    "C of the non-smokers, first round", "E, second round", "Change in E, per cent",
-    "Difference in E"
+    "Change in E", "Change in C of the non-smokers", "Upper limit of the interval for E",
+    "Change in E, per cent",
+    "C for the Netherlands", "C of the others for Germany", "E for Germany",
+    "E for the Netherlands"
   ),
   # The values in the same order
   value = c(
@@ -116,7 +114,12 @@ results <- data.table(
     # Women and men
     index(women, "CI"), index(men, "CI"), index(women, "CIc"), index(men, "CIc"),
     # Women in both rounds
-    C_nonsmokers_first, E_second, 100 * (E_second - E_first) / E_first, estimate[["rounds_E"]]
+    estimate[["rounds_E"]], estimate[["rounds_C_nonsmokers"]],
+    uncertainty[result == "rounds_E", upper], 100 * (E_second - E_first) / E_first,
+    # The two countries. E is 4 times the mean, as a share, times C.
+    area_index(netherlands), area_index(100 - germany),
+    4 * sum(germany) / 500 * area_index(germany),
+    4 * sum(netherlands) / 500 * area_index(netherlands)
   )
 )
 results

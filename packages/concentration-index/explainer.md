@@ -12,6 +12,10 @@ Line up all people from the poorest to the richest, walk along the line and coll
 
 ## Calculating it by hand {#calculation}
 
+:::skip
+Skip this section if you can calculate C for three education groups that hold 20, 50 and 30 per cent of the people.
+:::
+
 The area has a shortcut. [Give each person a weight that depends on the position in the income ranking, average the weighted values, and divide by the mean:]{C4}
 
 $$C = \frac{1}{n}\sum_{i=1}^{n} \frac{h_i}{\mu}\,(2R_i - 1)$$
@@ -95,6 +99,10 @@ With the five groups of the first country, the average of $(2R_i - 1)^2$ is 0.32
 [The index is zero if all groups have the same share, or if a curve crosses the diagonal with equal areas on both sides.]{C6}
 
 ## Relative and absolute {#relative}
+
+:::skip
+Skip this section if you know which of the two stays the same when every group gains 10 points: C or the generalised index.
+:::
 
 [C is a relative measure: it stays the same when all values are multiplied by the same number and changes when everyone gains the same amount.]{C8}
 
@@ -196,10 +204,29 @@ Back to the two countries, with a C of 0.200 and 0.160. Among the unscreened, C 
 It is −0.16 × 0.5 / 0.5 = −0.160. The first country is more unequal among the screened, the second among the unscreened, and in points they are equal (E = 0.320). So a report has to name its view.
 :::
 
+## Its sister, the slope index {#slope-index}
+
+[Economists tend to prefer the concentration index. Public health reports often use the slope index of inequality (SII) and its relative version.]{C78} Both rest on the same ranks. [The SII lays a straight line through the groups and reads off the distance between the two ends of the ranking, in the unit of the outcome.]{C79}
+
+[In 2024, these shares of people in Germany aged 16 or older rated their health as bad or very bad:]{C80}
+
+| Income fifth | Poorest | 2nd | 3rd | 4th | Richest | Mean |
+| :-- | --: | --: | --: | --: | --: | --: |
+| Bad or very bad health, % | 19.8 | 13.5 | 10.0 | 6.9 | 4.2 | 10.9 |
+
+- [C is −0.28:]{C86} bad health is concentrated among people with low incomes.
+- [The SII is 18.9 points:]{C86} along the line, bad health is 18.9 points more frequent at the bottom of the income ranking than at the top.
+
+[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean:]{C81} 2 × 0.08 × 18.9 / 10.9 = 0.28.
+
+:::pitfall The two can start at opposite ends
+[For C, the ranking begins with the poorest. For the SII, the German KiGGS study begins at the top, and the World Health Organization at the bottom.]{C82} The same gradient can therefore have a negative C and a positive SII. Look for the start of the ranking before you compare two signs.
+:::
+
 ## What a report needs {#summary}
 
 1. What you count, and what ranks the people
 2. The mean and the values of the groups. Say whether they are adjusted for age, and whether the curve crosses the diagonal
 3. The version, its view, and why it fits the purpose
 4. Each ranking in the other views
-5. A confidence interval that respects the survey design
+5. A confidence interval that respects the survey design. For a comparison, give the interval of the difference

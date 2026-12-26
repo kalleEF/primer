@@ -1,7 +1,8 @@
 {
   "packages": [
     "data.table",
-    "rineq"
+    "rineq",
+    "survey"
   ],
   "tasks": [
     {
@@ -156,10 +157,9 @@
           "tolerance": 0.0005
         }
       ],
-      "explanation": "The estimates put men first in all three views, so the order does not depend on the value judgement. The size of the gap does. By C, the index is 6 per cent larger for men, by E 37 per cent, and by C of the non-smokers 47 per cent. The reason is that more men smoke, 23 against 18 per cent.\n\nIn index values, the difference is 0.060 for E (95 per cent interval 0.023 to 0.097), 0.023 for C of the non-smokers (0.010 to 0.035) and 0.014 for C of the smokers (-0.035 to 0.063). Only the last interval includes zero, so this difference could be chance. The intervals respect the survey design.\n\nThe question below the task asks for a report. Two of its points need the script for your own data: run it unchanged, and it prints the share of smokers in each income fifth and draws both curves.",
+      "explanation": "The estimates put men first in all three views, so the order does not depend on the value judgement. The size of the gap does. By C, the index is 6 per cent larger for men, by E 37 per cent, and by C of the non-smokers 47 per cent. The reason is that more men smoke, 23 against 18 per cent.\n\nThese are estimates from a sample. The next step calculates an interval for each difference and shows which of them could be chance.",
       "claims": [
-        "C26",
-        "C56"
+        "C26"
       ]
     },
     {
@@ -167,94 +167,15 @@
       "title": "A headline under test",
       "goal": "G4",
       "hints": [
-        "The table `rounds` already has a column C. You wrote the formulas of the other two in the first task. Here, each round has its own mean and its own GC.",
-        "A change in per cent asks how large the change is compared with the old value. Which of the two values is the old one?",
-        "A parallel case: an index moves from -0.20 to -0.15. The change is 100 * (-0.15 / -0.20 - 1) = -25 per cent, and the difference is -0.15 - (-0.20) = 0.05."
+        "The step on men and women above contains the pattern: the index of one group minus the index of the other, each with its own weights and people.",
+        "Which round comes first in the subtraction, so that a rise gives a positive number?",
+        "A change in per cent divides the change by the old value. A parallel case: from −0.20 to −0.15, the change is 0.05, and 100 * 0.05 / −0.20 = −25 per cent."
       ],
       "checks": [
         {
-          "label": "C of the non-smokers, first round",
-          "value": "views[survey == \"2009-2010\" & view == \"C_nonsmokers\", value]",
-          "needs": "a table `views` with the columns `survey`, `view` and `value`",
-          "expected": 0.05396764,
-          "tolerance": 0.0005,
-          "slips": [
-            {
-              "value": -0.05396764,
-              "feedback": "The size is right. If smokers are concentrated among poorer women, the non-smokers are concentrated among richer women, so the sign has to change."
-            },
-            {
-              "value": 0.22885505,
-              "feedback": "Only the sign was changed. Divide by the share of the non-smokers as well: -GC / (1 - mean)."
-            },
-            {
-              "value": 0.04366965,
-              "feedback": "This is the generalised index of the non-smokers. Divide it by their share, 1 - mean."
-            },
-            {
-              "value": 0.05837972,
-              "feedback": "This is the value for all adults from the first task. R found the objects C, C_nonsmokers and E of that task. Write the formulas with the columns GC and mean of this table."
-            },
-            {
-              "value": 1.22885505,
-              "feedback": "This is 1 - C. The mean of the non-smokers is 1 minus the mean of the smokers, and this rule does not hold for the index: -GC / (1 - mean)."
-            }
-          ]
-        },
-        {
-          "label": "E, second round",
-          "value": "views[survey == \"2011-2012\" & view == \"E\", value]",
-          "needs": "a table `views` with the columns `survey`, `view` and `value`",
-          "expected": -0.14856399,
-          "tolerance": 0.0005,
-          "slips": [
-            {
-              "value": -0.91950904,
-              "feedback": "This is four times C. The Erreygers index is four times the generalised index GC."
-            },
-            {
-              "value": -0.037141,
-              "feedback": "This is the generalised index. The Erreygers index is four times as large."
-            },
-            {
-              "value": -0.18663316,
-              "feedback": "This is the value for all adults from the first task. R found the objects C, C_nonsmokers and E of that task. Write the formulas with the columns GC and mean of this table."
-            }
-          ]
-        },
-        {
-          "label": "Change in E, per cent",
-          "value": "changes[view == \"E\", percent]",
-          "needs": "a table `changes` with the columns `view` and `percent`",
-          "expected": -14.95008534,
-          "tolerance": 0.06,
-          "slips": [
-            {
-              "value": -0.14950085,
-              "feedback": "This is the change as a share. Multiply it by 100."
-            },
-            {
-              "value": 85.04991466,
-              "feedback": "This is the second value in per cent of the first. Subtract 100 to get the change."
-            },
-            {
-              "value": -17.57801336,
-              "feedback": "The difference was divided by the second value. The press release compares with the first round."
-            },
-            {
-              "value": 14.95008534,
-              "feedback": "This is the size of the fall. Compare the second round with the first, so that the sign shows the direction: 100 * (second / first - 1)."
-            },
-            {
-              "value": 0,
-              "feedback": "Both rounds have the same value. This happens if the blank contains the names C, C_nonsmokers and E, because R then takes the objects of the first task. Write the formulas with the columns GC and mean."
-            }
-          ]
-        },
-        {
-          "label": "Difference in E",
-          "value": "changes[view == \"E\", difference]",
-          "needs": "a table `changes` with the columns `view` and `difference`",
+          "label": "Change in E",
+          "value": "coef(change)[[\"E\"]]",
+          "needs": "the result `change` of withReplicates()",
           "expected": 0.0261146,
           "tolerance": 0.0005,
           "slips": [
@@ -263,18 +184,159 @@
               "feedback": "This is the first round minus the second. Take the second round minus the first, so that the sign shows the direction of the change."
             },
             {
-              "value": 0,
-              "feedback": "Both rounds have the same value. This happens if the blank contains the names C, C_nonsmokers and E, because R then takes the objects of the first task. Write the formulas with the columns GC and mean."
+              "value": -0.14856399,
+              "feedback": "This is E in the second round alone. Subtract the index of the first round."
+            },
+            {
+              "value": -0.17467859,
+              "feedback": "This is E in the first round alone. The change is the second round minus the first."
+            }
+          ]
+        },
+        {
+          "label": "Change in C of the non-smokers",
+          "value": "coef(change)[[\"C_nonsmokers\"]]",
+          "needs": "the result `change` of withReplicates()",
+          "expected": -0.00966928,
+          "tolerance": 0.0003
+        },
+        {
+          "label": "Upper limit of the interval for E",
+          "value": "change_interval[\"E\", 2]",
+          "needs": "the table `change_interval`",
+          "expected": 0.08777302,
+          "tolerance": 0.001
+        },
+        {
+          "label": "Change in E, per cent",
+          "value": "percent[[\"E\"]]",
+          "needs": "a vector `percent` with the names of the three views",
+          "expected": -14.95008534,
+          "tolerance": 0.06,
+          "slips": [
+            {
+              "value": -0.14950085,
+              "feedback": "This is the change as a share. Multiply it by 100."
+            },
+            {
+              "value": -17.57801336,
+              "feedback": "The change was divided by the second round. The press release compares with the first round."
+            },
+            {
+              "value": 14.95008534,
+              "feedback": "This is the size of the change. Divide by the value of the first round with its sign. Both are negative, so inequality has become smaller."
+            },
+            {
+              "value": 85.04991466,
+              "feedback": "This is the second round in per cent of the first. Subtract 100 to get the change."
             }
           ]
         }
       ],
-      "explanation": "E is 15 per cent smaller in the second round, and C of the non-smokers 18 per cent. E is negative, so its difference of 0.026 is positive: it has moved towards zero. C of the smokers is almost the same in both rounds, -0.229 and -0.230. E and the index of the non-smokers follow the share of smokers, which was 19 per cent in the first sample and 16 per cent in the second. All three intervals include zero: -0.092 to 0.090 for C, -0.029 to 0.010 for the non-smokers and -0.036 to 0.088 for E. The survey is too small to say whether inequality among women fell, rose or stayed as it was, and similar values of C are no proof that nothing changed. The question below the task asks what follows for the press release.",
+      "explanation": "E is 15 per cent smaller in the second round, and C of the non-smokers 18 per cent. E is negative, so its change of 0.026 is positive: it has moved towards zero. C of the smokers is almost the same in both rounds, −0.229 and −0.230. E and the index of the non-smokers follow the share of smokers, which was 19 per cent in the first sample and 16 per cent in the second.\n\nAll three intervals include zero: −0.092 to 0.090 for C, −0.029 to 0.010 for the non-smokers and −0.036 to 0.088 for E. The survey is too small to say whether inequality among women fell, rose or stayed as it was. The question below the task asks what follows for the press release.",
       "claims": [
         "C9",
         "C12",
         "C15",
         "C55"
+      ]
+    },
+    {
+      "chunk": "two-countries",
+      "title": "Two countries, without a template",
+      "goal": "G4",
+      "hints": [
+        "Each country has five groups of equal size. Which ranks do they have, and which position weights follow from them?",
+        "The generalised index is the average of value times position weight. mean() with by = country gives one row per country.",
+        "The shares are in per cent. All others make up 100 minus the mean, and E is 4 times GC divided by 100."
+      ],
+      "checks": [
+        {
+          "label": "C for the Netherlands",
+          "value": "countries[country == \"Netherlands\", C]",
+          "needs": "a table `countries` with the columns `country` and `C`",
+          "expected": -0.31333333,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.31333333,
+              "feedback": "The size is right. The first fifth has the lowest incomes, so its weight has to be negative, and C becomes negative."
+            },
+            {
+              "value": -0.11333333,
+              "feedback": "The rank is the end of each fifth. The middle is (fifth - 0.5) / 5."
+            },
+            {
+              "value": -0.15666667,
+              "feedback": "The weight was rank minus one half. The position weight is twice as large: 2 * rank - 1."
+            },
+            {
+              "value": -1.56666667,
+              "feedback": "The five products were added up. Divide by the number of groups, or use mean() in place of sum()."
+            }
+          ]
+        },
+        {
+          "label": "C of the others for Germany",
+          "value": "countries[country == \"Germany\", C_others]",
+          "needs": "a table `countries` with the columns `country` and `C_others`",
+          "expected": 0.03393178,
+          "tolerance": 0.0002,
+          "slips": [
+            {
+              "value": -0.03393178,
+              "feedback": "The size is right. If bad health is concentrated among poorer people, better health is concentrated among richer people, so the sign has to change."
+            },
+            {
+              "value": -0.30607287,
+              "feedback": "The mean is in per cent here. All others make up 100 - mean."
+            },
+            {
+              "value": 0.27794118,
+              "feedback": "Only the sign was changed. Divide GC by the share of the others, 100 - mean."
+            }
+          ]
+        },
+        {
+          "label": "E for Germany",
+          "value": "countries[country == \"Germany\", E]",
+          "needs": "a table `countries` with the columns `country` and `E`",
+          "expected": -0.12096,
+          "tolerance": 0.0003,
+          "slips": [
+            {
+              "value": -12.096,
+              "feedback": "The outcome is in per cent, so its scale is 100 wide. Divide by 100."
+            },
+            {
+              "value": -1.11176471,
+              "feedback": "This is four times C. The Erreygers index is four times the generalised index."
+            },
+            {
+              "value": -0.03024,
+              "feedback": "This is the generalised index as a share. The Erreygers index is four times as large."
+            }
+          ]
+        },
+        {
+          "label": "E for the Netherlands",
+          "value": "countries[country == \"Netherlands\", E]",
+          "needs": "a table `countries` with the columns `country` and `E`",
+          "expected": -0.0752,
+          "tolerance": 0.0003,
+          "slips": [
+            {
+              "value": -7.52,
+              "feedback": "The outcome is in per cent, so its scale is 100 wide. Divide by 100."
+            }
+          ]
+        }
+      ],
+      "explanation": "Among the people in bad health, the concentration is stronger in the Netherlands, −0.313 against −0.278. In points and among all others, inequality is larger in Germany: E is −0.121 against −0.075, and C of the others 0.034 against 0.020. The mean decides again: bad health is almost twice as frequent in Germany. The two relative views disagree, so a report has to name its view.\n\nLook at the other seven countries as well, for example with `countries[order(E)]`. Between the poorest and the richest fifth lie 15.6 points in Germany, 9.0 in the Netherlands and 3.0 in Italy.",
+      "claims": [
+        "C80",
+        "C12",
+        "C15"
       ]
     }
   ]

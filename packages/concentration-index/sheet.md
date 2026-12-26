@@ -12,7 +12,7 @@ One number, in general [between −1 and 1]{C11}: [negative if the outcome is co
 
 ## Another method
 
-[A difference or a ratio compares only two groups. Groups without a natural order, such as regions, need other measures.]{C59}
+[A difference or a ratio compares only two groups. Groups without a natural order, such as regions, need other measures.]{C59} [The slope index reads the same gradient in points.]{C79} [Many reports rank from the top there, and the sign turns round.]{C82}
 
 ## Formula
 
@@ -44,9 +44,8 @@ C <- GC / mu
 versions <- c(mean = mu, GC = GC, C = C, others = -GC / (1 - mu), E = 4 * GC,
   W = C / (1 - mu))
 versions
-# Intervals for a survey: jackknife in second_route.R of the practice, because
-# confint() of rineq ignores the sampled areas. ci() of rineq needs
-# rank_function = rank_gwt, so that equal incomes share one rank
+# Intervals for a survey: put these lines into a function f(w, data), then
+# withReplicates(as.svrepdesign(design), f) and confint() from survey
 ```
 
 ## Reading the result
@@ -62,7 +61,7 @@ Say what was counted, disease or good health. [To reach zero, 75 × |C| per cent
 
 ## In a paper
 
-We ranked adults by family income relative to the poverty line, with one rank for equal incomes. We ask who carries the burden, so we report the standard concentration index of smoking, a relative measure, with sample weights and without adjustment for age. We add the Erreygers index as an absolute measure, and the share of smokers overall and in each income fifth. The 95 per cent confidence intervals come from a jackknife over the sampled areas.
+We ranked adults by family income relative to the poverty line, with one rank for equal incomes. We ask who carries the burden, so we report the standard concentration index of smoking, a relative measure, with sample weights and without adjustment for age. We add the Erreygers index as an absolute measure, and the share of smokers overall and in each income fifth. The 95 per cent confidence intervals, also of differences, come from a jackknife over the sampled areas.
 
 ## References
 

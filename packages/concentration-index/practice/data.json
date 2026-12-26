@@ -38,6 +38,33 @@
           "description": "Sampled area within the stratum, for standard errors"
         }
       ]
+    },
+    {
+      "file": "data/eurostat_income.csv",
+      "title": "Eurostat, people aged 16 or older in bad or very bad health by income fifth, nine countries, 2024",
+      "source": "S21",
+      "licence": "Creative Commons Attribution 4.0 (CC BY 4.0). Source: Eurostat, dataset hlth_silc_10, doi 10.2908/HLTH_SILC_10, retrieved on 26 December 2026. The table was rearranged, and no value was changed.",
+      "retrieved": "2026-12-26",
+      "rows": 45,
+      "preparation": "Read from the dissemination interface of Eurostat: dataset hlth_silc_10 (self-perceived health by sex, age and income quintile), year 2024, both sexes, age 16 or over, level \"bad or very bad\", income quintiles 1 to 5 and total. The values were typed into one table with one row per country and fifth. No value of these countries carries a flag of Eurostat.",
+      "variables": [
+        {
+          "name": "country",
+          "description": "Name of the country"
+        },
+        {
+          "name": "fifth",
+          "description": "Income fifth, from 1 (lowest incomes) to 5 (highest incomes)"
+        },
+        {
+          "name": "bad_health",
+          "description": "Share of the people in this fifth who rate their health as bad or very bad, in per cent"
+        },
+        {
+          "name": "total",
+          "description": "Published share among all people of the country, in per cent"
+        }
+      ]
     }
   ]
 }

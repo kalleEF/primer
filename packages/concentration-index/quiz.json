@@ -411,6 +411,49 @@
       ]
     },
     {
+      "id": "Q18",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A survey measures how strongly smoking is concentrated among people with low incomes. The standard index is −0.22 in the north (95 per cent interval −0.28 to −0.16) and −0.12 in the south (−0.18 to −0.06). The difference, north minus south, is −0.10 (−0.18 to −0.02). A colleague writes: \"The two intervals overlap, so chance can explain the difference.\" What do you reply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The interval of the difference decides, and it does not contain zero",
+          "correct": true,
+          "feedback": "The question is about the difference, so its own interval gives the answer. Chance alone is a poor explanation for −0.10."
+        },
+        {
+          "id": "b",
+          "text": "You are right, because overlapping intervals mean that the values may be equal",
+          "correct": false,
+          "feedback": "Two intervals can overlap a little while the interval of the difference leaves out zero. Both at the ends of their intervals, and in opposite directions, is an unlikely case."
+        },
+        {
+          "id": "c",
+          "text": "The index in the north is almost twice as large, and this rules out chance",
+          "correct": false,
+          "feedback": "A large ratio can come from chance if the sample is small. Only an interval or a test takes the size of the sample into account."
+        },
+        {
+          "id": "d",
+          "text": "Each interval leaves out zero, so the north and the south differ",
+          "correct": false,
+          "feedback": "Each interval compares one region with no inequality at all. It says nothing about the distance between the two regions."
+        }
+      ],
+      "hints": [
+        "Which number is the colleague's claim about: the index in the north, the index in the south, or something else?",
+        "What would an interval have to contain so that chance remains a good explanation for a difference?"
+      ],
+      "explanation": "An interval of the difference answers the question directly. Comparing two intervals by eye is too strict: they can overlap although the difference is clear. The result holds for this view. Among the non-smokers or in points, the difference can have another size, so test the ranking there as well.",
+      "review": "explainer#summary",
+      "claims": [
+        "C12",
+        "C50"
+      ]
+    },
+    {
       "id": "Q10",
       "set": "core",
       "type": "text",
@@ -441,7 +484,7 @@
       "model_answer": "We use the standard index of the children without the check, because the aim is about those who miss out. This index stays the same if their share falls by the same percentage in every income group. Its largest possible size is 1 minus the share of children without the check. This is the coverage, which differs between the regions, so we report it as well. We test the ranking with the index of the children who had the check.",
       "hints": [
         "Who or what does the ministry care about: the children who benefit, the children who miss out, or the differences in percentage points along the ranking?",
-        "Which version stays the same under the change that you regard as neutral? The table in the section on views links each version to such a change.",
+        "Which version stays the same under the change that you regard as neutral? Three changes are common: equal points, equal percentages for the children with the check, and equal percentages for those without.",
         "A parallel case, on places in rehabilitation: \"We ask how a scarce service is shared, so we use the standard index of the people who receive it. It stays the same if places grow by the same percentage in every income group. Its largest size falls as more people are served, so we add their share, and we test the ranking with the Erreygers index.\""
       ],
       "explanation": "Several choices can be defended. The index of the children without the check looks at those who miss out. E looks at the differences in percentage points along the ranking. The index of the children with the check looks at how the benefit is shared, and W at how much of the possible inequality has occurred. What counts is that the text names the view, fits it to the aim, and tests the ranking.",

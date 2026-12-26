@@ -3,7 +3,9 @@ title: "The concentration index in practice"
 output: html_document
 ---
 
-Is smoking in the United States concentrated among people with low incomes, and more strongly among men or among women? Up to the report on women and men, this takes about 35 minutes. The last task adds 10 and can wait.
+Is smoking in the United States concentrated among people with low incomes, and more strongly among men or among women? And is bad health more unequal in Germany or in the Netherlands? The practice takes about 60 minutes. A good place for a break is before "How certain is the index?", after 35 minutes.
+
+The survey comes from the United States, because everybody may use its file with single persons. The last task turns to Europe with published numbers.
 
 Which steps lead from the values to C? Say them from memory. The survey adds missing answers, many people with the same income, and sample weights.
 
@@ -14,7 +16,7 @@ Which steps lead from the values to C? Say them from memory. The survey adds mis
 - `income_ratio`: [family income divided by the official poverty guideline, so 1 is the poverty line. Values of 5 and more were recorded as 5 to protect the participants.]{.C46}
 - `smoker`: 1 for current smokers, 0 for everyone else. [Current smokers have smoked at least 100 cigarettes in their life and smoke now, every day or on some days.]{.C47}
 - `sample_weight`: [the number of people in the population that this person stands for. The weights correct for groups that were sampled more often and for people who did not take part.]{.C48}
-- `sex` and `survey`, the round of the survey. `stratum` and `cluster` describe the sampling design and are needed for standard errors only.
+- `sex` and `survey`, the round of the survey. `stratum` and `cluster` describe the sampling design and are needed for intervals only.
 
 [The weighted sample stands for civilians who live outside institutions.]{.C48} Smoking is self-reported.
 
@@ -126,7 +128,7 @@ C <- GC / mean_smoking
 c(mean = mean_smoking, GC = GC, C = C)
 ```
 
-[C is −0.232, with a 95 per cent interval from −0.264 to −0.200.]{.C50} Smoking is concentrated among poorer adults, and chance is a poor explanation for this. By the rule of 75, about 17 per cent of smoking would have to move to the richer half. [Five groups of equal size would give −0.22]{.C76}, because groups hide differences. The interval respects the survey design. It comes from `second_route.R`, which "Save a copy for RStudio" includes.
+C is −0.232, so smoking is concentrated among poorer adults. By the rule of 75, about 17 per cent of smoking would have to move to the richer half. [Five groups of equal size would give −0.22]{.C76}, because groups hide differences. How certain the number is, you find out below.
 
 None of the values is adjusted for age, so C can also show differences between young and old. [Smoking falls from 25 per cent of adults in their twenties to 6 per cent of those aged 70 or older. Here, an adjustment changes C by less than 0.01.]{.C77}
 
@@ -218,6 +220,47 @@ points(0.2, poorest_fifth, pch = 19)
 
 The poorest fifth of adults include 34 per cent of all smokers. The table of groups showed something else: 35 per cent of the adults below the poverty line smoke. The curve stays above the diagonal, so no areas cancel out. Its last quarter is a straight line, because these adults share the value 5.
 
+## How certain is the index? {#intervals}
+
+[NHANES first draws areas and then people within them. Formulas for a simple random sample usually give standard errors that are too small]{.C54}, because people from the same area resemble each other. The sample contains 62 areas. How much does C depend on which areas were drawn?
+
+The **jackknife** answers this question. It leaves out one area, lets the other areas of the same stratum take over its weight, calculates C, and puts the area back. After 62 rounds, the spread of the 62 results leads to the standard error. [The package survey builds the 62 sets of weights and repeats a calculation with each of them.]{.C84}
+
+```{r intervals}
+# survey handles samples with strata, sampled areas and weights
+library(survey)
+
+# The design: sampled areas (clusters) within strata, and the weights. nest = TRUE says that the
+# numbers of the areas start again in every stratum. The sign ~ stands in front of column names.
+design <- svydesign(ids = ~cluster, strata = ~stratum, weights = ~sample_weight,
+  data = adults, nest = TRUE)
+
+# The jackknife: 62 new sets of weights, each without one area
+replicates <- as.svrepdesign(design)
+
+# The steps from above as a function. It takes weights and people, and returns three views.
+index <- function(w, data) {
+  # One row per income value. w > 0 leaves out the people of the area that is missing.
+  steps <- data.table(income = data$income_ratio, smoker = data$smoker, w = w)[w > 0,
+    .(w = sum(w), smokers = sum(w * smoker)), keyby = income]
+  steps[, rank := (cumsum(w) - w / 2) / sum(w)]
+
+  # Mean and generalised index, then the three views
+  mu <- steps[, sum(smokers) / sum(w)]
+  GC <- steps[, sum(smokers * (2 * rank - 1)) / sum(w)]
+  c(C = GC / mu, C_nonsmokers = -GC / (1 - mu), E = 4 * GC)
+}
+
+# Run the function with the full weights and with each of the 62 sets
+all_adults <- withReplicates(replicates, index)
+all_adults
+
+# 95 per cent intervals. degf() counts the degrees of freedom: 62 areas minus 29 strata.
+confint(all_adults, df = degf(design))
+```
+
+[C is −0.232, with a 95 per cent interval from −0.264 to −0.200.]{.C50} Zero lies far outside, so chance is a poor explanation for the concentration among poorer adults. [The package rineq offers intervals as well, but it ignores the areas. Its interval is narrower, −0.250 to −0.214.]{.C64}
+
 ## Tasks {#tasks}
 
 Compare women and men in three views: C of the smokers, C of the non-smokers, and E. Women are ranked among women, men among men. Will the three views agree?
@@ -242,39 +285,54 @@ by_sex[, `:=`(C = GC / mean, C_nonsmokers = -GC / (1 - mean), E = 4 * GC)]
 by_sex
 ```
 
+Is the difference between the sexes larger than chance alone would make it? [The interval of E runs from −0.258 to −0.184 for men and from −0.193 to −0.129 for women.]{.C85} The two overlap a little, and this does not answer the question. Calculate the difference in each of the 62 rounds, and you get its own interval.
+
+```{r men-and-women}
+# E of the men minus E of the women, and the same for both versions of C. men contains TRUE or
+# FALSE for each person, and !men turns it round.
+men_minus_women <- function(w, data) {
+  men <- data$sex == "male"
+  index(w[men], data[men, ]) - index(w[!men], data[!men, ])
+}
+
+difference <- withReplicates(replicates, men_minus_women)
+cbind(difference = coef(difference), confint(difference, df = degf(design)))
+```
+
+[For E, the difference is −0.060, with an interval from −0.097 to −0.023.]{.C56} Zero lies outside, although the intervals of both sexes overlap. So always look at the interval of the difference itself.
+
 ::: check
 Write a short report on women and men with the five points under "What a report needs" in the explainer.
 +++
-A possible answer: "In NHANES 2009 to 2012, 23 per cent of men aged 20 or older smoked (39 in the poorest fifth, 11 in the richest) and 18 per cent of women (30 and 8). We ranked each sex by family income, without adjustment for age. Neither curve crosses the diagonal: smoking is concentrated among poorer people. For planning, the number of people counts, so we take an absolute view. The Erreygers index is −0.221 for men and −0.161 for women, a difference of 0.060 (95 per cent interval 0.023 to 0.097). The standard index gives the same order, whether smokers or non-smokers are counted. For smokers, the interval of its difference includes zero."
+A possible answer: "In NHANES 2009 to 2012, 23 per cent of men aged 20 or older smoked (39 in the poorest fifth, 11 in the richest) and 18 per cent of women (30 and 8). We ranked each sex by family income, without adjustment for age. Neither curve crosses the diagonal: smoking is concentrated among poorer people. For planning, the number of people counts, so we take an absolute view. The Erreygers index is −0.221 for men and −0.161 for women, a difference of −0.060 (95 per cent interval −0.097 to −0.023). The standard index gives the same order, whether smokers or non-smokers are counted. For smokers, the interval of its difference includes zero."
+
+The shares of the poorest and the richest fifth come from the script for your own data below: run it unchanged.
 :::
 
-The draft of a press release says: "Among women, inequality in smoking fell by 15 per cent within two years." Test this sentence in all three views, and ask whether chance could explain the change. [People from the same area resemble each other, so formulas for a simple random sample usually give standard errors that are too small.]{.C54} [The code contains standard errors that respect the design.]{.C55}
+The draft of a press release says: "Among women, inequality in smoking fell by 15 per cent within two years." Test this sentence in all three views, and ask whether chance could explain the change.
 
 ```{r headline, exercise=TRUE, eval=FALSE}
-# Women in both rounds: the share of smokers, and C from the package
-rounds <- adults[sex == "female", .(
-  mean = sum(sample_weight * smoker) / sum(sample_weight),
-  C = ci(income_ratio, smoker, weights = sample_weight, type = "CI", method = "direct",
-    rank_function = rank_gwt)$concentration_index
-), keyby = survey]
+# The second round minus the first, among women. The function has the same form as above. Its last
+# line returns the result.
+second_minus_first <- function(w, data) {
+  first <- data$sex == "female" & data$survey == "2009-2010"
+  second <- data$sex == "female" & data$survey == "2011-2012"
+  ____
+}
 
-# The generalised index is C times the mean
-rounds[, GC := C * mean]
+# The change with its 95 per cent interval
+change <- withReplicates(replicates, second_minus_first)
+change_interval <- confint(change, df = degf(design))
+cbind(change = coef(change), change_interval)
 
-# Three rows per round, one for each view. The blank takes three formulas, separated by commas.
-views <- rounds[, .(view = c("C", "C_nonsmokers", "E"), value = c(____)), keyby = survey]
+# The three views in the first round, with the full weights
+women_first <- adults[sex == "female" & survey == "2009-2010"]
+first_round <- index(women_first$sample_weight, women_first)
+first_round
 
-# Within each view, value[1] is the first round and value[2] the second. Calculate the change in
-# per cent of the first round, and the second round minus the first.
-changes <- views[, .(percent = ____, difference = ____), keyby = view]
-
-# Half the width of a 95 per cent interval: the critical value of the t distribution times the
-# standard errors of the three differences, in the order C, C_nonsmokers, E (from
-# second_route.R). 62 sampled areas minus 29 strata leave 33 degrees of freedom.
-changes[, margin := qt(0.975, df = 33) * c(0.0445, 0.0095, 0.0303)]
-changes[, `:=`(lower = difference - margin, upper = difference + margin)]
-views
-changes
+# The change in per cent of the first round. R calculates with all three views at once.
+percent <- ____
+percent
 ```
 
 ::: check
@@ -283,34 +341,75 @@ Which view does the draft take without saying so? What do you answer the press o
 The 15 per cent come from E, so the draft takes the absolute view without saying so. A possible answer: "Smoking was concentrated among poorer women in both periods. The absolute difference and the index of not smoking point to a smaller inequality, the index of smoking to hardly any change. None of these changes can be told apart from chance."
 :::
 
+## Germany and the Netherlands {#countries}
+
+The file `eurostat_income.csv` holds a table of Eurostat for nine countries in 2024. [It shows how many people aged 16 or older rate their health as bad or very bad, by income fifth. The numbers come from the European survey EU-SILC.]{.C80} `fifth` runs from 1, the lowest incomes, to 5. `bad_health` is the share in per cent, and `total` the published value for everybody.
+
+Is bad health more unequal in Germany or in the Netherlands? Write the code yourself. The groups have the same size, so the ranks are those of the explainer.
+
+```{r two-countries, exercise=TRUE, eval=FALSE}
+# Nine countries, one row per country and income fifth
+health <- fread("data/eurostat_income.csv")
+
+# Build a table `countries` with one row per country and these columns:
+#   country   as in the file
+#   mean      average of the five shares, in per cent. Compare it with total.
+#   C         standard index of the people in bad health
+#   C_others  standard index of all others
+#   E         Erreygers index. The outcome is in per cent, so mind its width.
+____
+
+countries[country %in% c("Germany", "Netherlands")]
+```
+
+::: check
+Which country has the larger inequality? Answer in two or three sentences, as in a report. What do these numbers leave open?
++++
+A possible answer: "In 2024, 10.9 per cent of the people in Germany and 6.0 per cent in the Netherlands rated their health as bad or very bad. In both countries, bad health is concentrated among people with low incomes. The absolute inequality is larger in Germany (Erreygers index −0.121 against −0.075). Relative to those in bad health, the concentration is a little stronger in the Netherlands (−0.313 against −0.278)."
+
+The table has no intervals, so nobody can say from it whether chance explains the difference. [Culture can influence how people answer such a question, and a country with more older people has more people in bad health.]{.C83}
+:::
+
 ## Your own data {#own-data}
 
 The script repeats the analysis for any table with one row per person. It needs a ranking that rises from poor to rich, an outcome, a sample weight and a group. If you cut ordered answers into yes and no, test whether another cut changes your result.
 
-Before you report a result, compare the number of rows and the mean with a published source. Add intervals that fit your survey, with the pattern in `second_route.R`. The function `confint()` of rineq [knows nothing about sampled areas: here it gives −0.250 to −0.214, while the design leads to −0.264 to −0.200.]{.C64}
+Before you report a result, compare the number of rows and the mean with a published source. The script gives intervals with the jackknife if your file names strata and sampled areas, and with a bootstrap otherwise. The bootstrap draws people with replacement many times and calculates the index each time.
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.width=5, fig.height=5, fig.alt="One concentration curve per group and a thin grey diagonal of equal spread."}
-# Tables, and a second calculation as a check
+# Tables, samples with strata and areas, and a second calculation as a check
 library(data.table)
+library(survey)
 library(rineq)
 
-# Replace the file and the names of the columns by your own
+# Replace the file and the names of the columns by your own. Write NULL for a group, weights,
+# strata or clusters that your data do not have.
 my_file <- "data/nhanes.csv"
 my_income <- "income_ratio"
 my_outcome <- "smoker"
-my_weight <- "sample_weight"
 my_group <- "sex"
+my_weight <- "sample_weight"
+my_stratum <- "stratum"
+my_cluster <- "cluster"
 
 # TRUE for a yes/no outcome. Write FALSE for costs, visits or body weight. The script then gives C
 # and GC only, and GC can be compared in the same unit only.
 my_yes_no <- TRUE
 
-# Read the four columns and give them short names
-own <- fread(my_file, select = c(my_income, my_outcome, my_weight, my_group))
-setnames(own, c("income", "outcome", "weight", "group"))
+# Read the columns and give them short names. c() leaves out every NULL. A German file with decimal
+# commas needs dec = "," inside fread().
+own <- fread(my_file)
+my_columns <- c(income = my_income, outcome = my_outcome, group = my_group, weight = my_weight,
+  stratum = my_stratum, cluster = my_cluster)
+own <- own[, my_columns, with = FALSE]
+setnames(own, names(my_columns))
 
-# No weights or no groups? Delete my_weight and "weight", or my_group and "group", in the two
-# lines above. Then write own[, weight := 1] or own[, group := "all"] here.
+# Fill in what is missing: one group, the weight 1, one stratum, and everybody as a cluster of
+# their own (.I is the number of the row)
+if (is.null(my_group)) own[, group := "everybody"]
+if (is.null(my_weight)) own[, weight := 1]
+if (is.null(my_stratum)) own[, stratum := 1]
+if (is.null(my_cluster)) own[, cluster := .I]
 
 # People without an entry for the group count as missing
 own[group == "", group := NA]
@@ -318,8 +417,7 @@ own[group == "", group := NA]
 # The ranking has to consist of numbers, because R would sort labels by the alphabet. Turn labels
 # into rising numbers here, for example with
 # own[, income := fcase(income == "low", 1, income == "middle", 2, income == "high", 3)]
-# A German file with decimal commas needs dec = "," inside fread().
-stopifnot(is.numeric(own$income))
+stopifnot("The ranking has to consist of numbers" = is.numeric(own$income))
 
 # First the codes for missing answers. Many files write them as numbers, such as -1, 9 or 99. These
 # two lines show them. Turn them into NA, for example with own[income %in% c(-1, 99), income := NA]
@@ -333,33 +431,33 @@ if (my_yes_no) own[, .N, keyby = outcome] else range(own$outcome, na.rm = TRUE)
 # Then the direction. The ranking has to rise from poor to rich. Does your column rise with
 # deprivation instead? Then write own[, income := -income] here, after the codes are gone.
 
-# Weights as decimal numbers, because sums of large whole numbers can exceed the limit of R
+# Weights as decimal numbers, because sums of large whole numbers can exceed the limit of R. A
+# weight of zero means that a person stands for nobody.
 own[, weight := as.numeric(weight)]
-
-# Count the missing values, then keep the complete rows
-colSums(is.na(own))
-own <- na.omit(own)
-
-# A weight of zero means that a person stands for nobody. Without these rows, no group of people
-# with the same income has a total weight of zero, by which the script would divide.
 own <- own[weight > 0]
 
-# Two checks that stop the script. A yes/no outcome may contain 1 for yes and 0 for no only. C
-# divides by the mean, so every outcome needs a true zero and no negative values. Scores with a
-# lowest and a highest value need other formulas, which are outside this package.
-if (my_yes_no) stopifnot(own$outcome %in% c(0, 1))
-stopifnot(own$outcome >= 0)
+# Count the missing values and mark the complete rows
+colSums(is.na(own))
+own[, complete := complete.cases(own)]
+
+# Checks that stop the script. C divides by the mean, so every outcome needs a true zero and no
+# negative values. Scores with a lowest and a highest value need other formulas.
+limits <- own[complete == TRUE, .(lowest = min(outcome), highest = max(outcome)), by = group]
+if (my_yes_no) stopifnot("Only 0 and 1 are allowed" = own$outcome %in% c(0, 1, NA))
+stopifnot("Negative values are not allowed" = limits$lowest >= 0)
+stopifnot("In one group, nobody has the outcome" = limits$highest > 0)
+if (my_yes_no) stopifnot("In one group, everybody has the outcome" = limits$lowest < 1)
 
 # Share and rank of each income value within its group, and the average of the outcome
-ranks <- own[, .(weight_sum = sum(weight), average = sum(weight * outcome) / sum(weight)),
-  keyby = .(group, income)]
+ranks <- own[complete == TRUE, .(weight_sum = sum(weight),
+  average = sum(weight * outcome) / sum(weight)), keyby = .(group, income)]
 ranks[, share := weight_sum / sum(weight_sum), by = group]
 ranks[, rank := cumsum(share) - share / 2, by = group]
 
-# Average of the outcome along the ranking, for the table of a report. With more than ten income
-# values, the table shows fifths: ceiling() rounds up, so the rank 0.35 gives 1.75 and belongs to
-# the 2nd fifth. People with the same income stay together, so `people` can differ from 0.2. With
-# fewer values, such as levels of education, each value gets a row of its own.
+# The outcome along the ranking, for the table of a report. With more than ten income values, the
+# table shows fifths: ceiling() rounds up, so the rank 0.35 gives 1.75 and belongs to the 2nd
+# fifth. People with the same income stay together, so `people` can differ from 0.2. With fewer
+# values, such as levels of education, each value gets a row of its own.
 if (uniqueN(ranks$income) > 10) {
   ranks[, fifth := ceiling(5 * rank)]
   ranks[, .(people = sum(share), average = sum(share * average) / sum(share)),
@@ -368,46 +466,82 @@ if (uniqueN(ranks$income) > 10) {
   ranks[, .(group, income, people = share, average)]
 }
 
-# Mean, generalised index and standard index of each group
-result <- ranks[, .(mean = sum(share * average), GC = sum(share * average * (2 * rank - 1))),
-  keyby = group]
-result[, C := GC / mean]
+# Mean and indices from weights and people. C_without counts the people without the outcome.
+index <- function(w, data) {
+  steps <- data.table(income = data$income, outcome = data$outcome, w = w)[w > 0,
+    .(w = sum(w), y = sum(w * outcome)), keyby = income]
+  steps[, rank := (cumsum(w) - w / 2) / sum(w)]
 
-# The other versions are for yes/no outcomes only. C_without counts the people without the outcome.
-if (my_yes_no) {
-  result[, `:=`(C_without = -GC / (1 - mean), E = 4 * GC, W = C / (1 - mean))]
-
-  # If everybody in a group has the outcome, nobody is left to count, and 1 - mean is zero or a
-  # tiny rounding error. Both indices are missing then.
-  result[mean > 1 - 1e-9, `:=`(C_without = NA, W = NA)]
+  # Mean and generalised index first. A yes/no outcome gets the other versions as well.
+  mu <- steps[, sum(y) / sum(w)]
+  GC <- steps[, sum(y * (2 * rank - 1)) / sum(w)]
+  if (!my_yes_no) return(c(mean = mu, GC = GC, C = GC / mu))
+  c(mean = mu, GC = GC, C = GC / mu, C_without = -GC / (1 - mu), E = 4 * GC,
+    W = GC / (mu * (1 - mu)))
 }
-result
+
+# The design contains everybody, and subset() then selects the complete rows. A stratum with a
+# single area would stop the calculation. "adjust" compares it with the average of all strata.
+options(survey.lonely.psu = "adjust")
+everybody <- svydesign(ids = ~cluster, strata = ~stratum, weights = ~weight, data = own,
+  nest = TRUE)
+design <- subset(everybody, complete)
+
+# New sets of weights: the jackknife with sampled areas, 500 rounds of the bootstrap without.
+# set.seed() makes the random numbers of the bootstrap the same in every run.
+set.seed(1)
+replicates <- if (is.null(my_cluster)) {
+  as.svrepdesign(design, type = "bootstrap", replicates = 500)
+} else {
+  as.svrepdesign(design)
+}
+
+# All results with their 95 per cent intervals, one group after the other
+my_groups <- sort(unique(own[complete == TRUE, group]))
+for (one in my_groups) {
+  result <- withReplicates(replicates, function(w, data) {
+    index(w[data$group == one], data[data$group == one, ])
+  })
+  print(one)
+  print(cbind(estimate = coef(result), confint(result, df = degf(design))))
+}
+
+# The second group minus the first. For another pair, change the two numbers.
+if (length(my_groups) > 1) {
+  difference <- withReplicates(replicates, function(w, data) {
+    a <- data$group == my_groups[1]
+    b <- data$group == my_groups[2]
+    index(w[b], data[b, ]) - index(w[a], data[a, ])
+  })
+  # An interval without zero speaks against chance as the only explanation
+  print(paste(my_groups[2], "minus", my_groups[1]))
+  print(cbind(estimate = coef(difference), confint(difference, df = degf(design))))
+}
 
 # C from rineq has to give the same values
-own[, .(C_rineq = ci(income, outcome, weights = weight, method = "direct",
+own[complete == TRUE, .(C_rineq = ci(income, outcome, weights = weight, method = "direct",
   rank_function = rank_gwt)$concentration_index), keyby = group]
 
 # One curve per group. A curve that crosses the diagonal needs a closer look. The settings are
-# those of the plot above, and lty = i gives each group a line of its own type.
+# those of the plot above, and lty gives each group a line of its own type.
 # R has six line types, so draw at most six groups at once.
 # In the copy for RStudio, adapt the description of the plot (fig.alt) in the first line.
 par(pty = "s", mar = c(4.5, 4.5, 1, 1))
 plot(c(0, 1), c(0, 1), type = "l", col = "grey50", xaxs = "i", yaxs = "i",
   xlab = "Share of people, poorest first", ylab = "Share of the whole outcome")
-for (i in seq_len(nrow(result))) {
+for (i in seq_along(my_groups)) {
   # Cumulative shares of the people and of the outcome, starting at zero
-  one <- ranks[group == result$group[i]]
-  people_share <- c(0, cumsum(one$share))
-  outcome_share <- c(0, cumsum(one$share * one$average) / result$mean[i])
+  curve_of <- ranks[group == my_groups[i]]
+  people_share <- c(0, cumsum(curve_of$share))
+  outcome_share <- c(0, curve_of[, cumsum(share * average) / sum(share * average)])
   lines(people_share, outcome_share, lwd = 2, lty = i)
 }
 
 # The legend goes to the corner without curves: at the top if the curves run below the diagonal.
-# GC decides, because C is missing for a group in which nobody has the outcome.
 # It has one entry per group and one for the diagonal, each with the width (lwd), type (lty) and
 # colour (col) of its line. rep(2, 3) repeats the 2 three times.
-corner <- if (sum(result$GC) > 0) "topleft" else "bottomright"
-legend(corner, legend = c(as.character(result$group), "Equal spread"),
-  lwd = c(rep(2, nrow(result)), 1), lty = c(seq_len(nrow(result)), 1),
-  col = c(rep("black", nrow(result)), "grey50"))
+corner <- if (ranks[, sum(share * average * (2 * rank - 1))] > 0) "topleft" else "bottomright"
+legend(corner, legend = c(my_groups, "Equal spread"),
+  lwd = c(rep(2, length(my_groups)), 1), lty = c(seq_along(my_groups), 1),
+  col = c(rep("black", length(my_groups)), "grey50"))
 ```

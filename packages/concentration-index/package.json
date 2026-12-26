@@ -1,23 +1,22 @@
 {
   "format": "primer-package",
-  "format_version": 3,
+  "format_version": 4,
   "id": "concentration-index",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "title": "The concentration index",
   "subtitle": "One number for inequality along the income ranking, and what it means when the outcome is yes or no",
   "field": "Health economics and social epidemiology",
   "language": "en-GB",
   "created": "2026-12-24",
   "learner": {
-    "level": "rusty",
-    "note": "Knows the idea and has a solid foundation in statistics, but the details have faded. Wants to compute and interpret the index, choose a version for yes/no outcomes and spot value judgements in reports."
+    "note": "Knows what shares, means and confidence intervals are, and has read reports on health inequalities. Does not know the concentration index, or has forgotten how it works."
   },
   "minutes": {
-    "explainer": 23,
+    "explainer": 25,
     "toy": 14,
     "case": 17,
     "quiz": 25,
-    "practice": 45
+    "practice": 60
   },
   "goals": [
     {
@@ -34,7 +33,7 @@
     },
     {
       "id": "G4",
-      "text": "Identify the value judgement behind an inequality ranking and test whether the ranking depends on it"
+      "text": "Identify the value judgement behind an inequality ranking, and test whether the ranking depends on it or on chance"
     }
   ],
   "prerequisites": [
@@ -55,6 +54,10 @@
       "explanation": "A range around an estimate from a sample. If one drew many samples and calculated the range in the same way each time, about 95 of 100 ranges would contain the true value. If the interval of a difference includes zero, the data cannot tell the direction of the difference."
     },
     {
+      "term": "Survey with sampled areas",
+      "explanation": "Many surveys first draw areas, such as counties, and then people within them. The areas are often sorted into groups beforehand, called strata, and drawn separately in each one."
+    },
+    {
       "term": "R with data.table (for the practice)",
       "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar in short before it is needed."
     }
@@ -67,16 +70,15 @@
       "Generalised, Erreygers and Wagstaff versions, and the debate about them",
       "When the index is the right tool, and how to justify a version",
       "Reading an OECD report on access to care with a critical eye",
-      "Calculation from survey data in R, with sample weights, missing values and tied incomes"
+      "Calculation from survey data in R, with sample weights, missing values and tied incomes",
+      "Confidence intervals for an index and for the difference between two groups or years, with a jackknife",
+      "The relation to the slope index of inequality",
+      "An own comparison of two European countries with published numbers"
     ],
     "excludes": [
       {
         "topic": "Decomposition into contributing factors",
         "reason": "It adds regression models and assumptions of its own and deserves a separate hour."
-      },
-      {
-        "topic": "Calculating standard errors for complex survey designs",
-        "reason": "The report and the practice come with tests and intervals to interpret. Calculating them is a separate skill."
       },
       {
         "topic": "Adjustment for age and for health need",
@@ -99,8 +101,8 @@
       "relation": "next_step"
     },
     {
-      "title": "Standard errors for concentration indices in survey data",
-      "why": "Lets you calculate the intervals of the practice yourself and test differences between groups and years in any survey.",
+      "title": "Survey weights and complex designs",
+      "why": "Explains how strata, sampled areas and weights arise, and compares the jackknife of the practice with other ways to an interval.",
       "relation": "next_step"
     },
     {
@@ -126,6 +128,7 @@
     "Erreygers' four requirements were read in his free draft of 2006. The published abstract of 2009 names the same four. Wagstaff's articles of 2005 and 2009 were read as abstracts, his article of 2011 is known from quotations, and his reasoning comes from the handbook of 2008 and his commentary of 2015.",
     "The survey in the practice leaves out 7 per cent of the adults, mostly because their income is unknown. If all of them were ranked below or above everybody else, C would be −0.20, compared with −0.23. C could also lie further away: with the smokers among them at the bottom and the others at the top, it would be −0.31, and −0.09 the other way round.",
     "In the practice, a quarter of the adults share the highest income value and therefore one rank. If smoking falls with income within this group as well, the true size of C is a little larger, by about 0.005 for a fall of 10 points.",
-    "The first session takes about 79 minutes and the practice about 45, longer than the planned 60 and 30. The closed boxes of the explainer add about ten minutes and are optional. Good places to stop are before the quiz, after 54 minutes, and after the report on women and men, after 35 minutes of practice."
+    "The first session takes about 80 minutes and the practice about 60. The closed boxes of the explainer are optional. Good places to stop are before the quiz, after 56 minutes, and before the step on intervals, after 35 minutes of practice.",
+    "The comparison of Germany and the Netherlands rests on published shares with one decimal and without intervals. It shows how the views differ. It cannot say whether chance explains the difference between the countries."
   ]
 }
