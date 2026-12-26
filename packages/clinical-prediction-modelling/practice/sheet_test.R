@@ -22,7 +22,7 @@ step <- uniroot(gap, c(-3, 3), tol = 1e-10)$root
 updated <- plogis(qlogis(dt$risk) + step)
 
 # Net benefit from the numbers of true and false positives
-net <- function(risk) {
+benefit <- function(risk) {
   mean(risk >= 0.2 & cases) - mean(risk >= 0.2 & !cases) * 0.2 / 0.8
 }
 
@@ -30,7 +30,8 @@ net <- function(risk) {
 line <- coef(glm(outcome ~ log_odds, binomial, data = dt))
 error <- dt$outcome - plogis(line[[1]] + slope * dt$log_odds)
 results <- data.table(
-  quantity = c("C", "observed / expected", "slope: weighted errors", "before", "after"),
-  value = c(C, OE, mean(error * dt$log_odds), before, after),
-  expected = c(c_by_rank, mean(dt$outcome) / mean(dt$risk), 0, net(dt$risk), net(updated))
+  quantity = c("C", "observed / expected", "slope: weighted errors", names(net)),
+  value = c(C, OE, mean(error * dt$log_odds), net),
+  expected = c(c_by_rank, mean(dt$outcome) / mean(dt$risk), 0, benefit(dt$risk), benefit(1),
+    benefit(updated))
 )
