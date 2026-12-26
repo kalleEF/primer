@@ -348,6 +348,21 @@ class PracticeRun(unittest.TestCase):
                 found = check_practice.check_practice(folder, None)
                 self.assertEqual([line for line in found if "rmarkdown or Pandoc" not in line], [])
 
+    def test_a_table_is_not_printed_after_an_assignment(self) -> None:
+        # Packages such as Matrix bring a `print` of their own
+        code = 'suppressMessages(methods::setGeneric("print"))\npeople[, extra := 8128]\n'
+        with tempfile.TemporaryDirectory() as workspace:
+            folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "copy"))
+            path = folder / "practice" / "practice.Rmd"
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("mean_by_hand <- people[", text)
+            text = text.replace("mean_by_hand <- people[", code + "mean_by_hand <- people[", 1)
+            path.write_text(text, encoding="utf-8", newline="\n")
+            check_practice.check_practice(folder, Path(workspace) / "out")
+            printed = (Path(workspace) / "out" / "printed.txt").read_text(encoding="utf-8")
+        self.assertIn("02-mean-by-hand", printed)
+        self.assertNotIn("8128", printed)
+
     def test_an_error_in_a_step_is_reported(self) -> None:
         found = self.problems_after("practice.Rmd", "sum(visits) / .N", "sum(visit) / .N")
         self.assertIn("02-mean-by-hand: error: object 'visit' not found", found)
