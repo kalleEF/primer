@@ -38,7 +38,8 @@ local({
   folder <- commandArgs(trailingOnly = TRUE)[1]
   files <- sort(list.files(folder, pattern = "\\.R$", full.names = TRUE))
   notes <- file(file.path(folder, "notes.txt"), open = "w", encoding = "UTF-8")
-  source <- function(value) print(value)  # data.table stays silent after `:=` below this name
+  # data.table stays silent after `:=` below this name, if nothing stands between it and R's own print
+  source <- function(value) base::print(value)
   for (file in files) {
     name <- sub("\\.R$", "", basename(file))
     size <- as.numeric(readLines(file.path(folder, paste0(name, ".size"))))

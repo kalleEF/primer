@@ -97,6 +97,7 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .challenges .solved strong { color: var(--right); }
 /* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
 .challenges .comment { min-height: 3.1rem; }
+.challenges summary { width: fit-content; color: var(--ink-soft); cursor: pointer; }
 /* Only for screen readers */
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -182,12 +183,14 @@ const EXPERIMENTS = [
   },
 ];
 
-/* Two to three goals for the learner's own trials. `solved` decides, `comment` appears afterwards and names
-   the idea, `example` is one solution, which check_toy.py uses for a test. */
+/* Two to three goals for the learner's own trials. `solved` decides, `hint` opens on request and points to
+   the idea without the solution, `comment` appears afterwards and names the idea, `example` is one solution,
+   which check_toy.py uses for a test. */
 const CHALLENGES = [
   {
     text: "Bring the mean to 5 without changing the median.",
     solved: (state, values) => Math.abs(values.mean - 5) < 0.0005 && values.median === 2,
+    hint: "Which sum do three values with a mean of 5 have?",
     comment: "One value moves the mean, while the median stays with the middle value.",
     example: { largest: 12 },
   },
@@ -434,6 +437,7 @@ function drawTask() {
       element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
       element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
         element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          ...(challenge.hint && !solved[index] ? [element("details", {}, element("summary", {}, "Hint"), challenge.hint)] : []),
           element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
     );
   } else {
