@@ -635,6 +635,20 @@ class Review(unittest.TestCase):
         brief = (self.work / "round-2" / "method" / "brief.md").read_text(encoding="utf-8")
         self.assertIn(f"already filled in for {len(others)} statements", brief)
 
+    def test_a_reused_identifier_is_noticed(self) -> None:
+        self.start()
+        for reviewer in primer_format.REVIEWERS:
+            self.report(1, reviewer)
+        self.collect(1)
+        path = self.folder / "claims.json"
+        claims = primer_format.load_json(path)
+        name = claims["claims"][0]["id"]
+        claims["claims"][0]["text"] = "Something entirely different stands here now, on another topic."
+        primer_format.save_json(path, claims)
+        _, output = self.start()
+        self.assertIn("say something else than in the last round", output)
+        self.assertRegex(output, rf"  {name} \(.*explainer\.md")
+
     def test_a_new_reader_means_a_new_look_by_the_learner(self) -> None:
         self.start()
         for reviewer in primer_format.REVIEWERS:

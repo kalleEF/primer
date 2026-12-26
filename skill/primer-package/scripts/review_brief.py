@@ -34,6 +34,7 @@ import re
 import shutil
 import sys
 from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
 
 from primer_format import (
@@ -54,6 +55,7 @@ from review_report import form, rating_form, work_form
 
 BRIEFS = Path(__file__).resolve().parents[1] / "assets" / "review"
 SMALL_CHANGE = 0.1  # added and removed words, as a share of all words, for a look at the changes only
+SAME_STATEMENT = 0.4  # share of words that two versions of one statement have in common at least
 DATA = "practice/data/"  # tables would hide a change in the texts, or look like one
 
 ROLES = {
@@ -223,6 +225,25 @@ def neighbours(packages: Path, name: str) -> list[Path]:
 def described_learner(package: Path) -> str:
     """For whom the package is written."""
     return load_json(package / "package.json")["learner"]["note"]
+
+
+def reused_identifiers(before: Path, after: Path) -> Iterator[str]:
+    """Statements whose identifier now stands for something else, with the files that cite it. Such a
+    citation leads the learner to a wrong source, and no other check can see it."""
+    old, new = (
+        {claim["id"]: claim["text"] for claim in load_json(root / "claims.json")["claims"]}
+        for root in (before, after)
+    )
+    for name in sorted(old.keys() & new.keys(), key=lambda name: int(name[1:])):
+        words = [text.casefold().split() for text in (old[name], new[name])]
+        if difflib.SequenceMatcher(None, *words, autojunk=False).ratio() < SAME_STATEMENT:
+            files = [path for path in sorted(after.rglob("*")) if path.suffix in (".md", ".json", ".Rmd")]
+            cited = [
+                path.relative_to(after).as_posix()
+                for path in files
+                if path.name != "claims.json" and re.search(rf"\b{name}\b", text_of(path))
+            ]
+            yield f"{name} ({', '.join(cited) or 'not cited'})"
 
 
 def open_findings(package: Path, reviewer: str) -> list[dict]:
@@ -406,6 +427,11 @@ def main() -> int:
         if only:
             extent = f"changes in {', '.join(only)}"
         print(f"{reviewer} ({extent}): {round_ / reviewer / 'brief.md'}")
+    earlier = collected_rounds(options.workfolder)
+    if earlier and (changed := list(reused_identifiers(earlier[-1] / "content", round_ / "content"))):
+        print("These statements say something else than in the last round. Is it still the same statement?")
+        print("If not, give the new one a number of its own, because these files cite it:")
+        print("\n".join(f"  {entry}" for entry in changed))
     save_json(
         round_ / "round.json",
         {"content": content, "reviewers": reviewers, "changes_only": changes_only, "collected": False},

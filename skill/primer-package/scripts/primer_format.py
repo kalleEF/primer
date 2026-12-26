@@ -82,7 +82,7 @@ SHEET_SECTIONS = {
     "In a paper": 700,
     "References": 30,
 }
-SHEET_LINES, SHEET_LINE_LENGTH = 16, 80
+SHEET_LINES, SHEET_LINE_LENGTH = 20, 80
 SHEET_TEST = ["before", "after"]
 VERIFICATION_STEPS = ["identity", "support", "numbers", "quiz", "structure"]
 BLOCK_TYPES = {"formal", "example", "pitfall", "check", "skip"}
@@ -1704,10 +1704,10 @@ def check_practice(package: Package, report: Report) -> None:
     if sheet.title:  # a missing title is a problem of the header
         report.length(document, "title", sheet.title, 120)
     report.require(
-        350 <= text.words_main <= 1800,
+        350 <= text.words_main <= 2000,
         "word-count",
         document,
-        f"{text.words_main} words outside the code; allowed are 350 to 1800.",
+        f"{text.words_main} words outside the code; allowed are 350 to 2000.",
     )
 
     steps = sheet.steps

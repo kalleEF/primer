@@ -8,7 +8,7 @@ Draw a table of goals and types first. Every goal appears in at least two core q
 
 Ask yourself what a person does who has reached the goal, and let the learner do that: calculate from a new small table, choose a method for a described study and defend the choice, judge a sentence from a report. The verb of the goal decides. A question that only asks for a number tests no judgement. If the goal says "choose", the explainer has a rule for the choice, the toy example or the practice lets the learner choose, and the core set tests it.
 
-**The quiz stands on its own.** The learner may start with it, or come back to it after a year. Every question, option and hint can be understood without the other parts: it defines its symbols, brings its numbers, and never says "the explainer" or "as in the practice". Only `review` points to a section. `check_style.py` lists the places that break this rule.
+**The quiz stands on its own.** The learner may start with it, or come back to it after a year. Every question, option and hint can be understood without the other parts: it defines its symbols, writes out every abbreviation, brings its numbers with their units, and never says "the explainer" or "as in the practice". Only `review` points to a section. `check_style.py` lists the places that break this rule.
 
 Use new numbers and settings. A question that repeats a sentence of the explainer tests recognition, and the same calculation three times tests one skill once: vary the number of groups, their sizes and the direction. A prompt may show an image from `figures/`, for example a curve that the learner has to read.
 

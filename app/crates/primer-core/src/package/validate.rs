@@ -801,11 +801,11 @@ fn check_worksheet(practice: &Practice, report: &mut Report) {
         report.length(WORKSHEET, "title", &practice.worksheet.title, 120);
     }
     report.require(
-        (350..=1800).contains(&text.words.main),
+        (350..=2000).contains(&text.words.main),
         IssueCode::WordCount,
         WORKSHEET,
         format!(
-            "{} words outside the code; allowed are 350 to 1800.",
+            "{} words outside the code; allowed are 350 to 2000.",
             text.words.main
         ),
     );
@@ -1113,7 +1113,7 @@ const SHEET: &str = "sheet.md";
 const SHEET_TEST: &str = "practice/sheet_test.R";
 
 /// Largest number of R lines on a cheat sheet, and their longest length in characters.
-const SHEET_LINES: usize = 16;
+const SHEET_LINES: usize = 20;
 const SHEET_LINE_LENGTH: usize = 80;
 
 fn check_sheet(package: &Package, report: &mut Report) {

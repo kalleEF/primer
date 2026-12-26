@@ -120,7 +120,7 @@ A skip note stands directly below a second-level heading. It is one paragraph of
 
 | Field | Rule |
 | :-- | :-- |
-| `id` | `C1`, `C2`, … without duplicates |
+| `id` | `C1`, `C2`, … without duplicates. An identifier belongs to one statement for good: a new statement gets a new number, also if an old one has been removed. Other files cite the identifiers, and nobody would notice that they now point to something else. |
 | `text` | The statement in the package's own words, understandable on its own |
 | `kind` | `definition`, `fact`, `number`, `interpretation`, or `position`. A `position` is held by some experts and disputed by others. The text names who holds it. |
 | `support` | At least one source with a `locator` that leads to the exact place: page, section, equation or table |
@@ -231,7 +231,7 @@ output: html_document
 ---
 ```
 
-**Text.** The same dialect as in section 3, with three differences, so that Pandoc can read the file as well. A dot precedes each identifier of a statement (`[text]{.C3}`), `check` and `skip` are the only block types (written `::: check` and `::: skip`), and inline R code is not allowed. 350 to 1,800 words.
+**Text.** The same dialect as in section 3, with three differences, so that Pandoc can read the file as well. A dot precedes each identifier of a statement (`[text]{.C3}`), `check` and `skip` are the only block types (written `::: check` and `::: skip`), and inline R code is not allowed. 350 to 2,000 words.
 
 **Code.** Every chunk starts with a label in lower-case letters, digits and hyphens. There are three kinds:
 
@@ -317,7 +317,7 @@ Ten headings in this order, each with content:
 | `## You get` | The result with its scale or unit | 300 characters |
 | `## Another method` | When another method fits better, and which one | 400 characters |
 | `## Formula` | The formula with the meaning of every symbol | 900 characters |
-| `## In R` | One code block with the language `r` | 16 lines of 80 characters |
+| `## In R` | One code block with the language `r` | 20 lines of 80 characters |
 | `## Reading the result` | Sign, size and uncertainty | 700 characters |
 | `## Typical mistakes` | A list with two to five entries | 900 characters |
 | `## In a paper` | A model text for the methods section | 700 characters |
