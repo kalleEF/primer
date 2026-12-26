@@ -1346,15 +1346,20 @@ def check_texts(package: Package, report: Report) -> None:
         )
 
 
+def is_author(name: str) -> bool:
+    """Whether an entry names somebody. The application itself shortens long lists with "et al."."""
+    return bool(name.strip()) and not name.strip().lower().startswith("et al")
+
+
 def check_sources(sources: list[dict], report: Report) -> None:
     file = "sources.json"
     for source in sources:
         identifier = source["id"]
         report.require(
-            bool(source["authors"]) and all(author.strip() for author in source["authors"]),
+            bool(source["authors"]) and all(map(is_author, source["authors"])),
             "text-length",
             file,
-            f"{identifier} has no authors.",
+            f"{identifier} needs all authors by name.",
         )
         report.length(file, f"title of {identifier}", source["title"], 400)
         report.length(file, f"used_for of {identifier}", source["used_for"], 400)

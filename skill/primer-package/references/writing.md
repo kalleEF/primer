@@ -70,7 +70,7 @@ The app shows images from `figures/` across the full width of the text on a whit
 - **Question, You need, You get** stand side by side with the other methods of the area once its core is complete. Word them so that a reader can choose between methods: what the method answers, one row per what, which scale the result has.
 - **Another method** names the case in which this one is the wrong choice, and what to take then.
 - **Formula** with every symbol, or with the steps if the method is a procedure. A small table suits versions that are often confused.
-- **In R**: at most 16 lines that a colleague can paste. The first line says what the lines expect. Plain names such as `dt`, `outcome` and `weight` stand for the columns, and the last line prints the result. The lines cover the usual case and leave the rest to the script for own data.
+- **In R**: at most 16 lines that a colleague can paste, flat as in the practice and without functions of your own. The first line says what the lines expect. Plain names such as `dt`, `outcome` and `weight` stand for the columns, and the last line prints the result. The lines cover the usual case and leave the rest to the script for own data.
 - **Reading the result**: direction, size, and what has to hold before it may be called an effect.
 - **Typical mistakes**: the two to five that cost most, each with its consequence or the way out.
 - **In a paper**: the sentences for a methods section, with the choices that a reader has to know. Take the study of the practice or of the real-world example, so that nothing is invented.

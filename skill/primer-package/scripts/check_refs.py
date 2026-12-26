@@ -323,7 +323,7 @@ def differences(source: dict, record: Record) -> list[str]:
         expected = plain(record.authors[0])
         if not any(same_family(name, expected) for name in (family_name(authors[0]), plain(authors[0]))):
             found.append(f"first author in the registry: {record.authors[0]}")
-        if len(record.authors) != len(authors) and authors[-1] != "et al.":
+        if len(record.authors) != len(authors):
             found.append(f"{len(record.authors)} authors in the registry, {len(authors)} here")
 
     if record.years and source["year"] not in record.years:

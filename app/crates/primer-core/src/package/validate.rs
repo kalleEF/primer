@@ -316,19 +316,21 @@ fn check_texts(package: &Package, files: &FileMap, report: &mut Report) {
     check("case.md", &case, (450, 1100), 700);
 }
 
+/// Whether an entry names somebody. References shorten long lists with "et al" on their own.
+fn is_author(name: &str) -> bool {
+    let name = name.trim().to_lowercase();
+    !name.is_empty() && !name.starts_with("et al")
+}
+
 fn check_sources(sources: &[Source], report: &mut Report) {
     const FILE: &str = "sources.json";
     for source in sources {
         let id = &source.id;
         report.require(
-            !source.authors.is_empty()
-                && source
-                    .authors
-                    .iter()
-                    .all(|author| !author.trim().is_empty()),
+            !source.authors.is_empty() && source.authors.iter().all(|name| is_author(name)),
             IssueCode::TextLength,
             FILE,
-            format!("{id} has no authors."),
+            format!("{id} needs all authors by name."),
         );
         report.length(FILE, &format!("title of {id}"), &source.title, 400);
         report.length(FILE, &format!("used_for of {id}"), &source.used_for, 400);

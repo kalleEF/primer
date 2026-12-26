@@ -87,6 +87,7 @@
     {"name": "opposing positions from the same source", "expect": ["position-pair"], "edits": [{"file": "claims.json", "set": ["claims", 5, "support", 0, "source"], "value": "S2"}]},
     {"name": "a calculation without a note", "expect": ["computed-note"], "edits": [{"file": "claims.json", "unset": ["claims", 1, "note"]}]},
     {"name": "no methods paper", "expect": ["source-mix"], "edits": [{"file": "sources.json", "set": ["sources", 1, "type"], "value": "application"}]},
+    {"name": "a list of authors that is cut off", "expect": ["text-length"], "edits": [{"file": "sources.json", "set": ["sources", 0, "authors"], "value": ["Example A", "et al."]}]},
     {"name": "a source without address", "expect": ["source-address"], "edits": [{"file": "sources.json", "unset": ["sources", 2, "url"]}]},
     {"name": "a DOI with the resolver address", "expect": ["source-address"], "edits": [{"file": "sources.json", "set": ["sources", 0, "doi"], "value": "https://doi.org/10.1000/test.1"}]},
     {"name": "too few core questions", "expect": ["question-mix"], "edits": [{"file": "quiz.json", "set": ["questions", 7, "set"], "value": "refresh"}]},

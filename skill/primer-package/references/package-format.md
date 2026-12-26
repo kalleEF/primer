@@ -138,7 +138,7 @@ Learner and tutor can read every statement at any time. Therefore no statement c
 | `id` | `S1`, `S2`, … without duplicates |
 | `type` | `textbook`, `handbook`, `methods`, `teaching`, `application`, `policy`, `software` or `data` |
 | `key` | `true` if the package cannot do without the source: the original paper of a method that it teaches, unless a later text by the same author with the same reasoning was read in full, and every source that carries a definition, a position or an answer key |
-| `authors` | List in the form `O'Donnell O`. Organisations are written out. |
+| `authors` | List of all authors in the form `O'Donnell O`. Organisations are written out. The application shortens long lists itself. |
 | `year`, `title` | As in the registry |
 | `container`, `volume`, `issue`, `pages` | Journal or publisher and position; optional |
 | `doi`, `url` | At least one of the two. `doi` without the resolver address. |
