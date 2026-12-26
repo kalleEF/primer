@@ -65,7 +65,7 @@ pub fn instructions(package: &Package) -> String {
     let mut out = String::from(RULES);
     let _ = write!(
         out,
-        "\n# Package: {}\n\n{}\n\nField: {}. Version {}. Written for a learner whose level is: {}\n",
+        "\n# Package: {}\n\n{}\n\nField: {}. Version {}. Written for a learner with basic knowledge in the area: {}\n",
         manifest.title, manifest.subtitle, manifest.field, manifest.version, manifest.learner.note
     );
 

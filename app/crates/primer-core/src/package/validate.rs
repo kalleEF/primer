@@ -15,7 +15,7 @@ use crate::markdown::{
 use crate::practice::code::{
     Allowed, draws_a_plot, is_refused_package, safety_problems, style_problems,
 };
-use crate::practice::{Practice, StepKind, has_blank, sections};
+use crate::practice::{Practice, StepKind, has_blank, has_open_step, sections};
 use jiff::civil::Date;
 use regex::Regex;
 use std::collections::BTreeSet;
@@ -192,20 +192,20 @@ fn check_manifest(manifest: &Manifest, report: &mut Report) {
     let minutes = manifest.minutes;
     let each = [minutes.explainer, minutes.toy, minutes.case, minutes.quiz];
     report.require(
-        (40..=80).contains(&minutes.first_session()) && each.iter().all(|&part| part > 0),
+        (40..=100).contains(&minutes.first_session()) && each.iter().all(|&part| part > 0),
         IssueCode::Minutes,
         FILE,
         format!(
-            "The parts from the explainer to the quiz take {} minutes; 40 to 80 are allowed.",
+            "The parts from the explainer to the quiz take {} minutes; 40 to 100 are allowed.",
             minutes.first_session()
         ),
     );
     report.require(
-        (15..=45).contains(&minutes.practice),
+        (15..=75).contains(&minutes.practice),
         IssueCode::Minutes,
         FILE,
         format!(
-            "The practice takes {} minutes; 15 to 45 are allowed.",
+            "The practice takes {} minutes; 15 to 75 are allowed.",
             minutes.practice
         ),
     );
@@ -312,8 +312,17 @@ fn check_texts(package: &Package, files: &FileMap, report: &mut Report) {
             ),
         );
     };
-    check("explainer.md", &explainer, (900, 1800), 700);
-    check("case.md", &case, (450, 1100), 700);
+    check("explainer.md", &explainer, (900, 2200), 900);
+    check("case.md", &case, (450, 1300), 900);
+    report.require(
+        explainer.skips >= 2,
+        IssueCode::Skip,
+        "explainer.md",
+        format!(
+            "Sections with a skip note: {}. At least two are needed, so that a learner who knows a part can pass it.",
+            explainer.skips
+        ),
+    );
 }
 
 /// Whether an entry names somebody. References shorten long lists with "et al" on their own.
@@ -792,11 +801,11 @@ fn check_worksheet(practice: &Practice, report: &mut Report) {
         report.length(WORKSHEET, "title", &practice.worksheet.title, 120);
     }
     report.require(
-        (350..=1300).contains(&text.words.main),
+        (350..=1800).contains(&text.words.main),
         IssueCode::WordCount,
         WORKSHEET,
         format!(
-            "{} words outside the code; allowed are 350 to 1300.",
+            "{} words outside the code; allowed are 350 to 1800.",
             text.words.main
         ),
     );
@@ -819,6 +828,14 @@ fn check_worksheet(practice: &Practice, report: &mut Report) {
             count(StepKind::Task),
             count(StepKind::OwnData)
         ),
+    );
+    report.require(
+        steps
+            .iter()
+            .any(|step| step.kind == StepKind::Task && has_open_step(&step.code)),
+        IssueCode::PracticeMix,
+        WORKSHEET,
+        "One task leaves a whole step to the learner: a line with nothing but ____ stands for code without a template.",
     );
 }
 
@@ -1335,11 +1352,11 @@ fn check_briefing(text: &str, report: &mut Report) {
         .collect();
     let words = count_words(text);
     report.require(
-        headings == BRIEFING_SECTIONS && (350..=1500).contains(&words),
+        headings == BRIEFING_SECTIONS && (350..=1800).contains(&words),
         IssueCode::TutorBriefing,
         "tutor.md",
         format!(
-            "The briefing needs the sections {} in this order and 350 to 1500 words; it has {words}.",
+            "The briefing needs the sections {} in this order and 350 to 1800 words; it has {words}.",
             BRIEFING_SECTIONS.map(|section| section.trim_start_matches("## ")).join(", ")
         ),
     );

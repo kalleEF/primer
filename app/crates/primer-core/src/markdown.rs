@@ -90,6 +90,8 @@ pub struct Rendered {
     pub images: Vec<String>,
     /// Number of words.
     pub words: WordCount,
+    /// Number of notes that tell the reader when to skip a section.
+    pub skips: usize,
     /// Violations of the dialect.
     pub problems: Vec<Problem>,
 }
@@ -168,11 +170,23 @@ fn render_segments(
     passages: &mut usize,
     out: &mut Rendered,
 ) {
+    // The text directly above a block. A block in between ends it.
+    let mut above = String::new();
     for segment in split_blocks(source, out) {
         match segment {
             Segment::Text(text) => {
                 out.words.main += count_words(&text);
                 render_into(&text, Kind::Document, figure_address, passages, out);
+                above = text;
+            }
+            Segment::Block {
+                kind: BlockKind::Skip,
+                body,
+                ..
+            } => {
+                out.words.main += count_words(&body);
+                render_skip(&body, &above, out);
+                above.clear();
             }
             Segment::Block {
                 kind,
@@ -195,9 +209,44 @@ fn render_segments(
                     passages,
                     out,
                 );
+                above.clear();
             }
         }
     }
+}
+
+/// Renders the note that tells the reader when to skip a section. The window adds the way to the
+/// next section.
+fn render_skip(body: &str, above: &str, out: &mut Rendered) {
+    let text = body.trim();
+    let below_heading = above
+        .lines()
+        .rfind(|line| !line.trim().is_empty())
+        .is_some_and(|line| line.starts_with("## "));
+    if !below_heading {
+        out.problem(
+            IssueCode::Skip,
+            "A skip note stands directly below the heading of its section.",
+        );
+    }
+    if !text.starts_with(SKIP_START) || text.contains("\n\n") || text.chars().count() > SKIP_LIMIT {
+        out.problem(
+            IssueCode::Skip,
+            format!(
+                "A skip note is one paragraph of at most {SKIP_LIMIT} characters that starts with \"{SKIP_START}\"."
+            ),
+        );
+    }
+    out.skips += 1;
+    out.html.push_str(r#"<aside class="skip-note">"#);
+    render_into(
+        text,
+        Kind::Fragment,
+        &|path| path.to_owned(),
+        &mut 0,
+        out,
+    );
+    out.html.push_str("</aside>\n");
 }
 
 /// Renders a hint, an option, an explanation or similar.
@@ -294,7 +343,14 @@ enum BlockKind {
     Example,
     Pitfall,
     Check,
+    Skip,
 }
+
+/// How each skip note begins. The rest names an ability that the reader can check at once.
+const SKIP_START: &str = "Skip this section if you ";
+
+/// Longest skip note, in characters.
+const SKIP_LIMIT: usize = 240;
 
 enum Segment {
     Text(String),
@@ -390,16 +446,19 @@ fn open_block(rest: &str, out: &mut Rendered) -> OpenBlock {
         "example" => Some(BlockKind::Example),
         "pitfall" => Some(BlockKind::Pitfall),
         "check" => Some(BlockKind::Check),
+        "skip" => Some(BlockKind::Skip),
         _ => {
             out.problem(
                 IssueCode::Block,
-                format!("\"{name}\" is not a block type. Use formal, example, pitfall or check."),
+                format!(
+                    "\"{name}\" is not a block type. Use formal, example, pitfall, check or skip."
+                ),
             );
             None
         }
     };
     let title = title.trim().to_owned();
-    if title.is_empty() && !matches!(kind, None | Some(BlockKind::Check)) {
+    if title.is_empty() && !matches!(kind, None | Some(BlockKind::Check | BlockKind::Skip)) {
         out.problem(
             IssueCode::Block,
             format!("The block \"{name}\" needs a title."),
@@ -462,6 +521,7 @@ fn render_block(
             r#"<section class="block check"><h3>Check yourself</h3><div class="block-body">"#
                 .to_owned()
         }
+        BlockKind::Skip => unreachable!("skip notes have a function of their own"),
     };
     out.html.push_str(&start);
     render_into(body, Kind::Document, figure_address, passages, out);
@@ -1296,6 +1356,32 @@ mod tests {
         assert_eq!(
             codes(&document(":::formal A\nx\n:::example B\ny\n:::\n")),
             [IssueCode::Block]
+        );
+    }
+
+    #[test]
+    fn a_skip_note_stands_below_a_heading() {
+        let note = ":::skip\nSkip this section if you can calculate a mean.\n:::\n";
+        let out = document(&format!("## A {{#a}}\n\n{note}\nText.\n"));
+        assert_eq!(out.problems, []);
+        assert_eq!(out.skips, 1);
+        assert!(out.html.contains(
+            r#"<aside class="skip-note"><p>Skip this section if you can calculate a mean.</p>"#
+        ));
+
+        for wrong in [
+            format!("## A {{#a}}\n\nText.\n\n{note}"),
+            format!("## A {{#a}}\n\n:::pitfall T\nx\n:::\n\n{note}"),
+            "## A {#a}\n\n:::skip\nYou know this.\n:::\n".to_owned(),
+            "## A {#a}\n\n:::skip\nSkip this section if you can.\n\nOr not.\n:::\n".to_owned(),
+        ] {
+            assert_eq!(codes(&document(&wrong)), [IssueCode::Skip], "{wrong}");
+        }
+        assert_eq!(
+            codes(&document(
+                "## A {#a}\n\n:::skip\nSkip this section if you know [it]{C1}.\n:::\n"
+            )),
+            [IssueCode::Passage]
         );
     }
 

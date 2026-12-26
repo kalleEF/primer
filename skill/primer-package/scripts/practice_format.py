@@ -240,6 +240,11 @@ def read_sections(script: str) -> list[tuple[str, str]]:
 # ------------------------------------------------------------------------------------------------
 
 
+def has_open_step(code: str) -> bool:
+    """Whether a task leaves a whole step to the learner: a line with nothing but the blank."""
+    return any(line.strip() == BLANK for line in code.split("\n"))
+
+
 def draws_a_plot(code: str) -> bool:
     """Whether the code calls a function that starts a plot."""
     return PLOT.search(split_code(code)[0]) is not None

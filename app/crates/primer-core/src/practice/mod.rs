@@ -18,7 +18,7 @@ pub use session::{
     read_report,
 };
 pub use tasks::{Calculated, CheckResult, Judgement, judge};
-pub use workbook::{Attempt, Change, Workbook, has_blank};
+pub use workbook::{Attempt, Change, Workbook, has_blank, has_open_step};
 pub use worksheet::{Block, Step, StepKind, Worksheet, rewrite, sections};
 
 use crate::markdown::{Problem, Rendered, render_series};
@@ -105,7 +105,7 @@ impl Practice {
                 rendered.problems.push(Problem {
                     code: IssueCode::Block,
                     message: format!(
-                        "practice.Rmd can only contain blocks of the type check: {}",
+                        "practice.Rmd can only contain blocks of the types check and skip: {}",
                         &found[1]
                     ),
                 });

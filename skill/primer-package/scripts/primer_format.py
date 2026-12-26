@@ -1,4 +1,4 @@
-"""Rules of the Primer package format (version 3).
+"""Rules of the Primer package format (version 4).
 
 The module reads a package folder and checks it against `references/package-format.md`. The
 application contains the same rules in Rust. Both use the same problem codes, and the examples in
@@ -27,13 +27,14 @@ from practice_format import (
     Worksheet,
     code_problems,
     draws_a_plot,
+    has_open_step,
     read_sections,
     read_worksheet,
     safety_problems,
 )
 
-FORMAT_VERSION = 3
-SKILL_VERSION = "1.2.1"
+FORMAT_VERSION = 4
+SKILL_VERSION = "1.3.0"
 FILES = [
     "package.json",
     "explainer.md",
@@ -84,7 +85,10 @@ SHEET_SECTIONS = {
 SHEET_LINES, SHEET_LINE_LENGTH = 16, 80
 SHEET_TEST = ["before", "after"]
 VERIFICATION_STEPS = ["identity", "support", "numbers", "quiz", "structure"]
-BLOCK_TYPES = {"formal", "example", "pitfall", "check"}
+BLOCK_TYPES = {"formal", "example", "pitfall", "check", "skip"}
+
+# How each skip note begins, and its largest number of characters
+SKIP_START, SKIP_LIMIT = "Skip this section if you ", 240
 
 # Issues that only say that an important text is missing. Such a package is locked and otherwise fine.
 LOCK_CODES = {"missing-full-text"}
@@ -194,7 +198,7 @@ SCHEMAS: dict[str, object] = {
         "field": str,
         "language": str,
         "created": str,
-        "learner": {"level": OneOf(("new", "rusty", "experienced")), "note": str},
+        "learner": {"note": str},
         "minutes": {name: Whole() for name in PARTS},
         "goals": [{"id": str, "text": str}],
         "prerequisites": [{"term": str, "explanation": str}],
@@ -462,6 +466,7 @@ class Document:
     problems: list[tuple[str, str]] = field(default_factory=list)
     words_main: int = 0
     words_formal: int = 0
+    skips: int = 0  # notes that tell the reader when to skip a section
 
 
 def count_words(text: str) -> int:
@@ -479,13 +484,29 @@ def read_document(*sources: str) -> Document:
     """Reads `explainer.md` or `case.md`, or all texts between the code cells of a practice."""
     document = Document()
     for source in sources:
+        above = ""  # the text directly above a block; a block in between ends it
         for kind, text in split_blocks(source, document):
             if kind == "formal":
                 document.words_formal += count_words(text)
             else:
                 document.words_main += count_words(text)
-            read_text(text, document, fragment=False)
+            if kind == "skip":
+                check_skip(text.strip(), above, document)
+            read_text(text, document, fragment=kind == "skip")
+            above = "" if kind else text
     return document
+
+
+def check_skip(text: str, above: str, document: Document) -> None:
+    """Checks the note that tells the reader when to skip a section."""
+    document.skips += 1
+    lines = [line for line in above.split("\n") if line.strip()]
+    if not (lines and lines[-1].startswith("## ")):
+        message = "A skip note stands directly below the heading of its section."
+        document.problems.append(("skip", message))
+    if not text.startswith(SKIP_START) or "\n\n" in text or len(text) > SKIP_LIMIT:
+        message = f'A skip note is one paragraph of at most {SKIP_LIMIT} characters that starts with "{SKIP_START}".'
+        document.problems.append(("skip", message))
 
 
 def read_practice_text(sheet: Worksheet) -> Document:
@@ -496,7 +517,7 @@ def read_practice_text(sheet: Worksheet) -> Document:
             message = f"In practice.Rmd, a dot precedes each identifier, as in {{.C3}}: {found[0]}"
             document.problems.append(("passage", message))
         for found in OTHER_BLOCK.finditer(text):
-            message = f"practice.Rmd can only contain blocks of the type check: {found[1]}"
+            message = f"practice.Rmd can only contain blocks of the types check and skip: {found[1]}"
             document.problems.append(("block", message))
     for image in document.images:
         message = f"practice.Rmd cannot contain images; its code draws the plots: {image}"
@@ -586,8 +607,8 @@ def split_blocks(source: str, document: Document) -> list[tuple[str, str]]:
         nonlocal kind
         name, *title = rest.split(maxsplit=1)
         if name not in BLOCK_TYPES:
-            problem(f'"{name}" is not a block type. Use formal, example, pitfall or check.')
-        elif name != "check" and not title:
+            problem(f'"{name}" is not a block type. Use formal, example, pitfall, check or skip.')
+        elif name not in ("check", "skip") and not title:
             problem(f'The block "{name}" needs a title.')
         kind = name if name in BLOCK_TYPES else "unknown"
 
@@ -1274,16 +1295,16 @@ def check_manifest(manifest: dict, report: Report) -> None:
     practice = manifest["minutes"]["practice"]
     minutes = [value for part, value in manifest["minutes"].items() if part != "practice"]
     report.require(
-        40 <= sum(minutes) <= 80 and all(part > 0 for part in minutes),
+        40 <= sum(minutes) <= 100 and all(part > 0 for part in minutes),
         "minutes",
         file,
-        f"The parts from the explainer to the quiz take {sum(minutes)} minutes; 40 to 80 are allowed.",
+        f"The parts from the explainer to the quiz take {sum(minutes)} minutes; 40 to 100 are allowed.",
     )
     report.require(
-        15 <= practice <= 45,
+        15 <= practice <= 75,
         "minutes",
         file,
-        f"The practice takes {practice} minutes; 15 to 45 are allowed.",
+        f"The practice takes {practice} minutes; 15 to 75 are allowed.",
     )
     goals = manifest["goals"]
     report.require(
@@ -1330,20 +1351,27 @@ def check_unfinished(package: Package, report: Report) -> None:
 
 def check_texts(package: Package, report: Report) -> None:
     for file, document, low, high in [
-        ("explainer.md", package.explainer, 900, 1800),
-        ("case.md", package.case, 450, 1100),
+        ("explainer.md", package.explainer, 900, 2200),
+        ("case.md", package.case, 450, 1300),
     ]:
         for code, message in document.problems:
             report.add(code, file, message)
         for image in document.images:
             report.require(image in package.files, "image", file, f"The image {image} is missing.")
         report.require(
-            low <= document.words_main <= high and document.words_formal <= 700,
+            low <= document.words_main <= high and document.words_formal <= 900,
             "word-count",
             file,
             f"{document.words_main} words outside and {document.words_formal} inside formal blocks; "
-            f"allowed are {low} to {high} and at most 700.",
+            f"allowed are {low} to {high} and at most 900.",
         )
+    report.require(
+        package.explainer.skips >= 2,
+        "skip",
+        "explainer.md",
+        f"Sections with a skip note: {package.explainer.skips}. At least two are needed, so that a "
+        "learner who knows a part can pass it.",
+    )
 
 
 def is_author(name: str) -> bool:
@@ -1673,10 +1701,10 @@ def check_practice(package: Package, report: Report) -> None:
     if sheet.title:  # a missing title is a problem of the header
         report.length(document, "title", sheet.title, 120)
     report.require(
-        350 <= text.words_main <= 1300,
+        350 <= text.words_main <= 1800,
         "word-count",
         document,
-        f"{text.words_main} words outside the code; allowed are 350 to 1300.",
+        f"{text.words_main} words outside the code; allowed are 350 to 1800.",
     )
 
     steps = sheet.steps
@@ -1687,6 +1715,13 @@ def check_practice(package: Package, report: Report) -> None:
         document,
         f"Found {count[WORKED]} worked steps, {count[TASK]} tasks and {count[OWN_DATA]} steps for own "
         "data. Needed: at least 3, 2 to 5, and one at the end.",
+    )
+    report.require(
+        any(step.kind == TASK and has_open_step(step.code) for step in steps),
+        "practice-mix",
+        document,
+        f"One task leaves a whole step to the learner: a line with nothing but {BLANK} stands for code "
+        "without a template.",
     )
 
     packages = package.data[tasks_file]["packages"]
@@ -1984,10 +2019,10 @@ def check_briefing(text: str, report: Report) -> None:
     words = count_words(text)
     names = ", ".join(section.removeprefix("## ") for section in BRIEFING_SECTIONS)
     report.require(
-        headings == BRIEFING_SECTIONS and 350 <= words <= 1500,
+        headings == BRIEFING_SECTIONS and 350 <= words <= 1800,
         "tutor-briefing",
         "tutor.md",
-        f"The briefing needs the sections {names} in this order and 350 to 1500 words; it has {words}.",
+        f"The briefing needs the sections {names} in this order and 350 to 1800 words; it has {words}.",
     )
     for found in MARK_TYPO.finditer(text):
         report.require(

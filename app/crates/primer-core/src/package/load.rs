@@ -14,7 +14,7 @@ use std::fs;
 use std::path::Path;
 
 /// Version of the package format that this program reads.
-pub const FORMAT_VERSION: u32 = 3;
+pub const FORMAT_VERSION: u32 = 4;
 
 /// Files that every package contains.
 pub const FILES: [&str; 18] = [

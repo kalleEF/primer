@@ -250,6 +250,8 @@ issue_codes! {
     Formula => "formula",
     /// A block is written incorrectly.
     Block => "block",
+    /// A note on skipping a section is missing, stands in the wrong place or has the wrong form.
+    Skip => "skip",
     /// A link does not start with `https://`.
     Link => "link",
     /// An image is missing, has no description or lies outside `figures/`.

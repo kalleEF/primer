@@ -36,7 +36,7 @@ impl Part {
 pub struct Manifest {
     /// Always `primer-package`.
     pub format: String,
-    /// Always `3` in this version of the format.
+    /// Always `4` in this version of the format.
     pub format_version: u32,
     /// Identifier, equal to the folder name.
     pub id: String,
@@ -52,7 +52,7 @@ pub struct Manifest {
     pub language: String,
     /// Date of creation.
     pub created: String,
-    /// Prior knowledge the package was written for.
+    /// Who the package was written for.
     pub learner: Learner,
     /// Expected duration of each part.
     pub minutes: Minutes,
@@ -68,26 +68,13 @@ pub struct Manifest {
     pub open_points: Vec<String>,
 }
 
-/// Prior knowledge stated in the intake.
+/// The reader. All packages are written for the same one: somebody with basic knowledge in the area
+/// who does not know the method, or has forgotten it.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Learner {
-    /// Level of prior knowledge.
-    pub level: Level,
-    /// One sentence about the learner's starting point.
+    /// One sentence on what basic knowledge means for this topic.
     pub note: String,
-}
-
-/// Level of prior knowledge.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Level {
-    /// The concept is new.
-    New,
-    /// The idea is known, the details are not.
-    Rusty,
-    /// The concept has been used before.
-    Experienced,
 }
 
 /// Expected minutes for each part.

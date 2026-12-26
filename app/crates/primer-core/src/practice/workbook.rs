@@ -93,6 +93,11 @@ pub fn has_blank(code: &str) -> bool {
     code.contains(BLANK)
 }
 
+/// Whether a task leaves a whole step to the learner: a line with nothing but the blank.
+pub fn has_open_step(code: &str) -> bool {
+    code.lines().any(|line| line.trim() == BLANK)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -124,6 +129,7 @@ mod tests {
         book.write(&original, "x <- ____\n");
         assert!(book.code.is_empty());
         assert!(has_blank("x <- ____") && !has_blank("x__y <- 1"));
+        assert!(has_open_step("# Plan\n____\nx") && !has_open_step("x <- ____"));
     }
 
     #[test]
