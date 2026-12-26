@@ -4,7 +4,7 @@ How deprived is a place, and how does health differ between more and less depriv
 
 ## You need
 
-A published index for small areas, with data from before the outcome, and the home area of each person. [To explain health, take a purely socioeconomic index such as the GISD, and for the need for care one with more domains.]{C68}
+A published index, with data from before the outcome (same years for a description), and each person's home area: small areas as a proxy for people. [The authors of the GISD prefer socioeconomic indices to explain health, and wider ones for the need for care.]{C68}
 
 ## You get
 
@@ -27,8 +27,8 @@ $S_a$ is the score of area $a$, $D_{ad}$ its value in domain $d$, such as income
 ## In R
 
 ```r
-# dt: data.table, one row per area, nothing missing. High values of all
-# indicators mean deprivation. Turn others: dt[, low_income := -log(income)]
+# dt: data.table, one row per area (code: area), nothing missing. High values of
+# all indicators mean deprivation. Turn others: dt[, low_income := -log(income)]
 domains <- list(income = c("low_income", "debt"),
   work = c("unemployment", "low_earnings"))
 w <- c(income = 0.5, work = 0.5)
@@ -40,7 +40,7 @@ for (d in names(domains)) {
 }
 # Fifths of the areas (not of the people): 5 is the most deprived
 dt[, fifth := ceiling(5 * frank(score) / .N)]
-# Link own or published fifths to people. Codes of areas are text ("01001")
+# Link own or published fifths to people (columns: area as text, outcome)
 people[dt, on = "area", fifth := i.fifth]
 people[, .(people = .N, outcome = mean(outcome)), keyby = fifth]
 ```
