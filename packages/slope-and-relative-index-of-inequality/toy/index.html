@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slope and relative index of inequality: toy example</title>
+<style>
+/* ---------- Shell: colours and type of the Primer application ---------- */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --desk: #e4e9f0; --ink: #1b2c4f; --ink-soft: #51607c;
+  --rule: #c9d3e1; --rule-strong: #74829b;
+  --pen: #2446c8; --on-pen: #ffffff; --pen-soft: #e8edfb;
+  --mark: #2446c8; --other: #74829b;
+  --right: #1a7350; --right-soft: #e2f2ea;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20312b; --desk: #17251f; --ink: #eef3ed; --ink-soft: #b5c4bb;
+  --rule: #41574e; --rule-strong: #7d9488;
+  --pen: #a8c6ff; --on-pen: #17251f; --pen-soft: #2c4048;
+  --mark: #6e9bf5; --other: #7d9488;
+  --right: #86dab3; --right-soft: #264b3c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2px; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.5 "Segoe UI", "Fira Sans", system-ui, sans-serif;
+}
+[hidden] { display: none !important; }
+h2, h3, p, ol, fieldset { margin: 0; padding: 0; border: 0; }
+h2 { font-size: 1.15rem; line-height: 1.3; }
+h3 { font-size: 1rem; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; border-bottom: 1px solid var(--rule); }
+.tabs button {
+  padding: 0.4rem 0 0.5rem; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--ink-soft); cursor: pointer;
+}
+.tabs button[aria-selected="true"] { border-color: var(--pen); color: var(--ink); font-weight: 600; }
+.tabs .tried::after { content: " ✓"; color: var(--right); }
+
+.task { padding: 1.1rem 0 0.4rem; max-width: 46rem; min-height: 9.5rem; }
+.task p { margin-top: 0.35rem; }
+.task fieldset { margin-top: 0.8rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 0.7rem; }
+.choices label {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer;
+}
+.choices label:has(input:checked) { border-color: var(--pen); background: var(--pen-soft); }
+.choices input { accent-color: var(--pen); margin: 0; }
+.button {
+  padding: 0.45rem 0.95rem; border: 1px solid var(--rule-strong); border-radius: 6px;
+  background: var(--paper); cursor: pointer;
+}
+.button.primary { border-color: var(--pen); background: var(--pen); color: var(--on-pen); font-weight: 600; }
+.button:disabled { opacity: 0.5; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; }
+.soft { color: var(--ink-soft); }
+
+.figures { display: flex; flex-wrap: wrap; gap: 1.4rem 2.4rem; margin-top: 1rem; }
+.figures > div { flex: 1 1 19rem; min-width: 0; max-width: 27rem; }
+svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; overflow: visible; }
+svg text { fill: var(--ink-soft); font-size: 13px; }
+svg .strong { fill: var(--ink); font-weight: 600; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--rule-strong); stroke-width: 1; }
+
+.values { width: 100%; max-width: 56rem; margin-top: 1.3rem; border-collapse: collapse; }
+.values th, .values td { padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.values th { font-weight: 600; }
+.values thead th { color: var(--ink-soft); font-weight: 400; }
+.values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Names of cases may need two lines in a narrow window */
+.values thead .number { white-space: normal; }
+.key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
+.key.other { border: 2px solid var(--other); background: var(--paper); }
+.live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
+.live strong { font-size: 1.15rem; }
+
+.outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
+.outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
+.outcome:focus { outline: none; }
+.outcome p + p { margin-top: 0.5rem; }
+.challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
+.challenges .solved strong { color: var(--right); }
+/* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
+.challenges .comment { min-height: 3.1rem; }
+/* Only for screen readers */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Content: parts that only this example needs ---------- */
+.figures > div.wide { max-width: 40rem; }
+.bar { fill: var(--mark); opacity: 0.2; }
+.edge { stroke: var(--mark); stroke-width: 2; }
+.edge.other { stroke: var(--other); stroke-dasharray: 3 3; }
+.column { fill: transparent; cursor: ns-resize; touch-action: none; }
+.fit { fill: none; stroke: var(--mark); stroke-width: 3; }
+.fit.other { stroke: var(--other); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.middle { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.end { fill: var(--paper); stroke: var(--mark); stroke-width: 2.5; }
+.gap { stroke: var(--ink); stroke-width: 1.5; }
+.level { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 4 4; }
+.border { fill: var(--ink-soft); stroke: var(--paper); stroke-width: 1.5; }
+.grip { fill: transparent; cursor: ew-resize; touch-action: none; }
+svg .value { fill: var(--ink); font-weight: 600; }
+.inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem 0.8rem; margin-top: 0.6rem; }
+.inputs label { display: grid; align-content: end; gap: 0.15rem; color: var(--ink-soft); font-size: 0.9rem; }
+.inputs input { width: 100%; min-width: 0; }
+.inputs input[type="number"] { padding: 0.2rem 0.4rem; border: 1px solid var(--rule-strong); border-radius: 5px; background: var(--paper); }
+.inputs.borders { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.inputs input[type="range"] { accent-color: var(--pen); }
+.models { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin-top: 0.8rem; }
+.models label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+.models input { accent-color: var(--pen); margin: 0; }
+.group-title { margin-top: 0.9rem; font-weight: 600; font-size: 0.95rem; }
+@media (max-width: 40rem) { .values .meaning { display: none; } .values .number { width: auto; } }
+</style>
+</head>
+<body>
+
+<div class="tabs" role="tablist" aria-label="Experiments"></div>
+<div class="task" id="task" role="tabpanel"></div>
+
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div class="wide">
+    <h3 id="ranking-title">Smokers in four education groups, in per cent</h3>
+    <svg id="ranking" viewBox="0 0 430 300" role="img"></svg>
+    <div class="group-title">Smokers, per cent of the group</div>
+    <div class="inputs" id="shares"></div>
+    <div class="group-title">Borders between the groups, per cent of the people</div>
+    <div class="inputs borders" id="borders"></div>
+    <div class="models" role="radiogroup" aria-label="Model" id="models"></div>
+  </div>
+</div>
+<div class="actions" id="tools"></div>
+
+<!-- ---------- Shell: results for screen readers, and the table ---------- -->
+<p class="unseen" id="spoken" role="status"></p>
+<table class="values">
+  <thead><tr id="columns"></tr></thead>
+  <tbody id="values"></tbody>
+</table>
+
+<!-- ---------- Model: only the calculation. The R script contains the same steps. ---------- -->
+<script id="toy-model">
+globalThis.toyModel = {
+  // Four education groups from the highest (1) to the lowest (4): size in per cent of the population
+  // (n1 to n4, together 100) and smokers in per cent of the group (y1 to y4). `model` is "line" for
+  // a straight line and "log" for a model on a log scale.
+  defaults: { n1: 25, n2: 25, n3: 25, n4: 25, y1: 12, y2: 20, y3: 28, y4: 36, model: "line" },
+
+  compute(state) {
+    const sizes = [state.n1, state.n2, state.n3, state.n4];
+    const smoking = [state.y1, state.y2, state.y3, state.y4];
+    const total = sizes.reduce((sum, size) => sum + size, 0);
+    const shares = sizes.map((size) => size / total);
+
+    // Rank of a group: everyone in front plus half of the group itself
+    let front = 0;
+    const ranks = shares.map((share) => {
+      const rank = front + share / 2;
+      front += share;
+      return rank;
+    });
+
+    // Weighted sum over the four groups
+    const over = (term) => shares.reduce((sum, share, group) => sum + share * term(group), 0);
+    const mean = over((group) => smoking[group]);
+
+    // Straight line: weighted least squares. The mean of the ranks is 0.5.
+    const slope =
+      over((group) => (ranks[group] - 0.5) * (smoking[group] - mean)) /
+      over((group) => (ranks[group] - 0.5) ** 2);
+    let top = mean - slope / 2;
+    let bottom = mean + slope / 2;
+
+    // Log scale: smoking = exp(a + b * rank), the Poisson model for shares. Newton's method starts
+    // from a flat curve and improves a and b until they stand still.
+    if (state.model === "log") {
+      let a = Math.log(mean), b = 0;
+      for (let round = 0; round < 60; round++) {
+        const curve = ranks.map((rank) => Math.exp(a + b * rank));
+        const g0 = over((group) => smoking[group] - curve[group]);
+        const g1 = over((group) => (smoking[group] - curve[group]) * ranks[group]);
+        const h00 = over((group) => curve[group]);
+        const h01 = over((group) => curve[group] * ranks[group]);
+        const h11 = over((group) => curve[group] * ranks[group] ** 2);
+        const size = h00 * h11 - h01 ** 2;
+        a += (h11 * g0 - h01 * g1) / size;
+        b += (h00 * g1 - h01 * g0) / size;
+      }
+      top = Math.exp(a);
+      bottom = Math.exp(a + b);
+    }
+
+    return {
+      mean,
+      top,
+      bottom,
+      SII: bottom - top,
+      // 0 stands for "none": a ratio needs two positive ends
+      RII: top > 0 && bottom > 0 ? bottom / top : 0,
+      difference: smoking[3] - smoking[0],
+      ratio: smoking[3] / smoking[0],
+    };
+  },
+};
+</script>
+
+<!-- ---------- Content: experiments, figure and controls of this example ---------- -->
+<script>
+const GROUPS = ["A", "B", "C", "D"];
+const state4 = (sizes, smoking, model = "line") => ({
+  n1: sizes[0], n2: sizes[1], n3: sizes[2], n4: sizes[3],
+  y1: smoking[0], y2: smoking[1], y3: smoking[2], y4: smoking[3], model,
+});
+const EQUAL = [25, 25, 25, 25];
+
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "All adults stand in one line, from the highest education on the left (rank 0) to the lowest on the right (rank 1). Each bar is as wide as its group and as high as its share of smokers. The numbers are invented, and they are those of the explainer.",
+    "The line runs through the middles of the four groups. Its two ends give both indices: the slope index is their difference, the relative index their ratio. Drag a bar up or down, or drag a dot between two bars to change the sizes. The fields below do the same.",
+  ],
+};
+
+/* Each experiment asks for a prediction, changes the figure and then explains the result. */
+const EXPERIMENTS = [
+  {
+    title: "Four points less",
+    text: "A campaign lowers the share of smokers by 4 percentage points in every group: from 12, 20, 28 and 36 to 8, 16, 24 and 32 per cent.",
+    question: "What happens to the two indices?",
+    options: ["Both stay as they are", "The slope index stays, the relative index rises", "The slope index falls, the relative index stays", "Both fall"],
+    correct: 1,
+    button: "Start the campaign",
+    before: { now: state4(EQUAL, [12, 20, 28, 36]) },
+    after: { now: state4(EQUAL, [8, 16, 24, 32]), other: state4(EQUAL, [12, 20, 28, 36]), labels: ["After", "Before"] },
+    explanation: [
+      "The whole line moves down by 4 points, so the distance between its ends stays at 32.0 points. The relative index divides by the end at the top, and this end has fallen from 8.0 to 4.0 per cent. The ratio therefore rises from 5.00 to 9.00.",
+      "Equal gains in points are neutral for the slope index and unequal for the relative index. Equal gains in per cent would do the opposite.",
+    ],
+  },
+  {
+    title: "Another generation",
+    text: "In an older generation, 10, 20, 30 and 40 per cent of the people belong to the groups A to D. In a younger one, it is the other way round: 40, 30, 20 and 10 per cent. In both, 12, 20, 28 and 36 per cent of the groups smoke.",
+    question: "How do the indices of the younger generation compare with those of the older one?",
+    options: ["Both are the same", "Both are smaller", "The slope index is the same, the relative index is larger", "The slope index is smaller, the relative index is the same"],
+    correct: 2,
+    button: "Show the younger generation",
+    before: { now: state4([10, 20, 30, 40], [12, 20, 28, 36]), labels: ["Older"] },
+    after: { now: state4([40, 30, 20, 10], [12, 20, 28, 36]), other: state4([10, 20, 30, 40], [12, 20, 28, 36]), labels: ["Younger", "Older"] },
+    explanation: [
+      "No group smokes more or less. The slope index is 28.8 points in both generations, because the sizes are mirrored. More people now belong to the groups that smoke rarely, so the mean falls from 28.0 to 20.0 per cent and takes the line with it. The end at the top falls from 13.6 to 5.6, and the relative index doubles from 3.12 to 6.14.",
+      "With other sizes, the slope index changes as well, usually less. Compare the sizes of the groups before you compare two generations or two countries.",
+    ],
+  },
+  {
+    title: "Even or at one end",
+    text: "In country 1, smoking rises evenly from group to group: 12, 20, 28 and 36 per cent. In country 2, groups A, B and C have 12 per cent, and only group D has 36.",
+    still: "The figure shows country 1.",
+    question: "How large is the slope index of country 2, compared with 32.0 points in country 1?",
+    options: ["About a third of it", "About 90 per cent of it", "Larger"],
+    correct: 1,
+    button: "Show country 2",
+    before: { now: state4(EQUAL, [12, 20, 28, 36]), labels: ["Country 1"] },
+    after: { now: state4(EQUAL, [12, 12, 12, 36]), other: state4(EQUAL, [12, 20, 28, 36]), labels: ["Country 2", "Country 1"] },
+    explanation: [
+      "It is 28.8 points. The outer groups pull hardest on the line, and they are the same in both countries. The relative index is even larger, 9.00 against 5.00, because the mean and with it the end at the top is lower.",
+      "None of the numbers says where the gap lies. In country 2, help for group D would close it. In country 1, the same programme would leave a gap between A, B and C. This is why the values of the groups belong in every report.",
+    ],
+  },
+  {
+    title: "A rare outcome",
+    text: "Now the bars show a rare outcome: 1, 2, 4 and 9 per cent.",
+    still: "The line is not drawn yet.",
+    question: "Which share will the straight line give for the very top of the ranking?",
+    options: ["1 per cent, as in group A", "About 0.5 per cent", "Less than 0 per cent"],
+    correct: 2,
+    button: "Draw the line",
+    hide: ["top", "bottom", "SII", "RII"],
+    before: { now: state4(EQUAL, [1, 2, 4, 9]) },
+    after: { now: state4(EQUAL, [1, 2, 4, 9]) },
+    explanation: [
+      "The line ends at −1.2 per cent. No group can have such a share, and no ratio can be calculated from it. The slope index of 10.4 points still describes the tilt of the line, which misses the bend in the bars.",
+      "Choose \"Log scale\" under the figure. The curve stays above zero: 0.6 per cent at the top, 12.9 at the bottom, a relative index of 19.91. With such a small share at the top, real data would give a wide interval.",
+    ],
+  },
+];
+
+/* Goals for the learner's own trials. `solved` decides, `comment` names the idea, `example` is one solution. */
+const CHALLENGES = [
+  {
+    text: "With the straight line: a slope index above 36 points together with a relative index below 4.",
+    solved: (state, values) => state.model === "line" && values.SII > 36 && values.RII > 0 && values.RII < 4,
+    comment: "This happens if the outcome is frequent. When it becomes more frequent, the gap in points can grow while the ratio shrinks, the reverse of what is typical for a decline.",
+    example: state4(EQUAL, [30, 40, 50, 60]),
+  },
+  {
+    text: "A slope index of 0.0, although two groups differ by at least 10 points.",
+    solved: (state, values) => Math.abs(values.SII) < 0.05
+      && Math.max(state.y1, state.y2, state.y3, state.y4) - Math.min(state.y1, state.y2, state.y3, state.y4) >= 10,
+    comment: "If the middle of the ranking differs from both ends, the pulls on the line cancel. An index of zero says that nothing rises or falls along the ranking overall. It does not say that the groups are equal.",
+    example: state4(EQUAL, [20, 10, 10, 20]),
+  },
+  {
+    text: "Groups of equal size, 12 per cent in group A and 36 in group D as at the start, and with the straight line a slope index above 36.",
+    solved: (state, values) => state.model === "line" && [state.n1, state.n2, state.n3, state.n4].every((size) => size === 25)
+      && state.y1 === 12 && state.y4 === 36 && values.SII > 36,
+    comment: "The outer groups are the same as at the start, and the middle groups make the line steeper. Both indices use every group. A difference or ratio of the outer groups sees only two.",
+    example: state4(EQUAL, [12, 12, 36, 36]),
+  },
+];
+
+/* The state in words. A tick says with which state a challenge was solved. */
+const inWords = (state) => `${[state.y1, state.y2, state.y3, state.y4].map((value) => value.toFixed(0)).join(", ").replace(/, (\d+)$/, " and $1")} per cent`
+  + ([state.n1, state.n2, state.n3, state.n4].every((size) => size === 25) ? "" : ` in groups of ${[state.n1, state.n2, state.n3, state.n4].map((value) => value.toFixed(0)).join(", ").replace(/, (\d+)$/, " and $1")} per cent`);
+
+/* Formats of the table: per cent and points with one digit, ratios with two */
+const signed = (text) => text.replace(/^-(0\.0+)$/, "$1").replace("-", "−");
+const percent = (value) => `${signed(value.toFixed(1))}%`;
+const points = (value) => signed(value.toFixed(1));
+const ratio = (value) => (value > 0 ? value.toFixed(2) : "none");
+
+/* Rows of the table: key in the model, name, meaning, format */
+const ROWS = [
+  ["mean", "Mean", "Smokers in the whole population", percent],
+  ["top", "Top of the ranking", "Value of the model at rank 0", percent],
+  ["bottom", "Bottom of the ranking", "Value of the model at rank 1", percent],
+  ["SII", "Slope index", "Bottom minus top, in points", points],
+  ["RII", "Relative index", "Bottom ÷ top", ratio],
+  ["difference", "Difference D − A", "Outer groups only, in points", points],
+  ["ratio", "Ratio D ÷ A", "Outer groups only", ratio],
+];
+
+/* Keys of the rows that also stand above the figure */
+const LIVE = ["SII", "RII"];
+
+/* ---------- Figure ---------- */
+
+const PLOT = { left: 40, width: 310, top: 24, height: 214 };
+const BASE = PLOT.top + PLOT.height;
+let scale = { low: 0, high: 40 };
+const x = (rank) => PLOT.left + PLOT.width * rank;
+const y = (value) => BASE - (PLOT.height * (value - scale.low)) / (scale.high - scale.low);
+
+const sizesOf = (state) => [state.n1, state.n2, state.n3, state.n4];
+const smokingOf = (state) => [state.y1, state.y2, state.y3, state.y4];
+/* The three borders between the groups, in per cent of the people */
+const bordersOf = (state) => [state.n1, state.n1 + state.n2, state.n1 + state.n2 + state.n3];
+
+/* The scale fits all values on screen. It rests while the learner holds a bar, so that the bar stays
+   under the pointer. */
+function chooseScale(view) {
+  if (held) return;
+  const states = [view.now, ...(view.other ? [view.other] : [])];
+  const values = states.flatMap((state) => {
+    const { top, bottom } = toyModel.compute(state);
+    return secret("top") ? smokingOf(state) : [...smokingOf(state), top, bottom];
+  });
+  const high = [10, 20, 40, 60, 80, 100, 160].find((limit) => limit >= Math.max(...values)) ?? 160;
+  const low = Math.min(...values) < 0 ? -Math.ceil((-Math.min(...values) / high) * 5) * (high / 5) : 0;
+  scale = { low, high };
+}
+
+/* The model as a path. The curve of the log scale consists of many short pieces. */
+function fitted(state) {
+  const { top, bottom } = toyModel.compute(state);
+  if (state.model === "line") return `M${x(0)} ${y(top)}L${x(1)} ${y(bottom)}`;
+  return Array.from({ length: 41 }, (_, step) => `${step ? "L" : "M"}${x(step / 40)} ${y(top * (bottom / top) ** (step / 40))}`).join("");
+}
+
+function drawRanking(view) {
+  const { now, other } = view;
+  const results = toyModel.compute(now);
+  // Before the prediction of the last experiment, the line would give the answer away
+  const visible = !secret("top");
+  const parts = [];
+  const step = (scale.high <= 100 ? scale.high : 200) / (scale.high === 60 ? 6 : 4);
+  for (let tick = scale.low; tick <= scale.high + 1e-9; tick += scale.low < 0 ? scale.high / 5 : step) {
+    const value = Math.round(tick * 10) / 10;
+    parts.push(draw("line", { class: value === 0 ? "axis" : "grid", x1: x(0), x2: x(1), y1: y(value), y2: y(value) }));
+    parts.push(draw("text", { x: x(0) - 8, y: y(value) + 4, "text-anchor": "end" }, signed(`${value}`)));
+  }
+
+  // Bars as wide as the groups. The comparison appears as dashed upper edges.
+  const borders = [0, ...bordersOf(now), 100];
+  smokingOf(now).forEach((value, group) => {
+    const from = x(borders[group] / 100), to = x(borders[group + 1] / 100);
+    parts.push(draw("rect", { class: "bar", x: from + 1, y: y(value), width: Math.max(0, to - from - 2), height: Math.max(0, y(0) - y(value)) }));
+    parts.push(draw("line", { class: "edge", x1: from + 1, x2: to - 1, y1: y(value), y2: y(value) }));
+  });
+  if (other) {
+    const otherBorders = [0, ...bordersOf(other), 100];
+    smokingOf(other).forEach((value, group) => {
+      parts.push(draw("line", { class: "edge other", x1: x(otherBorders[group] / 100) + 1, x2: x(otherBorders[group + 1] / 100) - 1, y1: y(value), y2: y(value) }));
+    });
+    parts.push(draw("path", { class: "fit other", d: fitted(other) }));
+  }
+
+  if (visible) {
+    parts.push(draw("path", { class: "fit", d: fitted(now) }));
+    // The gap between both ends, at the right margin
+    const margin = x(1) + 12;
+    parts.push(draw("line", { class: "level", x1: x(0), x2: margin, y1: y(results.top), y2: y(results.top) }));
+    parts.push(draw("line", { class: "gap", x1: margin, x2: margin, y1: y(results.top), y2: y(results.bottom) }));
+    for (const end of [results.top, results.bottom]) parts.push(draw("line", { class: "gap", x1: margin - 4, x2: margin + 4, y1: y(end), y2: y(end) }));
+    const middle = (y(results.top) + y(results.bottom)) / 2;
+    parts.push(draw("text", { class: "strong", x: margin + 8, y: middle - 2 }, "SII"));
+    parts.push(draw("text", { class: "value", x: margin + 8, y: middle + 14 }, points(results.SII)));
+  }
+
+  // Middles of the groups with their values, and the names below the axis
+  smokingOf(now).forEach((value, group) => {
+    const middle = x((borders[group] + borders[group + 1]) / 200);
+    parts.push(draw("circle", { class: "middle", cx: middle, cy: y(value), r: 4.5 }));
+    // The value stands inside the bar, or above it if the bar is too low
+    const inside = y(0) - y(value) > 26;
+    parts.push(draw("text", { class: "value", x: middle, y: y(value) + (inside ? 19 : -9), "text-anchor": "middle" }, value.toFixed(0)));
+    parts.push(draw("text", { class: "strong", x: middle, y: BASE + 20, "text-anchor": "middle" }, GROUPS[group]));
+    if (sizesOf(now)[group] >= 9) parts.push(draw("text", { x: middle, y: BASE + 36, "text-anchor": "middle" }, `${sizesOf(now)[group].toFixed(0)}%`));
+  });
+  if (visible) for (const [rank, end] of [[0, results.top], [1, results.bottom]]) parts.push(draw("circle", { class: "end", cx: x(rank), cy: y(end), r: 5 }));
+  parts.push(draw("text", { x: x(0), y: BASE + 56 }, "Rank 0: highest education"));
+  parts.push(draw("text", { x: x(1), y: BASE + 56, "text-anchor": "end" }, "1: lowest"));
+
+  // Invisible areas for the pointer: bars up and down, dots between two bars to the left and right
+  GROUPS.forEach((name, group) => {
+    const column = draw("rect", { class: "column", x: x(borders[group] / 100), y: PLOT.top - 14, width: x(borders[group + 1] / 100) - x(borders[group] / 100), height: PLOT.height + 14 });
+    column.addEventListener("pointerdown", (event) => drag(event, (px, py) => setShare(group, scale.low + ((BASE - py) / PLOT.height) * (scale.high - scale.low))));
+    parts.push(column);
+  });
+  if (!locked()) bordersOf(now).forEach((border, index) => {
+    parts.push(draw("circle", { class: "border", cx: x(border / 100), cy: y(0), r: 5 }));
+    const grip = draw("circle", { class: "grip", cx: x(border / 100), cy: y(0), r: 13 });
+    grip.addEventListener("pointerdown", (event) => drag(event, (px) => setBorder(index, ((px - PLOT.left) / PLOT.width) * 100)));
+    parts.push(grip);
+  });
+
+  const svg = document.getElementById("ranking");
+  svg.replaceChildren(...parts);
+  const words = (state) => `groups of ${sizesOf(state).map((size) => size.toFixed(0)).join(", ")} per cent with ${smokingOf(state).map((value) => value.toFixed(0)).join(", ")} per cent smokers`;
+  svg.setAttribute("aria-label", `From the highest to the lowest education: ${words(now)}.`
+    + (visible ? ` The ${now.model === "line" ? "line" : "curve"} runs from ${percent(results.top)} at rank 0 to ${percent(results.bottom)} at rank 1.` : "")
+    + (other ? ` For comparison, ${view.labels[1]}: ${words(other)}.` : ""));
+}
+
+/* Follows the pointer in the units of the drawing until it is released */
+function drag(event, follow) {
+  if (locked()) return;
+  event.preventDefault();
+  const svg = document.getElementById("ranking");
+  const move = (pointer) => {
+    const box = svg.getBoundingClientRect();
+    follow(((pointer.clientX - box.left) / box.width) * 430, ((pointer.clientY - box.top) / box.height) * 300);
+  };
+  const stop = () => {
+    for (const name of ["pointerup", "pointercancel"]) removeEventListener(name, stop);
+    removeEventListener("pointermove", move);
+    setTimeout(refresh, 0); // the scale may adapt again
+  };
+  addEventListener("pointermove", move);
+  for (const name of ["pointerup", "pointercancel"]) addEventListener(name, stop);
+  move(event);
+}
+
+/* Whole numbers from 1 to 90 per cent. Without anybody who smokes, no ratio could be formed. */
+function setShare(group, value) {
+  change({ [`y${group + 1}`]: Math.round(Math.min(90, Math.max(1, value || 1))) });
+}
+
+/* Moves one border. Every group keeps at least 5 per cent of the people. */
+function setBorder(index, value) {
+  const borders = [0, ...bordersOf(now()), 100];
+  const place = Math.round(Math.min(borders[index + 2] - 5, Math.max(borders[index] + 5, value)));
+  change({ [`n${index + 1}`]: place - borders[index], [`n${index + 2}`]: borders[index + 2] - place });
+}
+
+/* ---------- Controls ---------- */
+
+function buildControls() {
+  const names = ["A, highest", "B", "C", "D, lowest"];
+  document.getElementById("shares").replaceChildren(...names.map((name, group) =>
+    element("label", {}, name, element("input", {
+      type: "number", min: 1, max: 90, step: 1, "data-group": group, "aria-label": `Smokers in group ${name}, per cent`,
+      onchange: (event) => setShare(group, Number(event.target.value)),
+    }))));
+  document.getElementById("borders").replaceChildren(...[0, 1, 2].map((index) =>
+    element("label", {}, element("span", {}, `${GROUPS[index]} | ${GROUPS[index + 1]}: `, element("output", { "data-border": index })), element("input", {
+      type: "range", min: 5, max: 95, step: 1, "data-border": index, "aria-label": `Border between groups ${GROUPS[index]} and ${GROUPS[index + 1]}, per cent of the people`,
+      oninput: (event) => setBorder(index, Number(event.target.value)),
+    }))));
+  document.getElementById("models").replaceChildren(
+    element("span", { style: "font-weight: 600" }, "Model:"),
+    ...[["line", "Straight line"], ["log", "Log scale"]].map(([value, name]) =>
+      element("label", {}, element("input", { type: "radio", name: "model", value, onchange: () => changeBoth({ model: value }) }), name)));
+  document.getElementById("tools").replaceChildren(
+    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
+  );
+}
+
+/* Draws one view and brings the controls up to date */
+function drawFigure(view) {
+  chooseScale(view);
+  drawRanking(view);
+  for (const input of document.querySelectorAll("#shares input")) {
+    input.value = Math.round(smokingOf(view.now)[Number(input.dataset.group)]);
+    input.disabled = locked();
+  }
+  for (const input of document.querySelectorAll("#borders input")) {
+    input.value = Math.round(bordersOf(view.now)[Number(input.dataset.border)]);
+    input.disabled = locked();
+  }
+  for (const output of document.querySelectorAll("#borders output")) output.textContent = bordersOf(view.now)[Number(output.dataset.border)].toFixed(0);
+  for (const input of document.querySelectorAll("#models input")) {
+    input.checked = input.value === view.now.model;
+    input.disabled = locked();
+  }
+  for (const button of document.querySelectorAll("#tools button")) button.hidden = locked();
+}
+</script>
+
+<!-- ---------- Shell: tabs, predictions, table, transition and messages. Keep as it is. ---------- -->
+<script>
+/* Creates an HTML element. Attributes starting with "on" become listeners. */
+function element(name, attributes = {}, ...children) {
+  const node = document.createElement(name);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value === true) node.setAttribute(key, "");
+    else if (value !== false && value !== null) node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+/* Creates an SVG element */
+function draw(name, attributes = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+const LAST = EXPERIMENTS.length + 1; // tab with the challenges
+let current = 0; // tab: 0 is the introduction
+let held = false; // true while the learner holds a bar or a slider
+let view = { now: { ...toyModel.defaults } }; // what the figure shows
+const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
+const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
+
+const now = () => view.now;
+/* The experiment on screen, or undefined in the introduction and the challenges */
+const experiment = () => EXPERIMENTS[current - 1];
+/* Before the first try of an experiment the controls rest, so that the prediction comes first */
+const locked = () => experiment() !== undefined && !progress[current - 1].tried;
+
+/* The learner moves a control. The figure then no longer shows the case that the experiment has named. */
+function change(part) {
+  view = { ...view, now: { ...view.now, ...part }, ...(view.labels ? { labels: ["Your setting", ...view.labels.slice(1)] } : {}) };
+  refresh();
+}
+
+/* The same for a control that decides how something is counted or shown. It changes the comparison as well,
+   and both keep their names. */
+function changeBoth(part) {
+  view = { ...view, now: { ...view.now, ...part }, ...(view.other ? { other: { ...view.other, ...part } } : {}) };
+  refresh();
+}
+
+/* Moves smoothly to another view. Only numbers are animated. */
+let movement = null;
+function show(target) {
+  const run = (movement = {});
+  const from = view.now, start = performance.now();
+  const texts = Object.keys(target.now).some((key) => typeof target.now[key] !== "number" && target.now[key] !== from[key]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || texts || document.hidden;
+  view = target;
+  if (still) return refresh();
+  const step = (time) => {
+    if (run !== movement) return;
+    const part = Math.min(1, Math.max(0, (time - start) / 600));
+    if (part === 1) return refresh();
+    const eased = part * part * (3 - 2 * part);
+    const between = Object.fromEntries(Object.entries(target.now).map(([key, value]) =>
+      [key, typeof value === "number" ? from[key] + (value - from[key]) * eased : value]));
+    drawFigure({ ...target, now: between });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Shows the view as it is and ends a movement */
+let pause = 0;
+function refresh() {
+  movement = null;
+  drawFigure(view);
+  drawLegend();
+  drawLive();
+  drawTable();
+  report();
+  clearTimeout(pause);
+  pause = setTimeout(rest, 1000);
+}
+
+/* A held control is not at rest: a tick would move the figure away under the pointer. Letting go
+   starts the second again. */
+addEventListener("pointerdown", () => { held = true; }, true);
+for (const end of ["pointerup", "pointercancel"]) {
+  addEventListener(end, () => {
+    held = false;
+    clearTimeout(pause);
+    pause = setTimeout(rest, 1000);
+  }, true);
+}
+
+/* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
+document.addEventListener("focusin", (event) => {
+  if (movement && event.target.matches("input")) refresh();
+});
+
+function number(value) {
+  return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";
+}
+
+/* Values that would give the answer away stay hidden until the learner has made a prediction */
+const secret = (key) => locked() && (experiment().hide ?? []).includes(key);
+
+/* Names what the figure shows. A second distribution is drawn as an outline. */
+function drawLegend() {
+  const legend = document.getElementById("legend");
+  const [first, second] = view.labels ?? [];
+  legend.hidden = !first;
+  legend.replaceChildren(
+    ...(view.other ? [element("span", {}, element("span", { class: "key other" }), second)] : []),
+    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), first ?? ""),
+  );
+}
+
+/* With a comparison, the results belong to one of two states, so its name stands in front of them */
+const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
+
+/* The main results stand above the figure, so that they can be watched while a control moves */
+function drawLive() {
+  const results = toyModel.compute(view.now);
+  document.getElementById("live").replaceChildren(
+    ...(view.other ? [element("span", {}, nameOfView())] : []),
+    ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+      element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
+  );
+}
+
+function drawTable() {
+  const [first, second] = view.labels ?? ["Value", ""];
+  const both = Boolean(view.other);
+  const results = toyModel.compute(view.now), others = both ? toyModel.compute(view.other) : {};
+  document.getElementById("columns").replaceChildren(
+    element("th", { scope: "col" }, "Quantity"),
+    ...(both ? [element("th", { scope: "col", class: "number" }, element("span", { class: "key other" }), second)] : []),
+    element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: "background: var(--mark)" })] : []), first),
+    element("th", { scope: "col", class: "meaning", style: "padding-left: 1.6rem" }, "Meaning"),
+  );
+  document.getElementById("values").replaceChildren(...ROWS.map(([key, name, meaning, format = number]) =>
+    element("tr", {},
+      element("th", { scope: "row" }, name),
+      ...(both ? [element("td", { class: "number" }, format(others[key]))] : []),
+      element("td", { class: "number" }, secret(key) ? "?" : format(results[key])),
+      element("td", { class: "meaning soft", style: "padding-left: 1.6rem" }, meaning),
+    ),
+  ));
+}
+
+function openTab(index) {
+  current = index;
+  drawTabs();
+  drawTask();
+  if (experiment()) show(progress[index - 1].tried ? experiment().after : experiment().before);
+  else show({ now: { ...toyModel.defaults } });
+}
+
+/* The button below the figure leads back to what the text above describes */
+function restart() {
+  show(experiment() ? experiment().after : { now: { ...toyModel.defaults } });
+}
+
+/* Opens a tab from a button. The keyboard goes on with the new tab. */
+function goTo(index) {
+  openTab(index);
+  document.querySelector('.tabs [aria-selected="true"]').focus();
+}
+
+function drawTabs() {
+  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((entry, index) => `${index + 1} ${entry.title}`), "Your turn"];
+  const done = (index) => (index === LAST ? solved.every(Boolean) : index > 0 && progress[index - 1].tried);
+  document.querySelector(".tabs").replaceChildren(...names.map((name, index) =>
+    element("button", {
+      type: "button", role: "tab", "aria-selected": String(index === current), "aria-controls": "task",
+      tabindex: index === current ? 0 : -1, class: done(index) ? "tried" : null,
+      onclick: () => openTab(index),
+      onkeydown: (event) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (move) goTo((index + move + names.length) % names.length);
+      },
+    }, name),
+  ));
+}
+
+function drawTask() {
+  const task = document.getElementById("task");
+  document.getElementById("restart").textContent = experiment() ? "Back to the experiment" : "Start values";
+  // Solved challenges are read out while the learner works on the figure
+  task.setAttribute("aria-live", current === LAST ? "polite" : "off");
+  if (current === 0) {
+    task.replaceChildren(
+      ...INTRODUCTION.text.map((text) => element("p", {}, text)),
+      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => goTo(1) }, "Go to the first experiment")),
+    );
+  } else if (current === LAST) {
+    task.replaceChildren(
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
+      element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
+        element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
+    );
+  } else {
+    task.replaceChildren(
+      element("p", {}, experiment().text),
+      progress[current - 1].tried ? outcome(experiment(), progress[current - 1]) : prediction(experiment(), progress[current - 1]),
+    );
+  }
+}
+
+/* Question and options. The button works as soon as an option is chosen. */
+function prediction(entry, state) {
+  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
+  return element("div", {},
+    // Says what the figure shows until then, if it is not the case that the text describes
+    ...(entry.still ? [element("p", {}, entry.still)] : []),
+    element("fieldset", {},
+      element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
+      element("div", { class: "choices" }, ...entry.options.map((option, index) =>
+        element("label", {}, element("input", {
+          type: "radio", name: `prediction-${current}`, checked: state.prediction === index,
+          onchange: () => { state.prediction = index; start.disabled = false; report(); },
+        }), option),
+      )),
+    ),
+    element("div", { class: "actions" }, start),
+  );
+}
+
+/* The answer takes the place of the question, so that it appears where the learner looks */
+function outcome(entry, state) {
+  const right = state.prediction === entry.correct;
+  return element("div", { id: "outcome", class: right ? "outcome" : "outcome missed", tabindex: -1 },
+    element("p", {}, element("strong", {}, `${entry.question} ${entry.options[entry.correct]}.`), right ? " You predicted this." : ` You predicted: ${entry.options[state.prediction]}.`),
+    ...entry.explanation.map((text) => element("p", {}, text)),
+    element("div", { class: "actions" }, element("button", { type: "button", class: "button", onclick: () => goTo(current + 1) }, current + 1 < LAST ? "Next experiment" : "Your turn")),
+  );
+}
+
+function tryIt() {
+  progress[current - 1].tried = true;
+  drawTabs();
+  drawTask();
+  document.getElementById("outcome").focus({ preventScroll: true });
+  show(experiment().after);
+}
+
+/* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
+   compared with the figure. A value on the way to another one therefore does not count. */
+function rest() {
+  if (held) return;
+  const results = toyModel.compute(view.now);
+  const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
+  document.getElementById("spoken").textContent = nameOfView()
+    + rows.map(([key, name, , format = number]) => `${name} ${format(results[key])}`).join(", ");
+  if (current !== LAST) return;
+  const found = CHALLENGES.map((challenge, index) => !solved[index] && challenge.solved(view.now, results));
+  if (!found.includes(true)) return;
+  found.forEach((reached, index) => { if (reached) solved[index] = inWords(view.now); });
+  drawTabs();
+  drawTask();
+  report();
+}
+
+/* Tells the application what the learner sees */
+function report() {
+  const entry = experiment(), state = progress[current - 1];
+  const numbers = solved.flatMap((done, index) => (done ? [index + 1] : []));
+  // Beside the controls, a line names the solved challenges, because their ticks may be out of sight
+  const beside = document.getElementById("solved") ?? document.getElementById("tools").appendChild(element("span", { id: "solved", class: "soft" }));
+  beside.textContent = current === LAST ? `Solved: ${numbers.join(", ") || "none yet"}` : "";
+  const note = entry
+    ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
+    : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
+  const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
+  if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
+  parent.postMessage(message, "*");
+  parent.postMessage({ source: "primer-toy", type: "height", height: document.body.offsetHeight + 8 }, "*");
+}
+
+addEventListener("message", (event) => {
+  if (event.data?.source === "primer" && event.data.type === "theme") document.documentElement.dataset.theme = event.data.theme;
+});
+addEventListener("resize", report);
+buildControls();
+openTab(0);
+</script>
+</body>
+</html>

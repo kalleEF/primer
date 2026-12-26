@@ -1,0 +1,113 @@
+{
+  "format": "primer-package",
+  "format_version": 3,
+  "id": "slope-and-relative-index-of-inequality",
+  "version": "1.0.0",
+  "title": "Slope and relative index of inequality",
+  "subtitle": "How far apart the top and the bottom of a social ranking are, in points and as a ratio, and how to read a trend",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-26",
+  "learner": {
+    "level": "rusty",
+    "note": "Knows linear and logistic regression, works with survey data in R, and wants to calculate, read and report both indices."
+  },
+  "minutes": {
+    "explainer": 25,
+    "toy": 20,
+    "case": 15,
+    "quiz": 20,
+    "practice": 45
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Calculate the ranks of social groups and the slope index, by hand and in R."
+    },
+    {
+      "id": "G2",
+      "text": "Tell the three definitions of the relative index apart, and choose a model that fits the outcome."
+    },
+    {
+      "id": "G3",
+      "text": "Interpret direction, size and unit of both indices, and say which patterns they hide."
+    },
+    {
+      "id": "G4",
+      "text": "Judge a trend or a comparison from the absolute and the relative view, and check whether the sizes of the groups explain it."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Percentage point",
+      "explanation": "The unit of a difference between two percentages. A rise from 20 to 30 per cent is 10 percentage points, or 50 per cent."
+    },
+    {
+      "term": "Regression line",
+      "explanation": "The straight line with the smallest squared distances to the points. Its slope says how much the outcome changes if the explanatory variable rises by 1."
+    },
+    {
+      "term": "Odds and odds ratio",
+      "explanation": "Odds divide a share by its rest: 20 per cent are odds of 0.2 ÷ 0.8 = 0.25. The odds ratio compares two odds. A logistic regression estimates it."
+    },
+    {
+      "term": "Log scale",
+      "explanation": "On this scale, equal steps stand for equal ratios. The exponential function leads back to the original values."
+    },
+    {
+      "term": "95 per cent confidence interval",
+      "explanation": "The range of values that are compatible with the data, if the assumptions of the calculation hold. It describes the uncertainty from sampling."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Ranks of ordered groups",
+      "The slope index and three definitions of the relative index",
+      "Linear, logistic and log-scale models for yes/no outcomes",
+      "Trends and comparisons from the absolute and the relative view",
+      "The influence of the sizes of the groups"
+    ],
+    "excludes": [
+      {
+        "topic": "Means, rates and survival times as outcomes",
+        "reason": "The two ends of the ranking are read in the same way, but each outcome needs a model of its own."
+      },
+      {
+        "topic": "Explaining an inequality by its causes",
+        "reason": "Both indices describe a gradient. What stands behind it is a question for decomposition or causal methods."
+      },
+      {
+        "topic": "Tests for the difference between two indices",
+        "reason": "The practice compares intervals. A formal test needs a model with both groups and their ranks."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Decomposing the concentration index",
+      "why": "Shows how much of an inequality goes along with income, education or region.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Measures of social position",
+      "why": "Explains what education, income, occupation and deprivation measure, and why their groups change size over time.",
+      "relation": "background"
+    },
+    {
+      "title": "The concentration index",
+      "why": "Gives every person a rank of their own, and is common in health economics.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Population attributable fraction",
+      "why": "Asks which share of all cases would disappear if every group did as well as the best, and reacts to the sizes of the groups in another way.",
+      "relation": "alternative"
+    }
+  ],
+  "open_points": [
+    "Experts disagree on whether both indices suit comparisons between years or countries with groups of different size. The primer shows both positions. It advises to report the sizes and the values of the groups, which is safe in either view.",
+    "The article that describes the regression models for both indices in detail (Moreno-Betancur and colleagues, 2015) is not freely available. Its free appendix was read. Every definition here also rests on another source that was read.",
+    "The recalculation of the German study uses three rounded shares without adjustment for age and sex. It explains why two models give different numbers. It is no test of the study.",
+    "The intervals of the practice treat the ranks as known, as is usual. A second calculation that estimates the ranks again in every round gives nearly the same intervals."
+  ]
+}

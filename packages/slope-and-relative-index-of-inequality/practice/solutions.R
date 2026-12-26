@@ -1,0 +1,61 @@
+## ---- women ----
+# One row per education group, women only
+women <- adults[sex == "female", .(
+  weight_sum = sum(sample_weight),
+  smoking = sum(sample_weight * smoker) / sum(sample_weight)
+), keyby = education]
+women[, share := weight_sum / sum(weight_sum)]
+
+# Rank among women: everyone in front plus half of the own group
+women[, rank := cumsum(share) - share / 2]
+
+# Slope of the line through the five groups: numerator and denominator in one expression
+women_mean <- women[, sum(share * smoking)]
+SII_women <- women[, sum(share * (rank - 0.5) * (smoking - women_mean)) /
+  sum(share * (rank - 0.5)^2)]
+SII_women
+
+## ---- logistic ----
+# Logistic regression for all adults
+logistic <- svyglm(smoker ~ rank, design = design, family = quasibinomial())
+
+# Predicted shares at the top and at the bottom of the ranking, in this order
+ends <- predict(logistic, newdata = data.frame(rank = c(0, 1)), type = "response")
+ends <- as.numeric(ends)
+
+# Both indices from the two shares: bottom minus top, and bottom divided by top
+SII_logistic <- ends[2] - ends[1]
+RII_logistic <- ends[2] / ends[1]
+
+# For comparison: the exponentiated coefficient of the rank
+exp_b <- exp(coef(logistic)[["rank"]])
+c(SII = SII_logistic, RII = RII_logistic, exp_b = exp_b)
+
+## ---- young-and-old ----
+# Rank among people of the same age
+by_age[, rank := cumsum(share) - share / 2, by = age_group]
+
+# Mean and slope index of each age group
+ages <- by_age[, .(
+  mean = sum(share * smoking),
+  SII = sum(share * (rank - 0.5) * smoking) / sum(share * (rank - 0.5)^2)
+), keyby = age_group]
+
+# Relative index as the ratio of both ends of the line: half of the slope index lies on each side
+# of the mean
+ages[, RII := (mean + SII / 2) / (mean - SII / 2)]
+ages
+
+## ---- group-sizes ----
+# The five groups with the smoking of the older people
+swap <- by_age[age_group == "65 and older", .(education, smoking)]
+
+# Group sizes from the younger adults. Both tables have the same order of the groups.
+swap[, share := by_age[age_group == "25 to 44", share]]
+
+# Ranks, mean and slope index as before
+swap[, rank := cumsum(share) - share / 2]
+swap_mean <- swap[, sum(share * smoking)]
+SII_swap <- swap[, sum(share * (rank - 0.5) * smoking) / sum(share * (rank - 0.5)^2)]
+RII_swap <- (swap_mean + SII_swap / 2) / (swap_mean - SII_swap / 2)
+c(SII = SII_swap, RII = RII_swap)

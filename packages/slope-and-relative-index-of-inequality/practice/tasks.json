@@ -1,0 +1,245 @@
+{
+  "packages": [
+    "data.table",
+    "survey"
+  ],
+  "tasks": [
+    {
+      "chunk": "women",
+      "title": "The slope index for women",
+      "goal": "G1",
+      "hints": [
+        "What do you need for the rank of a group, and what for the slope of a line through weighted points?",
+        "The rank is everyone in front plus half of the own group: cumsum() adds up the shares, the own group included. The slope is a fraction with the same distances from 0.5 above and below the bar.",
+        "In the step \"The slope index by hand\", you find numerator and denominator for all adults. Write both into one expression, with women_mean as the mean."
+      ],
+      "checks": [
+        {
+          "label": "Rank of women with a high school diploma",
+          "value": "women[education == \"high school\", rank]",
+          "needs": "a table `women` with the columns `education` and `rank`",
+          "expected": 0.7187353,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": 0.8201932,
+              "feedback": "This is the lower end of the group. Half of the own share has to go off again: cumsum(share) - share / 2."
+            },
+            {
+              "value": 0.6172774,
+              "feedback": "This is the upper end of the group: only the people in front. Half of the own share comes on top."
+            },
+            {
+              "value": 0.7112549,
+              "feedback": "This is the rank among all adults. Women are ranked among women here."
+            }
+          ]
+        },
+        {
+          "label": "SII for women",
+          "value": "SII_women",
+          "needs": "a number `SII_women`",
+          "expected": 0.2270718,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": 0.281005,
+              "feedback": "This is the slope index for all adults. Use the table women."
+            },
+            {
+              "value": 0.2114625,
+              "feedback": "The slope belongs to the lower ends of the groups. The rank needs half of the own share: cumsum(share) - share / 2."
+            },
+            {
+              "value": 0.1692131,
+              "feedback": "The slope belongs to the upper ends of the groups. The rank needs half of the own share: cumsum(share) - share / 2."
+            },
+            {
+              "value": 0.0176176,
+              "feedback": "This is the numerator alone. Divide it by the variance of the ranks, sum(share * (rank - 0.5)^2)."
+            }
+          ]
+        }
+      ],
+      "explanation": "Among women, the slope index is 22.7 percentage points: 5.6 per cent smoke at the very top of the education ranking and 28.3 per cent at the very bottom, according to the line. For men, the same steps give 33.6 points. The difference between the lowest and the highest group is only 6.1 points for women, because the lowest group smokes rarely. A report that compares these two groups alone would miss most of the gradient.",
+      "claims": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "chunk": "logistic",
+      "title": "Both indices from a logistic model",
+      "goal": "G2",
+      "hints": [
+        "At which two places of the ranking do both indices look at the model?",
+        "The top has the rank 0 and the bottom the rank 1, so newdata needs both numbers in one vector. ends[1] is then the share at the top.",
+        "The slope index is the share at the bottom minus the share at the top, the relative index the first divided by the second."
+      ],
+      "checks": [
+        {
+          "label": "SII from the logistic model",
+          "value": "SII_logistic",
+          "needs": "a number `SII_logistic`",
+          "expected": 0.2779512,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": -0.2779512,
+              "feedback": "The size is right. Subtract the top from the bottom, so that more smoking at the bottom gives a positive number."
+            }
+          ]
+        },
+        {
+          "label": "RII from the logistic model",
+          "value": "RII_logistic",
+          "needs": "a number `RII_logistic`",
+          "expected": 4.3302624,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": 6.2150525,
+              "feedback": "This is exp(b), an odds ratio. Divide the predicted shares: ends[2] / ends[1]."
+            },
+            {
+              "value": 0.2309329,
+              "feedback": "This is the top divided by the bottom. Turn the fraction round."
+            }
+          ]
+        }
+      ],
+      "explanation": "The logistic model gives 27.8 points and 4.33. Both agree well with the line (28.1) and with the model on a log scale (4.25). The exponentiated coefficient, 6.2, is an odds ratio. \"At the bottom, people smoke 6.2 times as often\" would be wrong: 36.1 per cent smoke there and 8.3 per cent at the top, which is 4.3 times as many.",
+      "claims": [
+        "C8",
+        "C10"
+      ]
+    },
+    {
+      "chunk": "young-and-old",
+      "title": "Younger and older adults",
+      "goal": "G4",
+      "hints": [
+        "For whom does the ranking hold: for all people in the table, or for people of the same age?",
+        "The first blank is the formula of the rank, followed by a comma and by = age_group. For the second, remember where the line stands at the ranks 0 and 1.",
+        "The line passes through the mean at rank 0.5. Its lower end is mean + SII / 2, its upper end mean - SII / 2."
+      ],
+      "checks": [
+        {
+          "label": "SII, 25 to 44",
+          "value": "ages[age_group == \"25 to 44\", SII]",
+          "needs": "a table `ages` with the columns `age_group` and `SII`",
+          "expected": 0.3815637,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": 0.7844725,
+              "feedback": "The rank lacks a part: subtract half of the own share."
+            }
+          ]
+        },
+        {
+          "label": "SII, 65 and older",
+          "value": "ages[age_group == \"65 and older\", SII]",
+          "needs": "a table `ages` with the columns `age_group` and `SII`",
+          "expected": 0.1165894,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": 0.0871974,
+              "feedback": "The older people were ranked behind the younger ones, because the grouping is missing. Write by = age_group behind the formula of the rank."
+            },
+            {
+              "value": 0.2248673,
+              "feedback": "The rank lacks a part: subtract half of the own share."
+            }
+          ]
+        },
+        {
+          "label": "RII, 25 to 44",
+          "value": "ages[age_group == \"25 to 44\", RII]",
+          "needs": "a table `ages` with the columns `age_group` and `RII`",
+          "expected": 8.732503,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 0.1145147,
+              "feedback": "This is the top divided by the bottom. The bottom belongs above the bar."
+            },
+            {
+              "value": 1.589006,
+              "feedback": "This is the slope index divided by the mean, another definition. Here, both ends of the line are asked for."
+            },
+            {
+              "value": -4.395551,
+              "feedback": "The ends lie half of the slope index above and below the mean. You have used the whole index on both sides."
+            }
+          ]
+        },
+        {
+          "label": "RII, 65 and older",
+          "value": "ages[age_group == \"65 and older\", RII]",
+          "needs": "a table `ages` with the columns `age_group` and `RII`",
+          "expected": 5.3861834,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 0.1856602,
+              "feedback": "This is the top divided by the bottom. The bottom belongs above the bar."
+            },
+            {
+              "value": 1.373648,
+              "feedback": "This is the slope index divided by the mean, another definition. Here, both ends of the line are asked for."
+            }
+          ]
+        }
+      ],
+      "explanation": "The slope index is 38.2 points among the younger and 11.7 points among the older adults. The ratio of both ends is 8.7 and 5.4. Both lines come close to zero at the top (4.9 and 2.7 per cent), so the ratios are uncertain. The question below shows what this means for a headline.",
+      "claims": [
+        "C4",
+        "C7"
+      ]
+    },
+    {
+      "chunk": "group-sizes",
+      "title": "What the sizes of the groups do",
+      "goal": "G4",
+      "hints": [
+        "Whose group sizes are asked for?",
+        "The blank selects rows of by_age, as in the first line of this step.",
+        "Compare the column age_group with the name of the younger group."
+      ],
+      "checks": [
+        {
+          "label": "SII with the group sizes of the younger",
+          "value": "SII_swap",
+          "needs": "a number `SII_swap`",
+          "expected": 0.1210744,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.1165894,
+              "feedback": "These are the sizes of the older group, so nothing has changed. Take those of the younger adults."
+            }
+          ]
+        },
+        {
+          "label": "RII with the group sizes of the younger",
+          "value": "RII_swap",
+          "needs": "a number `RII_swap`",
+          "expected": 8.9840026,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 5.3861834,
+              "feedback": "These are the sizes of the older group, so nothing has changed. Take those of the younger adults."
+            }
+          ]
+        }
+      ],
+      "explanation": "With the group sizes of the younger adults, the relative index of the older people rises from 5.4 to 9.0, and nobody's smoking has changed. The value of the younger is 8.7, so the sizes explain the whole difference. The slope index hardly moves (11.7 and 12.1). This is the effect against which Renard and colleagues warn. The numbers also show how fragile the ratio of the ends is: the line now ends at 1.5 per cent at the top. If it ended at 2.5 per cent, the ratio would be about 5. Compare the sizes of the groups before you compare indices, and prefer a model on a log scale or a logistic one if the line comes close to zero.",
+      "claims": [
+        "C17"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "file": "data/nhanes.csv",
+      "title": "NHANES 2009-2010 and 2011-2012, adults aged 25 or older, one row per person",
+      "source": "S13",
+      "licence": "Public domain (US federal agency), copied from the R package NHANES 2.1.4 (GPL, version 2 or later). NCHS Data User Agreement: statistical reporting and analysis only, no identification of participants, no linking with identifying data, no research on the protection methods.",
+      "retrieved": "2026-12-26",
+      "rows": 10696,
+      "preparation": "Taken from the table NHANESraw of the R package NHANES 2.1.4, which contains the public-use files DEMO_F, SMQ_F, DEMO_G and SMQ_G of NCHS. Rows: age 25 or older. Columns renamed: SurveyYr to survey, with 2009_10 written as 2009-2010 and 2011_12 as 2011-2012, Sex to sex, Age to age, WTINT2YR to sample_weight, SDMVSTRA to stratum, SDMVPSU to cluster. The levels of Education were given longer names: 8th Grade became grade 8 or less, 9 - 11th Grade became grades 9 to 11, High School became high school, Some College became some college, and College Grad became college degree; refused and unknown answers are empty. The variable smoker combines Smoke100 (100 cigarettes in life) and SmokeNow (smoking now): 1 for yes in both, 0 for all others with an answer, empty without an answer. Sample weights were rounded to whole numbers. The script stands at the end of practice/second_route.R. The documentation of the R package says that its tables were adapted for teaching and advises researchers to use the original files. For the source of this file, the numbers of adults in each education group were compared with the codebooks of NCHS and agree.",
+      "variables": [
+        {
+          "name": "survey",
+          "description": "Round of the survey: 2009-2010 or 2011-2012"
+        },
+        {
+          "name": "sex",
+          "description": "female or male"
+        },
+        {
+          "name": "age",
+          "description": "Age in years at the interview. 80 stands for 80 and older."
+        },
+        {
+          "name": "education",
+          "description": "Highest level completed: grade 8 or less, grades 9 to 11 (includes grade 12 without a diploma), high school (diploma or equivalent), some college (includes associate degrees), college degree (or higher). Empty if unknown."
+        },
+        {
+          "name": "smoker",
+          "description": "1 = has smoked at least 100 cigarettes and smokes now, 0 = all others, empty = no answer"
+        },
+        {
+          "name": "sample_weight",
+          "description": "Number of people in the population that this person stands for in the round (interview weight for two years)"
+        },
+        {
+          "name": "stratum",
+          "description": "Stratum of the sampling design, for standard errors"
+        },
+        {
+          "name": "cluster",
+          "description": "Sampled area within the stratum, for standard errors"
+        }
+      ]
+    }
+  ]
+}

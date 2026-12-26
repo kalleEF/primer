@@ -1,0 +1,587 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A report ranks adults from the highest (0) to the lowest income (1). For obesity, measured in per cent, it gives a slope index of 12. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The lowest income group has a share of people with obesity that is 12 percentage points higher than that of the highest group.",
+          "correct": false,
+          "feedback": "This compares two groups. Their middles lie inside the ranking, so with an even gradient the outer groups differ by less than the slope index."
+        },
+        {
+          "id": "b",
+          "text": "By the model, obesity is 12 percentage points more frequent at the very bottom of the income ranking than at the very top.",
+          "correct": true,
+          "feedback": "Yes. Both ends belong to the model, and the unit is that of the outcome."
+        },
+        {
+          "id": "c",
+          "text": "By the model, obesity is 12 per cent more frequent at the very bottom of the income ranking than at the very top.",
+          "correct": false,
+          "feedback": "A rise from 20 to 32 per cent is 12 points, but 60 per cent more. The slope index counts points."
+        },
+        {
+          "id": "d",
+          "text": "Of all people with obesity, 12 per cent would not have it if everybody had the health of the highest income group.",
+          "correct": false,
+          "feedback": "This describes the population attributable fraction, another measure."
+        }
+      ],
+      "hints": [
+        "At which two places of the ranking does the slope index look?",
+        "The index has the unit of the outcome. What is the unit of a difference between two percentages?"
+      ],
+      "explanation": "The slope index is the difference between the two ends of the fitted line, in the unit of the outcome. The outcome is a percentage, so the difference is counted in percentage points. The ends stand for the very top and the very bottom of the ranking, and no group lies exactly there.",
+      "review": "explainer#slope",
+      "claims": [
+        "C1"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "In a survey, 45 per cent of the people have a high, 35 per cent a medium and 20 per cent a low education. The ranking starts with 0 at the top. Which rank does the group with low education get? Give two decimals.",
+      "answer": 0.9,
+      "tolerance": 0.004,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.8,
+          "feedback": "This is where the group begins. Its rank is the middle of its stretch, so half of its own share comes on top."
+        },
+        {
+          "value": 1.0,
+          "feedback": "This is where the group ends. Its rank is the middle of its stretch."
+        },
+        {
+          "value": 0.83,
+          "feedback": "This is the rank if all three groups had the same size. Use the shares of 45, 35 and 20 per cent."
+        },
+        {
+          "value": 0.1,
+          "feedback": "This is the rank if the ranking starts at the bottom. Here, 0 is the top."
+        }
+      ],
+      "hints": [
+        "Who stands in front of this group in the line?",
+        "The rank is the middle of the stretch that the group covers."
+      ],
+      "explanation": "In front of the group stand 45 + 35 = 80 per cent of the people. The group covers the stretch from 0.80 to 1.00, and its middle is 0.80 + 0.20 ÷ 2 = 0.90.",
+      "review": "explainer#rank",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "Five income groups of equal size, from the highest to the lowest, have 6, 12, 14, 15 and 18 per cent of people with depressive symptoms. Calculate the slope index with a straight line:\n\n$$\\text{SII} = \\frac{\\sum_j p_j\\,(x_j - 0.5)\\,y_j}{\\sum_j p_j\\,(x_j - 0.5)^2}$$\n\nFor five equal groups, the denominator is 0.08. Give one decimal.",
+      "answer": 13.5,
+      "tolerance": 0.1,
+      "decimals": 1,
+      "unit": "percentage points",
+      "slips": [
+        {
+          "value": 12,
+          "feedback": "This is the difference between the outer groups. The slope index uses all five and reaches to the ends of the ranking."
+        },
+        {
+          "value": 15,
+          "feedback": "This extends the outer groups to the whole ranking (12 ÷ 0.8). The three groups between them change the slope as well."
+        },
+        {
+          "value": 67.5,
+          "feedback": "The numerator lacks the share of each group, 0.2."
+        },
+        {
+          "value": 1.1,
+          "feedback": "This is the numerator. Divide it by 0.08."
+        }
+      ],
+      "hints": [
+        "Which ranks do five groups of equal size get, and how far are they from 0.5?",
+        "The distances from 0.5 are −0.4, −0.2, 0, 0.2 and 0.4. Multiply each by the value of its group, and do not forget the share of 0.2."
+      ],
+      "explanation": "The ranks are 0.1, 0.3, 0.5, 0.7 and 0.9. The products of distance and value are −2.4, −2.4, 0, 3.0 and 7.2, together 5.4. With the share of 0.2, the numerator is 1.08. The slope index is 1.08 ÷ 0.08 = 13.5 percentage points. The outer groups differ by 12 points. Extended to the whole ranking, this would be 15 points. The slope index is smaller, because the groups between them rise less steeply.",
+      "review": "explainer#slope",
+      "claims": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "A study on asthma reports a mean of 10 per cent, a slope index of 9 percentage points and a relative index of 0.9. How has the relative index to be read?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The gap between both ends of the ranking amounts to 90 per cent of the average.",
+          "correct": true,
+          "feedback": "Yes. This is the slope index divided by the mean."
+        },
+        {
+          "id": "b",
+          "text": "There is hardly any gradient, because a relative index of 1 means no inequality.",
+          "correct": false,
+          "feedback": "This holds for a ratio. The number here comes from a division by the mean, and there 0 means no inequality."
+        },
+        {
+          "id": "c",
+          "text": "At the bottom of the ranking, asthma is a little less frequent than at the top.",
+          "correct": false,
+          "feedback": "As a ratio of the ends, 0.9 would say this. The slope index of 9 points shows that asthma is more frequent at the bottom."
+        },
+        {
+          "id": "d",
+          "text": "At the bottom of the ranking, asthma is 1.9 times as frequent as at the top of it.",
+          "correct": false,
+          "feedback": "Adding 1 does not turn one definition into the other. The ends are 5.5 and 14.5 per cent, a ratio of 2.6."
+        }
+      ],
+      "hints": [
+        "Try to get 0.9 from the other two numbers.",
+        "Three definitions share the name. In one of them, 0 stands for no inequality."
+      ],
+      "explanation": "9 ÷ 10 = 0.9, so the slope index was divided by the mean. In this definition, 0 means no inequality, and 0.9 is a clear gradient: the ends of the line are at 5.5 and 14.5 per cent, and the ratio of these ends is 2.6.",
+      "review": "explainer#relative",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "A straight line through the groups gives a mean of 12 per cent and a slope index of 18 percentage points. How large is the relative index as the ratio of both ends? Give one decimal.",
+      "answer": 7.0,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 1.5,
+          "feedback": "This is the slope index divided by the mean, another definition. Here, the ratio of both ends is asked for."
+        },
+        {
+          "value": 2.5,
+          "feedback": "This compares 30 with 12 per cent. The mean lies in the middle of the line, so half of the slope index is on each side."
+        },
+        {
+          "value": 0.1,
+          "feedback": "This is the top divided by the bottom. With the ranking from top to bottom, the bottom stands above the bar."
+        }
+      ],
+      "hints": [
+        "At which rank does the line pass through the mean?",
+        "Half of the slope index lies above the mean, half below."
+      ],
+      "explanation": "The line passes through the mean at rank 0.5. The top is at 12 − 9 = 3 per cent, the bottom at 12 + 9 = 21 per cent. The ratio is 21 ÷ 3 = 7.0. If the top were at 4 per cent, it would be 5.3, so the ratio of a line is fragile if one end is close to zero.",
+      "review": "explainer#relative",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "A colleague studies depressive symptoms. In her logistic regression, the exponentiated coefficient of the rank is 5.0. The model gives a share of 12 per cent at rank 0 and of 41 per cent at rank 1. She writes: \"At the bottom of the ranking, symptoms are five times as frequent as at the top.\" Explain the mistake, say why the two numbers are so far apart here, and give a correct sentence with the right number.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States that 5.0 is an odds ratio and not a ratio of shares.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains the distance with the frequent outcome: odds are much larger than shares then.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Gives a correct sentence with the ratio of the shares, about 3.4 (41 ÷ 12), or with the difference of 29 percentage points.",
+          "points": 2
+        }
+      ],
+      "model_answer": "5.0 is an odds ratio. Symptoms are frequent here, so the odds are much larger than the shares, and their ratio exaggerates. The shares themselves give 41 ÷ 12 = 3.4. Correct: \"By the model, symptoms are 3.4 times as frequent at the bottom of the ranking as at the top (41 against 12 per cent).\"",
+      "hints": [
+        "Which kind of ratio does a logistic model estimate?",
+        "Compare 5.0 with what the two shares give."
+      ],
+      "explanation": "The exponentiated coefficient of a logistic model is an odds ratio: 0.41 ÷ 0.59 is five times 0.12 ÷ 0.88. For rare outcomes, odds and shares are nearly the same. With 41 per cent, the odds are 0.69 and much larger than the share, so the odds ratio exaggerates the ratio of the shares, which is 41 ÷ 12 = 3.4.",
+      "review": "explainer#model",
+      "claims": [
+        "C10",
+        "C4"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Between two surveys, the slope index of a disease falls from 10 to 8 percentage points, and the ratio of the ends rises from 3 to 5. The sizes of the groups have not changed. Which development fits both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has become rarer everywhere, by the same number of points at both ends.",
+          "correct": false,
+          "feedback": "The difference of the ends would then stay at 10 points."
+        },
+        {
+          "id": "b",
+          "text": "It has become rarer at the bottom, and more frequent at the top of the ranking.",
+          "correct": false,
+          "feedback": "Both measures would then fall, because the ends come closer to each other."
+        },
+        {
+          "id": "c",
+          "text": "It has become rarer everywhere, by more points at the bottom and more per cent at the top.",
+          "correct": true,
+          "feedback": "Yes. The ends have moved from 5 and 15 to 2 and 10 per cent."
+        },
+        {
+          "id": "d",
+          "text": "It has become more frequent everywhere, by the same percentage at the bottom and at the top.",
+          "correct": false,
+          "feedback": "The ratio would then stay at 3, and the difference would grow."
+        }
+      ],
+      "hints": [
+        "Find both ends of each line: their difference and their ratio are known.",
+        "The first line runs from 5 to 15 per cent. Which ends have a difference of 8 and a ratio of 5?"
+      ],
+      "explanation": "The first line runs from 5 to 15 per cent, the second from 2 to 10. At the bottom, the disease has fallen by 5 points or a third, at the top by 3 points or 60 per cent. This is typical when an outcome becomes rarer: the lower end gains more in points, the upper end more in per cent.",
+      "review": "explainer#trend",
+      "claims": [
+        "C13"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "In a country, the share of smokers in each of four education groups is the same in 2000 and in 2020. The relative index, as the ratio of both ends, has risen from 3.5 to 4.6. Which explanation fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The differences between the education groups have become larger than they were in 2000.",
+          "correct": false,
+          "feedback": "The shares of smokers are the same in all groups, so their differences are too."
+        },
+        {
+          "id": "b",
+          "text": "More people have a high education, and the sizes of the groups go into the index.",
+          "correct": true,
+          "feedback": "Yes. The ranks change with the sizes, and the line starts lower at the top."
+        },
+        {
+          "id": "c",
+          "text": "Fewer people smoke in each of the groups, and ratios rise when an outcome becomes rarer.",
+          "correct": false,
+          "feedback": "Ratios often rise then, but here the shares in the groups are the same. Only the average of the population can have fallen."
+        },
+        {
+          "id": "d",
+          "text": "The second report starts its ranking at the bottom, which turns the relative index round.",
+          "correct": false,
+          "feedback": "The other direction would turn 3.5 into 1 ÷ 3.5 = 0.29."
+        }
+      ],
+      "hints": [
+        "What else goes into the ranks besides the order of the groups?",
+        "Think of what happens to education from one generation to the next."
+      ],
+      "explanation": "The ranks depend on the sizes of the groups. If more people have a high education, the highest group covers a longer stretch, and the line starts at a lower value at the top. The ratio rises although no group has changed. This is why the sizes of the groups belong in every comparison over time.",
+      "review": "explainer#sizes",
+      "claims": [
+        "C17"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "![Shares of people with diabetes in four income groups of equal size, from the highest to the lowest income: 4, 12, 12 and 12 per cent. The fitted line rises from 5 to 15 per cent.](figures/diabetes.svg)\n\nThe slope index for diabetes is 9.6 percentage points. A ministry wants to close the gap with a programme for the lowest income group. What does the figure say about this plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The share rises from group to group. The programme would close the last step of the gradient.",
+          "correct": false,
+          "feedback": "The line rises from group to group, the bars do not. Three of them have the same height."
+        },
+        {
+          "id": "b",
+          "text": "Only the lowest group lags behind. The programme would close the gap.",
+          "correct": false,
+          "feedback": "This is the opposite pattern. Here, the lowest group has the same share as the two groups before it."
+        },
+        {
+          "id": "c",
+          "text": "Only the highest group is ahead. The programme would leave most of the gap.",
+          "correct": true,
+          "feedback": "Yes. Three quarters of the people have a higher share than the highest group."
+        },
+        {
+          "id": "d",
+          "text": "Both outer groups lie close to the line. The programme needs no other information than the slope index.",
+          "correct": false,
+          "feedback": "The line hides that the three lower groups do not differ. This is what the plan has to know."
+        }
+      ],
+      "hints": [
+        "Look at the bars and leave the line aside for a moment.",
+        "Which groups differ from each other, and which do not?"
+      ],
+      "explanation": "Three of the four groups have the same share, and only the highest one is ahead. A programme for the lowest group would leave the two groups between them as they are. The slope index describes a line, and the same number could come from an even gradient or from a gap at the bottom. So the values of the groups belong beside it.",
+      "review": "explainer#when",
+      "claims": [
+        "C21"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "In the KiGGS study, the share of 3- to 17-year-olds with fair to very poor general health fell from 7.7 per cent (2003–2006) to 4.3 per cent (2014–2017). The slope index was 0.06 (95 per cent interval 0.04 to 0.09) and then 0.07 (0.05 to 0.10), with p = 0.399 for the trend. The relative index rose from 2.26 (1.64 to 3.12) to 6.04 (3.81 to 9.58), with p = 0.001. A press release says: \"Health inequality among children has almost tripled.\" What is right about this sentence, what does it leave out, and how can both numbers be true? Write a better sentence.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States that the sentence holds for the relative index only (2.26 to 6.04).",
+          "points": 1
+        },
+        {
+          "id": "r2",
+          "criterion": "States that the absolute gap, the slope index, shows no clear change.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Explains that the outcome has become rarer, so that the same gap in points gives a larger ratio.",
+          "points": 1
+        },
+        {
+          "id": "r4",
+          "criterion": "Writes a sentence that names the absolute and the relative view.",
+          "points": 1
+        }
+      ],
+      "model_answer": "Only the relative index has almost tripled. The gap in percentage points has hardly changed (6 and 7 points). Poor health has become rarer, so a gap of the same size gives a larger ratio. Better: \"Fewer children are in poor health. The gap between the bottom and the top of the social ranking stayed at 6 to 7 percentage points, and relative to the smaller share at the top it has grown.\"",
+      "hints": [
+        "Which of the two indices has almost tripled?",
+        "What does the other index say, and what has happened to the share as a whole?"
+      ],
+      "explanation": "The sentence takes the relative view without saying so. The gap in percentage points shows no clear change: 6 and 7 points, with a p value of 0.399. Both fit together, because poor health has become rarer. A gap of the same size weighs more against a smaller share at the top, so the ratio rises.",
+      "review": "explainer#trend",
+      "claims": [
+        "C13",
+        "C14",
+        "C45"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "Four income groups have the same size, and the share of people with a disease rises evenly from the highest to the lowest. In the lowest group, it is 9 percentage points higher than in the highest one. How large is the slope index?",
+      "answer": 12,
+      "tolerance": 0.1,
+      "decimals": 0,
+      "unit": "percentage points",
+      "slips": [
+        {
+          "value": 9,
+          "feedback": "This is the difference between the middles of the outer groups. The slope index reaches from one end of the ranking to the other."
+        },
+        {
+          "value": 11,
+          "feedback": "This would fit five groups of equal size, with middles 0.8 apart. Four groups have middles 0.75 apart."
+        },
+        {
+          "value": 7,
+          "feedback": "You have multiplied by 0.75. The whole ranking is longer than the distance of the middles, so the number has to grow."
+        }
+      ],
+      "hints": [
+        "Which ranks do the two outer groups have?",
+        "The middles of the outer groups are 0.75 apart. The slope index covers a distance of 1."
+      ],
+      "explanation": "The outer groups have the ranks 0.125 and 0.875, a distance of 0.75. An even rise of 9 points over 0.75 is a rise of 9 ÷ 0.75 = 12 points over the whole ranking.",
+      "review": "explainer#slope",
+      "claims": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "For a rare disease, a straight line through the social groups ends at −0.4 per cent at the top of the ranking. A colleague needs a relative index. What do you advise?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take a logistic model or one on a log scale, and divide the predicted shares at both ends.",
+          "correct": true,
+          "feedback": "Yes. Both models keep the predicted shares in the possible range."
+        },
+        {
+          "id": "b",
+          "text": "Set the negative end to 0 per cent, because a share cannot be negative, and then divide the ends.",
+          "correct": false,
+          "feedback": "Then you would divide by zero."
+        },
+        {
+          "id": "c",
+          "text": "Leave out the highest group, so that the line does not reach below zero any more.",
+          "correct": false,
+          "feedback": "This removes the people at the top, whom the index has to compare with the bottom."
+        },
+        {
+          "id": "d",
+          "text": "Divide the ends as they are, and report the minus sign as a sign of reversed inequality.",
+          "correct": false,
+          "feedback": "The minus sign comes from the shape of the model. The disease is more frequent at the bottom."
+        }
+      ],
+      "hints": [
+        "Which models cannot leave the range of possible shares?"
+      ],
+      "explanation": "A share below zero is impossible, and a ratio with it has no meaning. A model on a log scale stays above 0, a logistic model between 0 and 100 per cent. Both give usable shares at the two ends of the ranking. The slope index of the line still describes its tilt.",
+      "review": "explainer#model",
+      "claims": [
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "A report of the World Health Organization ranks from the most disadvantaged (0) to the most advantaged people (1). For stunted growth, it gives a relative index of 0.4, as the ratio of the two ends. Which value would the same data give if the ranking started at the top? Give one decimal.",
+      "answer": 2.5,
+      "tolerance": 0.04,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": -0.4,
+          "feedback": "The slope index changes its sign. A ratio becomes its reciprocal."
+        },
+        {
+          "value": 0.6,
+          "feedback": "This is 1 − 0.4. A ratio becomes its reciprocal, 1 divided by the value."
+        },
+        {
+          "value": 0.4,
+          "feedback": "The two ends swap their places in the fraction, so the value changes."
+        }
+      ],
+      "hints": [
+        "What changes if both ends of the ranking swap their places in the fraction?",
+        "The new index is the reciprocal of the old one."
+      ],
+      "explanation": "With the other direction, the bottom stands above the bar: 1 ÷ 0.4 = 2.5. Stunted growth is 2.5 times as frequent at the bottom of the ranking as at the top. A slope index would only change its sign.",
+      "review": "explainer#rank",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A screening programme raises the share of people who take part by half in every income group, for example from 20 to 30 and from 40 to 60 per cent. What happens to both indices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The slope index grows in size, and the relative index stays the same.",
+          "correct": true,
+          "feedback": "Yes. The gap in points grows by half, the ratio stays."
+        },
+        {
+          "id": "b",
+          "text": "The slope index stays the same, and the relative index grows in size.",
+          "correct": false,
+          "feedback": "This happens if every group gains or loses the same number of points, and the outcome becomes rarer."
+        },
+        {
+          "id": "c",
+          "text": "Both indices grow, because more people take part in every group.",
+          "correct": false,
+          "feedback": "The ratio of the ends stays the same, because both are multiplied by 1.5."
+        },
+        {
+          "id": "d",
+          "text": "Both indices stay the same, because every group gains equally.",
+          "correct": false,
+          "feedback": "The groups gain equally in per cent. In points, 20 per cent rises by 10 and 40 per cent by 20."
+        }
+      ],
+      "hints": [
+        "What happens to the line if every value is multiplied by the same number?"
+      ],
+      "explanation": "All values are multiplied by 1.5, and so are both ends of the line. Their difference grows by half, and their ratio stays the same. Whether the programme was fair is a question of the view: equal in per cent, unequal in points.",
+      "review": "explainer#trend",
+      "claims": [
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A study on adults in Germany reports for \"no sport in the last three months\", between 2003 and 2012: a slope index of 0.30 (95 per cent interval 0.25 to 0.35) and then 0.41 (0.37 to 0.45), a relative index of 2.08 (1.83 to 2.38) and then 3.44 (3.03 to 3.91). The ranking runs from the highest to the lowest education. The share without sport fell with high and medium education and stayed the same with low education. Summarise the result in two sentences for a report, and name one more thing about the education groups that you want to know before you trust the comparison.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "States that inequality has grown in absolute and in relative terms.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says where the change comes from: less inactivity with high and medium education, none with low education.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Asks for the sizes of the education groups in both years, because they go into the indices.",
+          "points": 2
+        }
+      ],
+      "model_answer": "Educational inequality in doing no sport grew between 2003 and 2012, from 30 to 41 percentage points and from a ratio of 2.1 to 3.4. Only people with high or medium education became more active. I would like to know how large the education groups were in both years, because the indices react to their sizes.",
+      "hints": [
+        "Do both views agree here?",
+        "What besides the shares goes into both indices?"
+      ],
+      "explanation": "Both views agree: the gap has grown in points and as a ratio, because only people with high or medium education took up more sport. The indices also depend on the sizes of the education groups, and education changes over time. So their sizes in both years belong in the report.",
+      "review": "explainer#sizes",
+      "claims": [
+        "C14",
+        "C17",
+        "C44"
+      ]
+    }
+  ]
+}
