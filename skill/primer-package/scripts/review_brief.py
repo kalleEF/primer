@@ -102,7 +102,7 @@ def confirmed_statements(workfolder: Path, claims: list[dict]) -> dict[str, dict
         then = {
             claim["id"]: content(claim) for claim in load_json(folder / "content" / "claims.json")["claims"]
         }
-        for entry in load_json(report)["work"].get("statements", []):
+        for entry in load_json(report).get("work", {}).get("statements", []):
             name = entry["id"]
             confirmed.pop(name, None)
             if entry["result"] == "supported" and name in now and then.get(name) == now[name]:
