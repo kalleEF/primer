@@ -67,7 +67,16 @@ impl Entry {
         }
     }
 
-    fn is_open(&self) -> bool {
+    /// Title of the package, or its identifier if it cannot be read.
+    pub fn title(&self) -> String {
+        self.package.as_ref().map_or_else(
+            |_| self.id.clone(),
+            |package| package.manifest.title.clone(),
+        )
+    }
+
+    /// Whether the package is open for learning.
+    pub fn is_open(&self) -> bool {
         self.package
             .as_ref()
             .is_ok_and(|package| package.release().is_open())

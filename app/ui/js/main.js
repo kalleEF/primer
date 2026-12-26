@@ -20,7 +20,9 @@ import { libraryView } from "./views/library.js";
 import { documentView, evidenceView, overviewView, sendTheme, toyView } from "./views/package.js";
 import { practiceView } from "./views/practice.js";
 import { quizView } from "./views/quiz.js";
+import { roadmapView } from "./views/roadmap.js";
 import { settingsView } from "./views/settings.js";
+import { sheetsView, sheetView } from "./views/sheets.js";
 
 /** @import * as T from "./types.js" */
 
@@ -29,7 +31,8 @@ const desk = byId("desk");
 
 /**
  * Splits an address such as `#/package/concentration-index/explainer/binary`. The section `new`
- * belongs to the refresher and starts another one.
+ * belongs to the refresher and starts another one. `#/sheet/health-inequality/concentration-index` leads
+ * to a section of a cheat sheet.
  */
 function readAddress() {
   const [view = "library", id, part, section] = location.hash
@@ -92,6 +95,9 @@ async function show() {
       const sheet = newSheet();
       page.replaceChildren(sheet);
       if (view === "settings") settingsView(sheet);
+      else if (view === "roadmap") await roadmapView(sheet);
+      else if (view === "sheets") await sheetsView(sheet);
+      else if (view === "sheet" && id) await sheetView(sheet, id, part);
       else await libraryView(sheet);
     }
   } catch (error) {
@@ -103,7 +109,8 @@ async function show() {
   if (own !== current) return;
   onScreen = location.hash;
   drawContents();
-  if (!section) desk.scrollTo({ top: app.package ? (positions.get(onScreen) ?? 0) : 0 });
+  const target = app.package ? section : view === "sheet" ? part : undefined;
+  if (!target) desk.scrollTo({ top: app.package ? (positions.get(onScreen) ?? 0) : 0 });
   page.focus({ preventScroll: true });
   if (!app.package) toggleTutor(false);
   await connectTutor();
@@ -234,7 +241,9 @@ function drawContents() {
     h(
       "div.contents-end.tabs",
       {},
-      open ? tab("Library", address(), false) : tab("Library", address(), view === "library"),
+      tab("Library", address(), !open && view === "library"),
+      tab("Roadmap", address("roadmap"), view === "roadmap"),
+      tab("Cheat sheets", address("sheets"), view === "sheets" || view === "sheet"),
       tab("Settings", address("settings"), view === "settings"),
     ),
   );

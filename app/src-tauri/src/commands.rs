@@ -12,8 +12,8 @@ use crate::practice;
 use crate::state::AppState;
 use crate::tutor::{self, Status, Update};
 use crate::views::{
-    self, ConversationView, LibraryView, MessageView, PackageView, PracticeView, SessionView,
-    TaskView,
+    self, CompletionView, ConversationView, LibraryView, MessageView, PackageView, PracticeView,
+    SessionView, SheetView, TaskView,
 };
 use primer_core::library::import_zip;
 use primer_core::package::Part;
@@ -133,8 +133,19 @@ pub async fn import_package(app: AppHandle, state: App<'_>) -> Result<Option<Lib
 /// Opens a package.
 #[tauri::command]
 pub fn open_package(state: App<'_>, id: String) -> Result<PackageView> {
-    let package = state.package(&id)?;
-    Ok(views::package(&package, &state.history(&id)?))
+    views::package(&state, &state.package(&id)?)
+}
+
+/// Says how far a package is on the way to its section of the cheat sheet.
+#[tauri::command]
+pub fn completion(state: App<'_>, id: String) -> Result<CompletionView> {
+    views::completion(&state, &state.package(&id)?)
+}
+
+/// Returns the cheat sheet of an area.
+#[tauri::command]
+pub fn cheat_sheet(state: App<'_>, area: String) -> Result<SheetView> {
+    views::sheet(&state, &area)
 }
 
 /// Marks a part as done or takes the mark back.

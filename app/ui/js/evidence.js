@@ -1,7 +1,7 @@
 // @ts-check
 /** Notes in the margin and the card with the complete evidence. */
 
-import { announce, openPackage, readableDate } from "./app.js";
+import { announce, app, openPackage, readableDate } from "./app.js";
 import { byId, h, rendered } from "./dom.js";
 
 /** @import * as T from "./types.js" */
@@ -109,9 +109,9 @@ card.addEventListener("toggle", (event) => {
  *
  * @param {string[]} ids
  * @param {HTMLElement} anchor
+ * @param {T.Material} [view] Statements and sources, if they do not belong to the open package.
  */
-export function openCard(ids, anchor) {
-  const view = openPackage();
+export function openCard(ids, anchor, view = openPackage()) {
   const claims = ids.flatMap((id) => view.claims.find((claim) => claim.id === id) ?? []);
   if (claims.length === 0) return;
   opener = anchor;
@@ -157,21 +157,23 @@ function describe(claim, sources) {
     }),
     claim.note ? rendered("div.remark", claim.note) : null,
     h("p.soft", {}, `${BASIS[claim.basis]} Checked on ${readableDate(claim.checked)}.`),
-    h(
-      "div.actions",
-      {},
-      h(
-        "button.button.small",
-        {
-          type: "button",
-          onclick: () => {
-            card.hidePopover();
-            announce("ask", { about: statement.innerText.trim() });
-          },
-        },
-        "Ask the tutor",
-      ),
-    ),
+    app.package
+      ? h(
+          "div.actions",
+          {},
+          h(
+            "button.button.small",
+            {
+              type: "button",
+              onclick: () => {
+                card.hidePopover();
+                announce("ask", { about: statement.innerText.trim() });
+              },
+            },
+            "Ask the tutor",
+          ),
+        )
+      : null, // the tutor belongs to a package
   );
 }
 

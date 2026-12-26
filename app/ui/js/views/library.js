@@ -1,14 +1,18 @@
 // @ts-check
-/** The list of packages, ideas for new ones and the first fetch. */
+/** The packages by area, the next topics and the first fetch. */
 
 import { api } from "../api.js";
 import { address, announce, app, copy, go, notify, PARTS, points, problemBox, readableDate } from "../app.js";
 import { h } from "../dom.js";
+import { plannedTopics } from "./roadmap.js";
 
 /** @import * as T from "../types.js" */
 
 /** Whether this start of the program has already looked for new packages. */
 let looked = false;
+
+/** Number of planned topics on this page. The roadmap shows all of them. */
+const NEXT = 3;
 
 /** @param {HTMLElement} page */
 export async function libraryView(page) {
@@ -59,7 +63,7 @@ function draw(page, library) {
   }
   const open = library.packages.filter((entry) => entry.release?.state === "open");
   const waiting = library.packages.filter((entry) => entry.release?.state !== "open");
-  if (open.length > 0) page.append(h("ul.packages", {}, open.map(card)));
+  if (open.length > 0) page.append(...library.areas.flatMap((area) => areaOf(area, open)));
   else if (waiting.length === 0) {
     page.append(h("p.lead", {}, "The library is still empty. Ask Claude for your first package."));
   }
@@ -78,16 +82,45 @@ function draw(page, library) {
       ),
     );
   }
-  if (library.topics.length > 0) {
+  const planned = plannedTopics(library.areas, library.next);
+  if (planned.length > 0) {
     page.append(
       h(
         "section.block-of-page",
-        {},
-        h("h2", {}, "Ideas for new packages"),
-        h("ul.topics", {}, library.topics.map(topic)),
+        { id: "next" },
+        h("h2", {}, "What could come next"),
+        h("ul.topics", {}, planned.slice(0, NEXT)),
+        h("p.after-list", {}, h("a", { href: address("roadmap") }, "See the whole roadmap")),
       ),
     );
   }
+}
+
+/** Packages of an area, and the way to its cheat sheet. @param {T.Area} area @param {T.PackageCard[]} open */
+function areaOf(area, open) {
+  const topics = area.topics.filter((topic) => topic.state === "open");
+  if (topics.length === 0) return [];
+  const opened = topics.filter((topic) => topic.completion.complete).length;
+  const sections = topics.length === 1 ? "section" : "sections";
+  return h(
+    "section.packages-of-area",
+    {},
+    h(
+      "div.area-head",
+      {},
+      h("h2", {}, area.title),
+      h(
+        "a",
+        { href: address("sheet", area.id) },
+        `Cheat sheet: ${opened} of ${topics.length} ${sections} open`,
+      ),
+    ),
+    h(
+      "ul.packages",
+      {},
+      topics.flatMap((topic) => open.filter((entry) => entry.id === topic.id).map(card)),
+    ),
+  );
 }
 
 /** Package that is not open for learning, with the reason. @param {T.PackageCard} entry */
@@ -233,6 +266,7 @@ function requestFor(title, sources) {
 /** @param {T.PackageCard} entry */
 function card(entry) {
   const started = entry.last_activity !== null;
+  const finished = entry.parts.length === Object.keys(PARTS).length;
   const last = entry.last_session;
   return h(
     "li.package",
@@ -240,7 +274,7 @@ function card(entry) {
     h(
       "div",
       {},
-      h("h2", {}, h("a", { href: address("package", entry.id) }, entry.title)),
+      h("h3.title", {}, h("a", { href: address("package", entry.id) }, entry.title)),
       h("p.subtitle", {}, entry.subtitle),
       h(
         "p.facts",
@@ -278,7 +312,7 @@ function card(entry) {
       h(
         "button.button.primary",
         { type: "button", onclick: () => go("package", entry.id) },
-        started ? "Continue" : "Start",
+        finished ? "Open" : started ? "Continue" : "Start",
       ),
       entry.parts.includes("quiz")
         ? h(
@@ -287,24 +321,6 @@ function card(entry) {
             "Refresh",
           )
         : null,
-    ),
-  );
-}
-
-/** @param {T.Topic} idea */
-function topic(idea) {
-  const request = `Please create a Primer package on "${idea.title}". ${idea.why} It follows my package "${idea.from}".`;
-  return h(
-    "li.topic",
-    {},
-    h("div", {}, h("strong", {}, idea.title), h("p.soft", {}, `${idea.why} Suggested by ${idea.from}.`)),
-    h(
-      "button.button.small",
-      {
-        type: "button",
-        onclick: () => copy(request, "Copied. Paste the request into a conversation with Claude."),
-      },
-      "Copy request",
     ),
   );
 }

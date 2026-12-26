@@ -3,10 +3,12 @@
 
 import { api } from "../api.js";
 import {
+  address,
   announce,
   app,
   copy,
   go,
+  notify,
   openPackage,
   ORDER,
   partInSentence,
@@ -15,6 +17,7 @@ import {
   problemBox,
   readableDate,
 } from "../app.js";
+import { conditions, openedNote } from "../completion.js";
 import { byId, fill, h, rendered } from "../dom.js";
 import { addNotes, connectCites } from "../evidence.js";
 import { codeBlock } from "../highlight.js";
@@ -64,6 +67,7 @@ export function overviewView(page) {
         `First session: about ${minutes} minutes. Second session, R practice: about ${practice} minutes.`,
       ),
     ),
+    cheatSheet(manifest.id, view.completion),
     manifest.prerequisites.length > 0
       ? h(
           "section.block-of-page",
@@ -107,9 +111,9 @@ export function overviewView(page) {
       {},
       h("h2", {}, "Topics that could follow"),
       h(
-        "dl.pairs",
+        "ul.topics",
         {},
-        manifest.follow_ups.map((entry) => h("div", {}, h("dt", {}, entry.title), h("dd", {}, entry.why))),
+        view.follow_ups.map((entry) => followUp(entry, manifest.title)),
       ),
     ),
     view.sessions.length > 0
@@ -132,6 +136,43 @@ export function overviewView(page) {
           ),
         )
       : null,
+  );
+}
+
+/** Way to the section on the cheat sheet. @param {string} id @param {T.CompletionView} view */
+function cheatSheet(id, view) {
+  if (!view.area) return null;
+  return h(
+    "section.block-of-page",
+    { id: "cheat-sheet" },
+    h("h2", {}, "Cheat sheet"),
+    view.completion.complete
+      ? openedNote(view, id)
+      : [
+          h("p", {}, `The section of this primer on the sheet “${view.title}” opens with both of these:`),
+          conditions(id, view.completion),
+        ],
+  );
+}
+
+/** @param {T.PackageView["follow_ups"][number]} topic @param {string} from */
+function followUp(topic, from) {
+  const request = `Please create a Primer package on "${topic.title}". ${topic.why} It follows my package "${from}".`;
+  return h(
+    "li.topic",
+    {},
+    h("div", {}, h("strong", {}, topic.title), h("p.soft", {}, topic.why)),
+    topic.package
+      ? h("a", { href: address("package", topic.package) }, "Open the primer")
+      : h(
+          "button.button.small",
+          {
+            type: "button",
+            "aria-label": `Copy the request for ${topic.title}`,
+            onclick: () => copy(request, "Copied. Paste the request into a conversation with Claude."),
+          },
+          "Copy request",
+        ),
   );
 }
 
@@ -220,6 +261,10 @@ export function endOfPart(part) {
               if (!done) {
                 view.parts = await api.markPart(id, part, true);
                 announce("parts");
+                const { title: area, completion } = await api.completion(id);
+                if (part === "practice" && completion.complete) {
+                  notify(`This primer is completed. Its section on the cheat sheet “${area}” is open.`);
+                }
               }
               if (next) go("package", id, next);
               else go("package", id);

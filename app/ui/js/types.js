@@ -35,9 +35,18 @@
  *   parts: Part[], last_session: SessionRecord | null, last_activity: string | null,
  *   issues: Issue[], upcoming: Upcoming | null
  * }} PackageCard
- * @typedef {{ title: string, why: string, from: string }} Topic
  * @typedef {{
- *   fetched: boolean, packages: PackageCard[], topics: Topic[], damaged_events: number
+ *   best_quiz: number | null, quiz: boolean, practice: boolean, complete: boolean
+ * }} Completion
+ * @typedef {{ area: string, title: string, completion: Completion }} CompletionView
+ * @typedef {{
+ *   id: string, title: string, why: string, core: boolean,
+ *   state: "planned" | "preparing" | "open", started: boolean, completion: Completion
+ * }} Topic
+ * @typedef {{ id: string, title: string, description: string, topics: Topic[] }} Area
+ * @typedef {{
+ *   fetched: boolean, packages: PackageCard[], areas: Area[], next: string[],
+ *   damaged_events: number
  * }} Library
  *
  * @typedef {{ id: string, text: string }} Goal
@@ -58,6 +67,16 @@
  *   open: boolean, read: "full_text" | "part" | "abstract" | "not_read", used_for: string,
  *   notice: string | null
  * }} Source
+ * @typedef {{ claims: Claim[], sources: Source[] }} Material
+ * @typedef {{
+ *   id: string, title: string, version: string, question: string, needs: string, gives: string,
+ *   alternative: string, formula: string, code: string, reading: string, mistakes: string,
+ *   paper: string, references: Source[]
+ * } & Material} SheetSection
+ * @typedef {{
+ *   id: string, title: string, description: string, sections: SheetSection[], closed: Topic[],
+ *   comparison: boolean
+ * }} Sheet
  * @typedef {{
  *   file: string, title: string, source: string, licence: string, rows: number,
  *   preparation: string, variables: { name: string, description: string }[]
@@ -65,7 +84,8 @@
  * @typedef {{
  *   manifest: Manifest, explainer: DocumentView, case: DocumentView,
  *   toy: { address: string, script: string }, claims: Claim[], sources: Source[],
- *   data: DataFile[], open_points: string[], released: string, parts: Part[],
+ *   follow_ups: { title: string, why: string, package: string | null }[],
+ *   completion: CompletionView, data: DataFile[], open_points: string[], released: string, parts: Part[],
  *   sessions: SessionRecord[]
  * }} PackageView
  *

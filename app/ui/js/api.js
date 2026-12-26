@@ -23,6 +23,10 @@ export const api = {
 
   /** @param {string} id @returns {Promise<T.PackageView>} */
   openPackage: (id) => invoke("open_package", { id }),
+  /** @param {string} id @returns {Promise<T.CompletionView>} */
+  completion: (id) => invoke("completion", { id }),
+  /** @param {string} area @returns {Promise<T.Sheet>} */
+  cheatSheet: (area) => invoke("cheat_sheet", { area }),
   /** @param {string} id @param {T.Part} part @param {boolean} done @returns {Promise<T.Part[]>} */
   markPart: (id, part, done) => invoke("mark_part", { id, part, done }),
 

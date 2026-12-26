@@ -10,6 +10,8 @@ const COMMANDS: &[&str] = &[
     "update_library",
     "import_package",
     "open_package",
+    "completion",
+    "cheat_sheet",
     "mark_part",
     "open_session",
     "open_hint",

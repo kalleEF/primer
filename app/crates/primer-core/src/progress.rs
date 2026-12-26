@@ -189,6 +189,22 @@ pub struct SessionRecord {
     pub total: usize,
 }
 
+/// Share of the points that passes the quiz.
+const PASS: f64 = 0.75;
+
+/// What is needed to complete a package. Then its section of the cheat sheet opens.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize)]
+pub struct Completion {
+    /// Best result of the quiz as a share of all points. Refreshers do not count.
+    pub best_quiz: Option<f64>,
+    /// Whether the quiz is passed.
+    pub quiz: bool,
+    /// Whether the practice is done.
+    pub practice: bool,
+    /// Whether both conditions are met.
+    pub complete: bool,
+}
+
 /// Everything the record says about one package.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct History {
@@ -250,6 +266,24 @@ impl History {
         history
     }
 
+    /// How far the learner is from completing the package.
+    pub fn completion(&self) -> Completion {
+        let best_quiz = self
+            .sessions
+            .iter()
+            .filter(|session| session.mode == Mode::Quiz && session.total > 0)
+            .map(|session| session.score / count(session.total))
+            .max_by(f64::total_cmp);
+        let quiz = best_quiz.is_some_and(|share| share >= PASS - 1e-9);
+        let practice = self.parts.contains_key(&Part::Practice);
+        Completion {
+            best_quiz,
+            quiz,
+            practice,
+            complete: quiz && practice,
+        }
+    }
+
     /// Whether the learner has answered any question before.
     pub fn has_answers(&self) -> bool {
         !self.answers.is_empty()
@@ -259,6 +293,10 @@ impl History {
     pub fn last_answer(&self, question: &str) -> Option<&AnswerRecord> {
         self.answers.get(question)
     }
+}
+
+fn count(number: usize) -> f64 {
+    u32::try_from(number).map_or(f64::INFINITY, f64::from)
 }
 
 /// Creates the event for an answered question.
@@ -429,5 +467,48 @@ mod tests {
         assert_eq!(history.sessions.len(), 1);
         assert_eq!(history.last_activity, Timestamp::from_second(6).ok());
         assert_eq!(History::of(&events, "other"), History::default());
+    }
+
+    #[test]
+    fn a_package_is_complete_with_quiz_and_practice() {
+        let finished = |mode, score| EventKind::SessionFinished {
+            session: Uuid::nil(),
+            mode,
+            score,
+            total: 12,
+        };
+        let practice = |done| EventKind::PartMarked {
+            part: Part::Practice,
+            done,
+        };
+        let after = |kinds: Vec<EventKind>| {
+            let events: Vec<Event> = kinds.into_iter().map(|kind| event(1, kind)).collect();
+            History::of(&events, "test").completion()
+        };
+        assert_eq!(after(vec![]), Completion::default());
+
+        // A refresher does not replace the quiz, and the practice alone is not enough
+        let refreshed = after(vec![finished(Mode::Refresh, 12.0), practice(true)]);
+        assert_eq!(refreshed.best_quiz, None);
+        assert!(refreshed.practice && !refreshed.complete);
+
+        let missed = after(vec![finished(Mode::Quiz, 8.95), practice(true)]);
+        assert!(!missed.quiz && !missed.complete);
+
+        // The best quiz counts, and exactly three quarters of the points are enough
+        let passed = after(vec![
+            finished(Mode::Quiz, 9.0),
+            finished(Mode::Quiz, 4.0),
+            practice(true),
+        ]);
+        assert_eq!(passed.best_quiz, Some(0.75));
+        assert!(passed.complete);
+
+        let opened_again = after(vec![
+            finished(Mode::Quiz, 9.0),
+            practice(true),
+            practice(false),
+        ]);
+        assert!(opened_again.quiz && !opened_again.complete);
     }
 }

@@ -1,0 +1,396 @@
+/* Cheat sheet: fields with their names on the left, like the entries of a dictionary. It also has to
+   work on paper, because it is meant to lie beside the keyboard. */
+
+.cheat-sheet > :is(.comparison, .sheet-section, .closed-sections, .printed) {
+  max-width: none;
+}
+
+.printed {
+  display: none;
+}
+
+.sheet-section {
+  margin-top: 3rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.fields > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.fields dt {
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.fields dd {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: start;
+  font: 400 1.02rem/1.55 var(--reading);
+}
+
+.fields dd > * {
+  max-width: 44rem;
+}
+
+.fields dd > div > * + * {
+  margin-top: 0.6rem;
+}
+
+.fields .leading {
+  font-size: 1.15rem;
+  font-weight: 560;
+  line-height: 1.4;
+}
+
+.fields :is(ul, ol) {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.2rem;
+}
+
+.fields ul {
+  list-style: disc;
+}
+
+.fields ol {
+  list-style: decimal;
+}
+
+.fields .button {
+  font-family: var(--interface);
+}
+
+.fields .table {
+  overflow-x: auto;
+}
+
+.fields table {
+  border-collapse: collapse;
+  font: 400 0.95rem/1.45 var(--interface);
+}
+
+.fields :is(th, td) {
+  padding: 0.35rem 1.5rem 0.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.fields th {
+  border-bottom: 1.5px solid var(--ink);
+  font-weight: 600;
+}
+
+.fields .math.display {
+  padding: 0;
+  text-align: left;
+}
+
+.fields .katex-display {
+  margin: 0;
+}
+
+.fields .katex-display > .katex {
+  text-align: left;
+}
+
+.fields pre {
+  max-width: 100%;
+  margin: 0;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--desk) 35%, var(--paper));
+  font: 400 0.86rem/1.55 var(--code);
+}
+
+.fields pre .word {
+  color: var(--pen);
+  font-weight: 600;
+}
+
+.fields .cited {
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+/* All methods side by side */
+
+.comparison {
+  margin-top: 2.5rem;
+}
+
+.comparison .table {
+  margin-top: 0.9rem;
+  overflow-x: auto;
+}
+
+.comparison table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+}
+
+.comparison :is(th, td) {
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.comparison thead th {
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.comparison tbody th {
+  width: 17%;
+  font: 620 1.02rem/1.4 var(--reading);
+}
+
+.comparison td {
+  font: 400 0.98rem/1.5 var(--reading);
+}
+
+/* What is still missing */
+
+.closed-sections {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+
+.closed-sections > p {
+  max-width: 44rem;
+  color: var(--ink-soft);
+}
+
+.closed {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.closed h3 {
+  font: 620 1.15rem/1.35 var(--reading);
+}
+
+@container desk (max-width: 44rem) {
+  .fields > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On paper: short fields side by side, so that each section fits on a page of its own. The size of the
+   letters follows from the limits of the package format. */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --paper: #ffffff;
+    --desk: #ffffff;
+    --ink: #111d36;
+    --ink-soft: #44526e;
+    --rule: #c3ccd9;
+    --pen: #111d36;
+    font-size: 8.4pt;
+  }
+
+  html,
+  body {
+    height: auto;
+    background: none;
+  }
+
+  body {
+    display: block;
+    overflow: visible;
+  }
+
+  #contents,
+  #tutor,
+  #notice,
+  #evidence,
+  .skip,
+  .cheat-sheet :is(button, .actions, .closed-sections) {
+    display: none !important;
+  }
+
+  #desk {
+    overflow: visible;
+  }
+
+  .sheet {
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .cheat-sheet .page-head {
+    margin: 0;
+  }
+
+  .cheat-sheet h1 {
+    font-size: 1.6rem;
+  }
+
+  .cheat-sheet .lead {
+    display: none;
+  }
+
+  .cheat-sheet .printed {
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  .cheat-sheet .sheet-section {
+    margin-top: 0.9rem;
+  }
+
+  .cheat-sheet :is(.comparison, .sheet-section) + .sheet-section {
+    margin-top: 0;
+    break-before: page;
+  }
+
+  .cheat-sheet .section-head {
+    padding-bottom: 0.3rem;
+    break-after: avoid;
+  }
+
+  .cheat-sheet .fields {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 1.6rem;
+  }
+
+  .cheat-sheet .fields > div {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.1rem;
+    padding: 0.35rem 0 0.4rem;
+    break-inside: avoid;
+  }
+
+  .cheat-sheet .fields > :is([data-field="needs"], [data-field="gives"], [data-field="alternative"]) {
+    grid-column: span 2;
+  }
+
+  .cheat-sheet
+    .fields
+    > :is([data-field="formula"], [data-field="reading"], [data-field="mistakes"], [data-field="paper"]) {
+    grid-column: span 3;
+  }
+
+  .cheat-sheet .fields > :is([data-field="question"], [data-field="needs"]) {
+    order: -3;
+  }
+
+  .cheat-sheet .fields > :is([data-field="gives"], [data-field="alternative"]) {
+    order: -2;
+  }
+
+  .cheat-sheet .fields > :is([data-field="formula"], [data-field="reading"]) {
+    order: -1;
+  }
+
+  .cheat-sheet .fields dt {
+    color: var(--ink-soft);
+    line-height: 1.3;
+  }
+
+  .cheat-sheet .fields dd {
+    gap: 0.4rem;
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+
+  .cheat-sheet .fields dd > * {
+    max-width: none;
+  }
+
+  .cheat-sheet .fields dd > div > * + * {
+    margin-top: 0.4rem;
+  }
+
+  .cheat-sheet .fields .leading {
+    font-size: 1.12rem;
+  }
+
+  .cheat-sheet .fields table {
+    font-size: 0.92rem;
+  }
+
+  .cheat-sheet .fields :is(th, td) {
+    padding: 0.2rem 0.9rem 0.2rem 0;
+  }
+
+  .cheat-sheet .fields :is(ul, ol):not(.cited) {
+    gap: 0.25rem;
+    padding-left: 1.6rem;
+  }
+
+  .cheat-sheet .fields pre {
+    padding: 0.4rem 0.7rem;
+    overflow: visible;
+    font-size: 0.88rem;
+    line-height: 1.38;
+    white-space: pre-wrap;
+  }
+
+  .cheat-sheet .fields .cited {
+    gap: 0.15rem;
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+
+  .cheat-sheet .comparison {
+    margin-top: 1.2rem;
+  }
+
+  .cheat-sheet .comparison table {
+    min-width: 0;
+  }
+
+  .cheat-sheet .comparison :is(th, td) {
+    padding: 0.35rem 0.9rem 0.35rem 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .cheat-sheet .comparison tr {
+    break-inside: avoid;
+  }
+
+  .cheat-sheet a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

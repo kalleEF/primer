@@ -1,32 +1,36 @@
 //! What the interface receives. All HTML in these structures comes from the renderer of the core
 //! and is safe to insert.
 
-use crate::error::Result;
+use crate::error::{Kind, Problem, Result};
 use crate::protocol::address;
 use crate::state::AppState;
-use primer_core::library::{Origin, Upcoming, git};
+use primer_core::areas::Topic;
+use primer_core::library::{Entry, Origin, Upcoming, git};
 use primer_core::markdown::{Section, render_fragment, render_reply};
 use primer_core::package::{
-    Basis, ClaimKind, Goal, Manifest, Part, ReadDepth, Release, Seal, Source, SourceKind, Variable,
+    Basis, Claim, ClaimKind, Goal, Manifest, Part, ReadDepth, Release, Seal, SheetField, Source,
+    SourceKind, Variable,
 };
 use primer_core::practice::{Block, Step, StepKind, Workbook};
-use primer_core::progress::{History, SessionRecord};
+use primer_core::progress::{Completion, Event, History, SessionRecord};
 use primer_core::quiz::{self, Mode, QuestionView, Recall, Session, Summary};
 use primer_core::tutor::{Author, Conversation, Message, WebUse};
 use primer_core::{Issue, Package};
 use serde::Serialize;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 use uuid::Uuid;
 
-/// Library with its packages and ideas for new ones.
+/// Library with its packages and the roadmap.
 #[derive(Debug, Clone, Serialize)]
 pub struct LibraryView {
     /// Whether the library was fetched from GitHub before.
     pub fetched: bool,
     /// All packages.
     pub packages: Vec<PackageCard>,
-    /// Follow-up topics that are not in the library yet.
-    pub topics: Vec<Topic>,
+    /// All topics by area, whether they have a package or not.
+    pub areas: Vec<AreaView>,
+    /// Planned topics in the order in which they are meant to be prepared.
+    pub next: Vec<String>,
     /// Number of unreadable lines in the record of learning events.
     pub damaged_events: usize,
 }
@@ -62,15 +66,68 @@ pub struct PackageCard {
     pub upcoming: Option<Upcoming>,
 }
 
-/// Idea for a new package.
+/// Area of the roadmap.
 #[derive(Debug, Clone, Serialize)]
-pub struct Topic {
-    /// Name of the topic.
+pub struct AreaView {
+    /// Identifier.
+    pub id: String,
+    /// Name.
     pub title: String,
-    /// Why it is a useful next topic.
+    /// What the area is about.
+    pub description: String,
+    /// Topics in order.
+    pub topics: Vec<TopicView>,
+}
+
+/// Whether the learner can work on a topic.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TopicState {
+    /// There is no package yet.
+    Planned,
+    /// The package is not released yet.
+    Preparing,
+    /// The package is open for learning.
+    Open,
+}
+
+/// Topic of the roadmap.
+#[derive(Debug, Clone, Serialize)]
+pub struct TopicView {
+    /// Identifier of the package, also before it exists.
+    pub id: String,
+    /// Name.
+    pub title: String,
+    /// What the topic is for.
     pub why: String,
-    /// Package that suggests it.
-    pub from: String,
+    /// Whether the area cannot do without it.
+    pub core: bool,
+    /// Whether the learner can work on it.
+    pub state: TopicState,
+    /// Whether the learner has begun.
+    pub started: bool,
+    /// What is done, and what is missing.
+    pub completion: Completion,
+}
+
+impl TopicView {
+    fn new(topic: &Topic, entries: &[Entry], events: &[Event]) -> Self {
+        let entry = entries.iter().find(|entry| entry.id == topic.id);
+        let history = History::of(events, &topic.id);
+        Self {
+            id: topic.id.clone(),
+            title: entry.map_or_else(|| topic.title.clone(), Entry::title),
+            why: topic.why.clone(),
+            core: topic.core,
+            state: match entry {
+                None => TopicState::Planned,
+                Some(entry) if entry.is_open() => TopicState::Open,
+                Some(_) => TopicState::Preparing,
+            },
+            started: history.last_activity.is_some(),
+            completion: history.completion(),
+        }
+    }
 }
 
 /// Creates the view of the library.
@@ -84,10 +141,7 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
                 let package = entry.package.as_ref().ok();
                 PackageCard {
                     id: entry.id.clone(),
-                    title: package.map_or_else(
-                        || entry.id.clone(),
-                        |package| package.manifest.title.clone(),
-                    ),
+                    title: entry.title(),
                     subtitle: package
                         .map(|package| package.manifest.subtitle.clone())
                         .unwrap_or_default(),
@@ -108,31 +162,25 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
             })
             .collect();
 
-        let known: BTreeSet<String> = packages
-            .iter()
-            .map(|package| package.title.to_lowercase())
-            .collect();
-        let mut topics: BTreeMap<String, Topic> = BTreeMap::new();
-        for package in entries
-            .iter()
-            .filter_map(|entry| entry.package.as_ref().ok())
-            .filter(|package| package.release().is_open())
-        {
-            for topic in &package.manifest.follow_ups {
-                let key = topic.title.to_lowercase();
-                if !known.contains(&key) {
-                    topics.entry(key).or_insert_with(|| Topic {
-                        title: topic.title.clone(),
-                        why: topic.why.clone(),
-                        from: package.manifest.title.clone(),
-                    });
-                }
-            }
-        }
+        let roadmap = state.areas();
         LibraryView {
             fetched: git::is_copy(&state.data.shelves().library),
             packages,
-            topics: topics.into_values().collect(),
+            areas: roadmap
+                .areas
+                .iter()
+                .map(|area| AreaView {
+                    id: area.id.clone(),
+                    title: area.title.clone(),
+                    description: area.description.clone(),
+                    topics: area
+                        .topics
+                        .iter()
+                        .map(|topic| TopicView::new(topic, entries, &events))
+                        .collect(),
+                })
+                .collect(),
+            next: roadmap.next,
             damaged_events,
         }
     }))
@@ -149,6 +197,10 @@ pub struct PackageView {
     pub case: DocumentView,
     /// Toy example.
     pub toy: ToyView,
+    /// Topics that could follow.
+    pub follow_ups: Vec<FollowUpView>,
+    /// What is missing for the cheat sheet.
+    pub completion: CompletionView,
     /// Checked statements.
     pub claims: Vec<ClaimView>,
     /// Sources.
@@ -163,6 +215,17 @@ pub struct PackageView {
     pub parts: BTreeSet<Part>,
     /// Completed quizzes and refreshers.
     pub sessions: Vec<SessionRecord>,
+}
+
+/// Topic that could follow a package.
+#[derive(Debug, Clone, Serialize)]
+pub struct FollowUpView {
+    /// Name.
+    pub title: String,
+    /// Why it is a useful next topic.
+    pub why: String,
+    /// Package on this topic, if it is open for learning.
+    pub package: Option<String>,
 }
 
 /// Text as HTML.
@@ -211,6 +274,27 @@ pub struct SupportView {
     pub locator: String,
 }
 
+impl ClaimView {
+    fn new(claim: &Claim) -> Self {
+        Self {
+            id: claim.id.clone(),
+            text: render_fragment(&claim.text).html,
+            kind: claim.kind,
+            basis: claim.basis,
+            note: claim.note.as_deref().map(|note| render_fragment(note).html),
+            checked: claim.checked.clone(),
+            support: claim
+                .support
+                .iter()
+                .map(|support| SupportView {
+                    source: support.source.clone(),
+                    locator: support.locator.clone(),
+                })
+                .collect(),
+        }
+    }
+}
+
 /// Source.
 #[derive(Debug, Clone, Serialize)]
 pub struct SourceView {
@@ -251,14 +335,15 @@ impl SourceView {
 }
 
 /// Creates the view of a package.
-pub fn package(package: &Package, history: &History) -> PackageView {
+pub fn package(state: &AppState, package: &Package) -> Result<PackageView> {
     let id = &package.manifest.id;
+    let history = state.history(id)?;
     let figure = |path: &str| address(id, path);
     let document = |rendered: primer_core::markdown::Rendered| DocumentView {
         html: rendered.html,
         sections: rendered.sections,
     };
-    PackageView {
+    Ok(PackageView {
         manifest: package.manifest.clone(),
         explainer: document(package.render_explainer(&figure)),
         case: document(package.render_case(&figure)),
@@ -266,26 +351,9 @@ pub fn package(package: &Package, history: &History) -> PackageView {
             address: address(id, "toy/index.html"),
             script: package.toy_script.clone(),
         },
-        claims: package
-            .claims
-            .iter()
-            .map(|claim| ClaimView {
-                id: claim.id.clone(),
-                text: render_fragment(&claim.text).html,
-                kind: claim.kind,
-                basis: claim.basis,
-                note: claim.note.as_deref().map(|note| render_fragment(note).html),
-                checked: claim.checked.clone(),
-                support: claim
-                    .support
-                    .iter()
-                    .map(|support| SupportView {
-                        source: support.source.clone(),
-                        locator: support.locator.clone(),
-                    })
-                    .collect(),
-            })
-            .collect(),
+        follow_ups: state.with_library(|entries| follow_ups(package, entries)),
+        completion: completion(state, package)?,
+        claims: package.claims.iter().map(ClaimView::new).collect(),
         sources: package.sources.iter().map(SourceView::new).collect(),
         data: data(package),
         open_points: package.manifest.open_points.clone(),
@@ -294,7 +362,157 @@ pub fn package(package: &Package, history: &History) -> PackageView {
             Seal::Missing => package.verification.completed.clone(),
         },
         parts: history.parts.keys().copied().collect(),
-        sessions: history.sessions.clone(),
+        sessions: history.sessions,
+    })
+}
+
+/// Topics that could follow a package, with the packages that exist already.
+fn follow_ups(package: &Package, entries: &[Entry]) -> Vec<FollowUpView> {
+    let topics = package.manifest.follow_ups.iter();
+    topics
+        .map(|topic| FollowUpView {
+            title: topic.title.clone(),
+            why: topic.why.clone(),
+            package: entries
+                .iter()
+                .find(|entry| {
+                    entry.title().to_lowercase() == topic.title.to_lowercase() && entry.is_open()
+                })
+                .map(|entry| entry.id.clone()),
+        })
+        .collect()
+}
+
+/// How far a package is, and where its section of the cheat sheet stands.
+#[derive(Debug, Clone, Serialize)]
+pub struct CompletionView {
+    /// Identifier of the area.
+    pub area: String,
+    /// Name of the area.
+    pub title: String,
+    /// What is done, and what is missing.
+    pub completion: Completion,
+}
+
+/// Creates the view of the progress towards the cheat sheet.
+pub fn completion(state: &AppState, package: &Package) -> Result<CompletionView> {
+    let id = &package.manifest.id;
+    let areas = state.areas();
+    let area = areas.area_of(id);
+    Ok(CompletionView {
+        area: area.map(|area| area.id.clone()).unwrap_or_default(),
+        title: area.map(|area| area.title.clone()).unwrap_or_default(),
+        completion: state.history(id)?.completion(),
+    })
+}
+
+/// Cheat sheet of an area. Only the sections of completed packages have content.
+#[derive(Debug, Clone, Serialize)]
+pub struct SheetView {
+    /// Identifier of the area.
+    pub id: String,
+    /// Name of the area.
+    pub title: String,
+    /// What the area is about.
+    pub description: String,
+    /// Sections of completed packages.
+    pub sections: Vec<SheetSection>,
+    /// Topics whose section is still closed.
+    pub closed: Vec<TopicView>,
+    /// Whether all core topics are completed, so that the methods can be compared.
+    pub comparison: bool,
+}
+
+/// Section of a cheat sheet. All texts are HTML, except the code.
+#[derive(Debug, Clone, Serialize)]
+pub struct SheetSection {
+    /// Identifier of the package.
+    pub id: String,
+    /// Title of the package.
+    pub title: String,
+    /// Version of the package.
+    pub version: String,
+    /// The question that the method answers.
+    pub question: String,
+    /// Data and conditions.
+    pub needs: String,
+    /// The result with its scale.
+    pub gives: String,
+    /// When another method fits better.
+    pub alternative: String,
+    /// The formula with its symbols.
+    pub formula: String,
+    /// R lines to copy.
+    pub code: String,
+    /// Sign, size and uncertainty.
+    pub reading: String,
+    /// Typical mistakes.
+    pub mistakes: String,
+    /// Model text for the methods section.
+    pub paper: String,
+    /// Full references to cite.
+    pub references: Vec<SourceView>,
+    /// Statements that the section names.
+    pub claims: Vec<ClaimView>,
+    /// Sources of these statements.
+    pub sources: Vec<SourceView>,
+}
+
+/// Creates the cheat sheet of an area.
+pub fn sheet(state: &AppState, area: &str) -> Result<SheetView> {
+    let areas = state.areas();
+    let area = areas
+        .area(area)
+        .ok_or_else(|| Problem::new(Kind::Input, "This area does not exist."))?;
+    let (events, _) = state.events()?;
+    let topics: Vec<TopicView> = state.with_library(|entries| {
+        area.topics
+            .iter()
+            .map(|topic| TopicView::new(topic, entries, &events))
+            .collect()
+    });
+    let is_open = |topic: &TopicView| topic.state == TopicState::Open && topic.completion.complete;
+    let mut core = topics.iter().filter(|topic| topic.core).peekable();
+    let comparison = core.peek().is_some() && core.all(is_open);
+    let (open, closed): (Vec<_>, Vec<_>) = topics.into_iter().partition(is_open);
+    Ok(SheetView {
+        id: area.id.clone(),
+        title: area.title.clone(),
+        description: area.description.clone(),
+        sections: open
+            .iter()
+            .map(|topic| Ok(section(&state.package(&topic.id)?)))
+            .collect::<Result<_>>()?,
+        closed,
+        comparison,
+    })
+}
+
+fn section(package: &Package) -> SheetSection {
+    let sheet = &package.sheet;
+    let named = sheet.summary().claims;
+    let claims: Vec<&Claim> = named.iter().filter_map(|id| package.claim(id)).collect();
+    let used: BTreeSet<&str> = claims
+        .iter()
+        .flat_map(|claim| claim.support.iter().map(|support| support.source.as_str()))
+        .collect();
+    let source = |id: &str| package.source(id).map(SourceView::new);
+    SheetSection {
+        id: package.manifest.id.clone(),
+        title: package.manifest.title.clone(),
+        version: package.manifest.version.clone(),
+        question: sheet.html(SheetField::Question),
+        needs: sheet.html(SheetField::Needs),
+        gives: sheet.html(SheetField::Gives),
+        alternative: sheet.html(SheetField::Alternative),
+        formula: sheet.html(SheetField::Formula),
+        code: sheet.code().unwrap_or_default().to_owned(),
+        reading: sheet.html(SheetField::Reading),
+        mistakes: sheet.html(SheetField::Mistakes),
+        paper: sheet.html(SheetField::Paper),
+        references: sheet.references().filter_map(source).collect(),
+        claims: claims.into_iter().map(ClaimView::new).collect(),
+        sources: used.into_iter().filter_map(source).collect(),
     }
 }
 

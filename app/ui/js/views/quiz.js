@@ -14,6 +14,7 @@ import {
   problemBox,
   showDone,
 } from "../app.js";
+import { openedNote, PASS } from "../completion.js";
 import { byId, fill, h, rendered, symbol } from "../dom.js";
 import { connectCites } from "../evidence.js";
 import { radioGroup } from "../radios.js";
@@ -825,6 +826,7 @@ class SessionView {
       this.page,
       h("h1", {}, `${this.title}: summary`),
       h("p.score", {}, `You reached ${points(summary.score)} of ${summary.total} points.`),
+      this.session.mode === "quiz" ? this.drawCompletion() : null,
       h(
         "section.block-of-page",
         {},
@@ -929,6 +931,33 @@ class SessionView {
       ),
     );
     this.report();
+  }
+
+  /** What the result means for the cheat sheet. The program is asked, because an earlier quiz counts as well. */
+  drawCompletion() {
+    const place = h("div.completion");
+    api.completion(this.id).then((view) => {
+      const { quiz, practice, complete } = view.completion;
+      if (complete) place.append(openedNote(view, this.id));
+      else if (!quiz) {
+        place.append(
+          h(
+            "p",
+            {},
+            `The quiz is passed with ${PASS} per cent of the points. Go through the points below, and take it again.`,
+          ),
+        );
+      } else if (!practice) {
+        place.append(
+          h(
+            "p",
+            {},
+            `The quiz is passed. After the R practice, the section of this primer on the cheat sheet “${view.title}” opens.`,
+          ),
+        );
+      }
+    });
+    return place;
   }
 
   /** @param {T.Summary["revisit"][number]} point */

@@ -446,22 +446,7 @@ fn check_references(package: &Package, issues: &mut Vec<Issue>) {
             );
         }
     }
-    for id in package.sheet.summary().claims {
-        if !claims.contains(id.as_str()) {
-            unknown(
-                "sheet.md",
-                format!("The text refers to the unknown statement {id}."),
-            );
-        }
-    }
-    for id in package.sheet.references() {
-        if !sources.contains(id) {
-            unknown(
-                "sheet.md",
-                format!("The references name the unknown source {id}."),
-            );
-        }
-    }
+    check_sheet(package, &sources, &claims, &mut unknown);
     check_practice(package, &goals, &sources, &claims, &mut unknown);
     for question in &package.questions {
         if let Err(message) = check_fields(question) {
@@ -471,6 +456,34 @@ fn check_references(package: &Package, issues: &mut Vec<Issue>) {
                 format!("{}: {message}", question.id),
             ));
         }
+    }
+}
+
+/// Checks what the cheat sheet refers to.
+fn check_sheet(
+    package: &Package,
+    sources: &BTreeSet<&str>,
+    claims: &BTreeSet<&str>,
+    unknown: &mut impl FnMut(&str, String),
+) {
+    const FILE: &str = "sheet.md";
+    for id in package.sheet.summary().claims {
+        if !claims.contains(id.as_str()) {
+            unknown(
+                FILE,
+                format!("The text refers to the unknown statement {id}."),
+            );
+        }
+    }
+    for id in package
+        .sheet
+        .references()
+        .filter(|id| !sources.contains(id))
+    {
+        unknown(
+            FILE,
+            format!("The references name the unknown source {id}."),
+        );
     }
 }
 

@@ -5,6 +5,7 @@
 //! library up to date, and talking to the tutor. The Windows program only connects these parts
 //! to the screen.
 
+pub mod areas;
 pub mod library;
 pub mod markdown;
 pub mod package;

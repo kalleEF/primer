@@ -55,6 +55,8 @@ fn main() {
             commands::update_library,
             commands::import_package,
             commands::open_package,
+            commands::completion,
+            commands::cheat_sheet,
             commands::mark_part,
             commands::open_session,
             commands::open_hint,

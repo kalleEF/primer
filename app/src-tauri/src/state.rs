@@ -3,6 +3,7 @@
 use crate::error::{Kind, Problem, Result};
 use crate::practice;
 use primer_core::Package;
+use primer_core::areas::Areas;
 use primer_core::library::{self, Entry, Origin};
 use primer_core::practice::{Private, StepKind, Workbook};
 use primer_core::progress::{Event, EventKind, History, Record};
@@ -28,6 +29,8 @@ pub struct AppState {
     private: Mutex<HashMap<String, Private>>,
     settings: RwLock<Settings>,
     library: RwLock<Vec<Entry>>,
+    /// Roadmap of the library. Packages without a topic are part of it.
+    areas: RwLock<Areas>,
     record: Mutex<Record>,
     /// Prevents two changes of a session, a conversation or a workbook at the same time.
     changing: Mutex<()>,
@@ -56,6 +59,7 @@ impl AppState {
             private: Mutex::new(HashMap::new()),
             settings: RwLock::new(Settings::default()),
             library: RwLock::new(Vec::new()),
+            areas: RwLock::new(Areas::default()),
             changing: Mutex::new(()),
             running: Mutex::new(HashMap::new()),
             notices: Mutex::new(Vec::new()),
@@ -106,10 +110,25 @@ impl AppState {
         std::mem::take(&mut *self.notices.lock().unwrap_or_else(PoisonError::into_inner))
     }
 
-    /// Reads all packages again.
+    /// Reads all packages and the roadmap again.
     pub fn scan(&self) {
-        let entries = library::scan(&self.data.shelves());
+        let shelves = self.data.shelves();
+        let entries = library::scan(&shelves);
+        let areas = Areas::load(&shelves.library.join("packages").join("areas.json")).with_others(
+            entries
+                .iter()
+                .map(|entry| (entry.id.clone(), entry.title())),
+        );
+        *self.areas.write().unwrap_or_else(PoisonError::into_inner) = areas;
         *self.library.write().unwrap_or_else(PoisonError::into_inner) = entries;
+    }
+
+    /// Roadmap of all topics.
+    pub fn areas(&self) -> Areas {
+        self.areas
+            .read()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone()
     }
 
     /// Calls a function with all packages.
