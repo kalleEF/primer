@@ -4,7 +4,7 @@ How high is a person's risk, and does a model give risks of the right order and 
 
 ## You need
 
-A published model with its complete formula, and people from your own setting with all predictors and the known outcome (rule of thumb: 200 with and 200 without it). For a new model: enough people for the number of predictors (pmsampsize).
+A published model with its complete formula, and people from your own setting with all predictors and the known outcome [(rule of thumb: 200 with and 200 without it, better: pmvalsampsize)]{C59}. For a new model: [as many as pmsampsize calculates]{C20 C21}.
 
 ## You get
 
@@ -12,7 +12,7 @@ Order: [the C statistic (AUC), the share of pairs in which the person with the o
 
 ## Another method
 
-[A predictor does not have to be a cause, so the coefficients do not tell what a change would bring.]{C2} This is a causal question, as for g-computation. If people were observed for different times, use a model for survival times.
+[A predictor does not have to be a cause, so the coefficients do not tell what a change would bring.]{C2} This is a causal question, as for g-computation. People observed for different times need a survival model.
 
 ## Formula
 
@@ -38,19 +38,19 @@ dt[, value := outcome - (1 - outcome) * threshold / (1 - threshold)]
 net <- dt[, c(model = mean((risk >= threshold) * value), everyone = mean(value),
   updated = mean((updated >= threshold) * value))]
 c(C = C, OE = OE, slope = slope, net)
-# Intervals and calibration plot: script for own data in the practice
+# Intervals, plot, update of the spread: script for own data in the practice
 ```
 
 ## Reading the result
 
-[No fixed value makes C good: it depends on the outcome and the mix of people.]{C5} [O/E below 1: the risks are too high on average.]{C7} [Slope below 1: they are too extreme. If the average is right, high ones are then too high and low ones too low.]{C8} [Wrong average: replace the intercept. Wrong spread: multiply the coefficients by the slope as well. Much worse order: estimate them again, with enough people.]{C19} [Use a model only if its net benefit is higher than for everyone and for nobody, at all reasonable thresholds.]{C24}
+[No fixed value makes C good: it depends on the outcome and the mix of people.]{C5} [O/E below 1: the risks are too high on average.]{C7} [Slope below 1: they are too extreme. If the average is right, high ones are too high and low ones too low.]{C8} [Wrong average: replace the intercept. Wrong spread: multiply the coefficients by the slope, then replace the intercept. Much worse order, although your people differ as much: estimate them again, with enough people.]{C19} [Use a model only if its net benefit is higher than for everyone and for nobody, at all reasonable thresholds.]{C24}
 
 ## Typical mistakes
 
 - Judging by C alone. [A model can order people well and still do harm.]{C26}
 - Reporting how a model does in the data of its development. [This is usually too good.]{C12} Correct it with the bootstrap, then test the model in other people.
 - Developing a new model at once. [First test and update one that exists.]{C27}
-- [Choosing the threshold at which the curve looks best.]{C25} Fix it before, from the weighing of benefit and harm.
+- [Choosing the threshold at which the curve looks best.]{C25} Fix it before the analysis.
 
 ## In a paper
 

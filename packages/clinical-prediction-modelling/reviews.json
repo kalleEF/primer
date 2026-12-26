@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "ed8898ee2a492f4af8982db076f563793e236cd63befa4230606215f55992fe8",
-      "approach": "I read changes.diff and the new sheet.md as the learner meets it: three pictures of the window, the printed page and the output of the R lines. I imagined that I have to test a published risk score in the patients of one year, half a year after the primer, and to decide whether to use it. For each of the ten fields I noted what stopped me and which decision stayed open, and compared these places with the explainer, the quiz, the practice, the claims and tutor.md. I ran the R lines with the test of the package and then with seven inputs of my own: the hospital of the explainer, an invented model that is too extreme, four thresholds, risks in per cent, risks of exactly 0 and 1, an outcome of TRUE and FALSE, and risks from the rounded formula of the practice. For the sentence on the calibration slope, I compared predicted and observed risks in ten groups and calculated at which risk the calibration line crosses the diagonal. I also looked at the longer lists of authors in sources.json and at the reference on the printed page.",
-      "verdict": "Order, size and use are the right frame for a validation, and the lines reproduce the hospital of the explainer (C 0.74, O/E 0.50, slope 0.87, net benefit −12.5 and 6.25 per 1,000). One sentence has to change before a learner sees it: it says that with a slope below 1 the risks are too low for people at low risk, which holds only if the average is right. In the hospital of the explainer, the slope is 0.87 and the lowest risks are twice as high as observed, so I would describe the primer's own example wrongly; this also concerns the correctness of the sheet, which another role judges. The seven minor findings concern the comparison with an intervention for everyone, which the lines leave out, the choice of the threshold, the repair of the slope, the first step from the formula to the risk, and the intervals. Because of the open serious finding, I do not approve this version.",
+      "content": "291bb8ceb84fe7a147e4baadae122648bcebdeeb6326b30620d662477a93985a",
+      "approach": "I read changes.diff, my eight findings with their answers, and the rewritten section in its place, in the three pictures of the window and on the printed page. Statement C8, the test and sheet.md have changed; I compared the package with the last round to be sure. I ran the new lines with the test of the package and with three inputs of my own: risks from the rounded formula of the practice, as the second comment says, the hospital of the explainer, and an invented model that is too extreme. For the new advice on repairs, I carried out each repair with all three inputs and calculated O/E and the slope afterwards, also in the order in which the text names the steps. I looked for other places that repeat the old sentence on the slope, and went through my task once more: test a published score, repair it, decide on its use, and write the methods section.",
+      "verdict": "All eight findings are settled, the serious one included: the sentence on the slope has its condition, on the sheet and in statement C8, and it is now true for the hospital of the explainer. The new advice on repairs contains a mistake that has to go before a learner sees it, and its wording comes from my own proposal of the last round. Whoever replaces the intercept and then multiplies the coefficients by the slope, as the text says, gets risks that are wrong on average again: O/E is 1.34 for the model of the practice, worse than the 0.85 before the repair. The explainer has the right order, and three more words solve it. Because of this one serious finding, I do not approve this version.",
       "approved": false
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "ed8898ee2a492f4af8982db076f563793e236cd63befa4230606215f55992fe8",
-      "approach": "The change adds the section for the cheat sheet with its test and completes two lists of authors in sources.json. I read changes.diff and then sheet.md line by line beside the explainer, the case, tutor.md, the practice with its solutions, tasks.json, the texts of the toy example and the quiz with its key. I compared the 14 linked statements of the sheet with claims.json, 'Reading the result' with #size, #new and #use, and the model text with the abstract in #summary and the report in the practice. I ran the R lines in a copy as they are tested. Then I checked the sentence on the calibration slope with three examples of the package: the hospital of the explainer, experiment 2 of the toy example, and the data of the test in tenths of the predicted risk. I also ran the lines that I propose. I read the three pictures of the window and the printed page and counted the words of every replacement. I did not work through the other parts again and left their ratings as they are.",
-      "verdict": "The sheet has a clear order (order, size, use), correct formulas, right R lines and a good list of typical mistakes. One sentence has to change before a learner sees it: a calibration slope below 1 does not mean that the risks are 'too low for people at low risk' unless the average is right. In the leading example of the package, with a slope of 0.87, the lowest risks are twice too high. The solution has the same number of words. The five minor findings concern what the sheet leaves out although it has room: the comparison with an intervention for everyone, the choice of the update, the meaning of C, the calibration plot with the intervals, and the development of a new model.",
+      "content": "291bb8ceb84fe7a147e4baadae122648bcebdeeb6326b30620d662477a93985a",
+      "approach": "Second round, limited to the changes and to my six open findings. I read changes.diff, the new section and the author's six answers, and looked at the three pictures of the window and the printed page. I compared every new sentence with the explainer, the toy example, Q16, tutor.md and the script for own data. In a copy, I ran the lines with the data of the test and with three examples of the package: the hospital of the explainer, the right-hand model of the figure in #size and experiment 1 of the toy example. For the new advice on updating, I carried out both steps in both orders with these three examples and with the data of the test, and I compared the coefficients of the published model with new ones in four age groups.",
+      "verdict": "Five of my six findings are solved, among them the serious one on the calibration slope, and the lines now print every number that the rule on the net benefit needs. The new advice on updating brings one serious problem: for a wrong spread, it names the new intercept first and the multiplication by the slope second, the reverse of the explainer. Followed with the numbers that the sheet itself provides, this gives wrong risks, and in experiment 1 of the toy example it leads to 1,000 calls in place of 100. The correction costs no additional word ('before that' in place of 'as well'). The order comes from my own proposal of the last round, where a line of code beside it showed the right way.",
       "approved": false
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-26",
-      "content": "ed8898ee2a492f4af8982db076f563793e236cd63befa4230606215f55992fe8",
-      "approach": "I read the brief, changes.diff, the new sheet with its test, and claims.json, explainer.md, practice.Rmd, tasks.json and tutor.md where the sheet shortens them. I compared the 14 linked passages with their statements and the unlinked sentences with the explainer, and read the source on the calibration slope (S3), on C and net benefit (S2, S4) and on updating (S3, S6, items 12f and 24 of S10). I ran sheet_test.R in a copy: C 0.773752, O/E 0.852017, slope 0.952915, net benefit 0.047858 and 0.051441, all equal on both routes. Then I ran the R lines on 12 tables, among them the five patients and both hospitals of the explainer, risks of exactly 0 and 1, a missing risk and a missing outcome, a model that sorts in reverse, and a model with one risk for all. I compared predicted and observed risks of people at low risk in both examples, and tested the updated model in the same and in other people. I looked at the four pictures of the section and at the form of both changed lists of authors.",
-      "verdict": "The formulas, the R lines and the test are right. The lines repeat the hospital of the explainer exactly: C 0.74, O/E 0.50, slope 0.87, and a net benefit of −12.5 and 6.25 per 1,000. One sentence on reading the result lacks its condition: a slope below 1 means risks that are too low for people at low risk only if the average is right. In the hospital of the explainer, low risks are too high as well, and in the data of the test they are about right. The other three findings concern the text for a paper, which judges the update in the people from whom it comes, the missing comparison with an intervention for everyone, and the first comment. All four are minor. With the first one solved, I would approve the package.",
+      "content": "291bb8ceb84fe7a147e4baadae122648bcebdeeb6326b30620d662477a93985a",
+      "approach": "I raised the four open findings in the last round, and I judged only the changes and the answers now. I read the brief, changes.diff, the whole sheet in its new form, its test and the changed statement C8, and compared the 15 linked passages with claims.json and the others with explainer.md, quiz.json, the texts of the toy example and the practice. For C8, I read the place in S3 again, and for the new sentence on updating I read what S3, S5 and S6 say. I ran the R lines with their test in a copy (six values, equal on both routes), then with the two hospitals of the explainer, with patients who resemble each other, with a formula as in the new comment and with a missing risk. I also looked at the printed page.",
+      "verdict": "All four findings are solved: the lines give the net benefit for everyone, the comments ask for what the lines need, and the text for a paper tests the new intercept in other patients. One new sentence loses a condition of the explainer: it advises new coefficients if the order is much worse, and leaves out 'although your people differ as much as those of the study'. The toy example of the package shows a ward where C falls to 0.63 and the model is right. Six words solve it, and a second, small point concerns the missing links of the numbers under 'You need'. With the condition added, I would approve the package.",
       "approved": false
     }
   ],
@@ -63,7 +63,7 @@
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 2,
-      "reason": "Judged for the first time, as somebody who opens it half a year later to test a score. Its order is its strength: 'You get', the comments in the R lines and 'Reading the result' all follow the three steps order, size and use, so each number of the output has a place where I find its meaning. 'No fixed value makes C good' and 'Judging by C alone' answer the question that colleagues ask first. The model text uses the words of articles (discrimination, calibration, net benefit), and all four references belong to it. One change is necessary. I put the hospital of the explainer into the lines and got O/E 0.50 and slope 0.87. The sheet then tells me that the risks are too high on average and, one sentence later, too low for people at low risk. In this hospital, 5 per cent are predicted and 2.5 observed. The explainer says each time that the average is right before it draws this conclusion, and the sheet has lost this condition. Smaller gaps: I may use a model only if it beats an intervention for everyone, and the lines do not print this number. The threshold of 0.2 has no reason, the update repairs the average but says nothing about a wrong slope, and nobody tells me how to get from a published formula to the column 'risk'."
+      "reason": "Nearly everything that I had missed is there. 'If the average is right' stands where it is needed, so the two sentences on O/E and slope no longer contradict each other. The output shows the model beside an intervention for everyone, which is the comparison that decides. 'At 0.2, you accept four unneeded interventions for one that is needed' tells me how to choose a threshold, the second comment leads from a formula to the risks, and the rule of thumb of 200 and 200 helps in planning. I would paste the text for a paper. The rating stays at 2 because of one new sentence. 'Wrong spread: multiply the coefficients by the slope as well' follows 'replace the intercept', and in this order the repair spoils the average again. I tried it with the model of the practice and got an O/E of 1.34, after 0.85 without any repair. The lines invite the same mistake, because they give a slope and a step for the intercept that do not belong together. A reader who works alone would only notice it in the test with the next patients. With the right order, this would be a sheet that I could use unchanged."
     },
     {
       "artifact": "explainer",
@@ -225,7 +225,7 @@
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 2,
-      "reason": "Order, size and use return in 'You get', in the R lines and in 'Reading the result', as in every part of the package. The formulas are those of #size and #use, the odds of the threshold weigh the false positives, `log_odds`, `corrected`, `limit` and `value` are the names of the script for own data, and my run gives the numbers of the practice. I found nothing untaught and nothing that belongs in the primer instead. One change is necessary before a learner sees it. 'Slope below 1: ... too low for people at low risk' holds only if the average is right, and the explainer says so in #size and in the check below it. The sheet drops the condition, and its sentence is then false for three examples of the package: the hospital of the explainer (slope 0.87, 5 per cent predicted, 2.5 observed), experiment 2 of the toy example (0.89, 5 and 3 per cent) and the data of its own test. Smaller gaps: the lines do not print the net benefit for everyone, which the rule on the sheet needs, and the third goal, the choice between the updates, has one sentence."
+      "reason": "Order, size and use return in 'You get', in the R lines and in 'Reading the result', as in every part of the package. The meaning of C is that of #order, the slope has the condition of #size, and the lines give the numbers of the practice and of the hospital in the explainer. `threshold` and 'updated' are words of the practice and the explainer. The third goal, the choice between the updates, is now served, and I found nothing untaught. One change is necessary before a learner sees the section. 'Wrong average: replace the intercept. Wrong spread: multiply the coefficients by the slope as well' reverses the two steps of the table in #new. The new intercept belongs to the coefficients after the multiplication, and `shift` in the lines belongs to those before it. With experiment 1 of the toy example, the sheet's order gives 1,000 calls and a net benefit of -62.5 in place of 100 and 13.8. A smaller gap: the advice on a much worse order lost the condition that the people differ as much as those of the study."
     },
     {
       "artifact": "explainer",
@@ -333,7 +333,7 @@
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 3,
-      "reason": "Formulas, symbols and lines are right, and the numbers of the explainer come out exactly. One sentence is not right as it stands: 'Slope below 1: they are too extreme, too high for people at high risk and too low for people at low risk.' The second half needs a right average. In the hospital of the explainer (O/E 0.50, slope 0.87), 2.5 per cent were observed where 5 per cent were predicted, so the lowest risks are too high as well. In the data of the test (O/E 0.85, slope 0.95), low risks are about right: O/E is 1.04, 0.97 and 0.98 in the three lowest tenths. The calibration line crosses the diagonal at a risk of 0.04 per cent in the first example and at 0.26 in the second, and nobody has such a low risk. The explainer has the condition ('and the average is right'), and the sheet has lost it. That C runs from 0.5 is the usual short form; a model that sorts in reverse gave 0.26. For a 4, the condition has to stand in the sentence."
+      "reason": "The error of the last round is corrected: high risks are too high and low ones too low only 'if the average is right'. Formulas, symbols, lines and the new sentences on pairs, on four interventions for one, on the intercept and on the slope are right. One new sentence is not right as it stands: 'Much worse order: estimate them again, with enough people.' C also falls if the people resemble each other, and then nothing is wrong with the coefficients. Experiment 3 of the toy example shows it: on a ward with similar patients, C falls from 0.76 to 0.63, O/E and slope are both 1.00, and the text says that this 'does not prove that the model has become worse'. The explainer and the quiz have the condition that the people differ as much as those of the study. For a 4, it has to stand on the sheet as well."
     },
     {
       "artifact": "package",
@@ -375,7 +375,7 @@
       "artifact": "sheet",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "All 14 linked passages say what their statement says: C4 and C5 on C, C7 and C8 on size, C49 and C24 on net benefit, C2 on causes, C26, C12, C27 and C25 on the mistakes. C8 and its source S3 describe the slope in the same words as the sheet, there for the spread alone, so the missing condition is no error of the link. 'Correct it for optimism, then test the model in other people' has no link and agrees with C13 and C15. The four references are the guides to validation, calibration, net benefit and reporting, which are the ones that the text for a paper needs."
+      "reason": "The 15 linked passages rest on their statements. C4 carries the pairs and the short name AUC, C8 has the same condition as the sheet now, C25 the weighing of benefit and harm, and C24 the comparison with everyone and nobody. In the passage linked to C19, the three steps are those of the statement; that a much worse order asks for new coefficients is not said there, but follows, because a new intercept and the slope leave C as it is. The condition that is missing is a finding on correctness. The numbers of people under 'You need' have no link, although C59, C20 and C21 stand behind them, which is a minor finding. The four references fit the text for a paper."
     },
     {
       "artifact": "explainer",
@@ -422,8 +422,8 @@
     {
       "artifact": "sheet",
       "criterion": "code_transparency",
-      "rating": 3,
-      "reason": "The 16 lines follow order, size, update and use, and each part has a comment. Names such as corrected, before and after explain themselves, and the column value shows what an intervention brings. For a 4, the first comment has to name what the lines need. It allows risks from 0 to 1, and a risk of exactly 0 or 1 stops the regression for the slope with 'NA/NaN/Inf in x', which says nothing about the cause. With a missing risk or outcome, C and the slope are calculated without this person, and O/E and both net benefits are NA. It also does not say that dt is a data.table."
+      "rating": 4,
+      "reason": "The first comment asks for a data.table with nothing missing and for risks above 0 and below 1, which prevents both traps of the last round. The second shows how a published formula becomes the column risk, with a yes/no predictor, and it works as written. The lines follow order, size, update and use. The names model, everyone and updated say what is compared, and the comment gives the value for nobody. survival::concordance() shows where the function comes from. The last comment tells where intervals and the calibration plot are."
     },
     {
       "artifact": "package",
@@ -1877,7 +1877,7 @@
       "severity": "serious",
       "finding": "'Reading the result', third sentence. 'Slope below 1: they are too extreme, too high for people at high risk and too low for people at low risk' holds only if the average is right, and this condition is missing. O/E and slope can both lie below 1, as in the output of the sheet (0.85 and 0.95) and in the hospital of the explainer (0.50 and 0.87). There, the lowest risks are twice as high as observed (5 per cent against 2.5), and the explainer says that 'all risks are too high'. With the sheet, I would write into a paper that the model underestimates the risk of people at low risk, which is the opposite of what the table shows. The two sentences on O/E and slope also contradict each other for these people, and the sheet does not say which one counts. The explainer says each time that the average is right. Solution, with the same length: 'Slope below 1: they are too extreme. With a right average, high ones are then too high and low ones too low.'",
       "resolution": "Changed: 'Slope below 1: they are too extreme. If the average is right, high ones are then too high and low ones too low.' The statement C8 has the same condition.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F145",
@@ -1887,7 +1887,7 @@
       "severity": "minor",
       "finding": "'In R' against 'Reading the result'. The sheet says to use a model only if its net benefit is higher than that of an intervention for everyone and for nobody, 'at all reasonable thresholds'. The lines print neither of these two numbers and stop after one threshold, and the names 'before' and 'after' in the output do not say what they are. This matters at low thresholds: at 5 per cent, the model reaches 0.116, which looks good, and an intervention for everyone reaches 0.111. Solution: 'net_before = before, net_after = after, net_everyone = dt[, mean(value)]' in the last line, because the column value already holds what is needed, and '# Repeat for each reasonable threshold. For nobody, the net benefit is 0'. I ran this and got −0.055 for everyone at 0.2.",
       "resolution": "Changed. The lines give the net benefit of the model, for everyone and after the update, and a comment says that it is 0 for nobody. The text for a paper names the comparison.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F146",
@@ -1897,7 +1897,7 @@
       "severity": "minor",
       "finding": "'Formula' and the fourth mistake. The sheet says that t is 'the threshold' and forbids to choose it where 'the curve looks best', but not how to choose it. Months later, I would leave the 0.2 of the lines. 'The curve' is also open: the sheet has shown none, the model text names a smoothed curve for the calibration, and many readers will think of the ROC curve. Solution: 't is the threshold: at 0.2, you accept four unneeded interventions for one that is needed', and 'Choosing the threshold from the results. Fix it before, from the weighing of benefit and harm.' Together, these are 19 more words. By my count, the sheet has about 370 without headings and R lines, so there is some room.",
       "resolution": "Changed. 'At 0.2, you accept four unneeded interventions for one that is needed', and 'Fix it before, from the weighing of benefit and harm.'",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F147",
@@ -1907,7 +1907,7 @@
       "severity": "minor",
       "finding": "Update of the model. The sheet shows how to repair the average and is silent about the slope, although it reports both, and goal 3 asks which step fits which problem. I tried an invented model with a slope of 0.59: the new intercept leaves it at 0.59. The text also does not say that the new intercept needs a test in other people, as the explainer does ('test it in this year'). Solution: in 'Reading the result', 'Average wrong: new intercept. Spread wrong: multiply the coefficients by the slope as well. Test the update in other people.' In the lines, one comment: '# Average and spread: fitted(glm(outcome ~ log_odds, binomial, data = dt))'. I ran this, and O/E and slope are both 1 afterwards.",
       "resolution": "Changed. 'Reading the result' says which step fits which problem (C19): a new intercept for a wrong average, the slope as well for a wrong spread, new coefficients for a much worse order. The comment in the lines and the text for a paper ask for a test in other people.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F148",
@@ -1917,7 +1917,7 @@
       "severity": "minor",
       "finding": "'In R', first comment. The lines start with a column 'risk', but I start with 'a published model with its complete formula', as 'You need' says. The step between them, from the sum of the coefficients to a probability, is the one in which a mistake is most likely, and it is missing. Solution: a second comment, '# From a formula: dt[, risk := plogis(b0 + b1 * age + b2 * (sex == \"women\"))]'. The script for own data in the practice has this step, and with its coefficients I got the C of 0.774 and the O/E of 0.85.",
       "resolution": "Changed. The second comment shows the step from the formula to the risk.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F149",
@@ -1927,7 +1927,7 @@
       "severity": "minor",
       "finding": "'In a paper', last sentence. 'All results have 95 per cent confidence intervals' cannot be kept with this package: the R lines give no interval, and the script for own data gives them for C, O/E and slope, but not for the net benefit. The smoothed curve of the second sentence has no line on the sheet either. Whoever pastes the text promises more than the sheet and the primer can deliver. Solution: 'C, observed/expected and slope have 95 per cent confidence intervals', and one comment at the end of the lines: '# Intervals and calibration curve: script for own data in the practice'.",
       "resolution": "Changed. Only C, observed/expected and slope have intervals in the text for a paper, and the last comment points to the script for own data for intervals and the calibration plot.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F150",
@@ -1937,7 +1937,7 @@
       "severity": "minor",
       "finding": "'You need' and 'Another method'. Two questions of a plan stay open. How many people are enough? The practice has an answer, the rule of thumb of at least 200 people with and 200 without the outcome. And what if people were observed for different times, as in most scores for ten years? The lines would count everybody who left early as a person without the outcome. The package leaves this topic out and says so, the sheet does not. Solution: 'the known outcome (rule of thumb: at least 200 people with and 200 without it)' and 'If people were observed for different times, use a model for survival times.' These are 25 more words. If this is too much, the first half matters more in planning, the second in the analysis.",
       "resolution": "Changed. 'You need' has the rule of thumb (200 with and 200 without the outcome) and, for a new model, the size of the study (pmsampsize). 'Another method' names the model for survival times, and the second mistake the bootstrap.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F151",
@@ -1947,7 +1947,7 @@
       "severity": "minor",
       "finding": "Names and one sentence under 'Formula'. The threshold has three names: t in the formula, threshold in the text and limit in the lines. The C statistic has only one, although articles mostly write AUC. 'TP and FP count the people with a risk of at least t who have the outcome and who do not' has to be taken apart to see which is which. Solution: 'threshold <- 0.2' in the lines (I ran it, nothing else changes), 'the C statistic (AUC)' under 'You get', and 'TP counts the people with a risk of at least t who have the outcome, FP those who do not'. The length stays the same.",
       "resolution": "Changed. The lines say threshold, 'You get' says AUC, and TP and FP are explained one after the other.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F152",
@@ -1957,7 +1957,7 @@
       "severity": "serious",
       "finding": "Reading the result: 'Slope below 1: they are too extreme, too high for people at high risk and too low for people at low risk.' The second half holds only if the average is right. The explainer says this twice (#size: 'low risks are too low, high ones too high, and the average is right'; the check below it: 'right on average and too extreme'). Without the condition, the sentence is false for the examples of the package. In the hospital of the explainer, the slope is 0.87, and in the lowest group 5 per cent were predicted and 2.5 observed: twice too high. In experiment 2 of the toy example, the slope is 0.89, with 5 and 3 per cent. In the data of sheet_test.R, the slope is 0.95, and the fitted line puts every person's risk too high, also the lowest of 1.2 per cent. A wrong average often comes together with a slope below 1, as in all three examples. There, the learner would write that the model underestimates low risks, the opposite of the data. Solution with the same number of words: '[Slope below 1: they are too extreme.]{C8} If the average is right, high ones are too high and low ones too low.' The statement C8 needs the condition as a note.",
       "resolution": "Changed: 'Slope below 1: they are too extreme. If the average is right, high ones are then too high and low ones too low.' The statement C8 has the same condition.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F153",
@@ -1967,7 +1967,7 @@
       "severity": "minor",
       "finding": "In R, last line, and In a paper. 'Reading the result' says to use a model only if its net benefit is higher than for everyone and for nobody, and the fourth goal is this decision. The lines print the net benefit before and after the update and not the one for everyone, so the rule cannot be applied to their output. The practice prints it (`net_everyone`), as does the script for own data, and the report in the practice gives it (−55 per 1,000). The model text does not name the comparison either. Solution: `everyone = dt[, mean(value)]` at the end of the last vector, which costs no words (−0.055 in my run, nobody is 0). In the model text, nine words more: 'and net benefit, compared with an intervention for everyone and for nobody, for thresholds that were fixed before the analysis.'",
       "resolution": "Changed. The lines give the net benefit of the model, for everyone and after the update, and a comment says that it is 0 for nobody. The text for a paper names the comparison.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F154",
@@ -1976,8 +1976,9 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "Reading the result. The third goal asks to choose between testing, updating and developing, and the table 'What helps' in #new gives the answer. The sheet keeps its first row, as a comment in the R lines ('Update of the average'). Whoever finds a slope of 0.6 or a much lower C learns what it means and not what to do, and this is the moment to open a cheat sheet. By my count, the sheet has about 365 words, the fewest of the six, so there is room. Solution, 24 words: '[Wrong average: replace the intercept. Wrong spread: also multiply the coefficients by the slope. Much worse order: estimate the coefficients again, with enough outcomes.]{C19}' A comment can show the second step: '# Average and spread: dt[, corrected := fitted(glm(outcome ~ log_odds, binomial, data = dt))]'. I ran it: O/E and slope are then 1.",
-      "resolution": "Changed. 'Reading the result' says which step fits which problem (C19): a new intercept for a wrong average, the slope as well for a wrong spread, new coefficients for a much worse order. The comment in the lines and the text for a paper ask for a test in other people.",
-      "settled": false
+      "resolution": "Changed: 'Much worse order, although your people differ as much: estimate them again, with enough people.'",
+      "settled": false,
+      "reply": "The three rows of the table in #new now stand on the sheet, and 'Test it in other people' is a good addition. The order of the two steps for a wrong spread is a finding of its own. Still open here: the third step lost its condition. The table says 'although your people differ as much as those of the study', and Q16 names it in the question and in the explanation. A lower C is common simply because the own patients are more alike, and new coefficients do not help then. In the data of the test, C is 0.62 among people aged 60 to 69, compared with 0.77 for all. Coefficients that I estimated again in this group bring 0.62 as well, even in their own data. Solution, five words more: 'Much worse order, although people differ as much: estimate them again, with enough outcomes.' Room for it: 'People observed for different times need a survival model.' is four words shorter than the sentence on the sheet, and 'then' can go from 'high ones are then too high'."
     },
     {
       "id": "F155",
@@ -1987,7 +1988,7 @@
       "severity": "minor",
       "finding": "You get and Reading the result. The second goal is to interpret C and to read a calibration plot. The sheet gives the ends of the scale of C and not its meaning, so nobody can turn 0.77 into words, as the case ('in 77 of 100 such pairs') and the practice do. The plot is missing, although the model text reports a 'smoothed curve' and tutor.md lists a wrong reading of it among the misunderstandings. Solution, 14 words more: 'Order: [the C statistic, the share of pairs in which the person with the outcome has the higher risk (0.5 is chance, 1 perfect)]{C4}.' If words are left, 21 more: 'In the plot, points below the diagonal mean risks that are too high, and points that cross it a wrong spread.'",
       "resolution": "Changed: 'the C statistic (AUC), the share of pairs in which the person with the outcome has the higher risk, 0.5 for chance'. The reading of the plot did not fit any more; the last comment points to the plot.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F156",
@@ -1997,7 +1998,7 @@
       "severity": "minor",
       "finding": "In a paper and In R. The model text says that all results have 95 per cent confidence intervals and reports a smoothed curve. The lines give neither, and the sheet does not say where to find them. The practice calculates the intervals for C, O/E and slope, the script for own data prints them with the plot, and second_route.R has the one for the net benefit. The learner copies the sentence into a manuscript and then looks for the code. Solution, one comment at the end of the lines: '# Intervals and calibration plot: part 1 of the script for own data'.",
       "resolution": "Changed. Only C, observed/expected and slope have intervals in the text for a paper, and the last comment points to the script for own data for intervals and the calibration plot.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F157",
@@ -2007,7 +2008,7 @@
       "severity": "minor",
       "finding": "You need, which also stands in the table of all methods. The title, the first half of the question ('How high is a person's risk') and the area ('how to build, judge and report a model') promise that a model can be built here, and the package teaches it (two models in the practice, the bootstrap, the size of a study). The field names a published model only, so somebody who wants to develop one would pass this row by. The word bootstrap does not appear. Solution: '[...] For a new model: enough people for the number of predictors (pmsampsize).' (12 words) and 'Correct it with the bootstrap' in place of 'Correct it for optimism' in the second typical mistake (one word more).",
       "resolution": "Changed. 'You need' has the rule of thumb (200 with and 200 without the outcome) and, for a new model, the size of the study (pmsampsize). 'Another method' names the model for survival times, and the second mistake the bootstrap.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F158",
@@ -2017,7 +2018,7 @@
       "severity": "minor",
       "finding": "'Reading the result': 'Slope below 1: they are too extreme, too high for people at high risk and too low for people at low risk.' The sentence before it says that the risks are too high on average if O/E is below 1. If both hold, which is common in new people, the second half is often wrong. In the hospital of the explainer, 5 per cent were predicted and 2.5 observed in the group with the lowest risk, although the slope is 0.87. In the data of the test (O/E 0.85, slope 0.95), the low risks are about right (O/E 1.04, 0.97 and 0.98 in the three lowest tenths). Whoever follows the sheet would write in a paper that the model underestimates low risks. The explainer has the condition ('and the average is right'). Solution with the same number of words (22): '[Slope below 1: they are too extreme]{C8}. If O/E is 1, high risks are then too high and low ones too low.'",
       "resolution": "Changed: 'Slope below 1: they are too extreme. If the average is right, high ones are then too high and low ones too low.' The statement C8 has the same condition.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F159",
@@ -2027,7 +2028,7 @@
       "severity": "minor",
       "finding": "'In a paper': 'Then we estimated a new intercept and repeated the analysis.' The analysis is repeated in the people from whom the intercept comes, as in the lines above. O/E is then exactly 1, whatever happens elsewhere, so this part of the repetition shows nothing, and the net benefit is a little too good. This is the second mistake in the list on the same sheet. The explanation in the practice calls it negligible for one number and 12,699 people. In a smaller study it is not: I estimated the intercept in 200 people of the test data, 300 times. In the same 200, O/E was always 1.00, and in 200 others, the middle 95 per cent ran from 0.65 to 1.49. Solution, six more words, as the explainer advises: 'Then we estimated a new intercept and tested it in the patients of the next year.' The comment in R can say '# Update of the average: one step for all log odds. Test it in other people'.",
       "resolution": "Changed. 'Reading the result' says which step fits which problem (C19): a new intercept for a wrong average, the slope as well for a wrong spread, new coefficients for a much worse order. The comment in the lines and the text for a paper ask for a test in other people.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F160",
@@ -2037,7 +2038,7 @@
       "severity": "minor",
       "finding": "'Reading the result' asks for a comparison of the net benefit with an intervention for everyone and for nobody. The lines print 'before' and 'after' only, and nothing says how to get the value for everyone. The step for own data in the practice prints it. The lines have it ready: it is the mean of the column value (−0.055 in the test, −0.156 in the hospital of the explainer). Solution without a further line, as the limit of 16 is reached: the comment '# Use: net benefit per person. For everyone it is mean(dt$value), for nobody 0' in place of '# Use: net benefit per person at a threshold, before and after the update'. The names 'before' and 'after' and the comment on the update say the rest.",
       "resolution": "Changed. The lines give the net benefit of the model, for everyone and after the update, and a comment says that it is 0 for nobody. The text for a paper names the comparison.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F161",
@@ -2047,6 +2048,46 @@
       "severity": "minor",
       "finding": "'In R', first comment: 'risk, the prediction (0 to 1)' includes 0 and 1. With one risk of exactly 0 or 1, qlogis() returns an infinite value, and glm() stops with 'NA/NaN/Inf in x'. Such risks occur if a published table is rounded or if a random forest makes the prediction. The comment also does not ask for complete rows: with one missing risk, C and the slope appear and O/E and the net benefits are NA. Solution in one line: '# dt: data.table, nothing missing: outcome (0/1), risk (above 0 and below 1)'.",
       "resolution": "Changed. The first comment asks for a data.table with nothing missing and a risk above 0 and below 1.",
+      "settled": true
+    },
+    {
+      "id": "F162",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "serious",
+      "finding": "'Reading the result', the sentences on repairs. 'Wrong average: replace the intercept. Wrong spread: multiply the coefficients by the slope as well.' Whoever does this in the order of the text gets a model that is wrong on average again, because an intercept fits only the coefficients with which it was estimated. With the formula of the practice, a new intercept and then the slope of 0.95 give an O/E of 1.34, so all risks are too low by a quarter; without any repair it was 0.85. The lines lead to the same mistake: 'plogis(slope * log_odds + shift)' uses both numbers that they print or store, and gives an O/E of 0.87 for the hospital of the explainer and 0.77 for a model with a slope of 0.59. No message appears. The explainer has the right order ('multiply the coefficients by the slope, and replace the intercept'). The wording 'as well' was my own proposal, with a line of R beside it that made the order clear and for which there is no space. Solution: 'Wrong spread: first multiply the coefficients by the slope, then replace the intercept.' With this order, O/E and slope are 1 in all three examples. These are three more words. For them, 'then' can go in the sentence before, and 'from the weighing of benefit and harm' can become 'by weighing benefit and harm'.",
+      "resolution": "Changed: 'Wrong spread: multiply the coefficients by the slope, then replace the intercept.' The last comment names the place of this update in the practice.",
+      "settled": false
+    },
+    {
+      "id": "F163",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "serious",
+      "finding": "Reading the result: 'Wrong average: replace the intercept. Wrong spread: multiply the coefficients by the slope as well.' The steps for a wrong spread stand in the wrong order. The new intercept has to be estimated after the multiplication, because multiplying the log odds by the slope moves the average again. The table in #new has the right order ('Multiply the coefficients by the slope, and replace the intercept'), and the script for own data takes both numbers from one regression. The sheet provides `shift` and `slope`, so a reader will combine them: plogis(slope * log_odds + shift). In experiment 1 of the toy example (O/E 1.00, slope 0.42), `shift` is 0. The sheet's order then turns an O/E of 1.00 into 0.49. The lowest group gets a risk of 23 per cent where 11 per cent came back, all 1,000 patients are called, and the net benefit falls from 8.8 to -62.5. The toy example and tutor.md give 100 calls and 13.8 for this update. The right-hand model of the figure in #size goes from 1.00 to 0.67. In the data of the test, the formula with the new intercept and the multiplied coefficients has an O/E of 1.34, worse than the 0.85 before the update. The line `OE` would show the mistake, but only to somebody who runs the lines a second time. Solution with the same number of words: '[Wrong average: replace the intercept. Wrong spread: before that, multiply the coefficients by the slope.]{C19}' Two words longer and clearer still: 'Wrong spread: multiply the coefficients by the slope, then replace the intercept.' In this order, O/E and slope are 1 in all four examples that I calculated. The last comment can name the place of the code, within 80 characters: '# Intervals, plot, update of the spread: script for own data in the practice'.",
+      "resolution": "Changed: 'Wrong spread: multiply the coefficients by the slope, then replace the intercept.' The last comment names the place of this update in the practice.",
+      "settled": false
+    },
+    {
+      "id": "F164",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "'Reading the result', new sentence: 'Much worse order: estimate them again, with enough people.' The explainer gives this advice under a condition, 'although your people differ as much as those of the study', and the quiz question on the nursing homes repeats it. Without it, the advice is wrong in a common situation. If a model is tested in people who resemble each other, such as the patients of one ward, C falls although every risk is right. In experiment 3 of the toy example, it goes from 0.76 to 0.63 with O/E and slope at 1.00, and C16 says that about a third of the loss in 104 models came from patients who were more alike. Whoever follows the sheet there replaces good coefficients by less certain ones from a smaller study. The sentence on the mix of people at the start of the paragraph hints at this, but the instruction does not refer to it. Solution, six more words: 'Much worse order, although your people differ as much: estimate them again, with enough people.' For it, 'Fix it before, from the weighing of benefit and harm' can become 'Fix it before the analysis' (five fewer), because the formula explains the weighing.",
+      "resolution": "Changed: 'Much worse order, although your people differ as much'. The mistake on the threshold says 'Fix it before the analysis.'",
+      "settled": false
+    },
+    {
+      "id": "F165",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "'You need', both new hints on the number of people: '(rule of thumb: 200 with and 200 without it)' and 'enough people for the number of predictors (pmsampsize)'. Neither has a link, although statements exist and somebody who writes a protocol months later needs the source. The first is a rule for a calibration curve, and C59 adds that newer guidance takes it as a starting point only and calculates the number, for example with pmvalsampsize; the example in S25 needs 408 people with the outcome. The second names the predictors only, while the number also depends on how common the outcome is and on how well the model is expected to predict (C21). Solution with one word fewer: '[(rule of thumb: 200 with and 200 without it, better: pmvalsampsize)]{C59}. For a new model: [as many as pmsampsize calculates]{C20 C21}.'",
+      "resolution": "Changed: both hints have a link, the first names pmvalsampsize, and the second says 'as many as pmsampsize calculates'.",
       "settled": false
     }
   ]
