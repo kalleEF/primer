@@ -145,6 +145,7 @@ results <- data.table(
   check = c("Average for the clinic", "Average for the ministry", "Risk if everyone had stopped",
     "Odds ratio for the population", "Risk if nobody smoked", "Risk if everybody smoked",
     "Avoided, compared with today"),
+  # The first four values belong to the survey, the last three to the factory
   value = c(uncertainty[match(c("exposed", "unexposed", "risk_stopped", "odds_ratio"), result),
     estimate], factory[["nobody"]], factory[["everybody"]], factory[["avoided"]])
 )

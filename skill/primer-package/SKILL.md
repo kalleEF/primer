@@ -23,7 +23,7 @@ Good material for this learner is concise and critical, explains each step and e
 
 ## Choose the task
 
-- **A wish to learn that names no package**: ask whether a short explanation in the conversation is enough, or whether it should become a package. Building one is a long process with several agents; the result is about two hours of checked material that can be refreshed later.
+- **A wish to learn that names no package**: ask whether a short explanation in the conversation is enough, or whether it should become a package. Building one is a long process with several agents; the result is about two and a half hours of checked material that can be refreshed later.
 - **What could come next**: `scripts/areas.py packages` prints the roadmap of the repository. Discuss the next topics, and change `packages/areas.json` when the user has decided.
 - **New package**: work through the stages below.
 - **Refreshing**: if a package on the topic exists, the app offers its refresh questions at any time. Without the app, teach from the package as a tutor and ask the refresh questions of `quiz.json` one by one.
@@ -40,7 +40,7 @@ Find the repository `kalleEF/primer`. Attach or clone it if the session allows t
 
 **Read the neighbours.** The packages of an area form one curriculum. Read `explainer.md` and `sheet.md` of every released package in the same area, and write into the work folder which names, symbols, signs and orders of a ranking they use. The new package uses the same ones. Its explainer says in the main text how the methods are related and which one answers which question. If something has to differ, for example because the literature orders the ranking the other way round, the text says so at the first opportunity and shows how to translate. A learner who opens both packages would otherwise take one of them for wrong.
 
-If there is no access, work in a normal folder and deliver a ZIP file.
+If there is no access to the repository, work in a normal folder and deliver a ZIP file.
 
 Set up a task list with the stages. Keep notes, downloaded texts, data and calculations in a work folder outside the repository.
 

@@ -3,7 +3,7 @@ title: "Indices of area deprivation in practice"
 output: html_document
 ---
 
-Which districts in Germany are the most deprived, and how much does the answer depend on the recipe? You will build an index for all 400 districts from nine published indicators and compare it with the published GISD. Then you change the weights and the scale, and count the people behind the areas. Plan 45 minutes. The last task takes ten of them and can wait.
+Which districts in Germany are the most deprived, and how much does the answer depend on the recipe? You will build an index for all 400 districts from nine published indicators and compare it with the published GISD. Then you change the weights and the scale, and count the people behind the areas. The practice takes about 60 minutes. A good place for a break is before "Weights from the data", about halfway. The last task takes ten minutes and can wait.
 
 ## The data {#data}
 
@@ -33,11 +33,22 @@ districts[, .(district, name, population, no_certificate, unemployment, househol
 
 [The smallest district has about 33,000 residents, the largest 3.7 million.]{.C36} In the index, each district counts once. When you count people, size matters.
 
+## Reading data.table {#grammar}
+
+::: skip
+Skip this section if you can say what `.()`, `.N`, `:=` and `by` do.
+:::
+
+The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups. Four signs:
+
+- `.()` collects results in a new table.
+- `.N` is the number of rows.
+- `:=` adds a column to an existing table.
+- `by` repeats a calculation for each group.
+
 ## One direction {#align}
 
 A high value has to mean more deprivation for every indicator. Five of the nine point the other way: a degree, employment, earnings, income tax and household income are good signs. [The three values in euros enter the official index as logarithms.]{.C59} With a logarithm, a gap of 10 per cent has the same size at low and at high incomes.
-
-The grammar of data.table is `table[rows, columns, by]`. The function `.()` collects columns in a new table.
 
 ```{r align}
 # A minus sign turns an indicator round, and the new name says what a high value means.

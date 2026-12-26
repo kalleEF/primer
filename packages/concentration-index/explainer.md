@@ -217,7 +217,7 @@ It is −0.16 × 0.5 / 0.5 = −0.160. The first country is more unequal among t
 - [C is −0.28:]{C86} bad health is concentrated among people with low incomes.
 - [The SII is 18.9 points:]{C86} along the line, bad health is 18.9 points more frequent at the bottom of the income ranking than at the top.
 
-[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean:]{C81} 2 × 0.08 × 18.9 / 10.9 = 0.28.
+[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean.]{C81} The five ranks 0.1 to 0.9 have the variance 0.08, so C has the size 2 × 0.08 × 18.9 / 10.9 = 0.28.
 
 :::pitfall The two can start at opposite ends
 [For C, the ranking begins with the poorest. For the SII, the German KiGGS study begins at the top, and the World Health Organization at the bottom.]{C82} The same gradient can therefore have a negative C and a positive SII. Look for the start of the ranking before you compare two signs.

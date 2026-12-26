@@ -3,7 +3,7 @@ title: "Slope and relative index of inequality in practice"
 output: html_document
 ---
 
-How large is the gap in smoking along the education ranking in the United States, and is it larger among younger or among older adults? And is the gap in bad health larger in Germany or in Italy? The practice takes about 70 minutes, without the script for your own data. A good place for a break is before "Younger and older adults", after 40 minutes.
+How large is the gap in smoking along the education ranking in the United States, and is it larger among younger or among older adults? And is the gap in bad health larger in Germany or in Italy? The practice takes about 75 minutes, without the script for your own data. A good place for a break is before "Younger and older adults", a little after half.
 
 The survey comes from the United States, because everybody may use its file with single persons. The last task turns to Europe with published numbers.
 
@@ -42,10 +42,15 @@ people
 ## Reading data.table {#grammar}
 
 ::: skip
-Skip this section if you can say what `.N`, `:=` and `keyby` do.
+Skip this section if you can say what `.()`, `.N`, `:=` and `keyby` do.
 :::
 
-The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups. `.()` collects results in a new table, `.N` is the number of rows, `:=` adds a column to an existing table, and `keyby` is `by` with sorting.
+The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups. Four signs:
+
+- `.()` collects results in a new table.
+- `.N` is the number of rows.
+- `:=` adds a column to an existing table.
+- `keyby` is `by` with sorting.
 
 ## The groups first {#groups}
 

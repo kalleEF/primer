@@ -221,7 +221,7 @@ Look at the groups before you look at the index. [If only the lowest group lags 
 - [The SII is 18.9 points:]{C61} along the line, bad health is 18.9 points more frequent at the bottom of the income ranking than at the top.
 - [C is −0.28:]{C61} bad health is concentrated among people with low incomes.
 
-[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean:]{C19} 2 × 0.08 × 18.9 ÷ 10.9 = 0.28. So C is a relative measure and belongs to the third definition of the RII.
+[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean.]{C19} The five ranks have the variance 0.08, so C has the size 2 × 0.08 × 18.9 ÷ 10.9 = 0.28. It is a relative measure and belongs to the third definition of the RII.
 
 The signs differ because the ranking starts at different ends. [For C, it is usual to begin with the worst off]{C3}, and an outcome that is more frequent among them gets a negative value. With this ranking, the SII would be −18.9 points as well.
 

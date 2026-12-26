@@ -3,7 +3,7 @@ title: "Clinical prediction modelling in practice"
 output: html_document
 ---
 
-A health service plans home visits for people with a high risk of dying within ten years, to find problems early. It counts a visit as needed if the person dies in this time, and it accepts four visits that were not needed for one that was (an invented rule). In the first part (about 30 minutes), you develop a model in an older survey, test it in later ones, repair it, and decide whether it is worth using. In the second part (about 30 minutes), you see what happens to a model from a small study, and you test a Dutch model in German patients. A good place for a break is between them.
+A health service plans home visits for people with a high risk of dying within ten years, to find problems early. It counts a visit as needed if the person dies in this time, and it accepts four visits that were not needed for one that was (an invented rule). In the first part (about 35 minutes), you develop a model in an older survey, test it in later ones, repair it, and decide whether it is worth using. In the second part (about 35 minutes), you see what happens to a model from a small study, and you test a Dutch model in German patients. A good place for a break is between them.
 
 Before you start, write down from memory the three steps in which a model is judged. You will meet them as headings.
 
@@ -18,7 +18,20 @@ Before you start, write down from memory the three steps in which a model is jud
 
 [The blood values come from the R package BioAge, which had set extreme values to missing.]{.C47} The terms of the agency allow statistics only. Any attempt to identify a person is forbidden.
 
-The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups.
+## Reading data.table {#grammar}
+
+::: skip
+Skip this section if you can say what `.()`, `.N`, `:=` and `by` do.
+:::
+
+The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups. Four signs:
+
+- `.()` collects results in a new table.
+- `.N` is the number of rows.
+- `:=` adds a column to an existing table.
+- `by` repeats a calculation for each group.
+
+## The two periods {#periods}
 
 ```{r load-data}
 # data.table reads and summarises tables. survival calculates the C statistic.

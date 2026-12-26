@@ -3,7 +3,7 @@ title: "The concentration index in practice"
 output: html_document
 ---
 
-Is smoking in the United States concentrated among people with low incomes, and more strongly among men or among women? And is bad health more unequal in Germany or in the Netherlands? The practice takes about 60 minutes. A good place for a break is before "How certain is the index?", after 35 minutes.
+Is smoking in the United States concentrated among people with low incomes, and more strongly among men or among women? And is bad health more unequal in Germany or in the Netherlands? The practice takes about 70 minutes. A good place for a break is before "How certain is the index?", about halfway.
 
 The survey comes from the United States, because everybody may use its file with single persons. The last task turns to Europe with published numbers.
 
@@ -34,9 +34,11 @@ people <- fread("data/nhanes.csv")
 people
 ```
 
-## Who stays in the analysis {#complete}
+## Reading data.table {#grammar}
 
-Before you remove rows, check how much is missing and whether people without an income differ.
+::: skip
+Skip this section if you can say what `.()`, `.N`, `:=` and `keyby` do.
+:::
 
 The grammar of data.table is `table[rows, columns, by]`: which rows, what to calculate, and for which groups. Four signs:
 
@@ -44,6 +46,10 @@ The grammar of data.table is `table[rows, columns, by]`: which rows, what to cal
 - `.N` is the number of rows.
 - `:=` adds a column to an existing table.
 - `keyby` is `by` with sorting.
+
+## Who stays in the analysis {#complete}
+
+Before you remove rows, check how much is missing and whether people without an income differ.
 
 ```{r complete-answers}
 # Smoking among people with and without a known income, each person counted with the sample weight
