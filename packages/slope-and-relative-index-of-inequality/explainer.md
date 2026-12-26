@@ -86,9 +86,9 @@ The SII describes **absolute** inequality, in the unit of the outcome. The **rel
 
 | Definition | In the example | Without inequality |
 | :-- | :-- | --: |
-| [Ratio of both ends of the line, often named after Kunst and Mackenbach]{C4} | 40 ÷ 8 = 5.0 | 1 |
+| [Ratio of both ends of the line (Kunst and Mackenbach)]{C4} | 40 ÷ 8 = 5.0 | 1 |
 | [Ratio of both ends in a model on a log scale]{C6} | 4.0 | 1 |
-| [SII divided by the mean, after Pamuk]{C5} | 32 ÷ 24 = 1.33 | 0 |
+| [SII divided by the mean (Pamuk)]{C5} | 32 ÷ 24 = 1.33 | 0 |
 
 The first says: at the very bottom, smoking is five times as frequent as at the very top. The second asks for the same ratio with a curve in place of the line (next section). The third compares the gap with the average: 133 per cent of the mean.
 
@@ -125,7 +125,7 @@ The SII hardly depends on the model here. The RII does, because a small number s
 - **Rare, or one end close to 0:** log scale or logistic. The ratio of a line would rest on a tiny number.
 - **Frequent, or one end close to 100 per cent:** logistic.
 
-[The KiGGS study takes a line for the SII and a log scale for the RII]{C27}, because a line works with differences and a log scale with ratios. [For the coverage of health services, Barros and Victora strongly advise the logistic model for both.]{C8} Name your model in the methods section. The box covers Poisson, standard errors and age.
+A line works with differences, a log scale with ratios. [The KiGGS study takes the first for the SII and the second for the RII.]{C27} [For the coverage of health services, Barros and Victora strongly advise the logistic model for both.]{C8} Name your model in the methods section. The box covers Poisson, standard errors and age.
 
 :::check
 Which models would you consider for shares around 0.5 per cent, around 25 and around 95?
@@ -142,7 +142,7 @@ In a logistic model, $e^b$ is an odds ratio. In the example it is 6.2, while the
 :::formal Poisson, standard errors and age
 **Why Poisson, although nothing is counted?** [The log-binomial model is made for yes/no data and works on a log scale, but its calculation can fail with a continuous variable such as the rank. A Poisson model draws the same kind of curve. It assumes the variance of counts, which is too large for yes/no data, so its intervals would be too wide.]{C10} Robust standard errors correct this.
 
-**What do robust standard errors do?** They take the variance from the data and no longer from the model. [They are advisable for all three models, because each is only an approximation of the real shares.]{C12}
+**What do robust standard errors do?** They take the variance from the data and no longer from the model. [They are advisable for both indices, because every model is only an approximation of the real shares.]{C12}
 
 **What if the groups differ in age?** Put age into the model. In the linear model and on the log scale, the coefficient of the rank is still all you need. In a logistic model, the shares now depend on age as well. [Predict everybody's share at rank 0 and again at rank 1, and compare the two averages.]{C49} The primer on g-computation shows the steps.
 :::
