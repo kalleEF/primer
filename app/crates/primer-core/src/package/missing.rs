@@ -2,7 +2,7 @@
 
 use super::model::{Basis, Claim, ClaimKind, ReadDepth, SourceKind};
 use super::{Package, Source};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
 /// Kinds of sources that every package needs.
@@ -23,7 +23,7 @@ const REQUIRED_KINDS: [(&[SourceKind], &str); 4] = [
 ];
 
 /// An important source that is missing.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MissingSource {
     /// Identifier.
     pub id: String,

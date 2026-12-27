@@ -78,7 +78,7 @@ pub struct Learner {
 }
 
 /// Expected minutes for each part.
-#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Minutes {
     /// Minutes for the explainer.

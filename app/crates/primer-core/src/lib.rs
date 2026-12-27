@@ -6,6 +6,7 @@
 //! to the screen.
 
 pub mod areas;
+pub mod files;
 pub mod library;
 pub mod markdown;
 pub mod package;

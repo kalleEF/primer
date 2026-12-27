@@ -7,10 +7,10 @@
 use super::missing::MissingSource;
 use super::validate::{check_safety, review_issues};
 use super::{Package, Seal};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// State of a package from the learner's point of view.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "state", rename_all = "snake_case")]
 pub enum Release {
     /// Open for learning.

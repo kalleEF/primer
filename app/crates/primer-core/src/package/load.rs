@@ -50,8 +50,8 @@ pub const MAX_FILE_BYTES: u64 = 1024 * 1024;
 /// Largest size of a package.
 pub const MAX_PACKAGE_BYTES: u64 = 5 * 1024 * 1024;
 
-/// Content of all files, by path with forward slashes.
-pub(super) type FileMap = BTreeMap<String, Vec<u8>>;
+/// Content of all files of a package, by path with forward slashes.
+pub type FileMap = BTreeMap<String, Vec<u8>>;
 
 /// Texts and structured files before references are checked.
 struct Parsed {
@@ -86,7 +86,23 @@ impl Package {
     pub fn load(folder: &Path) -> Result<Self, Vec<Issue>> {
         let mut issues = Vec::new();
         let files = read_files(folder, &mut issues);
-        if let Some(issue) = check_version(&files) {
+        Self::from_content(folder, &files, issues)
+    }
+
+    /// Reads a package from the content of its files, as the web app receives them. `id` is the
+    /// name that its folder has in the library.
+    pub fn from_files(id: &str, files: &FileMap) -> Result<Self, Vec<Issue>> {
+        let unexpected = files.keys().filter(|name| !belongs_to_format(name));
+        let issues = unexpected.map(|name| unexpected_file(name)).collect();
+        Self::from_content(Path::new(id), files, issues)
+    }
+
+    fn from_content(
+        folder: &Path,
+        files: &FileMap,
+        mut issues: Vec<Issue>,
+    ) -> Result<Self, Vec<Issue>> {
+        if let Some(issue) = check_version(files) {
             return Err(vec![issue]);
         }
         for name in FILES {
@@ -100,27 +116,27 @@ impl Package {
         }
 
         let parsed = Parsed {
-            manifest: json(&files, "package.json", &mut issues),
-            explainer: text(&files, "explainer.md", &mut issues),
-            case: text(&files, "case.md", &mut issues),
-            tutor: text(&files, "tutor.md", &mut issues),
-            toy_page: text(&files, "toy/index.html", &mut issues),
-            toy_script: text(&files, "toy/toy.R", &mut issues),
-            reference: json(&files, "toy/reference.json", &mut issues),
-            claims: json(&files, "claims.json", &mut issues),
-            sources: json(&files, "sources.json", &mut issues),
-            quiz: json(&files, "quiz.json", &mut issues),
-            practice: practice(&files, &mut issues),
-            sheet: text(&files, "sheet.md", &mut issues),
-            sheet_test: text(&files, "practice/sheet_test.R", &mut issues),
-            verification: json(&files, "verification.json", &mut issues),
-            reviews: json(&files, "reviews.json", &mut issues),
-            seal: json(&files, "seal.json", &mut issues),
+            manifest: json(files, "package.json", &mut issues),
+            explainer: text(files, "explainer.md", &mut issues),
+            case: text(files, "case.md", &mut issues),
+            tutor: text(files, "tutor.md", &mut issues),
+            toy_page: text(files, "toy/index.html", &mut issues),
+            toy_script: text(files, "toy/toy.R", &mut issues),
+            reference: json(files, "toy/reference.json", &mut issues),
+            claims: json(files, "claims.json", &mut issues),
+            sources: json(files, "sources.json", &mut issues),
+            quiz: json(files, "quiz.json", &mut issues),
+            practice: practice(files, &mut issues),
+            sheet: text(files, "sheet.md", &mut issues),
+            sheet_test: text(files, "practice/sheet_test.R", &mut issues),
+            verification: json(files, "verification.json", &mut issues),
+            reviews: json(files, "reviews.json", &mut issues),
+            seal: json(files, "seal.json", &mut issues),
         };
         for name in files.keys().filter(|name| Package::is_data(name)) {
-            text(&files, name, &mut issues);
+            text(files, name, &mut issues);
         }
-        let checksums = seal::checksums(&files);
+        let checksums = seal::checksums(files);
         let seal = seal::compare(&checksums, parsed.seal.as_ref());
 
         let Some(package) = assemble(folder, parsed, seal, checksums) else {
@@ -246,11 +262,7 @@ pub(super) fn read_files(folder: &Path, issues: &mut Vec<Issue>) -> FileMap {
                 continue;
             }
             if !metadata.is_file() || !belongs_to_format(&name) {
-                issues.push(Issue::new(
-                    IssueCode::UnexpectedFile,
-                    name,
-                    "This file is not part of the package format.",
-                ));
+                issues.push(unexpected_file(&name));
                 continue;
             }
             total += metadata.len();
@@ -282,6 +294,14 @@ pub(super) fn read_files(folder: &Path, issues: &mut Vec<Issue>) -> FileMap {
         ));
     }
     files
+}
+
+fn unexpected_file(name: &str) -> Issue {
+    Issue::new(
+        IssueCode::UnexpectedFile,
+        name,
+        "This file is not part of the package format.",
+    )
 }
 
 /// Whether a path belongs to the package format.

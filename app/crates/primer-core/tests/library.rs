@@ -104,8 +104,7 @@ fn shelves(folder: &TempDir) -> Shelves {
 }
 
 fn version(entry: &Entry) -> &str {
-    let package = entry.package.as_ref().expect("readable");
-    &package.manifest.version
+    &entry.card.as_ref().expect("readable").version
 }
 
 fn write_zip(folder: &TempDir, entries: &[(String, Vec<u8>)]) -> PathBuf {
@@ -229,7 +228,7 @@ fn damaged_packages_stay_visible() {
     fs::create_dir_all(packages.join("Not a package")).expect("writable");
     let entries = library::scan(&shelves);
     assert_eq!(entries.len(), 1);
-    assert!(entries[0].package.is_err());
+    assert!(entries[0].card.is_err());
 }
 
 #[test]
@@ -252,7 +251,7 @@ fn zip_files_with_and_without_folder_are_imported() {
             .map(|entry| entry.file_name().to_string_lossy().into_owned())
             .collect();
         assert_eq!(names, ["arithmetic-mean"], "no temporary folders remain");
-        assert!(library::scan(&shelves)[0].package.is_ok());
+        assert!(library::scan(&shelves)[0].package.is_some());
     }
 }
 

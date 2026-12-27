@@ -3,13 +3,13 @@
 //! Events are appended to a text file, one JSON object per line. Nothing is ever rewritten, so
 //! the record can be read with any tool, for example `jsonlite::stream_in()` in R.
 
+use crate::files;
 use crate::package::Part;
 use crate::quiz::{Answer, Confidence, Mode, Outcome, Session};
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
-use std::fs::{self, OpenOptions};
-use std::io::{self, Write};
+use std::io;
 use std::path::PathBuf;
 use uuid::Uuid;
 
@@ -121,9 +121,6 @@ impl Record {
 
     /// Adds events to the end of the record.
     pub fn append(&self, events: &[Event]) -> io::Result<()> {
-        if let Some(folder) = self.path.parent() {
-            fs::create_dir_all(folder)?;
-        }
         let mut lines = String::new();
         if self.ends_within_a_line()? {
             lines.push('\n');
@@ -132,17 +129,12 @@ impl Record {
             lines.push_str(&serde_json::to_string(event)?);
             lines.push('\n');
         }
-        let mut file = OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open(&self.path)?;
-        file.write_all(lines.as_bytes())?;
-        file.sync_data()
+        files::append(&self.path, lines.as_bytes())
     }
 
     /// Reads the record. Damaged lines are skipped and counted.
     pub fn load(&self) -> io::Result<Loaded> {
-        let content = match fs::read(&self.path) {
+        let content = match files::read(&self.path) {
             Ok(content) => content,
             Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(Loaded::default()),
             Err(error) => return Err(error),
@@ -162,7 +154,7 @@ impl Record {
 
     /// Whether an interruption left the last line without its end.
     fn ends_within_a_line(&self) -> io::Result<bool> {
-        match fs::read(&self.path) {
+        match files::read(&self.path) {
             Ok(content) => Ok(content.last().is_some_and(|&byte| byte != b'\n')),
             Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(false),
             Err(error) => Err(error),
@@ -329,6 +321,8 @@ pub fn answered(session: &Session, question: &str, outcome: &Outcome, hints: usi
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs::{self, OpenOptions};
+    use std::io::Write;
 
     fn event(seconds: i64, kind: EventKind) -> Event {
         Event {

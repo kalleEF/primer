@@ -15,10 +15,18 @@ regex.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
-tempfile.workspace = true
 thiserror.workspace = true
 uuid.workspace = true
+
+# The web app has no disk. The time and random numbers come from the browser.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+tempfile.workspace = true
 zip.workspace = true
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+fastrand = { workspace = true, features = ["js"] }
+jiff = { workspace = true, features = ["js"] }
+uuid = { workspace = true, features = ["js"] }
 
 [lints]
 workspace = true

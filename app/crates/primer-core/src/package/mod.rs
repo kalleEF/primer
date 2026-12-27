@@ -10,8 +10,9 @@ mod sheet;
 mod strict;
 mod validate;
 
+#[cfg(not(target_family = "wasm"))]
 pub(crate) use load::belongs_to_format;
-pub use load::{FILES, FORMAT_VERSION, IGNORED_FILES, MAX_FILE_BYTES, MAX_PACKAGE_BYTES};
+pub use load::{FILES, FORMAT_VERSION, FileMap, IGNORED_FILES, MAX_FILE_BYTES, MAX_PACKAGE_BYTES};
 pub use missing::MissingSource;
 pub use model::*;
 pub use release::Release;
@@ -108,7 +109,11 @@ impl Package {
     /// Reads a file of the package. A file that has changed since the package was read is an error,
     /// so nothing is shown or calculated that the release does not cover.
     pub fn read(&self, name: &str) -> io::Result<Vec<u8>> {
-        let content = fs::read(self.folder.join(name))?;
+        self.confirm(name, fs::read(self.folder.join(name))?)
+    }
+
+    /// Hands the content of a file back if it is the one that was read with the package.
+    pub fn confirm(&self, name: &str, content: Vec<u8>) -> io::Result<Vec<u8>> {
         if self.checksums.get(name) == Some(&checksum(&content)) {
             return Ok(content);
         }

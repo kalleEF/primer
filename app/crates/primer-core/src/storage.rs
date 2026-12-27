@@ -1,11 +1,12 @@
 //! Location of the learner's data and safe writing of files.
 
+use crate::files;
 use crate::library::Shelves;
 use crate::quiz::Mode;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use std::fs;
-use std::io::{self, Write};
+use std::io;
 use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::Duration;
@@ -100,16 +101,9 @@ impl DataFolder {
     }
 }
 
-/// Writes a file completely or not at all: first to a temporary file in the same folder, then by
-/// renaming it.
+/// Writes a file completely or not at all.
 pub fn write_file(path: &Path, content: &[u8]) -> io::Result<()> {
-    let folder = path.parent().unwrap_or_else(|| Path::new("."));
-    fs::create_dir_all(folder)?;
-    let mut file = tempfile::NamedTempFile::new_in(folder)?;
-    file.write_all(content)?;
-    file.as_file().sync_all()?;
-    file.persist(path).map_err(|error| error.error)?;
-    Ok(())
+    files::replace(path, content)
 }
 
 /// Writes a value as JSON.
@@ -119,7 +113,7 @@ pub fn write_json<T: Serialize>(path: &Path, value: &T) -> io::Result<()> {
 
 /// Reads a JSON file. A missing file is `None`; a damaged file is an error.
 pub fn read_json<T: DeserializeOwned>(path: &Path) -> io::Result<Option<T>> {
-    match fs::read(path) {
+    match files::read(path) {
         Ok(content) => Ok(Some(serde_json::from_slice(&content)?)),
         Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
         Err(error) => Err(error),
@@ -132,8 +126,8 @@ pub fn set_aside(path: &Path) -> io::Result<PathBuf> {
     let mut number = 1;
     loop {
         let place = path.with_file_name(format!("{name}.unreadable-{number}.json"));
-        if !place.exists() {
-            fs::rename(path, &place)?;
+        if !files::exists(&place) {
+            files::rename(path, &place)?;
             return Ok(place);
         }
         number += 1;
