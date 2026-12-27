@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "6fe6a9c0c5819f45ef479e631459b37d6831b32e7abba0d4a6bb74592e797649",
-      "approach": "I read the 10 changed passages in 6 files, each in its place with the text around it. I recalculated the three intercepts, fitted a random effects model to the three towns, solved Q2 again by hand, and tested its stored error in R and in JavaScript. I ran the whole practice with the solutions (15 steps), the script for own data, the R lines of the cheat sheet, and the second calculation with its new simulation. For the rule on the jackknife I wrote a simulation of my own with complete panels: six designs with 1,500 studies each, with and without effects for years. Then I compared the rule in all places where it stands (explainer, practice, cheat sheet, tutor, statement C55) and decided on the five earlier findings.",
-      "verdict": "The changes solve the five findings of the last round, and everything that can be calculated is right. The rule on the jackknife now has its reason, and my own simulation confirms both cases: with a policy in 2 or in 14 of 16 regions, the interval misses a true zero in 14 of 100 studies in place of 5, and without effects for years only the first case is a problem. I would use this version. Three small points on wording remain. For the role that compares sources: statement C55 now joins what S18 says and a simulation of the author in one text.",
+      "content": "a0a75d2d669b2a563783732e86b433a376317a7525f5bf61ccc5854019eed861",
+      "approach": "I read changes.diff in full (4 files: 1 statement shortened and 1 new, 2 paragraphs of the explainer, 1 comment and 1 paragraph of the practice, 1 paragraph of the tutor) and every passage in its place, the own-data script from the first to the last line included. I ran the simulation from second_route.R on which the new statement rests (3 cases with 20,000 studies each), and recalculated the three intercepts from the first table of the explainer. I searched the explainer, the sheet, the practice, the quiz and the tutor for the jackknife and for the two statements behind it, and decided on the 3 earlier findings.",
+      "verdict": "The three earlier findings are solved. The sentence on random effects names its line, and 10, 20 and 30 follow from the table in one step. The two statements behind the jackknife can now be read alone, and the new one gives what I missed, a number: 13 of 100 studies in place of 5. The text itself says only that the jackknife 'fails', a word that the same script uses for an R error a few lines later. This is a small matter of wording, so I approve the package.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "6fe6a9c0c5819f45ef479e631459b37d6831b32e7abba0d4a6bb74592e797649",
-      "approach": "I read the diff of six files and every changed passage in its place: the explainer and the practice from beginning to end, the statement C55 with its source entry, the sheet, question Q2, and the quiz, practice and limits in tutor.md. In a copy, I ran the whole practice with the solutions (nine checks, all passed), including the script for own data, and second_route.R with its new simulation. I wrote a simulation of my own with full panels (16 regions, 6 years, six cases with 4,000 studies each) to test when the jackknife fails. I recalculated the starting values of the three towns and the changed slip, searched all parts for the jackknife, and decided on the four open findings.",
-      "verdict": "All four open findings are solved, and the texts now agree on when the jackknife fails: with very few treated units, and with nearly all if the model has effects for years and all start at once. My own simulation confirms this rule. The text now says where the starting values 10, 20 and 30 come from, and the briefing advises the tutor in both cases. Two small points of wording remain, one in a linked statement and one in a comment. I approve.",
+      "content": "a0a75d2d669b2a563783732e86b433a376317a7525f5bf61ccc5854019eed861",
+      "approach": "I read changes.diff (4 files, 7 places) and each changed passage in its place, with the whole explainer, the script for own data, the sheet and the entry on few units in the briefing. I ran second_route.R with its simulation of 20,000 studies and the practice with the solutions and the script for own data in a copy: the simulation gives the three numbers of the new statement C57, and all 9 checked values came out again. I recalculated the starting values 10, 20 and 30 from the table in #question. I searched the package for all places that cite C55 or describe the jackknife. I decided on the two earlier findings and wrote one new one.",
+      "verdict": "Both earlier findings are solved. The rule on the jackknife now has two statements, one for very few units with the policy and one for nearly all at once, and the second one names its yardstick, 13 in place of 5 of 100 studies. The passage on random effects says where the lines of the three towns begin and why. One point is left: the sentence on the jackknife holds both cases, two examples and the reason in 41 words, and the division into two statements would allow two sentences.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "6fe6a9c0c5819f45ef479e631459b37d6831b32e7abba0d4a6bb74592e797649",
-      "approach": "I read changes.diff (seven files, 46 added and 22 removed lines) and each changed passage in its place, and decided on the eight earlier findings. In copies of the files, I ran all 15 code sections of the practice with the solutions (nine checks, all right), second_route.R, the lines of the cheat sheet with a data.table, with a data.frame and after setDT(), and the script for own data with the delivered file and with policies in 2, 14 and 15 of 16 regions. A simulation of my own (16 regions, 10 years, errors that resemble each other within a region, 4,000 studies per case) shows when the jackknife fails, a second one (3,000 studies per case) does the same for the wild cluster bootstrap. The text of S18 is not in sources/, and three searches returned titles only, so I compared C55 with the author's notes in README_v13.txt. The toy example and the case have not changed, and I did not play them again.",
-      "verdict": "The changes solve all eight earlier findings, and I found no new error. The condition under which the jackknife fails is right now in the explainer, the practice, the sheet, the tutor's briefing and C55, and my own simulation confirms both cases and their limits. The paragraph on random effects gives the right reason, the two symbols of the within-between model are explained, and the short recipe of the practice leads to the right slope if one follows it word by word. I approve this version.",
+      "content": "a0a75d2d669b2a563783732e86b433a376317a7525f5bf61ccc5854019eed861",
+      "approach": "I read changes.diff (4 files) and every changed passage in its place, and compared the shortened C55 with the author's notes on S18. I repeated the numbers of the new C57 in two ways, with the function of second_route.R (20,000 studies each) and with a simulation of my own with a panel of 16 regions and 10 years (6,000 studies for each of four cases). I calculated where the lines of the three towns begin, and searched all parts for the jackknife and for C55, to see whether each place has the right link. One web search for S18 showed titles only. No earlier finding was open.",
+      "verdict": "The change separates what the guide on clustered standard errors says from what the author has simulated, and both statements hold. The numbers 13, 13 and 4 come out of the author's function and of my own simulation. The sentence on the three towns is easier to follow and still right. I found no new problem, and the package can be released.",
       "approved": true
     }
   ],
@@ -33,7 +33,7 @@
       "artifact": "explainer",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The towns, the pooled weights, the two-way table and the three slopes can be followed and recalculated. The passage on random effects now says who takes the different intercepts for chance, and the rule on the jackknife gives its reason, so I could work out the case of 14 of 16 regions myself. Not a 4: 'the towns start at 10, 20 and 30' can be taken for the first year, and the statement behind the jackknife rule is too condensed to be understood alone."
+      "reason": "The towns, the pooled weights, the two-way table and the three slopes can be followed and recalculated. Both weak places of the last round are repaired: the lines of the towns begin at 10, 20 and 30 with the slope of −2, which I got from the first table in one step each, and the rule on the jackknife opens two statements that can be read alone. Not a 4: 'it fails' leaves open whether the interval becomes too wide or too narrow, and only a click on the statement tells."
     },
     {
       "artifact": "toy",
@@ -57,7 +57,7 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "All 15 steps with the solutions and the own-data script ran and agree with the text. The comment above the jackknife now separates some dozens of changing units, where a higher limit helps, from very few, where the method fails, and it points to the paragraph below the script, which gives the reason. Not a 4: in 'it fails as well', the word 'it' means the jackknife, while the two sentences before speak of the limit."
+      "reason": "The steps and the own-data script are unchanged except for one comment, which now says that the jackknife fails with very few changing units and points to the paragraph below the script. There, each of the two cases has its own statement and the reason stands behind both. Not a 4: 'the jackknife fails' sounds like an error message in a script that uses the same word for a model that R cannot estimate."
     },
     {
       "artifact": "sheet",
@@ -135,7 +135,7 @@
       "artifact": "explainer",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The council's question in #question needs an answer before any method appears, and #lanes returns to it. The three towns carry the steps from the concrete to the abstract: two comparisons in one table, the within estimate by hand, then the model, the weights 54/64 and 10/64, and the year effects, with the calculation for both sets of means in an optional box. The four checks grow harder, and each follows a worked case. #choose shows with the same towns how random effects and the simple regression treat the two comparisons. Since this round, it says where 10, 20 and 30 come from (the lines followed back to 0 km) and that the model takes these differences for chance, so the learner no longer reads an assumption as a fact about the towns. Skip notes stand at every section. Missing for a 4: #choose asks for a choice in three studies before it has shown one choice with its reasons."
+      "reason": "The council's question in #question needs an answer before any method appears, and #lanes returns to it. The three towns carry the steps from the concrete to the abstract: two comparisons in one table, the within estimate by hand, then the model, the weights 54/64 and 10/64, and the year effects, with the calculation for both sets of means in an optional box. The four checks grow harder, and each follows a worked case. #choose shows with the same towns how random effects and the simple regression treat the two comparisons. It says where 10, 20 and 30 come from (the lines of the towns with the shared slope of −2, at 0 km) and that the model takes these differences for chance, so the learner no longer reads an assumption as a fact about the towns. Skip notes stand at every section. Missing for a 4: #choose asks for a choice in three studies before it has shown one choice with its reasons."
     },
     {
       "artifact": "toy",
@@ -195,7 +195,7 @@
       "artifact": "explainer",
       "criterion": "coherence",
       "rating": 4,
-      "reason": "One thread leads from the council to the sentence for a methods section, and terms stay the same (within, between, typical change, both sets). The table with both sets of means uses the numbers of the e-bikes, and the question who changes fits the shares that practice and script calculate. The jackknife is described in the same way here, in the practice, on the sheet and in the briefing, with the two cases in which it fails and now with the reason. The linked statement C55 carries the same conditions since this round, and my own simulation agrees with them. #choose compares random effects with the simple regression on the slopes 1.33, −2 and 0.81 of the same three towns. The question to the council from the beginning is asked again at the end. I would show this to colleagues as a model."
+      "reason": "One thread leads from the council to the sentence for a methods section, and terms stay the same (within, between, typical change, both sets). The table with both sets of means uses the numbers of the e-bikes, and the question who changes fits the shares that practice and script calculate. The jackknife is described in the same way here, in the practice, on the sheet and in the briefing, with the two cases in which it fails and now with the reason. Since this round, each of the two cases has its own statement, C55 for very few units and C57 for nearly all at once, and the simulation in second_route.R gives the numbers of the second one (13, 4 and 13 of 100). #choose compares random effects with the simple regression on the slopes 1.33, −2 and 0.81 of the same three towns. The question to the council from the beginning is asked again at the end. I would show this to colleagues as a model."
     },
     {
       "artifact": "toy",
@@ -231,7 +231,7 @@
       "artifact": "explainer",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "Sentences are short, terms are explained where they first appear, and all tables have headers, the new one included. The description of the figure holds both messages, the falling lines and the dashed line that rises by 0.81. Towns differ by shape and label, and the table on confounders answers in words, so nothing depends on colour. The half sentence in #reading that had to be read twice is clear now. One wording could be better: the last check says that sex never changes, which speaks about people and means a variable that is recorded once."
+      "reason": "Sentences are short, terms are explained where they first appear, and all tables have headers, the new one included. The description of the figure holds both messages, the falling lines and the dashed line that rises by 0.81. Towns differ by shape and label, and the table on confounders answers in words, so nothing depends on colour. The half sentence in #reading that had to be read twice is clear now. Missing for a 4: in the same section, the sentence on when the jackknife fails has 41 words (finding), and the last check says that sex never changes, which speaks about people and means a variable that is recorded once."
     },
     {
       "artifact": "toy",
@@ -255,7 +255,7 @@
       "artifact": "practice",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The plot and its description are unchanged; both messages are there (the rising line, the narrow range within the states). Comments explain the new functions as well (fifelse(), split, fixef.rm and the loop of the jackknife). The three comparisons stand in three short paragraphs with a heading in bold, and the table of intervals names the two groups in words. Missing for a 4: the output of the split model calls its columns x.1 and x.2, and only the line below them says which group is which. In the new comment on the jackknife, 'it' stands for two different things in two sentences (finding)."
+      "reason": "The plot and its description are unchanged; both messages are there (the rising line, the narrow range within the states). Comments explain the new functions as well (fifelse(), split, fixef.rm and the loop of the jackknife). The three comparisons stand in three short paragraphs with a heading in bold, and the table of intervals names the two groups in words. Missing for a 4: the output of the split model calls its columns x.1 and x.2, and only the line below them says which group is which. The comment on the jackknife can be read in one way only since this round."
     },
     {
       "artifact": "quiz",
@@ -303,7 +303,7 @@
       "artifact": "explainer",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The sentence on the jackknife is right now: it fails if a policy starts in very few units or, with effects for years, in nearly all at the same time. In my simulation with 16 regions, its interval misses a true zero in 13.5 per cent of the studies with 2 of them and in 13.9 with 14, but in about 5 if 14 regions change in a model without effects for years, or if all regions change by different amounts. The new numbers are right as well: the towns start at 10, 20 and 30, lme() gives −2.00 with a little scatter, and in the within-between model μ is 6.67 and every α is 0. The other numbers were recalculated in the earlier rounds."
+      "reason": "Both changed passages are right. The jackknife fails if a policy starts in very few units or, with effects for years, in nearly all at the same time: in my simulation with 16 regions, its interval misses a true zero in 13 per cent of the studies with 2 and with 14 regions, in 4.7 with 8, and in 4.5 with 14 if the model has no effects for years. With the slope of -2, the lines of the towns begin at 10, 20 and 30 injured cyclists for 0 km of lanes. The other numbers were recalculated in the earlier rounds."
     },
     {
       "artifact": "toy",
@@ -339,13 +339,13 @@
       "artifact": "package",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The entry on few units in tutor.md is right in its new form. It names both cases with their numbers of regions, gives each its own advice, and says that an exposure in amounts is neither; in my simulation, the jackknife misses a true zero in 5.2 per cent of such studies. The entry on the 18 and the 30 states agrees with second_route.R (22, 32 and 45 per cent of the weight, slopes of −1.80, −1.10 and 0.27). Goals, prerequisites, scope and open points have not changed."
+      "reason": "The entry on few units in tutor.md is right and now names both statements behind it. It gives each case its own advice and says that an exposure in amounts is neither. The entry on the 18 and the 30 states agrees with second_route.R, as the last round found (22, 32 and 45 per cent of the weight, slopes of -1.80, -1.10 and 0.27). Goals, prerequisites, scope and open points have not changed."
     },
     {
       "artifact": "explainer",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "C55 now speaks of treated and untreated clusters, as the author's notes on sections 4.3.2 and 5.3 of S18 do, and marks the sentence on panels as the author's own simulation. The text under the link says no more. S18 itself is not in sources/, and three searches showed titles only. C47 stands at the sentences on random draws and on the weight of the more certain comparison, C18 at the equal slope within units. The other links were compared with their sources in the earlier rounds."
+      "reason": "The sentence on the jackknife has two links now, and each half says what its statement says: C55 the failure with very few treated units, after the author's notes on S18, and C57 the failure with nearly all units, marked as computed with the file that contains the simulation. S18 itself is not in sources/, and a search showed titles only. C47 stands at the sentences on random draws and on the weight of the more certain comparison. The other links were compared with their sources in the earlier rounds."
     },
     {
       "artifact": "toy",
@@ -369,7 +369,7 @@
       "artifact": "practice",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "Both sentences without a source are gone: the first paragraph only says where the numbers for Europe come from, and the answer on Greece speaks of what people may do in a crisis. The short section now has links to C1, C2, C3, C4 and C11, and each sentence says what its statement says. C55 agrees with the author's notes on S18. The other statements were compared with their sources in the earlier rounds, and the file for Europe with independent tables."
+      "reason": "The paragraph below the script now links the case of nearly all regions to C57, the simulation of the author, and the case of very few regions to C55, which agrees with the notes on S18. The reason, that the result rests on few regions, stands outside the links. The short section has links to C1, C2, C3, C4 and C11, and each sentence says what its statement says. The other statements were compared with their sources in the earlier rounds, and the file for Europe with independent tables."
     },
     {
       "artifact": "sheet",
@@ -417,7 +417,7 @@
       "artifact": "practice",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The comment on the jackknife now says when the limit of 300 units has to be raised, and that the method itself fails with very few units that change. The new function in second_route.R has four short steps with a reason for each. The script for own data has five parts whose headings say what to change and what to leave. For a 4, the line for the smallest and the largest slope would leave out a missing one: with a policy in 15 of 16 regions, it still shows NA as the largest, as I saw again in this version."
+      "reason": "The comment on the jackknife names its subject now, so it is clear that the method fails and not the script, and it leads to the paragraph with both cases. The code has not changed. The script for own data has five parts whose headings say what to change and what to leave. For a 4, the line for the smallest and the largest slope would leave out a missing one: with a policy in 15 of 16 regions, it shows NA as the largest, because order() puts missing values last."
     },
     {
       "artifact": "sheet",
@@ -2647,7 +2647,7 @@
       "severity": "minor",
       "finding": "'Fixed, random, or both?', second paragraph, new sentence: 'Followed back to 0 km of lanes, the towns start at 10, 20 and 30 injured cyclists.' Two things made me stop. 'Start' can be read as the first year, and there the table of the package has 8, 14 and 20. And the sentence does not say along which line one goes back: town A always has 1 km and no line of its own, so 10 follows only with the slope of −2 that all towns share. Write for example: 'With the slope of −2, the lines of the towns begin at 10, 20 and 30 injured cyclists for 0 km of lanes.'",
       "resolution": "The sentence names the slope: with the slope of −2 that all towns share, their lines begin at 10, 20 and 30 injured cyclists for 0 km of lanes.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F222",
@@ -2657,7 +2657,7 @@
       "severity": "minor",
       "finding": "Statement C55, which opens behind the rule on the jackknife (also in practice, cheat sheet and tutor): the last two sentences are too condensed. 'Very few untreated ones are as bad if clusters are treated as a whole. In a panel, this means effects for years and one start for all (own simulation).' I understood 'one start for all' only with the explainer beside it, and a learner opens a statement in order to understand more. With 498 characters it is also by far the longest of the package (the next has 373). Make two statements of it: one with what the source says on jackknife, bootstrap and few treated clusters, and one for the simulation, for example 'If a policy starts in 14 of 16 regions in the same year and the model has effects for years, the interval of the jackknife misses a true zero in 13 of 100 studies in place of 5.'",
       "resolution": "There are two statements now: C55 with what the source says, and C57 with the simulation and its numbers.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F223",
@@ -2667,7 +2667,7 @@
       "severity": "minor",
       "finding": "Own-data script, part 5, comment above the jackknife: 'The limit of 300 units saves time. Raise it if only some dozens of units change their exposure, or if a few shares dominate. With very few units that change, it fails as well'. In the second sentence, 'it' is the limit, and in the third one, 'it' is the jackknife. Read in one go, the limit seems to fail. Write 'With very few units that change, the jackknife fails as well'.",
       "resolution": "The comment names the jackknife.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F224",
@@ -2677,7 +2677,7 @@
       "severity": "minor",
       "finding": "claims.json, C55, which opens from the sentence on the jackknife in #reading and below the script of the practice: the last sentence, 'In a panel, this means effects for years and one start for all (own simulation)', is so short that a learner has to know the rule already to understand it. The statement has 498 characters, so it seems to be cut to a limit. This version fits as well (489 characters) and names the case in full: 'Very few untreated ones are as bad if whole clusters are treated or, in a panel with effects for years, if all start at once (own simulation).'",
       "resolution": "Solved as for F222.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F225",
@@ -2687,6 +2687,26 @@
       "severity": "minor",
       "finding": "practice.Rmd, #own-data, part 5, comment on the jackknife: 'Raise it if ...' means the limit of 300 units, and in the next sentence, 'it fails as well' means the jackknife. A learner can read the second one as a remark on the limit, and 'as well' refers to nothing in the comment. Write: 'With very few units that change, the jackknife fails: see the paragraph below the script.'",
       "resolution": "Solved as for F223.",
+      "settled": true
+    },
+    {
+      "id": "F226",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Script for own data, part 5: 'With very few units that change, the jackknife fails'. Ten lines below, 'if the model fails' means that R stops with an error, so I first expected an error here as well. In fact the lines run, and the interval is too narrow: by statement C57, it misses a true zero in 13 of 100 studies in place of 5. The paragraph below the script and the explainer ('Reading the coefficient') also say 'It fails' and leave the direction open. Solution: 'With very few units that change, its interval is too narrow as well: see the paragraph below the script', and in both texts 'It is too narrow as well if a policy starts in very few units'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F227",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "explainer.md, #reading, 'How certain is it?', last sentence: 'It fails if a policy starts in very few units, ...'. In 41 words, it holds two cases, a condition for the second one, two examples and the reason for both, and since this round also two links. A beginner has just met the word jackknife and has to hold all this until 'because'. The same sentence, without the second example, stands below the script of the practice. The division into two statements makes two sentences easy: 'It fails if a policy starts in very few units, such as 2 of 16 regions. With effects for years, it also fails if the policy starts in nearly all of them at the same time, such as 14 of 16. In both cases, the result rests on two regions.'",
+      "resolution": "",
       "settled": false
     }
   ]
