@@ -208,6 +208,22 @@ pub struct Session {
     pub items: Vec<Item>,
 }
 
+impl Session {
+    /// Whether this session is ahead of another one of the same package and kind: it started later, or
+    /// it is the same one with more answers.
+    pub fn is_ahead_of(&self, other: &Self) -> bool {
+        let answers = |session: &Self| {
+            let items = session.items.iter();
+            items.filter(|item| item.outcome.is_some()).count()
+        };
+        if self.id == other.id {
+            answers(self) > answers(other)
+        } else {
+            self.started > other.started
+        }
+    }
+}
+
 /// Reason why an answer cannot be marked.
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 pub enum AnswerError {

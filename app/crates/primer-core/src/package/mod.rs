@@ -25,6 +25,7 @@ use crate::markdown::Rendered;
 use crate::practice::Practice;
 use serde::Serialize;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::{fmt, fs, io};
 
 /// A package that was read completely and whose references fit together.
@@ -32,6 +33,8 @@ use std::{fmt, fs, io};
 pub struct Package {
     /// Folder of the package.
     pub folder: PathBuf,
+    /// Content of all files, if the package was not read from a folder.
+    files: Option<Arc<FileMap>>,
     /// `package.json`
     pub manifest: Manifest,
     /// `explainer.md`
@@ -109,11 +112,10 @@ impl Package {
     /// Reads a file of the package. A file that has changed since the package was read is an error,
     /// so nothing is shown or calculated that the release does not cover.
     pub fn read(&self, name: &str) -> io::Result<Vec<u8>> {
-        self.confirm(name, fs::read(self.folder.join(name))?)
-    }
-
-    /// Hands the content of a file back if it is the one that was read with the package.
-    pub fn confirm(&self, name: &str, content: Vec<u8>) -> io::Result<Vec<u8>> {
+        let content = match &self.files {
+            Some(files) => files.get(name).cloned().ok_or(io::ErrorKind::NotFound)?,
+            None => fs::read(self.folder.join(name))?,
+        };
         if self.checksums.get(name) == Some(&checksum(&content)) {
             return Ok(content);
         }

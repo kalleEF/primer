@@ -37,6 +37,22 @@ fn files() -> Files {
     out
 }
 
+#[test]
+fn a_package_can_come_from_memory() {
+    let from_folder = Package::load(&example()).expect("readable");
+    let content = files().into_iter().collect();
+    let package = Package::from_files("arithmetic-mean", content).expect("readable");
+    assert_eq!(package.content, from_folder.content);
+    assert!(package.release().is_open());
+    let name = "practice/data/visits.csv";
+    let read = |package: &Package| package.read(name).expect("part of the package");
+    assert_eq!(read(&package), read(&from_folder));
+    assert!(package.read("practice/data/other.csv").is_err());
+
+    let other_name = Package::from_files("other", files().into_iter().collect());
+    assert!(other_name.is_err(), "the name has to be the identifier");
+}
+
 fn write_package(target: &Path, version: &str) {
     for (name, content) in files() {
         let path = target.join("arithmetic-mean").join(&name);

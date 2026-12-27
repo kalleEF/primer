@@ -1,10 +1,12 @@
 // @ts-check
-/** All commands of the program. The Rust functions are in `src-tauri/src/commands.rs`. */
+/**
+ * All commands of the core. The Rust functions are in `src-tauri/src/commands.rs` for the program and in
+ * `crates/primer-web/src/dispatch.rs` for the web app.
+ */
+
+import { Channel, invoke } from "./bridge.js";
 
 /** @import * as T from "./types.js" */
-
-// @ts-ignore Tauri provides this object.
-const { invoke, Channel } = window.__TAURI__.core;
 
 /** Parts that are being marked. The program has not confirmed them yet. @type {Set<Promise<T.Part[]>>} */
 const marking = new Set();
@@ -121,6 +123,12 @@ export const api = {
   chooseDataFile: () => invoke("choose_data_file"),
   /** @returns {Promise<T.RStatus>} */
   rStatus: () => invoke("r_status"),
+  /**
+   * Megabytes of R that the browser does not have yet. Only the web app knows this command.
+   *
+   * @param {string[]} packages @returns {Promise<number>}
+   */
+  rToLoad: (packages) => invoke("r_to_load", { packages }),
 
   /** @returns {Promise<{ path: string, version: string, account: string }>} */
   tutorStatus: () => invoke("tutor_status"),
@@ -154,9 +162,15 @@ export const api = {
 
   /** @param {T.Settings} settings @returns {Promise<T.Settings>} */
   saveSettings: (settings) => invoke("save_settings", { settings }),
+  /** Place of the file, or `null` after "Cancel". @returns {Promise<string | null>} */
+  saveProgress: () => invoke("save_progress"),
+  /** Number of new entries, or `null` after "Cancel". @returns {Promise<number | null>} */
+  loadProgress: () => invoke("load_progress"),
+  /** Only the web app knows this command. It starts the page again. @returns {Promise<void>} */
+  deleteEverything: () => invoke("delete_everything"),
   /** @param {string} address @returns {Promise<void>} */
   openLink: (address) => invoke("open_link", { address }),
-  /** @returns {Promise<void>} */
+  /** @returns {Promise<null>} */
   openDataFolder: () => invoke("open_data_folder"),
 };
 

@@ -14,7 +14,7 @@ const OLDEST_VERSION: (u32, u32) = (4, 1);
 
 /// Start of every line that comes from the script. All other lines were printed by programs that R
 /// has called.
-const MARKER: &str = "@primer ";
+pub(super) const MARKER: &str = "@primer ";
 
 /// Message of the script.
 #[derive(Debug, Clone, PartialEq, Deserialize)]

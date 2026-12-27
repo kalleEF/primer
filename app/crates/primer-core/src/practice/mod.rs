@@ -4,6 +4,7 @@
 //! around it that can be decided without a process.
 
 pub mod code;
+mod console;
 mod printed;
 mod private;
 mod session;
@@ -11,6 +12,7 @@ mod tasks;
 mod workbook;
 mod worksheet;
 
+pub use console::{Console, Line};
 pub use printed::{Piece, Printed};
 pub use private::Private;
 pub use session::{

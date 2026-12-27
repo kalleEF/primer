@@ -110,7 +110,10 @@ impl Process {
 }
 
 impl Engine for Process {
+    type Starter = ();
+
     async fn start(
+        (): &(),
         state: &AppState,
         package: &Package,
         stop: &Notify,
@@ -340,7 +343,7 @@ pub fn save_copy(package: &Package, workbook: &Workbook, parent: &Path) -> Resul
                 "The folder contains too many copies already.",
             )
         })?;
-    for (name, content) in copy(package, workbook, |name| package.read(name))? {
+    for (name, content) in copy(package, workbook)? {
         storage::write_file(&folder.join(name), &content)?;
     }
     Ok(folder)

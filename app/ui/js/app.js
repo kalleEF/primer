@@ -26,6 +26,22 @@ export const app = {
   remarks: [],
 };
 
+/** Whether this is the web app. It has no tutor and brings its own R. */
+export const inBrowser = () => app.start.place === "browser";
+
+/**
+ * What scrolls: the desk beside the contents, or the whole page on a narrow screen. There, the browser
+ * can hide its own bars while the learner reads.
+ */
+export function scroller() {
+  const desk = byId("desk");
+  const whole = getComputedStyle(desk).overflowY === "visible";
+  return whole ? (document.scrollingElement ?? desk) : desk;
+}
+
+/** The project on GitHub, with the program for Windows, the packages and the skill. */
+export const PROJECT = "https://github.com/kalleEF/primer";
+
 /** Situation before the learner has opened a part. @returns {T.Situation} */
 export function nowhere() {
   return { part: null, section: null, selection: null, toy: null, question: null, step: null };
@@ -54,7 +70,9 @@ const events = new EventTarget();
  * Tells other views that something has happened:
  *
  * - `ask`: a question for the tutor
+ * - `loading-r`: the web app fetches R, with the bytes so far and altogether
  * - `parts`: a part was marked as done or open, or the plan has changed
+ * - `progress`: progress from a file was added
  * - `remarks`: a remark was added, copied or deleted
  * - `situation`: the learner sees another question
  * - `new-session`: a quiz or refresher has started, and the tutor may have forgotten the conversation

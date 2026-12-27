@@ -17,6 +17,7 @@ use primer_core::practice::{
 };
 use primer_core::progress::EventKind;
 use serde::Serialize;
+use std::collections::BTreeMap;
 use std::io;
 use std::sync::{Mutex, PoisonError};
 use tokio::sync::Notify;
@@ -28,8 +29,12 @@ pub const PRACTICE: &str = "practice";
 
 /// R as a practice needs it.
 pub trait Engine: Sized {
+    /// What every start of R needs.
+    type Starter;
+
     /// Starts R for a package, with its data in the working folder.
     fn start(
+        starter: &Self::Starter,
         state: &AppState,
         package: &Package,
         stop: &Notify,
@@ -221,24 +226,25 @@ struct Session<E> {
 
 impl<E: Engine> Session<E> {
     async fn start(
+        starter: &E::Starter,
         state: &AppState,
         package: &Package,
         stop: &Notify,
     ) -> std::result::Result<Self, End> {
-        let started = E::start(state, package, stop).await?;
-        if let Err(problem) = check_version(&started.version) {
-            started.engine.end().await;
+        let r = E::start(starter, state, package, stop).await?;
+        if let Err(problem) = check_version(&r.version) {
+            r.engine.end().await;
             return Err(problem.into());
         }
         Ok(Self {
             id: Uuid::new_v4(),
             package: package.manifest.id.clone(),
             version: package.manifest.version.clone(),
-            engine: started.engine,
+            engine: r.engine,
             trace: Trace::default(),
             texts: 0,
-            r_version: started.version,
-            r_home: started.home,
+            r_version: r.version,
+            r_home: r.home,
         })
     }
 
@@ -382,19 +388,40 @@ fn check_trust(state: &AppState, package: &Package) -> Result<()> {
 }
 
 /// The place for the running session. There is one session at a time.
-pub struct Bench<E> {
+pub struct Bench<E: Engine> {
+    starter: E::Starter,
     slot: tokio::sync::Mutex<Option<Session<E>>>,
 }
 
-impl<E> Default for Bench<E> {
-    fn default() -> Self {
+impl<E: Engine> Bench<E> {
+    /// An empty place. R starts when a practice needs it.
+    pub fn new(starter: E::Starter) -> Self {
         Self {
+            starter,
             slot: tokio::sync::Mutex::new(None),
         }
     }
-}
 
-impl<E: Engine> Bench<E> {
+    /// Returns the running session for a package, or starts one. Another package's session ends.
+    async fn ensure<'a>(
+        &self,
+        slot: &'a mut Option<Session<E>>,
+        state: &AppState,
+        package: &Package,
+        stop: &Notify,
+    ) -> std::result::Result<&'a mut Session<E>, End> {
+        let usable = match slot.as_mut() {
+            Some(session) => session.fits(package) && session.engine.is_alive(),
+            None => false,
+        };
+        if !usable {
+            end(slot).await;
+            *slot = Some(Session::start(&self.starter, state, package, stop).await?);
+        }
+        slot.as_mut()
+            .ok_or_else(|| Problem::new(Kind::R, "R could not be started.").into())
+    }
+
     /// Starts R if necessary and asks for the packages of the practice.
     pub async fn status(&self, state: &AppState, package: &Package) -> Result<Status> {
         check_trust(state, package)?;
@@ -418,9 +445,12 @@ impl<E: Engine> Bench<E> {
         stop: &Notify,
     ) -> std::result::Result<Status, End> {
         let mut slot = self.slot.lock().await;
-        let session = ensure(&mut slot, state, package, stop).await?;
+        let session = self.ensure(&mut slot, state, package, stop).await?;
         let names = &package.practice.tasks.packages;
         let versions = async {
+            if names.is_empty() {
+                return Ok(BTreeMap::new());
+            }
             session.engine.send(&Command::Packages(names)).await?;
             let versions = session.wait_for(|report| match report {
                 Report::Packages { versions } => Some(versions),
@@ -524,7 +554,9 @@ impl<E: Engine> Bench<E> {
             let running = state.begin(PRACTICE).ok_or_else(busy)?;
             let mut slot = self.slot.lock().await;
             let result = async {
-                let session = ensure(&mut slot, state, package, &running.stop).await?;
+                let session = self
+                    .ensure(&mut slot, state, package, &running.stop)
+                    .await?;
                 let text = session.next_text();
                 let command = Command::Install {
                     packages: &missing,
@@ -553,25 +585,6 @@ impl<E: Engine> Bench<E> {
         state.stop(PRACTICE);
         end(&mut *self.slot.lock().await).await;
     }
-}
-
-/// Returns the running session for a package, or starts one. Another package's session ends.
-async fn ensure<'a, E: Engine>(
-    slot: &'a mut Option<Session<E>>,
-    state: &AppState,
-    package: &Package,
-    stop: &Notify,
-) -> std::result::Result<&'a mut Session<E>, End> {
-    let usable = match slot.as_mut() {
-        Some(session) => session.fits(package) && session.engine.is_alive(),
-        None => false,
-    };
-    if !usable {
-        end(slot).await;
-        *slot = Some(Session::start(state, package, stop).await?);
-    }
-    slot.as_mut()
-        .ok_or_else(|| Problem::new(Kind::R, "R could not be started.").into())
 }
 
 /// Ends the running session, if there is one.
@@ -606,7 +619,9 @@ impl<Show: Fn(Update)> Work<'_, Show> {
             () = self.stop.notified() => return Err(End::Stopped),
             slot = bench.slot.lock() => slot,
         };
-        let session = ensure(&mut slot, self.state, self.package, self.stop).await?;
+        let session = bench
+            .ensure(&mut slot, self.state, self.package, self.stop)
+            .await?;
         let result = self.run_all(session, wanted).await;
         if result.is_err() {
             end(&mut slot).await;
@@ -778,12 +793,8 @@ fn note_check(state: &AppState, package: &Package, label: &str, passed: bool) ->
 }
 
 /// The files of a copy that works in `RStudio`: the document with the learner's code, the second
-/// calculation, and the data, which `read` takes from the package.
-pub fn copy(
-    package: &Package,
-    workbook: &Workbook,
-    read: impl Fn(&str) -> io::Result<Vec<u8>>,
-) -> Result<Vec<(String, Vec<u8>)>> {
+/// calculation, and the data.
+pub fn copy(package: &Package, workbook: &Workbook) -> Result<Vec<(String, Vec<u8>)>> {
     let practice = &package.practice;
     let mut files = vec![(
         "practice.Rmd".to_owned(),
@@ -791,7 +802,7 @@ pub fn copy(
     )];
     let data = practice.data.files.iter().map(|file| file.file.as_str());
     for name in data.chain(["second_route.R"]) {
-        files.push((name.to_owned(), read(&format!("practice/{name}"))?));
+        files.push((name.to_owned(), package.read(&format!("practice/{name}"))?));
     }
     Ok(files)
 }

@@ -1,0 +1,21 @@
+{
+  "name": "primer-web-app",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "The web app: build of the site, R for the browser, and tests in real browsers",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node serve.mjs site 8080",
+    "types": "tsc --project jsconfig.json",
+    "format": "prettier --check .",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "playwright": "^1.59.0",
+    "prettier": "^3.8.0",
+    "typescript": "^5.9.0",
+    "webr": "0.6.1"
+  }
+}

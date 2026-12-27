@@ -7,6 +7,7 @@ import {
   announce,
   app,
   asProblem,
+  inBrowser,
   listen,
   notify,
   nowhere,
@@ -14,12 +15,14 @@ import {
   PARTS,
   problemBox,
   readAddress,
+  scroller,
 } from "./app.js";
 import { byId, h } from "./dom.js";
 import { planOf } from "./plan.js";
 import { waitingRemarks } from "./remarks.js";
 import { markPage } from "./selection.js";
 import { connectTutor, drawContext, toggleTutor, tutorIsOpen } from "./tutor.js";
+import { aboutView } from "./views/about.js";
 import { libraryView } from "./views/library.js";
 import { documentView, evidenceView, overviewView, sendTheme, toyView } from "./views/package.js";
 import { practiceView } from "./views/practice.js";
@@ -64,7 +67,8 @@ const KEPT = {
 const newSheet = () => h("div.view");
 
 async function show() {
-  positions.set(onScreen, desk.scrollTop);
+  positions.set(onScreen, scroller().scrollTop);
+  openMenu(false);
   const { view, id, part, section } = readAddress();
   const own = ++current;
   await api.partsStored();
@@ -92,6 +96,7 @@ async function show() {
       else if (view === "remarks") await remarksView(sheet);
       else if (view === "sheets") await sheetsView(sheet);
       else if (view === "sheet" && id) await sheetView(sheet, id, part);
+      else if (view === "about") aboutView(sheet, id);
       else await libraryView(sheet);
     }
   } catch (error) {
@@ -103,11 +108,13 @@ async function show() {
   if (own !== current) return;
   onScreen = location.hash;
   drawContents();
-  const target = app.package ? section : view === "sheet" ? part : undefined;
-  if (!target) desk.scrollTo({ top: app.package ? (positions.get(onScreen) ?? 0) : 0 });
+  const target = app.package ? section : view === "sheet" ? part : view === "about" ? id : undefined;
+  if (!target) scroller().scrollTo({ top: app.package ? (positions.get(onScreen) ?? 0) : 0 });
   page.focus({ preventScroll: true });
-  if (!app.package) toggleTutor(false);
-  await connectTutor();
+  if (!inBrowser()) {
+    if (!app.package) toggleTutor(false);
+    await connectTutor();
+  }
   for (const message of await api.takeNotices()) notify(message, { lasting: true });
 }
 
@@ -222,17 +229,19 @@ function drawContents() {
       h(
         "div.actions.of-package",
         {},
-        h(
-          "button.button",
-          {
-            type: "button",
-            id: "tutor-switch",
-            "aria-expanded": String(tutorIsOpen()),
-            "aria-controls": "tutor",
-            onclick: () => toggleTutor(!tutorIsOpen()),
-          },
-          "Ask the tutor",
-        ),
+        inBrowser()
+          ? null
+          : h(
+              "button.button",
+              {
+                type: "button",
+                id: "tutor-switch",
+                "aria-expanded": String(tutorIsOpen()),
+                "aria-controls": "tutor",
+                onclick: () => toggleTutor(!tutorIsOpen()),
+              },
+              "Ask the tutor",
+            ),
         h(
           "button.button",
           { type: "button", id: "mark-page", onclick: markPage },
@@ -241,19 +250,44 @@ function drawContents() {
       ),
     );
   }
-  byId("contents").replaceChildren(
+  // On a narrow screen, the contents are a bar at the top that names the page and opens the rest
+  const names = /** @type {Record<string, string>} */ ({
+    ...PARTS,
+    refresher: "Refresher",
+    evidence: "Evidence",
+  });
+  const here = open ? (names[part ?? ""] ?? "Overview") : "";
+  const bar = h(
+    "div.bar",
+    {},
     brand,
-    ...tabs,
+    open ? h("p.here", {}, h("strong", {}, here), h("span", {}, open.manifest.title)) : null,
     h(
-      "div.contents-end.tabs",
-      {},
-      tab("Library", address(), !open && view === "library"),
-      tab("Roadmap", address("roadmap"), view === "roadmap"),
-      tab("Cheat sheets", address("sheets"), view === "sheets" || view === "sheet"),
-      tab("Remarks", address("remarks"), view === "remarks", { count: waitingRemarks() }),
-      tab("Settings", address("settings"), view === "settings"),
+      "button.button.small",
+      { type: "button", id: "menu", "aria-controls": "menu-content", "aria-expanded": "false" },
+      "Menu",
     ),
   );
+  bar.querySelector("#menu")?.addEventListener("click", () => openMenu(!menuIsOpen()));
+  const end = h(
+    "div.contents-end.tabs",
+    {},
+    tab("Library", address(), !open && view === "library"),
+    tab("Roadmap", address("roadmap"), view === "roadmap"),
+    tab("Cheat sheets", address("sheets"), view === "sheets" || view === "sheet"),
+    tab("Remarks", address("remarks"), view === "remarks", { count: waitingRemarks() }),
+    tab("Settings", address("settings"), view === "settings"),
+    inBrowser() ? tab("About", address("about"), view === "about") : null,
+  );
+  byId("contents").replaceChildren(bar, h("div", { id: "menu-content" }, tabs, end));
+}
+
+const menuIsOpen = () => document.body.classList.contains("menu-open");
+
+/** Opens or closes the contents on a narrow screen. Elsewhere, they are always open. @param {boolean} open */
+function openMenu(open) {
+  document.body.classList.toggle("menu-open", open);
+  document.getElementById("menu")?.setAttribute("aria-expanded", String(open));
 }
 
 function applyAppearance() {
@@ -265,11 +299,19 @@ function applyAppearance() {
   if (frame instanceof HTMLIFrameElement) sendTheme(frame);
 }
 
-// Links to the internet open in the browser of the computer, never inside this window.
+// Links to the internet open in the browser of the computer, never inside this window. In the web app,
+// they open in another tab.
 document.addEventListener("click", (event) => {
   const link = event.target instanceof Element ? event.target.closest("a") : null;
   const target = link?.getAttribute("href") ?? "";
-  if (!link || target.startsWith("#")) return;
+  // The page on screen has no new address, so nothing else would close the menu
+  if (target === location.hash) openMenu(false);
+  if (!link || target.startsWith("#") || link.hasAttribute("download")) return;
+  if (inBrowser()) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return;
+  }
   event.preventDefault();
   api.openLink(target);
 });
@@ -291,20 +333,34 @@ listen("updated", async () => {
   notify(`"${manifest.title}" was updated to version ${manifest.version}.`);
 });
 
+// Quiz and practice are drawn again with the progress that was added
+listen("progress", () => {
+  kept.clear();
+  drawContents();
+});
+
 listen("parts", drawContents);
 listen("remarks", drawContents);
 listen("situation", drawContext);
 listen("theme", applyAppearance);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => announce("theme"));
 addEventListener("hashchange", show);
-addEventListener("keydown", (event) => app.pressKey?.(event));
-desk.addEventListener(
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuIsOpen()) {
+    openMenu(false);
+    byId("menu").focus();
+    return;
+  }
+  app.pressKey?.(event);
+});
+document.addEventListener(
   "scroll",
-  () => {
+  (event) => {
+    if (event.target !== desk && event.target !== document) return;
     app.scroll?.();
     drawContext();
   },
-  { passive: true },
+  { capture: true, passive: true },
 );
 
 app.start = await api.start();

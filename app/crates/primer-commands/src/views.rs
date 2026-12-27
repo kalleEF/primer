@@ -576,6 +576,8 @@ pub struct PracticeView {
     pub blocks: Vec<BlockView>,
     /// Sections of the text.
     pub sections: Vec<Section>,
+    /// R packages that the code needs.
+    pub packages: Vec<String>,
 }
 
 /// Part of the practice.
@@ -658,6 +660,7 @@ pub fn practice(package: &Package, workbook: &Workbook) -> PracticeView {
             })
             .collect(),
         sections: rendered.sections,
+        packages: package.practice.tasks.packages.clone(),
     }
 }
 

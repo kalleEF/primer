@@ -186,7 +186,7 @@ impl AppState {
                 Ok(_) => entry
                     .package
                     .clone()
-                    .ok_or_else(|| unreadable("The content of this package is not there yet.")),
+                    .ok_or_else(|| Problem::new(Kind::NotLoaded, id)),
             }
         })
     }
@@ -274,11 +274,17 @@ impl AppState {
         Ok(History::of(&self.events()?.0, package))
     }
 
+    /// Latest quiz or refresher, whether or not it still fits the package.
+    pub fn stored_session(&self, package: &str, mode: Mode) -> Result<Option<Session>> {
+        let path = self.data.session(package, mode);
+        let session: Option<Session> = self.read(&path, "Your last quiz or refresher")?;
+        Ok(session.filter(|session| session.mode == mode))
+    }
+
     /// Latest quiz or refresher, if it still fits the package.
     pub fn session(&self, package: &Package, mode: Mode) -> Result<Option<Session>> {
-        let path = self.data.session(&package.manifest.id, mode);
-        let session: Option<Session> = self.read(&path, "Your last quiz or refresher")?;
-        Ok(session.filter(|session| session.mode == mode && session.fits(package)))
+        let session = self.stored_session(&package.manifest.id, mode)?;
+        Ok(session.filter(|session| session.fits(package)))
     }
 
     /// Stores a session.

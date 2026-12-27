@@ -1,7 +1,7 @@
 // @ts-check
 /** The two buttons beside a selected passage: ask the tutor, or mark it as wrong or unclear. */
 
-import { announce, app } from "./app.js";
+import { announce, app, inBrowser } from "./app.js";
 import { byId } from "./dom.js";
 import { openRemark, placeOf } from "./remarks.js";
 
@@ -50,8 +50,9 @@ function show() {
   const element = (node instanceof Element ? node : node?.parentElement) ?? null;
   tools.hidden = true;
   if (!selection || selection.rangeCount === 0 || text.length < 3 || hasOwnData(selection)) return;
-  const canAsk = app.package !== null && element?.closest(SUITABLE);
-  const canMark = (canAsk || element?.closest(MARKABLE)) && placeOf(element) !== null;
+  const suitable = app.package !== null && element?.closest(SUITABLE);
+  const canAsk = suitable && !inBrowser();
+  const canMark = (suitable || element?.closest(MARKABLE)) && placeOf(element) !== null;
   if (!canAsk && !canMark) return;
   const box = selection.getRangeAt(0).getBoundingClientRect();
   if (box.bottom < 0 || box.top > innerHeight) return;
@@ -83,11 +84,15 @@ mark.addEventListener("click", () => {
 // While the page moves, the buttons are hidden. They return as soon as it stands still, because a long
 // passage or a selection with the keyboard scrolls the page as well.
 let standsStill = 0;
-byId("desk").addEventListener("scroll", () => {
-  tools.hidden = true;
-  clearTimeout(standsStill);
-  standsStill = window.setTimeout(show, 150);
-});
+document.addEventListener(
+  "scroll",
+  () => {
+    tools.hidden = true;
+    clearTimeout(standsStill);
+    standsStill = window.setTimeout(show, 150);
+  },
+  { capture: true, passive: true },
+);
 
 /** Marks the page on screen, or the passage if one is selected. */
 export function markPage() {

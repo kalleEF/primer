@@ -7,16 +7,17 @@ use crate::views::{
 };
 use primer_core::Package;
 use primer_core::package::Part;
-use primer_core::practice::{Attempt, Step};
+use primer_core::practice::{Attempt, Step, Workbook};
 use primer_core::progress::{self, EventKind};
 use primer_core::quiz::{
     self, Answer, AnswerError, Confidence, CriterionResult, Marker, Marking, Mode, Session,
 };
 use primer_core::remarks::{self, Entry, Remark};
 use primer_core::settings::Settings;
+use primer_core::transfer::{self, Progress};
 use primer_core::tutor::Conversation;
 use serde::Serialize;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use uuid::Uuid;
 
 impl From<AnswerError> for Problem {
@@ -338,6 +339,69 @@ pub fn open_solution(state: &AppState, id: &str, label: &str) -> Result<TaskView
     })
 }
 
+// Progress on several devices ---------------------------------------------------------------------
+
+/// The learner's progress, code and remarks as a file for another device.
+pub fn progress_file(state: &AppState) -> Result<String> {
+    let (events, _) = state.events()?;
+    let listed = state.with_library(|entries| {
+        let ids = entries.iter().map(|entry| entry.id.clone());
+        ids.collect::<Vec<_>>()
+    });
+    // Learning can have begun with a package that is no longer in the library
+    let known = events.iter().map(|event| event.package.clone());
+    let packages: BTreeSet<String> = known.chain(listed).collect();
+
+    let mut sessions = Vec::new();
+    let mut practices = BTreeMap::new();
+    for package in packages {
+        for mode in [Mode::Quiz, Mode::Refresh] {
+            sessions.extend(state.stored_session(&package, mode)?);
+        }
+        let workbook = state.workbook(&package)?;
+        if workbook != Workbook::default() {
+            practices.insert(package, workbook);
+        }
+    }
+    let progress = Progress {
+        events,
+        sessions,
+        practices,
+        remarks: state.remarks()?,
+    };
+    let text = progress.write();
+    text.map_err(|error| Problem::new(Kind::Storage, error))
+}
+
+/// Name of the file with the progress. It contains the day, because learners keep several of them.
+pub fn progress_file_name() -> String {
+    let day = jiff::Timestamp::now().strftime("%Y-%m-%d");
+    format!("primer-progress-{day}.json")
+}
+
+/// Adds the content of such a file and returns the number of new entries.
+pub fn load_progress(state: &AppState, text: &str) -> Result<usize> {
+    let other = Progress::read(text).map_err(|error| Problem::new(Kind::Input, error))?;
+    let events = transfer::new_events(&state.events()?.0, other.events);
+    state.note_all(&events)?;
+    let mut added = events.len();
+    for session in other.sessions {
+        let known = state.stored_session(&session.package, session.mode)?;
+        if known.is_none_or(|known| session.is_ahead_of(&known)) {
+            state.save_session(&session)?;
+            added += 1;
+        }
+    }
+    for (package, workbook) in other.practices {
+        state.change_workbook(&package, |known| {
+            added += known.add(workbook);
+            Ok(())
+        })?;
+    }
+    state.change_remarks(|known| added += transfer::add_remarks(known, other.remarks))?;
+    Ok(added)
+}
+
 // Remarks -----------------------------------------------------------------------------------------
 
 /// Stores a remark on a passage or a page of a package.
@@ -381,4 +445,91 @@ pub fn note_copied(state: &AppState, ids: &[Uuid]) -> Result<Vec<Remark>> {
             remark.copied = Some(now);
         }
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use primer_core::library::Entry as Listed;
+    use primer_core::package::Part;
+    use std::path::Path;
+
+    /// Primer on a device of its own, with the example package.
+    struct Device {
+        state: AppState,
+        _folder: tempfile::TempDir,
+    }
+
+    impl Device {
+        fn new() -> Self {
+            let folder = tempfile::tempdir().expect("temporary folder");
+            let state = AppState::open(folder.path().to_owned(), Place::Browser);
+            let example = Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../../fixtures/valid/arithmetic-mean");
+            let package = Package::load(&example).expect("the example can be read");
+            let card = primer_core::library::Card::of(&package);
+            let id = package.manifest.id.clone();
+            state.set_library(
+                vec![Listed::listed(id, card)],
+                primer_core::areas::Areas::default(),
+            );
+            state.add_content(package);
+            Self {
+                state,
+                _folder: folder,
+            }
+        }
+    }
+
+    const ID: &str = "arithmetic-mean";
+
+    #[test]
+    fn progress_moves_between_devices() {
+        let (phone, computer) = (Device::new(), Device::new());
+        mark_part(&phone.state, ID, Part::Explainer, true).expect("stored");
+        save_code(&phone.state, ID, "load-data", "visits <- 1").expect("a step of the example");
+        open_session(&phone.state, ID, Mode::Quiz, false).expect("started");
+        mark_part(&computer.state, ID, Part::Toy, true).expect("stored");
+
+        let file = progress_file(&phone.state).expect("writable");
+        let added = load_progress(&computer.state, &file).expect("readable");
+        assert_eq!(added, 4, "two events, a quiz and a changed step");
+        let parts = |device: &Device| {
+            let history = device.state.history(ID).expect("readable");
+            history.parts.into_keys().collect::<Vec<_>>()
+        };
+        assert_eq!(parts(&computer), [Part::Explainer, Part::Toy]);
+        let session = |device: &Device| {
+            let session = device.state.stored_session(ID, Mode::Quiz);
+            session.expect("readable").expect("there").id
+        };
+        assert_eq!(session(&computer), session(&phone));
+        assert_eq!(
+            load_progress(&computer.state, &file),
+            Ok(0),
+            "nothing is new"
+        );
+
+        let back = progress_file(&computer.state).expect("writable");
+        assert_eq!(load_progress(&phone.state, &back), Ok(1));
+        assert_eq!(parts(&phone), parts(&computer));
+        assert!(load_progress(&phone.state, "{}").is_err());
+    }
+
+    #[test]
+    fn a_package_without_content_is_named() {
+        let device = Device::new();
+        let listed = device.state.with_library(|entries| entries[0].card.clone());
+        let card = listed.expect("the example can be read");
+        device.state.set_library(
+            vec![Listed::listed(ID.to_owned(), card)],
+            primer_core::areas::Areas::default(),
+        );
+        assert_eq!(library(&device.state).expect("listed").packages.len(), 1);
+        let problem = open_package(&device.state, ID).expect_err("not there yet");
+        assert_eq!(
+            (problem.kind, problem.message.as_str()),
+            (Kind::NotLoaded, ID)
+        );
+    }
 }

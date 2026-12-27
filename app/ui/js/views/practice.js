@@ -1,8 +1,8 @@
 // @ts-check
-/** The R practice: text, code cells, tasks and the learner's own data. R runs in the program. */
+/** The R practice: text, code cells, tasks and the learner's own data. The core controls R. */
 
 import { api, stop } from "../api.js";
-import { announce, asProblem, notify, openPackage, PARTS, problemBox } from "../app.js";
+import { announce, asProblem, inBrowser, listen, notify, openPackage, PARTS, problemBox } from "../app.js";
 import { fill, h, rendered, symbol } from "../dom.js";
 import { codeEditor } from "../editor.js";
 import { addNotes, connectCites } from "../evidence.js";
@@ -16,6 +16,9 @@ const SAVE_DELAY = 600;
 
 /** Time after which the page says that it waits for R, in milliseconds. */
 const PATIENCE = 300;
+
+/** Time after which a running step says how long it has been working, in milliseconds. */
+const LONG = 5000;
 
 /** Steps whose result the learner has read since the start of the program, as "package step". @type {Set<string>} */
 const read = new Set();
@@ -51,8 +54,11 @@ class PracticeView {
     this.timers = new Map();
     /** The R session whose results the cells show. @type {string | null} */
     this.session = null;
+    /** Whether R is being started. */
+    this.connecting = false;
     this.state = h("div", { id: "r-state" });
     this.draw();
+    listen("loading-r", ({ loaded, total }) => this.showLoading(loaded, total));
   }
 
   /** Called whenever the page appears. */
@@ -60,8 +66,10 @@ class PracticeView {
     followSections(this.practice.sections);
     // The practice may have been marked as done since the page was drawn
     this.page.querySelector(".end-of-part")?.replaceWith(endOfPart("practice"));
+    if (this.running || this.connecting) return;
+    if (inBrowser() && this.session === null) this.offer();
     // Another practice may have ended this session of R in the meantime
-    if (!this.running) this.connect();
+    else this.start();
   }
 
   draw() {
@@ -90,7 +98,7 @@ class PracticeView {
       h(
         "p.lead",
         {},
-        "The same concept with real data, in your own R. Run each step, read its output, and complete the tasks. You can change any code.",
+        `The same concept with real data, in ${inBrowser() ? "an R that runs inside this page" : "your own R"}. Run each step, read its output, and complete the tasks. You can change any code.`,
       ),
       this.state,
       h(
@@ -106,7 +114,11 @@ class PracticeView {
           { type: "button", id: "restart-r", onclick: () => this.restart() },
           "Restart R",
         ),
-        h("span.soft", { id: "editor-help" }, "Ctrl+Enter runs a step. Esc and then Tab leaves the code."),
+        h(
+          "span.soft",
+          { id: "editor-help" },
+          `Ctrl+Enter${inBrowser() ? " or Cmd+Enter" : ""} runs a step. Esc and then Tab leaves the code.`,
+        ),
       ),
       ...openPackage().data.map(aboutData),
       bench,
@@ -118,20 +130,82 @@ class PracticeView {
 
   /** Starts R if necessary and shows its version and missing packages. */
   async connect() {
+    this.connecting = true;
     const waiting = setTimeout(() => fill(this.state, h("p.soft", {}, "Starting R…")), PATIENCE);
     try {
       this.showStatus(await api.practiceStatus(this.id));
     } catch (error) {
       fill(this.state, this.explain(error));
+      throw error;
     } finally {
       clearTimeout(waiting);
+      this.connecting = false;
     }
+  }
+
+  /**
+   * R of the web app is large, so the learner decides when it is loaded. Later visits find it in the
+   * browser, and it starts on its own.
+   */
+  async offer() {
+    let size;
+    try {
+      size = await api.rToLoad(this.practice.packages);
+    } catch (error) {
+      fill(this.state, this.explain(error));
+      return;
+    }
+    if (this.running || this.connecting || this.session !== null) return;
+    if (size === 0) {
+      this.start();
+      return;
+    }
+    fill(
+      this.state,
+      h(
+        "p.soft",
+        {},
+        `R is loaded once, up to ${size} MB, when you run the first step. It then stays in this browser.`,
+      ),
+      h(
+        "div.actions",
+        {},
+        h("button.button.small", { type: "button", id: "load-r", onclick: () => this.start() }, "Load R now"),
+      ),
+    );
+  }
+
+  /** Starts R. A problem stands at the top of the page, so nobody has to hear of it once more. */
+  start() {
+    this.connect().catch(() => {});
+  }
+
+  /** Shows how much of R the browser has fetched. @param {number} loaded @param {number} total */
+  showLoading(loaded, total) {
+    if (!this.connecting || total === 0) return;
+    const megabytes = (/** @type {number} */ bytes) => Math.round(bytes / 1_000_000);
+    const text = loaded < total ? `Loading R: ${megabytes(loaded)} of ${megabytes(total)} MB` : "Starting R…";
+    const bar = this.state.querySelector("progress");
+    if (bar) {
+      bar.value = loaded;
+      fill(/** @type {HTMLElement} */ (bar.nextElementSibling), text);
+      return;
+    }
+    fill(
+      this.state,
+      h(
+        "div.loading-r",
+        {},
+        h("progress", { max: total, value: loaded, "aria-label": "Loading R" }),
+        h("span.soft", {}, text),
+      ),
+    );
   }
 
   /** Box with a problem of R and what the learner can do about it. @param {unknown} error */
   explain(error) {
     const again = () =>
-      h("button.button.small", { type: "button", onclick: () => this.connect() }, "Try again");
+      h("button.button.small", { type: "button", onclick: () => this.start() }, "Try again");
     const allow = h(
       "button.button.small",
       {
@@ -139,7 +213,7 @@ class PracticeView {
         "data-action": "trust",
         onclick: async () => {
           await api.trustPackage(this.id);
-          await this.connect();
+          this.start();
         },
       },
       "Allow the code of this package",
@@ -191,6 +265,12 @@ class PracticeView {
     for (const cell of this.cells.values()) cell.setRan(false);
   }
 
+  /** R has ended. The next run starts it again. */
+  forgetSession() {
+    this.forgetRuns();
+    if (inBrowser()) this.session = null;
+  }
+
   /** @param {string} names */
   async install(names) {
     const log = h("div.output", { role: "log" });
@@ -234,14 +314,18 @@ class PracticeView {
   async restart() {
     await api.restartR();
     this.forgetRuns();
-    await this.connect();
+    try {
+      await this.connect();
+    } catch {
+      return; // the page already shows why
+    }
     notify("R was restarted. Its workspace is empty, and your code is still here.");
   }
 
   async saveCopy() {
     await this.storeAll();
-    const folder = await api.savePractice(this.id);
-    if (folder) notify(`Saved in ${folder}`);
+    const place = await api.savePractice(this.id);
+    if (place) notify(inBrowser() ? `Saved as ${place} in your downloads` : `Saved in ${place}`);
   }
 
   // Cells -----------------------------------------------------------------------------------------
@@ -274,15 +358,16 @@ class PracticeView {
     this.setRunning(cell);
     cell.prepare();
     try {
+      if (inBrowser() && this.session === null) await this.connect();
       // Earlier steps can run as well, so their code has to be saved, too.
       await this.storeAll();
       const result = await api.runStep(this.id, cell.step.label, cell.editor.text, (update) =>
         this.cells.get(update.step)?.receive(update),
       );
-      if (result.stopped) this.forgetRuns();
+      if (result.stopped) this.forgetSession();
       cell.finish(result);
     } catch (error) {
-      if (asProblem(error).kind === "r") this.forgetRuns();
+      if (asProblem(error).kind === "r") this.forgetSession();
       cell.fail(error);
     } finally {
       this.setRunning(null);
@@ -372,7 +457,9 @@ class Cell {
         h(
           "p.soft",
           {},
-          "This step stays on your computer. The tutor receives neither its code nor its output.",
+          inBrowser()
+            ? "This step stays in your browser. Neither your data nor your code are sent anywhere. After a new start of the page, choose the file again."
+            : "This step stays on your computer. The tutor receives neither its code nor its output.",
         ),
       );
     }
@@ -476,7 +563,7 @@ class Cell {
             "Undo my changes",
           )
         : null,
-      kind === "own_data"
+      kind === "own_data" || inBrowser()
         ? null
         : h(
             "button.button.small.plain.to-the-right",
@@ -557,8 +644,12 @@ class Cell {
   }
 
   async chooseFile() {
-    const path = await api.chooseDataFile();
-    if (path) this.editor.enterFile(path);
+    try {
+      const path = await api.chooseDataFile();
+      if (path) this.editor.enterFile(path);
+    } catch (error) {
+      this.fail(error);
+    }
   }
 
   askTutor() {
@@ -575,7 +666,14 @@ class Cell {
 
   prepare() {
     this.clear();
-    this.verdict.replaceChildren(h("p.soft", {}, "Running…"));
+    const seconds = h("span", { "aria-hidden": "true" });
+    this.verdict.replaceChildren(h("p.soft", {}, "Running…", seconds));
+    const begin = Date.now();
+    const clock = setInterval(() => {
+      const time = Date.now() - begin;
+      if (!seconds.isConnected) clearInterval(clock);
+      else if (time >= LONG) seconds.textContent = ` ${Math.round(time / 1000)} seconds so far`;
+    }, 1000);
   }
 
   clear() {

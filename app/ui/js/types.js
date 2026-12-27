@@ -1,8 +1,8 @@
 // @ts-check
 /**
- * Data that the program sends to the interface. The Rust structures in `src-tauri/src/views.rs`
- * and `primer-core` are the reference. Fields described as HTML come from the renderer of the
- * core, which escapes all text, and are safe to insert.
+ * Data that the core sends to the interface. The Rust structures in `primer-commands` and
+ * `primer-core` are the reference. Fields described as HTML come from the renderer of the core, which
+ * escapes all text, and are safe to insert.
  *
  * @typedef {"explainer" | "toy" | "case" | "quiz" | "practice"} Part
  * @typedef {"quiz" | "refresh"} Mode
@@ -16,7 +16,9 @@
  *   repository: string, claude_path: string, r_path: string, model: string, web_search: boolean,
  *   theme: "system" | "light" | "dark", text_size: number
  * }} Settings
- * @typedef {{ settings: Settings, version: string, data_folder: string }} Start
+ * @typedef {{
+ *   settings: Settings, version: string, place: "program" | "browser", data_folder: string
+ * }} Start
  *
  * @typedef {{
  *   id: string, reference: string, address: string | null, reasons: string[]
@@ -100,7 +102,7 @@
  * }} Step
  * @typedef {{
  *   blocks: ({ type: "text", html: string } | ({ type: "step" } & Step))[],
- *   sections: { id: string, title: string }[]
+ *   sections: { id: string, title: string }[], packages: string[]
  * }} Practice
  * @typedef {{
  *   path: string, version: string, packages: { name: string, version: string | null }[],

@@ -46,6 +46,8 @@ const COMMANDS: &[&str] = &[
     "delete_remark",
     "remarks_message",
     "note_copied",
+    "save_progress",
+    "load_progress",
     "save_settings",
     "open_link",
     "open_data_folder",

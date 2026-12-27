@@ -1,0 +1,312 @@
+// @ts-check
+/**
+ * R inside the page. webR runs it in a thread of its own, so the page stays usable while R is working.
+ * The core decides what R does. This module loads R and its packages, keeps the learner's files for the
+ * session, and passes commands and lines on.
+ */
+
+import { announce } from "./app.js";
+
+/** Folder with everything for R on this site. */
+const PLACE = new URL("../r/", import.meta.url);
+
+/** Folders inside R: the working folder of the learner, and the exchange with the script. */
+const WORK = "/home/web_user/practice";
+const EXCHANGE = "/home/web_user/exchange";
+
+/** Folder for the learner's own files, as the code sees it. */
+const OWN = "own-data";
+
+/** Time in which lines are collected before they go to the page, in milliseconds. */
+const COLLECT = 10;
+
+const NO_CONNECTION =
+  "R could not be loaded. The practice needs a connection to the internet the first time. Check it and try again.";
+
+/**
+ * What the site offers for R. `home` is the folder of its version, `base` what each start needs, and
+ * `packages` has the files of each package together with those of the packages behind it. `index` is the
+ * list of packages in the format of R.
+ *
+ * @typedef {{ path: string, size: number }} Part
+ * @typedef {{ home: string, base: Part[], index: string, packages: Record<string, Part[]> }} Offer
+ */
+
+/** @type {Promise<Offer> | null} */
+let offer = null;
+
+/** @returns {Promise<Offer>} */
+function readOffer() {
+  offer ??= fetch(new URL("files.json", PLACE))
+    .then((reply) => {
+      if (!reply.ok) throw new Error(`The list of files has the state ${reply.status}.`);
+      return reply.json();
+    })
+    .catch((error) => {
+      offer = null;
+      throw error instanceof TypeError ? new Error(NO_CONNECTION) : error;
+    });
+  return offer;
+}
+
+/**
+ * All files for a practice.
+ *
+ * @param {string[]} packages
+ * @returns {Promise<Part[]>}
+ */
+async function partsFor(packages) {
+  const { base, packages: known } = await readOffer();
+  const missing = packages.filter((name) => !(name in known));
+  if (missing.length > 0) {
+    throw new Error(
+      `This practice needs the R ${missing.length === 1 ? "package" : "packages"} ${missing.join(", ")}, which the web app does not have. You can work through it in the program for Windows.`,
+    );
+  }
+  const all = [...base, ...packages.flatMap((name) => known[name])];
+  return [...new Map(all.map((part) => [part.path, part])).values()];
+}
+
+/** The store of the browser for R. Some browsers have none in private windows. */
+async function openCache() {
+  try {
+    return await caches.open("primer-r");
+  } catch {
+    return null;
+  }
+}
+
+/** @param {Part} part */
+const addressOf = (part) => new URL(part.path, PLACE).href;
+
+/**
+ * Removes files of earlier versions of R and of its packages, which would only take up space.
+ *
+ * @param {Cache} cache
+ */
+async function tidyUp(cache) {
+  const { home, base, packages } = await readOffer();
+  const current = new Set([...base, ...Object.values(packages).flat()].map(addressOf));
+  const own = new URL(home, PLACE).href;
+  for (const { url } of await cache.keys()) {
+    if (!current.has(url) && !url.startsWith(own)) await cache.delete(url);
+  }
+}
+
+/**
+ * Megabytes that still have to be fetched for a practice.
+ *
+ * @param {string[]} packages
+ */
+export async function stillToLoad(packages) {
+  const parts = await partsFor(packages);
+  const cache = await openCache();
+  const stored = new Set((await cache?.keys())?.map((request) => request.url));
+  const bytes = parts.reduce((sum, part) => sum + (stored.has(addressOf(part)) ? 0 : part.size), 0);
+  return Math.ceil(bytes / 1_000_000);
+}
+
+/** Code that installs packages from this site. R knows their list already. @param {string[]} packages */
+function installation(packages) {
+  const names = packages.map((name) => `"${name}"`).join(", ");
+  return `local({
+    info <- utils::available.packages(contriburl = "file:${EXCHANGE}", filters = list())
+    info[, "Repository"] <- "${new URL("packages", PLACE).href}"
+    webr::install(c(${names}), info = info, quiet = TRUE)
+  })`;
+}
+
+export class Machine {
+  /** The running R. @type {any} */
+  #r = null;
+  /** Number of starts and ends so far. A start that is no longer the latest one gives up. */
+  #turn = 0;
+  /** Stops the download of the current start. */
+  #download = new AbortController();
+  /** Lines that nobody has fetched yet. @type {string[]} */
+  #lines = [];
+  /** Hands lines to the core, which is waiting for them. @type {((lines: string[] | null) => void) | null} */
+  #waiting = null;
+  #flush = 0;
+  /** Files of the learner by name. R loses them when it ends, so they are kept here. @type {Map<string, Uint8Array>} */
+  #own = new Map();
+
+  // Called by the core ----------------------------------------------------------------------------
+
+  /**
+   * Starts R with the packages and files of a practice.
+   *
+   * @param {string[]} packages
+   * @param {Map<string, Uint8Array>} files
+   * @param {string} script
+   */
+  async start(packages, files, script) {
+    this.end();
+    const turn = this.#turn;
+    const check = () => {
+      if (turn !== this.#turn) throw new Error("The start of R was stopped.");
+    };
+    await this.#load(packages);
+    check();
+    const { home, index } = await readOffer();
+    const place = new URL(home, PLACE).href;
+    const { ChannelType, WebR } = await import(`${place}webr.js`);
+    check();
+    const r = new WebR({
+      baseUrl: place,
+      repoUrl: PLACE.href,
+      // The other channel would need headers that a simple web server cannot send
+      channelType: ChannelType.PostMessage,
+      interactive: false,
+      RArgs: ["--quiet", "--no-echo", "--no-save", "--no-restore"],
+    });
+    this.#r = r;
+    this.#listen(r);
+    await r.init();
+    check();
+    const text = new TextEncoder();
+    for (const folder of [WORK, `${WORK}/data`, `${WORK}/${OWN}`, EXCHANGE]) await r.FS.mkdir(folder);
+    if (packages.length > 0) {
+      await r.FS.writeFile(`${EXCHANGE}/PACKAGES`, text.encode(index));
+      await r.evalRVoid(installation(packages));
+      check();
+    }
+    for (const [name, content] of files) await r.FS.writeFile(`${WORK}/${name}`, content);
+    for (const [name, content] of this.#own) await r.FS.writeFile(`${WORK}/${OWN}/${name}`, content);
+    await r.FS.writeFile(`${EXCHANGE}/runner.R`, text.encode(script));
+    await r.FS.writeFile(`${EXCHANGE}/folder.txt`, text.encode(`${WORK}\n`));
+    check();
+    r.writeConsole(`setwd("${EXCHANGE}"); source("runner.R")`);
+  }
+
+  isAlive() {
+    return this.#r !== null;
+  }
+
+  /** @param {string} name @param {string} content */
+  async put(name, content) {
+    await this.#r.FS.writeFile(`${EXCHANGE}/${name}`, new TextEncoder().encode(content));
+  }
+
+  /** The script waits for its commands at the prompt of R. @param {string} command */
+  send(command) {
+    this.#r?.writeConsole(`base::getOption("primer")("${command}")`);
+  }
+
+  /** The lines since the last call, as soon as there are any, or `null` once R is gone. */
+  lines() {
+    if (this.#lines.length > 0) return Promise.resolve(this.#lines.splice(0));
+    if (!this.#r) return Promise.resolve(null);
+    return new Promise((resolve) => {
+      this.#waiting = resolve;
+    });
+  }
+
+  /** @param {string} file */
+  async picture(file) {
+    const path = `${EXCHANGE}/${file}`;
+    const content = await this.#r.FS.readFile(path);
+    await this.#r.FS.unlink(path);
+    return content;
+  }
+
+  /** Ends R at once, also in the middle of a calculation. */
+  end() {
+    this.#turn += 1;
+    this.#download.abort();
+    this.#download = new AbortController();
+    this.#r?.close();
+    this.#r = null;
+    this.#lines = [];
+    this.#waiting?.(null);
+    this.#waiting = null;
+  }
+
+  // Called by the page ----------------------------------------------------------------------------
+
+  /**
+   * Takes over a file of the learner and returns its path as the code sees it.
+   *
+   * @param {string} name
+   * @param {Uint8Array} content
+   */
+  async addFile(name, content) {
+    this.#own.set(name, content);
+    await this.#r?.FS.writeFile(`${WORK}/${OWN}/${name}`, content);
+    return `${OWN}/${name}`;
+  }
+
+  // Internal --------------------------------------------------------------------------------------
+
+  /** Reads what R writes until it ends. @param {any} r */
+  async #listen(r) {
+    for await (const { type, data } of r.stream()) {
+      if (r !== this.#r) return;
+      if (type === "stdout") this.#receive(data);
+      else if (type === "stderr") console.info(data);
+    }
+    if (r !== this.#r) return;
+    this.#r = null;
+    this.#deliver();
+  }
+
+  /** Collects lines for a moment, because running code can write thousands of them. @param {string} line */
+  #receive(line) {
+    this.#lines.push(line);
+    this.#flush ||= window.setTimeout(() => this.#deliver(), COLLECT);
+  }
+
+  #deliver() {
+    clearTimeout(this.#flush);
+    this.#flush = 0;
+    if (!this.#waiting || (this.#lines.length === 0 && this.#r)) return;
+    const waiting = this.#waiting;
+    this.#waiting = null;
+    waiting(this.#lines.length > 0 ? this.#lines.splice(0) : null);
+  }
+
+  /**
+   * Fetches everything for a practice into the store of the browser and says how far it is. R then finds
+   * its files there, also without a connection.
+   *
+   * @param {string[]} packages
+   */
+  async #load(packages) {
+    const parts = await partsFor(packages);
+    const cache = await openCache();
+    if (!cache) return;
+    await tidyUp(cache);
+    const { signal } = this.#download;
+    const stored = new Set((await cache.keys()).map((request) => request.url));
+    const waiting = parts.filter((part) => !stored.has(addressOf(part)));
+    const total = waiting.reduce((sum, part) => sum + part.size, 0);
+    let loaded = 0;
+    const tell = () => announce("loading-r", { loaded, total });
+    const count = () =>
+      new TransformStream({
+        transform(piece, target) {
+          loaded += piece.length;
+          tell();
+          target.enqueue(piece);
+        },
+      });
+    const next = async () => {
+      for (let part = waiting.shift(); part; part = waiting.shift()) {
+        const reply = await fetch(addressOf(part), { signal });
+        if (!reply.ok || !reply.body) throw new Error(`${part.path} has the state ${reply.status}.`);
+        const type = reply.headers.get("Content-Type") ?? "application/octet-stream";
+        const copy = new Response(reply.body.pipeThrough(count()), {
+          headers: { "Content-Type": type },
+        });
+        await cache.put(addressOf(part), copy);
+      }
+    };
+    tell();
+    try {
+      await Promise.all([next(), next(), next(), next()]);
+    } catch (error) {
+      if (signal.aborted) throw error;
+      throw new Error(error instanceof TypeError ? NO_CONNECTION : `R could not be loaded. ${error}`);
+    }
+  }
+}

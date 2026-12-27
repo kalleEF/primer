@@ -1,7 +1,7 @@
 // @ts-check
 /** Notes in the margin and the card with the complete evidence. */
 
-import { announce, app, openPackage, readableDate } from "./app.js";
+import { announce, app, inBrowser, openPackage, readableDate } from "./app.js";
 import { byId, h, rendered } from "./dom.js";
 
 /** @import * as T from "./types.js" */
@@ -157,7 +157,7 @@ function describe(claim, sources) {
     }),
     claim.note ? rendered("div.remark", claim.note) : null,
     h("p.soft", {}, `${BASIS[claim.basis]} Checked on ${readableDate(claim.checked)}.`),
-    app.package
+    app.package && !inBrowser()
       ? h(
           "div.actions",
           {},

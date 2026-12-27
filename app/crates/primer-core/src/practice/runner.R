@@ -5,6 +5,10 @@
 # a marker followed by JSON. What the code prints goes to a file, which Primer reads while the code
 # is still running. The script needs base R only.
 #
+# The web app runs R inside the browser. There, a script cannot wait for input, and nobody can read a
+# file while R is working. The page therefore enters each command at the prompt of R, as a call of the
+# function in getOption("primer"), and the code prints to standard output, between the reports.
+#
 # The script starts in the exchange folder, which receives code, plots and printed text. The file
 # folder.txt names the working folder of the learner. Reading the path from a file avoids trouble
 # with spaces and special characters on the command line.
@@ -26,6 +30,7 @@ local(envir = new.env(parent = baseenv()), {
   setwd(readLines("folder.txt", n = 1L, encoding = "UTF-8", warn = FALSE))
   folder <- normalizePath(getwd(), winslash = "/")
   screen <- stdout()
+  in_browser <- R.version$os == "emscripten"
 
   # ---- Reports to Primer -------------------------------------------------------------------------
 
@@ -61,18 +66,20 @@ local(envir = new.env(parent = baseenv()), {
       sink()
       on.exit(sink(printed))
     }
-    cat(line, file = screen)
+    # In the browser, printed text can stand before the report on the same line
+    cat(if (in_browser) "\n", line, sep = "", file = screen)
     flush(screen)
   }
 
   # ---- Printed text ------------------------------------------------------------------------------
 
-  printed <- NULL    # connection that receives everything the code prints
+  printed <- NULL    # connection that receives everything the code prints; stays empty in the browser
   text_file <- NULL  # its file
 
   redirected <- function() !is.null(printed) && sink.number() > 0L
 
   open_text <- function(name) {
+    if (in_browser) return(invisible())
     text_file <<- file.path(exchange, name)
     printed <<- file(text_file, open = "w", encoding = "UTF-8")
     sink(printed)
@@ -88,7 +95,7 @@ local(envir = new.env(parent = baseenv()), {
   close_text <- function() {
     report_text()
     while (sink.number() > 0L) sink()
-    close(printed)
+    if (!is.null(printed)) close(printed)
     printed <<- NULL
   }
 
@@ -129,7 +136,7 @@ local(envir = new.env(parent = baseenv()), {
   # of names is complete, so the functions behind them refuse their work while code is running.
 
   no_programs <- "A practice starts no other programs."
-  no_network <- "A practice uses no network. Its data lie on this computer."
+  no_network <- "A practice uses no network. Its data are already here."
   no_files <- paste(
     "The code of a practice writes only in its own folder. To save a result elsewhere, use the step for",
     "your own data or a copy for RStudio."
@@ -284,7 +291,7 @@ local(envir = new.env(parent = baseenv()), {
   describe <- function(kind, condition) {
     call <- conditionCall(condition)
     call <- if (is.null(call)) "" else trimws(deparse(call, nlines = 1L)[1])
-    own <- "^(eval|withVisible|withCallingHandlers|doTryCatch|tryCatch|run_expression|parse)\\("
+    own <- "^(eval|withVisible|withCallingHandlers|doTryCatch|tryCatch|run_expression|parse|original)\\("
     place <- if (call == "" || grepl(own, call)) "" else paste0(" in ", call)
     paste0(kind, place, ": ", conditionMessage(condition))
   }
@@ -414,10 +421,7 @@ local(envir = new.env(parent = baseenv()), {
     })
   }
 
-  input <- file("stdin", open = "r")
-  repeat {
-    line <- readLines(input, n = 1L, warn = FALSE)
-    if (length(line) == 0L) break
+  carry_out <- function(line) {
     words <- strsplit(line, " ", fixed = TRUE)[[1]]
     list_of <- function(text) strsplit(text, ",", fixed = TRUE)[[1]]
     protect(switch(words[1],
@@ -429,5 +433,17 @@ local(envir = new.env(parent = baseenv()), {
       packages = packages(list_of(words[2])),
       install = install(list_of(words[2]), words[3])
     ))
+    invisible()
+  }
+
+  if (in_browser) {
+    options(primer = carry_out)
+  } else {
+    input <- file("stdin", open = "r")
+    repeat {
+      line <- readLines(input, n = 1L, warn = FALSE)
+      if (length(line) == 0L) break
+      carry_out(line)
+    }
   }
 })

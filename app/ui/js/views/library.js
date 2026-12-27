@@ -2,7 +2,19 @@
 /** The packages by area, the next topics and the first fetch. */
 
 import { api } from "../api.js";
-import { address, announce, app, copy, go, notify, PARTS, points, problemBox, readableDate } from "../app.js";
+import {
+  address,
+  announce,
+  app,
+  copy,
+  go,
+  inBrowser,
+  notify,
+  PARTS,
+  points,
+  problemBox,
+  readableDate,
+} from "../app.js";
 import { h } from "../dom.js";
 import { plannedTopics } from "./roadmap.js";
 
@@ -22,7 +34,8 @@ export async function libraryView(page) {
     return;
   }
   draw(page, library);
-  if (library.fetched && !looked) {
+  // The web app has the packages of its version. It looks for a new one on its own.
+  if (library.fetched && !looked && !inBrowser()) {
     looked = true;
     // The library is usable at once; the search for new packages runs beside it.
     update(page, true);
@@ -39,19 +52,24 @@ function draw(page, library) {
       "div.page-head",
       {},
       h("h1", {}, "Library"),
-      h(
-        "div.actions",
-        {},
-        h(
-          "button.button",
-          { type: "button", id: "update", onclick: () => update(page, false) },
-          "Look for new packages",
-        ),
-        h("button.button.plain", { type: "button", onclick: () => importZip(page) }, "Import a ZIP file"),
-      ),
+      inBrowser()
+        ? null
+        : h(
+            "div.actions",
+            {},
+            h(
+              "button.button",
+              { type: "button", id: "update", onclick: () => update(page, false) },
+              "Look for new packages",
+            ),
+            h("button.button.plain", { type: "button", onclick: () => importZip(page) }, "Import a ZIP file"),
+          ),
     ),
     h("div", { id: "library-problem" }),
   );
+  if (inBrowser() && library.packages.every((entry) => entry.last_activity === null)) {
+    page.append(introduction());
+  }
   if (library.damaged_events > 0) {
     page.append(
       h(
@@ -94,6 +112,25 @@ function draw(page, library) {
       ),
     );
   }
+}
+
+/** What a visitor of the web app has to know before the first primer. */
+function introduction() {
+  return h(
+    "section.introduction",
+    { id: "introduction" },
+    h(
+      "p.lead",
+      {},
+      "Primer teaches one scientific concept at a time: an explainer, an interactive example, a study from research or policy, a quiz, and a practice in R with real data. Every statement names its source.",
+    ),
+    h(
+      "p.soft",
+      {},
+      "Everything runs in this browser, and nothing about you is sent anywhere. The program for Windows also has a tutor that answers your questions. ",
+      h("a", { href: address("about") }, "More about Primer"),
+    ),
+  );
 }
 
 /** Packages of an area, and the way to its cheat sheet. @param {T.Area} area @param {T.PackageCard[]} open */

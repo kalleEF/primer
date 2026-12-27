@@ -8,6 +8,7 @@ import {
   app,
   copy,
   go,
+  inBrowser,
   notify,
   openPackage,
   ORDER,
@@ -16,9 +17,10 @@ import {
   points,
   problemBox,
   readableDate,
+  scroller,
 } from "../app.js";
 import { conditions, openedNote } from "../completion.js";
-import { byId, fill, h, rendered } from "../dom.js";
+import { fill, h, rendered } from "../dom.js";
 import { addNotes, connectCites } from "../evidence.js";
 import { codeBlock } from "../highlight.js";
 import { duration, nextPart, planOf, PLANS, planWith, shortDuration } from "../plan.js";
@@ -371,7 +373,7 @@ export function connectSkips(root, sections) {
  */
 export function followSections(sections) {
   app.scroll = () => {
-    const limit = byId("desk").clientHeight * 0.4;
+    const limit = scroller().clientHeight * 0.4;
     const current = sections.findLast((section) => {
       const heading = document.getElementById(`sec-${section.id}`);
       return heading !== null && heading.getBoundingClientRect().top < limit;
@@ -449,8 +451,13 @@ async function tellCompletion(id) {
 export function toyView(page) {
   const { toy } = openPackage();
   const frame = /** @type {HTMLIFrameElement} */ (
-    h("iframe.toy-frame", { title: "Interactive figure", sandbox: "allow-scripts", src: toy.address })
+    h("iframe.toy-frame", {
+      title: "Interactive figure",
+      sandbox: "allow-scripts",
+      src: inBrowser() ? null : toy.address,
+    })
   );
+  if (inBrowser()) handOver(frame, toy.address);
 
   /** @param {MessageEvent} event */
   const receive = (event) => {
@@ -478,6 +485,11 @@ export function toyView(page) {
       {},
       "Make a prediction first, then move the controls. The numbers are invented and small enough to follow by hand.",
     ),
+    h(
+      "p.soft.on-narrow-screens",
+      {},
+      "Some figures are wider than your screen. Move them sideways, or turn your phone.",
+    ),
     frame,
     h(
       "section.script",
@@ -500,6 +512,25 @@ export function toyView(page) {
       h("details.answer", {}, h("summary", {}, "Show the script"), codeBlock(toy.script)),
     ),
     endOfPart("toy"),
+  );
+}
+
+/** What the toy example may do, as in the program: run its own scripts, and nothing beyond its frame. */
+const TOY_RULES =
+  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'";
+
+/**
+ * Fetches the toy example in the web app and hands it to its frame. The frame is closed, so on its own
+ * it could not use the store of the browser, and the example would need a connection each time.
+ *
+ * @param {HTMLIFrameElement} frame
+ * @param {string} source
+ */
+async function handOver(frame, source) {
+  const html = await (await fetch(source)).text();
+  frame.srcdoc = html.replace(
+    "<head>",
+    `<head><meta http-equiv="Content-Security-Policy" content="${TOY_RULES}">`,
   );
 }
 

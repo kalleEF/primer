@@ -2,7 +2,7 @@
 /** The learner's remarks, and the way to Claude. */
 
 import { api } from "../api.js";
-import { address, announce, app, notify, readableDate } from "../app.js";
+import { address, announce, app, inBrowser, notify, PROJECT, readableDate } from "../app.js";
 import { fill, h } from "../dom.js";
 import { KINDS } from "../remarks.js";
 
@@ -43,6 +43,9 @@ function draw(page, versions) {
       "p.lead",
       {},
       "Passages that you have marked as wrong or unclear. Paste them into a conversation with Claude. It checks each one against the sources and corrects the primer.",
+      inBrowser()
+        ? [" You can also report them as an ", h("a", { href: `${PROJECT}/issues` }, "issue on GitHub"), "."]
+        : null,
     ),
     remarks.length === 0
       ? h(

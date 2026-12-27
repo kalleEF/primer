@@ -35,7 +35,7 @@ export const PLANS = [
   {
     id: "practice",
     title: "Only the R practice",
-    about: "The concept with real data in your own R.",
+    about: "The concept with real data in R.",
     parts: ["practice"],
   },
   { id: "own", title: "My own choice", about: "Pick the parts that you need.", parts: null },

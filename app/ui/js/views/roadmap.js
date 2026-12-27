@@ -2,7 +2,7 @@
 /** All topics by area: what is completed, what is ready, and what could come next. */
 
 import { api } from "../api.js";
-import { address, copy } from "../app.js";
+import { address, copy, inBrowser, PROJECT } from "../app.js";
 import { PASS } from "../completion.js";
 import { fill, h } from "../dom.js";
 
@@ -33,7 +33,14 @@ export async function roadmapView(page) {
           h(
             "p.soft.before-list",
             {},
-            "This order is a proposal. Claude can prepare any topic when you send the request.",
+            "This order is a proposal. ",
+            inBrowser()
+              ? [
+                  "Claude prepares a topic when you send it the request together with the skill of ",
+                  h("a", { href: PROJECT }, "this project"),
+                  ".",
+                ]
+              : "Claude can prepare any topic when you send the request.",
           ),
           h("ol.topics.in-line", {}, planned),
         )

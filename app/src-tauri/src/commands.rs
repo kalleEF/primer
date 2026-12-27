@@ -25,6 +25,7 @@ use primer_core::practice::StepKind;
 use primer_core::quiz::{Answer, AnswerError, Confidence, CriterionResult, Mode};
 use primer_core::remarks::{Entry, Remark};
 use primer_core::settings::Settings;
+use primer_core::storage;
 use primer_core::tutor::{Conversation, Situation};
 use serde::Serialize;
 use std::collections::BTreeSet;
@@ -489,6 +490,45 @@ pub fn note_copied(state: App<'_>, ids: Vec<Uuid>) -> Result<Vec<Remark>> {
 }
 
 // Settings and the computer -----------------------------------------------------------------------
+
+/// Saves the learner's progress in a file for another device. The result is its place, or `None` after
+/// "Cancel".
+#[tauri::command]
+pub async fn save_progress(app: AppHandle, state: App<'_>) -> Result<Option<String>> {
+    let content = commands::progress_file(&state)?;
+    let (sender, receiver) = tokio::sync::oneshot::channel();
+    app.dialog()
+        .file()
+        .set_title("Save my progress as a file")
+        .set_file_name(commands::progress_file_name())
+        .add_filter("Progress", &["json"])
+        .save_file(move |file| {
+            let _ = sender.send(file);
+        });
+    let Some(path) = chosen(receiver).await? else {
+        return Ok(None);
+    };
+    storage::write_file(&path, content.as_bytes())?;
+    Ok(Some(path.display().to_string()))
+}
+
+/// Adds the progress from a file. The result is the number of new entries, or `None` after "Cancel".
+#[tauri::command]
+pub async fn load_progress(app: AppHandle, state: App<'_>) -> Result<Option<usize>> {
+    let (sender, receiver) = tokio::sync::oneshot::channel();
+    app.dialog()
+        .file()
+        .set_title("Load progress from a file")
+        .add_filter("Progress", &["json"])
+        .pick_file(move |file| {
+            let _ = sender.send(file);
+        });
+    let Some(path) = chosen(receiver).await? else {
+        return Ok(None);
+    };
+    let text = String::from_utf8_lossy(&std::fs::read(path)?).into_owned();
+    commands::load_progress(&state, &text).map(Some)
+}
 
 /// Stores the settings.
 #[tauri::command]

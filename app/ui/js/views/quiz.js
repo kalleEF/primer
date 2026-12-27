@@ -8,10 +8,12 @@ import {
   app,
   asProblem,
   go,
+  inBrowser,
   notify,
   openPackage,
   points,
   problemBox,
+  scroller,
   showDone,
 } from "../app.js";
 import { openedNote, PASS } from "../completion.js";
@@ -150,7 +152,7 @@ class SessionView {
 
   toTop() {
     if (!this.page.isConnected) return;
-    byId("desk").scrollTo({ top: 0 });
+    scroller().scrollTo({ top: 0 });
     byId("page").focus({ preventScroll: true });
   }
 
@@ -308,7 +310,7 @@ class SessionView {
                 { type: "button", onclick: () => this.drawNext() },
                 "Go to the questions",
               ),
-              recall.text.trim()
+              recall.text.trim() && !inBrowser()
                 ? h("button.button", { type: "button", onclick: ask }, "Ask the tutor about gaps")
                 : null,
             ),
@@ -506,7 +508,10 @@ class SessionView {
       /** @type {string} */ id,
       /** @type {string} */ text,
       /** @type {() => void} */ onclick,
-    ) => h("button.button", { type: "button", id, class: id === "check" ? "primary" : "", onclick }, text);
+    ) => {
+      const main = id === "check" || (id === "mark-myself" && inBrowser());
+      return h("button.button", { type: "button", id, class: main ? "primary" : "", onclick }, text);
+    };
     if (this.marking === question.id) {
       const number = this.markings;
       const running = () => this.marking !== null && this.markings === number;
@@ -519,10 +524,14 @@ class SessionView {
     }
     const text = question.kind === "text";
     const more = question.hints.length < question.hints_available;
+    // Without the tutor, the learner compares the answer with the criteria
+    const alone = text && inBrowser();
     fill(
       this.actions,
-      button("check", text ? "Let the tutor mark it" : "Check answer", () => this.submit()),
-      text ? button("mark-myself", "Mark it myself", () => this.reveal()) : null,
+      alone
+        ? button("mark-myself", "Compare with the criteria", () => this.reveal())
+        : button("check", text ? "Let the tutor mark it" : "Check answer", () => this.submit()),
+      text && !alone ? button("mark-myself", "Mark it myself", () => this.reveal()) : null,
       more
         ? h(
             "button.button.plain",
@@ -764,7 +773,13 @@ class SessionView {
           { type: "button", id: "next", onclick: () => this.advance() },
           last ? "Show the summary" : "Next question",
         ),
-        h("button.button", { type: "button", onclick: () => announce("ask", {}) }, "Discuss with the tutor"),
+        inBrowser()
+          ? null
+          : h(
+              "button.button",
+              { type: "button", onclick: () => announce("ask", {}) },
+              "Discuss with the tutor",
+            ),
       ),
     );
     body.append(result);

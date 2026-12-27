@@ -12,6 +12,7 @@ use serde::de::DeserializeOwned;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
+use std::sync::Arc;
 
 /// Version of the package format that this program reads.
 pub const FORMAT_VERSION: u32 = 4;
@@ -91,10 +92,12 @@ impl Package {
 
     /// Reads a package from the content of its files, as the web app receives them. `id` is the
     /// name that its folder has in the library.
-    pub fn from_files(id: &str, files: &FileMap) -> Result<Self, Vec<Issue>> {
+    pub fn from_files(id: &str, files: FileMap) -> Result<Self, Vec<Issue>> {
         let unexpected = files.keys().filter(|name| !belongs_to_format(name));
         let issues = unexpected.map(|name| unexpected_file(name)).collect();
-        Self::from_content(Path::new(id), files, issues)
+        let mut package = Self::from_content(Path::new(id), &files, issues)?;
+        package.files = Some(Arc::new(files));
+        Ok(package)
     }
 
     fn from_content(
@@ -210,6 +213,7 @@ fn assemble(
 ) -> Option<Package> {
     Some(Package {
         folder: folder.to_owned(),
+        files: None,
         manifest: parsed.manifest?,
         explainer: parsed.explainer?,
         case: parsed.case?,

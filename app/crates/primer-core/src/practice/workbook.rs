@@ -27,6 +27,9 @@ pub struct Change {
     pub text: String,
     /// Code of the package at the time of the change.
     pub original: String,
+    /// Time of the last change. Files from before version 1.4 do not have it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub at: Option<Timestamp>,
 }
 
 /// Work on a task.
@@ -43,6 +46,21 @@ pub struct Attempt {
     pub solved: Option<Timestamp>,
 }
 
+impl Attempt {
+    /// Work on the same task on two devices. The first solution counts.
+    fn with(self, other: &Self) -> Self {
+        Self {
+            checks: self.checks.max(other.checks),
+            hints: self.hints.max(other.hints),
+            solution: self.solution || other.solution,
+            solved: match (self.solved, other.solved) {
+                (Some(one), Some(two)) => Some(one.min(two)),
+                (one, two) => one.or(two),
+            },
+        }
+    }
+}
+
 impl Workbook {
     /// Current code of a cell.
     pub fn text<'a>(&'a self, step: &'a Step) -> &'a str {
@@ -55,13 +73,36 @@ impl Workbook {
     pub fn write(&mut self, step: &Step, text: &str) {
         if text.trim_end() == step.code.trim_end() {
             self.code.remove(&step.label);
-        } else {
-            let change = Change {
-                text: text.to_owned(),
-                original: step.code.clone(),
-            };
-            self.code.insert(step.label.clone(), change);
+            return;
         }
+        let change = self.code.entry(step.label.clone()).or_default();
+        if change.text != text {
+            text.clone_into(&mut change.text);
+            change.at = Some(Timestamp::now());
+        }
+        step.code.clone_into(&mut change.original);
+    }
+
+    /// Adds the work from another device, and returns the number of cells and tasks that are new or
+    /// have changed. If the learner has changed a cell on both, the later change counts.
+    pub fn add(&mut self, other: Self) -> usize {
+        let mut changes = 0;
+        for (label, change) in other.code {
+            let known = self.code.get(&label);
+            if known.is_none_or(|known| known.text != change.text && known.at < change.at) {
+                self.code.insert(label, change);
+                changes += 1;
+            }
+        }
+        for (label, attempt) in other.tasks {
+            let known = self.attempt(&label);
+            let both = known.clone().with(&attempt);
+            if both != known {
+                self.tasks.insert(label, both);
+                changes += 1;
+            }
+        }
+        changes
     }
 
     /// Whether a new version of the package has other code in a cell that the learner has changed.
@@ -130,6 +171,77 @@ mod tests {
         assert!(book.code.is_empty());
         assert!(has_blank("x <- ____") && !has_blank("x__y <- 1"));
         assert!(has_open_step("# Plan\n____\nx") && !has_open_step("x <- ____"));
+    }
+
+    #[test]
+    fn work_from_two_devices_is_joined() {
+        let time = |second| Timestamp::from_second(second).ok();
+        let change = |text: &str, at| Change {
+            text: text.into(),
+            original: "x".into(),
+            at,
+        };
+        let book = |code: Vec<(&str, Change)>, attempt: Attempt| Workbook {
+            code: code
+                .into_iter()
+                .map(|(label, change)| (label.to_owned(), change))
+                .collect(),
+            tasks: BTreeMap::from([("t".to_owned(), attempt)]),
+            trusted: None,
+        };
+        let here = book(
+            vec![
+                ("a", change("here", time(20))),
+                ("b", change("here", time(20))),
+                ("c", change("here", None)),
+            ],
+            Attempt {
+                checks: 3,
+                solved: time(50),
+                ..Attempt::default()
+            },
+        );
+        let there = book(
+            vec![
+                ("a", change("there", time(10))),
+                ("b", change("there", time(30))),
+                ("c", change("there", time(5))),
+                ("d", change("there", None)),
+            ],
+            Attempt {
+                checks: 1,
+                hints: 2,
+                solved: time(40),
+                ..Attempt::default()
+            },
+        );
+
+        let mut one = here.clone();
+        assert_eq!(one.add(there.clone()), 4, "b, c, d and the task");
+        let text = |label: &str| one.code[label].text.clone();
+        assert_eq!(
+            ["a", "b", "c", "d"].map(text),
+            ["here", "there", "there", "there"]
+        );
+        let attempt = one.attempt("t");
+        assert_eq!((attempt.checks, attempt.hints), (3, 2));
+        assert_eq!(attempt.solved, time(40));
+
+        assert_eq!(one.clone().add(there.clone()), 0, "twice does no harm");
+        let mut other = there;
+        other.add(here);
+        assert_eq!(one, other, "the direction does not matter");
+    }
+
+    #[test]
+    fn the_time_of_a_change_belongs_to_its_text() {
+        let mut book = Workbook::default();
+        book.write(&step("x <- ____"), "x <- 1");
+        let first = book.code["a"].at;
+        assert!(first.is_some());
+        book.write(&step("y <- ____"), "x <- 1");
+        assert_eq!(book.code["a"].at, first, "a run stores the same text again");
+        assert!(!book.is_outdated(&step("y <- ____")));
     }
 
     #[test]

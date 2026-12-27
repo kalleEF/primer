@@ -107,7 +107,7 @@ pub struct Record {
 /// Events that could be read, and the number of damaged lines.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Loaded {
-    /// All readable events in order.
+    /// All readable events in the order of time.
     pub events: Vec<Event>,
     /// Number of lines that could not be read.
     pub damaged: usize,
@@ -132,7 +132,7 @@ impl Record {
         files::append(&self.path, lines.as_bytes())
     }
 
-    /// Reads the record. Damaged lines are skipped and counted.
+    /// Reads the record in the order of time. Damaged lines are skipped and counted.
     pub fn load(&self) -> io::Result<Loaded> {
         let content = match files::read(&self.path) {
             Ok(content) => content,
@@ -149,6 +149,8 @@ impl Record {
                 Err(_) => loaded.damaged += 1,
             }
         }
+        // Events from another device stand at the end of the file
+        loaded.events.sort_by_key(|event| event.at);
         Ok(loaded)
     }
 

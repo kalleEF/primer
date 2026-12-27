@@ -1,0 +1,272 @@
+/* Phones, and other narrow windows of a browser. The window of the program is always wider than this.
+
+   The contents become a bar at the top with a menu. The whole page scrolls, so that the browser can hide
+   its own bars. */
+
+@media (max-width: 47.45rem) {
+  html {
+    /* A phone may enlarge text in landscape. The learner chooses the size in the settings. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 4rem;
+  }
+
+  html,
+  body {
+    height: auto;
+  }
+
+  body {
+    display: block;
+    overflow: visible;
+    background: var(--paper);
+  }
+
+  #desk {
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+
+  .sheet {
+    min-height: calc(100dvh - 3.25rem);
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  .sheet h1 {
+    font-size: 1.75rem;
+  }
+
+  .page-head {
+    margin-bottom: 1.25rem;
+  }
+
+  /* The bar and its menu */
+
+  #contents {
+    position: sticky;
+    top: 0;
+    z-index: 11;
+    display: block;
+    padding: 0;
+    overflow: visible;
+    background: var(--desk);
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.8rem;
+    height: 3.25rem;
+    padding: 0 1rem;
+  }
+
+  .bar > #menu {
+    display: inline-flex;
+    grid-column: 3;
+    min-height: 2.4rem;
+  }
+
+  .bar > .here {
+    display: grid;
+    line-height: 1.25;
+  }
+
+  .here > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .here > span {
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  .bar .brand {
+    margin: 0;
+  }
+
+  /* Inside a primer, the sign is enough */
+  .bar:has(.here) .brand > span {
+    display: none;
+  }
+
+  #menu-content {
+    display: none;
+  }
+
+  .menu-open #menu-content {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: flex;
+    max-height: calc(100dvh - 3.25rem);
+    padding: 0.75rem 1rem 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 1px solid var(--rule);
+    background: var(--desk);
+    box-shadow: var(--shadow);
+  }
+
+  #contents h2 {
+    margin-left: 0.6rem;
+  }
+
+  .tab {
+    min-height: 2.75rem;
+    border-radius: 8px;
+  }
+
+  .tab .time {
+    display: inline;
+  }
+
+  .tabs + .of-package {
+    margin: 1rem 0 0;
+  }
+
+  .contents-end {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Pages */
+
+  .block-of-page {
+    margin-top: 2.25rem;
+  }
+
+  .option.plan {
+    grid-template-columns: 1.9rem minmax(0, 1fr);
+  }
+
+  .plan .time {
+    grid-column: 2;
+    padding-top: 0;
+  }
+
+  .statements li {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+  }
+
+  .statements .cite {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0.4rem;
+  }
+
+  .area-topics,
+  .area-about,
+  .area h4 {
+    margin-left: 0;
+  }
+
+  .area-topics li {
+    grid-template-columns: 1.1rem minmax(0, 1fr);
+  }
+
+  .area-topics li > :last-child {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0.4rem;
+  }
+
+  .area > summary {
+    grid-template-columns: 1rem minmax(0, 1fr);
+  }
+
+  .area > summary .soft {
+    grid-column: 2;
+  }
+
+  .in-line .topic {
+    grid-template-columns: 1.9rem minmax(0, 1fr);
+  }
+
+  .in-line .topic .button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .remark {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .toy-frame {
+    margin-top: 1.25rem;
+  }
+
+  .on-narrow-screens {
+    display: block;
+    margin-top: 0.6rem;
+  }
+
+  .script-head {
+    flex-wrap: wrap;
+  }
+
+  .cell-head,
+  .cell > :is(.actions, .hints, .solution, .output, [aria-live]) {
+    padding-inline: 0.85rem;
+  }
+
+  .editor > :is(pre, textarea) {
+    padding-inline: 0.85rem;
+  }
+
+  .to-the-right {
+    margin-left: 0;
+  }
+
+  #notice {
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    max-width: none;
+  }
+
+  #remark {
+    padding: 1.2rem 1.1rem 1.4rem;
+  }
+
+  .confidence-table :is(th, td) {
+    padding: 0.5rem 0.55rem;
+  }
+}
+
+/* Fingers need larger targets than a mouse, and Safari enlarges the page when a field has small letters. */
+@media (pointer: coarse) {
+  .button.small {
+    min-height: 2.5rem;
+  }
+
+  .note {
+    padding: 0.35em 0.6em;
+    font-size: 0.8rem;
+  }
+
+  .cite {
+    padding: 0.2em 0.7em;
+  }
+
+  .steps button {
+    height: 2.2rem;
+    padding: 0.85rem 0;
+  }
+
+  input[type="text"],
+  input[type="url"],
+  textarea,
+  .editor > :is(pre, textarea) {
+    font-size: max(1rem, 16px);
+  }
+
+  /* These keys exist only on a keyboard */
+  #editor-help,
+  .question .keys {
+    display: none;
+  }
+}

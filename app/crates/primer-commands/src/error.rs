@@ -15,6 +15,9 @@ pub enum Kind {
     Package,
     /// The package is not released.
     Locked,
+    /// The content of the package has not arrived yet. The message is its identifier. The page of the
+    /// web app fetches the content and repeats the command.
+    NotLoaded,
     /// Git is missing.
     GitMissing,
     /// Git reported a problem.

@@ -46,7 +46,7 @@ fn main() {
             let state = AppState::open(data_folder(app.handle())?, Place::Program);
             state.scan();
             app.manage(state);
-            app.manage(Practice::default());
+            app.manage(Practice::new(()));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -93,6 +93,8 @@ fn main() {
             commands::delete_remark,
             commands::remarks_message,
             commands::note_copied,
+            commands::save_progress,
+            commands::load_progress,
             commands::save_settings,
             commands::open_link,
             commands::open_data_folder,
