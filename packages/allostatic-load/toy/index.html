@@ -387,7 +387,7 @@ function buildControls() {
   document.getElementById("rules").replaceChildren(...Object.entries(RULES).map(([rule, name]) =>
     element("label", {}, element("input", { type: "radio", name: "rule", value: rule, id: `rule-${rule}`, onchange: () => changeBoth({ rule }) }), name)));
   document.getElementById("inputs").replaceChildren(...Object.entries(MARKERS).map(([key, marker]) =>
-    element("label", {}, marker.short, element("input", {
+    element("label", {}, `${marker.short} (${marker.min}\u00a0to\u00a0${marker.max})`, element("input", {
       id: `eva-${key}`, type: "number", min: marker.min, max: marker.max, step: marker.step,
       oninput: (event) => {
         const value = rounded(event.target.value, marker);
@@ -397,7 +397,7 @@ function buildControls() {
       onchange: (event) => {
         const value = rounded(event.target.value, marker);
         clearRange();
-        if (value >= marker.min && value <= marker.max) { before = value; return; }
+        if (value >= marker.min && value <= marker.max) { before = value; event.target.value = value; return; }
         change({ [key]: before });
         event.target.value = Number(before.toFixed(marker.decimals));
         document.getElementById("range").textContent = `${marker.short}: from ${marker.min} to ${marker.max}. The field shows ${plain(before, marker.decimals)} again.`;

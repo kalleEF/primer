@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "94796a5e89ed70319c01ed668801ab6636fe11c19cffa75f06c60b3c8c48aa3e",
-      "approach": "I read changes.diff, the step on single states and the report on beer taxes in their places, the script for own data, the sheet and the section of the explainer that use the jackknife, and Q5 with its rubric. I ran the five steps that lead to the changed lines (R 4.3.3, fixest 0.14.2) and recalculated all four limits of the report. I checked the last sentence of the new comment with three sets of 48 random numbers, and answered Q5 again. I also typed a wrong number into each of the eight fields of the toy example, because the one on g-computation has taken over its message.",
-      "verdict": "I would use this version. Both findings are solved: the formula of the jackknife has its reason where it first appears, and the report gives both intervals with the names of their methods. The explanation of Q5 reads in a better order. One small fault is older than this round: in the toy example, the first click on 'Start values' is lost if it follows directly on a number outside the range. It costs one more click and can wait.",
+      "content": "acb772b7ad63a023d6cdf0a30bb5457b8f1780fc66fd890f3cfababe15027d7b",
+      "approach": "I read changes.diff and looked at the two lines that have changed places. In Chrome, I typed a number outside the range into each of the eight fields and went straight to 'Start values', at widths of 928, 640, 480 and 360 pixels and at three heights of the button (96 clicks). I also confirmed a wrong number in every field with Enter and compared message, field and figure. The new order of the lines is my own proposal, so I tested it anew.",
+      "verdict": "I would use this version. The finding is solved: all 96 clicks arrived, and the message below the button names field, range and old number. The rare case at 600 pixels stays, as the answer says openly. It costs a second click in a combination that hardly anybody will meet, so the reason convinces me.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "94796a5e89ed70319c01ed668801ab6636fe11c19cffa75f06c60b3c8c48aa3e",
-      "approach": "A short look at the changes. I read changes.diff (two files, four passages: the comment on sapply(), the comment on the standard error, the report on beer taxes, and the order of the sentences in Q5), both open findings and each passage in its place. I ran all 17 steps of the practice with the solutions and compared the numbers in the texts with the output. I calculated the four limits of the report again, tested the three statements of the new comment by calculation, checked Q5 against its rubric, and searched explainer, briefing, sheet and tasks for what they say about the jackknife.",
-      "verdict": "Both findings are solved, and the corrections go a step further than asked: the comment on the standard error now also says why the squared distances are added up, and this explanation is exact. The report on beer taxes gives both intervals, so it follows the advice of the step before. The new order in Q5 puts the unsuitable examples behind the condition to which they belong. I found nothing new that is wrong or hard to follow and approve this version without a finding.",
+      "content": "acb772b7ad63a023d6cdf0a30bb5457b8f1780fc66fd890f3cfababe15027d7b",
+      "approach": "A last short look at one changed place in the figure. I read changes.diff, compared the package folder with the one of the last round (only toy/index.html differs), and played the old and the new version in Chrome: 48 refused entries in the eight fields, the click on the button directly after a refused number at two window sizes, the distance between field and message at three sizes, and the width of all tabs at six sizes. I compared the model of the page with the 45 values of reference.json.",
+      "verdict": "The change is an improvement: the button keeps its place when a message appears, so a click directly after a refused number works. The message stands further from the fields now, up to 287 pixels in a narrow window. The learner loses nothing by that, because each label names the range of its field. I approve this version without a finding.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "94796a5e89ed70319c01ed668801ab6636fe11c19cffa75f06c60b3c8c48aa3e",
-      "approach": "Short look at the changes in two files and at finding F246. I read changes.diff and the passages in their place, ran the practice from its first section to the jackknife in an empty session, and calculated the report again: the typical change of 0.052 dollars times the slope and both intervals. I checked the new comment on the jackknife with the formula for a simple mean and with 48 random numbers, and measured how close the 48 slopes lie together. I compared the explanation of quiz question 5 with its rubric, and looked for the same numbers and statements in tasks.json, tutor.md, the cheat sheet and the open points. For comparison, I also calculated the jackknife for the European task. In Chrome, I tested one behaviour of the toy example that I had found in the package on g-computation, which has the same lines.",
-      "verdict": "The finding is solved, the numbers of the report are right, and the new comments explain why the squares are added up and not averaged. In the quiz, the less suitable examples now follow the point to which they belong. One minor finding concerns the toy example, which has not changed: its message on the range moves the button 'Start values' away under the pointer. One preference, no finding: the answer on Europe gives the clustered interval only, which the explanation of this task already calls a little too narrow, and the jackknife would change little (0.38 fewer to 0.08 more in place of 0.34 fewer to 0.05 more). I approve this version.",
+      "content": "acb772b7ad63a023d6cdf0a30bb5457b8f1780fc66fd890f3cfababe15027d7b",
+      "approach": "Very short look at the one changed file and at finding F248. I compared both versions of the package: in toy/index.html, two lines have changed places, and nothing else differs. In Chrome, I clicked on 'Start values' straight after a wrong entry at five window widths and three heights of the button, looked at the message below the button at 1,100 and 420 pixels, played all four experiments with a wrong entry in each, and compared their tables with those of the last version.",
+      "verdict": "The finding is solved with the solution that I had tested: the button stays in its place, and none of 15 clicks was lost. The message still names the field, its range and the value, and the range also stands in the label, so a learner finds it even if the message is out of sight. I found no new problem and approve this version.",
       "approved": true
     }
   ],
@@ -38,8 +38,8 @@
     {
       "artifact": "toy",
       "criterion": "clarity",
-      "rating": 3,
-      "reason": "Axes, units, slopes and the meaning of each row are clear, and the legend for old and new state uses dotted and solid lines, so the square means town B only. A number outside the range no longer leaves a field that disagrees with the figure: the field goes back to its old number, and a sentence says so and names the range. I lower the rating from 4 to 3, because this sentence pushes the button 'Start values' away from the pointer, and the first click after a wrong number is lost. The toy example itself has not changed in this round."
+      "rating": 4,
+      "reason": "Axes, units, slopes and the meaning of each row are clear, and the legend for old and new state uses dotted and solid lines, so the square means town B only. A number outside the range gives way to the old one at once, and a sentence names field, range and number. It stands below the button now, and 'Start values' worked in all 96 trials directly after a wrong number. The fault for which I had lowered the rating is gone, so it goes back to 4."
     },
     {
       "artifact": "case",
@@ -237,7 +237,7 @@
       "artifact": "toy",
       "criterion": "accessibility",
       "rating": 4,
-      "reason": "All experiments worked with the keyboard alone in an earlier round, and nothing has changed there: arrow keys for the tabs, Space and Enter for options and buttons, a description that changes with the values, towns that differ by shape, and an earlier state that is hollow and dotted as well as grey. The status line names the state that the figure shows. The names of both states can be understood from the table alone, and no tab is wider than the window at six widths from 320 to 1,200 pixels. The solved challenges are named in words beside the controls. The gap of the last round is closed: a value outside the range or an empty field brings the old value back at once and a message with the name and the range of the field, in an element that screen readers announce. I tested this with 24 entries at two widths and in all four experiments: after each entry that was confirmed or left, field and message agreed."
+      "reason": "All experiments worked with the keyboard alone in an earlier round, and nothing has changed there: arrow keys for the tabs, Space and Enter for options and buttons, a description that changes with the values, towns that differ by shape, and an earlier state that is hollow and dotted as well as grey. The status line names the state that the figure shows. The names of both states can be understood from the table alone, and no tab is wider than the window at six widths from 320 to 1,200 pixels. The solved challenges are named in words beside the controls. A value outside the range or an empty field brings the old value back at once, with a message in an element that screen readers announce (48 entries tried in this round). Since this round, the message stands below the button, so it no longer pushes the button away under the pointer. In a narrow window, it can be out of sight, but the label above each field names the range, so the reason for the refusal stays in view. I looked for a control that says less than a learner needs and found none."
     },
     {
       "artifact": "case",
@@ -410,8 +410,8 @@
     {
       "artifact": "toy",
       "criterion": "code_transparency",
-      "rating": 3,
-      "reason": "Unchanged in this round. The lines for the message have a comment that says what `before` holds, and another one that gives the reason why a change of the tab clears the message. toy.R runs from top to bottom with data.table alone, explains every step and constant, and returned the values of reference.json in the earlier rounds. The page loads nothing from outside. For a 4, the message would stand where it moves nothing that the learner is about to click (finding)."
+      "rating": 4,
+      "reason": "What was missing for a 4 is there: the message stands below the button and moves nothing that the learner is about to click, and a comment in the page gives this reason. The lines for the message have a comment that says what `before` holds, and another one on why a change of the tab clears it. toy.R runs from top to bottom with data.table alone, explains every step and constant, and returned the values of reference.json in the earlier rounds. The page loads nothing from outside."
     },
     {
       "artifact": "practice",
@@ -2907,7 +2907,7 @@
       "severity": "minor",
       "finding": "Message below the fields: it has no place of its own until it appears, and then it moves the button 'Start values' down by one line (24 pixels), in a narrow window by two (48). If I type a number outside the range and go straight to 'Start values', the message appears while the mouse button is still pressed, the button slips away under the pointer, and the click is lost: the figure keeps my setting. A second click works. With a click on the middle of the button, this happened in all eight fields at widths of 928 (the widest frame of the app), 760, 640 and 480 pixels. The toy example has not changed in this round. I noticed it because the one on g-computation has taken over the message. Somebody who has typed nonsense wants to return to the start, and just then the button seems to be broken. Solution: change the order of two lines of the HTML, first <div class=\"actions\" id=\"tools\"></div>, then <p class=\"soft\" id=\"range\" role=\"status\"></p>. In a copy, all 32 clicks then arrived. One rare case stays: at 600 pixels, typing 600 for town A breaks the row of results above the figure into two lines for a moment, and this moves the button as well. All this can wait until the toy example changes for another reason.",
       "resolution": "The message now stands below the button. In Chrome, 96 clicks on the button directly after a wrong number arrived, at four widths and three heights of the button. The rare case at 600 pixels costs a second click and stays.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F248",
@@ -2917,7 +2917,7 @@
       "severity": "minor",
       "finding": "toy/index.html, paragraph `range` between the fields and the button 'Start values'. It has not changed in this round; I noticed the effect in the toy example on g-computation, which has the same lines. The paragraph is empty at first, and the message appears when the learner leaves a field with a wrong number. This pushes the button down by 24 pixels, in a narrow window by 48, while the learner is clicking on it. The mouse is then released beside the button, and the click is lost. I typed 99 for town B and clicked on 'Start values' at four window widths: a click on the upper half or the middle of the button did nothing, and the value 5 that I had given town A before stayed. The message says that the field shows its old value again, so the learner may take all values for the start values. A second click helps, therefore minor. Solution, tested in a copy at the same widths without a lost click: exchange the two lines, so that `<p class=\"soft\" id=\"range\" role=\"status\"></p>` stands below `<div class=\"actions\" id=\"tools\"></div>`.",
       "resolution": "The message now stands below the button. The skill has a rule for this.",
-      "settled": false
+      "settled": true
     }
   ]
 }

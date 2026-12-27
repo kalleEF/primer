@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "0828117369c4fcba2504551ba3b69ab593e922a7aa748300618f29f766aaa174",
-      "approach": "I read changes.diff, the sheet as text, in the window and as printed page, the script for own data next to it, and the code of the toy example around the changes. I ran the lines of the sheet three times (R 4.3.3): with a yes/no outcome, with the gain of weight, which is often below 0, and with the weight itself, which never is. I played the toy example in Chrome: 21 wrong entries in three fields, confirmed with Enter, with Tab and with a click elsewhere, then again in all four experiments and under 'Your turn'. I looked at the new labels at widths from 360 to 1,000 pixels, and clicked on 'Start values' directly after a wrong number in all six fields, in this version and in the last one. I tested both solutions below in a copy.",
-      "verdict": "I would use this version. The finding on the sheet is solved, and sheet and practice now give the same advice on ratios. The toy example now answers a number outside the range, and field, figure and results are right in every experiment. Two small faults come with the new message: it names a field by a label that both groups share, and it pushes 'Start values' away from the pointer, so that the first click is lost. Neither blocks a goal, and each can be solved in a line or two.",
+      "content": "f0cea35bc3c847e9681af7a5a158365d6cede2c96b6e3771c6515e92162677a4",
+      "approach": "I read changes.diff and all three changed places with the text around them. In Chrome, I typed a number outside the range into each of the six fields of the toy example and went straight to 'Start values', at widths of 928, 640, 480 and 360 pixels and at three heights of the button (72 clicks), then confirmed a wrong number in every field with Enter and read the message. I ran the lines of the sheet (R 4.3.3) with the outcomes of the last round and with invented days in hospital, of which 62 per cent are zero, to test the new condition for the ratio. Place and content of the message follow my own proposals, so I tested them anew.",
+      "verdict": "I would use this version. Both findings are solved: the message says which group it means, and no click on the button is lost. The new condition for the ratio is better than the old one, because costs and days in hospital contain zeros, and a ratio of their averages makes sense. Sheet and practice say the same. I found nothing that a learner would lose.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "0828117369c4fcba2504551ba3b69ab593e922a7aa748300618f29f766aaa174",
-      "approach": "A short look at the changes. I read changes.diff (two lines of the sheet, the labels, the message and the handlers of the six number fields in the figure), both open findings and each passage in its place. I played the figure in Chrome on a copy: 40 refused entries on the first tab, 8 in the four experiments, both ends of the ranges, and five values between 1 and 99 per cent in experiment 3. I looked at all six tabs at ten window sizes from 320 to 1,200 pixels and compared the model with the 99 values of reference.json. I ran the lines of the sheet with three kinds of outcomes, compared their comment with the script for own data, and tried the wording of my finding on a copy with all six fields.",
-      "verdict": "Both corrections solve their findings. The figure names the ranges, a refused number brings the old value and a message back at once, and the sentence in experiment 3 holds for every value that the field accepts. The sheet names the odds ratio and agrees with the script for own data. I approve this version. Two small points are new: the message does not say in which of the two groups the number was refused, and the condition for the ratio, which came from the last finding of this role, leaves out amounts with zeros such as days in hospital.",
+      "content": "f0cea35bc3c847e9681af7a5a158365d6cede2c96b6e3771c6515e92162677a4",
+      "approach": "A last short look at three changed files. I read changes.diff, compared the package folder with the one of the last round (practice.Rmd, sheet.md and toy/index.html differ), and read each place. In Chrome, I entered 36 refused values in the six fields, clicked on the button directly after a refused number in the old and the new version, and measured the distance between field and message at three window sizes. I ran the script for own data from the changed file, compared its code without comments with the last version, and compared the whole sheet with the explainer.",
+      "verdict": "Both findings are solved. The message names the group of the field, and sheet and script allow the ratio for amounts that are never below zero, such as costs or days in hospital. The button no longer moves away when a message appears, so a click directly after a refused number works. I approve this version without a finding.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "0828117369c4fcba2504551ba3b69ab593e922a7aa748300618f29f766aaa174",
-      "approach": "Short look at the changes in two files and at finding F303. I read changes.diff and both passages in their place, compared the comment of the cheat sheet with the script for own data in the practice, and looked at the printed page. I ran the lines of the sheet three times: with the yes/no outcome of the practice, with the weight at the second visit, and with invented days in hospital, 72 per cent of them 0. In Chrome, I typed 48 entries into the six fields of the toy example, 30 of them outside the range or empty, left a field by clicks on another field and on a tab, repeated a wrong entry inside all four experiments, clicked on 'Start values' straight after a wrong entry at five window widths, and looked at the fields in three of them.",
-      "verdict": "Finding F303 is solved: sheet and practice give the same condition again, and the odds ratio is named. The condition itself, which my role had proposed, is one step too strict, because zeros do no harm to a ratio of two means. The new labels and the message of the toy example are right in all fields and experiments and leave the numbers alone, but the message moves the button 'Start values' away under the pointer. Both points are minor findings, each with a small solution that I have tested. I approve this version.",
+      "content": "f0cea35bc3c847e9681af7a5a158365d6cede2c96b6e3771c6515e92162677a4",
+      "approach": "Very short look at the changes in three files and at the findings F308 and F309. I compared both versions of the package: in practice.Rmd and sheet.md, only the comments on the ratio differ. I compared them with each other and with my run of the last look, in which the lines gave a sensible ratio for days in hospital with 72 per cent zeros, and looked at the printed page. In Chrome, I clicked on 'Start values' straight after a wrong entry at five window widths and three heights of the button, typed 24 wrong entries into the six fields, and repeated one in each of the four experiments.",
+      "verdict": "Both findings are solved. Sheet and script now allow the ratio for costs and days in hospital and exclude it for values below zero, which is the right border. The button stays in its place after a wrong entry, and the message now also says whether the field belongs to good or to poor health. I found no new problem and approve this version.",
       "approved": true
     }
   ],
@@ -39,7 +39,7 @@
       "artifact": "toy",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "I played the four experiments in a browser without script errors. Heights, widths, average lines, hatching and the dashed truth are named under the figure, and the table gives each quantity a sentence. Each field now names its range, and a wrong number gives way to the old one at once. Not a 4: the new message does not say which of two fields with the same label it means, and it makes the first click on 'Start values' miss."
+      "reason": "I played the four experiments in the last round without script errors. Heights, widths, average lines, hatching and the dashed truth are named under the figure, and the table gives each quantity a sentence. Each field names its range, a wrong number gives way to the old one at once, and the message says which group and which field it means. 'Start values' worked in all 72 trials directly after a wrong number. I stay at 3, because the labels of the six fields run over two or three lines and take a moment."
     },
     {
       "artifact": "case",
@@ -57,13 +57,13 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The summary of the four steps says of what the levels are, and the factory task gave the quoted numbers. Its explanation now tells a learner whose loop predicts for the whole factory that 0.0395 passes the check and is not the full procedure, which I confirmed. The third hint and the reply for 0.0415 name the seed and the 500 samples first. Not a 4: with other random numbers, a right loop can still miss the check, as the round before found, and then only the third hint names the cause."
+      "reason": "The summary of the four steps says of what the levels are, and the factory task gave the quoted numbers. Its explanation tells a learner whose loop predicts for the whole factory that 0.0395 passes the check and is not the full procedure. In the script for own data, the comment on the ratio now names two outcomes for which it makes sense, so I can decide for my own. Not a 4: with other random numbers, a right loop can still miss the check of the factory task, as an earlier round found, and then only the third hint names the cause."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The R block computes estimate and interval by itself and loads data.table, the model paragraph names only what the code does, and every symbol of the formula is explained. The comment on an outcome in numbers now says which word to replace, which result to ignore and when the ratio makes sense, as the practice does. Not a 4: for such an outcome, the printed names risk_1 and risk_0 stand for two averages, and no word says so."
+      "reason": "The R block computes estimate and interval by itself and loads data.table, the model paragraph names only what the code does, and every symbol of the formula is explained. The comment on an outcome in numbers says which word to replace, which result to ignore and that the ratio needs an outcome that is never below 0, as the practice does. Not a 4: for such an outcome, the printed names risk_1 and risk_0 stand for two averages, and no word says so."
     },
     {
       "artifact": "explainer",
@@ -224,8 +224,8 @@
     {
       "artifact": "sheet",
       "criterion": "coherence",
-      "rating": 3,
-      "reason": "Terms, symbols and numbers agree with explainer and practice, and the function does the four steps and the interval in one piece that I ran for a yes/no outcome and for two outcomes in numbers. The lines print the odds ratio that 'You get' names, formed from the two averages as 'Reading the result' describes it. The text for a paper describes exactly this interval. The gap of the last round is closed: the comment says that the odds ratio has to be ignored for an outcome in numbers, and its condition for the ratio agrees with the script for own data. Missing for a 4: this condition, 'always above 0', leaves out costs and days in hospital, while the released package on allostatic load reports a ratio for a score that is 0 for a third of the adults (finding)."
+      "rating": 4,
+      "reason": "Terms, symbols and numbers agree with explainer and practice, and the function does the four steps and the interval in one piece that I ran for a yes/no outcome and for two outcomes in numbers. The lines print the odds ratio that 'You get' names, formed from the two averages as 'Reading the result' describes it. The text for a paper describes exactly this interval. The gap of the last round is closed: the ratio is allowed for every outcome that is never below 0, as in the script for own data and in the package on allostatic load, which reports a ratio for a score with many zeros. In this round, I compared the whole sheet with the explainer: the conditions, the conditional and the marginal odds ratio, the meaning of a coefficient beside a product, the bootstrap and the second method. I looked for a statement that another part contradicts and found none."
     },
     {
       "artifact": "explainer",
@@ -237,7 +237,7 @@
       "artifact": "toy",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "A description in words follows each state of the figure, left and right block are named in both designs, guessed values are hatched, and the fields are grouped with a legend, so nothing depends on colour or on the mouse. The description leaves out groups without people and reads the comparison after the current state; after another choice of people, it describes the visited people of both towns (read in an earlier round). Heads of the table and the new, longer labels may take several lines, and no tab is wider than the window at ten sizes from 320 to 1,200 pixels. The gap of the last round is closed: labels name the ranges, and a refused number brings a message in an element that screen readers announce. Missing for a 4: this message does not say in which of the two groups the number was refused, although both have fields with the same names (finding). And with a comparison, the text in words has about 230 words in experiment 3, and a listener has to find the one number that differs."
+      "reason": "A description in words follows each state of the figure, left and right block are named in both designs, guessed values are hatched, and the fields are grouped with a legend, so nothing depends on colour or on the mouse. The description leaves out groups without people and reads the comparison after the current state; after another choice of people, it describes the visited people of both towns (read in an earlier round). Heads of the table and the labels may take several lines, and no tab is wider than the window from 320 to 1,200 pixels. Labels name the ranges, and a refused number brings a message in an element that screen readers announce. The gap of the last round is closed: this message begins with the group of the field, so it can be understood after the learner has left the field. It stands below the button now and no longer pushes it away. Missing for a 4: with a comparison, the text in words has about 230 words in experiment 3, and a listener has to find the one number that differs."
     },
     {
       "artifact": "case",
@@ -284,8 +284,8 @@
     {
       "artifact": "package",
       "criterion": "transfer",
-      "rating": 3,
-      "reason": "The explainer ends with a methods paragraph and five questions for the learner's own study. The practice adds a results paragraph and a script for own data, which also gives the effects in the exposed and in the unexposed. Both ways out of a rare category work (tested in an earlier round with invented data), and the comment says which is the first choice, which the second, and what the second one costs. For surveys, the learner reads what has to be drawn as a whole, where the weights belong, and which package to look for. Part 2 has a line that turns a number into a yes/no outcome. Missing for a 4: script and sheet limit the ratio to outcomes that are 'always above zero'. By these words, somebody with data on costs or days in hospital leaves out a measure that fits (finding). I give a 3 in place of the 4 of the last round, because I have looked at this comment for the first time with an outcome that contains zeros."
+      "rating": 4,
+      "reason": "The explainer ends with a methods paragraph and five questions for the learner's own study. The practice adds a results paragraph and a script for own data, which also gives the effects in the exposed and in the unexposed. Both ways out of a rare category work (tested in an earlier round with invented data), and the comment says which is the first choice, which the second, and what the second one costs. For surveys, the learner reads what has to be drawn as a whole, where the weights belong, and which package to look for. Part 2 has a line that turns a number into a yes/no outcome. The gap of the last round is closed: sheet and script allow the ratio for amounts that are never below zero and name costs and days in hospital, outcomes for which learners will want it. I looked in script and sheet for a further rule that would lead somebody with own data the wrong way and found none."
     },
     {
       "artifact": "package",
@@ -309,7 +309,7 @@
       "artifact": "toy",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The model has not changed. Values that are typed on the way to a wrong number, such as 1 and 15 on the way to 150, move the figure for a moment, and then state, field and figure return to the value from before. I checked this in the start tab and in the four experiments, where the results were again −9.0, −3.0, −8.6 against −6.0, and −40.0. The range of 1 to 99 for the risks is right, because an odds ratio needs risks between 0 and 100 per cent. The earlier looks found the texts of the experiments right, and they are the same."
+      "reason": "The model has not changed. A wrong entry leaves no trace: state, field and figure return to the value from before, in the start tab and in the four experiments, where the results were again −9.0, −3.0, −8.6 against −6.0, and −40.0. The message names group, field, range and value, and each was right for 24 wrong entries. The range of 1 to 99 for the risks is right, because an odds ratio needs risks between 0 and 100 per cent. The earlier looks found the texts of the experiments right, and they are the same."
     },
     {
       "artifact": "case",
@@ -333,7 +333,7 @@
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The changed comment leads to no wrong result: the odds ratio is to be ignored for outcomes in numbers, and the ratio is used under a condition that is sufficient, though stricter than necessary (finding on the conditions of the method). The lines have not changed. Difference, ratio and odds ratio are formed from the same two risks: 16.0 points, 2.71 and 3.29 with the data of the practice, and the test gets the same from a model solved by hand. The odds ratio is the one of the population, as 'You get' promises. The interval repeats all steps in 1,000 samples, and the text for a paper describes exactly this."
+      "reason": "The comment on outcomes in numbers is right now: ignore the odds ratio, and use the ratio only if the outcome is never below 0. It covers costs and days in hospital, in which many people have a 0, and excludes a gain that can be negative. The lines have not changed. Difference, ratio and odds ratio are formed from the same two risks: 16.0 points, 2.71 and 3.29 with the data of the practice, and the test gets the same from a model solved by hand. The interval repeats all steps in 1,000 samples, and the text for a paper describes exactly this."
     },
     {
       "artifact": "package",
@@ -405,13 +405,13 @@
       "artifact": "practice",
       "criterion": "method_rigour",
       "rating": 4,
-      "reason": "The last task has everything that a report needs: the count by dust, both worlds, the share that could be avoided, and an interval from a bootstrap that repeats all steps in each sample. The changed answer is exact: today is compared with a factory in which smokers have the risk of the mixed group of people who never smoked or had stopped, and a ban would not achieve this at once. The short section now names all four conditions. Age, people who left and smokers who stopped because of a cough are named as before."
+      "reason": "The condition for the ratio is right now and comes with two examples, costs and days in hospital. The last task has everything that a report needs: the count by dust, both worlds, the share that could be avoided, and an interval from a bootstrap that repeats all steps in each sample. The answer compares today with a factory in which smokers have the risk of the mixed group of people who never smoked or had stopped, and says that a ban would not achieve this at once. The short section names all four conditions. Age, people who left and smokers who stopped because of a cough are named."
     },
     {
       "artifact": "toy",
       "criterion": "code_transparency",
-      "rating": 3,
-      "reason": "The new lines have two comments, one on the value from before and on the message, one on the reason why a change of the tab takes the message away. The check of the range stands twice in the same words, for typing and for the finished entry, and reads its limits from the field. choose() still handles its three cases with a reason for each. toy.R has not changed: it runs in an empty session, and in an empty cell its rule 'own' gives no prediction either, which a comment says. For a 4, the message would stand where it moves nothing that the learner is about to click (finding)."
+      "rating": 4,
+      "reason": "What was missing for a 4 is there: the message stands below the button and moves nothing that the learner is about to click, and a comment in the page gives this reason. The new lines of the last round have their comments, and the check of the range reads its limits from the field. choose() handles its three cases with a reason for each. toy.R has not changed: it runs in an empty session, and in an empty cell its rule 'own' gives no prediction either, which a comment says."
     },
     {
       "artifact": "practice",
@@ -3477,7 +3477,7 @@
       "severity": "minor",
       "finding": "New message below the fields: it names the field by its label only, and both groups have the same three labels. I typed 750 into 'Visited, %' of the 400 people in poor health and pressed Enter. The message says 'Visited, % (0 to 100): only numbers in this range. The field shows 70 again.' It stands at the left edge, directly below 'Visited, % (0 to 100)' of the 600 people in good health, and this field shows 20. In a narrow window (420 pixels and less), it is the other way round: a wrong number for good health is answered directly below the field for poor health. Field and figure are right, but the first open task asks me to change exactly these two fields, and for a moment it looks as if the wrong one had been set back. Solution: name the group. In 'onchange', the variable group already holds 'good' or 'poor', so `${label}, ${group} health: only numbers in this range. The field shows ${plain(before)} again.` gives 'Visited, % (0 to 100), poor health: only numbers in this range. The field shows 70 again.' I tested it in a copy with four fields at three widths: no error, and at most three lines at 360 pixels.",
       "resolution": "The message now begins with the group, for example \"Poor health, visited, % (0 to 100)\".",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F305",
@@ -3487,7 +3487,7 @@
       "severity": "minor",
       "finding": "New message below the fields: it has no place of its own until it appears, and then it moves the button 'Start values' down by one line (24 pixels), in a narrow window by two (48). If I type a number outside the range and go straight to 'Start values', the message appears while the mouse button is still pressed, the button slips away under the pointer, and the click is lost: the figure keeps my setting. A second click works. With a click on the middle of the button, this happened in all six fields at widths of 928 (the widest frame of the app), 760, 640 and 480 pixels. The last version had no message, and there every click arrived. Somebody who has typed nonsense wants to return to the start, and just then the button seems to be broken. Solution: change the order of two lines of the HTML, first <div class=\"actions\" id=\"tools\"></div>, then <p class=\"soft\" id=\"range\" role=\"status\"></p>. In a copy with this order and with the longer message of the other finding, all 72 clicks arrived.",
       "resolution": "The message now stands below the button. In Chrome, 72 clicks on the button directly after a wrong number arrived, at four widths and three heights of the button.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F306",
@@ -3497,7 +3497,7 @@
       "severity": "minor",
       "finding": "toy/index.html, the new message on a refused number. Both groups have fields with the same three names, and the message gives the name only: 'Risk with visits, % (1 to 99): only numbers in this range. The field shows 35 again.' In a wide window, it stands at the left, directly below the group in good health. So whoever enters 0 for the people in poor health reads 35 right below a field 'Risk with visits' that shows 5. In a narrow window, the groups stand one above the other, and a refused number for good health brings 'shows 5 again' below a field that shows 35. The learner has to find out which field is meant, and a listener who has left the field with Tab hears no group at all. `buildControls()` knows the group, so one change of the text is enough: `${group === \"good\" ? \"Good\" : \"Poor\"} health, ${label[0].toLowerCase()}${label.slice(1)}: only numbers in this range. The field shows ${plain(before)} again.` I tested it on a copy with all six fields. It gives, for example, 'Poor health, risk with visits, % (1 to 99): only numbers in this range. The field shows 35 again.'",
       "resolution": "The message now begins with the group, with the proposed text.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F307",
@@ -3507,7 +3507,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'In R', third line: 'use the ratio only if the outcome is always above 0'. The condition is narrower than it has to be. In data on costs or days in hospital, many people have a 0, so somebody who looks up this rule leaves out the ratio, although a ratio of two averages fits every amount that cannot be below zero. I ran the lines with invented days in hospital, 0 for 80 per cent of the people: the ratio is 0.76 (0.68 to 0.85), and the true value of 0.71 lies in this interval. The package on allostatic load reports such a ratio as well, for a score that is 0 for a third of its adults (clinical limits). Only values below zero speak against it, as in the gain in kilograms of the practice. The script for own data uses the same words ('outcomes that are always above zero'). Two changes solve it. Sheet: '# use the ratio only if the outcome cannot be below 0' (53 characters). practice.Rmd: '# Effect in everyone (ATE). The ratio makes sense for risks and for amounts that cannot be below' and '# zero, such as costs or days in hospital.'",
       "resolution": "Sheet and script for own data now allow the ratio for amounts that are never below zero, such as costs or days in hospital.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F308",
@@ -3517,7 +3517,7 @@
       "severity": "minor",
       "finding": "sheet.md, R lines, third comment line, changed: 'use the ratio only if the outcome is always above 0'. This solves F303, but the condition, which my role proposed there, is one step too strict. Zeros do no harm: the ratio divides two averages, and an average is 0 only if everybody has a 0. Days in hospital, visits and costs usually contain many zeros, and a ratio of two means is a common result for them. I ran the lines with gaussian for invented days in hospital, 72 per cent of them 0, with a true ratio of 1.5 for everybody: they give 1.45 (1.19 to 1.79 with 300 repetitions). What rules the ratio out are values below 0, such as the gain in kg of the practice. A learner who looks this up for such an outcome leaves out a useful result, or doubts a published one. No number is wrong, and the difference stays, therefore minor. Solution, 52 characters: '# use the ratio only if the outcome is never below 0'. The script for own data in practice.Rmd, part 3, has the same condition above the line with `difference` and needs the same words: 'The ratio makes sense for risks and for outcomes that are never below zero.'",
       "resolution": "The sheet now says \"only if the outcome is never below 0\", and the script for own data uses the same condition.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F309",
@@ -3527,7 +3527,7 @@
       "severity": "minor",
       "finding": "toy/index.html, new paragraph `range` between the fields and the button 'Start values'. It is empty at first, and the message appears when the learner leaves a field with a wrong number. This pushes the button down by 24 pixels, in a narrow window by 48, while the learner is clicking on it. The mouse is then released beside the button, and the click is lost. I tried this natural reaction to a wrong entry at five window widths: a click on the upper half or the middle of the button did nothing. Only one on its lower edge worked, and in the narrowest window none. The wrong field shows its old value, but everything that was changed before stays, in my test 33 per cent visited in place of 20. The message says that the field shows 50 again, so the learner may take all values for the start values. A second click helps, therefore minor. Solution, tested in a copy at four widths without a lost click: exchange the two lines, so that `<p class=\"soft\" id=\"range\" role=\"status\"></p>` stands below `<div class=\"actions\" id=\"tools\"></div>`. The message is still close to the fields. The toy examples on fixed effects and allostatic load have the same order.",
       "resolution": "The message now stands below the button.",
-      "settled": false
+      "settled": true
     }
   ]
 }

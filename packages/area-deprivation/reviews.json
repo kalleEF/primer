@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "72df1f41c35f2732f7e800c8ba62cbfbf4caac79be7d586d96c647a8c5f3f6f4",
-      "approach": "I read changes.diff and every changed place with the text around it: the table of the three indices with its check and the next section, the script for own data, the explanation of the task on two waves, the complete case and the briefing of the tutor. I ran the script for own data five times (R 4.3.3): for Germany, for Bavaria with and without Munich, and for Saxony with and without Dresden. I ran its changed lines once more with three invented municipalities per district. With the simulation of second_route.R, I calculated for 13 federal states how often the interval of the line contains the truth. I also recalculated the infections in both outer fifths.",
-      "verdict": "I would use this version. Both findings are solved: the check below the table has one answer and no longer collides with the next section, and the script says what .I, .N and the rank are for. The two examples in the new comment are real and well chosen, because Munich and Dresden stand for the only two federal states in which the interval of the line fails often. I found no new problem in the changed places.",
+      "content": "0fa8b70481d89cb53b85fc01ffd6cc071ec540869c5f0c4181d0a2f870f6eb06",
+      "approach": "I read changes.diff and the changed comment in its place, between the lines that build the table of the heaviest districts and part 3 with the straight line. I ran the script for own data in this version (R 4.3.3) for Germany, for Bavaria with and without Munich, and for Saxony with and without Dresden, and compared the ranks in the comment and the effect on the line with my output. No earlier finding was open for this package. I looked at nothing else, because no other file has changed.",
+      "verdict": "I would use this version. The comment now says which line is meant, the straight one in part 3, and both examples agree with my output. The word 'alone' has moved behind 'in part 3', so the sentence can be read as 'only in part 3'. 'Can alone decide the straight line in part 3' would be clearer, but the examples and the next sentences leave no doubt, so I write no finding.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "72df1f41c35f2732f7e800c8ba62cbfbf4caac79be7d586d96c647a8c5f3f6f4",
-      "approach": "A short look at the changes. I read changes.diff (four files, eight changed passages), both open findings and each passage in its place, and in addition the whole explainer, case, briefing, sheet and practice text, because the closed findings concern the agreement between them. I ran all 18 steps of the practice with the solutions. I ran the script for own data, with its code taken from practice.Rmd, for Germany and for 13 federal states, and in each state again without each of its three heaviest districts (53 runs). I compared the changed statements with C22, C24, C41, C44 and C53, and searched all files for the old wording.",
-      "verdict": "Both findings are solved: the check on the two lists has one reading now, and the script asks the right question. In Saxony and in Baden-Württemberg, it leads to Dresden and Stuttgart, which decide the result there. All numbers of the changed passages came out again, and I approve this version. One small point is new: the comment in part 2 speaks of 'the line' before the script has introduced it, and four more words solve that.",
+      "content": "0fa8b70481d89cb53b85fc01ffd6cc071ec540869c5f0c4181d0a2f870f6eb06",
+      "approach": "A last short look at one changed comment in the script for own data. I read changes.diff, compared the package folder with the one of the last round (only practice.Rmd differs), and read the comment together with the lines around it and with part 3. I ran the script from the changed file for all of Germany, compared its code without comments with the last version, and measured the length of its rows.",
+      "verdict": "The finding is solved: the comment names the straight line in part 3, so the reader knows what a heavy district can spoil before deciding about a second run. The code is unchanged and gives the same numbers as before. I approve this version without a finding.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "72df1f41c35f2732f7e800c8ba62cbfbf4caac79be7d586d96c647a8c5f3f6f4",
-      "approach": "Short look at the changes in four files and at the findings F410 to F413. I read changes.diff and every passage in its place, compared the new question with the table above it, C53 and C24, and searched the package for the same statements. I took the script for own data out of practice.Rmd and ran it six times: Germany, Bavaria with and without Munich, Saxony with and without Dresden, and Lower Saxony. I repeated the simulation of second_route.R for all 13 federal states with five or more districts, each time without one of the three heaviest districts (39 comparisons with 4,000 tables), and calculated the infections of both waves again from the two data files.",
-      "verdict": "All four findings are solved, and the corrections are right. The two examples in the script are well chosen: among the three heaviest districts of each of the 13 larger federal states, Munich and Dresden are the only ones without which the interval of the line becomes clearly more reliable. In other states, such as Baden-Württemberg with Stuttgart at rank 1, the rule leads to a second run that changes little about this. It costs a minute, and nothing wrong follows from it, so I raise no finding. I approve this version.",
+      "content": "0fa8b70481d89cb53b85fc01ffd6cc071ec540869c5f0c4181d0a2f870f6eb06",
+      "approach": "Very short look at the one changed comment; my role had no open finding. I compared both versions of the package: only practice.Rmd differs, and all its lines of code are identical, so the results of the last look still hold, in which I ran this script with six tables and repeated the simulation for 13 federal states. I read the comment together with the table above it and with parts 3 and 4 of the script, and checked that the straight line, both ranks and the code of Munich are where the comment says.",
+      "verdict": "The change is right: the comment now says which line it means, and where the learner will meet it. One preference, no finding: 'can decide the straight line in part 3 alone' could be read as 'only in part 3', and 'can by itself decide the straight line in part 3' would avoid this. The learner does the same in both readings, so nothing is lost. I approve this version.",
       "approved": true
     }
   ],
@@ -57,7 +57,7 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The script shows the three districts with the most weight, each with its rank and the number of districts, and the comment explains every sign in these lines. Munich and Dresden show what 'near one end' means, so I know when to run the script a second time. The advice begins with its condition, a table of one region, and says what the second result describes. 'In place of 95' makes the results of the simulation readable. Missing for a 4: nothing says how near is near, for example for Leipzig, the heaviest district of Saxony, with rank 3 of 13."
+      "reason": "The script shows the three districts with the most weight, each with its rank and the number of districts, and the comment explains every sign in these lines. It now says that such a district decides the straight line in part 3, so I know which result to compare after the second run. Munich and Dresden show what 'near one end' means. 'In place of 95' makes the results of the simulation readable. Missing for a 4: nothing says how near is near, for example for Leipzig, the heaviest district of Saxony, with rank 3 of 13."
     },
     {
       "artifact": "sheet",
@@ -255,7 +255,7 @@
       "artifact": "practice",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "Both plots have a description, and that of the ranks gives the message. East and West differ in shape and in brightness. The explanation of 'Has the gap changed?' begins with its message in one sentence, which now names the unit and both fifths, and a table with one row per wave follows, so the turn from 2.5 to −29.4 is clear before the numbers come. The paragraph after the script for own data names its yardstick, 95 of 100. The table of heavy districts gives the rank of each beside the number of districts (2 and 96), and its comment now explains .I and says that rank 1 is the lowest score. Missing for a 4: this comment speaks of 'the line' before part 3 has introduced it (finding). And the comment on the first distance in part 3 holds four messages in five lines (what the line covers, what the article says on weights, what changes with one region, and when the interval is too narrow)."
+      "reason": "Both plots have a description, and that of the ranks gives the message. East and West differ in shape and in brightness. The explanation of 'Has the gap changed?' begins with its message in one sentence, which names the unit and both fifths, and a table with one row per wave follows, so the turn from 2.5 to −29.4 is clear before the numbers come. The paragraph after the script for own data names its yardstick, 95 of 100. The table of heavy districts gives the rank of each beside the number of districts (2 and 96), and its comment explains .I and says that rank 1 is the lowest score. The gap of the last round is closed: the next comment names the straight line in part 3, so nobody has to guess which line a heavy district can decide. Missing for a 4: the comment on the first distance in part 3 holds four messages in five lines (what the line covers, what the article says on weights, what changes with one region, and when the interval is too narrow)."
     },
     {
       "artifact": "quiz",
@@ -417,7 +417,7 @@
       "artifact": "practice",
       "criterion": "code_transparency",
       "rating": 4,
-      "reason": "The comment of the table now explains .I next to .N and setorder(), and says what the first rank means, so a learner can read `rank` and `of` in the output without a guess. The two examples show what 'near one end' looks like in this table. The function line_contains_the_truth() in second_route.R uses base R only and explains each step. The script for own data ends with a clear message for a wrong kind of code or too few districts, and it says so if a state leaves the line only."
+      "reason": "The comment on heavy districts now names the straight line in part 3, so a learner who reads the script from top to bottom knows what is meant before the line has been fitted. The table above it explains .I, .N, setorder() and the direction of the rank, and the two examples show what 'near one end' looks like. The function line_contains_the_truth() in second_route.R uses base R only and explains each step. The script for own data ends with a clear message for a wrong kind of code or too few districts, and it says so if a state leaves the line only."
     },
     {
       "artifact": "sheet",
@@ -4577,7 +4577,7 @@
       "severity": "minor",
       "finding": "practice.Rmd, script for own data, end of part 2: 'a heavy district near one end of the score can decide the line alone'. Nothing says at this point which line is meant. The line through the districts comes in part 3 ('Distance 1: along a straight line'), and neither the steps before the script nor the introduction to its four parts mentions it. Six rows above, 'The last line shows the three with the most weight' means a line of the script. So somebody who starts with the practice has to decide about a second run without knowing what a heavy district would spoil, and can take 'the line' for a row of the table or of the code. Naming it solves the point: '# In a table of one region, a heavy district near one end of the score can decide the straight line' and '# in part 3 alone, such as Munich in Bavaria (rank 2 of 96) or Dresden in Saxony (rank 1 of 13). Is'. Both rows have 99 characters and fit into the script, and the rest of the comment can stay.",
       "resolution": "The comment now names the straight line in part 3.",
-      "settled": false
+      "settled": true
     }
   ]
 }

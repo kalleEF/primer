@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "1cbeb908be6aa039a54f2b079b9b77e8c725453ce089f1145b6b2044a0e30e3b",
-      "approach": "I read changes.diff and the complete script for own data, and looked in all files for other places that use the old label. I ran the script nine times (R 4.3.3): as delivered, with a service that 99 per cent have and only the poorest or only the richest 1 per cent lack, with 60 per cent, with 96 and 20 per cent at random, with 99 per cent of the women and 5 per cent of the men, with an outcome in numbers, and without group, weights and areas. I checked the bound in the new comment with 4,000 random tables.",
-      "verdict": "I would use this version. The finding is solved: where nearly everybody has a yes, the output now leads to C_without and no longer speaks of little concentration. Nine runs showed no new problem, and the delivered example prints what it printed before. In the new comment, I would prefer 'its distance is at most the share of people with a no', because 'a no away from it' reads badly at first. The next sentence and the printed line say what to do, so I write no finding.",
+      "content": "9a556628e149c07187e6dbfa7d11aeee767fee0fb11a3774ec41a2edf558b461",
+      "approach": "I read changes.diff and the changed comment in its place, between the table on the curves and the line that prints the hint. I ran the script for own data in this version (R 4.3.3, rineq 0.3.0) as delivered and with a service that 99 per cent have and only the poorest 1 per cent lack. For the statement in the comment, I use my test of the last round: in 4,000 random tables, no curve was further from the diagonal than the share of people with a no. The new wording is my own proposal, so I read it again as somebody who sees it for the first time.",
+      "verdict": "I would use this version. The comment can now be read at the first attempt, and it is right: the distance of a curve from the diagonal is at most the share of people with a no. The script prints what it printed before, and with 99 per cent users, it leads to C_without of −0.99. I found nothing that a learner would lose.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "1cbeb908be6aa039a54f2b079b9b77e8c725453ce089f1145b6b2044a0e30e3b",
-      "approach": "A short look at the change, one passage in the script for own data. I read changes.diff, the open finding, the whole script and the briefing. I ran the script, with its code taken from practice.Rmd, with six outcomes: smoking as delivered (about 20 per cent), invented outcomes that 60, 96 and 99 per cent of the people have and that rise with income, one with 95 per cent that does not depend on income, and a body weight. I compared label, hint and indices of each run, calculated the largest possible distance between curve and diagonal for three frequencies, and searched all other files for the old label.",
-      "verdict": "The correction solves the finding: the output itself now leads a learner with a frequent outcome to C_without, on a line of its own, and the label no longer makes a claim that the indices contradict. The statement in the new comment is right. I found no new error and approve this version without a finding. One half sentence of this comment needs a second reading, 'at most the share of people with a no away from it'. Nobody is led astray by it, so this is only a wish: 'every curve runs close to the diagonal: its distance is at most the share of people with a no'.",
+      "content": "9a556628e149c07187e6dbfa7d11aeee767fee0fb11a3774ec41a2edf558b461",
+      "approach": "A last short look at one changed comment in the script for own data. I read changes.diff, compared the package folder with the one of the last round (only practice.Rmd differs), and read the comment in its place, above the hint on frequent outcomes. I ran the script from the changed file with the data as delivered, compared its code without comments with the last version, and measured the length of its rows.",
+      "verdict": "The changed half sentence is right and can now be understood at first reading, which was my wish in the last round. The code is unchanged, and the script gives the same output as before. I approve this version without a finding.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "1cbeb908be6aa039a54f2b079b9b77e8c725453ce089f1145b6b2044a0e30e3b",
-      "approach": "Short look at the one changed file and at finding F551. I read changes.diff and part 6 of the script for own data in its place, derived the bound that the comment names, and searched the package for other places on curves close to the diagonal. Then I took the script out of practice.Rmd and ran it with seven tables made from the file of the practice: as delivered (20 per cent yes), non-smokers (80), an outcome with 68 and one with 98 per cent yes, the values TRUE and FALSE, costs, and 30 per cent yes without any pattern. I compared each label and message with the indices and intervals above it.",
-      "verdict": "The finding is solved, and the correction goes one step further than asked: the script itself tells the learner when to read C_without as well. Label, message and comment were right in all seven runs. The comment gives the reason for the extreme case, nearly everybody, while the message appears from one half on. This is no contradiction, because reading C_without as well is right from there on, so I raise no finding. I approve this version.",
+      "content": "9a556628e149c07187e6dbfa7d11aeee767fee0fb11a3774ec41a2edf558b461",
+      "approach": "Very short look at the one changed comment; my role had no open finding. I compared both versions of the package: only practice.Rmd differs, and all its lines of code are identical, so the seven runs of the script in the last look still hold. I read the comment in its place, compared it with the definition of the distance a few lines above, and tested its statement with 20,000 random patterns of groups and shares, among them the most unequal ones.",
+      "verdict": "The new sentence says the same as before in an easier order, and it is right. In my test, no curve lay further from the diagonal than the share of people with a no, and the most unequal patterns reach exactly this distance. I found nothing that is wrong or missing and approve this version.",
       "approved": true
     }
   ],
@@ -57,7 +57,7 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "A practice-first learner meets curve, diagonal, sign and the exact rule for the rank before the first check, and the table by sex prints the numbers that the report quotes. In the script for own data, the label for a curve close to the diagonal now sends me to the indices, and a line below the table names C_without if most people have a yes, so the output alone no longer misleads. Missing for a 4: the clause 'at most the share of people with a no away from it' in the new comment needs a second reading."
+      "reason": "A practice-first learner meets curve, diagonal, sign and the exact rule for the rank before the first check, and the table by sex prints the numbers that the report quotes. In the script for own data, the label for a curve close to the diagonal sends me to the indices, a line below the table names C_without if most people have a yes, and the comment between them now gives the reason in one reading. I stay at 3, because I have judged this script only, and its last two parts still ask for a pause after almost every block."
     },
     {
       "artifact": "sheet",
@@ -255,7 +255,7 @@
       "artifact": "practice",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The curve step has an informative fig.alt. The table by fifth prints rounded per cent, and the own-data step says in words where each curve runs, to which its fig.alt points. The comment says at which points the curve is read. All four labels have 50 or 52 characters, so R prints them beside the names of the groups, and the new hint has a line of its own (tested with six outcomes). Missing for a 4: the comments of the last two parts of this script are dense. The one above the labels still holds four messages in three lines (where the distance is read, why, which distances do not count, and where chance is tested), and the second half of the new one needs two readings ('at most the share of people with a no away from it')."
+      "reason": "The curve step has an informative fig.alt. The table by fifth prints rounded per cent, and the own-data step says in words where each curve runs, to which its fig.alt points. The comment says at which points the curve is read. All four labels have 50 or 52 characters, so R prints them beside the names of the groups, and the hint on frequent outcomes has a line of its own. The comment above it is now clear at first reading: the distance of a curve is at most the share of people with a no. Missing for a 4: the comments of the last two parts of this script are dense. The one above the labels still holds four messages in three lines (where the distance is read, why, which distances do not count, and where chance is tested)."
     },
     {
       "artifact": "quiz",
@@ -327,7 +327,7 @@
       "artifact": "practice",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "In the script for own data, the new lines ran with seven tables, and every label agrees with the sign of C: above the diagonal for smokers (C −0.23 and −0.24), below it for non-smokers (0.05 and 0.07), close to it with 98 per cent yes. The comment on the bound is right: a curve lies at most 1 minus the mean away from the diagonal. The earlier look ran all 14 code sections with the solutions: C is −0.232 (−0.264 to −0.200), the difference in E −0.060 (−0.097 to −0.023), and Germany and the Netherlands give −0.278 and −0.313. Nothing of this has changed."
+      "reason": "The reworded comment is right: the distance between a curve and the diagonal is at most the share of people with a no, which I tested with 20,000 random patterns. No line of code has changed. In the last look, the script for own data ran with seven tables, and every label agreed with the sign of C. An earlier look ran all 14 code sections with the solutions: C is −0.232 (−0.264 to −0.200), the difference in E −0.060 (−0.097 to −0.023), and Germany and the Netherlands give −0.278 and −0.313."
     },
     {
       "artifact": "sheet",
@@ -417,7 +417,7 @@
       "artifact": "practice",
       "criterion": "code_transparency",
       "rating": 4,
-      "reason": "The hint on C_without has moved from the comment into a condition of its own, with the reason above it in two lines. It uses names that the learner knows from parts 1 and 3 (my_yes_no, complete, weight), and it stays silent for costs, so nobody reads an advice that does not fit. The label of the table is short and fits every kind of outcome. The other comments give the reason of each step, and the script ran from top to bottom with all seven tables."
+      "reason": "The comment on C_without now has two plain sentences: how far a curve can lie from the diagonal, and what C_without shows. It is easier to follow than the version before, in which the bound hung at the end of the sentence. The hint itself is a condition of its own that stays silent for costs. The label of the table is short and fits every kind of outcome, and the other comments give the reason of each step."
     },
     {
       "artifact": "sheet",
