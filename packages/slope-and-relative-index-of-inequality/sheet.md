@@ -18,7 +18,7 @@ Two groups: difference and ratio. [Groups without an order: mean difference from
 
 $$x_j = \text{share of people in front} + \tfrac{1}{2}\,p_j \qquad \text{SII} = \text{bottom} - \text{top} \qquad \text{RII} = \frac{\text{bottom}}{\text{top}}$$
 
-[$p_j$ is the share of group $j$ in the population, $x_j$ its rank]{C2}, from the top (0) to the bottom (1). Top and bottom are predictions of a regression for 0 and 1, $b$ is the coefficient of the rank. From a table of groups: `lm(value ~ rank, data = groups, weights = n)`.
+[$p_j$ is the share of group $j$ in the population, $x_j$ its rank]{C2}, from the top (0) to the bottom (1). Top and bottom are predictions of a regression for 0 and 1, $b$ is the coefficient of the rank. From one year's table of groups: `lm(value ~ rank, data = groups, weights = n)`.
 
 | Model | SII | RII | Suits |
 | :-- | :-- | :-- | :-- |

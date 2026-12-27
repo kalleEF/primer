@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "d93ba42c0602987aa8e928e947ba97c4a8fe0cfeb9bd244c73e6ebdeab696fe1",
-      "approach": "I read changes.diff in full (4 files: 1 statement, 1 explanation of a task, 2 passages of the lines on the cheat sheet, 2 entries of the sources) and every passage in its place. I ran the practice with its 5 solutions in a copy, and calculated the slope index of the model on a log scale for Germany and Italy in all five years. I ran the lines of the sheet in 6 ways: as printed with two years, with age in all four models, without a design as the new comment says, the same with ids = ~1 for comparison, with three years, and followed by the command of the formula field. I decided on the 5 earlier findings and looked for the changed names in the explainer, the quiz and the tutor.",
-      "verdict": "All five earlier findings are solved, and the numbers behind them hold: 13.0 against 7.0 and 12.8 against 8.2 points, a change of −2.3 with age in all four models, and the same intervals without a design by both routes. The sheet is better than before, because one comment now covers every missing column and the table of groups shows the shares again. The new name of a column has not reached the formula field, whose command now stops with the table of the lines. This is one word, and the error names it, so I approve the package.",
+      "content": "94c2adb84dfba8c1a81280fb5d05f2cc4e3060a1dc51f926e3f8e02781c8a1b7",
+      "approach": "I read changes.diff (one word in one line of the cheat sheet), the whole cheat sheet and its picture. In a copy, I ran the lines of the sheet with the data of the practice and then the changed command four times: with the table as the lines print it (two years), with the last year, with the first year, and with the four groups of the explainer. I searched all other parts for the old name of the column and decided on the one earlier finding.",
+      "verdict": "The command for a table of groups now runs with the table that the lines produce, and for one year it gives the 26.8 points that stand on the sheet's own output. The change is right and reaches every place. One small gap stays: if the table holds two years, the command mixes them without a message. This does not mislead on the method, so I approve this version.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "d93ba42c0602987aa8e928e947ba97c4a8fe0cfeb9bd244c73e6ebdeab696fe1",
-      "approach": "I read changes.diff (4 files, 8 places) and each changed passage in its place, with the whole explainer, the whole sheet and the task on Germany and Italy. I ran the practice with the solutions, second_route.R and the test of the sheet in a copy: all 14 checked values and the five values of the sheet came out again. I ran the lines of the sheet in three variants: with nothing but outcome and group, as the new header describes it, with age in all four models, and followed by the line for a table of groups. I repeated the sheet with an older version of the package survey (4.2.1). I searched the package for the places that the changes should have reached, decided on the six earlier findings and wrote one new one.",
-      "verdict": "All six earlier findings are solved. The header of the sheet now says in one line what to do without weights, strata, clusters or years, and this works without a change in the later lines. Both results of the logistic model carry their names, and the explanation on Italy can be followed step by step. One place was not reached by the change: the short line for a table of groups still uses the old name of a column. R stops there with a message and gives no wrong number, so it does not stand in the way of the approval.",
+      "content": "94c2adb84dfba8c1a81280fb5d05f2cc4e3060a1dc51f926e3f8e02781c8a1b7",
+      "approach": "I read changes.diff, which has one changed line in sheet.md, and the whole sheet around it. In a copy, I ran the lines in R of the sheet with the 10,670 adults of the practice data, as sheet_test.R prepares them, and after them the changed line: with both years in the table of groups, with each year alone, with only one year in dt from the start, and with a table of three groups typed in by hand. I compared the results with the author's output in results/, searched the explainer, the case, the quiz, the briefing and the practice for the same line or the old name of the column, and decided on the open finding.",
+      "verdict": "The open finding is solved: the line for a table of groups uses the column n, runs after the lines in R, and gives the 26.8 points of the sheet for one year. No other part contains the line or the old name. One small trap is left: with two years in the table, the line now runs without a message and mixes both years. A few words solve it, and the package can be used as it is.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "d93ba42c0602987aa8e928e947ba97c4a8fe0cfeb9bd244c73e6ebdeab696fe1",
-      "approach": "I read changes.diff (4 files) and every changed passage in its place. I calculated the slope index and the relative index of Germany and Italy for all five years from the two data files, on the line and on the log scale, and ran all 18 code sections of the practice with the five solutions in an empty session. The new lines of the cheat sheet ran in five versions, together with the author's test. I compared the dates of the data in three places and searched the package for the names that the change has replaced. Then I decided on the two earlier findings.",
-      "verdict": "Both open findings are solved, and all changed numbers, statements and lines of code are right. The explanation of the last task now says how the second look at Italy is calculated. The renamed column has left one trace: a call in the formula section of the cheat sheet asks for a column that the table no longer has. It stops with a clear message and gives no wrong number, so I count it as minor. The package can be released.",
+      "content": "94c2adb84dfba8c1a81280fb5d05f2cc4e3060a1dc51f926e3f8e02781c8a1b7",
+      "approach": "The diff has one changed line, the call for a table of groups in the formula section of the cheat sheet. I read it with the formula, the table of models and the R lines, decided on the one open finding, and ran the lines in a copy. Then I ran the call four ways: on the last year, on each of the two years, on all rows of the table, and on a small table typed in by hand, and compared the slopes with the model for single persons. I searched the package for other places with the same call or the old name.",
+      "verdict": "The change is right and solves the open finding: the call now uses the name that the R lines give to the sizes, and it returns the same slope as the model for single persons. While I ran it, I noticed one small trap that was there before: the table groups holds all years, and the call does not say that it needs one. A few words solve this. Nothing stands in the way of approval.",
       "approved": true
     }
   ],
@@ -63,7 +63,7 @@
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The fields are short, and the lines ran for one, two and three surveys, without a design and with age. All three open places are repaired: the comment on age counts four models, one line says what to do if weights, strata, clusters or years are missing, and the table of the groups shows their shares under the letter of the formula. Missing for a 4: the command for a table of groups in the formula field uses the old name size, and stops with the table that the lines print."
+      "reason": "The fields are short, and the lines ran with two surveys. The command for a table of groups now uses the names that the lines print, and I got 26.8 points for the last year and the slope of 32 for the four groups of the explainer. The comment on age counts four models, and one line says what to do if weights, strata, clusters or years are missing. Missing for a 4: the command does not say that the table has to hold one year only, and with the two years of the lines it returns a mixture of both."
     },
     {
       "artifact": "explainer",
@@ -225,7 +225,7 @@
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "The lines do what their header says: as delivered, with nothing but outcome and group, and with age in all four models, I got no error, and the change (−2.8 points, −10.1 to 4.6) appears for exactly two years only. All values match the second calculation. Both results of the logistic model now have their names, the comment on age reaches the fourth model, and the note on the same places agrees with the script for own data. Missing for a 4: the line for a table of groups under 'Formula' uses the column size, which the lines in R now call n (finding)."
+      "reason": "The lines do what their header says: as delivered, with nothing but outcome and group, and with age in all four models, I got no error, and the change (−2.8 points, −10.1 to 4.6) appears for exactly two years only. All values match the second calculation. Both results of the logistic model now have their names, the comment on age reaches the fourth model, and the note on the same places agrees with the script for own data. The line for a table of groups under 'Formula' uses the column n now, as the lines in R do, and gives the same 26.8 points for the last year. Missing for a 4: if the table holds two years, this line mixes them and gives 28.2 without a message (finding)."
     },
     {
       "artifact": "explainer",
@@ -333,7 +333,7 @@
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The rewritten lines return the same numbers as before: 26.8 points (21.9 to 31.8), 3.94 (2.97 to 5.23), 26.5 (21.6 to 31.4) and 4.01 (3.00 to 5.34) from the logistic model, and a change of -2.8 (-10.1 to 4.6). They follow the formula above them more closely, because p and rank have the same meaning in both. The replacements for missing columns are right: with the weight 1, one stratum and a cluster for each person, the lines run and give the unweighted indices. Formula, table of models and reading aid have not changed."
+      "reason": "The changed call is right for one year: 0.063 at the top and a slope of 0.268, as in the linear model for single persons. The lines return the same numbers as before: 26.8 points (21.9 to 31.8), 3.94 (2.97 to 5.23), 26.5 (21.6 to 31.4) and 4.01 (3.00 to 5.34) from the logistic model, and a change of −2.8 (−10.1 to 4.6). The replacements for missing columns were tested in the last round. Formula, table of models and reading aid have not changed."
     },
     {
       "artifact": "package",
@@ -423,7 +423,7 @@
       "artifact": "sheet",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The gap of the last round is closed: the comment asks for age in all four models, and with it the indices and the change are adjusted alike (29.3 points and -2.3). The first comment says what to fill in if weights, strata, clusters or years are missing, and I followed it without a problem. The last two results have names. For a 4, the call for a table of groups in the formula section has to use the new name of the column as well (finding)."
+      "reason": "The gap of the last round is closed: formula section and R lines use the same name for the sizes, so both pieces work together. The comment asks for age in all four models, the first comment says what to fill in if weights, strata, clusters or years are missing, and the last two results have names. For a 4, the call for a table of groups has to say that it takes one year: on the table with two years, which the lines build themselves, it gives 28.2 points without a message, and this belongs to neither year (finding)."
     },
     {
       "artifact": "package",
@@ -2947,7 +2947,7 @@
       "severity": "minor",
       "finding": "'Formula', the command for a table of groups: lm(value ~ rank, data = groups, weights = size). Before this round, the table groups from the lines had exactly these three columns. Its column size is now called n, with the share p beside it, and the command has kept the old name. I ran it after the lines: 'object 'size' not found'. The error stops at once and points to the column, hence minor, but three months later I would look for my own mistake first. Solution: weights = p, the letter that the sentence before explains. For one year, this gives the 26.8 points of the lines. With two years in the table, it also needs one of them, for example data = groups[year == max(year)].",
       "resolution": "The command says weights = n. Run with the table of the lines, it gives the 26.8 points of the sheet for one year.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F252",
@@ -2957,7 +2957,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'Formula': 'From a table of groups: lm(value ~ rank, data = groups, weights = size)'. The lines in R build a table with the same name, groups, and with the columns value and rank. Its column with the sizes was called size and is called n since this round. Whoever runs the lines and then this one gets 'object 'size' not found' (I ran it). Whoever starts from a published table needs the column n for the rank and size for the model. It is minor, because the lines in R run as they stand, and this one stops with a message and gives no wrong number. What solves it: weights = n. With it, the line gives the 26.8 points of the sheet for the last year.",
       "resolution": "Solved as for F251.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F253",
@@ -2967,6 +2967,36 @@
       "severity": "minor",
       "finding": "sheet.md, section Formula: 'From a table of groups: lm(value ~ rank, data = groups, weights = size)'. The R lines now call the column with the sizes n (before: size), and this call has kept the old name. With the table groups that the lines build, it stops: object 'size' not found. Whoever has only a table of groups needs both pieces together, the line for the rank, which reads n, and this call, which reads size. The message names the missing column, the table is printed next to it, and no wrong number comes out, so I count this as minor. Solution, tested: weights = n. It gives 0.063 at the top and a slope of 0.268, the same as the lines for single persons.",
       "resolution": "Solved as for F251.",
+      "settled": true
+    },
+    {
+      "id": "F254",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Formula', the command lm(value ~ rank, data = groups, weights = n): the table groups that the lines print holds every year of the data. With two years, the command runs without a message and gives 28.2 points, which belongs to neither year (29.6 in the first, 26.8 in the second). The lines themselves take the last year only, so I would compare 28.2 with 26.8 and search for a mistake. Solution: 'From a table of groups for one year: lm(...)', or data = groups[year == max(year)]. Three more words are enough.",
+      "resolution": "The sentence now begins with 'From one year's table of groups', so nobody runs the call on two years at once. The lines in R take one year already.",
+      "settled": false
+    },
+    {
+      "id": "F255",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "sheet.md, 'Formula': 'From a table of groups: lm(value ~ rank, data = groups, weights = n)'. The name of the column is right now, so the line runs after the lines in R. These build the table groups with one row per year and group. For the comparison of two years, a main use of the sheet, the line then takes the rows of both years together and gives 28.2 points, while the two years have 29.6 and 26.8 (I ran it with the data of the practice). Before the change, it stopped with a message; now the number looks right. What solves it is three words: 'From a table of groups for one year'.",
+      "resolution": "The sentence now begins with 'From one year's table of groups', so nobody runs the call on two years at once. The lines in R take one year already.",
+      "settled": false
+    },
+    {
+      "id": "F256",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "sheet.md, section Formula: 'From a table of groups: lm(value ~ rank, data = groups, weights = n)'. The table groups that the R lines build has one row for each year and group, and the ranks start again in every year. The call takes all rows. With the two years of the test data, it gives a slope of 28.2 points. This belongs to neither year (29.6 in 2009-2010, 26.8 in 2011-2012), and no message says so. A learner with a published table for several years, as from Eurostat in the practice, meets the same trap. The R lines avoid it with 'one', the call has no such hint. The number lies between both years and the table is printed next to it, so I count this as minor. Solution: 'From a table of groups for one year:', or data = groups[year == max(year)], which gives 26.8.",
+      "resolution": "The sentence now begins with 'From one year's table of groups', so nobody runs the call on two years at once. The lines in R take one year already.",
       "settled": false
     }
   ]
