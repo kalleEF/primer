@@ -329,7 +329,7 @@ On screens narrower than about 760 pixels, the contents become a bar at the top 
 
 ### 10.4 Versions, and use without a connection
 
-A service worker keeps the site in the browser. `site.json` lists all files of a version with their checksums. At each start, the worker compares this list with the one on the server and fetches the files that are new. Once all of them are there, the next start uses them, so that files of two versions do not mix. One case remains: if the site is opened in a second tab after a release, the first tab gets new files for what it has not loaded yet. A toy example that does not appear for this reason says so and offers to load the page again. R has a folder for each version and a store of its own.
+A service worker keeps the site in the browser. `site.json` lists all files of a version with their checksums. At each start, the worker compares this list with the one on the server and fetches the files that are new. Once all of them are there, the next start uses them, so that files of two versions do not mix. One case remains: if the site is opened in a second tab after a release, the first tab gets new files for what it has not loaded yet. A toy example that does not appear for this reason says so and offers to load the page again. R has a folder for each version and a store of its own. Before it reads some files, R asks only for their size, and the worker answers this from the store as well.
 
 The store only helps. If it is full, broken or not allowed, everything comes from the server.
 

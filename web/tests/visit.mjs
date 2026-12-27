@@ -55,10 +55,11 @@ export async function visit(device = "computer", { site = SITE } = {}) {
     if (!/^(data|blob|about):/.test(url) && !url.startsWith(address)) faults.push(`asked ${url}`);
   });
   context.on("weberror", (error) => faults.push(`error: ${error.error()}`));
+  // Firefox also reports what it no longer needs, because the page was left before the file arrived
+  const left =
+    /downloadable font: download failed .* status=2152398850|Failed to load ‘’\. A ServiceWorker intercepted/;
   context.on("console", (message) => {
-    // Firefox reports fonts that it no longer needs, because the page was left before they arrived
-    const left = /downloadable font: download failed .* status=2152398850/.test(message.text());
-    if (message.type() === "error" && !left) faults.push(`console: ${message.text()}`);
+    if (message.type() === "error" && !left.test(message.text())) faults.push(`console: ${message.text()}`);
   });
   const page = await context.newPage();
   page.setDefaultTimeout(20_000);

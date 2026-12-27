@@ -112,8 +112,12 @@ test("a damaged file of R is found and fetched again", { skip: !practised }, asy
   });
   await page.click("#load-r");
   await page.waitForSelector('#r-state :text("Starting R")');
-  await context.clock.fastForward("02:00");
-  await page.waitForSelector('#r-state .problem:has-text("R has not started")');
+  // The time for the start begins a moment after these words
+  const given = page.locator('#r-state .problem:has-text("R has not started")');
+  await until(async () => {
+    await context.clock.fastForward("01:00");
+    return given.isVisible();
+  }, "Primer gives up the start of R");
   await page.getByRole("button", { name: "Try again" }).click();
   await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
   await close();
