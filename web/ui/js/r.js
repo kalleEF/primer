@@ -39,7 +39,7 @@ const NO_CONNECTION =
   "R could not be loaded. The practice needs a connection to the internet the first time. Check it and try again.";
 
 const INTERRUPTED =
-  "The connection seems to be interrupted, so R is not complete yet. Check it and try again.";
+  "The connection was interrupted, so R is not complete yet. Try again, and only the missing files are fetched. If this happens each time, your network may hold back large files. The practice also works in the program for Windows.";
 
 const STUCK =
   "R has not started. Maybe this device has too little memory for it. Close other pages, load this one again, and try once more. The practice also works in the program for Windows.";
@@ -464,6 +464,7 @@ export class Machine {
         notify("This browser has no space left to keep R, so it is loaded again for each practice.");
         return false;
       }
+      if (error instanceof DOMException && error.name === "NetworkError") throw new Error(INTERRUPTED);
       throw new Error(error instanceof TypeError ? NO_CONNECTION : `R could not be loaded. ${error}`);
     } finally {
       silence.stop();

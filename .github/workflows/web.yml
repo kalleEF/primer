@@ -38,6 +38,7 @@ jobs:
         working-directory: web
     outputs:
       pages: ${{ steps.pages.outputs.pages }}
+      version: ${{ steps.build.outputs.version }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -65,7 +66,10 @@ jobs:
       - name: Fetch the R packages for the browser
         run: node r-packages.mjs
       - name: Build the site
-        run: npm run build -- --r-packages r-packages
+        id: build
+        run: |
+          npm run build -- --r-packages r-packages
+          echo "version=$(sha256sum site/site.json | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
       - run: npm run types
       - name: Install the browsers
         run: npx playwright install --with-deps chromium firefox webkit
@@ -110,6 +114,32 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
+    outputs:
+      address: ${{ steps.publish.outputs.page_url }}
     steps:
       - id: publish
         uses: actions/deploy-pages@v5
+
+  # GitHub Pages delivers files in its own way, so the published site gets a visit as well
+  visit:
+    name: Visit the published site
+    needs: [site, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Open a primer there and work with R
+        env:
+          ADDRESS: ${{ needs.publish.outputs.address }}
+          VERSION: ${{ needs.site.outputs.version }}
+        run: node look.mjs "$ADDRESS" "$VERSION" || node look.mjs "$ADDRESS" "$VERSION"

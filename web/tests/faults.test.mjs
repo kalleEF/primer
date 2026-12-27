@@ -216,12 +216,43 @@ test("a connection that goes silent while R arrives is named", { skip: !practise
   });
   await page.click("#load-r");
   await page.waitForSelector('#r-state :text("Loading R")');
-  const given = page.locator('#r-state .problem:has-text("seems to be interrupted")');
+  const given = page.locator('#r-state .problem:has-text("The connection was interrupted")');
   await until(async () => {
     await context.clock.runFor("00:20");
     return given.isVisible();
   }, "Primer says that nothing arrives");
   await page.evaluate(() => Object.assign(window, { silent: false }));
+  await page.getByRole("button", { name: "Try again" }).click();
+  await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
+  await close();
+});
+
+test("a connection that breaks off while R arrives is named", { skip: !practised }, async () => {
+  const { page, open, close } = await visit();
+  await open(`#/package/${practised}/practice`);
+  await page.waitForSelector("#load-r");
+  await page.evaluate(() => {
+    const { fetch } = window;
+    window.fetch = async (address, options) => {
+      const reply = await fetch(address, options);
+      if (!String(address).endsWith("R.wasm")) return reply;
+      window.fetch = fetch;
+      let pieces = 0;
+      const broken = new TransformStream({
+        transform(piece, target) {
+          pieces += 1;
+          if (pieces > 3) target.error(new TypeError("network error"));
+          else target.enqueue(piece);
+        },
+      });
+      return new Response(reply.body?.pipeThrough(broken), { headers: reply.headers });
+    };
+  });
+  await page.click("#load-r");
+  const problem = page.locator("#r-state .problem");
+  await problem.waitFor();
+  assert.match(await problem.innerText(), /connection|not complete/);
+  assert.doesNotMatch(await problem.innerText(), /Cache|put/);
   await page.getByRole("button", { name: "Try again" }).click();
   await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
   await close();
