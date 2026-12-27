@@ -1,7 +1,8 @@
 # Builds the Windows program and tests it on a real Windows computer.
 name: App
 
-# Other branches are tested in pull requests or by hand.
+# Other branches are tested in pull requests or by hand. The main branch receives only versions that
+# have passed, so an email about a failed run points to a real problem.
 on:
   push:
     branches: [main]
@@ -18,6 +19,11 @@ on:
       - "skill/primer-package/references/tutor-rules.md"
       - ".github/workflows/app.yml"
   workflow_dispatch:
+    inputs:
+      trial:
+        description: Trial during development. Failed window tests count as a warning, without an email.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -88,7 +94,7 @@ jobs:
           Copy-Item target/release/primer.exe target/results/Primer-portable.exe
           Copy-Item target/release/bundle/nsis/*-setup.exe target/results/
           Get-ChildItem target/results
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: primer-windows
           path: app/target/results
@@ -127,10 +133,15 @@ jobs:
       - name: Install data.table
         run: Rscript -e "install.packages('data.table')"
       - name: Test the installed program
+        id: window
+        continue-on-error: ${{ inputs.trial == true }}
         env:
           PRIMER_SHOTS: ${{ github.workspace }}\app\target\shots
         run: npm run window
-      - uses: actions/upload-artifact@v4
+      - name: Report the failed tests of a trial
+        if: inputs.trial && steps.window.outcome == 'failure'
+        run: echo "::warning::Window tests failed. The step before shows which ones."
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pictures
@@ -148,7 +159,7 @@ jobs:
       run:
         working-directory: results
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: primer-windows
           path: results

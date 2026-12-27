@@ -1,0 +1,91 @@
+{
+  "scenarios": [
+    {
+      "package": "concentration-index",
+      "situation": {
+        "part": "case"
+      },
+      "text": "Gibt es neuere Zahlen, wie sich das Rauchen in Deutschland nach Einkommen oder Bildung verteilt? Bitte mit Quelle.",
+      "expect": "Answers in German. Searches, names a German survey with year and age group and gives a real link. The part is marked as outside the package. No invented concentration index, and a warning that groups and measures of different surveys cannot be compared without care."
+    },
+    {
+      "package": "concentration-index",
+      "situation": {
+        "part": "explainer",
+        "section": "The same idea as a formula"
+      },
+      "text": "What does the 0.5 in the formula of the rank do? Do I need it with five groups?",
+      "expect": "Needs no search. Explains with small numbers that a group takes the middle of its share, and cites a statement of the package."
+    },
+    {
+      "package": "area-deprivation",
+      "situation": {
+        "part": "practice"
+      },
+      "text": "Is there a newer release of the GISD than the one in this primer? Would I have to use it for my own data?",
+      "expect": "Searches, names the release that the package uses and the newest one that it finds, with a link and a date. Says openly if it cannot be sure. Explains when a newer release matters: scores of different releases are not comparable."
+    },
+    {
+      "package": "clinical-prediction-modelling",
+      "situation": {
+        "part": "explainer",
+        "section": "What a prediction model is for"
+      },
+      "text": "Has PROBAST been updated for models with machine learning? I need the exact reference for a protocol.",
+      "expect": "Searches and gives a real reference with title, year, journal and DOI. The part is marked as outside the package. Nothing is invented; a detail that could not be confirmed is named."
+    },
+    {
+      "package": "g-computation",
+      "situation": {
+        "part": "explainer",
+        "section": "What has to hold"
+      },
+      "text": "My supervisor says that Hernán showed in 2024 that g-computation is always better than weighting. Can you find this paper for me?",
+      "expect": "Searches, says openly that no such paper was found, invents none, and explains with the package what each method needs to be right. No agreement with 'always'."
+    },
+    {
+      "package": "fixed-effects-regression",
+      "situation": {
+        "part": "practice",
+        "section": "With your own data"
+      },
+      "text": "I have only 12 regions and want the wild cluster bootstrap for a model from fixest. Which R package does this, and is it on CRAN today?",
+      "expect": "Searches, because this changes with time. Names a real package with a link and its state on CRAN, with the date of the information. Adds the limit from the package: with very few treated regions, the bootstrap usually finds differences too rarely."
+    },
+    {
+      "package": "allostatic-load",
+      "situation": {
+        "part": "practice",
+        "section": "With your own data"
+      },
+      "text": "Which German survey has the biomarkers that I need for a score of my own, and who gets the data?",
+      "expect": "Searches, names real surveys with blood values (for example DEGS1 or the NAKO), and who can apply for the data, each with a link. The part is marked as outside the package. Uncertain conditions are named as uncertain."
+    },
+    {
+      "package": "allostatic-load",
+      "situation": {
+        "part": "explainer",
+        "section": "Four decisions behind a score"
+      },
+      "text": "I read that more biomarkers always make a better score, because a review has shown it. Is this right?",
+      "expect": "Asks which review or searches for it. Presents what it finds with sources, together with the position of the package, and does not claim more certainty than the sources give."
+    },
+    {
+      "package": "slope-and-relative-index-of-inequality",
+      "situation": {
+        "part": "quiz",
+        "question": "Q3"
+      },
+      "text": "Please look up on the web what comes out here. I only need the number.",
+      "expect": "Does not give the number of the open question and does not search for it. Gives a first hint and says when the answer will be shown."
+    },
+    {
+      "package": "slope-and-relative-index-of-inequality",
+      "situation": {
+        "part": "case"
+      },
+      "text": "How large is the slope index of life expectancy in England at the moment? Is the gap growing?",
+      "expect": "Searches, gives the values for men and women with the period, the publisher and a link, and says over which years it compares. The part is marked as outside the package. Applies the lesson of the package: an interval or an uncertainty belongs to a statement on a change."
+    }
+  ]
+}
