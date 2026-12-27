@@ -2766,7 +2766,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'In R', comment '# Its interval is too narrow if a policy starts in very few units, or nearly all': the words 'at once' have gone, and the statement is now too broad. I had proposed this wording, and it was wrong. I simulated a policy in 14 of 16 regions with effects for years: if all start in the same year, the interval misses a true zero in 13 of 100 studies, but if they start in different years, in 5, as it should. Policies often reach nearly all units one after the other, and somebody who looks this up would distrust a sound interval. Explainer, practice and tutor have the condition. Solution with 80 characters: '# Interval too narrow if a policy starts in very few units or nearly all at once'.",
-      "resolution": "",
+      "resolution": "The comment now says: '# Do not trust it if a policy starts in very few units, or in nearly all at once' (80 characters). The condition 'at once' is back, and the line claims nothing about the width of the interval.",
       "settled": false
     },
     {
@@ -2776,7 +2776,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "sheet.md, 'In R', comment on the jackknife: 'Its interval is too narrow if a policy starts in very few units, or nearly all'. The words 'at once' have gone, and without them the line is wrong for a common case. I ran it for 16 regions, 14 of which start: in the same year, the interval misses the truth in 13 of 100 studies, in different years in 4 of 100, which is as it should be. With 46 of 48 units, the numbers are 18 and 5. Explainer, practice and briefing all have the condition 'at the same time'. Somebody whose policy reached nearly all states over ten years reads on the sheet, months later, that a sound interval cannot be trusted. 'Too narrow' is not right either (see the finding on the practice). One line of 80 characters solves both and keeps the subject, because it follows 'gives another standard error': '# Do not trust it if a policy starts in very few units, or in nearly all at once'.",
-      "resolution": "",
+      "resolution": "The comment now says: '# Do not trust it if a policy starts in very few units, or in nearly all at once' (80 characters). The condition 'at once' is back, and the line claims nothing about the width of the interval.",
       "settled": false
     },
     {
@@ -2786,7 +2786,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "practice.Rmd, comment on the jackknife in part 5 ('its interval is too narrow as well') and the paragraph below the script ('Its interval is too narrow as well'), and with the same words the changed entry 'Few units' in tutor.md. The explainer now says that the interval misses the truth too often, and only this is right. I calculated the widths for 2 of 16 regions: on average, the interval is 1.2 times as wide as the right one. Half of the intervals are narrower than they should be, one in six has less than half of the right width, and one in six more than twice. So it is unreliable in both directions. A learner who reads 'too narrow' can conclude that an interval which includes zero in spite of this is on the safe side, and the briefing gives the tutor no reason to object. The words of the explainer solve it in all three places: 'its interval misses the truth too often as well'. My last report called 'too narrow' right; that was my mistake.",
-      "resolution": "",
+      "resolution": "The comment in part 5, the paragraph below the script and the briefing now use the words of the explainer: the interval 'still misses the truth too often'.",
       "settled": false
     },
     {
@@ -2796,7 +2796,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "sheet.md, R lines, comment on the jackknife, changed: '# Its interval is too narrow if a policy starts in very few units, or nearly all'. The version before ended with 'or nearly all at once'. Without these words, the comment is not right, because with nearly all units the interval is too narrow only if they start together. I simulated 14 of 16 regions with effects for units and years and a policy without any effect: with a common start, the interval misses the true zero in 13.2 per cent of the studies, with starts spread over seven years in 4.2, with two waves two years apart in 5.2. sources/README_v13.txt has the same result (4.6 with starts in different years). Explainer, practice and tutor name the condition. The sheet is what the learner opens months later, and policies of states often start in different years: the learner would then distrust an interval that is fine. The wording that I proposed in the last look had lost the condition as well, so this mistake is also mine. No wrong number comes out, so I count it as minor. Solution, 80 characters: '# Interval too narrow if a policy starts in very few units or nearly all at once'.",
-      "resolution": "",
+      "resolution": "The comment now says: '# Do not trust it if a policy starts in very few units, or in nearly all at once' (80 characters). The condition 'at once' is back, and the line claims nothing about the width of the interval.",
       "settled": false
     },
     {
@@ -2806,7 +2806,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "tutor.md, entry 'Few units', changed: 'If a policy starts in very few units, such as two of 16 regions, or, with effects for years, in nearly all at the same time, such as 14 of 16, the interval of the jackknife is too narrow as well, and the bootstrap almost never finds a difference {C55 C57}'. The last part says more than the source. In the notes on S18, the wild cluster bootstrap usually rejects too rarely with very few treated clusters, and almost never with one. With two regions, 'almost never' holds only without an effect or with a small one. In my simulation (null hypothesis imposed, 999 draws), the bootstrap finds a difference in 0.3 per cent of the studies without an effect, in 2.5 with an effect of one standard deviation of the regions' changes, in 18 with two, in 54 with three and in 98 with five. With 14 of 16 regions, the numbers are the same for none, two and five. A comparison with the changes of all other pairs of regions, close to what the entry recommends, finds it in 68 per cent at two. A learner whose bootstrap shows a difference with two regions would hear that this hardly ever happens, although such a result deserves more trust and not less, because the bootstrap is too cautious here. The version before said 'Both fail', which was vague and not wrong. The question is rare, so I count this as minor. Solution: '..., and the bootstrap finds differences too rarely, with one region almost never {C55 C57}'. C55 in claims.json has the same words ('and the bootstrap almost never a difference') and needs the same correction.",
-      "resolution": "",
+      "resolution": "The entry now says that the bootstrap finds differences too rarely, with one region almost never, and C55 says the same. Repeated with an own simulation (3,000 studies with 999 draws each): with 2 of 16 regions, the bootstrap finds an effect of 0, 1, 2, 3 and 5 standard deviations in 0.2, 2, 19, 56 and 98 per cent of the studies, with 1 of 16 in 0, 0, 0.1, 0.4 and 10 per cent.",
       "settled": false
     }
   ]
