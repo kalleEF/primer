@@ -1,5 +1,5 @@
 // The R practice in the browser: every step and every solution of every primer, and what a learner does
-// besides. Primers whose R packages are not part of the site are left out, unless it has packages at all.
+// besides. A site that was built without R packages can only run the practices that need none.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -67,8 +67,20 @@ async function finished(page, label) {
 }
 
 for (const { id, needs, solutions, runs } of practices) {
-  const without = offer.index === "" && !runs && `needs ${needs.join(", ")}`;
-  test(`every step and every solution works: ${id}`, { skip: without }, async (t) => {
+  if (!runs && offer.index === "") {
+    test(`every step and every solution works: ${id}`, { skip: `needs ${needs.join(", ")}` });
+    continue;
+  }
+  if (!runs) {
+    test(`a practice that R in the browser cannot run leads to the program: ${id}`, async () => {
+      const { page, open, end } = await visit();
+      await open(`#/package/${id}/practice`);
+      await page.waitForSelector('#r-state :text("which the web app does not have")');
+      await end();
+    });
+    continue;
+  }
+  test(`every step and every solution works: ${id}`, async (t) => {
     const visitor = await visit(ENGINE === "webkit" ? "phone" : "computer");
     const { page, end } = visitor;
     t.diagnostic(await begin(visitor, id));
