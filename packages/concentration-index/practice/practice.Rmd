@@ -588,8 +588,8 @@ ranks[, .(above = above[.N]), by = .(group, part)][, .(curve = fcase(
   default = "crosses the diagonal: look at the groups in part 4"
 )), by = group]
 
-# If nearly everybody has a yes, every curve runs close to the diagonal, at most the share of
-# people with a no away from it. C_without shows how the people with a no are distributed.
+# If nearly everybody has a yes, every curve runs close to the diagonal: its distance is at most the
+# share of people with a no. C_without shows how the people with a no are distributed.
 if (my_yes_no && own[complete == TRUE, weighted.mean(outcome, weight)] > 0.5) {
   print("Most people have a yes: read C_without in part 5 as well.")
 }

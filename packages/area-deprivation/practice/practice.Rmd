@@ -509,10 +509,10 @@ setorder(heavy, score)
 heavy[, `:=`(rank = .I, of = .N)]
 head(heavy[order(-weight)], 3)
 
-# In a table of one region, a heavy district near one end of the score can decide the line alone,
-# such as Munich in Bavaria (rank 2 of 96) or Dresden in Saxony (rank 1 of 13). Is there one among
-# the three? Run the script a second time without it, and report both results. The second one
-# describes the other districts only. For Munich:
+# In a table of one region, a heavy district near one end of the score can decide the straight line
+# in part 3 alone, such as Munich in Bavaria (rank 2 of 96) or Dresden in Saxony (rank 1 of 13). Is
+# there one among the three? Run the script a second time without it, and report both results. The
+# second one describes the other districts only. For Munich:
 # own <- own[block != "09162"]
 
 # ---- 3. Both distances with intervals: this part and the next one run as they are ----

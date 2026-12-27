@@ -517,8 +517,8 @@ for (r in 0:my_repetitions) {
     value = list(mean(world_1), mean(world_0), mean(gap[was_exposed]), mean(gap[!was_exposed])))
 }
 
-# Effect in everyone (ATE). The ratio makes sense for risks and for outcomes that are always above
-# zero.
+# Effect in everyone (ATE). The ratio makes sense for risks and for amounts that are never below
+# zero, such as costs or days in hospital.
 my_results[, difference := with - without]
 my_results[, ratio := with / without]
 

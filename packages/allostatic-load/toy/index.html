@@ -147,7 +147,6 @@ svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
   <div>
     <h3 id="inputs-title">Eva's values</h3>
     <div class="inputs" id="inputs"></div>
-    <p class="soft" id="range" role="status"></p>
   </div>
   <div class="changes">
     <label for="better"><span>Everyone's values improve by <output id="better-value"></output> <span class="soft" id="better-waits">(from experiment 3)</span></span>
@@ -158,6 +157,8 @@ svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
   </div>
 </div>
 <div class="actions" id="tools"></div>
+<!-- Below the button, so that a message does not push it away under the pointer -->
+<p class="soft" id="range" role="status"></p>
 
 <!-- ---------- Shell: results for screen readers, and the table ---------- -->
 <p class="unseen" id="spoken" role="status"></p>
@@ -379,6 +380,8 @@ const LIVE = { includes: (key) => (WATCHED[current] ?? OF_RULE[view.now.rule]).i
 /* The value of a field before the entry. It returns if the entry lies outside the range. */
 let before = null;
 const clearRange = () => { document.getElementById("range").textContent = ""; };
+/* The figure uses a number with as many decimals as its field shows */
+const rounded = (text, marker) => Number(Number(text).toFixed(marker.decimals));
 
 function buildControls() {
   document.getElementById("rules").replaceChildren(...Object.entries(RULES).map(([rule, name]) =>
@@ -387,12 +390,12 @@ function buildControls() {
     element("label", {}, marker.short, element("input", {
       id: `eva-${key}`, type: "number", min: marker.min, max: marker.max, step: marker.step,
       oninput: (event) => {
-        const value = Number(event.target.value);
+        const value = rounded(event.target.value, marker);
         if (event.target.value !== "" && value >= marker.min && value <= marker.max) { clearRange(); change({ [key]: value }); }
       },
       onfocus: () => { before = view.now[key]; },
       onchange: (event) => {
-        const value = Number(event.target.value);
+        const value = rounded(event.target.value, marker);
         clearRange();
         if (value >= marker.min && value <= marker.max) { before = value; return; }
         change({ [key]: before });
