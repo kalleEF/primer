@@ -108,7 +108,9 @@ const glue = ["--target", "web", "--no-typescript", "--remove-name-section", "--
 execFileSync("wasm-bindgen", [...glue, "--out-dir", join(SITE, "core"), "--out-name", "primer", compiled], {
   stdio: "inherit",
 });
-const core = await import(join(SITE, "core", "primer.js"));
+const glueFile = join(SITE, "core", "primer.js");
+writeFileSync(glueFile, `// @ts-nocheck\n${readFileSync(glueFile, "utf8")}`);
+const core = await import(glueFile);
 core.initSync({ module: readFileSync(join(SITE, "core", "primer_bg.wasm")) });
 
 // Packages -----------------------------------------------------------------------------------------
@@ -224,17 +226,20 @@ const rules = [
   "base-uri 'none'",
   "form-action 'none'",
 ].join("; ");
-const head = readFileSync(join(HERE, "head.html"), "utf8").trim();
-const html = readFileSync(join(SITE, "index.html"), "utf8");
-const title = "<title>Primer</title>";
-if (!html.includes(title)) throw new Error("index.html has no title to put the rules behind");
-write(
-  "index.html",
-  html.replace(
-    title,
-    `${title}\n    <meta http-equiv="Content-Security-Policy" content="${rules}" />\n    ${head.replaceAll("\n", "\n    ")}`,
-  ),
-);
+/** The page while it is loading. The interface takes its place. */
+const loading = readFileSync(join(HERE, "loading.html"), "utf8");
+let html = readFileSync(join(SITE, "index.html"), "utf8");
+for (const [place, content] of [
+  [
+    "<title>Primer</title>",
+    `<meta http-equiv="Content-Security-Policy" content="${rules}" />\n${readFileSync(join(HERE, "head.html"), "utf8")}`,
+  ],
+  ['<div id="page" class="sheet" tabindex="-1">', loading],
+]) {
+  if (!html.includes(place)) throw new Error(`index.html lacks ${place}`);
+  html = html.replace(place, () => `${place}\n${content}`);
+}
+write("index.html", html);
 
 // Offline ------------------------------------------------------------------------------------------
 

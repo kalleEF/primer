@@ -57,7 +57,7 @@ jobs:
           Rscript -e 'install.packages(strsplit(commandArgs(TRUE), ",")[[1]])' "$names"
       - name: Tests of the core
         working-directory: app
-        run: cargo test --package primer-core
+        run: cargo test --package primer-core --package primer-commands
       - name: Style of the skill scripts
         run: |
           pipx run --spec ruff==0.16.9 ruff check skill

@@ -9,3 +9,16 @@
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
+<style>
+  /* Appears only if the page is still loading after some seconds, and needs no script for it */
+  .loading-long {
+    visibility: hidden;
+    animation: appear 0s 8s forwards;
+  }
+
+  @keyframes appear {
+    to {
+      visibility: visible;
+    }
+  }
+</style>

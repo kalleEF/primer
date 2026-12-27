@@ -1,0 +1,117 @@
+# Builds the web app, works through it in three browsers, and puts it on GitHub Pages.
+name: Web app
+
+on:
+  push:
+    branches: [main, web-app]
+    paths: &paths
+      - "app/crates/**"
+      - "app/ui/**"
+      - "app/Cargo.*"
+      - "LICENSES/**"
+      - "packages/**"
+      - "web/**"
+      - ".github/workflows/web.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+# A release that has begun is finished before the next one starts
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TARGET: wasm32-unknown-unknown
+
+jobs:
+  site:
+    name: Build and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    continue-on-error: ${{ github.ref == 'refs/heads/web-app' }}
+    defaults:
+      run:
+        working-directory: web
+    outputs:
+      pages: ${{ steps.pages.outputs.pages }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Prepare Rust for the browser
+        run: rustup target add "$TARGET"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app
+          cache-on-failure: true
+      # The program has to have the same version as the library in the lock file
+      - name: Install wasm-bindgen
+        run: |
+          version=$(grep -A 1 '^name = "wasm-bindgen"$' ../app/Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')
+          cargo install wasm-bindgen-cli --version "$version" --locked
+      - name: Lints of the core for the browser
+        working-directory: app
+        run: cargo clippy --package primer-web --target "$TARGET" -- -D warnings
+      - run: npm ci
+      - name: Fetch the R packages for the browser
+        run: node r-packages.mjs
+      - name: Build the site
+        run: npm run build -- --r-packages r-packages
+      - run: npm run format
+      - run: npm run types
+      - name: Install the browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Tests in Chromium
+        run: npm test
+        continue-on-error: ${{ github.ref == 'refs/heads/web-app' }}
+      - name: Tests in WebKit, on which Safari is built
+        run: npm test
+        continue-on-error: ${{ github.ref == 'refs/heads/web-app' }}
+        env:
+          PRIMER_BROWSER: webkit
+      - name: Tests in Firefox
+        run: npm test
+        continue-on-error: ${{ github.ref == 'refs/heads/web-app' }}
+        env:
+          PRIMER_BROWSER: firefox
+
+      - name: See whether GitHub Pages is switched on
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
+          echo "Source of GitHub Pages: ${source:-none}"
+          if [ "$source" = workflow ]; then
+            echo "pages=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The site is not published. Choose Settings, Pages, Source: GitHub Actions in this repository, and run this workflow again."
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && steps.pages.outputs.pages == 'yes'
+        with:
+          path: web/site
+
+  publish:
+    name: Publish
+    needs: site
+    if: github.ref == 'refs/heads/main' && needs.site.outputs.pages == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5

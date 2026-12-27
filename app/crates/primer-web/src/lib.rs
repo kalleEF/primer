@@ -28,6 +28,12 @@ use wasm_bindgen::prelude::*;
 use zip::ZipWriter;
 use zip::write::SimpleFileOptions;
 
+#[wasm_bindgen]
+extern "C" {
+    #[wasm_bindgen(js_namespace = console, js_name = error)]
+    fn log(text: &str);
+}
+
 /// Primer for one page.
 #[wasm_bindgen]
 pub struct Primer {
@@ -99,6 +105,8 @@ impl Primer {
             }
         });
         files::fill(content);
+        // Without this, the console would only say that the core has ended
+        std::panic::set_hook(Box::new(|fault| log(&fault.to_string())));
         Self {
             state: AppState::open(PathBuf::new(), Place::Browser),
             practice: Bench::new(machine),

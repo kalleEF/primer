@@ -7,9 +7,9 @@
   "scripts": {
     "build": "node build.mjs",
     "serve": "node serve.mjs site 8080",
-    "types": "tsc --project jsconfig.json",
+    "types": "tsc --project jsconfig.json && tsc --project ui/jsconfig.json && tsc --project jsconfig.site.json",
     "format": "prettier --check .",
-    "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"tests/*.test.mjs\""
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

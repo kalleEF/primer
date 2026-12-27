@@ -7,7 +7,7 @@
 
 import init, { Primer } from "../core/primer.js";
 import { notify } from "./app.js";
-import { h } from "./dom.js";
+import { byId, h } from "./dom.js";
 import { Machine, stillToLoad } from "./r.js";
 import * as store from "./store.js";
 import { claimTab, handedOver } from "./tab.js";
@@ -31,9 +31,34 @@ const contents = new Map();
 
 const ready = start();
 
+ready.catch((error) => {
+  console.error(error);
+  byId("page").replaceChildren(
+    h(
+      "div.view",
+      {},
+      h("h1", {}, "Primer could not start"),
+      h(
+        "p.lead",
+        {},
+        "The first visit needs a connection to the internet and an up-to-date browser. Your progress stays in this browser.",
+      ),
+      h(
+        "div.actions.block-of-page",
+        {},
+        h("button.button.primary", { type: "button", onclick: () => location.reload() }, "Try again"),
+      ),
+      h("p.soft.block-of-page", {}, `Reason: ${error?.message ?? error}`),
+    ),
+  );
+});
+
 /** Brings the core to life with the learner's files and the list of packages. */
 async function start() {
   await claimTab();
+  if (!("popover" in HTMLElement.prototype && "checkVisibility" in Element.prototype)) {
+    notices.push("Your browser is older than Primer expects, so parts of it may not work. Please update it.");
+  }
   const [files, index] = await Promise.all([openStore(), read("library.json"), init()]);
   const core = new Primer(files, machine);
   core.setLibrary(index);
@@ -208,7 +233,7 @@ const OWN = {
     await call("open_practice", { id });
     const name = `${id}-practice.zip`;
     try {
-      download(name, core.practiceCopy(id), "application/zip");
+      download(name, new Uint8Array(core.practiceCopy(id)), "application/zip");
     } catch (error) {
       throw asProblem(error);
     }

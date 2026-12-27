@@ -2,7 +2,7 @@
 /** Notes in the margin and the card with the complete evidence. */
 
 import { announce, app, inBrowser, openPackage, readableDate } from "./app.js";
-import { byId, h, rendered } from "./dom.js";
+import { byId, h, rendered, symbol } from "./dom.js";
 
 /** @import * as T from "./types.js" */
 
@@ -104,6 +104,15 @@ card.addEventListener("toggle", (event) => {
   }
 });
 
+/** With a mouse or a keyboard, a click beside the card or Esc is enough, and the button stays hidden. */
+function closeButton() {
+  return h(
+    "button.icon-button.close-card",
+    { type: "button", "aria-label": "Close the evidence", onclick: () => card.hidePopover() },
+    symbol("close"),
+  );
+}
+
 /**
  * Opens the card with the complete evidence for one or more statements.
  *
@@ -115,7 +124,7 @@ export function openCard(ids, anchor, view = openPackage()) {
   const claims = ids.flatMap((id) => view.claims.find((claim) => claim.id === id) ?? []);
   if (claims.length === 0) return;
   opener = anchor;
-  card.replaceChildren(...claims.map((claim) => describe(claim, view.sources)));
+  card.replaceChildren(closeButton(), ...claims.map((claim) => describe(claim, view.sources)));
   card.showPopover();
   card.focus({ preventScroll: true });
 
