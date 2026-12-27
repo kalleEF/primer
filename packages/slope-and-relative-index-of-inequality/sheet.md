@@ -22,11 +22,11 @@ $$x_j = \text{share of people in front} + \tfrac{1}{2}\,p_j \qquad \text{SII} = 
 
 | Model | SII | RII | Suits |
 | :-- | :-- | :-- | :-- |
-| Linear | $b$ | [bottom ÷ top]{C4} | SII: both ends within 0 to 100%; RII: also far from 0% |
-| Log scale (Poisson) | bottom − top | [$e^b$]{C6} | rare to medium outcomes |
-| Logistic | bottom − top | bottom ÷ top | any outcome |
+| Linear | $b$ | [bottom ÷ top]{C4} | SII: both ends within 0 to 100%; RII: also far from 0% |
+| Poisson (log) | bottom − top | [$e^b$]{C6} | rare to medium outcomes |
+| Logistic | bottom − top | bottom ÷ top | any outcome |
 
-[After Pamuk, some texts call SII ÷ mean the RII]{C5} (0 without a gradient). Adjusted: `+ age`, and `svypredmeans()` for a logistic model (explainer, box on age).
+[After Pamuk, some texts call SII ÷ mean the RII]{C5} (0 without a gradient). Adjusted: `+ age`, logistic with `svypredmeans()` (explainer, box on age).
 
 ## In R
 
@@ -75,4 +75,4 @@ We ranked adults by education from the highest (0) to the lowest level (1), each
 
 ## References
 
-S2 S10 S16 S5
+S2 S10 S16

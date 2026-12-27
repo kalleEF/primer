@@ -2236,7 +2236,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'In R' ends with '# Jackknife for few units: loop in the script for own data (practice)', and 'Typical mistakes' says to add a jackknife with few units. Three months later the reader cannot do it from this page, does not learn what a jackknife is, and has no number for 'few' (the practice says about 50). Panels of 16 or 27 regions are common. Add the few lines of a leave-one-unit-out loop with its standard error and interval, one sentence on the idea and a rough limit. Also put the confounders into the formula, which the code and the model text include, and keep the gamma symbol from leaving a line that starts with a comma.",
-      "resolution": "",
+      "resolution": "The sheet has the loop: leave out one unit after the other, the standard error from the scatter of the slopes, and the interval with t for n − 1. A comment names the number, fewer than about 50 units or a few that dominate.",
       "settled": false
     },
     {
@@ -2246,7 +2246,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Fixed, random, or both?': 'With one slope, both comparisons are averaged ... which gives another slope than the simple regression' and the within-between model are described in words only, with no number or formula, although G4 asks to choose between them. I had to read the sentence twice and could not say how the average differs from the pooled one. Show the three slopes of one example and the two-term equation in the open text.",
-      "resolution": "",
+      "resolution": "The section gives the three slopes of the towns, 1.33 between, −2 within and 0.81 from the simple regression, says what random effects do with them, and shows the equation of the within-between model with both numbers.",
       "settled": false
     },
     {
@@ -2256,7 +2256,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'How certain is it?': the jackknife sentence ends 'unless very few units change their exposure, or very few do not'. 'Very few do not' needed a second reading. Write it as two cases, for example a policy in 2 of 16 regions or in 14 of 16.",
-      "resolution": "",
+      "resolution": "The sentence names two cases: 2 of 16 regions change, or 14 of 16.",
       "settled": false
     },
     {
@@ -2266,7 +2266,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "Skip notes: after skipping 'The within estimate', 'Reading the coefficient' still says that C contributes 8 to the sum of 10, a sum from the skipped table. The note on 'Fixed, random, or both?' checks only random effects and the two slopes, but the section also teaches when which model fits and what the Hausman test does (quiz Q9, Q15). Restate the sum where it is used and add those two abilities to the note.",
-      "resolution": "",
+      "resolution": "The passage gives the sum where it is used: C holds 8 of the sum of 10. The note on the choice asks for three models, their slopes, when each fits, and what the Hausman test examines.",
       "settled": false
     },
     {
@@ -2276,7 +2276,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Who changes?': the prose gives a difference in differences of -0.27, which no line prints (t.test prints only its interval), and weights of 22, 32 and 45 per cent for three comparisons, which no code or explanation produces. I could not follow where they come from. Print the difference, and either show the decomposition in a commented line or drop the weights.",
-      "resolution": "",
+      "resolution": "The step prints the difference with its interval. The weights are gone, and the text calls the slope an average of three comparisons.",
       "settled": false
     },
     {
@@ -2286,7 +2286,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "'Who changes?' brings residuals after both effects, shares of squares, a tax fallen through inflation, two groups of states, a difference in differences with a t test and split models into one step. For a first encounter this is several new ideas at once. Move the comparison of the 30 and 18 states into an optional block after the main result.",
-      "resolution": "",
+      "resolution": "The comparison is a section of its own, called optional in its heading, with a note that no later step needs it.",
       "settled": false
     },
     {
@@ -2296,7 +2296,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Explanation of the task 'unemployment in Europe': 'the same model gives -0.97 per 100,000' for the US states. The learner has never run that model; the slopes seen for unemployment are -0.034 (no year effects) and -0.063 (with tax and income), per 10,000. The figure looks wrong at first. Run the model in the solution and print it, or leave the comparison out.",
-      "resolution": "",
+      "resolution": "The comparison with the United States is gone. The explanation compares the three European slopes only.",
       "settled": false
     },
     {
@@ -2306,7 +2306,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "Learner's wish on data: the main analysis and four of the five tasks rest on US states, although open European data exist and the last task uses them. The stated reason, to compare slopes with a textbook, is convenience. Either build the main line on European data or say why no European data set can carry it.",
-      "resolution": "",
+      "resolution": "The introduction gives the reason: a textbook works with the American data, so learners can check their own slopes against printed ones while they learn the steps. The last task uses 27 European countries without a template. This order is kept on purpose, because nobody has printed a result for the European data.",
       "settled": false
     },
     {
@@ -2316,7 +2316,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Four places: the row 'The same people in years of unemployment after a job, in addition' is hard to parse; 'In Finland, it cannot hide a loss' needs the reader to work out the direction of the bias; 'the outcome is scaled' is not explained; and for Tøge the health scale and its direction are not given, so 0.048 points lower cannot be read without assuming the Finnish scale. Reword the first three and name the scale.",
-      "resolution": "",
+      "resolution": "The row reads \"The same people, further change in years of unemployment\". The scale runs from 1 for very bad to 5 for very good in both studies, and the two unclear sentences are reworded.",
       "settled": false
     },
     {
@@ -2326,7 +2326,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Legend and table heads mark the old and the new state with an open and a filled square, while the figure says 'Square: B'. In the experiments I first looked for town B. Use line samples, solid and dotted, as the legend.",
-      "resolution": "",
+      "resolution": "The legend shows the comparison as a dotted grey line and the present state as a solid one.",
       "settled": false
     },
     {
@@ -2336,7 +2336,7 @@
       "criterion": "pace",
       "severity": "minor",
       "finding": "Explainer, toy, case and quiz take about 77 minutes against a target of 60 and the practice about 70 against 30. The minutes are honest, but the 30 and 18 states analysis, the random effects step and the own-data script of about 150 lines go beyond what the goals need. Mark them as optional and state the time without them.",
-      "resolution": "",
+      "resolution": "The user decided on 26 December that 60 and 30 minutes are the target and more is fine. The comparison of the two groups of states is marked as optional, and the script for own data can wait. The minutes in package.json are the estimate of the validator.",
       "settled": false
     },
     {
@@ -2346,7 +2346,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "The new skip note of #choose lets a learner skip if they can say what random effects average and which two slopes the within-between model reports. The section also teaches what G4 and Q15 need: which model fits which question, that constant characteristics get no estimate with fixed effects, and what the Hausman test can and cannot decide. Someone who passes the note may miss all three. Extend the condition, for example: 'and can say when each model fits and what the Hausman test compares'.",
-      "resolution": "",
+      "resolution": "The note asks when each of the three models fits, which slopes they report, and what the Hausman test examines.",
       "settled": false
     },
     {
@@ -2356,7 +2356,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Europe task, model answer of the check: the question asks for the largest doubt, but the quoted answer does not name one, and the two sentences after it ('A crisis also changes more than jobs...') mix a confounder (the crisis changes other things) with a pathway of unemployment (less travel). The learner cannot tell what a good answer should name. Put one clearly named doubt into the quoted answer, and say separately that less travel could be part of how a crisis acts, so that the slope is no effect of unemployment alone.",
-      "resolution": "",
+      "resolution": "The quoted answer names one doubt, the weight of Greece, with its numbers. A separate paragraph explains that less travel in a crisis may be a way in which the crisis acts.",
       "settled": false
     },
     {
@@ -2366,7 +2366,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "Europe task, explanation: it sets -0.97 per 100,000 in the US states against -0.07 in Europe and adds that road deaths were more than three times as frequent there. A learner may conclude that the higher level explains the difference. It does not: relative to the mean death rate (20.4 and 6.2) the slopes are about -4.7 and -1.1 per cent per point, still about four times apart. Say that the relative difference remains large, or give both slopes relative to their level.",
-      "resolution": "",
+      "resolution": "The comparison of the two slopes is gone.",
       "settled": false
     },
     {
@@ -2376,7 +2376,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "The introduction of the toy still says to stop after this example if the session is split, while the changed open point in package.json now puts the break before the quiz, that is after the real-world example. The learner gets two different pieces of advice. Use one place in both.",
-      "resolution": "",
+      "resolution": "The introduction of the toy no longer gives advice on a break. The practice and the open points name the same place.",
       "settled": false
     },
     {
@@ -2386,7 +2386,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "practice.Rmd, check at the end of \"Task: unemployment in Europe\": the question asks for the largest doubt, and the answer names the 23 per cent of Greece and the slope without it (−0.03). Neither the template nor the solution produces these numbers, and nothing points back to the step \"Who changes?\", where the learner has done the same for the states. So the learner can name a general doubt, but cannot find the one that counts most here. Solution: two or three lines at the end of the solution (what is left of unemployment, the share of each country, the model without Greece), or a sentence in the question such as: look with the lines of \"Who changes?\" which countries carry the slope.",
-      "resolution": "",
+      "resolution": "The question sends the learner to the lines of \"Who changes?\" first. The last lines of the solution print the share of Greece and the slope without it.",
       "settled": false
     },
     {
@@ -2396,7 +2396,7 @@
       "criterion": "responsibility",
       "severity": "minor",
       "finding": "practice/data.json, licence of europe.csv: the line names CC BY 4.0 for the data. The copyright notice of Eurostat gives this licence to its editorial content. For statistical data it refers to the reuse policy of the Commission (Decision 2011/833/EU): reuse is free if the source is named, and changed data have to be labelled as changed. For the learner, the duties are almost the same, but somebody who copies the line into a paper or a repository states a wrong licence. Solution: \"Reuse is allowed if the source is named (reuse policy of the European Commission, Decision 2011/833/EU)\", then source, DOIs, date and the note on the changes as they are now.",
-      "resolution": "",
+      "resolution": "The licence names the reuse policy of the Commission (Decision 2011/833/EU), both datasets with their identifiers and the date, and says that the tables were joined and no value was changed.",
       "settled": false
     }
   ]

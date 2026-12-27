@@ -20,11 +20,11 @@ $$S_i = \sum_{j=1}^{k} h_{ij}$$
 
 $S_i$ is the score of person $i$, and $k$ the number of biomarkers. $h_{ij}$ is 1 for a high-risk value of biomarker $j$, and 0 otherwise. [Systems with many biomarkers count more.]{C19} The rule for high risk decides what can be compared:
 
-| Rule | Compare |
+| Rule | Compares groups in |
 | :-- | :-- |
-| [Quartiles: the quarter of the sample with the highest risk]{C8} | groups within one sample |
-| [Clinical limits: CRP from 3 mg/L, pulse from 90, HDL below 40 mg/dL, waist/height from 0.60, HbA1c from 6.5 per cent]{C32 C33 C34} | [also samples or years, if all use the same limits]{C15} |
-| z-scores: average of (value − mean) / standard deviation, with the sign of HDL turned | groups within one sample, if the distance matters |
+| [Quartiles: the quarter of the sample with the highest risk]{C8} | one sample |
+| [Clinical limits: CRP from 3 mg/L, pulse from 90, HDL below 40 mg/dL, waist/height from 0.60, HbA1c from 6.5 per cent]{C32 C33 C34} | [also samples or years, with the same limits]{C15} |
+| z-scores: average of (value − mean) / standard deviation, with the sign of HDL turned | one sample, if the distance matters |
 
 ## In R
 
@@ -50,8 +50,7 @@ sampled <- dt[, .(score = weighted.mean(score, weight)), keyby = group]
 cells <- dt[, .(score = weighted.mean(score, weight)), .(group, age_group)]
 ages <- dt[, .(share = sum(weight) / sum(dt$weight)), keyby = age_group]
 equal <- cells[ages, on = "age_group"][, .(equal = sum(share * score)), group]
-sampled[equal, on = "group"]
-# Intervals: function same_age_gap() and jackknife in the practice
+sampled[equal, on = "group"]  # intervals: same_age_gap() in the practice
 ```
 
 ## Reading the result

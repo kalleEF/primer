@@ -3346,7 +3346,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Q5, Q6, Q8 and Q10 use 'GISD' and Q8 and its feedback 'GIMD' without writing either out, and Q5 never says that 1 is the most deprived end of the score. A learner who takes the quiz first cannot know what is measured or which direction 'deprived' runs. Solve it by writing 'German Index of Socioeconomic Deprivation (GISD, 0 least to 1 most deprived)' in the first question of each session that uses it and naming the GIMD in Q8.",
-      "resolution": "",
+      "resolution": "Q5, Q6, Q8 and Q10 write the names out. Q5 and Q10 also say that 0 is the least and 1 the most deprived end.",
       "settled": false
     },
     {
@@ -3356,7 +3356,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "The introduction and 'The data' use 'GISD' without ever writing it out, and the explanation of the first task cites 'the GIMD' with no word on what it is. The practice has to be understandable on its own. Write out both names at first use and say in the data section that 0 is the least and 1 the most deprived district.",
-      "resolution": "",
+      "resolution": "The introduction writes the GISD out, the section on the data says which end of the score and of the fifths is the most deprived, and the explanation of the first task introduces the GIMD.",
       "settled": false
     },
     {
@@ -3366,7 +3366,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Explanation of the task without template: 'As a rank, Frankfurt is only the ninth and the fifth of 400.' I read it three times: 'the fifth' means a quintile group everywhere else, 'only' sounds like a low position although ninth of 400 is near the end, and the two numbers are not tied to their indicators. Write for example: 'As ranks, it stands 9th of 400 for degrees and 5th for earnings, counted from the least deprived end, so it can gain no more than a few places over its neighbours, however far above them it lies.'",
-      "resolution": "",
+      "resolution": "The explanation says: counted from the best value, Frankfurt ranks ninth of 400 for degrees and fifth for earnings, and a rank gains only a few places over the neighbours, however far above them the value lies.",
       "settled": false
     },
     {
@@ -3376,7 +3376,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Weights from the data: 'loading' is defined only in a code comment ('Reports often call it the loading') and then carries the prose, a check question and its answer. A learner who reads the text and the output sees two sets of numbers (0.71 and 0.86) without a sentence that tells weight and loading apart. Define both in one sentence of prose before the chunk.",
-      "resolution": "",
+      "resolution": "The text before the step defines both: the weight says how much an indicator counts in the sum, the loading is its correlation with the finished sum.",
       "settled": false
     },
     {
@@ -3386,7 +3386,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "The model answers of two checks end with 'and the main result held' and 'our main result held', although no main analysis was run or re-run with the other weights or scale. A beginner may copy a claim of robustness that was never tested. Write the sentence with a slot, such as '[held or changed: report which]'.",
-      "resolution": "",
+      "resolution": "Both sentences now have places for the numbers: the gap in the outcome was [number] in place of [number].",
       "settled": false
     },
     {
@@ -3396,7 +3396,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Over time' ends with 'The other eight need the same check', but the file holds 2005 values only for unemployment and the score, so the learner cannot do it and is not told where the other values are. Say that this needs the raw indicators of the Robert Koch Institute and is left out here.",
-      "resolution": "",
+      "resolution": "The text says that the values of 2005 for the other indicators are part of the raw data of the Robert Koch Institute and are left out here.",
       "settled": false
     },
     {
@@ -3406,7 +3406,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The skip note of 'Weights from the data' reads 'Skip this section if you want to work with equal weights only. No later step needs it.' It names a preference and no ability, so the learner cannot check whether to skip. Use for example: 'Skip this section if you can say why a principal component analysis gives almost no weight to an indicator that correlates with no other.'",
-      "resolution": "",
+      "resolution": "The note asks why a principal component analysis gives almost no weight to an indicator that goes along with no other.",
       "settled": false
     },
     {
@@ -3416,7 +3416,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The first code chunk already uses `.()` in districts[, .(district, name, ...)], and 'Reading data.table', which explains it, only follows afterwards. A learner new to data.table stops at the first line of code. Move the grammar section before 'The data'.",
-      "resolution": "",
+      "resolution": "The section on data.table stands before the data.",
       "settled": false
     },
     {
@@ -3426,7 +3426,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "The learner's wish is that they calculate the estimate, its interval and the interval of a difference. No worked step or task does this: intervals appear only in the finished block 'Your own data', which uses svydesign, svyglm, I(), subset and confint with hardly any explanation, and neither the printed distances (about 3.0 and 6.3 for unemployment) nor their intervals are read or asked about. Add a step or task in which the learner computes and interprets the difference between the outer fifths with its interval.",
-      "resolution": "",
+      "resolution": "A new section links the index with an outcome from another source, the reported COVID-19 infections of the districts, and calculates the gap between the outer fifths with its interval. A new task asks for the gap in another wave and for the interval of the change.",
       "settled": false
     },
     {
@@ -3436,7 +3436,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'In a paper' says 'Standard errors are clustered by municipality', but 'In R' computes only counts and means per fifth; there is no line for a difference, a standard error or an interval, and no field says how to get one. The page alone does not let the learner write that sentence truthfully. Add the few lines for the difference between the outer fifths with a cluster-robust interval.",
-      "resolution": "",
+      "resolution": "The lines give the gap between fifth 5 and fifth 1 with an interval that treats each area as one block. sheet_test.R compares it with a calculation by hand.",
       "settled": false
     },
     {
@@ -3446,7 +3446,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Check 'Two teams in Germany use data of 2019': the question asks 'GISD or GIMD?', but for the depression team the answer names neither ('the team first says what about the place could matter. The GIMD adds ...'). I had chosen the GISD from point 2 and could not tell whether that was right. Add the rule: the GIMD if security, environment or social capital are the suspected features of the place, otherwise the GISD.",
-      "resolution": "",
+      "resolution": "The answer gives the rule: the GIMD if one of its further domains is suspected behind the effect, otherwise the GISD.",
       "settled": false
     },
     {
@@ -3456,7 +3456,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Choosing an index: the sentences on the level are very dense. 'For a feature of the place the area in which it works' and 'one in four people would be in another of the published fifths, partly because the cut-offs differ' both needed a second reading; the latter does not say that the district fifth is compared with the municipality fifth, or why only three of nine indicators differ between municipalities (the others exist for districts only). Spell out the comparison and the reason.",
-      "resolution": "",
+      "resolution": "The point is split into short sentences. It says that six of nine indicators are known for districts only, and that one in four people gets another fifth if the fifth of the district takes the place of the fifth of the municipality.",
       "settled": false
     },
     {
@@ -3466,7 +3466,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'LSOA' in the table of indices is never written out, 'modifiable areal unit problem (MAUP)' is named without saying what is modifiable, and 'stretches the deprived end' is used in the main text while its meaning sits in an optional box. Write out or drop the abbreviations and add half a sentence on what stretching does.",
-      "resolution": "",
+      "resolution": "The table writes LSOA out. The text says what the modifiable areal unit problem is, and what stretching the deprived end does.",
       "settled": false
     },
     {
@@ -3476,7 +3476,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Methods section of the heart failure example: the team first takes the income domain, then says that 'the full index contains emergency admissions' and that 'we use it without its health domain'. 'It' is ambiguous at first reading, and the reason for choosing the income domain is never stated as a reason. Say that the income domain is chosen because the full index contains the outcome, and name the second analysis in full.",
-      "resolution": "",
+      "resolution": "The section gives the reason for the income domain, that the full index contains the outcome, and names the second analysis in full.",
       "settled": false
     },
     {
@@ -3486,7 +3486,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The skip note of 'Building an index step by step' tests only a min-max score with one reversed indicator. The section also teaches which indicators to choose, z-scores, ranks and extreme values, which quiz Q16 and goal G1 use. A learner can pass the test and miss these. Add 'and say when you would prefer ranks to z-scores' to the note.",
-      "resolution": "",
+      "resolution": "The note asks for the choice of indicators, a score with one indicator turned round, and when z-scores or ranks fit better.",
       "settled": false
     },
     {
@@ -3496,7 +3496,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The skip note of 'Reading scores, ranks and fifths' names two abilities, but the section also holds that a fifth of the areas need not be a fifth of the people (24 per cent in Germany), which the practice and sheet rely on, and the rule on comparing countries (quiz Q12). Name one of these in the note or move the two points out of the skippable section.",
-      "resolution": "",
+      "resolution": "The note names the comparison of years and of countries, and the fifth of the areas that can hold more than a fifth of the people.",
       "settled": false
     },
     {
@@ -3506,7 +3506,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Before experiment 4 the table row 'Share of all unemployed people ...' shows the word 'open' as its value. I read it as a strange result. Write 'hidden until experiment 4' or a question mark, as the figure does with 'Predict first'.",
-      "resolution": "",
+      "resolution": "The cell says \"hidden\", and the column beside it says from which experiment on the value is shown.",
       "settled": false
     },
     {
@@ -3516,7 +3516,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Studies B and C both compare groups, and the gaps between income groups are at least twice as large' leaves out the other side of the comparison until the numbers follow. Write 'the gaps between income groups (study C) are at least twice as large as those between district fifths (study B)'.",
-      "resolution": "",
+      "resolution": "The sentence names both sides: the gaps between income groups (study C) and those between the outer fifths of the districts (study B).",
       "settled": false
     },
     {
@@ -3526,7 +3526,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The prerequisites do not name standard deviation, logarithm or confidence interval, although the explainer uses the first two (z-score table, 'take logarithms first') and the practice all three. The brief asks that the prerequisites name everything else that the package takes. Add them with a line each.",
-      "resolution": "",
+      "resolution": "The prerequisites explain standard deviation and logarithm in one entry and the confidence interval in another.",
       "settled": false
     },
     {
@@ -3536,7 +3536,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "The new skip notes ask for less than their sections teach. #building also holds the criteria for choosing indicators, the three scales with their weak points and the treatment of extreme values (G1, Q16), and #reading also holds the comparison between countries and fifths of areas against fifths of people (G2). Someone who passes the notes may miss these. Extend the conditions, for example 'and can say when a z-score, a scale from 0 to 1 or ranks fit' and 'and why two countries cannot be compared'.",
-      "resolution": "",
+      "resolution": "Both notes are extended, and the four other sections of the explainer have one as well.",
       "settled": false
     },
     {
@@ -3546,7 +3546,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "The note at #pca says to skip the section if the learner wants to work with equal weights only. A skip note should say who already knows the content, and G1 asks to justify weights, including those of the GISD from a principal component analysis. A learner who prefers equal weights needs this section to defend the choice. Write instead: skip it if you can say why the first component gives a weight near zero to an indicator that correlates with no other.",
-      "resolution": "",
+      "resolution": "The note names an ability now, see the answer on the same point of the learner.",
       "settled": false
     },
     {
@@ -3556,7 +3556,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "Script for own data: the four new lines use svydesign(), subset() of a design, svyglm() and I(fifth == 5), and the comment explains only that districts are blocks. The learner is using the script to learn R and cannot adapt what is unexplained, for instance to a yes/no outcome. Add a comment for each line: what the design holds, why only fifths 1 and 5 are kept, and what I() does.",
-      "resolution": "",
+      "resolution": "Each call has a comment. The same functions are introduced step by step in the new section on the gap, before the script.",
       "settled": false
     },
     {
@@ -3566,7 +3566,7 @@
       "criterion": "correctness",
       "severity": "serious",
       "finding": "practice.Rmd, script for own data, part 'Intervals for both distances': the script stops with 'Error in coef(outer_fifths)[[2]] : subscript out of bounds' if nobody in the table lives in fifth 1 or nobody in fifth 5. This is common in regional studies. I ran the script with the districts of each federal state, and it failed in eight of 16: Berlin, Brandenburg, Bremen, Hamburg, Mecklenburg-Vorpommern, Saarland, Saxony and Saxony-Anhalt (in Berlin and Hamburg already at svydesign(), because there is one district only). Before this change, the script went on and drew the plot. A learner who works alone cannot find the reason. Solution, which I tested with Saxony, Saarland and Thuringia: calculate the interval of the line first, then the one of the outer fifths inside if (all(c(1, 5) %in% own$fifth)), and otherwise print a sentence that one of the outer fifths is empty and only the line is left. Name this case in the text below the script and in the entry 'Own data' of tutor.md as well.",
-      "resolution": "",
+      "resolution": "The line comes first. The gap between the outer fifths is calculated only if both fifths occur, and otherwise the script prints a sentence. It was run with the districts of each of the 16 states: 13 run to the end, and Berlin, Hamburg and Bremen stop with the message that a comparison needs at least three districts. The text below the script and the briefing name the case.",
       "settled": false
     },
     {
@@ -3576,7 +3576,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "tutor.md, new entry 'An index needs indicators that move together' under 'Misunderstandings': the entry gives one side of a debate as a fact and has no source. S2 (Allik and colleagues, section 'Validation and sensitivity analysis') says that the correlation of the indicators to each other and to the whole measure should be strong, though not perfect, and adds that no cut-off exists. A learner who has read this guide would hear from the tutor that it is wrong. Solution: present it as an open question. Allik and colleagues use strong correlations as a check, others see an index of deprivation as a collection of aspects that need not go together, and the question to the learner can stay as it is. Add the source of the second view, or mark it as the view of the package.",
-      "resolution": "",
+      "resolution": "The entry is an open question now, with the place in Allik and colleagues for one view and the other view marked as such.",
       "settled": false
     },
     {
@@ -3586,7 +3586,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "practice.Rmd, script for own data, part 'Intervals for both distances': the comment says why each district is one block, but not what the new functions do. I(fifth == 5), which is 1 for people in fifth 5 and 0 for those in fifth 1, subset() on a design in place of a table, and svyglm() are new to the learner, and the reader has to change exactly these lines for tenths or for another comparison. Solution: one comment for each of the three calls, and a sentence that the second coefficient is the difference between both groups.",
-      "resolution": "",
+      "resolution": "The comments say what the design holds, what subset() keeps, what I() does, and that the second coefficient is the difference.",
       "settled": false
     },
     {
@@ -3596,7 +3596,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "practice.Rmd, first step: districts[, .(district, name, ...)] uses .() before the new section 'Reading data.table' explains it, while the prerequisites promise that the grammar is explained before it is needed. A learner who meets data.table for the first time stumbles at the first line of output. Solution: put the section before the first step, or print the table there without .().",
-      "resolution": "",
+      "resolution": "The section on data.table stands before the first step.",
       "settled": false
     },
     {
@@ -3606,7 +3606,7 @@
       "criterion": "depth",
       "severity": "minor",
       "finding": "sheet.md, 'Another method': 'put index and personal data into one multilevel model'. The explanation of the multilevel model was removed from the prerequisites in this version, and no other part of the learner's texts explains the term; only the excluded topics touch it. Solution: a few words on the sheet, for example 'a regression that separates differences between areas from differences between the people in them'.",
-      "resolution": "",
+      "resolution": "The sheet adds: a regression that separates differences between areas from those between their people.",
       "settled": false
     }
   ]

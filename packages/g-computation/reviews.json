@@ -2846,7 +2846,7 @@
       "criterion": "clarity",
       "severity": "serious",
       "finding": "Factory task, answer of the closing check: 'The 10.2 points between both worlds say what smoking does on average to a person who would otherwise not smoke.' The 10.2 points compare everybody smoking with nobody smoking and are averaged over all 1,246 employees, smokers included. 'A person who would otherwise not smoke' reads as the effect in the non-smokers (ATU), a different quantity that the explainer and the first task teach to keep apart. A beginner would carry away a wrong reading of the average effect. Write for example: 'The 10.2 points are the average over all employees of the difference between smoking and not smoking.'",
-      "resolution": "",
+      "resolution": "The sentence now says that the 10.2 points are the average effect of smoking over all 1,246 employees: everybody smoking, compared with nobody smoking.",
       "settled": false
     },
     {
@@ -2856,7 +2856,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "The explanations of the three tasks state intervals that the learner never calculates there: 2.5 to 4.4 and 2.6 to 4.5, 13.2 to 23.0 and 2.3 to 3.8, and 4.2 to 11.2 for the avoided cases. The script for one's own data does not compare today with the world without smoking at all, so the last one cannot be reproduced with anything shown, although the factory's answer in a paper would need it. The learner wishes to calculate estimate and interval. Add a bootstrap step to the factory task, or give its code with the solution.",
-      "resolution": "",
+      "resolution": "In the task on the factory, the learner calculates the interval of the avoided cases with a bootstrap. The other intervals come from the script for own data, which prints them for both groups and for a yes/no outcome. The explanations say so.",
       "settled": false
     },
     {
@@ -2866,7 +2866,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'In a paper' reports 1,000 bootstrap samples and a second analysis with inverse probability weighting, but 'In R' has code for neither: a comment sends the reader to the practice for the loop, and weighting is absent. The one-line alternative uses the delta method, which does not match the model text, and library(marginaleffects) and library(data.table) are not loaded. Add a short bootstrap loop and the three lines of weighting, or make the model text match the code.",
-      "resolution": "",
+      "resolution": "The lines on the sheet contain the bootstrap with 1,000 samples and load data.table. The text for a paper names only what they calculate.",
       "settled": false
     },
     {
@@ -2876,7 +2876,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The skip note of 'What the coefficient says' asks only when a coefficient equals the average effect. The section also introduces conditional and marginal odds ratios, non-collapsibility, which measure fits a decision and the trap of the average person, which the quiz (Q5, Q12, Q16) and the practice rely on. A learner can pass the note and miss these. Add 'and why an odds ratio for a population differs from the one in a logistic model'.",
-      "resolution": "",
+      "resolution": "The note asks for three things: when a coefficient equals the average effect, why the odds ratio of a population differs from the one in a logistic model, and which measure a decision needs.",
       "settled": false
     },
     {
@@ -2886,7 +2886,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'How certain is the result?': 'Formulas such as the delta method are an alternative.' The delta method is never explained, here or on the sheet, where it returns. Add half a sentence, for example that it calculates the standard error from the uncertainty of the coefficients without drawing samples.",
-      "resolution": "",
+      "resolution": "The explainer describes it: a formula that derives the standard error from the uncertainty of the coefficients. The sheet does not mention it any more.",
       "settled": false
     },
     {
@@ -2896,7 +2896,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Is it an effect?', bullet on models: 'They do not carry over to the effects one to one ... so the small effect of 0.35 needs most care.' The step from rough predictions to the small effect is not spelled out and I read it twice. Say that for the younger women the gap between predicted and observed risk (0.2 points) is more than half of the effect of 0.35.",
-      "resolution": "",
+      "resolution": "The bullet says that for the younger women the gap of 0.2 points between predicted and observed risk is more than half as large as the effect of 0.35.",
       "settled": false
     },
     {
@@ -2906,7 +2906,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "Experiment 4: before the prediction, the line above the figure shows the odds ratios for admissions, 0.47 and 0.54 in the groups and 0.58 for all, so the answer (the odds ratio for all differs from the groups) can be read off instead of predicted. Hide the odds ratios until the button is pressed.",
-      "resolution": "",
+      "resolution": "The odds ratios are hidden until the prediction has been tested.",
       "settled": false
     },
     {
@@ -2916,7 +2916,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Q15 compares g-computation with 'inverse probability weighting' without saying what the latter models. A learner who starts with the quiz can only guess. Add 'which weights each person by the probability of their exposure' to the stem.",
-      "resolution": "",
+      "resolution": "The question says that the method weights each person by the probability of their exposure.",
       "settled": false
     },
     {
@@ -2926,7 +2926,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "'Your own data' is more than 100 lines with reformulate, set, setdiff, intersect, lapply over .SD and the ..measures syntax, well beyond the stated ability to read table[rows, columns, by], and it is announced as ten minutes. The comments help, but a beginner cannot tell which lines to change. Mark at the top that only the first block is to be edited and that the rest runs as it is.",
-      "resolution": "",
+      "resolution": "The script has four numbered parts. The first one is to be changed, the second one says where data may need a line, and the others run as they are. The text before it says the same.",
       "settled": false
     },
     {
@@ -2936,7 +2936,7 @@
       "criterion": "coherence",
       "severity": "serious",
       "finding": "claims.json gave the IDs C50 and C51 to the two new statements on the Munich data and dropped the old ones (VanderWeele on variables that act only through the exposure; obesity and consistency, S1 section 3.4). #model still cites {C50} and tutor.md cites {C50} and {C51}. The learner who opens the marker gets an unrelated statement and source, and a rule of the explainer is left unsupported. Restore both old statements under C50 and C51, give the Munich statements new IDs (such as C53 and C54) and change the three markers in practice.Rmd.",
-      "resolution": "",
+      "resolution": "Both old statements are back under C50 and C51. The two on the factory are C53 and C54. The tool for the review now warns if an identifier changes its statement.",
       "settled": false
     },
     {
@@ -2946,7 +2946,7 @@
       "criterion": "coherence",
       "severity": "serious",
       "finding": "Q13 lists C16 and C51 as its claims. C51 is now the report on the German study of chronic bronchitis, not the textbook passage on obesity and consistency on which the feedback and explanation of Q13 rest. A learner who checks the answer is sent to the wrong source and finds nothing on body weight. Restore the old statement under C51 and renumber the new one.",
-      "resolution": "",
+      "resolution": "C51 is the example of the textbook on obesity and consistency again.",
       "settled": false
     },
     {
@@ -2956,7 +2956,7 @@
       "criterion": "assessment",
       "severity": "serious",
       "finding": "Munich task, model answer of the check: it says that the 10.2 points between both worlds are what smoking does on average to a person who would otherwise not smoke. This reads as the effect in the non-smokers (10.07 points in this model). The 10.2 points are the average over all 1,246 employees, smokers and others (ATE). The learner is taught in #whose to keep exactly these apart (G2). Write: 'the average effect of smoking over all employees, comparing everybody smoking with nobody smoking'.",
-      "resolution": "",
+      "resolution": "The answer names the average over all employees, compared with a world in which nobody smokes, and says which of the two differences answers the question of the factory.",
       "settled": false
     },
     {
@@ -2966,7 +2966,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "Munich task: the factory asks how many employees would have a bronchial reaction if nobody smoked, which is answered by the risk in that world (15.9 per cent, about 198 people). The check and the feedback for 0.102 then say the factory asks for the difference from today. A learner can rightly be puzzled. Ask in the task how many cases the factory could avoid if nobody smoked.",
-      "resolution": "",
+      "resolution": "The factory now asks how many cases it could avoid if nobody smoked, and how certain this number is.",
       "settled": false
     },
     {
@@ -2976,7 +2976,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "Explanation of the Munich task: the interval of 4.2 to 11.2 cases among 100 is produced by no step of the learner, and second_route.R gives 4.0 to 11.1 (my run, seed 2026, 1,000 repetitions). The learner who bootstraps will not find these limits. Print the values of the script and say that they come from a bootstrap, or let the learner calculate the interval.",
-      "resolution": "",
+      "resolution": "The learner calculates the interval with a given seed and 500 samples. The explanation gives this result, 3.9 to 11.0.",
       "settled": false
     },
     {
@@ -2986,7 +2986,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Munich checks: a learner who leaves out family = binomial gets a linear model, and its values 0.15888, 0.26098 and 0.07547 lie within the tolerance of 0.0005 of all three expected values, so the answer counts as right although the task asks for a logistic model. A tolerance of 0.0001 catches the second check (difference 0.00037); add a slip with the hint on family = binomial, or name the family in the feedback.",
-      "resolution": "",
+      "resolution": "The tolerance is 0.0001, and the values of the model without family = binomial are slips with their own feedback.",
       "settled": false
     },
     {
@@ -2996,7 +2996,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "The new skip note of #coefficient asks only when a coefficient equals the average effect. The section also teaches non-collapsibility, conditional and marginal odds ratios, which measure to report (needed for G2 and the quiz) and the pitfall of the average person. A learner who passes the note may miss these. Extend it, for example: 'and why a marginal odds ratio can differ from a conditional one, and which measure a decision needs'.",
-      "resolution": "",
+      "resolution": "See the note: it also asks for the odds ratio of a population and for the measure that a decision needs.",
       "settled": false
     },
     {
@@ -3006,7 +3006,7 @@
       "criterion": "evidence",
       "severity": "serious",
       "finding": "claims.json, C50 and C51: the two new statements on the factory in Munich have overwritten two older ones that are still in use. C50 was VanderWeele's rule on the choice of confounders (S18), C51 the example of the body weight for the condition of consistency (S1, section 3.4). In explainer.md, section 'Why a model?', the passage 'If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure about this, keep it' still carries {C50}. The learner who opens it reads about 1,246 employees and dust. The advice has lost its source, and S18, a key source, supports no statement any more. The same numbers stand in quiz.json (Q13) and twice in tutor.md. Solution: restore the old texts of C50 and C51, give the new statements unused numbers (for example C53 and C54), and change the three links in practice.Rmd. A check that every key source supports at least one statement would find such a slip.",
-      "resolution": "",
+      "resolution": "Both statements are restored under their old identifiers, and the new ones have identifiers of their own. All passages that cite them were compared.",
       "settled": false
     },
     {
@@ -3016,7 +3016,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "quiz.json, Q13 on the body mass index: the list of statements names C16 and C51. C51 is now 'The report on the German study of chronic bronchitis gives concentrations of dust ...' and was the example of the body weight before. The key and the explanation are right, but the learner who looks for the source finds a report on another subject. This has the same cause as the finding on the explainer and disappears with the old text of C51.",
-      "resolution": "",
+      "resolution": "With C51 restored, Q13 leads to the textbook passage on body weight again.",
       "settled": false
     },
     {
@@ -3026,7 +3026,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "tutor.md, 'Misunderstandings': 'Keep body weight {C51} for the time after Q13' and 'If unsure, it stays in {C50}' refer to the former statements. The tutor answers from these entries and would name the bronchitis study as the source of the rule on confounders. The same repair as for the explainer solves it. The remark in sources.json that section 3.4 of the textbook was read then has its statement back as well.",
-      "resolution": "",
+      "resolution": "With C50 and C51 restored, both entries of the briefing name the right source.",
       "settled": false
     },
     {
@@ -3036,7 +3036,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "tasks.json, explanation of the task on Munich: '7.6 cases fewer among 100 employees (95 per cent interval 4.2 to 11.2)'. second_route.R, which is said to calculate all intervals, prints 0.0398 to 0.1111, so 4.0 to 11.1. The interval with the standard error of the same draws is 4.0 to 11.1 as well. The difference is small and comes from other random numbers, but a learner who runs the file finds another result than the text. Solution: 4.0 to 11.1.",
-      "resolution": "",
+      "resolution": "The interval is part of the task, with seed 2026 and 500 samples as in the steps before, and the tolerance of its check covers the difference to second_route.R.",
       "settled": false
     },
     {
@@ -3046,7 +3046,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "tasks.json, checks of the task on Munich: the tolerance of 0.0005 is too wide for this task. A learner who forgets the squares gets 0.156760 and 0.261487. The first lies 0.00016 from the slip for the observed share among others, which stands before it in the list, and the second 0.00019 from the observed share among smokers, for which alone there is feedback. So this learner can read 'This is the observed share' although the four steps were right. A linear model (0.158875 and 0.260983) and a model without the square of dust (0.159297 and 0.260388) pass as right. Solution: a tolerance of 0.0001 and a further slip of 0.261487 with the feedback on the squares.",
-      "resolution": "",
+      "resolution": "The tolerance is 0.0001. The values without the squares are slips of their own.",
       "settled": false
     },
     {
@@ -3056,7 +3056,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "practice.Rmd, answer below the task on Munich: 'The 10.2 points between both worlds say what smoking does on average to a person who would otherwise not smoke.' The number is the average over all 1,246 employees, three quarters of whom smoke (ATE). As it stands, the sentence sounds like the effect in the people who do not smoke, the ATU, and the package has just taught to keep these apart. Solution: 'The 10.2 points compare the two worlds for all employees: what smoking does on average to one of them.' It could also say how both numbers are linked: 74 per cent smoke, and 0.74 times the effect in the smokers (10.2 points) gives the 7.6.",
-      "resolution": "",
+      "resolution": "The sentence names the average over all employees.",
       "settled": false
     },
     {
@@ -3066,7 +3066,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "practice.Rmd and data.json, columns of munich.csv: 'years: years since the exposure to dust began' has no link and differs from the help page, which describes 'years of dust exposition', and from C50 ('years of exposure to dust'). For somebody whose work changed, the two are not the same. The text on smoker says that people who had stopped belong to the others. The help page has only 'employee smoker? no, yes', so this is a conclusion from the tables of the report. Solution: 'years of exposure to dust', and 'probably' or a half sentence such as 'the report forms the groups in this way'.",
-      "resolution": "",
+      "resolution": "The column is described as in the help page: years of exposure to dust. The sentence on people who had stopped cites the report on the study, C54.",
       "settled": false
     },
     {
@@ -3076,7 +3076,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "practice.Rmd, answer below the task on Munich: 'a factory without smoking could avoid 7.6 cases among 100 employees'. The group that does not smoke mixes people who never smoked with people who stopped, so the world without smoking is not clearly defined, and the package names this condition itself (a defined exposure). A reader may take the 7.6 for the result of a ban on smoking. A chronic reaction does not vanish when somebody stops, so the number describes a factory whose employees had the smoking history of the others. Solution: one sentence on this in the answer, as for stopping at once or step by step in the first example.",
-      "resolution": "",
+      "resolution": "A paragraph says who the others are, people who never smoked and people who had stopped, and that the 7.6 describe a factory with this mixed history and no ban on smoking from today on.",
       "settled": false
     },
     {
@@ -3086,7 +3086,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "second_route.R, comment at the top: 'The end of this file shows how the data file was made.' There are two files now, and the end shows smokers.csv only. For munich.csv, two columns were renamed, which data.json says. Solution: 'how data/smokers.csv was made; munich.csv is the data set dust of the package catdata with two new names', or the two lines of code.",
-      "resolution": "",
+      "resolution": "The comment names both files and the two columns that were renamed.",
       "settled": false
     }
   ]

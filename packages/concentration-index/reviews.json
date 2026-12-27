@@ -5206,7 +5206,7 @@
       "criterion": "clarity",
       "severity": "serious",
       "finding": "'In R', last two comment lines: 'put these lines into a function f(w, data)', then withReplicates(as.svrepdesign(design), f). The lines read dt and dt$weight and never use w or data. A learner who does as told gets standard errors of exactly 0 and intervals of zero width, with no warning (reproduced with nhanes.csv: C -0.232386, SE 0). design is defined nowhere on the sheet, and library(data.table) and library(survey) are missing. Three months later this misleads. Give a complete runnable block: svydesign(...), a function that builds its table from w and data, withReplicates and confint, as the released slope-index sheet does with its design line.",
-      "resolution": "",
+      "resolution": "The lines are rewritten. They load both packages, define one function indices(w, data) that uses its weights, build the design, and give all indices and a difference between two groups with intervals from the jackknife. sheet_test.R compares C, its interval and the difference with the practice.",
       "settled": false
     },
     {
@@ -5216,7 +5216,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The skip note on 'Calculating it by hand' (and the one on 'Relative and absolute'): the check 'Now count the unscreened of the first country' needs the mean of 40 and the weighted average of 8, which appear only in these two sections; the figure above gives cumulative shares and C only. A learner who skips both, as the notes invite, cannot answer it. Restate in the check itself: shares 20 to 60 per cent, mean 40, weighted average 8.",
-      "resolution": "",
+      "resolution": "The question states what it needs: the shares 20 to 60 per cent, the mean 40 and the weighted average 8. Every section except the last has a note, and each note asks for the numbers that a later passage uses.",
       "settled": false
     },
     {
@@ -5226,7 +5226,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Any start (learner's wish): a learner who begins with the practice is asked at the top to say the steps to C from memory, and in 'The groups first' on which side of the diagonal the curve will run, but the concentration curve, the diagonal and the meaning of sign are not explained before that. Add three sentences on the curve, the diagonal and the two weights before the first check, or make the recall line conditional.",
-      "resolution": "",
+      "resolution": "The practice opens with \"The method in short\": curve, diagonal, sign and the three steps to C. The recall prompt is now for those who have read the explainer.",
       "settled": false
     },
     {
@@ -5236,7 +5236,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Check 'Write a short report on women and men': it asks for the mean and the outer groups, and the model answer adds that neither curve crosses the diagonal. Nothing the learner has run shows the groups or curves by sex; only a note inside the hidden answer sends the learner to the own-data script. Put that instruction into the question, or print the two small tables in the step before.",
-      "resolution": "",
+      "resolution": "The step before prints two tables by sex, one with the difference and one with the share of smokers in each income fifth, and the text points to them.",
       "settled": false
     },
     {
@@ -5246,7 +5246,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'How certain is the index?': the printed result shows 'SE 0.00' for C_nonsmokers (digits = 4 rounds it away), which looks like a number without uncertainty, and 'standard error' itself is not explained, although the prerequisites name only intervals. Print with more decimals or show only estimate and interval, and gloss the term once.",
-      "resolution": "",
+      "resolution": "The table shows the estimate and its interval only. The text explains the standard error as the typical distance between an estimate from a sample and the true value.",
       "settled": false
     },
     {
@@ -5256,7 +5256,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Choosing' and 'Which change leaves inequality the same?', the Ataguba point: six sentences on spreading services, ceilings from another table, C falling, E rising to the halfway mark, W staying at 1 and Wagstaff's defence. I read it twice. Keep the weakness and one number, and move the rest into a closed box.",
-      "resolution": "",
+      "resolution": "The list keeps the weakness in one sentence. The example with its numbers stands in a closed box of one minute.",
       "settled": false
     },
     {
@@ -5266,7 +5266,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Versions table, column 'Other names': C is called 'relative index'. The learner has read the released slope and relative index of inequality, where the relative index is the RII, another quantity. Write 'relative concentration index'.",
-      "resolution": "",
+      "resolution": "The column says relative concentration index (RCI).",
       "settled": false
     },
     {
@@ -5276,7 +5276,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "One curriculum: follow_ups still offers 'Slope and relative index of inequality' as something to take later, although the learner has that released package, and 'Its sister, the slope index' neither points to it nor says that it ranks from the top (0) to the bottom, as its sheet does. It cites KiGGS and WHO instead. Name the released package and its direction, and drop or reword the follow-up.",
-      "resolution": "",
+      "resolution": "The section names the primer on the slope and relative index, says that it shows the calculation and that it starts the ranking at the top. The follow-up topic says the same.",
       "settled": false
     },
     {
@@ -5286,7 +5286,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Seeing a specialist': 'The 95 per cent intervals of Germany and Poland do not overlap' carries the conclusion on chance, but the table gives no intervals, unlike the France and Romania table. Add the two intervals. The practice also teaches that the interval of the difference decides, so say why non-overlap is enough here.",
-      "resolution": "",
+      "resolution": "The table shows an interval for both countries, read from the figure in the annex of the report (0.024 to 0.034 and 0.068 to 0.082). A statement with a source says why two intervals that stay apart show a difference, and that overlapping ones do not rule one out.",
       "settled": false
     },
     {
@@ -5296,7 +5296,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Experiment 3, last sentence of the result: 'If a group is served in part, W lies a little lower, because the figure spreads the users evenly within the group.' It is hard to follow and the figure shows nothing of it. Say that users and non-users inside one fifth share the same rank in this calculation, or remove the sentence.",
-      "resolution": "",
+      "resolution": "The sentence now says that W stays below 1 if a group is served in part, because users and non-users of the same group share one rank here.",
       "settled": false
     },
     {
@@ -5306,7 +5306,7 @@
       "criterion": "pace",
       "severity": "minor",
       "finding": "Explainer, toy, case and quiz take about 95 minutes against a target of 60, and the practice 70 against 30. The stated minutes are honest, but parts go beyond the four goals: the five expert positions, the slope-index section and the 140-line own-data script. Move them into closed or clearly optional blocks and state the minutes without them.",
-      "resolution": "",
+      "resolution": "The user decided on 26 December that 60 and 30 minutes are the target and more is fine. The expert example, the derivations and the transfers stand in closed boxes, every section has a note for skipping it, and the script for own data can wait. The minutes in package.json are honest.",
       "settled": false
     },
     {
@@ -5316,7 +5316,7 @@
       "criterion": "didactic_quality",
       "severity": "serious",
       "finding": "Opening of practice.Rmd and #groups. The learner may choose only the practice and does not know the index. The text asks to say the steps to C 'from memory', never says in words what the concentration index measures, what the curve plots, what the diagonal stands for or what zero means, and then asks on which side of the diagonal the curve will run. 'Concentration curve' appears only in code comments and alt text much later. The wish that the practice can be understood without the other parts is not met, and G2 cannot be reached on this route. Solve it with a short opening box: the curve in one sentence, C as twice the area, sign, zero and the three steps (rank, weighted average, divide by mean); make the recall request conditional on having read the explainer.",
-      "resolution": "",
+      "resolution": "See \"The method in short\" at the start: it says in words what the index measures, what the curve plots, what the diagonal stands for, and what the sign means. The question on the side of the diagonal follows after it.",
       "settled": false
     },
     {
@@ -5326,7 +5326,7 @@
       "criterion": "alignment",
       "severity": "minor",
       "finding": "Skip notes exist only at #calculation, #relative and, in the practice, at 'Reading data.table'. The learner asked for optional skips depending on the level. Somebody who knows the concentration curve, the reading of signs or the versions E and W finds no note at #idea, #reading, #binary, #versions, #views, #choosing or #slope-index. Add a one-line note with a test ('Skip this section if you can ...') to each section that a learner may already know.",
-      "resolution": "",
+      "resolution": "Every section of the explainer except the last has a note with an ability that can be tested in seconds. The first section has one as well, because the introduction before it holds the example.",
       "settled": false
     },
     {
@@ -5336,7 +5336,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "case.md, answer to the first check in #screening: 'This is experiment 1 of the toy example'. Experiment 1 compares countries with the same gap of 20 points and therefore equal E and GC. France and Romania have gaps of 14 and 4 points and differ in the absolute index, so a learner may think the absolute view ties them too, and one who skipped the toy does not know what is meant. Say 'the ranking turns round as in experiment 1, although here the gaps in points differ', or drop the sentence.",
-      "resolution": "",
+      "resolution": "The answer says that the ranking turns round as in experiment 1, that the gaps in points differ here as well, and gives them: 14 and 4 points.",
       "settled": false
     },
     {
@@ -5346,7 +5346,7 @@
       "criterion": "self_regulation",
       "severity": "minor",
       "finding": "Q18 refers back to explainer#summary, which only says to give the interval of a difference. Why two overlapping intervals do not settle the question is taught only in the practice (#intervals), which by default comes after the quiz. A learner who fails Q18 has nowhere to learn the point. Add two sentences on this to #summary or to the case (which argues from non-overlapping intervals in #specialists), or point the review link to the practice.",
-      "resolution": "",
+      "resolution": "The last section of the explainer, to which Q18 links, says it with a source: intervals that stay apart show a difference, and two that overlap a little do not rule one out.",
       "settled": false
     },
     {
@@ -5356,7 +5356,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Q13, option 'Only equal shares, such as 32 per cent in every group'. The stem asks which shares fit a result of 0.00, and 32 per cent everywhere does fit; the option is wrong only because of the word 'Only', which tests careful reading more than the idea of zero. A learner in a second language is likely to trip. Ask instead which statement about the groups is right, or replace the option by shares that do not give zero and keep the point in the feedback.",
-      "resolution": "",
+      "resolution": "The option is gone. The four options are now four sets of shares, and only one gives zero. That equal shares do so as well stands in the feedback.",
       "settled": false
     },
     {
@@ -5366,7 +5366,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Q3, hint 3 states the five shares and the weights and says that no average and no division are needed, so only five multiplications remain and the reading of the curve, which the question tests (G2), is done for the learner. Stop the hint after 'multiply each step by its weight' or ask the learner to read off the steps themselves.",
-      "resolution": "",
+      "resolution": "The hints lead from the side of the curve to its rises and to the weights. The learner reads off the five rises.",
       "settled": false
     },
     {
@@ -5376,7 +5376,7 @@
       "criterion": "teaching_practice",
       "severity": "minor",
       "finding": "#own-data is a script of about 150 lines with a function defined inside calls, a for loop over groups, several if branches and stopifnot checks. The learner asked for flat scripts that run from top to bottom and are comfortable to learn from. Comments are good, but the block reads as a tool. Split it into several steps with a sentence before each, or write the common case flat and move the variants to comments.",
-      "resolution": "",
+      "resolution": "The script has six numbered parts. The first two say what to change, the others run as they are, and the text before the script lists them. One function stays, because the jackknife has to repeat the calculation, and its lines are those of the step on the intervals.",
       "settled": false
     },
     {
@@ -5386,7 +5386,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "#own-data plot: fig.alt says 'One concentration curve per group and a thin grey diagonal' and gives no message. On the supplied file both curves run above the diagonal and lie close together. A learner using a screen reader gets no result from the picture. Print a sentence after the plot that states per group on which side the curve runs and whether it crosses, computed from ranks.",
-      "resolution": "",
+      "resolution": "The script prints a table before the plot. It says for each group whether the curve runs above or below the diagonal or crosses it, calculated from the ranks. fig.alt points to this table.",
       "settled": false
     },
     {
@@ -5396,7 +5396,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "sheet.md, 'Typical mistakes' and 'Reading the result'. Two points that the parts teach and that a returning reader needs are missing: judging a difference between groups by two overlapping intervals instead of its own interval (practice, Q18; the neighbour sheet on the slope index lists it), and comparing indices only with the same ranking variable and the same groups (#choosing). Add both as one line each.",
-      "resolution": "",
+      "resolution": "Both points stand under \"Typical mistakes\", each with a statement and its source.",
       "settled": false
     },
     {
@@ -5406,7 +5406,7 @@
       "criterion": "tutoring",
       "severity": "minor",
       "finding": "tutor.md, first misunderstanding ('a difference between rich and poor'). The suggested shares 20, 35, 30, 55 and 60 have the same poorest and richest fifth, and the same C, as the first country, so they show that the middle groups can change and do not show that C differs from the gap. Use an example with another gap and the same C, for example 25, 25, 35, 55 and 60 per cent (gap 35 points, C 0.200).",
-      "resolution": "",
+      "resolution": "The briefing uses 25, 25, 35, 55 and 60 per cent: a gap of 35 points and C 0.200.",
       "settled": false
     },
     {
@@ -5416,7 +5416,7 @@
       "criterion": "focus",
       "severity": "minor",
       "finding": "package.json states 33, 21, 22 and 23 minutes (99 against a target of 60) and 70 for the practice (target 30), with the optional boxes on top. The learner accepts more if every part serves a goal. The recalculation of the index of the other side recurs in the explainer checks, toy experiment 1, case #screening and #next, and Q11, Q14 and Q17, and the Ataguba and transfer passages go beyond G3. Move the latter to an optional box and trim one of the repeats.",
-      "resolution": "",
+      "resolution": "The user accepts more than 60 and 30 minutes. The passage on Ataguba and the one on transfers are closed boxes now. The other side of the outcome returns on purpose at longer distances, because it is the point at which readers go wrong most often.",
       "settled": false
     },
     {
@@ -5426,7 +5426,7 @@
       "criterion": "alignment",
       "severity": "minor",
       "finding": "package.json, prerequisites. They do not name variance, which #slope-index uses to link C and the SII, or standard error, which the practice uses in #intervals and the own-data step, although the learner was promised that the prerequisites name everything else that is needed. Add one-line explanations of both.",
-      "resolution": "",
+      "resolution": "Variance and covariance have one entry, and standard error and interval another. Both say in a line what they mean.",
       "settled": false
     },
     {
@@ -5436,7 +5436,7 @@
       "criterion": "code_transparency",
       "severity": "serious",
       "finding": "In R, last comment: 'put these lines into a function f(w, data)'. Whoever follows this word by word gets wrong intervals, and so do most ways of filling the gap: five of the six that I tried fail. In the data of the practice, C is −0.232 with a standard error of 0.0158 and an interval from −0.264 to −0.200. If the lines stay as they are, or with dt <- data, or with dt <- data.table(data, weight = w) while the table already has a column weight, each set of weights gives the same result: the standard error is 0 and the interval runs from −0.232 to −0.232, without a warning. If the learner writes w for weight in the first line, data.table takes the whole vector w in every income group: C becomes −0.169 with an interval from −0.171 to −0.168, and R only warns about lengths. The sheet is meant for use months later, and this comment is its only way to an interval. Solution, tested: f <- function(w, data) { dt <- data.table(outcome = data$outcome, income = data$income, weight = w), then the lines with versions as the last one, }. This is the pattern of the practice and gives its values.",
-      "resolution": "",
+      "resolution": "The function now receives its weights as an argument, and the lines define the design and the replicate weights. In the data of the practice they give C −0.232 with −0.264 to −0.200. sheet_test.R checks the intervals.",
       "settled": false
     },
     {
@@ -5446,7 +5446,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "In R, last comment: confint() is named without its argument df. It then uses the normal distribution and gives −0.263 to −0.202 for C, while the practice gives −0.264 to −0.200 with df = degf(design). With 33 degrees of freedom the gap is small. With 10, the right interval is 14 per cent wider than the one of the sheet. Solution: write confint(..., df = degf(design)), as in the practice.",
-      "resolution": "",
+      "resolution": "confint() has df = degf(design) in both places.",
       "settled": false
     },
     {
@@ -5456,7 +5456,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "Another method: 'Many reports rank from the top there' links to C82. This statement names one study that begins at the top (KiGGS) and two texts of WHO that begin at the bottom, so it does not support a quantity. A learner would take the top as the rule. tutor.md says the same under 'C and the slope index contradict each other'. Solution: write 'Some reports' in both places, or add a source for 'many'.",
-      "resolution": "",
+      "resolution": "Both places say \"some reports\", and C82 names KiGGS on one side and the two texts of WHO on the other.",
       "settled": false
     },
     {
@@ -5466,7 +5466,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "In R: three tables that the first comment excludes give a wrong number without a message. A row with an unknown income counts as the poorest group (first country with one unknown income: C 0.180). A ranking in words is sorted by the alphabet (education table of the explainer: 0.146 in place of −0.223). An outcome in per cent gives 0.205 for the others, 32 for E and −0.005 for W. After months, a check is safer than a comment, and the sheet on the slope index has one. Solution: a line such as stopifnot(!anyNA(dt), !is.character(dt$income)) before steps, and dt$outcome <= 1 for yes/no outcomes.",
-      "resolution": "",
+      "resolution": "stopifnot() ends the lines if a value is missing, the ranking is not a number, or the outcome lies outside of 0 to 1.",
       "settled": false
     },
     {
@@ -5476,7 +5476,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "Section Germany and the Netherlands: 'The groups have the same size, so no weights are needed', and again in the first hint of the task. The learner's own file contradicts this. With equal groups, the average of the five shares could differ from the published total by 0.1 at most because of rounding. It is 0.24 higher in Austria (8.54 and 8.3), 0.18 in France, and 0.12 in Czechia and in Sweden. The task asks the learner to compare mean with total, and nothing explains what they then see. A likely reason: Eurostat cuts all members of private households into fifths, children included, and asks people aged 16 or older about their health. For Germany and the Netherlands the average fits, and their order holds in each view. Solution: write that the groups have about the same size, give the reason, and name a difference of up to 0.24 points as expected.",
-      "resolution": "",
+      "resolution": "The text says that the groups have about the same size, that the average of the shares lies up to 0.24 points above the total in some countries, and why this is likely. The task compares both.",
       "settled": false
     },
     {
@@ -5486,7 +5486,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "Section Germany and the Netherlands, answer to the check: 'a country with more older people has more people in bad health'. C83 and its source say that such a country can have fewer people in good health. As a rule, the sentence is wrong, and the learner's own table shows it: Italy has the highest share of people aged 65 or older in the EU and the lowest total of the nine countries (5.8 per cent). Solution: keep the condition, for example 'older people report poorer health, so a part of the difference between two countries can come from age'.",
-      "resolution": "",
+      "resolution": "The answer uses the condition of the source: older people report poorer health, so a part of the difference can come from age.",
       "settled": false
     },
     {
@@ -5496,7 +5496,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "Section How certain is the index?: 'The sample contains 62 areas' has no source and is not literally right. What follows is from my own knowledge of the survey, because I could not open its pages in this round. The codebooks of S13 call the two variables masked pseudo-stratum and pseudo-PSU: NCHS forms these units from the sampled places in order to protect the participants. The survey visits 15 counties a year, so 60 places in four years. The file holds 31 units per round, as I counted. The calculation is right. A learner who takes the sentence into a paper would report a wrong number of places. Solution: 'The file contains 62 units that stand for the sampled areas', with a statement that links to the codebook, and the same wording for cluster in data.json.",
-      "resolution": "",
+      "resolution": "The text calls them 62 masked units that stand for the sampled areas and protect the participants. The new statement C88 rests on the Sample Design Module of the survey.",
       "settled": false
     },
     {
@@ -5506,7 +5506,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "Section How certain is the index?, step intervals: the line all_adults prints the standard errors 0.02, 0.00 and 0.01. The cause is options(digits = 4) from the first step. The values are 0.0158, 0.0046 and 0.0141. The text has just announced the standard error, and the learner meets a 0.00 next to an interval from 0.049 to 0.068. Solution, tested: cbind(estimate = coef(all_adults), SE = SE(all_adults)) shows the values with four digits.",
-      "resolution": "",
+      "resolution": "The column with the standard errors is gone, and the output shows the estimate with its interval.",
       "settled": false
     },
     {
@@ -5516,7 +5516,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "Section Germany and the Netherlands, possible answer: it speaks of 'the people in Germany', and the shares describe people aged 16 or older in private households. The report on women and men in the same practice names its population, so this model falls behind it. Two points are missing among the things that stay open: people in institutions such as nursing homes are outside this survey, and nothing is adjusted for age. Solution: name the population in the first sentence of the answer, and add both points.",
-      "resolution": "",
+      "resolution": "The answer names people aged 16 or older in private households. The text adds that people in institutions are missing and that nothing is adjusted for age.",
       "settled": false
     },
     {
@@ -5526,7 +5526,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "C82, behind the box 'The two can start at opposite ends': the place for S24 is 'section 2.2, info box'. The info box on both indices stands in section 2.3, Statistical methods, on p. 20. Section 2.2 describes the indicators. The content is right (0 for the highest and 1 for the lowest status). A learner who looks it up searches in the wrong section. Solution: 'section 2.3, info box, p. 20'.",
-      "resolution": "",
+      "resolution": "The place reads \"info box on both indices, between sections 2.2 and 2.3\". The box stands on the page break between both sections, and two reviewers had read it differently.",
       "settled": false
     },
     {
@@ -5536,7 +5536,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "Section on the slope index: 'C is twice the variance of the ranks times the SII divided by the mean' holds if the slope index comes from a straight line that is fitted with the sizes of the groups. The next box names WHO, and WHO takes the slope index from a model with a curve (S8, section 3.2.1, logit link). With the values of S8 for births in Indonesia in 1997 (72.9 points, mean 51.0), the formula gives at most 22.9, and S8 reports 25.3. For 2017 it gives 5.5, and S8 reports 4.7. A learner who tries the rule on such a report would look for an own mistake. Solution: add 'for a straight line', and half a sentence that many models use a curve.",
-      "resolution": "",
+      "resolution": "The sentence is limited to the slope index of the straight line, and the next one says that reports with a curve do not follow the rule exactly.",
       "settled": false
     },
     {
@@ -5546,7 +5546,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "Q18: the key says that the interval of the difference decides, and the explanation that two intervals can overlap although the difference is clear. The linked statements C12 and C50 do not contain this. The package has its own example in C56 and C85, where the intervals of E for men and women overlap and the interval of the difference leaves out zero. Solution: link Q18 to C56 and C85, and add a statement with a source for the general rule.",
-      "resolution": "",
+      "resolution": "Q18 links to C56 and to the new statement C87 on overlapping intervals, with an open article as its source.",
       "settled": false
     },
     {
@@ -5556,7 +5556,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "tutor.md, R practice, 'Own data': the entry describes the script of version 1.3.0. It names a weight that was deleted 'in one of the two lines only', and the new script has one line for the weight, which takes NULL. It says that C is NaN if nobody in a group has the outcome, and that W is NA if everybody has it. The new script stops in both cases with a message of its own (I ran both). The tutor would look for a cause that cannot occur and announce results that the learner never sees. Solution: list the five messages of the script and say for each what to change.",
-      "resolution": "",
+      "resolution": "The entry describes the script of this version: what it accepts as NULL, and the messages with which it stops.",
       "settled": false
     },
     {
@@ -5566,7 +5566,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "tutor.md, R practice, 'Germany and the Netherlands': the sentence that bad health is almost twice as frequent in Germany links to C86. This statement holds C and the slope index of Germany only. The shares of both countries, 10.9 and 6.0 per cent, stand in C80. Solution: link to C80.",
-      "resolution": "",
+      "resolution": "The sentence links to C80.",
       "settled": false
     },
     {
@@ -5576,7 +5576,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "sources.json, S21: the reference carries the year 2022, while the package uses values for 2024 from the update of 16 December 2026, read on 26 December 2026. A learner who copies the reference would cite data from 2024 with a source from 2022. For S15, a page without a date, the package gives the year of the visit. Solution: do the same here, with the date of the update.",
-      "resolution": "",
+      "resolution": "S21 carries the year 2026, the year of the update that was read.",
       "settled": false
     }
   ]

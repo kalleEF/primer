@@ -65,4 +65,4 @@ We applied the published model to all patients of one year. We report discrimina
 
 ## References
 
-S2 S3 S4 S10
+S2 S4 S10

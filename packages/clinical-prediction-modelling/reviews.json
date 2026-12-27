@@ -2096,7 +2096,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "The learner asked that the practice calculates every estimate with its interval, and the interval of a difference where the method compares. For the net benefit this is not so: the steps 'Use' and 'Task: the corrected risks' give 48, 51 and -55 as points only, the interval of the gain (1.7 to 5.5) appears only as ready code in solutions.R and as a number in the explanation, and the script for own data prints net benefits without any interval, while the model text of the sheet and the explainer stress that all numbers are uncertain. Add two lines to the task (mean of the difference per person and its standard error, or a bootstrap) with a check, and the same lines to the own-data script.",
-      "resolution": "",
+      "resolution": "The step \"Use\" calculates the net benefit with its interval from what a visit brings for each person. The task on the corrected risks asks for the interval of the gain, 3.6 (1.7 to 5.5), with a check. The script for own data prints an interval for each strategy and for the model compared with everyone.",
       "settled": false
     },
     {
@@ -2106,7 +2106,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Check after 'from Rotterdam to Germany', model answer: with O/E 0.92 (0.80 to 1.04) 'the model may expect up to a fifth too many events, and nobody can exclude it'. At O/E 0.80 the expected number is 1/0.80 = 1.25 times the observed one, so it is up to a quarter too many; a fifth is the share of expected events that do not occur. The closing clause is also hard to parse. Write 'the data are compatible with a model that expects a quarter more events than occur (O/E 0.80)'.",
-      "resolution": "",
+      "resolution": "The answer calculates it: 1 / 0.80 = 1.25 times as many events as occur, a quarter too many.",
       "settled": false
     },
     {
@@ -2116,7 +2116,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "'Task: from Rotterdam to Germany' asks me to predict which of order, average and spread will suffer most. Neither the check answer nor the task explanation says which it was. I predicted the average and had to judge that myself from 0.72, 0.92 and 1.07. Add one sentence that answers the prediction, including that all three differences are within chance.",
-      "resolution": "",
+      "resolution": "The question asks which of the three has suffered most. The answer says that the average has moved furthest and that chance can explain all three differences, because each interval contains the value without a change.",
       "settled": false
     },
     {
@@ -2126,7 +2126,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Order: discrimination' says that C equals 'the AUC, the area under the ROC curve'. The ROC curve is neither explained nor among the prerequisites, and Q10 and the sheet use AUC. Add half a sentence, for example that the curve plots the share of true positives against the share of false positives over all thresholds.",
-      "resolution": "",
+      "resolution": "A sentence explains the curve: for every threshold, the share of people with the outcome who are found, and the share of the others who are selected by mistake.",
       "settled": false
     },
     {
@@ -2136,7 +2136,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "In 'Order: discrimination' the box 'Five patients' works all six pairs for the reader, and the section asks nothing. It is the first new quantity of the package, and I first calculate it myself in Q3. Let the learner count the pairs before the result is shown, for example as a check with the answer folded away.",
-      "resolution": "",
+      "resolution": "The five patients are a check question now, with the six pairs in the answer.",
       "settled": false
     },
     {
@@ -2146,7 +2146,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "Both skip notes test one calculation only. 'Order' also teaches that no fixed value makes C good and that C depends on how alike people are (needed in Q13); 'Use' also introduces the decision curve and that thresholds are fixed before the analysis (needed in Q9). A learner who passes the two conditions may miss these. Extend each note by the second ability, or move these paragraphs outside the skipped parts.",
-      "resolution": "",
+      "resolution": "The note on the order also asks why no fixed value makes C good. The note on the use asks how thresholds are chosen and why a model in use can seem to overestimate.",
       "settled": false
     },
     {
@@ -2156,7 +2156,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Use': 'In women, it was two more cases than without any formula' leaves open what 'it' is (the net benefit of QRISK2, per 1,000) and reads at first as a comparison with Framingham. 'A case is found if this person is offered a statin' is also unclear. Write 'In women, the net benefit of QRISK2 was 2 per 1,000 higher than with no formula at all' and 'A case counts as found if ...'.",
-      "resolution": "",
+      "resolution": "The sentence names it: the net benefit of QRISK2 was 2 per 1,000 higher than with no formula at all.",
       "settled": false
     },
     {
@@ -2166,7 +2166,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "Second check under 'Size': the question where the points of Framingham and QRISK2 lie is answered word for word by the paragraph above it (5 points too much; highest tenth), and Figure 1 is not in the package, so nothing has to be read from a plot although goal G2 names this. Show a small sketch of the two curves and ask before the text gives the finding.",
-      "resolution": "",
+      "resolution": "The question now asks for a sketch of the calibration plot for men, whether the average or the spread is wrong, which update helps, and whether the same would help for women. The answer sends the reader to the figure of the open article.",
       "settled": false
     },
     {
@@ -2176,7 +2176,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Q12 asks 'Calculate O/E' and nowhere in the question says that this is observed divided by expected outcomes. A learner who starts with the quiz, as the app allows, cannot know the order of the fraction. Write 'the ratio of observed to expected outcomes (O/E)'.",
-      "resolution": "",
+      "resolution": "The question calls it the ratio of observed to expected outcomes (O/E).",
       "settled": false
     },
     {
@@ -2186,7 +2186,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Reading the result' explains C, O/E, the slope and net benefit but not the calibration plot (observed against predicted, points on the diagonal are right, below it the risks are too high), and 'In R' draws none. Goal G2 includes reading it, and after three months this is what I would look up. Add one sentence and, if room, two plot lines.",
-      "resolution": "",
+      "resolution": "\"Reading the result\" says what points below the diagonal mean, and the lines for R draw the plot.",
       "settled": false
     },
     {
@@ -2196,7 +2196,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Experiment 4 'A cheap message' replaces the call by a text message, but the figure still says 'called from 4%', 'Called by the model' and 'unneeded calls' (read in the code of drawFigure). Either use neutral words such as 'selected' in the figure or add 'calls now stand for messages' to the task.",
-      "resolution": "",
+      "resolution": "The experiment says that \"called\" in the figure now stands for \"gets a message\".",
       "settled": false
     },
     {
@@ -2206,7 +2206,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Germany task, model answer: from the lower limit of O/E, 0.80, it concludes that the model may expect up to a fifth too many events. In the sense of the explainer (O/E 0.5 means twice as many as there are), 0.80 means that the model may expect a quarter more events than occur (1 / 0.80 = 1.25), or that a fifth fewer events occur than expected. A learner who answers 'a quarter' will think they are wrong. Write one of these two forms.",
-      "resolution": "",
+      "resolution": "The answer calculates 1 / 0.80 = 1.25 and says a quarter too many.",
       "settled": false
     },
     {
@@ -2216,7 +2216,7 @@
       "criterion": "alignment",
       "severity": "minor",
       "finding": "Germany task: the comments ask for C, O/E and slope only, while the check asks how certain they are, and the model answer hands out three 95 per cent intervals that only solutions.R calculates. The learner wishes to calculate the estimate and its interval in the practice. Add a fourth line to the comments that asks for the intervals, as in the steps 'Order' and 'Size', with a hint on them.",
-      "resolution": "",
+      "resolution": "The template has a fourth line that asks for the intervals, with a check for the one of O/E and a slip for a wrong standard error.",
       "settled": false
     },
     {
@@ -2226,7 +2226,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "The introduction of the toy says to stop after this example if the session is split, while the changed open point of package.json puts the break before the quiz, after the real-world example. The learner gets two different pieces of advice. Use one place in both.",
-      "resolution": "",
+      "resolution": "The toy gives no advice on a break any more. The introduction of the practice and the open points name the same place.",
       "settled": false
     },
     {
@@ -2236,7 +2236,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "The skip note of #use asks only for the weight of an unneeded treatment and a comparison with treating everybody. The section also teaches that thresholds are chosen before the analysis (tested in Q9), decision curves, and that successful calls make a model seem wrong. A learner who passes the note misses these. Add them to the condition, for example: 'and can say how thresholds are chosen and why a model in use may seem to overestimate'.",
-      "resolution": "",
+      "resolution": "The note asks for the net benefit at 20 per cent, the choice of thresholds, and why a model in use can seem to overestimate.",
       "settled": false
     },
     {
@@ -2246,7 +2246,7 @@
       "criterion": "correctness",
       "severity": "serious",
       "finding": "tasks.json, explanation of the task on Germany, second paragraph: 'With nodes and receptors as they are, C falls to 0.69 and the slope to 0.90, because one more node counts more for a woman with one than for a woman with twenty.' The reason is wrong. I changed one predictor at a time. Nodes as they are and receptors as logarithm: C 0.724, slope 1.03, so nothing falls. Receptors as they are and nodes as logarithm: C 0.696, slope 0.95. The loss comes from the receptors (difference in C -0.027, 95% bootstrap interval -0.039 to -0.014; for the nodes 0.001, -0.014 to 0.017). The learner cannot notice this and takes away the wrong predictor. Solution: name the receptors, for example: 'because ten units more say much for a woman with none and nothing for a woman with 500: of the Dutch women without receptors, 45 per cent had an event, of those with 100 to 300, 23 per cent, and of those with 300 to 600, 22 per cent.' If the nodes stay in the text, add that their logarithm changes nothing in Germany.",
-      "resolution": "",
+      "resolution": "The explanation names the receptors as the reason and shows it with the Dutch women: 45 per cent had an event without any receptors, 30, 23 and 21 per cent in the three groups above. The last lines of the solution print these numbers.",
       "settled": false
     },
     {
@@ -2256,7 +2256,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "practice.Rmd, answer below the task on Germany: 'the model may expect up to a fifth too many events'. The lower limit of O/E is 0.80, so the model may expect 1 / 0.80 = 1.24 times as many events as occur, almost a quarter too many. The explainer reads O/E in this way (0.5 means twice as many), and a learner who does the same here finds another number than the answer. A fifth is the share of the expected events that would not occur. Solution: 'up to a quarter too many events', and say how the number follows from 0.80.",
-      "resolution": "",
+      "resolution": "See the calculation in the answer: 1 / 0.80 = 1.25, a quarter too many.",
       "settled": false
     },
     {
@@ -2266,7 +2266,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "tasks.json, feedback for a C of 0.277 in Germany: 'Outcome and risk have changed places, or 0 and 1 are exchanged.' The first cause cannot give this number. concordance(risk ~ event) gives 0.587, and 0.277 is 1 minus C, so only exchanged outcomes or an order from high to low lead to it. The tutor explains the difference correctly for the first task (0.57 and below 0.5). As it stands, a learner with 0.277 looks at the formula first, and a learner with 0.587 gets no feedback at all. Solution: two entries, 0.586947 for the exchanged places and 0.277087 for exchanged 0 and 1.",
-      "resolution": "",
+      "resolution": "0.277 now asks whether 1 is the code for an event. The exchange of outcome and risk is a slip of its own, 0.587, with its own feedback.",
       "settled": false
     },
     {
@@ -2276,7 +2276,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "practice.Rmd, answer below the task on Germany, and tutor.md, 'From Rotterdam to Germany': the women were 'treated around 1985'. The Dutch women were operated on from 1978 to 1993, half of them in 1988 or later and a third from 1990 on, and the German trial ran from 1984 to 1989 (data.json and C60 say so). Solution: 'treated between 1978 and 1993', which supports the argument just as well.",
-      "resolution": "",
+      "resolution": "Both places say that the women were treated between 1978 and 1993, which covers the Dutch operations and the German trial.",
       "settled": false
     },
     {
@@ -2286,7 +2286,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "practice.Rmd, task on Germany: the question below the task asks how certain the three numbers are, and the answer gives their 95 per cent intervals, but the task asks for the three estimates only. The intervals appear in the solution, which a learner who solves the task does not have to open. The learner wishes to calculate the interval of every estimate. Solution: add a fourth step, 'the 95 per cent intervals, as in the steps Order and Size'. It would also help to say in which direction the 63 missing women move the result: with a survival curve for all 686, O/E is 0.88 instead of 0.92.",
-      "resolution": "",
+      "resolution": "The task asks for the three intervals, with a hint on O/E. The solution calculates all of them.",
       "settled": false
     },
     {
@@ -2296,7 +2296,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "package.json, open point on Rotterdam and Germany: '26.5 per cent of the German women in the file'. The file holds 686 women, and 165 of them have an event, 24.1 per cent. 26.5 per cent is the share among the 623 women with a known outcome. A learner who checks the number in the file finds another one. Solution: 'of the German women with a known outcome'.",
-      "resolution": "",
+      "resolution": "The point speaks of the German women with a known outcome.",
       "settled": false
     },
     {
@@ -2306,7 +2306,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "second_route.R: the comment at the top says that the end of the file shows how the two data files were made. There are four files now, and the end shows the two American ones only. The way to event (return of the cancer or death within 730.5 days, empty if the observation ended earlier) stands in words in data.json, from which I could rebuild it, but not as code. Solution: add the four or five lines for rotterdam and gbsg, or correct the comment and point to data.json.",
-      "resolution": "",
+      "resolution": "The comment names the data files, and the end of the file has a section for the two American files and one for the Dutch and the German one. The second one was run and gives the same tables.",
       "settled": false
     },
     {
@@ -2316,7 +2316,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "tutor.md, 'Limits': 'The risks of the practice describe people in the United States around 1990 and 2000.' Since this version, the practice also has risks for Dutch and German women with breast cancer, and for these the advice against a personal risk matters most. The list of objects under 'R practice' lacks rotterdam, germany and rotterdam_model as well. Solution: one sentence in each place.",
-      "resolution": "",
+      "resolution": "The limits also name the Dutch and German women and say that nobody with breast cancer should calculate a personal risk with these models.",
       "settled": false
     },
     {
@@ -2326,7 +2326,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "sources.json, S26: the package survival is cited with the year 2001 and without a version, although the help pages of version 3.5-8 were read. S20 cites the same package as 'version 3.5-8' of 2024. A learner who copies the reference gets two years for one package. Solution: the same year and version in both, and the year of the first release only as a remark.",
-      "resolution": "",
+      "resolution": "Both entries carry the year 2024 and the version 3.5-8.",
       "settled": false
     }
   ]

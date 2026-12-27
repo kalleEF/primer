@@ -2076,7 +2076,7 @@
       "criterion": "clarity",
       "severity": "serious",
       "finding": "Field 'In R': the comment 'both models: + age, or year * rank' (new in this version, also 'year × rank' under 'Typical mistakes') cannot be followed safely. The lines compute one rank over all rows and are marked 'one year only'; nothing says that each year needs ranks among its own people, and coef(line)[[\"rank\"]] then returns only the first year's slope, not the difference. With pooled ranks the answer changes silently: for the two generations of the toy (same shares, sizes 10/20/30/40 against 40/30/20/10) the line ratios are 3.12 and 6.14 with own ranks but 5.0 and 5.0 with one pooled ranking, and the log-scale ratio of the indices is 1.44 against 1.22. On the NHANES age groups it is 0.81 against 0.91. Solve it by adding the lines of the own-data script (rank with by = year, outcome ~ year * own_rank, read the last coefficient), or by replacing the comment with 'for two years, rank within each year: see the script for your own data'. The explainer's 'put both years into one model' would also gain the words 'with ranks calculated within each year'.",
-      "resolution": "",
+      "resolution": "The sheet has a column year. Sizes and ranks are calculated within each year, the single models use the latest year, and the last lines give the change of the slope index with its interval. sheet_test.R runs them with two years.",
       "settled": false
     },
     {
@@ -2086,7 +2086,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Field 'In R', last call: sapply(list(line, curve_model, logistic), predict, ...) prints columns [,1] to [,3] and rows 1 and 2 (I ran it). Months later nobody knows which column is which model or that row 1 is the top. Name the list (list(line = line, log = curve_model, logistic = logistic)) and say in the comment that row 1 is the top and row 2 the bottom.",
-      "resolution": "",
+      "resolution": "Each model has a line of its own that names what it prints: top, SII or RII, and the interval. A comment says that 1 is the top and 2 the bottom for the logistic model.",
       "settled": false
     },
     {
@@ -2096,7 +2096,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The skip note of 'Reading a trend' ('if you can explain how the slope index can fall while the relative index rises') covers only the first half of the section. The section also introduces the interaction of year and rank, which goal G4 names and quiz Q17 tests. A learner who skips on this condition has not seen it. Add to the note 'and say what the product of year and rank tells on each scale', or move the paragraph on chance outside the skipped part.",
-      "resolution": "",
+      "resolution": "The note asks for both: how the two indices can move in opposite directions, and what the product of year and rank says in a linear model and on a log scale.",
       "settled": false
     },
     {
@@ -2106,7 +2106,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The prerequisites name a regression line, odds ratios and log scales, but not regression with several variables, product (interaction) terms or Poisson regression. Quiz Q17 and the practice step 'Is the difference real?' rest on them, and the explainer gives the interaction one short paragraph. Add a prerequisite entry for a product term in a regression, or explain it with a two-line worked example (two lines, four coefficients) as tutor.md suggests.",
-      "resolution": "",
+      "resolution": "One entry of the prerequisites explains a regression with several variables and what the product of two variables does. The explainer adds the four coefficients for the two surveys of the example, 8, 32, −5.5 and −4.",
       "settled": false
     },
     {
@@ -2116,7 +2116,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Which model?': the table heads a row 'Log scale (Poisson)' and the text of the practice and quiz relies on it, but what Poisson means here and what robust standard errors are is explained only in the closed box below. Add half a sentence at the table, for example 'a Poisson regression, used here only because it draws a curve on a log scale'.",
-      "resolution": "",
+      "resolution": "The paragraph below the table says that the log scale comes from a Poisson regression, which only serves to draw a curve with equal ratios here. The box explains the rest.",
       "settled": false
     },
     {
@@ -2126,7 +2126,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'The slope index' says that the box on the slope by hand is needed in the quiz and the practice, yet it is closed and the open points say that the closed boxes come on top and can wait. A learner who saves time will leave it shut and meet the formula first in Q3. Either open this calculation or except it in the open points.",
-      "resolution": "",
+      "resolution": "The calculation by hand stands in the open text as an example with its table, followed by a check question. Only two remarks on it are left in a closed box.",
       "settled": false
     },
     {
@@ -2136,7 +2136,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Its sister, the concentration index': C = -0.28 is given without saying what the number means: no range, no value for equality beyond the sign, no sentence as for the SII. A learner new to C cannot tell whether 0.28 is large. Add that C lies between -1 and 1, that 0 means no concentration, and one plain reading.",
-      "resolution": "",
+      "resolution": "The text says that C lies between −1 and 1 and that 0 means no inequality, with a statement and a source, and it gives the reading in a sentence.",
       "settled": false
     },
     {
@@ -2146,7 +2146,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Q10 and Q15 print the slope index as 0.06, 0.07, 0.30 and 0.41 without a unit, while explainer, toy and the other questions use percentage points. Someone who starts with the quiz may read 0.30 as 0.3 points. Write '30 percentage points' or add 'as a proportion: 0.30 stands for 30 points'.",
-      "resolution": "",
+      "resolution": "Q10 gives 6 and 7 percentage points, Q15 gives 30 and 41 points.",
       "settled": false
     },
     {
@@ -2156,7 +2156,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Third task, explanation: 'the younger adults never have the larger ratio: 8.7 against 9.0 with their own sizes, and 3.4 against 5.4 with those of the older adults'. 'Their own' means the younger adults' sizes, but reads at first as each group's own sizes, which would contradict 8.7 against 5.4 in the step before. Write 'with the sizes of the younger adults'.",
-      "resolution": "",
+      "resolution": "The explanation names whose sizes are taken in both comparisons.",
       "settled": false
     },
     {
@@ -2166,7 +2166,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Step intervals-by-age prints two blocks that are both headed 'RII 2.5 % 97.5 %'. Only the order of the code says which age group is which. Label them, for example with rbind(`25 to 44` = ..., `65 and older` = ...).",
-      "resolution": "",
+      "resolution": "The step prints one table with two rows, named by age group.",
       "settled": false
     },
     {
@@ -2176,7 +2176,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Task 'logistic' opens with 'for coverage between 0 and 100 per cent'. Coverage of what is not said (the explainer says health services). A learner who starts with the practice cannot connect it with smoking. Say 'for the coverage of health services, such as vaccination, which can lie anywhere between 0 and 100 per cent'.",
-      "resolution": "",
+      "resolution": "The sentence speaks of the coverage of health services, such as vaccination.",
       "settled": false
     },
     {
@@ -2186,7 +2186,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "#slope: the calculation of the slope for groups that do not lie on a line, with its worked table, is in the box 'The slope by hand'. It is the core of goal G1 and the main text says it is needed in the quiz and the practice, yet package.json (open_points) says closed boxes 'can wait' and leaves them out of the 35 minutes. A learner who follows that advice meets Q3 and the practice unprepared, and the stated time is too low. Move the table into the main text with a short check, and keep only the two remarks in the box.",
-      "resolution": "",
+      "resolution": "The calculation is part of the open text now, with a check question of its own, and it counts in the stated minutes.",
       "settled": false
     },
     {
@@ -2196,7 +2196,7 @@
       "criterion": "alignment",
       "severity": "minor",
       "finding": "Skip notes exist only at #rank and #trend and at 'Reading data.table'. The learner asked for optional skips depending on the level. Somebody who knows the slope index, the three ratios or the models finds no note at #slope, #relative, #model, #sizes, #when or #concentration-index. Add a note with a short test to each.",
-      "resolution": "",
+      "resolution": "Every section has a note with a short test, except the opening and \"In short\".",
       "settled": false
     },
     {
@@ -2206,7 +2206,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "#concentration-index: 'It is a relative measure and belongs to the third definition of the RII.' C is 0.28 here, while SII divided by the mean is 18.9 / 10.9 = 1.74. A learner may take C for the third definition and report one as the other. Say that C is that ratio multiplied by twice the variance of the ranks (0.16 here), so it is proportional to it and differs in size.",
-      "resolution": "",
+      "resolution": "The text calls SII divided by the mean the third definition, 1.73 here, and says that C is this number multiplied by twice the variance of the ranks, 0.16.",
       "settled": false
     },
     {
@@ -2216,7 +2216,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "The sister section on the concentration index now stands in the main line between #when and 'In short', which returns to the opening question on the two smoking surveys. The reader leaves the thread for an income example on health and then comes back. Put 'In short' before the sister section, or move the section after it.",
-      "resolution": "",
+      "resolution": "\"In short\" closes the thread of the two surveys. The section on the concentration index follows after it.",
       "settled": false
     },
     {
@@ -2226,7 +2226,7 @@
       "criterion": "teaching_practice",
       "severity": "minor",
       "finding": "#model: 'In two cases, the coefficient b of the rank gives an index directly.' The text never says in words which two or why, and b is not introduced; the learner has to read 'b' and 'e^b' out of the table. Write that b of the linear model is the slope index and e^b of the log model is the relative index, and that the logistic model needs the predictions.",
-      "resolution": "",
+      "resolution": "The text says it in words: in the linear model, b is the SII, on a log scale, e^b is the RII, and the logistic model needs both predicted shares.",
       "settled": false
     },
     {
@@ -2236,7 +2236,7 @@
       "criterion": "teaching_practice",
       "severity": "minor",
       "finding": "#sizes and #when have no check question, although G4 (do the sizes explain a change) and G3 (patterns that are hidden) are taught there. A learner reads them without testing themselves before the quiz. Add one short check to each, for example on which group's growth raises the ratio.",
-      "resolution": "",
+      "resolution": "Both sections have a check question: a third survey with a small highest group, and two regions with the same index and different patterns.",
       "settled": false
     },
     {
@@ -2246,7 +2246,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "#reading, second check: 'the line passes through 10.3 per cent at rank 0.5'. A line through groups passes through the mean there; 10.3 is the share of the medium group and equals the mean only by chance (mean 10.28; in 2003 the mean is 19.8 and the medium group 20.3). Together with 'the medium group lies exactly in the middle', a learner can conclude that the line always goes through the middle group. Write 'through the mean, here 10.3 per cent'.",
-      "resolution": "",
+      "resolution": "The question names the mean of 10.3 per cent and says that the line passes through the mean at rank 0.5. The explainer states the rule and uses it.",
       "settled": false
     },
     {
@@ -2256,7 +2256,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Q11 (quiz.json: decimals 0, tolerance 0.1, slips 11 and 7). The stem does not ask for a whole number. The two errors give 11.25 (9 / 0.8) and 6.75 (9 x 0.75), which lie outside the tolerance of the listed slips unless the app rounds the entry first, which I could not check. Say 'Give a whole number' or list 11.25 and 6.75.",
-      "resolution": "",
+      "resolution": "The question asks for a whole number, and the slips are 11.25 and 6.75.",
       "settled": false
     },
     {
@@ -2266,7 +2266,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Q15: 'name the property of the education groups that enters both indices besides their shares without sport' is a riddle that tests reading of the sentence more than the idea, and the rubric gives a point for saying where the change comes from, which the stem already states. Ask 'What else about the groups must you compare between the years, and why?' and drop or replace the repeated point.",
-      "resolution": "",
+      "resolution": "The question asks what else has to be compared between the two years and why. The rubric gives no point any more for what the question already says.",
       "settled": false
     },
     {
@@ -2276,7 +2276,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Task two-countries, the only one without a template: hint 3 gives the full expression for the slope index and names the call and family for the relative index, so the independent work is largely done. End the hint with 'a weighted regression per country' and leave the code to the solution.",
-      "resolution": "",
+      "resolution": "The last hint names the groups and says that each needs one regression for the line and one for the log scale. It contains no code of the solution.",
       "settled": false
     },
     {
@@ -2286,7 +2286,7 @@
       "criterion": "teaching_practice",
       "severity": "minor",
       "finding": "#own-data is a long script with a large if block, reformulate(), dcast() and several stopifnot checks. The learner asked for flat scripts that are comfortable to learn from. Split it into steps with one sentence each (read, check, table of groups, models, comparison).",
-      "resolution": "",
+      "resolution": "The script has six numbered parts. The first two say what to change, the others run as they are, and the text before the script lists them.",
       "settled": false
     },
     {
@@ -2296,7 +2296,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "#own-data plot: fig.alt names bars, line and curve but gives no result, so a screen reader user learns nothing about the gradient. Print one sentence after the plot with the direction of the gradient and the group that lies furthest from the line, computed from groups.",
-      "resolution": "",
+      "resolution": "The script prints a sentence before the plot, with the direction of the gradient and the group that lies furthest from the line. fig.alt points to it.",
       "settled": false
     },
     {
@@ -2306,7 +2306,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "#slope: 'Two of the three definitions of the relative index' refers to a list that the practice does not contain. A learner who starts with the practice cannot tell what the third one is. Name it in the same sentence: the ratio of both ends in a model on a log scale, which follows below.",
-      "resolution": "",
+      "resolution": "The comment names the third definition as well, the ratio of both ends in a model on a log scale.",
       "settled": false
     },
     {
@@ -2316,7 +2316,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "sheet.md recommends the logistic model for any outcome but the R lines give only its predicted ends, with 'intervals: practice' and 'explainer, box on age' as pointers. Somebody returning months later has to open two other parts. Add the two svycontrast() lines for the intervals.",
-      "resolution": "",
+      "resolution": "The two lines with svycontrast() stand on the sheet, for the SII and the RII of the logistic model.",
       "settled": false
     },
     {
@@ -2326,7 +2326,7 @@
       "criterion": "focus",
       "severity": "minor",
       "finding": "package.json states 35, 21, 17 and 20 minutes (93 against a target of 60) and 75 for the practice (target 30), with boxes and the own-data script on top. The learner accepts more if each part serves a goal; still, the practice could drop the second model comparison of the exchanged group sizes and shorten #small-group.",
-      "resolution": "",
+      "resolution": "The user decided on 26 December that 60 and 30 minutes are the target and more is fine. Both passages carry goals of the package: a small group at the end is the pattern in which readers go wrong, and the exchanged sizes answer G4.",
       "settled": false
     },
     {
@@ -2336,7 +2336,7 @@
       "criterion": "alignment",
       "severity": "minor",
       "finding": "Prerequisites do not name variance (used in the denominator of the slope and in the concentration section), standard error (robust standard errors) or p value (case #limits, Q10), although the learner was promised that they name everything else that is needed. Add one line for each.",
-      "resolution": "",
+      "resolution": "One entry explains variance, standard error, interval and p value in a line each.",
       "settled": false
     },
     {
@@ -2346,7 +2346,7 @@
       "criterion": "tutoring",
       "severity": "minor",
       "finding": "tutor.md, 'A small index means that nobody is far behind' gives the numbers but, unlike most entries, no question that reveals the misunderstanding. Add one, for example: 'The slope index is 7.6 points. How far behind can the lowest group be?'",
-      "resolution": "",
+      "resolution": "The entry begins with the question that you suggest.",
       "settled": false
     },
     {
@@ -2356,7 +2356,7 @@
       "criterion": "code_transparency",
       "severity": "serious",
       "finding": "sheet.md, 'In R', comment behind `line <- svyglm(...)`: 'both models: + age, or year * rank'. A few lines above, the check carries the comment 'one year only'. The two contradict each other, and nothing stops a table with two years. Sizes and ranks are then calculated over both years together, so the product is no longer the difference of the two slope indices. I ran the lines word for word on two years with 20,000 people each (sizes 15, 20, 30, 35 and then 30, 35, 25, 10 per cent; shares 9, 12, 32, 41 and then 5, 11, 30, 41 per cent). The slope index falls from 45.6 to 43.2 points, a change of −2.4 (−5.2 to 0.4). The sheet returns +2.5 (−0.4 to 5.4) without a message, so the trend points the other way. The ratio of the relative indices comes out as 2.14 (1.85 to 2.49) in place of 2.70 (2.32 to 3.15). With the two age groups of the practice it is 0.91 (0.47 to 1.73) in place of 0.81 (0.44 to 1.50). The script for own data gives the right numbers for the same tables. This matters because the sheet is meant for use months later without the practice at hand, and the test of a trend belongs to goal G4. The words 'or year * rank' came in with this version. Solution: write 'two years: script of the practice, my_compare' at this place. Or calculate the ranks per year: `keyby = .(year, group)`, then size and rank with `by = year`, then `on = c(\"year\", \"group\")`. I tested this; the size has to be built with sum(as.numeric(weight)), because whole-number weights are otherwise cut to 0 in a step with `by`. A check that stops the lines if the table holds more than one year would protect the version for one year.",
-      "resolution": "",
+      "resolution": "The lines calculate sizes and ranks within each year and test the change with the product of year and rank. The contradiction between the two comments is gone, and sheet_test.R compares the result with the difference of two separate models.",
       "settled": false
     },
     {
@@ -2366,7 +2366,7 @@
       "criterion": "correctness",
       "severity": "serious",
       "finding": "practice.Rmd, 'Germany and Italy', second check. It asks for which of the seven countries the two files do not fit together well, and the answer names the Netherlands alone (6.2 against 5.7 per cent). The table `countries` that the learner has just built shows nearly the same distance twice more: France 7.65 against 8.1 (−0.45) and Sweden 7.47 against 7.9 (−0.43), next to +0.51 for the Netherlands. Poland (−0.27) and Austria (+0.21) also lie outside what rounding can explain, about 0.1. Only Germany (−0.08) and Italy (+0.08) fit. A learner who names three countries is right, finds one of them in the answer and cannot tell why the others are missing. So the question has more than one defensible answer, and the learner gets a wrong idea of how good the data for France and Sweden are. tutor.md ('two-countries') names the same single country. Solution: name the Netherlands, France and Sweden with their numbers, and say that rounding explains about 0.1 and that Germany and Italy fit within it. Or ask for the country with the largest distance.",
-      "resolution": "",
+      "resolution": "The answer names all countries with their distances: 0.4 to 0.5 points in the Netherlands, France and Sweden, 0.2 to 0.3 in Poland and Austria, and rounding only in Germany and Italy.",
       "settled": false
     },
     {
@@ -2376,7 +2376,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "sheet.md, 'Reading the result': 'give both years the same group sizes'. The version before asked for the sizes of the first year and then of the second. The short form leaves open whose sizes, and it reads as if one set were enough. The practice shows that it is not: with the sizes of the younger adults, the ratio of the two relative indices is 1.01, with those of the older adults 1.34, and its rule is to give both results if the answer depends on the sizes. Explainer and tutor.md say the same. Solution: 'check with the group sizes of the first and of the second year, and give both'.",
-      "resolution": "",
+      "resolution": "The sheet says: calculate with the group sizes of either year, and give both results.",
       "settled": false
     },
     {
@@ -2386,7 +2386,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "case.md, 'Who answered, and how?': the weights adjust for five characteristics 'and for nothing else'. The five are right (C58; S7, section 2.3), but S7 does not say that there is nothing else. The methods paper of the survey names one more step: before the adjustment to the population, the weights correct for the chance that a place and a person in it were selected (KiGGS Wave 2 cross-sectional study, Journal of Health Monitoring 1/2018, section 4, p. 86, https://edoc.rki.de/bitstream/handle/176904/5637/JoHM_01_2018_Cross-sectional_Study_KiGGS-Wave2.pdf). The point that the learner needs is right and should stay: the weights do not repair a selection by soft drinks. Solution: 'They cannot correct for differences within these groups, for example if families who buy many soft drinks took part less often than others with the same education.'",
-      "resolution": "",
+      "resolution": "The sentence says for what the weights adjust and that they cannot correct for differences within these groups. The claim that there is nothing else is gone.",
       "settled": false
     },
     {
@@ -2396,7 +2396,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "explainer.md, 'When to use them': 'Other measures fit in two cases', two groups or groups without an order. The WHO review, a key source of the package, names a third one (S2, section 5). Simple measures suit readers without technical training, and if simple and complex measures lead to the same conclusion, the review advises to report the simple ones. S4 also keeps difference and ratio for such readers. The package cites the same section for C20 and C46, but not this advice. So the closed list goes against its own source, and a learner will report both indices even where the difference and the ratio of the outer groups would do. Solution: a third bullet with a statement of its own, for example 'If the difference and the ratio of the outer groups lead to the same conclusion, or for readers without statistics: these two, with the values of all groups.'",
-      "resolution": "",
+      "resolution": "The section names three cases. The third one is readers without training in statistics, with the condition of the review, as a new statement C65.",
       "settled": false
     },
     {
@@ -2406,7 +2406,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "Statement C59, used in the explainer ('Reading a trend'), the practice ('Is the difference real?'), the sheet and Q17: the place given for S7 is section 2.2, last paragraph. That section ends with the info box on the calculation of both indices. The interaction of social position and survey year stands in section 2.3, Statistical methods, at the end of the first paragraph. The statement itself is right, and so is the place in S12. A learner who follows the link looks in the wrong section. Solution: change the place to 'section 2.3, first paragraph, last sentence'.",
-      "resolution": "",
+      "resolution": "The place is section 2.3, first paragraph.",
       "settled": false
     },
     {
@@ -2416,7 +2416,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "explainer.md, 'Is a change larger than chance?': the coefficient of the product of year and rank is called the difference between the two slope indices. This is true only if the ranks are calculated within each year. With one ranking for both years, the coefficient can even have the other sign, as the test in the finding on the sheet shows. The explainer does not state the condition, and the practice states it for women and for age groups. Solution: add 'with ranks calculated within each year' to the sentence on the model.",
-      "resolution": "",
+      "resolution": "The explainer says that the ranks are calculated within each year, and the step in the practice builds them within each age group.",
       "settled": false
     },
     {
@@ -2426,7 +2426,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "explainer.md, box on age: after svypredmeans() the learner has two averaged shares (7.7 and 37.9 per cent), but no index and no interval. No other place closes the gap: the task with the logistic model has no further variables, and the script for own data gives intervals for line and log scale only. A paper that adjusts a logistic model for age therefore has no interval for its two indices. The tool is already in the practice: svycontrast() works on this result as well, and I get 30.2 points (26.4 to 34.0) and 4.91 (3.99 to 6.05). Solution: two more lines in the box with svycontrast() and the names `0` and `1`, or a sentence that leads to the intervals in the task on the logistic model.",
-      "resolution": "",
+      "resolution": "The box on age gives both indices with their intervals in five lines of R, with svypredmeans() and svycontrast(). They were run with the data of the practice.",
       "settled": false
     },
     {
@@ -2436,7 +2436,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "practice.Rmd and tasks.json, 'What the sizes of the groups do': the rule for reports is to give both results if the answer depends on the sizes, and the model paragraph says that the gap stays more than twice as large with equal sizes. No step shows how to get an interval for a result with exchanged sizes. The tools are there: multiply each sample weight by the target share divided by the own share of the education group, calculate the ranks again, and run the same model. I get differences of −26.0 points (−34.3 to −17.8) with the sizes of the younger and −17.0 (−25.6 to −8.3) with those of the older adults, and ratios of the relative indices of 1.01 (0.49 to 2.10) and 1.34 (0.74 to 2.45). The intervals support the text. Solution: a short worked step, or one sentence that these results come without intervals and how to get them.",
-      "resolution": "",
+      "resolution": "The text says how: multiply each sample weight by the wanted share of the education group divided by its own, and run the models with new ranks.",
       "settled": false
     },
     {
@@ -2446,7 +2446,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "practice.Rmd, 'Germany and Italy', model answer and explanation: missing intervals and culture are named as open points. Two limits that can change the answer are not. First, the result depends on the year. With the same two Eurostat tables, the relative indices of Germany and Italy are 6.3 and 4.7 in 2021, 6.5 and 4.8 in 2022, 5.2 and 10.5 in 2023, 5.2 and 6.4 in 2024, and 4.9 and 8.9 in 2025. So the two countries change places, and 'more than three times as large' in points holds for 2024, while 2025 gives 12.2 against 7.4. Second, the shares are not adjusted for age. The OECD says in its 2026 edition of Health at a Glance: Europe that differences in age structure can play a part; the package cites the edition of 2018. Solution: one sentence on each point, the current edition as source, and the reason for taking 2024 although 2025 is published.",
-      "resolution": "",
+      "resolution": "The task now covers five years. The model answer says that Germany is ahead in points in each of them and that the order of the relative indices changes, and names the small shares at the top as the reason.",
       "settled": false
     },
     {
@@ -2456,7 +2456,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "practice.Rmd, 'The groups first', 'Intervals' and 'A small group at the end': the text says that NCHS asks to define the design with everybody and to select a subgroup afterwards. The design of the practice is built from `adults`, after 26 people without an answer were removed, and from a file that starts at age 25. A learner who copies this order for data with many gaps can lose sampled areas and get intervals that are too narrow. Here nothing is lost: all 62 areas in 29 strata remain, and the script for own data, which keeps everybody, gives the same interval (24.4 to 31.8). Solution: one sentence that says this, or a design from `people` and subset() from the start.",
-      "resolution": "",
+      "resolution": "The text says that the rule also holds for the 26 people without an answer, that no sampled area is lost here, and that the script for own data keeps everybody.",
       "settled": false
     },
     {
@@ -2466,7 +2466,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "practice.Rmd, 'Your own data', `my_compare` with two years: if both surveys number their strata from 1, svydesign() treats stratum 1 of the first year and stratum 1 of the second as the same stratum, without a message. I renumbered the strata of the two rounds of NHANES in this way. The interval for the difference of the slope indices becomes −12.2 to 6.7 in place of −10.1 to 4.6, with 19 in place of 33 degrees of freedom. The file of the practice is safe, because its strata run from 75 to 103 over both rounds, but the learner is not told that this matters. Solution: a comment at `my_stratum`: if two surveys use the same numbers for different strata, join year and number first, for example with paste(year, stratum). If both surveys went to the same places, leave them as they are.",
-      "resolution": "",
+      "resolution": "A comment in part 2 of the script gives the line for two surveys that use the same numbers for different strata, and the case in which it is not needed.",
       "settled": false
     },
     {
@@ -2476,7 +2476,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "practice.Rmd, 'Your own data', reading the file: fread() reads an empty cell in a text column as an empty text and not as missing. The script takes care of this for the groups and for `my_compare`, but not for `my_adjust`. I added a text variable with 1,114 empty cells. The count of missing values shows 0 for it, the 1,114 people stay in the models as a category of their own, and the slope index is 28.0 in place of 28.6 points. The comment promises rows 'without a missing value'. Solution: `fread(my_file, na.strings = c(\"NA\", \"\"))`. I tested it: the count then shows 1,114, and these rows are left out.",
-      "resolution": "",
+      "resolution": "The script reads empty cells as missing for every column.",
       "settled": false
     },
     {
@@ -2486,7 +2486,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "practice.Rmd, introduction: the survey comes from the United States, because everybody may use its file with single persons. The learner has asked for data from Germany or Europe where open data exist. At least one candidate does: round 7 of the European Social Survey (2014) has a module on social inequalities in health and can be downloaded free of charge after a login, under the licence CC BY-NC-SA 4.0 (entry at data.norge.no). The reason given is true for NHANES, but it does not say why no European file would do. The last task with Eurostat tables meets the wish in part. Solution: name the European alternative and what speaks against it, for example the login or the terms for passing files on, or use it.",
-      "resolution": "",
+      "resolution": "The introduction gives the reason: the European Social Survey is open for not-for-profit purposes only, so its file cannot go into a public repository. The last task uses published numbers for seven European countries and five years.",
       "settled": false
     },
     {
@@ -2496,7 +2496,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "quiz.json, Q10, model answer: the gap 'stayed at 6 to 7 percentage points' and 'has hardly changed'. The two slope indices have intervals of 0.04 to 0.09 and 0.05 to 0.10 and p = 0.399, and S7 (section 3.1) reports that no significant change was found. This does not show that nothing has changed; the practice says about a similar result that it is no proof. Rubric and explanation word it well ('no clear change'), but the sentence that the learner takes over does not. Solution: 'The gap between the bottom and the top of the social ranking shows no clear change (6 and 7 percentage points)'.",
-      "resolution": "",
+      "resolution": "The answer and the better sentence say that the gap shows no clear change.",
       "settled": false
     },
     {
@@ -2506,7 +2506,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "tutor.md, 'Other explanations', dispute on the sizes of the groups: the example of a country with 1 per cent poor people that counts as unequal as one with 50 per cent is credited to Wagstaff and colleagues (C16). It is not in the paper. Their example against the range stands on p. 546: among men in England and Wales, the highest occupational class grew by 178 per cent between 1931 and 1971, and the lowest shrank by 35 per cent. The argument is theirs, the numbers are not, and the tutor would pass them on as their words. Solution: use the example of the paper, or mark the other one as an illustration of this primer.",
-      "resolution": "",
+      "resolution": "The briefing calls it an illustration of this primer and credits to Wagstaff and colleagues only what stands in C16.",
       "settled": false
     },
     {
@@ -2516,7 +2516,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "sources.json: `key` is false for S23, although the answer key of the task on two countries rests on its group sizes. S24 stands behind the model answer of the check after that task. S6, S8 and S9 are cited for the definitions C6, C5 and C31, each beside a source with `key`. In addition, S22 carries the year 2022, although it holds values for 2024 and was updated on 16 December 2026, while S23 carries 2026. A reader of the reference list will wonder how a source of 2022 can report 2024. Solution: set `key` for S23, decide on S24, S6, S8 and S9 by the same rule, and give both datasets a year that fits their values.",
-      "resolution": "",
+      "resolution": "S23 is a key source, and S22 carries the year of its update. S24 and the sources behind C5, C6 and C31 stay without the mark, because each of these statements also has a key source or is no part of an answer key.",
       "settled": false
     }
   ]
