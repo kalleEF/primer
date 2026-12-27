@@ -18,7 +18,7 @@ import {
 } from "../app.js";
 import { openedNote, PASS } from "../completion.js";
 import { byId, fill, h, rendered, symbol } from "../dom.js";
-import { connectCites } from "../evidence.js";
+import { citeButtons, connectCites } from "../evidence.js";
 import { radioGroup } from "../radios.js";
 
 /** @import * as T from "../types.js" */
@@ -474,7 +474,7 @@ class SessionView {
         id: "text",
         value: entry.answer,
         "aria-label": "Your answer",
-        placeholder: "Two or three sentences are enough.",
+        placeholder: "A few sentences are enough.",
         readonly: this.marking === this.question.id,
         oninput: () => {
           entry.answer = field.value;
@@ -755,7 +755,7 @@ class SessionView {
         "p.cites",
         {},
         h("span", {}, "Evidence:"),
-        feedback.claims.map((claim) => h("button.cite", { type: "button", "data-claims": claim }, claim)),
+        citeButtons(feedback.claims),
         h(
           "a",
           { href: address("package", this.id, review.part, review.section) },

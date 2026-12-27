@@ -51,6 +51,18 @@ test("the tutor appears nowhere except where the page explains that it is missin
   await end();
 });
 
+test("every page leads to the Impressum", async () => {
+  const { page, open, end } = await visit();
+  for (const hash of ["", "#/settings", `#/package/${ID}/explainer`, `#/package/${ID}/quiz`]) {
+    await open(hash);
+    await page.locator("#contents").getByRole("link", { name: "Impressum" }).click();
+    await page.waitForSelector('h1:has-text("Impressum")');
+    assert.match(await textOf(page, ".impressum"), /80809 München\s+Email: \S+@\S+/);
+    assert.match(await textOf(page, "#page"), /not an official web presence of the Technical University/);
+  }
+  await end();
+});
+
 test("the toy example works inside its closed frame", async () => {
   const { page, open, end } = await visit();
   await open(`#/package/${ID}/toy`);
@@ -128,7 +140,6 @@ test("a remark is saved and goes to the clipboard", async () => {
   await page.waitForSelector(".notice");
   await open("#/remarks");
   assert.match(await textOf(page, ".remark"), /This needs an example\./);
-  assert.match(await textOf(page, "#page .lead"), /issue on GitHub/);
   await page.click("#copy-remarks");
   if (ENGINE === "chromium") {
     await page.waitForSelector("#copied-remarks");
@@ -136,6 +147,68 @@ test("a remark is saved and goes to the clipboard", async () => {
     assert.match(copied, /This needs an example\./);
   }
   await end();
+});
+
+test("a visitor reports a remark to the project", async () => {
+  const { page, context, open, end } = await visit("phone");
+  await context.addInitScript(() => {
+    window.open = (address) => {
+      document.title = String(address);
+      return null;
+    };
+  });
+  await open(`#/package/${ID}/quiz`);
+  await page.click("#menu");
+  await page.click("#mark-page");
+  await page.fill("#remark-comment", "The first question & its answer do not fit.");
+  await page.getByRole("button", { name: "Save the remark" }).click();
+  await page.waitForSelector(".notice");
+  await open("#/remarks");
+  await page.click("#report-remarks");
+  await page.waitForSelector('#copied-remarks:has-text("Passed on")');
+  const target = new URL(await page.title());
+  assert.equal(target.origin + target.pathname, "https://github.com/kalleEF/primer/issues/new");
+  assert.equal(target.searchParams.get("title"), `Remarks on ${TITLE}`);
+  assert.match(target.searchParams.get("body") ?? "", /The first question & its answer do not fit\./);
+  await end();
+});
+
+test("a page opens where the learner has left it, also after a new start", async () => {
+  const { page, open, reload, end } = await visit("phone");
+  await open(`#/package/${ID}/explainer`);
+  assert.equal(await page.title(), `Explainer | ${TITLE} | Primer`);
+  const heading = page.locator(".prose h2").nth(3);
+  await heading.evaluate((element) => scrollBy(0, element.getBoundingClientRect().top - 120));
+  const place = () => heading.evaluate((element) => Math.round(element.getBoundingClientRect().top));
+  const isBack = () => until(async () => Math.abs((await place()) - 120) < 4, "the page is at its old place");
+  await isBack();
+  // A click of Playwright would scroll the page first
+  await page.evaluate((part) => {
+    location.hash = part;
+  }, `#/package/${ID}/quiz`);
+  await page.waitForSelector(".question");
+  await page.goBack();
+  await isBack();
+  await reload();
+  await isBack();
+  // A part that is done begins at its top the next time
+  await page.locator(".end-of-part .button.primary").click();
+  await page.waitForSelector("iframe.toy-frame");
+  await reload();
+  await open(`#/package/${ID}/explainer`);
+  await page.waitForTimeout(300);
+  assert.equal(await page.evaluate(() => scrollY), 0);
+  await end();
+});
+
+test("a figure that does not appear leads to a new start of the page", async () => {
+  const { page, context, open, close } = await visit();
+  await context.clock.install();
+  await page.route("**/toy/index.html", (route) => route.abort());
+  await open(`#/package/${ID}/toy`);
+  await context.clock.fastForward("00:10");
+  await page.waitForSelector('.problem:has-text("The figure has not appeared")');
+  await close();
 });
 
 test("progress moves to another browser as a file", async () => {
@@ -204,6 +277,7 @@ test("Primer works in one tab at a time", async () => {
   await other.click("#use-this-tab");
   await other.waitForSelector(".package");
   await page.waitForSelector('h1:has-text("Primer has moved to another tab")');
+  assert.deepEqual(page.workers(), [], "R has ended in the tab that was left");
   await page.click("#use-this-tab");
   await page.waitForSelector(".package");
   await other.waitForSelector('h1:has-text("Primer has moved to another tab")');
@@ -303,8 +377,11 @@ test("no page is wider than the screen of a phone, not even an open cheat sheet"
     const { page, open, end } = await visit("phone");
     // Chrome widens the view of a phone if the content does not fit, so only the real width counts
     const check = async (/** @type {string} */ place) => {
-      const wide = (await page.evaluate(() => document.documentElement.scrollWidth)) - width;
-      assert.ok(wide <= 0, `${place} is ${wide} pixels too wide for ${width}`);
+      const real = await page.evaluate(() => {
+        for (const box of document.querySelectorAll("#page details")) box.setAttribute("open", "");
+        return document.documentElement.scrollWidth;
+      });
+      assert.ok(real <= width, `${place} is ${real} pixels wide on a screen of ${width}`);
     };
     await open("#/settings");
     const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.click("#load-progress")]);
@@ -336,6 +413,14 @@ test("no page is wider than the screen of a phone, not even an open cheat sheet"
       }
     }
     assert.ok(sections >= 7, "the cheat sheets are open");
+    await open("#/settings");
+    await page.locator("#text-size").fill("160");
+    for (const hash of ["", "#/about", "#/remarks", `#/package/${ID}`, `#/package/${ID}/quiz`]) {
+      await open(hash);
+      await check(`${hash} with large text`);
+      const menu = await page.locator("#menu").boundingBox();
+      assert.ok(menu && menu.x + menu.width <= width, "the menu is complete");
+    }
     await end();
   }
 });

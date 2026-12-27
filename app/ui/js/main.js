@@ -18,11 +18,13 @@ import {
   scroller,
 } from "./app.js";
 import { byId, h } from "./dom.js";
+import "./picture.js";
+import { notePlace, returnTo, storePlaces } from "./places.js";
 import { planOf } from "./plan.js";
 import { waitingRemarks } from "./remarks.js";
 import { markPage } from "./selection.js";
 import { connectTutor, drawContext, toggleTutor, tutorIsOpen } from "./tutor.js";
-import { aboutView } from "./views/about.js";
+import { aboutView, impressumView } from "./views/about.js";
 import { libraryView } from "./views/library.js";
 import { documentView, evidenceView, overviewView, sendTheme, toyView } from "./views/package.js";
 import { practiceView } from "./views/practice.js";
@@ -37,14 +39,14 @@ import { sheetsView, sheetView } from "./views/sheets.js";
 const page = byId("page");
 const desk = byId("desk");
 
+/** Names of the pages of a primer by the last part of their address. @type {Record<string, string>} */
+const NAMES = { ...PARTS, refresher: "Refresher", evidence: "Evidence" };
+
 /** Counts the views, so that a slow view cannot draw over a newer one. */
 let current = 0;
 
-/** Address on screen. */
-let onScreen = "";
-
-/** Where the learner has left the pages, by address. @type {Map<string, number>} */
-const positions = new Map();
+/** Address on screen, once there is one. @type {string | null} */
+let onScreen = null;
 
 /**
  * A page that stays in memory. Results, running work and unsent answers are still there when the
@@ -66,8 +68,22 @@ const KEPT = {
 /** Each view gets a new element. Leftover handlers of the previous view lose their target. */
 const newSheet = () => h("div.view");
 
+/** Title for the tabs and the history of a browser. */
+function titleOfPage() {
+  const { part } = readAddress();
+  const place = app.package ? NAMES[part ?? ""] : page.querySelector("h1")?.textContent;
+  return [place, app.package?.manifest.title, "Primer"].filter(Boolean).join(" | ");
+}
+
+/** Notes where the learner leaves the page on screen. Unfinished parts keep their place for the next visit. */
+function leave() {
+  if (onScreen === null) return;
+  const { part } = app.situation;
+  notePlace(onScreen, app.package !== null && part !== null && !app.package.parts.includes(part));
+}
+
 async function show() {
-  positions.set(onScreen, scroller().scrollTop);
+  leave();
   openMenu(false);
   const { view, id, part, section } = readAddress();
   const own = ++current;
@@ -97,6 +113,7 @@ async function show() {
       else if (view === "sheets") await sheetsView(sheet);
       else if (view === "sheet" && id) await sheetView(sheet, id, part);
       else if (view === "about") aboutView(sheet, id);
+      else if (view === "impressum") impressumView(sheet);
       else await libraryView(sheet);
     }
   } catch (error) {
@@ -107,9 +124,10 @@ async function show() {
   }
   if (own !== current) return;
   onScreen = location.hash;
+  document.title = titleOfPage();
   drawContents();
   const target = app.package ? section : view === "sheet" ? part : view === "about" ? id : undefined;
-  if (!target) scroller().scrollTo({ top: app.package ? (positions.get(onScreen) ?? 0) : 0 });
+  if (!target) returnTo(onScreen);
   page.focus({ preventScroll: true });
   if (!inBrowser()) {
     if (!app.package) toggleTutor(false);
@@ -251,12 +269,7 @@ function drawContents() {
     );
   }
   // On a narrow screen, the contents are a bar at the top that names the page and opens the rest
-  const names = /** @type {Record<string, string>} */ ({
-    ...PARTS,
-    refresher: "Refresher",
-    evidence: "Evidence",
-  });
-  const here = open ? (names[part ?? ""] ?? "Overview") : "";
+  const here = open ? (NAMES[part ?? ""] ?? "Overview") : "";
   const bar = h(
     "div.bar",
     {},
@@ -277,7 +290,12 @@ function drawContents() {
     tab("Cheat sheets", address("sheets"), view === "sheets" || view === "sheet"),
     tab("Remarks", address("remarks"), view === "remarks", { count: waitingRemarks() }),
     tab("Settings", address("settings"), view === "settings"),
-    inBrowser() ? tab("About", address("about"), view === "about") : null,
+    inBrowser()
+      ? [
+          tab("About", address("about"), view === "about"),
+          tab("Impressum", address("impressum"), view === "impressum"),
+        ]
+      : null,
   );
   byId("contents").replaceChildren(bar, h("div", { id: "menu-content" }, tabs, end));
 }
@@ -309,6 +327,7 @@ document.addEventListener("click", (event) => {
   if ((link && target === location.hash) || !element?.closest("#contents")) openMenu(false);
   if (!link || target.startsWith("#") || link.hasAttribute("download")) return;
   if (inBrowser()) {
+    if (target.startsWith("mailto:")) return;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     return;
@@ -338,6 +357,13 @@ listen("updated", async () => {
 listen("progress", () => {
   kept.clear();
   drawContents();
+});
+
+// The page can end without a further sign once it is in the background
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "hidden") return;
+  leave();
+  storePlaces();
 });
 
 listen("parts", drawContents);

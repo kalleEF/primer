@@ -141,6 +141,8 @@ for (const id of readdirSync(PACKAGES).sort()) {
     continue;
   }
   if (card.release.state !== "open") {
+    // A new version belongs on a branch until its release. Otherwise, a primer would disappear here.
+    if (bundle.texts["seal.json"]) throw new Error(`${id} was released once, and this version is not.`);
     warn(`${id} is not part of the web app, because it is not released.`);
     continue;
   }
@@ -174,9 +176,12 @@ for (const name of filesOf(join(webr, "dist")).filter((name) => !LEFT_OUT.test(n
   cpSync(join(webr, "dist", name), target);
 }
 /** @param {string} path */
-const part = (path) => ({ path, size: statSync(join(SITE, "r", path)).size });
+function part(path) {
+  const content = readFileSync(join(SITE, "r", path));
+  return { path, size: content.length, hash: hash(content) };
+}
 
-/** @type {Record<string, { path: string, size: number }[]>} */
+/** @type {Record<string, { path: string, size: number, hash: string }[]>} */
 const packages = {};
 /** @type {Record<string, { version: string, licence: string, file: string, source: string, needs: string[] }>} */
 let details = {};

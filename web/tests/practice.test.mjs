@@ -123,6 +123,7 @@ test("a learner stops R, starts it again and keeps the code", { skip: !any }, as
   await finished(page, label);
   assert.match(await run(page, label, 'cat("back again\\n"); warning("take care")'), /back again/);
   assert.match(await run(page, label, 'stop("not like this")'), /not like this/);
+  assert.match(await run(page, label, "q()"), /R stays open here/);
   assert.match(await run(page, label, "x <- 6 * 7\nx"), /42/);
   await reload();
   assert.equal(await stepOf(page, label).locator("textarea").inputValue(), "x <- 6 * 7\nx");
@@ -151,6 +152,26 @@ test("the learner's own file reaches R and stays in the page", { skip: !any }, a
     await run(page, "own-data", 'mine <- read.csv("own-data/my survey.csv")\nsum(mine$value)'),
     /42/,
   );
+  await end();
+});
+
+test("code that comes with a file has to be allowed", { skip: !any }, async () => {
+  const visitor = await visit();
+  const { page, open, end } = visitor;
+  const change = { text: 'cat("from the file\\n")', original: "", at: "2026-12-20T10:00:00Z" };
+  const practices = { [any?.id ?? ""]: { code: { "own-data": change }, tasks: {} } };
+  const progress = { primer_progress: 1, saved: "2026-12-20T10:00:00Z", events: [], practices };
+  await open("#/settings");
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.click("#load-progress")]);
+  const buffer = Buffer.from(JSON.stringify(progress));
+  await chooser.setFiles({ name: "progress.json", mimeType: "application/json", buffer });
+  await page.waitForSelector('.notice:has-text("1 new entry")');
+  await open(`#/package/${any?.id}/practice`);
+  await page.click("#load-r");
+  await page.waitForSelector('#r-state :text("comes from a file with progress")');
+  await page.locator('#r-state [data-action="trust"]').click();
+  await page.waitForSelector('#r-state :text("is ready")', { timeout: LIMIT });
+  assert.match(await run(page, "own-data"), /from the file/);
   await end();
 });
 

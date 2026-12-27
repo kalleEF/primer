@@ -12,6 +12,17 @@ const LOCK = "primer";
 /** Remembers through a new start of the page that the learner wants to work in this tab. */
 const WANTED = "primer-use-this-tab";
 
+/** Whether this tab was wanted before the page started again. The browser may refuse to say so. */
+function wasWanted() {
+  try {
+    const wanted = sessionStorage.getItem(WANTED) !== null;
+    sessionStorage.removeItem(WANTED);
+    return wanted;
+  } catch {
+    return false;
+  }
+}
+
 /** Whether another tab has taken over. Nothing may be stored from here any more. */
 export let handedOver = false;
 
@@ -31,14 +42,17 @@ function message(title, text, action, onclick) {
 }
 
 /** Another tab has taken over, so this page is replaced by a message. */
-function handOver() {
-  handedOver = true;
+function showHandOver() {
   const note = message(
     "Primer has moved to another tab",
     "Your progress is safe. Go on in the other tab, or bring Primer back to this one.",
     "Go on here",
     () => {
-      sessionStorage.setItem(WANTED, "yes");
+      try {
+        sessionStorage.setItem(WANTED, "yes");
+      } catch (error) {
+        console.info(error);
+      }
       location.reload();
     },
   );
@@ -46,12 +60,13 @@ function handOver() {
 }
 
 /**
- * Waits until this tab may work with the learner's files. Without locks, the browser cannot tell the
- * tabs apart, and each one goes ahead.
+ * Waits until this tab may work with the learner's files. If the browser has or allows no locks, it
+ * cannot tell the tabs apart, and each one goes ahead.
  *
+ * @param {() => void} onHandOver Runs when another tab takes over.
  * @returns {Promise<void>}
  */
-export function claimTab() {
+export function claimTab(onHandOver) {
   if (!navigator.locks) return Promise.resolve();
   return new Promise((resolve) => {
     /** @param {LockOptions} options */
@@ -75,12 +90,16 @@ export function claimTab() {
           return new Promise(() => {});
         })
         .catch((error) => {
-          if (held) handOver();
-          else throw error;
+          if (held) {
+            handedOver = true;
+            onHandOver();
+            showHandOver();
+          } else {
+            console.info(error);
+            resolve();
+          }
         });
     };
-    const wanted = sessionStorage.getItem(WANTED) !== null;
-    sessionStorage.removeItem(WANTED);
-    ask(wanted ? { steal: true } : { ifAvailable: true });
+    ask(wasWanted() ? { steal: true } : { ifAvailable: true });
   });
 }

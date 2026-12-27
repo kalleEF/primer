@@ -14,7 +14,7 @@ const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "E
 export async function roadmapView(page) {
   const { areas, next } = await api.library();
   const topics = areas.flatMap((area) => area.topics);
-  const planned = plannedTopics(areas, next);
+  const planned = plannedTopics(areas, next, true);
   fill(
     page,
     h("h1", {}, "Roadmap"),
@@ -36,9 +36,9 @@ export async function roadmapView(page) {
             "This order is a proposal. ",
             inBrowser()
               ? [
-                  "Claude prepares a topic when you send it the request together with the skill of ",
+                  "New primers are prepared with Claude and the skill of ",
                   h("a", { href: PROJECT }, "this project"),
-                  ".",
+                  ". “Copy request” is for people who work with them.",
                 ]
               : "Claude can prepare any topic when you send the request.",
           ),
@@ -56,8 +56,9 @@ export async function roadmapView(page) {
  *
  * @param {T.Area[]} areas
  * @param {string[]} ids
+ * @param {boolean} withRequests Whether each topic has a button that copies the request for Claude.
  */
-export function plannedTopics(areas, ids) {
+export function plannedTopics(areas, ids, withRequests) {
   return ids.flatMap((id) => {
     const area = areas.find((entry) => entry.topics.some((topic) => topic.id === id));
     const topic = area?.topics.find((entry) => entry.id === id);
@@ -72,7 +73,7 @@ export function plannedTopics(areas, ids) {
         h("p", {}, topic.why),
         h("p.soft", {}, `Area: ${area.title}`),
       ),
-      requestButton(topic, area),
+      withRequests ? requestButton(topic, area) : null,
     );
   });
 }
@@ -121,7 +122,9 @@ function row(area) {
         open ? h("a", { href: address("package", topic.id) }, topic.title) : h("span.name", {}, topic.title),
         h("p.soft", {}, topic.why),
       ),
-      topic.state === "planned" ? requestButton(topic, area) : h("span.state-of-topic", {}, stateOf(topic)),
+      topic.state === "planned" && !inBrowser()
+        ? requestButton(topic, area)
+        : h("span.state-of-topic", {}, stateOf(topic)),
     );
   };
 }
@@ -129,6 +132,7 @@ function row(area) {
 /** @param {T.Topic} topic */
 function stateOf(topic) {
   if (topic.completion.complete) return "Completed";
+  if (topic.state === "planned") return "Planned";
   if (topic.state === "preparing") return "In preparation";
   return topic.started ? "Started" : "Ready";
 }

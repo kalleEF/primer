@@ -286,15 +286,17 @@ function followUp(topic, from) {
     h("div", {}, h("strong", {}, topic.title), h("p.soft", {}, topic.why)),
     topic.package
       ? h("a", { href: address("package", topic.package) }, "Open the primer")
-      : h(
-          "button.button.small",
-          {
-            type: "button",
-            "aria-label": `Copy the request for ${topic.title}`,
-            onclick: () => copy(request, "Copied. Paste the request into a conversation with Claude."),
-          },
-          "Copy request",
-        ),
+      : inBrowser()
+        ? null
+        : h(
+            "button.button.small",
+            {
+              type: "button",
+              "aria-label": `Copy the request for ${topic.title}`,
+              onclick: () => copy(request, "Copied. Paste the request into a conversation with Claude."),
+            },
+            "Copy request",
+          ),
   );
 }
 
@@ -447,6 +449,9 @@ async function tellCompletion(id) {
   }
 }
 
+/** Time in which the figure of the toy example has to appear, in milliseconds. */
+const PATIENCE = 8000;
+
 /** @param {HTMLElement} page */
 export function toyView(page) {
   const { toy } = openPackage();
@@ -457,7 +462,25 @@ export function toyView(page) {
       src: inBrowser() ? null : toy.address,
     })
   );
-  if (inBrowser()) handOver(frame, toy.address);
+  const trouble = h("div");
+  let started = false;
+  if (inBrowser()) {
+    handOver(frame, toy.address).catch(() => {});
+    // After a new version of the site, an old page may no longer show it
+    setTimeout(() => {
+      if (started || !frame.isConnected) return;
+      const again = { type: "button", onclick: () => location.reload() };
+      fill(
+        trouble,
+        h(
+          "div.problem",
+          { role: "alert" },
+          h("p", {}, "The figure has not appeared. Load the page again. Your progress is stored."),
+          h("div.actions", {}, h("button.button.small", again, "Load the page again")),
+        ),
+      );
+    }, PATIENCE);
+  }
 
   /** @param {MessageEvent} event */
   const receive = (event) => {
@@ -472,6 +495,8 @@ export function toyView(page) {
       app.situation.toy = { state, values, compared, note };
     } else if (message.type === "height" && Number.isFinite(message.height)) {
       frame.style.height = `${Math.min(Math.max(message.height, 200), 6000)}px`;
+      started = true;
+      trouble.replaceChildren();
     }
   };
   addEventListener("message", receive);
@@ -488,8 +513,9 @@ export function toyView(page) {
     h(
       "p.soft.on-narrow-screens",
       {},
-      "Some figures are wider than your screen. Move them sideways, or turn your phone.",
+      "If a figure is wider than your screen, move it sideways or turn your phone.",
     ),
+    trouble,
     frame,
     h(
       "section.script",

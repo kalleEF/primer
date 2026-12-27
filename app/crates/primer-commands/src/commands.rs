@@ -217,7 +217,8 @@ pub fn complete(
     let item = session.items.iter().find(|item| item.question == question);
     let item = item.ok_or(AnswerError::UnknownQuestion)?;
     let outcome = item.outcome.as_ref().ok_or(AnswerError::UnknownQuestion)?;
-    state.note_all(&[progress::answered(session, question, outcome, item.hints)])?;
+    let event = progress::answered(session, question, outcome, item.hints);
+    state.note(package, event.kind)?;
     let view = views::session(state, package, session);
     if let Some(summary) = &view.summary {
         state.note(
@@ -283,11 +284,13 @@ pub fn save_code(state: &AppState, id: &str, label: &str, code: &str) -> Result<
     Ok(())
 }
 
-/// Allows the code of an imported package. A changed package has to be allowed again.
+/// Allows the code of an imported package, and code that has come with a file. A changed package and
+/// further code from a file have to be allowed again.
 pub fn trust_package(state: &AppState, id: &str) -> Result<()> {
     let package = state.package(id)?;
     state.change_workbook(id, |workbook| {
         workbook.trusted = Some(package.content.clone());
+        workbook.from_file = false;
         Ok(())
     })?;
     Ok(())
@@ -514,6 +517,71 @@ mod tests {
         assert_eq!(load_progress(&phone.state, &back), Ok(1));
         assert_eq!(parts(&phone), parts(&computer));
         assert!(load_progress(&phone.state, "{}").is_err());
+    }
+
+    #[test]
+    fn a_quiz_that_was_only_opened_replaces_nothing() {
+        let (phone, computer) = (Device::new(), Device::new());
+        let session = |device: &Device| {
+            let session = device.state.stored_session(ID, Mode::Quiz);
+            session.expect("readable").expect("there")
+        };
+        open_session(&computer.state, ID, Mode::Quiz, false).expect("started");
+        let first = session(&computer).items[0].question.clone();
+        save_draft(&computer.state, ID, Mode::Quiz, &first, "3".into(), None).expect("stored");
+        open_session(&phone.state, ID, Mode::Quiz, false).expect("started later");
+
+        let begun = session(&computer).id;
+        let file = progress_file(&phone.state).expect("writable");
+        load_progress(&computer.state, &file).expect("readable");
+        assert_eq!(session(&computer).id, begun);
+
+        let file = progress_file(&computer.state).expect("writable");
+        load_progress(&phone.state, &file).expect("readable");
+        assert_eq!(session(&phone).id, begun);
+    }
+
+    #[test]
+    fn code_from_a_file_has_to_be_allowed() {
+        let (phone, computer) = (Device::new(), Device::new());
+        save_code(&phone.state, ID, "load-data", "visits <- 1").expect("stored");
+        let file = progress_file(&phone.state).expect("writable");
+        let asks = |device: &Device| device.state.workbook(ID).expect("readable").from_file;
+
+        load_progress(&computer.state, &file).expect("readable");
+        assert!(asks(&computer) && !asks(&phone));
+        trust_package(&computer.state, ID).expect("stored");
+        load_progress(&computer.state, &file).expect("readable");
+        assert!(!asks(&computer), "nothing is new");
+        load_progress(
+            &phone.state,
+            &progress_file(&computer.state).expect("writable"),
+        )
+        .expect("readable");
+        assert!(!asks(&phone), "this code is the phone's own");
+    }
+
+    #[test]
+    fn what_happens_now_counts_even_if_a_clock_was_wrong() {
+        let device = Device::new();
+        let package = device.state.package(ID).expect("the example");
+        let done = |done| EventKind::PartMarked {
+            part: Part::Toy,
+            done,
+        };
+        let day = jiff::SignedDuration::from_hours(24);
+        device
+            .state
+            .note_all(&[primer_core::progress::Event {
+                at: jiff::Timestamp::now() + day,
+                package: ID.into(),
+                version: package.manifest.version.clone(),
+                kind: done(false),
+            }])
+            .expect("stored");
+        mark_part(&device.state, ID, Part::Toy, true).expect("stored");
+        let history = device.state.history(ID).expect("readable");
+        assert!(history.parts.contains_key(&Part::Toy));
     }
 
     #[test]

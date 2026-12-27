@@ -5,9 +5,10 @@
  *
  * `site.json` on the server lists all files of a version with their checksums. The store has one version
  * in use. At each start of the page, the worker looks for another version on the server and fetches the
- * files that are new. Once all of them are there, the next start uses them. So files of two versions
- * never mix, and an open page keeps its version. R has its own store, which the page fills when a
- * practice needs it.
+ * files that are new. Once all of them are there, the next start uses them, so that files of two versions
+ * do not mix. R has its own store, which the page fills when a practice needs it.
+ *
+ * The store only helps. If it is full, broken or not allowed, everything comes from the server.
  */
 
 const worker = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
@@ -17,6 +18,9 @@ const R = "primer-r";
 
 /** The list of files on the server. */
 const LIST = "site.json";
+
+/** Files of R that never change under their name. */
+const OF_R = /^r\/(\d[^/]*|packages)\//;
 
 /** Under these names, the store keeps the list of the version in use and of the one for the next start. */
 const IN_USE = "?in-use";
@@ -106,27 +110,44 @@ async function tidyUp() {
   }
 }
 
-/** @param {Request} request @param {string} path */
-async function answer(request, path) {
+/** Looks for a file in the store. @param {Request} request @param {string} path */
+async function find(request, path) {
   const checksum = (await filesInUse())[path];
-  if (checksum) {
-    const store = await caches.open(SITE);
-    return (await store.match(keyOf(path, checksum))) ?? fetch(request);
-  }
-  if (!path.startsWith("r/")) return fetch(request);
-  const store = await caches.open(R);
-  const known = await store.match(request.url);
+  if (checksum) return (await caches.open(SITE)).match(keyOf(path, checksum));
+  if (OF_R.test(path)) return (await caches.open(R)).match(request.url);
+  return undefined;
+}
+
+/** @param {FetchEvent} event @param {string} path */
+async function answer(event, path) {
+  const { request } = event;
+  const known = await find(request, path).catch((error) => console.info(error));
   if (known) return known;
   const reply = await fetch(request);
-  if (reply.ok) await store.put(request.url, reply.clone());
+  // The page keeps most files of R itself, and marks its requests for them with "no-store"
+  if (reply.ok && OF_R.test(path) && request.cache !== "no-store") {
+    const copy = reply.clone();
+    const keep = async () => (await caches.open(R)).put(request.url, copy);
+    event.waitUntil(keep().catch((error) => console.info(error)));
+  }
   return reply;
 }
 
-/** A start of the page: with the newest version that is complete, and then a look for the next one. */
-async function begin(/** @type {FetchEvent} */ event, /** @type {string} */ path) {
-  // A search that is still running needs its files, so everything stays as it is until it has ended
-  const renewed = search === null && (await renew());
-  const reply = await answer(event.request, path);
+/**
+ * A start of the page: with the newest version that is complete, and then a look for the next one.
+ *
+ * @param {FetchEvent} event
+ * @param {string} path
+ */
+async function begin(event, path) {
+  let renewed = false;
+  try {
+    // A search that is still running needs its files, so everything stays as it is until it has ended
+    renewed = search === null && (await renew());
+  } catch (error) {
+    console.info(error);
+  }
+  const reply = await answer(event, path);
   event.waitUntil(
     (async () => {
       if (renewed) await tidyUp();
@@ -149,5 +170,5 @@ worker.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || origin !== worker.location.origin || !href.startsWith(scope)) return;
   const path = decodeURIComponent(pathname.slice(new URL(scope).pathname.length)) || "index.html";
   const starts = request.mode === "navigate" && path === "index.html";
-  event.respondWith(starts ? begin(event, path) : answer(request, path));
+  event.respondWith(starts ? begin(event, path) : answer(event, path));
 });

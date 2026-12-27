@@ -61,8 +61,9 @@ impl Progress {
     pub fn write(&self) -> serde_json::Result<String> {
         let mut practices = self.practices.clone();
         for workbook in practices.values_mut() {
-            // The learner allows the code of an imported package on each device
+            // The learner allows code on each device
             workbook.trusted = None;
+            workbook.from_file = false;
         }
         serde_json::to_string_pretty(&File {
             primer_progress: FORMAT,
@@ -175,6 +176,7 @@ mod tests {
                 "mean".to_owned(),
                 Workbook {
                     trusted: Some("content".into()),
+                    from_file: true,
                     ..Workbook::default()
                 },
             )]),
@@ -185,6 +187,7 @@ mod tests {
         assert_eq!(read.events, progress.events);
         assert_eq!(read.remarks, progress.remarks);
         assert_eq!(read.practices["mean"].trusted, None);
+        assert!(!read.practices["mean"].from_file);
     }
 
     #[test]

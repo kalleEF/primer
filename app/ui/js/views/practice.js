@@ -5,7 +5,7 @@ import { api, stop } from "../api.js";
 import { announce, asProblem, inBrowser, listen, notify, openPackage, PARTS, problemBox } from "../app.js";
 import { fill, h, rendered, symbol } from "../dom.js";
 import { codeEditor } from "../editor.js";
-import { addNotes, connectCites } from "../evidence.js";
+import { addNotes, citeButtons, connectCites } from "../evidence.js";
 import { codeBlock } from "../highlight.js";
 import { connectSkips, endOfPart, followSections } from "./package.js";
 
@@ -216,7 +216,7 @@ class PracticeView {
           this.start();
         },
       },
-      "Allow the code of this package",
+      "Allow this code",
     );
     return problemBox(error, asProblem(error).kind === "untrusted" ? allow : again());
   }
@@ -619,14 +619,7 @@ class Cell {
     if (!task.explanation) return;
     this.verdict.append(rendered("div.explanation", task.explanation));
     if (task.claims.length === 0) return;
-    this.verdict.append(
-      h(
-        "p.cites",
-        {},
-        h("span", {}, "Evidence:"),
-        task.claims.map((claim) => h("button.cite", { type: "button", "data-claims": claim }, claim)),
-      ),
-    );
+    this.verdict.append(h("p.cites", {}, h("span", {}, "Evidence:"), citeButtons(task.claims)));
   }
 
   /** Opens a hint or the solution. @param {(id: string, label: string) => Promise<T.Task>} command */

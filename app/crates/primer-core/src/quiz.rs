@@ -209,18 +209,32 @@ pub struct Session {
 }
 
 impl Session {
-    /// Whether this session is ahead of another one of the same package and kind: it started later, or
-    /// it is the same one with more answers.
+    /// Whether this session should take the place of another one of the same package and kind. Of two
+    /// states of the same session, the one with more answers counts. Of two sessions, the one with the
+    /// latest answer counts. A session that was only opened never takes the place of another one.
     pub fn is_ahead_of(&self, other: &Self) -> bool {
-        let answers = |session: &Self| {
-            let items = session.items.iter();
-            items.filter(|item| item.outcome.is_some()).count()
-        };
         if self.id == other.id {
-            answers(self) > answers(other)
+            self.answers().count() > other.answers().count()
         } else {
-            self.started > other.started
+            self.last_work() > other.last_work()
         }
+    }
+
+    fn answers(&self) -> impl Iterator<Item = &Outcome> {
+        self.items.iter().filter_map(|item| item.outcome.as_ref())
+    }
+
+    /// Whether there are answers, and the time of the last one. Without answers, input that was not sent
+    /// counts from the start of the session.
+    fn last_work(&self) -> (bool, Option<Timestamp>) {
+        let drafts = self.items.iter().filter_map(|item| item.draft.as_ref());
+        let mut texts = drafts.map(|draft| &draft.text).chain([&self.recall.text]);
+        let typed = texts.any(|text| !text.trim().is_empty());
+        let answered = self.answers().map(|outcome| outcome.at).max();
+        (
+            answered.is_some(),
+            answered.or(typed.then_some(self.started)),
+        )
     }
 }
 

@@ -8,12 +8,16 @@
 import init, { Primer } from "../core/primer.js";
 import { notify } from "./app.js";
 import { byId, h } from "./dom.js";
-import { Machine, stillToLoad } from "./r.js";
+import { clearPlaces } from "./places.js";
+import { Machine, stillToLoad, STORE } from "./r.js";
 import * as store from "./store.js";
 import { claimTab, handedOver } from "./tab.js";
 
 /** Largest file of the learner that R receives. The memory of a browser is limited. */
 const LARGEST_FILE = 200_000_000;
+
+/** Pause before changes that could not be stored are tried again, in milliseconds. */
+const TRY_AGAIN = 5000;
 
 /** Passes the output of a running command on. The program has a class with this name from Tauri. */
 export class Channel {
@@ -55,7 +59,7 @@ ready.catch((error) => {
 
 /** Brings the core to life with the learner's files and the list of packages. */
 async function start() {
-  await claimTab();
+  await claimTab(() => machine.end());
   if (!("popover" in HTMLElement.prototype && "checkVisibility" in Element.prototype)) {
     notices.push("Your browser is older than Primer expects, so parts of it may not work. Please update it.");
   }
@@ -86,7 +90,7 @@ async function openStore() {
   } catch (error) {
     console.error(error);
     notices.push(
-      "This browser does not let Primer store anything. Your progress will be lost when you close the page. A private window can be the reason.",
+      "Primer cannot read its storage in this browser. Earlier progress does not appear, and nothing new is kept when you close the page. Load the page again. If that does not help, a private window or the settings for website data can be the reason.",
     );
     return new Map();
   }
@@ -102,21 +106,38 @@ async function read(address) {
 /** @param {string} kind @param {string} message */
 const problem = (kind, message) => ({ kind, message });
 
-/** Whether the learner knows already that nothing can be stored. */
-let told = false;
+/** Message on the page as long as something is not stored. @type {HTMLElement | null} */
+let warning = null;
+
+/** The next attempt to store it. */
+let attempt = 0;
+
+/** Asks before the page is closed with changes that are not stored. @param {BeforeUnloadEvent} event */
+const hold = (event) => event.preventDefault();
 
 /** Brings the changes of the core into the storage. @param {Primer} core */
 async function keep(core) {
-  if (handedOver) return;
+  clearTimeout(attempt);
+  if (handedOver) {
+    removeEventListener("beforeunload", hold);
+    return;
+  }
   try {
     await store.save(core.takeChanges());
+    if (!warning) return;
+    warning.remove();
+    warning = null;
+    removeEventListener("beforeunload", hold);
+    notify("Your progress is stored again.");
   } catch (error) {
     console.error(error);
-    if (told || notices.length > 0) return;
-    told = true;
-    notify("Your progress could not be stored in this browser. Is there enough space left?", {
-      lasting: true,
-    });
+    attempt = window.setTimeout(() => keep(core), TRY_AGAIN);
+    if (warning?.isConnected) return;
+    warning = notify(
+      "Your latest progress could not be stored in this browser. Is there enough space left? Primer keeps trying, so leave the page open.",
+      { lasting: true },
+    );
+    addEventListener("beforeunload", hold);
   }
 }
 
@@ -252,7 +273,8 @@ const OWN = {
     machine.end();
     core.takeChanges();
     await store.clear();
-    await caches.delete("primer-r").catch(() => false);
+    await caches.delete(STORE).catch(() => false);
+    clearPlaces();
     location.replace(location.pathname);
   },
 

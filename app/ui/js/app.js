@@ -62,6 +62,39 @@ export const PARTS = /** @type {const} */ ({
 /** Order in which the parts are meant to be worked through. */
 export const ORDER = /** @type {T.Part[]} */ (Object.keys(PARTS));
 
+/**
+ * Small things that only this browser has to know, such as the place on a page. The browser may refuse
+ * to store them, and then they are gone after the visit.
+ *
+ * @param {string} key
+ * @returns {string | null}
+ */
+export function remembered(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+/** @param {string} key @param {string} value */
+export function remember(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    console.info(error);
+  }
+}
+
+/** @param {string} key */
+export function forget(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch (error) {
+    console.info(error);
+  }
+}
+
 /** Name of a part within a sentence. @param {T.Part} part */
 export function partInSentence(part) {
   return part === "practice" ? "R practice" : PARTS[part].toLowerCase();
@@ -153,6 +186,7 @@ export function showDone(id, part) {
  *
  * @param {string} text
  * @param {{ lasting?: boolean }} [options]
+ * @returns The message.
  */
 export function notify(text, { lasting = false } = {}) {
   const board = byId("notice");
@@ -165,6 +199,7 @@ export function notify(text, { lasting = false } = {}) {
   } else {
     setTimeout(() => message.remove(), 6000);
   }
+  return message;
 }
 
 /**

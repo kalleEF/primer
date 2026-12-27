@@ -5,7 +5,7 @@
  * session, and passes commands and lines on.
  */
 
-import { announce } from "./app.js";
+import { announce, notify } from "./app.js";
 
 /** Folder with everything for R on this site. */
 const PLACE = new URL("../r/", import.meta.url);
@@ -20,15 +20,24 @@ const OWN = "own-data";
 /** Time in which lines are collected before they go to the page, in milliseconds. */
 const COLLECT = 10;
 
+/**
+ * Time that R gets for its start, in milliseconds. webR does not report that its thread has failed, so
+ * the page cannot wait for ever. Without a store, the files arrive only during the start.
+ */
+const PATIENCE = { stored: 120_000, fetched: 900_000 };
+
 const NO_CONNECTION =
   "R could not be loaded. The practice needs a connection to the internet the first time. Check it and try again.";
+
+const STUCK =
+  "R has not started. Maybe this device has too little memory for it. Close other pages, load this one again, and try once more. The practice also works in the program for Windows.";
 
 /**
  * What the site offers for R. `home` is the folder of its version, `base` what each start needs, and
  * `packages` has the files of each package together with those of the packages behind it. `index` is the
  * list of packages in the format of R.
  *
- * @typedef {{ path: string, size: number }} Part
+ * @typedef {{ path: string, size: number, hash: string }} Part
  * @typedef {{ home: string, base: Part[], index: string, packages: Record<string, Part[]> }} Offer
  */
 
@@ -67,10 +76,13 @@ async function partsFor(packages) {
   return [...new Map(all.map((part) => [part.path, part])).values()];
 }
 
-/** The store of the browser for R. Some browsers have none in private windows. */
+/** Name of the store of the browser for R. */
+export const STORE = "primer-r";
+
+/** Opens the store. Some browsers have none in private windows. */
 async function openCache() {
   try {
-    return await caches.open("primer-r");
+    return await caches.open(STORE);
   } catch {
     return null;
   }
@@ -90,6 +102,23 @@ async function tidyUp(cache) {
   const own = new URL(home, PLACE).href;
   for (const { url } of await cache.keys()) {
     if (!current.has(url) && !url.startsWith(own)) await cache.delete(url);
+  }
+}
+
+/**
+ * Looks after a failed start whether a stored file is damaged. The next start then fetches it again.
+ *
+ * @param {string[]} packages
+ */
+async function removeDamaged(packages) {
+  const cache = await openCache();
+  if (!cache) return;
+  for (const part of await partsFor(packages)) {
+    const content = await (await cache.match(addressOf(part)))?.arrayBuffer();
+    if (!content) continue;
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", content));
+    const text = [...hash].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    if (text !== part.hash) await cache.delete(addressOf(part));
   }
 }
 
@@ -128,6 +157,8 @@ export class Machine {
   /** Hands lines to the core, which is waiting for them. @type {((lines: string[] | null) => void) | null} */
   #waiting = null;
   #flush = 0;
+  /** Hears of the first line of R. @type {() => void} */
+  #firstLine = () => {};
   /** Files of the learner by name. R loses them when it ends, so they are kept here. @type {Map<string, Uint8Array>} */
   #own = new Map();
 
@@ -146,8 +177,34 @@ export class Machine {
     const check = () => {
       if (turn !== this.#turn) throw new Error("The start of R was stopped.");
     };
-    await this.#load(packages);
+    const stored = await this.#load(packages);
     check();
+    let limit = 0;
+    const patience = new Promise((_, reject) => {
+      const time = stored ? PATIENCE.stored : PATIENCE.fetched;
+      limit = window.setTimeout(() => reject(new Error(STUCK)), time);
+    });
+    try {
+      await Promise.race([this.#boot(packages, files, script, check), patience]);
+    } catch (error) {
+      check();
+      this.end();
+      await removeDamaged(packages).catch((problem) => console.info(problem));
+      throw error instanceof TypeError ? new Error(NO_CONNECTION) : error;
+    } finally {
+      clearTimeout(limit);
+    }
+  }
+
+  /**
+   * Starts the thread, installs the packages, hands over the files and waits for the script.
+   *
+   * @param {string[]} packages
+   * @param {Map<string, Uint8Array>} files
+   * @param {string} script
+   * @param {() => void} check Throws if this start is no longer wanted.
+   */
+  async #boot(packages, files, script, check) {
     const { home, index } = await readOffer();
     const place = new URL(home, PLACE).href;
     const { ChannelType, WebR } = await import(`${place}webr.js`);
@@ -176,7 +233,11 @@ export class Machine {
     await r.FS.writeFile(`${EXCHANGE}/runner.R`, text.encode(script));
     await r.FS.writeFile(`${EXCHANGE}/folder.txt`, text.encode(`${WORK}\n`));
     check();
+    const answer = new Promise((resolve) => {
+      this.#firstLine = () => resolve(null);
+    });
     r.writeConsole(`setwd("${EXCHANGE}"); source("runner.R")`);
+    await answer;
   }
 
   isAlive() {
@@ -252,6 +313,7 @@ export class Machine {
 
   /** Collects lines for a moment, because running code can write thousands of them. @param {string} line */
   #receive(line) {
+    this.#firstLine();
     this.#lines.push(line);
     this.#flush ||= window.setTimeout(() => this.#deliver(), COLLECT);
   }
@@ -270,11 +332,12 @@ export class Machine {
    * its files there, also without a connection.
    *
    * @param {string[]} packages
+   * @returns Whether everything is in the store.
    */
   async #load(packages) {
     const parts = await partsFor(packages);
     const cache = await openCache();
-    if (!cache) return;
+    if (!cache) return false;
     await tidyUp(cache);
     const { signal } = this.#download;
     const stored = new Set((await cache.keys()).map((request) => request.url));
@@ -282,20 +345,28 @@ export class Machine {
     const total = waiting.reduce((sum, part) => sum + part.size, 0);
     let loaded = 0;
     const tell = () => announce("loading-r", { loaded, total });
-    const count = () =>
-      new TransformStream({
+    /** Counts the bytes of a file, and refuses one that arrives incomplete. @param {Part} part */
+    const count = ({ path, size }) => {
+      let arrived = 0;
+      return new TransformStream({
         transform(piece, target) {
+          arrived += piece.length;
           loaded += piece.length;
           tell();
           target.enqueue(piece);
         },
+        flush(target) {
+          if (arrived !== size) target.error(new Error(`${path} has ${arrived} bytes in place of ${size}.`));
+        },
       });
+    };
     const next = async () => {
       for (let part = waiting.shift(); part; part = waiting.shift()) {
-        const reply = await fetch(addressOf(part), { signal });
+        // The worker of this site leaves these files to the page
+        const reply = await fetch(addressOf(part), { signal, cache: "no-store" });
         if (!reply.ok || !reply.body) throw new Error(`${part.path} has the state ${reply.status}.`);
         const type = reply.headers.get("Content-Type") ?? "application/octet-stream";
-        const copy = new Response(reply.body.pipeThrough(count()), {
+        const copy = new Response(reply.body.pipeThrough(count(part)), {
           headers: { "Content-Type": type },
         });
         await cache.put(addressOf(part), copy);
@@ -306,7 +377,13 @@ export class Machine {
       await Promise.all([next(), next(), next(), next()]);
     } catch (error) {
       if (signal.aborted) throw error;
+      if (error instanceof DOMException && error.name === "QuotaExceededError") {
+        waiting.length = 0;
+        notify("This browser has no space left to keep R, so it is loaded again for each practice.");
+        return false;
+      }
       throw new Error(error instanceof TypeError ? NO_CONNECTION : `R could not be loaded. ${error}`);
     }
+    return true;
   }
 }

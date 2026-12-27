@@ -14,6 +14,8 @@ import {
   points,
   problemBox,
   readableDate,
+  remember,
+  remembered,
 } from "../app.js";
 import { h } from "../dom.js";
 import { plannedTopics } from "./roadmap.js";
@@ -67,8 +69,9 @@ function draw(page, library) {
     ),
     h("div", { id: "library-problem" }),
   );
-  if (inBrowser() && library.packages.every((entry) => entry.last_activity === null)) {
-    page.append(introduction());
+  if (inBrowser()) {
+    const isNew = library.packages.every((entry) => entry.last_activity === null);
+    page.append(...[isNew ? introduction() : null, homeScreen()].filter((part) => part !== null));
   }
   if (library.damaged_events > 0) {
     page.append(
@@ -94,13 +97,13 @@ function draw(page, library) {
         h(
           "p.soft",
           {},
-          "A package opens once all important sources were read and three independent reviewers have approved it.",
+          "A package opens once all important sources were read and three independent AI reviewers have approved it.",
         ),
         h("ul.packages.in-preparation", {}, waiting.map(waitingCard)),
       ),
     );
   }
-  const planned = plannedTopics(library.areas, library.next);
+  const planned = plannedTopics(library.areas, library.next, !inBrowser());
   if (planned.length > 0) {
     page.append(
       h(
@@ -127,10 +130,50 @@ function introduction() {
     h(
       "p.soft",
       {},
-      "Everything runs in this browser, and nothing about you is sent anywhere. The program for Windows also has a tutor that answers your questions. ",
+      "Claude, an AI model, writes the primers, and three AI reviewers check each one. Your progress and answers stay in this browser. The program for Windows also has a tutor that answers your questions. ",
       h("a", { href: address("about") }, "More about Primer"),
     ),
   );
+}
+
+/** Where the browser remembers that the learner has read the note on the home screen. */
+const HOME_SCREEN = "primer-home-screen";
+
+/**
+ * Safari deletes what a website has stored if it was not opened for some time. On the home screen,
+ * Primer is safe from this, but it starts with a store of its own there. So the note comes early.
+ */
+function homeScreen() {
+  const { platform, userAgent, maxTouchPoints } = navigator;
+  const apple = /iPhone|iPad|iPod/.test(userAgent) || (platform === "MacIntel" && maxTouchPoints > 1);
+  if (!apple || matchMedia("(display-mode: standalone)").matches || remembered(HOME_SCREEN)) return null;
+  const note = h(
+    "section.note-to-visitors",
+    { id: "home-screen", "aria-label": "Keep your progress" },
+    h("p", {}, h("strong", {}, "Put Primer on your home screen before you begin")),
+    h(
+      "p",
+      {},
+      "Tap the share button of Safari and choose “Add to Home Screen”. Otherwise, Safari deletes your progress when you have not opened Primer for a while. ",
+      h("a", { href: address("about", "data") }, "Why this is so"),
+    ),
+    h(
+      "div.actions",
+      {},
+      h(
+        "button.button.small",
+        {
+          type: "button",
+          onclick: () => {
+            remember(HOME_SCREEN, "read");
+            note.remove();
+          },
+        },
+        "Got it",
+      ),
+    ),
+  );
+  return note;
 }
 
 /** Packages of an area, and the way to its cheat sheet. @param {T.Area} area @param {T.PackageCard[]} open */
@@ -329,7 +372,7 @@ function card(entry) {
                 "li",
                 {},
                 h("span.tick", { class: done ? "done" : "" }),
-                h("span", {}, done ? `${name} done` : `${name} open`),
+                h("span", {}, done ? `${name} done` : `${name} to do`),
               );
             }),
           )
@@ -374,7 +417,7 @@ function welcome(page) {
     h(
       "p.lead",
       {},
-      "Primer shows learning packages that Claude has prepared and that independent reviewers have approved. They come from your library on GitHub.",
+      "Primer shows learning packages that Claude has prepared and that three independent AI reviewers have approved. They come from your library on GitHub.",
     ),
     h(
       "form.first-steps",

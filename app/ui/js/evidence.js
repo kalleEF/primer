@@ -42,8 +42,12 @@ export function addNotes(prose) {
   document.fonts.ready.then(arrange);
 }
 
-/** @param {string[]} ids */
-function createNote(ids) {
+/**
+ * Names the evidence for some statements in a few words. The result is null without a source.
+ *
+ * @param {string[]} ids
+ */
+function nameEvidence(ids) {
   const view = openPackage();
   const claims = ids.flatMap((id) => view.claims.find((claim) => claim.id === id) ?? []);
   const places = claims.flatMap((claim) => claim.support);
@@ -54,8 +58,31 @@ function createNote(ids) {
   const names = `${source?.short ?? first.source}${others > 0 ? ` and ${others} more` : ""}`;
   // A number of our own must not look as if the source had published it
   const computed = claims.some((claim) => claim.basis === "computed");
-  const label = computed ? "Own calculation" : names;
-  const place = computed ? `from ${names}` : first.locator;
+  return {
+    claims,
+    label: computed ? "Own calculation" : names,
+    place: computed ? `from ${names}` : first.locator,
+  };
+}
+
+/** Buttons with the evidence for some statements. The same source gets one button. @param {string[]} ids */
+export function citeButtons(ids) {
+  /** @type {Map<string, string[]>} */
+  const groups = new Map();
+  for (const id of ids) {
+    const label = nameEvidence([id])?.label ?? id;
+    groups.set(label, [...(groups.get(label) ?? []), id]);
+  }
+  return [...groups].map(([label, claims]) =>
+    h("button.cite", { type: "button", "data-claims": claims.join(" ") }, label),
+  );
+}
+
+/** @param {string[]} ids */
+function createNote(ids) {
+  const evidence = nameEvidence(ids);
+  if (!evidence) return null;
+  const { claims, label, place } = evidence;
   return h(
     "button.note",
     {

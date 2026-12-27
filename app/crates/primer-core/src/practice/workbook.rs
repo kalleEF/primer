@@ -17,6 +17,9 @@ pub struct Workbook {
     /// Content of an imported package whose code the learner has allowed to run.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub trusted: Option<String>,
+    /// Whether some of the code has come from a file, and the learner has not allowed it yet.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub from_file: bool,
 }
 
 /// Changed code of a cell.
@@ -83,14 +86,16 @@ impl Workbook {
         step.code.clone_into(&mut change.original);
     }
 
-    /// Adds the work from another device, and returns the number of cells and tasks that are new or
-    /// have changed. If the learner has changed a cell on both, the later change counts.
+    /// Adds the work from a file, and returns the number of cells and tasks that are new or have
+    /// changed. If the learner has changed a cell in both, the later change counts. The learner has to
+    /// allow new code, because a file can come from anywhere.
     pub fn add(&mut self, other: Self) -> usize {
         let mut changes = 0;
         for (label, change) in other.code {
             let known = self.code.get(&label);
             if known.is_none_or(|known| known.text != change.text && known.at < change.at) {
                 self.code.insert(label, change);
+                self.from_file = true;
                 changes += 1;
             }
         }
@@ -188,6 +193,7 @@ mod tests {
                 .collect(),
             tasks: BTreeMap::from([("t".to_owned(), attempt)]),
             trusted: None,
+            from_file: false,
         };
         let here = book(
             vec![

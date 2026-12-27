@@ -376,12 +376,18 @@ fn busy() -> Problem {
     )
 }
 
-/// The learner has to allow the code of an imported package once.
+/// The learner has to allow code once that has come with a file.
 fn check_trust(state: &AppState, package: &Package) -> Result<()> {
     if state.needs_trust(package)? {
         return Err(Problem::new(
             Kind::Untrusted,
             "This package comes from a ZIP file. Its code runs in your R and with your rights on this computer. Allow it only if you know where the file comes from.",
+        ));
+    }
+    if state.workbook(&package.manifest.id)?.from_file {
+        return Err(Problem::new(
+            Kind::Untrusted,
+            "Some of the code in this practice comes from a file with progress. Allow it if the file is your own. If you are not sure, read the code of all steps first.",
         ));
     }
     Ok(())

@@ -2,7 +2,7 @@
 /** Remarks on passages that are wrong or unclear: the place on screen and the form. */
 
 import { api } from "./api.js";
-import { announce, app, notify, PARTS, problemBox, readAddress } from "./app.js";
+import { announce, app, inBrowser, notify, PARTS, problemBox, readAddress } from "./app.js";
 import { byId, fill, h } from "./dom.js";
 import { radioGroup } from "./radios.js";
 
@@ -133,7 +133,9 @@ export function openRemark(place, passage) {
       h(
         "p.soft",
         {},
-        "Your remarks wait under “Remarks” until you copy them for Claude, which checks them and corrects the primer.",
+        inBrowser()
+          ? "Your remarks wait under “Remarks”. From there, you can report them to the project."
+          : "Your remarks wait under “Remarks” until you copy them for Claude, which checks them and corrects the primer.",
       ),
       problem,
       h(
@@ -148,7 +150,7 @@ export function openRemark(place, passage) {
   comment.focus();
 }
 
-/** Number of remarks that wait to be copied. */
+/** Number of remarks that were not passed on yet. */
 export function waitingRemarks() {
   return app.remarks.filter((remark) => remark.copied === null).length;
 }

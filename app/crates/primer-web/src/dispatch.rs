@@ -92,6 +92,7 @@ pub async fn run(
             practice.run_step(state, &id, &label, &code, show).await),
         "stop_step" => json(&state.stop(PRACTICE)),
         "restart_r" => json(&practice.close(state).await),
+        "trust_package" => with!(arguments, id: String => commands::trust_package(state, &id)),
         "open_task_hint" => with!(arguments, id: String, label: String =>
             commands::open_task_hint(state, &id, &label)),
         "open_solution" => with!(arguments, id: String, label: String =>

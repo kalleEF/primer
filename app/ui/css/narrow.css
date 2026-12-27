@@ -33,7 +33,12 @@
   }
 
   .sheet h1 {
-    font-size: 1.75rem;
+    font-size: min(1.75rem, 10vw);
+  }
+
+  .sheet :is(h1, h2, h3) {
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .page-head {
@@ -54,7 +59,7 @@
 
   .bar {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.8rem;
     height: 3.25rem;
@@ -83,8 +88,17 @@
     font-size: 0.85rem;
   }
 
+  /* With large letters on a small screen, the name moves to a second line, which nobody sees */
   .bar .brand {
+    flex-wrap: wrap;
+    align-content: start;
+    height: 1.75rem;
     margin: 0;
+    overflow: hidden;
+  }
+
+  .brand > span {
+    line-height: 1.75rem;
   }
 
   /* Inside a primer, the sign is enough */
@@ -208,6 +222,25 @@
     margin-top: 1.25rem;
   }
 
+  .table table {
+    font-size: 0.86em;
+  }
+
+  .table th,
+  .table td {
+    padding-right: 0.7em;
+  }
+
+  :is(.prose, .output) img {
+    cursor: zoom-in;
+  }
+
+  .prose p:has(> img)::after {
+    content: "Tap the figure to enlarge it." / "";
+    color: var(--ink-soft);
+    font: 400 0.85rem/1.5 var(--interface);
+  }
+
   .on-narrow-screens {
     display: block;
     margin-top: 0.6rem;
@@ -284,4 +317,43 @@
   .question .keys {
     display: none;
   }
+}
+
+/* Figure in its readable size, which moves in all directions */
+
+#picture {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+}
+
+#picture > .icon-button {
+  position: fixed;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 1;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.large-picture {
+  display: grid;
+  align-items: center;
+  height: 100%;
+  overflow: auto;
+}
+
+.large-picture > img {
+  width: 54rem;
+  max-width: none;
+  padding: 1rem;
+  background: #ffffff;
 }

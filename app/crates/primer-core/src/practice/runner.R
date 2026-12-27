@@ -437,6 +437,11 @@ local(envir = new.env(parent = baseenv()), {
   }
 
   if (in_browser) {
+    # The page would wait for an R that has ended
+    stay <- function(...) {
+      stop("R stays open here. \"Restart R\" at the top of the page empties it.", call. = FALSE)
+    }
+    for (name in c("q", "quit")) bind(baseenv(), name, stay)
     options(primer = carry_out)
   } else {
     input <- file("stdin", open = "r")

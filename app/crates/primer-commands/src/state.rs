@@ -1,6 +1,7 @@
 //! Everything that Primer keeps in memory while it runs.
 
 use crate::error::{Kind, Problem, Result};
+use jiff::{SignedDuration, Timestamp};
 use primer_core::Package;
 use primer_core::areas::Areas;
 use primer_core::library::{self, Card, Entry, Origin};
@@ -250,9 +251,15 @@ impl AppState {
 
     /// Adds an event for a package.
     pub fn note(&self, package: &Package, kind: EventKind) -> Result<()> {
+        let id = &package.manifest.id;
+        let (events, _) = self.events()?;
+        let earlier = events.iter().filter(|event| event.package == *id);
+        let last = earlier.map(|event| event.at).max();
+        // The latest event counts. With a wrong clock, now could lie before an earlier event.
+        let next = last.and_then(|last| last.checked_add(SignedDuration::from_millis(1)).ok());
         self.note_all(&[Event {
-            at: jiff::Timestamp::now(),
-            package: package.manifest.id.clone(),
+            at: next.map_or_else(Timestamp::now, |next| next.max(Timestamp::now())),
+            package: id.clone(),
             version: package.manifest.version.clone(),
             kind,
         }])

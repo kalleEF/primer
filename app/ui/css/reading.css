@@ -54,9 +54,15 @@
   font-weight: 600;
 }
 
-/* Tables also stand in questions, hints, explanations and tasks */
+/* Tables also stand in questions, hints, explanations and tasks. A shadow at the edge shows that there
+   are more columns: the outer two layers stay at the edges, the inner two move along and cover them. */
 .table {
   overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--paper) 40%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--paper) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, var(--edge), transparent) left / 0.9rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--edge), transparent) right / 0.9rem 100% no-repeat scroll;
 }
 
 .table table {
