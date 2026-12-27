@@ -12,6 +12,8 @@ The toy example lets the learner form a prediction, test it, and see why it was 
 
 **New numbers.** The explainer uses the start of the figure. Experiments that repeat its other numbers test memory, so give every experiment a case that no text has answered before. New numbers are not enough if the rule was just taught. Ask for what follows from it: after "the mean score stays the same", the question about the gap between two groups makes the learner think.
 
+**The effect comes from the concept.** In a group of eight, one extreme value changes the mean and the spread so much that results appear which no survey would show. Enter the same values into the data of the practice. If the lesson does not hold there, choose another state, or let the explanation say what the small group causes.
+
 **Reference values.** Take them from a third route: exact fractions, a published example, or an established package. Two versions written from the same idea can share the same error. `reference.json` covers the start, every state of the experiments and every example of the challenges.
 
 ## Page
@@ -28,13 +30,13 @@ The toy example lets the learner form a prediction, test it, and see why it was 
 | `ROWS` | Rows of the table of values |
 | `buildControls`, `drawFigure` | Controls and figure. Controls stay locked until the prediction has been tested. |
 
-Figures use the colour variables: `--mark` for the current state, `--other` for the comparison, `--ink-soft` for axes and labels. Label values at the marks and lines at their end, for the comparison as well. Two lines that may lie on each other differ in more than colour. Give every control a visible name. A control calls `change`, which also renames the case of the experiment to "Your setting". A control that decides how something is counted, calculated or shown, such as a rule, a weight or a threshold, changes both states of a comparison and calls `changeBoth`. The exception is the experiment that compares exactly this choice. Everything that can be dragged also needs a field or a button for the keyboard. What the experiments rely on, such as cut-offs and names, stays in view at 600 pixels without scrolling. The page has to work at 320 pixels width. This is what a window of 1,280 pixels leaves at a magnification of 400 per cent.
+Figures use the colour variables: `--mark` for the current state, `--other` for the comparison, `--ink-soft` for axes and labels. Label values at the marks and lines at their end, for the comparison as well, for example "3 → 1", and name both in the text for screen readers. Two lines that may lie on each other differ in more than colour. Give every control a visible name. A control calls `change`, which also renames the case of the experiment to "Your setting". A control that decides how something is counted, calculated or shown, such as a rule, a weight or a threshold, changes both states of a comparison and calls `changeBoth`. The exception is the experiment that compares exactly this choice. Everything that can be dragged also needs a field or a button for the keyboard. What the experiments rely on, such as cut-offs and names, stays in view at 600 pixels without scrolling. The page has to work at 320 pixels width. This is what a window of 1,280 pixels leaves at a magnification of 400 per cent.
 
 **Good questions.** The answer follows from the explainer, and one wrong option is tempting for a reason you can name. The situation describes what will change without revealing the result. All options have the same form, so that wording gives nothing away.
 
 **Good challenges.** The statement contains every condition that `solved` tests. The comment is true in general and not only for the figure at that moment, because it closes the toy example and is remembered as a rule.
 
-**Good explanations.** 40 to 80 words: what happened, why, what it means in practice. Numbers appear exactly as in the table. The page has no evidence marks. A fact in its texts therefore also stands in the explainer, where the learner finds its source.
+**Good explanations.** 40 to 80 words: what happened, why, what it means in practice. Numbers appear exactly as in the table. If the explanation names two of them, each gets its own reason: the mean stays because of the rule, the gap because nobody has changed places. The page has no evidence marks. A fact in its texts therefore also stands in the explainer, where the learner finds its source.
 
 **Notes under the figure.** The learner can reach every setting, so a note has to be true in all of them, or it names its reason only where the reason holds. Test it with some hundred random settings, among them zero and the ends of each range.
 

@@ -16,7 +16,7 @@ The data set is a source of the type `data` in `sources.json`.
 
 | Step | Purpose |
 | :-- | :-- |
-| The method in short | A section `## The method in short {#short}` with a skip note, because the learner may start with the practice: in 60 to 120 words, which question the method answers, its steps, how to read the result, and every abbreviation written out |
+| The method in short | A section `## The method in short {#short}` with a skip note, because the learner may start with the practice: in 60 to 120 words, which question the method answers, its steps, how to read the result, and every abbreviation written out. Its statements carry their marks as in the explainer |
 | Reading data.table | A short section with a skip note that explains `table[rows, columns, by]` and the signs of this practice |
 | Load and look | What a row means, how many there are, what is missing |
 | Prepare | Decisions such as exclusions and codes, each with its reason |
@@ -27,15 +27,22 @@ The data set is a source of the type `data` in `sources.json`.
 | Tasks | Two to five, from completing a step to a problem without a template |
 | Own data | The complete analysis as one script. As delivered it uses the data of the practice, so it runs at once. It loads its packages itself, because the learner takes it along. |
 
-A step or a task uses objects from earlier steps only, never from another task, because the learner may skip one. The explanation may compare with the result of an earlier task, with its number.
+A step or a task uses objects from earlier steps only, never from another task, because the learner may skip one. Every chunk can run a second time without another result, because learners repeat it. One trap: `:=` changes a table that a survey design still holds, and the next `svyglm()` stops with "bad names attribute". Give the design a table of its own with `data = copy(people)` if the table changes later. The explanation may compare with the result of an earlier task, with its number.
 
-**The script for own data** has numbered parts with headings in comments, such as `# ---- 1. Your data: change this part ----` and `# ---- 3. The analysis: runs as it is ----`, so that the learner knows at once which lines need a change. It meets tables that nobody has seen. The text before it names its limits, such as one row per person or complete follow-up. `stopifnot()` explains frequent errors in plain words. If it compares groups, the learner names the pair, and the script gives an interval for the difference as sampled and for the adjusted one that the texts recommend. Run it with ten or more tables of your own: a single region or subgroup, in which one of the compared groups is empty, a survey without weights or without sampled areas, missing values and empty texts (`fread()` keeps a quoted "" as a text), words and TRUE/FALSE, a category with one person, a unit or a time with one row, names that the script uses itself, a variable that never changes, very few and very many rows.
+**The script for own data** has numbered parts with headings in comments, such as `# ---- 1. Your data: change this part ----` and `# ---- 3. The analysis: runs as it is ----`, so that the learner knows at once which lines need a change. It meets tables that nobody has seen. The text before it names its limits, such as one row per person or complete follow-up. `stopifnot()` explains frequent errors in plain words. If it compares groups, the learner names the pair, and the script gives intervals for both groups and their difference, as sampled and for the adjusted version that the texts recommend.
+
+- **Part 1 holds every decision**: file, columns, groups, limits, and how treated people count. A line that waits behind a `#` in a later part is overlooked, and the learner reports something that the script has not done.
+- **Every setting in a comment is a promise.** Run each one: `NA` for a missing limit, `NULL` for no weights, a further variable in the model, one year or three in place of two. In the review of the first seven packages, most serious findings were settings that stopped the script with a message from inside a package, or gave a wrong number without any message.
+- **Too few units.** With fewer than about ten sampled areas or districts in one of the groups, an interval is too narrow. The script then leaves the comparison out and says why. A fitted line is used only between the lowest and the highest value in the table.
+- **One missing number stops all intervals.** `withReplicates()` ends with "All replicates contained NAs" if a result is `NA` in every round. Leave out what cannot be calculated before the call, and name the cause in the briefing for the tutor.
+
+Run it with ten or more tables of your own: a single region or subgroup, in which one of the compared groups is empty, a survey without weights or without sampled areas, missing values and empty texts (`fread()` keeps a quoted "" as a text), words and TRUE/FALSE, a category with one person, a unit or a time with one row, names that the script uses itself, a variable that never changes, very few and very many rows.
 
 Between the steps, 350 to 2,000 words say what comes next, why, and what the number means: its sign, its size and its uncertainty. Ask for a prediction before a result that surprises.
 
 The app opens the text after a worked step, up to the next heading, only when the step has run. The learner reads the output first and then compares. Put the meaning of the result there, and everything that the step needs above it. A text that prepares a surprise, such as a question about the next step, also belongs after the step before it.
 
-**Uncertainty belongs to the learner.** The learner calculates the interval of every main result in the practice. A standard error or an interval that the script contains as a finished number teaches nothing and leaves the learner without the step that the own paper needs. If a survey has a design, use the survey package: `svydesign()`, then `as.svrepdesign()` and `withReplicates()` for an index that no function covers. Without a design, use the bootstrap. If two groups, countries or years are compared, calculate the interval of the difference, because two intervals side by side do not answer whether they differ. If the interval cannot be calculated from the data, for example from published percentages, the text says why, and what would be needed.
+**Uncertainty belongs to the learner.** The learner calculates the interval of every main result in the practice. A standard error or an interval that the script contains as a finished number teaches nothing and leaves the learner without the step that the own paper needs. If a survey has a design, use the survey package: `svydesign()`, then `as.svrepdesign()` and `withReplicates()` for an index that no function covers. Without a design, use the bootstrap. Explain the words of the design in a sentence each when they first appear: stratum, sampled area, degrees of freedom. The sentence for a report names only results that have an interval, single parts of a score included. If two groups, countries or years are compared, calculate the interval of the difference, because two intervals side by side do not answer whether they differ. If the interval cannot be calculated from the data, for example from published percentages, the text says why, and what would be needed.
 
 If all units of a country are in the data, such as all districts, say what the interval then means: how much the result depends on single units. Say as well what the data count, for example reported cases, and which conclusion about people would go too far.
 
@@ -76,7 +83,7 @@ Results of tasks belong into the explanation, which opens after the solution. A 
 
 ## Check
 
-`check_practice.py FOLDER --out WORKFOLDER/results` runs all steps in an empty session, the script for own data alone, each task with its solution, the second route, the R lines of the cheat sheet, and the conversion that RStudio uses. Then read `printed.txt` and look at every plot:
+`check_practice.py FOLDER --out WORKFOLDER/results` runs all steps in an empty session, the script for own data alone, each task with its solution (twice, as learners do), the second route, the R lines of the cheat sheet, and the conversion that RStudio uses. Then read `printed.txt` and look at every plot:
 
 - Does each number in the texts appear in the output?
 - Would the learner see what matters in the first ten lines of an output?

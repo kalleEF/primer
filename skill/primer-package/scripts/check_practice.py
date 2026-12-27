@@ -5,8 +5,9 @@
 
 1. All worked steps run in order in an empty session. The step for own data runs in another one, because
    the learner takes this script along.
-2. Each task runs in its own session: the worked steps before it, then its solution. The checks of the
-   task have to accept the results, and no typical error may count as right.
+2. Each task runs in its own session: the worked steps before it, then its solution, twice, because a
+   learner runs a chunk again and again. The checks of the task have to accept the results, and no
+   typical error may count as right.
 3. `second_route.R` runs alone and has to reach the same results.
 4. The R lines of the cheat sheet run with the data of the practice, as `sheet_test.R` prepares them, and
    have to reach the values that the script expects.
@@ -87,6 +88,9 @@ local({
 })
 """
 
+# Mark of a solution that runs for the second time in its session
+REPEATED = "-again"
+
 ROUTE_RUNNER = """
 source("second_route.R", echo = FALSE, encoding = "UTF-8")
 stopifnot(data.table::is.data.table(results), c("task", "check", "value") %in% names(results))
@@ -144,7 +148,8 @@ def run_session(practice: Path, steps: list[Step], checks: list[str], pictures: 
         if pictures:
             pictures.mkdir(parents=True, exist_ok=True)
             for picture in sorted(folder.glob("*.png")):
-                shutil.copy(picture, pictures / picture.name)
+                if REPEATED not in picture.name:
+                    shutil.copy(picture, pictures / picture.name)
         return session
 
 
@@ -277,13 +282,17 @@ def check_practice(folder: Path, out: Path | None) -> list[str]:
         position = labels.index(task["chunk"])
         before = [step for step in sheet.steps[:position] if step.kind == WORKED]
         cell = sheet.steps[position]
-        solution = Step(cell.label, TASK, solutions.get(cell.label, ""), cell.width, cell.height)
+        code = solutions.get(cell.label, "")
+        solution, repeated = (
+            Step(label, TASK, code, cell.width, cell.height) for label in (cell.label, cell.label + REPEATED)
+        )
         checks = [check["value"] for check in task["checks"]]
         pictures = out / "tasks" if out else None
-        session = run_session(practice, [*before, solution], checks, pictures)
+        session = run_session(practice, [*before, solution, repeated], checks, pictures)
         problems += [f"Solution {note}" for note in session.notes if cell.label in note]
         problems += check_task(task, session.values)
-        printed.append(session.printed[session.printed.rfind("\n#### ") :])
+        sections = session.printed.split("\n#### ")[len(before) + 1 : len(before) + 2]
+        printed += [f"\n#### {section}" for section in sections]
     problems += check_second_route(practice, tasks)
     found, lines = check_sheet_lines(folder)
     problems += found

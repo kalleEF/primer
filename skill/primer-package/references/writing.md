@@ -34,6 +34,8 @@ Every package is written for the same reader: basic knowledge in the area, no me
 
 The explainer names the released packages of the same area where they matter, in its main text and not in a closed box: what both methods have in common, what each one answers, and how to translate if names, signs or the order of a ranking differ. Calculate both methods for one small example, so that the reader sees the relation in numbers. The cheat sheet of the area puts the packages side by side, so every difference in names will be noticed there.
 
+Before a text sends the reader to a neighbouring method, run the lines of its cheat sheet with the data of this package. They show what the method accepts, for example only values from 0 to 1, and the text names this condition.
+
 ## Style
 
 Short, complete sentences with one idea each. Active verbs. British English. Say what is the case; a sentence that first rejects something nobody claimed can go. Commas, colons and full stops do the work of dashes. Headings name content, for example "Why the ceiling moves". Words such as "simply", "obviously" and "of course" discourage a learner who does not find it simple.
@@ -47,6 +49,7 @@ A passage in square brackets with `{C3}` tells the learner that a source support
 - **Mark** definitions, properties, published numbers, historical facts, recommendations and positions.
 - **Leave unmarked** your own calculations with invented numbers, instructions, transitions, and the learner's own reasoning steps.
 - Mark the shortest passage that carries the statement, usually a clause or a sentence.
+- A general statement, such as "the score predicts death", rests on a review if there is one. Single studies then show the size in a known setting, each with its population.
 - The passage may be simpler than the statement in `claims.json`, never stronger. If the source says "can", the text says "can". A condition in the statement also stands in the passage.
 - A statement you calculated from published numbers has the basis `computed`. Its note states the calculation, and the text says that the package calculated it.
 
@@ -81,8 +84,8 @@ The app shows images from `figures/` across the full width of the text on a whit
 - **Question, You need, You get** stand side by side with the other methods of the area once its core is complete. Word them so that a reader can choose between methods: what the method answers, one row per what, which scale the result has.
 - **Another method** names the case in which this one is the wrong choice, and what to take then.
 - **Formula** with every symbol, or with the steps if the method is a procedure. A small table suits versions that are often confused.
-- **In R**: at most 24 lines that a colleague can paste, flat as in the practice. A function of your own is right for one purpose only: a calculation that has to be repeated for an interval, by a bootstrap or with replicate weights. The lines give everything that "In a paper" claims, the interval included. Do literally what each comment says, and look at the result: a comment that sends the reader into a wrong calculation is worse than none. The first line says what the lines expect. Plain names such as `dt`, `outcome` and `weight` stand for the columns, and the last line prints the result. The lines cover the usual case and leave the rest to the script for own data.
-- **Reading the result**: direction, size, and what has to hold before it may be called an effect.
+- **In R**: at most 24 lines that a colleague can paste, flat as in the practice. A function of your own is right for one purpose only: a calculation that has to be repeated for an interval, by a bootstrap or with replicate weights. The lines give everything that "In a paper" claims, the interval included. Do literally what each comment says, and look at the result: a comment that sends the reader into a wrong calculation is worse than none. The first line says what the lines expect. Plain names such as `dt`, `outcome` and `weight` stand for the columns, and the last line prints the result. The lines cover the usual case and leave the rest to the script for own data. Take results by name, such as `coef(model)[["rank"]]`, and give names to constants such as limits, because a position moves as soon as the reader adds or removes a variable. `stopifnot()` catches the case in which the lines would give a wrong number without a message, for example a group that has nobody in one of the age groups.
+- **Reading the result**: direction, size, and what has to hold before it may be called an effect. A published number keeps its condition here as well, such as "at the same age".
 - **Typical mistakes**: the two to five that cost most, each with its consequence or the way out.
 - **In a paper**: the sentences for a methods section, with the choices that a reader has to know. Take the study of the practice or of the real-world example, so that nothing is invented.
 - **References**: the one to four sources that a manuscript would cite for the method.

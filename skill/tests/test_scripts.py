@@ -391,6 +391,12 @@ class PracticeRun(unittest.TestCase):
         found = self.problems_after("solutions.R", "visits <= 20", "visits <= 30")
         self.assertIn("without-extreme, Mean without the extreme value: the solution gives 5", found)
 
+    def test_a_solution_has_to_run_a_second_time(self) -> None:
+        # Learners repeat a chunk. This one removes a column that its first line needs.
+        line = "mean_without <- people[visits <= 20, mean(visits)]\n"
+        found = self.problems_after("solutions.R", line, line + "people[, visits := NULL]\n")
+        self.assertIn("without-extreme-again: error: Object 'visits' not found", found)
+
     def test_a_typical_error_must_not_count_as_right(self) -> None:
         found = self.problems_after("tasks.json", '"tolerance": 0.005', '"tolerance": 3')
         self.assertIn("the typical error 5 would count as right", found)

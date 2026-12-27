@@ -45,7 +45,7 @@ The skill works through eight stages. A stage starts when the previous one is co
 | 3. Scope | Three to five learning goals, exclusions, follow-up topics; told to the learner in conversation. Names, signs and orders follow the released packages of the area. |
 | 4. Statements | `claims.json` with exact places, written before the prose |
 | 5. Parts | Toy example with R script, explainer, case, R practice with data, quiz, section for the cheat sheet, tutor briefing |
-| 6. Own checks | Every statement compared with its source; `check_style.py --texts` finds passages that follow the wording of a source; `check_toy.py` and `check_practice.py` recalculate all numbers; the quiz solved without the key; `marking_test.py` tests the rubrics with sample answers; `validate_package.py` also estimates the minutes |
+| 6. Own checks | Every statement compared with its source; `check_style.py --texts` finds passages that follow the wording of a source; `check_toy.py` and `check_practice.py` recalculate all numbers and run each solution twice, as learners do; the quiz solved without the key; `marking_test.py` tests the rubrics with sample answers; `validate_package.py` also estimates the minutes |
 | 7. Independent review | Three separate agents judge the package. `review_brief.py` prepares their folders without the author's notes and adds the standing wishes of the learner and the cheat sheets of the neighbouring packages. `collect_reviews.py` takes the reports over. Rounds follow until all three approve; `seal_package.py` then releases the package. |
 | 8. Delivery | Place of the topic in `packages/areas.json`, push to `packages/<id>/`, or a ZIP file if GitHub is not available |
 

@@ -39,7 +39,7 @@ Mark a source as important because of its role. Taking the mark away to open a p
 Record in `read` what you have opened: `full_text`, `part`, `abstract` or `not_read`.
 
 - **Open versions.** `check_refs.py` lists places where a free copy of an unread source may be found, for example the repository of a university. Open each one before you ask the learner for a text: drafts and accepted manuscripts are often complete. PubMed Central delivers complete articles through its E-utilities (`efetch.fcgi?db=pmc&id=...`), which is more reliable than a rendered page.
-- **Versions differ.** Page numbers of a working paper do not match the published article. Name sections or equation numbers, and state the version if it is not the published one.
+- **Versions differ.** Year, volume and pages come from the same version: an article that appeared online in one year and in a volume of the next has the year of the volume. Page numbers of a working paper do not match the published article. Name sections or equation numbers, and state the version if it is not the published one.
 - **Numbers need the original.** A tool that summarises web pages is fine for orientation. Read figures from tables in the raw page or file, for example through a browser tool that returns the table itself.
 - **Quote the source that says it.** If a paper reports a finding of another paper, open the other one or name both.
 
