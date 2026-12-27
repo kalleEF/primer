@@ -578,16 +578,21 @@ ranks[, above := cumsum(share * average) / sum(share * average) - cumsum(share),
 
 # The table reads this distance at the end of each fifth, as in part 4, because single people move
 # the curve in between. Distances up to 0.01, one percentage point, do not count. The interval
-# of C in part 5 shows whether chance could explain the side. If most people have a yes, every
-# curve runs close to the diagonal: read C_without then.
+# of C in part 5 shows whether chance could explain the side.
 ranks[, part := if (uniqueN(ranks$income) > 10) ceiling(5 * rank) else income]
 ranks[, .(above = above[.N]), by = .(group, part)][, .(curve = fcase(
   max(abs(above)) <= 0.01,
-  "close to the diagonal: little concentration",
+  "close to the diagonal: look at the indices in part 5",
   min(above) >= -0.01, "above the diagonal: concentrated among poorer people",
   max(above) <= 0.01, "below the diagonal: concentrated among richer people",
   default = "crosses the diagonal: look at the groups in part 4"
 )), by = group]
+
+# If nearly everybody has a yes, every curve runs close to the diagonal, at most the share of
+# people with a no away from it. C_without shows how the people with a no are distributed.
+if (my_yes_no && own[complete == TRUE, weighted.mean(outcome, weight)] > 0.5) {
+  print("Most people have a yes: read C_without in part 5 as well.")
+}
 
 # One curve per group. The settings are those of the plot above, and lty gives each group a line of
 # its own type.

@@ -147,6 +147,7 @@ svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
   <fieldset class="group"><legend>Good health, 600 people</legend><div class="inputs" id="good"></div></fieldset>
   <fieldset class="group"><legend>Poor health, 400 people</legend><div class="inputs" id="poor"></div></fieldset>
 </div>
+<p class="soft" id="range" role="status"></p>
 <div class="actions" id="tools"></div>
 
 <!-- ---------- Shell: results for screen readers, and the table ---------- -->
@@ -263,8 +264,8 @@ globalThis.toyModel = {
 const WHO = { all: "All 1,000 people", visited: "The people who were visited", others: "The others" };
 const MODELS = { own: "With a product: each group has its own effect", shared: "Without a product: one odds ratio for both groups" };
 const FIELDS = {
-  good: { visitGood: "Visited, %", noGood: "Risk without visits, %", withGood: "Risk with visits, %" },
-  poor: { visitPoor: "Visited, %", noPoor: "Risk without visits, %", withPoor: "Risk with visits, %" },
+  good: { visitGood: "Visited, % (0\u00a0to\u00a0100)", noGood: "Risk without visits, % (1\u00a0to\u00a099)", withGood: "Risk with visits, % (1\u00a0to\u00a099)" },
+  poor: { visitPoor: "Visited, % (0\u00a0to\u00a0100)", noPoor: "Risk without visits, % (1\u00a0to\u00a099)", withPoor: "Risk with visits, % (1\u00a0to\u00a099)" },
 };
 const START = toyModel.defaults;
 const state = (part) => ({ ...START, ...part });
@@ -402,6 +403,10 @@ function choose(part) {
   else change(part);
 }
 
+/* The value of a field before the learner types, and the message on a number outside the range */
+let before = null;
+const clearRange = () => { document.getElementById("range").textContent = ""; };
+
 function buildControls() {
   for (const [name, options] of [["who", WHO], ["model", MODELS]]) {
     document.getElementById(name).replaceChildren(...Object.entries(options).map(([value, label]) =>
@@ -413,14 +418,25 @@ function buildControls() {
         id: `field-${key}`, type: "number", min: key.startsWith("visit") ? 0 : 1, max: key.startsWith("visit") ? 100 : 99, step: 1,
         oninput: (event) => {
           const value = Number(event.target.value);
-          if (event.target.value !== "" && value >= Number(event.target.min) && value <= Number(event.target.max)) choose({ [key]: value });
+          if (event.target.value !== "" && value >= Number(event.target.min) && value <= Number(event.target.max)) { clearRange(); choose({ [key]: value }); }
+        },
+        onfocus: () => { before = view.now[key]; },
+        onchange: (event) => {
+          const value = Number(event.target.value);
+          clearRange();
+          if (event.target.value !== "" && value >= Number(event.target.min) && value <= Number(event.target.max)) { before = value; return; }
+          if (view.now[key] !== before) choose({ [key]: before });
+          event.target.value = before;
+          document.getElementById("range").textContent = `${label}: only numbers in this range. The field shows ${plain(before)} again.`;
         },
         onblur: () => refresh(),
       }))));
   }
   document.getElementById("tools").replaceChildren(
-    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
+    element("button", { type: "button", class: "button", id: "restart", onclick: () => { clearRange(); restart(); } }),
   );
+  // The message belongs to the tab on which it appeared
+  for (const event of ["click", "focusin"]) document.querySelector(".tabs").addEventListener(event, clearRange);
 }
 
 /* The four columns of the figure: two observed groups, then the same people in two worlds. Each has two

@@ -379,6 +379,8 @@ germany <- fread("data/germany.csv")[!is.na(event)]
 # 2. The risks of the German women, as a new column
 # 3. c_germany: the C statistic, ratio_germany: O/E, slope_germany: the calibration slope
 # 4. ratio_interval: the 95 per cent interval of O/E, the lower limit first, as in the step "Size"
+# 5. For the question below, print the intervals of C and of the slope as well, with the lines of
+#    the steps "Order" and "Size". They are not checked.
 ____
 
 c(C = c_germany, ratio = ratio_germany, slope = slope_germany)

@@ -212,8 +212,9 @@ In 30 of 48 states, the tax fell by the same 19 per cent. It is unlikely that 30
 Three states carry more than half of the information, so the interval of the main result may be too narrow. The jackknife leaves out one state after the other and estimates again each time. [The scatter of the slopes gives a standard error that is usually more reliable if units are few or unequal.]{.C55}
 
 ```{r jackknife}
-# The slope without one state after the other: 48 models. sapply() calls the function for each state
-# and collects the results.
+# The slope without one state after the other: 48 models. sapply() puts each state into the place
+# `one`, runs the lines between the braces, and collects the 48 slopes. state != one keeps the rows
+# of all other states.
 without <- sapply(unique(roads$state), function(one) {
   coef(feols(rate ~ beer_tax | state + year, data = roads[state != one]))[["beer_tax"]]
 })
@@ -221,9 +222,14 @@ without <- sapply(unique(roads$state), function(one) {
 # The two smallest and the two largest slopes, with the state that was left out
 sort(without)[c(1, 2, 47, 48)]
 
-# The standard error of the jackknife, and the interval with 48 - 1 degrees of freedom
+# The standard error of the jackknife. Any two of these slopes share 46 of the 48 states, so they
+# lie close together. For this reason, the squared distances are added up, where a standard
+# deviation would average them. With the factor 47 / 48, the formula gives exactly the usual
+# standard error for a simple mean.
 slope <- coef(both)[["beer_tax"]]
 jackknife <- sqrt(47 / 48 * sum((without - slope)^2))
+
+# The interval, with 48 - 1 degrees of freedom
 slope + c(-1, 1) * qt(0.975, 47) * jackknife
 ```
 
@@ -337,7 +343,7 @@ Write four or five sentences for a report on beer taxes and road deaths. Say wha
 
 +++
 
-"In 48 US states between 1982 and 1988, we compared each state with itself over time, with effects for states and years. A tax that was higher by 0.05 dollars per case, a typical change, went along with 0.033 fewer road deaths per 10,000 residents (95% confidence interval from 0.071 fewer to 0.004 more; standard errors clustered by state). A simple regression shows more deaths where the tax is high, because it mainly compares states that differ in many other ways. The largest doubt: three states hold more than half of the information, and when unemployment and income enter the model, the difference shrinks by more than a quarter." [The review from the beginning combined many studies and saw strong evidence that higher alcohol taxes reduce drinking and its harms.]{.C40}
+"In 48 US states between 1982 and 1988, we compared each state with itself over time, with effects for states and years. A tax that was higher by 0.05 dollars per case, a typical change, went along with 0.033 fewer road deaths per 10,000 residents (95% confidence interval from 0.071 fewer to 0.004 more with standard errors clustered by state, and from 0.075 fewer to 0.009 more with the jackknife). A simple regression shows more deaths where the tax is high, because it mainly compares states that differ in many other ways. The largest doubt: three states hold more than half of the information, and when unemployment and income enter the model, the difference shrinks by more than a quarter." [The review from the beginning combined many studies and saw strong evidence that higher alcohol taxes reduce drinking and its harms.]{.C40}
 :::
 
 ## Task: unemployment in Europe {#task-europe}

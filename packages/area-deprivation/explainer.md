@@ -109,9 +109,9 @@ Skip this section if you can say which domains the two German indices and the En
 | Most deprived | score 1, fifth 5 | fifth 5 | highest score, rank 1, tenth (decile) 1 |
 
 :::check
-You have two lists of places: fifth 1 of the GISD and tenth 1 of the IMD 2025. Which of them contains the most deprived places?
+You have two lists of places: fifth 1 of the GISD and tenth 1 of the IMD 2025. Which of them contains the most deprived places of its own country?
 +++
-The list of the IMD. [Its tenth 1 is the most deprived one, while fifth 1 of the GISD is the least deprived.]{C53} So write the direction into the label of every table and figure.
+The list of the IMD. [Its tenth 1 is the most deprived tenth in England, while fifth 1 of the GISD is the least deprived fifth in Germany.]{C53} So write the direction into the label of every table and figure.
 :::
 
 :::formal How the GISD is built (optional, 2 minutes)

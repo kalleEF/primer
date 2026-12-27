@@ -90,10 +90,12 @@ spread_germany <- glm(event ~ qlogis(risk), family = binomial, data = germany)
 slope_germany <- coef(spread_germany)[[2]]
 c(C = c_germany, ratio = ratio_germany, slope = slope_germany)
 
-# 4. The 95 per cent interval of O/E, as in the step "Size", and below it those of C and the slope
+# 4. The 95 per cent interval of O/E, as in the step "Size"
 ratio_interval <- ratio_germany * exp(c(-1.96, 1.96) *
   germany[, sqrt((1 - mean(event)) / sum(event))])
 ratio_interval
+
+# 5. The intervals of C and of the slope, with the lines of "Order" and "Size"
 c_germany + c(-1.96, 1.96) * sqrt(c_test$var)
 confint.default(spread_germany)[2, ]
 

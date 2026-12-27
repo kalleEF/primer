@@ -38,7 +38,7 @@ If the learner is stuck with the second task under "Your turn", ask what happens
 - **What the learner calculates.** 0.73 − 0.29 = 0.44, times 7.2 years gives 3.2, compared with 3.5 in study B. The rest comes from different releases and years, and from a gradient that is not exactly a line.
 - **Study A resembles the slope index of inequality.** The slope index uses ranks from 0 to 1 in place of scores, also rising towards the disadvantaged. The concentration index ranks in the other direction. Name both primers.
 - **The trend.** The score cannot separate two developments: one unit stands for larger differences than before, or the same difference matters more. The practice looks at unemployment.
-- **What is contested.** Whether 7.2 or 3.5 years should stand in a headline. Both are right for their distance {C41 C44}.
+- **What is contested.** Whether 7.2 or 3.5 years should stand in a headline on districts. Both are right for their distance {C41 C44}.
 
 ## Quiz
 
@@ -51,7 +51,7 @@ Discuss a question only after it has been answered.
 
 ## R practice
 
-The objects follow each other: `districts`, `aligned`, `long`, `domains`, `index`, `work`, and in the step on the gap `infections`, `design`, `outer` and `in_spring`. If R cannot find one, an earlier step has not run.
+The objects follow each other: `districts`, `aligned`, `long`, `domains`, `index`, `work`, and in the step on the gap `infections`, `design`, `outer` and `in_spring`.
 
 - **The first zero is lost.** Without `colClasses`, the code 01001 becomes 1001, and merging with other tables fails for nine of the 16 states.
 - **All fifths are turned round.** A minus sign in `frank()` makes the least deprived districts the fifth 5.
@@ -62,7 +62,7 @@ The objects follow each other: `districts`, `aligned`, `long`, `domains`, `index
 - **The gap in winter is "not significant", so nothing changed.** Ask for the interval of the change itself: −43 to −21.
 - **The last task stays empty.** It has no template on purpose. Let the learner say the plan in their own words, then find the line above that each step changes. Only one line changes in the first step: the z-score becomes a rank.
 - **The gradient in the step for own data looks convincing.** The outcome as delivered is unemployment, a part of the index.
-- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. If the table covers one federal state, ask first how many districts stand in the outer fifths. With fewer than ten, the script gives the line only, because an interval from few districts is too narrow on average. This also holds for the line if one district has far more weight than the others, such as Munich in Bavaria. Then run it again without this district. Report both: the first describes all districts, but its interval is too narrow, the second the others. The line covers the scores in the table, so its number cannot stand beside the 7.2 years of study A. Usual errors: codes of municipalities with the scores of districts ("No code fits"), fewer than three districts, a decimal comma (numbers become NA), or another separator.
+- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. If the table covers one federal state, ask first how many districts stand in the outer fifths. With fewer than ten, the script gives the line only, because an interval from few districts is too narrow on average. This also holds for the line if a heavy district stands near one end of the score, such as Munich in Bavaria or Dresden in Saxony. Then run it again without this district. Report both: the first describes all districts, but its interval is too narrow, the second the others. The line covers the scores in the table, so its number cannot stand beside the 7.2 years of study A. Usual errors: codes of municipalities with the scores of districts ("No code fits"), fewer than three districts, a decimal comma (numbers become NA), or another separator.
 
 `unexpected input` usually means that a blank is still open, `object ... not found` that an earlier line has not run or a name is misspelt.
 

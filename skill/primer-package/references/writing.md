@@ -100,7 +100,7 @@ The app shows images from `figures/` across the full width of the text on a whit
 - **Misunderstandings** that you met in the literature or that the reviewers had, each with a question that reveals it and an answer that helps.
 - **Other explanations**: a different picture or example for each main idea. For a disputed point, the best arguments of each side.
 - **Toy example**: what each state variable means, and tasks the tutor can set. Calculate every task yourself, because the figure will contradict a wrong instruction in front of the learner.
-- **Real-world example**: what the learner calculates, where the reading is contested, what the numbers cannot show.
+- **Real-world example**: what the learner calculates, where the reading is contested, what the numbers cannot show. An answer that the briefing calls good is a statement about the study, so open the article before you write it. General knowledge about a method, for example about imputed values, can be wrong for the way in which these authors used it.
 - **Quiz**: for each question in own words, a typical incomplete answer and the question that leads on.
 - **R practice**: typical errors in each task, and what the messages of R mean. For the script for own data, separate what stops it with a message from what it cannot notice, such as 999 for a missing answer or another unit.
 - **Limits**: what the package leaves out, and which follow-up topic fits.

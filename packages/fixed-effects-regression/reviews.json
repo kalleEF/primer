@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "32f9f5cd8dd5a744171cae08c3fa4ff6168b68aa7022aa2f0aab5829b2ca0c20",
-      "approach": "I read changes.diff (five passages in four files) and each passage with the text around it: the section 'Reading the coefficient' of the explainer, the whole sheet, the script for own data with the paragraph below it, the limits in the briefing of the tutor, and the statements C15, C55 and C57. In a copy, I ran the block of the sheet with its test, the script for own data with the road data and with four invented policies, and second_route.R, which gives 13, 4 and 13 as in C57. Simulations of my own, with up to 400,000 studies, tested the changed sentences. I looked at the three pictures of the window and at the printed page. I searched all parts, the quiz, tasks.json and the interactive figure for other places that the change should have reached, and found none. I decided on the one open finding. The ratings of unchanged parts stand as the earlier reviewer gave them; I have not judged these parts again. I opened no web page and saw no other report.",
-      "verdict": "The change is small and right. The statement, the practice and the tutor now say, like the explainer, that the interval of the jackknife still misses the truth too often, and nothing calls it too narrow any more, which it is not on average. F233 is settled, because the condition 'at once' is back on the sheet. One minor finding is new: on the sheet, 'Do not trust it' warns of the jackknife alone, and the clustered interval, which does worse in the same cases, looks like the way out. No serious finding is open and every rating reaches 3, so I approve the package.",
+      "content": "44f1e0d63e3ed38a42921ef99bdba524098b19472564632cd114d23089032f09",
+      "approach": "I read changes.diff and every changed passage in its place, with the complete explainer, the complete practice, the sheet as text and as printed page, and the briefing of the tutor. I ran the 11 worked steps, the 5 solutions and the script for own data in a copy (R 4.3.3, fixest 0.14.2), and the script again with an invented policy in three of four regions, so that nothing is left to compare without the fourth. I tested the new message of the toy example in Chrome with 24 wrong entries in six fields. I solved Q5 again with the changed rubric. I followed the new step on the jackknife with the knowledge of a first course and recalculated its numbers, and I checked the new sentence of the tutor on a bootstrap with 400 simulated studies.",
+      "verdict": "I would use this version. The open finding is solved, the toy example now answers a number outside the range, and the new step in the practice shows what 'the result rests on three states' means for the interval. Two small gaps come with this step: its formula adds up squares where I expect an average, without a reason, and the model answer for the report goes back to the interval that the step has just called possibly too narrow. In the explanation of Q5, the sentence on weight and poor sleep now stands behind another example than the one it belongs to; it can still be understood, so I write no finding.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "32f9f5cd8dd5a744171cae08c3fa4ff6168b68aa7022aa2f0aab5829b2ca0c20",
-      "approach": "I read the five changed passages (four files) in their place, with the paragraph around each, and searched eleven files for other places that speak about the jackknife, the bootstrap or an interval that is too narrow. I ran second_route.R (13, 4 and 13 of 100 studies), all 15 steps and tasks of the practice with the nine checks, the script for own data on the road data and on three new tables with a policy in 2, 14 and 1 of 16 regions, and the lines of the sheet on the road data and on two of these tables, the model lines also on the three towns and on Q7. I checked the statements with two simulations of my own: 18 settings with 16 regions (4,000 studies each; clustered interval, jackknife and wild cluster bootstrap, with and without an effect) and 10 kinds of panels with correlated years (3,000 or 10,000 studies each; start in the same year or in different years). I looked at the four pictures of the sheet. Then I decided on the two open findings and brought five reasons up to date. No rating changes.",
-      "verdict": "Both open findings are solved. Explainer, practice, briefing and statement C55 now describe the jackknife in the same way, and this description holds in my own simulations: with a policy in 2 of 16 regions, its interval misses the truth in 13 of 100 studies, and the bootstrap overlooks most differences of a size that an exact test usually finds. The code runs, all nine checks pass, and the changed line fits on the sheet. One minor finding is new: the sheet warns of the jackknife alone, although the clustered interval beside it is worse in the same cases. I approve the current version.",
+      "content": "44f1e0d63e3ed38a42921ef99bdba524098b19472564632cd114d23089032f09",
+      "approach": "I read the parts of the brief that belong to this package and changes.diff, then every changed passage in its place: the new step on single states, the script for own data and the paragraph below it, the last check of the explainer, rubric and explanation of Q5, two lines of the sheet, two entries of the briefing, and the new message of the toy example. I ran the practice with all solutions, second_route.R with its simulation, and the script for own data with the delivered file and two invented tables, one in which nothing is left to compare without one region. I translated the interval of the jackknife into the typical change of the report. For the briefing, I simulated both kinds of bootstrap with 2 of 16 regions. In Chrome, I typed 24 entries outside the range into the eight fields of the toy example, at two widths, and repeated this in all four experiments. I searched all files for every mention of the jackknife.",
+      "verdict": "This is a good round. The practice now calculates what it only said before, that three states carry the result, the sheet warns of both intervals, the toy example answers an entry outside its range, and the briefing separates the two kinds of bootstrap correctly. F239 is settled, and I approve this version. Two minor findings remain, both on the new step: its code uses the first function of the practice without saying what the empty place stands for, and the model report after the fourth task still gives the clustered interval alone.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "32f9f5cd8dd5a744171cae08c3fa4ff6168b68aa7022aa2f0aab5829b2ca0c20",
-      "approach": "I read the five changed passages in the four files of changes.diff, each with the paragraph around it, and compared them with C55 and C57, with the notes on S18 and with the wording in the explainer. In a copy, I ran the two simulations of the author again: second_route.R gives 13, 4 and 13 per cent, and bootstrap_few_treated.R the same 15 values as in the notes. I then wrote simulations of my own on full panels of 16 regions and 10 years: the jackknife and the clustered interval in 11 designs (20,000 studies each), the bootstrap with the null hypothesis imposed for 1, 2, 8, 14 and 15 regions and five sizes of the effect (2,000 studies with 999 draws each) and without it for four numbers of regions, the R lines of the sheet on 4,500 simulated tables, and the wild bootstrap of the R package sandwich (2,400 studies). A shorter one covers up to 60 regions. The lines of the sheet and the script for own data ran on the data of the practice and gave the stored values. I looked at two pictures of the sheet, searched all parts for leftovers of the old wording and found none, and decided on two earlier findings. Three web searches for S18 gave titles and addresses but no passage, so for S18 I rely on the notes of the author.",
-      "verdict": "Both open findings are solved, and I found no error in the changed passages. Explainer, practice, sheet, tutor and C55 now say the same about the jackknife and the bootstrap, and this agrees with C57, with the notes on S18 and with my own simulations. Two small gaps remain. The new comment on the sheet does not say that the clustered interval fails as well in the two cases, and the sentence of the tutor on the bootstrap holds only for the version that imposes the null hypothesis. A few words close each of them, and neither stands in the way of approval.",
+      "content": "44f1e0d63e3ed38a42921ef99bdba524098b19472564632cd114d23089032f09",
+      "approach": "I read changes.diff and each changed passage in its place: the new section on the jackknife and two places of the script for own data, statement C55 and the entry on few units in tutor.md, one answer of the explainer, rubric and explanation of Q5, two lines of the cheat sheet, and the new message of the toy example. I ran the practice with its five solutions in an empty session, and the script for own data as delivered and with a policy in 15 of 16 regions. In Chrome, I typed 24 entries outside the range into the eight fields of the toy example. I checked the statements on few units with simulations of my own: both versions of the bootstrap (2,000 studies for each of nine settings), vcovBS() of the package sandwich (200 studies for each of three), and the clustered interval and the jackknife on full panels (4,000 for each of three). I decided on F240 and F241. No web page was opened, and no web search was needed.",
+      "verdict": "The new section gives the learner what was missing: an interval that takes the three dominant states into account, calculated in a few lines. Every number comes out in my run. Both earlier findings are solved, and two wishes of the last look are met, the missing slope in the script and the reversed direction in Q5. One small thing remains: the model report of the practice still gives only the interval that the new section calls possibly too narrow. I approve this version.",
       "approved": true
     }
   ],
@@ -33,13 +33,13 @@
       "artifact": "explainer",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The towns, the pooled weights, the two-way table and the three slopes can be followed and recalculated, as an earlier round has checked. The rule on the jackknife now says what goes wrong, 'its interval still misses the truth too often', then names the second case with its condition and the common reason, two regions. I understood it at once. Not a 4: what happens to the clustered standard errors with few units still has to be inferred from the word 'still'."
+      "reason": "The towns, the pooled weights, the two-way table and the three slopes can be followed and recalculated, as an earlier round has checked. The rule on the jackknife says what goes wrong, 'its interval still misses the truth too often', then names the second case with its condition and the common reason, two regions. The answer on the three models now says what stays the same in the data and what changes with the move. Not a 4: what happens to the clustered standard errors with few units still has to be inferred from the word 'still'."
     },
     {
       "artifact": "toy",
       "criterion": "clarity",
       "rating": 4,
-      "reason": "Axes, units, slopes and the meaning of each row are clear (seen in Chrome), and the legend for old and new state now uses dotted and solid lines, so the square means town B only."
+      "reason": "Axes, units, slopes and the meaning of each row are clear (seen in Chrome), and the legend for old and new state uses dotted and solid lines, so the square means town B only. A number outside the range no longer leaves a field that disagrees with the figure: the field goes back to its old number, and a sentence says so and names the range."
     },
     {
       "artifact": "case",
@@ -51,19 +51,19 @@
       "artifact": "quiz",
       "criterion": "clarity",
       "rating": 4,
-      "reason": "The prompts are unchanged and clear at the first reading, with units, decimals and complete tables. I solved Q2 again and got −0.6, as in the key. The stored value of its typical error is now 0.87, so the reply that explains the simple regression appears for 0.9, 0.86 and 0.857. I tested this in R and in JavaScript."
+      "reason": "The prompts are unchanged and clear at the first reading, with units, decimals and complete tables. The rubric of Q5 now names a second condition that counts, so a learner who thinks of the reversed direction loses no point, and the explanation shows this case in one sentence. I solved Q5 again; an earlier round has solved Q2 and tested the reply to its typical error in R and in JavaScript."
     },
     {
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The comment in the script and the paragraph below it now use the words of the explainer: the interval of the jackknife 'still misses the truth too often' if a policy starts in very few regions. This fits what a learner sees. When I ran the script with a policy in 2 of 16 regions, the jackknife gave the wider interval, so the old 'too narrow' would have puzzled me. The paragraph gives both cases, the common reason and what to report. Not a 4: how often 'too often' is stands only in the statement behind the link (13 in place of 5 of 100), and two changed sentences give no reason for a higher rating."
+      "reason": "All steps and solutions ran, and the numbers of the new step on single states agree with my output. It says in one sentence what the jackknife does and in three what follows, and the paragraph below the script now says how often the interval fails. Not a 4: the formula of the jackknife adds up the squares without a reason, although a first course teaches an average, and the model answer for the report uses only the interval that this step has called possibly too narrow."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Formula, code and reading match, δ has its explanation, and the block fits in the window and on the printed page without a broken line. The comment above the loop has its condition 'at once' back, so nobody distrusts a sound interval because a policy has reached nearly all units one after the other. Not a 4: 'Do not trust it' speaks of the jackknife alone and leaves open that the clustered interval above it is no way out (see the finding), and a reader who has forgotten the jackknife still needs the explainer for the last seven lines."
+      "reason": "Formula, code and reading match, δ has its explanation, and the block fits in the window and on the printed page without a broken line. 'Trust neither' leaves no way back to the clustered interval, and the text for a paper now says what to write for a yes/no exposure. Not a 4: a reader who has forgotten the jackknife still needs the explainer for the last seven lines."
     },
     {
       "artifact": "explainer",
@@ -93,7 +93,7 @@
       "artifact": "practice",
       "criterion": "level",
       "rating": 3,
-      "reason": "A short method section now serves a start at the practice, and the comparison of the two groups is optional. 'Who changes?' still brings residuals, shares of squares and inflation at once."
+      "reason": "A short method section serves a start at the practice, and the comparison of the two groups is optional. 'Who changes?' still brings residuals, shares of squares and inflation at once. The jackknife follows directly as one more idea, in seven lines that run as given, so the learner has to read and not to write here."
     },
     {
       "artifact": "explainer",
@@ -123,13 +123,13 @@
       "artifact": "practice",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The sign turns twice after a prediction, the Europe task now ends with the question which country carries the slope, and the own-data script leads to the learner's work. The main example is from the United States, with the reason stated."
+      "reason": "The sign turns twice after a prediction, and the new step answers the question that 'Who changes?' raises: what is left without Utah or South Carolina? The Europe task ends with the question which country carries the slope, and the own-data script leads to the learner's work. The main example is from the United States, with the reason stated."
     },
     {
       "artifact": "package",
       "criterion": "pace",
       "rating": 3,
-      "reason": "This round exchanges half sentences in the practice, on the sheet, in one statement and in the briefing for the tutor. The practice grows by two words, so no part takes longer than before. The stated minutes, 148 in all, were honest within a third in the earlier estimates and lie well above the target of 90. The user has decided that more time is fine, and optional parts are marked."
+      "reason": "The practice has one more worked step, about three minutes, and the stated time rises by three to 68. All other parts keep their length. The stated minutes, 151 in all, lie within a third of the earlier estimates and well above the target of 90. The user has decided that more time is fine, and optional parts are marked."
     },
     {
       "artifact": "explainer",
@@ -159,7 +159,7 @@
       "artifact": "practice",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "A policy question, a recall of the three steps from memory and a prediction come first. The path leads from the simple regression to the deviations by hand, the same with feols(), and year effects. The learner now writes the first lines directly afterwards, after seven steps in place of nine. Support falls as it should: blanks in the first two tasks, a choice of variables in the third, empty chunks with comments in the fourth and in the new Europe task, which I ran and which asks for all three models without a template. It shows the sign turning with year effects in European data. The 30 equal cuts of the tax are now a question to the learner. I ran everything in the new order, and the texts match the output. The three comparisons now stand in one unit and with their intervals. A short statement of the method lets a learner start here, and its third step now says what is multiplied, added up and divided; the split into two groups is marked as optional, and the calculation runs without it. Missing for a 4: the closing doubt on Greece rests on a look at the countries that carry the slope, and this look is asked for only in the written check, without a chunk or a value to compare."
+      "reason": "A policy question, a recall of the three steps from memory and a prediction come first. The path leads from the simple regression to the deviations by hand, the same with feols(), and year effects. The learner writes the first lines directly afterwards, after seven steps. Support falls as it should: blanks in the first two tasks, a choice of variables in the third, empty chunks with comments in the fourth and in the Europe task, which asks for all three models without a template. It shows the sign turning with year effects in European data. The 30 equal cuts of the tax are a question to the learner. New: directly after the learner has seen that three states hold more than half of the information, the jackknife shows what this means for the slope (−0.87 without Utah, −0.44 without South Carolina) and for the interval. I ran everything again, and the text of the new step matches its output. A short statement of the method lets a learner start here, and the split into two groups is marked as optional. Missing for a 4: the closing doubt on Greece rests on a look at the countries that carry the slope, and this look is asked for only in the written check, without a chunk or a value to compare."
     },
     {
       "artifact": "explainer",
@@ -195,7 +195,7 @@
       "artifact": "explainer",
       "criterion": "coherence",
       "rating": 4,
-      "reason": "One thread leads from the council to the sentence for a methods section, and terms stay the same (within, between, typical change, both sets). The table with both sets of means uses the numbers of the e-bikes, and the question who changes fits the shares that practice and script calculate. The jackknife comes with the two cases in which it does not help enough and with the reason, and the text says what goes wrong there: the interval misses the truth too often. Since this round, practice and briefing say this in the same words, and only the sheet is less exact (finding on the sheet). Each of the two cases has its own statement, C55 for very few units and C57 for nearly all at once. The simulation in second_route.R gives 13, 4 and 13 of 100, and my own panels with correlated years give the same numbers. #choose compares random effects with the simple regression on the slopes 1.33, −2 and 0.81 of the same three towns. The question to the council from the beginning is asked again at the end. I would show this to colleagues as a model."
+      "reason": "One thread leads from the council to the sentence for a methods section, and terms stay the same (within, between, typical change, both sets). The table with both sets of means uses the numbers of the e-bikes, and the question who changes fits the shares that practice and script calculate. The jackknife comes with the two cases in which it does not help enough and with the reason, and the text says what goes wrong there: the interval misses the truth too often. Practice, briefing and, since this round, the sheet agree with it. Each of the two cases has its own statement, C55 for very few units and C57 for nearly all at once. The simulation in second_route.R gives 13, 4 and 13 of 100. #choose compares random effects with the simple regression on the slopes 1.33, −2 and 0.81 of the same three towns. The question to the council from the beginning is asked again at the end. I would show this to colleagues as a model."
     },
     {
       "artifact": "toy",
@@ -219,25 +219,25 @@
       "artifact": "practice",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "The step `two-groups` compares the 18 states that raised the tax on paper with the 30 others (difference in differences −0.27), as the explainer, Q7 and tutor.md teach it, and then looks within each group (−1.10 and 0.27). The report, the open point and the briefing say the same, and tutor.md gives the weights with the remark that the practice does not show the decomposition. The Europe task keeps the terms and the order of the models. All nine checks passed in my run, the texts quote the printed values, and the hints name only steps that exist. The gap of the last look is closed: the comment in the script for own data and the paragraph below it say, as the explainer does, that the interval of the jackknife still misses the truth too often with very few units. Missing for a 4: the text calls the interval for the 30 states and the one for Europe probably too narrow. For the main result, where three of 48 states hold more than half of the squares, it does not draw this consequence; only the open points do, with the interval of the jackknife (−1.45 to 0.17)."
+      "reason": "The step `two-groups` compares the 18 states that raised the tax on paper with the 30 others (difference in differences −0.27), as the explainer, Q7 and tutor.md teach it, and then looks within each group (−1.10 and 0.27). The report, the open point and the briefing say the same, and tutor.md gives the weights with the remark that the practice does not show the decomposition. The Europe task keeps the terms and the order of the models. The texts quote the printed values, and the hints name only steps that exist. The gap of the last round is closed: the new step on single states draws the consequence for the main result, with the interval that the open points name (−1.45 to 0.17). Missing for a 4: the model report on beer taxes, written after this step, gives the clustered interval alone and does not say which of the two belongs in a report (finding)."
     },
     {
       "artifact": "sheet",
       "criterion": "coherence",
-      "rating": 3,
-      "reason": "Model and symbols are those of #model and #years. The sentences keep the conditions of the explainer: the influence has to stay the same (#removed), strict exogeneity has three parts, and random effects with one slope need equal slopes within and between units, as in the trial of Q9. The advice on the jackknife names both reasons of the explainer, few units and units that dominate, and the lines include the loop itself, which I ran. The word `typical` means the change of the exposure, as in the second task, and the lines give the reported difference with its interval. With the three towns of the explainer, they give the slope of −2 and a typical change of 0.7 km, the numbers printed there, and with Q7 the whole step of −5. The condition that nearly all units start at the same time is back in the words 'at once', and the line claims nothing about the width of the interval any more. The formula names δ, and the first comment asks for a data.table, which the loop needs. Missing for a 4: 'Do not trust it' warns of the jackknife alone, although the clustered interval is worse in the same cases (finding), and the text for a paper fits an exposure in amounts only, although the section itself asks for the whole step if the exposure is yes or no."
+      "rating": 4,
+      "reason": "Model and symbols are those of #model and #years. The sentences keep the conditions of the explainer: the influence has to stay the same (#removed), strict exogeneity has three parts, and random effects with one slope need equal slopes within and between units, as in the trial of Q9. The advice on the jackknife names both reasons of the explainer, few units and units that dominate, and the lines include the loop itself. The word `typical` means the change of the exposure, as in the second task, and the lines give the reported difference with its interval. Both gaps of the last round are closed: 'Trust neither' warns of the clustered interval as well if a policy starts in very few units or in nearly all at once, as #reading and the briefing do, and the text for a paper asks for the whole step if the exposure is yes or no, as the comment in the lines and 'Reading the result' do. I looked for a condition, a symbol or a word that another part uses differently and found none."
     },
     {
       "artifact": "explainer",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "Sentences are short, terms are explained where they first appear, and all tables have headers, the new one included. The description of the figure holds both messages, the falling lines and the dashed line that rises by 0.81. Towns differ by shape and label, and the table on confounders answers in words, so nothing depends on colour. The half sentence in #reading that had to be read twice is clear now. In the same section, the two cases in which the jackknife does not help have a sentence each now, and the reason has a third (22, 25 and 9 words). Missing for a 4: the last check says that sex never changes, which speaks about people and means a variable that is recorded once."
+      "reason": "Sentences are short, terms are explained where they first appear, and all tables have headers. The description of the figure holds both messages, the falling lines and the dashed line that rises by 0.81. Towns differ by shape and label, and the table on confounders answers in words, so nothing depends on colour. In #reading, the two cases in which the jackknife does not help have a sentence each, and the reason has a third. The gap of the last round is closed: the last check speaks of the recorded sex, which is the same in all years of a person. Missing for a 4: the paragraph 'How certain is it?' in #reading has about 160 words and holds five messages in one block (why to cluster, how many units it takes, the jackknife, very few units, nearly all units at once)."
     },
     {
       "artifact": "toy",
       "criterion": "accessibility",
-      "rating": 3,
-      "reason": "All experiments worked with the keyboard alone in an earlier round, and nothing has changed there: arrow keys for the tabs, Space and Enter for options and buttons, a description that changes with the values, towns that differ by shape, and an earlier state that is hollow and dotted as well as grey. The status line names the state that the figure shows. New: the names of both states can be understood from the table alone, heads of the table may take two lines, and at six widths from 320 to 1,200 pixels, no tab is wider than the window (tested before and after the button). The solved challenges are named in words beside the controls. Missing for a 4: a value outside the range is still discarded without a message."
+      "rating": 4,
+      "reason": "All experiments worked with the keyboard alone in an earlier round, and nothing has changed there: arrow keys for the tabs, Space and Enter for options and buttons, a description that changes with the values, towns that differ by shape, and an earlier state that is hollow and dotted as well as grey. The status line names the state that the figure shows. The names of both states can be understood from the table alone, and no tab is wider than the window at six widths from 320 to 1,200 pixels. The solved challenges are named in words beside the controls. The gap of the last round is closed: a value outside the range or an empty field brings the old value back at once and a message with the name and the range of the field, in an element that screen readers announce. I tested this with 24 entries at two widths and in all four experiments: after each entry that was confirmed or left, field and message agreed."
     },
     {
       "artifact": "case",
@@ -255,13 +255,13 @@
       "artifact": "practice",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The plot and its description are unchanged; both messages are there (the rising line, the narrow range within the states). Comments explain the new functions as well (fifelse(), split, fixef.rm and the loop of the jackknife). The three comparisons stand in three short paragraphs with a heading in bold, and the table of intervals names the two groups in words. The changed comment on the jackknife says in plain words what goes wrong and where to read on, and somebody who starts with the practice understands it without the explainer. Missing for a 4: the output of the split model calls its columns x.1 and x.2, and only the line below them says which group is which."
+      "reason": "The plot and its description hold both messages (the rising line, the narrow range within the states). Comments explain most new functions (fifelse(), split, fixef.rm). The three comparisons stand in three short paragraphs with a heading in bold, and the table of intervals names the two groups in words. The paragraph on the limits of the jackknife says in plain words what goes wrong, and somebody who starts with the practice understands it without the explainer. Missing for a 4: the new step uses the first function of the practice, function(one), and its comment does not say what `one` stands for (finding). And the output of the split model calls its columns x.1 and x.2, and only the line below them says which group is which."
     },
     {
       "artifact": "quiz",
       "criterion": "assessment",
       "rating": 3,
-      "reason": "Each closed question has one defensible answer: in earlier rounds, all 13 of a reviewer's answers agreed with the key, and the 19 slips were right. In this round, I recalculated Q2 with its changed slip (48 / 56 = 0.857): the entries 0.857, 0.86 and 0.9 now all get their feedback. Neither form nor hints lead to the answer without understanding. The rubric of Q5 counts what its goal names, a description for a typical change (3 mm Hg, 0.8 to 5.2), and the explanation shows the way to these numbers. One weaker point: no question of the quiz on the choice of a model has fixed effects as its answer, although the check in the explainer has."
+      "reason": "Each closed question has one defensible answer: in earlier rounds, all 13 of a reviewer's answers agreed with the key, and the 19 slips were right. Neither form nor hints lead to the answer without understanding. The rubric of Q5 counts what its goal names, a description for a typical change (3 mm Hg, 0.8 to 5.2), and the explanation shows the way to these numbers. Since this round, it also gives the point to a learner who names the reversed direction, that blood pressure decides who works at night. This is a right answer by the explainer, which the last version would have marked down. One weaker point: no question of the quiz on the choice of a model has fixed effects as its answer, although the check in the explainer has."
     },
     {
       "artifact": "practice",
@@ -273,19 +273,19 @@
       "artifact": "package",
       "criterion": "alignment",
       "rating": 3,
-      "reason": "Each goal is observable, taught, practised and tested, and the new Europe task adds independent work for G3 with European data, while the practice now says why its main data come from the United States. The wishes of the learner are met: sources at the statements, an interactive example, published studies, flat and commented R scripts. The stated times (83 minutes for the first four parts and 65 for the practice) exceed 60 and 30, which the learner allows if every part serves a goal. The quiz tests only two of the three choices of a model, which keeps this from a 4."
+      "reason": "Each goal is observable, taught, practised and tested, and the Europe task adds independent work for G3 with European data, while the practice says why its main data come from the United States. G4 names standard errors that fit repeated observations, and since this round the learner meets the jackknife with the main data and no longer only in the optional script. The wishes of the learner are met: sources at the statements, an interactive example, published studies, flat and commented R scripts. The stated times (83 minutes for the first four parts and 68 for the practice) exceed 60 and 30, which the learner allows if every part serves a goal. The quiz tests only two of the three choices of a model, which keeps this from a 4."
     },
     {
       "artifact": "package",
       "criterion": "focus",
       "rating": 3,
-      "reason": "Seven points of scope serve the four goals, four exclusions have a reason that the learner can follow, and the six follow-up topics continue the path sensibly, with the newer estimators first. What is optional stands in closed boxes, now three of them. The step on the two groups of states has found its purpose: it shows which comparisons stand behind one slope. The Europe task serves G1 and G3 and repeats the three models on new data without new theory. The times are now stated higher, mainly for the practice (65 minutes)."
+      "reason": "Seven points of scope serve the four goals, four exclusions have a reason that the learner can follow, and the six follow-up topics continue the path sensibly, with the newer estimators first. What is optional stands in closed boxes. The step on the two groups of states shows which comparisons stand behind one slope and can be skipped. The new step on single states serves G4 and is short, one calculation and one paragraph. The Europe task serves G1 and G3 and repeats the three models on new data without new theory. Missing for a 4: the practice has grown to a stated 68 minutes, more than twice the target."
     },
     {
       "artifact": "package",
       "criterion": "transfer",
       "rating": 4,
-      "reason": "The learner gets a table that says when each model fits, a sentence for a methods section, a text for a report and a script for own data. The script counts the units with and without a change, names a forgotten logarithm in words, and leaves out one unit after the other, with the smallest and the largest slope and a second standard error. Over two rounds, I ran it on ten kinds of tables. The last gap is closed: if nothing is left to compare without a unit, the script names this unit and goes on. It also gives the interval of the typical change with both standard errors, and says why the jackknife was left out for large tables. I would give this script to colleagues as it is."
+      "reason": "The learner gets a table that says when each model fits, a sentence for a methods section, a text for a report and a script for own data. The script counts the units with and without a change, names a forgotten logarithm in words, and leaves out one unit after the other, with the smallest and the largest slope and a second standard error. Over several rounds, it ran on more than ten kinds of tables. If nothing is left to compare without a unit, the script names this unit and goes on, and since this round it also prints the largest slope in this case, where a missing value stood before (tested with three invented regions). It gives the interval of the typical change with both standard errors, and says why the jackknife was left out for large tables. The sheet now has the words for a yes/no exposure, too. I would give this script to colleagues as it is."
     },
     {
       "artifact": "package",
@@ -297,19 +297,19 @@
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 3,
-      "reason": "With tutor.md alone, I could teach the package tomorrow. Nine misunderstandings have a question or a prompt and a response, six other explanations differ from the text, the tasks for the toy come with their results, and typical errors are listed for seven quiz questions and all five tasks. Clusters by country have a reason, and the three comparisons behind −0.64 stand there with their weights. The section on few units explains jackknife and wild cluster bootstrap in plain words, and its picture of both is right now: if very few or nearly all units start, the first misses the truth too often, and the second overlooks true differences (in my simulation with 2 of 16 regions, it finds 22 of 100, an exact test 74). A tutor can now object if somebody takes an interval that includes zero for the safe side. The advice for few treated and for few untreated regions and the beer tax as a contrast follow clearly. Contested points and limits are named. Missing for a 4: 'too often' has no number here, although C57 has one (13 of 100 in place of 5), and this is what a learner will ask next."
+      "reason": "With tutor.md alone, I could teach the package tomorrow. Nine misunderstandings have a question or a prompt and a response, six other explanations differ from the text, the tasks for the toy come with their results, and typical errors are listed for seven quiz questions and all five tasks. Clusters by country have a reason, and the three comparisons behind −0.64 stand there with their weights. The gap of the last round is closed: the section on few units has its number, 13 of 100 studies in place of 5. It also separates the usual bootstrap, which overlooks true differences, from the one without the assumption of no effect, which finds too many. My simulation agrees with both. Missing for a 4: the new step on single states raises a question that no entry prepares, why the slope is steeper without Utah, the state whose tax more than doubled."
     },
     {
       "artifact": "explainer",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The gap of the last look is closed: the text speaks of the interval of the jackknife, which misses a true zero too often with 2 of 16 regions (13.5 per cent of my simulated studies in place of 5), and no longer calls the standard error too small. The same holds with 14 of 16 regions that start together (13.2 per cent), and the text names this condition. In both cases, the result rests on two regions. The other numbers were recalculated in the earlier rounds."
+      "reason": "The changed answer is right: the recorded sex is the same in all years of a person, the place changes with the move, so one model with both comparisons answers both questions. The text on the jackknife has not changed and is right: its interval misses a true zero too often with 2 of 16 regions (13.3 per cent of my simulated studies in place of 5), and with 14 of 16 that start together (12.9 per cent). In both cases, the result rests on two regions. The other numbers were recalculated in the earlier rounds."
     },
     {
       "artifact": "toy",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The calculations have not changed. In the earlier rounds, the page and toy.R agreed with the 45 reference values, and 223 shown values in 25 states with an independent model. The two lines next to the names of the states now match the figure, solid for the current state and dotted for the comparison, so a learner reads the right slope from the right line. The hint on splitting the session is gone and leaves nothing open."
+      "reason": "The calculations have not changed. In the earlier rounds, the page and toy.R agreed with the 45 reference values, and 223 shown values in 25 states with an independent model. New is the message on an entry outside the range. It appears for each of the eight fields, names the right range and the value to which the field returns, and disappears as soon as a valid number is entered or the tab changes. The figure follows the field in all these cases."
     },
     {
       "artifact": "case",
@@ -321,25 +321,25 @@
       "artifact": "quiz",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "One stored value has changed, the typical error of the simple regression in Q2. The exact value is 0.857. The new 0.87 covers it and the rounded 0.9 with the tolerance of 0.04, and its feedback names the right mistake. The key of Q2 is right (−0.6, recalculated). In the earlier rounds, keys, slips and explanations were found right, among them the doubled slope and interval of Q5 (3 mm Hg, from 0.8 to 5.2)."
+      "reason": "The addition to the rubric of Q5 is right: if blood pressure decides who works at night, the slope is no effect of the shifts, so an answer that names this condition is a correct one. The explanation describes the case rightly, and the doubled slope and interval are the same (3 mm Hg, from 0.8 to 5.2). Keys and slips have not changed. In the earlier rounds, they were found right, among them the key of Q2 (−0.6)."
     },
     {
       "artifact": "practice",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The changed sentence and the changed comment are right: with 2 or 14 of 16 regions, the interval of the jackknife misses a true zero in 13 of 100 studies in place of 5, and 'still misses the truth too often' says this without a claim about the width. The word 'still' fits, because the clustered interval misses it in 21 of 100. The simulation in second_route.R gives 13, 4 and 13 per cent again. The code has not changed, and the script for own data ran again with the printed values. In the earlier rounds, all code sections with the five solutions and the second route ran in empty sessions with the printed values, and the nine checks were right."
+      "reason": "I ran all sections with the five solutions in an empty session. The new section gives −0.87 without Utah, −0.44 without South Carolina, and an interval from −1.45 to 0.17, as the text says, and the conclusion that both a large reduction and none remain possible is right. The standard error is the one of the script for own data and of the cheat sheet. The simulation in second_route.R gives the 13 of 100 of the last paragraph again. The other results are as printed, among them −0.64 (−1.36 to 0.08), −0.46 with the economy and −0.07 for Europe."
     },
     {
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The gap of the last look is closed, and the changed comment is right in both halves. With very few units, the interval of the jackknife misses a true zero too often, whether they start together (13.2 per cent of my simulated studies with 2 of 16 regions) or in different years (13.4). With nearly all units, this happens only if they start at once (13.0 with 14 of 16, against 4.25 with starts over seven years), and the line now says so. The lines themselves have not changed and are right: on the data of the practice, they give −0.028 (−0.062 to 0.006) for the typical change, and −0.068 to 0.012 with the jackknife. The formula and the other comments have not changed."
+      "reason": "The changed comment is right for both standard errors. With 2 of 16 regions, the clustered interval misses a true zero in 21 per cent of my simulated studies and the jackknife in 13, and with 14 of 16 at once in 22 and 13. The text for a paper now says what to report for a yes/no exposure, in agreement with the lines, which take the whole step there. The lines themselves have not changed: on the data of the practice, they give −0.028 (−0.062 to 0.006) for the typical change, and −0.068 to 0.012 with the jackknife."
     },
     {
       "artifact": "package",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The gap of the last look is closed: in the entry of tutor.md on few units, both halves are now right. In my own simulation on full panels, the bootstrap that imposes the null hypothesis finds an effect of 0, 1, 2, 3 and 5 standard deviations in 0.4, 3, 19, 57 and 99 per cent of the studies with 2 of 16 regions, in nearly the same shares with 14, and in 0, 0, 0, 0.4 and 9 per cent with one. So 'too rarely' and 'with one region almost never' fit. The version without the null hypothesis errs in the other direction, which the entry does not mention (finding). The advice for each case is right, and so is the remark on an exposure in amounts. The entry on the 18 and the 30 states agrees with second_route.R, as an earlier round found. Goals, prerequisites, scope and open points have not changed."
+      "reason": "The entry of tutor.md on few units is complete now. It says for which bootstrap its sentence holds, and that the version without the assumption errs in the other direction. My simulation confirms both: with 1, 2 and 14 of 16 regions and no effect, the first finds a difference in 0, 0.4 and 0.2 per cent of the studies, the second in 60, 14 and 15. The 13 of 100 for the jackknife agree with C57. The entry on the more rows points to the practice, where the jackknife now stands. The other entries, goals, prerequisites, scope and open points have not changed, and the open point on the 48 states gives the numbers of the new section."
     },
     {
       "artifact": "explainer",
@@ -363,19 +363,19 @@
       "artifact": "quiz",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The questions and their links have not changed in this version, and the statements behind them have not changed either. In the earlier rounds, the sources were opened and agreed: C2 and C5 for Q3, C13 for Q4 and Q5, C9 for Q14. Nothing in the changed parts of the package speaks against a key."
+      "reason": "The addition to Q5 rests on C4, which is linked there and names past outcomes that influence the exposure. The other questions and their links have not changed, and the statements behind them have not changed either. In the earlier rounds, the sources were opened and agreed: C2 and C5 for Q3, C13 for Q4 and Q5, C9 for Q14. Nothing in the changed parts of the package speaks against a key."
     },
     {
       "artifact": "practice",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The changed sentence in the paragraph below the script says what C55 says, and C55 agrees with the notes on S18, where the jackknife finds differences still too often if very few clusters are treated. The case of nearly all regions is linked to C57, the simulation of the author, which I ran again. The reason, that the result rests on few regions, stands outside the links. The short section has links to C1, C2, C3, C4 and C11, and each sentence says what its statement says. The other statements were compared with their sources in the earlier rounds, and the file for Europe with independent tables."
+      "reason": "The sentence on the scatter of the slopes in the new section says what C55 says, with 'usually' and with few or unequal units as the condition. In the last paragraph, the sentence on very few units is linked to C55 and the numbers to C57, the simulation of the author, and the text calls it 'our simulation'. The short section has links to C1, C2, C3, C4 and C11, and each sentence says what its statement says. The other statements were compared with their sources in the earlier rounds, and the file for Europe with independent tables."
     },
     {
       "artifact": "sheet",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The changed comment in the R lines agrees with C55 for very few units and with C57 for nearly all at once. The shortened sentences under 'Another method' still say what C12, C16, C17 and C23 say, and the condition that the influence of a constant characteristic stays the same has kept its place. C15 stands behind the limits of 20 to 50 units, and C55 behind the advice to add a jackknife. The other linked passages have not changed, and the earlier rounds found that all of them say what their statement says."
+      "reason": "The changed comment in the R lines agrees with C15 and C55 for very few units and with C57 for nearly all at once. The addition to the text for a paper needs no source. The sentences under 'Another method' say what C12, C16, C17 and C23 say. C15 stands behind the limits of 20 to 50 units, and C55 behind the advice to add a jackknife. The other linked passages have not changed, and the earlier rounds found that all of them say what their statement says."
     },
     {
       "artifact": "explainer",
@@ -398,26 +398,26 @@
     {
       "artifact": "quiz",
       "criterion": "method_rigour",
-      "rating": 3,
-      "reason": "Unchanged: Q3 separates the sign from the effect, Q5 asks for a typical change and shows how the interval changes with it, Q7 names the trend, and Q10 and Q14 give the case in which the rule fails. For a 4, the explanation of Q5 would add that employees with high blood pressure may be taken off night shifts, so that the outcome drives the exposure."
+      "rating": 4,
+      "reason": "What was missing for a 4 is there: the explanation of Q5 says that employees with high blood pressure may be taken off night shifts, so that the outcome decides the exposure, and the rubric accepts this condition. Q3 separates the sign from the effect, Q5 asks for a typical change and shows how the interval changes with it, Q7 names the trend, and Q10 and Q14 give the case in which the rule fails."
     },
     {
       "artifact": "practice",
       "criterion": "method_rigour",
-      "rating": 4,
-      "reason": "Both gaps of the last round are closed. The short recipe says what is multiplied, added up and divided, and names the condition that the influence of a constant characteristic stays the same. The −0.64 is called a weighted average, with the rule for the weights. The paragraph on own data says when the jackknife helps and when it fails. The report on the beer tax names the doubts that a learner can see in the results, three states with more than half of the information and a slope that shrinks with the economy."
+      "rating": 3,
+      "reason": "The practice now draws the consequence from its own table: three states hold more than half of the information, so it adds an interval that is more reliable in this case, and says that the conclusion stays the same. The paragraph on own data says when the jackknife helps and when it fails, now with numbers. The −0.64 is called a weighted average, with the rule for the weights, and the report names its doubts. For a 4, the model report would also give the interval of the jackknife. It gives only the one that the new section calls possibly too narrow (finding)."
     },
     {
       "artifact": "toy",
       "criterion": "code_transparency",
       "rating": 4,
-      "reason": "The change replaces the look of two small signs, with a comment that gives the reason: squares are the points of town B. The rest is as before: toy.R runs from top to bottom with data.table alone, explains every step and constant, and returned the values of reference.json in the earlier rounds. The page loads nothing from outside."
+      "reason": "The new lines for the message have a comment that says what `before` holds, and another one that gives the reason why a change of the tab clears the message. The rest is as before: toy.R runs from top to bottom with data.table alone, explains every step and constant, and returned the values of reference.json in the earlier rounds. The page loads nothing from outside."
     },
     {
       "artifact": "practice",
       "criterion": "code_transparency",
-      "rating": 3,
-      "reason": "The comment on the jackknife says what goes wrong with very few units that change, an interval that still misses the truth too often, and leads to the paragraph with both cases. The code has not changed. The script for own data has five parts whose headings say what to change and what to leave. For a 4, the line for the smallest and the largest slope would leave out a missing one: with a policy in 15 of 16 regions, it shows NA as the largest, because order() puts missing values last."
+      "rating": 4,
+      "reason": "What was missing for a 4 is solved: the line for the smallest and the largest slope leaves out a missing one. With a policy in 15 of 16 regions, it shows 0.50 and 0.54, and the next line names the region without which nothing is left to compare. The new section has a comment for each step, explains sapply() and the degrees of freedom, and uses the same formula as the script for own data, whose five parts say what to change and what to leave."
     },
     {
       "artifact": "sheet",
@@ -2817,7 +2817,7 @@
       "severity": "minor",
       "finding": "'In R', comment '# Do not trust it if a policy starts in very few units, or in nearly all at once': 'it' is the standard error of the jackknife, so the line warns of one interval only. The clustered interval from confint(model) stands a few lines above, and somebody who looks this up months later may go back to it. That is the worse choice. In my simulation of 16 regions and a policy without effect, the clustered interval misses zero in 22 of 100 studies if the policy starts in 2 regions, or in 14 at once, and the jackknife in 13, where 5 would be right. Explainer and practice prevent this misreading with the word 'still'. Solution with 78 characters: '# Trust neither if a policy starts in very few units, or in nearly all at once'. The line before it ends with 'another standard error', so 'neither' is clear.",
       "resolution": "The comment now says \"Trust neither if a policy starts in very few units, or in nearly all at once\". The skill has a new rule for warnings on the sheet that name one of two results.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F239",
@@ -2827,7 +2827,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'In R', third comment line on the jackknife: 'Do not trust it if a policy starts in very few units, or in nearly all at once'. The condition is right now, but 'it' names the jackknife alone, and the lines above have already printed another interval, the clustered one. Somebody who looks this up months later for a policy in 2 of 16 regions can conclude that the first interval is the one to report. It is the worse of the two. In my simulated panels without any effect, the clustered interval misses the truth in 21 of 100 studies and the jackknife in 13 if the policy starts in 2 of 16 regions, and in 22 and 13 if it starts in 14 of 16 in the same year. With 48 states, of which 2 or 46 start in the same year, it is 31 to 32 against 19. Five would be right. Explainer, practice and briefing make this clear with the word 'still', which the sheet lacks. My role proposed this line in the last look, so the author has only followed the advice. One word solves it within the width of 80 characters: '# Trust neither if a policy starts in very few units, or in nearly all at once'.",
       "resolution": "The comment now covers both intervals: \"Trust neither if …\". The text for the paper asks for the whole step if the exposure is yes or no.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F240",
@@ -2837,7 +2837,7 @@
       "severity": "minor",
       "finding": "sheet.md, R lines, comment on the jackknife, changed: 'gives another standard error. Do not trust it if a policy starts in very few units, or in nearly all at once'. The statement is right, but it leaves open what to trust instead. After 'another standard error', 'it' sends the learner back to the first one, the clustered interval that confint() has printed three lines above, and that one is worse in exactly these cases. I ran the lines of the sheet on simulated tables with a policy without any effect (1,500 studies each): the clustered interval misses the true zero in 21 per cent of the studies with 2 of 16 regions and in 20 with 14 of 16 at once, the jackknife in 13.5 and 12.5, and the clustered interval is the narrower one in 95 per cent of the studies. With 2 of 48 regions, it is 32 against 18 per cent. The version before said 'too narrow', which at least gave the direction, and explainer and practice say 'still'. The line above names few units and dominant units as reasons to leave the clustered interval, so a careful reader is warned, and no number comes out wrong. Therefore minor. Solution, 78 characters: '# Trust neither if a policy starts in very few units, or in nearly all at once'.",
       "resolution": "The comment now covers both intervals. The statement on the jackknife and the bootstrap says as well that it means very few units, or nearly all at the same time.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F241",
@@ -2847,6 +2847,56 @@
       "severity": "minor",
       "finding": "tutor.md, entry 'Few units', changed: 'and the bootstrap finds differences too rarely, with one region almost never {C55 C57}'. This holds for the version that imposes the null hypothesis, which is the usual one. C55 and the notes on S18 say 'usually', and the entry leaves the word out. Without the null hypothesis, the bootstrap errs in the other direction: with a policy without any effect, it finds a difference in 61 per cent of my simulated studies with 1 of 16 regions and in 14.5 with 2 (2,000 studies, 999 draws). The function vcovBS(type = \"wild\") of the R package sandwich works without it as well: 62, 23 and 22 per cent with 1, 2 and 14 of 16 regions (600 studies each). The documentation of fixest in sources/ points to vcovBS, so a learner can get there. The tutor would then say that a bootstrap almost never finds a difference with one region, and the learner would trust a chance result more in place of less. The wording follows the solution that my role proposed in the last look, so the gap comes from there. The case is rare, therefore minor. Solution: 'and the bootstrap usually finds differences too rarely, with one region almost never {C55 C57}. This holds if it imposes the null hypothesis. Without it, as in vcovBS(type = \"wild\") of the package sandwich, it finds them too often.'",
       "resolution": "Statement C55 and the entry of the briefing now say that this holds for the usual bootstrap, whose draws assume no effect, and that `vcovBS(type = \"wild\")` errs in the other direction. Both directions were confirmed with own simulations.",
+      "settled": true
+    },
+    {
+      "id": "F242",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "New step 'How much rests on single states?', line jackknife <- sqrt(47 / 48 * sum((without - slope)^2)): the comment names the result and gives no reason for the formula. From a first course, I know a spread as an average of squared distances. Here they are added up and multiplied by 47/48. The 48 slopes have a standard deviation of 0.06, and the standard error comes out at 0.40, so 'the scatter of the slopes gives a standard error' looks like a mistake at first. This is the first place with the formula; the script for own data and the sheet use it again without a word. A learner can run it, but could not defend it in a paper. Solution as a comment: '# The standard error of the jackknife. Any two of these slopes share 46 of 48 states, so they lie close together. For this reason, the squared distances are added up, where a standard deviation would average them. With the factor 47 / 48, a simple mean gets exactly its usual standard error.' I checked the last sentence with 48 random numbers.",
+      "resolution": "The comment now says why the squared distances are added up, and that the formula gives exactly the usual standard error for a simple mean. This was checked with 48 random numbers.",
+      "settled": false
+    },
+    {
+      "id": "F243",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Model answer of the check 'Write four or five sentences for a report on beer taxes': it still gives the clustered interval alone (0.071 fewer to 0.004 more). The new step before it has said that this interval may be too narrow, and that the jackknife is usually more reliable if units are unequal. I now have two intervals for one result, and the model answer goes back to the first without a word, so it stays open which one belongs in a paper. Solution: '(95% confidence interval from 0.071 fewer to 0.004 more with standard errors clustered by state, and from 0.075 fewer to 0.009 more with a jackknife over the states)'. The second one is −1.445 and 0.165 times the typical change of 0.052 dollars.",
+      "resolution": "The model report now gives both intervals, the clustered one and the one of the jackknife (from 0.075 fewer to 0.009 more).",
+      "settled": false
+    },
+    {
+      "id": "F244",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "practice.Rmd, new step 'How much rests on single states?', comment above `without <- sapply(unique(roads$state), function(one) {`. This is the first function that the learner meets in this practice, and it has an empty place and no name. The prerequisites promise only that one can run a script and read table[rows, columns, by]. The comment says that sapply() 'calls the function for each state', but not what `one` stands for, nor that `state != one` leaves this state out. Somebody who cannot read the line has to take the jackknife, the point of the step, on trust, and meets the same pattern again on the cheat sheet, function(u). One comment solves it: 'The slope without one state after the other: 48 models. sapply() puts each state into the place `one`, runs the lines between the braces, and collects the 48 slopes. state != one keeps the rows of all other states.'",
+      "resolution": "The comment now says that sapply() puts each state into the place `one`, runs the lines between the braces and collects the slopes, and that state != one keeps the rows of all other states.",
+      "settled": false
+    },
+    {
+      "id": "F245",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "practice.Rmd, check on a report about beer taxes (after the task on unemployment). The new step says that the clustered interval of the main result may be too narrow and that the jackknife is usually more reliable if units are unequal, and it shows −1.45 to 0.17 in place of −1.36 to 0.08. The model report after it still gives the clustered interval alone (0.071 fewer to 0.004 more) and names the three dominating states only as a doubt. So the learner is left with the question that the new step raises, which of the two intervals belongs in a report, and the example answers it against the advice of the step. One clause is enough: '(95% confidence interval from 0.071 fewer to 0.004 more with standard errors clustered by state, and from 0.075 fewer to 0.009 more with a jackknife over the states)'. I calculated the second one from the step: −1.445 and 0.165, each times the typical change of 0.052 dollars.",
+      "resolution": "The model report now gives both intervals, calculated again with the typical change of 0.052 dollars.",
+      "settled": false
+    },
+    {
+      "id": "F246",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "practice.Rmd, model answer to 'Write four or five sentences for a report on beer taxes and road deaths': it gives only the interval from the clustered standard error, 'from 0.071 fewer to 0.004 more'. The new section 'How much rests on single states?' says that this interval may be too narrow, because three states hold more than half of the information, and calculates the jackknife, which is usually more reliable in this case (C55). The cheat sheet gives the same advice. The change has not reached the report: the learner calculates a second interval, sees no use of it, and does not learn which of the two belongs in a paper. The conclusion is the same with both, therefore minor. Solution, recalculated with the typical change of 0.052 dollars: '(95% confidence interval from 0.071 fewer to 0.004 more with standard errors clustered by state, and from 0.075 fewer to 0.009 more with the jackknife)'.",
+      "resolution": "The model report now gives both intervals. The skill has a new rule for this case.",
       "settled": false
     }
   ]

@@ -502,15 +502,16 @@ own <- na.omit(own)
 own <- own[weight > 0]
 
 # One row per district. Several municipalities of a district count with the mean of their scores.
-# setorder() sorts the table by the score, so `place` 1 has the lowest one, and .N is the number of
-# all districts. The last line shows the three with the most weight.
+# setorder() sorts the table by the score, .I is the number of the row, and .N the number of all
+# districts. So rank 1 has the lowest score. The last line shows the three with the most weight.
 heavy <- own[, .(score = weighted.mean(score, weight), weight = sum(weight)), by = block]
 setorder(heavy, score)
-heavy[, `:=`(place = .I, of = .N)]
+heavy[, `:=`(rank = .I, of = .N)]
 head(heavy[order(-weight)], 3)
 
-# In a table of one region: does the first of them have far more weight than the others, as a large
-# city does? Run the script a second time without it, and report both results. The second one
+# In a table of one region, a heavy district near one end of the score can decide the line alone,
+# such as Munich in Bavaria (rank 2 of 96) or Dresden in Saxony (rank 1 of 13). Is there one among
+# the three? Run the script a second time without it, and report both results. The second one
 # describes the other districts only. For Munich:
 # own <- own[block != "09162"]
 
