@@ -2946,7 +2946,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'Formula', the command for a table of groups: lm(value ~ rank, data = groups, weights = size). Before this round, the table groups from the lines had exactly these three columns. Its column size is now called n, with the share p beside it, and the command has kept the old name. I ran it after the lines: 'object 'size' not found'. The error stops at once and points to the column, hence minor, but three months later I would look for my own mistake first. Solution: weights = p, the letter that the sentence before explains. For one year, this gives the 26.8 points of the lines. With two years in the table, it also needs one of them, for example data = groups[year == max(year)].",
-      "resolution": "",
+      "resolution": "The command says weights = n. Run with the table of the lines, it gives the 26.8 points of the sheet for one year.",
       "settled": false
     },
     {
@@ -2956,7 +2956,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "sheet.md, 'Formula': 'From a table of groups: lm(value ~ rank, data = groups, weights = size)'. The lines in R build a table with the same name, groups, and with the columns value and rank. Its column with the sizes was called size and is called n since this round. Whoever runs the lines and then this one gets 'object 'size' not found' (I ran it). Whoever starts from a published table needs the column n for the rank and size for the model. It is minor, because the lines in R run as they stand, and this one stops with a message and gives no wrong number. What solves it: weights = n. With it, the line gives the 26.8 points of the sheet for the last year.",
-      "resolution": "",
+      "resolution": "Solved as for F251.",
       "settled": false
     },
     {
@@ -2966,7 +2966,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "sheet.md, section Formula: 'From a table of groups: lm(value ~ rank, data = groups, weights = size)'. The R lines now call the column with the sizes n (before: size), and this call has kept the old name. With the table groups that the lines build, it stops: object 'size' not found. Whoever has only a table of groups needs both pieces together, the line for the rank, which reads n, and this call, which reads size. The message names the missing column, the table is printed next to it, and no wrong number comes out, so I count this as minor. Solution, tested: weights = n. It gives 0.063 at the top and a slope of 0.268, the same as the lines for single persons.",
-      "resolution": "",
+      "resolution": "Solved as for F251.",
       "settled": false
     }
   ]

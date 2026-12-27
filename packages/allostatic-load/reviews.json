@@ -4136,7 +4136,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'In R', comment on dt: 'biomarkers (high = risk)' has replaced 'High means risk: use -hdl'. The step that is easiest to forget no longer stands there. The table above names it for z-scores only, and in the lines, the name low_hdl and the limit −39.99 are the only signs. I entered HDL as measured under this name: no warning, and a gap of 0.31 (0.21 to 0.41) in place of 0.47 (0.33 to 0.62). Solution with 80 characters, as long as the longest line now: '# (age group), stratum, group (factor, in order), biomarkers (high = risk: -hdl)'.",
-      "resolution": "",
+      "resolution": "The hint is back in the first comment: high = risk: -hdl.",
       "settled": false
     },
     {
@@ -4146,7 +4146,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'What a score can tell', end of 'It predicts death': 'look at biological age as well. Its weights come from ...' gives weights to something that has not been introduced as a score. I had to work out that biological age adds up biomarkers too, and the next bold sentence turns points into years of age. Statement C79 has the missing words, but it opens only on a click. Solution: 'This is another score of biomarkers. Their weights come from the link with age or with deaths.'",
-      "resolution": "",
+      "resolution": "The text calls biological age another score of biomarkers before it speaks of weights.",
       "settled": false
     },
     {
@@ -4156,7 +4156,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Message below Eva's values: it lags behind while the next number is typed. I entered a CRP of 60 and left the field, and the message said 'The figure shows 1.4 again', which was right. Then I typed 5 into the same field: the figure showed 5.0 at once, and the message still said 1.4 until I left the field. For this moment, figure and text contradict each other. Solution: call clearRange() in oninput as well, when the value lies inside the range.",
-      "resolution": "",
+      "resolution": "The message goes away with the first valid value, while the learner still types.",
       "settled": false
     },
     {
@@ -4166,7 +4166,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'What the design assumes': the new sentence 'if the welfare reform changed the work of these mothers more' rests on something that the text does not say. It calls the event 'a reform of welfare benefits' and leaves open what changed for the mothers. Whoever does not know US policy has to infer from the dispute on employment that the reform pushed families towards work. Solution: half a sentence with a source where the reform first appears, for example on what a mother had to do from then on to receive the benefit.",
-      "resolution": "",
+      "resolution": "The sentence now compares the two groups of mothers (F376). What the reform changed for them would need a source of its own and is no goal of the package, which uses the reform to show what the design assumes.",
       "settled": false
     },
     {
@@ -4176,7 +4176,7 @@
       "criterion": "transfer",
       "severity": "minor",
       "finding": "sheet.md, 'In R', first comment: 'biomarkers (high = risk)'. The version before said how to do this ('use -hdl'). Now only the name low_hdl and the limit −39.99 in a later comment hint at it. The sheet is read months later, in the middle of an analysis, and the lines do not notice the slip. I ran them with HDL as measured: the gap is 0.31 points (0.21 to 0.41) in place of 0.47 (0.33 to 0.62), without any message. What solves it, in the same two lines: '# (age group), stratum, group (factor, in order), biomarkers (high = risk: -hdl)', which has 80 characters.",
-      "resolution": "",
+      "resolution": "Solved as for F370.",
       "settled": false
     },
     {
@@ -4186,7 +4186,7 @@
       "criterion": "tutoring",
       "severity": "minor",
       "finding": "tutor.md, 'R practice', 'What is the jackknife?'. The sentence that said what the rounds show has been cut. The entry now tells what is left out and that the function starts from the weights, and it stops before the point of the question: how 31 gaps become an interval. The practice has this step ('the spread of the results leads to the standard error'), so a tutor who follows the briefing says less than the text that the learner has not understood. What solves it is one short sentence: 'The more the 31 gaps differ, the wider the interval.'",
-      "resolution": "",
+      "resolution": "The sentence is back: the more the 31 gaps differ, the wider the interval.",
       "settled": false
     },
     {
@@ -4196,7 +4196,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "case.md, #policy, 'What the design assumes': 'if the welfare reform changed the work of these mothers more'. The sentence does not say more than what. Directly after the dispute, it can mean more than the tax credit did. The argument needs the other reading, more than among mothers with one child, because only a difference between the two groups stays in the estimate of this design. A learner who takes the first reading misses why the dispute matters here. What solves it: 'But if the welfare reform changed the work of mothers with two or more children more than that of mothers with one child, it can have changed their health more as well.'",
-      "resolution": "",
+      "resolution": "The sentence names both groups: mothers with two or more children, and the others.",
       "settled": false
     },
     {
@@ -4206,7 +4206,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "index.html, message on the permitted range. It is cleared when the field is left, and not while a new value is typed. After 300 for the pulse, the text says 'The figure shows 68 again'. If the learner then types 95 in the same field, the figure shows 95, a tick appears, and the text still says 68. This is the usual way of working under 'Your turn', where the learner types a value and waits for a second. What solves it: call clearRange() in oninput as well, when the value lies inside the range. I tested this change with the script of the page: the message goes away with the first valid value, and everything else works as before.",
-      "resolution": "",
+      "resolution": "Solved as for F372.",
       "settled": false
     },
     {
@@ -4216,7 +4216,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "sheet.md, R lines, first comment (changed). The version before said 'High means risk: use -hdl'. Now it says 'biomarkers (high = risk)', and no line tells what the column low_hdl contains. Only the limit of -39.99 in a later comment and the words on z-scores in the table of rules give a hint. A column with 1 for a low HDL and 0 otherwise fits the name and the rule as well. I tried it: the lines run without a message. The cut-off for HDL becomes 0, so everybody gets this point, the three means rise by 0.7 to 0.8 points, and the difference is 0.40 (0.28 to 0.52) in place of 0.47 (0.33 to 0.62). A learner who comes back after months cannot see the error. Solution: add '# -hdl' behind the line with low_hdl = \"metabolism\". The line then has 77 characters.",
-      "resolution": "",
+      "resolution": "Solved as for F370.",
       "settled": false
     }
   ]

@@ -4,7 +4,7 @@ How deprived is a place, and how does health differ between more and less depriv
 
 ## You need
 
-An index or indicators for every area, from before the outcome (same years to describe a gap). Each person's home area, a small one if the index replaces their own position. [To explain health, the authors of the GISD prefer socioeconomic indices, and for care needs those with more domains.]{C68}
+An index or indicators for every area, from before the outcome (same years to describe a gap). Each person's home area, a small one if the index replaces their social position. [To explain health, the authors of the GISD prefer socioeconomic indices, and for care needs those with more domains.]{C68}
 
 ## You get
 

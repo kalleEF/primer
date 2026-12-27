@@ -88,7 +88,7 @@ Skip this section if you can say what sign and size of C = −0.12 for diabetes 
 
 Say what was counted: a positive index means more screening, or more disease, among richer people.
 
-For the size, imagine that everyone in the richer half gives something away, and more the further they stand from the middle of the line. [To reach zero, C × 75 per cent of the variable would have to move to the poorer half in this way.]{C7} We call this the rule of 75. [In articles, it is the redistributive interpretation of Koolman and van Doorslaer.]{C7} With C = 0.2, this is 15 per cent of all screenings. For a negative index, the direction turns round.
+For the size, imagine that everyone in the richer half gives something away, and more the further they stand from the middle of the line. [To reach zero, C × 75 per cent of the variable would have to move to the poorer half in this way.]{C7} With C = 0.2, this is 15 per cent of all screenings. For a negative index, the direction turns round. We call this the rule of 75. [In articles, it is the redistributive interpretation of Koolman and van Doorslaer.]{C7}
 
 :::check
 C is −0.12 for diabetes. Say in one sentence what sign and size mean.

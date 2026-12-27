@@ -4346,7 +4346,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Script for own data, new comment at the end of part 2: 'Does a large city stand at one end of the score?' The output cannot answer this. For Bavaria, it prints the lowest score 0.00 and the highest 0.71, and the same numbers without Munich, because the rural district of Munich (09184) has 0.00 and the city (09162) 0.04. The plot shows points without codes. For Munich the code is given; for another state, I would not know which one to write. Solution: one line above the comment, own[, .(weight = sum(weight)), keyby = .(score, district)], with the words 'Look at both ends: does one district have far more weight than the others there?' I tested it. Munich stands in the second row with 1,488,719 people, four times as many as the first.",
-      "resolution": "",
+      "resolution": "Two lines above the comment print both ends of the score, three districts each with code and weight. For Bavaria, Munich stands second with 1,488,719 residents. Tested with the districts of all 16 states.",
       "settled": false
     },
     {
@@ -4356,7 +4356,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "tutor.md, section 'R practice', entry 'Own data': it says that the interval of the line cannot be trusted if a large city stands at one end, and stops there. The script now has the next step, a second run without the city and a report with both results. The tutor sees neither code nor output of this part, so a learner who asks 'My interval runs from −1.8 to 2.2, what now?' gets the warning without the advice. Solution: 'Then the script is run a second time without this city (last line of part 2), and the report gives both results.'",
-      "resolution": "",
+      "resolution": "The entry says what to do and how to read it: run the script again without the city, both results are right, and the second one is for the other districts.",
       "settled": false
     },
     {
@@ -4366,7 +4366,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'You need': 'Each person's home area, a small one if the index replaces their own position.' Next to a home area, 'position' first made me think of a place on the map. The social position is meant, as in 'In a paper' on the same page. In the table that compares all methods, this field stands alone, and nothing there helps. Solution: 'if the index replaces their own social position'.",
-      "resolution": "",
+      "resolution": "The field says social position.",
       "settled": false
     },
     {
@@ -4376,7 +4376,7 @@
       "criterion": "transfer",
       "severity": "minor",
       "finding": "practice.Rmd, #own-data, end of part 2, new comment: 'Does a large city stand at one end of the score, as in a table of one region?' The script asks this and shows nothing that answers it. It prints the lowest and the highest score without a code or a weight, and all points of the plot have the same size. Someone with a table of Hesse or Saxony has to know the answer already and has to look up the code of the city for the line below. The step matters, because it can change the conclusion. One line above the comment shows both ends with codes and weights: own[, .(weight = sum(weight)), keyby = .(score, block)][c(1:3, .N - 2:0)]. I ran it for Bavaria: 09162 (Munich) stands second from the bottom with 1,488,719 residents, beside districts with 352,771 and 138,926.",
-      "resolution": "",
+      "resolution": "Solved as for F391.",
       "settled": false
     },
     {
@@ -4386,7 +4386,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "tutor.md, section 'R practice', entry 'Own data'. The script now says what to do if a large city stands at one end of the score: run it a second time without this city, report both results, and read the second one as a result for the other districts. The tutor knows the problem only (such an interval cannot be trusted) and neither the way out nor the reading. In Bavaria, the two runs give 0.2 (-1.8 to 2.2) and 2.2 (0.9 to 3.4) more unemployed people per 100, so 'Which one is right?' is the question to expect, and nobody else can answer it for a learner who works alone. The paragraph below the script also ends with 'Then repeat it without this city' and leaves the rest to a comment further up. Solution: add to the entry 'Both are right: the second one describes the districts without the city. Report both.', and end the paragraph with 'and report both'.",
-      "resolution": "",
+      "resolution": "Solved as for F392.",
       "settled": false
     }
   ]

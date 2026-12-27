@@ -37,7 +37,7 @@ slope * typical
 confint(model)["exposure", ] * typical
 # Fewer than about 50 units, or a few that dominate: jackknife. Leave out one
 # unit after the other. The scatter of the slopes gives another standard error.
-# It fails if a policy starts in very few units, or in nearly all at once
+# Too narrow as well if a policy starts in very few units, or nearly all at once
 units <- unique(dt$unit)
 slopes <- sapply(units, function(u) {
   coef(feols(f, data = dt[unit != u], notes = FALSE))[["exposure"]]

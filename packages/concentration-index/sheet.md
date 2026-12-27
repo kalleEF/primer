@@ -59,7 +59,7 @@ cbind(coef(sexes), confint(sexes, df = degf(design)))
 
 ## Reading the result
 
-Say what was counted, disease or good health. [To reach zero, 75 × |C| per cent of the outcome would have to move to the other half, more from people further from the middle.]{C7} [Zero can also mean that deviations in both directions cancel]{C6}, so look at the groups.
+Say what was counted, disease or good health. [To reach zero, 75 × |C| per cent of the outcome would have to move to the other half, more from people further from the middle (redistributive interpretation of Koolman and van Doorslaer 2004).]{C7} [Zero can also mean that deviations in both directions cancel]{C6}, so look at the groups.
 
 ## Typical mistakes
 

@@ -388,7 +388,7 @@ function buildControls() {
       id: `eva-${key}`, type: "number", min: marker.min, max: marker.max, step: marker.step,
       oninput: (event) => {
         const value = Number(event.target.value);
-        if (event.target.value !== "" && value >= marker.min && value <= marker.max) change({ [key]: value });
+        if (event.target.value !== "" && value >= marker.min && value <= marker.max) { clearRange(); change({ [key]: value }); }
       },
       onfocus: () => { before = view.now[key]; },
       onchange: (event) => {

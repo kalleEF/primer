@@ -30,7 +30,7 @@ $S_i$ is the score of person $i$, and $k$ the number of biomarkers. $h_{ij}$ is 
 
 ```r
 # dt: data.table, a row per person, missing as NA. Columns: weight, area, ages
-# (age group), stratum, group (factor, in its order), biomarkers (high = risk)
+# (age group), stratum, group (factor, in order), biomarkers (high = risk: -hdl)
 library(survey)
 systems <- c(crp = "immune", pulse = "heart", low_hdl = "metabolism",
   waist_height = "metabolism", hba1c = "metabolism")  # one alone: add ["crp"]
