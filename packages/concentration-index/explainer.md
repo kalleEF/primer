@@ -2,6 +2,10 @@ In one country, 20 per cent of the poorest fifth and 60 per cent of the richest 
 
 ## The idea {#idea}
 
+:::skip
+Skip this section if you can say what a point on the concentration curve shows, how C follows from the area, and on which side of the diagonal it is negative.
+:::
+
 Line up all people from the poorest to the richest, walk along the line and collect everyone who was screened.
 
 [The concentration curve draws this walk: the cumulative share of people on the horizontal axis, poorest first, and the cumulative share of screened people on the vertical axis.]{C2} If screening were spread equally, the curve would follow the diagonal.
@@ -13,7 +17,7 @@ Line up all people from the poorest to the richest, walk along the line and coll
 ## Calculating it by hand {#calculation}
 
 :::skip
-Skip this section if you can calculate C for three education groups that hold 20, 50 and 30 per cent of the people.
+Skip this section if you can calculate C for three education groups that hold 20, 50 and 30 per cent of the people, and for four single persons.
 :::
 
 The area has a shortcut. [Give each person a weight that depends on the position in the income ranking, average the weighted values, and divide by the mean:]{C4}
@@ -78,6 +82,10 @@ The area is therefore $A = \sum_j \frac{h_j}{5\mu}\,(1 - R_j)$. The shares $h_j/
 
 ## Reading sign and size {#reading}
 
+:::skip
+Skip this section if you can say what sign and size of C = −0.12 for diabetes mean, and name two different patterns that give an index of zero.
+:::
+
 Say what was counted: a positive index means more screening, or more disease, among richer people.
 
 For the size, imagine that everyone in the richer half gives something away, and more the further they stand from the middle of the line. [To reach zero, C × 75 per cent of the variable would have to move to the poorer half in this way.]{C7} With C = 0.2, this is 15 per cent of all screenings. For a negative index, the direction turns round.
@@ -101,7 +109,7 @@ With the five groups of the first country, the average of $(2R_i - 1)^2$ is 0.32
 ## Relative and absolute {#relative}
 
 :::skip
-Skip this section if you know which of the two stays the same when every group gains 10 points: C or the generalised index.
+Skip this section if you can calculate the generalised index from C and the mean, and know which of the two stays the same when every group gains 10 points.
 :::
 
 [C is a relative measure: it stays the same when all values are multiplied by the same number and changes when everyone gains the same amount.]{C8}
@@ -110,10 +118,14 @@ The weighted average, 8 points or 0.08, is also an index. [This generalised conc
 
 ## Two surprises of yes/no outcomes {#binary}
 
+:::skip
+Skip this section if you can say how large C can become at a coverage of 95 per cent, and calculate C of the unscreened from C of the screened.
+:::
+
 **The ceiling moves.** [In general, C lies between −1 and 1. For a yes/no (binary) outcome with the mean μ, it can only lie between μ − 1 and 1 − μ.]{C11} At a coverage of 10 per cent, C can reach 0.9, at 95 per cent only 0.05, because even the most unequal pattern leaves out only the poorest 5 per cent. [Experts disagree on whether C can still compare places with different coverage.]{C73}
 
 :::check
-Now count the unscreened of the first country. What is their C, and why does it have another size?
+In the first country, the share of the screened rises from 20 to 60 per cent, with a mean of 40. The weighted average is 8 points, and C is 0.200. Now count the unscreened. What is their C, and why does it have another size?
 +++
 The weighted average keeps its 8 points and only changes its sign. C divides it by the mean of whoever is counted: 8 / 40 = 0.200 for the screened and −8 / 60 = −0.133 for the others.
 :::
@@ -128,12 +140,16 @@ The weighted average keeps its 8 points and only changes its sign. C divides it 
 
 ## Versions for yes/no outcomes {#versions}
 
+:::skip
+Skip this section if you know the mirror property, and can calculate the generalised, Erreygers and Wagstaff index and their largest sizes from C and the mean.
+:::
+
 Three other versions have the mirror property: the same size with the opposite sign when the people with a no are counted.
 
 | Version | Formula | First country, μ = 0.4 | [Mirror property]{C17} | [Largest size at the mean μ]{C58} | [Other names]{C10 C27 C30} |
 | :-- | :-- | --: | :-- | :-- | :-- |
-| Standard, C | see above | 0.200 | no | 1 − μ | relative index, RCI, CI |
-| Generalised, GC | C × μ | 0.080 | yes | μ(1 − μ) | absolute index, ACI, GCI, CIg |
+| Standard, C | see above | 0.200 | no | 1 − μ | relative concentration index (RCI), CI |
+| Generalised, GC | C × μ | 0.080 | yes | μ(1 − μ) | absolute concentration index (ACI), GCI, CIg |
 | Erreygers, E | [4 × GC / width of the outcome's scale (1 for shares, 100 for per cent)]{C15} | 0.320 | yes | 4μ(1 − μ) | CIc |
 | Wagstaff, W | C / (1 − μ) | 0.333 | yes | 1 | CIw |
 
@@ -142,6 +158,10 @@ Three other versions have the mirror property: the same size with the opposite s
 [Each version has its own scale, so never compare values of different versions.]{C61} E has no unit: 0.320 is not 32 points.
 
 ## Which change leaves inequality the same? {#views}
+
+:::skip
+Skip this section if you can say for each index which change in all groups leaves it the same, and why experts disagree on E and W.
+:::
 
 [Three answers are common, and each is a value judgement:]{C25}
 
@@ -164,10 +184,27 @@ The relative view of the vaccinated: their C stays the same. The gap has grown f
 - [Erreygers requires four properties: the index reacts if health moves from a richer to a poorer person, ignores equal gains, is the same in shares and in per cent, and has the mirror property. E meets all four.]{C21}
 - [If the two relative views disagree, Wagstaff suggests W for its fixed ceiling and mirror property.]{C60} [W reacts to equal gains. To his critics he replies that this matters only if the aim is absolute inequality.]{C22}
 - [Erreygers and Van Ourti find W hard to justify, because it can rise while relative differences among the screened shrink and absolute ones stay the same.]{C23}
-- [In 2022, Ataguba named a weakness of E and W: they can hide that a service reaches poorer and poorer people. If it spreads from the richest downwards, each index always has its largest size from the table of the versions. C falls, E rises until half of the people are reached, and W stays at 1. Wagstaff had defended this 1 against Erreygers, because no pattern could be more unequal at the same coverage.]{C68}
+- [In 2022, Ataguba named a weakness of E and W: they can hide that a service reaches poorer and poorer people.]{C68} The box below shows how.
 - [Kjellsson, Gerdtham and Petrie see no single best measure and advise showing all three views.]{C24}
 
+:::formal A service that spreads from the richest downwards (optional, 1 minute)
+A new service reaches the richest 10 per cent of the people first, then the richest 20, 50 and 80 per cent. At each step, no pattern could be more unequal, so [every index has its largest size:]{C58}
+
+| Reached, richest first | C | E | W |
+| :-- | --: | --: | --: |
+| 10% | 0.9 | 0.36 | 1 |
+| 20% | 0.8 | 0.64 | 1 |
+| 50% | 0.5 | 1 | 1 |
+| 80% | 0.2 | 0.64 | 1 |
+
+[C falls with every step, E rises until half of the people are reached, and W stays at 1. Erreygers criticised this 1. Wagstaff defended it, because it says that the pattern is as unequal as possible.]{C68}
+:::
+
 ## Choosing a version {#choosing}
+
+:::skip
+Skip this section if you know which data the index needs, can choose a version for a given purpose, and can test whether a ranking holds in every version.
+:::
 
 **Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, and [groups hide the differences inside them.]{C76} So compare only indices with the same ranking and groups.
 
@@ -206,7 +243,11 @@ It is −0.16 × 0.5 / 0.5 = −0.160. The first country is more unequal among t
 
 ## Its sister, the slope index {#slope-index}
 
-[Economists tend to prefer the concentration index. Public health reports often use the slope index of inequality (SII) and its relative version.]{C78} Both rest on the same ranks. [The SII lays a straight line through the groups and reads off the distance between the two ends of the ranking, in the unit of the outcome.]{C79}
+:::skip
+Skip this section if you can say what the slope index of inequality measures, and why the same gradient can have a negative C and a positive slope index.
+:::
+
+[Economists tend to prefer the concentration index. Public health reports often use the slope index of inequality (SII) and its relative version.]{C78} Both rest on the same ranks. [The SII lays a straight line through the groups and reads off the distance between the two ends of the ranking, in the unit of the outcome.]{C79} The primer on the slope and relative index of inequality shows how to calculate it, and starts the ranking at the top.
 
 [In 2024, these shares of people in Germany aged 16 or older rated their health as bad or very bad:]{C80}
 
@@ -217,7 +258,7 @@ It is −0.16 × 0.5 / 0.5 = −0.160. The first country is more unequal among t
 - [C is −0.28:]{C86} bad health is concentrated among people with low incomes.
 - [The SII is 18.9 points:]{C86} along the line, bad health is 18.9 points more frequent at the bottom of the income ranking than at the top.
 
-[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean.]{C81} The five ranks 0.1 to 0.9 have the variance 0.08, so C has the size 2 × 0.08 × 18.9 / 10.9 = 0.28.
+[Both describe the same line. C is twice the variance of the ranks times the SII of this straight line, divided by the mean.]{C81} Reports that take the SII from a curve do not follow this rule exactly. The five ranks 0.1 to 0.9 have the variance 0.08, so C has the size 2 × 0.08 × 18.9 / 10.9 = 0.28.
 
 :::pitfall The two can start at opposite ends
 [For C, the ranking begins with the poorest. For the SII, the German KiGGS study begins at the top, and the World Health Organization at the bottom.]{C82} The same gradient can therefore have a negative C and a positive SII. Look for the start of the ranking before you compare two signs.
@@ -229,4 +270,4 @@ It is −0.16 × 0.5 / 0.5 = −0.160. The first country is more unequal among t
 2. The mean and the values of the groups. Say whether they are adjusted for age, and whether the curve crosses the diagonal
 3. The version, its view, and why it fits the purpose
 4. Each ranking in the other views
-5. A confidence interval that respects the survey design. For a comparison, give the interval of the difference
+5. A confidence interval that respects the survey design. For a comparison, give the interval of the difference: [two intervals that stay apart show a difference, but two that overlap a little do not rule one out]{C87}

@@ -332,6 +332,7 @@ const EXPERIMENTS = [
     question: "Now take all 1,000 people together. Which of the two numbers is the same as in the groups?",
     options: ["Only the difference of −40 points", "Only the odds ratio of 0.11", "Both of them"],
     correct: 0,
+    hide: ["or_all", "or_good", "or_poor"],
     button: "Change the outcome",
     before: { now: state({}) },
     after: { now: state({ noGood: 50, noPoor: 90, withGood: 10, withPoor: 50 }), other: state({}), labels: ["Errors with medicines", "Admissions"] },

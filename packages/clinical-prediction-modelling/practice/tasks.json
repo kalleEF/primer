@@ -117,7 +117,7 @@
       "hints": [
         "The step \"Use\" calculated the same three numbers with the risks before the correction. Which column takes the place of `risk`?",
         "The mean of a condition is the share of people for whom it is true. For the second blank, two conditions have to be true at once, joined by &.",
-        "Unneeded visits are all visits minus the needed ones. Each of them counts with the odds of the threshold."
+        "Unneeded visits are all visits minus the needed ones. Each of them counts with the odds of the threshold. The last blank is a standard error: the standard deviation of the gain, divided by the root of the number of people."
       ],
       "checks": [
         {
@@ -146,6 +146,23 @@
             {
               "value": 38.881014,
               "feedback": "The unneeded visits are still those from the risks before the correction. Calculate them from `visits_corrected` and `needed_corrected`."
+            }
+          ]
+        },
+        {
+          "label": "Gain, lower limit of the interval",
+          "value": "gain_interval[[1]]",
+          "needs": "two numbers `gain_interval`, the lower limit first",
+          "expected": 1.669331362,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": -2.567273128,
+              "feedback": "This is the spread of what the old risks bring. The question is about the gain, so take sd(gain)."
+            },
+            {
+              "value": -212.0,
+              "feedback": "The standard deviation of single persons has to be divided by the root of their number, sqrt(length(gain))."
             }
           ]
         }
@@ -222,7 +239,7 @@
       "hints": [
         "The steps \"Develop the model\", \"New people\", \"Order\" and \"Size\" contain all lines. Only the names of the tables and of the columns change.",
         "The model comes from `rotterdam` alone. predict() with newdata = germany and type = \"response\" gives the risks of the German women.",
-        "O/E is sum(event) / sum(risk). The slope is the second coefficient of glm(event ~ qlogis(risk), family = binomial, data = germany)."
+        "O/E is sum(event) / sum(risk). The slope is the second coefficient of glm(event ~ qlogis(risk), family = binomial, data = germany). For the interval of O/E, take the line from \"Size\" with the names of this table."
       ],
       "checks": [
         {
@@ -242,7 +259,11 @@
             },
             {
               "value": 0.277087469,
-              "feedback": "Outcome and risk have changed places, or 0 and 1 are exchanged. The outcome stands before the sign ~."
+              "feedback": "The order is turned round. Is 1 the code for an event, and do the risks rise with it?"
+            },
+            {
+              "value": 0.586947209,
+              "feedback": "Outcome and risk have changed places. The outcome stands before the sign ~."
             }
           ]
         },
@@ -287,9 +308,22 @@
               "feedback": "This is the slope in the women from whom the model has learnt, where it is always 1. Use the German women."
             }
           ]
+        },
+        {
+          "label": "O/E in Germany, upper limit of the interval",
+          "value": "ratio_interval[[2]]",
+          "needs": "two numbers `ratio_interval`, the lower limit first",
+          "expected": 1.0445714428,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": 1.067547387,
+              "feedback": "The standard error of the logarithm is sqrt((1 - mean(event)) / sum(event)). Here, the factor 1 - mean(event) is missing."
+            }
+          ]
         }
       ],
-      "explanation": "C hardly falls, from 0.727 in Rotterdam to 0.723 in Germany. The model expects 180 events, and 165 occur, an O/E of 0.92. The slope of 1.07 lies close to 1. With 466 events for five coefficients, the model had little opportunity to learn chance, and the German women resemble the Dutch ones: on average, both groups had about five affected nodes.\n\nThe shape matters as well. With nodes and receptors as they are, C falls to 0.69 and the slope to 0.90, because one more node counts more for a woman with one than for a woman with twenty.\n\nRoyston and Altman used the same two data sets to show how a model is tested in another country, with a model for survival times.",
+      "explanation": "C hardly falls, from 0.727 in Rotterdam to 0.723 in Germany. The model expects 180 events, and 165 occur, an O/E of 0.92. The slope of 1.07 lies close to 1. With 466 events for five coefficients, the model had little opportunity to learn chance, and the German women resemble the Dutch ones: on average, both groups had about five affected nodes.\n\nThe shape matters as well. With nodes and receptors as they are, C falls to 0.69 and the slope to 0.90. The receptors are the reason. Of the Dutch women without any, 45 per cent had an event, with up to 100 units 30 per cent, with up to 300 23 per cent and above 21 per cent (last lines of the solution). So the first units say much and the later ones nearly nothing, as in a logarithm.\n\nRoyston and Altman used the same two data sets to show how a model is tested in another country, with a model for survival times.",
       "claims": [
         "C4",
         "C7",

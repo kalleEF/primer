@@ -12,6 +12,10 @@ A regression line through all nine points rises: 0.81 more injured cyclists for 
 
 ## Two comparisons in one table {#two-comparisons}
 
+:::skip
+Skip this section if you can say how a comparison between units and one within units can have opposite signs, and which of the two fixed effects use.
+:::
+
 The table answers two questions.
 
 - **Between towns:** do towns with more lanes have more injured cyclists? From A to C, the mean of the lanes rises by 6 and the mean of the injured by 8. The slope is 8 / 6 = 1.33.
@@ -57,6 +61,10 @@ It stays at −2. The lanes of D never change, so its deviations are 0, and it a
 
 ## The model {#model}
 
+:::skip
+Skip this section if you can write down the model with an intercept for each unit, and name three ways to the same slope.
+:::
+
 $$y_{it} = \alpha_i + \beta x_{it} + u_{it}$$
 
 Here, $y_{it}$ is the outcome of unit $i$ in year $t$ and $x_{it}$ its exposure. The fixed effect $\alpha_i$ is an intercept for each unit. It contains everything about the unit that stays the same, measured or not. $\beta$ is the slope that all units share, and $u_{it}$ is the rest.
@@ -81,6 +89,10 @@ This is the calculation from the example. A unit with large deviations in its ex
 
 ## Why the simple regression rises {#pooled}
 
+:::skip
+Skip this section if you can explain the slope of a simple regression as a weighted average of two comparisons.
+:::
+
 The simple regression, often called pooled, uses both comparisons at once, and [its slope is their weighted average.]{C5} The weights follow from where the exposure varies. The squared deviations of the lanes from their overall mean, 4 km, add up to 64. The differences between towns make up 3 years × (9 + 0 + 9) = 54, and the changes within them 10:
 
 $$\tfrac{54}{64} \times 1.33 + \tfrac{10}{64} \times (-2) = 0.81$$
@@ -88,6 +100,10 @@ $$\tfrac{54}{64} \times 1.33 + \tfrac{10}{64} \times (-2) = 0.81$$
 So the simple regression mainly shows how the towns differ.
 
 ## What goes, what stays {#removed}
+
+:::skip
+Skip this section if you can name four problems that fixed effects for units leave in the estimate, and say which variables belong into the model.
+:::
 
 Fixed effects remove a confounder if both it and its influence stay the same.
 
@@ -112,6 +128,10 @@ Childhood poverty and genetic risk, if their influence on the symptoms stays the
 :::
 
 ## Years that hit every town {#years}
+
+:::skip
+Skip this section if you know what fixed effects for years take out, what common trends are, and which limits remain with both sets.
+:::
 
 Suppose e-bikes spread, and every town has 3 more injured cyclists per 10,000 with each year. The deviations of the injured are −1 and 1 in B, 1 and −1 in C. The products add up to 2 − 4 = −2, and the estimate is −2 / 10 = −0.2, although the lanes work as before. Lanes and e-bikes grow over the same years, so the lanes get the blame.
 
@@ -144,11 +164,15 @@ Three limits remain:
 
 ## Reading the coefficient {#reading}
 
-**Who changes?** With town effects, the result describes units whose exposure changes: B, and above all C, which contributes 8 to the sum of 10. Whether A would benefit in the same way is an assumption. With year effects as well, A counts too.
+:::skip
+Skip this section if you can choose a typical change of the exposure, and say why standard errors are clustered by unit and when a jackknife is needed.
+:::
+
+**Who changes?** With town effects, the result describes units whose exposure changes: B, and above all C. The slope rests on the squared deviations of the lanes, and C holds 8 of their sum of 10. Whether A would benefit in the same way is an assumption. With year effects as well, A counts too.
 
 **How large is a realistic change?** The standard deviation of the lanes is 2.8 km over all nine values, 1.1 km for the deviations from the town means, and 0.7 km if the means of the years are taken out as well. [A change by one overall standard deviation often lies far beyond what units go through. Describe the effect for a change that is typical after the fixed effects of your model are taken out.]{C13}
 
-**How certain is it?** The less the exposure changes within units, the wider the interval. Years of a unit resemble each other. [Ordinary standard errors ignore this and can be far too small. Standard errors that are clustered by unit treat all years of a town as one block.]{C14} [They need many units, and none that dominates. Authors name limits between 20 and 50, and newer work trusts no fixed number.]{C15} [With few or unequal units, leave out one after the other and estimate again each time. The scatter of these slopes gives a standard error that is usually more reliable (jackknife), unless very few units change their exposure, or very few do not.]{C55}
+**How certain is it?** The less the exposure changes within units, the wider the interval. Years of a unit resemble each other. [Ordinary standard errors ignore this and can be far too small. Standard errors that are clustered by unit treat all years of a town as one block.]{C14} [They need many units, and none that dominates. Authors name limits between 20 and 50, and newer work trusts no fixed number.]{C15} [With few or unequal units, leave out one after the other and estimate again each time. The scatter of these slopes gives a standard error that is usually more reliable (jackknife). It fails if very few units change their exposure, such as 2 of 16 regions, or nearly all do, such as 14 of 16.]{C55}
 
 :::check
 "In a model with fixed effects for 300 people and for years, one more hour of sleep per night goes along with 0.4 fewer symptoms (95% CI 0.1 to 0.7)." The standard deviation of sleep is 1.2 hours overall and 0.5 after the fixed effects are taken out. What does the study compare, and which change would you describe?
@@ -161,12 +185,12 @@ It compares people with themselves, in years with more and with less sleep than 
 ## Fixed, random, or both? {#choose}
 
 :::skip
-Skip this section if you can say what a random effects model averages, and which two slopes a within-between model reports.
+Skip this section if you can say when fixed effects, random effects and the within-between model fit, which slopes each reports, and what the Hausman test examines.
 :::
 
 A random effects model gives each unit its own intercept as well. [It treats these intercepts as random draws from one distribution.]{C47} If they have nothing to do with the exposure, the comparison between units may count too. The interval becomes narrower, and constant characteristics fit into the model.
 
-With one slope, [both comparisons are averaged, and the more certain one counts more]{C47}, which gives another slope than the simple regression.
+In our three towns, the slope is 1.33 between the towns and −2 within them, and the simple regression weights both by the variation of the lanes: 0.81. A random effects model with one slope averages them as well, but [the more certain comparison counts more.]{C47} Within the towns, the points lie exactly on a line, so this comparison is certain and random effects would also give −2. In real data, both comparisons scatter, and the slope lies somewhere between them.
 
 | Model | Uses | When it fits |
 | :-- | :-- | :-- |
@@ -174,7 +198,11 @@ With one slope, [both comparisons are averaged, and the more certain one counts 
 | Random effects, one slope | both comparisons, averaged | [The slopes within and between units agree]{C16}, as when chance decides about the exposure. |
 | Within-between model | both, with a slope for each | You also ask how units differ, or about something constant. |
 
-[Effects of characteristics that never change, such as the distance to the sea, cannot be estimated with fixed effects for units.]{C17} The third model can. [It is a random effects model with two variables, the mean of each unit and the deviation from it.]{C23} [In a linear model, its within slope equals the one from fixed effects, if all variables that change are split in this way.]{C18} Its slope between units stays open to confounding.
+[Effects of characteristics that never change, such as the distance to the sea, cannot be estimated with fixed effects for units.]{C17} The third model can. [It is a random effects model with two variables, the deviation from the mean of each unit and this mean:]{C23}
+
+$$y_{it} = \mu + \beta_W\,(x_{it} - \bar x_i) + \beta_B\,\bar x_i + \alpha_i + u_{it}$$
+
+For the towns, $\beta_W$ is −2 and $\beta_B$ is 1.33. [In a linear model, its within slope equals the one from fixed effects, if all variables that change are split in this way.]{C18} Its slope between units stays open to confounding.
 
 [The Hausman test, which is often used to choose a model, examines whether the slopes within and between units differ. It cannot make this choice]{C19}, which depends on your question.
 
@@ -188,9 +216,7 @@ Which model fits? (1) Chance gives each of 300 patients one of two diets, and th
 3. The within-between model: sex never changes, the move does.
 :::
 
-:::formal Three slopes, a dispute, and a confusing name (optional, 2 minutes)
-**Three slopes.** The practice compares 48 US states over seven years: road deaths per 10,000 residents for one dollar more beer tax. The simple regression gives 0.36, random effects −0.09, and fixed effects −0.66.
-
+:::formal A dispute and a confusing name (optional, 2 minutes)
 **Which model should be the default?** [Collischon and Eberl prefer fixed effects in most cases: models that also compare units with each other need a stronger assumption about unmeasured characteristics.]{C48} [Bell and colleagues recommend the within-between model as a start, because it contains the other models as special cases.]{C49} For the slope within units, this makes no difference: [it is the same in both, if the model is linear.]{C18}
 
 **The name** has several meanings. [In a fixed-effect meta-analysis, all studies are assumed to share one effect.]{C21} [In multilevel models, a fixed effect often is a slope that is the same for all groups. The statistician Andrew Gelman counted five definitions that contradict each other.]{C20} Write "with a separate intercept for each town" once, and nobody has to guess.

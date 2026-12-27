@@ -23,12 +23,20 @@ by_hand <- (income - min(income)) / diff(range(income)) / 2 +
 # The 80 districts with the highest scores, and the mean outcome of their people
 most_deprived <- order(by_hand, decreasing = TRUE)[1:80]
 
-# Largest difference between both routes, areas in the smallest and the largest fifth, and the
-# people of fifth 5
+# The gap between the outer fifths as a difference of two means, and its standard error from one
+# mean per area
+means <- people[fifth %in% c(1, 5), .(outcome = mean(outcome)), by = .(area, fifth)]
+by_groups <- means[, .(mean = mean(outcome), part = sum((outcome - mean(outcome))^2) / .N^2),
+  keyby = fifth]
+error_by_hand <- sqrt(sum(by_groups$part) * nrow(means) / (nrow(means) - 1))
+
+# Largest difference between both routes, areas in the smallest and the largest fifth, the people
+# of fifth 5, and the gap with its standard error
 results <- data.table(
   quantity = c("largest difference", "smallest fifth", "largest fifth", "people in fifth 5",
-    "outcome in fifth 5"),
+    "outcome in fifth 5", "gap", "standard error of the gap"),
   value = c(max(abs(dt$score - by_hand)), range(dt[, .N, by = fifth]$N),
-    people[fifth == 5, .N], people[fifth == 5, mean(outcome)]),
-  expected = c(0, 80, 80, 160, mean(districts$unemployment[most_deprived]))
+    people[fifth == 5, .N], people[fifth == 5, mean(outcome)], coef(gap)[[2]], SE(gap)[[2]]),
+  expected = c(0, 80, 80, 160, mean(districts$unemployment[most_deprived]),
+    by_groups$mean[2] - by_groups$mean[1], error_by_hand)
 )

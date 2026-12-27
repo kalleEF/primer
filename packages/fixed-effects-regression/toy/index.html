@@ -105,6 +105,9 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .all { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 8 5; }
 /* The comparison: grey, hollow and dotted */
 .was .town { stroke: var(--other); stroke-width: 2; stroke-dasharray: 2 4; }
+/* The names of both states stand next to a line, because squares are the points of town B */
+.key { width: 1.7rem; height: 0; border-top: 2.5px solid var(--mark); border-radius: 0; vertical-align: middle; }
+.key.other { border: 0; border-top: 2.5px dotted var(--other); background: none; }
 .was .point { fill: var(--paper); stroke: var(--other); stroke-width: 1.5; }
 .was .all { stroke: var(--other); stroke-dasharray: 2 4; }
 /* A frame in the colour of the paper keeps a label readable where a line crosses it */
@@ -228,7 +231,7 @@ const INTRODUCTION = {
   title: "The figure",
   text: [
     "Left: the nine observations of three towns, with a dashed line through all of them. Right: the same towns, compared with their own mean. In this small world, each kilometre of lanes truly prevents 2 injured cyclists per 10,000 residents, so you can see which slope finds the truth.",
-    "Without any lanes, 10 cyclists would be injured in town A, 20 in B and 30 in C, because different numbers of people cycle. Change some numbers, then start with the experiments. If you want to split the session, stop after this example.",
+    "Without any lanes, 10 cyclists would be injured in town A, 20 in B and 30 in C, because different numbers of people cycle. Change some numbers, then start with the experiments.",
   ],
 };
 

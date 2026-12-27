@@ -12,7 +12,7 @@ Order: [the C statistic (AUC), the share of pairs in which the person with the o
 
 ## Another method
 
-[A predictor does not have to be a cause, so the coefficients do not tell what a change would bring.]{C2} This is a causal question, as for g-computation. People observed for different times need a survival model.
+[A predictor does not have to be a cause, so the coefficients do not tell what a change would bring.]{C2} For this causal question: g-computation. People observed for different times: a survival model.
 
 ## Formula
 
@@ -23,27 +23,34 @@ $y_i$ is 1 if person $i$ has the outcome and 0 otherwise, $p_i$ is the predicted
 ## In R
 
 ```r
-# dt: data.table, nothing missing: outcome (0/1), risk (above 0 and below 1)
-# From a formula: dt[, risk := plogis(b0 + b1 * age + b2 * (sex == "women"))]
+# dt: nothing missing, outcome (0/1), risk (above 0, below 1). From a formula:
+# dt[, risk := plogis(b0 + b1 * age + b2 * (sex == "women"))]
+library(data.table); library(survival)
+z <- c(estimate = 0, lower = -1.96, upper = 1.96)  # 95 per cent intervals
 dt[, log_odds := qlogis(risk)]
-# Order, then size: average and spread
-C <- survival::concordance(outcome ~ risk, data = dt)$concordance
-OE <- dt[, sum(outcome) / sum(risk)]
-slope <- coef(glm(outcome ~ log_odds, binomial, data = dt))[["log_odds"]]
+C <- concordance(outcome ~ risk, data = dt)  # order
+C$concordance + z * sqrt(C$var)
+OE <- dt[, sum(outcome) / sum(risk)]  # size: average
+OE * exp(z * dt[, sqrt((1 - mean(outcome)) / sum(outcome))])
+spread <- glm(outcome ~ log_odds, binomial, data = dt)  # size: slope
+coef(spread)[[2]] + z * sqrt(vcov(spread)[2, 2])
+dt[, tenth := cut(rank(risk, ties.method = "first"), 10, labels = FALSE)]
+plot(dt[, .(risk = mean(risk), observed = mean(outcome)), by = tenth][, 2:3])
+abline(0, 1)  # calibration plot: tenths of the people, and the diagonal
 # Update of the average: one step for all log odds. Test it in other people
 shift <- coef(glm(outcome ~ 1 + offset(log_odds), binomial, data = dt))[[1]]
 dt[, updated := plogis(log_odds + shift)]
-threshold <- 0.2  # for the net benefit per person. For nobody, it is 0
-dt[, value := outcome - (1 - outcome) * threshold / (1 - threshold)]
-net <- dt[, c(model = mean((risk >= threshold) * value), everyone = mean(value),
-  updated = mean((updated >= threshold) * value))]
-c(C = C, OE = OE, slope = slope, net)
-# Intervals, plot, update of the spread: script for own data in the practice
+threshold <- 0.2  # net benefit per person. For nobody, it is 0
+value <- dt[, outcome - (1 - outcome) * threshold / (1 - threshold)]
+net <- dt[, data.table(model = (risk >= threshold) * value, everyone = value,
+  updated = (updated >= threshold) * value)]
+net[, lapply(.SD, function(x) mean(x) + z * sd(x) / sqrt(.N))]
+# Update of the spread: script for own data in the practice
 ```
 
 ## Reading the result
 
-[No fixed value makes C good: it depends on the outcome and the mix of people.]{C5} [O/E below 1: the risks are too high on average.]{C7} [Slope below 1: they are too extreme. If the average is right, high ones are too high and low ones too low.]{C8} [Wrong average: replace the intercept. Wrong spread: multiply the coefficients by the slope, then replace the intercept. Much worse order, although your people differ as much: estimate them again, with enough people.]{C19} [Use a model only if its net benefit is higher than for everyone and for nobody, at all reasonable thresholds.]{C24}
+[No fixed value makes C good: it depends on the outcome and the mix of people.]{C5} Calibration plot: points below the diagonal mean risks that are too high. [O/E below 1: the risks are too high on average.]{C7} [Slope below 1: they are too extreme. If the average is right, high ones are too high and low ones too low.]{C8} [Wrong average: replace the intercept. Wrong spread: multiply the coefficients by the slope, then replace the intercept. Much worse order, although your people differ as much: estimate them again, with enough people.]{C19} [Use a model only if its net benefit is higher than for everyone and for nobody, at all reasonable thresholds.]{C24}
 
 ## Typical mistakes
 
@@ -54,7 +61,7 @@ c(C = C, OE = OE, slope = slope, net)
 
 ## In a paper
 
-We applied the published model to all patients of one year. We report discrimination (C statistic), calibration (observed/expected, slope, smoothed curve) and net benefit, compared with an intervention for everyone and for nobody, for thresholds that were fixed before the analysis. Then we estimated a new intercept and tested it in the patients of the next year. C, observed/expected and slope have 95 per cent confidence intervals. The report follows TRIPOD+AI.
+We applied the published model to all patients of one year. We report discrimination (C statistic), calibration (observed/expected, slope, smoothed curve) and net benefit, compared with an intervention for everyone and for nobody, for thresholds that were fixed before the analysis. All have 95 per cent confidence intervals. We estimated a new intercept and tested it in the patients of the next year. The report follows TRIPOD+AI.
 
 ## References
 

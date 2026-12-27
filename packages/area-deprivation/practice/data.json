@@ -86,6 +86,29 @@
           "description": "Published GISD score of 2005, from the same release"
         }
       ]
+    },
+    {
+      "file": "data/infections.csv",
+      "title": "Reported COVID-19 infections per 1,000 residents in 400 districts and two waves",
+      "source": "S22",
+      "licence": "CC BY 4.0. Robert Koch Institute (2026): 7-Tage-Inzidenz der COVID-19-Fälle in Deutschland, doi 10.5281/zenodo.25377156. Changes: added up by wave and divided by the residents, as described here.",
+      "retrieved": "2026-12-27",
+      "rows": 400,
+      "preparation": "From the file COVID-19-Faelle_7-Tage-Inzidenz_Landkreise.csv, state of 18 December 2026: the difference of the column Faelle_gesamt between the day before the wave and its last day, divided by Bevoelkerung (residents at the end of 2022), times 1,000, rounded to two decimals. The twelve districts of Berlin were added up. The waves follow Kramer and colleagues (S23). The lines stand at the end of second_route.R.",
+      "variables": [
+        {
+          "name": "district",
+          "description": "Official code of the district (AGS, five digits), text"
+        },
+        {
+          "name": "winter",
+          "description": "Reported infections per 1,000 residents, 28 September 2020 to 28 February 2021 (second wave)"
+        },
+        {
+          "name": "spring",
+          "description": "Reported infections per 1,000 residents, 27 December 2021 to 29 May 2022 (fifth wave)"
+        }
+      ]
     }
   ]
 }

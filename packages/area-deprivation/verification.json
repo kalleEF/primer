@@ -1,20 +1,20 @@
 {
-  "completed": "2026-12-26",
+  "completed": "2026-12-27",
   "steps": [
     {
       "id": "identity",
       "result": "passed",
-      "details": "21 of 21 sources match their entry: 10 in Crossref, 2 in OpenAlex, 2 in PubMed and 7 on the page of the publisher. For the data of the GISD, one registry shows an older release under the same DOI, so the entry was compared with the documentation of release 2026 v0.1. One source has a correction, which concerns a figure and no number of the package. None is marked as retracted."
+      "details": "23 of 23 sources match their entry: 11 in Crossref, 2 in OpenAlex, 2 in PubMed and 8 on the page of the publisher. For the data of the GISD and for the reported infections, a registry shows an older release under the same DOI, so both entries were compared with the documentation of the release that the package uses. One source has a correction, which concerns a figure and no number of the package. None is marked as retracted."
     },
     {
       "id": "support",
       "result": "passed_with_notes",
-      "details": "All 82 statements were compared with the source at the stated place. 8 of them contain own calculations from the published data of the GISD. Three articles were read as abstracts. What the package says about them also stands in a text that was read, such as the freely available first version. The documents on the English index, the handbook and the study from Scotland were read in the parts that the package cites."
+      "details": "All 86 statements were compared with the source at the stated place, the four new ones on reported infections in this round. 8 of them contain own calculations from the published data of the GISD. One study of blood samples is cited after an article that names it, and was not read. Three articles were read as abstracts. What the package says about them also stands in a text that was read, such as the freely available first version. The documents on the English index, the handbook and the study from Scotland were read in the parts that the package cites."
     },
     {
       "id": "numbers",
       "result": "passed",
-      "details": "The figure and the R script of the toy example reproduce 48 reference values, which were calculated separately with exact fractions. The practice was run in an empty session: the results of the tasks and the numbers of the text agree with a second calculation with matrices in base R. The data file was compared with the original tables: 400 districts, published scores and fifths unchanged. The script for own data was tested with other years, with municipalities and with codes that do not fit. Its intervals were run with three invented tables of people and agree with a calculation by hand."
+      "details": "The figure and the R script of the toy example reproduce 48 reference values, which were calculated separately with exact fractions. The practice was run in an empty session: the results of the tasks and the numbers of the text agree with a second calculation with matrices in base R. The data file was compared with the original tables: 400 districts, published scores and fifths unchanged. The file on infections was made a second time in R and agrees apart from rounding. The interval of the gap agrees with a calculation by hand. The script for own data was tested in earlier versions with other years, with municipalities and with codes that do not fit, and in this one with the districts of each of the 16 federal states. Three states have fewer than three districts, and the script stops there with a message."
     },
     {
       "id": "quiz",
@@ -24,7 +24,7 @@
     {
       "id": "structure",
       "result": "passed",
-      "details": "Both validators accept the package. The overview, the explainer and the practice of this version were looked at in the application. The figure of the toy example has not changed since it was played through."
+      "details": "Both validators accept the package. Pages of this version were looked at in the application, and the experiments and challenges of the toy example were played through with the final page."
     }
   ]
 }

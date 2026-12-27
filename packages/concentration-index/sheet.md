@@ -4,7 +4,7 @@ How strongly is an outcome concentrated among poorer or richer people, over the 
 
 ## You need
 
-One row per person, or per group with its share of people: the outcome, a ranking from worst to best off (income, education, deprivation), and sample weights if there are any. [The outcome needs a true zero and no negative values.]{C65}
+One row per person, or per group with its size: the outcome, a ranking from worst to best off (income, education, deprivation), and sample weights. For intervals, also strata and sampled areas. [The outcome needs a true zero and no negative values.]{C65}
 
 ## You get
 
@@ -12,7 +12,7 @@ One number, in general [between −1 and 1]{C11}: [negative if the outcome is co
 
 ## Another method
 
-[A difference or a ratio compares only two groups. Groups without a natural order, such as regions, need other measures.]{C59} [The slope index reads the same gradient in points.]{C79} [Many reports rank from the top there, and the sign turns round.]{C82}
+[A difference or a ratio compares only two groups. Groups without a natural order, such as regions, need other measures.]{C59} [The slope index reads the same gradient in points.]{C79} [Some reports rank from the top there, and the sign turns round.]{C82}
 
 ## Formula
 
@@ -31,21 +31,28 @@ $h_i$ is the outcome of person $i$, $\mu$ the mean, and $R_i$ the rank from 0 (w
 ## In R
 
 ```r
-# dt: data.table, one row per person or group, nothing missing. outcome: 0/1, or
-# share. income: low numbers = worse off. weight: sample weight, group size or 1
-steps <- dt[, .(w = sum(weight), y = sum(weight * outcome)), keyby = income]
-# Rank: share of people with a lower income plus half of the own income group
-steps[, rank := (cumsum(w) - w / 2) / sum(w)]
-# Mean, generalised index and standard index
-mu <- steps[, sum(y) / sum(w)]
-GC <- steps[, sum(y * (2 * rank - 1)) / sum(w)]
-C <- GC / mu
-# Yes/no outcome: also the index of the people without it, Erreygers, Wagstaff
-versions <- c(mean = mu, GC = GC, C = C, others = -GC / (1 - mu), E = 4 * GC,
-  W = C / (1 - mu))
-versions
-# Intervals for a survey: put these lines into a function f(w, data), then
-# withReplicates(as.svrepdesign(design), f) and confint() from survey
+# dt: one row per person, nothing missing. outcome: 0/1, income: low = worse off
+library(data.table); library(survey)
+stopifnot(!anyNA(dt), is.numeric(dt$income), dt$outcome >= 0, dt$outcome <= 1)
+indices <- function(w, data) {
+  s <- data.table(x = data$income, y = data$outcome, w)[w > 0,
+    .(w = sum(w), y = sum(w * y)), keyby = x]
+  s[, rank := (cumsum(w) - w / 2) / sum(w)]  # people below + half of the own
+  mu <- s[, sum(y) / sum(w)]
+  GC <- s[, sum(y * (2 * rank - 1)) / sum(w)]
+  c(mean = mu, GC = GC, C = GC / mu, others = -GC / (1 - mu), E = 4 * GC,
+    W = GC / mu / (1 - mu))
+}
+indices(dt$weight, dt)  # also for a table of groups: weight = size of the group
+design <- svydesign(~cluster, strata = ~stratum, weights = ~weight, data = dt,
+  nest = TRUE)
+areas <- as.svrepdesign(design)  # jackknife: leaves out one area at a time
+confint(withReplicates(areas, indices), df = degf(design))
+sexes <- withReplicates(areas, function(w, data) {  # difference between groups
+  b <- data$sex == "male"
+  indices(w[b], data[b, ]) - indices(w[!b], data[!b, ])
+})
+cbind(coef(sexes), confint(sexes, df = degf(design)))
 ```
 
 ## Reading the result
@@ -54,7 +61,8 @@ Say what was counted, disease or good health. [To reach zero, 75 × |C| per cent
 
 ## Typical mistakes
 
-- Comparing values of different versions. [Each has its own scale.]{C61}
+- Comparing different versions, rankings or groups. [Each version has its own scale]{C61}, and [another ranking or other groups change the index.]{C74 C76}
+- Judging a difference by two overlapping intervals. [Only the interval of the difference decides.]{C87}
 - [Letting the order of the rows decide between people with the same income.]{C28}
 - Ranking places with different means by C alone. [The order can turn round if one counts the people without the outcome.]{C12} [If both ways of counting agree, GC and E agree with them.]{C26}
 - Reporting the index without the mean and the values of the groups.

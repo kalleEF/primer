@@ -28,10 +28,10 @@ benefit <- function(risk) {
 
 # The slope is right if the errors, weighted with the log odds, are zero on average
 line <- coef(glm(outcome ~ log_odds, binomial, data = dt))
-error <- dt$outcome - plogis(line[[1]] + slope * dt$log_odds)
+error <- dt$outcome - plogis(line[[1]] + coef(spread)[[2]] * dt$log_odds)
 results <- data.table(
   quantity = c("C", "observed / expected", "slope: weighted errors", names(net)),
-  value = c(C, OE, mean(error * dt$log_odds), net),
+  value = c(C$concordance, OE, mean(error * dt$log_odds), sapply(net, mean)),
   expected = c(c_by_rank, mean(dt$outcome) / mean(dt$risk), 0, benefit(dt$risk), benefit(1),
     benefit(updated))
 )

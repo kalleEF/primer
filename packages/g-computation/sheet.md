@@ -23,22 +23,22 @@ $\hat{E}[Y^{a}]$ is the average outcome if all have the exposure $a$. $\hat{m}(a
 ## In R
 
 ```r
-# dt: data.table, nothing missing. Exposure and outcome are 0 or 1. An outcome
-# in numbers needs gaussian in place of binomial (no ratio if it can be below 0)
-# 1. Model with all confounders (here age, sex), plausible curves and products
-model <- glm(outcome ~ exposure * age + I(age^2) + sex, binomial, data = dt)
-# 2. Two copies of the data: everybody exposed, nobody exposed
-all_exposed <- copy(dt)[, exposure := 1]
-none_exposed <- copy(dt)[, exposure := 0]
-# 3. Each person's risk in both worlds
-dt[, risk_1 := predict(model, all_exposed, type = "response")]
-dt[, risk_0 := predict(model, none_exposed, type = "response")]
-# 4. Average and compare. For the exposed only: dt[exposure == 1, .(...)]
-effect <- dt[, .(risk_1 = mean(risk_1), risk_0 = mean(risk_0))]
-effect[, `:=`(difference = risk_1 - risk_0, ratio = risk_1 / risk_0)]
-effect[]
-# Interval: 1,000 samples, all steps (loop: script for own data, practice), or
-# avg_comparisons(model, variables = "exposure"), marginaleffects (delta method)
+# dt: data.table without gaps, outcome and exposure 0 or 1 (for an outcome in
+# numbers, gaussian in place of binomial). Confounders here: age and sex
+library(data.table)
+worlds <- function(d) {
+  # Step 1: model of the outcome, with plausible curves and products
+  m <- glm(outcome ~ exposure * age + I(age^2) + sex, binomial, data = d)
+  # Steps 2 to 4: two worlds, two risks for each person, averages. A line
+  # d <- d[exposure == 1] before them limits the averages to the exposed.
+  risk_1 <- predict(m, copy(d)[, exposure := 1], type = "response")
+  risk_0 <- predict(m, copy(d)[, exposure := 0], type = "response")
+  c(risk_1 = mean(risk_1), risk_0 = mean(risk_0),
+    difference = mean(risk_1 - risk_0), ratio = mean(risk_1) / mean(risk_0))
+}
+# Interval: all steps in 1,000 samples, the middle 95 per cent of the results
+set.seed(1); draws <- replicate(1000, worlds(dt[sample(.N, replace = TRUE)]))
+cbind(estimate = worlds(dt), t(apply(draws, 1, quantile, c(0.025, 0.975))))
 ```
 
 ## Reading the result
@@ -55,7 +55,7 @@ Name both averages and the people they stand for. [The difference counts the cas
 
 ## In a paper
 
-By g-computation, we estimated the risk of the outcome with and without the exposure, their difference and their ratio. A logistic model contained the exposure, sex, age, age squared, and the product of exposure and age. We assume that sex and age cover all confounding. We predicted both risks for each person and averaged them over all participants. The 95 per cent confidence intervals come from 1,000 bootstrap samples, each repeating all steps. In a second analysis, we used inverse probability weighting.
+By g-computation, we estimated the risk of the outcome with and without the exposure, their difference and their ratio. A logistic model contained the exposure, sex, age, age squared, and the product of exposure and age. We assume that sex and age cover all confounding. We predicted both risks for each person and averaged them over all participants. The 95 per cent confidence intervals are the middle 95 per cent of 1,000 bootstrap samples, each repeating all steps.
 
 ## References
 

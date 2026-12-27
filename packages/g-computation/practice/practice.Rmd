@@ -5,7 +5,22 @@ output: html_document
 
 How much weight do people gain because they stop smoking? You will answer with the four steps, look at the model, and calculate an interval. Three tasks follow: for whom, with which measure, and the four steps on your own with data from a factory in Munich. The practice takes about 60 minutes. A good place for a break is before the first task, a little after half. If you close R there, run the steps again.
 
-Before you start, write down the four steps from memory. Compare them with the headings below.
+If you have read the explainer, first write down the four steps from memory.
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can name the four steps of g-computation, and say what has to hold before the result is an effect.
+:::
+
+G-computation answers a what-if question: how would the average outcome differ if everybody had the exposure, compared with nobody? Both worlds contain the same people, so their other characteristics cannot explain the difference. Four steps lead there:
+
+1. **Model.** Fit a regression of the outcome on the exposure and the confounders. These are causes of the outcome that go along with the exposure.
+2. **Copy.** Take the data twice, once with everybody exposed and once with nobody.
+3. **Predict.** Let the model predict the outcome of each person in both copies.
+4. **Average and compare.** Take the mean of each copy, then the difference or the ratio.
+
+The result is an effect only if the model contains all confounders and fits, and if people with and without the exposure exist at every level.
 
 ## The data {#data}
 
@@ -336,14 +351,14 @@ A possible answer: "If all 1,629 people had stopped smoking, their mean gain of 
 
 ## Your turn: a factory in Munich {#munich}
 
-Now the four steps with other data, and without a template. The file is `munich.csv`. [It describes 1,246 employees of a factory in Munich]{.C50}, from a German study on chronic bronchitis:
+Now the four steps with other data, and without a template. The file is `munich.csv`. [It describes 1,246 employees of a factory in Munich]{.C53}, from a German study on chronic bronchitis:
 
 - `bronchitis`: 1 for a chronic bronchial reaction, 0 for none.
-- `smoker`: 1 for people who smoke, 0 for all others, [including those who had stopped]{.C51}.
-- `dust`: concentration of dust at the workplace, [in mg per cubic metre]{.C51}.
-- `years`: years since the exposure to dust began.
+- `smoker`: 1 for people who smoke, 0 for all others. [The report on the study counts people who had stopped among the others.]{.C54}
+- `dust`: concentration of dust at the workplace, [in mg per cubic metre]{.C54}.
+- `years`: years of exposure to dust.
 
-The factory asks: how many of our employees would have a chronic bronchial reaction if nobody smoked? Count first: do smokers and others occur at every level of dust?
+The factory asks: how many cases of a chronic bronchial reaction could we avoid if nobody smoked, and how certain is this number? Count first: do smokers and others occur at every level of dust?
 
 ```{r munich, exercise=TRUE, eval=FALSE}
 # One row per employee
@@ -355,27 +370,33 @@ workers <- fread("data/munich.csv")
 # Step 3: two predictions, as risks
 # Step 4: their averages, risk_nobody (nobody smokes) and risk_everybody (all smoke)
 # Then `avoided`: the observed share with bronchitis minus risk_nobody
+# Step 5: a bootstrap as above, with set.seed(2026) and 500 samples. `interval` holds the middle
+# 95 per cent of the avoided cases, from quantile(..., c(0.025, 0.975)).
 ____
 
 c(nobody = risk_nobody, everybody = risk_everybody, observed = workers[, mean(bronchitis)],
   avoided = avoided)
+interval
 ```
 
 ::: check
 Which of the two differences answers the question of the factory: between both worlds, or between today and the world without smoking? And name one confounder that is missing, and one problem of a study that sees only people who are employed.
 +++
-The second one. Not everybody smokes today, so a factory without smoking could avoid 7.6 cases among 100 employees. The 10.2 points between both worlds say what smoking does on average to a person who would otherwise not smoke.
+The second one. Not everybody smokes today, so a factory without smoking could avoid 7.6 cases among 100 employees. The 10.2 points between both worlds are the average effect of smoking over all 1,246 employees: everybody smoking, compared with nobody smoking.
+
+What does "nobody smokes" mean here? The others are people who never smoked and people who had stopped. So the 7.6 describe a factory whose employees had this mixed history, and no ban on smoking from today on. A chronic reaction does not vanish on the day somebody stops.
 
 Age is missing. Older people may cough more often and may have other habits of smoking, and the years of exposure stand in for a part of this only. People who left the factory because of their lungs are missing as well, so the risks may be too low. And if some stopped smoking because of a cough, the group of the others contains ill people, and the difference looks smaller.
 :::
 
 ## Your own data {#own-data}
 
-This takes about 10 minutes. The script works for tables with one row per person, an exposure of 1 or 0, and an outcome that is a number or 1 and 0. It treats people as independent and equally weighted. If areas or households were sampled, the bootstrap has to draw these as a whole. Survey weights belong in model and averages. The R package `survey` does both.
+You only change part 1 of the script, and part 2 says what may need a line of yours. The script works for tables with one row per person, an exposure of 1 or 0, and an outcome that is a number or 1 and 0. It treats people as independent and equally weighted. If areas or households were sampled, the bootstrap has to draw these as a whole. Survey weights belong in model and averages. The R package `survey` does both.
 
 The intervals are the middle 95 per cent of the repetitions. This also suits ratios.
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----
 # Tables, and four digits in the output
 library(data.table)
 options(digits = 4)
@@ -393,6 +414,7 @@ my_products <- "cigarettes"
 # "gaussian" for an outcome in numbers, "binomial" for an outcome of 1 and 0
 my_family <- "gaussian"
 
+# ---- 2. Read and check: the comments say where your data may need a line ----
 # Read the columns and give exposure and outcome fixed names. na.strings turns empty cells and NA
 # into missing values.
 own <- fread(my_file, na.strings = c("", "NA"), select = c(my_exposure, my_outcome, my_confounders))
@@ -448,6 +470,7 @@ own[, lapply(.SD, range), keyby = exposure, .SDcols = intersect(my_confounders, 
 # The second choice is to keep everybody and to use the last two lines only. The few people with
 # "yes" can then confound the result.
 
+# ---- 3. The four steps with an interval: runs as it is ----
 # A square lets the model bend. Each confounder with more than five different numbers gets one.
 # set() adds a column whose name is put together by paste0().
 squares <- character(0)
@@ -507,6 +530,7 @@ data.table(
   upper = unlist(my_results[number > 0, lapply(.SD, quantile, 0.975), .SDcols = measures])
 )
 
+# ---- 4. Two checks: runs as it is ----
 # Does the model fit? Observed and predicted means in both groups, by fifths of the prediction.
 # rank() gives each prediction its place, and cut() divides the places into five equal groups.
 own_known <- own[!is.na(outcome)]

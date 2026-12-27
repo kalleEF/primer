@@ -12,7 +12,7 @@ A score, a rank or a fifth for each area. It describes the place: [people with a
 
 ## Another method
 
-If you know the income or education of the people themselves, use that. [Areas hide differences between the people in them, and more so the larger they are.]{C29} To ask whether the place matters in addition, put index and personal data into one multilevel model.
+If you know the income or education of the people themselves, use that. [Areas hide differences between the people in them, and more so the larger they are.]{C29} To ask whether the place matters in addition, put index and personal data into one multilevel model, a regression that separates differences between areas from those between their people.
 
 ## Formula
 
@@ -43,6 +43,12 @@ dt[, fifth := ceiling(5 * frank(score) / .N)]
 # Link own or published fifths to people (columns: area as text, outcome)
 people[dt, on = "area", fifth := i.fifth]
 people[, .(people = .N, outcome = mean(outcome)), keyby = fifth]
+# Fifth 5 minus fifth 1 with interval: second row. Each area is one block
+library(survey)
+outer <- people[fifth %in% c(1, 5)]
+design <- svydesign(ids = ~area, weights = ~1, data = outer)
+gap <- svyglm(outcome ~ I(fifth == 5), design)
+cbind(estimate = coef(gap), confint(gap))
 ```
 
 ## Reading the result
@@ -58,7 +64,7 @@ people[, .(people = .N, outcome = mean(outcome)), keyby = fifth]
 
 ## In a paper
 
-We assigned each person the fifth of their home municipality in the German Index of Socioeconomic Deprivation (GISD, release 2026, values of 2022), as a proxy for the social position that our data lack. Fifth 5 contains the most deprived fifth of all municipalities. [The index combines education, employment and income with equal weight and contains no health indicators.]{C15} Standard errors are clustered by municipality. We repeated the analysis with districts. The results compare people by where they live and do not show the effect of their own income.
+We assigned each person the fifth of their home municipality in the German Index of Socioeconomic Deprivation (GISD, release 2026, values of 2022), as a proxy for the social position that our data lack. Fifth 5 contains the most deprived fifth of all municipalities. [The index combines education, employment and income with equal weight and contains no health indicators.]{C15} The gap between fifth 5 and fifth 1 has a 95 per cent interval with municipalities as clusters. We repeated the analysis with districts. The results compare people by where they live and do not show the effect of their own income.
 
 ## References
 

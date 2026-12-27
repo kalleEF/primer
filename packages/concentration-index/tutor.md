@@ -1,6 +1,6 @@
 ## Misunderstandings
 
-- **The index is a difference between rich and poor.** Ask: "What does C = 0.2 say about the poorest fifth?" What helps: calculate C for 20, 35, 30, 55 and 60 per cent. It is 0.200, as in the first table of the explainer.
+- **The index is a difference between rich and poor.** Ask: "What does C = 0.2 say about the poorest fifth?" What helps: calculate C for 25, 25, 35, 55 and 60 per cent. The gap between the outer groups is 35 points in place of 40, and C is 0.200 as in the first table of the explainer.
 - **A negative index means low inequality.** Ask which country in the case is further from equality, Spain with 0.028 or Sweden with −0.025.
 - **A point of the curve is the share screened in a group.** Ask: "The poorest fifth holds 10 per cent of all screened people, and 40 per cent of the population are screened. What share of this fifth is screened?" It is 0.10 × 40 / 0.20 = 20 per cent.
 - **Pro-rich means good for the rich.** Ask for the meaning of a positive index for diabetes. What helps: say "concentrated among richer people", then ask whether the variable is a benefit or a burden {C43}.
@@ -10,7 +10,7 @@
 - **A corrected index contains no judgement.** Ask which change in all groups leaves it the same. Equal points: GC and E. Equal percentages among the people who are counted: C. None of these: W {C20 C25}.
 - **E removes the ceiling.** Ask for the largest E at a coverage of 95 per cent. It is 4 × 0.95 × 0.05 = 0.19. Only W has the same range at every mean {C58}.
 - **Rank and weight are mixed up.** Ask for the weight of the richest fifth. 0.8 is right. The answer 0.9 is the rank, and 0.4 is rank − 0.5, which gives half of the index.
-- **C and the slope index contradict each other.** Often only the start of the ranking differs: C begins with the poorest, many reports on the slope index with the best off {C82}. Ask at which end the rank 0 stands in each of the two.
+- **C and the slope index contradict each other.** Often only the start of the ranking differs: C begins with the poorest, some reports on the slope index with the best off {C82}. Ask at which end the rank 0 stands in each of the two.
 - **Groups of different size are treated as equal.** In the check on smoking by education (shares 0.2, 0.5 and 0.3 with 40, 30 and 10 per cent), this gives −0.25 instead of −0.22. Ask which stretch of the line the middle group covers, and where the middle of this stretch lies {C5}.
 
 ## Other explanations
@@ -54,13 +54,13 @@ The objects follow each other: `people` (all rows), `adults` (complete answers),
 - **Ranks that run on.** In the second task, C for men is 1.757 if `by = sex` is missing. Look at `rank` in `groups` where the women end.
 - **The middle is missing.** Without `- share / 2`, C for women is −0.199. What helps: one group with everyone in it has the rank 0.5.
 - **The report on women and men.** Often missing: why the view fits the purpose, and the values of the groups.
-- **What is the jackknife?** Leave out one of the 62 areas, let the others of its stratum take over its weight, and calculate C again {C84}. If C hardly changes, it depends little on the choice of the areas. A picture: a team plays 62 matches, each without one of its players, to see how much the result depends on single players.
+- **What is the jackknife?** Leave out one of the 62 areas (in fact masked units that stand for them {C88}), let the others of its stratum take over its weight, and calculate C again {C84}. If C hardly changes, it depends little on the choice of the areas. A picture: a team plays 62 matches, each without one of its players, to see how much the result depends on single players.
 - **Why a function?** `withReplicates()` hands over new weights in each round. The calculation therefore has to start from the weights, and nothing may be stored from the round before.
-- **Two intervals overlap.** For E, the intervals of men and women overlap a little, and the interval of the difference leaves out zero {C56 C85}. Ask what the question is about: each group, or the distance between them.
+- **Two intervals overlap.** For E, the intervals of men and women overlap a little, and the interval of the difference leaves out zero {C56 C85}. Ask what the question is about: each group, or the distance between them. Intervals that stay apart settle the question, overlapping ones do not {C87}.
 - **The sign of E.** E is negative here, so a rise from −0.175 to −0.149 means less inequality.
 - **An interval with zero.** The data cannot tell the direction of the change. This is no proof that nothing changed.
-- **Germany and the Netherlands.** Typical slips: E is 100 times too large, because the shares are in per cent, the weights are missing the factor 2, or the products are added up and never divided by five. The two countries change places between C and E, because bad health is almost twice as frequent in Germany {C86}. The table has no intervals.
-- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. Usual causes: a ranking that rises with deprivation turns every sign round, an outcome is not coded 0 and 1, missing incomes are coded as numbers such as 99, or a missing weight was deleted in one of the two lines only. A group in which nobody has the outcome gets no value for C (`NaN`), because its mean is zero. If everybody has it, W and `C_without` are `NA`, because nobody is left to count.
+- **Germany and the Netherlands.** Typical slips: E is 100 times too large, because the shares are in per cent, the weights are missing the factor 2, or the products are added up and never divided by five. The two countries change places between C and E, because bad health is almost twice as frequent in Germany {C80}. The table has no intervals.
+- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. Without a message, a ranking that rises with deprivation turns every sign round, and missing incomes that are coded as numbers such as 99 count as rich. Otherwise the script stops and says why: the ranking consists of words (turn them into numbers in part 2), the outcome holds other codes than 0 and 1 (recode, or `my_yes_no <- FALSE`), it has negative values (C does not fit), or in one group nobody or everybody has the outcome (join groups or leave this one out).
 
 Messages of R: `unexpected input` usually points to an open blank, `unexpected end of input` to a missing bracket. `object 'share' not found`: a column was used outside the brackets of its table.
 

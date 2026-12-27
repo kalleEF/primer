@@ -37,7 +37,7 @@ Calculate the slope index for 2014–2017 in the same way, and compare it with t
 :::
 
 :::check
-In 2014–2017, the line passes through 10.3 per cent at rank 0.5. Which shares does it give for the top and the bottom of the ranking, and which ratio follows? Why is the published relative index so much smaller?
+In 2014–2017, the mean is 10.3 per cent, and the line passes through it at rank 0.5. Which shares does it give for the top and the bottom of the ranking, and which ratio follows? Why is the published relative index so much smaller?
 +++
 Half of the slope index lies on each side: 10.3 − 9.6 = 0.7 per cent at the top and 10.3 + 9.6 = 19.9 at the bottom. Their ratio is about 28. The line almost reaches zero at the top, and then a tiny change there decides: with 1.4 in place of 0.7 per cent, the ratio would be half as large. The article uses a model on a log scale, which stays above zero. [With the three shares, such a model gives 6.7]{C32}, close to the published 6.78.
 :::
@@ -58,7 +58,7 @@ No. Low, medium and high are defined as fifths of the ranking, so the groups hol
 
 - **All three groups gained, in different proportions.** [In the low group, the share fell by 11.0 percentage points or 38 per cent, in the high group by 6.4 points or 71 per cent.]{C33} That is why the two indices move in opposite directions. Chance is a poor explanation for either trend: [the p values are 0.009 for the slope index and below 0.001 for the relative index.]{C26}
 - **Another outcome, another answer.** [Smoking among adolescents fell from 21.6 to 7.2 per cent. The slope index fell from 0.16 to 0.04, and the relative index shows no clear change (2.04 and 1.78, p = 0.388).]{C28}
-- **Who answered, and how?** [In 2003–2006, 66.6 per cent of the invited took part, in 2014–2017 40.1 per cent.]{C58} The answers are self-reports or come from the parents. If families in a low position whose children have many soft drinks took part less often in 2014–2017, the gap would look too small. [The weights adjust for age, sex, region, citizenship and the education of the parents]{C58}, and for nothing else.
+- **Who answered, and how?** [In 2003–2006, 66.6 per cent of the invited took part, in 2014–2017 40.1 per cent.]{C58} The answers are self-reports or come from the parents. [The weights adjust for age, sex, region, citizenship and the education of the parents.]{C58} They cannot correct for differences within these groups, for example if families who buy many soft drinks took part less often than others with the same education. If such families are missing from the low group in 2014–2017, the gap looks too small.
 - **What the study cannot show.** [The questions on soft drinks were not identical in both surveys. The authors do not attribute the change to single policies.]{C29}
 - **For policy,** [the authors note that children from the low status group do not benefit equally from the existing programmes, and they name a tax on sugary drinks and limits on advertising to children as proposals under discussion.]{C29} The indices describe the task. Which policy would close the gap is a question for other studies.
 

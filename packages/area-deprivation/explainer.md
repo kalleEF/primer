@@ -14,7 +14,7 @@ The number has one of four jobs:
 ## Building an index step by step {#building}
 
 :::skip
-Skip this section if you can calculate a score from three indicators on a scale from 0 to 1, with one of them turned round.
+Skip this section if you can choose indicators for an index, turn three of them into a score from 0 to 1 with one turned round, and say when z-scores or ranks fit better.
 :::
 
 Which of these invented districts is the most deprived? The three indicators disagree:
@@ -59,6 +59,10 @@ For an extreme value, take logarithms first, cap it, or use ranks.
 
 ## Weights are decisions {#weights}
 
+:::skip
+Skip this section if you can name three ways to weight the indicators of an index, and say why none of them is neutral.
+:::
+
 [Weights are value judgements, whichever method produces them, and equal weights are weights too.]{C9} Indices group their indicators into domains. Three ways of weighting are common:
 
 - **Equal weights for all indicators.** [A domain with many indicators then counts more than one with few.]{C37}
@@ -71,7 +75,7 @@ An index contains household income, debts, income tax, unemployment and school c
 Three of five indicators describe money, so money counts 60 per cent. Combine these three first, then weight money, work and education equally. A principal component analysis would not help: the three move together, so it gives them large weights.
 :::
 
-[When domains are added up, a deficit in one can be made up by a surplus in another.]{C12} [The English index limits this: it ranks the areas within each domain and stretches the deprived end, so strong deprivation in one domain outweighs low deprivation in another.]{C13}
+[When domains are added up, a deficit in one can be made up by a surplus in another.]{C12} [The English index limits this. It ranks the areas within each domain and stretches the deprived end: a step between two very deprived areas counts more than the same step elsewhere. So strong deprivation in one domain outweighs low deprivation in another.]{C13}
 
 :::formal Principal component and exponential transformation (optional, 5 minutes)
 **Principal component.** [Take the standardised indicators $z_1, \dots, z_p$. The first component is the weighted sum $a_1 z_1 + \dots + a_p z_p$ with the largest variance, if the squared weights add up to 1.]{C56} The variance of the sum is $1 + 2\sum_{j<k} a_j a_k r_{jk}$, where $r_{jk}$ is the correlation between two indicators. It becomes large only if indicators with high correlations have large weights. An indicator that correlates with no other gets a weight near zero, even if it matters to people.
@@ -89,10 +93,14 @@ Compare two areas in two domains with equal weights. Area A is the most deprived
 
 ## Three indices in comparison {#indices}
 
+:::skip
+Skip this section if you can say which domains the two German indices and the English index contain, and at which end of its numbers each one is the most deprived.
+:::
+
 | | [GISD, German Index of Socioeconomic Deprivation]{C15 C16 C50 C53} | [GIMD, German Index of Multiple Deprivation]{C17 C53 C67} | [IMD 2025, Index of Multiple Deprivation, England]{C18 C53 C70 C71} |
 | :-- | :-- | :-- | :-- |
 | Domains and weights | education, employment, income: one third each | income, employment: 25% each; education, public revenue: 15% each; social capital: 10%; environment, security: 5% each | income, employment: 22.5% each; education, health: 13.5% each; crime, housing and services, living environment: 9.3% each |
-| Smallest area | municipality (Gemeinde) | municipality | neighbourhood of about 1,500 residents (LSOA) |
+| Smallest area | municipality (Gemeinde) | municipality | neighbourhood of about 1,500 residents (Lower layer Super Output Area, LSOA) |
 | Years and access | every year from 1998 to 2023, open data | editions such as 2010 and 2015, on request from the authors | release 2025: income of March 2024, employment of 2022/23; open data |
 | Most deprived | score 1, fifth 5 | fifth 5 | highest score, rank 1, tenth (decile) 1 |
 
@@ -115,7 +123,7 @@ Compare two areas in two domains with equal weights. Area A is the most deprived
 ## Reading scores, ranks and fifths {#reading}
 
 :::skip
-Skip this section if you can say why a score of 0.6 is not twice the deprivation of 0.3, and why the scores of two years cannot be compared.
+Skip this section if you can say why scores of two years or of two countries cannot be compared, and why a fifth of the areas can hold more than a fifth of the people.
 :::
 
 **In one year.** A GISD score of 0.6 is not twice the deprivation of 0.3: 0 only marks the least deprived district. [Ranks tell which of two areas is more deprived and not by how much. Rank 1,000 is not half as deprived as rank 500.]{C20} A fifth of the areas need not be a fifth of the people: [the least deprived fifth of the German districts holds 24 per cent of the population.]{C66}
@@ -131,6 +139,10 @@ The district has moved towards the least deprived end, although its problems may
 :::
 
 ## From places to people {#people}
+
+:::skip
+Skip this section if you can calculate which share of all people in need lives in the most deprived fifth of the areas, and explain the ecological fallacy.
+:::
 
 Back to the check-ups. [The English index counts people as income deprived if they depend on means-tested benefits, whether they are out of work or have low earnings.]{C38} [The figure shows their share in each fifth of the small areas, sorted by the whole index. Every fifth has about the same number of residents.]{C26}
 
@@ -157,7 +169,7 @@ B has more low incomes and more smokers. Is it possible that nobody with a low i
 Yes. The 10 smokers in A can all be among the 80 adults without a low income, and the 20 in B among the other 60.
 :::
 
-[The ecological fallacy is to conclude that an association between areas must also exist among individuals.]{C28} It may exist, and data on areas cannot show it. [Smaller areas are more alike inside, and the coarser the areas, the more health inequalities are underestimated, a part of the modifiable areal unit problem (MAUP).]{C29} [Within large cities, the GISD cannot tell neighbourhoods apart.]{C39} [Postcodes do not help: their values come from the municipality.]{C64}
+[The ecological fallacy is to conclude that an association between areas must also exist among individuals.]{C28} It may exist, and data on areas cannot show it. [Smaller areas are more alike inside, and the coarser the areas, the more health inequalities are underestimated. Results change with the size of the areas and with their borders, the modifiable areal unit problem (MAUP).]{C29} [Within large cities, the GISD cannot tell neighbourhoods apart.]{C39} [Postcodes do not help: their values come from the municipality.]{C64}
 
 :::pitfall The district becomes a personal income
 A survey without incomes uses the GISD fifth of the home district. The paper says: "People with low incomes smoke more." Write what was measured: "people living in the most deprived fifth of districts".
@@ -165,7 +177,11 @@ A survey without incomes uses the GISD fifth of the home district. The paper say
 
 ## Choosing an index {#choosing}
 
-1. **Level.** The job decides: for a stand-in or covariate the smallest areas, for a feature of the place the area in which it works, and for a signpost the level of the decision. For a stand-in with the GISD, start with the municipality. The district (Kreis) is a defensible second choice: [its municipalities differ in three of nine indicators only]{C65}. [Still, one in four people would be in another of the published fifths, partly because the cut-offs differ.]{C82}
+:::skip
+Skip this section if you can choose between two indices and two sizes of areas for a study, and justify the choice in a methods section.
+:::
+
+1. **Level.** The job decides. A stand-in or a covariate needs the smallest areas. A feature of the place needs the area in which it works, such as the neighbourhood for noise. A signpost needs the level at which the decision is made. For a stand-in with the GISD, start with the municipality. The district (Kreis) is a defensible second choice, [because six of the nine indicators are known for districts only and all municipalities of a district share them]{C65}. [Still, one in four people gets another fifth if you take the fifth of the district in place of the fifth of the municipality. Part of the reason is that the cut-offs differ.]{C82}
 2. **Content.** [The authors of the GISD prefer purely socioeconomic indicators for explaining health. Indices with more domains, they add, show the need for care better.]{C68}
 3. **Time.** To explain an outcome, take data from before. To describe a gap, take the same years.
 4. **Overlap.** Check whether the index contains the outcome. [If an index with a health domain explains health, causes and consequences are mixed.]{C31} Studies disagree on how much that matters, so show the result with and without it.
@@ -181,13 +197,13 @@ The direct test of an overlap is the same index without the domain: add the tran
 :::example A choice and its justification
 A team studies emergency admissions for heart failure in England in 2026. The hospital data contain no incomes. Its methods section:
 
-"We gave patients the fifth of their neighbourhood (about 1,500 residents) in the income domain of the Index of Multiple Deprivation 2025, as a stand-in for the missing social position. Fifth 1 contains the most deprived fifth of all neighbourhoods. [Its data are from March 2024]{C70}, before the admissions. The full index contains emergency admissions, which are our outcome. In a second analysis, we use it without its health domain. The results compare people by where they live. They do not show the effect of a person's own income."
+"We gave patients the fifth of their neighbourhood (about 1,500 residents) in the income domain of the Index of Multiple Deprivation 2025, as a stand-in for the missing social position. We chose this domain because the full index contains emergency admissions, which are our outcome. Fifth 1 contains the most deprived fifth of all neighbourhoods. [Its data are from March 2024]{C70}, before the admissions. In a second analysis, we use the full index without its health domain. The results compare people by where they live. They do not show the effect of a person's own income."
 :::
 
 :::check
 Two teams in Germany use data of 2019. One has a survey with personal incomes and asks whether the place matters for depression. The other asks where older people will need the most support. GISD or GIMD?
 +++
-Depression: the team first says what about the place could matter. The GIMD adds public revenue, social capital, environment and security.
+Depression: the GIMD, if the team suspects one of its further domains behind the effect (public revenue, social capital, environment or security). Otherwise the GISD, which describes the social position of the place. The methods section says what about the place could matter.
 
 Support: the GIMD can fit better, as point 2 says. For data of 2019, the team asks for an edition newer than 2015.
 :::

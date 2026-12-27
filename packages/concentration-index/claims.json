@@ -833,8 +833,8 @@
     },
     {
       "id": "C62",
-      "text": "For the probability of seeing a specialist within 12 months, the 95 per cent intervals of the standard index in Germany and in Poland do not overlap.",
-      "kind": "fact",
+      "text": "For the probability of seeing a specialist within 12 months, the 95 per cent interval of the standard index runs from about 0.024 to 0.034 in Germany and from about 0.068 to 0.082 in Poland. The two intervals do not overlap.",
+      "kind": "number",
       "support": [
         {
           "source": "S9",
@@ -842,8 +842,8 @@
         }
       ],
       "basis": "full_text",
-      "note": "Read from the figure.",
-      "checked": "2026-12-25"
+      "note": "Read from the figure, so the limits can be off by about 0.001.",
+      "checked": "2026-12-27"
     },
     {
       "id": "C63",
@@ -1123,7 +1123,7 @@
     },
     {
       "id": "C80",
-      "text": "Eurostat publishes the share of people aged 16 or older who rate their health as bad or very bad by income group, from the survey EU-SILC. In 2024, the shares in Germany were 19.8, 13.5, 10.0, 6.9 and 4.2 per cent from the lowest to the highest fifth, and 10.9 per cent of all. In the Netherlands, they were 11.6, 8.3, 4.7, 2.8 and 2.6 per cent, and 6.0 per cent of all. Each group holds a fifth of the population, ordered by equivalised disposable income.",
+      "text": "Eurostat publishes the share of people aged 16 or older in private households who rate their health as bad or very bad by income group, from the survey EU-SILC. In 2024, the shares in Germany were 19.8, 13.5, 10.0, 6.9 and 4.2 per cent from the lowest to the highest fifth, and 10.9 per cent of all. In the Netherlands, they were 11.6, 8.3, 4.7, 2.8 and 2.6 per cent, and 6.0 per cent of all. The groups are ordered by equivalised disposable income.",
       "kind": "number",
       "support": [
         {
@@ -1154,7 +1154,7 @@
       "support": [
         {
           "source": "S24",
-          "locator": "section 2.2, info box"
+          "locator": "info box on both indices, between sections 2.2 and 2.3"
         },
         {
           "source": "S8",
@@ -1166,7 +1166,7 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-26"
+      "checked": "2026-12-27"
     },
     {
       "id": "C83",
@@ -1221,6 +1221,45 @@
       "basis": "computed",
       "note": "Calculated from the published shares in C80. The slope index is the slope of the line through the five shares, ranked from the highest incomes. The variance of the five ranks is 0.08, and 2 × 0.08 × 18.9 / 10.88 gives 0.278 again.",
       "checked": "2026-12-26"
+    },
+    {
+      "id": "C87",
+      "text": "If two 95 per cent intervals do not overlap, the test of the difference gives a P value below 0.05. If they overlap, the test can still find a difference, so a comparison needs its own estimate and interval.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S27",
+          "locator": "section on common misinterpretations of confidence intervals, item 21"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "C88",
+      "text": "The public files of NHANES contain masked units in place of the true strata and sampled areas, in order to protect the participants. Intervals that are calculated with them come close to those from the true design.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S15",
+          "locator": "Sample Design Module, section Strata, PSUs, and Masked Variance Units"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "C89",
+      "text": "The data of the European Social Survey are available for not-for-profit purposes, under the licence CC BY-NC-SA 4.0.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S28",
+          "locator": "Conditions of use"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-27"
     }
   ]
 }

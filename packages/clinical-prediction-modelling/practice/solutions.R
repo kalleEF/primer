@@ -31,10 +31,11 @@ needed_corrected <- 1000 * new[, mean(corrected >= threshold & died == 1)]
 net_corrected <- needed_corrected - (visits_corrected - needed_corrected) * weight
 net_corrected
 
-# The gain, with its 95 per cent interval: what the correction changes for each person, then mean
-# and standard error
-gain <- new[, ((corrected >= threshold) - (risk >= threshold)) * (died - (1 - died) * weight)]
-1000 * (mean(gain) + c(gain = 0, lower = -1.96, upper = 1.96) * sd(gain) / sqrt(length(gain)))
+# The gain for each person: what the corrected risks bring minus what the old ones bring. Then the
+# 95 per cent interval of the average gain per 1,000 people, the lower limit first
+gain <- new[, (corrected >= threshold) * (died - (1 - died) * weight)] - brings
+gain_interval <- 1000 * (mean(gain) + c(-1.96, 1.96) * sd(gain) / sqrt(length(gain)))
+gain_interval
 
 ## ---- small-new ----
 # People of the later period without any missing value
@@ -90,10 +91,16 @@ spread_germany <- glm(event ~ qlogis(risk), family = binomial, data = germany)
 slope_germany <- coef(spread_germany)[[2]]
 c(C = c_germany, ratio = ratio_germany, slope = slope_germany)
 
-# Their 95 per cent intervals, as in the steps "Order" and "Size"
+# 4. Their 95 per cent intervals, as in the steps "Order" and "Size"
+ratio_interval <- ratio_germany * exp(c(-1.96, 1.96) *
+  germany[, sqrt((1 - mean(event)) / sum(event))])
+ratio_interval
 c_germany + c(-1.96, 1.96) * sqrt(c_test$var)
-ratio_germany * exp(c(-1.96, 1.96) * germany[, sqrt((1 - mean(event)) / sum(event))])
 confint.default(spread_germany)[2, ]
 
 # C in the Dutch women, for comparison
 concordance(rotterdam$event ~ fitted(rotterdam_model))$concordance
+
+# Why the logarithm of the receptors? Share of Dutch women with an event, by receptors
+rotterdam[, .(women = .N, event = mean(event)),
+  keyby = .(receptors = cut(pgr, c(-1, 0, 100, 300, Inf)))]

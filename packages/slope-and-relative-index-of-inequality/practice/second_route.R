@@ -101,10 +101,14 @@ upper_limit <- exp(log_ratio + qt(0.975, df = 30) * sqrt(variance))
 
 # Task two-countries: the slope index with the formula of the explainer, and the relative index as
 # the solution of the two equations of a Poisson model
-two_countries <- function(country) {
-  # Both files
+two_countries <- function(country, year = 2024) {
+  # Both files, one year
   health <- read.csv("data/eurostat_health.csv")
   sizes <- read.csv("data/eurostat_education.csv")
+
+  # Rows of this year only
+  health <- health[health$year == year, ]
+  sizes <- sizes[sizes$year == year, ]
 
   # Values and sizes from the highest to the lowest education
   order <- c("high", "medium", "low")
@@ -126,6 +130,10 @@ two_countries <- function(country) {
 germany <- two_countries("Germany")
 italy <- two_countries("Italy")
 
+# The same for all years, one column per year
+rbind(Germany = sapply(2021:2025, two_countries, country = "Germany"),
+  Italy = sapply(2021:2025, two_countries, country = "Italy"))
+
 # All values in the order of the tasks. A line has its ends at the intercept (rank 0) and at the
 # sum of both coefficients (rank 1).
 results <- data.table(
@@ -140,7 +148,10 @@ results <- data.table(
     "SII of the older adults with the sizes of the younger",
     "SII of the younger adults with the sizes of the older",
     "Ratio of the two relative indices", "Upper limit of the interval",
-    "SII for Germany", "SII for Italy", "RII for Germany", "RII for Italy"),
+
+    # The two countries
+    "SII for Germany, 2024", "SII for Italy, 2024", "RII for Germany, 2024",
+    "RII for Italy, 2024"),
 
   # Ranks, slopes, and ratios of the ends
   value = c(women_ranks[3], coef(women_line)[["rank"]], bottom - top, bottom / top,

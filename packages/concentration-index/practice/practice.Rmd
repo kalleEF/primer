@@ -3,11 +3,27 @@ title: "The concentration index in practice"
 output: html_document
 ---
 
-Is smoking in the United States concentrated among people with low incomes, and more strongly among men or among women? And is bad health more unequal in Germany or in the Netherlands? The practice takes about 70 minutes. A good place for a break is before "How certain is the index?", about halfway.
+Is smoking in the United States concentrated among people with low incomes, and more strongly among men or women? And is bad health more unequal in Germany or the Netherlands? The practice takes about 70 minutes. A good place for a break is before "How certain is the index?".
 
-The survey comes from the United States, because its file with single persons is open. The last task turns to Europe.
+The survey comes from the United States, because everybody may use and pass on its file with single persons. [The European Social Survey allows not-for-profit use only.]{.C89} The last task turns to Europe.
 
-Which steps lead from the values to C? Say them from memory. The survey adds missing answers, equal incomes and sample weights.
+If you have read the explainer, first say from memory which steps lead from the values to C.
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can say what the concentration curve shows, in which three steps C is calculated, and what its sign means.
+:::
+
+The concentration index C says how strongly an outcome is concentrated among poorer or richer people. Sort all people from the poorest to the richest. The **concentration curve** shows which part of all cases the poorest 10, 20 or 50 per cent of them have. If the outcome were spread equally, the curve would follow the diagonal. C is twice the area between both lines: negative if the curve runs above the diagonal, because poorer people then have more than their share, and positive if it runs below.
+
+Three steps lead to C:
+
+1. Give each person the rank R, from 0 for the poorest to 1 for the richest.
+2. Average the products of outcome and 2R − 1. This is the generalised index GC.
+3. Divide GC by the mean of the outcome.
+
+The survey adds missing answers, equal incomes and sample weights.
 
 ## The data {#data}
 
@@ -49,7 +65,7 @@ The grammar of data.table is `table[rows, columns, by]`: which rows, what to cal
 
 ## Who stays in the analysis {#complete}
 
-Before you remove rows, check how much is missing and whether people without an income differ.
+Before you remove rows, check how much is missing, and whether these people differ.
 
 ```{r complete-answers}
 # Smoking among people with and without a known income, each person counted with the sample weight
@@ -66,7 +82,7 @@ adults <- people[!is.na(income_ratio) & !is.na(smoker)]
 1 - sum(adults$sample_weight) / sum(people$sample_weight)
 ```
 
-The analysis leaves out 7 per cent of the population. They smoke about as often as the rest (20.0 and 20.1 per cent), but their rank is unknown.
+The analysis leaves out 7 per cent of the population. They smoke as often as the rest (20.0 and 20.1 per cent), but their rank is unknown.
 
 ## The groups first {#groups}
 
@@ -134,7 +150,7 @@ C <- GC / mean_smoking
 c(mean = mean_smoking, GC = GC, C = C)
 ```
 
-C is −0.232, so smoking is concentrated among poorer adults. By the rule of 75, about 17 per cent of smoking would have to move to the richer half. [Five groups of equal size would give −0.22]{.C76}, because groups hide differences. How certain the number is, you find out below.
+C is −0.232, so smoking is concentrated among poorer adults. By the rule of 75, about 17 per cent of all smoking (0.232 × 75) would have to move to the richer half. [Five groups of equal size would give −0.22]{.C76}, because groups hide differences. 
 
 None of the values is adjusted for age, so C can also show differences between young and old. [Smoking falls from 25 per cent of adults in their twenties to 6 per cent of those aged 70 or older. Here, an adjustment changes C by less than 0.01.]{.C77}
 
@@ -144,7 +160,7 @@ The weights of both rounds can stay as they are, because every step uses shares.
 
 ## Your turn: three more indices {#more-views}
 
-Write the formulas for C of the non-smokers, for the Erreygers index E and for the Wagstaff index W. `C`, `GC` and `mean_smoking` are ready to use. If you start with the practice, the hints say what the three indices are.
+Write the formulas for C of the non-smokers, for the Erreygers index E and for the Wagstaff index W. `C`, `GC` and `mean_smoking` are ready to use. The hints say what the three indices are.
 
 ```{r other-views, exercise=TRUE, eval=FALSE}
 # Standard index of the non-smokers
@@ -224,13 +240,13 @@ text(0.62, 0.55, "Equal spread", pos = 4)
 points(0.2, poorest_fifth, pch = 19)
 ```
 
-The poorest fifth of adults include 34 per cent of all smokers. The table of groups showed something else: 35 per cent of the adults below the poverty line smoke. The curve stays above the diagonal, so no areas cancel out. Its last quarter is a straight line, because these adults share the value 5.
+The poorest fifth of adults include 34 per cent of all smokers. The curve stays above the diagonal, so no areas cancel out. Its last quarter is a straight line, because these adults share the value 5.
 
 ## How certain is the index? {#intervals}
 
-[NHANES first draws areas and then people within them. Formulas for a simple random sample usually give standard errors that are too small]{.C54}, because people from the same area resemble each other. The sample contains 62 areas. How much does C depend on which areas were drawn?
+[NHANES first draws areas and then people within them. Formulas for a simple random sample usually give standard errors that are too small]{.C54}, because people from the same area resemble each other. [The file names 62 masked units that stand for these areas, in order to protect the participants.]{.C88} How much does C depend on which areas were drawn?
 
-The **jackknife** answers this question. It leaves out one area, lets the other areas of the same stratum take over its weight, calculates C, and puts the area back. After 62 rounds, the spread of the 62 results leads to the standard error. [The package survey builds the 62 sets of weights and repeats a calculation with each of them.]{.C84}
+The **jackknife** answers this question. It leaves out one area, lets the other areas of the same stratum take over its weight, calculates C, and puts the area back. After 62 rounds, the spread of the 62 results leads to the **standard error**, the typical distance between an estimate from a sample and the true value. The interval reaches about two standard errors to each side. [The package survey builds the 62 sets of weights and repeats a calculation with each of them.]{.C84}
 
 ```{r intervals}
 # survey handles samples with strata, sampled areas and weights
@@ -259,10 +275,10 @@ index <- function(w, data) {
 
 # Run the function with the full weights and with each of the 62 sets
 all_adults <- withReplicates(replicates, index)
-all_adults
 
-# 95 per cent intervals. degf() counts the degrees of freedom: 62 areas minus 29 strata.
-confint(all_adults, df = degf(design))
+# Estimates with their 95 per cent intervals. degf() counts the degrees of freedom: 62 areas minus
+# 29 strata.
+cbind(estimate = coef(all_adults), confint(all_adults, df = degf(design)))
 ```
 
 [C is −0.232, with a 95 per cent interval from −0.264 to −0.200.]{.C50} Zero lies far outside, so chance is a poor explanation for the concentration among poorer adults. [The package rineq offers intervals as well, but it ignores the areas. Its interval is narrower, −0.250 to −0.214.]{.C64}
@@ -291,7 +307,7 @@ by_sex[, `:=`(C = GC / mean, C_nonsmokers = -GC / (1 - mean), E = 4 * GC)]
 by_sex
 ```
 
-Is the difference between the sexes larger than chance alone would make it? [The interval of E runs from −0.258 to −0.184 for men and from −0.193 to −0.129 for women.]{.C85} The two overlap a little, and this does not answer the question. Calculate the difference in each of the 62 rounds, and you get its own interval.
+Is the difference between the sexes larger than chance alone would make it? [The interval of E runs from −0.258 to −0.184 for men and from −0.193 to −0.129 for women.]{.C85} The two overlap a little, and this does not answer the question. Calculate the difference in each of the 62 rounds, and you get its own interval. The second table shows the share of smokers in each income fifth, for your report.
 
 ```{r men-and-women}
 # E of the men minus E of the women, and the same for both versions of C. men contains TRUE or
@@ -303,6 +319,17 @@ men_minus_women <- function(w, data) {
 
 difference <- withReplicates(replicates, men_minus_women)
 cbind(difference = coef(difference), confint(difference, df = degf(design)))
+
+# Smoking by income fifth, for each sex: first one row per income value with its rank
+fifths <- adults[, .(w = sum(sample_weight), smokers = sum(sample_weight * smoker)),
+  keyby = .(sex, income_ratio)]
+fifths[, rank := (cumsum(w) - w / 2) / sum(w), by = sex]
+
+# ceiling() rounds up: the rank 0.35 gives 1.75 and belongs to the 2nd fifth. dcast() writes the
+# two sexes side by side.
+fifths[, fifth := ceiling(5 * rank)]
+dcast(fifths[, .(smoking = sum(smokers) / sum(w)), by = .(sex, fifth)], fifth ~ sex,
+  value.var = "smoking")
 ```
 
 [For E, the difference is −0.060, with an interval from −0.097 to −0.023.]{.C56} Zero lies outside, although the intervals of both sexes overlap. So always look at the interval of the difference itself.
@@ -310,9 +337,7 @@ cbind(difference = coef(difference), confint(difference, df = degf(design)))
 ::: check
 Write a short report on women and men with five points: what you count and how you rank people, the mean and the outer groups, the version and its view, the other views, and the interval of the difference.
 +++
-A possible answer: "In NHANES 2009 to 2012, 23 per cent of men aged 20 or older smoked (39 in the poorest fifth, 11 in the richest) and 18 per cent of women (30 and 8). We ranked each sex by family income, without adjustment for age. Neither curve crosses the diagonal: smoking is concentrated among poorer people. For planning, the number of people counts, so we take an absolute view. The Erreygers index is −0.221 for men and −0.161 for women, a difference of −0.060 (95 per cent interval −0.097 to −0.023). The standard index gives the same order, whether smokers or non-smokers are counted. For smokers, the interval of its difference includes zero."
-
-The shares of the poorest and the richest fifth come from the script for your own data below: run it unchanged.
+A possible answer: "In NHANES 2009 to 2012, 23 per cent of men aged 20 or older smoked (39 in the poorest fifth, 11 in the richest) and 18 per cent of women (30 and 8). We ranked each sex by family income, without adjustment for age. In both sexes, smoking is concentrated among poorer people. For planning, the number of people counts, so we take an absolute view. The Erreygers index is −0.221 for men and −0.161 for women, a difference of −0.060 (95 per cent interval −0.097 to −0.023). The standard index gives the same order, whether smokers or non-smokers are counted. For smokers, the interval of its difference includes zero."
 :::
 
 The draft of a press release says: "Among women, inequality in smoking fell by 15 per cent within two years." Test this sentence in all three views, and ask whether chance could explain the change.
@@ -351,7 +376,7 @@ The 15 per cent come from E, so the draft takes the absolute view without saying
 
 The file `eurostat_income.csv` holds a table of Eurostat for nine countries in 2024. [It shows how many people aged 16 or older rate their health as bad or very bad, by income fifth. The numbers come from the European survey EU-SILC.]{.C80} `fifth` runs from 1, the lowest incomes, to 5. `bad_health` is the share in per cent, and `total` the published value for everybody.
 
-Is bad health more unequal in Germany or in the Netherlands? Write the code yourself. The groups have the same size, so no weights are needed.
+Is bad health more unequal in Germany or in the Netherlands? Write the code yourself. The groups have about the same size, so no weights are needed. In some countries, their average lies up to 0.24 points above `total`, probably because Eurostat forms the fifths from people of all ages.
 
 ```{r two-countries, exercise=TRUE, eval=FALSE}
 # Nine countries, one row per country and income fifth
@@ -371,22 +396,29 @@ countries[country %in% c("Germany", "Netherlands")]
 ::: check
 Which country has the larger inequality? Answer in two or three sentences, as in a report. What do these numbers leave open?
 +++
-A possible answer: "In 2024, 10.9 per cent of the people in Germany and 6.0 per cent in the Netherlands rated their health as bad or very bad. In both countries, bad health is concentrated among people with low incomes. The absolute inequality is larger in Germany (Erreygers index −0.121 against −0.075). Relative to those in bad health, the concentration is a little stronger in the Netherlands (−0.313 against −0.278)."
+A possible answer: "In 2024, 10.9 per cent of the people aged 16 or older in private households in Germany and 6.0 per cent in the Netherlands rated their health as bad or very bad. In both countries, bad health is concentrated among people with low incomes. The absolute inequality is larger in Germany (Erreygers index −0.121 against −0.075). Relative to those in bad health, the concentration is a little stronger in the Netherlands (−0.313 against −0.278)."
 
-The table has no intervals, so nobody can say from it whether chance explains the difference. [Culture can influence how people answer such a question, and a country with more older people has more people in bad health.]{.C83}
+The table has no intervals, so chance stays open. People in institutions such as nursing homes are missing, and nothing is adjusted for age. [Older people report poorer health, so a part of the difference can come from age, and culture can influence how people answer.]{.C83}
 :::
 
 ## Your own data {#own-data}
 
-The script repeats the analysis for any table with one row per person. It needs a ranking that rises from poor to rich, an outcome, a sample weight and a group. If you cut ordered answers into yes and no, test whether another cut changes your result.
+The script repeats the analysis for any table with one row per person. It needs a ranking that rises from poor to rich, an outcome, a sample weight and a group. It has six parts:
+
+- Parts 1 and 2 need your changes: the file and its columns, then the codes. Look at the output.
+- Parts 3 to 6 run as they are: checks, groups along the ranking, index with intervals, and the curve.
+
+If you cut ordered answers into yes and no, test whether another cut changes your result.
 
 Before you report a result, compare the number of rows and the mean with a published source. The script gives intervals with the jackknife if your file names strata and sampled areas, and with a bootstrap otherwise. The bootstrap draws people with replacement many times and calculates the index each time.
 
-```{r own-data, own_data=TRUE, eval=FALSE, fig.width=5, fig.height=5, fig.alt="One concentration curve per group and a thin grey diagonal of equal spread."}
+```{r own-data, own_data=TRUE, eval=FALSE, fig.width=5, fig.height=5, fig.alt="One concentration curve per group and a thin grey diagonal of equal spread. The table before the plot says for each group on which side of the diagonal the curve runs."}
 # Tables, samples with strata and areas, and a second calculation as a check
 library(data.table)
 library(survey)
 library(rineq)
+
+# ---- 1. Your file and its columns: change this part ----
 
 # Replace the file and the names of the columns by your own. Write NULL for a group, weights,
 # strata or clusters that your data do not have.
@@ -420,6 +452,8 @@ if (is.null(my_cluster)) own[, cluster := .I]
 # People without an entry for the group count as missing
 own[group == "", group := NA]
 
+# ---- 2. Codes and direction: look at the output and change what does not fit ----
+
 # The ranking has to consist of numbers, because R would sort labels by the alphabet. Turn labels
 # into rising numbers here, for example with
 # own[, income := fcase(income == "low", 1, income == "middle", 2, income == "high", 3)]
@@ -436,6 +470,8 @@ if (my_yes_no) own[, .N, keyby = outcome] else range(own$outcome, na.rm = TRUE)
 
 # Then the direction. The ranking has to rise from poor to rich. Does your column rise with
 # deprivation instead? Then write own[, income := -income] here, after the codes are gone.
+
+# ---- 3. Checks: this part and all later ones run as they are ----
 
 # Weights as decimal numbers, because sums of large whole numbers can exceed the limit of R. A
 # weight of zero means that a person stands for nobody.
@@ -454,16 +490,18 @@ stopifnot("Negative values are not allowed" = limits$lowest >= 0)
 stopifnot("In one group, nobody has the outcome" = limits$highest > 0)
 if (my_yes_no) stopifnot("In one group, everybody has the outcome" = limits$lowest < 1)
 
+# ---- 4. The outcome along the ranking, for the table of a report ----
+
 # Share and rank of each income value within its group, and the average of the outcome
 ranks <- own[complete == TRUE, .(weight_sum = sum(weight),
   average = sum(weight * outcome) / sum(weight)), keyby = .(group, income)]
 ranks[, share := weight_sum / sum(weight_sum), by = group]
 ranks[, rank := cumsum(share) - share / 2, by = group]
 
-# The outcome along the ranking, for the table of a report. With more than ten income values, the
-# table shows fifths: ceiling() rounds up, so the rank 0.35 gives 1.75 and belongs to the 2nd
-# fifth. People with the same income stay together, so `people` can differ from 0.2. With fewer
-# values, such as levels of education, each value gets a row of its own.
+# With more than ten income values, the table shows fifths: ceiling() rounds up, so the rank 0.35
+# gives 1.75 and belongs to the 2nd fifth. People with the same income stay together, so `people`
+# can differ from 0.2. With fewer values, such as levels of education, each value gets a row of
+# its own.
 if (uniqueN(ranks$income) > 10) {
   ranks[, fifth := ceiling(5 * rank)]
   ranks[, .(people = sum(share), average = sum(share * average) / sum(share)),
@@ -471,6 +509,8 @@ if (uniqueN(ranks$income) > 10) {
 } else {
   ranks[, .(group, income, people = share, average)]
 }
+
+# ---- 5. The indices with their intervals ----
 
 # Mean and indices from weights and people. C_without counts the people without the outcome.
 index <- function(w, data) {
@@ -487,7 +527,8 @@ index <- function(w, data) {
 }
 
 # The design contains everybody, and subset() then selects the complete rows. A stratum with a
-# single area would stop the calculation. "adjust" compares it with the average of all strata.
+# single area would stop the calculation. With "adjust", all other strata take over its weight in
+# the round without it. Name this in a report.
 options(survey.lonely.psu = "adjust")
 everybody <- svydesign(ids = ~cluster, strata = ~stratum, weights = ~weight, data = own,
   nest = TRUE)
@@ -524,14 +565,25 @@ if (length(my_groups) > 1) {
   print(cbind(estimate = coef(difference), confint(difference, df = degf(design))))
 }
 
+# ---- 6. A second calculation and the curves ----
+
 # C from rineq has to give the same values
 own[complete == TRUE, .(C_rineq = ci(income, outcome, weights = weight, method = "direct",
   rank_function = rank_gwt)$concentration_index), keyby = group]
 
-# One curve per group. A curve that crosses the diagonal needs a closer look. The settings are
-# those of the plot above, and lty gives each group a line of its own type.
+# On which side of the diagonal does each curve run? `above` is the distance between the curve and
+# the diagonal at each income value: cumulative share of the outcome minus cumulative share of the
+# people. Tiny distances from rounding do not count.
+ranks[, above := cumsum(share * average) / sum(share * average) - cumsum(share), by = group]
+ranks[, .(curve = fcase(
+  min(above) > -0.0001, "above the diagonal: concentrated among poorer people",
+  max(above) < 0.0001, "below the diagonal: concentrated among richer people",
+  default = "crosses the diagonal: look at the groups in part 4"
+)), by = group]
+
+# One curve per group. The settings are those of the plot above, and lty gives each group a line of
+# its own type.
 # R has six line types, so draw at most six groups at once.
-# In the copy for RStudio, adapt the description of the plot (fig.alt) in the first line.
 par(pty = "s", mar = c(4.5, 4.5, 1, 1))
 plot(c(0, 1), c(0, 1), type = "l", col = "grey50", xaxs = "i", yaxs = "i",
   xlab = "Share of people, poorest first", ylab = "Share of the whole outcome")

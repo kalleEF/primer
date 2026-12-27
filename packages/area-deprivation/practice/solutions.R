@@ -31,6 +31,28 @@ reach[, share_unemployed := unemployed / sum(unemployed)]
 reach[, rate := 100 * unemployed / working_age]
 reach
 
+## ---- two-waves ----
+# The gap in winter, with its interval: the same regression with the other outcome
+in_winter <- svyglm(winter ~ I(fifth == 5), design = outer)
+gap_winter <- c(gap = coef(in_winter)[[2]], confint(in_winter)[2, ])
+gap_winter
+
+# The rise of each district from winter to spring. The design holds a copy of the table, so it has
+# to be built again with the new column.
+infections[, rise := spring - winter]
+outer_rise <- subset(svydesign(ids = ~district, weights = ~population, data = infections),
+  fifth %in% c(1, 5))
+
+# The gap in this rise says how much the gap has changed
+in_rise <- svyglm(rise ~ I(fifth == 5), design = outer_rise)
+gap_change <- c(gap = coef(in_rise)[[2]], confint(in_rise)[2, ])
+gap_change
+
+# Fifth 5 divided by fifth 1 in both waves. The first coefficient is the mean of fifth 1, and both
+# together are the mean of fifth 5.
+c(winter = sum(coef(in_winter)) / coef(in_winter)[[1]],
+  spring = sum(coef(in_spring)) / coef(in_spring)[[1]])
+
 ## ---- other-scale ----
 # Plan: 1. In `long`, the rank of each value within its indicator. A high rank means deprivation.
 #       2. The mean rank of each district in each domain, then from 0 to 1 within the domain.

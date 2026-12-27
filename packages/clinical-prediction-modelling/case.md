@@ -32,11 +32,11 @@ C cannot explain the last rows. It uses ranks only, and the number of men above 
 [In men, Framingham predicted about 5 percentage points too much, nearly the same at every age. In women, its risks rose with age in another way than the observed ones. QRISK2 agreed well with the observed risks, except in the tenth of people with the highest ones.]{C38} The guideline had set the threshold at 20 per cent.
 
 :::check
-Figure 1 of the open article shows the calibration plots. On which side of the diagonal do you expect the points of Framingham for men, and where do those of QRISK2 leave it?
+Sketch the calibration plot of Framingham for men on paper: a diagonal, and points at predicted risks of 10, 15, 20, 25 and 30 per cent. Is the average wrong or the spread, and which update helps? Would the same update help for women?
 
 +++
 
-Framingham: below it, because the observed risk is lower than the predicted one. QRISK2: only in the highest tenth.
+The points lie about 5 points below the diagonal: at 5, 10, 15, 20 and 25 per cent. All risks are off by a similar step in the same direction, so the average is wrong, and a new intercept helps most. In women, the error depends on age. No single step repairs that, so the effect of age has to be estimated again. Figure 1 of the open article shows the real plots.
 :::
 
 :::check
@@ -51,7 +51,7 @@ The 27 are the events seen during the study, which lasted less than six years fo
 
 ## Use {#use}
 
-[In men, at a threshold of 20 per cent, the net benefit of QRISK2 was 5 per 1,000 higher than that of Framingham. This is as good as finding five more cases without one more unnecessary treatment.]{C39} A case is found if this person is offered a statin. [In women, it was two more cases than without any formula. At this threshold, the authors conclude, Framingham had no clinical benefit in men or women.]{C39}
+[In men, at a threshold of 20 per cent, the net benefit of QRISK2 was 5 per 1,000 higher than that of Framingham. This is as good as finding five more cases without one more unnecessary treatment.]{C39} A case counts as found if this person is offered a statin. [In women, the net benefit of QRISK2 was 2 per 1,000 higher than with no formula at all. At this threshold, the authors conclude, Framingham had no clinical benefit in men or women.]{C39}
 
 :::check
 At 20 per cent, how many unnecessary treatments count as much as one case that is found? Express the five cases in this way.
@@ -86,7 +86,7 @@ The institute chose a newly developed formula and no updated Framingham. What sp
 
 +++
 
-For a new formula: the records of very many British patients, and [predictors that Framingham lacks, such as the deprivation of the area and renal disease]{C52}. They matter if a score should not overlook people in poor areas. For an update: the order was almost as good. A new average would have helped most in men. In women, the effect of age would have had to be estimated again, as a curve.
+For a new formula: the records of very many British patients, and [predictors that Framingham lacks, such as the deprivation of the area and renal disease]{C52}. They matter if a score should not overlook people in poor areas. For an update: the order was almost as good, and a new average would have repaired most of the error in men. In women, the effect of age would have had to be estimated again.
 :::
 
 Go back to your first choice. Which of your questions did the article answer, and which not?

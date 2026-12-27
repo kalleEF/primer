@@ -13,7 +13,7 @@ Does a poor neighbourhood get under the skin, and can money from the state reach
 :::check
 The scores are highest in Lausanne. Do people there carry the highest load? Look at the last column before you decide.
 +++
-The table cannot tell. A comparison of cities needs the same cut-offs in all of them, and [the article does not say whether each city had its own quartiles.]{C36} The last column gives a hint: a quarter of the people have a point for CRP in every city. Each city's own quartiles would produce this and fix the mean near 2.5. [In Lausanne, metabolism gives more points than this rule allows, and the article gives no reason.]{C58} For comparing neighbourhoods within each city, the rule works.
+The table cannot tell. A comparison of cities needs the same cut-offs in all of them, and [the article does not say whether each city had its own quartiles.]{C36} The last column gives a hint: a quarter of the people have a point for CRP in every city. Each city's own quartiles would produce this and fix the mean near 2.5. [In Lausanne, the seven values of metabolism give 2.15 points on average. A quarter of seven would be 1.75, and the article gives no reason.]{C58} For comparing neighbourhoods within each city, the rule works.
 :::
 
 [In the three cohorts together, the score in the most deprived fifth was 1.15 times that in the least deprived fifth (95 per cent interval 1.11 to 1.18), at equal age, sex and marital status. With education in the model, it was 1.13. In Porto, the association then disappeared.]{C38}
@@ -38,9 +38,9 @@ If your hour is over, go to the three questions at the end.
 
 [In 1993, the United States decided to raise the Earned Income Tax Credit (EITC), a tax credit for working families with low incomes. From 1996 on, families with two or more children could receive much more than families with one child.]{C41} Evans and Garthwaite asked whether the money reached the health of the mothers.
 
-[They studied women aged 21 to 40 with a high school degree at most. Mothers with two or more children are compared with mothers with one child, before the higher payments (1988 to 1994) and after them (1999 to 2004). This design is called difference in differences. The outcome is the number of risky values among eight biomarkers, counted with clinical limits: CRP and albumin for inflammation, two values of blood pressure and the pulse for heart and vessels, and total cholesterol, HDL cholesterol and HbA1c for metabolism.]{C42}
+[They studied women aged 21 to 40 with a high school degree at most. Mothers with two or more children are compared with mothers with one child, before the higher payments (1988 to 1994) and after them (1999 to 2004). This design is called difference in differences. The outcome is the number of risky values among eight biomarkers, counted with clinical limits: CRP and albumin for inflammation (for albumin, a low value is the risk), two values of blood pressure and the pulse for heart and vessels, and total cholesterol, HDL cholesterol and HbA1c for metabolism.]{C42}
 
-[Before the reform, mothers with two or more children had 1.11 risky values on average. The coefficient of the reform in a Poisson model is −0.235, with a standard error of 0.095.]{C43} A Poisson model describes the logarithm of the expected number.
+[Before the reform, mothers with two or more children had 1.11 risky values on average. The coefficient of the reform in a Poisson model is −0.235, with a standard error of 0.095.]{C43} A Poisson model describes the logarithm of the expected number. So e to the power of a coefficient is a ratio of two expected numbers: 0.90 would mean 10 per cent fewer.
 
 :::check
 How large is the change in per cent, and in risky values per mother? How certain is it?
@@ -61,7 +61,7 @@ The 95 per cent interval of the coefficient is −0.235 ± 1.96 × 0.095, from �
 | Rule | quartiles by sex and age | clinical limits |
 | Does the rule fit? | yes, within each city | yes, over time |
 
-Neither score measured stress. The first study found more signs of wear in neighbourhoods with more deprivation, the second fewer after families had received more money. [In another survey (BRFSS) with the same limits for age and education, mothers with two or more children reported about 7 per cent fewer days with poor mental health than expected from mothers with one child (95 per cent interval 1 to 13).]{C67} [Its question covers stress, depression and emotional problems together.]{C69}
+Neither score measured stress. The first study found more signs of wear in neighbourhoods with more deprivation, the second fewer after families had received more money. [In another survey of US adults, the Behavioral Risk Factor Surveillance System (BRFSS), mothers of the same age and education with two or more children reported about 7 per cent fewer days with poor mental health than expected from mothers with one child (95 per cent interval 1 to 13).]{C67} [Its question covers stress, depression and emotional problems together.]{C69}
 
 [Neither article says how it counted people with medicines]{C66}, although both scores contain blood pressure and blood fats. If the least deprived fifth takes more medicines, the ratio of 1.15 overstates the difference in the burden that has built up.
 

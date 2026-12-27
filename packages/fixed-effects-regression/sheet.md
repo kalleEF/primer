@@ -4,11 +4,11 @@ Does the outcome of a person, town or hospital change when its own exposure chan
 
 ## You need
 
-Several rows for each unit (years of a town, children of a family), with the outcome, the exposure and the confounders that change within units. [Units whose exposure never changes add nothing if only units have fixed effects.]{C6}
+Several rows for each unit (years of a town, children of a family): the outcome, the exposure, and confounders that change within units. [Units whose exposure never changes add nothing if only units have fixed effects.]{C6}
 
 ## You get
 
-One slope: the change in the outcome when the exposure is higher by 1, [compared within units]{C1}.
+One slope: the change in the outcome when the exposure is 1 higher, [compared within units]{C1}.
 
 ## Another method
 
@@ -16,27 +16,34 @@ One slope: the change in the outcome when the exposure is higher by 1, [compared
 
 ## Formula
 
-$$y_{it} = \alpha_i + \gamma_t + \beta x_{it} + u_{it}$$
+$$y_{it} = \alpha_i + \gamma_t + \beta x_{it} + \delta z_{it} + u_{it}$$
 
-$y_{it}$ is the outcome of unit $i$ in year $t$, $x_{it}$ its exposure, $\beta$ the slope and $u_{it}$ the rest. [The intercept $\alpha_i$ takes out everything about the unit that stays the same, measured or not]{C2}, as long as its influence stays the same. [The intercept $\gamma_t$ takes out what changes in all units in the same way.]{C11} [Without $\gamma_t$, subtracting the mean of each unit from $y$ and $x$ gives the same slope.]{C3}
+$y_{it}$ is the outcome of unit $i$ in year $t$, $x_{it}$ its exposure with the slope $\beta$, $z_{it}$ a confounder that changes over time, and $u_{it}$ the rest. [The intercept $\alpha_i$ takes out everything about the unit that stays the same, measured or not]{C2}, as long as its influence stays the same. [The intercept $\gamma_t$ takes out what changes in all units in the same way.]{C11} [In a model without year effects, subtracting the mean of each unit from all variables gives the same slope.]{C3}
 
 ## In R
 
 ```r
-# dt: data.table, nothing missing, one row per unit and year, with the columns
-# unit, year, outcome, exposure, confounder
-library(fixest)
-# Fixed effects stand after the bar. cluster: years of a unit belong together
-model <- feols(outcome ~ exposure + confounder | unit + year, data = dt,
-  cluster = ~unit)
+# dt: one row per unit and year, nothing missing, with the columns unit, year,
+# outcome, exposure and confounder
+library(data.table); library(fixest)
+f <- outcome ~ exposure + confounder | unit + year  # after the bar: effects
+model <- feols(f, data = dt, cluster = ~unit)  # years of a unit belong together
 model
-# Typical change: spread of the exposure without both sets of fixed effects. For
-# an exposure of 0 and 1, take the whole step: typical <- 1
+# Typical change: spread of the exposure without both sets of effects. For an
+# exposure of 0 and 1, take the whole step: typical <- 1
 typical <- sd(resid(feols(exposure ~ 1 | unit + year, data = dt)))
-# Change in the outcome for the typical change, with its interval
-coef(model)[["exposure"]] * typical
+slope <- coef(model)[["exposure"]]
+slope * typical
 confint(model)["exposure", ] * typical
-# Jackknife for few units: loop in the script for own data (practice)
+# Fewer than about 50 units, or a few that dominate: jackknife. Leave out one
+# unit after the other. The scatter of the slopes gives another standard error
+units <- unique(dt$unit)
+slopes <- sapply(units, function(u) {
+  coef(feols(f, data = dt[unit != u], notes = FALSE))[["exposure"]]
+})
+n <- length(units)
+jackknife <- sqrt((n - 1) / n * sum((slopes - slope)^2))
+(slope + c(-1, 1) * qt(0.975, n - 1) * jackknife) * typical
 ```
 
 ## Reading the result
@@ -47,7 +54,7 @@ Compare a unit with itself: "in years with more cycle lanes than usual, a town h
 
 - Trusting fixed effects with everything. [Confounders stay if they, or their influence, change over time]{C7 C10}, and [so does reverse causality]{C8}.
 - Adjusting for what follows from the exposure. [This takes away a part of the effect.]{C54}
-- [Treating the years of a unit as independent.]{C14} Cluster the standard errors by unit, and [with few units, or a few that dominate, add a jackknife]{C15 C55}.
+- [Treating the years of a unit as independent.]{C14} Cluster by unit. [With few units (limits of 20 to 50 are common), or a few that dominate, add a jackknife.]{C15 C55}
 - Choosing with the Hausman test. [It only compares the slopes within and between units.]{C19}
 
 ## In a paper

@@ -23,7 +23,7 @@ adults <- data.table(
 # The cases of the figure with Eva's values. better: everyone's values improve by this per cent.
 # treated: Finn takes a medicine for diabetes. count: treated people count as high risk.
 cases <- data.table(
-  case    = c("default", "one year", "two years", "inflammation", "ten years later", "limits",
+  case    = c("default", "HbA1c 6.5", "HbA1c 11", "inflammation", "ten years later", "limits",
               "treated", "treated and counted", "pulse", "two limits", "just inside"),
   crp     = c( 1.4,  1.4,  1.4,  5.5,  1.4,  1.4,  1.4,  1.4,  1.4,  4.0,  2.9),
   heart   = c(  68,   68,   68,   68,   68,   68,   68,   68,   95,   68,   89),

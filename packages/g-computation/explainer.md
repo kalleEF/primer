@@ -2,6 +2,10 @@ A town pays nurses to visit older people at home, so that fewer of them end up i
 
 ## Two worlds {#idea}
 
+:::skip
+Skip this section if you can say what the average effect of a programme means in terms of two worlds with the same people.
+:::
+
 The nurses went to people in poor health first. So the table also shows health:
 
 | Health at the start | Visited | Visited: admitted | Not visited | Not visited: admitted |
@@ -54,6 +58,10 @@ The benefit is larger than the 9 points for everyone, because visits help more i
 
 ## Whose effect? {#whose}
 
+:::skip
+Skip this section if you know what ATE, ATT and ATU average over, and which question each of them answers.
+:::
+
 An average needs a population, and the question decides which one. ATE means average treatment effect, ATT the effect in the treated, ATU in the untreated.
 
 | Averaged over | Question that it answers | Our town |
@@ -82,6 +90,10 @@ The rest of this box uses three conditions that "What has to hold" explains, so 
 
 ## Why a model? {#model}
 
+:::skip
+Skip this section if you can say what a regression adds to a table of groups, and which variables belong into the model.
+:::
+
 One confounder with two levels fits into a table. [The practice adjusts for nine, among them age, weight and years of smoking. They form millions of combinations, and most contain nobody.]{C9} A regression fills the gaps: it assumes a shape, such as a curve for age, and learns from similar people.
 
 Which variables belong in it? Confounders: they influence the outcome and go along with the exposure. Other causes of the outcome help too: [in a simulation study, models with all of them did best.]{C26} Leave out what the exposure itself changes, such as health after the visits. [If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure about this, keep it.]{C50} The distance to the nurses' office stays out, if it only decides who gets visits.
@@ -91,7 +103,7 @@ Which variables belong in it? Confounders: they influence the outcome and go alo
 ## What the coefficient says {#coefficient}
 
 :::skip
-Skip this section if you know when the coefficient of a regression equals the average effect, and when it does not.
+Skip this section if you can say when the coefficient of a regression equals the average effect, why the odds ratio of a population differs from the one in a logistic model, and which measure a decision needs.
 :::
 
 | Model | Coefficient of the exposure | G-computation |
@@ -131,6 +143,10 @@ Some software predicts with every confounder set to its mean. In our town, this 
 
 ## What has to hold {#conditions}
 
+:::skip
+Skip this section if you can explain exchangeability, positivity and consistency with an example, and say which of them the data can show.
+:::
+
 G-computation is arithmetic. [Its result is an effect only under conditions:]{C16}
 
 | Condition | In our town | Can the data show it? |
@@ -152,9 +168,17 @@ From the people in poor health. The model takes over their odds ratio, and no da
 
 ## How certain is the result? {#uncertainty}
 
-A regression gives no standard error for the average of the predictions. [The usual way is the bootstrap: draw as many people as the study has, with replacement, repeat all four steps, and do this about 1,000 times. The standard deviation of the results is the standard error. Formulas such as the delta method are an alternative.]{C20} The 95 per cent interval is the result plus and minus 1.96 standard errors, or the middle 95 per cent of the 1,000 results. It covers chance only.
+:::skip
+Skip this section if you can describe how a bootstrap leads to an interval for the difference between two averaged predictions.
+:::
+
+A regression gives no standard error for the average of the predictions. [The usual way is the bootstrap: draw as many people as the study has, with replacement, repeat all four steps, and do this about 1,000 times. The standard deviation of the results is the standard error. An alternative is the delta method, a formula that derives the standard error from the uncertainty of the coefficients.]{C20} The 95 per cent interval is the result plus and minus 1.96 standard errors, or the middle 95 per cent of the 1,000 results. It covers chance only.
 
 ## A second opinion {#neighbours}
+
+:::skip
+Skip this section if you can say how inverse probability weighting answers the same question, and what it means if both methods disagree.
+:::
 
 [Inverse probability weighting answers the same question with another model: it describes who gets the exposure. Each person then counts with a weight, 1 divided by the probability of the exposure that they really had, so rare cases count more. If the two results differ strongly, this is a warning that a model may be wrong]{C21}, or that a few people have very large weights. [Doubly robust methods combine the two models and need only one of them to be right.]{C22}
 

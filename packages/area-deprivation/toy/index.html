@@ -295,7 +295,7 @@ const CHALLENGES = [
 
 /* The share stays open until the learner has predicted it in experiment 4 */
 const shareIsOpen = () => !progress[3].tried && current !== LAST;
-const share = (value) => (shareIsOpen() ? "open" : `${value.toFixed(1)}%`);
+const share = (value) => (shareIsOpen() ? "hidden" : `${value.toFixed(1)}%`);
 /* The weight of unemployment beside those of the others */
 const weight = (times) => String(Number(times.toFixed(2)));
 const often = (times) => (times === 1 ? "1, like the others" : `${weight(times)} (the others have 1)`);

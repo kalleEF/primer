@@ -8,7 +8,8 @@ people <- fread("data/adults.csv")
 dt <- people[, .(
   group = cut(income_ratio, c(0, 1.3, 3.5, Inf), right = FALSE,
     labels = c("low", "middle", "high")),
-  weight = sample_weight, crp, pulse = heart_rate, low_hdl = -hdl, waist_height, hba1c
+  weight = sample_weight, age_group = cut(age, c(20, 40, 60, Inf), right = FALSE),
+  crp, pulse = heart_rate, low_hdl = -hdl, waist_height, hba1c
 )]
 
 ## ---- after ----
@@ -21,14 +22,23 @@ points <- sapply(complete, function(x) {
 })
 by_hand <- rowSums(points)
 
-# Weighted mean of the score in one of the groups
-mean_of <- function(name) {
-  weighted.mean(by_hand[dt$group == name], dt$weight[dt$group == name])
+# Weighted mean of the score in one of the groups, as sampled and with weights that give every group
+# the ages of all people
+mean_of <- function(name, weight) {
+  weighted.mean(by_hand[dt$group == name], weight[dt$group == name])
 }
+in_cell <- ave(dt$weight, dt$group, dt$age_group, FUN = sum)
+same_ages <- dt$weight / in_cell * ave(dt$weight, dt$age_group, FUN = sum)
 
-# People with complete values, and the mean scores of low and of high incomes
+# The three systems with equal weight: the mean of the three metabolic points, plus the other two
+systems_by_hand <- points[, "crp"] + points[, "pulse"] + rowMeans(points[, 3:5])
+
+# People with complete values, the mean scores of low and of high incomes, and the second score
 results <- data.table(
-  quantity = c("people", "low incomes", "high incomes"),
-  value = c(nrow(dt), means[group == "low", score], means[group == "high", score]),
-  expected = c(sum(complete.cases(people)), mean_of("low"), mean_of("high"))
+  quantity = c("people", "low incomes", "high incomes", "low, equal ages", "high, equal ages",
+    "equal systems"),
+  value = c(nrow(dt), sampled[group == "low", score], sampled[group == "high", score],
+    equal[group == "low", equal], equal[group == "high", equal], mean(dt$by_system)),
+  expected = c(sum(complete.cases(people)), mean_of("low", dt$weight), mean_of("high", dt$weight),
+    mean_of("low", same_ages), mean_of("high", same_ages), mean(systems_by_hand))
 )

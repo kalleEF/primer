@@ -62,3 +62,17 @@ risk_nobody <- mean(predict(model_munich, newdata = none_smokes, type = "respons
 avoided <- workers[, mean(bronchitis)] - risk_nobody
 c(nobody = risk_nobody, everybody = risk_everybody, observed = workers[, mean(bronchitis)],
   avoided = avoided)
+
+# Step 5: all steps in 500 samples drawn with replacement
+set.seed(2026)
+avoided_draws <- numeric(500)
+for (r in 1:500) {
+  drawn <- workers[sample(.N, replace = TRUE)]
+  model_drawn <- glm(formula(model_munich), family = binomial, data = drawn)
+
+  # The world without smoking for these people, and the difference from what was observed
+  risk_drawn <- mean(predict(model_drawn, copy(drawn)[, smoker := 0], type = "response"))
+  avoided_draws[r] <- drawn[, mean(bronchitis)] - risk_drawn
+}
+interval <- quantile(avoided_draws, c(0.025, 0.975))
+interval

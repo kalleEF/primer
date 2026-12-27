@@ -22,12 +22,13 @@ for (step in 1:25) {
   beta <- beta + solve(crossprod(x, x * p * (1 - p)), crossprod(x, dt$outcome - p))[, 1]
 }
 
-# Each person's risk in a world, and the averages for everyone and for the exposed
+# Each person's risk in a world, and the averages for everyone. The interval has to contain the
+# estimate, and its width has to agree with the standard deviation of the 1,000 results.
 risk <- function(a) plogis((terms(a) %*% (beta / size))[, 1])
-exposed <- dt[exposure == 1, .(risk_1 = mean(risk_1), risk_0 = mean(risk_0))]
+width <- diff(quantile(draws["difference", ], c(0.025, 0.975), names = FALSE))
 results <- data.table(
-  quantity = c("everyone with", "everyone without", "difference", "ratio", "exposed without"),
-  value = c(effect$risk_1, effect$risk_0, effect$difference, effect$ratio, exposed$risk_0),
+  quantity = c("everyone with", "everyone without", "difference", "ratio", "width of the interval"),
+  value = c(worlds(dt), round(width / (2 * 1.96 * sd(draws["difference", ])))),
   expected = c(mean(risk(1)), mean(risk(0)), mean(risk(1)) - mean(risk(0)),
-    mean(risk(1)) / mean(risk(0)), mean(risk(0)[dt$exposure == 1]))
+    mean(risk(1)) / mean(risk(0)), 1)
 )

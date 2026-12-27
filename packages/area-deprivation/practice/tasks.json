@@ -69,7 +69,7 @@
           ]
         }
       ],
-      "explanation": "Fifty districts, one in eight, change their fifth: 25 move up and 25 down, each by one step. Most of them, 39, lie within 20 ranks of a cut-off, where the fifth is uncertain in any case. The indicators, the data and the method are the same, and only one judgement has changed. The outer fifths change less: six districts leave the most deprived fifth, and six others enter it. The effect is limited because the three domains go together: where incomes are low, education and employment are often worse as well. In a study of the GIMD, four sets of weights gave rank correlations with premature mortality between 0.70 and 0.77, and one more set, chosen for the highest correlation, gave 0.83. The authors call the association stable.\n\nWhy no weight is neutral stands in the section \"Weights are decisions\" of the explainer.",
+      "explanation": "Fifty districts, one in eight, change their fifth: 25 move up and 25 down, each by one step. Most of them, 39, lie within 20 ranks of a cut-off, where the fifth is uncertain in any case. The indicators, the data and the method are the same, and only one judgement has changed. The outer fifths change less: six districts leave the most deprived fifth, and six others enter it. The effect is limited because the three domains go together: where incomes are low, education and employment are often worse as well. In a study of the German Index of Multiple Deprivation (GIMD), which adds domains such as environment and security, four sets of weights gave rank correlations with premature mortality between 0.70 and 0.77, and one more set, chosen for the highest correlation, gave 0.83. The authors call the association stable.\n\nWhy no weight is neutral stands in the section \"Weights are decisions\" of the explainer.",
       "claims": [
         "C9",
         "C25",
@@ -135,6 +135,74 @@
         "C26",
         "C27",
         "C29"
+      ]
+    },
+    {
+      "chunk": "two-waves",
+      "title": "Has the gap changed?",
+      "goal": "G4",
+      "hints": [
+        "The first blank repeats the regression of the step before with another outcome. Which column holds the winter?",
+        "The rise is the later value minus the earlier one. For the last blank, the new column is the outcome and outer_rise the design.",
+        "The pattern is svyglm(outcome ~ I(fifth == 5), design = outer), with your column in place of outcome."
+      ],
+      "checks": [
+        {
+          "label": "Gap in winter",
+          "value": "gap_winter[[\"gap\"]]",
+          "needs": "the numbers `gap_winter` with the name gap",
+          "expected": 2.50673688,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": -29.44198738,
+              "feedback": "This is the gap in spring. Take the column winter as the outcome."
+            },
+            {
+              "value": 1.24047909,
+              "feedback": "The regression compares fifth 5 with all other districts. Use the design with the two outer fifths, outer."
+            },
+            {
+              "value": 2.02825,
+              "feedback": "Every district counts the same here. The design outer lets each one count with its residents."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit in winter",
+          "value": "gap_winter[[3]]",
+          "needs": "the numbers `gap_winter` with the interval",
+          "expected": 5.01812762,
+          "tolerance": 0.01
+        },
+        {
+          "label": "Change of the gap",
+          "value": "gap_change[[\"gap\"]]",
+          "needs": "the numbers `gap_change` with the name gap",
+          "expected": -31.94872426,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 31.94872426,
+              "feedback": "The size is right. The rise is spring minus winter, so turn the difference round."
+            },
+            {
+              "value": -29.44198738,
+              "feedback": "This is the gap in spring. The outcome of the last regression is the new column rise."
+            },
+            {
+              "value": -26.93525,
+              "feedback": "The columns were added. A rise is the later value minus the earlier one."
+            }
+          ]
+        }
+      ],
+      "explanation": "In winter, the most deprived fifth had 2.5 reported infections per 1,000 more than the least deprived one (95 per cent interval 0.0 to 5.0), 26.6 compared with 24.1. In spring, it had 29 fewer. The gap changed by −32 (−43 to −21), so chance is a poor explanation for the change.\n\nThe infections rose about tenfold between the waves, and a difference depends on this level. As a ratio, the most deprived fifth had 1.10 times the infections of the least deprived one in winter and 0.88 times in spring. Both measures turn round.\n\nWhy did it change? Kramer and colleagues name home office as one possible reason: while the rules were strict, people with a higher position could avoid contacts more easily. Testing is another one, because only a positive test becomes a report. The data on districts cannot separate the two.\n\nIf you compare intervals by eye, take care: two intervals that overlap can still belong to a clear difference. Calculating the change with its own interval answers the question directly.",
+      "claims": [
+        "C87",
+        "C88",
+        "C89",
+        "C90"
       ]
     },
     {
@@ -206,7 +274,7 @@
           ]
         }
       ],
-      "explanation": "With ranks, 67 districts, one in six, change their fifth. This is more than with the double weight for income. Frankfurt moves most, from rank 58 to rank 165 in the order from the least deprived district upwards. Its share of employees with a degree and its earnings lie three standard deviations above the mean. The z-score counts this whole distance and lets it make up for much else. As a rank, Frankfurt is only the ninth and the fifth of 400.\n\nBoth scales can be defended. Z-scores fit if distances matter and no single value dominates. Ranks fit if single extreme values should not decide. What counts in a paper is the reason, together with a test of the other scale. The three scales stand side by side in the section \"Building an index step by step\" of the explainer.",
+      "explanation": "With ranks, 67 districts, one in six, change their fifth. This is more than with the double weight for income. Frankfurt moves most, from rank 58 to rank 165 in the order from the least deprived district upwards. Its share of employees with a degree and its earnings lie three standard deviations above the mean. The z-score counts this whole distance and lets it make up for much else. Counted from the best value, it ranks ninth of 400 for degrees and fifth for earnings. A rank gains only a few places over the neighbours, however far above them the value lies.\n\nBoth scales can be defended. Z-scores fit if distances matter and no single value dominates. Ranks fit if single extreme values should not decide. What counts in a paper is the reason, together with a test of the other scale. The three scales stand side by side in the section \"Building an index step by step\" of the explainer.",
       "claims": [
         "C6",
         "C8"

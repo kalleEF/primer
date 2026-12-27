@@ -17,13 +17,15 @@ long[, .(beyond = sum(sample_weight * clinical) / sum(sample_weight)), by = mark
 clinical_scores <- long[, .(clinical = sum(clinical)), by = person]
 scores[clinical_scores, on = "person", clinical := i.clinical]
 
-# Mean of all, mean of each income group, and the gap between low and high incomes
+# Mean score of everyone
 mean_clinical <- scores[, sum(sample_weight * clinical) / sum(sample_weight)]
-by_income <- scores[, .(clinical = sum(sample_weight * clinical) / sum(sample_weight)),
-  keyby = income]
-gap_clinical <- by_income[income == "low", clinical] - by_income[income == "high", clinical]
-by_income
-c(mean = mean_clinical, gap = gap_clinical)
+mean_clinical
+
+# Both means and the gap, with intervals. scores has a new column, so the sets of weights are built
+# again.
+by_limits <- withReplicates(sets_of_weights(scores), income_means, column = "clinical")
+gap_clinical <- coef(by_limits)[["gap"]]
+cbind(estimate = coef(by_limits), confint(by_limits, df = 16))
 
 ## ---- same-age ----
 # Everyone with a known income
@@ -44,21 +46,23 @@ same_age
 # Gap between low and high incomes
 gap_same_age <- same_age[income == "low", score] - same_age[income == "high", score]
 
-# The same steps as a function of the weights w, for the jackknife. data.table() makes a copy.
-same_age_gap <- function(w, data) {
-  one <- data.table(data)[, w := w][!is.na(income)]
-  shares <- one[, .(share = sum(w)), keyby = age_group]
-  means <- one[, .(mean = sum(w * score) / sum(w)), keyby = .(income, age_group)]
+# For the interval, the same steps as a function of the weights w and of the column with the score
+same_age_gap <- function(w, data, column) {
+  one <- data.table(income = data$income, age_group = data$age_group, points = data[[column]],
+    w = w)[!is.na(income)]
+  shares <- one[, .(share = sum(w) / sum(one$w)), keyby = age_group]
+  means <- one[, .(mean = sum(w * points) / sum(w)), keyby = .(income, age_group)]
+  means[shares, on = "age_group", share := i.share]
 
-  # The shares have to add up to 1. Then the weighted mean of each income group, and the gap.
-  means[shares, on = "age_group", share := i.share / sum(shares$share)]
+  # One mean per income group, then the gap. The last line of a function is its result.
   result <- means[, .(score = sum(share * mean)), keyby = income]
   result[income == "low", score] - result[income == "high", score]
 }
 
 # The 95 per cent interval. The sets of weights are built again, because the table scores has the
 # age group now.
-interval_same_age <- confint(withReplicates(sets_of_weights(scores), same_age_gap), df = 16)
+interval_same_age <- confint(
+  withReplicates(sets_of_weights(scores), same_age_gap, column = "score"), df = 16)
 c(gap = gap_same_age, lower = interval_same_age[[1]], upper = interval_same_age[[2]])
 
 ## ---- own-cutoffs ----
@@ -92,3 +96,25 @@ three_gaps <- function(w, data) {
 # With their 95 per cent intervals. scores has a new column, so the sets of weights are built again.
 gaps <- withReplicates(sets_of_weights(scores), three_gaps)
 cbind(difference = coef(gaps), confint(gaps, df = 16))
+
+## ---- stricter-limits ----
+# The five limits, with the two of the Scottish study, added to every row
+strict_limits <- data.table(marker = markers, strict_limit = c(10, 100, 40, 0.6, 6.5))
+long[strict_limits, on = "marker", strict_limit := i.strict_limit]
+
+# The points: below the limit for HDL, from the limit upwards for the other four
+long[, strict := as.numeric(fifelse(marker == "hdl", value < strict_limit, value >= strict_limit))]
+
+# The score of each person, added to scores
+strict_scores <- long[, .(strict = sum(strict)), by = person]
+scores[strict_scores, on = "person", strict := i.strict]
+
+# Mean score of everyone, then both means and the gap with their intervals
+mean_strict <- scores[, sum(sample_weight * strict) / sum(sample_weight)]
+by_strict <- withReplicates(sets_of_weights(scores), income_means, column = "strict")
+mean_strict
+cbind(estimate = coef(by_strict), confint(by_strict, df = 16))
+
+# How many times the points of high incomes? With the limits of the first task, the means are 1.244
+# and 0.922, so the ratio is 1.35.
+coef(by_strict)[["low"]] / coef(by_strict)[["high"]]

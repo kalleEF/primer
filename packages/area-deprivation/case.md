@@ -44,7 +44,7 @@ So only study C answers the question of the first line, for men with low incomes
 
 [The authors of study A set this limit as well: their results describe places and allow no conclusions about individuals or causes.]{C47}
 
-Studies B and C both compare groups, and the gaps between income groups are at least twice as large: 8.6 and 3.5 years for men, 4.4 and 2.2 for women. One likely reason is the mix inside the districts. [In England, people with and without low incomes live in every fifth of the small areas]{C26}, and German districts are far larger. This brings the averages of the districts closer together. The studies also differ in years, data and the size of their groups, so their numbers cannot be subtracted from each other. Study A does not belong in this comparison, because it gives the ends of a line.
+Studies B and C both compare groups. The gaps between income groups (study C) are at least twice as large as those between the outer fifths of the districts (study B): 8.6 and 3.5 years for men, 4.4 and 2.2 for women. One likely reason is the mix inside the districts. [In England, people with and without low incomes live in every fifth of the small areas]{C26}, and German districts are far larger. This brings the averages of the districts closer together. The studies also differ in years, data and the size of their groups, so their numbers cannot be subtracted from each other. Study A does not belong in this comparison, because it gives the ends of a line.
 
 ## The trend {#trend}
 

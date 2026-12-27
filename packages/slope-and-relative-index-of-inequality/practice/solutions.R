@@ -75,29 +75,30 @@ ratio_interval <- exp(confint(curve_ages)[4, ])
 c(ratio = ratio, ratio_interval)
 
 ## ---- two-countries ----
-# One row per country and level of education in both files
+# One row per country, year and level of education in both files
 health <- fread("data/eurostat_health.csv")
 sizes <- fread("data/eurostat_education.csv")
 
 # Join both files: look the size of each group up, and copy it from the table inside the brackets
 groups_eu <- copy(health)
-groups_eu[sizes, on = c("country", "education"), share := i.share]
+groups_eu[sizes, on = c("country", "year", "education"), share := i.share]
 
 # The order runs from the highest to the lowest education, so rank 0 is the top
 groups_eu[, education := factor(education, levels = c("high", "medium", "low"))]
-setkey(groups_eu, country, education)
+setkey(groups_eu, country, year, education)
 
-# Sizes that add up to 1 in each country, and the rank: everyone in front plus half of the group
-groups_eu[, share := share / sum(share), by = country]
-groups_eu[, rank := cumsum(share) - share / 2, by = country]
+# Sizes that add up to 1 in each country and year, and the rank: everyone in front plus half of the
+# group
+groups_eu[, share := share / sum(share), by = .(country, year)]
+groups_eu[, rank := cumsum(share) - share / 2, by = .(country, year)]
 
-# Weighted mean and both indices, one country after the other. The slope of the line is the slope
-# index. exp() turns the coefficient on the log scale into a ratio.
+# Weighted mean and both indices, one country and year after the other. The slope of the line is the
+# slope index. exp() turns the coefficient on the log scale into a ratio.
 countries <- groups_eu[, .(
   mean = sum(share * bad_health),
   total = total[1],
   SII = coef(lm(bad_health ~ rank, weights = share))[["rank"]],
   RII = exp(coef(glm(bad_health ~ rank, weights = share, family = quasipoisson()))[["rank"]])
-), by = country]
+), by = .(country, year)]
 
 countries[country %in% c("Germany", "Italy")]

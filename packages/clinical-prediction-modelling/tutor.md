@@ -56,7 +56,7 @@ Help for the first task under "Your turn": "Where do the readmitted patients hav
 
 ## R practice
 
-The objects follow each other: `old`, `new`, `model`, the columns `risk`, `log_odds` and `corrected` of `new`, and in the second part `few` and `small_model`. If R cannot find one, an earlier step has not run yet.
+The objects follow each other: `old`, `new`, `model`, the columns `risk`, `log_odds` and `corrected` of `new`, the values `brings` of the step "Use", and in the second part `few`, `small_model`, `rotterdam`, `germany` and `rotterdam_model`. If R cannot find one, an earlier step has not run yet.
 
 - **C of 0.57 in the first task.** Outcome and risk have changed places. Below 0.5, high values go along with fewer deaths, for example because 0 and 1 are exchanged.
 - **Risks below 0 or above 1.** These are log odds. `type = "response"` asks for risks.
@@ -64,11 +64,11 @@ The objects follow each other: `old`, `new`, `model`, the columns `risk`, `log_o
 - **Why does the plot leave the diagonal if the slope is 0.95?** All odds are too high by the same factor. This is 0.4 points at a risk of 2 per cent and 5.7 at 50.
 - **0.79 after the bootstrap, 0.75 in new people.** Ask how precise a C from 26 deaths can be: 0.76 to 0.94 in the study. In other people of the same survey, it is 0.76, so the later years explain only 0.01.
 - **Other numbers in the small study.** `set.seed(42)` has to run directly before the draw. Without it, everybody gets other people.
-- **From Rotterdam to Germany.** The model stays as it is, so the German women give their risks and nothing else. 0.83 as O/E means that the women with an unknown outcome are in the expected number. If the learner is disappointed by a test without a surprise: the result is a good one, and its intervals show how much a test with 165 events leaves open. The women were treated around 1985, so nobody should use these risks today.
+- **From Rotterdam to Germany.** The model stays as it is, so the German women give their risks and nothing else. 0.83 as O/E means that the women with an unknown outcome are in the expected number. If the learner is disappointed by a test without a surprise: the result is a good one, and its intervals show how much a test with 165 events leaves open. The women were treated between 1978 and 1993, so nobody should use these risks today. An O/E of 0.80 means that the model expects 1 / 0.80 = 1.25 times as many events as occur.
 - **Own data.** Part 1 tests a published model, part 2 develops one. You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. "Fitted probabilities 0 or 1": too many predictors for too few outcomes, or a category without any outcome. A corrected slope far below 0.9 is a result and no error.
 
 ## Limits
 
 - Not covered: survival times (QRISK) and competing risks (SCORE2), outcomes with more than two categories, clustered data, how machine learning works, and trials of the use of a model.
 - The package gives no advice on treatment. The scores of the example belong to the United Kingdom of their time. For current rules, look for the guideline and say that you did.
-- The risks of the practice describe people in the United States around 1990 and 2000. Nobody should calculate a personal risk with them.
+- The risks of the practice describe people in the United States around 1990 and 2000, and Dutch and German women who were treated for breast cancer between 1978 and 1993. Nobody should calculate a personal risk with them, above all nobody with breast cancer.

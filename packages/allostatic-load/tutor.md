@@ -22,9 +22,9 @@
 
 The state holds Eva's five values (`crp`, `heart`, `hdl`, `waist`, `hba1c`), `better` (improvement of all values in per cent), `treated` (Finn takes a medicine), `count` (treated people count as high risk) and `rule` (`quarter`, `clinical` or `z`). The gaps are the mean of the four adults with low incomes minus the mean of the other four.
 
-1. Over the line: with clinical limits, HbA1c from 5.3 to 6.5 adds a point, and from 6.5 to 11 nothing.
+1. Far over the line: with clinical limits, HbA1c from 5.3 to 6.5 adds a point, and from 6.5 to 11 nothing. Eva's mean z-score rises from −0.56 to −0.24, so she still counts as better than average.
 2. Someone else's score: Eva's CRP of 5.5 takes a point from Carla, whose values have not changed.
-3. Healthier for all: with 10 per cent better values, the mean stays at 1.25 with quartiles and falls from 1.38 to 0.50 with clinical limits.
+3. Healthier for all: with 10 per cent better values, the gap falls from 1.25 to 0.50 with clinical limits, because more values of people with low incomes lie just beyond a limit. The mean falls from 1.38 to 0.50. With quartiles, the gap stays at 1.50 and the mean at 1.25.
 4. A medicine: treating Finn raises the gap from 1.25 to 1.50. If treated people count, it is 1.25 again.
 
 Further tasks: give Eva all values of Ana. Both get 3 points, Carla falls to 1, and the gap shrinks from 1.50 to 0.25. Or raise her CRP to 50: the z-scores of Ana and Carla fall, because mean and spread have grown.
@@ -52,17 +52,18 @@ Discuss a question only after it has been answered.
 
 ## R practice
 
-The objects follow each other: `people`, `adults`, `long`, `cutoffs`, `scores`. If R cannot find one, an earlier step has not run.
+The objects follow each other: `people`, `adults`, `long`, `cutoffs`, `scores`. The step "How certain is the gap?" defines the functions `sets_of_weights()`, `average()` and `income_means()`, which all later intervals need. If R cannot find one of these names, an earlier step has not run.
 
 - **The mean with clinical limits is 1.66.** HDL counts on the wrong side. With 0.86 or 1.86, nobody or everybody has a point for HDL, because `risk` was compared in place of `value`.
 - **The gap at the same age stays at 0.41.** The old scores were compared. The result has to come from `same_age`.
 - **The difference between the sexes stays at 0.08.** The share was calculated for each biomarker only, or `high` was added up again. With 0.11 (and 0.36 for the incomes), the tables were joined by biomarker only.
+- **What does `function(w, data, column)` mean?** Three empty places. withReplicates() fills the first two in each round, with the weights and the table. The learner fills the third one, for example with `column = "clinical"`.
 - **What is the jackknife?** Leave out one of the 31 areas, let the others of its stratum take over its weight, and calculate the gap again. If it hardly changes, it depends little on the choice of the areas. `withReplicates()` hands over new weights in each round, so the function has to start from the weights.
 - **The interval in the task differs from the one in `second_route.R`.** The practice treats the cut-offs as known, the other file calculates them anew each time {C52}. For the income gap, the difference is 0.01.
 - **Both differences with own cut-offs are `NA`.** With `by = sex` alone, the count runs through all five biomarkers together, and three of them get no cut-off.
 - **`object 'clinical' not found`** in the first task: a blank is still open, so the column does not exist yet. `unexpected input` usually points to a blank.
 - **Why weights everywhere?** Without them, groups that were sampled more often count too much. The gap between low and high incomes would be 0.38 in place of 0.41. The mean score hardly moves (1.30 in place of 1.29), because the rule fixes it.
-- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. Usual causes: codes such as 999 for missing answers, a biomarker in another unit than its limit, or an age group without people in one of the groups (`stopifnot` then ends the script). If one score is `NA`, a biomarker has no limit in `my_markers`; if all are, an entry for the side of the risk is missing. If most people are gone, a column with a medicine was still in the table at `na.omit()`. The line that gives treated people their point has to stand after rule 2.
+- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. Usual causes: a name in `my_pair` that is spelled differently in the file, codes such as 999 for missing answers, a biomarker in another unit than its limit, or an age group without people in one of the groups (`stopifnot` then ends the script). If one score is `NA`, a biomarker has no limit in `my_markers`; if all are, an entry for the side of the risk is missing. If most people are gone, a column with a medicine was still in the table at `na.omit()`. The line that gives treated people their point has to stand after rule 2.
 
 ## Limits
 

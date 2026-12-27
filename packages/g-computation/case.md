@@ -31,7 +31,7 @@ How many deaths would the goals prevent among 1,000 men? The ratio is nearly the
 
 [The authors name their assumptions: no unmeasured confounding, no bias through people who drop out, no measurement error, and correct models.]{C35} Two of them can be probed:
 
-- **Models.** [With the usual diet, the models give 25.8, 12.6 and 2.5 per cent. In the cohorts, 24.9, 11.8 and 2.3 per cent had died. The authors see no sign of a grossly wrong model.]{C33} Still, the gaps are 0.9, 0.8 and 0.2 points. They do not carry over to the effects one to one, because the same models predict both worlds. They show how rough the models are, so the small effect of 0.35 needs most care.
+- **Models.** [With the usual diet, the models give 25.8, 12.6 and 2.5 per cent. In the cohorts, 24.9, 11.8 and 2.3 per cent had died. The authors see no sign of a grossly wrong model.]{C33} Still, the gaps are 0.9, 0.8 and 0.2 points. They do not carry over to the effects one to one, because the same models predict both worlds. For the younger women, however, the gap of 0.2 points is more than half as large as the effect of 0.35. This effect needs most care.
 - **Unmeasured confounding.** [Diet should not influence deaths from injuries and poisoning. For these deaths, the differences were close to zero. The authors call this reassuring and no proof.]{C35} Such a check can raise an alarm. It cannot show that nothing is missing.
 
 :::check

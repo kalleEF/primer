@@ -45,16 +45,20 @@
     },
     {
       "file": "data/eurostat_health.csv",
-      "title": "Eurostat, people aged 25 to 64 in bad or very bad health by education, seven countries, 2024",
+      "title": "Eurostat, people aged 25 to 64 in bad or very bad health by education, seven countries, 2021 to 2025",
       "source": "S22",
-      "licence": "Creative Commons Attribution 4.0 (CC BY 4.0). Source: Eurostat, dataset hlth_silc_02, doi 10.2908/HLTH_SILC_02, retrieved on 26 December 2026. The table was rearranged, and no value was changed.",
-      "retrieved": "2026-12-26",
-      "rows": 21,
-      "preparation": "Read from the dissemination interface of Eurostat: dataset hlth_silc_02 (self-perceived health by sex, age and educational attainment level), year 2024, both sexes, age 25 to 64, level \"bad or very bad\". Levels of education: ISCED 0 to 2 became low, 3 and 4 medium, 5 to 8 high. One row per country and level.",
+      "licence": "Reuse is allowed if the source is named and changes are stated (Commission Decision 2011/833/EU). Source: Eurostat, dataset hlth_silc_02, doi 10.2908/HLTH_SILC_02, retrieved on 27 December 2026. The table was rearranged, and no value was changed.",
+      "retrieved": "2026-12-27",
+      "rows": 105,
+      "preparation": "Read from the dissemination interface of Eurostat: dataset hlth_silc_02 (self-perceived health by sex, age and educational attainment level), years 2021 to 2025, both sexes, age 25 to 64, level \"bad or very bad\". Levels of education: ISCED 0 to 2 became low, 3 and 4 medium, 5 to 8 high. One row per country, year and level. Eurostat flags the values of Germany for 2023 as estimated and those of France for 2022 as a break in the time series.",
       "variables": [
         {
           "name": "country",
           "description": "Name of the country"
+        },
+        {
+          "name": "year",
+          "description": "Year of the survey, 2021 to 2025"
         },
         {
           "name": "education",
@@ -72,16 +76,20 @@
     },
     {
       "file": "data/eurostat_education.csv",
-      "title": "Eurostat, people aged 25 to 64 by highest completed education, seven countries, 2024",
+      "title": "Eurostat, people aged 25 to 64 by highest completed education, seven countries, 2021 to 2025",
       "source": "S23",
-      "licence": "Creative Commons Attribution 4.0 (CC BY 4.0). Source: Eurostat, dataset edat_lfse_03, doi 10.2908/EDAT_LFSE_03, retrieved on 26 December 2026. The table was rearranged, and no value was changed.",
-      "retrieved": "2026-12-26",
-      "rows": 21,
-      "preparation": "Read from the dissemination interface of Eurostat: dataset edat_lfse_03 (population by educational attainment level), year 2024, both sexes, age 25 to 64. The same three levels as in the other file. The value for France carries the flag of a break in the time series. The shares of Poland add up to 100.1, because they are rounded.",
+      "licence": "Reuse is allowed if the source is named and changes are stated (Commission Decision 2011/833/EU). Source: Eurostat, dataset edat_lfse_03, doi 10.2908/EDAT_LFSE_03, retrieved on 27 December 2026. The table was rearranged, and no value was changed.",
+      "retrieved": "2026-12-27",
+      "rows": 105,
+      "preparation": "Read from the dissemination interface of Eurostat: dataset edat_lfse_03 (population in private households by educational attainment level), years 2021 to 2025, both sexes, age 25 to 64. The same three levels as in the other file. Eurostat flags a break in the time series for all countries in 2021 and for France in 2024. Some shares add up to 99.9 or 100.1, because they are rounded.",
       "variables": [
         {
           "name": "country",
           "description": "Name of the country"
+        },
+        {
+          "name": "year",
+          "description": "Year, 2021 to 2025"
         },
         {
           "name": "education",

@@ -16,7 +16,7 @@
     "toy": 21,
     "case": 16,
     "quiz": 20,
-    "practice": 60
+    "practice": 70
   },
   "goals": [
     {
@@ -42,20 +42,20 @@
       "explanation": "One of five groups of equal size after sorting. Here, the units that are sorted are areas."
     },
     {
-      "term": "Correlation",
-      "explanation": "A number between −1 and 1 that says how closely two variables follow a straight line together. A rank correlation does the same for their order."
+      "term": "Standard deviation and logarithm",
+      "explanation": "The standard deviation says how far values typically lie from their mean. On a logarithmic scale, equal ratios are equal steps: from 1,000 to 2,000 euros is as far as from 2,000 to 4,000."
     },
     {
-      "term": "Regression line and slope",
-      "explanation": "The straight line that describes how the mean of one variable changes with another. The slope is the change for one unit."
+      "term": "Correlation, regression line and slope",
+      "explanation": "A correlation between −1 and 1 says how closely two variables follow a straight line together, and a rank correlation does the same for their order. The regression line describes how the mean of one variable changes with another, and its slope is the change for one unit."
     },
     {
       "term": "Confounding",
       "explanation": "A third factor influences both sides of a comparison, so that a relationship appears, vanishes or changes its size. Studies add such factors to a model."
     },
     {
-      "term": "Odds ratio",
-      "explanation": "The odds of an outcome in one group divided by the odds in another. A value of 1 means no difference."
+      "term": "Odds ratio and confidence interval",
+      "explanation": "The odds of an outcome in one group divided by the odds in another. A value of 1 means no difference. The 95 per cent confidence interval shows how precise such an estimate is."
     },
     {
       "term": "R with data.table (for the practice)",
@@ -70,7 +70,7 @@
       "Scores, ranks and fifths, within a year, over time and between countries",
       "Ecological fallacy, size of areas, and health domains in health research",
       "Three published gaps in life expectancy in Germany, and what each of them compares",
-      "Building an index for 400 German districts in R and comparing it with the published one"
+      "Building an index for 400 German districts in R, comparing it with the published one, and a gap in reported COVID-19 infections with its interval"
     ],
     "excludes": [
       {
@@ -126,6 +126,7 @@
     "The practice builds a simplified index. Two steps separate it from the published GISD: the weights within the domains, which come from the data of all municipalities over 20 years, and the adjustment for eastern Germany, which second_route.R shows. In a check for this package, a weighted sum of the nine indicators with both steps reproduced the published scores almost exactly (r = 0.9998).",
     "The documents on the English index were read in the parts that the package cites. They do not say how the uncertainty of an area's rank could be expressed.",
     "The classic article by Peter Townsend on deprivation (1987) is behind a paywall. The concept follows the technical report of the English index, which takes over his reasoning.",
-    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them. The closed boxes of the explainer come on top and can wait. A break fits before the quiz and, in the practice, before \"Weights from the data\"."
+    "Reported COVID-19 infections depend on who was tested. The gap in the practice describes reports from districts, and it takes neither age nor vaccination into account. All districts are in the data, so its interval shows how much the gap depends on single districts.",
+    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them. The closed boxes of the explainer come on top and can wait. A break fits before the quiz and, in the practice, before \"Over time\"."
   ]
 }

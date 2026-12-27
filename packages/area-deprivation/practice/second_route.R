@@ -128,27 +128,76 @@ rate <- weighted.mean(d$unemployment[most], d$working_age[most])
 c(rose = n - sum(d$gisd_score <= d$gisd_score_2005),
   spread_2005 = sqrt(var(d$unemployment_2005)), spread_2022 = sqrt(var(d$unemployment)))
 
+# ---- The gap in infections with its interval -----------------------------------------------------
+
+# The outcome in the order of the districts above
+x <- read.csv("data/infections.csv", colClasses = c(district = "character"))
+x <- x[match(d$district, x$district), ]
+
+# The gap between two weighted means, and its standard error from the distances of the districts to
+# the mean of their fifth: each district is one block
+gap_of <- function(outcome) {
+  outer <- d$gisd_fifth %in% c(1, 5)
+  w <- d$population[outer]
+  y <- outcome[outer]
+  group <- d$gisd_fifth[outer]
+
+  # Mean of each fifth, and the part of each district in the error of its mean
+  total <- ave(w, group, FUN = sum)
+  centre <- ave(w * y, group, FUN = sum) / total
+  part <- w * (y - centre) / total
+
+  # 160 districts and two means leave 158 degrees of freedom
+  standard_error <- sqrt(160 / 159 * sum(part^2))
+  gap <- centre[group == 5][1] - centre[group == 1][1]
+  c(gap = gap, lower = gap - qt(0.975, 158) * standard_error,
+    upper = gap + qt(0.975, 158) * standard_error)
+}
+
+# Both waves, and the change of the gap
+gap_spring <- gap_of(x$spring)
+gap_winter <- gap_of(x$winter)
+gap_change <- gap_of(x$spring - x$winter)
+rbind(gap_spring, gap_winter, gap_change)
+
 # ---- Results -------------------------------------------------------------------------------------
 
 library(data.table)
 results <- data.table(
-  # Two results of each task
-  task = c("double-income", "double-income", "reach", "reach", "other-scale", "other-scale"),
+  # Two or three results of each task
+  task = rep(c("double-income", "reach", "two-waves", "other-scale"), c(2, 2, 3, 2)),
   # The labels of the checks
   check = c(
     "Districts that change their fifth",
     "Income twice in Gelsenkirchen",
     "Share of the unemployed in fifth 5",
     "Rate in fifth 5",
+    # The gaps in infections, then the index from ranks
+    "Gap in winter", "Upper limit in winter", "Change of the gap",
     "Districts that change their fifth",
     "Sum of the domains in Gelsenkirchen"
   ),
   # The calculated values in the same order
   value = c(
+    # Income counts twice, and the people in the most deprived fifth
     changed,
     sum(domains[d$district == "05513", ] * c(1, 1, 2)),
     share_unemployed, rate,
+    # The gaps in infections, and the index from ranks
+    gap_winter[["gap"]], gap_winter[["upper"]], gap_change[["gap"]],
     moved, sum(domains4[d$district == "05513", ])
   )
 )
 results
+
+# How data/infections.csv was made. x is the file for the districts from the repository
+# COVID-19_7-Tage-Inzidenz_in_Deutschland of the Robert Koch Institute, state of 18 December 2026:
+#
+# x[substr(Landkreis_id, 1, 2) == "11", Landkreis_id := "11000"]          the districts of Berlin
+# upto <- function(day) x[Meldedatum == as.IDate(day), .(cases = sum(Faelle_gesamt),
+#   residents = sum(Bevoelkerung)), keyby = Landkreis_id]
+# wave <- function(before, last) {
+#   1000 * (upto(last)$cases - upto(before)$cases) / upto("2022-05-29")$residents
+# }
+# winter <- wave("2020-09-27", "2021-02-28")
+# spring <- wave("2021-12-26", "2022-05-29")

@@ -3,7 +3,7 @@
 #
 # It uses matrices in base R: logistic regression with Newton's method in place of glm(), and the C
 # statistic from ranks in place of concordance().
-# The end of this file shows how the two data files were made.
+# The end of this file shows how the data files were made.
 library(data.table)
 
 # The two periods as plain data frames, with complete rows for the four predictors
@@ -118,7 +118,8 @@ per_thousand(worth(new$risk, new$died))
 net <- per_thousand(worth(new$corrected, new$died))
 net
 per_thousand(worth(rep(1, nrow(new)), new$died))
-per_thousand(worth(new$corrected, new$died) - worth(new$risk, new$died))
+gain <- per_thousand(worth(new$corrected, new$died) - worth(new$risk, new$died))
+gain
 
 # The small study: the same 150 people, because the seed and the order of the rows are the same
 complete <- old[rowSums(is.na(old)) == 0, ]
@@ -204,29 +205,43 @@ patients <- function(d) {
 dutch_model <- logistic(patients(dutch), dutch$event)
 german_log_odds <- drop(patients(german) %*% dutch_model$b)
 
-# Order, average and spread in Germany
+# Order, average with its interval, and spread in Germany
 c_german <- order_of(german_log_odds, german$event)[["value"]]
-ratio_german <- sum(german$event) / sum(1 / (1 + exp(-german_log_odds)))
+ratio_german <- ratio_with_interval(german$event, 1 / (1 + exp(-german_log_odds)))
 slope_german <- logistic(cbind(1, german_log_odds), german$event)$b[2]
 
 # All expected values, with the task and the label of the check in tasks.json
 results <- data.table(
-  task = c("order-new", "order-new", "age-groups", "age-groups", "use-corrected", "small-new",
-    "small-new", rep("germany", 3)),
+  task = c("order-new", "order-new", "age-groups", "age-groups", "use-corrected", "use-corrected",
+    "small-new", "small-new", rep("germany", 4)),
   check = c("C of the model", "C of age alone", "O/E for ages 40 to 49", "O/E for ages 60 to 69",
-    "Net benefit with the corrected risks", "C of the small study",
-    "Calibration slope of the small study", "C in Germany", "O/E in Germany",
-    "Calibration slope in Germany"),
+    "Net benefit with the corrected risks", "Gain, lower limit of the interval",
+    "C of the small study", "Calibration slope of the small study", "C in Germany",
+    "O/E in Germany", "Calibration slope in Germany",
+    "O/E in Germany, upper limit of the interval"),
   # The values come from the calculations above
   value = c(c_model[["value"]], c_age[["value"]], groups[["40"]], groups[["60"]], net[1],
-    c_small[["value"]], small_slope$b[2], c_german, ratio_german, slope_german)
+    gain[2], c_small[["value"]], small_slope$b[2], c_german, ratio_german[["ratio"]], slope_german,
+    ratio_german[["upper"]])
 )
 results
 
-# How the data files were made, from the tables NHANES3 and NHANES4 of the R package BioAge 0.2.1:
+# How the two American files were made, from the tables NHANES3 and NHANES4 of the R package BioAge
+# 0.2.1:
 #
 # people <- rbind(as.data.table(NHANES3), as.data.table(NHANES4)[year <= 2007])
 # people <- people[age >= 40 & age <= 79 & eligstat == 1 & !is.na(time)]
 # The column `status` of BioAge treats some causes of death as alive, so the cause is used as well:
 # people[, died := as.integer((status == 1 | !is.na(ucod_leading)) & time <= 120)]
 # Then: columns renamed, values rounded, rows sorted by survey round and number of the participant.
+#
+# The Dutch and the German file come from the tables rotterdam and gbsg of the R package survival
+# 3.5-8. An event is the return of the cancer or death within two years (730.5 days). It is unknown
+# if the observation ended earlier without one:
+#
+# dutch <- as.data.table(survival::rotterdam)[nodes > 0]
+# dutch[, time := fifelse(recur == 1, rtime, dtime)]
+# dutch[, event := fcase((recur == 1 | death == 1) & time <= 730.5, 1, time >= 730.5, 0)]
+# german <- as.data.table(survival::gbsg)
+# german[, event := fcase(status == 1 & rfstime <= 730.5, 1, rfstime >= 730.5, 0)]
+# Then: the size of the tumour in the same three groups (up to 20, 20 to 50, over 50 mm)

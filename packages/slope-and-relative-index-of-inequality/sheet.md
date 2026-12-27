@@ -18,44 +18,52 @@ Two groups: difference and ratio. [Groups without an order: mean difference from
 
 $$x_j = \text{share of people in front} + \tfrac{1}{2}\,p_j \qquad \text{SII} = \text{bottom} - \text{top} \qquad \text{RII} = \frac{\text{bottom}}{\text{top}}$$
 
-[$p_j$ is the share of group $j$ in the population, $x_j$ its rank]{C2}, from the top (0) to the bottom (1). Top and bottom are predictions of a regression for 0 and 1. $b$ is the coefficient of the rank. Each group counts with its share: from a table of groups, `lm(value ~ rank, data = groups, weights = size)`.
+[$p_j$ is the share of group $j$ in the population, $x_j$ its rank]{C2}, from the top (0) to the bottom (1). Top and bottom are predictions of a regression for 0 and 1, $b$ is the coefficient of the rank. From a table of groups: `lm(value ~ rank, data = groups, weights = size)`.
 
 | Model | SII | RII | Suits |
 | :-- | :-- | :-- | :-- |
 | Linear | $b$ | [bottom ÷ top]{C4} | SII: both ends within 0 to 100%; RII: also far from 0% |
 | Log scale (Poisson) | bottom − top | [$e^b$]{C6} | rare to medium outcomes |
-| Logistic | bottom − top | bottom ÷ top | any outcome (intervals: practice) |
+| Logistic | bottom − top | bottom ÷ top | any outcome |
 
-[After Pamuk, some texts call SII ÷ mean the RII]{C5} (0 without a gradient).
+[After Pamuk, some texts call SII ÷ mean the RII]{C5} (0 without a gradient). Adjusted: `+ age`, and `svypredmeans()` for a logistic model (explainer, box on age).
 
 ## In R
 
 ```r
-# dt: a data.table of people, only with the columns used here. outcome: 0 or 1.
-# group: a factor, top level first. Income: factor(-income). weight: 1 if none.
-library(data.table); library(survey)  # missing values: script of the practice
-stopifnot(is.factor(dt$group), dt$outcome %in% 0:1, !anyNA(dt))  # one year only
-groups <- dt[, .(size = sum(weight), value = weighted.mean(outcome, weight)),
-  keyby = group][, size := size / sum(size)][, rank := cumsum(size) - size / 2]
-dt[groups, on = "group", rank := i.rank]; groups  # look at the groups first
+# dt: people, nothing missing. outcome: 0/1. group: factor, top level first (for
+# income: factor(-income)). weight: 1 if none. year: 1 if there is only one
+library(data.table); library(survey)
+stopifnot(is.factor(dt$group), dt$outcome %in% 0:1, !anyNA(dt))
+groups <- dt[, .(size = sum(as.numeric(weight)),
+  value = weighted.mean(outcome, weight)), keyby = .(year, group)]
+groups[, size := size / sum(size), by = year]
+groups[, rank := cumsum(size) - size / 2, by = year]  # ranks within each year
+dt[groups, on = c("year", "group"), rank := i.rank]; groups
 design <- svydesign(ids = ~cluster, strata = ~stratum, weights = ~weight,
   data = dt, nest = TRUE)  # no clusters: ids = ~1, delete strata = ~stratum
-line <- svyglm(outcome ~ rank, design)  # both models: + age, or year * rank
-curve_model <- svyglm(outcome ~ rank, design, family = quasipoisson())
-logistic <- svyglm(outcome ~ rank, design, family = quasibinomial())
-100 * c(SII = coef(line)[["rank"]], confint(line)["rank", ])
-exp(c(RII = coef(curve_model)[["rank"]], confint(curve_model)["rank", ]))
-sapply(list(line, curve_model, logistic), predict, data.frame(rank = 0:1),
-  type = "response")  # top and bottom. With age: explainer, box on age
+one <- subset(design, year == max(year))  # one year at a time
+line <- svyglm(outcome ~ rank, one)
+pois <- svyglm(outcome ~ rank, one, family = quasipoisson())
+logit <- svyglm(outcome ~ rank, one, family = quasibinomial())
+100 * c(top = coef(line)[[1]], SII = coef(line)[[2]], confint(line)[2, ])
+exp(c(top = coef(pois)[[1]], RII = coef(pois)[[2]], confint(pois)[2, ]))
+ends <- predict(logit, data.frame(rank = 0:1), type = "response", vcov = TRUE)
+ends  # logistic model: 1 = top, 2 = bottom. Below: intervals of SII and RII
+100 * confint(svycontrast(ends, quote(`2` - `1`)), df = degf(one) - 1)
+exp(confint(svycontrast(ends, quote(log(`2` / `1`))), df = degf(one) - 1))
+# Two years: change of the SII. With quasipoisson() and exp(): ratio of the RIIs
+change <- svyglm(outcome ~ factor(year) * rank, design)
+100 * c(coef(change)[4], confint(change)[4, ])
 ```
 
 ## Reading the result
 
-"At the very bottom, the share is SII points higher and RII times as high as at the very top." [SII below 0 or RII below 1: the outcome is rarer at the bottom, or the ranking starts there.]{C3} Name what you count, because [counting the opposite changes the RII.]{C56} [When an outcome becomes rarer, the SII can fall while the RII rises]{C13}: report both. [More people with a high education can also raise the RII]{C17}: give both years the same group sizes.
+"At the very bottom, the share is SII points higher and RII times as high as at the very top." [SII below 0 or RII below 1: the outcome is rarer at the bottom, or the ranking starts there.]{C3} [Counting the opposite changes the RII.]{C56} [When an outcome becomes rarer, the SII can fall while the RII rises]{C13}: report both. [More people with a high education can also raise the RII]{C17}: calculate with the group sizes of either year, and give both results.
 
 ## Typical mistakes
 
-- Comparing reports with another direction or definition, or two intervals by eye. [One model with year × rank tests the difference]{C59} of the SII, and on the log scale the ratio of the RII.
+- Comparing reports with another direction or definition, or [two overlapping intervals.]{C69} [The product of year and rank tests the difference.]{C59}
 - [Reading $e^b$ of a logistic model as a ratio of shares: it is an odds ratio]{C10}, [which some articles call RII.]{C11}
 - Not checking both ends of a model. [A line can pass 0 or 100 per cent]{C7}, [the log scale 100.]{C48}
 - Showing the indices alone. [A gap at one end looks like an even gradient.]{C21}

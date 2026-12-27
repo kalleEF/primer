@@ -3,7 +3,8 @@
 # It uses matrices in base R. A linear model is solved with the normal equations, a logistic model
 # step by step with Newton's method. The weighted effect comes from a weighted regression, and the
 # intervals from 1,000 bootstrap samples.
-# The end of this file shows how the data file was made.
+# The end of this file shows how data/smokers.csv was made. data/munich.csv is the data set dust of
+# the R package catdata: bronch became bronchitis, and smoke became smoker.
 library(data.table)
 
 # The same data, read with base R
@@ -136,18 +137,20 @@ factory <- munich(all_workers)
 # The middle 95 per cent of 1,000 repetitions, and the avoided part of all cases
 set.seed(2026)
 factory_draws <- replicate(1000, munich(sample(all_workers, replace = TRUE)))
-rbind(estimate = factory, apply(factory_draws, 1, quantile, c(0.025, 0.975)))
+factory_interval <- apply(factory_draws, 1, quantile, c(0.025, 0.975))
+rbind(estimate = factory, factory_interval)
 factory[["avoided"]] / mean(workers$bronchitis)
 
 # One row for each check of tasks.json
 results <- data.table(
-  task = rep(c("effect-exposed", "large-gain", "munich"), c(2, 2, 3)),
+  task = rep(c("effect-exposed", "large-gain", "munich"), c(2, 2, 4)),
   check = c("Average for the clinic", "Average for the ministry", "Risk if everyone had stopped",
     "Odds ratio for the population", "Risk if nobody smoked", "Risk if everybody smoked",
-    "Avoided, compared with today"),
-  # The first four values belong to the survey, the last three to the factory
+    "Avoided, compared with today", "Avoided cases, lower limit of the interval"),
+  # The first four values belong to the survey, the last four to the factory
   value = c(uncertainty[match(c("exposed", "unexposed", "risk_stopped", "odds_ratio"), result),
-    estimate], factory[["nobody"]], factory[["everybody"]], factory[["avoided"]])
+    estimate], factory[["nobody"]], factory[["everybody"]], factory[["avoided"]],
+    factory_interval[1, "avoided"])
 )
 results
 

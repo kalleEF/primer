@@ -82,3 +82,13 @@ interval_eu <- confint(two_way_eu)
 c(simple = coef(simple_eu)[["unemployment"]], countries = coef(country_eu)[["unemployment"]],
   both = coef(two_way_eu)[["unemployment"]])
 interval_eu
+
+# Which countries carry the slope? What is left of unemployment after both sets of effects, and the
+# share of each country in the sum of the squares
+europe[, left := resid(feols(unemployment ~ 1 | country + year, data = europe))]
+shares_eu <- europe[, .(squares = sum(left^2)), by = country]
+shares_eu[, share := squares / sum(squares)]
+shares_eu[order(-share)][1:3]
+
+# The last model without Greece
+coef(feols(death_rate ~ unemployment | country + year, data = europe[country != "Greece"]))

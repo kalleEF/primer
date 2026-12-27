@@ -127,11 +127,17 @@ jackknife <- function(calculate) {
 uncertainty <- jackknife(estimates)
 uncertainty
 
-# With the cut-offs of all people as known values, as in the practice
+# With the cut-offs of all people as known values, as in the practice. All intervals in the texts of
+# the practice come from this table.
 everyone <- rep(TRUE, nrow(risk))
 shared_points <- points(adults$sample_weight, everyone)
 own_points <- ifelse(women, points(adults$sample_weight, women),
   points(adults$sample_weight, !women))
+
+# Points with the clinical limits, and with 10 mg/L for CRP and 100 beats for the pulse
+clinical_points <- rowSums(t(t(risk) >= limits))
+strict_points <- rowSums(t(t(risk) >= c(10, 100, limits[3:5])))
+mean_strict <- mean_of(strict_points, adults$sample_weight, everyone)
 
 # The gap between low and high incomes with the ages of the population, and the other differences
 known_cutoffs <- function(weight) {
@@ -145,32 +151,45 @@ known_cutoffs <- function(weight) {
   # A function for each comparison of two groups
   between <- function(x, w, one, two) mean_of(x, w, one) - mean_of(x, w, two)
 
-  # Low minus high incomes, then women minus men, then low minus high with own cut-offs
-  c(gap = between(shared_points, weight, low, high),
+  # Mean of low and of high incomes, and low minus high incomes
+  c(low = mean_of(shared_points, weight, low),
+    high = mean_of(shared_points, weight, high),
+    gap = between(shared_points, weight, low, high),
     gap_same_age = between(shared_points, standard, low, high),
+    # Women minus men with both kinds of cut-offs, then low minus high incomes with own cut-offs
     sexes_shared = between(shared_points, weight, women, !women),
     sexes_own = between(own_points, weight, women, !women),
-    incomes_own = between(own_points, weight, low, high))
+    incomes_own = between(own_points, weight, low, high),
+    # The income gap among women and among men, with shared cut-offs
+    incomes_women = between(shared_points, weight, low & women, high & women),
+    incomes_men = between(shared_points, weight, low & !women, high & !women),
+    # Clinical limits: the gap, also at the same ages, and the stricter limits of the last task
+    gap_clinical = between(clinical_points, weight, low, high),
+    clinical_same_age = between(clinical_points, standard, low, high),
+    gap_strict = between(strict_points, weight, low, high))
 }
 as_in_practice <- jackknife(known_cutoffs)
 as_in_practice
 
 # One row for each check of tasks.json
 results <- data.table(
-  task = rep(c("clinical-limits", "same-age", "own-cutoffs"), c(2, 3, 3)),
+  task = rep(c("clinical-limits", "same-age", "own-cutoffs", "stricter-limits"), c(2, 3, 3, 2)),
   # The labels of the checks, task by task
   check = c(
     "Mean score", "Gap between low and high incomes",
     "Low incomes, same ages", "Gap at the same age", "Upper limit of the interval",
     "Women minus men, shared cut-offs", "Women minus men, own cut-offs",
-    "Low minus high incomes, own cut-offs"
+    "Low minus high incomes, own cut-offs",
+    "Mean score with the stricter limits", "Gap between low and high incomes"
   ),
   # The values in the same order
   value = c(
     uncertainty[match(c("mean_clinical", "gap_clinical", "low_same_age", "gap_same_age"),
       result), estimate],
     as_in_practice[result == "gap_same_age", upper],
-    uncertainty[match(c("sexes_shared", "sexes_own", "incomes_own"), result), estimate]
+    # Women and men, and the last task
+    uncertainty[match(c("sexes_shared", "sexes_own", "incomes_own"), result), estimate],
+    mean_strict, as_in_practice[result == "gap_strict", estimate]
   )
 )
 results

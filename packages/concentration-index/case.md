@@ -8,10 +8,10 @@ Every outcome here is a yes/no question, such as a visit to a specialist within 
 
 Adults over 18, adjusted for need:
 
-| [Saw a specialist, %]{C32} | Poorest | 2nd | 3rd | 4th | Richest | Published C |
-| :-- | --: | --: | --: | --: | --: | --: |
-| Germany | 60 | 62 | 66 | 66 | 69 | 0.029 |
-| Poland | 44 | 51 | 56 | 57 | 67 | 0.075 |
+| [Saw a specialist, %]{C32} | Poorest | 2nd | 3rd | 4th | Richest | Published C | [95% interval]{C62} |
+| :-- | --: | --: | --: | --: | --: | --: | --: |
+| Germany | 60 | 62 | 66 | 66 | 69 | 0.029 | 0.024 to 0.034 |
+| Poland | 44 | 51 | 56 | 57 | 67 | 0.075 | 0.068 to 0.082 |
 
 For Germany, with the weights −0.8 to 0.8:
 
@@ -31,7 +31,7 @@ Do the same for Poland. Compare both countries in points and among people withou
 Poland comes first in every view, so the choice does not change the ranking.
 :::
 
-Both values are positive: at equal need, people with higher incomes are more likely to see a specialist. [The 95 per cent intervals of Germany and Poland do not overlap,]{C62} so chance is a poor explanation for the difference. [The report found an advantage of people with higher incomes in 29 of the 32 countries with data.]{C40}
+Both values are positive: at equal need, people with higher incomes are more likely to see a specialist. The intervals, read from a figure of the report, stay apart, so chance is a poor explanation for the difference. [This shortcut works in one direction only: if two intervals overlap, there can still be a difference.]{C87} Then you need the interval of the difference. [The report found an advantage of people with higher incomes in 29 of the 32 countries with data.]{C40}
 
 ## Cancer screening in France and Romania {#screening}
 
@@ -42,7 +42,7 @@ Colorectal cancer, without adjustment for need. [Screened means a stool test wit
 | France | 53 | 64 | 67 | 0.025 | 0.016 to 0.033 |
 | Romania | 4 | 6 | 8 | 0.009 | 0.005 to 0.013 |
 
-By the GCI, France is more unequal, and the intervals, read from a figure of the report, do not overlap. [The report chose this index to measure absolute inequality. At equal relative inequality, the country with more screening then counts as more unequal, and the ranking is the same whether one counts who was screened or who was not.]{C31}
+By the GCI, France is more unequal, and the intervals stay apart again. [The report chose this index to measure absolute inequality. At equal relative inequality, the country with more screening then counts as more unequal, and the ranking is the same whether one counts who was screened or who was not.]{C31}
 
 :::check
 The GCI equals C times the mean. Calculate C of the screened and C of the unscreened for both countries. Which country is more unequal?
@@ -52,7 +52,7 @@ The GCI equals C times the mean. Calculate C of the screened and C of the unscre
 | C of the screened | GCI / μ | 0.039 | 0.150 | Romania |
 | C of the unscreened | −GCI / (1 − μ) | −0.069 | −0.010 | France |
 
-It depends on who is counted. This is experiment 1 of the toy example, with Romania as country A and France as country B. Between the poorest and the richest fifth lie 14 points in France and 4 points in Romania. The 4 points are two thirds of Romania's mean of 6 per cent. The 14 points are about a fifth of France's mean of 64 per cent, but more than a third of its 36 per cent without screening.
+It depends on who is counted: the ranking turns round, as in experiment 1 of the toy example. Here, the gaps in points differ as well. Between the poorest and the richest fifth lie 14 points in France and 4 points in Romania. The 4 points are two thirds of Romania's mean of 6 per cent. The 14 points are about a fifth of France's mean of 64 per cent, but more than a third of its 36 per cent without screening.
 :::
 
 :::check
@@ -104,7 +104,7 @@ Try them on an invented sentence: "Inequality in smoking has grown. The concentr
 2. C stays the same if smoking falls by the same percentage in every group. This is the relative view of the smokers.
 3. In points, inequality has become a little smaller: GC is −0.15 × 0.30 = −0.045 before and −0.20 × 0.20 = −0.040 after. Among non-smokers, C fell from 0.045 / 0.70 = 0.064 to 0.040 / 0.80 = 0.050.
 
-W, which mixes both relative views, rises in size from 0.21 to 0.25. The sentence is right for one view and wrong for two. A fair version names the view and gives the values of the poorest and the richest group.
+The sentence is right for one view and wrong for two. A fair version names the view and gives the values of the poorest and the richest group.
 :::
 
 This is a good place to stop. Tomorrow, the quiz shows what has stayed.

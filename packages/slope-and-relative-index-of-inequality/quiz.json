@@ -416,7 +416,7 @@
       "set": "core",
       "type": "text",
       "goal": "G4",
-      "prompt": "In the KiGGS study, the share of 3- to 17-year-olds with fair to very poor general health fell from 7.7 per cent (2003–2006) to 4.3 per cent (2014–2017). The slope index was 0.06 (95 per cent interval 0.04 to 0.09) and then 0.07 (0.05 to 0.10), with p = 0.399 for the trend. The relative index rose from 2.26 (1.64 to 3.12) to 6.04 (3.81 to 9.58), with p = 0.001. A press release says: \"Health inequality among children has almost tripled.\" What is right about this sentence, what does it leave out, and how can both numbers be true? Write a better sentence.",
+      "prompt": "In the KiGGS study, the share of 3- to 17-year-olds with fair to very poor general health fell from 7.7 per cent (2003–2006) to 4.3 per cent (2014–2017). The slope index was 0.06, or 6 percentage points (95 per cent interval 4 to 9), and then 7 points (5 to 10), with p = 0.399 for the trend. The relative index rose from 2.26 (1.64 to 3.12) to 6.04 (3.81 to 9.58), with p = 0.001. A press release says: \"Health inequality among children has almost tripled.\" What is right about this sentence, what does it leave out, and how can both numbers be true? Write a better sentence.",
       "rubric": [
         {
           "id": "r1",
@@ -439,7 +439,7 @@
           "points": 1
         }
       ],
-      "model_answer": "Only the relative index has almost tripled. The gap in percentage points has hardly changed (6 and 7 points). Poor health has become rarer, so a gap of the same size gives a larger ratio. Better: \"The share of children with fair to very poor health has fallen. The gap between the bottom and the top of the social ranking stayed at 6 to 7 percentage points, and relative to the smaller share at the top it has grown.\"",
+      "model_answer": "Only the relative index has almost tripled. The gap in percentage points shows no clear change (6 and 7 points, p = 0.399). Poor health has become rarer, so a gap of the same size gives a larger ratio. Better: \"The share of children with fair to very poor health has fallen. The gap between the bottom and the top of the social ranking shows no clear change in percentage points (6 and 7), and relative to the smaller share at the top it has grown.\"",
       "hints": [
         "Which of the two indices has almost tripled?",
         "What does the other index say, and what has happened to the share as a whole?"
@@ -490,7 +490,7 @@
       "set": "refresh",
       "type": "number",
       "goal": "G1",
-      "prompt": "Four income groups have the same size, and the share of people with a disease rises evenly from the highest to the lowest. In the lowest group, it is 9 percentage points higher than in the highest one. How large is the slope index?",
+      "prompt": "Four income groups have the same size, and the share of people with a disease rises evenly from the highest to the lowest. In the lowest group, it is 9 percentage points higher than in the highest one. How large is the slope index? Give a whole number.",
       "answer": 12,
       "tolerance": 0.1,
       "decimals": 0,
@@ -501,11 +501,11 @@
           "feedback": "This is the difference between the middles of the outer groups. The slope index reaches from one end of the ranking to the other."
         },
         {
-          "value": 11,
+          "value": 11.25,
           "feedback": "This would fit five groups of equal size, with middles 0.8 apart. Four groups have middles 0.75 apart."
         },
         {
-          "value": 7,
+          "value": 6.75,
           "feedback": "You have multiplied by 0.75. The whole ranking is longer than the distance of the middles, so the number has to grow."
         }
       ],
@@ -644,7 +644,7 @@
       "set": "refresh",
       "type": "text",
       "goal": "G4",
-      "prompt": "A study asks adults in Germany whether they did any sport in the last three months. For \"no sport\", the slope index was 0.30 in 2003 (95 per cent interval 0.25 to 0.35) and 0.41 in 2012 (0.37 to 0.45). The relative index was 2.08 (1.83 to 2.38) and 3.44 (3.03 to 3.91). The ranking runs from the highest to the lowest education. The share without sport fell with high and medium education and stayed the same with low education. Summarise the result in two sentences for a report. Then name the property of the education groups that enters both indices besides their shares without sport, and that has to be compared between the years.",
+      "prompt": "A study asks adults in Germany whether they did any sport in the last three months. For \"no sport\", the slope index was 30 percentage points in 2003 (95 per cent interval 25 to 35) and 41 points in 2012 (37 to 45). The relative index was 2.08 (1.83 to 2.38) and 3.44 (3.03 to 3.91). The ranking runs from the highest to the lowest education. The share without sport fell with high and medium education and stayed the same with low education. Summarise the result in two sentences for a report. Then say what else you have to compare between the two years before you call this a growing inequality, and why.",
       "rubric": [
         {
           "id": "r1",
@@ -653,19 +653,19 @@
         },
         {
           "id": "r2",
-          "criterion": "Says where the change comes from: less inactivity with high and medium education, none with low education.",
-          "points": 1
+          "criterion": "Names the sizes of the education groups, their shares of the population in both years.",
+          "points": 2
         },
         {
           "id": "r3",
-          "criterion": "Names the sizes of the education groups, their shares of the population in both years.",
-          "points": 2
+          "criterion": "Gives the reason: the sizes set the ranks, so both indices can change although nobody's behaviour has.",
+          "points": 1
         }
       ],
-      "model_answer": "Educational inequality in doing no sport grew between 2003 and 2012, from 30 to 41 percentage points and from a ratio of 2.1 to 3.4. Only people with high or medium education became more active. The property is the size of the groups: their shares of the population set the ranks, so they have to be compared between the years.",
+      "model_answer": "Educational inequality in doing no sport grew between 2003 and 2012, from 30 to 41 percentage points and from a ratio of 2.1 to 3.4. Only people with high or medium education became more active. Before I call this a growing inequality, I compare the sizes of the education groups in both years: they set the ranks, so both indices can change although nobody behaves differently.",
       "hints": [
         "Do both views agree here?",
-        "What goes into the rank of a group?"
+        "What goes into the rank of a group, besides its place in the order?"
       ],
       "explanation": "Both views agree: the gap has grown in points and as a ratio, because only people with high or medium education took up more sport. The ranks also depend on the sizes of the education groups, and these have changed: the low group shrank from 37.5 to 28.6 per cent of the people, and the high group grew from 15.6 to 20.1. This explains little: a model on a log scale through the published shares, without adjustment for age and sex, gives a relative index of 3.8 for 2012, and of 3.6 with the sizes of 2003.",
       "review": "explainer#sizes",

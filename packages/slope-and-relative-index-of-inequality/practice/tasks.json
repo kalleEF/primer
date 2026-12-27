@@ -193,7 +193,7 @@
           ]
         }
       ],
-      "explanation": "With the same sizes, the younger adults never have the larger ratio: 8.7 against 9.0 with their own sizes, and 3.4 against 5.4 with those of the older adults. So their lead in the last step (8.7 against 5.4) comes from the sizes of the groups. Whether the older adults are ahead stays open, because their lead depends on the sizes that you take, and the intervals of the next step are wide. A model on a log scale tells the same story: 5.0 against 5.1, and 3.0 against 4.1. The slope index does give an answer: with either set of sizes, the gap is more than twice as large among the younger adults (38 against 12 points, and 29 against 12). Renard and colleagues warn that both indices react to the sizes of the groups. As a rule for your reports: if the answer depends on whose sizes you take, give both.",
+      "explanation": "With the same sizes, the younger adults never have the larger ratio: 8.7 against 9.0 if both age groups get the sizes of the younger adults, and 3.4 against 5.4 with those of the older adults. So their lead in the last step (8.7 against 5.4) comes from the sizes of the groups. Whether the older adults are ahead stays open, because their lead depends on the sizes that you take, and the intervals of the next step are wide. The slope index does give an answer: with either set of sizes, the gap is more than twice as large among the younger adults (38 against 12 points, and 29 against 12). Renard and colleagues warn that both indices react to the sizes of the groups. As a rule for your reports: if the answer depends on whose sizes you take, give both.",
       "claims": [
         "C17"
       ]
@@ -255,18 +255,18 @@
     },
     {
       "chunk": "two-countries",
-      "title": "Two countries, without a template",
+      "title": "Two countries in five years, without a template",
       "goal": "G2",
       "hints": [
-        "Join the two files by country and education. In which order do the three groups have to stand before you add up their sizes?",
+        "Join the two files by country, year and education. In which order do the three groups have to stand before you add up their sizes?",
         "R sorts words by the alphabet: high, low, medium. factor() with levels sets the order from the top to the bottom, and setkey() sorts the table.",
-        "Within .() and by = country, you can write coef(lm(bad_health ~ rank, weights = share))[[\"rank\"]]. The model on a log scale is glm() with family = quasipoisson(), and exp() turns its coefficient into a ratio."
+        "Group by country and year: by = .(country, year). For each of these groups, you need one regression with weights for the line and one for the log scale, and from each the coefficient of the rank."
       ],
       "checks": [
         {
-          "label": "SII for Germany",
-          "value": "countries[country == \"Germany\", SII]",
-          "needs": "a table `countries` with the columns `country` and `SII`",
+          "label": "SII for Germany, 2024",
+          "value": "countries[country == \"Germany\" & year == 2024, SII]",
+          "needs": "a table `countries` with the columns `country`, `year` and `SII`",
           "expected": 13.09851,
           "tolerance": 0.02,
           "slips": [
@@ -289,9 +289,9 @@
           ]
         },
         {
-          "label": "SII for Italy",
-          "value": "countries[country == \"Italy\", SII]",
-          "needs": "a table `countries` with the columns `country` and `SII`",
+          "label": "SII for Italy, 2024",
+          "value": "countries[country == \"Italy\" & year == 2024, SII]",
+          "needs": "a table `countries` with the columns `country`, `year` and `SII`",
           "expected": 3.97756,
           "tolerance": 0.01,
           "slips": [
@@ -310,9 +310,9 @@
           ]
         },
         {
-          "label": "RII for Germany",
-          "value": "countries[country == \"Germany\", RII]",
-          "needs": "a table `countries` with the columns `country` and `RII`",
+          "label": "RII for Germany, 2024",
+          "value": "countries[country == \"Germany\" & year == 2024, RII]",
+          "needs": "a table `countries` with the columns `country`, `year` and `RII`",
           "expected": 5.1851,
           "tolerance": 0.02,
           "slips": [
@@ -331,9 +331,9 @@
           ]
         },
         {
-          "label": "RII for Italy",
-          "value": "countries[country == \"Italy\", RII]",
-          "needs": "a table `countries` with the columns `country` and `RII`",
+          "label": "RII for Italy, 2024",
+          "value": "countries[country == \"Italy\" & year == 2024, RII]",
+          "needs": "a table `countries` with the columns `country`, `year` and `RII`",
           "expected": 6.38811,
           "tolerance": 0.02,
           "slips": [
@@ -348,11 +348,12 @@
           ]
         }
       ],
-      "explanation": "In points, the gap is more than three times as large in Germany: 13.1 against 4.0. As a ratio, Italy is a little ahead, 6.4 against 5.2. Bad health is far rarer in Italy, 2.3 against 8.2 per cent, so a small gap in points makes a large ratio.\n\nWith the ends of the line, the ratios would be 8.9 and 14.8. The line stands at 1.7 per cent at the top in Germany and at 0.3 in Italy, and such small denominators blow up the ratio. For Austria, France and Poland, the line even ends below 0. The slope index of a line is still usable for Germany and Italy, because both ends are possible shares.",
+      "explanation": "In 2024, the gap in points is more than three times as large in Germany: 13.1 against 4.0. As a ratio, Italy is a little ahead, 6.4 against 5.2. Bad health is far rarer in Italy, 2.3 against 8.2 per cent, so a small gap in points makes a large ratio.\n\nWith the ends of the line, the ratios would be 8.9 and 14.8. The line stands at 1.7 per cent at the top in Germany and at 0.3 in Italy, and such small denominators blow up the ratio. For Austria, France and Poland, the line even ends below 0. The slope index of a line is still usable for Germany and Italy, because both ends are possible shares.\n\nThe other years show which of the two results you can rely on. In points, Germany is ahead every time. As a ratio, Germany is ahead in 2021 and 2022, and Italy from 2023 on, with values between 4.7 and 10.5. In Italy, the share at the top is close to 0, so a few tenths of a point move the ratio.",
       "claims": [
         "C1",
         "C6",
-        "C7"
+        "C7",
+        "C70"
       ]
     }
   ]
