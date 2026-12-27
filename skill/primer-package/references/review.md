@@ -26,7 +26,7 @@ The yardstick is the best teaching of a leading research university. A release n
 
    While important texts are missing, the script prepares only the reviewers `learner` and `teaching`. Such an early round saves time later. The method reviewer starts when all texts have been read, and the others look again.
 
-2. **Start the agents at the same time**, one for each brief. Give each one only this message, with its own path, so that your view of the package does not influence the result:
+2. **Start the agents at the same time**, one for each brief, and at most six at once, because some sessions refuse more. Give each one only this message, with its own path, so that your view of the package does not influence the result:
 
    ```text
    You are an independent reviewer. Read <path>/brief.md and carry it out completely. Work only in this folder. Your result is the finished report.json in this folder.

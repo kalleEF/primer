@@ -10,7 +10,7 @@ Ask yourself what a person does who has reached the goal, and let the learner do
 
 **The quiz stands on its own.** The learner may start with it, or come back to it after a year. Every question, option and hint can be understood without the other parts: it defines its symbols, writes out every abbreviation, brings its numbers with their units, and never says "the explainer" or "as in the practice". Only `review` points to a section. `check_style.py` lists the places that break this rule.
 
-Use new numbers and settings. A question that repeats a sentence of the explainer tests recognition, and the same calculation three times tests one skill once: vary the number of groups, their sizes and the direction. A prompt may show an image from `figures/`, for example a curve that the learner has to read.
+Use new numbers and settings. A question that repeats a sentence of the explainer tests recognition, and the same calculation three times tests one skill once: vary the number of groups, their sizes and the direction. Compare both again after each change of the explainer: a case that has moved into the text since then asks for memory only. A prompt may show an image from `figures/`, for example a curve that the learner has to read.
 
 ## Types
 

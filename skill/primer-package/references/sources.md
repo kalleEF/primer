@@ -42,6 +42,7 @@ Record in `read` what you have opened: `full_text`, `part`, `abstract` or `not_r
 - **Versions differ.** Year, volume and pages come from the same version: an article that appeared online in one year and in a volume of the next has the year of the volume. Page numbers of a working paper do not match the published article. Name sections or equation numbers, and state the version if it is not the published one.
 - **Numbers need the original.** A tool that summarises web pages is fine for orientation. Read figures from tables in the raw page or file, for example through a browser tool that returns the table itself.
 - **Quote the source that says it.** If a paper reports a finding of another paper, open the other one or name both.
+- **A pooled result is an average.** Say how many studies it contains, which groups are compared, what was held equal, and whether the studies differ strongly. Without this, a learner takes its interval for the range of the next study.
 
 Keep the texts you have read in `texts/` in the work folder, named after the identifier of the source. The support check, the search for copied passages and the method reviewer need them again.
 
