@@ -36,8 +36,11 @@ const any = practices.find(({ runs }) => runs);
 /** Opens a practice and starts R. @param {Awaited<ReturnType<typeof visit>>} visitor @param {string} id */
 async function begin({ page, open }, id) {
   await open(`#/package/${id}/practice`);
+  await page.waitForSelector("#load-r");
+  const size = await textOf(page, "#r-state p");
   await page.click("#load-r");
   await page.waitForSelector('#r-state :text("is ready")', { timeout: LIMIT });
+  return size;
 }
 
 /** @param {import("playwright").Page} page @param {string} label */
@@ -68,7 +71,7 @@ for (const { id, needs, solutions, runs } of practices) {
   test(`every step and every solution works: ${id}`, { skip: without }, async (t) => {
     const visitor = await visit(ENGINE === "webkit" ? "phone" : "computer");
     const { page, end } = visitor;
-    await begin(visitor, id);
+    t.diagnostic(await begin(visitor, id));
     t.diagnostic(await textOf(page, "#r-state"));
     const labels = await page
       .locator("[data-step]")
