@@ -47,6 +47,7 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - name: Prepare Rust for the browser
+        working-directory: app
         run: rustup target add "$TARGET"
       - uses: Swatinem/rust-cache@v2
         with:
