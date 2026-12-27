@@ -17,9 +17,6 @@ const MOST = 30;
 /** Time in which pictures, letters and the frame of a toy example may still move the text, in milliseconds. */
 const PATIENCE = 4000;
 
-// Otherwise the browser moves the page before its place is noted
-history.scrollRestoration = "manual";
-
 /** Number of times that the learner has scrolled, pressed a key or touched the page. */
 let inputs = 0;
 for (const name of ["wheel", "touchmove", "keydown", "pointerdown"]) {

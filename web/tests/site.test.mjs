@@ -68,8 +68,11 @@ test("every page leads to the Impressum", async () => {
       await page.locator("#page footer").getByRole("link", { name: "Impressum" }).waitFor();
       if (device === "phone") await page.click("#menu");
       // Without scrolling, also in the longest menu
-      const box = await page.locator("#contents").getByRole("link", { name: "Impressum" }).boundingBox();
-      assert.ok(box && box.y + box.height <= height, `${hash} on a ${device}: ${box?.y} of ${height}`);
+      const lowest = await page.evaluate(() => {
+        const link = document.querySelector('#contents a[href="impressum.html"]');
+        return link?.getBoundingClientRect().bottom ?? Infinity;
+      });
+      assert.ok(lowest > 0 && lowest <= height, `${hash} on a ${device}: ${lowest} of ${height}`);
     }
     const [opened] = await Promise.all([
       context.waitForEvent("page"),

@@ -145,6 +145,8 @@ async function show() {
   if (inBrowser()) page.append(foot);
   onScreen = pageOfAddress();
   history.replaceState({ seen: true }, "");
+  // Otherwise "Back" moves the page before its place is noted. Safari wants to know this for each page.
+  history.scrollRestoration = "manual";
   document.title = titleOfPage();
   drawContents();
   const target = app.package ? section : view === "sheet" ? part : view === "about" ? id : undefined;
