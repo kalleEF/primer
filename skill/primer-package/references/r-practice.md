@@ -84,7 +84,7 @@ Results of tasks belong into the explanation, which opens after the solution. A 
 
 ## Check
 
-`check_practice.py FOLDER --out WORKFOLDER/results` runs all steps in an empty session, the script for own data alone, each task with its solution (twice, as learners do), the second route, the R lines of the cheat sheet, and the conversion that RStudio uses. Then read `printed.txt` and look at every plot:
+`check_practice.py FOLDER --out WORKFOLDER/results` runs all steps in an empty session, the script for own data alone, each task with its solution (twice, as learners do), the second route, the R lines of the cheat sheet, and the conversion that RStudio uses. Run it a second time with older versions of the packages, for example those of a Linux distribution (`apt install r-cran-survey r-cran-data.table`), because the app installs only what is missing on the learner's computer. This has shown a task that marked the right solution as wrong: before version 4.5 of survey, `confint()` returned nothing for `withReplicates()` if the single result of the function had no name. So give each result a name, as in `c(gap = low - high)`. Then read `printed.txt` and look at every plot:
 
 - Does each number in the texts appear in the output?
 - Would the learner see what matters in the first ten lines of an output?
