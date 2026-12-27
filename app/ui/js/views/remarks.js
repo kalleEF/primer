@@ -73,14 +73,13 @@ function draw(page, versions) {
           h(
             "div.actions",
             {},
-            h(
-              "button.button.small",
-              {
-                type: "button",
-                onclick: () => (inBrowser() ? report(copied, update) : handOver(copied, update)),
-              },
-              inBrowser() ? "Report them once more" : "Copy them once more",
-            ),
+            inBrowser()
+              ? reporter("small", "Report them once more", copied, update)
+              : h(
+                  "button.button.small",
+                  { type: "button", onclick: () => handOver(copied, update) },
+                  "Copy them once more",
+                ),
           ),
           list(copied),
         )
@@ -105,10 +104,11 @@ function ways(remarks, update) {
     h(
       "div.actions",
       {},
-      h(
-        "button.button.primary",
-        { type: "button", id: "report-remarks", onclick: () => report(remarks, update) },
+      reporter(
+        "primary",
         remarks.length === 1 ? "Report it on GitHub" : `Report all ${remarks.length} on GitHub`,
+        remarks,
+        update,
       ),
       h("button.button.plain", copy, forClaude),
     ),
@@ -120,13 +120,8 @@ function ways(remarks, update) {
   );
 }
 
-/**
- * Opens a new issue of the project with the remarks. The learner sends it.
- *
- * @param {T.Remark[]} remarks
- * @param {(changed: T.Remark[]) => void} update
- */
-async function report(remarks, update) {
+/** Title and text of an issue with these remarks. @param {T.Remark[]} remarks */
+function issueOf(remarks) {
   const texts = remarks.map((remark) =>
     [
       `**${NAMES[remark.kind]}** in "${remark.title}", version ${remark.version}: ${remark.place}`,
@@ -138,23 +133,58 @@ async function report(remarks, update) {
   );
   const titles = [...new Set(remarks.map((remark) => remark.title))];
   const title = `Remarks on ${titles.length === 1 ? titles[0] : `${titles.length} primers`}`;
-  const body = texts.join("\n\n---\n\n");
+  return { title, body: texts.join("\n\n---\n\n") };
+}
+
+/**
+ * The way to a new issue of the project with the remarks. The learner sends it there. It is a link, because
+ * a browser may keep a page from opening windows. If the text is too long for an address, it is copied
+ * first, and the link follows.
+ *
+ * @param {string} style
+ * @param {string} label
+ * @param {T.Remark[]} remarks
+ * @param {(changed: T.Remark[]) => void} update
+ */
+function reporter(style, label, remarks, update) {
+  const { title, body } = issueOf(remarks);
   const page = `${PROJECT}/issues/new?`;
-  let target = page + new URLSearchParams({ title, body });
-  if (target.length > LONGEST) {
-    try {
-      await navigator.clipboard.writeText(body);
-    } catch {
-      notify("Your remarks are too long for one report. Delete those that you do not want to report.");
-      return;
-    }
-    notify("Your remarks were copied, because they are too long for the address. Paste them on GitHub.", {
-      lasting: true,
-    });
-    target = page + new URLSearchParams({ title });
-  }
-  api.openLink(target);
-  update(await api.noteCopied(remarks.map((remark) => remark.id)));
+  /** @param {string} text @param {Record<string, string>} fields */
+  const link = (text, fields) =>
+    h(
+      `a.button.${style}`,
+      {
+        class: "report-remarks",
+        href: page + new URLSearchParams(fields),
+        onclick: async () => update(await api.noteCopied(remarks.map((remark) => remark.id))),
+      },
+      text,
+    );
+  const complete = link(label, { title, body });
+  if ((complete.getAttribute("href") ?? "").length <= LONGEST) return complete;
+  const copy = h(
+    `button.button.${style}`,
+    {
+      type: "button",
+      class: "report-remarks",
+      onclick: async () => {
+        try {
+          await navigator.clipboard.writeText(body);
+        } catch {
+          notify("Copying is not possible at the moment. Delete some remarks and report the others.");
+          return;
+        }
+        notify("Your remarks were copied, because they are too long for an address. Paste them on GitHub.", {
+          lasting: true,
+        });
+        const next = link("Open GitHub and paste them", { title });
+        copy.replaceWith(next);
+        next.focus();
+      },
+    },
+    label,
+  );
+  return copy;
 }
 
 /**

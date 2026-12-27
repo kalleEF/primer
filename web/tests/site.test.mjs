@@ -51,16 +51,39 @@ test("the tutor appears nowhere except where the page explains that it is missin
   await end();
 });
 
+/** Whether the page of the provider is complete. @param {import("playwright").Page} page */
+async function isImpressum(page) {
+  await page.waitForSelector('h1:has-text("Impressum")');
+  const text = await textOf(page, "body");
+  assert.match(text, /80809 München\s+Email: \S+@\S+/);
+  assert.match(text, /not an official web presence of the Technical University/);
+}
+
 test("every page leads to the Impressum", async () => {
-  const { page, open, end } = await visit();
-  for (const hash of ["", "#/settings", `#/package/${ID}/explainer`, `#/package/${ID}/quiz`]) {
-    await open(hash);
-    await page.locator("#contents").getByRole("link", { name: "Impressum" }).click();
-    await page.waitForSelector('h1:has-text("Impressum")');
-    assert.match(await textOf(page, ".impressum"), /80809 München\s+Email: \S+@\S+/);
-    assert.match(await textOf(page, "#page"), /not an official web presence of the Technical University/);
+  for (const device of ["phone", "computer"]) {
+    const { page, context, address, open, end } = await visit(device);
+    const height = page.viewportSize()?.height ?? 0;
+    for (const hash of ["", "#/settings", `#/package/${ID}/explainer`, `#/package/${ID}/quiz`]) {
+      await open(hash);
+      await page.locator("#page footer").getByRole("link", { name: "Impressum" }).waitFor();
+      if (device === "phone") await page.click("#menu");
+      // Without scrolling, also in the longest menu
+      const box = await page.locator("#contents").getByRole("link", { name: "Impressum" }).boundingBox();
+      assert.ok(box && box.y + box.height <= height, `${hash} on a ${device}: ${box?.y} of ${height}`);
+    }
+    const [opened] = await Promise.all([
+      context.waitForEvent("page"),
+      page.locator("#contents").getByRole("link", { name: "Impressum" }).click(),
+    ]);
+    await isImpressum(opened);
+
+    // Another tab has no Primer, but the Impressum all the same
+    await opened.goto(address);
+    await opened.waitForSelector('h1:has-text("Primer is open in another tab")');
+    await opened.getByRole("link", { name: "Impressum" }).click();
+    await isImpressum(opened);
+    await end();
   }
-  await end();
 });
 
 test("the toy example works inside its closed frame", async () => {
@@ -193,13 +216,8 @@ test("a remark is saved and goes to the clipboard", async () => {
 });
 
 test("a visitor reports a remark to the project", async () => {
-  const { page, context, open, end } = await visit("phone");
-  await context.addInitScript(() => {
-    window.open = (address) => {
-      document.title = String(address);
-      return null;
-    };
-  });
+  const { page, context, faults, open, close } = await visit("phone");
+  await context.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }));
   await open(`#/package/${ID}/quiz`);
   await page.click("#menu");
   await page.click("#mark-page");
@@ -207,12 +225,52 @@ test("a visitor reports a remark to the project", async () => {
   await page.getByRole("button", { name: "Save the remark" }).click();
   await page.waitForSelector(".notice");
   await open("#/remarks");
-  await page.click("#report-remarks");
+  const [opened] = await Promise.all([context.waitForEvent("page"), page.click(".report-remarks")]);
+  await opened.waitForURL("https://github.com/**");
   await page.waitForSelector('#copied-remarks:has-text("Passed on")');
-  const target = new URL(await page.title());
-  assert.equal(target.origin + target.pathname, "https://github.com/kalleEF/primer/issues/new");
+  const target = new URL(opened.url());
+  assert.equal(target.pathname, "/kalleEF/primer/issues/new");
   assert.equal(target.searchParams.get("title"), `Remarks on ${TITLE}`);
   assert.match(target.searchParams.get("body") ?? "", /The first question & its answer do not fit\./);
+  assert.deepEqual(faults, [`asked ${target}`], "nothing else goes to another address");
+  await close();
+});
+
+test("a marked formula appears in its source form", async () => {
+  const { page, open, end } = await visit();
+  await open(`#/package/${ID}/explainer`);
+  await page.evaluate(() => {
+    const paragraph = [...document.querySelectorAll(".prose > p")].find((one) => one.querySelector(".katex"));
+    paragraph?.scrollIntoView({ block: "center" });
+    if (paragraph) getSelection()?.selectAllChildren(paragraph);
+  });
+  await page.click("#mark-selection");
+  const passage = await textOf(page, "#remark .passage");
+  assert.match(passage, /\$[^$]+\$/);
+  assert.doesNotMatch(passage, /[\u200b\u2061]/, "no signs of the drawn formula are left");
+  await end();
+});
+
+test("a long report is copied, and the way to GitHub follows", { skip: ENGINE !== "chromium" }, async () => {
+  const { page, context, open, end } = await visit();
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(`#/package/${ID}/case`);
+  for (const letter of ["a", "b", "c"]) {
+    await page.click("#mark-page");
+    await page.fill("#remark-comment", letter.repeat(1900));
+    await page.getByRole("button", { name: "Save the remark" }).click();
+    await page.waitForSelector("#remark", { state: "hidden" });
+  }
+  await open("#/remarks");
+  assert.equal(await page.locator("a.report-remarks").count(), 1, "three of them still fit");
+  await open(`#/package/${ID}/case`);
+  await page.click("#mark-page");
+  await page.fill("#remark-comment", "d".repeat(1900));
+  await page.getByRole("button", { name: "Save the remark" }).click();
+  await open("#/remarks");
+  await page.click("button.report-remarks");
+  await page.waitForSelector('a.report-remarks:has-text("Open GitHub and paste them")');
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /a{1900}[^]*d{1900}/);
   await end();
 });
 
@@ -236,6 +294,41 @@ test("a page opens where the learner has left it, also after a new start", async
   await isBack();
   await reload();
   await isBack();
+
+  // "Back" also leaves a page, and the browser must not move it before that
+  const goTo = (/** @type {string} */ hash) =>
+    page.evaluate((target) => {
+      location.hash = target;
+    }, hash);
+  await goTo("#/roadmap");
+  await page.waitForSelector(".areas");
+  await goTo(`#/package/${ID}/explainer`);
+  await isBack();
+  await page.goBack();
+  await page.waitForSelector(".areas");
+  await goTo(`#/package/${ID}/explainer`);
+  await isBack();
+
+  // A link leads to its section. After that, the place counts again.
+  const section = await page
+    .locator('.prose [id^="sec-"]')
+    .nth(1)
+    .evaluate((one) => one.id.slice(4));
+  await goTo(`#/package/${ID}/explainer/${section}`);
+  await until(async () => (await place()) > 300, "the link leads to an earlier section");
+  await heading.evaluate((element) => scrollBy(0, element.getBoundingClientRect().top - 120));
+  await reload();
+  await isBack();
+  await goTo(`#/package/${ID}/toy`);
+  await page.waitForSelector("iframe.toy-frame");
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+  await until(async () => (await height()) > 1600, "the figure has its height");
+  await page.evaluate(() => scrollTo(0, 700));
+  await reload();
+  await until(async () => (await page.evaluate(() => scrollY)) > 650, "the place in the toy example");
+  await goTo(`#/package/${ID}/explainer`);
+  await isBack();
+
   // A part that is done begins at its top the next time
   await page.locator(".end-of-part .button.primary").click();
   await page.waitForSelector("iframe.toy-frame");
@@ -243,6 +336,22 @@ test("a page opens where the learner has left it, also after a new start", async
   await open(`#/package/${ID}/explainer`);
   await page.waitForTimeout(300);
   assert.equal(await page.evaluate(() => scrollY), 0);
+  await end();
+});
+
+test("a figure opens larger, and closes with a tap beside it or with Back", async () => {
+  const { page, open, end } = await visit("phone");
+  await open("#/roadmap");
+  await page.evaluate((id) => (location.hash = `#/package/${id}/explainer`), ID);
+  await page.getByRole("button", { name: "Enlarge the figure" }).first().press("Enter");
+  await page.waitForSelector("#picture[open] img");
+  await page.mouse.click(20, 780);
+  await page.waitForSelector("#picture", { state: "hidden" });
+  await page.locator(".prose img").first().click();
+  await page.waitForSelector("#picture[open] img");
+  await page.goBack();
+  await page.waitForSelector(".areas");
+  assert.equal(await page.locator("#picture[open]").count(), 0);
   await end();
 });
 

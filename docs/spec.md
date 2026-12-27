@@ -186,8 +186,8 @@ GitHub address and state of the library, path and state of Claude Code, model, w
 "Save my progress as a file" writes one JSON file with all learning events, the learner's code with the state of the tasks, the sessions that are not finished, and the remarks. "Load progress from a file" adds what is new:
 
 - Events and remarks that are there already are recognised and left out. The others are sorted in by their time.
-- For the code of a step, the newer version counts. A solved task stays solved.
-- Of two quizzes or refreshers, the one with the latest answer counts, or the one with more answers if both come from the same start. One that was only opened never takes the place of another.
+- For the code of a step, the newer version counts, also if the learner has put the step back to its original code. A solved task stays solved.
+- Of two quizzes or refreshers, the one with the latest work counts, or the one with more answers if both come from the same start. Input that was not sent counts from the start of its session. A quiz that was only opened never takes the place of another.
 - New code has to be allowed before it runs (section 4.5).
 
 Conversations with the tutor, settings and the learner's own data files are not part of it. Loading the same file twice changes nothing.
@@ -302,12 +302,13 @@ The web app is public at `https://kalleef.github.io/primer/`. It uses the interf
 | Answers in own words | The learner compares them with the rubric and the model answer (section 4.3). |
 | Library | The released packages of the main branch. Packages in preparation, the search for packages and the import of ZIP files belong to the program. |
 | R practice | R runs inside the page (section 10.3). |
-| Remarks | "Report on GitHub" opens a new issue of the project with the text of the remarks. The visitor reads and sends it there. "Copy for Claude" stands beside it for whoever maintains the packages. |
+| Remarks | "Report on GitHub" is a link to a new issue of the project with the text of the remarks. The visitor reads and sends it there. A text that is too long for an address is copied first. "Copy for Claude" stands beside it for whoever maintains the packages. |
 | Requests | "Copy request" stands only at the topics in line on the roadmap, with a note for whom it is. |
 | Settings | Appearance, the learner's data, and the licences. "Delete everything here" removes progress, code, remarks, settings and R from the browser. |
-| About, Impressum | How a primer is made, what differs from the program, what happens to the data, and who is behind the project. The Impressum has name and address of the provider and the note that the site is no official web presence of the university. Every page leads to both. |
+| About | How a primer is made, what differs from the program, what happens to the data, and who is behind the project. |
+| Impressum | A page of its own (`impressum.html`) with name and address of the provider and the note that the site is no official web presence of the university. It works without scripts and without a second Primer in another tab. The menu, the foot of every page, all messages in place of a page, and the page on R lead to it. |
 
-On screens narrower than about 760 pixels, the contents become a bar at the top with a menu, and the whole page scrolls. On touch screens, buttons and fields are larger. A figure opens in a readable size when it is tapped. A table or a toy example that is wider than the screen moves sideways within its frame, and a shadow shows that there is more. On an iPhone or iPad, the library advises to put Primer on the home screen first, because Safari deletes what websites have stored after some time without a visit.
+On screens narrower than about 760 pixels, the contents become a bar at the top with a menu, and the whole page scrolls. On touch screens, buttons and fields are larger. A figure opens in a readable size with a tap on it or with the button below it. A table or a toy example that is wider than the screen moves sideways within its frame, and a shadow shows that there is more. On an iPhone or iPad, the library advises to put Primer on the home screen first, because Safari deletes what websites have stored after some time without a visit.
 
 ### 10.2 Parts
 
@@ -316,20 +317,22 @@ On screens narrower than about 760 pixels, the contents become a bar at the top 
 - **Packages.** `library.json` has the cards of all packages and the roadmap. The content of a package is one file, which is fetched when the package is opened.
 - **Storage.** The core works in memory, with the same files as in section 8. After each command, the bridge brings the changes into the database of the browser (IndexedDB) and asks the browser to keep it. A change that cannot be stored waits and is tried again every few seconds. Until it is safe, a message stays on the page. If the files cannot be read at the start, nothing is written, so that nothing is overwritten.
 - **Files for the learner.** Progress and practice are saved as downloads. A phone asks where the file should go, if its browser allows this.
-- **One tab.** Each tab keeps the files in its memory, so only one of them works at a time. Another tab says so and can take over.
+- **One tab.** Each tab keeps the files in its memory, so only one of them works at a time. Another tab says so and can take over. If the first one has changes that the browser could not store, it offers to save them as a file.
+- **Places.** Each page keeps the place where the learner has left it, until Primer is closed, and in unfinished parts beyond that. "Back" and a new start lead there, and a link to a section leads to the section.
 
 ### 10.3 R inside the page
 
 - webR 0.6.1 (R 4.6.0) runs in a thread of its own. Everything else is as in section 6: one session, separate workspaces, the order of the steps, the second barrier, the limits of the output, and the same script `runner.R`. Its commands arrive at the prompt of R, and its reports come back as lines of the console.
 - The learner decides when R is loaded, with the size in view. R and the packages of a practice, 28 to 46 MB for the first seven, stay in the browser. Later visits start R from there, also without a connection.
 - "Stop" ends the thread at once. The next run starts R again.
-- R gets two minutes for its start after the download, because webR does not report every failure. Then the page says what to do, and stored files whose checksum is wrong are fetched again. If the browser has no space to keep R, it is fetched for each practice.
+- R gets two minutes for its start after the download, because webR does not report every failure. Then the page says what to do, and stored files whose checksum is wrong are fetched again. If no byte arrives for a minute during the download, the page says that the connection seems to be interrupted, and a new attempt fetches only the files that are missing. Time in the background does not count, because a phone halts pages there.
+- R asks for its files itself, and only the service worker can answer from the store. If the browser has no space to keep R, or allows no service worker, as in some private windows, R is fetched for each practice.
 - A file for the step with own data stays in the memory of the page. It may have up to 200 MB, and it has to be chosen again after a new start of the page.
 - All R packages of the practices have to exist for webR. If one is missing, the build warns, and the practice says that it works in the program.
 
 ### 10.4 Versions, and use without a connection
 
-A service worker keeps the site in the browser. `site.json` lists all files of a version with their checksums. At each start, the worker compares this list with the one on the server and fetches the files that are new. Once all of them are there, the next start uses them, so that files of two versions do not mix. One case remains: if the site is opened in a second tab after a release, the first tab gets new files for what it has not loaded yet. A toy example that does not appear for this reason says so and offers to load the page again. R has a folder for each version and a store of its own. Before it reads some files, R asks only for their size, and the worker answers this from the store as well.
+A service worker keeps the site in the browser. `site.json` lists all files of a version with their checksums. At each start, the worker compares this list with the one on the server and fetches the files that are new. Once all of them are there, the next start uses them, so that files of two versions do not mix. For the same reason, stored files ask the browser to check with the worker each time, instead of taking them from its own memory. One case remains: if the site is opened in a second tab after a release, the first tab gets new files for what it has not loaded yet. A toy example that does not appear for this reason says so and offers to load the page again. R has a folder for each version and a store of its own. Before it reads some files, R asks only for their size, and the worker answers this from the store as well.
 
 The store only helps. If it is full, broken or not allowed, everything comes from the server.
 
@@ -391,7 +394,7 @@ The Windows installer works for the current user without administrator rights. T
 14. A section of a cheat sheet opens with 75 per cent in the quiz and a finished practice. The interface receives nothing of a closed section except its title.
 15. The R lines of every cheat sheet run on the data of the practice and agree with another calculation.
 16. The learner can start with any part. No choice closes a part, and the choice survives a restart.
-17. The web app has no tutor and says where to find it. The README says so as well. Every page leads to the Impressum.
+17. The web app has no tutor and says where to find it. The README says so as well. Every page leads to the Impressum, also without scrolling.
 18. The web app itself asks no other address for anything, and sends nothing that the learner enters.
 19. No page of the web app is wider than a screen of 320 pixels.
 20. A file with progress adds to what a device knows. Loading it twice changes nothing, and its code runs only with permission. Failed storage never overwrites earlier progress.

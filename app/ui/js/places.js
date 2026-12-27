@@ -14,8 +14,11 @@ const KEY = "primer-places";
 /** Number of places that outlast a visit. */
 const MOST = 30;
 
-/** Longest wait for the pictures and letters of a page, in milliseconds. Until then, the text still moves. */
-const PATIENCE = 2000;
+/** Time in which pictures, letters and the frame of a toy example may still move the text, in milliseconds. */
+const PATIENCE = 4000;
+
+// Otherwise the browser moves the page before its place is noted
+history.scrollRestoration = "manual";
 
 /** Number of times that the learner has scrolled, pressed a key or touched the page. */
 let inputs = 0;
@@ -25,7 +28,7 @@ for (const name of ["wheel", "touchmove", "keydown", "pointerdown"]) {
 
 /** @typedef {{ block: number, distance: number, lasting: boolean }} Place */
 
-/** Places by address, the latest one at the end. @type {Map<string, Place>} */
+/** Places by page, the latest one at the end. @type {Map<string, Place>} */
 const places = new Map(fromLastVisit());
 
 /** @returns {[string, Place][]} */
@@ -42,11 +45,11 @@ const blocks = () => [...document.querySelectorAll("#page .view > *, #page .pros
 /**
  * Notes the place on screen.
  *
- * @param {string} address
+ * @param {string} page
  * @param {boolean} lasting Whether it is worth keeping for the next visit.
  */
-export function notePlace(address, lasting) {
-  places.delete(address);
+export function notePlace(page, lasting) {
+  places.delete(page);
   if (scroller().scrollTop <= 0) return;
   const all = blocks();
   // The view encloses its text, so the last fitting block is the closest one
@@ -56,8 +59,11 @@ export function notePlace(address, lasting) {
   });
   const next = block >= 0 ? block : all.findIndex((entry) => entry.getBoundingClientRect().top > 0);
   if (next < 0) return;
-  places.set(address, { block: next, distance: all[next].getBoundingClientRect().top, lasting });
+  places.set(page, { block: next, distance: all[next].getBoundingClientRect().top, lasting });
 }
+
+/** @param {string} page */
+export const hasPlace = (page) => places.has(page);
 
 /** Keeps the places for the next visit. */
 export function storePlaces() {
@@ -72,20 +78,21 @@ export function clearPlaces() {
   forget(KEY);
 }
 
-/** Goes to the place where the learner has left a page, or to its top. @param {string} address */
-export async function returnTo(address) {
+/** Goes to the place where the learner has left a page, or to its top. @param {string} page */
+export function returnTo(page) {
   scroller().scrollTo({ top: 0 });
-  const place = places.get(address);
-  if (!place) return;
-  move(place);
-  const pictures = [...document.querySelectorAll("#page img")].map((picture) =>
-    /** @type {HTMLImageElement} */ (picture).decode().catch(() => {}),
-  );
+  const place = places.get(page);
+  const view = document.querySelector("#page .view");
+  if (!place || !view) return;
   const before = inputs;
-  const complete = Promise.all([document.fonts.ready, ...pictures]);
-  await Promise.race([complete, new Promise((done) => setTimeout(done, PATIENCE))]);
-  // The learner may have gone on in the meantime
-  if (location.hash === address && inputs === before) move(place);
+  // The text moves until the page is complete, and the learner may go on in the meantime
+  const observer = new ResizeObserver(() => {
+    if (view.isConnected && inputs === before) move(place);
+    else observer.disconnect();
+  });
+  observer.observe(view);
+  setTimeout(() => observer.disconnect(), PATIENCE);
+  move(place);
 }
 
 /** @param {Place} place */

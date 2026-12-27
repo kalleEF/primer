@@ -23,6 +23,7 @@ import { conditions, openedNote } from "../completion.js";
 import { fill, h, rendered } from "../dom.js";
 import { addNotes, connectCites } from "../evidence.js";
 import { codeBlock } from "../highlight.js";
+import { addEnlargers } from "../picture.js";
 import { duration, nextPart, planOf, PLANS, planWith, shortDuration } from "../plan.js";
 import { radioGroup } from "../radios.js";
 
@@ -331,6 +332,7 @@ export function documentView(page, part, section) {
     endOfPart(part),
   );
   addNotes(prose);
+  addEnlargers(prose);
   connectLinks(prose);
   connectSkips(prose, document_.sections);
   followSections(document_.sections);

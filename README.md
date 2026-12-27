@@ -47,13 +47,13 @@ nlme and survival come with R. Each package starts with goals and prerequisites,
 2. On a phone or tablet, put Primer on the home screen before you begin. It then opens like an app. On an iPhone or iPad, this also protects your progress: Safari deletes the data of websites that you have not visited for a while, and the home screen has a store of its own.
 3. The first practice loads R, between 28 and 46 MB, and keeps it in your browser. Code and output need space, so a computer or a tablet suits the practice better than a phone.
 
-Your progress, code and remarks stay in your browser. The page loads nothing from other addresses, sets no cookies and does not count its visitors. The step for your own data stays in the browser as well: neither the file nor your code is sent anywhere. The page "About" in the web app says more about your data, and its page "Impressum" names the provider.
+Your progress, code and remarks stay in your browser. The page loads nothing from other addresses, sets no cookies and does not count its visitors. The step for your own data stays in the browser as well: neither the file nor your code is sent anywhere. The page "About" in the web app says more about your data. The [Impressum](https://kalleef.github.io/primer/impressum.html) names the provider.
 
 ![Explainer, toy example and quiz of the web app on a phone](docs/pictures/phone.png)
 
 ## Take your progress along
 
-The web app and the program do not know of each other. "Save my progress as a file" in the settings writes your progress, code and remarks into one file. "Load progress from a file" adds it on another device, in another browser or in the program, and keeps what is already there. If a quiz is half finished on both, the one that you answered last goes on. Before code from a file runs for the first time, Primer asks you, because a file can come from anywhere.
+The web app and the program do not know of each other. "Save my progress as a file" in the settings writes your progress, code and remarks into one file. "Load progress from a file" adds it on another device, in another browser or in the program, and keeps what is already there. If a quiz is half finished on both, the one on which you worked last goes on. Before code from a file runs for the first time, Primer asks you, because a file can come from anywhere.
 
 ## Install the program
 
@@ -131,6 +131,6 @@ npm run serve               open it at http://localhost:8080/primer/
 npm test                    work through it in a real browser
 ```
 
-The build needs Rust with the target `wasm32-unknown-unknown` and the program `wasm-bindgen` in the version of `app/Cargo.lock`. `node r-packages.mjs` fetches the R packages, and `npm run build -- --r-packages r-packages` adds them to the site. The workflow "Web app" does all of this in three browsers and puts the site on GitHub Pages. For a copy of this repository, choose Settings, Pages, Source: GitHub Actions, and enter your own name and address in `app/ui/js/views/about.js`, which holds the Impressum.
+The build needs Rust with the target `wasm32-unknown-unknown` and the program `wasm-bindgen` in the version of `app/Cargo.lock`. `node r-packages.mjs` fetches the R packages, and `npm run build -- --r-packages r-packages` adds them to the site. The workflow "Web app" does all of this in three browsers and puts the site on GitHub Pages. For a copy of this repository, choose Settings, Pages, Source: GitHub Actions, and enter your own name and address in `web/ui/impressum.html`. The last section of `app/ui/js/views/about.js` names the project as well.
 
 `npm run window` in `app` tests the complete program. It needs R with data.table, and `tauri-driver` on Linux or the matching Edge driver on Windows, see `.github/workflows/app.yml`. To test a branch on Windows, start the workflow App by hand. With "Trial", failed window tests appear as a warning. A tag such as `v1.1.0` publishes a release. If you create the release on the website together with its tag, the workflow adds the programs about ten minutes later.

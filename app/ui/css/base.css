@@ -338,6 +338,14 @@ select:focus-visible {
   gap: 0.75rem;
 }
 
+/* A passage whose text is being read. It stands beside the window. */
+.copied-passage {
+  position: fixed;
+  top: 0;
+  left: -200vw;
+  width: 100vw;
+}
+
 /* Contents: tabs of a register that join the sheet */
 
 #contents {
@@ -409,6 +417,29 @@ select:focus-visible {
 .tab[aria-current="page"] {
   background: var(--paper);
   font-weight: 600;
+}
+
+/* Two short names in one line, so that a small window shows both */
+.half-tabs {
+  display: flex;
+}
+
+.half-tabs > .tab {
+  grid-template-columns: 1.35rem auto;
+}
+
+.half-tabs > .tab + .tab > :first-child {
+  display: none;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  margin-top: 4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
 }
 
 .tab.optional {

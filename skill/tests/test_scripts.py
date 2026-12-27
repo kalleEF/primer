@@ -287,6 +287,8 @@ class ToyModel(unittest.TestCase):
         page += ".movable { touch-action: none; } svg.setPointerCapture(event.pointerId);"
         self.assertIn("not safely with a finger", check_toy.check_dragging(page)[0])
         page += "if (pointer.pointerId !== event.pointerId) return;"
+        self.assertIn("pointercancel", check_toy.check_dragging(page)[0])
+        page += 'if (pointer.type === "pointercancel") view = before;'
         self.assertEqual(check_toy.check_dragging(page), [])
 
     def test_a_missing_file_is_named(self) -> None:

@@ -273,7 +273,7 @@ test("the learner's own data stay on this computer", async () => {
     }
     return messages.join("\n");
   }, ID);
-  assert.match(refused, /stays on this computer/);
+  assert.match(refused, /stays on this device/);
   assert.ok(!calls().some((call) => call.message.includes("Erika")));
 
   // The step has a workspace of its own, so its objects do not reach other steps

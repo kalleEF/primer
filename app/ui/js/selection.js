@@ -2,7 +2,7 @@
 /** The two buttons beside a selected passage: ask the tutor, or mark it as wrong or unclear. */
 
 import { announce, app, inBrowser } from "./app.js";
-import { byId } from "./dom.js";
+import { byId, h } from "./dom.js";
 import { openRemark, placeOf } from "./remarks.js";
 
 /** Texts that the learner can ask about. */
@@ -15,8 +15,8 @@ const tools = byId("selection-tools");
 const ask = byId("ask-selection");
 const mark = byId("mark-selection");
 
-/** The selected passage and where it stands. @type {{ text: string, element: Element | null }} */
-let selected = { text: "", element: null };
+/** The selected passage and where it stands. @type {{ range: Range, element: Element | null } | null} */
+let selected = null;
 
 /** Whether a finger or the mouse is on one of the buttons. A phone drops the selection before the click. */
 let pressed = false;
@@ -45,6 +45,36 @@ function hasOwnData(selection) {
   return false;
 }
 
+/** The formula to which a place belongs. @param {Node} node */
+const formulaAround = (node) => (node instanceof Element ? node : node.parentElement)?.closest(".katex");
+
+/**
+ * Text of a passage. Each formula appears as a whole and in its source form, because its signs alone would
+ * lose their order.
+ *
+ * @param {Range} range
+ */
+function textOf(range) {
+  const passage = range.cloneRange();
+  const [first, last] = [formulaAround(range.startContainer), formulaAround(range.endContainer)];
+  if (first) passage.setStartBefore(first);
+  if (last) passage.setEndAfter(last);
+  // The copy stands on the page for a moment, because only then its text has the right lines
+  const copy = h("div.copied-passage", {}, passage.cloneContents());
+  const around = range.commonAncestorContainer;
+  const parent = around instanceof Element ? around : around.parentElement;
+  if (parent) copy.style.whiteSpace = getComputedStyle(parent).whiteSpace;
+  for (const part of copy.querySelectorAll(".note, .cite, .enlarger")) part.remove();
+  for (const formula of copy.querySelectorAll(".katex")) {
+    const source = formula.querySelector("annotation")?.textContent;
+    if (source) formula.replaceWith(`$${source}$`);
+  }
+  document.body.append(copy);
+  const text = copy.innerText.trim();
+  copy.remove();
+  return text;
+}
+
 /** Shows the buttons beside the selected passage, or hides them if it offers nothing to ask or to mark. */
 function show() {
   if (pressed) return;
@@ -60,7 +90,7 @@ function show() {
   if (!canAsk && !canMark) return;
   const box = selection.getRangeAt(0).getBoundingClientRect();
   if (box.bottom < 0 || box.top > innerHeight) return;
-  selected = { text, element };
+  selected = { range: selection.getRangeAt(0).cloneRange(), element };
   ask.hidden = !canAsk;
   mark.hidden = !canMark;
   tools.hidden = false;
@@ -90,12 +120,13 @@ tools.addEventListener("mousedown", (event) => event.preventDefault());
 addEventListener("pointercancel", () => (pressed = false));
 addEventListener("pointerup", () => setTimeout(() => (pressed = false), 500));
 ask.addEventListener("click", () => {
-  announce("ask", { about: selected.text });
+  if (selected) announce("ask", { about: textOf(selected.range) });
   finish();
 });
 mark.addEventListener("click", () => {
-  const { text, element } = selected;
-  const place = placeOf(element);
+  if (!selected) return;
+  const text = textOf(selected.range);
+  const place = placeOf(selected.element);
   finish();
   if (place) openRemark(place, text);
 });
@@ -114,7 +145,7 @@ document.addEventListener(
 
 /** Marks the page on screen, or the passage if one is selected. */
 export function markPage() {
-  const passage = tools.hidden ? null : selected.text;
-  const place = placeOf(passage ? selected.element : null);
-  if (place) openRemark(place, passage);
+  const passage = tools.hidden ? null : selected;
+  const place = placeOf(passage?.element ?? null);
+  if (place) openRemark(place, passage && textOf(passage.range));
 }

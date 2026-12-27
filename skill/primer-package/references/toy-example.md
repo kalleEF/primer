@@ -32,13 +32,22 @@ The toy example lets the learner form a prediction, test it, and see why it was 
 
 Figures use the colour variables: `--mark` for the current state, `--other` for the comparison, `--ink-soft` for axes and labels. Label values at the marks and lines at their end, for the comparison as well, for example "3 → 1", and name both in the text for screen readers. Two lines that may lie on each other differ in more than colour. Give every control a visible name. A field for numbers shows its range in this name. If the learner enters a number outside the range, the field returns to its last value at once, also after Enter, and a message (`role="status"`) says so. The message names the field, and its group if several groups share the names. It stands below the button for the start values, because a message above it would push the button away under the pointer. A control calls `change`, which also renames the case of the experiment to "Your setting". A control that decides how something is counted, calculated or shown, such as a rule, a weight or a threshold, changes both states of a comparison and calls `changeBoth`. The exception is the experiment that compares exactly this choice. Everything that can be dragged also needs a field or a button for the keyboard. What the experiments rely on, such as cut-offs and names, stays in view at 600 pixels without scrolling. The page has to work at 320 pixels width. This is what a window of 1,280 pixels leaves at a magnification of 400 per cent.
 
-**Dragging.** Learners also use a finger, and the browser scrolls the page with it. The rule against this has to stand on the drawing, because browsers ignore it on the shapes inside, and it applies only while the controls are open. The shape under the finger is usually drawn anew with every movement, so the drawing keeps hold of the finger as well. Another finger does not count, and two fingers may still enlarge the page:
+**Dragging.** Learners also use a finger, and the browser scrolls the page with it. The rule against this has to stand on the drawing, because browsers ignore it on the shapes inside, and it applies only while the controls are open. The shape under the finger is usually drawn anew with every movement, so the drawing keeps hold of the finger as well. Two fingers may still enlarge the page. The browser then cancels the movement, and the figure returns to the values from before:
 
 ```js
-svg.classList.toggle("movable", !locked()); // in drawFigure
-// The rule: .movable { touch-action: none; touch-action: pinch-zoom; }
-if (event.pointerType !== "mouse") svg.setPointerCapture(event.pointerId); // in the handler of "pointerdown"
-if (pointer.pointerId !== event.pointerId) return; // in the handlers of "pointermove" and "pointerup"
+// In drawFigure, with the rule .movable { touch-action: none; touch-action: pinch-zoom; }
+svg.classList.toggle("movable", !locked());
+
+// In the handler of "pointerdown"
+if (locked() || !event.isPrimary) return;
+const before = view;
+if (event.pointerType !== "mouse") svg.setPointerCapture(event.pointerId);
+
+// In the handlers of "pointermove", "pointerup" and "pointercancel"
+if (pointer.pointerId !== event.pointerId) return;
+
+// At the end of the handler of "pointerup" and "pointercancel"
+if (pointer.type === "pointercancel") { view = before; refresh(); }
 ```
 
 A finger needs an area of about 44 pixels, as far as there is room between two handles. A phone held sideways is lower than most drawings, so limit the width of the drawing. The page then keeps a place beside it where a finger can scroll.

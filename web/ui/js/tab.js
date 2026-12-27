@@ -4,6 +4,7 @@
  * each other's progress.
  */
 
+import { IMPRESSUM } from "./app.js";
 import { byId, h } from "./dom.js";
 
 /** Name of the lock that the working tab holds. */
@@ -28,7 +29,14 @@ export let handedOver = false;
 
 /** @param {string} title @param {string} text @param {HTMLElement[]} buttons */
 const message = (title, text, buttons) =>
-  h("div.view", {}, h("h1", {}, title), h("p.lead", {}, text), h("div.actions.block-of-page", {}, buttons));
+  h(
+    "div.view",
+    {},
+    h("h1", {}, title),
+    h("p.lead", {}, text),
+    h("div.actions.block-of-page", {}, buttons),
+    h("footer.foot", {}, h("a", { href: IMPRESSUM }, "Impressum")),
+  );
 
 /** The button that brings Primer to this tab. @param {string} style @param {string} label @param {() => void} onclick */
 const useThisTab = (style, label, onclick) =>

@@ -6,7 +6,7 @@
  */
 
 import init, { Primer } from "../core/primer.js";
-import { notify } from "./app.js";
+import { IMPRESSUM, notify } from "./app.js";
 import { byId, h } from "./dom.js";
 import { clearPlaces } from "./places.js";
 import { Machine, stillToLoad, STORE } from "./r.js";
@@ -53,6 +53,7 @@ ready.catch((error) => {
         h("button.button.primary", { type: "button", onclick: () => location.reload() }, "Try again"),
       ),
       h("p.soft.block-of-page", {}, `Reason: ${error?.message ?? error}`),
+      h("footer.foot", {}, h("a", { href: IMPRESSUM }, "Impressum")),
     ),
   );
 });

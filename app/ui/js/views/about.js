@@ -1,32 +1,8 @@
 // @ts-check
-/** What Primer is, what happens to the visitor's data, and the Impressum. Only the web app has these pages. */
+/** What Primer is, and what happens to the visitor's data. Only the web app has this page. */
 
-import { address, app, PROJECT } from "../app.js";
+import { app, IMPRESSUM, PROJECT } from "../app.js";
 import { fill, h } from "../dom.js";
-
-/** Provider of the public web app. Whoever publishes a copy of it has to enter their own details. */
-const PROVIDER = {
-  lines: ["Dr. Karl Emmert-Fees", "Technische Universität München", "Am Olympiacampus 11", "80809 München"],
-  email: "karl.emmert-fees@tum.de",
-  note: "This website is not an official web presence of the Technical University of Munich (TUM).",
-};
-
-/** Name and address of the provider, which German law asks for. @param {HTMLElement} page */
-export function impressumView(page) {
-  const { lines, email, note } = PROVIDER;
-  fill(
-    page,
-    h("h1", {}, "Impressum"),
-    h("p.lead", {}, "Legal notice: the provider of this website"),
-    h(
-      "address.impressum",
-      {},
-      lines.map((line) => h("p", {}, line)),
-      h("p.email", {}, "Email: ", h("a", { href: `mailto:${email}` }, email)),
-    ),
-    h("p.block-of-page", {}, note),
-  );
-}
 
 /** @param {HTMLElement} page @param {string | undefined} section */
 export function aboutView(page, section) {
@@ -123,10 +99,10 @@ export function aboutView(page, section) {
         " has the program, the primers, the code and all licences. If something is wrong, mark the passage and ",
         link(`${PROJECT}/issues`, "report it there"),
         ". The ",
-        link(address("impressum"), "Impressum"),
+        link(IMPRESSUM, "Impressum"),
         " has a postal address and an email address.",
       ),
-      h("p", {}, PROVIDER.note),
+      h("p", {}, "This website is not an official web presence of the Technical University of Munich (TUM)."),
     ),
   );
   if (section) document.getElementById(`about-${section}`)?.scrollIntoView({ block: "start" });

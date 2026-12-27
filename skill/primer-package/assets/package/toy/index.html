@@ -88,8 +88,8 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .key.other { border: 2px solid var(--other); background: var(--paper); }
 .live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
 .live strong { font-size: 1.15rem; }
-/* The name of the case has its own line in a narrow window. A longer name then moves nothing below it. */
-@media (max-width: 40rem) { .live .whose { flex-basis: 100%; } }
+/* The name of the case has its own line. A longer name then moves nothing below it. */
+.live .whose { flex-basis: 100%; }
 
 .outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
 .outcome.missed { border-color: var(--pen); background: var(--pen-soft); }

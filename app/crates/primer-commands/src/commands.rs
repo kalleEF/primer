@@ -416,7 +416,7 @@ pub fn add_remark(state: &AppState, entry: Entry) -> Result<Vec<Remark>> {
     {
         return Err(Problem::new(
             Kind::Input,
-            "The step with your own data stays on this computer, so its code and output cannot be part of a remark.",
+            "The step with your own data stays on this device, so its code and output cannot be part of a remark.",
         ));
     }
     let manifest = &package.manifest;

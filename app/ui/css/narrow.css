@@ -243,10 +243,17 @@
     cursor: zoom-in;
   }
 
-  .prose p:has(> img)::after {
-    content: "Tap the figure to enlarge it." / "";
-    color: var(--ink-soft);
-    font: 400 0.85rem/1.5 var(--interface);
+  .enlarger {
+    display: block;
+    min-height: 2.5rem;
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    color: var(--pen);
+    font: 600 0.92rem/1.4 var(--interface);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   .on-narrow-screens {

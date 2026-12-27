@@ -154,7 +154,7 @@ function homeScreen() {
     h(
       "p",
       {},
-      "Tap the share button of Safari and choose “Add to Home Screen”. Otherwise, Safari deletes your progress when you have not opened Primer for a while. ",
+      "Tap the share button of your browser and choose “Add to Home Screen”. Otherwise, your progress can get lost when you have not opened Primer for a while. ",
       h("a", { href: address("about", "data") }, "Why this is so"),
     ),
     h(

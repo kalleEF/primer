@@ -365,12 +365,13 @@ def play_experiments(view, reference: dict, shots: Path) -> list[str]:
 def check_dragging(page: str) -> list[str]:
     """A finger scrolls the page and loses its element, unless the drawing keeps hold of it."""
     draggable = re.search(r'\w\.addEventListener\(\s*"pointerdown"', page)
-    needed = (r"setPointerCapture\(", r"touch-action:\s*none", r"pointerId\s*[!=]==")
+    needed = (r"setPointerCapture\(", r"touch-action:\s*none", r"pointerId\s*[!=]==", "pointercancel")
     if not draggable or all(re.search(part, page) for part in needed):
         return []
     return [
-        "An element can be dragged, but not safely with a finger. Give the drawing touch-action: none, "
-        "call setPointerCapture on it, and compare the pointerId, as references/toy-example.md describes."
+        "An element can be dragged, but not safely with a finger. The drawing needs touch-action, "
+        "setPointerCapture, a check of the pointerId, and an answer to pointercancel, "
+        "as references/toy-example.md describes."
     ]
 
 

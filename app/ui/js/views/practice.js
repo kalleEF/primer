@@ -7,6 +7,7 @@ import { fill, h, rendered, symbol } from "../dom.js";
 import { codeEditor } from "../editor.js";
 import { addNotes, citeButtons, connectCites } from "../evidence.js";
 import { codeBlock } from "../highlight.js";
+import { addEnlargers } from "../picture.js";
 import { connectSkips, endOfPart, followSections } from "./package.js";
 
 /** @import * as T from "../types.js" */
@@ -726,10 +727,17 @@ class Cell {
         this.output.hidden = false;
         addText(this.output, update.kind, update.text);
         break;
-      case "plot":
+      case "plot": {
+        const plot = h(
+          "div.plot",
+          {},
+          h("img", { src: update.image, alt: this.step.alt || "Plot of this step" }),
+        );
+        addEnlargers(plot);
         this.output.hidden = false;
-        this.output.append(h("img", { src: update.image, alt: this.step.alt || "Plot of this step" }));
+        this.output.append(plot);
         break;
+      }
       case "finished":
         this.setRan(update.ok);
         break;
@@ -831,7 +839,10 @@ function addText(output, kind, text) {
 /** Text of an output for the tutor. Pictures are described by their alternative text. @param {HTMLElement} output */
 function textOf(output) {
   return [...output.children]
-    .map((part) => (part instanceof HTMLImageElement ? `[Plot: ${part.alt}]` : (part.textContent ?? "")))
+    .map((part) => {
+      const plot = part.querySelector("img");
+      return plot ? `[Plot: ${plot.alt}]` : (part.textContent ?? "");
+    })
     .join("\n")
     .replace(/^\n+/, "")
     .trimEnd();

@@ -7,6 +7,7 @@ import {
   announce,
   app,
   asProblem,
+  IMPRESSUM,
   inBrowser,
   listen,
   notify,
@@ -19,12 +20,12 @@ import {
 } from "./app.js";
 import { byId, h } from "./dom.js";
 import "./picture.js";
-import { notePlace, returnTo, storePlaces } from "./places.js";
+import { hasPlace, notePlace, returnTo, storePlaces } from "./places.js";
 import { planOf } from "./plan.js";
 import { waitingRemarks } from "./remarks.js";
 import { markPage } from "./selection.js";
 import { connectTutor, drawContext, toggleTutor, tutorIsOpen } from "./tutor.js";
-import { aboutView, impressumView } from "./views/about.js";
+import { aboutView } from "./views/about.js";
 import { libraryView } from "./views/library.js";
 import { documentView, evidenceView, overviewView, sendTheme, toyView } from "./views/package.js";
 import { practiceView } from "./views/practice.js";
@@ -45,7 +46,7 @@ const NAMES = { ...PARTS, refresher: "Refresher", evidence: "Evidence" };
 /** Counts the views, so that a slow view cannot draw over a newer one. */
 let current = 0;
 
-/** Address on screen, once there is one. @type {string | null} */
+/** The page on screen, once there is one. @type {string | null} */
 let onScreen = null;
 
 /**
@@ -68,6 +69,14 @@ const KEPT = {
 /** Each view gets a new element. Leftover handlers of the previous view lose their target. */
 const newSheet = () => h("div.view");
 
+/** The last line of each page of the web app. */
+const foot = h(
+  "footer.foot",
+  {},
+  h("a", { href: address("about") }, "About Primer"),
+  h("a", { href: IMPRESSUM }, "Impressum"),
+);
+
 /** Title for the tabs and the history of a browser. */
 function titleOfPage() {
   const { part } = readAddress();
@@ -82,10 +91,19 @@ function leave() {
   notePlace(onScreen, app.package !== null && part !== null && !app.package.parts.includes(part));
 }
 
+/** Address of a page without the section to which a link leads. */
+function pageOfAddress() {
+  const { view, id, part } = readAddress();
+  const parts = view === "package" ? [view, id, part] : view === "sheet" ? [view, id] : [view];
+  return address(...parts.filter((entry) => entry !== undefined));
+}
+
 async function show() {
   leave();
   openMenu(false);
   const { view, id, part, section } = readAddress();
+  // "Back" and a new start return to the place on a page, and a link leads to its section
+  const returns = history.state?.seen === true;
   const own = ++current;
   await api.partsStored();
   if (own !== current) return;
@@ -113,21 +131,24 @@ async function show() {
       else if (view === "sheets") await sheetsView(sheet);
       else if (view === "sheet" && id) await sheetView(sheet, id, part);
       else if (view === "about") aboutView(sheet, id);
-      else if (view === "impressum") impressumView(sheet);
       else await libraryView(sheet);
     }
   } catch (error) {
     if (own !== current) return;
+    // Nothing of another primer stays if this one cannot be opened
+    if (app.package?.manifest.id !== id) app.package = null;
     const sheet = newSheet();
     sheet.append(h("h1", {}, "This page cannot be shown"), problemBox(error));
     page.replaceChildren(sheet);
   }
   if (own !== current) return;
-  onScreen = location.hash;
+  if (inBrowser()) page.append(foot);
+  onScreen = pageOfAddress();
+  history.replaceState({ seen: true }, "");
   document.title = titleOfPage();
   drawContents();
   const target = app.package ? section : view === "sheet" ? part : view === "about" ? id : undefined;
-  if (!target) returnTo(onScreen);
+  if (!target || (returns && hasPlace(onScreen))) returnTo(onScreen);
   page.focus({ preventScroll: true });
   if (!inBrowser()) {
     if (!app.package) toggleTutor(false);
@@ -291,10 +312,12 @@ function drawContents() {
     tab("Remarks", address("remarks"), view === "remarks", { count: waitingRemarks() }),
     tab("Settings", address("settings"), view === "settings"),
     inBrowser()
-      ? [
+      ? h(
+          "div.half-tabs",
+          {},
           tab("About", address("about"), view === "about"),
-          tab("Impressum", address("impressum"), view === "impressum"),
-        ]
+          tab("Impressum", IMPRESSUM, false),
+        )
       : null,
   );
   byId("contents").replaceChildren(bar, h("div", { id: "menu-content" }, tabs, end));
@@ -320,6 +343,8 @@ function applyAppearance() {
 // Links to the internet open in the browser of the computer, never inside this window. In the web app,
 // they open in another tab.
 document.addEventListener("click", (event) => {
+  // Until Primer has started, a link works as on any other page
+  if (!app.start) return;
   const element = event.target instanceof Element ? event.target : null;
   const link = element?.closest("a");
   const target = link?.getAttribute("href") ?? "";

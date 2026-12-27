@@ -42,6 +42,9 @@ export function scroller() {
 /** The project on GitHub, with the program for Windows, the packages and the skill. */
 export const PROJECT = "https://github.com/kalleEF/primer";
 
+/** Page with name and address of the provider. It belongs to the web app and also works without scripts. */
+export const IMPRESSUM = "impressum.html";
+
 /** Primer in the browser, without the tutor. */
 export const WEB_APP = "https://kalleef.github.io/primer/";
 
