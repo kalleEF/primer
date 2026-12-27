@@ -54,9 +54,10 @@ same_age_gap <- function(w, data, column) {
   means <- one[, .(mean = sum(w * points) / sum(w)), keyby = .(income, age_group)]
   means[shares, on = "age_group", share := i.share]
 
-  # One mean per income group, then the gap. The last line of a function is its result.
+  # One mean per income group, then the gap. The last line of a function is its result. It gets a
+  # name, because older versions of survey give no interval for a result without one.
   result <- means[, .(score = sum(share * mean)), keyby = income]
-  result[income == "low", score] - result[income == "high", score]
+  c(gap = result[income == "low", score] - result[income == "high", score])
 }
 
 # The 95 per cent interval. The sets of weights are built again, because the table scores has the
@@ -121,7 +122,7 @@ cbind(estimate = coef(by_strict), confint(by_strict, df = 16))
 # no such ratio, because its 0 is only the average of the population.
 ratio <- function(w, data, column) {
   means <- income_means(w, data, column)
-  means[["low"]] / means[["high"]]
+  c(ratio = means[["low"]] / means[["high"]])
 }
 
 # Ratio and 95 per cent interval with quartiles, with the limits of the first task and with the
@@ -131,5 +132,5 @@ counts <- intersect(c("score", "clinical", "strict"), names(scores))
 sapply(counts, function(column) {
   one <- withReplicates(design, ratio, column = column)
   ends <- confint(one, df = 16)
-  c(ratio = as.numeric(coef(one)), lower = ends[1], upper = ends[2])
+  c(coef(one), lower = ends[1], upper = ends[2])
 })

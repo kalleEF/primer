@@ -498,7 +498,7 @@ confint(own_adjusted, parm = "exposure") * own_change
 # The jackknife: leave out one unit after the other and estimate again each time. This shows how
 # much the result depends on single units. The limit of 300 units saves time. Raise it if only some
 # dozens of units change their exposure, or if a few shares dominate. With very few units that
-# change, it fails as well: see the paragraph below the script.
+# change, the jackknife fails: see the paragraph below the script.
 stopifnot("Only one unit changes its exposure, so the result rests on this unit alone." =
   changing[, sum(changes)] > 1)
 if (nrow(changing) <= 300) {
@@ -534,4 +534,4 @@ if (nrow(changing) <= 300) {
 }
 ```
 
-With fewer than about 50 units, or a few that dominate the shares, the clustered interval may be too narrow. [The jackknife is usually more reliable then. It fails if a policy starts in very few units, such as 2 of 16 regions, or, with effects for years, in nearly all at the same time, because the result then rests on few regions.]{.C55} Report the number of units and the largest shares. For a yes/no outcome, the slope is a difference in the probability.
+With fewer than about 50 units, or a few that dominate the shares, the clustered interval may be too narrow. [The jackknife is usually more reliable then. It fails if a policy starts in very few units, such as 2 of 16 regions]{.C55}, [or, with effects for years, in nearly all at the same time]{.C57}, because the result then rests on few regions. Report the number of units and the largest shares. For a yes/no outcome, the slope is a difference in the probability.

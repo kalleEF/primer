@@ -44,7 +44,7 @@ Discuss a question only after it has been answered.
 - **Press release on children.** Often the criticism names stress, and the new sentence still says "makes ill". Ask whether one of the four biomarkers is an illness.
 - **Two German health surveys.** Often the reason for the cut-offs is missing. Ask what the mean would be with new quartiles in 2023. Quartiles of the first survey are as good as clinical limits here.
 - **Stress test from the internet.** Often only one problem is named. Ask with whom the friend was compared.
-- **Medicines and the income gap.** Tempting is "right", because the same share is treated. Ask how many of 100 people lose their point in each group: 20 and 10. In the toy example, the gap comes out too large, because both men with diabetes are treated differently.
+- **Medicines and the income gap.** Tempting is "right", because the same share is treated. Ask how many of 100 people lose their point in each group: 20 and 10. In the toy example, the gap comes out too large, because only Finn, who has a high income, gets a medicine, and Carla, who has a low income, gets none.
 - **Forty per cent and seven per cent.** If the learner chooses the 7 per cent of all deaths, let them compare two people with one point difference.
 
 ## R practice
@@ -56,18 +56,18 @@ The objects follow each other: `people`, `adults`, `long`, `cutoffs`, `scores`. 
 - **The difference between the sexes stays at 0.08.** The share was calculated for each biomarker only, or `high` was added up again. With 0.11 (and 0.36 for the incomes), the tables were joined by biomarker only.
 - **What does `function(w, data, column)` mean?** Three empty places. withReplicates() fills the first two in each round, with the weights and the table. The learner fills the third one, for example with `column = "clinical"`.
 - **What is a stratum?** A group of similar areas. The areas were drawn within each of the 15 strata, so the spread between strata does not count as chance. 31 areas minus 15 strata leave 16 degrees of freedom for the interval.
-- **What is the jackknife?** Leave out one of the 31 areas, let the others of its stratum take over its weight, and calculate the gap again. If it hardly changes, it depends little on the choice of the areas. `withReplicates()` hands over new weights in each round, so the function has to start from the weights.
+- **What is the jackknife?** Leave out one of the 31 areas, let the others of its stratum take over its weight, and calculate the gap again. `withReplicates()` hands over new weights in each round, so the function has to start from the weights.
 - **The interval in the task differs from the one in `second_route.R`.** The practice treats the cut-offs as known, the other file calculates them anew each time {C52}. For the income gap, the difference is 0.01.
 - **`All replicates contained NAs` in the task on own cut-offs.** With `by = sex` alone, the count runs through all five biomarkers together. The table of cut-offs then has two rows in place of five, and three biomarkers get none.
-- **`object 'clinical' not found`** in the first task: a blank is still open, so the column does not exist yet. `unexpected input` usually points to a blank.
+- **`object 'clinical' not found`** in the first task: a blank is still open, so the column does not exist yet.
 - **The last task gives a gap of 0.32.** The old column was used. The steps: limits, points, score per person, new column in `scores`, new sets of weights.
 - **Why weights everywhere?** Without them, groups that were sampled more often count too much. The gap between low and high incomes would be 0.38 in place of 0.41. The mean score hardly moves (1.30 in place of 1.29), because the rule fixes it.
-- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. The script stops and names the cause if a name in `my_pair` is not in the file, a value is 0 or less, `my_yes` is wrong, or a group has nobody of some age. It does not notice codes such as 999 or another unit than that of the limit: ask for the lowest and highest value of each biomarker in part 2. With `NA` as the limit of a biomarker, the score with clinical limits is left out, and the other three remain. Treated people count as high risk if `my_markers` names the column with the medicine. `All replicates contained NAs` points to a score that is `NA` for a whole group.
+- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. The script stops and names the cause if a name in `my_pair` is not in the file, a value is 0 or less, `my_yes` is wrong, or a group has nobody of some age. It does not notice codes such as 999 or another unit than that of the limit: ask whether the lowest and highest value of each biomarker in part 2 can be real. Nobody has to name them. With `NA` as the limit of a biomarker, the score with clinical limits is left out, and the other three remain. Treated people count as high risk if `my_markers` names the column with the medicine. `All replicates contained NAs` points to a score that is `NA` for a whole group.
 
 ## Limits
 
 - The package recommends no list of biomarkers. It gives five questions for a methods section.
 - Not covered: grade of membership models, latent variables, growth of the load over a life, genetics, and methods for missing values. Answer briefly and name the follow-up topic, if the package has one.
 - The open points of the package name the articles that were read in part or not at all.
-- The gradient of a count along income: the primers on the concentration index (divide the count by the number of biomarkers) and on the slope index (linear model).
+- The gradient of a count along income: divide it by the number of biomarkers, then use the primer on the concentration index or on the slope index (linear model).
 - For questions on own values, refer to a doctor.

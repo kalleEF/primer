@@ -688,7 +688,7 @@
     },
     {
       "id": "C55",
-      "text": "With few or unequal clusters, the jackknife is usually more reliable: leave out one cluster after the other, estimate again each time, and take the standard error from the scatter. The wild cluster bootstrap is another way. With very few treated clusters, the jackknife still finds too much certainty, and the bootstrap almost never a difference. Very few untreated ones are as bad if clusters are treated as a whole. In a panel, this means effects for years and one start for all (own simulation).",
+      "text": "With few or unequal clusters, the jackknife is usually more reliable: leave out one cluster after the other, estimate again each time, and take the standard error from the scatter. The wild cluster bootstrap is another way. With very few treated clusters, the jackknife still finds too much certainty, and the bootstrap almost never a difference. Very few untreated ones are as bad if each cluster is treated or untreated as a whole.",
       "kind": "fact",
       "support": [
         {
@@ -715,6 +715,20 @@
       ],
       "basis": "full_text",
       "checked": "2026-12-26"
+    },
+    {
+      "id": "C57",
+      "kind": "number",
+      "text": "If a policy starts in 14 of 16 regions in the same year and the model has effects for years, the interval of the jackknife misses a true zero in 13 of 100 simulated studies, in place of 5. With a policy in 2 regions, it is 13 as well, and with 8 regions 4.",
+      "support": [
+        {
+          "source": "S18",
+          "locator": "pp. 6-7, the jackknife (CV3)"
+        }
+      ],
+      "basis": "computed",
+      "note": "Own simulation with 20,000 studies, in practice/second_route.R.",
+      "checked": "2026-12-27"
     }
   ]
 }

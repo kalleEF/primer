@@ -209,7 +209,7 @@ A team studies emergency admissions for heart failure in England in 2026. The ho
 :::check
 Two teams in Germany use data of 2019. One has a survey with personal incomes and asks whether the place matters for depression. The other asks where older people will need the most support. GISD or GIMD?
 +++
-Depression: the GIMD, if the team suspects one of its further domains behind the effect (public revenue, social capital, environment or security). Otherwise the GISD, which describes the social position of the place. The methods section says what about the place could matter.
+Depression: the GIMD, if the team suspects one of its further domains behind the effect (public revenue, social capital in the sense of ties and participation, environment or security). Otherwise the GISD, which describes the social position of the place. The methods section says what about the place could matter.
 
 Support: the GIMD can fit better, as point 2 says. For data of 2019, the team asks for an edition newer than 2015. With either index, it also needs the number of older people in each area, because no score contains it.
 :::

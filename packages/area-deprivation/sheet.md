@@ -4,7 +4,7 @@ How deprived is a place, and how does health differ between more and less depriv
 
 ## You need
 
-A published index, or indicators for every area, older than the outcome (same years to describe). Each person's home area: small if it stands for the person. [The authors of the German index (GISD) prefer socioeconomic indices to explain health, and indices with more domains for care needs.]{C68}
+An index or indicators for every area, from before the outcome (same years to describe a gap). Each person's home area, a small one if the index replaces their own position. [To explain health, the authors of the GISD prefer socioeconomic indices, and for care needs those with more domains.]{C68}
 
 ## You get
 
@@ -43,7 +43,7 @@ for (d in names(domains)) {
 dt[, fifth := ceiling(5 * frank(score) / .N)]
 # A published index: start here, with its table as dt (columns area and fifth).
 # people: area as text, outcome, weight (1 if none). Blocks for the interval are
-# districts, elsewhere the areas. Fifths 1 and 5 need at least 10 blocks each
+# districts (not Germany? block = area). Fifths 1 and 5 need 10 or more blocks
 people[dt, on = "area", `:=`(fifth = i.fifth, block = substr(area, 1, 5))]
 people[, .(blocks = uniqueN(block), people = .N,
   outcome = weighted.mean(outcome, weight)), keyby = fifth]

@@ -8,7 +8,7 @@ people <- fread("data/adults.csv")
 dt <- people[, .(
   group = cut(income_ratio, c(0, 1.3, 3.5, Inf), right = FALSE,
     labels = c("low", "middle", "high")),
-  weight = sample_weight, age_group = cut(age, c(20, 40, 60, Inf), right = FALSE),
+  weight = sample_weight, ages = cut(age, c(20, 40, 60, Inf), right = FALSE),
   stratum, area = cluster, crp, pulse = heart_rate, low_hdl = -hdl, waist_height, hba1c
 )]
 
@@ -27,7 +27,7 @@ systems_by_hand <- points[, "crp"] + points[, "pulse"] + rowMeans(points[, 3:5])
 
 # Weights that give every group the ages of all people, from the full weights w
 same_ages <- function(w) {
-  w / ave(w, dt$group, dt$age_group, FUN = sum) * ave(w, dt$age_group, FUN = sum)
+  w / ave(w, dt$group, dt$ages, FUN = sum) * ave(w, dt$ages, FUN = sum)
 }
 gap_by_hand <- function(w) {
   s <- same_ages(w)

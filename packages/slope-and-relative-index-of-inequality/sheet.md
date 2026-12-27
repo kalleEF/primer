@@ -32,17 +32,17 @@ $$x_j = \text{share of people in front} + \tfrac{1}{2}\,p_j \qquad \text{SII} = 
 
 ```r
 # dt: people, nothing missing. outcome: 0/1. group: factor, top level first (for
-# income: factor(-income)). weight: 1 if none. year: 1 if there is only one
-library(data.table); library(survey)  # no clusters: ids = ~1, delete strata
+# income: factor(-income)). If none: weight 1, stratum 1, cluster .I, year 1
+library(data.table); library(survey)
 stopifnot(is.factor(dt$group), dt$outcome %in% 0:1, !anyNA(dt))
-groups <- dt[, .(size = sum(as.numeric(weight)),
+groups <- dt[, .(n = sum(as.numeric(weight)),
   value = weighted.mean(outcome, weight)), keyby = .(year, group)]
-groups[, rank := (cumsum(size) - size / 2) / sum(size), by = year]
+groups[, p := n / sum(n), by = year][, rank := cumsum(p) - p / 2, by = year]
 dt[groups, on = c("year", "group"), rank := i.rank]; groups
 design <- svydesign(ids = ~cluster, strata = ~paste(year, stratum), nest = TRUE,
   weights = ~weight, data = dt)  # same places in both years: strata = ~stratum
 one <- subset(design, year == max(year)); dof <- degf(one) - 1  # one year
-fit <- list(line = svyglm(outcome ~ rank, one),  # + age in each: skip ends
+fit <- list(line = svyglm(outcome ~ rank, one),  # + age in all four: skip ends
   log = svyglm(outcome ~ rank, one, family = quasipoisson()),
   logistic = svyglm(outcome ~ rank, one, family = quasibinomial()))
 100 * c(SII = coef(fit$line)[["rank"]], confint(fit$line)["rank", ])
@@ -53,8 +53,8 @@ if (!is.null(both)) print(100 * tail(cbind(coef(both), confint(both)), 1))
 (ends <- lapply(fit, predict, type = "response", vcov = TRUE,
   data.frame(rank = 0:1, row.names = c("top", "bottom"))))
 result <- function(x) c(coef(x), confint(x, df = dof))
-100 * result(svycontrast(ends$logistic, quote(bottom - top)))  # SII
-exp(result(svycontrast(ends$logistic, quote(log(bottom / top)))))  # RII
+100 * result(svycontrast(ends$logistic, list(SII = quote(bottom - top))))
+exp(result(svycontrast(ends$logistic, list(RII = quote(log(bottom / top))))))
 ```
 
 ## Reading the result

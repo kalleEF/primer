@@ -4,7 +4,7 @@ Do groups of people differ in the traces that long strain leaves in several syst
 
 ## You need
 
-Biomarkers from more than one system, the groups, age, medicines, and the design of the survey (weights, strata, areas). [Johnson and colleagues ask for a marker of the central stress axis]{C23}, a primary mediator such as cortisol.
+Biomarkers from more than one system, the groups, age, medicines, and the design of the survey (weights, strata, areas). [Johnson and colleagues ask for a marker of the HPA axis (central stress axis)]{C23}, such as cortisol.
 
 ## You get
 
@@ -12,7 +12,7 @@ A score per person, from 0 to the number of biomarkers, and a mean per group wit
 
 ## Another method
 
-Single biomarkers for one system. For the gradient of a count: concentration index (divide by the number of biomarkers) or linear model of the slope index (skip the 0/1 check). [For deaths, biological age can do better.]{C79}
+Single biomarkers for one system. For the gradient of a count, divide it by the number of biomarkers, then take the concentration index or the linear model of the slope index (skip the 0/1 check).
 
 ## Formula
 
@@ -29,14 +29,14 @@ $S_i$ is the score of person $i$, and $k$ the number of biomarkers. $h_{ij}$ is 
 ## In R
 
 ```r
-# dt: data.table, one row per person, gaps NA: weight, area, stratum, age_group,
-# group (factor in the order to compare), biomarkers. High means risk: use -hdl
+# dt: data.table, a row per person, missing as NA. Columns: weight, area, ages
+# (age group), stratum, group (factor, in its order), biomarkers (high = risk)
 library(survey)
 systems <- c(crp = "immune", pulse = "heart", low_hdl = "metabolism",
-  waist_height = "metabolism", hba1c = "metabolism")  # single: systems["crp"]
-dt <- droplevels(na.omit(dt))[, score := 0]
-stopifnot(names(systems) %in% names(dt), is.factor(dt$group),
-  "A group has nobody of some age" = table(dt$group, dt$age_group) > 0)
+  waist_height = "metabolism", hba1c = "metabolism")  # one alone: add ["crp"]
+dt <- droplevels(na.omit(dt, c("group", "ages", names(systems))))[, score := 0]
+stopifnot("group has to be a factor" = is.factor(dt$group),
+  "A group has nobody of some age" = table(dt$group, dt$ages) > 0)
 # from: the first value beyond three quarters of the people. Clinical limits:
 # c(crp = 3, pulse = 90, low_hdl = -39.99, waist_height = 0.6, hba1c = 6.5)[[m]]
 for (m in names(systems)) {
@@ -44,8 +44,8 @@ for (m in names(systems)) {
   dt[dt[[m]] >= from, score := score + 1]
 }  # equal weight for each system: score + 1 / sum(systems == systems[[m]])
 equal_ages <- function(w, data) {  # mean of each group at equal ages
-  n <- xtabs(w ~ group + age_group, data)
-  m <- (xtabs(w * score ~ group + age_group, data) / n) %*% colSums(n) / sum(n)
+  n <- xtabs(w ~ group + ages, data)
+  m <- (xtabs(w * score ~ group + ages, data) / n) %*% colSums(n) / sum(n)
   c(m[, 1], first_minus_last = m[1] - m[length(m)])
 }
 sets <- as.svrepdesign(svydesign(~area, strata = ~stratum, weights = ~weight,
@@ -57,7 +57,7 @@ cbind(mean = coef(result), confint(result, df = degf(sets)))
 
 ## Reading the result
 
-Compare only groups with the same cut-offs. [With quartiles of its own, each sample has a mean of about a quarter of the number of biomarkers, whatever its health.]{C18} [Scores rise with age]{C30}, so compare at equal age. If they rise evenly, the points per year of age turn a difference into years. [In one Scottish study, a gap of 0.59 points at equal age and a rise of 0.051 per year make 11.6 years]{C30}, 8 to 16 by the interval.
+Compare only groups with the same cut-offs. [With quartiles of its own, each sample has a mean of about a quarter of the number of biomarkers, whatever its health.]{C18} [Scores rise with age]{C30}, so compare at equal age. If they rise evenly, the points per year of age turn a difference into years. [In one Scottish study, a gap of 0.59 points (0.39 to 0.80) between two levels of education at equal age and a rise of 0.051 per year make 11.6 years]{C30} (8 to 16).
 
 ## Typical mistakes
 

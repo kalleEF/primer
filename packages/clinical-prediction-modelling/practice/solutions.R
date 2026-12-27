@@ -58,8 +58,7 @@ c_small + c(-1.96, 1.96) * sqrt(concordance(died ~ small_risk, data = everything
 confint.default(small_spread)[2, ]
 
 # Predicted and observed risk (per cent) in ten groups, from the lowest to the highest risks
-everything[, small_tenth := cut(rank(small_risk, ties.method = "first"), breaks = 10,
-  labels = FALSE)]
+everything[, small_tenth := cut(rank(small_risk), breaks = 10, labels = FALSE)]
 everything[, .(predicted = 100 * mean(small_risk), observed = 100 * mean(died)),
   keyby = small_tenth][c(1, 10)]
 

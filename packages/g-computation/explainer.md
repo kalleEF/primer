@@ -14,7 +14,7 @@ The nurses went to people in poor health first. So the table also shows health:
 Skip this section if you can say what the average effect of a programme means in terms of two worlds with the same people.
 :::
 
-In both rows, the visited do better. Over all rows, they do worse, because most of them were in poor health. The simple comparison mixes the visits with the health of the people who got them. This is confounding.
+With good and with poor health, the visited do better. Over all 1,000 people, they do worse, because most of them were in poor health. The simple comparison mixes the visits with the health of the people who got them. This is confounding.
 
 Do the visits work? [Think of two worlds with the same 1,000 people: in one, everyone is visited, in the other, nobody is. The difference between the two is the average effect of the visits.]{C1} Each person lives in only one of them. G-computation uses a model to describe both.
 

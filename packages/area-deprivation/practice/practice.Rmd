@@ -501,6 +501,11 @@ colSums(is.na(own))
 own <- na.omit(own)
 own <- own[weight > 0]
 
+# Does a large city stand at one end of the score, as in a table of one region? Run the script a
+# second time without it, and report both results. The second one describes the other districts
+# only. For Munich:
+# own <- own[block != "09162"]
+
 # ---- 3. Both distances with intervals: this part and the next one run as they are ----
 
 # Mean of the outcome in each fifth, with the number of rows and districts behind it
@@ -516,7 +521,8 @@ design <- svydesign(ids = ~block, weights = ~weight, data = own)
 # Distance 1: along a straight line, from the lowest to the highest score in your table. With all
 # districts, these are 0 and 1, as in Hoebel and colleagues (2025), whose article mentions no
 # weights. The table of one region covers less, and nobody knows how the line goes on outside it.
-# There, the interval can be too narrow, above all if a large city stands at one end of the score.
+# For one region, the interval can also be too narrow, above all if a large city stands at one end
+# of the score.
 line <- svyglm(outcome ~ score, design = design)
 covered <- diff(range(own$score))
 c(lowest_score = min(own$score), highest_score = max(own$score))
@@ -548,4 +554,4 @@ plot(by_district$score, by_district$mean, col = "grey40",
 abline(coef(line), lwd = 2)
 ```
 
-Both distances compare people by where they live. The intervals treat each district as one block, because its people resemble each other (cluster-robust intervals). With few districts in a group, an interval only looks precise: in a simulation (`second_route.R`), it contained the true gap in 92 of 100 tables with ten districts in the smaller group, and in 17 with one. So the script leaves the gap out if an outer fifth has fewer than ten, as in one federal state. There, the interval of the line can be too narrow as well, above all if a large city stands at one end of the score (Bavaria with Munich: 72 of 100). Then repeat it without this city.
+Both distances compare people by where they live. The intervals treat each district as one block, because its people resemble each other (cluster-robust intervals). With few districts in a group, an interval is too narrow: in a simulation (`second_route.R`), it contained the true gap in 92 of 100 tables with ten districts in the smaller group, and in 17 with one, in place of 95. So the script leaves the gap out if an outer fifth has fewer than ten. In one federal state, the interval of the line can also be too narrow, above all if a large city stands at one end of the score (Bavaria with Munich: 72 of 100). Then repeat it without this city.

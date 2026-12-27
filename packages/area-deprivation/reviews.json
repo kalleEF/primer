@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "db6f9343f1d19d7102dfd52cbc7ecf1980dbb5ed5b87194243f780a3c81e84b0",
-      "approach": "I read changes.diff and every changed passage in its place (14 files, 175 new lines). I ran the practice from top to bottom with the solutions (17 steps, all 9 checks of tasks.json met), second_route.R with its simulation, and the script for own data as delivered, with invented surveys from Bavaria, North Rhine-Westphalia, Saarland and Bremen, and with an invented file of municipalities in which first zeros are lost and the outcome is written as yes and no. I ran the lines of the cheat sheet with their test and with invented municipalities of Bavaria. To judge the serious finding, I simulated how often the intervals of the gap and of the line contain the truth, for 13 federal states and for the whole country. I recalculated the numbers in the changed texts and ran the model of the toy example in node. I solved the changed questions Q6, Q10 and Q16; the diff shows the answers of the last two, so only Q6 was a blind test. I decided on all 16 earlier findings. As instructed, I opened no browser and no web page, so I have not seen how the app draws the new table in the explanation of a task.",
-      "verdict": "All 16 earlier findings are settled, the serious one included: with fewer than ten districts in an outer fifth, the script leaves the gap out and says why, and its numbers (92 and 17 of 100) come out of second_route.R and of my own simulation. The four steps now have the same names in the explainer, the practice and the cheat sheet, and the step on infections is split and starts with a question. Five small points are new. The two that matter most concern the same subject: the cheat sheet asks for ten areas where ten districts are needed, and the interval of the line is too narrow in some single states as well, for example in Bavaria. I approve the package.",
+      "content": "225f0b10fee69191253fee4c2dd2b4ebb737fb2e19c64bb8771109fdfd230231",
+      "approach": "I read changes.diff (6 files) and every changed passage in its place, with the whole explainer, practice text, cheat sheet and tutor briefing around it. In a copy I ran the 13 worked steps, the 4 solutions, the script for own data as delivered, and second_route.R with both simulations. I ran the script for own data twice more with the districts of Bavaria, with and without the city of Munich, and checked how often its interval of the line contains the truth with 1,500 invented outcomes per case. The lines of the cheat sheet ran with their test, and their second half with two invented surveys, one with codes of Bavarian municipalities and one with codes of English neighbourhoods. I recalculated the new numbers on the infections, searched the other parts for places that the changes should have reached, and decided on the five earlier findings.",
+      "verdict": "The package can be used: all five earlier findings are solved, and I found every changed number in my own output. The part on data from a single federal state is now honest about both intervals, and the explanation of the two waves says when a ratio stays the same. I found five small problems and no serious one. The most useful repair is the comment on blocks on the cheat sheet, because the line below it does not do what the comment says for areas outside Germany. For the reviewer of the content: C17 says nothing about political engagement, which the table now gives as the example of social capital, and C89 does not say 'in the first waves', as tutor.md does.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "db6f9343f1d19d7102dfd52cbc7ecf1980dbb5ed5b87194243f780a3c81e84b0",
-      "approach": "I read the 56 changed passages in 14 files in their place, with the text around them, and compared them with the other parts and with the three neighbours. I answered the changed quiz questions before I looked at the key. In a copy, I ran the 13 worked steps, the four solutions, the second route with its new simulation, and the lines of the sheet with their test and with invented municipalities. I ran the script for own data 20 times: as delivered, with the table of each of the 16 federal states, with 20,000 invented people whose answers are yes and no (without and with the new line), and with codes of municipalities. Two simulations of my own tested the interval of the line in single states and the rule of ten on the sheet. I ran the model of the toy example outside the page and did not open the page in a browser. I recalculated all changed numbers and decided on the 19 earlier findings.",
-      "verdict": "The serious problem is solved: the script no longer prints an interval for the gap in any of the 16 federal states, it shows the number of districts, and the text says why few districts make an interval too narrow. All 18 smaller findings are settled as well, and the three ratings below 3 rise to 3. Three small points are new: the interval of the remaining line can be too narrow in some states, the rule of ten on the sheet counts areas and not districts, and one sentence on ratios is too general. None of them blocks a goal, so I approve this version. For the reviewer 'method': the words 'ties and participation' for the domain social capital of the GIMD have no statement behind them in claims.json.",
+      "content": "225f0b10fee69191253fee4c2dd2b4ebb737fb2e19c64bb8771109fdfd230231",
+      "approach": "I read changes.diff and every changed passage in its place, in six files. I ran second_route.R, sheet_test.R, the practice with all solutions, and the script for own data three times: as it stands, for Bavaria, and for Bavaria without Munich. I ran the lines of the sheet with three kinds of area codes: districts, municipalities and codes as in England. I repeated the new simulation with svyglm(), the function that the script uses, with 1,000 tables for Bavaria with and without Munich and 400 for Germany. I recalculated the factors behind the changed explanation and compared the changed numbers and rules with quiz, tutor and the neighbouring sheets. The three earlier findings are settled. There are four new findings, all minor.",
+      "verdict": "Approved. All changed numbers are right, the three earlier points are solved, and the new caution about the line holds in my own simulation. The four new findings are minor and concern the shortened cheat sheet and the paragraph after the script for own data. The most useful repair is on the sheet, where the comment on blocks no longer says what to write for countries other than Germany. For the role that checks sources: the statement C17 behind the table in #indices does not say what social capital contains, while the table now names political engagement.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "db6f9343f1d19d7102dfd52cbc7ecf1980dbb5ed5b87194243f780a3c81e84b0",
-      "approach": "I read all 56 changed passages in the 14 files of changes.diff in their place, with the text around them, and worked in a copy under /tmp/review_m2 (R 4.3.3, data.table 1.18.6.1, survey 4.5). I ran the practice with its solutions in one empty session and knitted it (no error, no warning), compared the nine checks of tasks.json, and ran second_route.R and sheet_test.R. The script for own data ran 29 times: as delivered, after the practice, for all 16 states, and in 11 variants that its comments name (another year, municipalities with their own and with district scores, codes cut to five digits, lost zeros, no weights, yes and no, the codes -1 and 99, an invented English file). The lines of the cheat sheet ran 14 times, among them with municipalities, English codes and defective input. I recalculated the gaps, ratios, growth factors and the example of the sheet with base R code of my own, the infections from the raw file of the Robert Koch Institute, and simulated how often the intervals are right. I answered the 13 closed questions of the quiz before I opened the key, ran toy.R, and checked the task of the toy example with its own model in Node. I compared C29, C44, C79, C85, C88, C89 and C90 and the changed links with the texts in sources/. For C13, C23, C28, C55, C78 and C79, these are the notes of the author on S5 to S7 and S20, which name the place. Apart from them and the README files, I have read no notes of the author. Six web searches returned titles and addresses only, so no judgement rests on them. I opened no web page, no folder of another reviewer and no earlier round.",
-      "verdict": "I approve this version. The changes solve 13 of the 14 open findings, C79 agrees with the paragraphs of the technical report that the author's notes name, and every changed number and every changed line of code holds in my own runs. One remainder of F358 (tutor.md) and six new minor findings are open. The two on intervals from few districts matter most: the cheat sheet counts areas where the interval rests on districts, and the line in the script for own data gets an interval without the caution that the text gives for the gap. For the reviewer of the teaching: the rubric of Q14 now asks for two different reasons, and the tutor's question on two schools in the same district leads back to the first one only.",
+      "content": "225f0b10fee69191253fee4c2dd2b4ebb737fb2e19c64bb8771109fdfd230231",
+      "approach": "I read changes.diff (6 changed files) and every changed passage in its place. I ran second_route.R, the whole practice with the four solutions, the script for own data with five tables (Germany, Bavaria with and without Munich, Saxony, Mecklenburg-Vorpommern), and the lines of the cheat sheet with their test and in seven further runs. With code of my own, I recalculated the table on both waves and repeated the new simulation with 20,000 draws for each of the 13 states that have more than three districts. I compared the changed statements with the texts of S3 and S23 and with their entries in claims.json. I opened no page. I decided on the 7 earlier findings and wrote 2 new ones, both minor.",
+      "verdict": "The changes solve all 7 open findings. Every changed number comes out in my own calculation, and the new caution on the interval of the line names the right condition: a large city matters at one end of the score (Munich, Dresden) and not near its mean (Leipzig). I found no error in statements, numbers or code, so I approve this version. Two half sentences would still help the learner: what a second result without the large city describes, and what has to be changed in the sheet for data from outside Germany.",
       "approved": true
     }
   ],
@@ -33,7 +33,7 @@
       "artifact": "explainer",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The five invented districts can be followed line by line, from 0.467 for the big city to 0.900 for the port city, and the bars of the English fifths give 47.9 / 115.1 = 42 per cent. The sentence on vocational training in the east can now be read once and says what follows from it, and means-tested benefits, cap, reliable indicators and social capital are explained where they stand. The new paragraph on rankings states both directions. Two phrases still need a second reading: what the ranks 500 and 1,000 'tell' in a skip note, and the place of 'only' in the sentence on benefits."
+      "reason": "The five invented districts can be followed line by line, from 0.467 for the big city to 0.900 for the port city, and the bars of the English fifths give 47.9 / 115.1 = 42 per cent. Both phrases that needed a second reading are repaired: the skip note asks what the ranks 500 and 1,000 tell about two areas, and 'only' now stands in front of the people who receive the benefits. Means-tested benefits, cap and reliable indicators are explained where they stand. Missing for a 4: social capital has lost its short explanation and has only an example now, although the answer to the last check names it as a possible reason behind depression."
     },
     {
       "artifact": "toy",
@@ -57,13 +57,13 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The change that was necessary has been made. With fewer than ten districts in an outer fifth, the script leaves the gap out and says so, and the text gives the number and the reason; I tested this with four federal states and with municipalities. The four steps are those that I was asked to recall, and the explanation of the two waves says what an interval that touches zero means. Weaker: nothing warns me that the interval of the line, which is left for a single state, can be too narrow as well, and one sentence claims that a ratio does not depend on the level."
+      "reason": "Both weak places of the last round are repaired. For the table of a single state, the text, the comment and the tutor now say that the interval of the line can be too narrow as well, with the reason and a number that I could reproduce. The explanation of the two waves gives the condition under which a ratio stays the same. The numbers in the text are those on the screen, with one decimal. Missing for a 4: the new advice to repeat the line without the large city ends before the question which result I report, and 'There' in the comment on the line can point to the wrong place."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Read as if after three months, the page lets me build an index or start with a published one: the lines say what the table is called, where the weights go and how the blocks are formed, and the German index is named at its first mention. The four steps match the explainer. One comment asks for ten areas in each outer fifth, although the interval needs ten districts, which matters for municipalities."
+      "reason": "Read as if after three months, the page lets me build an index or start with a published one, and the four steps match the explainer. The lines now count the blocks on which the interval rests, so for German municipalities the rule of ten warns me at the right moment. The sentence for a paper says which fifth was used in the repetition. Missing for a 4: outside Germany, the line for the blocks does not do what the comment says, and two half sentences in 'You need' ask for the explainer."
     },
     {
       "artifact": "explainer",
@@ -159,7 +159,7 @@
       "artifact": "practice",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The practice goes from worked steps to two tasks with blanks, then to a worked step on the gap, now in two parts, a task that repeats it with another outcome, and a last task with a plan and no template. All numbers of these steps agree with my run. Each step starts from a question and explains its result before the next one. The four steps from memory now meet the list that the explainer teaches. Missing for a 4: the ratio with its interval, on which the explanation of 'Has the gap changed?' builds its argument, is calculated only in the last lines of the solution, with a model that no step introduces."
+      "reason": "The practice goes from worked steps to two tasks with blanks, then to a worked step on the gap in two parts, a task that repeats it with another outcome, and a last task with a plan and no template. All numbers of these steps agree with my run, also those that now have a decimal. Each step starts from a question and explains its result before the next one. The explanation of 'Has the gap changed?' now says why the ratio has moved, with a case in which it would not: nine times as many infections in every district. The four steps from memory meet the list that the explainer teaches. Missing for a 4: the ratio with its interval, on which this explanation rests in part, is calculated only in the last lines of the solution, with a model that no step introduces."
     },
     {
       "artifact": "explainer",
@@ -218,20 +218,20 @@
     {
       "artifact": "practice",
       "criterion": "coherence",
-      "rating": 3,
-      "reason": "The passages that did not fit are now joined to the rest. The four steps are those of explainer and sheet. #gap says why both waves use the fifths of 2022 and that an explanation would take an index from before, as #choosing asks, and the script repeats the rule at the year. Ninefold, eightfold and tenfold are right, and the interval keeps the meaning that #gap gives it. Objects, columns and expected values agree with my run and the second route. Missing for a 4: the sentence that a ratio does not depend on the level disagrees with the neighbour on the slope index (finding)."
+      "rating": 4,
+      "reason": "The four steps are those of explainer and sheet. #gap says why both waves use the fifths of 2022 and that an explanation would take an index from before, as #choosing asks, and the script repeats the rule at the year. The sentence that disagreed with the neighbour on the slope index is gone: a ratio stays the same if every district changes by the same factor, which fits Q12 and that sheet. Ninefold, eightfold and tenfold are right (9.0, 8.0 and 10.1). Output, text and table show the same decimals (243.5, 214.1, −29.4). The rule of ten districts is the same in text, script, sheet and tutor, and 92, 17 and 72 of 100 come out in second_route.R. Objects, columns and expected values agree with my run and the second route. I looked for a number or a rule that another part contradicts and found none."
     },
     {
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "The four places of the last round are solved: 'You need' names indicators, the domain is called employment, the model text says confidence interval, and the lines take weights. The steps are those of the explainer, and 'Another method' leads to both neighbours with the right direction. The lines ran and agree with the calculation in base R. Missing for a 4: the rule of ten counts areas, while the interval rests on districts (finding)."
+      "reason": "The steps are those of the explainer, the domain is called employment, and 'Another method' leads to both neighbours with the right direction. The point of the last round is solved: the table counts blocks, the rule of ten names them, and both agree with the script of the practice. The model text says what was repeated, the analysis with the fifth of the home district. The lines ran, agree with the calculation in base R, and form the right blocks for municipalities with eight digits. Missing for a 4: for England, the script of the practice takes each neighbourhood as a block, while the line of the sheet cuts the code after five characters (finding)."
     },
     {
       "artifact": "explainer",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "The sentence on small areas now has one reading, a cap is explained as an upper limit, and the means-tested benefits in half a sentence. The figures have text alternatives with the message and the numbers, and labels stand at the marks. People are named precisely ('people living in the most deprived fifth of districts'). Missing for a 4: the skip notes, which come first in a section, have grown to 42 words in #reading and 39 in #people, each in a single sentence."
+      "reason": "The sentence on small areas has one reading, a cap is explained as an upper limit, and the sentence on means-tested benefits now has one reading as well. Social capital comes with an example. The figures have text alternatives with the message and the numbers, and labels stand at the marks. People are named precisely ('people living in the most deprived fifth of districts'). Missing for a 4: the skip notes, which come first in a section, have 45 words in #reading and 39 in #people, each in a single sentence."
     },
     {
       "artifact": "toy",
@@ -255,7 +255,7 @@
       "artifact": "practice",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "Both plots have a description, and that of the ranks gives the message. East and West differ in shape and in brightness. The explanation of 'Has the gap changed?' now has a table with one row per wave, so the turn from 2.5 to −29 is visible at a glance. Missing for a 4: two sentences below this table leave out their verb ('The change of the gap does not', 'The ratio does not'), which is hard to follow for readers whose first language is another one."
+      "reason": "Both plots have a description, and that of the ranks gives the message. East and West differ in shape and in brightness. The explanation of 'Has the gap changed?' has a table with one row per wave, so the turn from 2.5 to −29.4 is visible at a glance, and one of the two sentences without a verb below it is gone. Missing for a 4: the paragraph after the script for own data gives 92, 17 and 72 of 100 and does not say that 95 would be right (finding)."
     },
     {
       "artifact": "quiz",
@@ -285,7 +285,7 @@
       "artifact": "package",
       "criterion": "transfer",
       "rating": 3,
-      "reason": "There is much for the learner's own work: four points for the choice, a list for the report that now contains the gap, its interval and its distance, two model texts, four questions for the reports of others, and a script that also reads other years, municipalities and English data. The serious problem of the last round is solved: in my 16 runs with one federal state each, the script gave no interval for the gap. It showed the number of districts and said why, or stopped with a message in the three city states. Yes and no, weights and municipalities work. Missing for a 4: the interval of the line, which is all that is left for one state, can be too narrow as well (finding)."
+      "reason": "There is much for the learner's own work: four points for the choice, a list for the report that contains the gap, its interval and its distance, two model texts, four questions for the reports of others, and a script that also reads other years, municipalities and English data. The point of the last round is solved: text, script and tutor say that the interval of the line can be too narrow in one federal state. I ran the script for Bavaria: it leaves the gap out, says why, and gives the line. Missing for a 4: the text advises to repeat the line without the large city, and the script has no line for this step, although it can change the conclusion (finding)."
     },
     {
       "artifact": "package",
@@ -297,13 +297,13 @@
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 3,
-      "reason": "I could teach the package with this file. The entry on own data now lets the tutor ask for the number of districts in the outer fifths first and says that few districts make an interval too narrow, and the entry on indicators that move together marks which view is the package's own. Its numbers agree with my runs. Missing for a 4: one line on study A is all that prepares the tutor for the question how the index is related to the primers on the slope and the concentration index, and the direction of the rankings is not mentioned."
+      "reason": "I could teach the package with this file. The entry on own data lets the tutor ask for the number of districts in the outer fifths first and now extends the caution to the line. The entry on infections says to which waves the undetected cases belong and what would follow for spring 2022, as the practice does. The hint on schools now meets the second reason in the rubric of Q14. The changed numbers agree with my runs. Missing for a 4: one line on study A is all that prepares the tutor for the question how the index is related to the primers on the slope and the concentration index, and the direction of the rankings is not mentioned."
     },
     {
       "artifact": "explainer",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The changed sentences are right. The GISD rises with deprivation, as the rank in the sheet on the slope index does (0 top, 1 bottom), and 1 − score puts the worst off first, as the concentration index needs. Vocational training as a value with two meanings follows from C51, adding up in two rounds from C15, and the reliability of the indicators from C55. Point 2 of the box on the English index (C79), which stood outside the judgement before, agrees with paragraphs 3.4.1 to 3.4.4 of S5 in the author's notes. The earlier round recalculated every number and formula, and none of them has changed."
+      "reason": "The changed sentences are right. Means-tested benefits go to people with a low income and little savings, now said in the active voice, and the note for skipping names what the ranks 500 and 1,000 belong to. The weights of the GIMD in the table still add up to 100 per cent. The sentences of the last rounds stay right as well: the GISD rises with deprivation, as the rank in the sheet on the slope index does, and 1 − score puts the worst off first, as the concentration index needs. The numbers that I calculated again agree: 0.467, 0.733, 0.42, 15.6 and 42 per cent. The earlier rounds recalculated every other number and formula, and none of them has changed."
     },
     {
       "artifact": "toy",
@@ -327,25 +327,25 @@
       "artifact": "practice",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The error of the last round is corrected: infections rose about ninefold (factor 8.96), eightfold in the most (8.05) and tenfold in the least deprived fifth (10.11). Every number in the new table comes out with base R code of my own: 2.5 (0.0 to 5.0), −29 (−40 to −19), 1.10 (1.00 to 1.22), 0.88 (0.84 to 0.92), and −32 (−43 to −21) for the change. The simulation gives 92 and 17 per cent in my version as well, and the nine checks of tasks.json return their expected values. The earlier round recalculated the unchanged numbers from the raw files."
+      "reason": "Text and table now show one decimal, so the learner can subtract: 214.1 − 243.5 = −29.4 (−39.6 to −19.3). Every number in the table comes out with base R code of my own, as do the factors 8.95, 8.05 and 10.11 and the change of −32 (−43 to −21). The new sentence on the ratio is right, because nine times as many infections everywhere would leave 1.10 as it is. The simulations give 17 and 92 per cent for the gap and 72 for the line in Bavaria, and my own version gives 17, 92 and 71.5. The nine checks of tasks.json return their expected values. The earlier round recalculated the unchanged numbers from the raw files."
     },
     {
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The formula, the four steps and the lines give the scores and fifths of my own calculation, and with weights a gap of 3.994 with the standard error 0.2556 (3.49 to 4.50). The second row is the difference, as the comment says. The directions for the slope index and the concentration index agree with both neighbouring sheets, and the sentences on ranks, on 0.6 and 0.3, on the distance and on the yearly rescaling are right."
+      "reason": "The formula, the four steps and the lines give the scores and fifths of the test in base R, and with weights a gap of 3.994 with the standard error 0.2556 (3.49 to 4.50). The second row is the difference, as the comment says. The shortened entries under 'You need' keep the meaning of the explainer: older data to explain an outcome, the same years to describe it, and a small area if it stands for the person. The directions for the slope index and the concentration index agree with both neighbouring sheets, and the sentences on ranks, on 0.6 and 0.3, on the distance and on the yearly rescaling are right."
     },
     {
       "artifact": "package",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The fourth goal names what the practice and the quiz ask for, the 75 minutes stand in the practice as well, and the reason for the summary measures names both released primers. In tutor.md, the entry on indicators that move together gives S2 correctly and marks the other view as the package's own, and the changed entry on own data agrees with the script. The earlier round recalculated the other numbers of tutor.md and the open points, and they have not changed."
+      "reason": "In tutor.md, all five changed entries are right. Undetected infections are tied to the first waves, with a condition for spring 2022, and the direction (a smaller gap in all infections) follows. The question on schools leads to a reason that the rubric accepts. The entry on own data agrees with the script, and its statement that intervals from few districts are too narrow on average holds in my simulation. The other entries, the goals, the minutes and the open points have not changed since the earlier rounds."
     },
     {
       "artifact": "explainer",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "Both reasons for the lower rating are gone. C29 names the borders of the areas and has S23 as a source, whose paragraph on the ecological design calls them statistically arbitrary and names the problem (MAUP). C79 agrees with the author's notes on S5, 3.4.1 to 3.4.4. The other changed sentences keep to C38, C51, C55 and C15. C13, C28, C78 and the sentence from C55 rest on notes of the author that name the place. One word of a gloss has no passage, 'ties' for social capital in the GIMD (finding). It explains a term and misreports no source."
+      "reason": "The one gloss without a passage is gone: political engagement stands in S3, 4.2, among the further factors of indices such as the GIMD, and C17 names this section. C29 names the borders of the areas and has S23 as a source, whose paragraph on the ecological design calls them statistically arbitrary and names the problem (MAUP). C79 agrees with the author's notes on S5, 3.4.1 to 3.4.4. The other sentences keep to C38, C51, C55 and C15. C13, C28, C78 and the sentence from C55 rest on notes of the author that name the place."
     },
     {
       "artifact": "toy",
@@ -375,7 +375,7 @@
       "artifact": "sheet",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The twelve links are in place, and each changed passage says what its statement says: C68 on the two kinds of indices (S3, 4.2), C29 on the differences that areas hide (S2 and S3, 4.2), C22 on the yearly rescaling and C15 on the domains. The preference for purely socioeconomic indices is given as the position of the authors of the GISD."
+      "reason": "The twelve links are in place, and each changed passage says what its statement says: C68 on the two kinds of indices, where 'care needs' stands for the need for care of S3, 4.2. C29 on the differences that areas hide, C22 on the yearly rescaling and C15 on the domains have not changed. The preference for purely socioeconomic indices is given as the position of the authors of the GISD."
     },
     {
       "artifact": "explainer",
@@ -405,7 +405,7 @@
       "artifact": "practice",
       "criterion": "method_rigour",
       "rating": 3,
-      "reason": "The three gaps of the last round are closed. In regional tables, the line stays inside the scores of the table and both ends are printed: 2.39 (0.86 to 3.91) for Mecklenburg-Vorpommern in place of 20.7. The gap needs ten districts in each outer fifth, with a simulation as the reason. The ratios have their intervals, and districts are the blocks for municipalities as well. For a 4, the interval of the line needs the same caution as the gap. For the districts of a single state, it contained the true slope in 72 to 92 per cent of my draws, and the text gives its caution for the groups only."
+      "reason": "The gap of the last round is closed. The text, the comment in the script and the tutor say that the interval of the line can be too narrow in a table of one state, and they name the right condition. In my draws, it contains the true slope in 72 per cent for Bavaria and 76 for Saxony, each with a large city at the least deprived end, and in 86 to 92 for the other states. Without Munich it is 89 and without Dresden 90, while leaving out Leipzig, which lies near the mean score, does not help (72). The comparison of the outer fifths needs ten districts in each, the ratios have their intervals, and districts are the blocks for municipalities as well. For a 4, the advice to repeat the line without the city has to say what the second result describes, and that both belong in the report."
     },
     {
       "artifact": "toy",
@@ -417,13 +417,13 @@
       "artifact": "practice",
       "criterion": "code_transparency",
       "rating": 4,
-      "reason": "The practice runs in an empty session and can be knitted without an error or a warning. The script for own data runs alone, after the practice, in 16 states and in 11 further variants, and a wrong kind of code or too few districts end in a clear message. The factor 400 / 399 in second_route.R has its reason in the comment, and the route returns the limit of the practice to the last digit. New calls are explained: copy() with a reason that my test confirms, quasipoisson() with exp(), and the code of a municipality that is cut after five digits."
+      "reason": "The practice ran in an empty session from top to bottom with the four solutions and the script for own data, and gave the printed output. The new function line_contains_the_truth() uses base R only, explains each step in a comment, and needs about a second. Its standard error is the one of svyglm(). Its three results have names, and the text says in which file they stand. The factor 400 / 399 has its reason in the comment. The script for own data ends with a clear message for a wrong kind of code or too few districts, and it says so if a state leaves the line only."
     },
     {
       "artifact": "sheet",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The lines run with the author's test, with municipalities, with and without weights and with English codes, and the weights that were missing in the last round are in. A code as a number, a missing weight and a missing column end in an error. For a 4, the yardstick has to fit what the lines print: 'Outer fifths: 10 areas each' counts areas, while the interval rests on districts. In Schleswig-Holstein, 56 and 180 municipalities are 2 and 8 districts, and nothing shows it."
+      "reason": "The yardstick now fits what the lines print: the table shows the blocks, and the comment asks for at least ten in each outer fifth. The lines run with the author's test, with districts, with municipalities and with English codes, and the reader sees 5 and 12 blocks for Schleswig-Holstein. A code as a number and a missing weight end in an error. For a 4, the comment has to say what to change outside Germany. 'Elsewhere the areas' reads as if the line did this by itself, but it always cuts the code after five characters."
     },
     {
       "artifact": "package",
@@ -4017,8 +4017,7 @@
       "severity": "minor",
       "finding": "practice.Rmd, the same answer, and tutor.md, entry 'Fewer infections in deprived districts': that infections remained undetected more often among people with less education is used to explain the gap of spring 2022, and the text does not say when this was found. S23 counts the study (its reference 25) among those on the first two waves, and a search finds an article on such a survey with 'at the end of 2020' in its title (Scientific Reports, 2022). Testing changed between the waves, and Kramer and colleagues only suppose that the pattern lasted. The learner takes a finding from the other wave of this step for one from spring 2022. Solution: 'in the first two waves, infections remained undetected more often ... If this still held in spring 2022, the gap in all infections can be smaller, or point the other way', and the time in C89.",
       "resolution": "The entry in tutor.md now names the time and the condition: in the first waves, infections stayed undetected more often among people with less education, and if this held in spring 2022, the gap in all infections can be smaller.",
-      "settled": false,
-      "reply": "Solved in the practice: 'If this held in spring 2022' tells the learner that the finding comes from another time. Still missing is the second place that the finding names. In tutor.md, the entry 'Fewer infections in deprived districts' says 'Infections stayed undetected more often among people with less education' without a time or a condition, and the learner asks there about spring 2022. The words 'if this held in spring 2022' are enough."
+      "settled": true
     },
     {
       "id": "F359",
@@ -4098,7 +4097,7 @@
       "severity": "minor",
       "finding": "'In R', comment above the join: 'Outer fifths: 10 areas each'. The lines count areas, but the interval rests on districts, because the design cuts every code after the fifth digit. For municipalities, the level that the sheet itself uses under 'In a paper', the two differ. I ran the lines with an invented survey from Bavaria: fifth 5 showed 21 areas, so the rule seemed to be met, and these areas lay in 2 districts. The interval then comes without any sign of a problem, although with two blocks in the smaller group only about 65 of 100 intervals contain the truth. This is the problem of F318 at another place; it matters for regional data and hardly for data from the whole country, hence minor. The script for own data counts the right unit. Write 'each outer fifth needs at least 10 districts' and print their number: blocks = uniqueN(substr(area, 1, 5)).",
       "resolution": "The lines count blocks: districts for the interval, elsewhere the areas themselves, and the comment asks for at least 10 of them in fifths 1 and 5.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F367",
@@ -4108,7 +4107,7 @@
       "severity": "minor",
       "finding": "'Your own data', closing paragraph, and the message 'Only the line is left'. For a table of one federal state, I am led from the gap to the line and learn nothing about its interval, which can be too narrow as well. With the scores in districts.csv and outcomes without any gradient, the 95 per cent interval of the line contained the truth in 87 to 93 of 100 tables for most states, in 76 for Saxony and in 71 for Bavaria (one row per district, weighted with the residents, with the functions of the script), and in 81 for Bavaria with a survey of 3,000 people. For the whole country, it was 92. In Bavaria, the reason is one large city at an end of the score, Munich: with equal weights for the districts, the value is 94. Add one sentence, for example: 'In a single state, the interval of the line can be too narrow as well, above all if a large city stands at one end of the score. Then repeat the line with equal weights for the districts.'",
       "resolution": "The text below the script, the comment and tutor.md now say that the interval of the line can be too narrow as well, above all if a large city stands at one end of the score, and what helps: repeat the line without it. The simulation for the 400 districts stands in second_route.R: 93 of 100 intervals contain the true value for Germany, 72 for Bavaria and 89 for Bavaria without Munich.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F368",
@@ -4118,7 +4117,7 @@
       "severity": "minor",
       "finding": "tutor.md, 'Own data': 'an interval from few districts is too narrow, never too wide'. The second half is wrong for a single table. In my simulation with the setting of second_route.R (80 districts in one group, few in the other), the interval was wider than it should be in 16 of 100 tables with two districts, in 30 with five and in 35 with nine. It is too narrow on average, and one interval does not show on which side it errs. A learner who hears 'never' could take a wide interval from few districts as a safe one. Write 'is too narrow on average, and its width cannot be trusted'.",
       "resolution": "The entry says that the width of an interval from few districts cannot be trusted, and that it is too narrow on average.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F369",
@@ -4128,7 +4127,7 @@
       "severity": "minor",
       "finding": "Explanation of the task 'Has the gap changed?' in tasks.json: 'a difference depends on this level. The ratio does not'. As a general sentence, this is too strong. It holds if all infections are multiplied by the same number. The released primer on the slope index teaches that a ratio can rise when an outcome becomes rarer, and that it changes if one counts the other side of the outcome, so a learner who knows it will stop here. Say what holds: 'If every district had nine times as many infections, the difference would be nine times as large and the ratio the same.'",
       "resolution": "The explanation gives the condition: a ratio would have stayed the same if every district had nine times as many infections. They rose by different factors, so it turns round as well.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F370",
@@ -4138,7 +4137,7 @@
       "severity": "minor",
       "finding": "Two new phrases that I read twice. The skip note of 'Reading scores, ranks and fifths' asks whether I can 'say what the ranks 500 and 1,000 tell', which I understood only after the section: better 'say what the ranks 500 and 1,000 tell about two areas, and what they leave open'. In 'From places to people', the sentence 'Such benefits go to people with a low income and little savings only' lets 'only' fall on the savings: better 'Only people with a low income and little savings receive such benefits.'",
       "resolution": "The note asks what the ranks 500 and 1,000 tell about two areas, and the second sentence reads: \"Only people with a low income and little savings receive such benefits.\"",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F371",
@@ -4148,7 +4147,7 @@
       "severity": "minor",
       "finding": "practice.Rmd, #own-data: the text explains that few districts make an interval too narrow. For a table of one federal state, the script then leaves 'only the line', with its interval, from three districts upwards. So the line looks like the safe way out. I simulated surveys of 5,000 people in single states with a known slope (300 surveys each). The interval of the line contained the true slope in 79 of 100 surveys for Bavaria and in 77 for Saxony, compared with 88 to 93 for Thuringia, Saarland, Lower Saxony, North Rhine-Westphalia and the whole of Germany. In both states, one large city lies near an end of the score and decides much of the slope: Munich and Dresden hold 42 and 58 per cent of the weighted spread of the score there. These results are far closer to 95 than those of the intervals that the script now leaves out, so the point is minor. Add a sentence such as: 'The interval of the line is a little too narrow as well if the table has few districts, or if one large city lies at an end of the score. Look at the plot, and repeat the line without this city.'",
       "resolution": "Solved as for F367.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F372",
@@ -4158,7 +4157,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'In R': the comment 'Outer fifths: 10 areas each' and the column areas count areas, while the interval now rests on districts, the first five digits of the code. With municipalities, the level that the sheet and its model text recommend, the two numbers can be far apart. In my test with invented data, fifth 5 held 40 municipalities in two districts. The table showed 40 areas, the rule was met, and the interval contained the true gap in 73 of 100 surveys. The script of the practice counts the districts. Do the same here, for example with blocks = uniqueN(substr(area, 1, 5)), and write 'at least 10 districts in each outer fifth', which also shows that this is a condition and no description.",
       "resolution": "Solved as for F366.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F373",
@@ -4168,7 +4167,7 @@
       "severity": "minor",
       "finding": "tasks.json, explanation of 'Has the gap changed?': a difference depends on the level, it says, and 'the ratio does not'. As a general rule, this disagrees with the released primer on the slope and relative index, whose sheet says that the relative index can rise when an outcome becomes rarer. In the quiz of this package, the same rule on ratios is a part of a wrong option (Q12). The numbers beside the sentence show why the ratio moved: infections rose eightfold in one fifth and tenfold in the other. Say this instead, for example: 'A ratio would stay the same if infections had risen by the same factor everywhere. They did not, so it turns round as well.'",
       "resolution": "Solved as for F369.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F374",
@@ -4178,7 +4177,7 @@
       "severity": "minor",
       "finding": "sheet.md, R lines, comment 'Outer fifths: 10 areas each' and the column areas: the yardstick counts areas, while the interval rests on blocks, which are districts since this round. For municipalities, the use that 'In a paper' describes, the two differ. In Schleswig-Holstein, the table shows 56 and 180 areas in the outer fifths, and they lie in 2 and 8 districts. With residents as weights, the lines give a gap in unemployment of 2.99 (2.31 to 3.68) without a hint, although an interval from 2 and 8 districts contained the true value in only 84 per cent of my draws. The script for own data leaves this gap out. With English codes, the unchanged line forms four blocks out of 5,465 neighbourhoods in my invented file, and nothing shows it. The comment also does not say that ten is a minimum. Solution, tested with sheet_test.R, with municipalities and with English codes: people[, block := substr(area, 1, 5)]  # district. Elsewhere: block := area, then blocks = uniqueN(block) in the table, ids = ~block in the design, and the comment 'Both fifths need at least 10 blocks'. This takes one line more.",
       "resolution": "Solved as for F366.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F375",
@@ -4188,7 +4187,7 @@
       "severity": "minor",
       "finding": "practice.Rmd, script for own data, 'Distance 1', the text below the script, and tutor.md, 'Own data': the text says that the intervals need many districts in each group, and the script leaves the gap out if an outer fifth has fewer than ten. For the line, which has no groups, neither says anything. The script prints its interval from three districts on, and for a single state the line is the only result left. The same weakness holds there. I drew outcomes without a relationship to the score for the districts of each state, with their scores and residents. The interval of the line contained the true slope in 72 (Bavaria) to 92 per cent of 20,000 draws, and in seven of the 13 states in fewer than 90; with equal weights, it was 86 to 93. In Bavaria, the reason is one large city at the end of the scale: without Munich, it is 88. A learner who works alone takes this interval for a sound one. Solution: one sentence below the script and in the comment on Distance 1, such as 'For the districts of one state, the interval of the line is too narrow as well, above all if one city holds many of the people. Read it as a lower limit of the uncertainty.'",
       "resolution": "Solved as for F367 and F368.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F376",
@@ -4198,7 +4197,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'In a paper': '... confidence interval with districts as clusters. We repeated the analysis with districts.' Since the clusters are districts now, the second sentence reads like a repetition of the first. It means the fifth of the home district in place of the fifth of the municipality. The learner copies this text into a paper, and a referee will ask what was repeated. Solution: 'We repeated the analysis with the fifth of the home district.'",
       "resolution": "The sentence reads: \"We repeated the analysis with the fifth of the home district.\"",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F377",
@@ -4208,7 +4207,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'You need': 'Each person's home area, best small.' The version before tied small areas to their use as a proxy. Now the sheet gives as a general rule what the explainer limits in 'Choosing an index': the job decides, a feature of the place needs the area in which it works, such as a whole district for access to a hospital, and a signpost needs the level of the decision. Months later, the learner has only the sheet at hand. Solution: 'Each person's home area, best small if it stands for the person.'",
       "resolution": "The condition is back: small if it stands for the person.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F378",
@@ -4218,7 +4217,7 @@
       "severity": "minor",
       "finding": "explainer.md, table of the three indices, GIMD: 'social capital (ties and participation)'. The gloss is new and stands among the domains and weights, so it reads like the content of the domain. The texts in the folder support one half of it: S3, 4.2, names political engagement as a factor of indices such as the GIMD. C17, S13 and S16 say nothing about ties, and S16 refers to its online supplement 1 for the nine indicators, which is not in the folder. Solution: 'social capital (such as political engagement)', which S3 supports and C17 cites already, or the indicators from the supplement.",
       "resolution": "The table now gives the example that a source of the package names for such indices: political engagement (S3).",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F379",
@@ -4228,6 +4227,116 @@
       "severity": "minor",
       "finding": "tasks.json, explanation of two-waves, row 'Spring 2022' of the new table: 214 and 244 stand beside a gap of −29. The learner subtracts and gets −30, because each number was rounded on its own. The row above fits (26.6 − 24.1 = 2.5). The same pair stands in practice.Rmd around the step gap. Solution: one decimal in this row as well, 214.1, 243.5 and −29.4 (−39.6 to −19.3).",
       "resolution": "The table, the practice and the text show one decimal, so the learner can subtract: 214.1, 243.5 and −29.4 (−39.6 to −19.3).",
+      "settled": true
+    },
+    {
+      "id": "F380",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'In R', comment above the join: 'Blocks for the interval are districts, elsewhere the areas'. The line below cuts every code after the fifth character, whatever the country. The page names the English index twice, and its neighbourhoods have codes such as E01000001, so all of them fall into the blocks E0100 to E0103. I ran the lines with 20,000 invented people in 33,755 such areas: 4 blocks in each fifth, and an interval of 0.34 to 0.70 in place of 0.48 to 0.56. The rule of ten then tells me that my data are too few, which is wrong. The version before named the change (ids = ~area). Solution: 'Blocks for the interval are districts. Outside Germany, write block = area', or a condition on eight digits as in the script for own data.",
+      "resolution": "The comment gives the line for other countries: \"not Germany? block = area\".",
+      "settled": false
+    },
+    {
+      "id": "F381",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'You need': two half sentences are understandable only with the explainer in mind. '(same years to describe)' does not say what is described, and 'small if it stands for the person' does not say in what sense an area stands for somebody. This field also appears in the table that compares all methods, without the rest of the page. Solution: 'older than the outcome to explain it, from the same years to describe a gap', and 'Each person's home area, as small as possible if the index replaces the person's own social position'.",
+      "resolution": "Both half sentences say what is meant: from before the outcome, or from the same years to describe a gap, and a small area if the index replaces the person's own position.",
+      "settled": false
+    },
+    {
+      "id": "F382",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Your own data', last sentence: 'Then repeat it without this city.' The advice stops too early. I followed it with the delivered outcome for the districts of Bavaria: the line gives 0.17 (−1.85 to 2.18) with Munich and 2.15 (0.86 to 3.44) without it. The text does not say which of the two belongs in a report, and a learner may pick the clear one. The step in the script is missing as well. Solution: 'Then repeat it without this city, in part 2 with own <- own[district != \"09162\"], and report both results: the second one describes the other districts only.'",
+      "resolution": "Part 2 of the script has a line for it, with the code of Munich, and its comment says to report both results and what the second one describes. Tested for Bavaria: 0.2 (−1.8 to 2.2) and 2.2 (0.9 to 3.4) without Munich.",
+      "settled": false
+    },
+    {
+      "id": "F383",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Script for own data, comment on distance 1: 'nobody knows how the line goes on outside it. There, the interval can be too narrow'. 'There' follows directly on 'outside it', so it reads as if the interval were too narrow beyond the lowest and highest score of the table. The table of one region is meant, as the text below the script shows. Solution: 'In the table of one region, the interval can also be too narrow, above all if ...'.",
+      "resolution": "The comment says \"For one region\".",
+      "settled": false
+    },
+    {
+      "id": "F384",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Three indices in comparison', domains of the GIMD: 'social capital (such as political engagement)' gives an example, and the explanation of the word that stood there before (ties and participation) has gone. The answer to the last check of the explainer names social capital as a possible reason behind depression. With ties between people in mind, a learner can think of a reason; with political engagement alone, hardly. Solution, if the source supports it: 'social capital (ties between people and participation, measured for example by political engagement)'.",
+      "resolution": "The last answer of the explainer explains the word: social capital in the sense of ties and participation. The table keeps the example that a source names.",
+      "settled": false
+    },
+    {
+      "id": "F385",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "sheet.md, 'In R', comment 'Blocks for the interval are districts, elsewhere the areas'. It sounds as if the lines did this by themselves. They cut every code after five characters. I ran them with codes as in England (E01000001 and so on): about 4,000 neighbourhoods in each fifth became four blocks, and the interval rested on these. The column blocks shows the four, and the comment does not say what to write instead. The version before did ('elsewhere: ids = ~area'). The English index is one of the three that the package teaches, and the script of the practice handles its codes. What solves it: 'districts (elsewhere write block = area)' in place of 'districts, elsewhere the areas'. With this change, the lines gave 3,952 and 3,959 blocks.",
+      "resolution": "Solved as for F380.",
+      "settled": false
+    },
+    {
+      "id": "F386",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "practice.Rmd, last paragraph of #own-data. It gives 92, 17 and 72 of 100 and does not name the yardstick: a 95 per cent interval should contain the true gap in 95 of 100 tables. A beginner can read 72 of 100 as a good result. 'Too narrow as well' also refers to a statement that is no longer there, because the text now says only that such an interval 'looks precise'. The new comment in the script has a similar gap: 'There, the interval can be too narrow' follows on 'how the line goes on outside it', so 'there' seems to mean the scores outside the table. What solves it: 'With few districts in a group, an interval is too narrow. In a simulation, it contained the true gap in 92 of 100 tables with ten districts in the smaller group, and in 17 with one, in place of 95.' In the comment: 'For one region, the interval can be too narrow, ...'.",
+      "resolution": "The text says that an interval from few districts is too narrow, and names the yardstick: 92 and 17 in place of 95. The comment is changed as for F383.",
+      "settled": false
+    },
+    {
+      "id": "F387",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "practice.Rmd, #own-data. The text ends with 'Then repeat it without this city', and the script has no line for this, although other choices, such as another year or England, stand ready behind a #. The step matters. With the infections of spring 2022 as the outcome, the line for Bavaria gives 26.9 (11.2 to 42.7), and without Munich 19.9 (−6.2 to 46.1). A learner has to find the place, the column and the code alone, and parts 3 and 4 are to run as they are. What solves it: one line at the end of part 2, which I tested, for example '# A large city at one end of the score? Repeat without it (09162 is Munich): own <- own[block != \"09162\"]'.",
+      "resolution": "Solved as for F382.",
+      "settled": false
+    },
+    {
+      "id": "F388",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "sheet.md, 'You need': 'older than the outcome (same years to describe)' and 'small if it stands for the person'. Both have been shortened so far that only somebody who remembers #choosing can read them. This field also stands in the table that compares all methods, where nothing explains it. What solves it: 'from before the outcome (from the same years if you only describe a gap)' and 'a small one if the index stands in for the person's own position'.",
+      "resolution": "Solved as for F381.",
+      "settled": false
+    },
+    {
+      "id": "F389",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "practice.Rmd, last paragraph (new): 'Then repeat it without this city.' As a test, the advice is good, but the text does not say what the second result means. With the script as delivered and the districts of Bavaria, the line gives 0.2 more unemployed people per 100 (−1.8 to 2.2) with Munich and 2.2 (0.9 to 3.4) without it. Both numbers are right for different regions: the second leaves out 11 per cent of the people, who live at the least deprived end. A learner who works alone may take the second for the corrected one, or keep the one that fits better. Solution: 'Then repeat it without this city, and report both. The second result describes the region without it.' In the comment on Distance 1, 'There, the interval can be too narrow' follows on 'outside it' and can be read as the scores outside the table. 'In such a table' would be clear.",
+      "resolution": "Solved as for F382 and F383.",
+      "settled": false
+    },
+    {
+      "id": "F390",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "sheet.md, R lines, comment 'Blocks for the interval are districts, elsewhere the areas' (new). It reads as if the line below did both. But substr(area, 1, 5) always cuts the code after five characters, so data from another country need another line, and the comment does not say so. With English codes, 33,755 neighbourhoods become four blocks. The table shows the four, which is a good warning, and the learner then has to guess the repair. The script for own data already has the rule that does both. Solution, tested with districts, municipalities and English codes: block = fifelse(nchar(area) == 8, substr(area, 1, 5), area). Or shorter, in the comment: 'districts (elsewhere: block = area)'.",
+      "resolution": "Solved as for F380.",
       "settled": false
     }
   ]

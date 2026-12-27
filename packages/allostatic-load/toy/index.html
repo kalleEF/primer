@@ -376,6 +376,10 @@ const OF_RULE = { quarter: ["mean_q", "gap_q"], clinical: ["mean_c", "gap_c"], z
 const WATCHED = [null, ["eva_q", "eva_c", "eva_z"], ["carla_q", "eva_q"], ["mean_c", "gap_c", "mean_q", "gap_q"], ["gap_c"], ["eva_q", "eva_c", "eva_z", "hugo_q"]];
 const LIVE = { includes: (key) => (WATCHED[current] ?? OF_RULE[view.now.rule]).includes(key) };
 
+/* The value of a field before the entry. It returns if the entry lies outside the range. */
+let before = null;
+const clearRange = () => { document.getElementById("range").textContent = ""; };
+
 function buildControls() {
   document.getElementById("rules").replaceChildren(...Object.entries(RULES).map(([rule, name]) =>
     element("label", {}, element("input", { type: "radio", name: "rule", value: rule, id: `rule-${rule}`, onchange: () => changeBoth({ rule }) }), name)));
@@ -386,18 +390,23 @@ function buildControls() {
         const value = Number(event.target.value);
         if (event.target.value !== "" && value >= marker.min && value <= marker.max) change({ [key]: value });
       },
+      onfocus: () => { before = view.now[key]; },
       onchange: (event) => {
         const value = Number(event.target.value);
-        document.getElementById("range").textContent = value >= marker.min && value <= marker.max ? ""
-          : `${marker.short}: from ${marker.min} to ${marker.max}. The figure keeps the last value in this range.`;
+        clearRange();
+        if (value >= marker.min && value <= marker.max) { before = value; return; }
+        change({ [key]: before });
+        document.getElementById("range").textContent = `${marker.short}: from ${marker.min} to ${marker.max}. The figure shows ${plain(before, marker.decimals)} again.`;
       },
       onblur: () => refresh(),
     }))));
   document.getElementById("better").addEventListener("input", (event) => change({ better: Number(event.target.value) }));
   document.getElementById("treated").addEventListener("change", (event) => change({ treated: event.target.checked }));
   document.getElementById("count").addEventListener("change", (event) => changeBoth({ count: event.target.checked }));
+  // A message on the range belongs to the tab on which it appeared
+  for (const event of ["click", "focusin"]) document.querySelector(".tabs").addEventListener(event, clearRange);
   document.getElementById("tools").replaceChildren(
-    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
+    element("button", { type: "button", class: "button", id: "restart", onclick: () => { clearRange(); restart(); } }),
   );
 }
 

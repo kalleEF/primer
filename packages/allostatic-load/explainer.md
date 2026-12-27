@@ -166,12 +166,12 @@ Skip this section if you can turn a difference in points into years of age, and 
 
 **It follows social position.** [In a review of 26 studies, all but three found a higher load among people with a lower position.]{C13}
 
-**It predicts death.** [In a Scottish survey of adults of all ages, each further point went along with a 46 per cent higher risk of dying within ten years. At equal age, sex and deprivation, 8 per cent remained (95 per cent interval 1 to 16).]{C27} Scores and deaths both rise with age, so compare people of the same age. [The first score was tested in people in their seventies. At equal age, income and earlier diseases, each further point went along with 23 per cent higher odds of dying within seven years (9 to 39).]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. If you only want to predict deaths, look at other measures as well: [in one US survey, biological age was linked with them more closely than allostatic load.]{C79}
+**It predicts death.** [In a Scottish survey of adults of all ages, each further point went along with a 46 per cent higher risk of dying within ten years. At equal age, sex and deprivation, 8 per cent remained (95 per cent interval 1 to 16).]{C27} Scores and deaths both rise with age, so compare people of the same age. [The first score was tested in people in their seventies. At equal age, income and earlier diseases, each further point went along with 23 per cent higher odds of dying within seven years (9 to 39).]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. If you only want to predict deaths, look at biological age as well. [Its weights come from the link of the biomarkers with age or with deaths. In one US survey, it was linked with deaths more closely than allostatic load.]{C79}
 
 :::formal What a review of ten studies found (1 minute)
-[A review of 2022 pooled ten studies. On average, people with a high load had a 22 per cent higher risk of dying than people with a low load (95 per cent interval 14 to 30). For scores with clinical limits, McCrory and colleagues report 27 per cent (10 to 46).]{C74}
+[Parker and colleagues pooled ten studies in 2022. On average, people with a high load had a 22 per cent higher risk of dying than people with a low load (95 per cent interval 14 to 30). For scores with clinical limits, the same review found 27 per cent (10 to 46), as McCrory and colleagues report.]{C74}
 
-The studies differ strongly. The interval belongs to their average, so the result of a single study can lie far outside it.
+The studies differ strongly. The interval belongs to their average, so the result of a single study can lie far outside it. Only the abstract could be read here, and it does not say whether the studies compare people of the same age.
 :::
 
 **Years of age make a difference tangible**, if the score rises evenly with age. [In another Scottish survey, with ten biomarkers, it rose by 0.051 points per year.]{C30}

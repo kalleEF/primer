@@ -165,7 +165,7 @@ small_slope$b[2] + c(0, -1.96, 1.96) * small_slope$se[2]
 # Predicted and observed risk in tenths of the people, and the net benefit of both models and of a
 # visit to everyone at three thresholds
 small_risk <- 1 / (1 + exp(-small_log_odds))
-tenth <- ceiling(10 * rank(small_risk, ties.method = "first") / length(small_risk))
+tenth <- ceiling(10 * rank(small_risk) / length(small_risk))
 round(100 * cbind(predicted = tapply(small_risk, tenth, mean),
   observed = tapply(everything$died, tenth, mean)), 1)
 

@@ -577,11 +577,12 @@ own[complete == TRUE, .(C_rineq = ci(income, outcome, weights = weight, method =
 ranks[, above := cumsum(share * average) / sum(share * average) - cumsum(share), by = group]
 
 # The table reads this distance at the end of each fifth, as in part 4, because single people move
-# the curve in between. Distances up to 0.01, one percentage point, do not count. Whether chance
-# could explain the side, shows the interval of C in part 5.
+# the curve in between. Distances up to 0.01, one percentage point, do not count. The interval
+# of C in part 5 shows whether chance could explain the side.
 ranks[, part := if (uniqueN(ranks$income) > 10) ceiling(5 * rank) else income]
 ranks[, .(above = above[.N]), by = .(group, part)][, .(curve = fcase(
-  max(abs(above)) <= 0.01, "close to the diagonal: if most people have the outcome, read C_without",
+  max(abs(above)) <= 0.01,
+  "close to the diagonal: little concentration. If most people have a yes, read C_without",
   min(above) >= -0.01, "above the diagonal: concentrated among poorer people",
   max(above) <= 0.01, "below the diagonal: concentrated among richer people",
   default = "crosses the diagonal: look at the groups in part 4"
