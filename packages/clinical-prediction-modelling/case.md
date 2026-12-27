@@ -36,7 +36,7 @@ Sketch the calibration plot of Framingham for men on paper: the diagonal, and th
 
 +++
 
-The point lies below the diagonal, at about 15 per cent. The formula predicts too much at every age, so the average is wrong, and a new intercept is the update to try first. It moves all log odds by one step: 20 per cent becomes 15, but 10 becomes 7 and 30 becomes 23. A second plot has to show whether this fits low and high risks, too. In women, the error depends on age. No single step repairs that, so the effect of age has to be estimated again. Figure 1 of the open article shows the real plots.
+The point lies below the diagonal, at about 15 per cent. The formula predicts too much at every age, so the average is wrong, and a new intercept is the update to try first. It moves all log odds by one step, so it multiplies all odds by one factor (15/85 divided by 20/80, about 0.71): 20 per cent becomes 15, but 10 becomes 7 and 30 becomes 23. A second plot has to show whether this fits low and high risks, too. In women, the error depends on age. No single step repairs that, so the effect of age has to be estimated again. Figure 1 of the open article shows the real plots.
 :::
 
 :::check
@@ -86,7 +86,7 @@ The institute chose a newly developed formula and no updated Framingham. What sp
 
 +++
 
-For a new formula: the records of very many British patients, and [predictors that Framingham lacks, such as the deprivation of the area and renal disease]{C52}. They matter if a score should not overlook people in poor areas. For an update: the order was almost as good, and a new average would have repaired most of the error in men. In women, the effect of age would have had to be estimated again.
+For a new formula: the records of very many British patients, and [predictors that Framingham lacks, such as the deprivation of the area and renal disease]{C52}. They matter if a score should not overlook people in poor areas. For an update: the order was almost as good. In men, a new average would probably have repaired much of the error, and a second plot would have had to show it. In women, the effect of age would have had to be estimated again.
 :::
 
 Go back to your first choice. Which of your questions did the article answer, and which not?

@@ -31,7 +31,7 @@ Your rise helps for a short time and ends: allostasis. In the nurse, the adjustm
 Skip this section if you can say which of cortisol, blood pressure and diabetes is a primary mediator, a secondary and a tertiary outcome, and name the two stress systems.
 :::
 
-![Four boxes from left to right, joined by arrows. Challenge: work, money, conflict, discrimination, illness. Primary mediators: cortisol, adrenaline, noradrenaline, DHEA-S. Secondary outcomes: blood pressure, pulse, HDL cholesterol, HbA1c, waist, CRP, in nearly every score. Tertiary outcomes: diabetes, heart attack, stroke. Genes, early life, age, diet, alcohol, tobacco and exercise act on mediators and secondary outcomes as well.](figures/chain.svg)
+![Four boxes from left to right, joined by arrows. Challenge: work, money, conflict, discrimination, illness. Primary mediators: cortisol, adrenaline, noradrenaline, DHEA-S. Secondary outcomes: blood pressure, pulse, HDL cholesterol, HbA1c, waist, CRP, the level that nearly every score measures. Tertiary outcomes: diabetes, heart attack, stroke. Genes, early life, age, diet, alcohol, tobacco and exercise act on mediators and secondary outcomes as well.](figures/chain.svg)
 
 [Primary mediators are the messengers of the stress response. Secondary outcomes are the risk factors that follow, and tertiary outcomes are the diseases.]{C6} [The messengers belong to two stress systems. The fast one works with adrenaline and noradrenaline. The slower one is the HPA axis (hypothalamus, pituitary, adrenal glands), and cortisol and DHEA-S show how it works.]{C71}
 
@@ -67,7 +67,7 @@ Skip this section if you can give a person a score from five biomarkers in three
 :::example Ana by all three rules
 1. Quartiles: CRP, HDL and waist belong to the two worst values. 3 points.
 2. Clinical limits: 6.2 lies above 3, 38 below 40, and 0.66 above 0.60. Also 3 points.
-3. z-scores: her CRP lies (6.2 − 2.738) / 1.974 = 1.75 standard deviations on the risky side, her HDL (49.25 − 38) / 12.79 = 0.88. The average of all five distances is 0.91.
+3. z-scores: CRP has the mean 2.738 and the standard deviation 1.974, so her value lies (6.2 − 2.738) / 1.974 = 1.75 standard deviations on the risky side. For HDL, it is (49.25 − 38) / 12.79 = 0.88. The average of all five distances is 0.91.
 :::
 
 :::formal Ana's five distances (2 minutes)
@@ -99,10 +99,10 @@ Skip this section if you can say why quartiles cannot compare two surveys, and w
 | Rule | Choose it to compare | Strength | Weakness |
 | :-- | :-- | :-- | :-- |
 | Quartiles | groups within one sample | [also count raised values that are no disease yet]{C15} | [the cut-offs move with the sample]{C15} |
-| Clinical limits | [samples or years, if all use the same limits]{C15} | fixed cut-offs | [missing for many biomarkers, such as cortisol]{C16}, different between studies for others |
+| Clinical limits | groups within one sample, [and samples or years, if all use the same limits]{C15} | fixed cut-offs | [missing for many biomarkers, such as cortisol]{C16}, different between studies for others |
 | z-scores | groups within one sample, if the distance from the mean matters | use the whole range of the values | extreme values weigh heavily |
 
-[Both counts lose information]{C17}: a value just beyond the cut-off gives the same point as an extreme one. [Comparisons of scoring rules suggest that this hardly matters for predicting health.]{C17} [In one US survey, though, the differences in deaths were about twice as large with z-scores as with clinical limits.]{C73}
+[Both counts lose information]{C17}: a value just beyond the cut-off gives the same point as an extreme one. [Comparisons of scoring rules suggest that this hardly matters for predicting health.]{C17} [In one US survey, though, the differences in deaths between people with high and with low scores were about twice as large with z-scores as with clinical limits.]{C73}
 
 For comparing two samples, the origin of the cut-offs decides: they have to be the same in both. Which rule is best? Experts disagree: [Duong and colleagues prefer quartiles, because they see no nationally accepted guidelines for the biomarkers of US scores]{C60}, and [McCrory and colleagues advise reporting quartiles and clinical limits]{C22}, [which predicted deaths about equally well in their data.]{C56}
 
@@ -146,9 +146,9 @@ Does a sum predict more than its parts? [In Scotland, the score predicted deaths
 Do all biomarkers measure the same thing? [An analysis of 23 biomarkers found one shared factor, a hidden common influence, and further factors of the single systems. Inflammation, blood sugar and most blood fats had the strongest link with the shared factor, blood pressure a weak one, and cortisol and adrenaline one in the opposite direction.]{C28}
 :::
 
-**How much does each system count?** Our five biomarkers belong to three systems: CRP to the immune system, the pulse to heart and vessels, and HDL, waist and HbA1c to metabolism. [If all points are added up, a system with many biomarkers counts more]{C19}: here, metabolism has three votes of five. [Some studies calculate the share of high values within each system and add up these shares.]{C19} Then every system counts the same. Ana has 1 of 1 for the immune system, 0 of 1 for heart and vessels and 2 of 3 for metabolism, together 1.67 of 3 possible points.
+**How much does each system count?** Our five biomarkers belong to three systems: CRP to the immune system, the pulse to heart and vessels, and HDL, waist and HbA1c to metabolism. [If all points are added up, a system with many biomarkers counts more]{C19}: here, metabolism has three votes of five. [Some studies calculate the share of high values within each system and add up these shares.]{C19} Then every system counts the same. Ana, with high values for CRP, HDL and waist, has 1 of 1 for the immune system, 0 of 1 for heart and vessels and 2 of 3 for metabolism, together 1.67 of 3 possible points.
 
-**What about treatment?** A tablet lowers a value and leaves the history. [Some studies count treated people as high risk, some give half a point, some add a constant to the value, and some use the measured value.]{C20} This choice moves the gap between groups. If people with high incomes are treated more often, their measured score falls further, and the gap looks larger than the burden that has built up.
+**What about treatment?** A tablet lowers a value and leaves the history. [Some studies count treated people as high risk, some give half a point, some add a constant to the value, and some use the measured value.]{C20} This choice moves the gap between groups. If both groups are ill equally often and people with high incomes are treated more often, the measured gap is larger than the gap in the burden that has built up. If more people with low incomes are ill, it can also be smaller.
 
 **What about missing values?** [In one British study, a missing biomarker counted as no risk, which can make scores too low.]{C29} [A Scottish study estimated missing biomarkers from the other variables (multiple imputation).]{C65} The practice leaves out people with gaps, which is enough if they resemble the others.
 
@@ -166,7 +166,13 @@ Skip this section if you can turn a difference in points into years of age, and 
 
 **It follows social position.** [In a review of 26 studies, all but three found a higher load among people with a lower position.]{C13}
 
-**It predicts death.** [A review pooled the studies so far. A high load went along with a risk of dying that was 22 per cent higher (95 per cent interval 14 to 30) with cut-offs from the sample, and 27 per cent (10 to 46) with clinical limits.]{C74} [The first score was tested in people in their seventies. Each further point went along with 23 per cent higher odds of dying within seven years (95 per cent interval 9 to 39), at equal age, income and earlier diseases.]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. [In a Scottish survey of adults of all ages, each further point went along with an 8 per cent (1 to 16) higher risk of dying within ten years at equal age, sex and deprivation, and with 46 per cent without this adjustment.]{C27} Scores and deaths rise with age, so compare people of the same age.
+**It predicts death.** [In a Scottish survey of adults of all ages, each further point went along with a 46 per cent higher risk of dying within ten years. At equal age, sex and deprivation, 8 per cent remained (95 per cent interval 1 to 16).]{C27} Scores and deaths both rise with age, so compare people of the same age. [The first score was tested in people in their seventies. At equal age, income and earlier diseases, each further point went along with 23 per cent higher odds of dying within seven years (9 to 39).]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. If you only want to predict deaths, look at other measures as well: [in one US survey, biological age was linked with them more closely than allostatic load.]{C79}
+
+:::formal What a review of ten studies found (1 minute)
+[A review of 2022 pooled ten studies. On average, people with a high load had a 22 per cent higher risk of dying than people with a low load (95 per cent interval 14 to 30). For scores with clinical limits, McCrory and colleagues report 27 per cent (10 to 46).]{C74}
+
+The studies differ strongly. The interval belongs to their average, so the result of a single study can lie far outside it.
+:::
 
 **Years of age make a difference tangible**, if the score rises evenly with age. [In another Scottish survey, with ten biomarkers, it rose by 0.051 points per year.]{C30}
 
@@ -180,9 +186,9 @@ Skip this section if you can turn a difference in points into years of age, and 
 
 ## Back to the man of 45 {#summary}
 
-With clinical limits, none of his three values gives a point. [Among US adults, all three belong to the quarter with the highest risk]{C49}, so with these quartiles he has 3 points. He has no disease, and two systems show signs of wear. For him alone, the score says little.
+With clinical limits, none of his three values gives a point. [Among US adults in 2009 and 2010, all three belong to the quarter with the highest risk]{C49}, so with these quartiles he has 3 points. He has no disease, and two systems show signs of wear. For him alone, the score says little.
 
-Use a score for questions on groups and several systems at once, and single biomarkers for one system or for the way from stress to disease. In a study of social inequality, the score is the outcome. If it is a count, the slope index of inequality or the concentration index can turn its gradient along income into one number. Mean z-scores do not fit the concentration index, which divides by the mean, because theirs is 0. An index of area deprivation can serve as the exposure.
+Use a score for questions on groups and several systems at once, and single biomarkers for one system or for the way from stress to disease. In a study of social inequality, the score is the outcome. If it is a count, the concentration index or the linear model of the slope index of inequality can turn its gradient along income into one number. Divide the count by the number of biomarkers first, so that it runs from 0 to 1. Mean z-scores do not fit the concentration index, which divides by the mean, because the mean of z-scores is 0. An index of area deprivation can serve as the exposure.
 
 Questions for the next methods section:
 

@@ -3,7 +3,7 @@ title: "Indices of area deprivation in practice"
 output: html_document
 ---
 
-Which districts in Germany are the most deprived, and how much does the answer depend on the recipe? You will build an index for all 400 districts from nine indicators and compare it with the published one, the German Index of Socioeconomic Deprivation (GISD). Then you change the weights and the scale, count the people behind the areas, and calculate a gap in infections with its interval. The practice takes about 75 minutes. A good place for a break is before "Over time", about halfway. The last task takes ten minutes and can wait.
+Which districts in Germany are the most deprived, and how much does the answer depend on the recipe? You will build an index for all 400 districts from nine indicators and compare it with the published one, the German Index of Socioeconomic Deprivation (GISD). Then you change the weights and the scale, count the people behind the areas, and calculate a gap in infections with its interval. The practice takes about 75 minutes. A break fits before "Over time", about halfway. The last task takes ten minutes and can wait.
 
 If you have read the explainer, first write down from memory the four steps from indicators to an index.
 
@@ -337,7 +337,7 @@ infections[districts, on = "district", `:=`(fifth = i.gisd_fifth, population = i
 infections[, .(spring = weighted.mean(spring, population)), keyby = fifth]
 ```
 
-The least deprived fifth had more: 244 reported infections per 1,000 residents against 214.
+The least deprived fifth had more: 243.5 reported infections per 1,000 residents against 214.1.
 
 ```{r gap}
 # survey calculates means and differences with weights and with intervals
@@ -360,7 +360,7 @@ coef(in_spring)
 c(gap = coef(in_spring)[[2]], confint(in_spring)[2, ])
 ```
 
-The gap is −29 reported infections per 1,000 residents (95 per cent interval −40 to −19). All districts are in the data, so nobody drew a sample. The interval shows how much the gap depends on single districts: it treats the 80 districts of a fifth as if they had been drawn from many similar ones.
+The gap is −29.4 reported infections per 1,000 residents (95 per cent interval −39.6 to −19.3). All districts are in the data, so nobody drew a sample. The interval shows how much the gap depends on single districts: it treats the 80 districts of a fifth as if they had been drawn from many similar ones.
 
 ::: check
 A headline says: "Poor people caught the virus less often in spring 2022." Which two steps go too far?
@@ -516,6 +516,7 @@ design <- svydesign(ids = ~block, weights = ~weight, data = own)
 # Distance 1: along a straight line, from the lowest to the highest score in your table. With all
 # districts, these are 0 and 1, as in Hoebel and colleagues (2025), whose article mentions no
 # weights. The table of one region covers less, and nobody knows how the line goes on outside it.
+# There, the interval can be too narrow, above all if a large city stands at one end of the score.
 line <- svyglm(outcome ~ score, design = design)
 covered <- diff(range(own$score))
 c(lowest_score = min(own$score), highest_score = max(own$score))
@@ -547,4 +548,4 @@ plot(by_district$score, by_district$mean, col = "grey40",
 abline(coef(line), lwd = 2)
 ```
 
-Both distances compare people by where they live. The line runs from the lowest to the highest score in your table. The intervals treat each district as one block, because its people resemble each other (cluster-robust intervals). They need many districts in each group. With few, an interval is too narrow and only looks precise: in a simulation (`second_route.R`), it contained the true gap in 92 of 100 tables with ten districts in the smaller group, and in 17 with one. So the script leaves the gap out if an outer fifth has fewer than ten districts, as in a table of one federal state.
+Both distances compare people by where they live. The intervals treat each district as one block, because its people resemble each other (cluster-robust intervals). With few districts in a group, an interval only looks precise: in a simulation (`second_route.R`), it contained the true gap in 92 of 100 tables with ten districts in the smaller group, and in 17 with one. So the script leaves the gap out if an outer fifth has fewer than ten, as in one federal state. There, the interval of the line can be too narrow as well, above all if a large city stands at one end of the score (Bavaria with Munich: 72 of 100). Then repeat it without this city.

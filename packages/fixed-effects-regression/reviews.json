@@ -4,18 +4,18 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "4e7728b25842c8838f2134b8183cef00124f58d483f2e80a579f4b0aebe78c5c",
-      "approach": "Second look: read changes.diff and each changed passage in place. Ran all practice chunks with the solutions, the sheet's R block through sheet_test.R (3 quantities agreed) and the own-data script in a copy; all ran without error. Refitted the three towns with lme(). Played experiment 1 of the toy in Chrome from a local copy. Searched quiz, tutor notes and tasks for places the changes should reach. Decided all 11 earlier findings. No web page was opened by my tools.",
-      "verdict": "All 11 earlier findings are solved, answered convincingly or decided by the user, and the weakest point, the sheet's jackknife, can now be run from the page. All code runs and the new numbers match the output. Five small points of clarity remain, none of which blocks a goal, so I approve the package.",
+      "content": "8ba8b7716c472d65446790150e7b9e8cf38771491f54af6618d481c3bfb54427",
+      "approach": "Short review of the changes. I read changes.diff (6 files), every changed passage in its place, and the complete explainer, practice, cheat sheet and tutor briefing around them. In a copy I ran all 15 chunks of the practice with the solutions, the script for own data, the lines of the cheat sheet and second_route.R, all without an error, and compared the output with the quoted numbers. I recalculated the three towns, the slope of the random effects model, the weighted average of −0.64 and Q2 with its slips. I tested the new rule on the jackknife with simulations: 7 designs with 16 regions (3,000 studies each), and a policy in 2, 3, 5, 10 or 20 of 400 units (20,000 studies each). My answers to the 13 choice and number questions of the quiz agree with the key. I looked at the 4 pictures of the cheat sheet. Toy example and case are unchanged, and I did not work through them again.",
+      "verdict": "The package can open. All five earlier findings are solved: the rule on the jackknife now speaks of a policy and holds in my simulations, step 3 of the short method says what is multiplied and what is squared, and the reason for the random effects slope of −2 is the right one. All code runs and all changed numbers are right. I found five new small problems: a wording that turns confounded intercepts into chance, a rule without its reason, a comment in the own-data script that was not changed along, a stored slip at the edge of its tolerance, and the order of three sentences in the tutor briefing. None of them leads to a wrong result.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "4e7728b25842c8838f2134b8183cef00124f58d483f2e80a579f4b0aebe78c5c",
-      "approach": "Second look at the new version: read the brief and the whole diff, read the changed passages of the ten files in place, decided on the four earlier findings (F191 to F194), and ran in a copy the worked steps with the solutions, a run without the optional section, the own-data script, the R lines of the sheet with their test, and one experiment of the toy in a browser without network. Recalculated the three-town slopes and the Europe numbers before comparing them with the text.",
-      "verdict": "All four earlier findings are solved, the changed code runs and gives the numbers in the text, and no serious problem appears. Two new minor points concern wording in the explainer: why only the comparison within towns is certain, and a limit of the jackknife that holds for yes/no policies only. I approve the package.",
+      "content": "8ba8b7716c472d65446790150e7b9e8cf38771491f54af6618d481c3bfb54427",
+      "approach": "Short round on the changes. I read changes.diff, all six changed files in full and the text around every changed passage, and searched the package for other places that the changes should have reached. In a copy, I ran all 15 worked steps and solutions of the practice, the script for own data, the second route and the R lines of the sheet: the 15 printed sections equal results/practice/printed.txt line by line. I recalculated the three steps, the intercepts and the random effects slope of the three towns, the weights behind −0.64, and Q2 with its changed slip, rendered the practice to check the new source markers, and tested the reworded rule on the jackknife with 7 simulations of 1,500 studies each. Then I decided on the two open findings.",
+      "verdict": "The changes solve both open findings, and I found no error in them: every number, the code and the reworded rule on the jackknife hold. The practice can now be started without the explainer, because its short statement of the method says exactly what is multiplied, added up and divided. Four new findings are minor; the most useful one for the learner is the sentence that calls the intercepts of the three towns chance differences without saying where they come from. Two small slips of language can be corrected in passing: \"numbers of Eurostat\" (from Eurostat) at the start of the practice, and \"α_i now is\" (is now) in the explainer. I approve this version.",
       "approved": true
     },
     {
@@ -33,7 +33,7 @@
       "artifact": "explainer",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The towns, the pooled weights, the two-way table and now the three slopes with the within-between equation can be followed and recalculated. Two places still need thought: why random effects give −2 when both sets of points lie on a line, and whether 'nearly all change' concerns an exposure with any values."
+      "reason": "The towns, the pooled weights, the two-way table and the three slopes can be followed and recalculated. The two places that needed thought are repaired: the reason for the random effects slope of −2 is the right one, and the jackknife rule speaks of a policy. μ and α of the last model are explained. Not a 4: 'chance differences' for intercepts that rise with the lanes needs a second reading, and the rule does not say why 14 of 16 regions are as bad as 2."
     },
     {
       "artifact": "toy",
@@ -51,19 +51,19 @@
       "artifact": "quiz",
       "criterion": "clarity",
       "rating": 4,
-      "reason": "All 16 prompts were clear at the first reading, with units, decimals and complete tables; my 13 choice and number answers agreed with the key, and the typical slips I recalculated (Q2, Q7, Q12, Q13) matched their replies."
+      "reason": "All 16 prompts are clear at the first reading, with units, decimals and complete tables, and my 13 choice and number answers agree with the key. Only the stored value of one typical error in Q2 has changed (48 / 56, now 0.86), and its reply is right. Whether it appears for an entry of 0.9 depends on how the app compares."
     },
     {
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "All chunks with solutions and the own-data script ran and agree with the text; the difference of −0.27 is now printed and the own-data script has five labelled parts. 'The method in short' is loose in its third step, and the jackknife rule keeps the wording that was hard to read."
+      "reason": "All 15 chunks with the solutions and the own-data script ran and agree with the text. Step 3 of 'The method in short' now says what is multiplied and what is squared, and the last paragraph has the two cases of the explainer, so a learner who starts here can follow both. Not a 4: the comment above the jackknife in part 5 recommends it for few changing units, and the paragraph below the script says that it fails with very few."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Formula with the confounder, code and reading match, and the jackknife can now be run from the page; the block ran as given. It recommends the jackknife without saying when it misleads, and the comment explains its output only briefly."
+      "reason": "Formula, code and reading match, δ has its explanation, and the comment above the loop now says when the jackknife fails. The block ran as given and fits on the printed page. Not a 4: the comments are as short as the page demands, so a reader who has forgotten the jackknife needs the explainer to understand the last seven lines."
     },
     {
       "artifact": "explainer",
@@ -135,7 +135,7 @@
       "artifact": "explainer",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The council's question in #question needs an answer before any method appears, and #lanes returns to it. The three towns carry the steps from the concrete to the abstract: two comparisons in one table, the within estimate by hand, then the model, the weights 54/64 and 10/64, and the year effects. The calculation with both sets of means, which was missing, now stands in an optional box, and I recalculated it (−8 / 4 = −2). The first question in #reading now says that town A counts as soon as year effects are in the model. The four checks grow harder, and each follows a worked case. The reason why the lanes get the blame for the e-bikes is back, and #choose now shows with the same three towns how random effects and the simple regression treat the two comparisons differently. Skip notes now stand at every section, ask for what the section teaches, and the one at #choose asks for all three models and the Hausman test. Missing for a 4: #choose asks for a choice in three studies before it has shown one choice with its reasons."
+      "reason": "The council's question in #question needs an answer before any method appears, and #lanes returns to it. The three towns carry the steps from the concrete to the abstract: two comparisons in one table, the within estimate by hand, then the model, the weights 54/64 and 10/64, and the year effects. The calculation with both sets of means, which was missing, now stands in an optional box, and I recalculated it (−8 / 4 = −2). The first question in #reading now says that town A counts as soon as year effects are in the model. The four checks grow harder, and each follows a worked case. The reason why the lanes get the blame for the e-bikes is back, and #choose now shows with the same three towns how random effects and the simple regression treat the two comparisons differently. New in this round: the text says why three means on a line are still no certain comparison, and names the symbols μ and α_i of the last formula, so the learner can read it alone. Skip notes now stand at every section, ask for what the section teaches, and the one at #choose asks for all three models and the Hausman test. Missing for a 4: #choose asks for a choice in three studies before it has shown one choice with its reasons."
     },
     {
       "artifact": "toy",
@@ -159,13 +159,13 @@
       "artifact": "practice",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "A policy question, a recall of the three steps from memory and a prediction come first. The path leads from the simple regression to the deviations by hand, the same with feols(), and year effects. The learner now writes the first lines directly afterwards, after seven steps in place of nine. Support falls as it should: blanks in the first two tasks, a choice of variables in the third, empty chunks with comments in the fourth and in the new Europe task, which I ran and which asks for all three models without a template. It shows the sign turning with year effects in European data. The 30 equal cuts of the tax are now a question to the learner. I ran everything in the new order, and the texts match the output. The three comparisons now stand in one unit and with their intervals. A short statement of the method now lets a learner start here, the split into two groups is marked as optional, and the calculation runs without it. Missing for a 4: the closing doubt on Greece is met only in the written check, without a step in which the learner looks at the country first and reads it."
+      "reason": "A policy question, a recall of the three steps from memory and a prediction come first. The path leads from the simple regression to the deviations by hand, the same with feols(), and year effects. The learner now writes the first lines directly afterwards, after seven steps in place of nine. Support falls as it should: blanks in the first two tasks, a choice of variables in the third, empty chunks with comments in the fourth and in the new Europe task, which I ran and which asks for all three models without a template. It shows the sign turning with year effects in European data. The 30 equal cuts of the tax are now a question to the learner. I ran everything in the new order, and the texts match the output. The three comparisons now stand in one unit and with their intervals. A short statement of the method lets a learner start here, and its third step now says what is multiplied, added up and divided; the split into two groups is marked as optional, and the calculation runs without it. Missing for a 4: the closing doubt on Greece rests on a look at the countries that carry the slope, and this look is asked for only in the written check, without a chunk or a value to compare."
     },
     {
       "artifact": "explainer",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Prior knowledge is used at once, with a simple regression that has a surprising sign. Examples contrast: between and within in one table, hills that matter as before and hills that matter less, an accident and poverty in childhood. The table in #removed answers typical misunderstandings with a reason, the conditions carry the names that papers use, and the rule on what belongs in the model now says why a consequence of the exposure stays out. Figure and text complement each other, and what is optional stands in three closed boxes. Random effects are now explained on the three towns, where they would give -2. Missing for a 4: the step from the two comparisons to the weighting of random effects is stated in words only, and every other idea has a calculation."
+      "reason": "Prior knowledge is used at once, with a simple regression that has a surprising sign. Examples contrast: between and within in one table, hills that matter as before and hills that matter less, an accident and poverty in childhood. The table in #removed answers typical misunderstandings with a reason, the conditions carry the names that papers use, and the rule on what belongs in the model now says why a consequence of the exposure stays out. Figure and text complement each other, and what is optional stands in three closed boxes. Random effects are explained on the three towns, where they would give −2, now with the reason: nothing scatters inside the towns, while their intercepts differ. Missing for a 4: the intercepts 10, 20 and 30 appear without the step that leads to them, although every other idea has a calculation."
     },
     {
       "artifact": "toy",
@@ -195,7 +195,7 @@
       "artifact": "explainer",
       "criterion": "coherence",
       "rating": 4,
-      "reason": "One thread leads from the council to the sentence for a methods section, and terms stay the same (within, between, typical change, both sets). The new table with both sets of means uses the numbers of the e-bikes, and the question who changes now fits the shares that practice and script calculate. The jackknife is described in the same way here, in the practice and in the briefing. #choose now says that random effects average the two comparisons in another way than the simple regression, with the slopes 1.33, -2 and 0.81 of the same three towns. The last seam is closed: the question to the council from the beginning is asked again at the end. Nine numbers from three towns carry every idea from this question to the sentence for a methods section, and I would show this to colleagues as a model."
+      "reason": "One thread leads from the council to the sentence for a methods section, and terms stay the same (within, between, typical change, both sets). The new table with both sets of means uses the numbers of the e-bikes, and the question who changes now fits the shares that practice and script calculate. The jackknife is described in the same way here, in the practice, on the sheet and in the briefing, now with the cases in which it fails, and my simulation agrees with them; only the linked statement C55 is a little broader than the text. The new intercepts are the start values of the toy example. #choose now says that random effects average the two comparisons in another way than the simple regression, with the slopes 1.33, -2 and 0.81 of the same three towns. The last seam is closed: the question to the council from the beginning is asked again at the end. Nine numbers from three towns carry every idea from this question to the sentence for a methods section, and I would show this to colleagues as a model."
     },
     {
       "artifact": "toy",
@@ -219,13 +219,13 @@
       "artifact": "practice",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "The step `two-groups` compares the 18 states that raised the tax on paper with the 30 others (difference in differences −0.27), as the explainer, Q7 and tutor.md teach it, and then looks within each group (−1.10 and 0.27). The report, the open point and the briefing say the same, and tutor.md gives the weights with the remark that the practice does not show the decomposition. Expected values and intervals agree with my run in the new order. Unit, intervals and the two exceptions among the 30 states now fit together as well. The last sentence and the comment in the script are corrected, and no contradiction is left. The new Europe task keeps the terms and the order of the models, its values agree with my run, and tutor.md and the open point say the same. Missing for a 4: the jackknife is said to fail if very few units change their exposure, or very few do not, which fits a yes/no policy, while the practice applies it to a tax that changes in every state."
+      "reason": "The step `two-groups` compares the 18 states that raised the tax on paper with the 30 others (difference in differences −0.27), as the explainer, Q7 and tutor.md teach it, and then looks within each group (−1.10 and 0.27). The report, the open point and the briefing say the same, and tutor.md gives the weights with the remark that the practice does not show the decomposition. Expected values and intervals agree with my run in the new order. Unit, intervals and the two exceptions among the 30 states now fit together as well. The last sentence and the comment in the script are corrected, and no contradiction is left. The new Europe task keeps the terms and the order of the models, its values agree with my run, and tutor.md and the open point say the same. The rule on the jackknife now speaks of a policy that starts in very few units, so it no longer contradicts its use for a tax that changes in every state. The −0.64 is now called a weighted average, as in tutor.md, and I confirmed the weights. Missing for a 4: a comment in the script for own data advises the jackknife for more than 300 units if \"few\" of them change their exposure, and the text below the script says that it fails for \"very few\", without a hint where the border lies."
     },
     {
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Model and symbols are those of #model and #years. The sentences keep the conditions of the explainer: the influence has to stay the same (#removed), strict exogeneity has three parts, and random effects with one slope need equal slopes within and between units, as in the randomised trial of Q9. The advice on the jackknife names both reasons of the explainer, few units and units that dominate, and the lines now include the loop itself, which I ran. The word `typical` means the change of the exposure, as in the second task, and the lines give the reported difference with its interval. With the three towns of the explainer, they give the slope of -2 and a typical change of 0.7 km, the numbers printed there, and with Q7 the whole step of -5. I looked for something untaught and found nothing. Missing for a 4: the text for a paper fits an exposure in amounts only, although the section itself asks for the whole step if the exposure is yes or no."
+      "reason": "Model and symbols are those of #model and #years. The sentences keep the conditions of the explainer: the influence has to stay the same (#removed), strict exogeneity has three parts, and random effects with one slope need equal slopes within and between units, as in the trial of Q9. The advice on the jackknife names both reasons of the explainer, few units and units that dominate, and the lines now include the loop itself, which I ran. The word `typical` means the change of the exposure, as in the second task, and the lines give the reported difference with its interval. With the three towns of the explainer, they give the slope of -2 and a typical change of 0.7 km, the numbers printed there, and with Q7 the whole step of -5. New: the lines say when the jackknife fails, in the words of the explainer, the formula names δ, and the first comment asks for a data.table, which the loop needs. I looked for something untaught and found nothing. Missing for a 4: the text for a paper fits an exposure in amounts only, although the section itself asks for the whole step if the exposure is yes or no."
     },
     {
       "artifact": "explainer",
@@ -261,13 +261,13 @@
       "artifact": "quiz",
       "criterion": "assessment",
       "rating": 3,
-      "reason": "Each closed question has one defensible answer: in earlier rounds, all 13 of my answers agreed with the key, and the 19 slips were right. Neither form nor hints lead to the answer without understanding. The rubric of Q5 counts what its goal names, a description for a typical change (3 mm Hg, 0.8 to 5.2), and the explanation now shows the way to these numbers. One weaker point: no question of the quiz on the choice of a model has fixed effects as its answer, although the check in the explainer has."
+      "reason": "Each closed question has one defensible answer: in earlier rounds, all 13 of my answers agreed with the key, and the 19 slips were right. In this round, I solved Q2 again and recalculated its changed slip (48 / 56 = 0.857). Neither form nor hints lead to the answer without understanding. The rubric of Q5 counts what its goal names, a description for a typical change (3 mm Hg, 0.8 to 5.2), and the explanation now shows the way to these numbers. One weaker point: no question of the quiz on the choice of a model has fixed effects as its answer, although the check in the explainer has."
     },
     {
       "artifact": "practice",
       "criterion": "assessment",
       "rating": 3,
-      "reason": "Nine checks have one value each and a sensible tolerance, and there are now 27 slips. I reproduced the five new ones of the Europe task, the other 22 are unchanged since the earlier round. The solutions print the numbers that the explanations name. The two written checks have model answers to compare point by point. In the new one, the sentences on the largest doubt stand apart from the answer and are unclear. Missing for a 4: in the written reports the learner gets no feedback beyond the model answer."
+      "reason": "Nine checks have one value each and a sensible tolerance, and there are now 27 slips. I reproduced the five new ones of the Europe task, the other 22 are unchanged since the earlier round. The solutions print the numbers that the explanations name. The two written checks have model answers to compare point by point. In the one on Europe, the largest doubt (Greece) stands in the model answer, and the second reason against the word \"saves\" is now given as a possibility. Missing for a 4: in the written reports the learner gets no feedback beyond the model answer."
     },
     {
       "artifact": "package",
@@ -297,7 +297,7 @@
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 4,
-      "reason": "With tutor.md alone, I could teach the package tomorrow. Nine misunderstandings have a question or a prompt and a response, and the one on random effects can now be answered. Six other explanations differ from the text, the tasks for the toy come with their results, and typical errors are listed for seven quiz questions and all five tasks, the new Europe task among them. Clusters by country have a reason, the three comparisons behind −0.64 stand there with their weights, and the section on few units explains jackknife and wild cluster bootstrap in plain words, says when both fail, and offers a way out. Contested points and limits are named."
+      "reason": "With tutor.md alone, I could teach the package tomorrow. Nine misunderstandings have a question or a prompt and a response, and the one on random effects can now be answered. Six other explanations differ from the text, the tasks for the toy come with their results, and typical errors are listed for seven quiz questions and all five tasks, the new Europe task among them. Clusters by country have a reason, the three comparisons behind −0.64 stand there with their weights, and the section on few units explains jackknife and wild cluster bootstrap in plain words, says when both fail, names the beer tax as a case in which the jackknife works, and offers a way out; only the order of these sentences could be clearer. Contested points and limits are named."
     },
     {
       "artifact": "explainer",
@@ -2407,7 +2407,7 @@
       "severity": "minor",
       "finding": "'In R', comment above the new jackknife loop: it advises the jackknife for fewer than about 50 units or a few that dominate, and 'Typical mistakes' does the same, but neither says that it misleads when very few units change a yes/no exposure, such as a policy in 2 of 16 regions. That is a likely case for few units, and the sheet is read on its own months later. Add one line to the comment with this limit.",
       "resolution": "The comment above the loop names the limit: it fails if a policy starts in very few units, or in nearly all at once.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F198",
@@ -2417,7 +2417,7 @@
       "severity": "minor",
       "finding": "'How certain is it?': the jackknife 'fails if very few units change their exposure ... or nearly all do, such as 14 of 16'. With an exposure that has any values, such as the lanes or the beer tax, all or nearly all units change (48 of 48 states in the practice), so I concluded that the jackknife fails there, while the sheet and the practice use it. Say that the rule concerns a yes/no exposure such as a policy.",
       "resolution": "The sentence speaks of a policy that starts in very few units, or, with effects for years, in nearly all at the same time. The briefing adds that an exposure in amounts that changes everywhere, such as the beer tax, is no such case.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F199",
@@ -2427,7 +2427,7 @@
       "severity": "minor",
       "finding": "Last paragraph, below the own-data script: the jackknife rule still ends 'unless very few units change their exposure, or very few do not', the wording that needed a second reading in the explainer and was changed there but not here. A learner who starts with the practice cannot tell what 'very few do not' means. Use the two cases of the explainer and say that they concern a yes/no exposure.",
       "resolution": "The last paragraph has the same two cases as the explainer.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F200",
@@ -2437,7 +2437,7 @@
       "severity": "minor",
       "finding": "'The method in short', step 3: 'Divide the sum of the products by the sum of the squared exposures.' The products are not said to be of exposure times outcome, and 'squared exposures' can be read as the squares of the observed values, which gives a wrong slope. A learner who skips the explainer has only this. Write: multiply the two differences, add them up, and divide by the sum of the squared differences of the exposure.",
       "resolution": "Step 3 says what is multiplied and what is squared: the two differences of each row, and the squared differences of the exposure.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F201",
@@ -2447,7 +2447,7 @@
       "severity": "minor",
       "finding": "'Fixed, random, or both?': random effects give −2 because 'within the towns, the points lie exactly on a line, so this comparison is certain'. The three town means also lie exactly on a line (8, 12 and 16 at 1, 4 and 7 km, slope 1.33), so by this reason the comparison between towns looks just as certain. Add why it is not: the model treats the differences between the town intercepts (10, 20, 30) as chance, which makes three towns a weak comparison.",
       "resolution": "The reason is new: a comparison between three towns always contains the chance differences of their intercepts (10, 20 and 30), so it counts for almost nothing here.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F202",
@@ -2457,7 +2457,7 @@
       "severity": "minor",
       "finding": "#choose, new paragraph on the three towns: it says that within the towns the points lie exactly on a line, so this comparison is certain and random effects would also give -2. The three town means (1, 8), (4, 12), (7, 16) lie exactly on a line too, so a learner can ask why the comparison between towns (slope 1.33) is not just as certain. Add one sentence: between towns, random effects count the differences in the random intercepts as scatter, so three means on a line do not make that comparison certain.",
       "resolution": "Same change: the text names the chance differences of the intercepts between the towns.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F203",
@@ -2467,7 +2467,7 @@
       "severity": "minor",
       "finding": "#reading, reworded sentence on the jackknife: 'It fails if very few units change their exposure ... or nearly all do, such as 14 of 16.' This is true for a yes/no policy. For an exposure in amounts, every unit usually changes (the beer tax in all 48 states, the Europe task), and the practice and the sheet use the jackknife there, so a learner may think it fails on their data. The own-data text of the practice has the same wording without 'for a yes/no policy'. Begin the sentence with 'For a yes/no policy, it fails if only a few units, or all but a few, get it'.",
       "resolution": "The sentence in the explainer and the paragraph in the practice begin with the policy that starts in very few units, or in nearly all at the same time.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F204",
@@ -2547,6 +2547,96 @@
       "severity": "minor",
       "finding": "The loop for the jackknife now stands on the sheet, and the pointer to the practice is gone. With it went the path to the case in which the jackknife fails, which only the practice, the explainer and the tutor name. For a policy that starts in 2 of 16 regions, the new interval held the truth in 87 per cent of my simulated studies, and the clustered one in 78. With 15 of 16 regions, the lines stop with 'subscript out of bounds', because nothing is left to compare without the last one. Solution: a comment in the code or a half-sentence under Typical mistakes: 'not enough for a policy that starts in very few units, or in nearly all at the same time'.",
       "resolution": "The comment above the loop says when the jackknife fails.",
+      "settled": false
+    },
+    {
+      "id": "F212",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Fixed, random, or both?', second paragraph: 'the chance differences of their intercepts (10, 20 and 30 …)'. In the table, these intercepts rise in step with the lanes (10 with 1 km on average, 20 with 4, 30 with 7), and the section 'Two comparisons in one table' explains this by the many cyclists in town C. So they are the confounding of this example, and only the random effects model takes them for chance. Read as a fact, the sentence contradicts the message of the package. Write, for example: 'The model takes the differences between the intercepts for chance, so a comparison between three towns is uncertain and counts for almost nothing here.'",
+      "resolution": "The text says where 10, 20 and 30 come from and who takes them for chance: \"Followed back to 0 km of lanes, the towns start at 10, 20 and 30 injured cyclists. The model takes these differences for chance\", so for it, a comparison between three towns is uncertain.",
+      "settled": false
+    },
+    {
+      "id": "F213",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'How certain is it?': the jackknife fails with a policy in 2 of 16 regions and, with effects for years, in 14 of 16. Both are right (in my simulation, the interval misses a true zero in 13 and 14 per cent of the studies in place of 5), but I had to work out why the second case is as bad as the first. The reason is the same: the result then rests on the two regions without the policy, which alone show what a year does. Half a sentence, such as 'because the result then rests on two regions', turns a rule to remember into one that can be understood.",
+      "resolution": "Half a sentence gives the reason: the result then rests on two regions.",
+      "settled": false
+    },
+    {
+      "id": "F214",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Own-data script, part 5, comment above the jackknife: 'Raise it if few units change their exposure'. This sends the learner to the jackknife in a case in which the paragraph below the script now says that it fails. With a policy that starts in 3 of 400 units, its interval misses a true zero in 14 per cent of my simulated studies, with 20 units in 6 per cent. Say that a higher limit helps if some dozens of units change their exposure, and point to the paragraph below for very few.",
+      "resolution": "The comment says that a higher limit helps if only some dozens of units change, and that the method fails with very few. It points to the paragraph below.",
+      "settled": false
+    },
+    {
+      "id": "F215",
+      "reviewer": "learner",
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Q2, stored slip for the simple regression, now 0.86: the question asks for one decimal, so a learner with this error enters 0.9. The distance to 0.86 is exactly the tolerance of 0.04, and for a computer slightly more (in R and in JavaScript, 0.9 − 0.86 <= 0.04 is false). If the app compares without a margin, the reply that explains the error never appears. I cannot see the rule of the app. A stored value of 0.87 would catch 0.9, 0.86 and 0.857 in any case.",
+      "resolution": "The stored value is 0.87 and catches 0.9, 0.86 and 0.857.",
+      "settled": false
+    },
+    {
+      "id": "F216",
+      "reviewer": "learner",
+      "artifact": "package",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "tutor.md, 'Few units': the new sentence on the beer tax stands between the two cases and 'Say so, and suggest a comparison with how much regions without the policy change by chance', so 'Say so' now points to the beer tax. The suggestion also fits the first case only: with a policy in 14 of 16 regions, just two regions without it are left, and two cannot show how much regions change by chance. Move the beer tax to the end, and tell the tutor to say for the second case that two regions are too few for a reliable interval.",
+      "resolution": "The beer tax stands last, and both cases have their own advice: with 2 of 16, compare with the change among the 14 others; with 14 of 16, say that two regions are too few for a reliable interval.",
+      "settled": false
+    },
+    {
+      "id": "F217",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "#choose, new sentence: \"A comparison between three towns always contains the chance differences of their intercepts (10, 20 and 30 ...)\". Two things can stop a learner. The numbers come without their origin: each line followed back to 0 km, so 8 + 2 × 1, 12 + 2 × 4 and 16 + 2 × 7. And \"chance\" is what the model assumes: in this story, the intercepts rise with the lanes because more people cycle in town C, which is the confounding of the whole explainer. Write, for example: \"Followed back to 0 km of lanes, the towns start at 10, 20 and 30 injured cyclists. The model takes these differences for chance, so for it, three towns give no certain comparison.\"",
+      "resolution": "Solved as for F212.",
+      "settled": false
+    },
+    {
+      "id": "F218",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Statement C55, which opens from the sentence on the jackknife in #reading and at the end of the practice: it says that the method misleads if a treatment reaches \"all but very few\" clusters. The texts add two conditions, effects for years and a start at the same time, and both matter: with 14 of 16 treated units, the interval misses zero in 13 per cent of my simulated studies with year effects, but in 5 per cent without them and in 4 per cent if the policy starts at different times. A learner who opens the link finds a broader rule than the one just read. Add the two conditions to C55, or a note that says from where they follow.",
+      "resolution": "C55 now contains the condition of its source (each cluster is treated as a whole) and what it means in a panel: effects for years and one start for all. This last step rests on a simulation, which the statement says and which stands in second_route.R: 13 of 100 intervals miss zero with 2 or 14 treated regions, 4 with 8.",
+      "settled": false
+    },
+    {
+      "id": "F219",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q2, changed slip 0.86: the question asks for one decimal, so a learner who fits the simple regression (0.857) will usually enter 0.9. The distance to 0.86 is exactly the tolerance of 0.04, and in the arithmetic of a computer, 0.9 − 0.86 is 0.040000000000000036. If the app compares strictly, which I cannot see in my folder, this learner gets no feedback on the error. With 0.87 as value, 0.86 and 0.9 are both caught.",
+      "resolution": "Solved as for F215.",
+      "settled": false
+    },
+    {
+      "id": "F220",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "tutor.md, \"Few units\": the new sentence on the beer tax stands between the rule and \"Say so, and suggest a comparison with how much regions without the policy change by chance\". \"Say so\" now seems to refer to the beer tax, for which the jackknife works, so the tutor may warn the wrong learner. Put the sentence on the beer tax last. The suggestion also fits only the first case: if 14 of 16 regions have the policy, only two regions without it are left to show what changes by chance, so the tutor needs a second suggestion there.",
+      "resolution": "Solved as for F216.",
       "settled": false
     }
   ]

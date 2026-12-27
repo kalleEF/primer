@@ -147,6 +147,7 @@ svg .framed { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
   <div>
     <h3 id="inputs-title">Eva's values</h3>
     <div class="inputs" id="inputs"></div>
+    <p class="soft" id="range" role="status"></p>
   </div>
   <div class="changes">
     <label for="better"><span>Everyone's values improve by <output id="better-value"></output> <span class="soft" id="better-waits">(from experiment 3)</span></span>
@@ -273,9 +274,9 @@ const EXPERIMENTS = [
     before: { now: state({ rule: "clinical" }) },
     after: { now: state({ rule: "clinical", hba1c: 6.5 }), other: state({ rule: "clinical" }), labels: ["HbA1c 6.5", "HbA1c 5.3"] },
     explanation: [
-      "Carla (7.1) and Finn (6.8) have higher values, so quartiles give Eva no point. Her mean z-score rises from −0.85 to −0.56. It stays below 0, because four good values make up for the bad one.",
+      "Carla (7.1) and Finn (6.8) have higher values, so quartiles give Eva no point. Her mean z-score rises from −0.85 to −0.56. It stays below 0, because four good values make up for the bad one. Choose the other two rules in the figure: with quartiles, the row counts from 6.8, and with z-scores, Eva's bar points down.",
       "Each rule hides something. Quartiles depend on the group: in the survey of the practice, most people have lower values, and 6.5 belongs to the worst quarter. A count forgets how far a value lies beyond the line, so 11 gives the same point as 6.5. An average lets good values pay for a bad one. So show the single biomarkers next to every score.",
-      "You can enter 11, a dangerous value. Her mean z-score then is −0.24, still below 0. This comes from the small group, where one extreme value widens the spread for everybody. In the survey of the practice, the same five values would have a mean of 1.13.",
+      "Even with 11, a dangerous value, her mean z-score is −0.24. In a group of eight, one extreme value widens the spread for everybody. In the survey of the practice, the same five values would have a mean of 1.13.",
     ],
   },
   {
@@ -384,6 +385,11 @@ function buildControls() {
       oninput: (event) => {
         const value = Number(event.target.value);
         if (event.target.value !== "" && value >= marker.min && value <= marker.max) change({ [key]: value });
+      },
+      onchange: (event) => {
+        const value = Number(event.target.value);
+        document.getElementById("range").textContent = value >= marker.min && value <= marker.max ? ""
+          : `${marker.short}: from ${marker.min} to ${marker.max}. The figure keeps the last value in this range.`;
       },
       onblur: () => refresh(),
     }))));

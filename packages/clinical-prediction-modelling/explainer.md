@@ -48,7 +48,7 @@ A model is judged in three steps: does it put people into the right **order**, d
 Skip this section if you can calculate a C statistic for two people with the outcome and three without it, and say why no fixed value makes C good.
 :::
 
-[The C statistic is the probability that a randomly chosen person with the outcome has a higher predicted risk than a randomly chosen person without it. The value 0.5 is as good as chance, 1 is a perfect order. For yes/no outcomes, it equals the AUC, the area under the ROC curve.]{C4} To draw this curve, call every risk above some limit high. For each limit, it shows how many of the people with the outcome have a high risk, and how many of the others.
+[The C statistic is the probability that a randomly chosen person with the outcome has a higher predicted risk than a randomly chosen person without it. The value 0.5 is as good as chance, 1 is a perfect order. For yes/no outcomes, it equals the AUC, the area under the ROC curve.]{C4} To draw this curve, choose a limit and count every risk above it as high. For each limit, it shows how many of the people with the outcome have a high risk, and how many of the others.
 
 :::check
 Two of five patients were readmitted, with predicted risks of 50 and 25 per cent. The three others had 25, 10 and 5 per cent. Compare each of the two with each of the three, and calculate C. A tie counts one half.

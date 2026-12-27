@@ -4,7 +4,7 @@ How strongly is an outcome concentrated among poorer or richer people, over the 
 
 ## You need
 
-One row per person, or per group with its size: outcome, ranking from worst to best off (income, education, deprivation), sample weights. For intervals: strata and sampled areas. [The outcome needs a true zero and no negative values]{C65}, in R up to 1 (costs: drop this check, use GC and C).
+One row per person, or per group with its size: outcome, ranking from worst to best off (income, education, deprivation), sample weights. For intervals: strata and sampled areas. [The outcome needs a true zero and no negative values.]{C65}
 
 ## You get
 
@@ -33,7 +33,7 @@ $h_i$ is the outcome of person $i$, $\mu$ the mean, and $R_i$ the rank from 0 (w
 ```r
 # dt: one row per person, nothing missing. outcome: 0/1 or a share. weight: 1 if
 # none. income: low = worse off. stratum, cluster: sampled areas. sex: 2 groups
-library(data.table); library(survey)
+library(data.table); library(survey)  # costs: delete outcome <= 1, use GC and C
 stopifnot(!anyNA(dt), is.numeric(dt$income), dt$outcome >= 0, dt$outcome <= 1)
 indices <- function(w, data) {
   s <- data.table(x = data$income, y = data$outcome, w)[w > 0,
@@ -59,7 +59,7 @@ cbind(coef(sexes), confint(sexes, df = degf(design)))
 
 ## Reading the result
 
-Say what was counted, disease or good health. [To reach zero, 75 × |C| per cent of the outcome would have to move to the other half]{C7}. [Zero can also mean that deviations in both directions cancel]{C6}, so look at the groups.
+Say what was counted, disease or good health. [To reach zero, 75 × |C| per cent of the outcome would have to move to the other half, more from people further from the middle.]{C7} [Zero can also mean that deviations in both directions cancel]{C6}, so look at the groups.
 
 ## Typical mistakes
 

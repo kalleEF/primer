@@ -41,8 +41,8 @@ results <- data.table(
   quantity = c("rank of the third group", "SII", "RII", "ratio in the logistic model",
     "change of the SII"),
   # From the lines of the cheat sheet
-  value = c(groups[year == "2011-2012"][3, rank], coef(line)[["rank"]],
-    exp(coef(pois)[["rank"]]), coef(ends[[3]])[["bottom"]] / coef(ends[[3]])[["top"]],
+  value = c(groups[year == "2011-2012"][3, rank], coef(fit$line)[["rank"]],
+    exp(coef(fit$log)[["rank"]]), coef(ends$logistic)[["bottom"]] / coef(ends$logistic)[["top"]],
     tail(coef(both), 1)[[1]]),
   # From the second calculation
   expected = c(last_year, last_year[["SII"]] - first_year[["SII"]])

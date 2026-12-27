@@ -50,9 +50,16 @@ variance <- sum((areas$number - 1) / areas$number * (rounds - mean(rounds))^2)
 upper <- gap_by_hand(dt$weight) +
   qt(0.975, nrow(areas) - uniqueN(areas$stratum)) * sqrt(variance)
 
+# The second score, as the comment of the sheet says: each system has the same weight
+dt[, score := 0]
+for (m in names(systems)) {
+  from <- dt[order(dt[[m]])][cumsum(weight) > 0.75 * sum(weight)][[m]][1]
+  dt[dt[[m]] >= from, score := score + 1 / sum(systems == systems[[m]])]
+}
+systems_result <- equal_ages(dt$weight, dt)
+
 # People with complete values, two means at equal ages, their difference with its upper limit, and
-# the second score, which the comment of the sheet names
-systems_result <- withReplicates(sets, equal_ages, column = "by_system")
+# the mean of the second score
 mean_of <- function(score, name) {
   chosen <- dt$group == name
   weighted.mean(score[chosen], same_ages(dt$weight)[chosen])
@@ -64,7 +71,7 @@ results <- data.table(
   # From the sheet
   value = c(nrow(dt), coef(result)[["low"]], coef(result)[["high"]],
     coef(result)[["first_minus_last"]],
-    confint(result, df = degf(sets))["first_minus_last", 2], coef(systems_result)[["low"]]),
+    confint(result, df = degf(sets))["first_minus_last", 2], systems_result[["low"]]),
   # By hand
   expected = c(sum(complete.cases(people)), mean_of(by_hand, "low"), mean_of(by_hand, "high"),
     gap_by_hand(dt$weight), upper, mean_of(systems_by_hand, "low"))

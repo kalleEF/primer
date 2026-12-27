@@ -3,7 +3,7 @@ title: "Fixed effects in practice"
 output: html_document
 ---
 
-Do higher taxes on beer go along with fewer deaths on the road? You compare US states with each other, then each state with itself. The first data are from the United States, because [a textbook works with them]{.C44}, so you can check your slopes against printed ones. The last task turns to Europe, with numbers of Eurostat and without a template. The practice takes about 65 minutes. A good place for a break is after the first of the five tasks.
+Do higher taxes on beer go along with fewer deaths on the road? You compare US states with each other, then each state with itself. The first data are from the United States, because [a textbook works with them]{.C44}, so you can check your slopes against printed ones. The last task turns to Europe, with numbers from Eurostat and without a template. The practice takes about 65 minutes. A good place for a break is after the first of the five tasks.
 
 If you have read the explainer, first write down the three steps of the within estimate from memory.
 
@@ -496,8 +496,9 @@ coef(own_adjusted)[["exposure"]] * own_change
 confint(own_adjusted, parm = "exposure") * own_change
 
 # The jackknife: leave out one unit after the other and estimate again each time. This shows how
-# much the result depends on single units. The limit of 300 units saves time. Raise it if few units
-# change their exposure, or if a few shares dominate.
+# much the result depends on single units. The limit of 300 units saves time. Raise it if only some
+# dozens of units change their exposure, or if a few shares dominate. With very few units that
+# change, it fails as well: see the paragraph below the script.
 stopifnot("Only one unit changes its exposure, so the result rests on this unit alone." =
   changing[, sum(changes)] > 1)
 if (nrow(changing) <= 300) {
@@ -533,4 +534,4 @@ if (nrow(changing) <= 300) {
 }
 ```
 
-With fewer than about 50 units, or a few that dominate the shares, the clustered interval may be too narrow. [The jackknife is usually more reliable then. It fails if a policy starts in very few units, such as 2 of 16 regions, or, with effects for years, in nearly all at the same time.]{.C55} Report the number of units and the largest shares. For a yes/no outcome, the slope is a difference in the probability.
+With fewer than about 50 units, or a few that dominate the shares, the clustered interval may be too narrow. [The jackknife is usually more reliable then. It fails if a policy starts in very few units, such as 2 of 16 regions, or, with effects for years, in nearly all at the same time, because the result then rests on few regions.]{.C55} Report the number of units and the largest shares. For a yes/no outcome, the slope is a difference in the probability.

@@ -33,28 +33,28 @@ $$x_j = \text{share of people in front} + \tfrac{1}{2}\,p_j \qquad \text{SII} = 
 ```r
 # dt: people, nothing missing. outcome: 0/1. group: factor, top level first (for
 # income: factor(-income)). weight: 1 if none. year: 1 if there is only one
-library(data.table); library(survey)
+library(data.table); library(survey)  # no clusters: ids = ~1, delete strata
 stopifnot(is.factor(dt$group), dt$outcome %in% 0:1, !anyNA(dt))
 groups <- dt[, .(size = sum(as.numeric(weight)),
   value = weighted.mean(outcome, weight)), keyby = .(year, group)]
-groups[, size := size / sum(size), by = year]
-groups[, rank := cumsum(size) - size / 2, by = year]  # ranks within each year
+groups[, rank := (cumsum(size) - size / 2) / sum(size), by = year]
 dt[groups, on = c("year", "group"), rank := i.rank]; groups
 design <- svydesign(ids = ~cluster, strata = ~paste(year, stratum), nest = TRUE,
-  weights = ~weight, data = dt)  # no clusters: ids = ~1, delete the strata
+  weights = ~weight, data = dt)  # same places in both years: strata = ~stratum
 one <- subset(design, year == max(year)); dof <- degf(one) - 1  # one year
-line <- svyglm(outcome ~ rank, one)  # adjusted: + age in all four models
-pois <- svyglm(outcome ~ rank, one, family = quasipoisson())
-logit <- svyglm(outcome ~ rank, one, family = quasibinomial())
-100 * c(SII = coef(line)[["rank"]], confint(line)["rank", ])
-exp(c(RII = coef(pois)[["rank"]], confint(pois)["rank", ]))
+fit <- list(line = svyglm(outcome ~ rank, one),  # + age in each: skip ends
+  log = svyglm(outcome ~ rank, one, family = quasipoisson()),
+  logistic = svyglm(outcome ~ rank, one, family = quasibinomial()))
+100 * c(SII = coef(fit$line)[["rank"]], confint(fit$line)["rank", ])
+exp(c(RII = coef(fit$log)[["rank"]], confint(fit$log)["rank", ]))
 # Exactly two years: change of the SII, the last coefficient (year times rank)
 both <- if (uniqueN(dt$year) == 2) svyglm(outcome ~ factor(year) * rank, design)
 if (!is.null(both)) print(100 * tail(cbind(coef(both), confint(both)), 1))
-(ends <- lapply(list(line, pois, logit), predict, vcov = TRUE,  # without + age
-  data.frame(rank = 0:1, row.names = c("top", "bottom")), type = "response"))
-100 * confint(svycontrast(ends[[3]], quote(bottom - top)), df = dof)  # logistic
-exp(confint(svycontrast(ends[[3]], quote(log(bottom / top))), df = dof))
+(ends <- lapply(fit, predict, type = "response", vcov = TRUE,
+  data.frame(rank = 0:1, row.names = c("top", "bottom"))))
+result <- function(x) c(coef(x), confint(x, df = dof))
+100 * result(svycontrast(ends$logistic, quote(bottom - top)))  # SII
+exp(result(svycontrast(ends$logistic, quote(log(bottom / top)))))  # RII
 ```
 
 ## Reading the result

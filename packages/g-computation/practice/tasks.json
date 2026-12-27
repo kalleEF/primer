@@ -147,7 +147,7 @@
       "hints": [
         "Which of the code above can you reuse for each step? The counting stands in \"Both groups at every level?\", the model in the last task, the copies in \"Steps 2 and 3\".",
         "Step 1 is glm(bronchitis ~ smoker + dust + I(dust^2) + years + I(years^2), family = binomial, data = workers). Every step works with the table workers.",
-        "Step 2: copy(workers)[, smoker := 0] is the world in which nobody smokes. predict() needs type = \"response\" for a risk. For step 5, take the loop from \"How certain is it?\": draw, fit, predict without smoking, and subtract from the observed share of the same sample."
+        "Step 2: copy(workers)[, smoker := 0] is the world in which nobody smokes. predict() needs type = \"response\" for a risk. For step 5, take the loop from \"How certain is it?\": draw, fit, predict without smoking, and subtract from the observed share of the same sample. If only the limits differ a little, set.seed(2026) is missing before the loop, or it does not draw 500 samples."
       ],
       "checks": [
         {
@@ -218,6 +218,10 @@
             {
               "value": 0.322281581,
               "feedback": "This is the avoided part of all cases. The task asks for the difference between two shares."
+            },
+            {
+              "value": 7.55266627,
+              "feedback": "This is the number among 100 employees, and it is right. The check needs the share, so leave out the factor 100."
             }
           ]
         },
@@ -242,11 +246,15 @@
             },
             {
               "value": 0.0415486,
-              "feedback": "The squares of dust and years are missing in the model of the samples."
+              "feedback": "First check that set.seed(2026) stands before the loop and that it draws 500 samples. Other random numbers move this limit by about 0.002. If both are right, the squares of dust and years are missing in the model of the samples."
             },
             {
               "value": 0.0546334,
               "feedback": "You use the model of all employees in every sample. Fit it again in each one, because the model would differ with other people, too."
+            },
+            {
+              "value": 3.90166,
+              "feedback": "This is the number among 100 employees, and it is right. The check needs the share, so leave out the factor 100."
             }
           ]
         }

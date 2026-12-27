@@ -34,7 +34,7 @@ OE <- dt[, sum(outcome) / sum(risk)]  # size: average
 OE * exp(z * dt[, sqrt((1 - mean(outcome)) / sum(outcome))])
 spread <- glm(outcome ~ log_odds, binomial, data = dt)  # size: slope
 coef(spread)[[2]] + z * sqrt(vcov(spread)[2, 2])
-dt[, tenth := cut(rank(risk, ties.method = "first"), 10, labels = FALSE)]
+dt[, tenth := cut(rank(risk), 10, labels = FALSE)]  # same risk, same group
 plot(dt[, .(risk = mean(risk), observed = mean(outcome)), by = tenth][, 2:3])
 abline(0, 1)  # calibration plot: tenths of the people, and the diagonal
 # Update of the average: one step for all log odds. Test it in other people

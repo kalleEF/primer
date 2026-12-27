@@ -117,6 +117,19 @@ by_strict <- withReplicates(sets_of_weights(scores), income_means, column = "str
 mean_strict
 cbind(estimate = coef(by_strict), confint(by_strict, df = 16))
 
-# How many times the points of high incomes? With the limits of the first task, the means are 1.244
-# and 0.922, so the ratio is 1.35.
-coef(by_strict)[["low"]] / coef(by_strict)[["high"]]
+# How many times the points of high incomes? One function for all three counts. A mean z-score has
+# no such ratio, because its 0 is only the average of the population.
+ratio <- function(w, data, column) {
+  means <- income_means(w, data, column)
+  means[["low"]] / means[["high"]]
+}
+
+# Ratio and 95 per cent interval with quartiles, with the limits of the first task and with the
+# stricter ones. intersect() leaves out the second one if you have not solved the first task.
+design <- sets_of_weights(scores)
+counts <- intersect(c("score", "clinical", "strict"), names(scores))
+sapply(counts, function(column) {
+  one <- withReplicates(design, ratio, column = column)
+  ends <- confint(one, df = 16)
+  c(ratio = as.numeric(coef(one)), lower = ends[1], upper = ends[2])
+})

@@ -191,6 +191,15 @@ known_cutoffs <- function(weight) {
     # The income gap among women and among men, with shared cut-offs
     incomes_women = between(shared_points, weight, low & women, high & women),
     incomes_men = between(shared_points, weight, low & !women, high & !women),
+    # How much the two gaps differ, and people of 60 or older minus people under 40
+    gap_women_men = between(shared_points, weight, low & women, high & women) -
+      between(shared_points, weight, low & !women, high & !women),
+    old_young = between(shared_points, weight, age_group == 3, age_group == 1),
+    # Low divided by high incomes, for the three counts
+    ratio_shared = mean_of(shared_points, weight, low) / mean_of(shared_points, weight, high),
+    ratio_clinical = mean_of(clinical_points, weight, low) /
+      mean_of(clinical_points, weight, high),
+    ratio_strict = mean_of(strict_points, weight, low) / mean_of(strict_points, weight, high),
     # Clinical limits: mean of all and gap, also at the same ages, then the same with the stricter
     # limits of the last task and with all Scottish limits
     mean_clinical = mean_of(clinical_points, weight, everyone),

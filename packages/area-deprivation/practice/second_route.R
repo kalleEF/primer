@@ -179,6 +179,33 @@ contains_the_truth <- function(few, many = 80, tables = 4000) {
 }
 sapply(c(one = 1, two = 2, five = 5, ten = 10, twenty = 20), contains_the_truth)
 
+# The same for the line, with the scores and the residents of real districts: outcomes without any
+# relationship to the score, and how often the interval of the slope contains zero
+line_contains_the_truth <- function(rows, tables = 4000) {
+  set.seed(1)
+  w <- d$population[rows]
+  x <- d$gisd_score[rows] - sum(w * d$gisd_score[rows]) / sum(w)
+  n <- length(x)
+
+  # Weighted regression for each table of random outcomes
+  hits <- replicate(tables, {
+    y <- rnorm(n)
+    slope <- sum(w * x * y) / sum(w * x^2)
+    rest <- y - sum(w * y) / sum(w) - slope * x
+
+    # A standard error that treats each district as one block
+    error <- sqrt(n / (n - 1) * sum((w * x * rest)^2)) / sum(w * x^2)
+    abs(slope) <= qt(0.975, n - 2) * error
+  })
+  round(100 * mean(hits))
+}
+
+# All districts, those of Bavaria, and those of Bavaria without the city of Munich (09162)
+bavaria <- d$state == "Bavaria"
+c(Germany = line_contains_the_truth(seq_len(nrow(d))),
+  Bavaria = line_contains_the_truth(which(bavaria)),
+  without_Munich = line_contains_the_truth(which(bavaria & d$district != "09162")))
+
 # ---- Results -------------------------------------------------------------------------------------
 
 library(data.table)

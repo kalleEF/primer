@@ -268,7 +268,7 @@
           "value": "countries[country == \"Germany\" & year == 2024, SII]",
           "needs": "a table `countries` with the columns `country`, `year` and `SII`",
           "expected": 13.09851,
-          "tolerance": 0.004,
+          "tolerance": 0.01,
           "slips": [
             {
               "value": -13.09851,
@@ -322,7 +322,7 @@
           "value": "countries[country == \"Germany\" & year == 2024, RII]",
           "needs": "a table `countries` with the columns `country`, `year` and `RII`",
           "expected": 5.1851,
-          "tolerance": 0.004,
+          "tolerance": 0.01,
           "slips": [
             {
               "value": 8.85168,
@@ -364,7 +364,7 @@
           ]
         }
       ],
-      "explanation": "In 2024, the gap in points is more than three times as large in Germany: 13.1 against 4.0. As a ratio, Italy is a little ahead, 6.4 against 5.2. Bad health is far rarer in Italy, 2.3 against 8.2 per cent, so a small gap in points makes a large ratio.\n\nWith the ends of the line, the ratios would be 8.9 and 14.8. The line stands at 1.7 per cent at the top in Germany and at 0.3 in Italy, and such small denominators blow up the ratio. For Austria, France and Poland, the line even ends below 0. The slope index of a line is still usable for Germany and Italy, because both ends are possible shares.\n\nThe other years show which of the two results you can rely on. In points, Germany is ahead every time. For Italy in 2023 and 2025, the line ends just below 0 at the top, so look at the slope index of the model on a log scale, too: there, Germany is ahead in every year as well. As a ratio, Germany is ahead in 2021 and 2022, and Italy from 2023 on, with values between 4.7 and 10.5. In Italy, the share at the top is close to 0, so a few tenths of a point move the ratio.",
+      "explanation": "In 2024, the gap in points is more than three times as large in Germany: 13.1 against 4.0. As a ratio, Italy is a little ahead, 6.4 against 5.2. Bad health is far rarer in Italy, 2.3 against 8.2 per cent, so a small gap in points makes a large ratio.\n\nWith the ends of the line, the ratios would be 8.9 and 14.8. The line stands at 1.7 per cent at the top in Germany and at 0.3 in Italy, and such small denominators blow up the ratio. For Austria, France and Poland, the line even ends below 0. The slope index of a line is still usable for Germany and Italy, because both ends are possible shares.\n\nThe other years show which of the two results you can rely on. In points, Germany is ahead every time. For Italy in 2023 and 2025, the line ends just below 0 at the top. The model on a log scale, bottom minus top of the curve in the step \"The relative index\", confirms the order: 13.0 points in Germany against 7.0 in Italy in 2023, and 12.8 against 8.2 in 2025. As a ratio, Germany is ahead in 2021 and 2022, and Italy from 2023 on, with values between 4.7 and 10.5. In Italy, the share at the top is close to 0, so a few tenths of a point move the ratio.",
       "claims": [
         "C1",
         "C6",

@@ -178,8 +178,9 @@ confint.default(spread)["log_odds", ]
 
 ```{r size-plot, fig.width=6, fig.height=5, fig.alt="Calibration plot for the later period. Ten points and a smooth curve show the observed share of deaths against the predicted risk. Up to a predicted risk of 10 per cent, both lie on the diagonal. Above it, they lie below the diagonal, by about 7 percentage points at a predicted risk of 21 per cent."}
 # Ten groups of equal size, from the lowest to the highest risks. rank() gives each person a place,
-# and cut() divides the places. keyby works like by and sorts the groups.
-new[, tenth := cut(rank(risk, ties.method = "first"), breaks = 10, labels = FALSE)]
+# and cut() divides the places. People with the same risk get the same place, so they stay
+# together. keyby works like by and sorts the groups.
+new[, tenth := cut(rank(risk), breaks = 10, labels = FALSE)]
 tenths <- new[, .(predicted = 100 * mean(risk), observed = 100 * mean(died)), keyby = tenth]
 
 # The points, the diagonal (dashed), and lowess(), a smooth curve through all people. iter = 0 suits
@@ -401,7 +402,7 @@ The clinic needs a decision that the model should support, a threshold for it, a
 
 The script needs one row per person and a yes/no outcome that is known for everybody. If people were observed for different times, you need a survival model. Change the settings and the codes at the top, and the published formula at the start of part 1. The other lines run as they are. Part 1 tests a published model in your data, updates it, and gives the numbers for a report. [As a rule of thumb for a calibration curve, at least 200 people with and 200 without the outcome have been suggested. Newer guidance calculates the number for each model, for example with the R package pmvalsampsize.]{.C59} Part 2 develops a model of your own. Delete the part that you do not need.
 
-```{r own-data, own_data=TRUE, eval=FALSE, fig.alt="Calibration plot for your own data: ten groups of people, their observed share with the outcome against the predicted risk, a smooth curve, and the diagonal on which both agree. The sentence before the plot compares predicted and observed risk in the highest tenth."}
+```{r own-data, own_data=TRUE, eval=FALSE, fig.alt="Calibration plot for your own data: ten groups of people, their observed share with the outcome against the predicted risk, a smooth curve, and the diagonal on which both agree. The sentence before the plot compares predicted and observed risk in the highest group."}
 # Tables, the C statistic, and four digits in the output
 library(data.table)
 library(survival)
@@ -495,12 +496,13 @@ c(observed_expected = my_ratio, my_ratio * exp(c(lower = -1.96, upper = 1.96) * 
 my_spread <- glm(outcome ~ log_odds, family = binomial, data = own)
 c(slope = coef(my_spread)[["log_odds"]], confint.default(my_spread)["log_odds", ])
 
-# Size, picture: ten groups from the lowest to the highest risks, the diagonal, a smooth curve
-own[, tenth := cut(rank(risk, ties.method = "first"), breaks = 10, labels = FALSE)]
+# Size, picture: ten groups from the lowest to the highest risks, the diagonal, a smooth curve.
+# People with the same risk stay together, so a score with few values gives fewer groups.
+own[, tenth := cut(rank(risk), breaks = 10, labels = FALSE)]
 my_tenths <- own[, .(predicted = mean(risk), observed = mean(outcome)), keyby = tenth]
 my_limit <- max(my_tenths$predicted, my_tenths$observed)
-cat("Highest tenth: predicted", round(100 * my_tenths[10, predicted], 1), "per cent, observed",
-  round(100 * my_tenths[10, observed], 1), "per cent.\n")
+cat("Highest group: predicted", round(100 * my_tenths[.N, predicted], 1), "per cent, observed",
+  round(100 * my_tenths[.N, observed], 1), "per cent.\n")
 
 # The points, the diagonal (dashed) and the smooth curve through all people
 plot(my_tenths$predicted, my_tenths$observed, pch = 19, las = 1, xlim = c(0, my_limit),

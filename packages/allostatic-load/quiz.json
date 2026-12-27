@@ -17,7 +17,7 @@
           "id": "b",
           "text": "Primary mediator, primary mediator, secondary outcome",
           "correct": false,
-          "feedback": "A blood fat carries no message and belongs to the risk factors. Kidney failure is a disease, so it stands at the end of the chain."
+          "feedback": "A blood fat carries no message and belongs to the risk factors. Kidney failure is a disease, so it stands last."
         },
         {
           "id": "c",
@@ -109,7 +109,7 @@
         }
       ],
       "hints": [
-        "At which level of the chain do the four biomarkers stand?",
+        "On the way from a challenge to disease, at which level do the four biomarkers stand?",
         "Which causes act at this level?"
       ],
       "explanation": "To speak about stress, the company needs information on the work itself, for example on shifts and workload. It should also compare people of the same age. The score can then show whether signs of wear go along with the workload.",
@@ -244,25 +244,25 @@
       "set": "core",
       "type": "choice",
       "goal": "G3",
-      "prompt": "A score of allostatic load uses measured blood pressure. Among people with low and with high incomes, equally many have developed high blood pressure, and those with high incomes take medicines for it more often. The study wants to describe the burden that has built up. How does the gap between low and high incomes come out?",
+      "prompt": "An invented survey counts measured blood pressure for a score of allostatic load. Among people with low incomes, 40 of 100 have developed high blood pressure, among people with high incomes 20 of 100. In both groups, medicines bring the value of half of them back to normal. The study wants to describe the burden that has built up. How does the gap between low and high incomes come out?",
       "options": [
         {
           "id": "a",
-          "text": "Too small, because medicines lower the score of people with low incomes",
+          "text": "Too large, because medicines take more points from people with high incomes",
           "correct": false,
-          "feedback": "They do so as well, and less often. The score of people with high incomes falls more."
+          "feedback": "Among 100 people with high incomes, 10 lose their point, and with low incomes 20. The score of the second group falls more."
         },
         {
           "id": "b",
-          "text": "Too large, because medicines lower the score of people with high incomes more",
+          "text": "Too small, because medicines take more points from people with low incomes",
           "correct": true,
-          "feedback": "Their measured values hide more of the history. The gap is low minus high incomes, so it grows if the second score is too low."
+          "feedback": "Medicines hide 20 affected people among 100 with low and 10 among 100 with high incomes. So the first mean falls more than the second."
         },
         {
           "id": "c",
-          "text": "Right, because the same rule applies to the measured values of both groups",
+          "text": "Right, because the same share of the affected people is treated in both groups",
           "correct": false,
-          "feedback": "The rule is the same. Its effect differs, because the groups differ in treatment."
+          "feedback": "The share is the same, the number is not: 20 of 100 people lose their point in one group and 10 of 100 in the other."
         },
         {
           "id": "d",
@@ -272,10 +272,10 @@
         }
       ],
       "hints": [
-        "What happens to the score of a treated person whose blood pressure is normal today?",
-        "In which group does this happen more often?"
+        "How many of 100 people in each group still have a high value on the day of the measurement?",
+        "Compare the difference between these two numbers with the difference between 40 and 20."
       ],
-      "explanation": "Counting treated people as high risk would correct this. If a study asks about the risk today, the measured values can be the better choice. So the methods section has to say what the score should describe.\n\nThe equal frequency in the question matters. In many surveys, high blood pressure is more common with low incomes, and the error can turn round:\n\n| 100 people each | Affected | Normal with medicines | Counted |\n| :-- | --: | --: | --: |\n| Low incomes | 40 | 20 | 20 |\n| High incomes | 20 | 14 | 6 |\n\nThe true gap is 0.40 − 0.20 = 0.20 points. The measured one is 0.20 − 0.06 = 0.14, and so too small.",
+      "explanation": "| 100 people each | Affected | Normal with medicines | Counted |\n| :-- | --: | --: | --: |\n| Low incomes | 40 | 20 | 20 |\n| High incomes | 20 | 10 | 10 |\n\nThe gap in the burden is 0.40 − 0.20 = 0.20 points. The measured one is 0.20 − 0.10 = 0.10. The error can also turn round: if both groups were ill equally often and people with high incomes were treated more often, the measured gap would be too large.\n\nCounting treated people as high risk would correct this. If a study asks about the risk today, the measured values can be the better choice. So the methods section has to say what the score should describe.",
       "review": "explainer#decisions",
       "claims": [
         "C20"
@@ -306,7 +306,7 @@
       ],
       "model_answer": "The study measured neither stress nor its messengers. It counted four risk factors, and diet, tobacco or too little exercise can raise them as well. None of the four is a disease, and one survey cannot separate the causes. Better: \"Adults who grew up in poverty have more biological risk factors than other adults.\"",
       "hints": [
-        "What was measured, and at which level of the chain does it stand?",
+        "What was measured? On the way from a challenge to disease, at which level does it stand?",
         "Which words of the press release name something that the study did not measure?"
       ],
       "explanation": "The better sentence is less dramatic, and the study can carry it. Whoever wants to speak about stress needs information on the challenges in childhood, on other causes, and values from more than one point in time.",
@@ -410,25 +410,25 @@
       "options": [
         {
           "id": "a",
-          "text": "No adaptation to a challenge that returns",
+          "text": "No adaptation: the response to the same challenge does not become weaker",
           "correct": true,
           "feedback": "The challenge is always the same, and the body responds as if it were new."
         },
         {
           "id": "b",
-          "text": "A response that is not shut down",
+          "text": "No end: the response is not shut down",
           "correct": false,
           "feedback": "Between the alarms his blood pressure returns to normal, so the response does end."
         },
         {
           "id": "c",
-          "text": "A response that is too weak",
+          "text": "Too weak a response: another system overreacts in its place",
           "correct": false,
           "feedback": "The blood pressure rises each time. With this pattern, the response would be missing or small, and other systems would overreact."
         },
         {
           "id": "d",
-          "text": "Many different challenges one after another",
+          "text": "Many challenges: different ones follow one after another",
           "correct": false,
           "feedback": "There are many alarms, but the challenge is one and the same. The question is why the body has not got used to it."
         }
@@ -437,7 +437,7 @@
         "Does the response end after each alarm?",
         "What would you expect after hundreds of equal alarms?"
       ],
-      "explanation": "Two questions separate the patterns: does the response end, and does it become weaker with practice? Here, it ends each time and stays as strong as on the first day. If his blood pressure stayed high between the alarms, the response would not be shut down.",
+      "explanation": "Two questions separate the patterns: does the response end, and does it become weaker with practice? Here, it ends each time and stays as strong as on the first day. If his blood pressure stayed high between the alarms, the pattern would be \"No end\".",
       "review": "explainer#idea",
       "claims": [
         "C4"
@@ -448,7 +448,7 @@
       "set": "refresh",
       "type": "number",
       "goal": "G2",
-      "prompt": "A score contains eight biomarkers. A man lies beyond the cut-off for three of four values of metabolism, one of two values of heart and vessels, and one of two values of inflammation. The study calculates the share of high values within each system and adds up the shares. What is his score?",
+      "prompt": "A score contains eight biomarkers. A man lies beyond the cut-off for three of four values of metabolism, one of two values of heart and vessels, and one of two values of the immune system. The study calculates the share of high values within each system and adds up the shares. What is his score?",
       "answer": 1.75,
       "tolerance": 0.005,
       "decimals": 2,

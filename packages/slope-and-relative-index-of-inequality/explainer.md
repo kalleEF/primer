@@ -109,7 +109,7 @@ The SII describes **absolute** inequality, in the unit of the outcome. The **rel
 | [Ratio of both ends in a model on a log scale]{C6} | 4.0 | 1 |
 | [SII divided by the mean (Pamuk)]{C5} | 32 ÷ 24 = 1.33 | 0 |
 
-The first says: at the very bottom, smoking is five times as frequent as at the very top. The second takes a curve in place of the line (next section).
+The first says: at the very bottom, smoking is five times as frequent as at the very top. The second takes a curve (next section). The third says: the gap is 1.33 times the average.
 
 An SII below 0 or a ratio below 1 has one of two reasons:
 
@@ -119,7 +119,7 @@ An SII below 0 or a ratio below 1 has one of two reasons:
 :::check
 A study reports a mean of 15 per cent, an SII of 21 points and an RII of 1.4. Which definition was used?
 +++
-21 ÷ 15 = 1.4, so the SII was divided by the mean. It is no ratio of both ends. The line of this study runs from 15 − 10.5 = 4.5 to 15 + 10.5 = 25.5 per cent, a ratio of 5.7.
+21 ÷ 15 = 1.4, so the SII was divided by the mean. The line of this study runs from 15 − 10.5 = 4.5 to 15 + 10.5 = 25.5 per cent, a ratio of 5.7.
 :::
 
 ## Which model? {#model}

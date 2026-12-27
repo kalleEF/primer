@@ -4,7 +4,7 @@ How deprived is a place, and how does health differ between more and less depriv
 
 ## You need
 
-A published index, or indicators for every area, from before the outcome (same years for a description). Each person's home area, best small. [The authors of the German index (GISD) prefer socioeconomic indices to explain health, and indices with more domains for the need for care.]{C68}
+A published index, or indicators for every area, older than the outcome (same years to describe). Each person's home area: small if it stands for the person. [The authors of the German index (GISD) prefer socioeconomic indices to explain health, and indices with more domains for care needs.]{C68}
 
 ## You get
 
@@ -42,13 +42,13 @@ for (d in names(domains)) {
 # Fifths of the areas (not of the people): 5 is the most deprived
 dt[, fifth := ceiling(5 * frank(score) / .N)]
 # A published index: start here, with its table as dt (columns area and fifth).
-# people: area as text, outcome, weight (1 if none). Outer fifths: 10 areas each
-people[dt, on = "area", fifth := i.fifth]
-people[, .(areas = uniqueN(area), people = .N,
+# people: area as text, outcome, weight (1 if none). Blocks for the interval are
+# districts, elsewhere the areas. Fifths 1 and 5 need at least 10 blocks each
+people[dt, on = "area", `:=`(fifth = i.fifth, block = substr(area, 1, 5))]
+people[, .(blocks = uniqueN(block), people = .N,
   outcome = weighted.mean(outcome, weight)), keyby = fifth]
-# Fifth 5 minus fifth 1: second row. Block: district (elsewhere: ids = ~area)
-library(survey)
-design <- svydesign(ids = ~substr(area, 1, 5), weights = ~weight,
+library(survey)  # fifth 5 minus fifth 1 stands in the second row
+design <- svydesign(ids = ~block, weights = ~weight,
   data = people[fifth %in% c(1, 5)])
 gap <- svyglm(outcome ~ I(fifth == 5), design)
 cbind(estimate = coef(gap), confint(gap))
@@ -67,7 +67,7 @@ cbind(estimate = coef(gap), confint(gap))
 
 ## In a paper
 
-We assigned each person the fifth of their home municipality in the German Index of Socioeconomic Deprivation (GISD, release 2026, year 2022), as a proxy for social position, which our data lack. Fifth 5 is the most deprived. [The index combines education, employment and income with equal weight and contains no health indicators.]{C15} The gap between fifth 5 and fifth 1 has a 95 per cent confidence interval with districts as clusters. We repeated the analysis with districts. The results compare people by where they live and say nothing on their own income.
+We assigned each person the fifth of their home municipality in the German Index of Socioeconomic Deprivation (GISD, release 2026, year 2022), as a proxy for social position, which our data lack. Fifth 5 is the most deprived. [The index combines education, employment and income with equal weight and contains no health indicators.]{C15} The gap between fifth 5 and fifth 1 has a 95 per cent confidence interval with districts as clusters. We repeated the analysis with the fifth of the home district. The results compare people by where they live and say nothing on their own income.
 
 ## References
 

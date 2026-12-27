@@ -196,6 +196,28 @@ within <- coef(lm(rate ~ roads$unemployment + state))[[2]]
 mean_of_state <- rowMeans(unemployed)[as.character(state)]
 fit(cbind(1, within = roads$unemployment - mean_of_state, between = mean_of_state), rate, 3)
 
+# When does the jackknife fail? A policy without any effect starts in some of 16 regions, everywhere
+# in the same year. With effects for years, its slope is the mean change of these regions minus the
+# mean change of the others. In how many of 100 studies does the interval miss zero? Five are right.
+misses <- function(with_policy, regions = 16, studies = 20000) {
+  set.seed(1)
+  policy <- seq_len(regions) <= with_policy
+  change <- matrix(rnorm(regions * studies), regions)
+
+  # The slope from the regions in keep, in every study
+  slope <- function(keep) {
+    colMeans(change[keep & policy, , drop = FALSE]) -
+      colMeans(change[keep & !policy, , drop = FALSE])
+  }
+  all <- slope(rep(TRUE, regions))
+
+  # Leave out one region after the other, as in the script for your own data
+  without <- sapply(seq_len(regions), function(i) slope(seq_len(regions) != i))
+  error <- sqrt((regions - 1) / regions * rowSums((without - all)^2))
+  round(100 * mean(abs(all) > qt(0.975, regions - 1) * error))
+}
+sapply(c(two = 2, eight = 8, fourteen = 14), misses)
+
 # Expected values of all tasks
 results <- data.table(
   task = c("two-years", "realistic-change", "realistic-change", "economy", "both-comparisons",

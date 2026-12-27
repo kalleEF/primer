@@ -4,7 +4,7 @@
 - **A mean score of 2.5 in two surveys shows that both populations are equally healthy.** Ask how many biomarkers the score has, and whose values set the cut-offs. What helps: experiment 3, where everyone becomes healthier and the mean stays at 1.25 {C18}.
 - **z-scores are comparable, because they are standardised.** Ask what the mean z-score of any sample is. It is 0, so two samples need the mean and the standard deviation of one of them. What helps: experiment 3, where nobody's z-score changes.
 - **Then quartiles are useless.** Ask what quartiles of the whole sample say about two income groups. Within one sample, groups that share the cut-offs can differ, and this is how most studies use them {C14}.
-- **Clinical limits are always better.** Ask which clinical limit exists for cortisol {C16}. They also find only what medicine already treats, while allostatic load was meant to find the state before a disease {C15}.
+- **Clinical limits are always better.** Ask which clinical limit exists for cortisol {C16}. They also miss values that are raised and still lie inside the limit, while allostatic load was meant to find the state before a disease {C15}.
 - **Separate cut-offs for women and men are fairer.** Ask which comparison the study makes. Differences between the sexes disappear, differences between income groups stay.
 - **A person with 3 points is 10 years older inside.** Ask from which people the 0.051 points per year come. Points become years only for averages of groups {C30}.
 - **A higher score means a higher risk of 46 per cent, so it kills.** Ask what remains at equal age, sex and deprivation. It is 8 per cent, and an association is no proof of a cause {C27}.
@@ -27,18 +27,15 @@ The state holds Eva's five values (`crp`, `heart`, `hdl`, `waist`, `hba1c`), `be
 3. Healthier for all: with 10 per cent better values, the gap falls from 1.25 to 0.50 with clinical limits, because more values of people with low incomes lie just beyond a limit. The mean falls from 1.38 to 0.50. With quartiles, the gap stays at 1.50 and the mean at 1.25.
 4. A medicine: treating Finn raises the gap from 1.25 to 1.50. If treated people count, it is 1.25 again.
 
-Further tasks: give Eva all values of Ana. Both get 3 points, Carla falls to 1, and the gap shrinks from 1.50 to 0.25. Or raise her CRP to 50: the z-scores of Ana and Carla fall, because mean and spread have grown.
-
-If the learner is stuck under "Your turn", ask for the first task: "Whose two values are the worst for the pulse, and what would push Hugo out?" For the third: "How close to each limit can Eva go?"
+If the learner is stuck under "Your turn", ask for the first task: "Whose two values are the worst for the pulse, and what would push Hugo out?" For the second: "Which numbers lie beyond the clinical limit and are still better than the second worst value of the row?" For the third: "How close to each limit can Eva go?"
 
 ## Real-world example
 
 - **What the learner calculates.** 2.4 × 0.15 = 0.36 points, and e^(−0.235) = 0.79, so 21 per cent fewer or 0.23 of 1.11 values.
 - **Quartiles in the three cities.** The share for CRP is about 0.25 everywhere, and the part for blood pressure fits as well (0.47, 0.46 and 0.49 for two biomarkers). This suggests quartiles of each city. In Lausanne, the seven metabolic values give 2.15 points in place of 1.75, and the article gives no reason {C58}.
 - **Why the paper on the tax credit says 23 per cent.** It reads the coefficient as a percentage {C55}.
-- **Where the reading is contested.** Whether scores without primary mediators may be called allostatic load {C23}. Neither study has one {C42}.
+- **Where the reading is contested.** Whether scores without primary mediators may be called allostatic load {C23}. Neither study has one {C42}. And what raised the employment of single mothers, the welfare reform (Kleven) or the tax credit (Schanzenbach and Strain) {C68 C75 C76}. The two examine employment and not health.
 - **What the numbers cannot show.** In the neighbourhood study, whether poor health leads to a poor neighbourhood. In the other study, whether both groups of mothers would have developed equally without the reform. In both, whether stress was the way. The second survey on the tax credit (7 per cent fewer days with poor mental health, 1 to 13) asks about stress, depression and emotional problems together {C67 C69}.
-- **What if the tax credit study had used new quartiles in each survey?** Both groups of mothers would share the cut-offs within each survey, so their comparison would survive. The level gets lost: nobody could see whether the health of all mothers has changed.
 
 ## Quiz
 
@@ -47,7 +44,7 @@ Discuss a question only after it has been answered.
 - **Press release on children.** Often the criticism names stress, and the new sentence still says "makes ill". Ask whether one of the four biomarkers is an illness.
 - **Two German health surveys.** Often the reason for the cut-offs is missing. Ask what the mean would be with new quartiles in 2023. Quartiles of the first survey are as good as clinical limits here.
 - **Stress test from the internet.** Often only one problem is named. Ask with whom the friend was compared.
-- **Medicines and the income gap.** The answer holds because high blood pressure is equally common in both groups of the question. If a learner objects that it is usually more common with low incomes, they are right: then the measured gap can also be too small. Let them calculate with 40 and 20 affected people of 100, of whom 20 and 14 are controlled by medicines.
+- **Medicines and the income gap.** Tempting is "right", because the same share is treated. Ask how many of 100 people lose their point in each group: 20 and 10. In the toy example, the gap comes out too large, because both men with diabetes are treated differently.
 - **Forty per cent and seven per cent.** If the learner chooses the 7 per cent of all deaths, let them compare two people with one point difference.
 
 ## R practice
@@ -63,12 +60,14 @@ The objects follow each other: `people`, `adults`, `long`, `cutoffs`, `scores`. 
 - **The interval in the task differs from the one in `second_route.R`.** The practice treats the cut-offs as known, the other file calculates them anew each time {C52}. For the income gap, the difference is 0.01.
 - **`All replicates contained NAs` in the task on own cut-offs.** With `by = sex` alone, the count runs through all five biomarkers together. The table of cut-offs then has two rows in place of five, and three biomarkers get none.
 - **`object 'clinical' not found`** in the first task: a blank is still open, so the column does not exist yet. `unexpected input` usually points to a blank.
+- **The last task gives a gap of 0.32.** The old column was used. The steps: limits, points, score per person, new column in `scores`, new sets of weights.
 - **Why weights everywhere?** Without them, groups that were sampled more often count too much. The gap between low and high incomes would be 0.38 in place of 0.41. The mean score hardly moves (1.30 in place of 1.29), because the rule fixes it.
-- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. Usual causes: a name in `my_pair` that is spelled differently in the file, codes such as 999 for missing answers, a biomarker in another unit than its limit, or an age group without people in one of the groups. `stopifnot()` then ends the script and names the cause. With `NA` as the limit of a biomarker, the score with clinical limits is left out, and the other three remain. Treated people count as high risk if `my_markers` names the column with the medicine; a wrong `my_yes` stops the script. `All replicates contained NAs` points to a score that is `NA` for a whole group.
+- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. The script stops and names the cause if a name in `my_pair` is not in the file, a value is 0 or less, `my_yes` is wrong, or a group has nobody of some age. It does not notice codes such as 999 or another unit than that of the limit: ask for the lowest and highest value of each biomarker in part 2. With `NA` as the limit of a biomarker, the score with clinical limits is left out, and the other three remain. Treated people count as high risk if `my_markers` names the column with the medicine. `All replicates contained NAs` points to a score that is `NA` for a whole group.
 
 ## Limits
 
 - The package recommends no list of biomarkers. It gives five questions for a methods section.
 - Not covered: grade of membership models, latent variables, growth of the load over a life, genetics, and methods for missing values. Answer briefly and name the follow-up topic, if the package has one.
 - The open points of the package name the articles that were read in part or not at all.
+- The gradient of a count along income: the primers on the concentration index (divide the count by the number of biomarkers) and on the slope index (linear model).
 - For questions on own values, refer to a doctor.

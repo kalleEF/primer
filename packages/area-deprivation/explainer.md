@@ -103,7 +103,7 @@ Skip this section if you can say which domains the two German indices and the En
 
 | | [GISD, German Index of Socioeconomic Deprivation]{C15 C16 C50 C53} | [GIMD, German Index of Multiple Deprivation]{C17 C53 C67} | [IMD 2025, Index of Multiple Deprivation, England]{C18 C53 C70 C71} |
 | :-- | :-- | :-- | :-- |
-| Domains and weights | education, employment, income: one third each | income, employment: 25% each; education, public revenue: 15% each; social capital (ties and participation): 10%; environment, security: 5% each | income, employment: 22.5% each; education, health: 13.5% each; crime, housing and services, living environment: 9.3% each |
+| Domains and weights | education, employment, income: one third each | income, employment: 25% each; education, public revenue: 15% each; social capital (such as political engagement): 10%; environment, security: 5% each | income, employment: 22.5% each; education, health: 13.5% each; crime, housing and services, living environment: 9.3% each |
 | Smallest area | municipality (Gemeinde) | municipality | neighbourhood of about 1,500 residents (Lower layer Super Output Area, LSOA) |
 | Years and access | every year from 1998 to 2023, open data | editions such as 2010 and 2015, on request from the authors | release 2025: income of March 2024, employment of 2022/23; open data |
 | Most deprived | score 1, fifth 5 | fifth 5 | highest score, rank 1, tenth (decile) 1 |
@@ -127,7 +127,7 @@ Skip this section if you can say which domains the two German indices and the En
 ## Reading scores, ranks and fifths {#reading}
 
 :::skip
-Skip this section if you can say what the ranks 500 and 1,000 tell, why scores of two years or of two countries cannot be compared, and why a fifth of the areas can hold more than a fifth of the people.
+Skip this section if you can say what the ranks 500 and 1,000 tell about two areas, why scores of two years or of two countries cannot be compared, and why a fifth of the areas can hold more than a fifth of the people.
 :::
 
 **In one year.** A GISD score of 0.6 is not twice the deprivation of 0.3: 0 only marks the least deprived district. [Ranks tell which of two areas is more deprived and not by how much. Rank 1,000 is not half as deprived as rank 500.]{C20} A fifth of the areas need not be a fifth of the people: [the least deprived fifth of the German districts holds 24 per cent of the population.]{C66}
@@ -150,7 +150,7 @@ The district has moved towards the least deprived end, although its problems may
 Skip this section if you can calculate which share of all people in need lives in the most deprived fifth of the areas, explain the ecological fallacy, and say why the GISD shows no differences inside a large city.
 :::
 
-Back to the check-ups. [The English index counts people as income deprived if they depend on means-tested benefits, whether they are out of work or have low earnings.]{C38} Such benefits go to people with a low income and little savings only. [The figure shows their share in each fifth of the small areas, sorted by the whole index. Every fifth has about the same number of residents.]{C26}
+Back to the check-ups. [The English index counts people as income deprived if they depend on means-tested benefits, whether they are out of work or have low earnings.]{C38} Only people with a low income and little savings receive such benefits. [The figure shows their share in each fifth of the small areas, sorted by the whole index. Every fifth has about the same number of residents.]{C26}
 
 ![Five bars of the same length, one for each fifth of the small areas in England. Income deprived are 47.9 per cent of the residents in the most deprived fifth, 28.9 in the second, 18.5 in the third, 12.5 in the fourth and 7.3 per cent in the least deprived fifth.](figures/fifths.svg)
 

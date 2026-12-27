@@ -5,7 +5,7 @@ output: html_document
 
 Do people with low incomes in the United States carry more signs of wear than people with high incomes? You will build a score of allostatic load with five biomarkers from survey data, calculate how certain the answer is, and test how much it depends on the rule. The practice takes about 75 minutes. A good place for a break is after the first of the four tasks, and the script for your own data can wait.
 
-The survey comes from the United States, because everybody may use its file with blood values of single persons.
+The survey comes from the United States, because everybody may use its file with blood values of single persons. In Europe, the Scottish Health Survey measures similar biomarkers. [The UK Data Service gives such data to registered users who accept its licence]{.C78}, so no copy can be part of this practice.
 
 If you have read the explainer, first write down from memory the three rules that turn biomarkers into a score.
 
@@ -21,7 +21,7 @@ A score adds them up. Each biomarker gives a point if its value counts as high r
 
 ## The data {#data}
 
-[The National Health and Nutrition Examination Survey (NHANES) examines a sample of the US population. The file contains 5,991 adults aged 20 or older from the years 2009 and 2010. Most columns come from a teaching copy, so start from the original files for a paper.]{.C45} Each row is one person. These columns matter:
+[The National Health and Nutrition Examination Survey (NHANES) examines a sample of the US population. The file contains 5,991 adults aged 20 or older from the years 2009 and 2010, without 68 pregnant women. Most columns come from a teaching copy, so start from the original files for a paper.]{.C45} Each row is one person. These columns matter:
 
 - `crp` (mg/L), `heart_rate` (resting pulse per minute), `hdl` (mg/dL), `waist_height` (waist divided by height) and `hba1c` (average blood sugar of the past months, per cent): the five biomarkers.
 - `income_ratio`: [family income divided by the official poverty guideline, so 1 is the poverty line. Values of 5 and more were recorded as 5.]{.C46}
@@ -225,7 +225,7 @@ cbind(estimate = coef(by_quartiles), confint(by_quartiles, df = 16))
 
 [The gap is 0.41 points, with a 95 per cent interval from 0.28 to 0.54.]{.C50} Zero lies far away, so chance is a poor explanation. The means are 1.52 points (1.44 to 1.60) with low and 1.11 (0.99 to 1.24) with high incomes. The cut-offs count as known here, although they come from the same people. [If they are calculated anew in each round, the interval hardly changes, 0.27 to 0.54.]{.C52}
 
-[Treated people count with their measured values. If everyone with diagnosed diabetes counted as high risk for HbA1c, the gap would hardly change.]{.C62} For other medicines, the question stays open, because the file does not contain them. [Two Scottish studies, for example, add 10 per cent to the HDL cholesterol of people who take beta blockers.]{.C20} A part of the gap can come from treatment, in either direction.
+[Treated people count with their measured values. If everyone with diagnosed diabetes counted as high risk for HbA1c, the gap would hardly change.]{.C62} For other medicines, the question stays open, because the file does not contain them. A part of the gap can come from treatment, in either direction.
 
 ::: check
 Next, you will use the clinical limits: 3 for CRP, 90 for the pulse, below 40 for HDL, 0.60 for the waist and 6.5 for HbA1c. For which biomarkers will more than a quarter of the population count?

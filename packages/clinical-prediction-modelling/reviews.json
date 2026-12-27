@@ -4,19 +4,19 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "5e27d7d3d13f7ef40480e006fe71e4710cf4424413e9ad26477e6ceaadaf38f9",
-      "approach": "Delta review: read changes.diff (13 files) and the changed passages in place, answered the changed checks and Q12 before the key, ran the practice with the solutions, the own-data script, the R lines of the sheet, sheet_test.R and second_route.R in a copy, recalculated the slip values of the new checks and the five points of the new sketch check, looked for places the changes should have reached, and decided on all 11 earlier findings. No web page was opened; the toy was not opened in a browser.",
-      "verdict": "All eleven earlier findings are solved: the practice now lets the learner calculate the intervals, and the skip notes, the order section and the sheet are better. I do not approve this version because the new sketch question in the real-world example teaches that an equal gap in percentage points is a wrong average that a new intercept repairs, against what the package teaches elsewhere. One changed question would settle this; the other two findings are small.",
-      "approved": false
+      "content": "e86100ca2cd0dc13af18169a4f0732c5a518ac06eb6277fa55031a659ca6d982",
+      "approach": "Short review of the changes. I read changes.diff (5 files), every changed passage in its place, and the complete case, explainer, practice, tasks.json, cheat sheet and tutor briefing around them. In a copy I ran all 16 chunks of the practice with the solutions, the script for own data as it is and with 3 other settings for predictors and curves, the lines of the cheat sheet and second_route.R, and compared the output with the quoted numbers. I recalculated what a new intercept does to risks of 10, 20 and 30 per cent, and the stored errors of the gain. My answers to the 13 choice and number questions of the quiz, which is unchanged, agree with the key. I looked at 2 pictures of the cheat sheet. The toy example is unchanged as well, and I did not play it again.",
+      "verdict": "The package can open. The serious finding on the sketch check is solved: the learner now places one point, and the answer no longer claims that an equal gap at all risks is a wrong average only. It agrees with what explainer and practice teach about one step on the log odds. The two small findings are solved as well, all code runs, and the changed numbers are right. I found two new small problems of wording, one in the case and one in the explainer, and neither misleads.",
+      "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "5e27d7d3d13f7ef40480e006fe71e4710cf4424413e9ad26477e6ceaadaf38f9",
-      "approach": "Second look at the new version: read the brief and the whole diff, read the changed passages of the thirteen files in place, decided on the four earlier findings (F177 to F180), and ran in a copy the worked steps with the solutions, the own-data script as delivered and the R lines of the sheet with their test. Recalculated the new slips and intervals, and answered the changed quiz question and the new tasks before reading their answers, the sketch of the case also by calculation.",
-      "verdict": "All four earlier findings are solved, and the changed code runs and gives the printed numbers. The new sketching task in the real-world example, however, teaches that a constant gap in percentage points is a wrong average alone and repaired by a new intercept, which contradicts the package's own account and is not what the cited statement says. I do not approve this version until that task is changed; three minor points may stay open. The method reviewer should compare the sketch with the plots of the article.",
-      "approved": false
+      "content": "e86100ca2cd0dc13af18169a4f0732c5a518ac06eb6277fa55031a659ca6d982",
+      "approach": "Short round on the changes. I read changes.diff, the five changed files and the text around every changed passage, and searched case, quiz, tasks, sheet and tutor.md for other places that the changes should have reached. I compared the new check on Framingham with the text on which its answer has to rest, and recalculated its three risks. In a copy, I ran all 16 worked steps and solutions of the practice (every section equals results/practice/printed.txt line by line), the script for own data in five versions (as delivered, part 1 alone, part 2 alone, without a curve, with a wrong name for the curve), the task on the corrected risks once more after this script, and the R lines of the sheet with the later survey and with the hospital of the explainer. Then I decided on the four open findings.",
+      "verdict": "The serious finding of the last round is solved: the check on Framingham now draws one point, tries a new intercept first, shows that it turns 10, 20 and 30 per cent into 7, 15 and 23, and asks for a second plot. The three minor ones are solved as well, and every number and line of code in the changes is right. Three new findings are minor: an older sentence in the case that promises more than the new check, a missing entry in the briefing of the tutor, and a calibration plot that depends on the order of the rows if many people share a risk. I approve this version.",
+      "approved": true
     },
     {
       "id": "method",
@@ -33,7 +33,7 @@
       "artifact": "explainer",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "One hospital example carries order, size, update and use, and the numbers I recalculated before and in this version hold (0.92 for five patients, 0.4123 and 12.1 per cent, 6.25, 36.8 and 26.3). The ROC curve, which stopped me before, is now explained in one sentence, and the figures can be read without the text. The bootstrap paragraph stays dense but followable."
+      "reason": "One hospital example carries order, size, update and use, and its numbers hold (0.92 for five patients, 0.4123 and 12.1 per cent, 6.25, 36.8 and 26.3). The ROC curve is now explained by how it is drawn, limit by limit, and the figures can be read without the text. Not a 4: 'call' in this explanation means a phone call everywhere else in the explainer, and the bootstrap paragraph stays dense."
     },
     {
       "artifact": "toy",
@@ -44,8 +44,8 @@
     {
       "artifact": "case",
       "criterion": "clarity",
-      "rating": 2,
-      "reason": "The headings repeat the three steps, tables and units are named, and the two unclear sentences in 'Use' are repaired. But the new sketch check under 'Size' concludes that a gap of about 5 points at all predicted risks is a wrong average only, repaired by a new intercept. This contradicts what explainer and practice teach about log odds and the slope."
+      "rating": 3,
+      "reason": "The headings repeat the three steps, and tables and units are named. The sketch check under 'Size' is repaired: one point at 20 per cent, below the diagonal, a new intercept as the update to try first, and a second plot for low and high risks. This agrees with explainer and practice. Not a 4: how 10 becomes 7 and 30 becomes 23 is not shown."
     },
     {
       "artifact": "quiz",
@@ -57,13 +57,13 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "All chunks run with the solutions and the quoted numbers match, now including the intervals of the net benefit, of the gain and of O/E in Germany. A short section recalls the method for someone who starts here, and the lower limit of O/E is converted correctly. One setting of the own-data script is not announced."
+      "reason": "All 16 chunks run with the solutions and the quoted numbers match, including the intervals of the net benefit, of the gain and of O/E in Germany. The section at the start now keeps average and spread apart, the check on Germany comes back to the prediction, and all settings of the own-data script stand at the top. Not a 4: the explanation after the task on age groups quotes about ten numbers that the learner has not calculated."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Read as after three months: symbols are explained, the R lines state their inputs, ran on the data of the practice with C 0.774, O/E 0.85, slope 0.95 and their intervals, and draw the calibration plot, which the reading field explains. The last table of net benefits prints three unnamed rows, a small stumble."
+      "reason": "Read as after three months: symbols are explained, and the R lines state their inputs, ran on the data of the practice with C 0.774, O/E 0.85, slope 0.95 and their intervals, and draw the calibration plot, which the reading field explains. The last table of net benefits now names estimate, lower and upper limit. Not a 4: the block has 23 dense lines, and it counts the net benefit per person, while explainer and practice count per 1,000."
     },
     {
       "artifact": "explainer",
@@ -146,8 +146,8 @@
     {
       "artifact": "case",
       "criterion": "didactic_quality",
-      "rating": 2,
-      "reason": "The path from the choice between two scores through order, size, use and decision still works, and the step to a hidden threshold of 15 per cent is strong. The new task in 'Size', however, lets the learner draw points 5 points below the diagonal at every predicted risk and concludes that only the average is wrong. These points also have a slope of about 1.36, a new intercept does not repair them, and the article's statement concerns ages, not predicted risks. This needs a change before a learner sees it."
+      "rating": 3,
+      "reason": "The path from the choice between two scores through order, size, use and decision works, and the step to a hidden threshold of 15 per cent is strong. The fault that had lowered this rating to 2 is gone. The learner now draws one point, says on which side of the diagonal it lies, chooses the update to try first, and sees that one step in the log odds turns 20 per cent into 15, but 10 into 7 and 30 into 23. The answer asks for a second plot before anybody trusts the update, and the women show an error that no single step repairs. Missing for a 4: the question from the beginning, which score you would choose and what you would want to know, comes back only as an open question without an answer to compare with."
     },
     {
       "artifact": "quiz",
@@ -159,7 +159,7 @@
       "artifact": "practice",
       "criterion": "didactic_quality",
       "rating": 4,
-      "reason": "A short statement of the method now lets a learner start here. Every task follows a worked step with the same pattern, and support falls from tasks with gaps to free code, a task from Rotterdam to Germany without a template, a report in the learner's own words and the own-data script. The intervals are now calculated by the learner or by a shown line. I ran all of it. The own-data script is divided into settings, codes and checks, and says what to change."
+      "reason": "A short statement of the method lets a learner start here, and it now explains a slope above 1, which the German test shows. Every task follows a worked step with the same pattern, and support falls from tasks with gaps to free code, a task from Rotterdam to Germany without a template, a report in the learner's own words and the own-data script. The intervals are now calculated by the learner or by a shown line. I ran all of it. The own-data script is divided into settings, codes and checks, and says what to change; the curves for a model of your own now stand among the settings, so part 2 runs as it is."
     },
     {
       "artifact": "explainer",
@@ -177,7 +177,7 @@
       "artifact": "case",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Six checks aim at real errors, for example that C explains how many men are selected, or that the threshold fell because the formula improved. The error in women, which a new average cannot repair, now stands beside the one in men and enters the last check. The learner now draws a calibration plot before looking at the published one, which is a good form of task. Missing for a 4: its answer has the fault described under didactic quality."
+      "reason": "Six checks aim at real errors, for example that C explains how many men are selected, or that the threshold fell because the formula improved. The learner draws a point of a calibration plot before looking at the published one, which is a good form of task, and the answer now contrasts a step in the log odds with a step in percentage points. The error in women, which a new average cannot repair, stands beside the one in men and enters the last check. Missing for a 4: the tempting answer, 5 points less at every risk, is corrected by three numbers, but no sentence names it as an error."
     },
     {
       "artifact": "quiz",
@@ -189,7 +189,7 @@
       "artifact": "practice",
       "criterion": "teaching_practice",
       "rating": 4,
-      "reason": "The learner recalls the three steps at the start and predicts before C in new people, before the bootstrap before the test of the small model, and now before the test in German patients, where a model that travels well stands in contrast to the small study. Contrasts carry the lesson: the model against age alone, a large against a small study, the age groups before and after the new intercept (1.08 to 1.34 at 40 to 49, the others closer to 1). The odd point at 21 per cent is now explained in the task as far as the data allow."
+      "reason": "The learner recalls the three steps at the start and predicts before C in new people, before the bootstrap, before the test of the small model, and before the test in German patients, whose check now asks for a comparison with this prediction, where a model that travels well stands in contrast to the small study. Contrasts carry the lesson: the model against age alone, a large against a small study, the age groups before and after the new intercept (1.08 to 1.34 at 40 to 49, the others closer to 1). The odd point at 21 per cent is now explained in the task as far as the data allow."
     },
     {
       "artifact": "explainer",
@@ -207,7 +207,7 @@
       "artifact": "case",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Uses the odds of 1/4 and four unneeded treatments for one case as the explainer does, keeps the net benefit apart from the 27 events seen during the study, and reports calibration for men and women, with a conclusion for each. The numbers agree with the statements. The new task in 'Size' reads a constant gap in percentage points as a wrong average, against the rule of the package that a new intercept moves log odds. Missing for a 4: 'unnecessary' stands here for the 'unneeded' of the other parts, and the sentence that called the advice of the authors an update was cut."
+      "reason": "Uses the odds of 1/4 and four unneeded treatments for one case as the explainer does, keeps the net benefit apart from the 27 events seen during the study, and reports calibration for men and women, with a conclusion for each. The numbers agree with the statements. The check in \"Size\" now follows the rule of the package that a new intercept moves all log odds by one step (I recalculated 7, 15 and 23 per cent). Missing for a 4: the last check says that a new average \"would have repaired most of the error in men\", which the answer in \"Size\" leaves to a second plot, and \"unnecessary\" stands here for the \"unneeded\" of the other parts."
     },
     {
       "artifact": "quiz",
@@ -219,19 +219,19 @@
       "artifact": "practice",
       "criterion": "coherence",
       "rating": 4,
-      "reason": "The headings repeat order, size and use, four visits for one is the rule of the explainer, and output, expected values and texts agree with my runs and with the second route, also for the new task, which keeps the names C, O/E and slope. The text says where the shift of 0.23 comes from and what it does not explain, and the task takes this up. The closing advice to develop with all years now fits the practice, because the later surveys are named as the data that arrived later."
+      "reason": "The headings repeat order, size and use, four visits for one is the rule of the explainer, and output, expected values and texts agree with my runs and with the second route, also for the German task, which keeps the names C, O/E and slope. The script for own data no longer overwrites `brings`, which the task on the corrected risks needs (tested). The text says where the shift of 0.23 comes from and what it does not explain, and the task takes this up. The closing advice to develop with all years now fits the practice, because the later surveys are named as the data that arrived later."
     },
     {
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Order, size and use return in 'You get', in the R lines and in 'Reading the result', as in every part of the package. The meaning of C is that of #order, the slope has the condition of #size, and the lines give the numbers of the practice and of the hospital in the explainer. The change that was necessary has been made: the steps for a wrong average, a wrong spread and a much worse order stand in the order and with the conditions of the table in #new and of Q16. With experiment 1 of the toy example, the advice now leads to the 100 calls and the net benefit of 13.8 that the toy example shows. `threshold` and 'updated' are words of the practice and the explainer, and I found nothing untaught. The lines now draw the plot and give each value with its interval, and the reading says what points below the diagonal mean. Missing for a 4: the text for a paper names a smoothed curve, to which the lines do not lead."
+      "reason": "Order, size and use return in 'You get', in the R lines and in 'Reading the result', as in every part of the package. The meaning of C is that of #order, the slope has the condition of #size, and the lines give the numbers of the practice and of the hospital in the explainer. The change that was necessary has been made: the steps for a wrong average, a wrong spread and a much worse order stand in the order and with the conditions of the table in #new and of Q16. With experiment 1 of the toy example, the advice now leads to the 100 calls and the net benefit of 13.8 that the toy example shows. `threshold` and 'updated' are words of the practice and the explainer, and I found nothing untaught. The lines draw the plot and give each value with its interval, now with labels, and the reading says what points below the diagonal mean. The text for a paper names only what the lines give, and the last comment leads to the smooth curve. Missing for a 4: with the four risks of the hospital in the explainer, the lines draw ten points in place of its four."
     },
     {
       "artifact": "explainer",
       "criterion": "accessibility",
       "rating": 4,
-      "reason": "Both figures have a text alternative with the values and the message. Lines carry their names and differ by dashes and by filled or empty circles, so colour is never alone. Sentences have about 11 words on average, the box on halving says what is multiplied, and a table translates the words of the package into those of articles. Patients are described neutrally."
+      "reason": "Both figures have a text alternative with the values and the message. Lines carry their names and differ by dashes and by filled or empty circles, so colour is never alone. Sentences have about 11 words on average, the box on halving says what is multiplied, and a table translates the words of the package into those of articles. The sentence on the ROC curve now says how the curve is drawn, without a word that is explained only later. Patients are described neutrally."
     },
     {
       "artifact": "toy",
@@ -267,7 +267,7 @@
       "artifact": "practice",
       "criterion": "assessment",
       "rating": 3,
-      "reason": "The tasks now have twelve checked values; the two new ones, the lower limit of the gain and the upper limit of O/E, come out as expected, and their slips give exactly the values that the feedback assumes. The model answer on Germany states the fraction correctly and asks for intervals that the task now calculates. Missing for a 4: it names the average as what has suffered most, a comparison of two numbers on different scales."
+      "reason": "The tasks now have twelve checked values; the two new ones, the lower limit of the gain and the upper limit of O/E, come out as expected, and their slips give exactly the values that the feedback assumes. The model answer on Germany now reads each number on its own scale and says that chance can explain all three changes, so the question has one defensible answer; I reproduced its numbers and the changed typical errors. Missing for a 4: point 4 of the German task asks for three intervals, and only the one of O/E is checked."
     },
     {
       "artifact": "package",
@@ -285,7 +285,7 @@
       "artifact": "package",
       "criterion": "transfer",
       "rating": 3,
-      "reason": "Six steps lead from the question to the report, the table 'What helps' says which version to choose, and an abstract and a report show how to write the result. The own-data script tests a published formula, shows both repairs, gives the net benefit at the learner's thresholds and judges a new model by its use as well. The text gives a rule of thumb for the size of a test and names a package that calculates it. The net benefits now have intervals, as has the difference between the published model and treating everyone. Missing for a 4: the differences between the repairs and the published model have none in the own-data script."
+      "reason": "Six steps lead from the question to the report, the table 'What helps' says which version to choose, and an abstract and a report show how to write the result. The own-data script tests a published formula, shows both repairs, gives the net benefit at the learner's thresholds and judges a new model by its use as well. The text gives a rule of thumb for the size of a test and names a package that calculates it. The net benefits now have intervals, as has the difference between the published model and treating everyone. Missing for a 4: the differences between the repairs and the published model have none in the own-data script, and its calibration plot depends on the order of the rows if many people share a risk."
     },
     {
       "artifact": "package",
@@ -297,7 +297,7 @@
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 3,
-      "reason": "I could teach from this briefing tomorrow: 14 misunderstandings and likely questions, 13 of them with a question that helps, four other explanations, a new entry on the test in Germany, among them the exchange rate for the threshold, the results of each experiment, help for six questions and for typical results of R, and clear limits. It says again that the records of the case come from another database than those of QRISK2. Missing for a 4: the question on the 78 per cent of imputed values has no expected answer, which the reviewer for method should check before it is added."
+      "reason": "I could teach from this briefing tomorrow: 14 misunderstandings and likely questions, 13 of them with a question that helps, four other explanations, a new entry on the test in Germany, among them the exchange rate for the threshold, the results of each experiment, help for six questions and for typical results of R, and clear limits. It says again that the records of the case come from another database than those of QRISK2. Missing for a 4: the new sketch in the real-world example has no entry, and the question on the 78 per cent of imputed values has no expected answer, which the reviewer for method should check before it is added."
     },
     {
       "artifact": "explainer",
@@ -2337,7 +2337,7 @@
       "severity": "serious",
       "finding": "'Size', new sketch check: the learner plots observed 5, 10, 15, 20, 25 against predicted 10 to 30 per cent and is told that the risks are off by a similar step, so only the average is wrong and a new intercept helps most. A gap of 5 points is not a similar step on the log odds (-0.75 at 10 per cent, -0.25 at 30). For these points the calibration slope is about 1.3, and after the best new intercept they are still off by +2.2 to -2.0 points. This contradicts the explainer (a new intercept moves all log odds by one step) and the practice (a wrong average alone gives gaps that grow with the risk), so a learner carries away a wrong way of reading a plot. Also, the article's 'nearly the same at every age' does not say that the gap is the same at every predicted risk. Solve it by drawing points that a new intercept does repair (gap growing with risk, for example odds multiplied by one factor) and saying they are invented, or ask only on which side the points lie and leave the choice between average and spread to what the article reports.",
       "resolution": "The question asks for one point only, at a predicted risk of 20 per cent, and on which side it lies. The answer says what a new intercept does to low and high risks (20 becomes 15, 10 becomes 7, 30 becomes 23), and that a second plot has to show whether this fits.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F191",
@@ -2347,7 +2347,7 @@
       "severity": "minor",
       "finding": "'In R', last line: net[, lapply(.SD, function(x) mean(x) + z * sd(x) / sqrt(.N))] prints rows 1, 2 and 3 without names (I ran it; results/cheat-sheet/r-lines.txt shows the same). Months later the reader has to work out from z that they are estimate, lower and upper limit, while the lines above print these names. Use sapply(net, function(x) mean(x) + z * sd(x) / sqrt(length(x))), as the own-data script does.",
       "resolution": "The last line uses sapply(), so the names estimate, lower and upper appear.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F192",
@@ -2357,7 +2357,7 @@
       "severity": "minor",
       "finding": "'Your own data': the text says to change the settings and codes at the top and the formula at the start of part 1, and that the other lines run as they are. Part 2 also has a setting, my_curves <- \"age\", in the middle of the script. With own predictors that do not include age, the script stops there with the message on my_curves. Move my_curves to the settings at the top, or name it in the sentence.",
       "resolution": "my_curves stands with the other settings at the top of the script.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F193",
@@ -2367,7 +2367,7 @@
       "severity": "serious",
       "finding": "'Size', new first check: it asks for points at predicted risks of 10 to 30 per cent, puts them 5 points lower (5 to 25) and answers: only the average is wrong, a new intercept helps most. By the package's own rules this is not so: the slope of these points is about 1.36, and a new intercept turns 10 and 30 into about 7 and 23, not 5 and 25 (tutor.md: the same factor for odds is 0.4 points at 2 per cent and 5.7 at 50). A learner who says 'spread as well' is told wrong. {C38} speaks of 5 points at every age, not at every predicted risk. Ask what the 5 points at every age say about the average, and why a plot by predicted risk is needed before choosing the update; or use points that one factor for the odds produces.",
       "resolution": "The five points are gone. The text says that the formula predicts too much at every age, names the new intercept as the update to try first, shows what it does to risks of 10, 20 and 30 per cent, and asks for a second plot.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F194",
@@ -2377,7 +2377,7 @@
       "severity": "minor",
       "finding": "Germany task, model answer: 'The average has moved furthest' compares O/E 0.92 with a slope of 1.07 and a C that falls by 0.004. These are different scales, so the learner cannot defend one choice, and a slope above 1, which neither 'The method in short' nor the explainer explains, is left without a reading. Say that all three changes are small and within chance, and add that a slope above 1 means risks that are spread too little.",
       "resolution": "The answer reads each number on its own: O/E of 0.92 means risks that are a little too high, a slope of 1.07 risks that lie a little too close together. All three changes are small, and chance can explain them. \"The method in short\" explains a slope above 1.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F195",
@@ -2387,7 +2387,7 @@
       "severity": "minor",
       "finding": "#order, new sentence on the ROC curve: 'This curve shows for every threshold ...' uses 'threshold', which is explained only under 'Use', and 'selected by mistake' has not been introduced; there is also no picture of the curve. A learner who meets the topic for the first time cannot picture it. Write, for example: 'Call everybody above some risk high. The curve shows, for each such limit, the share of people with and without the outcome who are above it.'",
       "resolution": "The sentence shows how the curve is drawn: call every risk above some limit high, and count for each limit how many people with and without the outcome have a high risk.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F196",
@@ -2397,7 +2397,7 @@
       "severity": "minor",
       "finding": "'In R' and 'In a paper': the text for a paper reports a smoothed calibration curve, but the lines draw ten points only, and the last comment now names the script for own data for the update of the spread alone. A learner who copies the text months later has no line for the curve. Say in that comment that the smooth curve also stands in the script for own data.",
       "resolution": "The comment names both: update of the spread and smooth curve stand in the script for own data.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F197",
@@ -2457,6 +2457,56 @@
       "severity": "minor",
       "finding": "sheet.md, 'In a paper' and 'In R': the text for a paper lists a smoothed curve and then says 'All have 95 per cent confidence intervals'. The lines draw tenths and no curve, and neither they nor the script for own data calculate an interval for a curve, so whoever copies both writes something that was not done. Solution: 'calibration (observed/expected, slope, plot)' and 'C, observed/expected, slope and net benefit have 95 per cent confidence intervals'. Two small gaps in the lines: the last table prints three rows without names (a comment '# rows: estimate, lower, upper' is enough), and the first comment no longer says that dt is a data.table, on which each line depends.",
       "resolution": "The text for a paper now lists the plot in place of the smoothed curve and says that all numbers have intervals. The first comment asks for a data.table, and the last table has names.",
+      "settled": false
+    },
+    {
+      "id": "F203",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Size', answer to the sketch: '20 per cent becomes 15, but 10 becomes 7 and 30 becomes 23' stands without a calculation. I needed the odds to see it: 15/85 divided by 20/80 is 0.71, and this factor for all odds turns 10 into 7 and 30 into 23. A learner who chose the case alone, or read the explainer some days ago, can only believe the numbers. Add the factor in brackets, as the explainer does with 0.4123.",
+      "resolution": "The factor stands in brackets with its calculation: 15/85 divided by 20/80, about 0.71, for all odds.",
+      "settled": false
+    },
+    {
+      "id": "F204",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Order', new sentence on the ROC curve: 'call every risk above some limit high'. Everywhere else in this explainer, 'call' means the phone call of the nurse, also with a limit ('Let us call everybody with a risk of 20 per cent or more'), so the sentence can be read as an instruction to phone people. Write, for example: 'To draw this curve, choose a limit and count every risk above it as high.'",
+      "resolution": "The sentence reads: \"To draw this curve, choose a limit and count every risk above it as high.\"",
+      "settled": false
+    },
+    {
+      "id": "F205",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "\"What the institute decided\", last check (a new formula or an updated Framingham): the answer still says that a new average \"would have repaired most of the error in men\". The new check in \"Size\" is more careful: a new intercept is the update to try first, and a second plot has to show whether it fits low and high risks. So the learner first hears that a test is needed and then reads its result as if somebody had done it. Write, for example: \"In men, a new average would probably have repaired much of the error, and a second plot would have had to show it.\"",
+      "resolution": "The answer now says that a new average would probably have repaired much of the error in men, and that a second plot would have had to show it.",
+      "settled": false
+    },
+    {
+      "id": "F206",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "tutor.md, \"Real-world example\": the new sketch in \"Size\" has no entry. The tempting answer is to take 5 points off every risk, so that 10 becomes 5 and 30 becomes 25, and to call this a new intercept, the error that the last version of the package contained itself. The tutor needs a line such as: a new intercept multiplies all odds by one factor, here 0.71, so 10, 20 and 30 per cent become 7, 15 and 23. Five points less everywhere would also change the spread (a slope of about 1.36).",
+      "resolution": "The briefing has an entry on the tempting answer of five points for everybody, with the factor 0.71, the three results and the slope of about 1.4 that five points less would mean.",
+      "settled": false
+    },
+    {
+      "id": "F207",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "\"In R\", line with `tenth`, and the same line in the script for own data: ties.method = \"first\" ranks people with the same risk by their row. For a score with few values in a file that is sorted by the outcome, the plot is then wrong. With the hospital of the explainer and the readmitted patients first, the sheet shows 10, 0, 0 and 0 per cent observed for a predicted risk of 5 per cent, in place of 2.5. A learner with such a file gets a picture that no reading rule explains. Leave out ties.method: people with the same risk then stay together, the hospital gives exactly the four points of the explainer (2.5, 5, 12.5 and 25), and nobody in the practice changes the group (tested). In the script, write my_tenths[.N] in place of my_tenths[10], because there can be fewer than ten groups.",
+      "resolution": "People with the same risk stay together in all three places (sheet, step of the practice, script for own data), and the script takes the last row in place of the tenth. With the four risks of the hospital, four points with 2.5, 5, 12.5 and 25 per cent appear, whatever the order of the rows.",
       "settled": false
     }
   ]
