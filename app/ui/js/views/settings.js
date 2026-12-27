@@ -2,7 +2,7 @@
 /** Settings. Every change is saved at once. */
 
 import { api } from "../api.js";
-import { address, announce, app, inBrowser, notify, problemBox } from "../app.js";
+import { address, announce, app, inBrowser, notify, problemBox, WEB_APP } from "../app.js";
 import { fill, h } from "../dom.js";
 
 /** @import * as T from "../types.js" */
@@ -244,7 +244,14 @@ function yourData() {
     h(
       "p",
       {},
-      `A file takes your progress, code and remarks to another device, or keeps them safe. When you load it there, it adds to what is already there.${inBrowser() ? "" : " Conversations with the tutor stay here."}`,
+      "A file takes your progress, code and remarks to another device, or keeps them safe. When you load it there, it adds to what is already there. ",
+      inBrowser()
+        ? null
+        : [
+            "On a phone, Primer works in the browser, without the tutor: ",
+            h("a", { href: WEB_APP }, WEB_APP.replace("https://", "")),
+            ". Conversations with the tutor stay here.",
+          ],
     ),
     h(
       "div.actions",

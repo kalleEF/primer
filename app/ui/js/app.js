@@ -42,6 +42,9 @@ export function scroller() {
 /** The project on GitHub, with the program for Windows, the packages and the skill. */
 export const PROJECT = "https://github.com/kalleEF/primer";
 
+/** Primer in the browser, without the tutor. */
+export const WEB_APP = "https://kalleef.github.io/primer/";
+
 /** Situation before the learner has opened a part. @returns {T.Situation} */
 export function nowhere() {
   return { part: null, section: null, selection: null, toy: null, question: null, step: null };

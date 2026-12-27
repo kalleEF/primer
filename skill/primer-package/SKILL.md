@@ -5,7 +5,7 @@ description: Turns a scientific concept into a verified learning package for the
 
 # Primer package
 
-Version 1.3.1 of the skill, for package format 4.
+Version 1.4.0 of the skill, for package format 4.
 
 A Primer package teaches one concept in two sessions: explainer, toy example, real-world example and quiz in the first, and an R practice with real data in the second. The target is 60 and 30 minutes. More is fine if every part serves a goal and the stated minutes are honest. Three goals keep a package closer to the target than four. It is a folder that Primer presents in two forms with the same rules: the program on the user's Windows PC, and the public web app at https://kalleef.github.io/primer/ for browsers and phones. "The app" below means both. A tutor discusses the package with the learner in the program only. The web app has none, so a package has to be understandable without help. Whoever reaches 75 per cent in the quiz and finishes the practice has completed the primer, and its section on the cheat sheet of its area opens.
 
