@@ -56,7 +56,9 @@ export async function visit(device = "computer", { site = SITE } = {}) {
   });
   context.on("weberror", (error) => faults.push(`error: ${error.error()}`));
   context.on("console", (message) => {
-    if (message.type() === "error") faults.push(`console: ${message.text()}`);
+    // Firefox reports fonts that it no longer needs, because the page was left before they arrived
+    const left = /downloadable font: download failed .* status=2152398850/.test(message.text());
+    if (message.type() === "error" && !left) faults.push(`console: ${message.text()}`);
   });
   const page = await context.newPage();
   page.setDefaultTimeout(20_000);

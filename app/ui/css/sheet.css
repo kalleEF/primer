@@ -39,13 +39,14 @@
 
 .fields dd {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.7rem;
   justify-items: start;
   font: 400 1.02rem/1.55 var(--reading);
 }
 
 .fields dd > * {
-  max-width: 44rem;
+  max-width: min(44rem, 100%);
 }
 
 .fields dd > div > * + * {
@@ -76,12 +77,8 @@
   font-family: var(--interface);
 }
 
-.fields .table {
-  overflow-x: auto;
-}
-
 .fields table {
-  border-collapse: collapse;
+  width: auto;
   font: 400 0.95rem/1.45 var(--interface);
 }
 
@@ -141,13 +138,11 @@
 
 .comparison .table {
   margin-top: 0.9rem;
-  overflow-x: auto;
 }
 
 .comparison table {
-  width: 100%;
   min-width: 44rem;
-  border-collapse: collapse;
+  font: inherit;
 }
 
 .comparison :is(th, td) {

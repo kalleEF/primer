@@ -1,6 +1,6 @@
 // The web app in a browser: learning, progress, phones, no tutor, and nothing from other addresses.
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -259,37 +259,72 @@ test("a new version takes over at the next start", { skip: ENGINE !== "chromium"
   }
 });
 
-test("a phone has a menu, and no page is wider than its screen", async () => {
+test("a phone has a menu", async () => {
+  const { page, open, end } = await visit("phone");
+  await open(`#/package/${ID}`);
+  assert.ok(await page.locator("#menu").isVisible());
+  assert.ok(!(await page.locator("#menu-content").isVisible()));
+  await page.click("#menu");
+  await page.locator("#menu-content").getByRole("link", { name: "Explainer" }).click();
+  await page.waitForSelector(".prose h2");
+  assert.ok(!(await page.locator("#menu-content").isVisible()), "a new page closes the menu");
+  assert.match(await textOf(page, ".here"), /Explainer\s+The concentration index/);
+  await end();
+});
+
+/** A file with the progress of somebody who has completed all primers. @param {any[]} packages */
+function completed(packages) {
+  const events = packages.flatMap(({ id, card }) => {
+    const about = { at: "2026-12-20T10:00:00Z", package: id, version: card.version };
+    const session = { session: randomUUID(), mode: "quiz" };
+    return [
+      { ...about, event: "session_finished", ...session, score: 9, total: 10 },
+      { ...about, event: "part_marked", part: "practice", done: true },
+    ];
+  });
+  return { primer_progress: 1, saved: "2026-12-21T10:00:00Z", events };
+}
+
+test("no page is wider than the screen of a phone, not even an open cheat sheet", async () => {
+  const { packages, areas } = JSON.parse(readFileSync(join(SITE, "library.json"), "utf8"));
   for (const width of [390, 320]) {
     DEVICES.phone.viewport = { width, height: 800 };
     const { page, open, end } = await visit("phone");
-    await open(`#/package/${ID}`);
-    assert.ok(await page.locator("#menu").isVisible());
-    assert.ok(!(await page.locator("#menu-content").isVisible()));
-    await page.click("#menu");
-    await page.locator("#menu-content").getByRole("link", { name: "Explainer" }).click();
-    await page.waitForSelector(".prose h2");
-    assert.ok(!(await page.locator("#menu-content").isVisible()), "a new page closes the menu");
-    assert.match(await textOf(page, ".here"), /Explainer\s+The concentration index/);
+    // Chrome widens the view of a phone if the content does not fit, so only the real width counts
+    const check = async (/** @type {string} */ place) => {
+      const wide = (await page.evaluate(() => document.documentElement.scrollWidth)) - width;
+      assert.ok(wide <= 0, `${place} is ${wide} pixels too wide for ${width}`);
+    };
+    await open("#/settings");
+    const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.click("#load-progress")]);
+    const buffer = Buffer.from(JSON.stringify(completed(packages)));
+    await chooser.setFiles({ name: "progress.json", mimeType: "application/json", buffer });
+    await page.waitForSelector('.notice:has-text("Your progress was added")');
 
-    const pages = [
-      "",
-      "#/roadmap",
-      "#/sheets",
-      "#/sheet/health-inequality",
-      "#/remarks",
-      "#/settings",
-      "#/about",
-    ];
-    for (const { id } of JSON.parse(readFileSync(join(SITE, "library.json"), "utf8")).packages) {
+    const pages = ["", "#/roadmap", "#/sheets", "#/remarks", "#/settings", "#/about"];
+    for (const { id, topics } of areas.areas) {
+      const known = topics.some((/** @type {any} */ topic) =>
+        packages.some((/** @type {any} */ one) => one.id === topic.id),
+      );
+      if (known) pages.push(`#/sheet/${id}`);
+    }
+    for (const { id } of packages) {
       pages.push(`#/package/${id}`, ...PARTS.map((part) => `#/package/${id}/${part}`));
     }
+    let sections = 0;
     for (const hash of pages) {
       await open(hash);
       await page.waitForTimeout(60);
-      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      assert.ok(wide <= 0, `${hash} is ${wide} pixels too wide for ${width}`);
+      await check(hash);
+      sections += await page.locator(".sheet-section").count();
+      if (!hash.endsWith("/quiz")) continue;
+      for (const [index, step] of (await page.locator(".steps button").all()).entries()) {
+        await step.click();
+        await page.waitForSelector(`.question .number:has-text("Question ${index + 1} of")`);
+        await check(`${hash}, question ${index + 1}`);
+      }
     }
+    assert.ok(sections >= 7, "the cheat sheets are open");
     await end();
   }
 });
