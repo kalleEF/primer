@@ -376,21 +376,24 @@ fn busy() -> Problem {
     )
 }
 
-/// The learner has to allow code once that has come with a file.
+/// The learner has to allow code once that has come with a file. One permission covers the package and the
+/// code from a file with progress, so the question names both.
 fn check_trust(state: &AppState, package: &Package) -> Result<()> {
-    if state.needs_trust(package)? {
-        return Err(Problem::new(
-            Kind::Untrusted,
-            "This package comes from a ZIP file. Its code runs in your R and with your rights on this computer. Allow it only if you know where the file comes from.",
-        ));
-    }
-    if state.workbook(&package.manifest.id)?.from_file {
-        return Err(Problem::new(
-            Kind::Untrusted,
-            "Some of the code in this practice comes from a file with progress. Allow it if the file is your own. If you are not sure, read the code of all steps first.",
-        ));
-    }
-    Ok(())
+    let package_is_foreign = state.needs_trust(package)?;
+    let code_is_foreign = state.workbook(&package.manifest.id)?.from_file;
+    let question = match (package_is_foreign, code_is_foreign) {
+        (false, false) => return Ok(()),
+        (true, false) => {
+            "This package comes from a ZIP file. Its code runs in your R and with your rights on this computer. Allow it only if you know where the file comes from."
+        }
+        (false, true) => {
+            "Some of the code in this practice comes from a file with progress. Allow it if the file is your own. If you are not sure, read the code of all steps first."
+        }
+        (true, true) => {
+            "This package comes from a ZIP file, and some of the code in this practice comes from a file with progress. The code runs in your R and with your rights on this computer. Allow it only if you know where both files come from."
+        }
+    };
+    Err(Problem::new(Kind::Untrusted, question))
 }
 
 /// The place for the running session. There is one session at a time.

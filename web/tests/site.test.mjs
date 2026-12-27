@@ -358,11 +358,16 @@ test("a new version takes over at the next start", { skip: ENGINE !== "chromium"
     await open();
     await page.evaluate(() => navigator.serviceWorker.ready);
 
-    const index = join(site, "library.json");
-    writeFileSync(index, readFileSync(index, "utf8").replaceAll(TITLE, "A new title"));
     const list = join(site, "site.json");
     const files = JSON.parse(readFileSync(list, "utf8"));
-    files["library.json"] = createHash("sha256").update(readFileSync(index)).digest("hex");
+    /** @type {(path: string, old: string, now: string) => void} */
+    const change = (path, old, now) => {
+      const text = readFileSync(join(site, path), "utf8").replaceAll(old, now);
+      writeFileSync(join(site, path), text);
+      files[path] = createHash("sha256").update(text).digest("hex");
+    };
+    change("library.json", TITLE, "A new title");
+    change("js/views/about.js", "About Primer", "About the new Primer");
     writeFileSync(list, JSON.stringify(files));
 
     await reload();
@@ -372,6 +377,9 @@ test("a new version takes over at the next start", { skip: ENGINE !== "chromium"
     await until(fetched, "the browser has fetched the new version");
     await reload();
     await page.waitForSelector('.package:has-text("A new title")');
+    // Chrome keeps scripts in its memory. They have to be new as well.
+    await open("#/about");
+    assert.equal(await textOf(page, "#page h1"), "About the new Primer");
     await end();
   } finally {
     rmSync(site, { recursive: true, force: true });

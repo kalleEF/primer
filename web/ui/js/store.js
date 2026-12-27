@@ -89,11 +89,21 @@ export async function save(changes) {
   for (const [name, content] of now) if (waiting.get(name) === content) waiting.delete(name);
 }
 
+/** Whether there are changes that could not be stored yet. */
+export const isBehind = () => waiting.size > 0;
+
 /** Deletes all files of the learner. Afterwards, this page stores nothing any more. */
 export async function clear() {
+  const before = known;
   known = false;
-  waiting.clear();
-  const transaction = await begin("readwrite");
-  transaction.objectStore(FILES).clear();
-  await completed(transaction);
+  try {
+    const transaction = await begin("readwrite");
+    transaction.objectStore(FILES).clear();
+    await completed(transaction);
+    waiting.clear();
+  } catch (error) {
+    // Everything is still there, so the page goes on as before
+    known = before;
+    throw error;
+  }
 }

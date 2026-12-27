@@ -26,36 +26,41 @@ function wasWanted() {
 /** Whether another tab has taken over. Nothing may be stored from here any more. */
 export let handedOver = false;
 
-/** @param {string} title @param {string} text @param {string} action @param {() => void} onclick */
-function message(title, text, action, onclick) {
-  return h(
-    "div.view",
-    {},
-    h("h1", {}, title),
-    h("p.lead", {}, text),
-    h(
-      "div.actions.block-of-page",
-      {},
-      h("button.button.primary", { type: "button", id: "use-this-tab", onclick }, action),
-    ),
-  );
-}
+/** @param {string} title @param {string} text @param {HTMLElement[]} buttons */
+const message = (title, text, buttons) =>
+  h("div.view", {}, h("h1", {}, title), h("p.lead", {}, text), h("div.actions.block-of-page", {}, buttons));
 
-/** Another tab has taken over, so this page is replaced by a message. */
-function showHandOver() {
-  const note = message(
-    "Primer has moved to another tab",
-    "Your progress is safe. Go on in the other tab, or bring Primer back to this one.",
-    "Go on here",
-    () => {
-      try {
-        sessionStorage.setItem(WANTED, "yes");
-      } catch (error) {
-        console.info(error);
-      }
-      location.reload();
-    },
-  );
+/** The button that brings Primer to this tab. @param {string} style @param {string} label @param {() => void} onclick */
+const useThisTab = (style, label, onclick) =>
+  h(style, { type: "button", id: "use-this-tab", onclick }, label);
+
+/**
+ * Another tab has taken over, so this page is replaced by a message.
+ *
+ * @param {(() => void) | null} rescue Saves the progress as a file, if this browser could not store it.
+ */
+function showHandOver(rescue) {
+  const goOn = () => {
+    try {
+      sessionStorage.setItem(WANTED, "yes");
+    } catch (error) {
+      console.info(error);
+    }
+    location.reload();
+  };
+  const title = "Primer has moved to another tab";
+  const note = rescue
+    ? message(
+        title,
+        "This browser could not store the last part of your progress, so the other tab does not have it. Save your progress as a file here. Then load this file in the settings of the other tab.",
+        [
+          h("button.button.primary", { type: "button", onclick: rescue }, "Save my progress as a file"),
+          useThisTab("button.button", "Go on here without the last part", goOn),
+        ],
+      )
+    : message(title, "Your progress is safe. Go on in the other tab, or bring Primer back to this one.", [
+        useThisTab("button.button.primary", "Go on here", goOn),
+      ]);
   document.body.replaceChildren(h("main", { id: "desk" }, h("div.sheet", {}, note)));
 }
 
@@ -63,7 +68,8 @@ function showHandOver() {
  * Waits until this tab may work with the learner's files. If the browser has or allows no locks, it
  * cannot tell the tabs apart, and each one goes ahead.
  *
- * @param {() => void} onHandOver Runs when another tab takes over.
+ * @param {() => (() => void) | null} onHandOver Runs when another tab takes over. If the last changes
+ *   are not stored, it returns the function that saves them as a file.
  * @returns {Promise<void>}
  */
 export function claimTab(onHandOver) {
@@ -78,8 +84,7 @@ export function claimTab(onHandOver) {
             const note = message(
               "Primer is open in another tab",
               "It works in one tab at a time, so that no progress gets lost.",
-              "Use this tab",
-              () => ask({ steal: true }),
+              [useThisTab("button.button.primary", "Use this tab", () => ask({ steal: true }))],
             );
             byId("page").replaceChildren(note);
             return null;
@@ -92,8 +97,7 @@ export function claimTab(onHandOver) {
         .catch((error) => {
           if (held) {
             handedOver = true;
-            onHandOver();
-            showHandOver();
+            showHandOver(onHandOver());
           } else {
             console.info(error);
             resolve();

@@ -54,7 +54,11 @@ async function fetchFile(store, path, checksum) {
   const content = await reply.clone().arrayBuffer();
   // Shortly after a release, a server can still hand out the earlier file. The next start tries again.
   if (!reply.ok || (await checksumOf(content)) !== checksum) throw new Error(`${path} is not up to date.`);
-  await store.put(key, new Response(content, { headers: reply.headers }));
+  // The browser has to ask for the file each time. Otherwise it takes scripts from its own memory for some
+  // minutes, also after the change to another version.
+  const type = reply.headers.get("Content-Type") ?? "application/octet-stream";
+  const headers = { "Content-Type": type, "Cache-Control": "no-cache" };
+  await store.put(key, new Response(content, { headers }));
 }
 
 /** Fetches the version of the server, unless it is in use already. */

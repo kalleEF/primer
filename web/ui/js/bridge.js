@@ -59,7 +59,11 @@ ready.catch((error) => {
 
 /** Brings the core to life with the learner's files and the list of packages. */
 async function start() {
-  await claimTab(() => machine.end());
+  await claimTab(() => {
+    machine.end();
+    letGo();
+    return store.isBehind() ? () => invoke("save_progress") : null;
+  });
   if (!("popover" in HTMLElement.prototype && "checkVisibility" in Element.prototype)) {
     notices.push("Your browser is older than Primer expects, so parts of it may not work. Please update it.");
   }
@@ -115,11 +119,17 @@ let attempt = 0;
 /** Asks before the page is closed with changes that are not stored. @param {BeforeUnloadEvent} event */
 const hold = (event) => event.preventDefault();
 
+/** Lets the page be closed without a question, and tries nothing again. */
+function letGo() {
+  clearTimeout(attempt);
+  removeEventListener("beforeunload", hold);
+}
+
 /** Brings the changes of the core into the storage. @param {Primer} core */
 async function keep(core) {
   clearTimeout(attempt);
   if (handedOver) {
-    removeEventListener("beforeunload", hold);
+    letGo();
     return;
   }
   try {
@@ -127,7 +137,7 @@ async function keep(core) {
     if (!warning) return;
     warning.remove();
     warning = null;
-    removeEventListener("beforeunload", hold);
+    letGo();
     notify("Your progress is stored again.");
   } catch (error) {
     console.error(error);
@@ -269,10 +279,18 @@ const OWN = {
     return file && call("load_progress", { text: await file.text() });
   },
   delete_everything: async () => {
-    const core = await ready;
+    await ready;
     machine.end();
-    core.takeChanges();
-    await store.clear();
+    try {
+      await store.clear();
+    } catch (error) {
+      console.error(error);
+      throw problem(
+        "other",
+        "This browser did not delete your data. Try again, or delete the data of this website in the settings of the browser.",
+      );
+    }
+    letGo();
     await caches.delete(STORE).catch(() => false);
     clearPlaces();
     location.replace(location.pathname);

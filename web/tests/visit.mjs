@@ -84,7 +84,7 @@ export async function visit(device = "computer", { site = SITE } = {}) {
     await close();
     assert.deepEqual(faults, []);
   };
-  return { page, context, address, faults, open, reload, close, end };
+  return { page, context, server, address, faults, open, reload, close, end };
 }
 
 /**

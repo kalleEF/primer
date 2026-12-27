@@ -29,25 +29,100 @@ async function cardOf({ page, open }) {
   return textOf(page, `[data-package="${ID}"]`);
 }
 
+/**
+ * Lets the browser refuse some commands of its storage until `repair` is called.
+ *
+ * @param {import("playwright").Page} page
+ * @param {string[]} commands
+ */
+async function refuse(page, commands) {
+  await page.evaluate((names) => {
+    const all = /** @type {Record<string, any>} */ (IDBObjectStore.prototype);
+    Object.assign(window, { broken: true });
+    for (const name of names) {
+      const real = all[name];
+      all[name] = function (/** @type {any[]} */ ...values) {
+        if (Reflect.get(window, "broken")) throw new DOMException("simulated", "UnknownError");
+        return real.apply(this, values);
+      };
+    }
+  }, commands);
+}
+
+/** @param {import("playwright").Page} page */
+const repair = (page) => page.evaluate(() => Object.assign(window, { broken: false }));
+
 test("a change that could not be stored is stored as soon as possible", async () => {
   const visitor = await visit();
   const { page, open, reload, close } = visitor;
   await open(`#/package/${ID}/explainer`);
-  await page.evaluate(() => {
-    const { put } = IDBObjectStore.prototype;
-    Object.assign(window, { broken: true });
-    IDBObjectStore.prototype.put = function (/** @type {any} */ value, /** @type {any} */ key) {
-      if (Reflect.get(window, "broken")) throw new DOMException("simulated", "UnknownError");
-      return put.call(this, value, key);
-    };
-  });
+  await refuse(page, ["put"]);
   await finishPart(page);
   await page.waitForSelector('.notice:has-text("could not be stored")');
-  await page.evaluate(() => Object.assign(window, { broken: false }));
+  await repair(page);
   await page.waitForSelector('.notice:has-text("Your progress is stored again.")');
   assert.equal(await page.locator('.notice:has-text("could not be stored")').count(), 0);
   await reload();
   assert.match(await cardOf(visitor), /Explainer done/);
+  await close();
+});
+
+test("everything can be deleted while a change waits", async () => {
+  const visitor = await visit();
+  const { page, open, close } = visitor;
+  /** @type {string[]} */
+  const questions = [];
+  page.on("dialog", (dialog) => {
+    questions.push(dialog.type());
+    return dialog.accept();
+  });
+  await open(`#/package/${ID}/explainer`);
+  await refuse(page, ["put"]);
+  await finishPart(page);
+  await page.waitForSelector('.notice:has-text("could not be stored")');
+  await page.evaluate(() => (location.hash = "#/settings"));
+  await page.click("#delete-everything");
+  await page.waitForSelector("#introduction");
+  assert.deepEqual(questions, ["confirm"], "the browser does not ask whether to leave the page");
+  await open(`#/package/${ID}/explainer`);
+  await finishPart(page);
+  await page.waitForSelector("iframe.toy-frame");
+  assert.match(await cardOf(visitor), /Explainer done/, "new work is stored");
+  await close();
+});
+
+test("if nothing can be deleted, Primer says so and goes on storing", async () => {
+  const visitor = await visit();
+  const { page, open, close } = visitor;
+  page.on("dialog", (dialog) => dialog.accept());
+  await open("#/settings");
+  await refuse(page, ["clear"]);
+  await page.click("#delete-everything");
+  await page.waitForSelector('.problem:has-text("did not delete your data")');
+  await page.evaluate((id) => (location.hash = `#/package/${id}/explainer`), ID);
+  await finishPart(page);
+  await page.waitForSelector("iframe.toy-frame");
+  assert.match(await cardOf(visitor), /Explainer done/);
+  await close();
+});
+
+test("a tab with unsaved changes offers them as a file when another one takes over", async () => {
+  const { page, context, address, open, close } = await visit();
+  await open(`#/package/${ID}/explainer`);
+  await refuse(page, ["put"]);
+  await finishPart(page);
+  await page.waitForSelector('.notice:has-text("could not be stored")');
+  const other = await context.newPage();
+  await other.goto(address);
+  await other.click("#use-this-tab");
+  await other.waitForSelector(".package");
+  await page.waitForSelector('.lead:has-text("could not store the last part")');
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Save my progress as a file" }).click(),
+  ]);
+  const { events } = JSON.parse(readFileSync(await file.path(), "utf8"));
+  assert.ok(events.some((/** @type {any} */ event) => event.part === "explainer" && event.done));
   await close();
 });
 
@@ -115,11 +190,59 @@ test("a damaged file of R is found and fetched again", { skip: !practised }, asy
   // The time for the start begins a moment after these words
   const given = page.locator('#r-state .problem:has-text("R has not started")');
   await until(async () => {
-    await context.clock.fastForward("01:00");
+    await context.clock.runFor("01:00");
     return given.isVisible();
   }, "Primer gives up the start of R");
   await page.getByRole("button", { name: "Try again" }).click();
   await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
+  await close();
+});
+
+test("a connection that goes silent while R arrives is named", { skip: !practised }, async () => {
+  const { page, context, open, close } = await visit();
+  await context.clock.install();
+  await open(`#/package/${practised}/practice`);
+  await page.waitForSelector("#load-r");
+  await page.evaluate(() => {
+    const { fetch } = window;
+    Object.assign(window, { silent: true });
+    window.fetch = (address, options) => {
+      if (!Reflect.get(window, "silent") || !String(address).endsWith("R.wasm"))
+        return fetch(address, options);
+      return new Promise((_, reject) => {
+        options?.signal?.addEventListener("abort", () => reject(new DOMException("ended", "AbortError")));
+      });
+    };
+  });
+  await page.click("#load-r");
+  await page.waitForSelector('#r-state :text("Loading R")');
+  const given = page.locator('#r-state .problem:has-text("seems to be interrupted")');
+  await until(async () => {
+    await context.clock.runFor("00:20");
+    return given.isVisible();
+  }, "Primer says that nothing arrives");
+  await page.evaluate(() => Object.assign(window, { silent: false }));
+  await page.getByRole("button", { name: "Try again" }).click();
+  await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
+  await close();
+});
+
+test("R starts without the worker of the site, and is not loaded twice", { skip: !practised }, async () => {
+  const { page, context, server, open, close } = await visit();
+  let sent = 0;
+  server.on("request", ({ url }) => {
+    if (url?.endsWith("R.wasm")) sent += 1;
+  });
+  await context.addInitScript(() => {
+    ServiceWorkerContainer.prototype.register = async () => {
+      throw new DOMException("simulated", "SecurityError");
+    };
+  });
+  await open(`#/package/${practised}/practice`);
+  await page.waitForSelector("#load-r");
+  await page.click("#load-r");
+  await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
+  assert.equal(sent, 1, "the server sends the largest file once");
   await close();
 });
 

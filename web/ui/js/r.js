@@ -21,13 +21,25 @@ const OWN = "own-data";
 const COLLECT = 10;
 
 /**
- * Time that R gets for its start, in milliseconds. webR does not report that its thread has failed, so
- * the page cannot wait for ever. Without a store, the files arrive only during the start.
+ * Time that R gets for its start, in seconds. webR does not report that its thread has failed, so the
+ * page cannot wait for ever. If R cannot use the store, its files arrive only during the start.
  */
-const PATIENCE = { stored: 120_000, fetched: 900_000 };
+const PATIENCE = { stored: 120, fetched: 900 };
+
+/** Time without any new byte after which a download has failed, in seconds. */
+const SILENCE = 60;
+
+/**
+ * Time that the worker of this site gets to take over the page, in milliseconds: while it still fetches
+ * the site during the first visit, and otherwise.
+ */
+const TAKE_OVER = { first: 120_000, later: 2000 };
 
 const NO_CONNECTION =
   "R could not be loaded. The practice needs a connection to the internet the first time. Check it and try again.";
+
+const INTERRUPTED =
+  "The connection seems to be interrupted, so R is not complete yet. Check it and try again.";
 
 const STUCK =
   "R has not started. Maybe this device has too little memory for it. Close other pages, load this one again, and try once more. The practice also works in the program for Windows.";
@@ -135,6 +147,59 @@ export async function stillToLoad(packages) {
   return Math.ceil(bytes / 1_000_000);
 }
 
+/**
+ * Calls `onEnd` once the page has been awake and visible for a number of seconds. A phone halts pages in
+ * the background, and this time must not count.
+ *
+ * @param {number} seconds
+ * @param {() => void} onEnd
+ */
+function countDown(seconds, onEnd) {
+  let left = seconds;
+  const timer = window.setInterval(() => {
+    if (document.hidden) return;
+    left -= 1;
+    if (left > 0) return;
+    clearInterval(timer);
+    onEnd();
+  }, 1000);
+  return {
+    stop: () => clearInterval(timer),
+    again: () => {
+      left = seconds;
+    },
+  };
+}
+
+/** The worker of this site that is on its way during the first visit. */
+async function comingWorker() {
+  const registration = await navigator.serviceWorker?.getRegistration().catch(() => null);
+  if (!registration) return null;
+  const { installing, waiting, active } = registration;
+  return installing ?? waiting ?? (active?.state === "activating" ? active : null);
+}
+
+/**
+ * Whether R of this page can use the store. It asks for its files itself, and only the worker of this site
+ * can answer from there. Some browsers have no worker in private windows.
+ */
+const canUseStore = async () => Boolean(navigator.serviceWorker?.controller ?? (await comingWorker()));
+
+/** Waits until the worker has taken over, and says whether it has. @returns {Promise<boolean>} */
+async function hasWorker() {
+  const workers = navigator.serviceWorker;
+  if (workers.controller) return true;
+  const coming = await comingWorker();
+  return new Promise((resolve) => {
+    const answer = () => resolve(workers.controller !== null);
+    workers.addEventListener("controllerchange", answer, { once: true });
+    coming?.addEventListener("statechange", () => {
+      if (coming.state === "redundant") answer();
+    });
+    setTimeout(answer, coming ? TAKE_OVER.first : TAKE_OVER.later);
+  });
+}
+
 /** Code that installs packages from this site. R knows their list already. @param {string[]} packages */
 function installation(packages) {
   const names = packages.map((name) => `"${name}"`).join(", ");
@@ -177,13 +242,20 @@ export class Machine {
     const check = () => {
       if (turn !== this.#turn) throw new Error("The start of R was stopped.");
     };
-    const stored = await this.#load(packages);
+    let stored = false;
+    if (await canUseStore()) stored = (await this.#load(packages)) && (await hasWorker());
+    else {
+      notify(
+        "Primer cannot use the storage of this browser for R, so R is loaded anew. With a slow connection, this takes some minutes.",
+      );
+    }
     check();
-    let limit = 0;
+    /** @type {(error: Error) => void} */
+    let giveUp = () => {};
     const patience = new Promise((_, reject) => {
-      const time = stored ? PATIENCE.stored : PATIENCE.fetched;
-      limit = window.setTimeout(() => reject(new Error(STUCK)), time);
+      giveUp = reject;
     });
+    const limit = countDown(stored ? PATIENCE.stored : PATIENCE.fetched, () => giveUp(new Error(STUCK)));
     try {
       await Promise.race([this.#boot(packages, files, script, check), patience]);
     } catch (error) {
@@ -192,7 +264,7 @@ export class Machine {
       await removeDamaged(packages).catch((problem) => console.info(problem));
       throw error instanceof TypeError ? new Error(NO_CONNECTION) : error;
     } finally {
-      clearTimeout(limit);
+      limit.stop();
     }
   }
 
@@ -339,12 +411,21 @@ export class Machine {
     const cache = await openCache();
     if (!cache) return false;
     await tidyUp(cache);
-    const { signal } = this.#download;
     const stored = new Set((await cache.keys()).map((request) => request.url));
     const waiting = parts.filter((part) => !stored.has(addressOf(part)));
     const total = waiting.reduce((sum, part) => sum + part.size, 0);
     let loaded = 0;
-    const tell = () => announce("loading-r", { loaded, total });
+    let silent = false;
+    const download = this.#download;
+    const { signal } = download;
+    const silence = countDown(SILENCE, () => {
+      silent = true;
+      download.abort();
+    });
+    const tell = () => {
+      silence.again();
+      announce("loading-r", { loaded, total });
+    };
     /** Counts the bytes of a file, and refuses one that arrives incomplete. @param {Part} part */
     const count = ({ path, size }) => {
       let arrived = 0;
@@ -376,6 +457,7 @@ export class Machine {
     try {
       await Promise.all([next(), next(), next(), next()]);
     } catch (error) {
+      if (silent) throw new Error(INTERRUPTED);
       if (signal.aborted) throw error;
       if (error instanceof DOMException && error.name === "QuotaExceededError") {
         waiting.length = 0;
@@ -383,6 +465,8 @@ export class Machine {
         return false;
       }
       throw new Error(error instanceof TypeError ? NO_CONNECTION : `R could not be loaded. ${error}`);
+    } finally {
+      silence.stop();
     }
     return true;
   }

@@ -88,6 +88,8 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .key.other { border: 2px solid var(--other); background: var(--paper); }
 .live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
 .live strong { font-size: 1.15rem; }
+/* The name of the case has its own line in a narrow window. A longer name then moves nothing below it. */
+@media (max-width: 40rem) { .live .whose { flex-basis: 100%; } }
 
 .outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
 .outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
@@ -361,7 +363,7 @@ const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
 function drawLive() {
   const results = toyModel.compute(view.now);
   document.getElementById("live").replaceChildren(
-    ...(view.other ? [element("span", {}, nameOfView())] : []),
+    ...(view.other ? [element("span", { class: "whose" }, nameOfView())] : []),
     ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
       element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
   );

@@ -22,7 +22,7 @@ pub struct Workbook {
     pub from_file: bool,
 }
 
-/// Changed code of a cell.
+/// Changed code of a cell. If it equals the original, the learner has put the cell back.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Change {
@@ -33,6 +33,12 @@ pub struct Change {
     /// Time of the last change. Files from before version 1.4 do not have it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub at: Option<Timestamp>,
+}
+
+impl Change {
+    fn is_undone(&self) -> bool {
+        self.text == self.original
+    }
 }
 
 /// Work on a task.
@@ -67,17 +73,20 @@ impl Attempt {
 impl Workbook {
     /// Current code of a cell.
     pub fn text<'a>(&'a self, step: &'a Step) -> &'a str {
-        self.code
-            .get(&step.label)
-            .map_or(&step.code, |change| &change.text)
+        match self.code.get(&step.label) {
+            Some(change) if !change.is_undone() => &change.text,
+            _ => &step.code,
+        }
     }
 
-    /// Stores new code. Code that equals the original is not kept.
+    /// Stores new code. A cell that was never changed has no entry. One that was put back keeps the time
+    /// of this, so that an older file does not bring the changes back.
     pub fn write(&mut self, step: &Step, text: &str) {
-        if text.trim_end() == step.code.trim_end() {
-            self.code.remove(&step.label);
+        let undone = text.trim_end() == step.code.trim_end();
+        if undone && !self.code.contains_key(&step.label) {
             return;
         }
+        let text = if undone { &step.code } else { text };
         let change = self.code.entry(step.label.clone()).or_default();
         if change.text != text {
             text.clone_into(&mut change.text);
@@ -92,10 +101,13 @@ impl Workbook {
     pub fn add(&mut self, other: Self) -> usize {
         let mut changes = 0;
         for (label, change) in other.code {
-            let known = self.code.get(&label);
-            if known.is_none_or(|known| known.text != change.text && known.at < change.at) {
+            let is_new = match self.code.get(&label) {
+                Some(known) => known.text != change.text && known.at < change.at,
+                None => !change.is_undone(),
+            };
+            if is_new {
+                self.from_file |= !change.is_undone();
                 self.code.insert(label, change);
-                self.from_file = true;
                 changes += 1;
             }
         }
@@ -114,7 +126,7 @@ impl Workbook {
     pub fn is_outdated(&self, step: &Step) -> bool {
         self.code
             .get(&step.label)
-            .is_some_and(|change| change.original != step.code)
+            .is_some_and(|change| !change.is_undone() && change.original != step.code)
     }
 
     /// Work on a task so far.
@@ -173,7 +185,18 @@ mod tests {
             "the package has new code"
         );
         book.write(&original, "x <- ____\n");
-        assert!(book.code.is_empty());
+        assert_eq!(book.text(&original), "x <- ____");
+        let next = step("y <- ____");
+        assert_eq!(
+            book.text(&next),
+            "y <- ____",
+            "nothing of the learner is left"
+        );
+        assert!(!book.is_outdated(&next));
+
+        let mut other = Workbook::default();
+        other.write(&original, "x <- ____");
+        assert!(other.code.is_empty(), "a cell without changes has no entry");
         assert!(has_blank("x <- ____") && !has_blank("x__y <- 1"));
         assert!(has_open_step("# Plan\n____\nx") && !has_open_step("x <- ____"));
     }
@@ -237,6 +260,25 @@ mod tests {
         let mut other = there;
         other.add(here);
         assert_eq!(one, other, "the direction does not matter");
+    }
+
+    #[test]
+    fn an_older_file_does_not_bring_back_what_was_undone() {
+        let cell = step("x <- ____");
+        let mut book = Workbook::default();
+        book.write(&cell, "x <- 1");
+        let backup = book.clone();
+        book.write(&cell, "x <- ____");
+        assert_eq!(book.add(backup.clone()), 0);
+        assert_eq!(book.text(&cell), "x <- ____");
+        assert!(!book.from_file);
+
+        // On another device, the step back is the newer change, and it needs no permission
+        let mut other = backup;
+        assert_eq!(other.add(book.clone()), 1);
+        assert_eq!(other.text(&cell), "x <- ____");
+        assert!(!other.from_file);
+        assert_eq!(Workbook::default().add(book), 0);
     }
 
     #[test]

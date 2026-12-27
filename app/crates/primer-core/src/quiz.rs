@@ -211,7 +211,7 @@ pub struct Session {
 impl Session {
     /// Whether this session should take the place of another one of the same package and kind. Of two
     /// states of the same session, the one with more answers counts. Of two sessions, the one with the
-    /// latest answer counts. A session that was only opened never takes the place of another one.
+    /// latest work counts. A session that was only opened never takes the place of another one.
     pub fn is_ahead_of(&self, other: &Self) -> bool {
         if self.id == other.id {
             self.answers().count() > other.answers().count()
@@ -224,17 +224,14 @@ impl Session {
         self.items.iter().filter_map(|item| item.outcome.as_ref())
     }
 
-    /// Whether there are answers, and the time of the last one. Without answers, input that was not sent
-    /// counts from the start of the session.
-    fn last_work(&self) -> (bool, Option<Timestamp>) {
+    /// Time of the last answer. Input that was not sent has no time of its own, so it counts from the
+    /// start of the session.
+    fn last_work(&self) -> Option<Timestamp> {
         let drafts = self.items.iter().filter_map(|item| item.draft.as_ref());
         let mut texts = drafts.map(|draft| &draft.text).chain([&self.recall.text]);
         let typed = texts.any(|text| !text.trim().is_empty());
         let answered = self.answers().map(|outcome| outcome.at).max();
-        (
-            answered.is_some(),
-            answered.or(typed.then_some(self.started)),
-        )
+        answered.or(typed.then_some(self.started))
     }
 }
 
@@ -1164,5 +1161,52 @@ mod tests {
         assert!(Confidence::Certain > Confidence::FairlySure);
         assert!(Confidence::FairlySure.is_sure());
         assert!(!Confidence::Unsure.is_sure());
+    }
+
+    /// A session with one question: its start, its input, and the time of its answer.
+    fn session(started: i64, draft: &str, answered: Option<i64>) -> Session {
+        let time = |second| Timestamp::from_second(second).expect("valid");
+        Session {
+            id: Uuid::new_v4(),
+            package: "mean".into(),
+            version: "1.0.0".into(),
+            mode: Mode::Quiz,
+            started: time(started),
+            recall: Recall::default(),
+            items: vec![Item {
+                question: "q1".into(),
+                form: String::new(),
+                options: Vec::new(),
+                hints: 0,
+                draft: Some(Draft {
+                    text: draft.into(),
+                    ..Draft::default()
+                }),
+                outcome: answered.map(|second| Outcome {
+                    answer: Answer::Number("1".into()),
+                    confidence: Confidence::Certain,
+                    score: 1.0,
+                    correct: true,
+                    slip: None,
+                    marking: None,
+                    at: time(second),
+                }),
+            }],
+        }
+    }
+
+    #[test]
+    fn the_session_with_the_latest_work_goes_on() {
+        let (answered, typed, opened) = (
+            session(10, "", Some(20)),
+            session(30, "a long text", None),
+            session(40, " ", None),
+        );
+        assert!(typed.is_ahead_of(&answered) && !answered.is_ahead_of(&typed));
+        for other in [&answered, &typed] {
+            assert!(!opened.is_ahead_of(other) && other.is_ahead_of(&opened));
+        }
+        let later = session(5, "", Some(50));
+        assert!(later.is_ahead_of(&typed), "the start does not matter");
     }
 }
