@@ -10,7 +10,7 @@ Primer helps one researcher learn new scientific concepts and refresh old ones. 
 2. **A learning package**: a small, sealed folder with an explainer, a toy example, a real-world example, a quiz and an R practice with real data.
 3. **A Windows application**, written in Rust, that presents the released packages, runs the R practice, records progress, collects what has been learned on cheat sheets, and offers a tutor who knows the package on screen.
 
-The measure of success is the learner's progress. After about one hour with a package, the learner can do what its learning goals say, in their own words and with numbers. After a second session of about 30 minutes, they can do it with data in R. A few months later, a short refresher shows what has stayed and what needs another look.
+The measure of success is the learner's progress. After the first session with a package, the learner can do what its learning goals say, in their own words and with numbers. After the second session, they can do it with data in R. A few months later, a short refresher shows what has stayed and what needs another look.
 
 ## 2. The learner and the setting
 

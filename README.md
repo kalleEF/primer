@@ -17,7 +17,7 @@ A tutor in the program answers questions about the page you are reading. If a pa
 | :-- | :-- | :-- |
 | The concentration index | Smoking and income in the US survey NHANES, 2009 to 2012; health by income in Germany and the Netherlands (Eurostat) | rineq, survey |
 | Slope and relative index of inequality | Smoking by education in NHANES, 2009 to 2012; health by education in Germany and Italy (Eurostat) | survey |
-| Indices of area deprivation | Indicators of the German index GISD for 400 districts | survey |
+| Indices of area deprivation | Indicators of the German index GISD for 400 districts, and their reported COVID-19 infections (Robert Koch Institute) | survey |
 | Allostatic load | Biomarkers in NHANES, 2009 to 2010 | survey |
 | Fixed effects regression | Traffic deaths in 48 US states, 1982 to 1988, and in 27 EU countries, 2009 to 2019 (Eurostat) | fixest, nlme |
 | Clinical prediction modelling | Deaths within ten years in NHANES, 1988 to 2008; breast cancer in Rotterdam and Germany | survival |
