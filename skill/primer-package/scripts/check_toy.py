@@ -362,12 +362,24 @@ def play_experiments(view, reference: dict, shots: Path) -> list[str]:
     return problems
 
 
+def check_dragging(page: str) -> list[str]:
+    """A finger loses an element that is drawn again, unless the drawing keeps hold of it."""
+    draggable = re.search(r'\w\.addEventListener\(\s*"pointerdown"', page)
+    needed = ("setPointerCapture(", "touch-action: none")
+    if not draggable or all(part in page for part in needed):
+        return []
+    return [
+        "An element can be dragged, but a finger would lose it. Give the drawing touch-action: none "
+        "and call setPointerCapture on it, as references/toy-example.md describes."
+    ]
+
+
 def check_calculations(folder: Path) -> list[str]:
     """Compares the page model and the R script with the reference values."""
     toy = folder / "toy"
     reference = load_json(toy / "reference.json")
     page = (toy / "index.html").read_text(encoding="utf-8")
-    return check_model(page, reference) + check_script(toy / "toy.R", reference)
+    return check_model(page, reference) + check_dragging(page) + check_script(toy / "toy.R", reference)
 
 
 def main() -> int:
@@ -387,6 +399,7 @@ def main() -> int:
 
     checks = {
         "page model": check_model(page, reference),
+        "dragging": check_dragging(page),
         "R script": check_script(toy / "toy.R", reference),
     }
     if options.shots:

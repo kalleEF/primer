@@ -1,13 +1,13 @@
 # Primer
 
-Primer teaches one scientific concept at a time. Claude creates a learning package, checks every statement against its source, and has the package judged by three independent reviewers. You work through the released package in two sessions:
+Primer teaches one scientific concept at a time. Claude, an AI model, writes a learning package and checks every statement against its source. Three independent reviewers, which are AI agents as well, then judge the package for errors, method and teaching. Mistakes are still possible, so each package names its sources and what remains uncertain. You work through it in two sessions:
 
 1. **About an hour and a half:** an explainer, an interactive toy example with an R script, a real-world example from published research or policy, and a quiz.
 2. **About an hour, on another day:** a practice in R with real open data, with worked steps, tasks that Primer checks, and a script for your own data.
 
 Every package is written for somebody with basic knowledge in the area. If you know a topic, choose at the start what you want: everything, the quiz first, only the practice, or your own selection. Notes at the start of some sections say who can skip them.
 
-If a passage seems wrong or unclear, mark it. Primer collects your remarks, and Claude checks and corrects the package. A primer that you complete, with 75 per cent in the quiz and the finished practice, opens its section on the cheat sheet of its area: formula, R lines, typical mistakes and sentences for a paper on one page.
+If a passage seems wrong or unclear, mark it. Primer collects your remarks, so that you can pass them on: from the web app to this project on GitHub, from the program to Claude. A primer that you complete, with 75 per cent in the quiz and the finished practice, opens its section on the cheat sheet of its area: formula, R lines, typical mistakes and sentences for a paper on one page.
 
 ![The explainer of the first package with its evidence margin](docs/pictures/explainer.png)
 
@@ -47,13 +47,13 @@ nlme and survival come with R. Each package starts with goals and prerequisites,
 2. On a phone or tablet, put Primer on the home screen before you begin. It then opens like an app. On an iPhone or iPad, this also protects your progress: Safari deletes the data of websites that you have not visited for a while, and the home screen has a store of its own.
 3. The first practice loads R, between 28 and 46 MB, and keeps it in your browser. Code and output need space, so a computer or a tablet suits the practice better than a phone.
 
-Your progress, code and remarks stay in your browser. The page loads nothing from other addresses, sets no cookies and does not count its visitors. The page "About" in the web app says more about your data. The step for your own data stays in the browser as well: neither the file nor your code is sent anywhere.
+Your progress, code and remarks stay in your browser. The page loads nothing from other addresses, sets no cookies and does not count its visitors. The step for your own data stays in the browser as well: neither the file nor your code is sent anywhere. The page "About" in the web app says more about your data, and its page "Impressum" names the provider.
 
 ![Explainer, toy example and quiz of the web app on a phone](docs/pictures/phone.png)
 
 ## Take your progress along
 
-The web app and the program do not know of each other. "Save my progress as a file" in the settings writes your progress, code and remarks into one file. "Load progress from a file" adds it on another device, in another browser or in the program, and keeps what is already there.
+The web app and the program do not know of each other. "Save my progress as a file" in the settings writes your progress, code and remarks into one file. "Load progress from a file" adds it on another device, in another browser or in the program, and keeps what is already there. If a quiz is half finished on both, the one that you answered last goes on. Before code from a file runs for the first time, Primer asks you, because a file can come from anywhere.
 
 ## Install the program
 
@@ -77,9 +77,11 @@ The tutor can search the web and read web pages. It has no tools to change files
 
 ## Get a new package
 
-Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the release. To correct one, paste the remarks that the program has collected. The finished package arrives in this repository. The program fetches it at its next start, and the web app offers it after a few minutes. The roadmap lists the planned topics by area and offers a ready-made request for each.
+This part is for whoever maintains a library: the author of this one, or you with a copy of this repository, whose address you enter in the settings of the program. Visitors of the web app are welcome to report errors and wishes as an [issue](https://github.com/kalleEF/primer/issues).
 
-**Packages in preparation.** A package opens when all important sources have been read and the independent review is passed. If the author cannot reach a text, the library names it. Send it to Claude, for example as a PDF, and Claude completes the package.
+Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the release. To correct one, paste the remarks that the program has collected. The finished package arrives in this repository. The program fetches it at its next start, and the web app offers it after a few minutes. The roadmap lists the planned topics by area and has ready-made requests.
+
+**Packages in preparation.** A package opens when all important sources have been read and the independent review is passed. If Claude cannot reach a text, the library of the program names it. Send it to Claude, for example as a PDF, and Claude completes the package.
 
 **Texts of sources stay private.** This repository is public. It holds finished packages, written in own words, and never the text of a source. A PDF that you send to Claude is read for the checks only.
 
@@ -129,6 +131,6 @@ npm run serve               open it at http://localhost:8080/primer/
 npm test                    work through it in a real browser
 ```
 
-The build needs Rust with the target `wasm32-unknown-unknown` and the program `wasm-bindgen` in the version of `app/Cargo.lock`. `node r-packages.mjs` fetches the R packages, and `npm run build -- --r-packages r-packages` adds them to the site. The workflow "Web app" does all of this in three browsers and puts the site on GitHub Pages. For a copy of this repository, choose Settings, Pages, Source: GitHub Actions.
+The build needs Rust with the target `wasm32-unknown-unknown` and the program `wasm-bindgen` in the version of `app/Cargo.lock`. `node r-packages.mjs` fetches the R packages, and `npm run build -- --r-packages r-packages` adds them to the site. The workflow "Web app" does all of this in three browsers and puts the site on GitHub Pages. For a copy of this repository, choose Settings, Pages, Source: GitHub Actions, and enter your own name and address in `app/ui/js/views/about.js`, which holds the Impressum.
 
 `npm run window` in `app` tests the complete program. It needs R with data.table, and `tauri-driver` on Linux or the matching Edge driver on Windows, see `.github/workflows/app.yml`. To test a branch on Windows, start the workflow App by hand. With "Trial", failed window tests appear as a warning. A tag such as `v1.1.0` publishes a release. If you create the release on the website together with its tag, the workflow adds the programs about ten minutes later.

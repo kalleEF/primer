@@ -143,7 +143,7 @@ An interrupted session can be continued, also with an answer that was not sent y
 - The text after a worked step, up to the next heading, opens when the step has run, so that the learner looks at the result first. It can also be opened at once.
 - **Tasks.** The code contains blanks. "Run and check" runs it and compares the named results with the expected ones. A typical error receives its own explanation, and each comparison shows the expression that was calculated. Hints open one after another, the solution after the first check or the last hint. Then the explanation of the result follows.
 - **Own data.** "Choose a file" enters the path of a file into the script. The code and output of this step never reach the tutor. The interface offers no question about them, also when a selection only touches the step, and the program refuses a message that contains a line of them.
-- **Foreign code.** Before the code of a package from a ZIP file runs for the first time, the learner has to allow it. A changed package has to be allowed again.
+- **Foreign code.** Before the code of a package from a ZIP file runs for the first time, the learner has to allow it. The same applies to code that has come with a file of progress. A changed package and further code from a file have to be allowed again.
 - "Save a copy for RStudio" exports the document with the learner's code, the data and the script of the second route.
 - When R or a package is missing, the page says what to do. Packages are installed from CRAN on request.
 
@@ -177,7 +177,7 @@ An interrupted session can be continued, also with an answer that was not sent y
 
 - "Mark as wrong or unclear" appears at every selected passage of a package or a cheat sheet, and in the navigation for the whole page. The form asks for the kind (wrong, unclear, something else) and an optional comment. It keeps the version of the package, the place in words, and the passage. Nothing of the step for own data can be marked.
 - The page "Remarks" lists them, first those that were not passed on yet. "Copy for Claude" puts one message with all of them on the clipboard. It names the skill and asks for a check against the sources. A remark can be deleted, and it leads back to its place.
-- The program sends the remarks nowhere and never changes a package.
+- Primer sends the remarks nowhere on its own and never changes a package.
 
 ### 4.10 Settings
 
@@ -187,7 +187,8 @@ GitHub address and state of the library, path and state of Claude Code, model, w
 
 - Events and remarks that are there already are recognised and left out. The others are sorted in by their time.
 - For the code of a step, the newer version counts. A solved task stays solved.
-- Of two quizzes or refreshers, the one that started later counts, or the one with more answers if both come from the same start.
+- Of two quizzes or refreshers, the one with the latest answer counts, or the one with more answers if both come from the same start. One that was only opened never takes the place of another.
+- New code has to be allowed before it runs (section 4.5).
 
 Conversations with the tutor, settings and the learner's own data files are not part of it. Loading the same file twice changes nothing.
 
@@ -281,9 +282,9 @@ Files are written to a temporary file first and then renamed, so an interruption
 
 - Package content counts as untrusted, because a language model has written it.
 - Raw HTML in texts is an error. The renderer escapes all text.
-- Code of the practice runs with the rights of the learner, as in RStudio. The rules of the format therefore exclude functions that reach the network, start programs, change files or settings of the computer, or hide what the code does. Both validators check this, and the program applies the same rules whenever it reads a package: one that breaks them stays closed. A second barrier acts while the code runs (section 6). The independent review reads the code, and it runs only when the learner presses the button. No list of names is complete, so these measures catch mistakes and simple tricks. The learner has to allow code from ZIP files.
+- Code of the practice runs with the rights of the learner, as in RStudio. The rules of the format therefore exclude functions that reach the network, start programs, change files or settings of the computer, or hide what the code does. Both validators check this, and the program applies the same rules whenever it reads a package: one that breaks them stays closed. A second barrier acts while the code runs (section 6). The independent review reads the code, and it runs only when the learner presses the button. No list of names is complete, so these measures catch mistakes and simple tricks. The learner has to allow code from ZIP files and from files with progress.
 - The seal shows whether a file has changed since the release. The program compares the checksum again whenever it hands over a file of the toy example, a figure or data.
-- The toy example runs in a sandboxed frame with its own origin. It has no access to the network, to the application's commands, or to other packages. Its content security policy allows only its own inline scripts, styles and data images, and blocks WebRTC.
+- The toy example runs in a sandboxed frame with its own origin. It has no access to the network, to the application's commands, or to other packages. Its content security policy allows only its own inline scripts, styles and data images. The policy also forbids WebRTC, but the Chrome of our tests did not enforce this, so there the independent review of the scripts is the protection.
 - Files are served only from the package folder and only for known types. Paths are resolved and checked before access.
 - External links open in the default browser and must start with `https://`.
 - The interface may call only the commands that are declared in `build.rs` and listed in the capability file.
@@ -301,18 +302,20 @@ The web app is public at `https://kalleef.github.io/primer/`. It uses the interf
 | Answers in own words | The learner compares them with the rubric and the model answer (section 4.3). |
 | Library | The released packages of the main branch. Packages in preparation, the search for packages and the import of ZIP files belong to the program. |
 | R practice | R runs inside the page (section 10.3). |
-| Remarks | "Copy for Claude" is there as well. For visitors without the skill, the page leads to the issues of the project. |
+| Remarks | "Report on GitHub" opens a new issue of the project with the text of the remarks. The visitor reads and sends it there. "Copy for Claude" stands beside it for whoever maintains the packages. |
+| Requests | "Copy request" stands only at the topics in line on the roadmap, with a note for whom it is. |
 | Settings | Appearance, the learner's data, and the licences. "Delete everything here" removes progress, code, remarks, settings and R from the browser. |
-| About | How a primer is made, what differs from the program, what happens to the data, and who is behind the project. |
+| About, Impressum | How a primer is made, what differs from the program, what happens to the data, and who is behind the project. The Impressum has name and address of the provider and the note that the site is no official web presence of the university. Every page leads to both. |
 
-On screens narrower than about 760 pixels, the contents become a bar at the top with a menu, and the whole page scrolls. On touch screens, buttons and fields are larger. A figure of a toy example that is wider than the screen moves sideways within its frame.
+On screens narrower than about 760 pixels, the contents become a bar at the top with a menu, and the whole page scrolls. On touch screens, buttons and fields are larger. A figure opens in a readable size when it is tapped. A table or a toy example that is wider than the screen moves sideways within its frame, and a shadow shows that there is more. On an iPhone or iPad, the library advises to put Primer on the home screen first, because Safari deletes what websites have stored after some time without a visit.
 
 ### 10.2 Parts
 
 - **Core.** `primer-web` compiles `primer-core` and `primer-commands` to WebAssembly, about 0.9 MB on the way to the browser. The page calls the same commands with the same JSON as in the program.
 - **Bridge.** `web/ui/js/bridge.js` takes the place of the file with the same name in `app/ui`. It is the only part of the interface that differs, and it does what the program does through Windows: dialogs, downloads, links, storage.
 - **Packages.** `library.json` has the cards of all packages and the roadmap. The content of a package is one file, which is fetched when the package is opened.
-- **Storage.** The core works in memory, with the same files as in section 8. After each command, the bridge brings the changes into the database of the browser (IndexedDB) and asks the browser to keep it. If the browser refuses to store anything, the learner is told.
+- **Storage.** The core works in memory, with the same files as in section 8. After each command, the bridge brings the changes into the database of the browser (IndexedDB) and asks the browser to keep it. A change that cannot be stored waits and is tried again every few seconds. Until it is safe, a message stays on the page. If the files cannot be read at the start, nothing is written, so that nothing is overwritten.
+- **Files for the learner.** Progress and practice are saved as downloads. A phone asks where the file should go, if its browser allows this.
 - **One tab.** Each tab keeps the files in its memory, so only one of them works at a time. Another tab says so and can take over.
 
 ### 10.3 R inside the page
@@ -320,24 +323,27 @@ On screens narrower than about 760 pixels, the contents become a bar at the top 
 - webR 0.6.1 (R 4.6.0) runs in a thread of its own. Everything else is as in section 6: one session, separate workspaces, the order of the steps, the second barrier, the limits of the output, and the same script `runner.R`. Its commands arrive at the prompt of R, and its reports come back as lines of the console.
 - The learner decides when R is loaded, with the size in view. R and the packages of a practice, 28 to 46 MB for the first seven, stay in the browser. Later visits start R from there, also without a connection.
 - "Stop" ends the thread at once. The next run starts R again.
+- R gets two minutes for its start after the download, because webR does not report every failure. Then the page says what to do, and stored files whose checksum is wrong are fetched again. If the browser has no space to keep R, it is fetched for each practice.
 - A file for the step with own data stays in the memory of the page. It may have up to 200 MB, and it has to be chosen again after a new start of the page.
 - All R packages of the practices have to exist for webR. If one is missing, the build warns, and the practice says that it works in the program.
 
 ### 10.4 Versions, and use without a connection
 
-A service worker keeps the site in the browser. `site.json` lists all files of a version with their checksums. At each start, the worker compares this list with the one on the server and fetches the files that are new. Once all of them are there, the next start uses them. So files of two versions never mix, and an open page keeps its version. R has a folder for each version and a store of its own.
+A service worker keeps the site in the browser. `site.json` lists all files of a version with their checksums. At each start, the worker compares this list with the one on the server and fetches the files that are new. Once all of them are there, the next start uses them, so that files of two versions do not mix. One case remains: if the site is opened in a second tab after a release, the first tab gets new files for what it has not loaded yet. A toy example that does not appear for this reason says so and offers to load the page again. R has a folder for each version and a store of its own.
+
+The store only helps. If it is full, broken or not allowed, everything comes from the server.
 
 ### 10.5 Protection of the visitor
 
 - The rules of the page (content security policy) allow only files of the site itself. Of scripts inside the page, only those of the toy examples may run, each named by its checksum.
-- The toy example runs in a closed frame, as in the program, under its own rules without any network.
+- The toy example runs in a closed frame under its own rules, as in the program (section 9).
 - The R of the page has no access to files of the computer, except for those that the learner chooses. Primer sends neither them nor the code anywhere. The second barrier (section 6) keeps delivered code from the network. Code that the learner writes may use it, as in the program.
 - The site sets no cookies, asks for no names, and does not count its visitors. GitHub stores internet addresses for security, which the page "About" says.
 - Most parts of R are free software under the GNU licence. The page `r/` names them with version and licence, and offers the source code of all packages.
 
 ### 10.6 Build and publication
 
-`web/build.mjs` puts the site together: the interface, the core, all released packages, webR, the R packages, the rules of the page and the list of files. `web/r-packages.mjs` fetches the compiled R packages from the repository of webR and their source code from CRAN. The workflow `web.yml` does this for every change on the main branch, runs the tests in three browsers and hands the site to GitHub Pages. This needs one setting of the repository: Settings, Pages, Source: GitHub Actions. Without it, the workflow ends after the tests and says so.
+`web/build.mjs` puts the site together: the interface, the core, all released packages, webR, the R packages, the rules of the page and the list of files. `web/r-packages.mjs` fetches the compiled R packages from the repository of webR and their source code from CRAN. It takes the current versions, because that repository keeps no older ones, and the tests then run every practice with them. If a primer was released once and its files are not released any more, the build stops. The workflow `web.yml` does this for every change on the main branch, runs the tests in three browsers and hands the site to GitHub Pages. This needs one setting of the repository: Settings, Pages, Source: GitHub Actions. Without it, the workflow ends after the tests and says so.
 
 ## 11. Interface design
 
@@ -385,8 +391,8 @@ The Windows installer works for the current user without administrator rights. T
 14. A section of a cheat sheet opens with 75 per cent in the quiz and a finished practice. The interface receives nothing of a closed section except its title.
 15. The R lines of every cheat sheet run on the data of the practice and agree with another calculation.
 16. The learner can start with any part. No choice closes a part, and the choice survives a restart.
-17. The web app has no tutor and says where to find it. The README says so as well.
+17. The web app has no tutor and says where to find it. The README says so as well. Every page leads to the Impressum.
 18. The web app itself asks no other address for anything, and sends nothing that the learner enters.
 19. No page of the web app is wider than a screen of 320 pixels.
-20. A file with progress adds to what a device knows. Loading it twice changes nothing.
+20. A file with progress adds to what a device knows. Loading it twice changes nothing, and its code runs only with permission. Failed storage never overwrites earlier progress.
 21. Every passage of a package can be marked as wrong or unclear. The message for Claude contains each remark with package, version, place, passage and comment, and nothing of the step for own data.

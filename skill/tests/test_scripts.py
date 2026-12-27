@@ -281,6 +281,13 @@ class ToyModel(unittest.TestCase):
         page = self.page.replace("median: 2", "median: process.pid")
         self.assertIn("process is not defined", check_toy.check_model(page, self.reference)[0])
 
+    def test_a_finger_must_not_lose_what_it_drags(self) -> None:
+        self.assertEqual(check_toy.check_dragging(self.page), [])
+        page = self.page + 'bar.addEventListener("pointerdown", (event) => drag(event));'
+        self.assertIn("a finger would lose it", check_toy.check_dragging(page)[0])
+        page += ".movable { touch-action: none; } svg.setPointerCapture(event.pointerId);"
+        self.assertEqual(check_toy.check_dragging(page), [])
+
     def test_a_missing_file_is_named(self) -> None:
         with tempfile.TemporaryDirectory() as workspace:
             folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "copy"))

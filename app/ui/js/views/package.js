@@ -615,7 +615,11 @@ export function evidenceView(page) {
       {},
       "Every definition, published number and position in this package rests on a source that was read. Here you find all of them.",
     ),
-    h("p.soft", {}, `Version ${manifest.version}, released on ${readableDate(released)}.`),
+    h(
+      "p.soft",
+      {},
+      `Version ${manifest.version}, released on ${readableDate(released)}. Claude, an AI model, has written it, and three independent AI reviewers have approved it.`,
+    ),
     h(
       "section.block-of-page",
       {},

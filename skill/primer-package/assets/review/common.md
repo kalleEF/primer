@@ -25,13 +25,14 @@ Work with these files, and open no web page with any tool. Such a request stops 
 
 ## How the learner meets the package
 
-The learner uses an app that presents these files, so some things look different from the raw text:
+An app presents these files, as a program for Windows and as a web app for browsers and phones. So some things look different from the raw text:
 
 - Before the first page, the learner chooses what to work through: everything, the quiz first, only the quiz, only the practice, or a selection of parts. A note at the start of some sections says who can skip them.
 - Answers of check questions are hidden until the learner asks for them. An identifier such as `{C3}` becomes a link to the statement and its source.
 - The quiz shows one question at a time, mixes the order of the options, and asks how sure the learner is before it marks the answer. Hints open on request.
-- The practice runs in the learner's own R. The text after a worked step opens only when the step has run. A task compares the results with `tasks.json`, shows the feedback for typical errors, opens hints on request and a solution after the first attempt, and gives the explanation in the end.
-- A tutor with the knowledge of `tutor.md` answers questions at any time.
+- The practice runs in the learner's own R or, in the web app, in an R inside the page. The text after a worked step opens only when the step has run. A task compares the results with `tasks.json`, shows the feedback for typical errors, opens hints on request and a solution after the first attempt, and gives the explanation in the end.
+- In the program, a tutor with the knowledge of `tutor.md` answers questions at any time. The web app has no tutor, so the package has to be understandable without help.
+- On a phone, texts and figures are 360 to 400 pixels wide, and a finger takes the place of the mouse.
 - `sheet.md` is the section of the package on the cheat sheet of its area. It opens when the learner has reached 75 per cent in the quiz and has finished the practice, and it is meant for looking things up months later. The app shows its ten fields one below the other, with the R lines and the model text ready to copy. "Question", "You need" and "You get" also stand in a table that compares all methods of the area.
 - `open_points` in `package.json` tell the learner what stays uncertain.
 

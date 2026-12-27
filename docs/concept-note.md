@@ -6,7 +6,7 @@ Status: 27 December 2026. This note explains what Primer is for, how it should h
 
 Primer helps a researcher learn new scientific concepts and refresh old ones. It has three components:
 
-1. **A skill** that Claude follows to turn a concept into a learning package. It works from textbooks, methods papers, teaching material and policy documents, it checks every statement against its source, and it has every package judged by independent reviewers.
+1. **A skill** that Claude follows to turn a concept into a learning package. It works from textbooks, methods papers, teaching material and policy documents, it checks every statement against its source, and it has every package judged by three independent reviewers. Author and reviewers are AI agents, and every primer says so.
 2. **A learning package**: a small, sealed folder with an explainer, a toy example, a real-world example, a quiz and an R practice with real data.
 3. **An application**, written in Rust, that presents the released packages, runs the R practice, records progress and collects what has been learned on cheat sheets. It comes in two forms with the same rules and the same interface: a **program for Windows**, which also offers a tutor who knows the package on screen, and a public **web app** for the browser of a computer, tablet or phone, which has no tutor.
 
@@ -94,7 +94,7 @@ What remains uncertain after these steps is written down as an open point and sh
 
 ### 5.3 Independent review
 
-The author of a text reads what was meant. Three reviewers who have not taken part in writing therefore judge the complete package, separately from each other:
+The author of a text reads what was meant. Three reviewers who have not taken part in writing therefore judge the complete package, separately from each other. They are AI agents of the same model as the author, each with a fresh conversation:
 
 | Reviewer | Question | Criteria |
 | :-- | :-- | :-- |
@@ -147,7 +147,7 @@ The tutor works only in the downloaded program. It is Claude, reached through Cl
 
 **Why the web app has no tutor.** The tutor needs the learner's own Claude plan. A public page cannot reach Claude Code on a computer, and an access of the author's would be open to everybody. All that matters for learning alone is therefore part of the package: explanations of every answer, hints, solutions, and the way back to the section.
 
-**Remarks.** The learner can mark any passage as wrong or unclear. The application collects these remarks and hands them to Claude as one message. The package is corrected there and passes the review again, so neither the tutor nor the application ever changes a text.
+**Remarks.** The learner can mark any passage as wrong or unclear. The program hands the collected remarks to Claude as one message, and visitors of the web app report theirs to the project on GitHub. The package is corrected there and passes the review again, so neither the tutor nor the application ever changes a text.
 
 **Test.** Invented learners with difficult questions and sample answers of known quality show whether tutor and marking follow the rules. Method, results and limits stand in `app/tests/tutor/README.md`.
 
@@ -155,7 +155,7 @@ The tutor works only in the downloaded program. It is Claude, reached through Cl
 
 1. The learner names a concept in Claude and answers a short intake: goals and preferred example.
 2. Claude searches, proposes the scope, asks for closed sources if needed, writes the parts and verifies them.
-3. Three independent reviewers judge the package. Claude solves their objections until all three approve, and then releases and seals the package.
+3. Three independent AI reviewers judge the package. Claude solves their objections until all three approve, and then releases and seals the package.
 4. The package goes to the GitHub repository `kalleEF/primer`. The program fetches it when it starts, and a workflow puts it into the web app.
 5. The learner chooses what to work through, asks the tutor in the program, and takes the quiz. The R practice follows in a second session. Whoever passes both opens the section on the cheat sheet. Remarks on passages go back to Claude.
 6. Later, a refresher of about ten minutes starts with free recall, continues with five questions chosen from earlier weak points and unused questions, and names the sections to read again.
@@ -166,7 +166,7 @@ The tutor works only in the downloaded program. It is Claude, reached through Cl
 - **Evidence is always one step away.** Each supported passage shows its source in the margin.
 - **It serves the learner.** The application shows what helps to learn. How a package came about is work of the author.
 - **It works offline.** The program needs a connection only for the tutor, the search for new packages and the installation of R packages. The web app works without one after the first visit, and its R after the first practice.
-- **The data belongs to the learner.** Progress is stored on the PC or in the browser, in an open text format, and a file takes it from one to the other. Code and output of the step for own data never leave the computer. The web app loads nothing from other addresses and counts nobody.
+- **The data belongs to the learner.** Progress is stored on the PC or in the browser, in an open text format, and a file takes it from one to the other. Code and output of the step for own data never leave the computer. The web app loads nothing from other addresses and counts nobody. An Impressum names its provider.
 - **One set of rules.** Program and web app share the code that marks answers, chooses questions, checks tasks and opens packages. A result means the same in both.
 - **One purpose.** Features that do not help with learning or refreshing stay out.
 
