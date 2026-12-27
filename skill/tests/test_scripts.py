@@ -284,8 +284,9 @@ class ToyModel(unittest.TestCase):
     def test_a_finger_must_not_lose_what_it_drags(self) -> None:
         self.assertEqual(check_toy.check_dragging(self.page), [])
         page = self.page + 'bar.addEventListener("pointerdown", (event) => drag(event));'
-        self.assertIn("a finger would lose it", check_toy.check_dragging(page)[0])
         page += ".movable { touch-action: none; } svg.setPointerCapture(event.pointerId);"
+        self.assertIn("not safely with a finger", check_toy.check_dragging(page)[0])
+        page += "if (pointer.pointerId !== event.pointerId) return;"
         self.assertEqual(check_toy.check_dragging(page), [])
 
     def test_a_missing_file_is_named(self) -> None:
