@@ -521,7 +521,7 @@ test("the tutor receives code and output of a step on request, but never the lea
       return problem.message;
     }
   }, "arithmetic-mean");
-  assert.match(refused, /stays on this device/);
+  assert.match(refused, /stays on this computer/);
   assert.ok(!calls().some((call) => call.message.includes("4711")));
 });
 
