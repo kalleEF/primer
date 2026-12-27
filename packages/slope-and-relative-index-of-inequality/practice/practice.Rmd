@@ -15,12 +15,12 @@ If you have read the explainer, first say from memory what the rank of a group c
 Skip this section if you can calculate the rank of a group, and say how the slope index and the relative index follow from a line or a curve through the groups.
 :::
 
-Imagine all people in one line, from the highest education (0) to the lowest (1). The **rank** of a group is the middle of its stretch: the share of all people in front plus half of its own share.
+Imagine all people in one line, from the highest education (0) to the lowest (1). [The **rank** of a group is the middle of its stretch: the share of all people in front plus half of its own share.]{.C2}
 
 A regression of the outcome on the ranks then predicts a value for the very top (rank 0) and one for the very bottom (rank 1):
 
-- The **slope index of inequality** (SII) is the bottom minus the top, in percentage points. 0 means no gradient.
-- The **relative index of inequality** (RII) is the bottom divided by the top. 1 means no gradient. A line and a curve on a log scale can give different numbers.
+- [The **slope index of inequality** (SII) is the bottom minus the top, in percentage points.]{.C1} 0 means no gradient.
+- [The **relative index of inequality** (RII) is the bottom divided by the top. 1 means no gradient.]{.C4} A line and a curve on a log scale can give different numbers.
 
 ## The data {#data}
 
@@ -122,8 +122,9 @@ top <- mean_smoking - SII / 2
 bottom <- mean_smoking + SII / 2
 c(mean = mean_smoking, SII = SII, top = top, bottom = bottom)
 
-# Two of the three definitions of the relative index. The third is the ratio of both ends in a model
-# on a log scale, which follows below.
+# Two of the three definitions of the relative index. Without a gradient, the ratio of the ends
+# is 1, and the index divided by the mean is 0. The third definition is the ratio of both ends in
+# a model on a log scale, which follows below.
 c(ratio_of_ends = bottom / top, by_the_mean = SII / mean_smoking)
 ```
 
@@ -467,9 +468,16 @@ my_compare <- "sex"
 # Your groups from the top (rank 0) to the bottom (rank 1), written as in the file
 my_order <- c("college degree", "some college", "high school", "grades 9 to 11", "grade 8 or less")
 
-# Read the file. An empty text counts as missing. If numbers with a decimal comma arrive as text,
-# add dec = "," to fread().
+# Read the file. Empty cells and NA count as missing. If numbers with a decimal comma arrive as
+# text, add dec = "," to fread().
 own <- fread(my_file, na.strings = c("NA", ""))
+
+# Some software saves a missing word as a text without letters, "". It has to become NA as well.
+# sapply() asks every column whether it contains words, which() finds the empty texts, and set()
+# changes these cells.
+for (name in names(own)[sapply(own, is.character)]) {
+  set(own, i = which(own[[name]] == ""), j = name, value = NA)
+}
 
 # Whom to include: TRUE means everybody. For one year, one country or a subgroup, write a condition
 # with columns of your file, for example own[, chosen := survey == "2011-2012" & age >= 65].

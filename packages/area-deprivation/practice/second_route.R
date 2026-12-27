@@ -147,8 +147,9 @@ gap_of <- function(outcome) {
   centre <- ave(w * y, group, FUN = sum) / total
   part <- w * (y - centre) / total
 
-  # 160 districts and two means leave 158 degrees of freedom
-  standard_error <- sqrt(160 / 159 * sum(part^2))
+  # The factor for the number of blocks counts all 400 districts of the design, because the outer
+  # fifths are a part of it. 160 districts and two means leave 158 degrees of freedom.
+  standard_error <- sqrt(400 / 399 * sum(part^2))
   gap <- centre[group == 5][1] - centre[group == 1][1]
   c(gap = gap, lower = gap - qt(0.975, 158) * standard_error,
     upper = gap + qt(0.975, 158) * standard_error)
@@ -159,6 +160,24 @@ gap_spring <- gap_of(x$spring)
 gap_winter <- gap_of(x$winter)
 gap_change <- gap_of(x$spring - x$winter)
 rbind(gap_spring, gap_winter, gap_change)
+
+# How many districts does the interval need? A simulation: 80 districts in one group, a few in the
+# other, no true gap, and the same scatter between districts in both. How often, in per cent, does
+# the 95 per cent interval contain the true value?
+contains_the_truth <- function(few, many = 80, tables = 4000) {
+  set.seed(1)
+  hits <- replicate(tables, {
+    a <- rnorm(few)
+    b <- rnorm(many)
+    n <- few + many
+
+    # Standard error as above, with equal weights
+    error <- sqrt(n / (n - 1) * (sum((a - mean(a))^2) / few^2 + sum((b - mean(b))^2) / many^2))
+    abs(mean(a) - mean(b)) <= qt(0.975, n - 2) * error
+  })
+  round(100 * mean(hits))
+}
+sapply(c(one = 1, two = 2, five = 5, ten = 10, twenty = 20), contains_the_truth)
 
 # ---- Results -------------------------------------------------------------------------------------
 

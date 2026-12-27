@@ -8,9 +8,9 @@ dt <- districts[, .(area = district, low_income = -household_income, debt, unemp
   low_earnings = -earnings)]
 
 # Invented people: two in each district, whose outcome is the unemployment there, and one person
-# with an unknown code
+# with an unknown code. The weight is the number of residents.
 people <- data.table(area = c(rep(districts$district, 2), "99999"),
-  outcome = c(rep(districts$unemployment, 2), 0))
+  outcome = c(rep(districts$unemployment, 2), 0), weight = c(rep(districts$population, 2), 1))
 
 ## ---- after ----
 # The same score in base R, one step after the other
@@ -23,11 +23,13 @@ by_hand <- (income - min(income)) / diff(range(income)) / 2 +
 # The 80 districts with the highest scores, and the mean outcome of their people
 most_deprived <- order(by_hand, decreasing = TRUE)[1:80]
 
-# The gap between the outer fifths as a difference of two means, and its standard error from one
-# mean per area
-means <- people[fifth %in% c(1, 5), .(outcome = mean(outcome)), by = .(area, fifth)]
-by_groups <- means[, .(mean = mean(outcome), part = sum((outcome - mean(outcome))^2) / .N^2),
-  keyby = fifth]
+# The gap between the outer fifths as a difference of two weighted means, and its standard error
+# from the mean and the sum of the weights of each area
+means <- people[fifth %in% c(1, 5), .(outcome = mean(outcome), weight = sum(weight)),
+  by = .(area, fifth)]
+means[, center := sum(weight * outcome) / sum(weight), by = fifth]
+by_groups <- means[, .(mean = center[1], part = sum((weight * (outcome - center))^2) /
+  sum(weight)^2), keyby = fifth]
 error_by_hand <- sqrt(sum(by_groups$part) * nrow(means) / (nrow(means) - 1))
 
 # Largest difference between both routes, areas in the smallest and the largest fifth, the people

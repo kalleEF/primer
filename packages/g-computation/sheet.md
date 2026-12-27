@@ -23,8 +23,8 @@ $\hat{E}[Y^{a}]$ is the average outcome if all have the exposure $a$. $\hat{m}(a
 ## In R
 
 ```r
-# dt: data.table without gaps, outcome and exposure 0 or 1 (for an outcome in
-# numbers, gaussian in place of binomial). Confounders here: age and sex
+# dt: data.table without gaps. outcome, exposure: 0 or 1. Confounders: age, sex
+# An outcome in numbers: gaussian for binomial, no ratio if it can be below 0
 library(data.table)
 worlds <- function(d) {
   # Step 1: model of the outcome, with plausible curves and products

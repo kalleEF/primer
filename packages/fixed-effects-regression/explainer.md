@@ -172,7 +172,7 @@ Skip this section if you can choose a typical change of the exposure, and say wh
 
 **How large is a realistic change?** The standard deviation of the lanes is 2.8 km over all nine values, 1.1 km for the deviations from the town means, and 0.7 km if the means of the years are taken out as well. [A change by one overall standard deviation often lies far beyond what units go through. Describe the effect for a change that is typical after the fixed effects of your model are taken out.]{C13}
 
-**How certain is it?** The less the exposure changes within units, the wider the interval. Years of a unit resemble each other. [Ordinary standard errors ignore this and can be far too small. Standard errors that are clustered by unit treat all years of a town as one block.]{C14} [They need many units, and none that dominates. Authors name limits between 20 and 50, and newer work trusts no fixed number.]{C15} [With few or unequal units, leave out one after the other and estimate again each time. The scatter of these slopes gives a standard error that is usually more reliable (jackknife). It fails if very few units change their exposure, such as 2 of 16 regions, or nearly all do, such as 14 of 16.]{C55}
+**How certain is it?** The less the exposure changes within units, the wider the interval. Years of a unit resemble each other. [Ordinary standard errors ignore this and can be far too small. Standard errors that are clustered by unit treat all years of a town as one block.]{C14} [They need many units, and none that dominates. Authors name limits between 20 and 50, and newer work trusts no fixed number.]{C15} [With few or unequal units, leave out one after the other and estimate again each time. The scatter of these slopes gives a standard error that is usually more reliable (jackknife). It fails if a policy starts in very few units, such as 2 of 16 regions, or, with effects for years, in nearly all at the same time, such as 14 of 16.]{C55}
 
 :::check
 "In a model with fixed effects for 300 people and for years, one more hour of sleep per night goes along with 0.4 fewer symptoms (95% CI 0.1 to 0.7)." The standard deviation of sleep is 1.2 hours overall and 0.5 after the fixed effects are taken out. What does the study compare, and which change would you describe?
@@ -190,7 +190,7 @@ Skip this section if you can say when fixed effects, random effects and the with
 
 A random effects model gives each unit its own intercept as well. [It treats these intercepts as random draws from one distribution.]{C47} If they have nothing to do with the exposure, the comparison between units may count too. The interval becomes narrower, and constant characteristics fit into the model.
 
-In our three towns, the slope is 1.33 between the towns and −2 within them, and the simple regression weights both by the variation of the lanes: 0.81. A random effects model with one slope averages them as well, but [the more certain comparison counts more.]{C47} Within the towns, the points lie exactly on a line, so this comparison is certain and random effects would also give −2. In real data, both comparisons scatter, and the slope lies somewhere between them.
+In our three towns, the slope is 1.33 between the towns and −2 within them, and the simple regression weights both by the variation of the lanes: 0.81. A random effects model with one slope averages them as well, but [the more certain comparison counts more.]{C47} Within the towns, nothing scatters. A comparison between three towns always contains the chance differences of their intercepts (10, 20 and 30 injured cyclists with 0 km of lanes). So it counts for almost nothing here, and random effects would also give −2. In real data, both comparisons scatter, and the slope lies somewhere between them.
 
 | Model | Uses | When it fits |
 | :-- | :-- | :-- |
@@ -202,7 +202,7 @@ In our three towns, the slope is 1.33 between the towns and −2 within them, an
 
 $$y_{it} = \mu + \beta_W\,(x_{it} - \bar x_i) + \beta_B\,\bar x_i + \alpha_i + u_{it}$$
 
-For the towns, $\beta_W$ is −2 and $\beta_B$ is 1.33. [In a linear model, its within slope equals the one from fixed effects, if all variables that change are split in this way.]{C18} Its slope between units stays open to confounding.
+$\mu$ is the intercept that all units share, and $\alpha_i$ now is the deviation of a unit from the line between the units, a random draw. For the towns, $\beta_W$ is −2 and $\beta_B$ is 1.33. [In a linear model, its within slope equals the one from fixed effects, if all variables that change are split in this way.]{C18} Its slope between units stays open to confounding.
 
 [The Hausman test, which is often used to choose a model, examines whether the slopes within and between units differ. It cannot make this choice]{C19}, which depends on your question.
 

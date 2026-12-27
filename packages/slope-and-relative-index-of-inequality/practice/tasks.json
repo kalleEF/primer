@@ -268,7 +268,7 @@
           "value": "countries[country == \"Germany\" & year == 2024, SII]",
           "needs": "a table `countries` with the columns `country`, `year` and `SII`",
           "expected": 13.09851,
-          "tolerance": 0.02,
+          "tolerance": 0.004,
           "slips": [
             {
               "value": -13.09851,
@@ -285,6 +285,10 @@
             {
               "value": 13.51064,
               "feedback": "The three groups count equally here. Add weights = the sizes to the regression."
+            },
+            {
+              "value": 12.84957,
+              "feedback": "The sizes come from another year. The file has one size per country, year and education, so `year` belongs into `on` as well."
             }
           ]
         },
@@ -293,7 +297,7 @@
           "value": "countries[country == \"Italy\" & year == 2024, SII]",
           "needs": "a table `countries` with the columns `country`, `year` and `SII`",
           "expected": 3.97756,
-          "tolerance": 0.01,
+          "tolerance": 0.004,
           "slips": [
             {
               "value": -3.97756,
@@ -306,6 +310,10 @@
             {
               "value": 3.64279,
               "feedback": "The rank is the end of each group's stretch. Subtract half of the group's size."
+            },
+            {
+              "value": 3.96859,
+              "feedback": "The sizes come from another year. The file has one size per country, year and education, so `year` belongs into `on` as well."
             }
           ]
         },
@@ -314,7 +322,7 @@
           "value": "countries[country == \"Germany\" & year == 2024, RII]",
           "needs": "a table `countries` with the columns `country`, `year` and `RII`",
           "expected": 5.1851,
-          "tolerance": 0.02,
+          "tolerance": 0.004,
           "slips": [
             {
               "value": 8.85168,
@@ -327,6 +335,10 @@
             {
               "value": 1.59398,
               "feedback": "This is the slope index divided by the mean, another definition. Here, the ratio of both ends is asked for."
+            },
+            {
+              "value": 5.25134,
+              "feedback": "The sizes come from another year. The file has one size per country, year and education, so `year` belongs into `on` as well."
             }
           ]
         },
@@ -335,7 +347,7 @@
           "value": "countries[country == \"Italy\" & year == 2024, RII]",
           "needs": "a table `countries` with the columns `country`, `year` and `RII`",
           "expected": 6.38811,
-          "tolerance": 0.02,
+          "tolerance": 0.004,
           "slips": [
             {
               "value": 14.82919,
@@ -344,11 +356,15 @@
             {
               "value": 1.85444,
               "feedback": "This is the coefficient on the log scale. exp() turns it into a ratio."
+            },
+            {
+              "value": 6.37439,
+              "feedback": "The sizes come from another year. The file has one size per country, year and education, so `year` belongs into `on` as well."
             }
           ]
         }
       ],
-      "explanation": "In 2024, the gap in points is more than three times as large in Germany: 13.1 against 4.0. As a ratio, Italy is a little ahead, 6.4 against 5.2. Bad health is far rarer in Italy, 2.3 against 8.2 per cent, so a small gap in points makes a large ratio.\n\nWith the ends of the line, the ratios would be 8.9 and 14.8. The line stands at 1.7 per cent at the top in Germany and at 0.3 in Italy, and such small denominators blow up the ratio. For Austria, France and Poland, the line even ends below 0. The slope index of a line is still usable for Germany and Italy, because both ends are possible shares.\n\nThe other years show which of the two results you can rely on. In points, Germany is ahead every time. As a ratio, Germany is ahead in 2021 and 2022, and Italy from 2023 on, with values between 4.7 and 10.5. In Italy, the share at the top is close to 0, so a few tenths of a point move the ratio.",
+      "explanation": "In 2024, the gap in points is more than three times as large in Germany: 13.1 against 4.0. As a ratio, Italy is a little ahead, 6.4 against 5.2. Bad health is far rarer in Italy, 2.3 against 8.2 per cent, so a small gap in points makes a large ratio.\n\nWith the ends of the line, the ratios would be 8.9 and 14.8. The line stands at 1.7 per cent at the top in Germany and at 0.3 in Italy, and such small denominators blow up the ratio. For Austria, France and Poland, the line even ends below 0. The slope index of a line is still usable for Germany and Italy, because both ends are possible shares.\n\nThe other years show which of the two results you can rely on. In points, Germany is ahead every time. For Italy in 2023 and 2025, the line ends just below 0 at the top, so look at the slope index of the model on a log scale, too: there, Germany is ahead in every year as well. As a ratio, Germany is ahead in 2021 and 2022, and Italy from 2023 on, with values between 4.7 and 10.5. In Italy, the share at the top is close to 0, so a few tenths of a point move the ratio.",
       "claims": [
         "C1",
         "C6",

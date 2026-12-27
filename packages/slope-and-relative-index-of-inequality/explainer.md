@@ -109,7 +109,7 @@ The SII describes **absolute** inequality, in the unit of the outcome. The **rel
 | [Ratio of both ends in a model on a log scale]{C6} | 4.0 | 1 |
 | [SII divided by the mean (Pamuk)]{C5} | 32 ÷ 24 = 1.33 | 0 |
 
-The first says: at the very bottom, smoking is five times as frequent as at the very top. The second takes a curve in place of the line (next section). The third compares the gap with the mean.
+The first says: at the very bottom, smoking is five times as frequent as at the very top. The second takes a curve in place of the line (next section).
 
 An SII below 0 or a ratio below 1 has one of two reasons:
 
@@ -142,7 +142,7 @@ The coefficient $b$ of the rank gives an index directly in two cases: in the lin
 
 The SII hardly depends on the model here. The RII does, because its denominator is small: 8.0 or 11.2.
 
-**Which model fits?** Look at the predicted top and bottom first. [A line can leave the range from 0 to 100 per cent if the outcome is rare or very frequent.]{C7} [A curve on a log scale stays above 0, but it can pass 100 per cent.]{C48} Only the logistic model always stays in the range.
+**Which model fits?** Look at the predicted top and bottom first. [A line can leave the range from 0 to 100 per cent if the outcome is rare or very frequent.]{C7} [A curve on a log scale stays above 0, but it can pass 100 per cent.]{C48} Only the logistic model always stays in the range. Then see how far each group lies from the model: a line with possible ends can still miss one.
 
 - **Shares far from 0 and 100 per cent:** all three.
 - **Rare, or one end close to 0:** log scale or logistic for the RII, because the ratio of a line would rest on a tiny number.
@@ -173,11 +173,13 @@ In a logistic model, $e^b$ is an odds ratio. In the example it is 6.2, while the
 model <- svyglm(smoker ~ age, design,
   family = quasibinomial())
 ends <- svypredmeans(model, ~rank, predictat = c(0, 1))
+ends  # 0 is the top, 1 the bottom
 
-# Intervals of the SII and the RII: `0` is the top, `1` the bottom
-confint(svycontrast(ends, quote(`1` - `0`)), df = degf(design))
-exp(confint(svycontrast(ends, quote(log(`1` / `0`))),
-  df = degf(design)))
+# SII, and RII on the log scale, each with its interval
+SII <- svycontrast(ends, quote(`1` - `0`))
+log_RII <- svycontrast(ends, quote(log(`1` / `0`)))
+c(coef(SII), confint(SII, df = degf(design)))
+exp(c(coef(log_RII), confint(log_RII, df = degf(design))))
 ```
 
 **How to draw ratios?** [On a logarithmic axis, 2 and 0.5 lie equally far from 1, so draw relative indices there.]{C50}
@@ -227,9 +229,9 @@ Experts disagree on what follows:
 In practice, [show the values and the sizes of all groups next to the indices]{C46}. To see what the sizes explain, calculate each year with the group sizes of the other as well, and give both results.
 
 :::check
-In a third survey, the four shares are the same once more, but the highest group holds only 10 per cent of the people and the lowest 40. Is the RII of the line larger or smaller than 5.0?
+In a third survey, the four shares are the same once more, but the groups hold 10, 20, 30 and 40 per cent of the people, from the highest to the lowest. Is the RII of the line larger or smaller than 5.0?
 +++
-Smaller. The middle of the highest group lies at 0.05, so the line starts higher, at 13.6 per cent. With sizes of 10, 20, 30 and 40 per cent, the SII is 28.8 points and the RII 42.4 ÷ 13.6 = 3.1.
+Smaller. The middle of the highest group lies at 0.05, so the line starts higher, at 13.6 per cent. It ends at 42.4 per cent. The SII is 28.8 points, and the RII is 42.4 ÷ 13.6 = 3.1.
 :::
 
 ## When to use them {#when}
@@ -266,7 +268,7 @@ Report the start of the ranking, the side of the outcome that you count, the def
 Skip this section if you can turn a slope index into a concentration index, and know why their signs can differ.
 :::
 
-[Economists often prefer the concentration index C]{C57}, so you will meet both in reports. C asks how strongly an outcome is concentrated at one end of the ranking. [In 2024, these shares of people in Germany aged 16 or older rated their health as bad or very bad:]{C60}
+[Economists often prefer the concentration index C.]{C57} It asks how strongly an outcome is concentrated at one end of the ranking. [In 2024, these shares of people in Germany aged 16 or older rated their health as bad or very bad:]{C60}
 
 | Income fifth | Richest | 2nd | 3rd | 4th | Poorest | Mean |
 | :-- | --: | --: | --: | --: | --: | --: |
@@ -274,8 +276,8 @@ Skip this section if you can turn a slope index into a concentration index, and 
 | Bad or very bad health, % | 4.2 | 6.9 | 10.0 | 13.5 | 19.8 | 10.9 |
 
 - [The SII is 18.9 points:]{C61} along the line, bad health is 18.9 points more frequent at the bottom of the income ranking than at the top.
-- [C is −0.28:]{C61} bad health is concentrated among people with low incomes. [C lies between −1 and 1, and 0 means no inequality.]{C66}
+- [C is −0.28:]{C61} bad health is concentrated among people with low incomes. [C lies between −1 and 1, and it is 0 without any inequality.]{C66} Like the SII, it is also 0 if deviations in both directions cancel.
 
-[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean.]{C19} The third definition of the RII, SII divided by the mean, gives 18.9 ÷ 10.9 = 1.73 here. The five ranks have the variance 0.08, so C has the size 0.16 × 1.73 = 0.28. The primer on the concentration index shows how to calculate C.
+[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean.]{C19} The third definition of the RII, SII divided by the mean, gives 18.9 ÷ 10.9 = 1.73 here. The five ranks have the variance 0.08, so C has the size 0.16 × 1.73 = 0.28. The primer on the concentration index explains C.
 
 The signs differ because the ranking starts at different ends. [For C, it is usual to begin with the worst off]{C3}, and an outcome that is more frequent among them gets a negative value. With this ranking, the SII would be −18.9 points as well.

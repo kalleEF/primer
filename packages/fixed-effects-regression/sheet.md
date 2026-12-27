@@ -12,19 +12,19 @@ One slope: the change in the outcome when the exposure is 1 higher, [compared wi
 
 ## Another method
 
-[Constant characteristics, such as sex, get no estimate]{C17}: [the within-between model gives one slope within and one between units.]{C23} [Random effects with one slope need both to be equal]{C16}, as in a randomised trial. [If policies start at different times and their effects change over the years, the model below is biased]{C12}: use newer methods for difference in differences.
+[Constant characteristics, such as sex, get no estimate]{C17}: [the within-between model has one slope within and one between units.]{C23} [Random effects with one slope need both to be equal]{C16}, as in a trial. [If policies start at different times and their effects change over the years]{C12}: newer methods for difference in differences.
 
 ## Formula
 
 $$y_{it} = \alpha_i + \gamma_t + \beta x_{it} + \delta z_{it} + u_{it}$$
 
-$y_{it}$ is the outcome of unit $i$ in year $t$, $x_{it}$ its exposure with the slope $\beta$, $z_{it}$ a confounder that changes over time, and $u_{it}$ the rest. [The intercept $\alpha_i$ takes out everything about the unit that stays the same, measured or not]{C2}, as long as its influence stays the same. [The intercept $\gamma_t$ takes out what changes in all units in the same way.]{C11} [In a model without year effects, subtracting the mean of each unit from all variables gives the same slope.]{C3}
+$y_{it}$ is the outcome of unit $i$ in year $t$, $x_{it}$ its exposure with the slope $\beta$, $z_{it}$ a changing confounder with the slope $\delta$, and $u_{it}$ the rest. [The intercept $\alpha_i$ takes out everything about the unit that stays the same, measured or not]{C2}, as long as its influence stays the same. [The intercept $\gamma_t$ takes out what changes in all units in the same way.]{C11} [In a model without year effects, subtracting the mean of each unit from all variables gives the same slope.]{C3}
 
 ## In R
 
 ```r
-# dt: one row per unit and year, nothing missing, with the columns unit, year,
-# outcome, exposure and confounder
+# dt: a data.table (setDT(dt) makes one), one row per unit and year, nothing
+# missing. Columns: unit, year, outcome, exposure, confounder
 library(data.table); library(fixest)
 f <- outcome ~ exposure + confounder | unit + year  # after the bar: effects
 model <- feols(f, data = dt, cluster = ~unit)  # years of a unit belong together
@@ -36,7 +36,8 @@ slope <- coef(model)[["exposure"]]
 slope * typical
 confint(model)["exposure", ] * typical
 # Fewer than about 50 units, or a few that dominate: jackknife. Leave out one
-# unit after the other. The scatter of the slopes gives another standard error
+# unit after the other. The scatter of the slopes gives another standard error.
+# It fails if a policy starts in very few units, or in nearly all at once
 units <- unique(dt$unit)
 slopes <- sapply(units, function(u) {
   coef(feols(f, data = dt[unit != u], notes = FALSE))[["exposure"]]

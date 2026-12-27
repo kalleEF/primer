@@ -2,6 +2,10 @@ A man of 45 has a check-up. His pulse is 84, his HDL cholesterol 41 mg/dL and hi
 
 ## From stress to wear {#idea}
 
+:::skip
+Skip this section if you can explain allostasis and allostatic load with an example, and name four patterns that lead to a load.
+:::
+
 You run for a bus. Messengers such as adrenaline raise heart rate, blood pressure and blood sugar, and some minutes later all this is over. [Allostasis is the name for this active adjustment: the body keeps its balance by changing.]{C1} [For a short time, the messengers help. If they stay high for years, they wear out heart and vessels.]{C3}
 
 [This wear and tear is called allostatic load.]{C2} [Four patterns lead to it:]{C4}
@@ -24,12 +28,12 @@ Your rise helps for a short time and ends: allostasis. In the nurse, the adjustm
 ## Three levels on the way to disease {#levels}
 
 :::skip
-Skip this section if you can place cortisol, blood pressure and diabetes on the way from a challenge to disease, and say why a high score is no proof of stress.
+Skip this section if you can say which of cortisol, blood pressure and diabetes is a primary mediator, a secondary and a tertiary outcome, and name the two stress systems.
 :::
 
 ![Four boxes from left to right, joined by arrows. Challenge: work, money, conflict, discrimination, illness. Primary mediators: cortisol, adrenaline, noradrenaline, DHEA-S. Secondary outcomes: blood pressure, pulse, HDL cholesterol, HbA1c, waist, CRP, in nearly every score. Tertiary outcomes: diabetes, heart attack, stroke. Genes, early life, age, diet, alcohol, tobacco and exercise act on mediators and secondary outcomes as well.](figures/chain.svg)
 
-[Primary mediators are the messengers of the stress response. Secondary outcomes are the risk factors that follow, and tertiary outcomes are the diseases.]{C6} [Two of the messengers, cortisol and DHEA-S, show how the HPA axis works, the slower of the two stress systems.]{C71} It runs from the brain to the adrenal glands.
+[Primary mediators are the messengers of the stress response. Secondary outcomes are the risk factors that follow, and tertiary outcomes are the diseases.]{C6} [The messengers belong to two stress systems. The fast one works with adrenaline and noradrenaline. The slower one is the HPA axis (hypothalamus, pituitary, adrenal glands), and cortisol and DHEA-S show how it works.]{C71}
 
 :::check
 A survey builds a score from blood pressure, HbA1c, waist and CRP. A colleague calls it "a measure of stress". What do you answer?
@@ -94,11 +98,13 @@ Skip this section if you can say why quartiles cannot compare two surveys, and w
 
 | Rule | Choose it to compare | Strength | Weakness |
 | :-- | :-- | :-- | :-- |
-| Quartiles | groups within one sample | [fit the idea of a state before disease]{C15} | [the cut-offs move with the sample]{C15} |
+| Quartiles | groups within one sample | [also count raised values that are no disease yet]{C15} | [the cut-offs move with the sample]{C15} |
 | Clinical limits | [samples or years, if all use the same limits]{C15} | fixed cut-offs | [missing for many biomarkers, such as cortisol]{C16}, different between studies for others |
 | z-scores | groups within one sample, if the distance from the mean matters | use the whole range of the values | extreme values weigh heavily |
 
-[Both counts lose information]{C17}: a value just beyond the cut-off gives the same point as an extreme one. [Comparisons of scoring rules suggest that this hardly matters for predicting health.]{C17 C56} It matters for comparing two samples: only cut-offs that are the same in both allow this. Which rule is best? Experts disagree: [Duong and colleagues prefer quartiles, because they see no nationally accepted guidelines for the biomarkers of US scores]{C60}, and [McCrory and colleagues advise reporting both.]{C22}
+[Both counts lose information]{C17}: a value just beyond the cut-off gives the same point as an extreme one. [Comparisons of scoring rules suggest that this hardly matters for predicting health.]{C17} [In one US survey, though, the differences in deaths were about twice as large with z-scores as with clinical limits.]{C73}
+
+For comparing two samples, the origin of the cut-offs decides: they have to be the same in both. Which rule is best? Experts disagree: [Duong and colleagues prefer quartiles, because they see no nationally accepted guidelines for the biomarkers of US scores]{C60}, and [McCrory and colleagues advise reporting quartiles and clinical limits]{C22}, [which predicted deaths about equally well in their data.]{C56}
 
 [If the cut-offs come from the sample, each biomarker gives a point to about a quarter of the people. With ten biomarkers, the mean score is then about 2.5, whatever the health of the sample.]{C18} With separate quartiles for women and men, both also have about the same mean. z-scores calculated within each sample always have the mean 0, so standardised does not mean comparable.
 
@@ -108,7 +114,7 @@ Two surveys count ten biomarkers with the quartiles of their own sample. Student
 The method has fixed both means. Each survey gives points to its own worst quarter. A comparison needs the same cut-offs for both groups, for example clinical limits or the quartiles of one common sample.
 :::
 
-:::formal Why the mean is fixed
+:::formal Why the mean is fixed (3 minutes)
 Take $k$ biomarkers and $n$ people. Person $i$ gets the point $h_{ij} = 1$ if the value of biomarker $j$ lies beyond its cut-off, otherwise $h_{ij} = 0$. The score of the person is $S_i = \sum_j h_{ij}$.
 
 For the mean score, it does not matter whether you add up by person or by biomarker first:
@@ -129,20 +135,20 @@ Skip this section if you can name four decisions behind a score, and say how a m
 **Which biomarkers?** [21 studies with the same US survey calculated the score in 18 ways.]{C11} Experts differ in what should decide:
 
 - [Johnson, Cavallaro and Leon start from the concept: only a score with a marker of the HPA axis, such as cortisol, should be called allostatic load.]{C23}
-- [McCrory and colleagues start from the link with health]{C22}. [In a pooled analysis of 13 cohorts, the five values of our table were measured almost everywhere and linked with health. Longer lists hardly predicted deaths better. Adding a test of lung function did.]{C21}
+- [McCrory and colleagues start from the link with health]{C22}. [In a pooled analysis of 13 cohorts, CRP, pulse, HDL, waist-to-height ratio and HbA1c were measured almost everywhere and linked with health. Longer lists hardly predicted deaths better. Adding a test of lung function did.]{C21}
 - [Serviant-Fine and colleagues see a price: a sum serves prediction and explains less. Without markers of the stress response, it hardly differs from other risk scores.]{C24}
 
 :::formal What the data say on cortisol, single biomarkers and a shared factor (2 minutes)
 [Of 238 studies, 93 per cent measured systolic blood pressure and 56 per cent cortisol.]{C12} [In the 13 cohorts, cortisol showed no link with health, but only 3 of them had measured it. DHEA-S, another messenger, was measured in 5 and was linked with health.]{C25} [McCrory and colleagues ask new studies to include messengers. They also ask them to take medicines into account, because many older people take tablets for blood pressure or blood fats.]{C22}
 
-Does a sum predict more than its parts? [In Scotland, the score predicted deaths better than most single biomarkers. HDL, HbA1c and the waist-hip ratio (waist divided by hip, another measure than in our table) each did as well or better.]{C64}
+Does a sum predict more than its parts? [In Scotland, the score predicted deaths better than most single biomarkers. HDL, HbA1c and the waist-hip ratio (waist divided by hip, another measure than in our table) each did as well or better. Their scales differ, so the sizes are hard to compare.]{C64}
 
 Do all biomarkers measure the same thing? [An analysis of 23 biomarkers found one shared factor, a hidden common influence, and further factors of the single systems. Inflammation, blood sugar and most blood fats had the strongest link with the shared factor, blood pressure a weak one, and cortisol and adrenaline one in the opposite direction.]{C28}
 :::
 
-**How much does each system count?** Our five biomarkers belong to three systems: CRP to the immune system, the pulse to heart and vessels, and HDL, waist and HbA1c to metabolism. [If all points are added up, a system with many biomarkers counts more]{C19}: here, metabolism has three votes of five. [Some studies calculate the share of high values within each system and add up these shares.]{C19} Then every system counts the same.
+**How much does each system count?** Our five biomarkers belong to three systems: CRP to the immune system, the pulse to heart and vessels, and HDL, waist and HbA1c to metabolism. [If all points are added up, a system with many biomarkers counts more]{C19}: here, metabolism has three votes of five. [Some studies calculate the share of high values within each system and add up these shares.]{C19} Then every system counts the same. Ana has 1 of 1 for the immune system, 0 of 1 for heart and vessels and 2 of 3 for metabolism, together 1.67 of 3 possible points.
 
-**What about treatment?** A tablet lowers a value and leaves the history. [Some studies count treated people as high risk, some give half a point, some add a constant to the value, and some use the measured value.]{C20} If one group is treated more often, this choice moves the gap between groups.
+**What about treatment?** A tablet lowers a value and leaves the history. [Some studies count treated people as high risk, some give half a point, some add a constant to the value, and some use the measured value.]{C20} This choice moves the gap between groups. If people with high incomes are treated more often, their measured score falls further, and the gap looks larger than the burden that has built up.
 
 **What about missing values?** [In one British study, a missing biomarker counted as no risk, which can make scores too low.]{C29} [A Scottish study estimated missing biomarkers from the other variables (multiple imputation).]{C65} The practice leaves out people with gaps, which is enough if they resemble the others.
 
@@ -160,14 +166,14 @@ Skip this section if you can turn a difference in points into years of age, and 
 
 **It follows social position.** [In a review of 26 studies, all but three found a higher load among people with a lower position.]{C13}
 
-**It predicts death.** [The first score was tested in people in their seventies. Each further point went along with 23 per cent higher odds of dying within seven years (95 per cent interval 9 to 39), at equal age, income and earlier diseases.]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. [In Scotland, among adults of all ages, each further point went along with an 8 per cent (1 to 16) higher risk of dying within ten years at equal age, sex and deprivation, and with 46 per cent without this adjustment.]{C27} Scores and deaths rise with age, so compare people of the same age.
+**It predicts death.** [A review pooled the studies so far. A high load went along with a risk of dying that was 22 per cent higher (95 per cent interval 14 to 30) with cut-offs from the sample, and 27 per cent (10 to 46) with clinical limits.]{C74} [The first score was tested in people in their seventies. Each further point went along with 23 per cent higher odds of dying within seven years (95 per cent interval 9 to 39), at equal age, income and earlier diseases.]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. [In a Scottish survey of adults of all ages, each further point went along with an 8 per cent (1 to 16) higher risk of dying within ten years at equal age, sex and deprivation, and with 46 per cent without this adjustment.]{C27} Scores and deaths rise with age, so compare people of the same age.
 
-**Years of age make a difference tangible.** [In Scotland, the score rose by 0.051 points per year of age.]{C30}
+**Years of age make a difference tangible**, if the score rises evenly with age. [In another Scottish survey, with ten biomarkers, it rose by 0.051 points per year.]{C30}
 
 :::check
 [In the same study, people with less education had 0.59 points (0.39 to 0.80) more than people of the same age with more education.]{C30} Express this in years of age.
 +++
-0.59 / 0.051 = 11.6 years. On average, people with less education had the values of people almost 12 years older. This says nothing about life expectancy, and the number depends on the rule: [with clinical limits, the same study finds 7.3 years.]{C30}
+0.59 / 0.051 = 11.6 years, and 8 to 16 years with the limits of the interval. On average, people with less education had the values of people almost 12 years older. This says nothing about life expectancy, and the number depends on the rule: [with clinical limits, the same study finds 7.3 years.]{C30}
 :::
 
 **The sum hides its parts.** Two people with the same score can carry different burdens, so show the single biomarkers too.
@@ -176,7 +182,7 @@ Skip this section if you can turn a difference in points into years of age, and 
 
 With clinical limits, none of his three values gives a point. [Among US adults, all three belong to the quarter with the highest risk]{C49}, so with these quartiles he has 3 points. He has no disease, and two systems show signs of wear. For him alone, the score says little.
 
-Use a score for questions on groups and several systems at once, and single biomarkers for one system or for the way from stress to disease. In a study of social inequality, the score is the outcome. The slope index of inequality or the concentration index can turn its gradient along income into one number, and an index of area deprivation can serve as the exposure.
+Use a score for questions on groups and several systems at once, and single biomarkers for one system or for the way from stress to disease. In a study of social inequality, the score is the outcome. If it is a count, the slope index of inequality or the concentration index can turn its gradient along income into one number. Mean z-scores do not fit the concentration index, which divides by the mean, because theirs is 0. An index of area deprivation can serve as the exposure.
 
 Questions for the next methods section:
 

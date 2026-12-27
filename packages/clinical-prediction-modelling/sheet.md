@@ -23,7 +23,7 @@ $y_i$ is 1 if person $i$ has the outcome and 0 otherwise, $p_i$ is the predicted
 ## In R
 
 ```r
-# dt: nothing missing, outcome (0/1), risk (above 0, below 1). From a formula:
+# dt: a data.table, no gaps. outcome: 0/1. risk: above 0, below 1, for example
 # dt[, risk := plogis(b0 + b1 * age + b2 * (sex == "women"))]
 library(data.table); library(survival)
 z <- c(estimate = 0, lower = -1.96, upper = 1.96)  # 95 per cent intervals
@@ -44,8 +44,8 @@ threshold <- 0.2  # net benefit per person. For nobody, it is 0
 value <- dt[, outcome - (1 - outcome) * threshold / (1 - threshold)]
 net <- dt[, data.table(model = (risk >= threshold) * value, everyone = value,
   updated = (updated >= threshold) * value)]
-net[, lapply(.SD, function(x) mean(x) + z * sd(x) / sqrt(.N))]
-# Update of the spread: script for own data in the practice
+sapply(net, function(x) mean(x) + z * sd(x) / sqrt(length(x)))
+# Update of the spread, smooth curve: script for own data in the practice
 ```
 
 ## Reading the result
@@ -61,7 +61,7 @@ net[, lapply(.SD, function(x) mean(x) + z * sd(x) / sqrt(.N))]
 
 ## In a paper
 
-We applied the published model to all patients of one year. We report discrimination (C statistic), calibration (observed/expected, slope, smoothed curve) and net benefit, compared with an intervention for everyone and for nobody, for thresholds that were fixed before the analysis. All have 95 per cent confidence intervals. We estimated a new intercept and tested it in the patients of the next year. The report follows TRIPOD+AI.
+We applied the published model to all patients of one year. We report discrimination (C statistic), calibration (observed/expected, slope, plot) and net benefit, compared with an intervention for everyone and for nobody, for thresholds that were fixed before the analysis. All numbers have 95 per cent confidence intervals. We estimated a new intercept and tested it in the patients of the next year. The report follows TRIPOD+AI.
 
 ## References
 

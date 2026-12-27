@@ -5,7 +5,7 @@
 - **A falling score means that life has become easier.** Ask what 0 and 1 stand for in both years. What helps: experiment 3, where unemployment is halved everywhere and no score moves {C22}.
 - **Equal weights are neutral.** Ask how much money counts if three of five indicators describe money {C37}.
 - **Weights from the data are objective.** Ask what the component looks for. It gives large weights to indicators that move together, and it does not know what matters to people {C10}. It does not repair double counting either. With weights from the 400 districts of 2022, 122 would change their fifth, and missing training would get a negative weight, because the raw values are low in the east.
-- **Do the indicators of an index have to move together?** An open question. Allik and colleagues use it as a check: the correlation of the indicators with each other and with the whole index should be strong, though not perfect, and no cut-off exists (S2, section Validation and sensitivity analysis). Others see an index of deprivation as a collection of aspects of life that need not go together. Ask what is lost if an aspect that correlates with no other drops out, and what the index then stands for.
+- **Do the indicators of an index have to move together?** An open question. Allik and colleagues use it as a check: the correlation of the indicators with each other and with the whole index should be strong, though not perfect, and no cut-off exists (S2, section Validation and sensitivity analysis). The other view is the package's own: an index of deprivation can be a collection of aspects of life that need not go together. Ask what is lost if an aspect that correlates with no other drops out, and what the index then stands for.
 - **A correlation of 0.98 means that both indices agree about every district.** Ask how many of 400 districts change their fifth in the practice (84).
 - **A fifth of the areas is a fifth of the people.** Ask: "Munich and the smallest German district both count as one district. What follows for the number of people in a fifth?" In Germany, the least deprived fifth holds 24 per cent of the population and the most deprived 16 {C66}. In England, the small areas have similar sizes.
 - **Correcting for the index removes social differences.** Ask: "Two people live in the same district, one with a low and one with a high income. Which value does your model give them?" Both get the same one, so the difference between them stays in the result.
@@ -36,7 +36,7 @@ If the learner is stuck with the second task under "Your turn", ask what happens
 ## Real-world example
 
 - **What the learner calculates.** 0.73 − 0.29 = 0.44, times 7.2 years gives 3.2, compared with 3.5 in study B. The rest comes from different releases and years, and from a gradient that is not exactly a line.
-- **Study A resembles the slope index of inequality.** The slope index uses ranks from 0 to 1 in place of scores. Name the follow-up topic.
+- **Study A resembles the slope index of inequality.** The slope index uses ranks from 0 to 1 in place of scores. Name the primer on the slope and relative index.
 - **The trend.** The score cannot separate two developments: one unit stands for larger differences than before, or the same difference matters more. The practice looks at unemployment.
 - **What is contested.** Whether 7.2 or 3.5 years should stand in a headline. Both are right for their distance {C41 C44}.
 
@@ -62,7 +62,7 @@ The objects follow each other: `districts`, `aligned`, `long`, `domains`, `index
 - **The gap in winter is "not significant", so nothing changed.** Ask for the interval of the change itself: −43 to −21.
 - **The last task stays empty.** It has no template on purpose. Let the learner say the plan in their own words, then find the line above that each step changes. Only one line changes in the first step: the z-score becomes a rank.
 - **The gradient in the step for own data looks convincing.** The outcome as delivered is unemployment, a part of the index. Let the learner say so.
-- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. If the table covers one federal state, nobody may live in fifth 1 or in fifth 5: the script says so and gives the line only. Usual causes of errors: codes of municipalities with the scores of districts ("No code fits"), fewer than three districts, a decimal comma turns numbers into NA, or the file has another separator.
+- **Own data.** You receive neither code nor output of this step. Ask for the text of an error message, never for rows of data. If the table covers one federal state, ask first how many districts stand in the outer fifths. The script prints the numbers. With fewer than ten, it gives the line only, because an interval from few districts is too narrow, never too wide. The line covers the scores in the table, so its number cannot stand beside the 7.2 years of study A. Usual causes of errors: codes of municipalities with the scores of districts ("No code fits"), fewer than three districts, a decimal comma turns numbers into NA, or the file has another separator.
 
 `object 'income_twice' not found` means that a blank is still open or the line has not run. `unexpected input` usually points to a blank.
 

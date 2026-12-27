@@ -4,7 +4,7 @@ How much lower is the life expectancy of disadvantaged men in Germany? Three car
 
 | | [A: Hoebel and colleagues 2025]{C40 C41} | [B: Tetzlaff and colleagues 2024]{C42} | [C: Lampert and colleagues 2019]{C43} |
 | :-- | :-- | :-- | :-- |
-| Compared | districts with the GISD score 1 and 0 | most and least deprived fifth of districts | income below 60% and from 150% of the median |
+| Compared | districts with the score 1 (most deprived) and 0 (least deprived) of the German Index of Socioeconomic Deprivation (GISD) | most and least deprived fifth of districts by the GISD | income below 60% and of at least 150% of the median |
 | Period | 2020 to 2022 | 2021 | 1992 to 2016 |
 | Gap in life expectancy at birth, men, years | 7.2 | 3.5 | 8.6 |
 | The same for women, years | 4.3 | 2.2 | 4.4 |
@@ -15,7 +15,7 @@ How much lower is the life expectancy of disadvantaged men in Germany? Three car
 
 Study A gives a gap twice as large as study B, although both use the same index, in two releases, and deaths from the same period. The reason lies in the distance that each number covers.
 
-[Study A draws a straight line through the 400 districts: life expectancy against the GISD score. Its slope is the difference in life expectancy between the scores 0 and 1, and only one district has each of these scores.]{C41} Study B compares the averages of two groups. [In 2021, each fifth contained 80 districts. The mean score was 0.29 in the least and 0.73 in the most deprived fifth.]{C45}
+[Study A draws a straight line through the 400 districts: life expectancy against the GISD score. Its slope is the difference in life expectancy between the scores 0 and 1, and only one district has each of these scores.]{C41} This is the idea of the slope index of inequality, with scores in place of ranks. Study B compares the averages of two groups. [In 2021, each fifth contained 80 districts. The mean score was 0.29 in the least and 0.73 in the most deprived fifth.]{C45}
 
 :::check
 Use the line of study A to predict the gap between the two fifths for men. Does the result fit study B?

@@ -3,7 +3,7 @@ title: "Indices of area deprivation in practice"
 output: html_document
 ---
 
-Which districts in Germany are the most deprived, and how much does the answer depend on the recipe? You will build an index for all 400 districts from nine indicators and compare it with the published one, the German Index of Socioeconomic Deprivation (GISD). Then you change the weights and the scale, count the people behind the areas, and calculate a gap in infections with its interval. The practice takes about 70 minutes. A good place for a break is before "Over time", about halfway. The last task takes ten minutes and can wait.
+Which districts in Germany are the most deprived, and how much does the answer depend on the recipe? You will build an index for all 400 districts from nine indicators and compare it with the published one, the German Index of Socioeconomic Deprivation (GISD). Then you change the weights and the scale, count the people behind the areas, and calculate a gap in infections with its interval. The practice takes about 75 minutes. A good place for a break is before "Over time", about halfway. The last task takes ten minutes and can wait.
 
 If you have read the explainer, first write down from memory the four steps from indicators to an index.
 
@@ -13,14 +13,14 @@ If you have read the explainer, first write down from memory the four steps from
 Skip this section if you can name the four steps from indicators to an index, and say what its result leaves open about the people in an area.
 :::
 
-An index of area deprivation turns several indicators, such as unemployment, education and income, into one number for a place. Four steps lead there:
+An index of area deprivation turns several indicators into one number for a place. [The German index GISD uses nine, from education, employment and income.]{.C15} Four steps lead there:
 
-1. Turn each indicator so that a high value means more deprivation.
-2. Put all of them on one scale, for example as distance from the mean in standard deviations (z-score).
-3. Average the indicators within each domain, such as education, employment and income.
-4. Add the domains with weights. Equal weights are a decision as well.
+1. **Choose** indicators that measure a lack of resources.
+2. **Align** them, so that a high value always means more deprivation.
+3. Put all of them on **one scale**, for example [as z-scores, the distance from the mean in standard deviations.]{.C6}
+4. **Weight and add**, in two rounds: average the indicators within each domain, such as education, and bring each domain to a scale from 0 to 1. Then add the domains. [Equal weights are a decision as well.]{.C9}
 
-The result describes places. People with and without deprivation live in each of them, so a difference between areas leaves open who is affected.
+The result describes places. [Many people without deprivation live in deprived areas, and the other way round]{.C27}, so a difference between areas leaves open who is affected.
 
 ## Reading data.table {#grammar}
 
@@ -96,7 +96,7 @@ long[, .(mean = round(mean(z), 8), sd = sd(z), lowest = min(z), highest = max(z)
   by = indicator]
 ```
 
-In four indicators, a district lies more than four standard deviations from the mean.
+In four indicators, a district lies more than four standard deviations from the mean. This recipe keeps such values. The last task tries ranks, which ignore how far they lie out.
 
 ## Three domains, one index {#index}
 
@@ -148,7 +148,7 @@ index <- merge(index, districts[, .(district, name, state, gisd_score, gisd_fift
 index[order(-score), .(name, state, score, fifth, gisd_score)][c(1:5, 396:400)]
 ```
 
-The five most deprived districts are western cities that have lost much of their old industry. The five least deprived lie in Bavaria.
+The five most deprived districts are cities in western Germany. The five least deprived lie in Bavaria.
 
 ## Compare with the published index {#compare}
 
@@ -243,6 +243,10 @@ Why can the same indicator have two such different loadings?
 
 ## Over time {#time}
 
+::: skip
+Skip this section if you can say how the score of a district can rise although its unemployment falls. No later step needs it.
+:::
+
 [The gap in life expectancy between the outer fifths of the districts has grown since 2003.]{.C42} Have the districts themselves moved further apart? [Between 2005 and 2022, unemployment in Germany fell from 8.9 to 4.6 per 100 residents of working age.]{.C62}
 
 ```{r spread}
@@ -308,19 +312,22 @@ reach
 ```
 
 ::: check
-What do you tell the ministry?
+The Ministry of Labour plans this programme. What do you tell it?
 +++
 A possible answer: "The programme reaches the districts where unemployment is most common. Most unemployed people live elsewhere, so it needs a second way to reach them."
 :::
 
 ## A gap with its interval {#gap}
 
-An index earns its place when it meets an outcome that it does not contain. [The Robert Koch Institute publishes the reported COVID-19 infections of every district.]{.C87} A second file holds them per 1,000 residents for two waves: `winter` (28 September 2020 to 28 February 2021) and `spring` (27 December 2021 to 29 May 2022). How large is the gap between the outer fifths in spring?
+An index becomes useful when you link it with an outcome that is none of its indicators. [The Robert Koch Institute publishes the reported COVID-19 infections of every district.]{.C87} A second file holds them per 1,000 residents for two waves: `winter` (28 September 2020 to 28 February 2021) and `spring` (27 December 2021 to 29 May 2022). Both are linked with the fifths of 2022, so both compare the same districts. A study that explains the infections would take an index from before them.
 
-```{r gap}
-# survey calculates means and differences with weights and with intervals
-library(survey)
+::: check
+In spring 2022, which fifth had more reported infections per 1,000 residents: the most or the least deprived one?
++++
+Compare your guess with the table below.
+:::
 
+```{r link}
 # Link the outcome with the index: on names the column that both tables share, and i. marks the
 # columns of the second table
 infections <- fread("data/infections.csv", colClasses = c(district = "character"))
@@ -328,10 +335,18 @@ infections[districts, on = "district", `:=`(fifth = i.gisd_fifth, population = i
 
 # Mean of each fifth. weighted.mean() lets each district count with its residents.
 infections[, .(spring = weighted.mean(spring, population)), keyby = fifth]
+```
+
+The least deprived fifth had more: 244 reported infections per 1,000 residents against 214.
+
+```{r gap}
+# survey calculates means and differences with weights and with intervals
+library(survey)
 
 # The design says how the rows belong together: each district is one block (ids), because its people
-# resemble each other. The sign ~ stands in front of column names.
-design <- svydesign(ids = ~district, weights = ~population, data = infections)
+# resemble each other. The sign ~ stands in front of column names. copy() makes a table of its own,
+# so that := can change the first one later without touching the design.
+design <- svydesign(ids = ~district, weights = ~population, data = copy(infections))
 
 # Keep the outer fifths. subset() does for a design what square brackets do for a table.
 outer <- subset(design, fifth %in% c(1, 5))
@@ -345,12 +360,12 @@ coef(in_spring)
 c(gap = coef(in_spring)[[2]], confint(in_spring)[2, ])
 ```
 
-In spring 2022, the most deprived fifth had 214 reported infections per 1,000 residents and the least deprived 244, a gap of −29 (95 per cent interval −40 to −19). All districts are in the data, so nobody drew a sample. The interval shows how much the gap depends on single districts: it treats the 80 districts of a fifth as if they had been drawn from many similar ones.
+The gap is −29 reported infections per 1,000 residents (95 per cent interval −40 to −19). All districts are in the data, so nobody drew a sample. The interval shows how much the gap depends on single districts: it treats the 80 districts of a fifth as if they had been drawn from many similar ones.
 
 ::: check
 A headline says: "Poor people caught the virus less often in spring 2022." Which two steps go too far?
 +++
-From districts to people: nobody knows who was infected within a district. And from reported to all infections: [in Germany, infections remained undetected more often among people with less education.]{.C89} So the gap in all infections can be smaller, or point the other way. [In a model that takes age, vaccination and the location of the districts into account, no clear relationship with deprivation was left in this wave.]{.C88}
+From districts to people: nobody knows who was infected within a district. And from reported to all infections: [a German study of blood samples found that infections remained undetected more often among people with less education.]{.C89} If this held in spring 2022, the gap in all infections can be smaller, or point the other way. [In a model that takes age, vaccination, jobs, earlier infections and the location of the districts into account, no clear relationship with deprivation was left in this wave.]{.C88}
 :::
 
 How large was the gap one year earlier, and has it changed?
@@ -427,6 +442,9 @@ setnames(own, c("district", "outcome", "weight"))
 
 # ---- 2. Codes and index: look at the output and change what does not fit ----
 
+# Yes or no? The words have to become 1 and 0 here, and the gap is then a difference of two shares:
+# own[, outcome := fcase(outcome == "yes", "1", outcome == "no", "0")]
+
 # Outcome and weight are numbers. A text such as "n/a" becomes NA with a warning.
 own[, `:=`(outcome = as.numeric(outcome), weight = as.numeric(weight))]
 
@@ -438,8 +456,9 @@ own[nchar(district) %in% c(4, 7), district := paste0("0", district)]
 published <- fread("data/districts.csv", select = c("district", "gisd_score", "gisd_fifth"),
   colClasses = c(district = "character"))
 
-# Another year: download GISD_Bund.tsv, delete the signs # below, and change the year.
-# For municipalities, write "Gemeinde" in place of "Kreis".
+# Another year: download GISD_Bund.tsv, delete the signs # below, and change the year. Take a year
+# before the outcome, or the same year if you only describe a gap. For municipalities, write
+# "Gemeinde" in place of "Kreis".
 # published <- fread("GISD_Bund.tsv", colClasses = c(region_id = "character"))
 # published <- published[region_type == "Kreis" & year == 2018]
 # setnames(published, c("region_id", "gisd_5"), c("district", "gisd_fifth"))
@@ -472,6 +491,11 @@ own[published, on = "district", `:=`(score = i.gisd_score, fifth = i.gisd_fifth)
 # outcome show such codes. Turn them into NA first: own[outcome %in% c(-1, 99), outcome := NA]
 range(own$outcome, na.rm = TRUE)
 
+# People of one district resemble each other, so each district is one block for the intervals. This
+# also holds for municipalities, because most indicators are values of the district: a code of eight
+# digits is cut after the fifth one. For England, the block is the neighbourhood.
+own[, block := fifelse(nchar(district) == 8, substr(district, 1, 5), district)]
+
 # Count the missing values, then keep the complete rows with a weight above zero
 colSums(is.na(own))
 own <- na.omit(own)
@@ -480,28 +504,33 @@ own <- own[weight > 0]
 # ---- 3. Both distances with intervals: this part and the next one run as they are ----
 
 # Mean of the outcome in each fifth, with the number of rows and districts behind it
-fifths <- own[, .(rows = .N, districts = uniqueN(district),
+fifths <- own[, .(rows = .N, districts = uniqueN(block),
   mean = sum(weight * outcome) / sum(weight)), keyby = fifth]
 fifths
 
-# The design says how the rows belong together: people of one district resemble each other, so each
-# district is one block (cluster), and each row counts with its weight
-stopifnot("A comparison needs at least three districts." = uniqueN(own$district) > 2)
-design <- svydesign(ids = ~district, weights = ~weight, data = own)
+# The design says how the rows belong together: each district is one block (cluster), and each row
+# counts with its weight
+stopifnot("A comparison needs at least three districts." = uniqueN(own$block) > 2)
+design <- svydesign(ids = ~block, weights = ~weight, data = own)
 
-# Distance 1: from the score 0 to the score 1 on a straight line, as in Hoebel and colleagues
-# (2025). It is the second coefficient, the slope. Their article mentions no weights.
+# Distance 1: along a straight line, from the lowest to the highest score in your table. With all
+# districts, these are 0 and 1, as in Hoebel and colleagues (2025), whose article mentions no
+# weights. The table of one region covers less, and nobody knows how the line goes on outside it.
 line <- svyglm(outcome ~ score, design = design)
-c(ends_of_the_line = coef(line)[[2]], confint(line)[2, ])
+covered <- diff(range(own$score))
+c(lowest_score = min(own$score), highest_score = max(own$score))
+covered * c(along_the_line = coef(line)[[2]], confint(line)[2, ])
 
-# Distance 2: the most minus the least deprived fifth. subset() keeps these two groups.
-# I(fifth == 5) is 1 in fifth 5 and 0 in fifth 1, so the second coefficient is their difference.
-if (all(c(1, 5) %in% own$fifth)) {
+# Distance 2: the most minus the least deprived fifth. A group of few districts shows too little of
+# the differences between districts, and the interval becomes too narrow. So each of the two fifths
+# needs ten districts here. subset() keeps the two groups. I(fifth == 5) is 1 in fifth 5 and 0 in
+# fifth 1, so the second coefficient is their difference.
+if (nrow(fifths[fifth %in% c(1, 5) & districts >= 10]) == 2) {
   outer_fifths <- svyglm(outcome ~ I(fifth == 5), design = subset(design, fifth %in% c(1, 5)))
   print(c(outer_fifths = coef(outer_fifths)[[2]], confint(outer_fifths)[2, ]))
 } else {
   # This happens if the table covers a part of Germany only
-  cat("Nobody lives in fifth 1, or nobody in fifth 5. Only the line is left.\n")
+  cat("Fewer than ten districts in fifth 1 or in fifth 5. Only the line is left.\n")
 }
 
 # ---- 4. The plot: how well does the line describe the districts? ----
@@ -518,4 +547,4 @@ plot(by_district$score, by_district$mean, col = "grey40",
 abline(coef(line), lwd = 2)
 ```
 
-Both distances compare people by where they live. The intervals treat each district as one block, because its people resemble each other (cluster-robust intervals). They need many districts in each fifth. If your table covers one federal state only, one of the outer fifths can be empty. The script then says so and gives the line only.
+Both distances compare people by where they live. The line runs from the lowest to the highest score in your table. The intervals treat each district as one block, because its people resemble each other (cluster-robust intervals). They need many districts in each group. With few, an interval is too narrow and only looks precise: in a simulation (`second_route.R`), it contained the true gap in 92 of 100 tables with ten districts in the smaller group, and in 17 with one. So the script leaves the gap out if an outer fifth has fewer than ten districts, as in a table of one federal state.

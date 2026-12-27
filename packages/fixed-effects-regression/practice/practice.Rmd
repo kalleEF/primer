@@ -3,7 +3,7 @@ title: "Fixed effects in practice"
 output: html_document
 ---
 
-Do higher taxes on beer go along with fewer deaths on the road? You compare US states with each other, then each state with itself. The first data are from the United States, because [a textbook works with them]{.C44}, so you can check your slopes against printed ones. The last task turns to Europe, where nobody has printed the answer. The practice takes about 65 minutes. A good place for a break is after the first of the five tasks.
+Do higher taxes on beer go along with fewer deaths on the road? You compare US states with each other, then each state with itself. The first data are from the United States, because [a textbook works with them]{.C44}, so you can check your slopes against printed ones. The last task turns to Europe, with numbers of Eurostat and without a template. The practice takes about 65 minutes. A good place for a break is after the first of the five tasks.
 
 If you have read the explainer, first write down the three steps of the within estimate from memory.
 
@@ -13,13 +13,13 @@ If you have read the explainer, first write down the three steps of the within e
 Skip this section if you can say in which three steps a fixed effects regression compares each unit with itself, and what effects for units and for years take out.
 :::
 
-Fixed effects regression asks whether the outcome of a unit, such as a state or a person, changes when its own exposure changes. Everything about the unit that stays the same drops out, measured or not. Three steps lead to the slope:
+[Fixed effects regression asks whether the outcome of a unit, such as a state or a person, changes when its own exposure changes.]{.C1} [Everything about the unit that stays the same drops out, measured or not]{.C2}, as long as its influence stays the same. Three steps lead to the slope:
 
 1. Calculate the mean of the exposure and of the outcome for each unit.
 2. Subtract it from the values of this unit.
-3. Divide the sum of the products by the sum of the squared exposures.
+3. Multiply the two differences of each row and add up the products. Divide this sum by the sum of the squared differences of the exposure.
 
-A package does the same with an intercept for each unit (unit effects). Intercepts for the years (year effects) also take out what changes in all units alike. The slope is an effect of the exposure only if nothing else that matters changes along with it.
+[A package does the same with an intercept for each unit (unit effects).]{.C3} [Intercepts for the years (year effects) also take out what changes in all units alike.]{.C11} [The slope is an effect of the exposure only if nothing else that matters changes along with it.]{.C4}
 
 [A review for the US Community Guide counted eleven studies on alcohol prices or taxes and crashes. Most of its US studies followed states over time, with fixed or random effects.]{.C40}
 
@@ -244,7 +244,7 @@ confint(in_groups)
 
 **Among the 18:** the slope is 0.27 (−0.59 to 1.13), so there is no clear relationship.
 
-The −0.64 is an average of these three comparisons. If a higher tax saves lives, all should point in this direction. The third one does not, but cannot rule out a reduction. Other reasons why deaths developed differently are part of the result.
+The −0.64 is a weighted average of these three comparisons: each one counts by how much the tax varies in it. If a higher tax saves lives, all should point in this direction. The third one does not, but cannot rule out a reduction. Other reasons why deaths developed differently are part of the result.
 
 ## Task: a realistic change {#task-realistic}
 
@@ -348,7 +348,7 @@ A colleague says: "So unemployment saves lives on the road." First look, with th
 
 "We compared 27 countries with themselves from 2009 to 2019 and took out what each year changed in all of them. Where unemployment was 2.1 points higher than expected, 0.15 fewer people per 100,000 died on the road, with an interval from 0.34 fewer to 0.05 more. So the data fit a small reduction and no change at all. The largest doubt is Greece: it holds 23 per cent of what is left of unemployment, and without it, the slope shrinks from −0.07 to −0.03."
 
-The word "saves" goes too far for another reason as well. In a crisis, people and goods travel less, so fewer accidents happen. This may be a way in which the crisis acts, and it needs no effect of losing a job. The last lines of the solution show the numbers for Greece.
+The word "saves" goes too far for another reason as well. In a crisis, people and goods may travel less, so that fewer accidents happen. This would be a way in which the crisis acts, and it needs no effect of losing a job. The last lines of the solution show the numbers for Greece.
 :::
 
 ## Your own data {#own-data}
@@ -533,4 +533,4 @@ if (nrow(changing) <= 300) {
 }
 ```
 
-With fewer than about 50 units, or a few that dominate the shares, the clustered interval may be too narrow. [The jackknife is usually more reliable then, unless very few units change their exposure, or very few do not.]{.C55} Report the number of units and the largest shares. For a yes/no outcome, the slope is a difference in the probability.
+With fewer than about 50 units, or a few that dominate the shares, the clustered interval may be too narrow. [The jackknife is usually more reliable then. It fails if a policy starts in very few units, such as 2 of 16 regions, or, with effects for years, in nearly all at the same time.]{.C55} Report the number of units and the largest shares. For a yes/no outcome, the slope is a difference in the probability.

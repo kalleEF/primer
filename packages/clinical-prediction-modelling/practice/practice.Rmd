@@ -13,13 +13,13 @@ If you have read the explainer, first write down from memory the three steps in 
 Skip this section if you can say what order, size and use of a prediction model mean, and which number describes each of them.
 :::
 
-A clinical prediction model turns characteristics of a person (predictors) into the probability of an outcome. It does not say what would happen if a predictor changed. It is judged in three steps:
+[A clinical prediction model turns characteristics of a person (predictors) into the probability of an outcome.]{.C1} [It does not say what would happen if a predictor changed.]{.C2} It is judged in three steps:
 
-1. **Order.** Do people with the outcome get higher risks? The C statistic is the share of pairs in which this is so, one person with and one without the outcome. 0.5 is chance.
-2. **Size.** Do the risks agree with what happens? O/E divides the observed number of outcomes by the expected one. The calibration slope describes the spread. Both are right at 1. Below 1, the risks are too high or too extreme.
-3. **Use.** Does the model lead to better decisions? The net benefit counts the needed actions minus the unneeded ones, each of which counts with the odds of the threshold.
+1. **Order.** Do people with the outcome get higher risks? [The C statistic is the share of pairs in which this is so, one person with and one without the outcome. 0.5 is chance.]{.C4}
+2. **Size.** Do the risks agree with what happens? [O/E divides the observed number of outcomes by the expected one. Below 1, the risks are too high.]{.C7} [The calibration slope describes the spread. Below 1, the risks are too extreme, above 1 too close together.]{.C8} Both are right at 1.
+3. **Use.** Does the model lead to better decisions? [The net benefit counts the needed actions minus the unneeded ones, each of which counts with the odds of the threshold.]{.C22}
 
-A model does best in the data from which it has learnt, so it has to be tested in other people.
+[A model usually does best in the data from which it has learnt]{.C12}, so it has to be tested in other people.
 
 ## The data {#data}
 
@@ -367,7 +367,7 @@ The last test crosses a border. [The tumour bank of Rotterdam holds the records 
 - `nodes`: number of affected lymph nodes, `pgr`: progesterone receptors (fmol/l)
 - `event`: 1 if the cancer came back or the woman died within two years, 0 if not. It is empty for 4 Dutch and 63 German women, because their observation ended earlier without an event.
 
-Develop a model in Rotterdam and test it in Germany. A few women have very many nodes or receptors, so use the logarithms `log(nodes)` and `log(pgr + 1)`. Predict first: which of order, average and spread will suffer most?
+Develop a model in Rotterdam and test it in Germany. A few women have very many nodes or receptors, so use the logarithms `log(nodes)` and `log(pgr + 1)`. Predict first: will order, average and spread suffer, and how much?
 
 ```{r germany, exercise=TRUE, eval=FALSE}
 # One row per woman, and only women whose outcome is known
@@ -386,11 +386,11 @@ ratio_interval
 ```
 
 :::check
-Which has suffered most in Germany: order, average or spread? And a German clinic wants to use this model next week. What do the three numbers support, how certain are they, and what does the clinic still need?
+Compare with your prediction: what happened to order, average and spread? A German clinic wants to use this model next week. How certain are the three numbers, and what does the clinic still need?
 
 +++
 
-The model travels well: C is 0.72 in Germany (95% confidence interval 0.68 to 0.77) and 0.73 in Rotterdam, O/E is 0.92 (0.80 to 1.04), and the slope is 1.07 (0.81 to 1.32). The average has moved furthest. Still, each interval contains the value without a change, so chance can explain all three differences.
+The model travels well. C is 0.72 in Germany (95% confidence interval 0.68 to 0.77) and 0.73 in Rotterdam. O/E is 0.92 (0.80 to 1.04), so the risks are a little too high. The slope is 1.07 (0.81 to 1.32), so they lie a little too close together. All three changes are small, and chance can explain them, because each interval contains the value without a change.
 
 The intervals are wide, because only 165 events occurred. At the lower limit of O/E, 0.80, the model would expect 1 / 0.80 = 1.25 times as many events as occur, a quarter too many.
 
@@ -415,6 +415,10 @@ my_outcome <- "died"
 
 # Predictors that are known at the moment of the prediction
 my_predictors <- c("age", "sex", "systolic", "hba1c")
+
+# For a model of your own (part 2): numbers among them whose influence may follow a curve. They also
+# enter as a square. character(0) means none.
+my_curves <- "age"
 
 # The risks from which an intervention could be worthwhile in your setting
 my_thresholds <- c(0.10, 0.20, 0.30)
@@ -520,21 +524,20 @@ for (limit in my_thresholds) {
   own[, value := outcome - (1 - outcome) * limit / (1 - limit)]
 
   # One column per strategy, one row per person. The last one compares the model with everyone.
-  brings <- own[, .(published = (risk >= limit) * value,
+  my_brings <- own[, .(published = (risk >= limit) * value,
     new_intercept = (corrected >= limit) * value,
     intercept_and_slope = (corrected_both >= limit) * value, everyone = value)]
-  brings[, published_minus_everyone := published - everyone]
+  my_brings[, published_minus_everyone := published - everyone]
 
   # Averages with their 95 per cent intervals: sapply() does the calculation for each column
   print(paste("Net benefit per 1,000 people at a threshold of", limit))
-  print(sapply(brings, function(x) 1000 * (mean(x) +
+  print(sapply(my_brings, function(x) 1000 * (mean(x) +
     c(estimate = 0, lower = -1.96, upper = 1.96) * sd(x) / sqrt(length(x)))))
 }
 
 # ---- Part 2: develop a model of your own ----
 
-# Numbers whose influence may follow a curve also enter as a square. character(0) means none.
-my_curves <- "age"
+# The numbers whose influence may follow a curve, from the settings at the top
 stopifnot("Each name in my_curves has to stand in my_predictors." = my_curves %in% my_predictors)
 for (name in my_curves) stopifnot("my_curves needs numbers." = is.numeric(own[[name]]))
 

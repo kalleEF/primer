@@ -71,6 +71,8 @@ long[, share_sex := cumsum(sample_weight) / sum(sample_weight), by = .(marker, s
 
 # One cut-off per biomarker and sex
 cutoffs_sex <- long[share_sex > 0.75, .(cutoff_sex = risk[1]), by = .(marker, sex)]
+
+# This table needs five rows. With fewer, the count has not started again for each biomarker.
 dcast(cutoffs_sex, marker ~ sex, value.var = "cutoff_sex")
 
 # A point for every value at the cut-off for the person's own sex or beyond

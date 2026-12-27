@@ -37,7 +37,7 @@ Calculate the slope index for 2014–2017 in the same way, and compare it with t
 :::
 
 :::check
-In 2014–2017, the mean is 10.3 per cent, and the line passes through it at rank 0.5. Which shares does it give for the top and the bottom of the ranking, and which ratio follows? Why is the published relative index so much smaller?
+In 2014–2017, the mean of the three shares is 10.3 per cent, and the line passes through it at rank 0.5. Which shares does it give for the top and the bottom of the ranking, and which ratio follows? Why is the published relative index so much smaller?
 +++
 Half of the slope index lies on each side: 10.3 − 9.6 = 0.7 per cent at the top and 10.3 + 9.6 = 19.9 at the bottom. Their ratio is about 28. The line almost reaches zero at the top, and then a tiny change there decides: with 1.4 in place of 0.7 per cent, the ratio would be half as large. The article uses a model on a log scale, which stays above zero. [With the three shares, such a model gives 6.7]{C32}, close to the published 6.78.
 :::

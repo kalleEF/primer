@@ -124,15 +124,20 @@ two_countries <- function(country, year = 2024) {
   # For a slope b, the intercept follows from the mean. The right slope makes the residuals
   # independent of the ranks.
   gap <- function(b) sum(p * x * (y - exp(b * x) * sum(p * y) / sum(p * exp(b * x))))
-  c(SII = sum(p * (x - 0.5) * y) / sum(p * (x - 0.5)^2),
-    RII = exp(uniroot(gap, c(0, 10), tol = 1e-12)$root))
+  b <- uniroot(gap, c(0, 10), tol = 1e-12)$root
+  slope <- sum(p * (x - 0.5) * y) / sum(p * (x - 0.5)^2)
+
+  # Both indices, the top of the line, and the slope index of the model on a log scale
+  c(SII = slope, RII = exp(b), top_of_line = sum(p * y) - slope / 2,
+    SII_log_scale = (exp(b) - 1) * sum(p * y) / sum(p * exp(b * x)))
 }
 germany <- two_countries("Germany")
 italy <- two_countries("Italy")
 
-# The same for all years, one column per year
-rbind(Germany = sapply(2021:2025, two_countries, country = "Germany"),
-  Italy = sapply(2021:2025, two_countries, country = "Italy"))
+# The same for all years, one row per country and year
+all_years <- expand.grid(year = 2021:2025, country = c("Germany", "Italy"),
+  stringsAsFactors = FALSE)
+cbind(all_years, t(mapply(two_countries, all_years$country, all_years$year, USE.NAMES = FALSE)))
 
 # All values in the order of the tasks. A line has its ends at the intercept (rank 0) and at the
 # sum of both coefficients (rank 1).

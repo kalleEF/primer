@@ -7,9 +7,11 @@ The script reads every text that the learner sees, comments in the code included
 used as punctuation, negative contrasts ("not X but Y"), long sentences and American spelling. It also
 lists places in the quiz and the practice that point to another part, because the learner may start
 with either of them, and standard errors or limits that a script contains as finished numbers, because
-the learner is supposed to calculate them. Each hit is a suggestion. A sentence that has to state what
-something is not, such as a warning, may stay, and so may a name such as World Health Organization or a
-program that runs on a computer.
+the learner is supposed to calculate them. Typical errors with too few digits are listed as well: the
+app would not recognise them, and the learner would not read the feedback.
+
+Each hit is a suggestion. A sentence that has to state what something is not, such as a warning, may
+stay, and so may a name such as World Health Organization or a program that runs on a computer.
 
 With `--texts`, the script compares the package with the texts of the sources and lists every passage
 that shares several words in a row with one of them. Packages are public and written in own words, so
@@ -26,6 +28,7 @@ import shutil
 import subprocess
 import sys
 from collections.abc import Iterator
+from decimal import Decimal
 from pathlib import Path
 
 from primer_format import load_json, require_package
@@ -163,6 +166,27 @@ def finished_numbers(folder: Path) -> Iterator[tuple[str, str]]:
                 yield f"{name}:{number}", line
 
 
+def lost_slips(folder: Path) -> Iterator[tuple[str, str]]:
+    """Typical wrong results that the app would not recognise, because rounding moves them further than
+    the tolerance: the learner rounds in the quiz, and the author when noting the result of a task."""
+    for question in load_json(folder / "quiz.json")["questions"]:
+        for slip in question.get("slips", []):
+            entered = round(slip["value"], question["decimals"])
+            if abs(entered - slip["value"]) > question["tolerance"] * (1 + 1e-9):  # as in the app
+                yield f"quiz.json.{question['id']}", f"{slip['value']} is entered as {entered:g}"
+    for task in load_json(folder / "practice" / "tasks.json")["tasks"]:
+        for check in task["checks"]:
+            for slip in check.get("slips", []):
+                if isinstance(slip["value"], int):
+                    continue  # exact
+                digits = -Decimal(repr(slip["value"])).as_tuple().exponent
+                if 0.5 * 10**-digits > check["tolerance"]:
+                    yield (
+                        f"practice/tasks.json.{task['chunk']}",
+                        f"{slip['value']}, is this the exact result?",
+                    )
+
+
 def words_of(text: str) -> list[str]:
     """The words of a text without case, punctuation and the notation of the package."""
     return re.findall(r"[^\W_]+", text.casefold())
@@ -237,6 +261,7 @@ def main() -> int:
     for name, places in {
         "points to another part": dependent_places(options.folder),
         "finished number": finished_numbers(options.folder),
+        "slip with too few digits": lost_slips(options.folder),
     }.items():
         for place, words in places:
             print(f"{place}  {name}: {words.strip()}")

@@ -13,14 +13,14 @@ If you have read the explainer, first write down the four steps from memory.
 Skip this section if you can name the four steps of g-computation, and say what has to hold before the result is an effect.
 :::
 
-G-computation answers a what-if question: how would the average outcome differ if everybody had the exposure, compared with nobody? Both worlds contain the same people, so their other characteristics cannot explain the difference. Four steps lead there:
+G-computation answers a what-if question: [how would the average outcome differ if everybody had the exposure, compared with nobody?]{.C1} Both worlds contain the same people, so their other characteristics cannot explain the difference. Four steps lead there:
 
-1. **Model.** Fit a regression of the outcome on the exposure and the confounders. These are causes of the outcome that go along with the exposure.
-2. **Copy.** Take the data twice, once with everybody exposed and once with nobody.
-3. **Predict.** Let the model predict the outcome of each person in both copies.
-4. **Average and compare.** Take the mean of each copy, then the difference or the ratio.
+1. **Model.** [Fit a regression of the outcome on the exposure and the confounders.]{.C2} These are causes of the outcome that go along with the exposure.
+2. **Copy.** [Take the data twice, once with everybody exposed and once with nobody.]{.C2}
+3. **Predict.** [Let the model predict the outcome of each person in both copies.]{.C2}
+4. **Average and compare.** [Take the mean of each copy, then the difference or the ratio.]{.C2}
 
-The result is an effect only if the model contains all confounders and fits, and if people with and without the exposure exist at every level.
+[The result is an effect only if the model contains all confounders and fits, if people with and without the exposure exist at every level, and if it is clear what having the exposure means.]{.C16}
 
 ## The data {#data}
 
@@ -358,7 +358,7 @@ Now the four steps with other data, and without a template. The file is `munich.
 - `dust`: concentration of dust at the workplace, [in mg per cubic metre]{.C54}.
 - `years`: years of exposure to dust.
 
-The factory asks: how many cases of a chronic bronchial reaction could we avoid if nobody smoked, and how certain is this number? Count first: do smokers and others occur at every level of dust?
+The factory asks: among 100 employees, how many cases of a chronic bronchial reaction could we avoid if nobody smoked, and how certain is this number? Count first: do smokers and others occur at every level of dust?
 
 ```{r munich, exercise=TRUE, eval=FALSE}
 # One row per employee
@@ -371,7 +371,7 @@ workers <- fread("data/munich.csv")
 # Step 4: their averages, risk_nobody (nobody smokes) and risk_everybody (all smoke)
 # Then `avoided`: the observed share with bronchitis minus risk_nobody
 # Step 5: a bootstrap as above, with set.seed(2026) and 500 samples. `interval` holds the middle
-# 95 per cent of the avoided cases, from quantile(..., c(0.025, 0.975)).
+# 95 per cent of `avoided` in these samples, again as shares, from quantile(..., c(0.025, 0.975)).
 ____
 
 c(nobody = risk_nobody, everybody = risk_everybody, observed = workers[, mean(bronchitis)],
@@ -384,7 +384,7 @@ Which of the two differences answers the question of the factory: between both w
 +++
 The second one. Not everybody smokes today, so a factory without smoking could avoid 7.6 cases among 100 employees. The 10.2 points between both worlds are the average effect of smoking over all 1,246 employees: everybody smoking, compared with nobody smoking.
 
-What does "nobody smokes" mean here? The others are people who never smoked and people who had stopped. So the 7.6 describe a factory whose employees had this mixed history, and no ban on smoking from today on. A chronic reaction does not vanish on the day somebody stops.
+What does "nobody smokes" mean here? The others are people who never smoked and people who had stopped. So the 7.6 compare today with a factory in which the smokers have the risk of this mixed group. A ban from today would not achieve this at once, because a chronic reaction does not vanish on the day somebody stops.
 
 Age is missing. Older people may cough more often and may have other habits of smoking, and the years of exposure stand in for a part of this only. People who left the factory because of their lungs are missing as well, so the risks may be too low. And if some stopped smoking because of a cough, the group of the others contains ill people, and the difference looks smaller.
 :::
@@ -430,6 +430,8 @@ for (name in names(own)[sapply(own, is.character)]) {
 
 # Words such as "yes" have to become 1 and 0 here. Any other word becomes a missing value, with
 # own[, exposure := fcase(exposure == "yes", 1, exposure == "no", 0)]
+# A number can become a yes/no outcome here, for example a gain of 10 kg or more, with
+# own[, outcome := as.numeric(outcome >= 10)]
 # stopifnot() ends the script with the text in quotation marks if its condition is not met.
 stopifnot("The exposure has to be 1 or 0." = own$exposure %in% c(0, 1, NA))
 stopifnot("binomial needs an outcome of 1 and 0." =

@@ -48,10 +48,12 @@ in_rise <- svyglm(rise ~ I(fifth == 5), design = outer_rise)
 gap_change <- c(gap = coef(in_rise)[[2]], confint(in_rise)[2, ])
 gap_change
 
-# Fifth 5 divided by fifth 1 in both waves. The first coefficient is the mean of fifth 1, and both
-# together are the mean of fifth 5.
-c(winter = sum(coef(in_winter)) / coef(in_winter)[[1]],
-  spring = sum(coef(in_spring)) / coef(in_spring)[[1]])
+# Fifth 5 divided by fifth 1 in both waves, with intervals. The same regression with
+# quasipoisson() works on a log scale, and exp() turns its second coefficient into a ratio.
+ratio_winter <- svyglm(winter ~ I(fifth == 5), design = outer, family = quasipoisson())
+ratio_spring <- svyglm(spring ~ I(fifth == 5), design = outer, family = quasipoisson())
+exp(rbind(winter = c(ratio = coef(ratio_winter)[[2]], confint(ratio_winter)[2, ]),
+  spring = c(ratio = coef(ratio_spring)[[2]], confint(ratio_spring)[2, ])))
 
 ## ---- other-scale ----
 # Plan: 1. In `long`, the rank of each value within its indicator. A high rank means deprivation.

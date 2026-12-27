@@ -52,7 +52,7 @@ The GCI equals C times the mean. Calculate C of the screened and C of the unscre
 | C of the screened | GCI / μ | 0.039 | 0.150 | Romania |
 | C of the unscreened | −GCI / (1 − μ) | −0.069 | −0.010 | France |
 
-It depends on who is counted: the ranking turns round, as in experiment 1 of the toy example. Here, the gaps in points differ as well. Between the poorest and the richest fifth lie 14 points in France and 4 points in Romania. The 4 points are two thirds of Romania's mean of 6 per cent. The 14 points are about a fifth of France's mean of 64 per cent, but more than a third of its 36 per cent without screening.
+It depends on who is counted: the ranking turns round, as in experiment 1 of the toy example. Unlike there, the gaps in points differ here. Between the poorest and the richest fifth lie 14 points in France and 4 points in Romania. The 4 points are two thirds of Romania's mean of 6 per cent. The 14 points are about a fifth of France's mean of 64 per cent, but more than a third of its 36 per cent without screening.
 :::
 
 :::check

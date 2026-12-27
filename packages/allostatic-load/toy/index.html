@@ -264,17 +264,18 @@ const INTRODUCTION = {
 
 const EXPERIMENTS = [
   {
-    title: "Far over the line",
-    text: "Eva's HbA1c has risen from 5.3 to 6.5 per cent, the clinical limit, and given her one point. Now it rises to 11, a dangerous value. Her count stays at 1, because 6.5 and 11 both lie beyond the limit. z-scores use the distance. The average of Eva's five distances is −0.56 now, better than the average of the eight.",
-    question: "What will her mean z-score be with an HbA1c of 11?",
-    options: ["Above 0, so she counts as worse than average", "Higher than −0.56, and still below 0", "−0.56, as before"],
-    correct: 1,
-    button: "Raise Eva's HbA1c to 11 per cent",
-    before: { now: state({ rule: "z", hba1c: 6.5 }) },
-    after: { now: state({ rule: "z", hba1c: 11 }), other: state({ rule: "z", hba1c: 6.5 }), labels: ["HbA1c 11", "HbA1c 6.5"] },
+    title: "Three verdicts",
+    text: "Eva's HbA1c rises from 5.3 to 6.5 per cent, the clinical limit for diabetes. Her other four values stay as good as they are. Three rules judge her: quartiles, clinical limits, and z-scores, where a mean above 0 is worse than average.",
+    question: "Which rules now give her a point, or a mean z-score above 0?",
+    options: ["All three", "Quartiles and clinical limits", "Only the clinical limits"],
+    correct: 2,
+    button: "Raise Eva's HbA1c to 6.5 per cent",
+    before: { now: state({ rule: "clinical" }) },
+    after: { now: state({ rule: "clinical", hba1c: 6.5 }), other: state({ rule: "clinical" }), labels: ["HbA1c 6.5", "HbA1c 5.3"] },
     explanation: [
-      "It rises to −0.24, and Eva still counts as better than average. Her value lies 2.3 standard deviations on the risky side, and her four good values make up for it. Besides, her own extreme value has raised the mean of its row from 6.01 to 6.58 and the standard deviation from 0.71 to 1.91.",
-      "Both rules can hide a dangerous value. A count forgets how far it lies beyond the line, and an average lets good values pay for a bad one. So show the single biomarkers next to every score.",
+      "Carla (7.1) and Finn (6.8) have higher values, so quartiles give Eva no point. Her mean z-score rises from −0.85 to −0.56. It stays below 0, because four good values make up for the bad one.",
+      "Each rule hides something. Quartiles depend on the group: in the survey of the practice, most people have lower values, and 6.5 belongs to the worst quarter. A count forgets how far a value lies beyond the line, so 11 gives the same point as 6.5. An average lets good values pay for a bad one. So show the single biomarkers next to every score.",
+      "You can enter 11, a dangerous value. Her mean z-score then is −0.24, still below 0. This comes from the small group, where one extreme value widens the spread for everybody. In the survey of the practice, the same five values would have a mean of 1.13.",
     ],
   },
   {
@@ -301,8 +302,8 @@ const EXPERIMENTS = [
     before: { now: state({ rule: "clinical" }) },
     after: { now: state({ rule: "clinical", better: 10 }), other: state({ rule: "clinical" }), labels: ["Ten years later", "Before"] },
     explanation: [
-      "It shrinks to 0.50. Values just beyond a limit slip below it, and most of them belong to people with low incomes: they lose five points, the others two. The mean falls from 1.38 to 0.50 and shows the progress.",
-      "Now choose the quartiles: the gap stays at 1.50 and the mean at 1.25, because two of eight values in each row always belong to the worst quarter. So a comparison over time needs limits that stay the same. And a gap in points depends on how many people lie near the limits, so report it together with both means.",
+      "It shrinks to 0.50. Values just beyond a limit slip below it, and most of them belong to people with low incomes. Together, they lose five points, the others two. The mean falls from 1.38 to 0.50 and shows the progress.",
+      "Now choose the quartiles. The mean stays at 1.25, because two of eight values in each row always count. The gap stays at 1.50, because nobody has changed places. So a comparison over time needs limits that stay the same. And a gap in points depends on how many people lie near the limits, so report it together with both means.",
     ],
   },
   {
@@ -371,7 +372,7 @@ const ROWS = [
 /* Keys of the rows that also stand above the figure: on the first tab the numbers of the chosen
    rule, on the others those that the tab asks about */
 const OF_RULE = { quarter: ["mean_q", "gap_q"], clinical: ["mean_c", "gap_c"], z: ["eva_z", "gap_z"] };
-const WATCHED = [null, ["eva_c", "eva_z"], ["carla_q", "eva_q"], ["mean_c", "gap_c", "mean_q", "gap_q"], ["gap_c"], ["eva_q", "eva_c", "eva_z", "hugo_q"]];
+const WATCHED = [null, ["eva_q", "eva_c", "eva_z"], ["carla_q", "eva_q"], ["mean_c", "gap_c", "mean_q", "gap_q"], ["gap_c"], ["eva_q", "eva_c", "eva_z", "hugo_q"]];
 const LIVE = { includes: (key) => (WATCHED[current] ?? OF_RULE[view.now.rule]).includes(key) };
 
 function buildControls() {
@@ -431,6 +432,12 @@ function drawFigure(view) {
   parts.push(draw("text", { class: "strong", x: 0, y: 320 }, rule === "z" ? "Mean z-score" : "Score"));
   parts.push(draw("line", { class: "axis", x1: x(0), x2: x(7) + width, y1: zero, y2: zero }));
   const average = (chosen) => chosen.reduce((sum, name) => sum + scores[name], 0) / chosen.length, labels = [];
+  // A count that has changed shows both numbers. Two z-scores would need more room than a column has.
+  const inBoth = (person) => {
+    const score = rule === "z" ? two(scores[person]) : whole(scores[person]);
+    const old = other && rule !== "z" ? whole(other.scores[rule][person]) : score;
+    return old === score ? score : `${old} → ${score}`;
+  };
   names.forEach((person, column) => {
     const score = scores[person], height = Math.abs(score) * unit, top = score >= 0 ? zero - height : zero;
     parts.push(draw("rect", { class: "bar", x: x(column) + 12, y: top, width: width - 24, height }));
@@ -440,7 +447,7 @@ function drawFigure(view) {
     }
     const highest = Math.max(score, other ? other.scores[rule][person] : score, 0);
     const lowest = Math.min(score, other ? other.scores[rule][person] : score, 0);
-    labels.push(draw("text", { class: "strong framed", x: x(column) + width / 2, y: score >= 0 ? zero - highest * unit - 7 : zero - lowest * unit + 17, "text-anchor": "middle" }, rule === "z" ? two(score) : whole(score)));
+    labels.push(draw("text", { class: "strong framed", x: x(column) + width / 2, y: score >= 0 ? zero - highest * unit - 7 : zero - lowest * unit + 17, "text-anchor": "middle" }, inBoth(person)));
   });
   for (const [chosen, start, middle] of [[names.slice(0, 4), 0, low], [names.slice(4), 4, rich]]) {
     const mean = average(chosen);
@@ -459,7 +466,12 @@ function drawFigure(view) {
     const limit = rule === "quarter" ? `cut-off ${plain(detail.cutoffs[marker], decimals)}` : rule === "clinical" ? `limit ${detail.limits[marker]}` : `mean ${detail.means[marker].toFixed(DIGITS[marker])}, standard deviation ${detail.spreads[marker].toFixed(DIGITS[marker])}`;
     return `${name}, ${limit}: ${list.join(", ")}.`;
   });
-  document.getElementById("people-text").textContent = `${RULES[rule]}. ${rows.join(" ")} Scores: ${names.map((name) => `${LABELS[name]} ${rule === "z" ? two(scores[name]) : whole(scores[name])}`).join(", ")}. Mean with low income ${two(average(names.slice(0, 4)))}, with high income ${two(average(names.slice(4)))}.`;
+  const written = (value) => (rule === "z" ? two(value) : whole(value));
+  const score = (name) => {
+    const old = other ? written(other.scores[rule][name]) : written(scores[name]);
+    return written(scores[name]) + (old === written(scores[name]) ? "" : ` (before ${old})`);
+  };
+  document.getElementById("people-text").textContent = `${RULES[rule]}. ${rows.join(" ")} Scores: ${names.map((name) => `${LABELS[name]} ${score(name)}`).join(", ")}. Mean with low income ${two(average(names.slice(0, 4)))}, with high income ${two(average(names.slice(4)))}.`;
   document.getElementById("note").textContent = [
     "The horizontal lines show the mean of each income group.",
     rule === "z" ? "Dark cells are at least one standard deviation (SD) worse than the mean, light cells at least half of one." : "",

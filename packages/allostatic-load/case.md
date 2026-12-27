@@ -2,7 +2,7 @@ Does a poor neighbourhood get under the skin, and can money from the state reach
 
 ## Neighbourhoods in three cities {#neighbourhoods}
 
-[Ribeiro and colleagues studied 16,364 adults in London (1991 to 1993), Porto (1999 to 2003) and Lausanne (2009 to 2013). They counted ten biomarkers: CRP, body mass index, waist, total, HDL and LDL cholesterol, triglycerides, glucose, and systolic and diastolic blood pressure. An index of deprivation sorted the neighbourhoods into fifths.]{C35} [A value counted if it belonged to the worst quarter among people of the same sex and age group.]{C36}
+[Ribeiro and colleagues studied 16,364 adults in London (1991 to 1993), Porto (1999 to 2003) and Lausanne (2009 to 2013). They counted ten biomarkers: CRP, body mass index, waist, total, HDL and LDL cholesterol, triglycerides, glucose, and systolic and diastolic blood pressure. In each city, an index of deprivation sorted the neighbourhoods into fifths]{C35}, [in Porto another index than in London and Lausanne.]{C40} [A value counted if it belonged to the worst quarter among people of the same sex and age group.]{C36}
 
 | [Mean score]{C37} | Least deprived fifth | Most deprived fifth | Whole city | Share with a point for CRP |
 | :-- | --: | --: | --: | --: |
@@ -13,7 +13,7 @@ Does a poor neighbourhood get under the skin, and can money from the state reach
 :::check
 The scores are highest in Lausanne. Do people there carry the highest load? Look at the last column before you decide.
 +++
-The table cannot tell. A comparison of cities needs the same cut-offs in all of them, and [the article does not say whether each city had its own quartiles.]{C36} The last column gives a hint: a quarter of the people have a point for CRP in every city. Each city's own quartiles would produce this and fix the mean near 2.5. [In Lausanne, the seven values of metabolism give 2.15 points on average. A quarter of seven would be 1.75, and the article gives no reason.]{C58} For comparing neighbourhoods within each city, the rule works.
+The table cannot tell. A comparison of cities needs the same cut-offs in all of them, and [the article does not say whether each city had its own quartiles.]{C36} The last column gives a hint: a quarter of the people have a point for CRP in every city. Each city's own quartiles would produce this and fix the mean near 2.5. [In Lausanne, the seven values of metabolism give 2.15 points on average. A quarter of seven would be 1.75, and the article gives no reason.]{C58} The fifths differ as well, because Porto used another index. For comparing neighbourhoods within each city, the rule works.
 :::
 
 [In the three cohorts together, the score in the most deprived fifth was 1.15 times that in the least deprived fifth (95 per cent interval 1.11 to 1.18), at equal age, sex and marital status. With education in the model, it was 1.13. In Porto, the association then disappeared.]{C38}
@@ -52,7 +52,7 @@ The 95 per cent interval of the coefficient is −0.235 ± 1.96 × 0.095, from �
 
 [The change was largest for two markers of inflammation, albumin and CRP. None of the eight biomarkers changed significantly on its own, and the number of risky values gave the more precise estimate.]{C44}
 
-**What the design assumes.** The comparison supports a causal reading only if the health of both groups would have developed in the same way without the higher tax credit. The data cannot prove this. [A reform of welfare benefits came in the same years and affected mothers with one child as well.]{C68} The comparison removes its effect only if it was equally large in both groups.
+**What the design assumes.** The comparison supports a causal reading only if the health of both groups would have developed in the same way without the higher tax credit. The data cannot prove this. [A reform of welfare benefits came in the same years and affected mothers with one child as well.]{C68} The comparison removes its effect only if it was equally large in both groups. For employment, this is disputed. [Kleven finds that it rose more, the more children a mother had, and so did the use of welfare before the reform.]{C75} [Schanzenbach and Strain still see an effect of the tax credit in states without an early welfare reform.]{C76} So a part of the fall in risky values may come from the welfare reform.
 
 ## What both studies support {#limits}
 
@@ -61,7 +61,7 @@ The 95 per cent interval of the coefficient is −0.235 ± 1.96 × 0.095, from �
 | Rule | quartiles by sex and age | clinical limits |
 | Does the rule fit? | yes, within each city | yes, over time |
 
-Neither score measured stress. The first study found more signs of wear in neighbourhoods with more deprivation, the second fewer after families had received more money. [In another survey of US adults, the Behavioral Risk Factor Surveillance System (BRFSS), mothers of the same age and education with two or more children reported about 7 per cent fewer days with poor mental health than expected from mothers with one child (95 per cent interval 1 to 13).]{C67} [Its question covers stress, depression and emotional problems together.]{C69}
+Neither score measured stress. The first study found more signs of wear in neighbourhoods with more deprivation, the second fewer after families could receive more money. [In another survey of US adults, the Behavioral Risk Factor Surveillance System (BRFSS), mothers aged 21 to 40 with the same level of education and two or more children reported about 7 per cent fewer days with poor mental health than expected from mothers with one child (95 per cent interval 1 to 13).]{C67} [Its question covers stress, depression and emotional problems together.]{C69}
 
 [Neither article says how it counted people with medicines]{C66}, although both scores contain blood pressure and blood fats. If the least deprived fifth takes more medicines, the ratio of 1.15 overstates the difference in the burden that has built up.
 

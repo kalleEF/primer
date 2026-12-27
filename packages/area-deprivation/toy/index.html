@@ -278,7 +278,7 @@ const CHALLENGES = [
     example: rates(12, 8, 4, 6, 2, 0.25),
   },
   {
-    text: "Lower unemployment in all five districts without halving it, and keep all five scores as they were at the start.",
+    text: "Lower unemployment in all five districts without halving it, and keep all five scores as they were at the start: port city 0.900, big city 0.467, rural district 0.733, small town 0.400 and suburb 0.000.",
     solved: (state, values) => state.times === 1 && KEYS.every((key) => state[key] < LOWER[key])
       && !KEYS.every((key) => Math.abs(state[key] - LOWER[key] / 2) < 1e-9)
       && KEYS.every((key) => round(values[key]) === round(toyModel.compute(toyModel.defaults)[key])),

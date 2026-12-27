@@ -68,7 +68,7 @@
           ]
         }
       ],
-      "explanation": "For the people who had stopped, the effect is 3.4 kg (95 per cent interval 2.5 to 4.4), and for the others it would be 3.5 kg (2.6 to 4.5). The intervals come from the same bootstrap as above; the script for your own data prints them for both groups. The averages hardly differ here, because this model lets the effect depend on the number of cigarettes only, and both groups smoked similar numbers.\n\nThe predicted gains differ much more. Without stopping, those who had stopped would have gained 0.9 kg, the others 1.9 kg. The people who had stopped are older, so they would have gained less in either world. The comparison of worlds keeps this out of the effect.\n\nThe clinic needs the effect in the treated (ATT), the ministry the one in the untreated (ATU). The question decides which average to report, also if the numbers are close: another data set could give two very different answers.",
+      "explanation": "For the people who had stopped, the effect is 3.4 kg (95 per cent interval 2.4 to 4.4), and for the others it would be 3.5 kg (2.5 to 4.5). The script for your own data prints both with these intervals. The averages hardly differ here, because this model lets the effect depend on the number of cigarettes only, and both groups smoked similar numbers.\n\nThe predicted gains differ much more. Without stopping, those who had stopped would have gained 0.9 kg, the others 1.9 kg. The people who had stopped are older, so they would have gained less in either world. The comparison of worlds keeps this out of the effect.\n\nThe clinic needs the effect in the treated (ATT), the ministry the one in the untreated (ATU). The question decides which average to report, also if the numbers are close: another data set could give two very different answers.",
       "claims": [
         "C4",
         "C5",
@@ -132,7 +132,7 @@
           ]
         }
       ],
-      "explanation": "If everyone had stopped, 27.1 per cent would have gained 10 kg or more, and if nobody had, 9.2 per cent. The difference is 17.9 points, and the risk ratio is 3.0. With `binomial` as family, the script for your own data adds the intervals.\n\nBoth odds ratios are right. 4.0 compares people with the same confounders, 3.7 compares the two worlds of the whole population. The first is larger, although both come from the same model. Neither is the risk ratio: whoever reads 4.0 as \"four times the risk\" overstates it.\n\nFor a report, the two risks are the best start: \"Among 100 people like those in the study, an estimated 27 would have gained 10 kg or more within about ten years if all had stopped smoking, and 9 if none had, provided that the nine characteristics cover all confounding.\"",
+      "explanation": "If everyone had stopped, 27.1 per cent would have gained 10 kg or more, and if nobody had, 9.2 per cent. The difference is 17.9 points, and the risk ratio is 3.0. The script for your own data adds the intervals, 13.2 to 22.4 points and 2.3 to 3.8, after three changes: `my_products <- character(0)`, `my_family <- \"binomial\"`, and in part 2 the line that turns the gain into 1 and 0.\n\nBoth odds ratios are right. 4.0 compares people with the same confounders, 3.7 compares the two worlds of the whole population. The first is larger, although both come from the same model. Neither is the risk ratio: whoever reads 4.0 as \"four times the risk\" overstates it.\n\nFor a report, the two risks are the best start: \"Among 100 people like those in the study, an estimated 27 would have gained 10 kg or more within about ten years if all had stopped smoking, and 9 if none had, provided that the nine characteristics cover all confounding.\"",
       "claims": [
         "C2",
         "C12",
@@ -226,11 +226,27 @@
           "value": "interval[[1]]",
           "needs": "two numbers `interval`, the lower limit first",
           "expected": 0.0390166,
-          "tolerance": 0.005,
+          "tolerance": 0.001,
           "slips": [
             {
               "value": 0.0513461,
               "feedback": "This is the lower limit for the difference between both worlds. In each sample, subtract the world without smoking from the observed share of the same people."
+            },
+            {
+              "value": 0.0346472,
+              "feedback": "In each sample, you subtract from the share of the whole factory. Take the observed share of the same sample, because today's number would be another one with other people, too."
+            },
+            {
+              "value": 0.0325305,
+              "feedback": "The model comes from the sample, but the prediction and the observed share come from the whole factory. All steps use the people of the sample."
+            },
+            {
+              "value": 0.0415486,
+              "feedback": "The squares of dust and years are missing in the model of the samples."
+            },
+            {
+              "value": 0.0546334,
+              "feedback": "You use the model of all employees in every sample. Fit it again in each one, because the model would differ with other people, too."
             }
           ]
         }

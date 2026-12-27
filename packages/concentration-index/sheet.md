@@ -4,7 +4,7 @@ How strongly is an outcome concentrated among poorer or richer people, over the 
 
 ## You need
 
-One row per person, or per group with its size: the outcome, a ranking from worst to best off (income, education, deprivation), and sample weights. For intervals, also strata and sampled areas. [The outcome needs a true zero and no negative values.]{C65}
+One row per person, or per group with its size: outcome, ranking from worst to best off (income, education, deprivation), sample weights. For intervals: strata and sampled areas. [The outcome needs a true zero and no negative values]{C65}, in R up to 1 (costs: drop this check, use GC and C).
 
 ## You get
 
@@ -31,7 +31,8 @@ $h_i$ is the outcome of person $i$, $\mu$ the mean, and $R_i$ the rank from 0 (w
 ## In R
 
 ```r
-# dt: one row per person, nothing missing. outcome: 0/1, income: low = worse off
+# dt: one row per person, nothing missing. outcome: 0/1 or a share. weight: 1 if
+# none. income: low = worse off. stratum, cluster: sampled areas. sex: 2 groups
 library(data.table); library(survey)
 stopifnot(!anyNA(dt), is.numeric(dt$income), dt$outcome >= 0, dt$outcome <= 1)
 indices <- function(w, data) {
@@ -47,6 +48,7 @@ indices(dt$weight, dt)  # also for a table of groups: weight = size of the group
 design <- svydesign(~cluster, strata = ~stratum, weights = ~weight, data = dt,
   nest = TRUE)
 areas <- as.svrepdesign(design)  # jackknife: leaves out one area at a time
+# No areas: ~1, no strata, as.svrepdesign(design, "bootstrap", replicates = 500)
 confint(withReplicates(areas, indices), df = degf(design))
 sexes <- withReplicates(areas, function(w, data) {  # difference between groups
   b <- data$sex == "male"
@@ -57,7 +59,7 @@ cbind(coef(sexes), confint(sexes, df = degf(design)))
 
 ## Reading the result
 
-Say what was counted, disease or good health. [To reach zero, 75 × |C| per cent of the outcome would have to move to the other half of the ranking]{C7}, more from people further from the middle. [Zero can also mean that deviations in both directions cancel]{C6}, so look at the groups as well.
+Say what was counted, disease or good health. [To reach zero, 75 × |C| per cent of the outcome would have to move to the other half]{C7}. [Zero can also mean that deviations in both directions cancel]{C6}, so look at the groups.
 
 ## Typical mistakes
 

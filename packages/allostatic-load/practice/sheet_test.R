@@ -9,7 +9,7 @@ dt <- people[, .(
   group = cut(income_ratio, c(0, 1.3, 3.5, Inf), right = FALSE,
     labels = c("low", "middle", "high")),
   weight = sample_weight, age_group = cut(age, c(20, 40, 60, Inf), right = FALSE),
-  crp, pulse = heart_rate, low_hdl = -hdl, waist_height, hba1c
+  stratum, area = cluster, crp, pulse = heart_rate, low_hdl = -hdl, waist_height, hba1c
 )]
 
 ## ---- after ----
@@ -22,23 +22,50 @@ points <- sapply(complete, function(x) {
 })
 by_hand <- rowSums(points)
 
-# Weighted mean of the score in one of the groups, as sampled and with weights that give every group
-# the ages of all people
-mean_of <- function(name, weight) {
-  weighted.mean(by_hand[dt$group == name], weight[dt$group == name])
-}
-in_cell <- ave(dt$weight, dt$group, dt$age_group, FUN = sum)
-same_ages <- dt$weight / in_cell * ave(dt$weight, dt$age_group, FUN = sum)
-
 # The three systems with equal weight: the mean of the three metabolic points, plus the other two
 systems_by_hand <- points[, "crp"] + points[, "pulse"] + rowMeans(points[, 3:5])
 
-# People with complete values, the mean scores of low and of high incomes, and the second score
+# Weights that give every group the ages of all people, from the full weights w
+same_ages <- function(w) {
+  w / ave(w, dt$group, dt$age_group, FUN = sum) * ave(w, dt$age_group, FUN = sum)
+}
+gap_by_hand <- function(w) {
+  s <- same_ages(w)
+  weighted.mean(by_hand[dt$group == "low"], s[dt$group == "low"]) -
+    weighted.mean(by_hand[dt$group == "high"], s[dt$group == "high"])
+}
+
+# The jackknife by hand: leave out one area at a time, and let the rest of its stratum take over
+areas <- unique(dt[, .(stratum, area)])
+areas[, number := .N, by = stratum]
+rounds <- sapply(seq_len(nrow(areas)), function(i) {
+  same_stratum <- dt$stratum == areas$stratum[i]
+  w <- dt$weight * ifelse(same_stratum, areas$number[i] / (areas$number[i] - 1), 1)
+  w[same_stratum & dt$area == areas$area[i]] <- 0
+  gap_by_hand(w)
+})
+
+# The spread of the rounds around their mean gives the standard error, as in the package survey
+variance <- sum((areas$number - 1) / areas$number * (rounds - mean(rounds))^2)
+upper <- gap_by_hand(dt$weight) +
+  qt(0.975, nrow(areas) - uniqueN(areas$stratum)) * sqrt(variance)
+
+# People with complete values, two means at equal ages, their difference with its upper limit, and
+# the second score, which the comment of the sheet names
+systems_result <- withReplicates(sets, equal_ages, column = "by_system")
+mean_of <- function(score, name) {
+  chosen <- dt$group == name
+  weighted.mean(score[chosen], same_ages(dt$weight)[chosen])
+}
+# What the lines of the sheet give, and the same by hand
 results <- data.table(
-  quantity = c("people", "low incomes", "high incomes", "low, equal ages", "high, equal ages",
-    "equal systems"),
-  value = c(nrow(dt), sampled[group == "low", score], sampled[group == "high", score],
-    equal[group == "low", equal], equal[group == "high", equal], mean(dt$by_system)),
-  expected = c(sum(complete.cases(people)), mean_of("low", dt$weight), mean_of("high", dt$weight),
-    mean_of("low", same_ages), mean_of("high", same_ages), mean(systems_by_hand))
+  quantity = c("people", "low incomes, equal ages", "high incomes, equal ages", "difference",
+    "upper limit of the difference", "low incomes, equal systems"),
+  # From the sheet
+  value = c(nrow(dt), coef(result)[["low"]], coef(result)[["high"]],
+    coef(result)[["first_minus_last"]],
+    confint(result, df = degf(sets))["first_minus_last", 2], coef(systems_result)[["low"]]),
+  # By hand
+  expected = c(sum(complete.cases(people)), mean_of(by_hand, "low"), mean_of(by_hand, "high"),
+    gap_by_hand(dt$weight), upper, mean_of(systems_by_hand, "low"))
 )

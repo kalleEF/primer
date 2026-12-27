@@ -127,8 +127,9 @@ jackknife <- function(calculate) {
 uncertainty <- jackknife(estimates)
 uncertainty
 
-# With the cut-offs of all people as known values, as in the practice. All intervals in the texts of
-# the practice come from this table.
+# With the cut-offs of all people as known values, as in the practice. The intervals in the texts of
+# the practice come from this table, with one exception: the interval with cut-offs that are
+# calculated anew comes from `uncertainty`.
 everyone <- rep(TRUE, nrow(risk))
 shared_points <- points(adults$sample_weight, everyone)
 own_points <- ifelse(women, points(adults$sample_weight, women),
@@ -138,6 +139,23 @@ own_points <- ifelse(women, points(adults$sample_weight, women),
 clinical_points <- rowSums(t(t(risk) >= limits))
 strict_points <- rowSums(t(t(risk) >= c(10, 100, limits[3:5])))
 mean_strict <- mean_of(strict_points, adults$sample_weight, everyone)
+
+# The same two limits together with 5.7 per cent for HbA1c, as in the Scottish study
+scottish_points <- rowSums(t(t(risk) >= c(10, 100, limits[3:4], 5.7)))
+
+# Mean z-score, with mean and standard deviation of all people as known values
+centre <- colSums(risk * adults$sample_weight) / sum(adults$sample_weight)
+spread <- sqrt(colSums(t(t(risk) - centre)^2 * adults$sample_weight) / sum(adults$sample_weight))
+z_known <- rowMeans(t((t(risk) - centre) / spread))
+
+# One column with 0 and 1 for each biomarker, for the question which of them carry the gap
+first_beyond <- sapply(markers, function(marker) {
+  sorted <- order(risk[, marker])
+  reached <- cumsum(adults$sample_weight[sorted]) / sum(adults$sample_weight)
+  risk[sorted[which(reached > 0.75)[1]], marker]
+})
+beyond <- t(t(risk) >= first_beyond) * 1
+middle <- known & income == 2
 
 # The gap between low and high incomes with the ages of the population, and the other differences
 known_cutoffs <- function(weight) {
@@ -151,11 +169,21 @@ known_cutoffs <- function(weight) {
   # A function for each comparison of two groups
   between <- function(x, w, one, two) mean_of(x, w, one) - mean_of(x, w, two)
 
+  # The gap in the share of people beyond the cut-off, one number per biomarker
+  single <- sapply(markers, function(marker) between(beyond[, marker], weight, low, high))
+  names(single) <- paste0("gap_", markers)
+
   # Mean of low and of high incomes, and low minus high incomes
   c(low = mean_of(shared_points, weight, low),
     high = mean_of(shared_points, weight, high),
     gap = between(shared_points, weight, low, high),
+    low_same_age = mean_of(shared_points, standard, low),
+    high_same_age = mean_of(shared_points, standard, high),
     gap_same_age = between(shared_points, standard, low, high),
+    # z-scores, and the single biomarkers
+    gap_z = between(z_known, weight, low, high),
+    single,
+    hba1c_middle_low = between(beyond[, "hba1c"], weight, middle, low),
     # Women minus men with both kinds of cut-offs, then low minus high incomes with own cut-offs
     sexes_shared = between(shared_points, weight, women, !women),
     sexes_own = between(own_points, weight, women, !women),
@@ -163,10 +191,16 @@ known_cutoffs <- function(weight) {
     # The income gap among women and among men, with shared cut-offs
     incomes_women = between(shared_points, weight, low & women, high & women),
     incomes_men = between(shared_points, weight, low & !women, high & !women),
-    # Clinical limits: the gap, also at the same ages, and the stricter limits of the last task
+    # Clinical limits: mean of all and gap, also at the same ages, then the same with the stricter
+    # limits of the last task and with all Scottish limits
+    mean_clinical = mean_of(clinical_points, weight, everyone),
     gap_clinical = between(clinical_points, weight, low, high),
     clinical_same_age = between(clinical_points, standard, low, high),
-    gap_strict = between(strict_points, weight, low, high))
+    # Stricter limits for two biomarkers, then all limits of the Scottish study
+    mean_strict = mean_of(strict_points, weight, everyone),
+    gap_strict = between(strict_points, weight, low, high),
+    mean_scottish = mean_of(scottish_points, weight, everyone),
+    gap_scottish = between(scottish_points, weight, low, high))
 }
 as_in_practice <- jackknife(known_cutoffs)
 as_in_practice

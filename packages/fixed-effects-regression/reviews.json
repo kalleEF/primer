@@ -3,29 +3,29 @@
     {
       "id": "learner",
       "independent": true,
-      "completed": "2026-12-26",
-      "content": "87a57ee5e920dd6ed7cd5bec75452447dfa6aa178633d49717aa61fc24c9a95b",
-      "approach": "Worked in the learner's order: goals and prerequisites, explainer with its 4 check questions, the toy example played in headless Chrome (4 predictions, all right; challenges read), the case with its 4 checks, all 16 quiz questions answered before the key (all 13 choice and number answers agreed), the 5 practice tasks solved in R before reading solutions and hints, then every practice chunk, the own-data script and the sheet's R lines run without error, and the sheet read. Only then read the changes and earlier ratings.",
-      "verdict": "A strong package: the three towns carry explainer, figure and quiz, and every number I recalculated or reran agreed with the text. I do not approve it for one reason: the cheat sheet tells the reader to add a jackknife with few units, then sends them to another script for it and never says what it is or how few is few. That is a short repair; the other findings concern dense places and length.",
-      "approved": false
+      "completed": "2026-12-27",
+      "content": "4e7728b25842c8838f2134b8183cef00124f58d483f2e80a579f4b0aebe78c5c",
+      "approach": "Second look: read changes.diff and each changed passage in place. Ran all practice chunks with the solutions, the sheet's R block through sheet_test.R (3 quantities agreed) and the own-data script in a copy; all ran without error. Refitted the three towns with lme(). Played experiment 1 of the toy in Chrome from a local copy. Searched quiz, tutor notes and tasks for places the changes should reach. Decided all 11 earlier findings. No web page was opened by my tools.",
+      "verdict": "All 11 earlier findings are solved, answered convincingly or decided by the user, and the weakest point, the sheet's jackknife, can now be run from the page. All code runs and the new numbers match the output. Five small points of clarity remain, none of which blocks a goal, so I approve the package.",
+      "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
-      "completed": "2026-12-26",
-      "content": "87a57ee5e920dd6ed7cd5bec75452447dfa6aa178633d49717aa61fc24c9a95b",
-      "approach": "Short review of the changes. I read changes.diff and every changed passage in the package, ran the Europe solution and the whole second_route.R in a copy, reproduced the 3 new checks and 5 new slips, recalculated the numbers of the model answer and the explanation, loaded europe.csv (297 rows, 27 countries) and searched toy, case, quiz and tutor.md for places that the changes should have reached. There were no earlier findings. Ratings were kept or their reasons updated; no page was opened.",
-      "verdict": "The new Europe task is a sound piece of independent work: the code runs, the expected values and slips are right, and it shows why year effects matter. I found no serious problem and approve the current version. Four minor points remain: a skip note that asks for too little, an unclear model answer, a comparison of effect sizes that can mislead, and two different places for the break.",
+      "completed": "2026-12-27",
+      "content": "4e7728b25842c8838f2134b8183cef00124f58d483f2e80a579f4b0aebe78c5c",
+      "approach": "Second look at the new version: read the brief and the whole diff, read the changed passages of the ten files in place, decided on the four earlier findings (F191 to F194), and ran in a copy the worked steps with the solutions, a run without the optional section, the own-data script, the R lines of the sheet with their test, and one experiment of the toy in a browser without network. Recalculated the three-town slopes and the Europe numbers before comparing them with the text.",
+      "verdict": "All four earlier findings are solved, the changed code runs and gives the numbers in the text, and no serious problem appears. Two new minor points concern wording in the explainer: why only the comparison within towns is certain, and a limit of the jackknife that holds for yes/no policies only. I approve the package.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
-      "completed": "2026-12-26",
-      "content": "87a57ee5e920dd6ed7cd5bec75452447dfa6aa178633d49717aa61fc24c9a95b",
-      "approach": "I read changes.diff and every changed passage in its place, with the text around it. In a copy, I ran the practice with all solutions (15 chunks), the script for own data and the second route in empty sessions, and evaluated the nine checks of tasks.json. I recalculated about 20 numbers of the European task with my own code, among them the four slopes, both kinds of standard errors, the shares of the countries and a jackknife. I compared 135 unemployment rates, 27 averages over ten years and 54 death rates of europe.csv with tables that others have published, and opened both descriptions and the terms of use of Eurostat. Then I looked for other places in the quiz, the sheet, the case and the briefing that the change should have reached.",
-      "verdict": "The new version is right and can be used. The European task is well chosen: three slopes with two signs, an interval that includes zero, one dominant country, and an answer that claims no more than this. All numbers and the data file hold up against my own calculation and against independent tables. Two small points are left: the learner cannot find the numbers on Greece with the steps of the task, and the licence line of the European file names the wrong basis.",
-      "approved": true
+      "completed": "2026-12-27",
+      "content": "4e7728b25842c8838f2134b8183cef00124f58d483f2e80a579f4b0aebe78c5c",
+      "approach": "I read changes.diff and the changed passages of all ten files in their place, and decided on the two earlier findings. I ran the 15 steps of the practice with the five solutions, once with and once without the new optional section, the second route, the script for own data in 14 settings, and the lines of the sheet with their test and on 17 other tables. I recalculated the changed numbers with code of my own that subtracts the means by hand. For the changed sentence on the jackknife, I simulated 19 designs with 4,000 studies each, two of them with the real beer tax and the real unemployment of the package. For the new sentence on random effects, I fitted the model to the three towns with a little scatter. I compared the scale of health with the article by Tøge in sources/. No web page was open to me, and WebSearch showed titles and addresses without passages.",
+      "verdict": "I do not approve this version yet, although no finding is serious and both earlier findings are settled. One changed sentence of the explainer is wrong in its general form: the jackknife does not fail because nearly all units change their exposure, and the practice itself relies on it with 48 of 48 states. Two new sentences of the practice have no source, and one of them, that nobody has printed the answer for Europe, does not hold for the question. Each of the two repairs takes a line, and the other findings are small. For the reviewer of teaching: the explanation of the European task names Greece and the slope without it before the next question sends the learner to look for them.",
+      "approved": false
     }
   ],
   "ratings": [
@@ -33,19 +33,19 @@
       "artifact": "explainer",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The three-town table, the pooled weights (54/64 and 10/64) and the two-way calculation can all be followed and recalculated; the figure labels both panels. Two places needed a second reading: the one-slope sentence on random effects, which has no number, and the closing clause of the jackknife rule."
+      "reason": "The towns, the pooled weights, the two-way table and now the three slopes with the within-between equation can be followed and recalculated. Two places still need thought: why random effects give −2 when both sets of points lie on a line, and whether 'nearly all change' concerns an exposure with any values."
     },
     {
       "artifact": "toy",
       "criterion": "clarity",
-      "rating": 3,
-      "reason": "Both panels have axes and units, a note explains covered points, and the table says what each slope is (seen in Chrome). The legend for old and new state uses open and filled squares, although the square is also the sign of town B."
+      "rating": 4,
+      "reason": "Axes, units, slopes and the meaning of each row are clear (seen in Chrome), and the legend for old and new state now uses dotted and solid lines, so the square means town B only."
     },
     {
       "artifact": "case",
       "criterion": "clarity",
-      "rating": 3,
-      "reason": "Both studies name data, scale of the Finnish outcome and uncertainty, and the interval is worked out. The second row label of the Finnish table, the sentence on what an illness 'cannot hide' and 'the outcome is scaled' took me two readings, and Tøge's health scale is not described."
+      "rating": 4,
+      "reason": "Both studies state data, scale and uncertainty. The second row label, the direction of the bias by illness and the use of standard deviations within people are now said in words that I understood at once."
     },
     {
       "artifact": "quiz",
@@ -57,19 +57,19 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Code and comments run from top to bottom and printed values match the text. In 'Who changes?' the weights of 22, 32 and 45 per cent come from no code and the difference of -0.27 is not printed, and the Europe explanation cites a US slope that no step produces."
+      "reason": "All chunks with solutions and the own-data script ran and agree with the text; the difference of −0.27 is now printed and the own-data script has five labelled parts. 'The method in short' is loose in its third step, and the jackknife rule keeps the wording that was hard to read."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
-      "rating": 2,
-      "reason": "Model, interval and typical change in 'In R' run as given. The jackknife that the sheet recommends for few units is neither explained nor given: the last line points to a script in the practice, and 'few' has no number. The formula also lacks the confounders that code and model text include."
+      "rating": 3,
+      "reason": "Formula with the confounder, code and reading match, and the jackknife can now be run from the page; the block ran as given. It recommends the jackknife without saying when it misleads, and the comment explains its output only briefly."
     },
     {
       "artifact": "explainer",
       "criterion": "level",
       "rating": 3,
-      "reason": "It starts from a regression line and adds one idea per section, with algebra and disputes in closed boxes and checkable skip notes. After the first skip, one later sentence still refers to the hidden table's sum of squares, but it can be followed."
+      "reason": "One idea per section with algebra and disputes in closed boxes, and a skip note on every section before the last that names what to know. The sum that a later sentence uses is now given where it is used."
     },
     {
       "artifact": "toy",
@@ -93,7 +93,7 @@
       "artifact": "practice",
       "criterion": "level",
       "rating": 3,
-      "reason": "The first steps repeat the three towns logic by hand before feols, and blanks grow to a task without a template. 'Who changes?' is a marked step up, with inflation reasoning, two groups, a t test and split models at once."
+      "reason": "A short method section now serves a start at the practice, and the comparison of the two groups is optional. 'Who changes?' still brings residuals, shares of squares and inflation at once."
     },
     {
       "artifact": "explainer",
@@ -123,19 +123,19 @@
       "artifact": "practice",
       "criterion": "engagement",
       "rating": 3,
-      "reason": "The sign turns twice, once for beer tax and once for Europe, after a prediction, and the own-data script leads to the learner's work. The main example is from the United States in the 1980s."
+      "reason": "The sign turns twice after a prediction, the Europe task now ends with the question which country carries the slope, and the own-data script leads to the learner's work. The main example is from the United States, with the reason stated."
     },
     {
       "artifact": "package",
       "criterion": "pace",
       "rating": 3,
-      "reason": "My estimates are 25, 16, 14, 22 and 70 minutes against stated 27, 21, 15, 20 and 65, all within a third. The sum of about 147 minutes is well above the target of 90."
+      "reason": "The minutes stated are honest within a third in my first-round estimates, and the sum stays well above 90. The user has decided that more time is fine, and optional parts are now marked, so the rating stays."
     },
     {
       "artifact": "explainer",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "The council's question in #question needs an answer before any method appears, and #lanes returns to it. The three towns carry the steps from the concrete to the abstract: two comparisons in one table, the within estimate by hand, then the model, the weights 54/64 and 10/64, and the year effects. The calculation with both sets of means, which was missing, now stands in an optional box, and I recalculated it (−8 / 4 = −2). The first question in #reading now says that town A counts as soon as year effects are in the model. The four checks grow harder, and each follows a worked case. The reason why the lanes get the blame for the e-bikes is back, and #choose says that random effects give another slope than the simple regression, with the three slopes in a box. Both new skip notes are placed well, though the one at #choose asks for too little. Missing for a 4: #choose asks for a choice in three studies before it has shown one choice with its reasons."
+      "reason": "The council's question in #question needs an answer before any method appears, and #lanes returns to it. The three towns carry the steps from the concrete to the abstract: two comparisons in one table, the within estimate by hand, then the model, the weights 54/64 and 10/64, and the year effects. The calculation with both sets of means, which was missing, now stands in an optional box, and I recalculated it (−8 / 4 = −2). The first question in #reading now says that town A counts as soon as year effects are in the model. The four checks grow harder, and each follows a worked case. The reason why the lanes get the blame for the e-bikes is back, and #choose now shows with the same three towns how random effects and the simple regression treat the two comparisons differently. Skip notes now stand at every section, ask for what the section teaches, and the one at #choose asks for all three models and the Hausman test. Missing for a 4: #choose asks for a choice in three studies before it has shown one choice with its reasons."
     },
     {
       "artifact": "toy",
@@ -159,13 +159,13 @@
       "artifact": "practice",
       "criterion": "didactic_quality",
       "rating": 3,
-      "reason": "A policy question, a recall of the three steps from memory and a prediction come first. The path leads from the simple regression to the deviations by hand, the same with feols(), and year effects. The learner now writes the first lines directly afterwards, after seven steps in place of nine. Support falls as it should: blanks in the first two tasks, a choice of variables in the third, empty chunks with comments in the fourth and in the new Europe task, which I ran and which asks for all three models without a template. It shows the sign turning with year effects in European data. The 30 equal cuts of the tax are now a question to the learner. I ran everything in the new order, and the texts match the output. The three comparisons now stand in one unit and with their intervals. Missing for a 4: the weights of 22, 32 and 45 per cent are stated, and no step shows how they are calculated."
+      "reason": "A policy question, a recall of the three steps from memory and a prediction come first. The path leads from the simple regression to the deviations by hand, the same with feols(), and year effects. The learner now writes the first lines directly afterwards, after seven steps in place of nine. Support falls as it should: blanks in the first two tasks, a choice of variables in the third, empty chunks with comments in the fourth and in the new Europe task, which I ran and which asks for all three models without a template. It shows the sign turning with year effects in European data. The 30 equal cuts of the tax are now a question to the learner. I ran everything in the new order, and the texts match the output. The three comparisons now stand in one unit and with their intervals. A short statement of the method now lets a learner start here, the split into two groups is marked as optional, and the calculation runs without it. Missing for a 4: the closing doubt on Greece is met only in the written check, without a step in which the learner looks at the country first and reads it."
     },
     {
       "artifact": "explainer",
       "criterion": "teaching_practice",
       "rating": 3,
-      "reason": "Prior knowledge is used at once, with a simple regression that has a surprising sign. Examples contrast: between and within in one table, hills that matter as before and hills that matter less, an accident and poverty in childhood. The table in #removed answers typical misunderstandings with a reason, the conditions carry the names that papers use, and the rule on what belongs in the model now says why a consequence of the exposure stays out. Figure and text complement each other, and what is optional stands in three closed boxes. The three slopes that set random effects apart from the simple regression are back in one of them. Missing for a 4: every other idea has a calculation with small numbers, and random effects have none."
+      "reason": "Prior knowledge is used at once, with a simple regression that has a surprising sign. Examples contrast: between and within in one table, hills that matter as before and hills that matter less, an accident and poverty in childhood. The table in #removed answers typical misunderstandings with a reason, the conditions carry the names that papers use, and the rule on what belongs in the model now says why a consequence of the exposure stays out. Figure and text complement each other, and what is optional stands in three closed boxes. Random effects are now explained on the three towns, where they would give -2. Missing for a 4: the step from the two comparisons to the weighting of random effects is stated in words only, and every other idea has a calculation."
     },
     {
       "artifact": "toy",
@@ -195,13 +195,13 @@
       "artifact": "explainer",
       "criterion": "coherence",
       "rating": 4,
-      "reason": "One thread leads from the council to the sentence for a methods section, and terms stay the same (within, between, typical change, both sets). The new table with both sets of means uses the numbers of the e-bikes, and the question who changes now fits the shares that practice and script calculate. The jackknife is described in the same way here, in the practice and in the briefing. #choose now says that random effects average the two comparisons in another way than the simple regression, and the three slopes in the box equal the output of the practice. The last seam is closed: the question to the council from the beginning is asked again at the end. Nine numbers from three towns carry every idea from this question to the sentence for a methods section, and I would show this to colleagues as a model."
+      "reason": "One thread leads from the council to the sentence for a methods section, and terms stay the same (within, between, typical change, both sets). The new table with both sets of means uses the numbers of the e-bikes, and the question who changes now fits the shares that practice and script calculate. The jackknife is described in the same way here, in the practice and in the briefing. #choose now says that random effects average the two comparisons in another way than the simple regression, with the slopes 1.33, -2 and 0.81 of the same three towns. The last seam is closed: the question to the council from the beginning is asked again at the end. Nine numbers from three towns carry every idea from this question to the sentence for a methods section, and I would show this to colleagues as a model."
     },
     {
       "artifact": "toy",
       "criterion": "coherence",
-      "rating": 3,
-      "reason": "Start values, slopes and names equal the explainer, model and R script have not changed since an earlier review compared the values of all nine settings, and the results that tutor.md promises for its tasks appear on the screen. The note on covered points gives its reason only where it is true. The introduction puts the break after the toy example, while the open points now put it before the quiz, after the real-world example. The new names of the comparison, 'The old cars' and 'Without the campaign', fit the texts of their experiments, and every slope in the four explanations stands in the table (compared). What keeps this from a 4 is small: the right side is called 'Compared with the mean of each town' in the figure of the explainer and 'Without the mean of the town' here."
+      "rating": 4,
+      "reason": "Start values, slopes and names equal the explainer, the model and R script are unchanged, and the results that tutor.md promises appear on the screen. The note on covered points gives its reason only where it is true. The advice on a break that contradicted the open points is gone, so the practice and the open points now name one place. The new line keys match the figure, with the same names in the figure, the key and the table. I would show this fit between toy and explainer to colleagues as a model."
     },
     {
       "artifact": "case",
@@ -219,13 +219,13 @@
       "artifact": "practice",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "The step `two-groups` compares the 18 states that raised the tax on paper with the 30 others (difference in differences −0.27), as the explainer, Q7 and tutor.md teach it, and then looks within each group (−1.10 and 0.27). The report, the open point and the briefing say the same, and my exact split gives the same three comparisons with 22, 32 and 45 per cent of the weight. Expected values and intervals agree with my run in the new order. Unit, intervals and the two exceptions among the 30 states now fit together as well. The last sentence and the comment in the script are corrected, and no contradiction is left. The new Europe task keeps the terms and the order of the models, its values agree with my run, and tutor.md and the open point say the same. Missing for a 4: the weights of the three comparisons appear without a step that prepares them."
+      "reason": "The step `two-groups` compares the 18 states that raised the tax on paper with the 30 others (difference in differences −0.27), as the explainer, Q7 and tutor.md teach it, and then looks within each group (−1.10 and 0.27). The report, the open point and the briefing say the same, and tutor.md gives the weights with the remark that the practice does not show the decomposition. Expected values and intervals agree with my run in the new order. Unit, intervals and the two exceptions among the 30 states now fit together as well. The last sentence and the comment in the script are corrected, and no contradiction is left. The new Europe task keeps the terms and the order of the models, its values agree with my run, and tutor.md and the open point say the same. Missing for a 4: the jackknife is said to fail if very few units change their exposure, or very few do not, which fits a yes/no policy, while the practice applies it to a tax that changes in every state."
     },
     {
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Model and symbols are those of #model and #years. The sentences keep the conditions of the explainer: the influence has to stay the same (#removed), strict exogeneity has three parts, and random effects with one slope need equal slopes within and between units, as in the randomised trial of Q9. The advice on the jackknife names both reasons of the explainer, few units and units that dominate, and the last comment says where its loop stands. The word `typical` means the change of the exposure, as in the second task, and the lines give the reported difference with its interval. With the three towns of the explainer, they give the slope of -2 and a typical change of 0.7 km, the numbers printed there, and with Q7 the whole step of -5. I looked for something untaught and found nothing. Missing for a 4: the text for a paper fits an exposure in amounts only, although the section itself asks for the whole step if the exposure is yes or no."
+      "reason": "Model and symbols are those of #model and #years. The sentences keep the conditions of the explainer: the influence has to stay the same (#removed), strict exogeneity has three parts, and random effects with one slope need equal slopes within and between units, as in the randomised trial of Q9. The advice on the jackknife names both reasons of the explainer, few units and units that dominate, and the lines now include the loop itself, which I ran. The word `typical` means the change of the exposure, as in the second task, and the lines give the reported difference with its interval. With the three towns of the explainer, they give the slope of -2 and a typical change of 0.7 km, the numbers printed there, and with Q7 the whole step of -5. I looked for something untaught and found nothing. Missing for a 4: the text for a paper fits an exposure in amounts only, although the section itself asks for the whole step if the exposure is yes or no."
     },
     {
       "artifact": "explainer",
@@ -302,86 +302,86 @@
     {
       "artifact": "explainer",
       "criterion": "correctness",
-      "rating": 4,
-      "reason": "Only two skip notes are new, and both describe their sections correctly: a slope of −2 from three towns after subtracting the means, and the average behind random effects with the two slopes of the within-between model. The point of the check on town D, that units without a change add nothing, returns in question 12. All other numbers and statements were checked in the earlier rounds and have not changed."
+      "rating": 3,
+      "reason": "The new numbers are right: the weights 54/64 and 10/64 give 0.81, C holds 8 of 10 squared deviations, the within-between model has the slopes −2 and 1.33, and random effects give −2.00 for the towns when a little scatter is added. One changed sentence is wrong in its general form. The jackknife is said to fail if nearly all units change their exposure. In my simulations, its interval held the truth in 94 to 95 per cent of the studies when 14 or 16 of 16 regions change by different amounts, and in 88 per cent when a policy starts in 14 of them in the same year and the model has year effects. The other passages were checked in the earlier rounds."
     },
     {
       "artifact": "toy",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The calculations have not changed: the page and toy.R agree with the 45 reference values, and 223 shown values in 25 states agree with my own model. The two new names are right for their states: the cars stay the old ones where nothing changes over the years, and the towns without a campaign build the same lanes. The names stay when only the right side changes, and a changed number is called 'Your setting'. The numbers in the four explanations (2.22 and 3.00, −3.20 and −2.00, −3.00, −0.91, −0.50 and 0.68) agree with what the page shows."
+      "reason": "The calculations have not changed. In the earlier rounds, the page and toy.R agreed with the 45 reference values, and 223 shown values in 25 states with an independent model. The two lines next to the names of the states now match the figure, solid for the current state and dotted for the comparison, so a learner reads the right slope from the right line. The hint on splitting the session is gone and leaves nothing open."
     },
     {
       "artifact": "case",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The changed sentences are right: 27 countries lie near the lower end of 20 to 50, and the two studies differ in results, years, countries and in the people they left out. The intervals (-0.025 to 0.089 and -0.068 to -0.028) and all other numbers are unchanged and were compared with both articles before."
+      "reason": "The changed sentences are right. The second row is a further change of the people in the first row (−0.097 + 0.028 in years of unemployment), the scale of the European study goes from 1 for very bad to 5 for very good, and an illness that costs health and the job makes a loss appear, so it cannot explain why the Finnish study found none. 0.048 / 0.43 is 0.11. The other numbers have not changed and were compared with both articles in the earlier rounds."
     },
     {
       "artifact": "quiz",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "Only Q5 has changed. Its new wording asks the same, and the explanation doubles slope and interval correctly: 2 x 1.5 = 3 mm Hg, from 0.8 to 5.2. Rubric and model answer fit. The other questions, keys and slips were checked in the last rounds and have not changed."
+      "reason": "The quiz has not changed in this version, and no change elsewhere contradicts it: Q9 and Q15 describe random effects and the within-between model as the new text of the explainer does. In the earlier rounds, keys, slips and explanations were found right, among them the doubled slope and interval of Q5 (3 mm Hg, from 0.8 to 5.2)."
     },
     {
       "artifact": "practice",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "All steps, the five solutions and the script for own data ran in empty sessions, and the nine checks return their expected values. The European numbers agree with my own code: slopes of 0.10, 0.04 and −0.07, an interval from −0.16 to 0.02, a typical change of 2.1 points, 23 per cent for Greece, −0.03 without it, averages of 8.2 and 5.3, and −0.97 per 100,000 in the US data. The part on the beer tax has not changed and was right in the last round."
+      "reason": "All 15 steps, the five solutions, the second route and the script for own data ran in empty sessions with the printed values, and the nine checks return what they expect. The changed numbers are right: −0.27 (−0.54 to 0.00) between the two groups of states, 53 per cent of the squares in three states, a slope that shrinks by 28 per cent with unemployment and income, and for Europe 23 per cent for Greece and −0.03 without it. The steps also run without the optional section, as its note promises."
     },
     {
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The changed sentences are right. If chance decides about the exposure, it has nothing to do with the characteristics of the units, so the slopes within and between units estimate the same effect, which is what random effects with one slope need. The intercept of a unit takes out constant characteristics as long as their influence stays the same, as the note of C2 says. The advice on the jackknife fits my simulation of the last round: with three of 200 units that change, clustered intervals contained the truth in 77 per cent of the studies and those of the jackknife in 87. Formula, lines, conditions and the text for a paper have not changed."
+      "reason": "The new lines are right. On the data of the practice they give −0.028 (−0.062 to 0.006) for the typical change, and −0.068 to 0.012 with the jackknife. The formula of the jackknife, (n − 1)/n times the sum of the squared differences with n − 1 degrees of freedom, agrees with models with indicator variables on this and three other tables. The formula at the top now holds the confounder, and the sentence on subtracting the means applies to all variables and to models without year effects: both are right."
     },
     {
       "artifact": "package",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "The note on the learner, the scope and the open points fit the new version. The two new open points are right as far as I could check them: 27 countries, 23 per cent for Greece, one decimal, and minutes that nobody has measured. The practice has 65 minutes in both places, and the two suggestions for a break fit the order of the steps. The new entry of the briefing names the right reason for the turn of the sign and the different units of both data sets."
+      "reason": "The entry on the 18 and the 30 states is right: my own decomposition gives 22, 32 and 45 per cent of the weight and slopes of −1.80, −1.10 and 0.27, and their weighted average is −0.64. Goals, prerequisites and scope have not changed. The open points on Greece (23 per cent), on 48 and 27 units and on the places for a break fit the changed practice and the toy example without its hint."
     },
     {
       "artifact": "explainer",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The sentence on the Hausman test now contains both parts of C19, that it examines whether the slopes differ and that it cannot choose the model, and S3 says both (pp. 1057, 1062 and 1070). C4, C5 and C10 stand at reworded sentences with the same content. Every linked statement says what its source says at the stated place. S8 is a discussion paper, and its entry in the list of sources says that an article followed, which repeats both points."
+      "reason": "The links stand at statements that carry them: C47 says that random effects give the more precise slope more weight, C23 names the two variables of the within-between model, and C55 names both cases in which the jackknife can mislead. Its wording speaks of clusters that change their exposure; that the second case needs a policy with one start is the finding on correctness. The box on the dispute has lost the slopes of the practice, which carried no link. The other links were compared with their sources in the earlier rounds."
     },
     {
       "artifact": "toy",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The general sentences of the example have not changed. They repeat statements whose sources I opened in the last round: what is constant in a unit goes (C2), what is common to all units goes (C11), what moves along with the exposure stays (C7), and random errors pull the slope within units towards 0 more strongly (C9). Each stands next to a calculation that shows it. The numbers are called a small world with a known truth and claim nothing about real towns."
+      "reason": "The general sentences of the example have not changed. They repeat statements whose sources were opened in the earlier rounds: what is constant in a unit goes (C2), what is common to all units goes (C11), what moves along with the exposure stays (C7), and random errors pull the slope within units towards 0 more strongly (C9). Each stands next to a calculation that shows it. The numbers are called a small world with a known truth and claim nothing about real towns."
     },
     {
       "artifact": "case",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The changed sentences claim no more than what stands behind them: the doubt about the Finnish errors follows from C51 and C14, the one about the European interval from C15, and the comparison of the two studies names only differences that both articles show. C50 and the values from the tables have not changed."
+      "reason": "The new half-sentence on the scale agrees with the section on health in the article by Tøge, which I read in sources/, and with C28. The new name of the second row agrees with C25 and C26. The sentence on illness and the Finnish result follows from the direction of the bias and claims nothing about the study. C50 and the values from the tables have not changed."
     },
     {
       "artifact": "quiz",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "The changed questions rest on statements whose sources I opened: C2 and C5 for Q3, C13 for Q4 and for the new part of Q5, C9 for Q14. The wrong option in Q14 now is an error of the kind that S4 describes in section 3.3, the same for a person in every year. The links fit, and Q5 has gained C13. The other questions have not changed."
+      "reason": "The questions and their links have not changed in this version, and the statements behind them have not changed either. In the earlier rounds, the sources were opened and agreed: C2 and C5 for Q3, C13 for Q4 and Q5, C9 for Q14. Nothing in the changed parts of the package speaks against a key."
     },
     {
       "artifact": "practice",
       "criterion": "evidence",
-      "rating": 4,
-      "reason": "C56 says what both descriptions of Eurostat say: ages 15 to 74, per cent of the labour force, deaths within 30 days. The file agrees with independent tables: 133 of 135 unemployment rates exactly, all 27 averages over ten years, and 47 of 54 death rates up to rounding, with differences only where numbers were revised later. That the interval is a little too narrow with 27 countries follows from C15 and from my jackknife. C40 to C45, C53 and C55 have not changed."
+      "rating": 3,
+      "reason": "The statements with a link are unchanged. The earlier rounds compared them with their sources, and the file for Europe with independent tables. What is missing for a 4: two new sentences have no statement and no source behind them. The first paragraph says that nobody has printed the answer for Europe, although the search shows published texts on this question. The answer on Greece says as a fact that people and goods travel less in a crisis, so that fewer accidents happen; the last version said 'if'."
     },
     {
       "artifact": "sheet",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "All 19 linked passages say what their statement says. The one on the jackknife is linked to C15, which names few clusters and a few that dominate, and to C55, which recommends the jackknife for few or unequal clusters. The fixed number, which C15 does not trust, is gone. C16 carries the condition of random effects, and the example of a trial stands behind the link. The other links have not changed, and I found no error in them in the last round."
+      "reason": "The links that moved fit their new places: C3 stands behind the sentence on subtracting the means, C15 behind the limits of 20 to 50 units, which it names with the remark that newer work trusts no fixed number, and C55 behind the advice to add a jackknife. The other linked passages have not changed, and the earlier rounds found that all of them say what their statement says."
     },
     {
       "artifact": "explainer",
       "criterion": "method_rigour",
-      "rating": 4,
-      "reason": "Conditions stand where they matter: strict exogeneity in three parts, common trends and a constant effect for the model with both sets, a limit of its own for exposures in amounts, clusters that dominate, and the jackknife with both cases in which it fails, few units that change and few that do not. The text says for each model which towns carry the result, and the advice to the council depends on what else changed."
+      "rating": 3,
+      "reason": "Conditions stand where they matter: strict exogeneity in three parts, common trends and a constant effect with both sets, a limit of its own for exposures in amounts, and which towns carry the result in which model. The new comparison with 0.81 shows well how random effects differ from the simple regression. For a 4, the text would say why the comparison between the towns is not certain although its three points lie on a line as well, and it would explain the two symbols of the new formula."
     },
     {
       "artifact": "toy",
@@ -393,49 +393,49 @@
       "artifact": "case",
       "criterion": "method_rigour",
       "rating": 4,
-      "reason": "Both intervals now carry their doubt in the right strength: the Finnish one is probably too narrow if the errors ignore several years of a person, and the European one may be, with 27 blocks. The sentence that treated a gap of 0.004 points as a contradiction is gone. The direction of the remaining bias is argued, a null result is not read as proof of no harm, and the advice to the ministry is marked as a judgement."
+      "reason": "The text now gives the reason for scaling the outcome here and the exposure in the explainer: a yes/no exposure has a whole step that is realistic. The direction of the bias from illness is argued for both studies, once as a reason to leave people out and once as a reason why the Finnish result cannot come from it. Both intervals carry their doubt in the right strength, an interval that includes zero is not read as proof of no harm, and the advice to the ministry is marked as a judgement."
     },
     {
       "artifact": "quiz",
       "criterion": "method_rigour",
       "rating": 3,
-      "reason": "Conditions stand where they matter: Q3 separates the sign from the effect, Q5 asks for a typical change and now shows how the interval changes with it, Q7 names the trend, Q10 and Q14 give the case in which the rule fails. For a 4, the explanation of Q5 would add that employees with high blood pressure may be taken off night shifts, so that the outcome drives the exposure."
+      "reason": "Unchanged: Q3 separates the sign from the effect, Q5 asks for a typical change and shows how the interval changes with it, Q7 names the trend, and Q10 and Q14 give the case in which the rule fails. For a 4, the explanation of Q5 would add that employees with high blood pressure may be taken off night shifts, so that the outcome drives the exposure."
     },
     {
       "artifact": "practice",
       "criterion": "method_rigour",
       "rating": 3,
-      "reason": "The three comparisons behind the beer tax stand in one unit, each with an interval and a weight. The European task adds a second case with the same care: 27 countries, one country that dominates, and a sentence on what else a crisis changes. For a 4, lines of code would show where the weights of 22, 32 and 45 per cent come from, and how the learner finds the share of Greece and the slope without it."
+      "reason": "Both gaps of the last round are closed: the solution prints the share of Greece and the slope without it, and the weights of the three comparisons have left the text. The report on the beer tax now names the doubts that a learner can see in the results, three states with more than half of the information and a slope that shrinks with the economy. For a 4, the short recipe at the start would say what is multiplied and squared in step 3, and the −0.64 would be called a weighted average."
     },
     {
       "artifact": "toy",
       "criterion": "code_transparency",
       "rating": 4,
-      "reason": "The change adds one rule to the style sheet with a comment that gives its reason, and it replaces two words in the description of the experiments. toy.R runs from top to bottom in an empty session with data.table alone, explains every step and constant, and returns the values of reference.json. In the page, one short function changes one side and another both sides, each with a comment that says when a name changes. The page loads nothing from outside."
+      "reason": "The change replaces the look of two small signs, with a comment that gives the reason: squares are the points of town B. The rest is as before: toy.R runs from top to bottom with data.table alone, explains every step and constant, and returned the values of reference.json in the earlier rounds. The page loads nothing from outside."
     },
     {
       "artifact": "practice",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The new solution explains each of the three models in one line, and the empty task names the objects and the comparison that each one makes. All scripts run from top to bottom with data.table and base R. For a 4, the line for the smallest and the largest slope in the script for own data would leave out a missing slope, since it shows NA in place of the largest one then."
+      "reason": "The script for own data now has five parts whose headings say what to change and what to leave, and it prints the lowest and highest value of each column, which made the codes −1 and 999 in my table visible at once. The new lines of the solution name their two steps, and the comparison of two means prints the difference with its interval and says which group is subtracted. For a 4, the line for the smallest and the largest slope would leave out a missing one: with a policy in 15 of 16 regions, it still shows NA as the largest."
     },
     {
       "artifact": "sheet",
       "criterion": "code_transparency",
-      "rating": 4,
-      "reason": "The lines have not changed. The first comment asks for complete rows and names the five columns, the next explain the bar, the clusters and the typical change with its exception for an exposure of 0 and 1. The new last comment leads to the loop for the jackknife, so the advice in the list of mistakes can be followed. I read this loop: it uses the same names, handles units without which nothing is left to compare, and explains each step."
+      "rating": 3,
+      "reason": "The lines now contain the jackknife itself, short and with a comment on when to use it, so nobody has to look for the loop in the practice. They run from top to bottom and give the right results for units as words, numbers or factors. For a 4, the first comment would still say that dt is a data.table, as it did before: with a data.frame, the lines stop at the jackknife."
     },
     {
       "artifact": "package",
       "criterion": "depth",
       "rating": 4,
-      "reason": "The learner calculates the estimate by hand with one set of means and with both, takes the simple slope apart into 54 parts of 1.33 and 10 parts of −2, and finds three comparisons behind one real slope. The new task asks for the same reasoning without a template and with European data: three models, two signs, an interval that includes zero, and one country with a quarter of the information. Random effects and the within-between model are fitted in R, and the neighbouring methods are named with a reason."
+      "reason": "The learner calculates the estimate by hand with one set of means and with both, takes the simple slope apart into 54 parts of 1.33 and 10 parts of −2, and now sees next to it what random effects do with the same two slopes. The three comparisons behind the slope of the beer tax remain as an optional section. The task on Europe asks for the same reasoning without a template and now also for the country that carries the result. Random effects and the within-between model are fitted in R, and the neighbouring methods are named with a reason."
     },
     {
       "artifact": "package",
       "criterion": "responsibility",
-      "rating": 3,
-      "reason": "The data are totals for states and countries, so no person can be identified. Source, DOI, date and preparation of the new file are stated, and the text calls the European task an exercise and no study of its own. The colleague's sentence that unemployment saves lives gets a careful answer. For a 4, the licence line of the European file would name the basis that the notice of Eurostat gives for data (finding)."
+      "rating": 4,
+      "reason": "The data are totals for states and countries, so no person can be identified. The licence of the European file now names the decision that allows its reuse, with the source, both datasets, the date and what was done with the tables. The open points call the European task an exercise and no study of its own, and the colleague's sentence that unemployment saves lives gets a careful answer with its interval and its largest doubt."
     }
   ],
   "findings": [
@@ -2237,7 +2237,7 @@
       "severity": "minor",
       "finding": "'In R' ends with '# Jackknife for few units: loop in the script for own data (practice)', and 'Typical mistakes' says to add a jackknife with few units. Three months later the reader cannot do it from this page, does not learn what a jackknife is, and has no number for 'few' (the practice says about 50). Panels of 16 or 27 regions are common. Add the few lines of a leave-one-unit-out loop with its standard error and interval, one sentence on the idea and a rough limit. Also put the confounders into the formula, which the code and the model text include, and keep the gamma symbol from leaving a line that starts with a comma.",
       "resolution": "The sheet has the loop: leave out one unit after the other, the standard error from the scatter of the slopes, and the interval with t for n − 1. A comment names the number, fewer than about 50 units or a few that dominate.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F181",
@@ -2247,7 +2247,7 @@
       "severity": "minor",
       "finding": "'Fixed, random, or both?': 'With one slope, both comparisons are averaged ... which gives another slope than the simple regression' and the within-between model are described in words only, with no number or formula, although G4 asks to choose between them. I had to read the sentence twice and could not say how the average differs from the pooled one. Show the three slopes of one example and the two-term equation in the open text.",
       "resolution": "The section gives the three slopes of the towns, 1.33 between, −2 within and 0.81 from the simple regression, says what random effects do with them, and shows the equation of the within-between model with both numbers.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F182",
@@ -2257,7 +2257,7 @@
       "severity": "minor",
       "finding": "'How certain is it?': the jackknife sentence ends 'unless very few units change their exposure, or very few do not'. 'Very few do not' needed a second reading. Write it as two cases, for example a policy in 2 of 16 regions or in 14 of 16.",
       "resolution": "The sentence names two cases: 2 of 16 regions change, or 14 of 16.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F183",
@@ -2267,7 +2267,7 @@
       "severity": "minor",
       "finding": "Skip notes: after skipping 'The within estimate', 'Reading the coefficient' still says that C contributes 8 to the sum of 10, a sum from the skipped table. The note on 'Fixed, random, or both?' checks only random effects and the two slopes, but the section also teaches when which model fits and what the Hausman test does (quiz Q9, Q15). Restate the sum where it is used and add those two abilities to the note.",
       "resolution": "The passage gives the sum where it is used: C holds 8 of the sum of 10. The note on the choice asks for three models, their slopes, when each fits, and what the Hausman test examines.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F184",
@@ -2277,7 +2277,7 @@
       "severity": "minor",
       "finding": "'Who changes?': the prose gives a difference in differences of -0.27, which no line prints (t.test prints only its interval), and weights of 22, 32 and 45 per cent for three comparisons, which no code or explanation produces. I could not follow where they come from. Print the difference, and either show the decomposition in a commented line or drop the weights.",
       "resolution": "The step prints the difference with its interval. The weights are gone, and the text calls the slope an average of three comparisons.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F185",
@@ -2287,7 +2287,7 @@
       "severity": "minor",
       "finding": "'Who changes?' brings residuals after both effects, shares of squares, a tax fallen through inflation, two groups of states, a difference in differences with a t test and split models into one step. For a first encounter this is several new ideas at once. Move the comparison of the 30 and 18 states into an optional block after the main result.",
       "resolution": "The comparison is a section of its own, called optional in its heading, with a note that no later step needs it.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F186",
@@ -2297,7 +2297,7 @@
       "severity": "minor",
       "finding": "Explanation of the task 'unemployment in Europe': 'the same model gives -0.97 per 100,000' for the US states. The learner has never run that model; the slopes seen for unemployment are -0.034 (no year effects) and -0.063 (with tax and income), per 10,000. The figure looks wrong at first. Run the model in the solution and print it, or leave the comparison out.",
       "resolution": "The comparison with the United States is gone. The explanation compares the three European slopes only.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F187",
@@ -2307,7 +2307,7 @@
       "severity": "minor",
       "finding": "Learner's wish on data: the main analysis and four of the five tasks rest on US states, although open European data exist and the last task uses them. The stated reason, to compare slopes with a textbook, is convenience. Either build the main line on European data or say why no European data set can carry it.",
       "resolution": "The introduction gives the reason: a textbook works with the American data, so learners can check their own slopes against printed ones while they learn the steps. The last task uses 27 European countries without a template. This order is kept on purpose, because nobody has printed a result for the European data.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F188",
@@ -2317,7 +2317,7 @@
       "severity": "minor",
       "finding": "Four places: the row 'The same people in years of unemployment after a job, in addition' is hard to parse; 'In Finland, it cannot hide a loss' needs the reader to work out the direction of the bias; 'the outcome is scaled' is not explained; and for Tøge the health scale and its direction are not given, so 0.048 points lower cannot be read without assuming the Finnish scale. Reword the first three and name the scale.",
       "resolution": "The row reads \"The same people, further change in years of unemployment\". The scale runs from 1 for very bad to 5 for very good in both studies, and the two unclear sentences are reworded.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F189",
@@ -2327,7 +2327,7 @@
       "severity": "minor",
       "finding": "Legend and table heads mark the old and the new state with an open and a filled square, while the figure says 'Square: B'. In the experiments I first looked for town B. Use line samples, solid and dotted, as the legend.",
       "resolution": "The legend shows the comparison as a dotted grey line and the present state as a solid one.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F190",
@@ -2337,7 +2337,7 @@
       "severity": "minor",
       "finding": "Explainer, toy, case and quiz take about 77 minutes against a target of 60 and the practice about 70 against 30. The minutes are honest, but the 30 and 18 states analysis, the random effects step and the own-data script of about 150 lines go beyond what the goals need. Mark them as optional and state the time without them.",
       "resolution": "The user decided on 26 December that 60 and 30 minutes are the target and more is fine. The comparison of the two groups of states is marked as optional, and the script for own data can wait. The minutes in package.json are the estimate of the validator.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F191",
@@ -2347,7 +2347,7 @@
       "severity": "minor",
       "finding": "The new skip note of #choose lets a learner skip if they can say what random effects average and which two slopes the within-between model reports. The section also teaches what G4 and Q15 need: which model fits which question, that constant characteristics get no estimate with fixed effects, and what the Hausman test can and cannot decide. Someone who passes the note may miss all three. Extend the condition, for example: 'and can say when each model fits and what the Hausman test compares'.",
       "resolution": "The note asks when each of the three models fits, which slopes they report, and what the Hausman test examines.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F192",
@@ -2357,7 +2357,7 @@
       "severity": "minor",
       "finding": "Europe task, model answer of the check: the question asks for the largest doubt, but the quoted answer does not name one, and the two sentences after it ('A crisis also changes more than jobs...') mix a confounder (the crisis changes other things) with a pathway of unemployment (less travel). The learner cannot tell what a good answer should name. Put one clearly named doubt into the quoted answer, and say separately that less travel could be part of how a crisis acts, so that the slope is no effect of unemployment alone.",
       "resolution": "The quoted answer names one doubt, the weight of Greece, with its numbers. A separate paragraph explains that less travel in a crisis may be a way in which the crisis acts.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F193",
@@ -2367,7 +2367,7 @@
       "severity": "minor",
       "finding": "Europe task, explanation: it sets -0.97 per 100,000 in the US states against -0.07 in Europe and adds that road deaths were more than three times as frequent there. A learner may conclude that the higher level explains the difference. It does not: relative to the mean death rate (20.4 and 6.2) the slopes are about -4.7 and -1.1 per cent per point, still about four times apart. Say that the relative difference remains large, or give both slopes relative to their level.",
       "resolution": "The comparison of the two slopes is gone.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F194",
@@ -2377,7 +2377,7 @@
       "severity": "minor",
       "finding": "The introduction of the toy still says to stop after this example if the session is split, while the changed open point in package.json now puts the break before the quiz, that is after the real-world example. The learner gets two different pieces of advice. Use one place in both.",
       "resolution": "The introduction of the toy no longer gives advice on a break. The practice and the open points name the same place.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F195",
@@ -2387,7 +2387,7 @@
       "severity": "minor",
       "finding": "practice.Rmd, check at the end of \"Task: unemployment in Europe\": the question asks for the largest doubt, and the answer names the 23 per cent of Greece and the slope without it (−0.03). Neither the template nor the solution produces these numbers, and nothing points back to the step \"Who changes?\", where the learner has done the same for the states. So the learner can name a general doubt, but cannot find the one that counts most here. Solution: two or three lines at the end of the solution (what is left of unemployment, the share of each country, the model without Greece), or a sentence in the question such as: look with the lines of \"Who changes?\" which countries carry the slope.",
       "resolution": "The question sends the learner to the lines of \"Who changes?\" first. The last lines of the solution print the share of Greece and the slope without it.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F196",
@@ -2397,6 +2397,156 @@
       "severity": "minor",
       "finding": "practice/data.json, licence of europe.csv: the line names CC BY 4.0 for the data. The copyright notice of Eurostat gives this licence to its editorial content. For statistical data it refers to the reuse policy of the Commission (Decision 2011/833/EU): reuse is free if the source is named, and changed data have to be labelled as changed. For the learner, the duties are almost the same, but somebody who copies the line into a paper or a repository states a wrong licence. Solution: \"Reuse is allowed if the source is named (reuse policy of the European Commission, Decision 2011/833/EU)\", then source, DOIs, date and the note on the changes as they are now.",
       "resolution": "The licence names the reuse policy of the Commission (Decision 2011/833/EU), both datasets with their identifiers and the date, and says that the tables were joined and no value was changed.",
+      "settled": true
+    },
+    {
+      "id": "F197",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'In R', comment above the new jackknife loop: it advises the jackknife for fewer than about 50 units or a few that dominate, and 'Typical mistakes' does the same, but neither says that it misleads when very few units change a yes/no exposure, such as a policy in 2 of 16 regions. That is a likely case for few units, and the sheet is read on its own months later. Add one line to the comment with this limit.",
+      "resolution": "The comment above the loop names the limit: it fails if a policy starts in very few units, or in nearly all at once.",
+      "settled": false
+    },
+    {
+      "id": "F198",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'How certain is it?': the jackknife 'fails if very few units change their exposure ... or nearly all do, such as 14 of 16'. With an exposure that has any values, such as the lanes or the beer tax, all or nearly all units change (48 of 48 states in the practice), so I concluded that the jackknife fails there, while the sheet and the practice use it. Say that the rule concerns a yes/no exposure such as a policy.",
+      "resolution": "The sentence speaks of a policy that starts in very few units, or, with effects for years, in nearly all at the same time. The briefing adds that an exposure in amounts that changes everywhere, such as the beer tax, is no such case.",
+      "settled": false
+    },
+    {
+      "id": "F199",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Last paragraph, below the own-data script: the jackknife rule still ends 'unless very few units change their exposure, or very few do not', the wording that needed a second reading in the explainer and was changed there but not here. A learner who starts with the practice cannot tell what 'very few do not' means. Use the two cases of the explainer and say that they concern a yes/no exposure.",
+      "resolution": "The last paragraph has the same two cases as the explainer.",
+      "settled": false
+    },
+    {
+      "id": "F200",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'The method in short', step 3: 'Divide the sum of the products by the sum of the squared exposures.' The products are not said to be of exposure times outcome, and 'squared exposures' can be read as the squares of the observed values, which gives a wrong slope. A learner who skips the explainer has only this. Write: multiply the two differences, add them up, and divide by the sum of the squared differences of the exposure.",
+      "resolution": "Step 3 says what is multiplied and what is squared: the two differences of each row, and the squared differences of the exposure.",
+      "settled": false
+    },
+    {
+      "id": "F201",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'Fixed, random, or both?': random effects give −2 because 'within the towns, the points lie exactly on a line, so this comparison is certain'. The three town means also lie exactly on a line (8, 12 and 16 at 1, 4 and 7 km, slope 1.33), so by this reason the comparison between towns looks just as certain. Add why it is not: the model treats the differences between the town intercepts (10, 20, 30) as chance, which makes three towns a weak comparison.",
+      "resolution": "The reason is new: a comparison between three towns always contains the chance differences of their intercepts (10, 20 and 30), so it counts for almost nothing here.",
+      "settled": false
+    },
+    {
+      "id": "F202",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "#choose, new paragraph on the three towns: it says that within the towns the points lie exactly on a line, so this comparison is certain and random effects would also give -2. The three town means (1, 8), (4, 12), (7, 16) lie exactly on a line too, so a learner can ask why the comparison between towns (slope 1.33) is not just as certain. Add one sentence: between towns, random effects count the differences in the random intercepts as scatter, so three means on a line do not make that comparison certain.",
+      "resolution": "Same change: the text names the chance differences of the intercepts between the towns.",
+      "settled": false
+    },
+    {
+      "id": "F203",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "#reading, reworded sentence on the jackknife: 'It fails if very few units change their exposure ... or nearly all do, such as 14 of 16.' This is true for a yes/no policy. For an exposure in amounts, every unit usually changes (the beer tax in all 48 states, the Europe task), and the practice and the sheet use the jackknife there, so a learner may think it fails on their data. The own-data text of the practice has the same wording without 'for a yes/no policy'. Begin the sentence with 'For a yes/no policy, it fails if only a few units, or all but a few, get it'.",
+      "resolution": "The sentence in the explainer and the paragraph in the practice begin with the policy that starts in very few units, or in nearly all at the same time.",
+      "settled": false
+    },
+    {
+      "id": "F204",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Reading the coefficient, 'How certain is it?': the jackknife is said to fail if very few units change their exposure, 'or nearly all do, such as 14 of 16'. The second half holds only for a policy that starts in the same year in nearly all units, in a model with year effects, because the few others then carry the comparison. I simulated 16 regions over ten years. The interval of the jackknife held the truth in 88 per cent of the studies in this case, but in 94 per cent when 14 regions change by different amounts, in 95 when their policies start in different years, and in 95 without year effects, where units without a change add nothing (C6). With the real beer tax, which changes in all 48 states, it was 94, and with the unemployment of the 27 countries 95. So a learner with an exposure in amounts, such as the lanes, would reject the better of the two intervals, and would wonder why the practice uses the jackknife at all. Solution: 'It fails if a policy starts in very few units, such as 2 of 16 regions, or, with year effects, in nearly all at the same time, such as 14 of 16.' C55, the last paragraph of the practice and the entry 'Few units' in tutor.md need the same condition. As far as I know the guide behind C55 (S18), it speaks of clusters with and without a treatment; its text is not in sources/, so please compare the wording.",
+      "resolution": "The condition is complete everywhere: with effects for years, in nearly all units at the same time. C55 was compared with the text of S18 (sections 4.3.2 and 5.3) and speaks of a treatment. Notes on both sections lie in sources/README_v13.txt.",
+      "settled": false
+    },
+    {
+      "id": "F205",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Fixed, random, or both?, second paragraph: random effects would give −2 because the points within the towns 'lie exactly on a line, so this comparison is certain'. The three means of the towns (1 and 8, 4 and 12, 7 and 16) lie exactly on a line as well, with the slope 1.33. By this reason, both comparisons would be equally certain, and a learner who looks at the first table cannot see why one of them wins. The result is right: with a little scatter, lme() gives −2.00. The reason is another one. The model expects that intercepts differ by chance, here 10, 20 and 30, so a comparison between three towns is never certain, whatever their means look like. Solution: 'Within the towns, nothing scatters. A comparison between three towns always contains the chance differences between their intercepts, so it counts for almost nothing here, and random effects would also give −2.'",
+      "resolution": "The proposed reason stands in the text: within the towns nothing scatters, and the comparison between three towns contains the chance differences of their intercepts.",
+      "settled": false
+    },
+    {
+      "id": "F206",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Fixed, random, or both?, new formula of the within-between model: μ is not explained, and α_i has a new meaning without a word. In the section The model, α_i is the intercept of a unit and contains everything that stays the same, which is 10, 20 and 30 for the towns. In the new formula it is only the rest that the mean of the exposure leaves open, which is 0 for all three towns, with μ = 6.67. A learner who carries the first meaning over expects a slope between units that is free of constant confounders, which the text rightly denies at the end of the same paragraph. Solution: one sentence after the formula: 'μ is the intercept that all units share, and α_i now is the deviation of a unit from the line between the units, a random draw.'",
+      "resolution": "A sentence after the formula explains both: μ is the intercept that all units share, and α_i now is the deviation of a unit from the line between the units, a random draw.",
+      "settled": false
+    },
+    {
+      "id": "F207",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Two new sentences have no statement and no source. (1) First paragraph: 'The last task turns to Europe, where nobody has printed the answer.' This may be true for this file, but the question has been studied: the search shows 'The public health effect of economic crises and alternative policy responses in Europe: an empirical analysis' in the library of a road safety institute (https://swov.nl/en/publicatie/public-health-effect-economic-crises-and-alternative-policy-responses-europe-empirical), and a report of the International Transport Forum, 'Why Does Road Safety Improve When Economic Times Are Hard?' (https://www.itf-oecd.org/sites/default/files/docs/15irtadeconomictimes.pdf). As far as I remember, the first one (Stuckler and colleagues, The Lancet, 2009) reports fewer road deaths with rising unemployment in countries of the European Union. I opened neither of them. (2) Answer to the question after the European task: 'In a crisis, people and goods travel less, so fewer accidents happen.' The last version said 'if'. Solution: 'where no textbook shows the numbers' for the first, and 'may travel less' for the second, or a statement that rests on one of these two texts. The result of the first article, once compared with its text, would also be a good comparison for the learner's own slope.",
+      "resolution": "The first sentence now says \"with numbers of Eurostat and without a template\", the second \"may travel less\". The article of 2009 could be read as an abstract only, so it does not appear in the package.",
+      "settled": false
+    },
+    {
+      "id": "F208",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "The method in short, step 3: 'Divide the sum of the products by the sum of the squared exposures.' The step does not say what is multiplied and what is squared. This section is written for learners who start with the practice. Whoever squares the exposures themselves gets −0.004 for the beer tax in place of −0.66. The paragraph above also says that everything constant about a unit drops out, without the condition that its influence stays the same, which the cheat sheet and the explainer name. Solution: 'In each row, multiply what is left of the exposure by what is left of the outcome, and add up. Divide by the sum of the squares of what is left of the exposure.' And add 'as long as its influence stays the same'.",
+      "resolution": "Step 3 names the products and the squares, and the paragraph above has the condition \"as long as its influence stays the same\".",
+      "settled": false
+    },
+    {
+      "id": "F209",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Optional section on the 18 and the 30 states, last paragraph: 'The −0.64 is an average of these three comparisons.' The weights have left the text, which is fine, but now nothing says that there are any. A learner who checks the sentence with the three numbers above it (−1.8, −1.10 and 0.27) gets −0.88. Solution: 'a weighted average of these three comparisons; each counts by how much the tax varies in it'.",
+      "resolution": "The text says \"a weighted average of these three comparisons: each one counts by how much the tax varies in it\".",
+      "settled": false
+    },
+    {
+      "id": "F210",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "In R, first comment: it no longer says that dt is a data.table. With a data.frame, as read.csv() or a package for Stata files returns it, the model and its interval still appear, and then the new lines stop with 'object 'unit' not found', because dt[unit != u] is the grammar of data.table. Months later, nobody will see the reason in this message. In the formula, δ is not named either. Solution: 'dt: a data.table (setDT(dt) turns a table into one), one row per unit and year', and 'z_it a confounder that changes over time, with its slope δ'.",
+      "resolution": "The first comment asks for a data.table and shows how to make one, and the formula names δ as the slope of the changing confounder.",
+      "settled": false
+    },
+    {
+      "id": "F211",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "The loop for the jackknife now stands on the sheet, and the pointer to the practice is gone. With it went the path to the case in which the jackknife fails, which only the practice, the explainer and the tutor name. For a policy that starts in 2 of 16 regions, the new interval held the truth in 87 per cent of my simulated studies, and the clustered one in 78. With 15 of 16 regions, the lines stop with 'subscript out of bounds', because nothing is left to compare without the last one. Solution: a comment in the code or a half-sentence under Typical mistakes: 'not enough for a policy that starts in very few units, or in nearly all at the same time'.",
+      "resolution": "The comment above the loop says when the jackknife fails.",
       "settled": false
     }
   ]

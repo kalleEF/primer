@@ -47,29 +47,29 @@
       "set": "core",
       "type": "number",
       "goal": "G2",
-      "prompt": "A sample has its own cut-offs for the quarter with the highest risk. The last column shows clinical limits.\n\n| | A woman's value | Cut-off of the sample | Clinical limit |\n| :-- | :-- | :-- | :-- |\n| CRP, mg/L | 2.6 | from 4.0 | from 3 |\n| Pulse, per minute | 84 | from 80 | from 90 |\n| HDL, mg/dL | 40 | 41 and less | below 40 |\n| Waist / height | 0.62 | from 0.64 | from 0.60 |\n| HbA1c, % | 6.0 | from 5.8 | from 6.5 |\n\nHow many points does she have with the cut-offs of the sample?",
-      "answer": 3,
+      "prompt": "A sample has its own cut-offs for the quarter with the highest risk. The last column shows clinical limits.\n\n| | A woman's value | Cut-off of the sample | Clinical limit |\n| :-- | :-- | :-- | :-- |\n| CRP, mg/L | 2.6 | from 4.0 | from 3 |\n| Pulse, per minute | 84 | from 80 | from 90 |\n| HDL, mg/dL | 40 | 41 and less | below 40 |\n| Waist / height | 0.62 | from 0.64 | from 0.60 |\n| HbA1c, % | 6.0 | from 5.8 | from 6.5 |\n\nA study changes from the cut-offs of the sample to the clinical limits. How many points does she lose?",
+      "answer": 2,
       "tolerance": 0.01,
       "decimals": 0,
       "slips": [
         {
+          "value": 3,
+          "feedback": "This is her score with the cut-offs of the sample. Subtract the score with the clinical limits."
+        },
+        {
           "value": 1,
-          "feedback": "This is the score with the clinical limits: only the waist lies beyond its limit. The question asks for the cut-offs of the sample."
+          "feedback": "If this is her score with the clinical limits, subtract it from the score with the cut-offs of the sample. If you have already subtracted, look at HDL: 40 counts with \"41 and less\", and not with \"below 40\"."
         },
         {
-          "value": 2,
-          "feedback": "One point is missing. HDL is the biomarker with a low value as the risk: 40 lies within \"41 and less\", so it counts."
-        },
-        {
-          "value": 4,
-          "feedback": "One point is too many. Compare the waist with 0.64 and CRP with 4.0. Both values lie below the cut-off of the sample."
+          "value": 0,
+          "feedback": "The two scores differ. Count the rows for each rule on its own: the pulse of 84, for example, lies beyond 80 and not beyond 90."
         }
       ],
       "hints": [
-        "Go through the rows one by one. For which biomarker is a low value the risk?",
-        "The pulse of 84 lies above 80, so it gives one point."
+        "Count her points for each rule on its own. For which biomarker is a low value the risk?",
+        "The pulse of 84 lies beyond the cut-off of the sample (80) and not beyond the clinical limit (90)."
       ],
-      "explanation": "Pulse, HDL and HbA1c lie beyond the cut-offs of the sample, so she has 3 points. With clinical limits, only the waist counts, and she has 1. Both numbers are right. The first says that three of her values belong to the riskiest quarter of this sample. The second says that one of them has passed a limit used in medicine.",
+      "explanation": "With the cut-offs of the sample, pulse, HDL and HbA1c count: 3 points. With the clinical limits, only the waist counts: 1 point. She loses 2. Both scores are right. The first says that three of her values belong to the riskiest quarter of this sample. The second says that one of them has passed a limit used in medicine.",
       "review": "explainer#score",
       "claims": [
         "C8",
@@ -275,7 +275,7 @@
         "What happens to the score of a treated person whose blood pressure is normal today?",
         "In which group does this happen more often?"
       ],
-      "explanation": "Counting treated people as high risk would correct this. If a study asks about the risk today, the measured values can be the better choice. So the methods section has to say what the score should describe. The equal frequency in the question matters. In many surveys, high blood pressure is more common with low incomes, and the error can turn round. If 40 of 100 people with low and 20 of 100 with high incomes have it, the true gap is 0.20 points. If medicines bring it to normal in 20 and in 14 of them, 20 and 6 high values are left, and the measured gap of 0.14 is too small.",
+      "explanation": "Counting treated people as high risk would correct this. If a study asks about the risk today, the measured values can be the better choice. So the methods section has to say what the score should describe.\n\nThe equal frequency in the question matters. In many surveys, high blood pressure is more common with low incomes, and the error can turn round:\n\n| 100 people each | Affected | Normal with medicines | Counted |\n| :-- | --: | --: | --: |\n| Low incomes | 40 | 20 | 20 |\n| High incomes | 20 | 14 | 6 |\n\nThe true gap is 0.40 − 0.20 = 0.20 points. The measured one is 0.20 − 0.06 = 0.14, and so too small.",
       "review": "explainer#decisions",
       "claims": [
         "C20"
@@ -437,7 +437,7 @@
         "Does the response end after each alarm?",
         "What would you expect after hundreds of equal alarms?"
       ],
-      "explanation": "The pattern matters for the remedy. Here, training or another alarm could help. If the response does not end, the person needs rest between the challenges.",
+      "explanation": "Two questions separate the patterns: does the response end, and does it become weaker with practice? Here, it ends each time and stays as strong as on the first day. If his blood pressure stayed high between the alarms, the response would not be shut down.",
       "review": "explainer#idea",
       "claims": [
         "C4"

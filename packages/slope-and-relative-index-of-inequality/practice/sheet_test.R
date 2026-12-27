@@ -42,7 +42,8 @@ results <- data.table(
     "change of the SII"),
   # From the lines of the cheat sheet
   value = c(groups[year == "2011-2012"][3, rank], coef(line)[["rank"]],
-    exp(coef(pois)[["rank"]]), coef(ends)[[2]] / coef(ends)[[1]], coef(change)[[4]]),
+    exp(coef(pois)[["rank"]]), coef(ends[[3]])[["bottom"]] / coef(ends[[3]])[["top"]],
+    tail(coef(both), 1)[[1]]),
   # From the second calculation
   expected = c(last_year, last_year[["SII"]] - first_year[["SII"]])
 )

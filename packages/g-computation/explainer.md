@@ -1,11 +1,5 @@
 A town pays nurses to visit older people at home, so that fewer of them end up in hospital. After a year, the council looks at 1,000 residents. Of the 400 who were visited, 26 per cent had been admitted, and of the 600 others 18 per cent. A councillor wants to stop the visits. Would you agree?
 
-## Two worlds {#idea}
-
-:::skip
-Skip this section if you can say what the average effect of a programme means in terms of two worlds with the same people.
-:::
-
 The nurses went to people in poor health first. So the table also shows health:
 
 | Health at the start | Visited | Visited: admitted | Not visited | Not visited: admitted |
@@ -13,6 +7,12 @@ The nurses went to people in poor health first. So the table also shows health:
 | Good (600 people) | 120 | 5% | 480 | 10% |
 | Poor (400 people) | 280 | 35% | 120 | 50% |
 | All | 400 | 26% | 600 | 18% |
+
+## Two worlds {#idea}
+
+:::skip
+Skip this section if you can say what the average effect of a programme means in terms of two worlds with the same people.
+:::
 
 In both rows, the visited do better. Over all rows, they do worse, because most of them were in poor health. The simple comparison mixes the visits with the health of the people who got them. This is confounding.
 
@@ -144,7 +144,7 @@ Some software predicts with every confounder set to its mean. In our town, this 
 ## What has to hold {#conditions}
 
 :::skip
-Skip this section if you can explain exchangeability, positivity and consistency with an example, and say which of them the data can show.
+Skip this section if you can explain exchangeability, positivity and consistency with an example, and say which of them the data can show and what a model does for a group in which nobody was exposed.
 :::
 
 G-computation is arithmetic. [Its result is an effect only under conditions:]{C16}

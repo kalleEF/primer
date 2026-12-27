@@ -40,21 +40,21 @@ groups <- dt[, .(size = sum(as.numeric(weight)),
 groups[, size := size / sum(size), by = year]
 groups[, rank := cumsum(size) - size / 2, by = year]  # ranks within each year
 dt[groups, on = c("year", "group"), rank := i.rank]; groups
-design <- svydesign(ids = ~cluster, strata = ~stratum, weights = ~weight,
-  data = dt, nest = TRUE)  # no clusters: ids = ~1, delete strata = ~stratum
-one <- subset(design, year == max(year))  # one year at a time
-line <- svyglm(outcome ~ rank, one)
+design <- svydesign(ids = ~cluster, strata = ~paste(year, stratum), nest = TRUE,
+  weights = ~weight, data = dt)  # no clusters: ids = ~1, delete the strata
+one <- subset(design, year == max(year)); dof <- degf(one) - 1  # one year
+line <- svyglm(outcome ~ rank, one)  # adjusted: + age in all four models
 pois <- svyglm(outcome ~ rank, one, family = quasipoisson())
 logit <- svyglm(outcome ~ rank, one, family = quasibinomial())
-100 * c(top = coef(line)[[1]], SII = coef(line)[[2]], confint(line)[2, ])
-exp(c(top = coef(pois)[[1]], RII = coef(pois)[[2]], confint(pois)[2, ]))
-ends <- predict(logit, data.frame(rank = 0:1), type = "response", vcov = TRUE)
-ends  # logistic model: 1 = top, 2 = bottom. Below: intervals of SII and RII
-100 * confint(svycontrast(ends, quote(`2` - `1`)), df = degf(one) - 1)
-exp(confint(svycontrast(ends, quote(log(`2` / `1`))), df = degf(one) - 1))
-# Two years: change of the SII. With quasipoisson() and exp(): ratio of the RIIs
-change <- svyglm(outcome ~ factor(year) * rank, design)
-100 * c(coef(change)[4], confint(change)[4, ])
+100 * c(SII = coef(line)[["rank"]], confint(line)["rank", ])
+exp(c(RII = coef(pois)[["rank"]], confint(pois)["rank", ]))
+# Exactly two years: change of the SII, the last coefficient (year times rank)
+both <- if (uniqueN(dt$year) == 2) svyglm(outcome ~ factor(year) * rank, design)
+if (!is.null(both)) print(100 * tail(cbind(coef(both), confint(both)), 1))
+(ends <- lapply(list(line, pois, logit), predict, vcov = TRUE,  # without + age
+  data.frame(rank = 0:1, row.names = c("top", "bottom")), type = "response"))
+100 * confint(svycontrast(ends[[3]], quote(bottom - top)), df = dof)  # logistic
+exp(confint(svycontrast(ends[[3]], quote(log(bottom / top))), df = dof))
 ```
 
 ## Reading the result
@@ -63,7 +63,7 @@ change <- svyglm(outcome ~ factor(year) * rank, design)
 
 ## Typical mistakes
 
-- Comparing reports with another direction or definition, or [two overlapping intervals.]{C69} [The product of year and rank tests the difference.]{C59}
+- Comparing reports with another direction or definition, or [two overlapping intervals.]{C69} [The product of year and rank tests the difference]{C59}, in the Poisson model with `exp()` as the ratio of both RIIs.
 - [Reading $e^b$ of a logistic model as a ratio of shares: it is an odds ratio]{C10}, [which some articles call RII.]{C11}
 - Not checking both ends of a model. [A line can pass 0 or 100 per cent]{C7}, [the log scale 100.]{C48}
 - Showing the indices alone. [A gap at one end looks like an even gradient.]{C21}

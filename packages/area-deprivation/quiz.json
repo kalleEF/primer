@@ -143,7 +143,7 @@
       "set": "core",
       "type": "choice",
       "goal": "G3",
-      "prompt": "A survey on noise and sleep knows the postcodes of 2,000 people in Munich and of 2,000 people in 300 small towns. You add the score of the postcode in the German Index of Socioeconomic Deprivation (GISD) to describe the surroundings of each person. What do you get?",
+      "prompt": "A survey on noise and sleep knows the postcodes of 2,000 people in Munich and of 2,000 people in 300 small towns. You describe the surroundings of each person with the German Index of Socioeconomic Deprivation (GISD), and add the score that belongs to the postcode. What do you get?",
       "options": [
         {
           "id": "a",
@@ -322,7 +322,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Reduce the extreme value first, with a logarithm or a cap, then rescale all regions",
+          "text": "Reduce the extreme value first, with a logarithm or an upper limit, then rescale all regions",
           "correct": true,
           "feedback": "This keeps the distances between the other 299 regions visible, and the region with the hospital still has the highest value."
         },
@@ -477,7 +477,7 @@
         "Name the job of the index first. It decides about the level and about the words in your results.",
         "A parallel case from England: \"We used the income domain of the Index of Multiple Deprivation for the neighbourhood of each patient, because the full index contains admissions to hospital. In a second analysis, we used the index without its health domain.\""
       ],
-      "explanation": "The smallest level is a good start for a stand-in. In the GISD, only unemployment, employment and income tax differ between the municipalities of a district, so districts would be a defensible choice as well. Still, one in four people would move to another of the published fifths, so a test at the other level is a sensible addition. Now to your own work: which of the five points under \"What a report needs\" is missing in your last paper with an index?",
+      "explanation": "The smallest level is a good start for a stand-in. In the GISD, only unemployment, employment and income tax differ between the municipalities of a district, so districts would be a defensible choice as well. Still, one in four people would move to another of the published fifths, so a test at the other level is a sensible addition. Now take the last report with an index that you have read, by you or by others. Which of these points does it leave out: index and year, domains and weights, direction, words that fit areas, the gap with its interval and distance, a second analysis?",
       "review": "explainer#choosing",
       "claims": [
         "C3",
@@ -540,7 +540,7 @@
       "set": "refresh",
       "type": "number",
       "goal": "G2",
-      "prompt": "In a study of districts, life expectancy falls by 6.0 years along a straight line from 0 to 1 on the score of the German Index of Socioeconomic Deprivation (0 for the least, 1 for the most deprived district). The mean score is 0.30 in the second tenth and 0.80 in the most deprived tenth of the districts. Which difference in years does the line predict between these two groups?",
+      "prompt": "The German Index of Socioeconomic Deprivation gives each district a score from 0 for the least to 1 for the most deprived. In a study, a straight line through the districts falls by 6.0 years of life expectancy from the score 0 to the score 1. The mean score is 0.30 in the second tenth and 0.80 in the most deprived tenth of the districts. Which difference in years does the line predict between these two groups?",
       "answer": 3,
       "tolerance": 0.05,
       "decimals": 1,
@@ -670,12 +670,12 @@
       "rubric": [
         {
           "id": "r1",
-          "criterion": "States that districts are too large or too mixed for a decision about single schools, because schools with many and with few children in need lie in the same district",
-          "points": 2
+          "criterion": "Gives a first valid reason. Valid are, for example: districts are too large or too mixed for a decision about single schools, because schools with many and with few children in need lie in the same district; many children in need live in districts with little deprivation, so their schools would be missed; a score shows how a district stands compared with others and gives no numbers of children",
+          "points": 1
         },
         {
           "id": "r2",
-          "criterion": "Adds a second reason, for example that many children in need live in districts with little deprivation, so their schools would be missed, or that a score shows how a district stands compared with others and gives no numbers of children",
+          "criterion": "Gives a second valid reason of this kind that differs from the first",
           "points": 1
         },
         {
@@ -690,7 +690,7 @@
         "How different can two schools in the same district be?"
       ],
       "explanation": "The level of the data should fit the level of the decision. A score for districts can still help to divide money between districts, in a first step.",
-      "review": "explainer#people",
+      "review": "explainer#choosing",
       "claims": [
         "C27",
         "C29"

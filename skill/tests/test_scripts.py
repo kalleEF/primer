@@ -900,6 +900,27 @@ class Finishing(unittest.TestCase):
             self.assertEqual(output.count("finished number"), 1)
             self.assertIn("finished number: standard_error <- 0.031", output)
 
+    def test_typical_errors_with_too_few_digits_are_reported(self) -> None:
+        with tempfile.TemporaryDirectory() as workspace:
+            folder = Path(shutil.copytree(EXAMPLE, Path(workspace) / "arithmetic-mean"))
+            _, output = run(check_style, folder)
+            self.assertNotIn("slip with too few digits", output)
+
+            # The learner rounds 11.25 to a whole number, and the author has cut off -212.063
+            quiz = primer_format.load_json(folder / "quiz.json")
+            question = next(entry for entry in quiz["questions"] if entry["type"] == "number")
+            question.update(decimals=0, tolerance=0.1, slips=[{"value": 11.25, "feedback": "Wrong."}])
+            primer_format.save_json(folder / "quiz.json", quiz)
+            tasks = primer_format.load_json(folder / "practice" / "tasks.json")
+            tasks["tasks"][0]["checks"][0].update(
+                tolerance=0.02,
+                slips=[{"value": -212.0, "feedback": "Wrong."}, {"value": 5, "feedback": "Wrong."}],
+            )
+            primer_format.save_json(folder / "practice" / "tasks.json", tasks)
+            _, output = run(check_style, folder)
+            self.assertEqual(output.count("slip with too few digits"), 2)
+            self.assertIn("11.25 is entered as 11", output)
+
     def test_the_minutes_are_estimated(self) -> None:
         minutes = validate_package.estimated_minutes(EXAMPLE)
         self.assertEqual(sorted(minutes), ["case", "explainer", "practice", "quiz", "toy"])

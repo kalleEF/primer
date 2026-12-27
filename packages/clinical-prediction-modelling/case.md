@@ -32,11 +32,11 @@ C cannot explain the last rows. It uses ranks only, and the number of men above 
 [In men, Framingham predicted about 5 percentage points too much, nearly the same at every age. In women, its risks rose with age in another way than the observed ones. QRISK2 agreed well with the observed risks, except in the tenth of people with the highest ones.]{C38} The guideline had set the threshold at 20 per cent.
 
 :::check
-Sketch the calibration plot of Framingham for men on paper: a diagonal, and points at predicted risks of 10, 15, 20, 25 and 30 per cent. Is the average wrong or the spread, and which update helps? Would the same update help for women?
+Sketch the calibration plot of Framingham for men on paper: the diagonal, and the point for a predicted risk of 20 per cent. On which side does it lie? Which update do you try first, and would it help for women as well?
 
 +++
 
-The points lie about 5 points below the diagonal: at 5, 10, 15, 20 and 25 per cent. All risks are off by a similar step in the same direction, so the average is wrong, and a new intercept helps most. In women, the error depends on age. No single step repairs that, so the effect of age has to be estimated again. Figure 1 of the open article shows the real plots.
+The point lies below the diagonal, at about 15 per cent. The formula predicts too much at every age, so the average is wrong, and a new intercept is the update to try first. It moves all log odds by one step: 20 per cent becomes 15, but 10 becomes 7 and 30 becomes 23. A second plot has to show whether this fits low and high risks, too. In women, the error depends on age. No single step repairs that, so the effect of age has to be estimated again. Figure 1 of the open article shows the real plots.
 :::
 
 :::check

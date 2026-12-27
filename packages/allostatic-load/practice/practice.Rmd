@@ -3,7 +3,7 @@ title: "Allostatic load in practice"
 output: html_document
 ---
 
-Do people with low incomes in the United States carry more signs of wear than people with high incomes? You will build a score of allostatic load with five biomarkers from survey data, calculate how certain the answer is, and test how much it depends on the rule. The practice takes about 70 minutes. A good place for a break is after the first of the four tasks, and the script for your own data can wait.
+Do people with low incomes in the United States carry more signs of wear than people with high incomes? You will build a score of allostatic load with five biomarkers from survey data, calculate how certain the answer is, and test how much it depends on the rule. The practice takes about 75 minutes. A good place for a break is after the first of the four tasks, and the script for your own data can wait.
 
 The survey comes from the United States, because everybody may use its file with blood values of single persons.
 
@@ -15,9 +15,9 @@ If you have read the explainer, first write down from memory the three rules tha
 Skip this section if you can say what allostatic load means, how biomarkers become a score, and what this score leaves open.
 :::
 
-The body answers challenges with messengers such as adrenaline and cortisol, the **primary mediators**. If this goes on for years, it wears out several systems of the body. This wear and tear is called **allostatic load**. Most surveys measure what follows: risk factors such as blood pressure, blood sugar and signs of inflammation.
+[The body answers challenges with messengers such as adrenaline and cortisol, the **primary mediators**.]{.C6} [If this happens again and again, or if the answer is badly regulated, the body wears out. This wear and tear is called **allostatic load**.]{.C2} Most surveys measure [what follows: risk factors such as blood pressure and blood sugar]{.C6}, and signs of inflammation.
 
-A score adds them up. Each biomarker gives a point if its value counts as high risk. The limit is either the riskiest quarter of the sample or a value from medicine (clinical limit). A third rule takes the average distance from the mean. The score describes groups and leaves the cause of the wear open, because age, diet and tobacco change the same values.
+A score adds them up. Each biomarker gives a point if its value counts as high risk. [The limit is either the riskiest quarter of the sample or a value from medicine (clinical limit). A third rule takes the average distance from the mean.]{.C14} The score describes groups and leaves the cause of the wear open: age changes the same values, and [so do diet, tobacco and sleep.]{.C5}
 
 ## The data {#data}
 
@@ -173,11 +173,33 @@ The score falls with every step of income. Between low and high incomes, the gap
 
 ## How certain is the gap? {#interval}
 
-[NHANES first draws areas and then people within them. Formulas for a simple random sample usually give standard errors that are too small]{.C48}, because people from the same area resemble each other. [To protect the participants, the public file contains masked units in place of the true areas.]{.C70} There are 31 of them, called areas from here on. How much does the gap depend on which areas were drawn?
+[NHANES first draws areas and then people within them. Formulas for a simple random sample usually give standard errors that are too small]{.C48}, because people from the same area resemble each other. [To protect the participants, the public file contains masked units in place of the true areas.]{.C70} There are 31 of them, called areas from here on. They were drawn within 15 **strata**, groups of similar areas, two or three from each. How much does the gap depend on which areas were drawn?
 
 The **jackknife** answers this question. It leaves out one area, lets the other areas of the same stratum take over its weight, calculates the gap, and puts the area back. After 31 rounds, the spread of the results leads to the standard error.
 
-The function `withReplicates()` of the package survey runs these rounds. It needs your calculation as a **function**: lines of code with a name, into which you put values. `double <- function(x) 2 * x` is one, and `double(4)` gives 8. The function `income_means` below starts with `function(w, data, column)`. In each round, `withReplicates()` puts the new weights in for `w` and the table for `data`. For `column`, you write the name of the score.
+The function `withReplicates()` of the package survey runs these rounds. It needs your calculation as a **function**: lines of code with a name, into which you put values. `double <- function(x) 2 * x` is one, and `double(4)` gives 8. The function `income_means` starts with `function(w, data, column)`: weights, table, and the name of the score.
+
+```{r two-means}
+# The mean of one column, from the weights w and for the people in `who`. data[[column]] takes the
+# column whose name stands in `column`. %in% TRUE leaves out people whose group is unknown.
+average <- function(w, data, column, who) {
+  chosen <- who %in% TRUE
+  sum(w[chosen] * data[[column]][chosen]) / sum(w[chosen])
+}
+
+# Four results from the weights: the mean of everyone, of low and of high incomes, and the gap.
+# The last line of a function is its result.
+income_means <- function(w, data, column) {
+  low <- average(w, data, column, data$income == "low")
+  high <- average(w, data, column, data$income == "high")
+  c(all = average(w, data, column, TRUE), low = low, high = high, gap = low - high)
+}
+
+# With the weights of the survey, the function gives the means that you already know
+income_means(scores$sample_weight, scores, "score")
+```
+
+The function works. Now `withReplicates()` runs it with new weights, once for each area that is left out.
 
 ```{r interval}
 # survey handles samples with strata, sampled areas and weights
@@ -195,29 +217,15 @@ sets_of_weights <- function(data) {
     data = data, nest = TRUE))
 }
 
-# The mean of one column among some people, from the weights w. %in% TRUE leaves out people whose
-# group is unknown.
-average <- function(w, data, column, people) {
-  chosen <- people %in% TRUE
-  sum(w[chosen] * data[[column]][chosen]) / sum(w[chosen])
-}
-
-# Three results from the weights: the mean of low incomes, the mean of high incomes, and the gap
-income_means <- function(w, data, column) {
-  low <- average(w, data, column, data$income == "low")
-  high <- average(w, data, column, data$income == "high")
-  c(low = low, high = high, gap = low - high)
-}
-
-# withReplicates() runs the function with the full weights and with each of the 31 sets. For the
-# intervals, 31 areas minus 15 strata leave 16 degrees of freedom.
+# The full weights give the estimates, and the 31 sets the intervals. df stands for the degrees of
+# freedom, 31 areas minus 15 strata: the fewer there are, the wider the interval.
 by_quartiles <- withReplicates(sets_of_weights(scores), income_means, column = "score")
 cbind(estimate = coef(by_quartiles), confint(by_quartiles, df = 16))
 ```
 
 [The gap is 0.41 points, with a 95 per cent interval from 0.28 to 0.54.]{.C50} Zero lies far away, so chance is a poor explanation. The means are 1.52 points (1.44 to 1.60) with low and 1.11 (0.99 to 1.24) with high incomes. The cut-offs count as known here, although they come from the same people. [If they are calculated anew in each round, the interval hardly changes, 0.27 to 0.54.]{.C52}
 
-[Treated people count with their measured values. If everyone with diagnosed diabetes counted as high risk for HbA1c, the gap would hardly change.]{.C62}
+[Treated people count with their measured values. If everyone with diagnosed diabetes counted as high risk for HbA1c, the gap would hardly change.]{.C62} For other medicines, the question stays open, because the file does not contain them. [Two Scottish studies, for example, add 10 per cent to the HDL cholesterol of people who take beta blockers.]{.C20} A part of the gap can come from treatment, in either direction.
 
 ::: check
 Next, you will use the clinical limits: 3 for CRP, 90 for the pulse, below 40 for HDL, 0.60 for the waist and 6.5 for HbA1c. For which biomarkers will more than a quarter of the population count?
@@ -273,14 +281,14 @@ long[, .(centre = centre[1], spread = spread[1], largest_z = max(z)), by = marke
 z_scores <- long[, .(z = mean(z)), by = person]
 scores[z_scores, on = "person", z := i.z]
 
-# Both means and the gap, with intervals
+# The means and the gap, with intervals. The mean of everyone is 0, up to a rounding error (e-17).
 by_z <- withReplicates(sets_of_weights(scores), income_means, column = "z")
 cbind(estimate = coef(by_z), confint(by_z, df = 16))
 ```
 
 [The gap is 0.20, with an interval from 0.12 to 0.28.]{.C50} On average, the values of people with low incomes lie a fifth of a standard deviation further on the risky side.
 
-The highest CRP lies almost nine standard deviations above the mean. This single value adds 1.8 to the score of one person. For this reason, [some studies take the logarithm of such biomarkers first. Counting values beyond a cut-off does not need this step.]{.C54}
+The highest CRP lies almost nine standard deviations above the mean. (The source had removed values beyond five, but its standard deviation still contained the extreme values.) This single value adds 1.8 to the score of one person. For this reason, [some studies take the logarithm of such biomarkers first. Counting values beyond a cut-off does not need this step.]{.C54}
 
 ## Which biomarkers carry the gap? {#parts}
 
@@ -309,7 +317,21 @@ legend("topright", legend = c("Low income", "Middle income", "High income"),
   pch = c(17, 4, 1), horiz = TRUE)
 ```
 
-For all five biomarkers, the share is lowest among people with high incomes, so the gap does not come from a single system. For HbA1c, the middle group has the highest share. It is five years older than the group with low incomes, and in these data HbA1c rises strongly with age.
+For all five biomarkers, the share is lowest among people with high incomes. Could this be chance?
+
+```{r parts-interval}
+# One column with 0 and 1 per biomarker, added to the table with stratum, area and income
+one_each <- merge(scores, dcast(long, person ~ marker, value.var = "high"), by = "person")
+
+# The gap for each of the five columns. sapply() repeats income_means() for every name in `markers`.
+gap_of_each <- function(w, data) {
+  sapply(markers, function(column) income_means(w, data, column)[["gap"]])
+}
+by_marker <- withReplicates(sets_of_weights(one_each), gap_of_each)
+cbind(gap = coef(by_marker), confint(by_marker, df = 16))
+```
+
+[The gaps lie between 5 and 9 percentage points, and none of the five intervals includes zero.]{.C77} So the gap does not come from a single system. [For HbA1c, the middle group has the highest share. The difference from low incomes is small and could be chance.]{.C77}
 
 ## At the same age {#age}
 
@@ -401,6 +423,8 @@ long[, share_sex := cumsum(sample_weight) / sum(sample_weight), by = ____]
 
 # One cut-off per biomarker and sex
 cutoffs_sex <- long[share_sex > 0.75, .(cutoff_sex = risk[1]), by = .(marker, sex)]
+
+# This table needs five rows. With fewer, the count has not started again for each biomarker.
 dcast(cutoffs_sex, marker ~ sex, value.var = "cutoff_sex")
 
 # Now without a template. Each biomarker has two cut-offs, one per sex. Add the column cutoff_sex
@@ -426,7 +450,7 @@ cbind(difference = coef(gaps), confint(gaps, df = 16))
 
 ## Stricter limits, without a template {#open}
 
-[A Scottish study takes other clinical limits for two of the biomarkers: 10 mg/L for CRP and 100 beats per minute for the pulse.]{.C63} How large are the mean score and the gap between low and high incomes with these two, and with the other three limits as before? First write down whether you expect a smaller or a larger gap. Then decide on the steps yourself. `long` contains one row per person and biomarker, `scores` one row per person.
+[A Scottish study takes other clinical limits. Two of them are stricter: 10 mg/L for CRP and 100 beats per minute for the pulse. Its limit for HbA1c is looser, 5.7 per cent.]{.C63} How large are the mean score and the gap between low and high incomes with the two stricter limits, and with the other three as in your first task? First write down whether you expect a smaller or a larger gap. Then decide on the steps yourself. `long` contains one row per person and biomarker, `scores` one row per person.
 
 ```{r stricter-limits, exercise=TRUE, eval=FALSE}
 # Store two results: mean_strict, the mean score of everyone, and by_strict, the result of
@@ -441,8 +465,9 @@ cbind(estimate = coef(by_strict), confint(by_strict, df = 16))
 
 The script calculates all three rules for any table with one row per person. It needs the biomarkers, a group to compare, age, and a sample weight. It has five parts:
 
-- Parts 1 and 2 need your changes: the file, its columns and your decisions on the biomarkers, then the codes. Look at the output.
-- Parts 3 to 5 run as they are: the scores, the groups with intervals for the difference between two of them, and the single biomarkers.
+- Part 1 contains all your decisions: the file, its columns, and one row per biomarker.
+- Part 2 reads the file and shows codes and gaps. Change what does not fit.
+- Parts 3 to 5 run as they are: the scores, the groups with intervals for two of them, and the single biomarkers.
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.width=6, fig.height=4, fig.alt="Share of people beyond the cut-off for each biomarker, with one symbol per group and a dotted line at 25 per cent."}
 # Tables, samples with strata and areas, and four digits in the output
@@ -458,7 +483,7 @@ my_group <- "sex"
 my_age <- "age"
 my_weight <- "sample_weight"
 
-# The two groups for the difference with its interval: the first minus the second
+# The two groups that get intervals, and the difference: the first minus the second
 my_pair <- c("female", "male")
 
 # Strata and sampled areas of a survey. Write NULL for both if people were drawn one by one.
@@ -466,14 +491,21 @@ my_stratum <- "stratum"
 my_cluster <- "cluster"
 
 # One row per biomarker: its column, the system of the body, the side of the risk ("high" or
-# "low"), and the clinical limit. A high value counts from the limit upwards, a low value only
-# below it. Write NA if there is no limit. The score with clinical limits is then NA as well.
+# "low"), the clinical limit, and the column that says who takes a medicine for this value.
+# - A high value counts from the limit upwards, a low value only below it. Write NA if a biomarker
+#   has no limit. The script then leaves out the score with clinical limits.
+# - With a column on medicines, treated people count as high risk. With NA, the measured value
+#   counts.
 my_markers <- data.table(
   marker = c("crp", "heart_rate", "hdl", "waist_height", "hba1c"),
   body_system = c("immune system", "heart and vessels", "metabolism", "metabolism", "metabolism"),
   side = c("high", "high", "low", "high", "high"),
-  limit = c(3, 90, 40, 0.6, 6.5)
+  limit = c(3, 90, 40, 0.6, 6.5),
+  medicine = c(NA, NA, NA, NA, NA)
 )
+
+# The code for yes in the columns on medicines
+my_yes <- 1
 
 # Limits of the age groups for the comparison at the same age. Every group needs people in each.
 my_ages <- c(20, 40, 60, Inf)
@@ -483,8 +515,11 @@ my_ages <- c(20, 40, 60, Inf)
 # Read the columns and give group, age, weight, stratum and area fixed names. c() leaves out NULL.
 my_columns <- c(group = my_group, age = my_age, sample_weight = my_weight, stratum = my_stratum,
   cluster = my_cluster)
-own <- fread(my_file, select = unname(c(my_columns, my_markers$marker)))
+my_medicines <- unique(my_markers[!is.na(medicine), medicine])
+own <- fread(my_file, select = unname(c(my_columns, my_markers$marker, my_medicines)))
 setnames(own, unname(my_columns), names(my_columns))
+
+stopifnot("Each side in my_markers has to be high or low." = my_markers$side %in% c("high", "low"))
 
 # Without a design, everybody belongs to one stratum and is an area of their own (.I counts rows)
 if (is.null(my_stratum)) own[, stratum := 1]
@@ -520,17 +555,25 @@ stopifnot("A biomarker has values of 0 or less. Turn codes for missing answers i
 # Give each person a number
 own[, person := .I]
 
-# Medicines lower some values. To count treated people as high risk, add the name of the column with
-# the medicine to `select` above and use three lines such as these. The first one remembers who is
-# treated: replace the 1 with the code for yes in your file, for example "Yes". An empty answer
-# counts as not treated, because many surveys ask only people with a diagnosis. The second one shows
-# how many people this finds. A zero points to a wrong code. The third one deletes the column before
-# people with missing values leave the table.
-# treated <- own[diabetes_medicine == 1, person]
-# length(treated)
-# own[, diabetes_medicine := NULL]
+# Who takes a medicine for which biomarker? One row per person and biomarker. An empty answer counts
+# as no, because many surveys ask only people with a diagnosis.
+treated <- data.table(person = integer(0), marker = character(0))
+for (one in my_markers[!is.na(medicine), marker]) {
+  column <- my_markers[marker == one, medicine]
+  treated <- rbind(treated, own[own[[column]] %in% my_yes, .(person, marker = one)])
+}
 
-# Count the missing values, then keep the complete rows with a weight above zero
+# Number of treated people for each biomarker
+treated[, .(people = .N), by = marker]
+stopifnot("Nobody takes one of the medicines in my_markers. Check my_yes." =
+  uniqueN(treated$marker) == sum(!is.na(my_markers$medicine)))
+
+# The columns on medicines have done their work. Their gaps must not remove people below.
+if (length(my_medicines) > 0) own[, (my_medicines) := NULL]
+
+# Count the missing values, then keep the complete rows with a weight above zero. The cut-offs below
+# come from these people. In the practice, people with an unknown income helped to set them, so the
+# results for the same file differ a little.
 colSums(is.na(own))
 own <- na.omit(own)
 own <- own[sample_weight > 0]
@@ -559,9 +602,9 @@ my_long[, high := as.numeric(risk >= cutoff)]
 # Rule 2: clinical limits
 my_long[, clinical := as.numeric(fifelse(side == "low", value < limit, value >= limit))]
 
-# With the three lines on medicines above, this one gives treated people their point under both
-# rules:
-# my_long[marker == "hba1c" & person %in% treated, `:=`(high = 1, clinical = 1)]
+# Treated people get their point under both rules, whatever the value. z-scores keep the measured
+# value.
+my_long[treated, on = .(person, marker), `:=`(high = 1, clinical = 1)]
 
 # Rule 3: distance from the mean in standard deviations. Take the logarithm of skewed biomarkers
 # before melt(), for example with own[, crp := log(crp)], and adapt the clinical limit.
@@ -579,10 +622,11 @@ my_systems <- my_long[, .(share = mean(high)), by = .(person, body_system)]
 my_systems <- my_systems[, .(systems = sum(share)), by = person]
 my_scores[my_systems, on = "person", systems := i.systems]
 
-# ---- 4. The groups, as sampled and at equal ages, with intervals for one difference ----
+# ---- 4. The groups, as sampled and at equal ages, with intervals for two of them ----
 
 # Mean of each score in each group. weighted.mean() does the same as the sums above.
-rules <- c("quartiles", "systems", "clinical", "z")
+# Without a limit for every biomarker, the score with clinical limits is left out.
+rules <- c("quartiles", "systems", if (!anyNA(my_markers$limit)) "clinical", "z")
 my_scores[, c(list(ages = "as sampled", n = .N), lapply(.SD, weighted.mean, w = sample_weight)),
   keyby = group, .SDcols = rules]
 
@@ -601,8 +645,8 @@ stopifnot("An age group is empty in one of the groups. Change my_ages." =
 my_cells[, c(list(ages = "equal"), lapply(.SD, weighted.mean, w = share)), keyby = group,
   .SDcols = rules]
 
-# Intervals for the difference between the two groups in my_pair, with every rule. Cut-offs and
-# means count as known. The jackknife leaves out one area at a time. Without areas, the bootstrap
+# Intervals for the two groups in my_pair and their difference, with every rule. The cut-offs count
+# as known. The jackknife leaves out one area at a time. Without areas, the bootstrap
 # draws people with replacement 500 times.
 my_scores[own, on = "person", `:=`(stratum = i.stratum, cluster = i.cluster)]
 
@@ -620,32 +664,39 @@ my_sets <- if (is.null(my_cluster)) {
   as.svrepdesign(my_design)
 }
 
-# The difference as a function of the weights, as sampled
-my_difference <- function(w, data) {
-  # sapply() repeats the lines for each rule
-  sapply(rules, function(rule) {
-    mean_in <- function(who) sum(w[who] * data[[rule]][who]) / sum(w[who])
-    mean_in(data$group == my_pair[1]) - mean_in(data$group == my_pair[2])
-  })
+# Both means and their difference as a function of the weights, as sampled
+my_result <- function(w, data, rule) {
+  mean_in <- function(who) sum(w[who] * data[[rule]][who]) / sum(w[who])
+  one <- mean_in(data$group == my_pair[1])
+  two <- mean_in(data$group == my_pair[2])
+  c(one, two, one - two)
 }
 
-# The difference at equal ages: the same difference within each age group, then the average with the
-# age shares of all people
-my_difference_equal <- function(w, data) {
+# The same at equal ages: the three results within each age group, then their average with the age
+# shares of all people
+my_result_equal <- function(w, data, rule) {
   by_age <- sapply(levels(data$age_group), function(ages) {
     chosen <- data$age_group == ages
-    my_difference(w[chosen], data[chosen, ])
+    my_result(w[chosen], data[chosen, ], rule)
   })
   shares <- tapply(w, data$age_group, sum) / sum(w)
   drop(by_age %*% shares)
 }
 
-# Both with their 95 per cent intervals
-print(paste(my_pair[1], "minus", my_pair[2], "as sampled, then at equal ages"))
-for (calculate in c(my_difference, my_difference_equal)) {
-  my_gaps <- withReplicates(my_sets, calculate)
-  print(cbind(difference = coef(my_gaps), confint(my_gaps, df = degf(my_design))))
+# One table with 95 per cent intervals. lapply() repeats the lines for each rule, and rbindlist()
+# puts the results below each other.
+my_table <- function(calculate, ages) {
+  rbindlist(lapply(rules, function(rule) {
+    result <- withReplicates(my_sets, calculate, rule = rule)
+    limits <- confint(result, df = degf(my_design))
+    data.table(rule = rule, ages = ages, result = c(my_pair, "difference"),
+      estimate = as.vector(coef(result)), lower = limits[, 1], upper = limits[, 2])
+  }))
 }
+
+# As sampled, then at equal ages
+my_table(my_result, "as sampled")
+my_table(my_result_equal, "equal")
 
 # ---- 5. The single biomarkers: share of people beyond the cut-off ----
 

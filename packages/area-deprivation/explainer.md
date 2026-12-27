@@ -2,6 +2,10 @@
 
 ## What an area index measures {#idea}
 
+:::skip
+Skip this section if you can name four jobs of an area index in a study, and say which of them need further data on the people.
+:::
+
 [People live in poverty if they lack the money to meet their needs. Deprivation is wider: needs stay unmet because resources of any kind are missing.]{C1} An area index turns this into a number for a place. [The place itself is not deprived. It is called deprived if a larger share of its residents is affected than elsewhere.]{C2}
 
 The number has one of four jobs:
@@ -27,10 +31,10 @@ Which of these invented districts is the most deprived? The three indicators dis
 | Small town | 6 | 5 | 2,100 |
 | Suburb | 2 | 2 | 2,600 |
 
-1. **Choose indicators** that measure a lack of resources. [Allik and colleagues advise leaving out features of groups that are often deprived, such as single parents, because they are not deprivation as such.]{C5} [The data should be current, reliable and collected in the same way for all areas.]{C84} A value should also mean the same everywhere: [in eastern Germany, for historical reasons, few employees lack vocational training]{C51}, whatever the deprivation.
+1. **Choose indicators** that measure a lack of resources. [Allik and colleagues advise leaving out features of groups that are often deprived, such as single parents, because they are not deprivation as such.]{C5} [The data should be current, reliable and collected in the same way for all areas.]{C84} A value should also mean the same everywhere. Vocational training fails this test: [in eastern Germany, for historical reasons, few employees lack it]{C51}, so a low value there says little about deprivation.
 2. **Align the direction.** Much unemployment means more deprivation, a high income less. So income is turned round.
 3. **Put the indicators on one scale.** Percentages and euros cannot be added. Here, each runs from 0 for the least to 1 for the most deprived district (min-max).
-4. **Weight and add.** Each counts one third.
+4. **Weight and add.** Each counts one third. With many indicators, this happens in two rounds: first within groups such as education (domains), then across the groups.
 
 :::example The score of the big city
 1. Unemployment runs from 2 to 12 per cent. With 8 per cent, the big city has covered (8 − 2) / (12 − 2) = 0.6 of the way.
@@ -55,7 +59,7 @@ For step 3, three scales are common:
 | 0 to 1 | 0.6: as in the example | [the lowest and the highest value set the scale]{C7} | readers need fixed ends |
 | Rank | second highest of five | [distances are lost]{C8} | only the order matters |
 
-For an extreme value, take logarithms first, cap it, or use ranks.
+For an extreme value, take logarithms first, cap it (replace it by an upper limit), or use ranks.
 
 ## Weights are decisions {#weights}
 
@@ -66,7 +70,7 @@ Skip this section if you can name three ways to weight the indicators of an inde
 [Weights are value judgements, whichever method produces them, and equal weights are weights too.]{C9} Indices group their indicators into domains. Three ways of weighting are common:
 
 - **Equal weights for all indicators.** [A domain with many indicators then counts more than one with few.]{C37}
-- **Weights from theory.** [The weights of the English domains go back to the literature on poverty and to the robustness of the indicators.]{C55}
+- **Weights from theory.** [The weights of the English domains go back to the literature on poverty and to how reliable the indicators are.]{C55}
 - **Weights from the data.** [A principal component analysis looks for the weighted sum of the indicators that differs most between the areas.]{C56} [It gives large weights to indicators that move together. The weights show overlap and do not measure importance.]{C10} [They also differ between years and places.]{C11} The German index GISD uses them within its domains.
 
 :::check
@@ -99,7 +103,7 @@ Skip this section if you can say which domains the two German indices and the En
 
 | | [GISD, German Index of Socioeconomic Deprivation]{C15 C16 C50 C53} | [GIMD, German Index of Multiple Deprivation]{C17 C53 C67} | [IMD 2025, Index of Multiple Deprivation, England]{C18 C53 C70 C71} |
 | :-- | :-- | :-- | :-- |
-| Domains and weights | education, employment, income: one third each | income, employment: 25% each; education, public revenue: 15% each; social capital: 10%; environment, security: 5% each | income, employment: 22.5% each; education, health: 13.5% each; crime, housing and services, living environment: 9.3% each |
+| Domains and weights | education, employment, income: one third each | income, employment: 25% each; education, public revenue: 15% each; social capital (ties and participation): 10%; environment, security: 5% each | income, employment: 22.5% each; education, health: 13.5% each; crime, housing and services, living environment: 9.3% each |
 | Smallest area | municipality (Gemeinde) | municipality | neighbourhood of about 1,500 residents (Lower layer Super Output Area, LSOA) |
 | Years and access | every year from 1998 to 2023, open data | editions such as 2010 and 2015, on request from the authors | release 2025: income of March 2024, employment of 2022/23; open data |
 | Most deprived | score 1, fifth 5 | fifth 5 | highest score, rank 1, tenth (decile) 1 |
@@ -123,7 +127,7 @@ Skip this section if you can say which domains the two German indices and the En
 ## Reading scores, ranks and fifths {#reading}
 
 :::skip
-Skip this section if you can say why scores of two years or of two countries cannot be compared, and why a fifth of the areas can hold more than a fifth of the people.
+Skip this section if you can say what the ranks 500 and 1,000 tell, why scores of two years or of two countries cannot be compared, and why a fifth of the areas can hold more than a fifth of the people.
 :::
 
 **In one year.** A GISD score of 0.6 is not twice the deprivation of 0.3: 0 only marks the least deprived district. [Ranks tell which of two areas is more deprived and not by how much. Rank 1,000 is not half as deprived as rank 500.]{C20} A fifth of the areas need not be a fifth of the people: [the least deprived fifth of the German districts holds 24 per cent of the population.]{C66}
@@ -131,6 +135,8 @@ Skip this section if you can say why scores of two years or of two countries can
 **Over time.** [The GISD is rescaled every year. A score shows the position between the least and the most deprived region of that year, so a lower score need not mean less deprivation.]{C22} [An English area, too, can improve and still move to a more deprived rank.]{C23} For a trend, look at the indicators themselves.
 
 **Between countries.** [Indicators, years and sizes of areas differ, so scores and fifths of two countries cannot be compared directly.]{C24}
+
+**As a ranking for other measures.** An area index sorts the places. The slope index and the concentration index, which have primers of their own, sum up in one number how health changes along this order. Mind the direction: the GISD rises with deprivation, as does the ranking in the primer on the slope index. The concentration index starts with the worst off, so turn the score round for it (1 − score).
 
 :::check
 A German district had the GISD score 0.60 in 2012 and has 0.52 now. An English neighbourhood lies in tenth 1. What do these numbers say, and what do they leave open?
@@ -141,10 +147,10 @@ The district has moved towards the least deprived end, although its problems may
 ## From places to people {#people}
 
 :::skip
-Skip this section if you can calculate which share of all people in need lives in the most deprived fifth of the areas, and explain the ecological fallacy.
+Skip this section if you can calculate which share of all people in need lives in the most deprived fifth of the areas, explain the ecological fallacy, and say why the GISD shows no differences inside a large city.
 :::
 
-Back to the check-ups. [The English index counts people as income deprived if they depend on means-tested benefits, whether they are out of work or have low earnings.]{C38} [The figure shows their share in each fifth of the small areas, sorted by the whole index. Every fifth has about the same number of residents.]{C26}
+Back to the check-ups. [The English index counts people as income deprived if they depend on means-tested benefits, whether they are out of work or have low earnings.]{C38} Such benefits go to people with a low income and little savings only. [The figure shows their share in each fifth of the small areas, sorted by the whole index. Every fifth has about the same number of residents.]{C26}
 
 ![Five bars of the same length, one for each fifth of the small areas in England. Income deprived are 47.9 per cent of the residents in the most deprived fifth, 28.9 in the second, 18.5 in the third, 12.5 in the fourth and 7.3 per cent in the least deprived fifth.](figures/fifths.svg)
 
@@ -169,7 +175,7 @@ B has more low incomes and more smokers. Is it possible that nobody with a low i
 Yes. The 10 smokers in A can all be among the 80 adults without a low income, and the 20 in B among the other 60.
 :::
 
-[The ecological fallacy is to conclude that an association between areas must also exist among individuals.]{C28} It may exist, and data on areas cannot show it. [Smaller areas are more alike inside, and the coarser the areas, the more health inequalities are underestimated. Results change with the size of the areas and with their borders, the modifiable areal unit problem (MAUP).]{C29} [Within large cities, the GISD cannot tell neighbourhoods apart.]{C39} [Postcodes do not help: their values come from the municipality.]{C64}
+[The ecological fallacy is to conclude that an association between areas must also exist among individuals.]{C28} It may exist, and data on areas cannot show it. [The people in a small area are more alike, and the coarser the areas, the more health inequalities are underestimated. Results change with the size of the areas and with their borders, the modifiable areal unit problem (MAUP).]{C29} [Within large cities, the GISD cannot tell neighbourhoods apart.]{C39} [Postcodes do not help: their values come from the municipality.]{C64}
 
 :::pitfall The district becomes a personal income
 A survey without incomes uses the GISD fifth of the home district. The paper says: "People with low incomes smoke more." Write what was measured: "people living in the most deprived fifth of districts".
@@ -178,7 +184,7 @@ A survey without incomes uses the GISD fifth of the home district. The paper say
 ## Choosing an index {#choosing}
 
 :::skip
-Skip this section if you can choose between two indices and two sizes of areas for a study, and justify the choice in a methods section.
+Skip this section if you can choose between two indices and two sizes of areas for a study, justify the choice in a methods section, and say what to do if the index contains your outcome.
 :::
 
 1. **Level.** The job decides. A stand-in or a covariate needs the smallest areas. A feature of the place needs the area in which it works, such as the neighbourhood for noise. A signpost needs the level at which the decision is made. For a stand-in with the GISD, start with the municipality. The district (Kreis) is a defensible second choice, [because six of the nine indicators are known for districts only and all municipalities of a district share them]{C65}. [Still, one in four people gets another fifth if you take the fifth of the district in place of the fifth of the municipality. Part of the reason is that the cut-offs differ.]{C82}
@@ -205,7 +211,7 @@ Two teams in Germany use data of 2019. One has a survey with personal incomes an
 +++
 Depression: the GIMD, if the team suspects one of its further domains behind the effect (public revenue, social capital, environment or security). Otherwise the GISD, which describes the social position of the place. The methods section says what about the place could matter.
 
-Support: the GIMD can fit better, as point 2 says. For data of 2019, the team asks for an edition newer than 2015.
+Support: the GIMD can fit better, as point 2 says. For data of 2019, the team asks for an edition newer than 2015. With either index, it also needs the number of older people in each area, because no score contains it.
 :::
 
 ## What a report needs {#summary}
@@ -214,4 +220,5 @@ Support: the GIMD can fit better, as point 2 says. For data of 2019, the team as
 2. The domains, the scale, the weights, and any overlap with the outcome
 3. The direction, and whether a fifth means a fifth of the areas or of the people
 4. Words that fit the data, such as "people living in deprived districts"
-5. The result with another index, domain or weighting
+5. The gap with its confidence interval, and the distance that it covers: the outer fifths, or the ends of the score
+6. The result with another index, domain or weighting

@@ -15,13 +15,13 @@ If you have read the explainer, first say from memory which steps lead from the 
 Skip this section if you can say what the concentration curve shows, in which three steps C is calculated, and what its sign means.
 :::
 
-The concentration index C says how strongly an outcome is concentrated among poorer or richer people. Sort all people from the poorest to the richest. The **concentration curve** shows which part of all cases the poorest 10, 20 or 50 per cent of them have. If the outcome were spread equally, the curve would follow the diagonal. C is twice the area between both lines: negative if the curve runs above the diagonal, because poorer people then have more than their share, and positive if it runs below.
+[The concentration index C says how strongly an outcome is concentrated among poorer or richer people.]{.C1} Sort all people from the poorest to the richest. [The **concentration curve** shows which part of all cases the poorest 10, 20 or 50 per cent of them have.]{.C2} If the outcome were spread equally, the curve would follow the diagonal. [C is twice the area between both lines: negative if the curve runs above the diagonal, and positive if it runs below.]{.C3} Above the diagonal, poorer people have more than their share.
 
 Three steps lead to C:
 
-1. Give each person the rank R, from 0 for the poorest to 1 for the richest.
-2. Average the products of outcome and 2R − 1. This is the generalised index GC.
-3. Divide GC by the mean of the outcome.
+1. [Give each person the rank R, the share of people with a lower income plus half of those with the same]{.C49}: close to 0 for the poorest, close to 1 for the richest.
+2. [Average the products of outcome and 2R − 1.]{.C5} [This is the generalised index GC.]{.C9}
+3. [Divide GC by the mean of the outcome.]{.C5}
 
 The survey adds missing answers, equal incomes and sample weights.
 
@@ -150,7 +150,7 @@ C <- GC / mean_smoking
 c(mean = mean_smoking, GC = GC, C = C)
 ```
 
-C is −0.232, so smoking is concentrated among poorer adults. By the rule of 75, about 17 per cent of all smoking (0.232 × 75) would have to move to the richer half. [Five groups of equal size would give −0.22]{.C76}, because groups hide differences. 
+C is −0.232, so smoking is concentrated among poorer adults. To bring C to zero, about 17 per cent of all smoking (75 × 0.232) would have to move from the poorer to the richer half. [Five groups of equal size would give −0.22]{.C76}, because groups hide differences. 
 
 None of the values is adjusted for age, so C can also show differences between young and old. [Smoking falls from 25 per cent of adults in their twenties to 6 per cent of those aged 70 or older. Here, an adjustment changes C by less than 0.01.]{.C77}
 
@@ -281,7 +281,7 @@ all_adults <- withReplicates(replicates, index)
 cbind(estimate = coef(all_adults), confint(all_adults, df = degf(design)))
 ```
 
-[C is −0.232, with a 95 per cent interval from −0.264 to −0.200.]{.C50} Zero lies far outside, so chance is a poor explanation for the concentration among poorer adults. [The package rineq offers intervals as well, but it ignores the areas. Its interval is narrower, −0.250 to −0.214.]{.C64}
+[C is −0.232, with a 95 per cent interval from −0.264 to −0.200.]{.C50} Zero lies far outside, so chance is a poor explanation. [The package rineq offers intervals as well, but it ignores the areas. Its interval is narrower, −0.250 to −0.214.]{.C64}
 
 ## Tasks {#tasks}
 
@@ -328,16 +328,16 @@ fifths[, rank := (cumsum(w) - w / 2) / sum(w), by = sex]
 # ceiling() rounds up: the rank 0.35 gives 1.75 and belongs to the 2nd fifth. dcast() writes the
 # two sexes side by side.
 fifths[, fifth := ceiling(5 * rank)]
-dcast(fifths[, .(smoking = sum(smokers) / sum(w)), by = .(sex, fifth)], fifth ~ sex,
-  value.var = "smoking")
+dcast(fifths[, .(per_cent = round(100 * sum(smokers) / sum(w), 1)), by = .(sex, fifth)],
+  fifth ~ sex, value.var = "per_cent")
 ```
 
-[For E, the difference is −0.060, with an interval from −0.097 to −0.023.]{.C56} Zero lies outside, although the intervals of both sexes overlap. So always look at the interval of the difference itself.
+[For E, the difference is −0.060, with an interval from −0.097 to −0.023.]{.C56} Zero lies outside, although the intervals of both sexes overlap.
 
 ::: check
 Write a short report on women and men with five points: what you count and how you rank people, the mean and the outer groups, the version and its view, the other views, and the interval of the difference.
 +++
-A possible answer: "In NHANES 2009 to 2012, 23 per cent of men aged 20 or older smoked (39 in the poorest fifth, 11 in the richest) and 18 per cent of women (30 and 8). We ranked each sex by family income, without adjustment for age. In both sexes, smoking is concentrated among poorer people. For planning, the number of people counts, so we take an absolute view. The Erreygers index is −0.221 for men and −0.161 for women, a difference of −0.060 (95 per cent interval −0.097 to −0.023). The standard index gives the same order, whether smokers or non-smokers are counted. For smokers, the interval of its difference includes zero."
+A possible answer: "In NHANES 2009 to 2012, 23 per cent of men aged 20 or older smoked (39.5 in the poorest fifth, 11.1 in the richest) and 18 per cent of women (30.1 and 8.5). We ranked each sex by family income, without adjustment for age. In both sexes, smoking is concentrated among poorer people. For planning, the number of people counts, so we take an absolute view. The Erreygers index is −0.221 for men and −0.161 for women, a difference of −0.060 (95 per cent interval −0.097 to −0.023). The standard index gives the same order, whether smokers or non-smokers are counted. For smokers, the interval of its difference includes zero."
 :::
 
 The draft of a press release says: "Among women, inequality in smoking fell by 15 per cent within two years." Test this sentence in all three views, and ask whether chance could explain the change.
@@ -405,12 +405,12 @@ The table has no intervals, so chance stays open. People in institutions such as
 
 The script repeats the analysis for any table with one row per person. It needs a ranking that rises from poor to rich, an outcome, a sample weight and a group. It has six parts:
 
-- Parts 1 and 2 need your changes: the file and its columns, then the codes. Look at the output.
+- Parts 1 and 2 need your changes: the file and its columns, then the codes.
 - Parts 3 to 6 run as they are: checks, groups along the ranking, index with intervals, and the curve.
 
 If you cut ordered answers into yes and no, test whether another cut changes your result.
 
-Before you report a result, compare the number of rows and the mean with a published source. The script gives intervals with the jackknife if your file names strata and sampled areas, and with a bootstrap otherwise. The bootstrap draws people with replacement many times and calculates the index each time.
+Before you report a result, compare the number of rows and the mean with a published source. The intervals come from the jackknife if your file names strata and sampled areas, and otherwise from a bootstrap, which draws people with replacement many times and calculates the index each time.
 
 ```{r own-data, own_data=TRUE, eval=FALSE, fig.width=5, fig.height=5, fig.alt="One concentration curve per group and a thin grey diagonal of equal spread. The table before the plot says for each group on which side of the diagonal the curve runs."}
 # Tables, samples with strata and areas, and a second calculation as a check
@@ -573,11 +573,13 @@ own[complete == TRUE, .(C_rineq = ci(income, outcome, weights = weight, method =
 
 # On which side of the diagonal does each curve run? `above` is the distance between the curve and
 # the diagonal at each income value: cumulative share of the outcome minus cumulative share of the
-# people. Tiny distances from rounding do not count.
+# people. Distances up to 0.01, one percentage point, do not count, because one or two people at an
+# end of the ranking can cause them.
 ranks[, above := cumsum(share * average) / sum(share * average) - cumsum(share), by = group]
 ranks[, .(curve = fcase(
-  min(above) > -0.0001, "above the diagonal: concentrated among poorer people",
-  max(above) < 0.0001, "below the diagonal: concentrated among richer people",
+  max(abs(above)) <= 0.01, "close to the diagonal: hardly any concentration",
+  min(above) >= -0.01, "above the diagonal: concentrated among poorer people",
+  max(above) <= 0.01, "below the diagonal: concentrated among richer people",
   default = "crosses the diagonal: look at the groups in part 4"
 )), by = group]
 

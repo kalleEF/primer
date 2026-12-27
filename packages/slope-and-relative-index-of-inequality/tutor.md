@@ -10,7 +10,7 @@
 - **"The intervals overlap, so both gaps may be equal."** Ask what the question is about: each gap, or the distance between them. The distance has an interval of its own {C59}. In the practice, the two relative indices are 5.0 and 4.1, and their ratio has an interval from about a half to one and a half.
 - **"C and the slope index contradict each other."** Ask at which end the rank 0 stands. C usually starts with the worst off {C3}.
 - **"A small group does not matter."** Ask: where does it stand in the ranking? Its pull is its share times its distance from the middle {C52}. In the practice, 6 per cent of the people take 7 points off the slope index.
-- **"A small index means that nobody is far behind."** Ask: the slope index is 7.6 points. How far behind can the lowest group be? With 12, 12, 12 and 36 per cent and only 5 per cent of the people in the lowest group, the slope index is 7.6 points. With equal groups, it would be 28.8.
+- **"A small index means that nobody is far behind."** Ask: the slope index is 7.6 points. How far behind can the lowest group be? For example 24 points: the groups have 12, 12, 12 and 36 per cent, and the lowest holds only 5 per cent of the people. With equal groups, it would be 28.8.
 
 ## Other explanations
 
