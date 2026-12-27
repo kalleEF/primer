@@ -2,8 +2,7 @@
 //! and is safe to insert.
 
 use crate::error::{Kind, Problem, Result};
-use crate::protocol::address;
-use crate::state::AppState;
+use crate::state::{AppState, Place};
 use primer_core::areas::Topic;
 use primer_core::library::{Entry, Origin, Upcoming, git};
 use primer_core::markdown::{Section, render_fragment, render_reply};
@@ -140,26 +139,21 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
             .iter()
             .map(|entry| {
                 let history = History::of(&events, &entry.id);
-                let package = entry.package.as_ref().ok();
+                let card = entry.card.as_ref().ok();
                 PackageCard {
                     id: entry.id.clone(),
                     title: entry.title(),
-                    version: package.map(|package| package.manifest.version.clone()),
-                    subtitle: package
-                        .map(|package| package.manifest.subtitle.clone())
-                        .unwrap_or_default(),
-                    field: package
-                        .map(|package| package.manifest.field.clone())
-                        .unwrap_or_default(),
-                    minutes: package.map_or(0, |package| package.manifest.minutes.first_session()),
-                    practice_minutes: package
-                        .map_or(0, |package| package.manifest.minutes.practice),
+                    version: card.map(|card| card.version.clone()),
+                    subtitle: card.map(|card| card.subtitle.clone()).unwrap_or_default(),
+                    field: card.map(|card| card.field.clone()).unwrap_or_default(),
+                    minutes: card.map_or(0, |card| card.minutes.first_session()),
+                    practice_minutes: card.map_or(0, |card| card.minutes.practice),
                     origin: entry.origin,
-                    release: package.map(|package| package.release()),
+                    release: card.map(|card| card.release.clone()),
                     parts: history.parts.keys().copied().collect(),
                     last_session: history.sessions.last().cloned(),
                     last_activity: history.last_activity,
-                    issues: entry.package.as_ref().err().cloned().unwrap_or_default(),
+                    issues: entry.card.as_ref().err().cloned().unwrap_or_default(),
                     upcoming: entry.upcoming.clone(),
                 }
             })
@@ -167,7 +161,7 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
 
         let roadmap = state.areas();
         LibraryView {
-            fetched: git::is_copy(&state.data.shelves().library),
+            fetched: state.place == Place::Browser || git::is_copy(&state.data.shelves().library),
             packages,
             areas: roadmap
                 .areas
@@ -345,7 +339,7 @@ impl SourceView {
 pub fn package(state: &AppState, package: &Package) -> Result<PackageView> {
     let id = &package.manifest.id;
     let history = state.history(id)?;
-    let figure = |path: &str| address(id, path);
+    let figure = |path: &str| state.place.address(id, path);
     let document = |rendered: primer_core::markdown::Rendered| DocumentView {
         html: rendered.html,
         sections: rendered.sections,
@@ -355,7 +349,7 @@ pub fn package(state: &AppState, package: &Package) -> Result<PackageView> {
         explainer: document(package.render_explainer(&figure)),
         case: document(package.render_case(&figure)),
         toy: ToyView {
-            address: address(id, "toy/index.html"),
+            address: state.place.address(id, "toy/index.html"),
             script: package.toy_script.clone(),
         },
         follow_ups: state.with_library(|entries| follow_ups(package, entries)),
@@ -506,7 +500,7 @@ pub fn sheet(state: &AppState, area: &str) -> Result<SheetView> {
         description: area.description.clone(),
         sections: open
             .iter()
-            .map(|topic| Ok(section(&state.package(&topic.id)?)))
+            .map(|topic| Ok(section(&*state.package(&topic.id)?)))
             .collect::<Result<_>>()?,
         closed,
         comparison,
@@ -718,8 +712,8 @@ pub struct SessionView {
 }
 
 /// Creates the view of a session.
-pub fn session(package: &Package, session: &Session) -> SessionView {
-    let figure = |path: &str| address(&package.manifest.id, path);
+pub fn session(state: &AppState, package: &Package, session: &Session) -> SessionView {
+    let figure = |path: &str| state.place.address(&package.manifest.id, path);
     SessionView {
         id: session.id,
         mode: session.mode,

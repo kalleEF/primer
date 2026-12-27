@@ -1,10 +1,9 @@
-//! Everything the program keeps in memory while it runs.
+//! Everything that Primer keeps in memory while it runs.
 
 use crate::error::{Kind, Problem, Result};
-use crate::practice;
 use primer_core::Package;
 use primer_core::areas::Areas;
-use primer_core::library::{self, Entry, Origin};
+use primer_core::library::{self, Card, Entry, Origin};
 use primer_core::practice::{Private, StepKind, Workbook};
 use primer_core::progress::{Event, EventKind, History, Record};
 use primer_core::quiz::{Mode, Session};
@@ -12,20 +11,42 @@ use primer_core::remarks::Remark;
 use primer_core::settings::Settings;
 use primer_core::storage::{self, DataFolder};
 use primer_core::tutor::Conversation;
+use serde::Serialize;
 use serde::de::DeserializeOwned;
 use std::collections::HashMap;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, RwLock};
-use tauri::{AppHandle, Manager};
 use tokio::sync::Notify;
 
-/// State of the program.
+/// Where Primer runs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Place {
+    /// The program for Windows. It has a tutor and uses the learner's own R.
+    Program,
+    /// The web app. It has no tutor and brings its own R.
+    Browser,
+}
+
+impl Place {
+    /// Address of a file in a package, for the toy example and for figures.
+    pub fn address(self, package: &str, path: &str) -> String {
+        match self {
+            Self::Browser => format!("packages/{package}/{path}"),
+            // Windows does not support own schemes in its web view, so Tauri uses a host name there.
+            Self::Program if cfg!(windows) => format!("http://package.localhost/{package}/{path}"),
+            Self::Program => format!("package://localhost/{package}/{path}"),
+        }
+    }
+}
+
+/// State of Primer.
 pub struct AppState {
+    /// Where Primer runs.
+    pub place: Place,
     /// Folder with the learner's data.
     pub data: DataFolder,
-    /// The R process of the practice.
-    pub practice: tokio::sync::Mutex<Option<practice::Session>>,
     /// Output of the step for own data, by package.
     private: Mutex<HashMap<String, Private>>,
     settings: RwLock<Settings>,
@@ -41,22 +62,14 @@ pub struct AppState {
     notices: Mutex<Vec<String>>,
 }
 
-/// Folder with the learner's data. `PRIMER_DATA` replaces it for tests.
-pub fn data_folder(app: &AppHandle) -> tauri::Result<PathBuf> {
-    match std::env::var_os("PRIMER_DATA") {
-        Some(folder) if !folder.is_empty() => Ok(PathBuf::from(folder)),
-        _ => app.path().app_local_data_dir(),
-    }
-}
-
 impl AppState {
-    /// Reads settings and library.
-    pub fn open(folder: PathBuf) -> Self {
+    /// Reads the settings. The library is empty until [`Self::scan`] or [`Self::set_library`].
+    pub fn open(folder: PathBuf, place: Place) -> Self {
         let data = DataFolder::new(folder);
         let state = Self {
+            place,
             record: Mutex::new(Record::new(data.progress())),
             data,
-            practice: tokio::sync::Mutex::new(None),
             private: Mutex::new(HashMap::new()),
             settings: RwLock::new(Settings::default()),
             library: RwLock::new(Vec::new()),
@@ -72,7 +85,6 @@ impl AppState {
                 .write()
                 .unwrap_or_else(PoisonError::into_inner) = settings.cleaned();
         }
-        state.scan();
         state
     }
 
@@ -111,17 +123,34 @@ impl AppState {
         std::mem::take(&mut *self.notices.lock().unwrap_or_else(PoisonError::into_inner))
     }
 
-    /// Reads all packages and the roadmap again.
+    /// Reads all packages and the roadmap from the disk again.
     pub fn scan(&self) {
         let shelves = self.data.shelves();
-        let entries = library::scan(&shelves);
-        let areas = Areas::load(&shelves.library.join("packages").join("areas.json")).with_others(
+        let areas = Areas::load(&shelves.library.join("packages").join("areas.json"));
+        self.set_library(library::scan(&shelves), areas);
+    }
+
+    /// Takes over packages and roadmap.
+    pub fn set_library(&self, entries: Vec<Entry>, areas: Areas) {
+        let areas = areas.with_others(
             entries
                 .iter()
                 .map(|entry| (entry.id.clone(), entry.title())),
         );
         *self.areas.write().unwrap_or_else(PoisonError::into_inner) = areas;
         *self.library.write().unwrap_or_else(PoisonError::into_inner) = entries;
+    }
+
+    /// Adds the content of a package whose card is in the library already.
+    pub fn add_content(&self, package: Package) {
+        let mut library = self.library.write().unwrap_or_else(PoisonError::into_inner);
+        let entry = library
+            .iter_mut()
+            .find(|entry| entry.id == package.manifest.id);
+        if let Some(entry) = entry {
+            entry.card = Ok(Card::of(&package));
+            entry.package = Some(Arc::new(package));
+        }
     }
 
     /// Roadmap of all topics.
@@ -138,33 +167,28 @@ impl AppState {
     }
 
     /// Finds a package. Only a released package can be used.
-    pub fn package(&self, id: &str) -> Result<Package> {
-        self.with_library(
-            |entries| match entries.iter().find(|entry| entry.id == id) {
-                Some(Entry {
-                    package: Ok(package),
-                    ..
-                }) if package.release().is_open() => Ok(package.as_ref().clone()),
-                Some(Entry { package: Ok(_), .. }) => Err(Problem::new(
+    pub fn package(&self, id: &str) -> Result<Arc<Package>> {
+        let unreadable = |message: &str| Problem::new(Kind::Package, message);
+        self.with_library(|entries| {
+            let entry = entries
+                .iter()
+                .find(|entry| entry.id == id)
+                .ok_or_else(|| unreadable("This package is not in the library."))?;
+            match &entry.card {
+                Err(issues) => Err(issues.first().map_or_else(
+                    || unreadable("The package cannot be read."),
+                    |issue| Problem::new(Kind::Package, issue),
+                )),
+                Ok(card) if !card.release.is_open() => Err(Problem::new(
                     Kind::Locked,
                     "This package is still in preparation. It opens once it is released.",
                 )),
-                Some(Entry {
-                    package: Err(issues),
-                    ..
-                }) => Err(Problem::new(
-                    Kind::Package,
-                    issues.first().map_or_else(
-                        || "The package cannot be read.".to_owned(),
-                        ToString::to_string,
-                    ),
-                )),
-                None => Err(Problem::new(
-                    Kind::Package,
-                    "This package is not in the library.",
-                )),
-            },
-        )
+                Ok(_) => entry
+                    .package
+                    .clone()
+                    .ok_or_else(|| unreadable("The content of this package is not there yet.")),
+            }
+        })
     }
 
     /// Whether the learner still has to allow the code of a package. Packages from the learner's own
@@ -408,7 +432,7 @@ mod tests {
 
     fn state() -> AppState {
         let folder = std::env::temp_dir().join(format!("primer-test-{}", uuid::Uuid::new_v4()));
-        AppState::open(folder)
+        AppState::open(folder, Place::Program)
     }
 
     #[test]

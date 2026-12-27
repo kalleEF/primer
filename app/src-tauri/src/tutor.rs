@@ -1,8 +1,8 @@
 //! Starting Claude Code and passing its replies on to the window.
 
-use crate::error::{Kind, Problem, Result};
 use crate::process;
-use crate::state::AppState;
+use primer_commands::commands::marking_name;
+use primer_commands::{AppState, Kind, Problem, Result};
 use primer_core::Package;
 use primer_core::markdown::render_reply;
 use primer_core::package::Question;
@@ -305,19 +305,9 @@ fn reply_name(package: &str) -> String {
     format!("tutor/{package}")
 }
 
-/// Name under which the marking of an answer is registered.
-fn marking_name(package: &str) -> String {
-    format!("marking/{package}")
-}
-
 /// Stops the running reply about a package.
 pub fn stop(state: &AppState, package: &str) {
     state.stop(&reply_name(package));
-}
-
-/// Stops the running marking of an answer.
-pub fn stop_marking(state: &AppState, package: &str) {
-    state.stop(&marking_name(package));
 }
 
 /// The session in which a question is on screen.

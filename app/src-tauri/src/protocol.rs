@@ -3,30 +3,20 @@
 //! The files come from packages and count as untrusted. Each answer therefore carries rules that
 //! forbid any access to the network, and the toy example runs in its own closed area.
 
-use crate::state::AppState;
 use percent_encoding::percent_decode_str;
+use primer_commands::AppState;
 use primer_core::Package;
 use std::borrow::Cow;
 use tauri::http::{Request, Response, StatusCode, header};
 use tauri::{AppHandle, Manager};
 
-/// Scheme of the addresses.
+/// Scheme of the addresses that [`Place::address`](primer_commands::Place::address) builds.
 pub const SCHEME: &str = "package";
 
 const PAGE_RULES: &str = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; \
                           img-src data:; font-src data:; webrtc 'block'; form-action 'none'; \
                           base-uri 'none'; sandbox allow-scripts";
 const FIGURE_RULES: &str = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox";
-
-/// Address of a file in a package. Windows does not support own schemes in its web view, so Tauri
-/// uses a host name there.
-pub fn address(package: &str, path: &str) -> String {
-    if cfg!(windows) {
-        format!("http://{SCHEME}.localhost/{package}/{path}")
-    } else {
-        format!("{SCHEME}://localhost/{package}/{path}")
-    }
-}
 
 /// Answers a request for a file.
 pub fn respond(app: &AppHandle, request: &Request<Vec<u8>>) -> Response<Cow<'static, [u8]>> {
@@ -75,6 +65,13 @@ fn kind(name: &str) -> Option<(&'static str, &'static str)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use primer_commands::Place;
+
+    #[test]
+    fn addresses_use_the_scheme() {
+        let address = Place::Program.address("mean", "toy/index.html");
+        assert!(address.contains(SCHEME) && address.ends_with("/mean/toy/index.html"));
+    }
 
     #[test]
     fn only_the_toy_example_and_figures_are_delivered() {

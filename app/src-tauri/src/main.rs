@@ -1,21 +1,21 @@
-//! Primer for Windows. This crate connects the rules in `primer-core` to a window.
+//! Primer for Windows. This crate connects the shared commands to a window, to R, to Claude Code and to
+//! Git.
 
 // Without this line, Windows would open a console next to the window.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod commands;
-mod error;
 mod git;
 mod practice;
 mod process;
 mod protocol;
-mod state;
 mod tutor;
-mod views;
 
-use state::AppState;
+use practice::Practice;
+use primer_commands::{AppState, Place};
+use std::path::PathBuf;
 use std::time::Duration;
-use tauri::{Manager, RunEvent};
+use tauri::{AppHandle, Manager, RunEvent};
 use tauri_plugin_window_state::StateFlags;
 
 /// Longest time that other programs get to end after the window has closed.
@@ -43,8 +43,10 @@ fn main() {
             protocol::respond(context.app_handle(), &request)
         })
         .setup(|app| {
-            let folder = state::data_folder(app.handle())?;
-            app.manage(AppState::open(folder));
+            let state = AppState::open(data_folder(app.handle())?, Place::Program);
+            state.scan();
+            app.manage(state);
+            app.manage(Practice::default());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -99,17 +101,25 @@ fn main() {
         .expect("the window system has to be available")
         .run(|app, event| {
             if let RunEvent::Exit = event {
-                end_everything(&app.state::<AppState>());
+                end_everything(&app.state::<AppState>(), &app.state::<Practice>());
             }
         });
 }
 
+/// Folder with the learner's data. `PRIMER_DATA` replaces it for tests.
+fn data_folder(app: &AppHandle) -> tauri::Result<PathBuf> {
+    match std::env::var_os("PRIMER_DATA") {
+        Some(folder) if !folder.is_empty() => Ok(PathBuf::from(folder)),
+        _ => app.path().app_local_data_dir(),
+    }
+}
+
 /// R and the tutor would otherwise go on working after the window has closed. The program does not
 /// wait long for them: Windows ends whatever is left, because it all belongs to one group.
-fn end_everything(state: &AppState) {
+fn end_everything(state: &AppState, practice: &Practice) {
     state.stop_everything();
     let end = async {
-        practice::end(&mut *state.practice.lock().await).await;
+        practice.close(state).await;
         while !state.is_idle() {
             tokio::time::sleep(Duration::from_millis(20)).await;
         }

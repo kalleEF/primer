@@ -1,8 +1,7 @@
 //! Fetching the library with Git.
 
-use crate::error::{Kind, Problem, Result};
 use crate::process;
-use crate::state::AppState;
+use primer_commands::{AppState, Kind, Problem, Result};
 use primer_core::library::{self, git};
 use primer_core::storage;
 use std::fs;
