@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "08e99298330f246150e1f4358095b69a911870cc98c2f2744c83cb9959d1465c",
-      "approach": "I read changes.diff (three files, four changed places), each changed passage in its place, and the whole script for own data around the changed comment. To see what 'too small' and 'too narrow' mean here, I simulated 40,000 studies without any effect for each of three cases (a policy in 2, 8 and 14 of 16 regions) and compared the standard error of the jackknife with the true one. I looked for every other mention of the jackknife in the package, looked at the picture of the cheat sheet, and decided on the one earlier finding.",
-      "verdict": "The word 'fails', which sounded like an error message, has gone from the explainer, the practice and the cheat sheet, and the practice now says plainly what happens and why. Three small points remain, all about the same sentence in other places: the explainer applies 'too small' to the standard error, where only the interval is meant, the cheat sheet has lost the subject of the sentence, and the tutor still says 'fail' without a direction. The first point also concerns the reviewer of the content. The practical advice is the same everywhere and right, so I approve this version.",
+      "content": "92204165e78151059722e1b9b09f3450fb339ac03423f10e20382da1d42168cd",
+      "approach": "I read changes.diff (three files, one changed line in each), each changed passage with the paragraph around it, and the picture of the cheat sheet. I tested the new wordings with a simulation of 4,000 studies without any effect for each of six designs with 16 regions, 10 years and effects for years: a policy in 2, 8 and 14 regions in the same year, and in 2, 14 and all 16 regions in different years. I decided on the three earlier findings, whose solutions partly came from me.",
+      "verdict": "The explainer now says exactly what happens: the interval misses the truth too often. The tutor names the direction for both methods, and the comment on the cheat sheet has its subject back. One small point is new and goes back to my own proposal: the comment has lost the words 'at once', so it now warns against a sound interval if a policy reaches nearly all units one after the other. It errs on the side of caution and concerns one half of one comment, so I approve this version.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "08e99298330f246150e1f4358095b69a911870cc98c2f2744c83cb9959d1465c",
-      "approach": "I read changes.diff with its three files and each changed passage in its place: #reading of the explainer with its check question, part 5 of the script for own data and the paragraph below it, and the whole sheet with its printed page. I counted the words of all 11 sentences in the changed paragraph, repeated the simulation behind the statement in a copy (20,000 studies with 2, 8 and 14 of 16 regions), measured the lines of the sheet, compared the wording with C55 and C57 in claims.json, and searched the quiz, tasks.json, the case and tutor.md for the old word 'fails'. Then I decided on the open finding.",
-      "verdict": "The open finding is solved: the long sentence is now three short ones, one for each case and one for the reason. The new wording also says more, because 'too small' and 'too narrow' tell in which direction the jackknife errs, and the simulation confirms it. One small point is new: on the sheet, the shortened comment has no subject, and its 'as well' points to nothing on that page. The package can be used.",
+      "content": "92204165e78151059722e1b9b09f3450fb339ac03423f10e20382da1d42168cd",
+      "approach": "I read changes.diff with its three files and each changed passage with the paragraph around it, and compared the wording with C55 and C57 in claims.json and with the unchanged paragraph below the script in the practice. In a copy, I repeated the simulation of second_route.R (20,000 studies, 2, 8 and 14 of 16 regions) and calculated the width of the intervals as well as how often they miss. A second simulation lets nearly all regions start in the same year or in different years; a data set of the same design, run through the lines of the sheet, gives the same slope and the same standard error as my calculation. This corrects my last report: I wrote there that the simulation confirms 'too narrow' and proposed 'too small' myself. It only counts the misses, and I had not looked at the widths.",
+      "verdict": "The open finding is solved: the comment on the sheet has a subject again. The new sentence in the explainer is the best version so far, because it says what goes wrong: the interval misses the truth too often. The other places have not followed. The sheet has lost the condition 'at once', so its line is wrong for a policy that starts in nearly all units in different years, and practice and briefing still say 'too narrow', which is not what happens. Both points are minor, because every place gives the same advice for the cases that it means. I recommend correcting the line on the sheet before the release.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "08e99298330f246150e1f4358095b69a911870cc98c2f2744c83cb9959d1465c",
-      "approach": "I read changes.diff with its three files and every changed passage in its place, and compared the sentences with C55, C57 and the notes on S18 in sources/. I ran the simulation of second_route.R again and added what it does not show, the size of the standard error of the jackknife compared with the true spread of the slopes (400,000 studies each for 2, 8 and 14 of 16 regions). I repeated this with 20,000 simulated panels of 10 years whose errors resemble each other within a region, and ran the R lines of the cheat sheet on three of them. I searched all parts of the package for the jackknife. Two web searches on the literature showed titles only, so my judgement rests on the calculation.",
-      "verdict": "The changes split one sentence into two and say what goes wrong with the jackknife in place of 'it fails'. For the interval, in practice and cheat sheet, this is right. For the standard error, in the explainer, it is not: with a policy in 2 of 16 regions, it is unreliable, on average a little too large, and in one of five studies less than half of the right size. The advice to the learner stays the same, and one sentence solves it. Because correctness has to be without an error, I cannot approve this version.",
+      "content": "92204165e78151059722e1b9b09f3450fb339ac03423f10e20382da1d42168cd",
+      "approach": "I read changes.diff with its three files and every changed passage in its paragraph, compared the sentences with C55, C57 and the notes on S18 in sources/, and decided on my finding of the last look. I compared the R lines of the sheet with the last version. I simulated the jackknife with effects for units and years in nine designs (2, 8, 14 and 16 of 16 regions, in one year or in several, 40,000 studies each), and the wild cluster bootstrap for 1, 2, 8 and 14 regions with effects of different size (1,500 to 2,000 studies each).",
+      "verdict": "The explainer is right now, and my finding there is solved. The two other changed lines say more than holds. The comment on the cheat sheet has lost the condition 'at once', which my own proposal had left out as well, and the tutor extends 'almost never finds a difference' from one region to two. Both need a few words only, and the findings name them. Because correctness has to be without an error, I cannot approve this version yet.",
       "approved": false
     }
   ],
@@ -33,7 +33,7 @@
       "artifact": "explainer",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The towns, the pooled weights, the two-way table and the three slopes can be followed and recalculated, as an earlier round has checked. The rule on the jackknife no longer says 'it fails': two sentences name the two cases, and a third gives the common reason, which I understood at once. Not a 4: 'It is too small as well' speaks of the standard error, and the paragraph has not said before that the clustered one is too small with few units."
+      "reason": "The towns, the pooled weights, the two-way table and the three slopes can be followed and recalculated, as an earlier round has checked. The rule on the jackknife now says what goes wrong, 'its interval still misses the truth too often', then names the second case with its condition and the common reason, two regions. I understood it at once. Not a 4: what happens to the clustered standard errors with few units still has to be inferred from the word 'still'."
     },
     {
       "artifact": "toy",
@@ -63,7 +63,7 @@
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Formula, code and reading match, δ has its explanation, and the block ran as given and fits on the printed page. The comment above the loop now gives the direction of the problem. Not a 4: 'Too narrow as well' has no subject after a sentence on a standard error, and a reader who has forgotten the jackknife still needs the explainer for the last seven lines."
+      "reason": "Formula, code and reading match, δ has its explanation, and the block fits on the printed page. The comment above the loop now says what is too narrow, the interval of the jackknife. Not a 4: 'or nearly all' stands there without its condition 'at once', and a reader who has forgotten the jackknife still needs the explainer for the last seven lines."
     },
     {
       "artifact": "explainer",
@@ -195,7 +195,7 @@
       "artifact": "explainer",
       "criterion": "coherence",
       "rating": 4,
-      "reason": "One thread leads from the council to the sentence for a methods section, and terms stay the same (within, between, typical change, both sets). The table with both sets of means uses the numbers of the e-bikes, and the question who changes fits the shares that practice and script calculate. The jackknife is described in the same way here, in the practice, on the sheet and in the briefing, with the two cases in which its interval is too narrow as well, and with the reason. Since this round, each of the two cases has its own statement, C55 for very few units and C57 for nearly all at once, and the simulation in second_route.R gives the numbers of the second one (13, 4 and 13 of 100). #choose compares random effects with the simple regression on the slopes 1.33, −2 and 0.81 of the same three towns. The question to the council from the beginning is asked again at the end. I would show this to colleagues as a model."
+      "reason": "One thread leads from the council to the sentence for a methods section, and terms stay the same (within, between, typical change, both sets). The table with both sets of means uses the numbers of the e-bikes, and the question who changes fits the shares that practice and script calculate. The jackknife comes with the two cases in which it does not help enough and with the reason, and since this round the text says what goes wrong there: the interval misses the truth too often. The other parts still say 'too narrow' (findings on sheet and practice). Since this round, each of the two cases has its own statement, C55 for very few units and C57 for nearly all at once, and the simulation in second_route.R gives the numbers of the second one (13, 4 and 13 of 100). #choose compares random effects with the simple regression on the slopes 1.33, −2 and 0.81 of the same three towns. The question to the council from the beginning is asked again at the end. I would show this to colleagues as a model."
     },
     {
       "artifact": "toy",
@@ -218,20 +218,20 @@
     {
       "artifact": "practice",
       "criterion": "coherence",
-      "rating": 4,
-      "reason": "The step `two-groups` compares the 18 states that raised the tax on paper with the 30 others (difference in differences −0.27), as the explainer, Q7 and tutor.md teach it, and then looks within each group (−1.10 and 0.27). The report, the open point and the briefing say the same, and tutor.md gives the weights with the remark that the practice does not show the decomposition. The Europe task keeps the terms and the order of the models. All nine checks passed in my run, and the texts quote the printed values. The last gap is closed: the comment in the script for own data now says that the jackknife is worth its time for some dozens of changing units and refers to the text below for very few, where the explainer's two cases stand with their reason."
+      "rating": 3,
+      "reason": "The step `two-groups` compares the 18 states that raised the tax on paper with the 30 others (difference in differences −0.27), as the explainer, Q7 and tutor.md teach it, and then looks within each group (−1.10 and 0.27). The report, the open point and the briefing say the same, and tutor.md gives the weights with the remark that the practice does not show the decomposition. The Europe task keeps the terms and the order of the models. All nine checks passed in my run, and the texts quote the printed values. The last gap is closed: the comment in the script for own data now says that the jackknife is worth its time for some dozens of changing units and refers to the text below for very few, where the explainer's two cases stand with their reason. Missing for a 4: this comment and the text below say that the interval of the jackknife is 'too narrow as well', while the explainer now says that it misses the truth too often, and only this is right (finding)."
     },
     {
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Model and symbols are those of #model and #years. The sentences keep the conditions of the explainer: the influence has to stay the same (#removed), strict exogeneity has three parts, and random effects with one slope need equal slopes within and between units, as in the trial of Q9. The advice on the jackknife names both reasons of the explainer, few units and units that dominate, and the lines now include the loop itself, which I ran. The word `typical` means the change of the exposure, as in the second task, and the lines give the reported difference with its interval. With the three towns of the explainer, they give the slope of -2 and a typical change of 0.7 km, the numbers printed there, and with Q7 the whole step of -5. The lines say when the jackknife does not help either, with the cases of the explainer, but the new comment can hardly be understood without it (finding). The formula names δ, and the first comment asks for a data.table, which the loop needs. I looked for something untaught and found nothing. Missing for a 4: the text for a paper fits an exposure in amounts only, although the section itself asks for the whole step if the exposure is yes or no."
+      "reason": "Model and symbols are those of #model and #years. The sentences keep the conditions of the explainer: the influence has to stay the same (#removed), strict exogeneity has three parts, and random effects with one slope need equal slopes within and between units, as in the trial of Q9. The advice on the jackknife names both reasons of the explainer, few units and units that dominate, and the lines now include the loop itself, which I ran. The word `typical` means the change of the exposure, as in the second task, and the lines give the reported difference with its interval. With the three towns of the explainer, they give the slope of -2 and a typical change of 0.7 km, the numbers printed there, and with Q7 the whole step of -5. The lines say when the jackknife does not help either, in a sentence that can be understood alone now, but without the condition of the explainer that nearly all units start at the same time (finding). The formula names δ, and the first comment asks for a data.table, which the loop needs. I looked for something untaught and found nothing. Missing for a 4: the text for a paper fits an exposure in amounts only, although the section itself asks for the whole step if the exposure is yes or no."
     },
     {
       "artifact": "explainer",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "Sentences are short, terms are explained where they first appear, and all tables have headers, the new one included. The description of the figure holds both messages, the falling lines and the dashed line that rises by 0.81. Towns differ by shape and label, and the table on confounders answers in words, so nothing depends on colour. The half sentence in #reading that had to be read twice is clear now. In the same section, the two cases in which the jackknife does not help have a sentence each now, and the reason has a third (20, 25 and 9 words). Missing for a 4: the last check says that sex never changes, which speaks about people and means a variable that is recorded once."
+      "reason": "Sentences are short, terms are explained where they first appear, and all tables have headers, the new one included. The description of the figure holds both messages, the falling lines and the dashed line that rises by 0.81. Towns differ by shape and label, and the table on confounders answers in words, so nothing depends on colour. The half sentence in #reading that had to be read twice is clear now. In the same section, the two cases in which the jackknife does not help have a sentence each now, and the reason has a third (22, 25 and 9 words). Missing for a 4: the last check says that sex never changes, which speaks about people and means a variable that is recorded once."
     },
     {
       "artifact": "toy",
@@ -296,14 +296,14 @@
     {
       "artifact": "package",
       "criterion": "tutoring",
-      "rating": 4,
-      "reason": "With tutor.md alone, I could teach the package tomorrow. Nine misunderstandings have a question or a prompt and a response, six other explanations differ from the text, the tasks for the toy come with their results, and typical errors are listed for seven quiz questions and all five tasks. Clusters by country have a reason, and the three comparisons behind −0.64 stand there with their weights. The section on few units explains jackknife and wild cluster bootstrap in plain words and says when both fail. Since this round, its sentences follow each other clearly: the rule, the advice for few treated and for few untreated regions, and the beer tax as a contrast. Contested points and limits are named."
+      "rating": 3,
+      "reason": "With tutor.md alone, I could teach the package tomorrow. Nine misunderstandings have a question or a prompt and a response, six other explanations differ from the text, the tasks for the toy come with their results, and typical errors are listed for seven quiz questions and all five tasks. Clusters by country have a reason, and the three comparisons behind −0.64 stand there with their weights. The section on few units explains jackknife and wild cluster bootstrap in plain words and says what each of them does if very few or nearly all units start. Its sentences follow each other clearly: the rule, the advice for few treated and for few untreated regions, and the beer tax as a contrast. Contested points and limits are named. Missing for a 4: 'too narrow as well' gives the tutor a wrong picture of the jackknife to pass on (finding on the practice)."
     },
     {
       "artifact": "explainer",
       "criterion": "correctness",
-      "rating": 3,
-      "reason": "One changed sentence is not right: 'It is too small as well' says that the standard error of the jackknife is too small if a policy starts in 2 of 16 regions. In the author's own simulation, it is 1.12 times the true spread on average, below it in 53 per cent of the studies and above it in 47 (finding). What the source and C57 show is that the interval misses the truth too often. The rest of the change is right: the same holds with 14 of 16 regions if the model has effects for years (13 per cent of the intervals miss a true zero in both cases, 4 per cent with 8 regions), and the result rests on two regions. The other numbers were recalculated in the earlier rounds."
+      "rating": 4,
+      "reason": "The gap of the last look is closed: the text speaks of the interval of the jackknife, which misses a true zero too often with 2 of 16 regions (13.5 per cent of my simulated studies in place of 5), and no longer calls the standard error too small. The same holds with 14 of 16 regions that start together (13.2 per cent), and the text names this condition. In both cases, the result rests on two regions. The other numbers were recalculated in the earlier rounds."
     },
     {
       "artifact": "toy",
@@ -332,20 +332,20 @@
     {
       "artifact": "sheet",
       "criterion": "correctness",
-      "rating": 4,
-      "reason": "The changed comment is right for the interval of the jackknife, and it fits the model of the sheet, which always has effects for years. On the data of the practice, the lines give −0.028 (−0.062 to 0.006) for the typical change, and −0.068 to 0.012 with the jackknife. On three simulated tables with 16 regions, slope and jackknife agree with my calculation by hand. The formula and the other comments have not changed."
+      "rating": 3,
+      "reason": "The changed comment is right for very few units and too broad for nearly all. Without 'at once', it also covers policies that start in different years, and there the interval of the jackknife is fine: with 14 of 16 regions and starts over seven years, it misses a true zero in 4.2 per cent of my simulated studies (finding). The lines themselves have not changed and are right: on the data of the practice, they give −0.028 (−0.062 to 0.006) for the typical change, and −0.068 to 0.012 with the jackknife. The formula and the other comments have not changed."
     },
     {
       "artifact": "package",
       "criterion": "correctness",
-      "rating": 4,
-      "reason": "The entry on few units in tutor.md is right and now names both statements behind it. It gives each case its own advice and says that an exposure in amounts is neither. The entry on the 18 and the 30 states agrees with second_route.R, as the last round found (22, 32 and 45 per cent of the weight, slopes of -1.80, -1.10 and 0.27). Goals, prerequisites, scope and open points have not changed."
+      "rating": 3,
+      "reason": "In the entry of tutor.md on few units, the half on the jackknife is right. The half on the bootstrap is too strong: 'almost never finds a difference' holds for one region and not for two, where the bootstrap finds small effects too rarely and large ones nearly always (finding). The advice for each case is right, and so is the remark on an exposure in amounts. The entry on the 18 and the 30 states agrees with second_route.R, as an earlier round found. Goals, prerequisites, scope and open points have not changed."
     },
     {
       "artifact": "explainer",
       "criterion": "evidence",
       "rating": 4,
-      "reason": "Each of the two sentences on the jackknife has its own link: C55 for very few units that start a policy, after the notes of the author on S18, and C57 for nearly all units, marked as computed with the file that contains the simulation. C55 says that the jackknife 'still finds too much certainty', and S18 speaks of tests that find too many differences. The text turns this into the size of the standard error, which I count under correctness. S18 itself is not in sources/, only notes on it. The other links have not changed and were compared with their sources in the earlier rounds."
+      "reason": "Each of the two sentences on the jackknife has its own link and says what its statement says: C55 that the jackknife still finds too much certainty with very few units, after the notes of the author on S18, and C57 the case of nearly all units, marked as computed with the file that contains the simulation. S18 itself is not in sources/, only notes on it. The other links have not changed and were compared with their sources in the earlier rounds."
     },
     {
       "artifact": "toy",
@@ -2717,7 +2717,7 @@
       "severity": "minor",
       "finding": "'How certain is it?', new sentence 'It is too small as well if a policy starts in very few units'. 'It' is the standard error of the jackknife. I simulated 40,000 studies with a policy in 2 of 16 regions: this standard error is 12 per cent too large on average, but it scatters so much that it is half of the true one or less in 21 of 100 studies. Therefore the interval misses a true zero in 13 of 100. So the statement fits the interval, as the practice says it, and not the standard error. 'As well' has nothing to refer to either, because the paragraph says only that clustered standard errors 'need many units'. Solution: 'They need many units, and none that dominates. Otherwise, the interval is too narrow.' and later 'Its interval is too narrow as well if a policy starts in very few units'.",
       "resolution": "The explainer now speaks of the interval, as the practice does: 'Its interval still misses the truth too often if a policy starts in very few units, such as 2 of 16 regions.' The simulation supports this (13 of 100 studies in place of 5), and the standard error is no longer called too small.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F229",
@@ -2727,7 +2727,7 @@
       "severity": "minor",
       "finding": "'In R', comment '# Too narrow as well if a policy starts in very few units, or nearly all at once': the sentence has lost its subject. The line before speaks of 'another standard error', which can be small but not narrow, and no line above says that the first interval is too narrow. After three months, I would ask what is too narrow, and as well as what. Solution with 79 characters: '# The interval is too narrow if a policy starts in very few units or nearly all'.",
       "resolution": "The comment has its subject again, and 'as well' has gone: '# Its interval is too narrow if a policy starts in very few units, or nearly all' (80 characters). It follows the sentence on the jackknife, so 'its' has one meaning.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F230",
@@ -2737,7 +2737,7 @@
       "severity": "minor",
       "finding": "tutor.md, 'Few units': 'Both fail if a policy starts in very few units'. The change has not reached this place. The two methods go wrong in opposite directions: by statement C55, the jackknife finds too much certainty, and the bootstrap almost never finds a difference. A learner who asks the tutor what 'fails' means gets no direction, which was the question behind the last change. Solution: 'If a policy starts in very few units, ..., the interval of the jackknife is too narrow as well, and the bootstrap almost never finds a difference {C55 C57}.'",
       "resolution": "The entry on few units in tutor.md now gives both directions: the interval of the jackknife is too narrow as well, and the bootstrap almost never finds a difference, with the links to C55 and C57.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F231",
@@ -2747,7 +2747,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'In R', comment on the jackknife: 'The scatter of the slopes gives another standard error. Too narrow as well if a policy starts in very few units, or nearly all at once'. The second sentence has no subject. What stands before it is a standard error, which can be too small, and 'as well' points to an interval that the sheet never calls too narrow. In the explainer, both links are there. The learner reads the sheet months later without the explainer and has to guess whether the slopes, the clustered interval or that of the jackknife is meant. The sentence before the change ('It fails if ...') had a subject. What solves it in the same two lines, with 79 and 74 characters: '# unit after the other. The scatter of the slopes gives another standard error,' and '# too small if a policy starts in very few units, or in nearly all at once'.",
       "resolution": "The comment has its subject again, and 'as well' has gone: '# Its interval is too narrow if a policy starts in very few units, or nearly all' (80 characters). It follows the sentence on the jackknife, so 'its' has one meaning.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F232",
@@ -2757,6 +2757,56 @@
       "severity": "minor",
       "finding": "explainer.md, paragraph 'How certain is it?', changed: 'The scatter of these slopes gives a standard error that is usually more reliable (jackknife). It is too small as well if a policy starts in very few units, such as 2 of 16 regions.' The version before said 'It fails', which was right. The standard error of the jackknife is not too small in this case, it is unreliable. I added its size to the simulation in second_route.R: with 2 of 16 regions, it is on average 1.12 times the true spread of the slope (median 0.93). In 21 per cent of the studies it is less than half of the true spread, in 26 per cent more than 1.5 times. With 14 regions, the numbers are the same. To check: mean(error) / sqrt(1 / 2 + 1 / 14) inside misses(2). The standard error that is too small on average is the clustered one (0.69). The interval still misses the truth in 13 of 100 studies, because the standard error rests on the difference between two regions and is sometimes far too small. This is also what the notes on S18 say: the tests find too many differences. A learner who studies a policy of two federal states would take a wide jackknife interval for one that has to be wider still. The advice not to rely on it stays right, so I count this as minor. Solution: speak of the interval, for example '[... (jackknife). Its interval misses the truth too often as well if a policy starts in very few units, such as 2 of 16 regions.]{C55}'. The next sentence can stay. For the sheet, '# Misses the truth too often if a policy starts in very few units, or nearly all' has 80 characters and says the same; practice.Rmd can stay as it is.",
       "resolution": "The explainer now speaks of the interval, as the practice does: 'Its interval still misses the truth too often if a policy starts in very few units, such as 2 of 16 regions.' The simulation supports this (13 of 100 studies in place of 5), and the standard error is no longer called too small.",
+      "settled": true
+    },
+    {
+      "id": "F233",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "'In R', comment '# Its interval is too narrow if a policy starts in very few units, or nearly all': the words 'at once' have gone, and the statement is now too broad. I had proposed this wording, and it was wrong. I simulated a policy in 14 of 16 regions with effects for years: if all start in the same year, the interval misses a true zero in 13 of 100 studies, but if they start in different years, in 5, as it should. Policies often reach nearly all units one after the other, and somebody who looks this up would distrust a sound interval. Explainer, practice and tutor have the condition. Solution with 80 characters: '# Interval too narrow if a policy starts in very few units or nearly all at once'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F234",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "sheet.md, 'In R', comment on the jackknife: 'Its interval is too narrow if a policy starts in very few units, or nearly all'. The words 'at once' have gone, and without them the line is wrong for a common case. I ran it for 16 regions, 14 of which start: in the same year, the interval misses the truth in 13 of 100 studies, in different years in 4 of 100, which is as it should be. With 46 of 48 units, the numbers are 18 and 5. Explainer, practice and briefing all have the condition 'at the same time'. Somebody whose policy reached nearly all states over ten years reads on the sheet, months later, that a sound interval cannot be trusted. 'Too narrow' is not right either (see the finding on the practice). One line of 80 characters solves both and keeps the subject, because it follows 'gives another standard error': '# Do not trust it if a policy starts in very few units, or in nearly all at once'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F235",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "practice.Rmd, comment on the jackknife in part 5 ('its interval is too narrow as well') and the paragraph below the script ('Its interval is too narrow as well'), and with the same words the changed entry 'Few units' in tutor.md. The explainer now says that the interval misses the truth too often, and only this is right. I calculated the widths for 2 of 16 regions: on average, the interval is 1.2 times as wide as the right one. Half of the intervals are narrower than they should be, one in six has less than half of the right width, and one in six more than twice. So it is unreliable in both directions. A learner who reads 'too narrow' can conclude that an interval which includes zero in spite of this is on the safe side, and the briefing gives the tutor no reason to object. The words of the explainer solve it in all three places: 'its interval misses the truth too often as well'. My last report called 'too narrow' right; that was my mistake.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F236",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "sheet.md, R lines, comment on the jackknife, changed: '# Its interval is too narrow if a policy starts in very few units, or nearly all'. The version before ended with 'or nearly all at once'. Without these words, the comment is not right, because with nearly all units the interval is too narrow only if they start together. I simulated 14 of 16 regions with effects for units and years and a policy without any effect: with a common start, the interval misses the true zero in 13.2 per cent of the studies, with starts spread over seven years in 4.2, with two waves two years apart in 5.2. sources/README_v13.txt has the same result (4.6 with starts in different years). Explainer, practice and tutor name the condition. The sheet is what the learner opens months later, and policies of states often start in different years: the learner would then distrust an interval that is fine. The wording that I proposed in the last look had lost the condition as well, so this mistake is also mine. No wrong number comes out, so I count it as minor. Solution, 80 characters: '# Interval too narrow if a policy starts in very few units or nearly all at once'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F237",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "tutor.md, entry 'Few units', changed: 'If a policy starts in very few units, such as two of 16 regions, or, with effects for years, in nearly all at the same time, such as 14 of 16, the interval of the jackknife is too narrow as well, and the bootstrap almost never finds a difference {C55 C57}'. The last part says more than the source. In the notes on S18, the wild cluster bootstrap usually rejects too rarely with very few treated clusters, and almost never with one. With two regions, 'almost never' holds only without an effect or with a small one. In my simulation (null hypothesis imposed, 999 draws), the bootstrap finds a difference in 0.3 per cent of the studies without an effect, in 2.5 with an effect of one standard deviation of the regions' changes, in 18 with two, in 54 with three and in 98 with five. With 14 of 16 regions, the numbers are the same for none, two and five. A comparison with the changes of all other pairs of regions, close to what the entry recommends, finds it in 68 per cent at two. A learner whose bootstrap shows a difference with two regions would hear that this hardly ever happens, although such a result deserves more trust and not less, because the bootstrap is too cautious here. The version before said 'Both fail', which was vague and not wrong. The question is rare, so I count this as minor. Solution: '..., and the bootstrap finds differences too rarely, with one region almost never {C55 C57}'. C55 in claims.json has the same words ('and the bootstrap almost never a difference') and needs the same correction.",
+      "resolution": "",
       "settled": false
     }
   ]
