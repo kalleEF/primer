@@ -259,6 +259,17 @@ test("a new version takes over at the next start", { skip: ENGINE !== "chromium"
   }
 });
 
+test("the evidence of a passage opens and closes with a finger", async () => {
+  const { page, open, end } = await visit("phone");
+  await open(`#/package/${ID}/explainer`);
+  await page.locator(".note").first().tap();
+  const card = page.locator("#evidence");
+  assert.match(await card.innerText(), /The passage was checked in the full text/);
+  await page.locator(".close-card").tap();
+  await card.waitFor({ state: "hidden" });
+  await end();
+});
+
 test("a phone has a menu", async () => {
   const { page, open, end } = await visit("phone");
   await open(`#/package/${ID}`);
