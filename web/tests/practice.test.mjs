@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { after, test } from "node:test";
-import { endBrowser, ENGINE, SITE, textOf, until, visit } from "./visit.mjs";
+import { disconnect, endBrowser, ENGINE, SITE, textOf, until, visit } from "./visit.mjs";
 
 after(endBrowser);
 
@@ -191,7 +191,7 @@ test(
   { skip: !any || ENGINE !== "chromium" },
   async () => {
     const visitor = await visit();
-    const { page, context, reload, end } = visitor;
+    const { page, reload, end } = visitor;
     await visitor.open();
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => null));
     await begin(visitor, any?.id ?? "");
@@ -199,7 +199,7 @@ test(
       .locator("[data-step]")
       .evaluateAll((all) => all.map((step) => step.getAttribute("data-step") ?? ""));
     await run(page, first);
-    await context.setOffline(true);
+    await disconnect(page);
     await reload();
     await page.waitForSelector('#r-state :text("is ready")', { timeout: LIMIT });
     await run(page, first);

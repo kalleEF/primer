@@ -32,12 +32,16 @@
     padding: 1.5rem 1rem 4rem;
   }
 
+  /* With large letters, a single word can be longer than a line */
+  .sheet {
+    overflow-wrap: break-word;
+  }
+
   .sheet h1 {
     font-size: min(1.75rem, 10vw);
   }
 
   .sheet :is(h1, h2, h3) {
-    overflow-wrap: break-word;
     hyphens: auto;
   }
 
@@ -206,6 +210,10 @@
 
   .in-line .topic {
     grid-template-columns: 1.9rem minmax(0, 1fr);
+  }
+
+  .topic > * {
+    max-width: 100%;
   }
 
   .in-line .topic .button {

@@ -87,6 +87,18 @@ export async function visit(device = "computer", { site = SITE } = {}) {
 }
 
 /**
+ * Takes the connection away from Chrome, together with the files that it keeps for ten minutes on its own.
+ * What still works then comes from the stores of Primer.
+ *
+ * @param {import("playwright").Page} page
+ */
+export async function disconnect(page) {
+  const chrome = await page.context().newCDPSession(page);
+  await chrome.send("Network.clearBrowserCache");
+  await page.context().setOffline(true);
+}
+
+/**
  * Asks again and again until the answer is yes. For everything that has no element to wait for.
  *
  * @param {() => Promise<unknown>} check

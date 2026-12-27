@@ -163,28 +163,23 @@ li.option {
 }
 
 .confidence .scale {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  overflow: hidden;
   border: 1.5px solid var(--rule-strong);
   border-radius: 6px;
+  background: var(--rule);
 }
 
+/* Four in a row. Below 20rem, the longest word would not fit, so there are two in a row, and below 10rem one. */
 .confidence button {
+  flex: 1 1 max(clamp(20%, (20rem - 100%) * 999, 40%), min((10rem - 100%) * 999, 100%));
   min-height: 2.6rem;
   padding: 0.3rem 0.4rem;
   border: 0;
-  border-left: 1px solid var(--rule);
-  background: transparent;
+  background: var(--paper);
   cursor: pointer;
-}
-
-.confidence button:first-child {
-  border-left: 0;
-  border-radius: 4px 0 0 4px;
-}
-
-.confidence button:last-child {
-  border-radius: 0 4px 4px 0;
 }
 
 .confidence button:hover {
@@ -195,6 +190,11 @@ li.option {
   background: var(--pen);
   color: var(--on-pen);
   font-weight: 600;
+}
+
+.confidence button:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -5px;
 }
 
 .hints {

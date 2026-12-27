@@ -118,14 +118,24 @@ async function find(request, path) {
   return undefined;
 }
 
+/**
+ * What a server says about a file without sending it. R asks for the size of some files before it reads them.
+ *
+ * @param {Response} file
+ */
+async function headOf(file) {
+  const { size, type } = await file.blob();
+  return new Response(null, { headers: { "Content-Type": type, "Content-Length": String(size) } });
+}
+
 /** @param {FetchEvent} event @param {string} path */
 async function answer(event, path) {
   const { request } = event;
   const known = await find(request, path).catch((error) => console.info(error));
-  if (known) return known;
+  if (known) return request.method === "HEAD" ? headOf(known) : known;
   const reply = await fetch(request);
   // The page keeps most files of R itself, and marks its requests for them with "no-store"
-  if (reply.ok && OF_R.test(path) && request.cache !== "no-store") {
+  if (reply.ok && request.method === "GET" && OF_R.test(path) && request.cache !== "no-store") {
     const copy = reply.clone();
     const keep = async () => (await caches.open(R)).put(request.url, copy);
     event.waitUntil(keep().catch((error) => console.info(error)));
@@ -167,7 +177,8 @@ worker.addEventListener("fetch", (event) => {
   const { request } = event;
   const { origin, pathname, href } = new URL(request.url);
   const { scope } = worker.registration;
-  if (request.method !== "GET" || origin !== worker.location.origin || !href.startsWith(scope)) return;
+  const reads = request.method === "GET" || request.method === "HEAD";
+  if (!reads || origin !== worker.location.origin || !href.startsWith(scope)) return;
   const path = decodeURIComponent(pathname.slice(new URL(scope).pathname.length)) || "index.html";
   const starts = request.mode === "navigate" && path === "index.html";
   event.respondWith(starts ? begin(event, path) : answer(event, path));

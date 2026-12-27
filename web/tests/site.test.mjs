@@ -5,7 +5,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
-import { DEVICES, endBrowser, ENGINE, SITE, textOf, until, visit } from "./visit.mjs";
+import { DEVICES, disconnect, endBrowser, ENGINE, SITE, textOf, until, visit } from "./visit.mjs";
 
 after(endBrowser);
 
@@ -86,6 +86,49 @@ test("the toy example works inside its closed frame", async () => {
     if (!Array.isArray(rest) || rest.length > 0) throw error;
   });
 });
+
+test(
+  "a finger moves a bar of the toy example, and the page stays",
+  { skip: ENGINE !== "chromium" },
+  async () => {
+    const { page, context, open, end } = await visit("phone");
+    await open(`#/package/${ID}/toy`);
+    const toy = page.frameLocator("iframe.toy-frame");
+    const bar = toy.locator("#bars .column").nth(1);
+    const share = toy.locator("input[type=number]").nth(1);
+    await bar.waitFor();
+    const height = () => page.locator("iframe.toy-frame").evaluate((frame) => frame.clientHeight);
+    await until(async () => (await height()) > 500, "the frame takes the height of its content");
+    await bar.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const [before, place, box] = [
+      Number(await share.inputValue()),
+      await page.evaluate(() => scrollY),
+      await bar.boundingBox(),
+    ];
+    assert.ok(box);
+
+    // The commands of Playwright know only a short tap, so Chrome receives the finger directly
+    const chrome = await context.newCDPSession(page);
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height * 0.6;
+    /** @type {(type: "touchStart" | "touchMove" | "touchEnd", way?: number) => Promise<unknown>} */
+    const finger = (type, way) =>
+      chrome.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: way === undefined ? [] : [{ x, y: y - way, id: 1 }],
+      });
+    await finger("touchStart", 0);
+    for (let way = 7; way <= 84; way += 7) {
+      await finger("touchMove", way);
+      await page.waitForTimeout(20);
+    }
+    await finger("touchEnd");
+    await until(async () => Number(await share.inputValue()) > before + 30, "the bar follows to the end");
+    assert.equal(await page.evaluate(() => scrollY), place, "the page does not scroll with the bar");
+    await end();
+  },
+);
 
 test("the quiz marks answers, and the learner compares an own text with the criteria", async () => {
   const { page, open, reload, end } = await visit();
@@ -291,10 +334,10 @@ test(
   "after the first visit, Primer works without a connection",
   { skip: ENGINE !== "chromium" },
   async () => {
-    const { page, context, open, reload, faults, close } = await visit();
+    const { page, open, reload, faults, close } = await visit();
     await open();
     await page.evaluate(() => navigator.serviceWorker.ready);
-    await context.setOffline(true);
+    await disconnect(page);
     await reload();
     for (const part of PARTS.filter((part) => part !== "practice")) {
       await open(`#/package/slope-and-relative-index-of-inequality/${part}`);
@@ -379,8 +422,9 @@ test("no page is wider than the screen of a phone, not even an open cheat sheet"
     const { page, open, end } = await visit("phone");
     // Chrome widens the view of a phone if the content does not fit, so only the real width counts
     const check = async (/** @type {string} */ place) => {
-      const real = await page.evaluate(() => {
+      const real = await page.evaluate(async () => {
         for (const box of document.querySelectorAll("#page details")) box.setAttribute("open", "");
+        await document.fonts.ready;
         return document.documentElement.scrollWidth;
       });
       assert.ok(real <= width, `${place} is ${real} pixels wide on a screen of ${width}`);
@@ -417,11 +461,22 @@ test("no page is wider than the screen of a phone, not even an open cheat sheet"
     assert.ok(sections >= 7, "the cheat sheets are open");
     await open("#/settings");
     await page.locator("#text-size").fill("160");
-    for (const hash of ["", "#/about", "#/remarks", `#/package/${ID}`, `#/package/${ID}/quiz`]) {
+    const size = () => page.evaluate(() => document.documentElement.style.getPropertyValue("--text-size"));
+    await until(async () => (await size()) === "1.6", "the text gets larger");
+    // The library comes last, because its address starts the page again
+    const some = ["", "/quiz", "/evidence"].map((part) => `#/package/${ID}${part}`);
+    for (const hash of ["#/about", "#/remarks", "#/roadmap", ...some, ""]) {
       await open(hash);
       await check(`${hash} with large text`);
-      const menu = await page.locator("#menu").boundingBox();
-      assert.ok(menu && menu.x + menu.width <= width, "the menu is complete");
+      assert.equal(await size(), "1.6");
+      const [menu, ...cut] = await page.evaluate(() => {
+        const edge = document.getElementById("menu")?.getBoundingClientRect().right;
+        const buttons = [...document.querySelectorAll("#page button")];
+        const wide = buttons.filter((one) => one.scrollWidth > one.clientWidth + 1);
+        return [edge, ...wide.map((one) => one.textContent)];
+      });
+      assert.ok(Number(menu) > 0 && Number(menu) <= width, `the menu is complete on ${hash}`);
+      assert.deepEqual(cut, [], `the words fit into their buttons on ${hash}`);
     }
     await end();
   }
