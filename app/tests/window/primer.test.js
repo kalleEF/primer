@@ -117,7 +117,26 @@ test("a passage can be marked as wrong or unclear", async () => {
     "the buttons beside the passage",
     () => !document.querySelector("#selection-tools").hidden,
   );
+  // They follow the passage when the page is scrolled, and leave with it.
+  await browser.run(() => document.querySelector("#desk").scrollBy(0, 80));
+  await browser.until("the buttons at the new place of the passage", () => {
+    const tools = document.querySelector("#selection-tools");
+    const passage = getSelection().getRangeAt(0).getBoundingClientRect();
+    return !tools.hidden && Math.abs(tools.getBoundingClientRect().top - passage.bottom) < 20;
+  });
   await picture("04b-selection");
+  await browser.run(() => document.querySelector("#desk").scrollTo(0, 0));
+  await browser.until(
+    "no buttons without the passage",
+    () => document.querySelector("#selection-tools").hidden,
+  );
+  await browser.run(() => {
+    getSelection().anchorNode.parentElement.scrollIntoView({ block: "center" });
+  });
+  await browser.until(
+    "the buttons with the passage",
+    () => !document.querySelector("#selection-tools").hidden,
+  );
   await browser.click("#mark-selection");
   await browser.sees("Explainer, section “Extreme values”", "#remark");
   await browser.sees("One extreme value can move the mean far away", "#remark .passage");

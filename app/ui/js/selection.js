@@ -42,7 +42,8 @@ function hasOwnData(selection) {
   return false;
 }
 
-document.addEventListener("selectionchange", () => {
+/** Shows the buttons beside the selected passage, or hides them if it offers nothing to ask or to mark. */
+function show() {
   const selection = getSelection();
   const text = selection?.toString().trim() ?? "";
   const node = selection?.anchorNode;
@@ -52,17 +53,20 @@ document.addEventListener("selectionchange", () => {
   const canAsk = app.package !== null && element?.closest(SUITABLE);
   const canMark = (canAsk || element?.closest(MARKABLE)) && placeOf(element) !== null;
   if (!canAsk && !canMark) return;
+  const box = selection.getRangeAt(0).getBoundingClientRect();
+  if (box.bottom < 0 || box.top > innerHeight) return;
   selected = { text, element };
   ask.hidden = !canAsk;
   mark.hidden = !canMark;
   tools.hidden = false;
-  const box = selection.getRangeAt(0).getBoundingClientRect();
   const { width, height } = tools.getBoundingClientRect();
   tools.style.left = `${Math.min(Math.max(8, box.left), innerWidth - width - 8)}px`;
   const below = box.bottom + 8;
   const top = below + height + 8 < innerHeight ? below : box.top - height - 8;
   tools.style.top = `${Math.max(8, top)}px`;
-});
+}
+
+document.addEventListener("selectionchange", show);
 
 // The selection has to survive the click.
 tools.addEventListener("pointerdown", (event) => event.preventDefault());
@@ -76,8 +80,13 @@ mark.addEventListener("click", () => {
   getSelection()?.removeAllRanges();
   if (place) openRemark(place, text);
 });
+// While the page moves, the buttons are hidden. They return as soon as it stands still, because a long
+// passage or a selection with the keyboard scrolls the page as well.
+let standsStill = 0;
 byId("desk").addEventListener("scroll", () => {
   tools.hidden = true;
+  clearTimeout(standsStill);
+  standsStill = window.setTimeout(show, 150);
 });
 
 /** Marks the page on screen, or the passage if one is selected. */
