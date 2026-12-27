@@ -89,8 +89,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null || true)
-          echo "Source of GitHub Pages: ${source:-none}"
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null) || source=none
+          echo "Source of GitHub Pages: $source"
           if [ "$source" = workflow ]; then
             echo "pages=yes" >> "$GITHUB_OUTPUT"
           else

@@ -45,7 +45,7 @@ nlme and survival come with R. Each package starts with goals and prerequisites,
 
 1. Open [kalleef.github.io/primer](https://kalleef.github.io/primer/).
 2. On a phone or tablet, put Primer on the home screen before you begin. It then opens like an app. On an iPhone or iPad, this also protects your progress: Safari deletes the data of websites that you have not visited for a while, and the home screen has a store of its own.
-3. The first practice loads R, up to about 40 MB, and keeps it in your browser. Code and output need space, so a computer or a tablet suits the practice better than a phone.
+3. The first practice loads R, between 28 and 46 MB, and keeps it in your browser. Code and output need space, so a computer or a tablet suits the practice better than a phone.
 
 Your progress, code and remarks stay in your browser. The page loads nothing from other addresses, sets no cookies and does not count its visitors. The page "About" in the web app says more about your data. The step for your own data stays in the browser as well: neither the file nor your code is sent anywhere.
 

@@ -318,7 +318,7 @@ On screens narrower than about 760 pixels, the contents become a bar at the top 
 ### 10.3 R inside the page
 
 - webR 0.6.1 (R 4.6.0) runs in a thread of its own. Everything else is as in section 6: one session, separate workspaces, the order of the steps, the second barrier, the limits of the output, and the same script `runner.R`. Its commands arrive at the prompt of R, and its reports come back as lines of the console.
-- The learner decides when R is loaded, with the size in view. R and the packages of a practice, up to about 40 MB, stay in the browser. Later visits start R from there, also without a connection.
+- The learner decides when R is loaded, with the size in view. R and the packages of a practice, 28 to 46 MB for the first seven, stay in the browser. Later visits start R from there, also without a connection.
 - "Stop" ends the thread at once. The next run starts R again.
 - A file for the step with own data stays in the memory of the page. It may have up to 200 MB, and it has to be chosen again after a new start of the page.
 - All R packages of the practices have to exist for webR. If one is missing, the build warns, and the practice says that it works in the program.
