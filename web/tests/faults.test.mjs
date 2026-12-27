@@ -251,8 +251,13 @@ test("a connection that breaks off while R arrives is named", { skip: !practised
   await page.click("#load-r");
   const problem = page.locator("#r-state .problem");
   await problem.waitFor();
-  assert.match(await problem.innerText(), /connection|not complete/);
-  assert.doesNotMatch(await problem.innerText(), /Cache|put/);
+  assert.match(await problem.innerText(), /^The connection was interrupted/);
+  // Nothing goes on in the background, which would cost data
+  const stored = () => page.evaluate(async () => (await (await caches.open("primer-r")).keys()).length);
+  const before = await stored();
+  await page.waitForTimeout(1000);
+  assert.equal(await stored(), before);
+  assert.ok(await problem.isVisible());
   await page.getByRole("button", { name: "Try again" }).click();
   await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
   await close();

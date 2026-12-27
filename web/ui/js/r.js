@@ -103,6 +103,16 @@ async function openCache() {
 /** @param {Part} part */
 const addressOf = (part) => new URL(part.path, PLACE).href;
 
+/** Whether the browser has no space left for the site. @param {unknown} error */
+const isFull = (error) => error instanceof DOMException && error.name === "QuotaExceededError";
+
+/** A file that did not arrive completely. */
+class Interruption extends Error {
+  constructor() {
+    super(INTERRUPTED);
+  }
+}
+
 /**
  * Removes files of earlier versions of R and of its packages, which would only take up space.
  *
@@ -414,6 +424,8 @@ export class Machine {
     const stored = new Set((await cache.keys()).map((request) => request.url));
     const waiting = parts.filter((part) => !stored.has(addressOf(part)));
     const total = waiting.reduce((sum, part) => sum + part.size, 0);
+    /** @type {Set<Part>} */
+    const complete = new Set();
     let loaded = 0;
     let silent = false;
     const download = this.#download;
@@ -427,7 +439,7 @@ export class Machine {
       announce("loading-r", { loaded, total });
     };
     /** Counts the bytes of a file, and refuses one that arrives incomplete. @param {Part} part */
-    const count = ({ path, size }) => {
+    const count = (part) => {
       let arrived = 0;
       return new TransformStream({
         transform(piece, target) {
@@ -437,7 +449,8 @@ export class Machine {
           target.enqueue(piece);
         },
         flush(target) {
-          if (arrived !== size) target.error(new Error(`${path} has ${arrived} bytes in place of ${size}.`));
+          if (arrived === part.size) complete.add(part);
+          else target.error(new Error(`${part.path} has ${arrived} bytes in place of ${part.size}.`));
         },
       });
     };
@@ -450,21 +463,27 @@ export class Machine {
         const copy = new Response(reply.body.pipeThrough(count(part)), {
           headers: { "Content-Type": type },
         });
-        await cache.put(addressOf(part), copy);
+        await cache.put(addressOf(part), copy).catch((error) => {
+          if (isFull(error) || complete.has(part)) throw error;
+          // Each browser has an error of its own for a file that breaks off
+          console.info(error);
+          throw new Interruption();
+        });
       }
     };
     tell();
     try {
       await Promise.all([next(), next(), next(), next()]);
     } catch (error) {
-      if (silent) throw new Error(INTERRUPTED);
+      if (silent) throw new Interruption();
       if (signal.aborted) throw error;
-      if (error instanceof DOMException && error.name === "QuotaExceededError") {
-        waiting.length = 0;
+      // The other files are still on their way
+      download.abort();
+      if (isFull(error)) {
         notify("This browser has no space left to keep R, so it is loaded again for each practice.");
         return false;
       }
-      if (error instanceof DOMException && error.name === "NetworkError") throw new Error(INTERRUPTED);
+      if (error instanceof Interruption) throw error;
       throw new Error(error instanceof TypeError ? NO_CONNECTION : `R could not be loaded. ${error}`);
     } finally {
       silence.stop();
