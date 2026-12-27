@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "75db565a357888d5126d075fecece0d9403b6b93d09fba2d6295cb59e9e84a32",
-      "approach": "I read changes.diff (a few words in one line of the cheat sheet), the changed sentence with the whole field 'Formula' and the lines in R that make the table groups, and the picture of the sheet. The command itself has not changed: in the last look I had run it with one year (26.8 and 29.6 points), with two years (28.2) and with the four groups of the explainer (32), and I compared the new sentence with these results. I decided on the one earlier finding.",
-      "verdict": "The sentence now says which table the command needs, one year's table of groups, and this is the condition under which I got the 26.8 points of the sheet. Whoever has several years in the table groups knows that one of them has to be chosen first. The change is right, it is the only place that needed it, and I have no finding. I approve this version.",
+      "content": "76a406571e794cbbfab85125c199a04a0d1465ef5c2b85fbc02b3b2d0a2343a1",
+      "approach": "I read `changes.diff`, every changed place in `toy/index.html` with the lines around it, and the answers to my two findings. Then I ran my scripts of the last round on the new figure in Chrome 159, with touch in a window of 390 x 844 and with a mouse at 1200 x 900: 19 movements of one finger (8 at the four bars, 6 at the three dots and 5 special cases, such as a resting finger, a quick flick and leaving the drawing), 2 tries with a thumb resting on the first bar, 20 gestures with two fingers, 3 swipes over the locked figure, and all bars and dots with the mouse. With a real pointer on a virtual screen I let a bar and a dot go beside an open and beside a closed frame and read the sign of the pointer. I also measured the place of the drawing at 6 widths in all 4 experiments. I have read no report of another role.",
+      "verdict": "Both findings of the last round are solved, and I have no new one, so I approve this version. On a phone, one finger moves a bar or a dot while the page stays, two fingers enlarge the page and the values stay, and the locked figure scrolls; the mouse works and lets go beside the closed frame. One remark, which is no error for a learner: if a finger has already moved a bar by about 18 pixels before a second one joins, this bar stays under its finger instead of going back, so the comment on `drag` promises a little more than happens. If the author wants it to hold there too, `checked` names a tested way.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "75db565a357888d5126d075fecece0d9403b6b93d09fba2d6295cb59e9e84a32",
-      "approach": "I read changes.diff, which has one changed sentence in sheet.md, with the field 'Formula' around it and on the printed page in results/. The call itself has not changed: I ran it in my last look with the 10,670 adults of the practice, for one year (26.8 and 29.6 points) and for both together (28.2). I compared the new words with these results, with the lines in R and with the comment on tables of groups in the practice, and decided on the open finding.",
-      "verdict": "The open finding is solved. The sentence asks for the table of one year before it gives the call, so the case that mixed two years without a message is excluded. The words are short and clear, the page keeps its shape, and I found nothing new to correct. The package can be used.",
+      "content": "76a406571e794cbbfab85125c199a04a0d1465ef5c2b85fbc02b3b2d0a2343a1",
+      "approach": "I judged the change only. I read changes.diff (the function drag()) and the passage in its place in toy/index.html, and I compared the package with that of the last round: no other file differs. Then I ran my checks of the last round and two new scripts in Chrome 159 with Playwright and touch events, mostly in a window of 390 × 844: 54 gestures with one finger, 45 with two fingers and 6 with the mouse, on bars and dots, in the introduction, in all four experiments before and after the prediction and in 'Your turn', also on an enlarged page, on a phone held sideways (667 × 375) and in a window of 1200 pixels. I measured at 176 widths from 300 to 1000 pixels whether the drawing keeps its place at the first movement. Where something was wrong, I tried a solution in a copy with the same gestures.",
+      "verdict": "The change does what it should, and F265 is settled. Two fingers enlarge, reduce and move the page while the values, the sizes and the name of the case stay, one finger moves a bar or a dot while the page and the drawing keep their place, the mouse works, keeps the double arrow and lets go outside the window, and the locked figure scrolls. One case remains that should be rare: if the first finger has already moved 16 pixels or more when the second lands, its bar does not go back (finding, minor, with a solution that I have tried out). All ratings stay, and I approve the current version.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-27",
-      "content": "75db565a357888d5126d075fecece0d9403b6b93d09fba2d6295cb59e9e84a32",
-      "approach": "The diff has one changed sentence on the cheat sheet. I read it with the formula, the table of models and the R lines, compared these lines with the last version, looked at the printed page and at the author's output, and decided on my finding of the last look. I did not run the call again, because only words have changed and the last look ran it on one year, on the other year and on both.",
-      "verdict": "The change is right and solves my finding: the sentence names the condition of the call, one year, and it does so before the call. Nothing else has changed, and I have no new finding.",
+      "content": "76a406571e794cbbfab85125c199a04a0d1465ef5c2b85fbc02b3b2d0a2343a1",
+      "approach": "I read the diff, my two findings with the answers, and drag() as code. toy/index.html is the only file that differs from the last round, and the diff is complete. My scripts then ran on the new file in Chrome 159: 84 checks with one finger, the locked and the opened figure, the mouse and the rules of the comment at 390, 360, 320, 667 and 1280 px, all passed. Two fingers landed in five ways, in the page alone and in a closed frame, and the real mouse of a virtual screen released bars and dots inside the frame, beside it and beside the window of the browser, with src and with srcdoc. The file of the last round ran along as a control and failed in the same places as before. One further gesture, a finger that joins a movement, failed on the new file as well, so I followed it at six distances. I tested a solution in a copy at four of them, and with the other movements of finger and mouse. A test of mine, one finger after an enlargement, failed at first because I had placed the finger wrongly; corrected, it passed.",
+      "verdict": "Both findings of the last round are solved: a mouse that is released beside the frame leaves the bar or the dot where it is and keeps its cursor, and two fingers that land on the drawing change neither a value nor the name of the case. Two rare gaps remain in drag(), both older than this change and both with a short solution that I have tested: a second finger that joins after the first has moved a bar, and the right button of the mouse. Neither shows a wrong number or has to hold up the release, so I approve the package. The pattern for dragging in the skill (references/toy-example.md) needs the same two corrections.",
       "approved": true
     }
   ],
@@ -39,7 +39,7 @@
       "artifact": "toy",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Judged from the code of index.html and from running its model in node; I did not open it in a browser. The labels name both ends of the axis, the table says what each quantity is, and each experiment states what changes. The numbers in the explanations reproduce (1.2 below zero, 19.91, 102.1 per cent). The first tab asks which sign and ratio I expect but never confirms the answer in words."
+      "reason": "The labels name both ends of the axis, the table says what each quantity is, and each experiment states what changes. The numbers in the explanations were reproduced in an earlier round (1.2 below zero, 19.91, 102.1 per cent). In Chrome, in the size of a phone and of a computer, bars and dots follow finger and mouse as the first page says. Two fingers now enlarge the page without changing a value, and the mouse lets go beside the frame too. Missing for a 4: the first tab asks which sign and ratio I expect but never confirms the answer in words."
     },
     {
       "artifact": "case",
@@ -237,7 +237,7 @@
       "artifact": "toy",
       "criterion": "accessibility",
       "rating": 3,
-      "reason": "Fields and sliders replace dragging, tabs work by keyboard, the drawing has a changing aria-label and a table repeats the values; before and after differ by dashes. The explanations carry many figures in long paragraphs."
+      "reason": "Fields and sliders replace dragging, tabs work by keyboard, the drawing has a changing aria-label and a table repeats the values; before and after differ by dashes. A finger moves bars and dots on a phone: in a window of 390 × 844, every bar follows in the introduction, in all four experiments and in 'Your turn', the page and the drawing stay in place, and before the prediction a swipe over the locked figure scrolls. The dots have a larger area for a finger, and the drawing fits into a phone held sideways (432 × 301 pixels). Two fingers enlarge, reduce and move the page, and since this round the values, the sizes and the name of the case stay. Missing for a 4: the explanations carry many figures in long paragraphs, and a bar does not go back if the first finger has moved it before the second one lands."
     },
     {
       "artifact": "case",
@@ -411,7 +411,7 @@
       "artifact": "toy",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "toy.R is flat, runs in an empty session with data.table alone, and explains in seven steps why each line is there. Its table equals reference.json, and the model in the page repeats the same steps with names that say what they contain. Neither file calls another program or address. Missing for a 4: 'no ratio' is stored as 0 in the column RII. The comment says so, but whoever goes on with the table reads 0 as the strongest reversed gradient. NA would say what is meant."
+      "reason": "toy.R has not changed: in earlier rounds it ran in an empty session with data.table alone, explained in seven steps why each line is there, and gave the table of reference.json. The model in the page repeats the same steps, and neither file calls another program or address. drag() is short and now says why the drawing holds finger and mouse. Missing for a 4: 'no ratio' is stored as 0 in the column RII. The comment says so, but whoever goes on with the table reads 0 as the strongest reversed gradient, and NA would say what is meant. The comment on drag() also promises that the browser cancels the movement if a second finger joins, and Chrome does this only while the first finger has hardly moved (see the finding)."
     },
     {
       "artifact": "practice",
@@ -2998,6 +2998,146 @@
       "finding": "sheet.md, section Formula: 'From a table of groups: lm(value ~ rank, data = groups, weights = n)'. The table groups that the R lines build has one row for each year and group, and the ranks start again in every year. The call takes all rows. With the two years of the test data, it gives a slope of 28.2 points. This belongs to neither year (29.6 in 2009-2010, 26.8 in 2011-2012), and no message says so. A learner with a published table for several years, as from Eurostat in the practice, meets the same trap. The R lines avoid it with 'one', the call has no such hint. The number lies between both years and the table is printed next to it, so I count this as minor. Solution: 'From a table of groups for one year:', or data = groups[year == max(year)], which gives 26.8.",
       "resolution": "The sentence now begins with 'From one year's table of groups', so nobody runs the call on two years at once. The lines in R take one year already.",
       "settled": true
+    },
+    {
+      "id": "F257",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "toy/index.html, `grip` in `drawRanking` (radius 13): in a window of 390 pixels, the area that takes hold of a dot is only 23 pixels wide. A finger 13 pixels beside or above the dot gets the bar behind it: group C fell from 28 to 1 per cent in my test, and the dot stayed. Of 60 simulated tries with a scatter of 7 pixels, 37 moved the dot, 13 changed a bar and 10 did nothing. The first page invites the learner to drag these dots, and a miss spoils the values that they have set. The sliders below do the same, so this is minor. Solution, tested in a copy: a larger radius on a touch screen that never exceeds half of the smaller neighbouring group. `const room = PLOT.width * Math.min(sizesOf(now)[index], sizesOf(now)[index + 1]) / 200; const reach = matchMedia(\"(pointer: coarse)\").matches ? Math.max(13, Math.min(24, room)) : 13;`, then `r: reach`. Now 59 of the 60 tries moved the dot and 1 changed a bar. The dots of groups with 5 per cent can still be told apart, and the mouse works as before.",
+      "resolution": "On a touch screen, the area of a dot has a radius of up to 24 units and never more than half of the smaller neighbouring group, as proposed.",
+      "settled": true
+    },
+    {
+      "id": "F258",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "toy/index.html, `.figures > div.wide` with `.movable`: on a small phone held sideways (windows of 667 x 375, 640 x 360 and 568 x 320), the drawing measures up to 640 x 446 pixels and fills the window. A finger on it no longer scrolls, so there is no place left to swipe. A simulated learner who tried the middle, the right part and both edges stayed at about 280 of 1,225 pixels and only changed bars, also in a frame with margins of 16 pixels. Before this change, the page went on. Turning the phone upright helps, so this is minor. From 740 pixels on, a strip of about 100 pixels or more stays free on the right. Solution, tested in a copy: add `@media (pointer: coarse) and (max-width: 44rem) { .figures > div.wide { max-width: 27rem; } }`, the width that the package on the concentration index uses throughout. Then the whole drawing (432 x 301 pixels) fits into the window, and the page scrolls beside it. An upright phone and a computer show the same as before.",
+      "resolution": "On touch screens up to 44rem wide, the drawing is at most 27rem wide, so that it fits into the window of a phone held sideways and leaves room to scroll beside it.",
+      "settled": true
+    },
+    {
+      "id": "F259",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "toy/index.html, function `drag`: `move` and `stop` react to every pointer, so a second finger on the drawing also moves what the first one holds. In my test, a thumb rested on group A while a finger raised group D from 36 to 42 per cent. Both bars jumped to 42, and the slope index fell from 32.0 to 3.2 points, where 39.2 would be right. On a phone this can happen by accident, and the learner then reads an index for a change that nobody meant to make. Solution, tested in a copy together with the other two: begin both functions with `if (pointer.pointerId !== event.pointerId) return;` and give `stop` the argument `pointer`. Then group A stays at 12 and group D goes to 42. All movements with finger and mouse, the swipes before a prediction and the number fields gave the same results as before. This can wait for the next version.",
+      "resolution": "Both functions now follow only the finger that began the movement, as proposed.",
+      "settled": true
+    },
+    {
+      "id": "F260",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "toy/index.html, rule '.movable { touch-action: none; }': while the controls are open, the rule also stops two fingers. Before the change, two fingers on the drawing enlarged the page on a phone. Now nothing happens, although the numbers are only about 12 pixels high there and a learner with weak eyesight may want to enlarge them. In two situations this leaves the learner stuck or nearly so. If the page is enlarged so far that the drawing fills the window (3.4 times in my test), one finger moves a bar and two do nothing. If the phone is held sideways (667 × 375), the drawing of 640 × 447 pixels is higher than the window, and a swipe scrolls only on a strip of 25 pixels at the right edge. Solution, tested in a copy with Chrome: '.movable { touch-action: none; touch-action: pinch-zoom; }'. One finger moves bars and dots as now, the locked figure still scrolls, and two fingers enlarge, reduce and scroll the page again. The first value stays for browsers that do not know the second. For the phone held sideways, '@media (pointer: coarse) { .figures > div.wide { max-width: 27rem; } }' helps further: the drawing then fits into the window (432 × 301 pixels), and one finger scrolls beside it.",
+      "resolution": "The rule now allows two fingers to enlarge the page. The drawing is narrower on a phone held sideways, and it takes hold of a finger only, so that the sign of the mouse stays.",
+      "settled": true
+    },
+    {
+      "id": "F261",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "toy/index.html, experiment 1 after the prediction, in windows of about 388 to 440 pixels: at the first touch, 'After:' above the figure becomes 'Your setting:', the line with the results breaks into two, and the drawing slips down by 31 pixels under the finger. I took bar C at its upper edge (24 per cent) and pulled it down, and it jumped up to 30 before it followed. So the learner sees a bar rise that the finger lowers. The line is older than this change, but a finger could not hold a bar before. From 416 pixels, experiment 2 does the same, and from 428 experiment 3. Solution, tested in a copy: give the name a line of its own in a narrow window, with the class 'whose' for the first span in drawLive() and '@media (max-width: 40rem) { .whose { flex-basis: 100%; } }'. The drawing then keeps its place in all four experiments at every width from 340 to 656 pixels, and bar C goes from 24 to 23 and on with the finger. In the package on the concentration index, which has the same line, I found no such jump at the first touch between 344 and 430 pixels.",
+      "resolution": "The name of the case has a line of its own in a narrow window, as proposed. The template of the skill does the same.",
+      "settled": true
+    },
+    {
+      "id": "F262",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "toy/index.html, the new comment above .movable gives a wrong reason. It says that the rule belongs to the drawing because the bars are 'drawn anew'. In Chrome 159, a bar with touch-action: none that is never drawn anew lets the page scroll all the same (85 px on a swipe of 100), and so does the old version of this page if its bars are kept during the movement (50 px). With display: block, the rule works on the bars themselves, although they are drawn anew (from 20 to 34 per cent, no scrolling). So the real reason is that the browser ignores the rule on a shape of an SVG, because shapes are displayed inline. This matters for whoever reads the page or builds the next figure from it: following the comment, they would put the rule on a handle that stays in place and get the same fault on the phone. Solution, tested in a copy that works like the page: 'A finger that moves a bar must not scroll the page. The rule stands on the drawing, because the browser ignores it on the shapes inside, which are displayed inline.' The remark on drawing anew fits the line with setPointerCapture, which has no comment: the bar under the finger is replaced, so the drawing has to hold the pointer. The app does not show this comment to a learner, so it can wait until the file changes for another reason.",
+      "resolution": "The comment now gives the real reason, that the browser ignores the rule on the shapes inside, which are displayed inline. The remark on drawing anew stands at the function that takes hold of the finger.",
+      "settled": true
+    },
+    {
+      "id": "F263",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "toy/index.html, function `drag`: two fingers on the drawing now enlarge the page, as the comment in the style says, but each finger first sets the bar or the dot below it. I entered 30, 40, 50 and 60 under 'Your turn' (slope index 40.0, relative index 2.60) and enlarged the page with two fingers. The bars then stood at 30, 46, 50 and 21, and the indices at −9.2 and 0.78, so even the sign had turned. Making the page small again or moving it with two fingers changes the bars once more. After the prediction of experiment 1, the slope index of 32.0 that the text describes became 2.8 in the same way. A learner who only wants to see the drawing larger loses the values that they have set, and the button below the figure brings back the start instead. One can enter them again, so this is minor. The browser reports such a gesture with `pointercancel`, so the view from before the touch can return. Solution, tested in a copy: put `let untouched = null; // the view before a finger came down` in front of the function and `untouched ??= view;` before `const move`. In `stop`, after the check of the finger, add `if (untouched && pointer.type === \"pointercancel\") { view = untouched; refresh(); }` and `untouched = null;`. Then the page is enlarged as before and all bars and dots keep their values, also if one of the two fingers stands on the text. The 14 movements with one finger, the mouse and the swipes over the locked figure give the same results.",
+      "resolution": "The function now keeps the view from before the first touch and returns to it when the browser takes the fingers over. A second finger is left out from the start. So a gesture with two fingers changes neither the values nor the name of the case.",
+      "settled": true
+    },
+    {
+      "id": "F264",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "toy/index.html, function `drag`: since this change, the drawing keeps hold of a finger but no longer of the mouse. The app shows the figure in a frame with `sandbox=\"allow-scripts\"`, and Chrome tells this frame nothing about a mouse outside it. A learner on a computer who goes too far, lets go beside the frame and comes back finds the dot or the bar sticking to the pointer without a pressed button, until the next click. In my test with a real pointer, the dot between A and B was pulled to its limit of 5 per cent, let go beside the frame, and then ran to 38. With the removed line, which held the mouse as well, it stayed at 5. The hand has to pass the limit by a good distance, so this is minor. Solution, tested in a copy: after the first line of `move`, add `if (pointer.pointerType === \"mouse\" && !pointer.buttons) { held = false; stop(pointer); return refresh(); }`. Then the dot stays at 5, and all bars and dots follow the mouse and let go as before. The mouse stays free, as the change intends, and this line also works together with the solution for two fingers.",
+      "resolution": "The drawing holds the mouse again, also beside the frame, and takes over the sign of the shape for this time. The skill says the same.",
+      "settled": true
+    },
+    {
+      "id": "F265",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "toy/index.html, function drag(): two fingers now enlarge the page, but the same gesture also moves the bars under them. Each finger sets its bar to its own height when it lands, and when the browser takes over for the enlargement (pointercancel), the bars stay there. In a window of 390 × 844, I spread two fingers over the bars B and C in experiment 1. They went from 16 and 24 to 20 and 20, 'After' became 'Your setting', and the results showed 28.8 and 6.14 instead of the 32.0 and 9.00 that the explanation quotes. The same happens in the introduction, in all four experiments and in 'Your turn'. There, a setting that the learner has built (8 and 14) is lost, because the button leads to the start values only. So a learner who enlarges the drawing in order to read its numbers reads other numbers. Solution, tested in a copy with Chrome: begin drag() with 'if (locked() || !event.isPrimary) return;', put 'const before = view;' after event.preventDefault(), and add 'if (pointer.type === \"pointercancel\") view = before;' to stop() before the line with setTimeout(refresh, 0). In 13 gestures with two fingers, the page was then enlarged, reduced or moved as now, and every value stayed. One finger moves bars and dots as before (28 to 36, the page stays), the mouse works, and the locked figure scrolls.",
+      "resolution": "The function now keeps the view from before the first touch and returns to it when the browser takes the fingers over. A second finger is left out from the start. So a gesture with two fingers changes neither the values nor the name of the case.",
+      "settled": true
+    },
+    {
+      "id": "F266",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "toy/index.html, line 512 (the mouse is left out of setPointerCapture): if the learner releases the mouse beside the frame of the figure, the page does not notice. The app shows the figure in a closed frame (sandbox \"allow-scripts\"), and there Chrome 159 passes on the mouse outside the frame only if the drawing holds it. I tried it with real mouse events on a virtual screen, with src as in the program for Windows and with srcdoc as in the web app. With src, I pulled the first dot to the left as far as it goes (5 per cent), over the border of the frame, and released it there. When the mouse came back without a button, the dot followed it to 32 per cent until the next click. Before this change it stayed at 5. A learner who pulls a dot quickly to its limit loses the setting and does not see why. Inside the frame, the mouse works. Solution, tested in a copy: hold the mouse as well, and give the drawing the cursor of the shape, because holding alone turns the cursor into an arrow. In place of the line: svg.setPointerCapture(event.pointerId); svg.style.cursor = getComputedStyle(event.currentTarget).cursor; and in stop(): svg.style.cursor = \"\";. The dot then stays at 5 per cent, the cursor looks the same before and during the movement, and fingers and mouse do everything else as before.",
+      "resolution": "The drawing holds the mouse again, also beside the frame, and takes over the sign of the shape for this time. The skill says the same.",
+      "settled": true
+    },
+    {
+      "id": "F267",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "toy/index.html, drag(), lines 506 to 526: two fingers that enlarge the page also move the bars on which they land. The first touch sets a bar at once, and when the browser takes the fingers over (pointercancel), stop() leaves the new value in place. In experiment 2 after the prediction, in a closed frame as in the app, two fingers in the middle of the drawing changed the share of group B from 20 to 33 per cent. The slope index went from 28.8 to 31.4 and the relative index from 6.14 to 4.83, and 'Younger' became 'Your setting'. Whoever enlarges the figure in order to read it no longer sees the case that the text explains, and has to find 'Back to the experiment'. Solution, tested in a copy: remember the view when the first finger lands, and return to it if the browser cancels the touch. let fingers = 0, untouched; next to \"let held\"; in drag() after preventDefault(): if (fingers === 0) untouched = view; fingers += 1; and in stop(), before the last line: fingers -= 1; if (pointer.type === \"pointercancel\") view = untouched; Two fingers then enlarge the page as before, while all values and the name of the case stay, also if one finger lands on the text and one on a bar. One finger still moves all bars and dots.",
+      "resolution": "The function now keeps the view from before the first touch and returns to it when the browser takes the fingers over. A second finger is left out from the start. So a gesture with two fingers changes neither the values nor the name of the case.",
+      "settled": true
+    },
+    {
+      "id": "F268",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "toy/index.html, function drag(): if the first finger has already moved 16 pixels or more when the second one lands, the bar under it does not go back. Chrome then enlarges the page without cancelling the movement (no pointercancel), so stop() runs only when the finger is lifted, and the bar stays with the first finger. In a window of 390 × 844, in experiment 1, the first finger landed on bar B and moved 20 pixels up before the second finger landed. The page grew to 1.38 times, the bar went from 16 to 24, and 'After' became 'Your setting'. The same happens in the introduction, in the other experiments and in 'Your turn'. Up to 14 pixels, everything goes back as intended. On a real phone, the limit may differ. So a learner who enlarges the drawing in a hurry, or adds a finger while a bar moves, reads other numbers than the explanation, although the comment above the function promises that everything is as before. This should be rare, and the button 'Back to the experiment' repairs it, except in 'Your turn'. Solution, tested in a copy with Chrome: end the movement as soon as a second finger lands. The first line of stop() becomes 'if (pointer.type === \"pointerdown\" ? pointer.isPrimary : pointer.pointerId !== event.pointerId) return;', 'removeEventListener(\"pointerdown\", stop);' follows, the condition before 'view = before' becomes 'if (pointer.type !== \"pointerup\")', and 'addEventListener(\"pointerdown\", stop);' stands beside the other listeners. In 40 gestures with two fingers, among them first movements of up to 40 pixels, every value and the name of the case then stayed, one finger and the mouse moved bars and dots as now, and the locked figure scrolled. The price is that a palm on the screen ends a movement as well.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F269",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "toy/index.html, drag() and its comment, lines 506 to 532: the comment says that the browser cancels the movement if a second finger joins. In Chrome 159 this is right only while the first finger has hardly moved (0, 6 and 12 px in my test). Once it had moved the bar by 18 px or more, the page was enlarged without a pointercancel, and the first finger kept hold of the bar while the page grew under it. In experiment 2, bar 2 went from 20 to 7 per cent under one finger and then to 1, and 'Younger' became 'Your setting', in the page alone and in a closed frame. A learner who holds a bar and enlarges the page in order to set it more exactly loses the value and the case. This is rare, the version before had it too, and my solution of the last round would not have helped. Solution, tested in a copy: the function ends the movement itself when a second finger lands. After stop(): const join = (pointer) => { if (!pointer.isPrimary) stop({ type: \"pointercancel\", pointerId: event.pointerId }); }; addEventListener(\"pointerdown\", join); and in stop(): removeEventListener(\"pointerdown\", join);. Bar 2 then returned to 20 at all four distances that I tried (0, 12, 24 and 42 px), and all other movements of finger and mouse worked as before. The comment would then say that the function does this, because the browser does not always cancel.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F270",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "toy/index.html, drag(), line 510: the right button of the mouse takes hold of a bar as well. In my test on Linux, a right click set bar 3 from 37 to 31 per cent. There the menu opens when the button is pressed, so the page did not notice the release, and with the menu closed the bar followed the mouse to 43 until the next click. On Windows the menu opens on release, so I expect only the first step there, but I could not try it. The learner loses a value through a click that should only open the menu. This is rare and older than the change. Solution, tested in the same copy: if (locked() || !event.isPrimary || event.button !== 0) return;. A right click then changes no bar, and finger and left button work as before.",
+      "resolution": "",
+      "settled": false
     }
   ]
 }

@@ -81,6 +81,8 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 .key.other { border: 2px solid var(--other); background: var(--paper); }
 .live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
 .live strong { font-size: 1.15rem; }
+/* The name of the case has its own line. A longer name then moves nothing below it. */
+.live .whose { flex-basis: 100%; }
 
 .outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
 .outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
@@ -96,7 +98,11 @@ svg .strong { fill: var(--ink); font-weight: 600; }
 /* ---------- Content: parts that only this example needs ---------- */
 .bar { fill: var(--mark); }
 .bar.other { fill: var(--paper); stroke: var(--other); stroke-width: 2; }
-.column { fill: transparent; cursor: ns-resize; touch-action: none; }
+.column { fill: transparent; cursor: ns-resize; }
+/* A finger that moves a bar must not scroll the page, but two fingers may enlarge it. Browsers that do not
+   know the second rule keep the first. Both stand on the drawing, because the browser ignores them on the
+   shapes inside, which are displayed inline. */
+.movable { touch-action: none; touch-action: pinch-zoom; }
 .curve { fill: none; stroke: var(--mark); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .curve.other { stroke: var(--other); stroke-dasharray: 7 5; }
 .wash { fill: var(--mark); opacity: 0.13; }
@@ -337,6 +343,7 @@ function drawBars(view) {
   });
   const svg = document.getElementById("bars");
   svg.replaceChildren(...parts);
+  svg.classList.toggle("movable", !locked());
   svg.setAttribute("aria-label", `Per cent ${view.now.count === "users" ? "who use the service" : "without the service"}, from the poorest to the richest fifth. ${describe(view, (state) => GROUPS.map((name, group) => counted(state, group).toFixed(0)).join(", "))}`);
 }
 
@@ -349,19 +356,29 @@ function column(x, percent, name) {
   });
 }
 
+/* Follows one finger, or the mouse, until it is released. The bar under it is drawn anew with every
+   movement, and the mouse can leave the page, so the drawing keeps hold of both. If a second finger joins
+   to enlarge the page, the browser cancels the movement, and everything is as before. */
 function drag(event, group) {
-  if (locked()) return;
+  if (locked() || !event.isPrimary) return;
   event.preventDefault();
+  const before = view;
   const svg = document.getElementById("bars");
+  svg.setPointerCapture(event.pointerId);
+  svg.style.cursor = getComputedStyle(event.currentTarget).cursor;
   const move = (pointer) => {
+    if (pointer.pointerId !== event.pointerId) return;
     const box = svg.getBoundingClientRect();
     const y = ((pointer.clientY - box.top) / box.height) * 270;
     setGroup(group, 100 * (1 - (y - PLOT.top) / PLOT.height));
   };
-  const stop = () => {
+  const stop = (pointer) => {
+    if (pointer.pointerId !== event.pointerId) return;
     removeEventListener("pointermove", move);
     removeEventListener("pointerup", stop);
     removeEventListener("pointercancel", stop);
+    svg.style.cursor = "";
+    if (pointer.type === "pointercancel") { view = before; refresh(); }
   };
   addEventListener("pointermove", move);
   addEventListener("pointerup", stop);
@@ -589,7 +606,7 @@ const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
 function drawLive() {
   const results = toyModel.compute(view.now);
   document.getElementById("live").replaceChildren(
-    ...(view.other ? [element("span", {}, nameOfView())] : []),
+    ...(view.other ? [element("span", { class: "whose" }, nameOfView())] : []),
     ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
       element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
   );
