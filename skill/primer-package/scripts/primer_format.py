@@ -34,7 +34,7 @@ from practice_format import (
 )
 
 FORMAT_VERSION = 4
-SKILL_VERSION = "1.3.0"
+SKILL_VERSION = "1.3.1"
 FILES = [
     "package.json",
     "explainer.md",

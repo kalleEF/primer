@@ -4466,7 +4466,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Script for own data, end of part 2: the comment 'Both ends of the score: the first and the last three districts, with the sums of their weights' has stayed, but the lines below now do more. weighted.mean(score, weight) puzzles with the table as delivered, because each district has a single score, and only municipalities need a mean. setorder() has not appeared in this practice before. The other steps of the script all have their reason in a comment. Solution: '# One row per district, sorted by score with setorder(). Several municipalities of a district count with the mean of their scores. Then the first and the last three, with the sums of their weights'.",
-      "resolution": "",
+      "resolution": "The comments now give the reason for each step: one row per district, why several municipalities of a district count with a mean, what setorder() and .N do, and what the table shows. The table also names the place of each district in the order, so that both ends are recognisable.",
       "settled": false
     },
     {
@@ -4476,7 +4476,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "tutor.md, last line of 'R practice': '`unexpected input` means that a blank is still open'. I had proposed 'means', and it is too strong. R prints the same message for curly quotation marks, as in my_file <- “data/own.csv”, which come along when a path is pasted from a text. The script for own data has no blanks, so the tutor would send this learner after something that does not exist. A typing error in a name also gives 'object ... not found'. Solution with 36 characters more: '`unexpected input` usually points to an open blank or curly quotation marks, `object ... not found` to a line that has not run or a typing error.'",
-      "resolution": "",
+      "resolution": "The entry now says \"usually means that a blank is still open\", and that a name can be misspelt.",
       "settled": false
     },
     {
@@ -4486,7 +4486,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "tutor.md, last line of 'R practice', changed: '`unexpected input` means that a blank is still open, `object ... not found` that an earlier line has not run.' These are the most likely causes in this practice, but 'means' is too strong. I tried it in R 4.3.3: a minus sign copied from the text (−), curly quotes from a chat or a document, and a single % give the same 'unexpected input', and a typing error in a name gives the same 'object ... not found'. A learner who has filled in every blank would be sent to look for one that is not there. The version before the last look said 'usually points to a blank', as the tutor of the primer on the concentration index does. Solution: '`unexpected input` usually means that a blank is still open, `object ... not found` that an earlier line has not run or a name is misspelt.'",
-      "resolution": "",
+      "resolution": "The entry now says \"`unexpected input` usually means that a blank is still open, `object ... not found` that an earlier line has not run or a name is misspelt\".",
       "settled": false
     }
   ]

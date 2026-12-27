@@ -37,7 +37,7 @@ slope * typical
 confint(model)["exposure", ] * typical
 # Fewer than about 50 units, or a few that dominate: jackknife. Leave out one
 # unit after the other. The scatter of the slopes gives another standard error.
-# Do not trust it if a policy starts in very few units, or in nearly all at once
+# Trust neither if a policy starts in very few units, or in nearly all at once
 units <- unique(dt$unit)
 slopes <- sapply(units, function(u) {
   coef(feols(f, data = dt[unit != u], notes = FALSE))[["exposure"]]
@@ -60,7 +60,7 @@ Compare a unit with itself: "in years with more cycle lanes than usual, a town h
 
 ## In a paper
 
-We regressed the outcome on the exposure, with one set of intercepts for units and one for years (two-way fixed effects), adjusted for confounders that change over time. Standard errors are clustered by unit. We report the difference, with its 95 per cent confidence interval, for one standard deviation of the exposure after both sets of fixed effects were taken out.
+We regressed the outcome on the exposure, with one set of intercepts for units and one for years (two-way fixed effects), adjusted for confounders that change over time. Standard errors are clustered by unit. We report the difference, with its 95 per cent confidence interval, for one standard deviation of the exposure after both sets of fixed effects were taken out [yes/no exposure: for the whole step].
 
 ## References
 

@@ -46,6 +46,8 @@ The app opens the text after a worked step, up to the next heading, only when th
 
 If all units of a country are in the data, such as all districts, say what the interval then means: how much the result depends on single units. Say as well what the data count, for example reported cases, and which conclusion about people would go too far.
 
+**A doubt stands beside its result.** If a few units carry a result, or an interval is probably too narrow, the text says so where the learner reads this result, and gives the better interval. The open points of the package are no substitute, because nobody reads them at this moment.
+
 **No number from nowhere.** Every number in the text, in an explanation or in a model answer comes from a step, a task or the script for own data that the learner can run. `second_route.R` confirms numbers and is no place to find them. If an explanation needs an interval, the task calculates it.
 
 **Honest results.** A difference that chance could explain is no difference that was shown, and it is no proof of equality either. If the explainer teaches several versions or views, the practice reports all of them before it draws a conclusion.

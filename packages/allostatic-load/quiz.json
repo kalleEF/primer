@@ -43,11 +43,53 @@
       ]
     },
     {
+      "id": "Q11",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "For three years, a paramedic has worked with the same alarm. Each time it rings, his blood pressure still rises as much as on the first day. Between the alarms, it returns to normal. Which pattern is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No adaptation: the body does not get used to the challenge",
+          "correct": true,
+          "feedback": "The challenge is always the same, and the body responds as if it were new."
+        },
+        {
+          "id": "b",
+          "text": "No end: the response goes on after the challenge is over",
+          "correct": false,
+          "feedback": "Between the alarms his blood pressure returns to normal, so the response does end."
+        },
+        {
+          "id": "c",
+          "text": "Too weak a response: another system overreacts in its place",
+          "correct": false,
+          "feedback": "The blood pressure rises each time. With this pattern, the response would be missing or small, and other systems would overreact."
+        },
+        {
+          "id": "d",
+          "text": "Many challenges: one new strain follows another",
+          "correct": false,
+          "feedback": "There are many alarms, but the challenge is one and the same. The question is why the body has not got used to it."
+        }
+      ],
+      "hints": [
+        "Does the response end after each alarm?",
+        "What would you expect after hundreds of equal alarms?"
+      ],
+      "explanation": "Two questions separate the patterns: does the response end, and does it become weaker with practice? Here, it ends each time and stays as strong as on the first day. If his blood pressure stayed high between the alarms, the pattern would be \"No end\".",
+      "review": "explainer#idea",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
       "id": "Q2",
       "set": "core",
       "type": "number",
       "goal": "G2",
-      "prompt": "A sample has its own cut-offs for the quarter with the highest risk. The last column shows clinical limits.\n\n| | A woman's value | Cut-off of the sample | Clinical limit |\n| :-- | :-- | :-- | :-- |\n| CRP, mg/L | 2.6 | from 4.0 | from 3 |\n| Pulse, per minute | 84 | from 80 | from 90 |\n| HDL, mg/dL | 40 | 41 and less | below 40 |\n| Waist / height | 0.62 | from 0.64 | from 0.60 |\n| HbA1c, % | 6.0 | from 5.8 | from 6.5 |\n\nA study changes from the cut-offs of the sample to the clinical limits. How many points does she lose?",
+      "prompt": "A sample has its own cut-offs for the quarter with the highest risk. The last column shows clinical limits.\n\n| | A woman's value | Cut-off of the sample | Clinical limit |\n| :-- | :-- | :-- | :-- |\n| CRP (inflammation), mg/L | 2.6 | from 4.0 | from 3 |\n| Pulse, per minute | 84 | from 80 | from 90 |\n| HDL (a blood fat), mg/dL | 40 | 41 and less | below 40 |\n| Waist / height | 0.62 | from 0.64 | from 0.60 |\n| HbA1c (blood sugar of the past months), % | 6.0 | from 5.8 | from 6.5 |\n\nA study changes from the cut-offs of the sample to the clinical limits. How many points does she lose?",
       "answer": 2,
       "tolerance": 0.01,
       "decimals": 0,
@@ -124,7 +166,7 @@
       "set": "core",
       "type": "number",
       "goal": "G2",
-      "prompt": "Three biomarkers of a man, with the mean and the standard deviation of his sample:\n\n| | His value | Mean | Standard deviation |\n| :-- | --: | --: | --: |\n| CRP, mg/L | 5.0 | 3.0 | 2.0 |\n| Pulse, per minute | 78 | 72 | 12 |\n| HDL, mg/dL | 37 | 53 | 16 |\n\nWhat is his score as the mean of the z-scores, if a high score means more risk?",
+      "prompt": "Three biomarkers of a man, with the mean and the standard deviation of his sample:\n\n| | His value | Mean | Standard deviation |\n| :-- | --: | --: | --: |\n| CRP (inflammation), mg/L | 5.0 | 3.0 | 2.0 |\n| Pulse, per minute | 78 | 72 | 12 |\n| HDL (a blood fat), mg/dL | 37 | 53 | 16 |\n\nWhat is his score as the mean of the z-scores, if a high score means more risk?",
       "answer": 0.833,
       "tolerance": 0.01,
       "decimals": 2,
@@ -275,7 +317,7 @@
         "How many of 100 people in each group still have a high value on the day of the measurement?",
         "Compare the difference between these two numbers with the difference between 40 and 20."
       ],
-      "explanation": "| 100 people each | Affected | Normal with medicines | Counted |\n| :-- | --: | --: | --: |\n| Low incomes | 40 | 20 | 20 |\n| High incomes | 20 | 10 | 10 |\n\nThe gap in the burden is 0.40 − 0.20 = 0.20 points. The measured one is 0.20 − 0.10 = 0.10. The ratio stays at 2, because the same share is treated in both groups. The error can also turn round: if both groups were ill equally often and people with high incomes were treated more often, the measured gap would be too large.\n\nCounting treated people as high risk would correct this. If a study asks about the risk today, the measured values can be the better choice. So the methods section has to say what the score should describe.",
+      "explanation": "The measured gap is only half as large as the gap in the burden:\n\n| 100 people each | Affected | Normal with medicines | Counted |\n| :-- | --: | --: | --: |\n| Low incomes | 40 | 20 | 20 |\n| High incomes | 20 | 10 | 10 |\n\nThe gap in the burden is 0.40 − 0.20 = 0.20 points. The measured one is 0.20 − 0.10 = 0.10. The ratio stays at 2, because the same share is treated in both groups. The error can also turn round: if both groups were ill equally often and people with high incomes were treated more often, the measured gap would be too large.\n\nCounting treated people as high risk would correct this. If a study asks about the risk today, the measured values can be the better choice. So the methods section has to say what the score should describe.",
       "review": "explainer#decisions",
       "claims": [
         "C20"
@@ -399,48 +441,6 @@
         "C15",
         "C18",
         "C20"
-      ]
-    },
-    {
-      "id": "Q11",
-      "set": "core",
-      "type": "choice",
-      "goal": "G1",
-      "prompt": "For three years, a paramedic has worked with the same alarm. Each time it rings, his blood pressure still rises as much as on the first day. Between the alarms, it returns to normal. Which pattern is this?",
-      "options": [
-        {
-          "id": "a",
-          "text": "No adaptation: the body does not get used to the challenge",
-          "correct": true,
-          "feedback": "The challenge is always the same, and the body responds as if it were new."
-        },
-        {
-          "id": "b",
-          "text": "No end: the response goes on after the challenge is over",
-          "correct": false,
-          "feedback": "Between the alarms his blood pressure returns to normal, so the response does end."
-        },
-        {
-          "id": "c",
-          "text": "Too weak a response: another system overreacts in its place",
-          "correct": false,
-          "feedback": "The blood pressure rises each time. With this pattern, the response would be missing or small, and other systems would overreact."
-        },
-        {
-          "id": "d",
-          "text": "Many challenges: one new strain follows another",
-          "correct": false,
-          "feedback": "There are many alarms, but the challenge is one and the same. The question is why the body has not got used to it."
-        }
-      ],
-      "hints": [
-        "Does the response end after each alarm?",
-        "What would you expect after hundreds of equal alarms?"
-      ],
-      "explanation": "Two questions separate the patterns: does the response end, and does it become weaker with practice? Here, it ends each time and stays as strong as on the first day. If his blood pressure stayed high between the alarms, the pattern would be \"No end\".",
-      "review": "explainer#idea",
-      "claims": [
-        "C4"
       ]
     },
     {

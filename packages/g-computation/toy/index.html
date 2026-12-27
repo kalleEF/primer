@@ -322,7 +322,7 @@ const EXPERIMENTS = [
     after: { now: state({ model: "shared", visitGood: 0, withGood: 10 }), other: state({ model: "truth", visitGood: 0, withGood: 10 }), labels: ["The report", "The truth"] },
     explanation: [
       "It reports −8.6 points, while the truth is −6.0 (dashed: the true risks; nobody in this town can observe the 10 per cent above the hatched block). The model takes the odds ratio of the people in poor health, 0.54, and applies it to people of whom nobody was visited. This gives them a risk of 5.6 per cent with visits (hatched).",
-      "The data look the same whether visits help these people or not, and no message warns you. Count the people in each cell before you trust the average.",
+      "The data look the same whether visits help these people or not, and no message warns you. Change their risk with visits: the truth moves, and the report stays at −8.6. So count the people in each cell before you trust the average.",
     ],
   },
   {

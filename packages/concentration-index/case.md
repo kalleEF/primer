@@ -42,7 +42,7 @@ Colorectal cancer, without adjustment for need. [Screened means a stool test wit
 | France | 53 | 64 | 67 | 0.025 | 0.016 to 0.033 |
 | Romania | 4 | 6 | 8 | 0.009 | 0.005 to 0.013 |
 
-By the GCI, France is more unequal, and the intervals stay apart again. [The report chose this index to measure absolute inequality. At equal relative inequality, the country with more screening then counts as more unequal, and the ranking is the same whether one counts who was screened or who was not.]{C31}
+By the GCI, as the report calls GC, France is more unequal, and the intervals stay apart again. [The report chose this index to measure absolute inequality. At equal relative inequality, the country with more screening then counts as more unequal, and the ranking is the same whether one counts who was screened or who was not.]{C31}
 
 :::check
 The GCI equals C times the mean. Calculate C of the screened and C of the unscreened for both countries. Which country is more unequal?

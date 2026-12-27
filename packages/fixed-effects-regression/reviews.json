@@ -2816,7 +2816,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "'In R', comment '# Do not trust it if a policy starts in very few units, or in nearly all at once': 'it' is the standard error of the jackknife, so the line warns of one interval only. The clustered interval from confint(model) stands a few lines above, and somebody who looks this up months later may go back to it. That is the worse choice. In my simulation of 16 regions and a policy without effect, the clustered interval misses zero in 22 of 100 studies if the policy starts in 2 regions, or in 14 at once, and the jackknife in 13, where 5 would be right. Explainer and practice prevent this misreading with the word 'still'. Solution with 78 characters: '# Trust neither if a policy starts in very few units, or in nearly all at once'. The line before it ends with 'another standard error', so 'neither' is clear.",
-      "resolution": "",
+      "resolution": "The comment now says \"Trust neither if a policy starts in very few units, or in nearly all at once\". The skill has a new rule for warnings on the sheet that name one of two results.",
       "settled": false
     },
     {
@@ -2826,7 +2826,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "sheet.md, 'In R', third comment line on the jackknife: 'Do not trust it if a policy starts in very few units, or in nearly all at once'. The condition is right now, but 'it' names the jackknife alone, and the lines above have already printed another interval, the clustered one. Somebody who looks this up months later for a policy in 2 of 16 regions can conclude that the first interval is the one to report. It is the worse of the two. In my simulated panels without any effect, the clustered interval misses the truth in 21 of 100 studies and the jackknife in 13 if the policy starts in 2 of 16 regions, and in 22 and 13 if it starts in 14 of 16 in the same year. With 48 states, of which 2 or 46 start in the same year, it is 31 to 32 against 19. Five would be right. Explainer, practice and briefing make this clear with the word 'still', which the sheet lacks. My role proposed this line in the last look, so the author has only followed the advice. One word solves it within the width of 80 characters: '# Trust neither if a policy starts in very few units, or in nearly all at once'.",
-      "resolution": "",
+      "resolution": "The comment now covers both intervals: \"Trust neither if …\". The text for the paper asks for the whole step if the exposure is yes or no.",
       "settled": false
     },
     {
@@ -2836,7 +2836,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "sheet.md, R lines, comment on the jackknife, changed: 'gives another standard error. Do not trust it if a policy starts in very few units, or in nearly all at once'. The statement is right, but it leaves open what to trust instead. After 'another standard error', 'it' sends the learner back to the first one, the clustered interval that confint() has printed three lines above, and that one is worse in exactly these cases. I ran the lines of the sheet on simulated tables with a policy without any effect (1,500 studies each): the clustered interval misses the true zero in 21 per cent of the studies with 2 of 16 regions and in 20 with 14 of 16 at once, the jackknife in 13.5 and 12.5, and the clustered interval is the narrower one in 95 per cent of the studies. With 2 of 48 regions, it is 32 against 18 per cent. The version before said 'too narrow', which at least gave the direction, and explainer and practice say 'still'. The line above names few units and dominant units as reasons to leave the clustered interval, so a careful reader is warned, and no number comes out wrong. Therefore minor. Solution, 78 characters: '# Trust neither if a policy starts in very few units, or in nearly all at once'.",
-      "resolution": "",
+      "resolution": "The comment now covers both intervals. The statement on the jackknife and the bootstrap says as well that it means very few units, or nearly all at the same time.",
       "settled": false
     },
     {
@@ -2846,7 +2846,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "tutor.md, entry 'Few units', changed: 'and the bootstrap finds differences too rarely, with one region almost never {C55 C57}'. This holds for the version that imposes the null hypothesis, which is the usual one. C55 and the notes on S18 say 'usually', and the entry leaves the word out. Without the null hypothesis, the bootstrap errs in the other direction: with a policy without any effect, it finds a difference in 61 per cent of my simulated studies with 1 of 16 regions and in 14.5 with 2 (2,000 studies, 999 draws). The function vcovBS(type = \"wild\") of the R package sandwich works without it as well: 62, 23 and 22 per cent with 1, 2 and 14 of 16 regions (600 studies each). The documentation of fixest in sources/ points to vcovBS, so a learner can get there. The tutor would then say that a bootstrap almost never finds a difference with one region, and the learner would trust a chance result more in place of less. The wording follows the solution that my role proposed in the last look, so the gap comes from there. The case is rare, therefore minor. Solution: 'and the bootstrap usually finds differences too rarely, with one region almost never {C55 C57}. This holds if it imposes the null hypothesis. Without it, as in vcovBS(type = \"wild\") of the package sandwich, it finds them too often.'",
-      "resolution": "",
+      "resolution": "Statement C55 and the entry of the briefing now say that this holds for the usual bootstrap, whose draws assume no effect, and that `vcovBS(type = \"wild\")` errs in the other direction. Both directions were confirmed with own simulations.",
       "settled": false
     }
   ]

@@ -27,8 +27,12 @@ for (step in 1:25) {
 risk <- function(a) plogis((terms(a) %*% (beta / size))[, 1])
 width <- diff(quantile(draws["difference", ], c(0.025, 0.975), names = FALSE))
 results <- data.table(
-  quantity = c("everyone with", "everyone without", "difference", "ratio", "width of the interval"),
+  quantity = c("everyone with", "everyone without", "difference", "ratio", "odds ratio",
+    "width of the interval"),
   value = c(worlds(dt), round(width / (2 * 1.96 * sd(draws["difference", ])))),
   expected = c(mean(risk(1)), mean(risk(0)), mean(risk(1)) - mean(risk(0)),
-    mean(risk(1)) / mean(risk(0)), 1)
+    mean(risk(1)) / mean(risk(0)),
+    # The odds of both averages, divided by each other. The last value is 1 if the interval is as
+    # wide as the standard deviation says.
+    mean(risk(1)) / (1 - mean(risk(1))) / (mean(risk(0)) / (1 - mean(risk(0)))), 1)
 )

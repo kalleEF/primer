@@ -297,6 +297,8 @@ Files are written to a temporary file first and then renamed, so an interruption
 
 The checks run for the main branch, for pull requests and for version tags. A version tag also publishes a release, provided that it names the version in `Cargo.toml`.
 
+The workflow App can also be started by hand for a branch. With its option `trial`, failed window tests count as a warning, and GitHub sends no email. The main branch receives only versions that have passed on Windows.
+
 The Windows installer works for the current user without administrator rights. The program is not signed.
 
 ## 12. Acceptance criteria

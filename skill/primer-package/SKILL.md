@@ -5,7 +5,7 @@ description: Turns a scientific concept into a verified learning package for the
 
 # Primer package
 
-Version 1.3.0 of the skill, for package format 4.
+Version 1.3.1 of the skill, for package format 4.
 
 A Primer package teaches one concept in two sessions: explainer, toy example, real-world example and quiz in the first, and an R practice with real data in the second. The target is 60 and 30 minutes. More is fine if every part serves a goal and the stated minutes are honest. Three goals keep a package closer to the target than four. It is a folder that the Primer app on the user's Windows PC presents. A tutor in the app discusses the package with the learner. Whoever reaches 75 per cent in the quiz and finishes the practice has completed the primer, and its section on the cheat sheet of its area opens.
 
@@ -115,7 +115,7 @@ The ratings and findings are for you. The learner hears that the package has pas
 
 Give the package its place in `packages/areas.json`: a topic with the identifier of the package in the area where a reader would look for it, marked as `core` if the comparison of methods in this area would be incomplete without it. Take it out of `next`. The app shows this file, and it is public, so reasons speak about the method and never about the user's own projects.
 
-Commit the folder to `packages/<id>/` on a branch and push it. The workflow "Packages" on GitHub repeats every check, with the validator of the app as well. Merge into `main` when it has passed: the app fetches from there at its next start or on "Look for new packages". Without repository access, send a ZIP file of the folder, which the app imports.
+Commit the folder to `packages/<id>/` on a branch. GitHub sends the learner an email about every run that fails, so let `scripts/validate_package.py` and `scripts/areas.py` check the whole folder `packages` first. Push the branch and start the workflow "Packages" for it by hand, or open a pull request. The workflow repeats every check, with the validator of the app as well. Merge into `main` when it has passed: the app fetches from there at its next start or on "Look for new packages". Without repository access, send a ZIP file of the folder, which the app imports.
 
 A package that waits for texts is delivered the same way: the app lists it as closed and names them. Never replace a released package on `main` by one that waits; keep the new version on its branch until it is released.
 

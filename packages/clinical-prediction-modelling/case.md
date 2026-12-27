@@ -51,14 +51,14 @@ The 27 are the events seen during the study, which lasted less than six years fo
 
 ## Use {#use}
 
-[In men, at a threshold of 20 per cent, the net benefit of QRISK2 was 5 per 1,000 higher than that of Framingham. This is as good as finding five more cases without one more unnecessary treatment.]{C39} A case counts as found if this person is offered a statin. [In women, the net benefit of QRISK2 was 2 per 1,000 higher than with no formula at all. At this threshold, the authors conclude, Framingham had no clinical benefit in men or women.]{C39}
+[In men, at a threshold of 20 per cent, the net benefit of QRISK2 was 5 per 1,000 higher than that of Framingham. This is as good as finding five more cases without one more unneeded treatment.]{C39} A case counts as found if this person is offered a statin. [In women, the net benefit of QRISK2 was 2 per 1,000 higher than with no formula at all. At this threshold, the authors conclude, Framingham had no clinical benefit in men or women.]{C39}
 
 :::check
-At 20 per cent, how many unnecessary treatments count as much as one case that is found? Express the five cases in this way.
+At 20 per cent, how many unneeded treatments count as much as one case that is found? Express the five cases in this way.
 
 +++
 
-The odds of the threshold are 0.2 / 0.8 = 1/4, so four unnecessary treatments count as much as one case. Five cases are worth 20 unnecessary treatments avoided.
+The odds of the threshold are 0.2 / 0.8 = 1/4, so four unneeded treatments count as much as one case. Five cases are worth 20 unneeded treatments avoided.
 :::
 
 [The authors conclude that Framingham should be adapted to the British population before further use.]{C51}
@@ -76,7 +76,7 @@ Did the threshold fall because the formula had improved?
 
 +++
 
-A formula says who stands above a threshold. The threshold expresses how benefit and harm are weighed. At 20 per cent, one accepts four unnecessary treatments for one person who would have an event, at 10 per cent nine. Whether this is reasonable depends on effect, harm and price of the drug. On this, NICE and its critics disagreed, and no validation of a formula can settle it.
+A formula says who stands above a threshold. The threshold expresses how benefit and harm are weighed. At 20 per cent, one accepts four unneeded treatments for one person who would have an event, at 10 per cent nine. Whether this is reasonable depends on effect, harm and price of the drug. On this, NICE and its critics disagreed, and no validation of a formula can settle it.
 :::
 
 [In May 2023, NICE replaced QRISK2 by QRISK3 for people aged 25 to 84 and kept the 10 per cent. Below it, a statin remains possible if an informed person wants one, or if the score may be too low.]{C43}

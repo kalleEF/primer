@@ -87,4 +87,4 @@ npx tauri build             build the installer (Windows)
 
 `app/tests/tutor` describes the test of the tutor and of the marking. The scripts of the skill are checked with `ruff check skill`, `ruff format --check skill` and `python3 -m unittest discover -s skill/tests`. `check_practice.py` runs the practice of a package in R and needs the packages it names, rmarkdown and Pandoc.
 
-`npm run window` tests the complete program. It needs R with data.table, and `tauri-driver` on Linux or the matching Edge driver on Windows, see `.github/workflows/app.yml`. A tag such as `v1.1.0` publishes a release. If you create the release on the website together with its tag, the workflow adds the programs about ten minutes later.
+`npm run window` tests the complete program. It needs R with data.table, and `tauri-driver` on Linux or the matching Edge driver on Windows, see `.github/workflows/app.yml`. To test a branch on Windows, start the workflow App by hand. With "Trial", failed window tests appear as a warning. A tag such as `v1.1.0` publishes a release. If you create the release on the website together with its tag, the workflow adds the programs about ten minutes later.

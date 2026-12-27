@@ -501,14 +501,17 @@ colSums(is.na(own))
 own <- na.omit(own)
 own <- own[weight > 0]
 
-# Both ends of the score: the first and the last three districts, with the sums of their weights
-ends <- own[, .(score = weighted.mean(score, weight), weight = sum(weight)), by = block]
-setorder(ends, score)
-rbind(head(ends, 3), tail(ends, 3))
+# One row per district. Several municipalities of a district count with the mean of their scores.
+# setorder() sorts the table by the score, so `place` 1 has the lowest one, and .N is the number of
+# all districts. The last line shows the three with the most weight.
+heavy <- own[, .(score = weighted.mean(score, weight), weight = sum(weight)), by = block]
+setorder(heavy, score)
+heavy[, `:=`(place = .I, of = .N)]
+head(heavy[order(-weight)], 3)
 
-# In a table of one region: does one of them have far more weight than the others, such as a large
-# city? Run the script a second time without it, and report both results. The second one describes
-# the other districts only. For Munich:
+# In a table of one region: does the first of them have far more weight than the others, as a large
+# city does? Run the script a second time without it, and report both results. The second one
+# describes the other districts only. For Munich:
 # own <- own[block != "09162"]
 
 # ---- 3. Both distances with intervals: this part and the next one run as they are ----

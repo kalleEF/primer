@@ -103,10 +103,16 @@ Skip this section if you can say which domains the two German indices and the En
 
 | | [GISD, German Index of Socioeconomic Deprivation]{C15 C16 C50 C53} | [GIMD, German Index of Multiple Deprivation]{C17 C53 C67} | [IMD 2025, Index of Multiple Deprivation, England]{C18 C53 C70 C71} |
 | :-- | :-- | :-- | :-- |
-| Domains and weights | education, employment, income: one third each | income, employment: 25% each; education, public revenue: 15% each; social capital (such as political engagement): 10%; environment, security: 5% each | income, employment: 22.5% each; education, health: 13.5% each; crime, housing and services, living environment: 9.3% each |
+| Domains and weights | education, employment, income: one third each | income, employment: 25% each; education, public revenue: 15% each; social capital (ties and participation, such as political engagement): 10%; environment, security: 5% each | income, employment: 22.5% each; education, health: 13.5% each; crime, housing and services, living environment: 9.3% each |
 | Smallest area | municipality (Gemeinde) | municipality | neighbourhood of about 1,500 residents (Lower layer Super Output Area, LSOA) |
 | Years and access | every year from 1998 to 2023, open data | editions such as 2010 and 2015, on request from the authors | release 2025: income of March 2024, employment of 2022/23; open data |
 | Most deprived | score 1, fifth 5 | fifth 5 | highest score, rank 1, tenth (decile) 1 |
+
+:::check
+You have two lists of places: fifth 1 of the GISD and tenth 1 of the IMD 2025. Which of them contains the most deprived places?
++++
+The list of the IMD. [Its tenth 1 is the most deprived one, while fifth 1 of the GISD is the least deprived.]{C53} So write the direction into the label of every table and figure.
+:::
 
 :::formal How the GISD is built (optional, 2 minutes)
 1. **Nine indicators.** [Education: employees with a university degree, employees without vocational training, school leavers without a certificate. Employment: unemployed people, employees with German social insurance, gross earnings at the place of work. Income: income tax, household income, debtors.]{C58}

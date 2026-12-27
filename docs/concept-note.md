@@ -188,6 +188,8 @@ The tutor is Claude, reached through Claude Code on the learner's PC. It receive
 
 Reminders and automatic schedules, several users, editing packages inside the application, a phone version, other programming languages than R, and grading for third parties.
 
+Sources are checked for retractions and corrections whenever a package is created or revised. Released packages are not checked again on a schedule.
+
 ## References
 
 References 1 to 16, 19, 20, 23 to 27 and 29 to 31 were confirmed in Crossref on 24 and 25 December 2026. None is marked as retracted. The statements above rest on the abstracts, except for reference 14, which was read in the relevant sections. The pages of the universities (17, 18, 21, 22, 28) were read on 24 December 2026.

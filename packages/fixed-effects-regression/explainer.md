@@ -213,7 +213,7 @@ Which model fits? (1) Chance gives each of 300 patients one of two diets, and th
 
 1. Random effects: the diet never changes within a patient, and chance has made the patients comparable.
 2. Fixed effects are enough, because only changes within people matter.
-3. The within-between model: sex never changes, the move does.
+3. The within-between model: the recorded sex is the same in all years of a person, and the place changes with the move.
 :::
 
 :::formal A dispute and a confusing name (optional, 2 minutes)

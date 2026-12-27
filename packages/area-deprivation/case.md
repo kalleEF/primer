@@ -1,4 +1,4 @@
-How much lower is the life expectancy of disadvantaged men in Germany? Three careful studies seem to give three answers: 3.5, 7.2 and 8.6 years. Two of them use the same index. You will find out what each number compares, and which study answers the question.
+How much lower is the life expectancy of disadvantaged men in Germany? Three careful studies seem to give three answers: 3.5, 7.2 and 8.6 years. Two of them use the same index. Which number would you put into a headline on men with low incomes? Decide before you read on. You will then find out what each number compares, and which study answers the question.
 
 ## Three comparisons {#numbers}
 
@@ -70,7 +70,7 @@ The score cannot tell the two apart. For that, look at the indicators themselves
 1. **Places or people?** What was compared, and what does the headline say?
 2. **Which distance?** The ends of a scale, fifths, tenths, or a cut-off.
 3. **Which year sets the scale?** This matters for every trend.
-4. **Does the index contain the outcome?**
+4. **Does the index contain the outcome?** [The GISD of studies A and B does not: none of its nine indicators describes health.]{C58}
 
 :::check
 Try them on an invented sentence: "By the English index, emergency admissions of children are twice as common in the most deprived tenth of neighbourhoods as in the least deprived tenth, and the gap has grown since 2019. Parents with low incomes should therefore receive advice."

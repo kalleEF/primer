@@ -14,7 +14,7 @@ The nurses went to people in poor health first. So the table also shows health:
 Skip this section if you can say what the average effect of a programme means in terms of two worlds with the same people.
 :::
 
-In good and in poor health, the visited do better. Over all 1,000 people, the visited do worse, because most of these 400 were in poor health. The simple comparison mixes the visits with the health of the people who got them. This is confounding.
+In good and in poor health, the visited do better. Over all 1,000 people, the visited do worse, because 280 of these 400 were in poor health. The simple comparison mixes the visits with the health of the people who got them. This is confounding.
 
 Do the visits work? [Think of two worlds with the same 1,000 people: in one, everyone is visited, in the other, nobody is. The difference between the two is the average effect of the visits.]{C1} Each person lives in only one of them. G-computation uses a model to describe both.
 
@@ -105,6 +105,8 @@ Which variables belong in it? Confounders: they influence the outcome and go alo
 :::skip
 Skip this section if you can say when the coefficient of a regression equals the average effect, why the odds ratio of a population differs from the one in a logistic model, and which measure a decision needs.
 :::
+
+Only in the first row of this table is the coefficient of the exposure the result of g-computation:
 
 | Model | Coefficient of the exposure | G-computation |
 | :-- | :-- | :-- |

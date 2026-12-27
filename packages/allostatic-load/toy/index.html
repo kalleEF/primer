@@ -396,7 +396,7 @@ function buildControls() {
         clearRange();
         if (value >= marker.min && value <= marker.max) { before = value; return; }
         change({ [key]: before });
-        document.getElementById("range").textContent = `${marker.short}: from ${marker.min} to ${marker.max}. The figure shows ${plain(before, marker.decimals)} again.`;
+        document.getElementById("range").textContent = `${marker.short}: from ${marker.min} to ${marker.max}. The field shows ${plain(before, marker.decimals)} again.`;
       },
       onblur: () => refresh(),
     }))));

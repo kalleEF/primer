@@ -24,17 +24,18 @@ $\hat{E}[Y^{a}]$ is the average outcome if all have the exposure $a$. $\hat{m}(a
 
 ```r
 # dt: data.table without gaps. outcome, exposure: 0 or 1. Confounders: age, sex
-# Outcome in numbers: write gaussian, and no ratio if it can be below 0
+# Outcome in numbers: gaussian in place of binomial, and use no ratio
 library(data.table)
 worlds <- function(d) {
   # Step 1: model of the outcome, with plausible curves and products
   m <- glm(outcome ~ exposure * age + I(age^2) + sex, binomial, data = d)
   # Steps 2 to 4: two worlds, two risks for each person, averages. A line
   # d <- d[exposure == 1] before them limits the averages to the exposed.
-  risk_1 <- predict(m, copy(d)[, exposure := 1], type = "response")
-  risk_0 <- predict(m, copy(d)[, exposure := 0], type = "response")
-  c(risk_1 = mean(risk_1), risk_0 = mean(risk_0),
-    difference = mean(risk_1 - risk_0), ratio = mean(risk_1) / mean(risk_0))
+  risk_1 <- mean(predict(m, copy(d)[, exposure := 1], type = "response"))
+  risk_0 <- mean(predict(m, copy(d)[, exposure := 0], type = "response"))
+  c(risk_1 = risk_1, risk_0 = risk_0, difference = risk_1 - risk_0,
+    ratio = risk_1 / risk_0,
+    odds_ratio = risk_1 / (1 - risk_1) / (risk_0 / (1 - risk_0)))
 }
 # Interval: all steps in 1,000 samples, the middle 95 per cent of the results
 set.seed(1); draws <- replicate(1000, worlds(dt[sample(.N, replace = TRUE)]))

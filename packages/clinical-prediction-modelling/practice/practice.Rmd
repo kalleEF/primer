@@ -368,7 +368,7 @@ The last test crosses a border. [The tumour bank of Rotterdam holds the records 
 - `nodes`: number of affected lymph nodes, `pgr`: progesterone receptors (fmol/l)
 - `event`: 1 if the cancer came back or the woman died within two years, 0 if not. It is empty for 4 Dutch and 63 German women, because their observation ended earlier without an event.
 
-Develop a model in Rotterdam and test it in Germany. A few women have very many nodes or receptors, so use the logarithms `log(nodes)` and `log(pgr + 1)`. Predict first: will order, average and spread suffer, and how much?
+Develop a model in Rotterdam and test it in Germany. A few women have very many nodes or receptors, so use the logarithms `log(nodes)` and `log(pgr + 1)`. Predict first: will order, average and spread suffer, and how much? The women were treated between 1978 and 1993, so nobody should read the risk of a patient of today from this model.
 
 ```{r germany, exercise=TRUE, eval=FALSE}
 # One row per woman, and only women whose outcome is known
@@ -378,8 +378,7 @@ germany <- fread("data/germany.csv")[!is.na(event)]
 # 1. rotterdam_model: event on age, size, log(nodes) and log(pgr + 1) in the Dutch women
 # 2. The risks of the German women, as a new column
 # 3. c_germany: the C statistic, ratio_germany: O/E, slope_germany: the calibration slope
-# 4. Their 95 per cent intervals, as in the steps "Order" and "Size". Store the one of O/E as
-#    ratio_interval, the lower limit first
+# 4. ratio_interval: the 95 per cent interval of O/E, the lower limit first, as in the step "Size"
 ____
 
 c(C = c_germany, ratio = ratio_germany, slope = slope_germany)

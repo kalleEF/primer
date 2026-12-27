@@ -523,7 +523,8 @@ my_results[, difference := with - without]
 my_results[, ratio := with / without]
 
 # The result of the study, and the middle 95 per cent of the repetitions as interval. ..measures
-# takes the columns whose names stand in `measures`.
+# takes the columns whose names stand in `measures`, and unlist() turns the one row that is left
+# into plain numbers.
 measures <- c("with", "without", "difference", "exposed", "unexposed", "ratio")
 data.table(
   measure = measures,
