@@ -51,7 +51,7 @@ function draw(page, versions) {
       ? h(
           "p.block-of-page",
           {},
-          "There are no remarks yet. Select a passage in a primer and choose “Mark as wrong or unclear”. The button with this name on the left marks a whole page.",
+          "There are no remarks yet. Select a passage in a primer and choose “Mark as wrong or unclear”. The button with this name in the contents marks a whole page.",
         )
       : null,
     waiting.length > 0

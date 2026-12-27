@@ -79,12 +79,10 @@ const warn = (text) => console.log(`${process.env.GITHUB_ACTIONS ? "::warning::"
 // Interface ----------------------------------------------------------------------------------------
 
 rmSync(SITE, { recursive: true, force: true });
-cpSync(join(APP, "ui"), SITE, {
-  recursive: true,
-  filter: (path) => !path.endsWith("jsconfig.json"),
-});
 // The bridge to the program is replaced by the one of the web app
-cpSync(join(HERE, "ui"), SITE, { recursive: true });
+for (const folder of [join(APP, "ui"), join(HERE, "ui")]) {
+  cpSync(folder, SITE, { recursive: true, filter: (path) => !path.endsWith("jsconfig.json") });
+}
 
 // Core ---------------------------------------------------------------------------------------------
 
@@ -178,13 +176,15 @@ const part = (path) => ({ path, size: statSync(join(SITE, "r", path)).size });
 
 /** @type {Record<string, { path: string, size: number }[]>} */
 const packages = {};
+/** @type {Record<string, { version: string, licence: string, file: string, source: string, needs: string[] }>} */
+let details = {};
 let index = "";
 if (options["r-packages"]) {
   cpSync(options["r-packages"], join(SITE, "r"), { recursive: true });
   index = readFileSync(join(SITE, "r", "packages", "PACKAGES"), "utf8");
-  const known = JSON.parse(readFileSync(join(SITE, "r", "packages.json"), "utf8"));
-  for (const [name, { needs }] of Object.entries(known)) {
-    packages[name] = [name, ...needs].map((other) => part(`packages/${known[other].file}`));
+  details = JSON.parse(readFileSync(join(options["r-packages"], "packages.json"), "utf8"));
+  for (const [name, { needs }] of Object.entries(details)) {
+    packages[name] = [name, ...needs].map((other) => part(`packages/${details[other].file}`));
   }
 }
 for (const name of wanted) {
@@ -192,6 +192,22 @@ for (const name of wanted) {
 }
 const base = R_START.map((name) => part(home + name));
 write("r/files.json", JSON.stringify({ home, base, index, packages }));
+
+/** Free software under the GNU licence may only be passed on together with its source code. */
+const rows = Object.entries(details).map(
+  ([name, { version, licence, source }]) =>
+    `<tr><td>${name}</td><td>${version}</td><td>${licence}</td><td><a href="sources/${source}">${source}</a></td></tr>`,
+);
+for (const name of ["GPL-2.0.txt", "GPL-3.0.txt", "LGPL-2.1.txt"]) {
+  cpSync(join(HERE, "..", "LICENSES", name), join(SITE, "r", name));
+}
+cpSync(join(webr, "LICENSE.md"), join(SITE, "r", "webR-licence.txt"));
+write(
+  "r/index.html",
+  readFileSync(join(HERE, "r.html"), "utf8")
+    .replaceAll("WEBR_VERSION", home.slice(0, -1))
+    .replace("<!-- PACKAGES -->", rows.join("\n        ")),
+);
 
 // Page ---------------------------------------------------------------------------------------------
 
@@ -228,10 +244,7 @@ const files = Object.fromEntries(
     .filter((name) => (!name.startsWith("r/") || name === "r/files.json") && name !== "sw.js")
     .map((name) => [name, hash(readFileSync(join(SITE, name)))]),
 );
-const worker = readFileSync(join(SITE, "sw.js"), "utf8");
-const place = "/* FILES */ {}";
-if (!worker.includes(place)) throw new Error("sw.js has no place for the list of files");
-write("sw.js", worker.replace(place, JSON.stringify(files, null, 1)));
+write("site.json", JSON.stringify(files, null, 1));
 
 const size = (/** @type {string[]} */ names) =>
   (names.reduce((sum, name) => sum + statSync(join(SITE, name)).size, 0) / 1e6).toFixed(1);

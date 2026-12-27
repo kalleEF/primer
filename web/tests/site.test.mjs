@@ -1,0 +1,276 @@
+// The web app in a browser: learning, progress, phones, no tutor, and nothing from other addresses.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, test } from "node:test";
+import { DEVICES, endBrowser, ENGINE, SITE, textOf, until, visit } from "./visit.mjs";
+
+after(endBrowser);
+
+/** A primer with everything that the tests need. */
+const ID = "concentration-index";
+const TITLE = "The concentration index";
+const PARTS = ["explainer", "toy", "case", "quiz", "practice", "refresher", "evidence"];
+
+test("a visitor learns what Primer is, and can begin at once", async () => {
+  const { page, open, end } = await visit();
+  await open();
+  assert.match(await textOf(page, "#introduction"), /Every statement names its source/);
+  assert.match(await textOf(page, "#introduction"), /The program for Windows also has a tutor/);
+  assert.ok((await page.locator(".package").count()) >= 7);
+  assert.equal(await page.locator("#update").count(), 0, "a visitor cannot look for packages");
+
+  await page.locator(`[data-package="${ID}"] .button.primary`).click();
+  await page.waitForSelector("#chooser");
+  await page.click("#start-plan");
+  await page.waitForSelector(".prose h2");
+  await page.locator(".end-of-part .button.primary").click();
+  await page.waitForSelector("iframe.toy-frame");
+
+  await open();
+  assert.equal(await page.locator("#introduction").count(), 0, "the introduction is for new visitors");
+  assert.match(await textOf(page, `[data-package="${ID}"]`), /Explainer done/);
+  await end();
+});
+
+test("the tutor appears nowhere except where the page explains that it is missing", async () => {
+  const { page, open, end } = await visit();
+  await open();
+  const pages = ["", "#/roadmap", "#/sheets", "#/sheet/health-inequality", "#/remarks", "#/settings"];
+  for (const hash of [...pages, `#/package/${ID}`, ...PARTS.map((part) => `#/package/${ID}/${part}`)]) {
+    await open(hash);
+    await page.locator("#introduction").evaluateAll((all) => all.forEach((part) => part.remove()));
+    assert.doesNotMatch(await page.locator("body").innerText(), /\btutor\b/i, hash);
+  }
+  await open("#/about");
+  assert.match(await textOf(page, "#page"), /The tutor works only in the program\./);
+  const program = page.getByRole("link", { name: "How to get the program for Windows" });
+  assert.match((await program.getAttribute("href")) ?? "", /^https:\/\/github\.com\/kalleEF\/primer#/);
+  await end();
+});
+
+test("the toy example works inside its closed frame", async () => {
+  const { page, open, end } = await visit();
+  await open(`#/package/${ID}/toy`);
+  const toy = page.frameLocator("iframe.toy-frame");
+  await toy.getByRole("button", { name: "Go to the first experiment" }).click();
+  await toy.getByRole("tab", { selected: true, name: /1/ }).waitFor();
+  const height = () => page.locator("iframe.toy-frame").evaluate((frame) => frame.clientHeight);
+  await until(async () => (await height()) > 500, "the frame takes the height of its content");
+  const frame = page.frames().find((entry) => entry !== page.mainFrame());
+  const reached = await frame?.evaluate(() =>
+    fetch("https://example.org").then(
+      () => "yes",
+      () => "no",
+    ),
+  );
+  assert.equal(reached, "no", "the rules keep the frame from the network");
+  await page.waitForTimeout(200);
+  await end().catch((error) => {
+    // The browser reports this refusal, which the test has asked for
+    const rest = error.actual?.filter((/** @type {string} */ fault) => !fault.includes("example.org"));
+    if (!Array.isArray(rest) || rest.length > 0) throw error;
+  });
+});
+
+test("the quiz marks answers, and the learner compares an own text with the criteria", async () => {
+  const { page, open, reload, end } = await visit();
+  await open(`#/package/${ID}/quiz`);
+  await page.waitForSelector(".question");
+  const total = await page.locator(".steps button").count();
+  let texts = 0;
+  for (let number = 1; number <= total; number += 1) {
+    await page.waitForSelector(`.question .number:has-text("Question ${number} of ${total}")`);
+    const choice = (await page.locator("button.option").count()) > 0;
+    const text = (await page.locator("#text").count()) > 0;
+    if (choice) await page.locator("button.option").first().click();
+    else await page.fill(text ? "#text" : "#number", text ? "An answer in own words" : "0.5");
+    await page.locator('[data-confidence="unsure"]').click();
+    if (number === 1) {
+      // The input is still there after a new start, and so is everything that was answered
+      await page.waitForTimeout(900);
+      await reload();
+      await page.waitForSelector(".question");
+      const chosen = page.locator('.question [aria-checked="true"]');
+      assert.equal(await chosen.count(), choice ? 2 : 1);
+    }
+    await page.locator(text ? "#mark-myself" : "#check").click();
+    if (text) {
+      texts += 1;
+      await page.waitForSelector(".self-marking");
+      assert.equal(await page.locator("#check").count(), 0);
+      const rows = await page.locator(".rubric li").all();
+      for (const row of rows) await row.locator('input[value="met"]').check();
+      await page.click("#save-marking");
+    }
+    await page.waitForSelector(".result .verdict");
+    if (text) assert.match(await textOf(page, ".result"), /Marked by yourself/);
+    await page.click("#next");
+  }
+  assert.ok(texts > 0, "the quiz has a question for own words");
+  await page.waitForSelector(".score");
+  assert.match(await textOf(page, ".score"), new RegExp(`of ${total} points`));
+  await open();
+  assert.match(await textOf(page, `[data-package="${ID}"]`), /Quiz on .* points/);
+  await end();
+});
+
+test("a remark is saved and goes to the clipboard", async () => {
+  const { page, context, open, end } = await visit();
+  if (ENGINE === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(`#/package/${ID}/explainer`);
+  await page.locator(".prose p").nth(1).selectText();
+  await page.click("#mark-selection");
+  await page.fill("#remark-comment", "This needs an example.");
+  await page.getByRole("button", { name: "Save the remark" }).click();
+  await page.waitForSelector(".notice");
+  await open("#/remarks");
+  assert.match(await textOf(page, ".remark"), /This needs an example\./);
+  assert.match(await textOf(page, "#page .lead"), /issue on GitHub/);
+  await page.click("#copy-remarks");
+  if (ENGINE === "chromium") {
+    await page.waitForSelector("#copied-remarks");
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(copied, /This needs an example\./);
+  }
+  await end();
+});
+
+test("progress moves to another browser as a file", async () => {
+  const first = await visit();
+  await first.open(`#/package/${ID}/explainer`);
+  await first.page.locator(".end-of-part .button.primary").click();
+  await first.page.waitForSelector("iframe.toy-frame");
+  await first.open("#/settings");
+  const [file] = await Promise.all([first.page.waitForEvent("download"), first.page.click("#save-progress")]);
+  assert.match(file.suggestedFilename(), /^primer-progress-\d{4}-\d{2}-\d{2}\.json$/);
+  const path = await file.path();
+
+  const second = await visit("phone");
+  const load = async () => {
+    const [chooser] = await Promise.all([
+      second.page.waitForEvent("filechooser"),
+      second.page.click("#load-progress"),
+    ]);
+    await chooser.setFiles({
+      name: "progress.json",
+      mimeType: "application/json",
+      buffer: readFileSync(path),
+    });
+  };
+  await second.open("#/settings");
+  await load();
+  await second.page.waitForSelector('.notice:has-text("Your progress was added")');
+  await load();
+  await second.page.waitForSelector('.notice:has-text("Everything in this file was already here.")');
+  await second.open();
+  assert.match(await textOf(second.page, `[data-package="${ID}"]`), /Explainer done/);
+
+  // Whoever leaves can take everything along
+  first.page.on("dialog", (dialog) => dialog.accept());
+  await first.page.click("#delete-everything");
+  await first.page.waitForSelector("#introduction");
+  await first.end();
+  await second.end();
+});
+
+test("Primer works in one tab at a time", async () => {
+  const { page, context, address, open, end } = await visit();
+  await open();
+  const other = await context.newPage();
+  await other.goto(address);
+  await other.waitForSelector('h1:has-text("Primer is open in another tab")');
+  await other.click("#use-this-tab");
+  await other.waitForSelector(".package");
+  await page.waitForSelector('h1:has-text("Primer has moved to another tab")');
+  await page.click("#use-this-tab");
+  await page.waitForSelector(".package");
+  await other.waitForSelector('h1:has-text("Primer has moved to another tab")');
+  await end();
+});
+
+// Playwright lets the service worker of Firefox and WebKit not see that the connection is gone
+test(
+  "after the first visit, Primer works without a connection",
+  { skip: ENGINE !== "chromium" },
+  async () => {
+    const { page, context, open, reload, faults, close } = await visit();
+    await open();
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await context.setOffline(true);
+    await reload();
+    for (const part of PARTS.filter((part) => part !== "practice")) {
+      await open(`#/package/slope-and-relative-index-of-inequality/${part}`);
+    }
+    await open(`#/package/${ID}/toy`);
+    await page.frameLocator("iframe.toy-frame").getByRole("tab").first().waitFor();
+    assert.deepEqual(faults, []);
+    await close();
+  },
+);
+
+test("a new version takes over at the next start", { skip: ENGINE !== "chromium" }, async () => {
+  const site = mkdtempSync(join(tmpdir(), "primer-site-"));
+  try {
+    // R is not part of this test, and copying it would take long
+    cpSync(SITE, site, { recursive: true, filter: (path) => !/[\\/]r[\\/](\d|packages|sources)/.test(path) });
+    const { page, open, reload, end } = await visit("computer", { site });
+    await open();
+    await page.evaluate(() => navigator.serviceWorker.ready);
+
+    const index = join(site, "library.json");
+    writeFileSync(index, readFileSync(index, "utf8").replaceAll(TITLE, "A new title"));
+    const list = join(site, "site.json");
+    const files = JSON.parse(readFileSync(list, "utf8"));
+    files["library.json"] = createHash("sha256").update(readFileSync(index)).digest("hex");
+    writeFileSync(list, JSON.stringify(files));
+
+    await reload();
+    assert.match(await textOf(page, "#page"), new RegExp(TITLE), "the first version is still complete");
+    const fetched = () =>
+      page.evaluate(async () => Boolean(await (await caches.open("primer-site")).match("./?next")));
+    await until(fetched, "the browser has fetched the new version");
+    await reload();
+    await page.waitForSelector('.package:has-text("A new title")');
+    await end();
+  } finally {
+    rmSync(site, { recursive: true, force: true });
+  }
+});
+
+test("a phone has a menu, and no page is wider than its screen", async () => {
+  for (const width of [390, 320]) {
+    DEVICES.phone.viewport = { width, height: 800 };
+    const { page, open, end } = await visit("phone");
+    await open(`#/package/${ID}`);
+    assert.ok(await page.locator("#menu").isVisible());
+    assert.ok(!(await page.locator("#menu-content").isVisible()));
+    await page.click("#menu");
+    await page.locator("#menu-content").getByRole("link", { name: "Explainer" }).click();
+    await page.waitForSelector(".prose h2");
+    assert.ok(!(await page.locator("#menu-content").isVisible()), "a new page closes the menu");
+    assert.match(await textOf(page, ".here"), /Explainer\s+The concentration index/);
+
+    const pages = [
+      "",
+      "#/roadmap",
+      "#/sheets",
+      "#/sheet/health-inequality",
+      "#/remarks",
+      "#/settings",
+      "#/about",
+    ];
+    for (const { id } of JSON.parse(readFileSync(join(SITE, "library.json"), "utf8")).packages) {
+      pages.push(`#/package/${id}`, ...PARTS.map((part) => `#/package/${id}/${part}`));
+    }
+    for (const hash of pages) {
+      await open(hash);
+      await page.waitForTimeout(60);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.ok(wide <= 0, `${hash} is ${wide} pixels too wide for ${width}`);
+    }
+    await end();
+  }
+});

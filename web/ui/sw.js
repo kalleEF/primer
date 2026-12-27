@@ -3,68 +3,115 @@
 /**
  * Keeps the web app in the browser, so that it opens at once and also without a connection.
  *
- * The build enters all files of the site with their checksums. A new version of the site has another
- * list, so the browser installs it beside the running one: unchanged files are taken from the store,
- * the others are fetched and compared with their checksum. The page changes to the new version at its
- * next start. Files of R have their own store, which the page fills when a practice needs them.
+ * `site.json` on the server lists all files of a version with their checksums. The store has one version
+ * in use. At each start of the page, the worker looks for another version on the server and fetches the
+ * files that are new. Once all of them are there, the next start uses them. So files of two versions
+ * never mix, and an open page keeps its version. R has its own store, which the page fills when a
+ * practice needs it.
  */
 
 const worker = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
 
-/** Checksums by path. @type {Record<string, string>} */
-const FILES = /* FILES */ {};
-
 const SITE = "primer-site";
 const R = "primer-r";
 
-/** Name under which a version of a file is kept. @param {string} path */
-const keyOf = (path) => new URL(`${path}?${FILES[path]}`, worker.registration.scope).href;
+/** The list of files on the server. */
+const LIST = "site.json";
+
+/** Under these names, the store keeps the list of the version in use and of the one for the next start. */
+const IN_USE = "?in-use";
+const NEXT = "?next";
+
+/** Checksums by path. @typedef {Record<string, string>} Files */
+
+/** Files of the version in use. @type {Files | null} */
+let files = null;
+
+/** The search for another version, while it lasts. @type {Promise<void> | null} */
+let search = null;
+
+/** @param {string} path */
+const addressOf = (path) => new URL(path, worker.registration.scope).href;
+
+/** Name under which the store keeps a version of a file. @param {string} path @param {string} checksum */
+const keyOf = (path, checksum) => addressOf(`${encodeURI(path)}?${checksum}`);
 
 /** @param {ArrayBuffer} content */
-async function checksum(content) {
+async function checksumOf(content) {
   const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", content));
   return [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-/** Fetches a file, unless this version is there already. @param {Cache} store @param {string} path */
-async function fetchFile(store, path) {
-  if (await store.match(keyOf(path))) return;
-  const reply = await fetch(new URL(path, worker.registration.scope), { cache: "no-cache" });
+/** Fetches a file, unless it is there already. @param {Cache} store @param {string} path @param {string} checksum */
+async function fetchFile(store, path, checksum) {
+  const key = keyOf(path, checksum);
+  if (await store.match(key)) return;
+  const reply = await fetch(addressOf(encodeURI(path)), { cache: "no-cache" });
   const content = await reply.clone().arrayBuffer();
-  // Shortly after a release, a server can still hand out the earlier version. The browser tries again
-  // at the next visit.
-  if (!reply.ok || (await checksum(content)) !== FILES[path]) throw new Error(`${path} is not up to date.`);
-  await store.put(keyOf(path), new Response(content, { headers: reply.headers }));
+  // Shortly after a release, a server can still hand out the earlier file. The next start tries again.
+  if (!reply.ok || (await checksumOf(content)) !== checksum) throw new Error(`${path} is not up to date.`);
+  await store.put(key, new Response(content, { headers: reply.headers }));
 }
 
-worker.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(SITE).then((store) => Promise.all(Object.keys(FILES).map((path) => fetchFile(store, path)))),
-  );
-});
-
-/** Removes the files of earlier versions. */
-async function tidyUp() {
-  const current = new Set(Object.keys(FILES).map(keyOf));
+/** Fetches the version of the server, unless it is in use already. */
+async function fetchVersion() {
   const store = await caches.open(SITE);
+  const reply = await fetch(addressOf(LIST), { cache: "no-cache" });
+  if (!reply.ok) throw new Error(`The list of files has the state ${reply.status}.`);
+  const list = await reply.text();
+  const inUse = await store.match(addressOf(IN_USE));
+  if (inUse && (await inUse.text()) === list) {
+    await store.delete(addressOf(NEXT));
+    return;
+  }
+  const wanted = Object.entries(/** @type {Files} */ (JSON.parse(list)));
+  await Promise.all(wanted.map(([path, checksum]) => fetchFile(store, path, checksum)));
+  await store.put(addressOf(inUse ? NEXT : IN_USE), new Response(list));
+}
+
+function lookForVersion() {
+  search ??= fetchVersion().finally(() => {
+    search = null;
+  });
+  return search;
+}
+
+/** Changes to the version for the next start, if there is one. */
+async function renew() {
+  const store = await caches.open(SITE);
+  const next = await store.match(addressOf(NEXT));
+  if (!next) return false;
+  await store.put(addressOf(IN_USE), next);
+  await store.delete(addressOf(NEXT));
+  files = null;
+  return true;
+}
+
+/** Files of the version in use. */
+async function filesInUse() {
+  if (!files) {
+    const store = await caches.open(SITE);
+    files = await (await store.match(addressOf(IN_USE)))?.json();
+  }
+  return files ?? {};
+}
+
+/** Removes everything that does not belong to the version in use. */
+async function tidyUp() {
+  const store = await caches.open(SITE);
+  const inUse = Object.entries(await filesInUse()).map(([path, checksum]) => keyOf(path, checksum));
+  const current = new Set([addressOf(IN_USE), ...inUse]);
   for (const request of await store.keys()) {
     if (!current.has(request.url)) await store.delete(request);
   }
-  await worker.clients.claim();
 }
-
-worker.addEventListener("activate", (event) => event.waitUntil(tidyUp()));
-
-// The page asks for this at its start, before it has loaded anything else
-worker.addEventListener("message", (event) => {
-  if (event.data === "take-over") void worker.skipWaiting();
-});
 
 /** @param {Request} request @param {string} path */
 async function answer(request, path) {
-  if (path in FILES) {
+  const checksum = (await filesInUse())[path];
+  if (checksum) {
     const store = await caches.open(SITE);
-    return (await store.match(keyOf(path))) ?? fetch(request);
+    return (await store.match(keyOf(path, checksum))) ?? fetch(request);
   }
   if (!path.startsWith("r/")) return fetch(request);
   const store = await caches.open(R);
@@ -75,11 +122,32 @@ async function answer(request, path) {
   return reply;
 }
 
+/** A start of the page: with the newest version that is complete, and then a look for the next one. */
+async function begin(/** @type {FetchEvent} */ event, /** @type {string} */ path) {
+  // A search that is still running needs its files, so everything stays as it is until it has ended
+  const renewed = search === null && (await renew());
+  const reply = await answer(event.request, path);
+  event.waitUntil(
+    (async () => {
+      if (renewed) await tidyUp();
+      await lookForVersion();
+    })().catch((error) => console.info(error)), // without a connection, the version in use is all there is
+  );
+  return reply;
+}
+
+worker.addEventListener("install", (event) => {
+  event.waitUntil(lookForVersion().then(() => worker.skipWaiting()));
+});
+
+worker.addEventListener("activate", (event) => event.waitUntil(worker.clients.claim()));
+
 worker.addEventListener("fetch", (event) => {
   const { request } = event;
   const { origin, pathname, href } = new URL(request.url);
   const { scope } = worker.registration;
   if (request.method !== "GET" || origin !== worker.location.origin || !href.startsWith(scope)) return;
   const path = decodeURIComponent(pathname.slice(new URL(scope).pathname.length)) || "index.html";
-  event.respondWith(answer(request, path));
+  const starts = request.mode === "navigate" && path === "index.html";
+  event.respondWith(starts ? begin(event, path) : answer(request, path));
 });

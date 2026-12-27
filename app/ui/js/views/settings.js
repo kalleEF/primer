@@ -288,6 +288,9 @@ function about() {
       `Version ${app.start.version}. Primer contains free software by others. `,
       inBrowser() ? h("a", { href: address("about") }, "More about Primer") : null,
     ),
+    inBrowser()
+      ? h("p", {}, h("a", { href: "r/index.html" }, "R and its packages, with their source code"))
+      : null,
     licences(),
   );
 }

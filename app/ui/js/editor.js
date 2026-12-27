@@ -9,6 +9,18 @@ import { colour } from "./highlight.js";
 
 const INDENT = "  ";
 
+/** What the keyboard of a phone enters in place of the plain characters that R understands. */
+const PLAIN = /** @type {Record<string, string>} */ ({
+  "\u201c": '"',
+  "\u201d": '"',
+  "\u201e": '"',
+  "\u2018": "'",
+  "\u2019": "'",
+  "\u201a": "'",
+  "\u2014": "--",
+});
+const TYPOGRAPHIC = new RegExp(`[${Object.keys(PLAIN).join("")}]`, "g");
+
 /**
  * @param {string} text
  * @param {{ name: string, onChange: (text: string) => void, onRun: () => void }} options
@@ -22,6 +34,7 @@ export function codeEditor(text, { name, onChange, onRun }) {
       spellcheck: "false",
       autocapitalize: "off",
       autocomplete: "off",
+      autocorrect: "off",
       wrap: "off",
       rows: 1,
     })
@@ -73,7 +86,18 @@ export function codeEditor(text, { name, onChange, onRun }) {
     field.setSelectionRange(Math.max(start, end - spaces), Math.max(start, end - spaces));
   };
 
+  /** Pasted text stays as it is, and so does everything from a real keyboard. @param {InputEvent} event */
+  const correct = (event) => {
+    const typed = event.inputType === "insertText" || event.inputType === "insertReplacementText";
+    if (!typed || !event.data || !matchMedia("(pointer: coarse)").matches) return;
+    const plain = event.data.replace(TYPOGRAPHIC, (character) => PLAIN[character]);
+    if (plain === event.data) return;
+    event.preventDefault();
+    insert(plain);
+  };
+
   field.addEventListener("keydown", pressKey);
+  field.addEventListener("beforeinput", correct);
   field.addEventListener("input", () => {
     draw();
     onChange(field.value);

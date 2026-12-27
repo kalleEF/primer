@@ -18,6 +18,9 @@ const mark = byId("mark-selection");
 /** The selected passage and where it stands. @type {{ text: string, element: Element | null }} */
 let selected = { text: "", element: null };
 
+/** Whether a finger or the mouse is on one of the buttons. A phone drops the selection before the click. */
+let pressed = false;
+
 /**
  * Whether a selection contains anything of the step for own data, which stays on this computer.
  *
@@ -44,6 +47,7 @@ function hasOwnData(selection) {
 
 /** Shows the buttons beside the selected passage, or hides them if it offers nothing to ask or to mark. */
 function show() {
+  if (pressed) return;
   const selection = getSelection();
   const text = selection?.toString().trim() ?? "";
   const node = selection?.anchorNode;
@@ -69,16 +73,30 @@ function show() {
 
 document.addEventListener("selectionchange", show);
 
+/** Ends the work with the selected passage. */
+function finish() {
+  pressed = false;
+  tools.hidden = true;
+  getSelection()?.removeAllRanges();
+}
+
 // The selection has to survive the click.
-tools.addEventListener("pointerdown", (event) => event.preventDefault());
+tools.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  pressed = true;
+});
+tools.addEventListener("mousedown", (event) => event.preventDefault());
+// A finger can also leave the button without a click
+addEventListener("pointercancel", () => (pressed = false));
+addEventListener("pointerup", () => setTimeout(() => (pressed = false), 500));
 ask.addEventListener("click", () => {
   announce("ask", { about: selected.text });
-  getSelection()?.removeAllRanges();
+  finish();
 });
 mark.addEventListener("click", () => {
   const { text, element } = selected;
   const place = placeOf(element);
-  getSelection()?.removeAllRanges();
+  finish();
   if (place) openRemark(place, text);
 });
 // While the page moves, the buttons are hidden. They return as soon as it stands still, because a long

@@ -1,10 +1,11 @@
-"""Collects the licences of all components that end up in the program.
+"""Collects the licences of all components that end up in the program or in the web app.
 
     python notices.py            write ui/licences.txt
     python notices.py --check    compare ui/licences.txt with the current components
 
-The program shows this file in its settings. Run the script after a change of the dependencies.
-Texts that a component does not contain itself lie in the folder licences/.
+Both show this file in their settings. Run the script after a change of the dependencies. Texts that a
+component does not contain itself lie in the folder licences/. R and its packages, which only the web
+app brings along, have a page of their own on its site.
 """
 
 from __future__ import annotations
@@ -17,7 +18,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TARGET = HERE / "ui" / "licences.txt"
-OWN = {"primer-app", "primer-core"}
+OWN = {"primer-app", "primer-commands", "primer-core", "primer-web"}
+
+# What is delivered: the package and the platform for which it is built
+DELIVERED = (("primer-app", "x86_64-pc-windows-msvc"), ("primer-web", "wasm32-unknown-unknown"))
 NAMES = ("license", "licence", "copying", "copyright", "unlicense")
 RULE = "-" * 88
 
@@ -27,6 +31,7 @@ STORED = {
     "webview2-com-macros": "webview2-com.txt",
     "webview2-com-sys": "webview2-com.txt",
     "alloc-stdlib": "alloc-stdlib.txt",
+    "uuid-rng-internal": "uuid-rng-internal.txt",
 }
 
 # Parts of the interface, with the file that contains their text
@@ -38,19 +43,21 @@ INTERFACE = {
 
 
 def components() -> list[dict]:
-    """Packages that the Windows program is built from, without tools for the build."""
-    command = [
-        "cargo",
-        "metadata",
-        "--format-version=1",
-        "--locked",
-        "--filter-platform=x86_64-pc-windows-msvc",
-    ]
+    """Packages that end up in the program or in the web app."""
+    found = {}
+    for name, platform in DELIVERED:
+        found |= {package["id"]: package for package in components_of(name, platform)}
+    return sorted(found.values(), key=lambda package: (package["name"].lower(), package["version"]))
+
+
+def components_of(delivered: str, platform: str) -> list[dict]:
+    """Packages that something is built from, without tools for the build."""
+    command = ["cargo", "metadata", "--format-version=1", "--locked", f"--filter-platform={platform}"]
     run = subprocess.run(command, cwd=HERE, capture_output=True, text=True, encoding="utf-8", check=True)
     data = json.loads(run.stdout)
     packages = {package["id"]: package for package in data["packages"]}
     nodes = {node["id"]: node for node in data["resolve"]["nodes"]}
-    waiting = [name for name, package in packages.items() if package["name"] == "primer-app"]
+    waiting = [name for name, package in packages.items() if package["name"] == delivered]
     found = set()
     while waiting:
         name = waiting.pop()
@@ -62,8 +69,7 @@ def components() -> list[dict]:
             for entry in nodes[name]["deps"]
             if any(kind["kind"] is None for kind in entry["dep_kinds"])
         ]
-    chosen = [packages[name] for name in found if packages[name]["name"] not in OWN]
-    return sorted(chosen, key=lambda package: (package["name"].lower(), package["version"]))
+    return [packages[name] for name in found if packages[name]["name"] not in OWN]
 
 
 def licence_files(package: dict) -> list[Path]:

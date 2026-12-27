@@ -15,9 +15,6 @@ import { claimTab, handedOver } from "./tab.js";
 /** Largest file of the learner that R receives. The memory of a browser is limited. */
 const LARGEST_FILE = 200_000_000;
 
-/** Longest time that a new version of the web app gets to take over, in milliseconds. */
-const PATIENCE = 3000;
-
 /** Passes the output of a running command on. The program has a class with this name from Tauri. */
 export class Channel {
   /** @type {(message: any) => void} */
@@ -36,7 +33,6 @@ const ready = start();
 
 /** Brings the core to life with the learner's files and the list of packages. */
 async function start() {
-  await renew();
   await claimTab();
   const [files, index] = await Promise.all([openStore(), read("library.json"), init()]);
   const core = new Primer(files, machine);
@@ -44,20 +40,6 @@ async function start() {
   for (const { id, content } of JSON.parse(index).packages) contents.set(id, content);
   void keepOffline();
   return core;
-}
-
-/** Changes to a new version of the web app, if the browser has fetched one since the last visit. */
-async function renew() {
-  const waiting = (await navigator.serviceWorker?.getRegistration())?.waiting;
-  if (!waiting) return;
-  const changed = await new Promise((resolve) => {
-    navigator.serviceWorker.addEventListener("controllerchange", () => resolve(true), { once: true });
-    setTimeout(() => resolve(false), PATIENCE);
-    waiting.postMessage("take-over");
-  });
-  if (!changed) return;
-  location.reload();
-  await new Promise(() => {});
 }
 
 /** Lets the browser keep the web app, so that it also opens without a connection. */

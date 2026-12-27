@@ -302,10 +302,11 @@ function applyAppearance() {
 // Links to the internet open in the browser of the computer, never inside this window. In the web app,
 // they open in another tab.
 document.addEventListener("click", (event) => {
-  const link = event.target instanceof Element ? event.target.closest("a") : null;
+  const element = event.target instanceof Element ? event.target : null;
+  const link = element?.closest("a");
   const target = link?.getAttribute("href") ?? "";
-  // The page on screen has no new address, so nothing else would close the menu
-  if (target === location.hash) openMenu(false);
+  // A new page closes the menu. The page on screen and everything beside the menu have to do it here.
+  if ((link && target === location.hash) || !element?.closest("#contents")) openMenu(false);
   if (!link || target.startsWith("#") || link.hasAttribute("download")) return;
   if (inBrowser()) {
     link.target = "_blank";
