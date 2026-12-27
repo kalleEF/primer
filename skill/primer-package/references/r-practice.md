@@ -62,6 +62,7 @@ If all units of a country are in the data, such as all districts, say what the i
 - Where an error would stay unnoticed, let the code check itself, for example that weights add up to one.
 - Every package in `library()` has a reason. Plain R graphics are enough for most plots. Lines differ in more than colour, and a reference line has a style that no group can get.
 - The app supports R from version 4.1. Avoid functions that are newer. Code with random numbers starts with `set.seed()`.
+- The practice also runs in the browser, in the R of the web app (webR). Every package has to exist there. This holds for data.table, fixest, nlme, rineq, survey and survival; for another one, look at https://repo.r-wasm.org. That R was three to four times slower than the one of a computer in the first practices, so a step that takes more than five seconds in your R tries the patience of a learner there. Use fewer samples, or say how long the step takes.
 
 **Rules for safe code.** The code runs on the learner's computer, so it stays with the data of the practice. It reads the files from `data.json`, named directly in quotation marks, and writes nothing. It uses no network, no other programs, no settings of the computer, and no functions such as `eval` or `get` that hide what happens. `scripts/refused.txt` lists all names that the validators and the app refuse. To use a column whose name the learner enters, rename it: `setnames(own, my_column, "value")`.
 

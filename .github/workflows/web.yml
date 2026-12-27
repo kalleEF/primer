@@ -62,11 +62,11 @@ jobs:
         working-directory: app
         run: cargo clippy --package primer-web --target "$TARGET" -- -D warnings
       - run: npm ci
+      - run: npm run format
       - name: Fetch the R packages for the browser
         run: node r-packages.mjs
       - name: Build the site
         run: npm run build -- --r-packages r-packages
-      - run: npm run format
       - run: npm run types
       - name: Install the browsers
         run: npx playwright install --with-deps chromium firefox webkit

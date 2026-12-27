@@ -1,15 +1,31 @@
 # Primer
 
-Primer teaches one scientific concept at a time. Claude creates a learning package, checks every statement against its source, and has the package judged by three independent reviewers. A Windows program presents the released package in two sessions:
+Primer teaches one scientific concept at a time. Claude creates a learning package, checks every statement against its source, and has the package judged by three independent reviewers. You work through the released package in two sessions:
 
 1. **About an hour and a half:** an explainer, an interactive toy example with an R script, a real-world example from published research or policy, and a quiz.
-2. **About an hour, on another day:** a practice with real open data in your own R, with worked steps, tasks that the program checks, and a script for your own data.
+2. **About an hour, on another day:** a practice in R with real open data, with worked steps, tasks that Primer checks, and a script for your own data.
 
 Every package is written for somebody with basic knowledge in the area. If you know a topic, choose at the start what you want: everything, the quiz first, only the practice, or your own selection. Notes at the start of some sections say who can skip them.
 
-A tutor in the program answers questions about the page you are reading. If a passage seems wrong or unclear, mark it. The program collects your remarks for Claude, which checks and corrects the package. A primer that you complete, with 75 per cent in the quiz and the finished practice, opens its section on the cheat sheet of its area: formula, R lines, typical mistakes and sentences for a paper on one page.
+If a passage seems wrong or unclear, mark it. Primer collects your remarks, and Claude checks and corrects the package. A primer that you complete, with 75 per cent in the quiz and the finished practice, opens its section on the cheat sheet of its area: formula, R lines, typical mistakes and sentences for a paper on one page.
 
 ![The explainer of the first package with its evidence margin](docs/pictures/explainer.png)
+
+## Two ways to use Primer
+
+**The tutor works only in the downloaded program.** Both have the same primers, quizzes, practices and cheat sheets.
+
+| | [Web app](https://kalleef.github.io/primer/) | Program for Windows |
+| :-- | :-- | :-- |
+| Where | In the browser of a computer, tablet or phone, without an account | On a Windows PC, after [installing it](#install-the-program) |
+| Primers, quiz, refresher, cheat sheets, roadmap, remarks | Yes | Yes |
+| **Tutor for your questions** | **No** | **Yes, with Claude Code and your Claude plan** |
+| Quiz answers in your own words | You compare them with the criteria | The tutor marks them, or you compare them yourself |
+| R practice | R runs inside the page. There is nothing to install. | Your own R |
+| Your progress | In this browser | On this computer |
+| Without internet | After the first visit, and the practice after its first start | Yes, except for the tutor and new packages |
+
+A file takes your progress from one to the other, see [below](#take-your-progress-along).
 
 ## Packages in this library
 
@@ -25,19 +41,31 @@ A tutor in the program answers questions about the page you are reading. If a pa
 
 nlme and survival come with R. Each package starts with goals and prerequisites, names what stays uncertain, and suggests what to learn next.
 
+## Use the web app
+
+1. Open [kalleef.github.io/primer](https://kalleef.github.io/primer/).
+2. On a phone or tablet, put Primer on the home screen before you begin. It then opens like an app. On an iPhone or iPad, this also protects your progress: Safari deletes the data of websites that you have not visited for a while, and the home screen has a store of its own.
+3. The first practice loads R, up to about 40 MB, and keeps it in your browser. Code and output need space, so a computer or a tablet suits the practice better than a phone.
+
+Your progress, code and remarks stay in your browser. The page loads nothing from other addresses, sets no cookies and does not count its visitors. The page "About" in the web app says more about your data. The step for your own data stays in the browser as well: neither the file nor your code is sent anywhere.
+
+## Take your progress along
+
+The web app and the program do not know of each other. "Save my progress as a file" in the settings writes your progress, code and remarks into one file. "Load progress from a file" adds it on another device, in another browser or in the program, and keeps what is already there.
+
 ## Install the program
 
-1. Download the program from the [latest release](https://github.com/kalleEF/primer/releases/latest). `Primer_…_x64-setup.exe` installs it, `Primer-portable.exe` runs without installation. If there is no release yet, open the newest successful run of the [App workflow](https://github.com/kalleEF/primer/actions/workflows/app.yml?query=branch%3Amain+is%3Asuccess). The section "Artifacts" at the bottom of its page contains both files as `primer-windows`.
+1. Download the program from the [latest release](https://github.com/kalleEF/primer/releases/latest). `Primer_…_x64-setup.exe` installs it, `Primer-portable.exe` runs without installation. If there is no release yet, sign in to GitHub and open the newest successful run of the [App workflow](https://github.com/kalleEF/primer/actions/workflows/app.yml?query=branch%3Amain+is%3Asuccess). The section "Artifacts" at the bottom of its page contains both files as `primer-windows`.
 2. Run the setup file. It installs Primer for your user account and needs no administrator rights. Windows may warn at the first start, because the program is not signed. "More info" and then "Run anyway" starts it.
 3. Primer already knows the address of this library. Choose "Fetch the packages". [Git for Windows](https://git-scm.com/downloads/win) has to be installed.
 
-## Connect R
+## Connect R to the program
 
-The practice needs [R](https://cran.r-project.org/bin/windows/base/) 4.1 or newer on your computer. Primer finds a normal installation on its own and installs missing R packages when you ask it to. If it does not find R, choose the folder in the settings.
+The practice of the program needs [R](https://cran.r-project.org/bin/windows/base/) 4.1 or newer on your computer. Primer finds a normal installation on its own and installs missing R packages when you ask it to. If it does not find R, choose the folder in the settings.
 
-## Connect the tutor
+## Connect the tutor to the program
 
-The tutor uses Claude Code on your computer and draws on the limits of your Claude plan.
+The tutor uses Claude Code on your computer and draws on the limits of your Claude plan. This is why the web app has none: a public page has no access to your computer, and it should not ask for your account.
 
 1. Install Claude Code in PowerShell: `irm https://claude.ai/install.ps1 | iex`
 2. Sign in: `claude auth login`
@@ -47,7 +75,7 @@ The tutor can search the web and read web pages. It has no tools to change files
 
 ## Get a new package
 
-Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the release. To correct one, paste the remarks that the program has collected. The finished package arrives in this repository, and Primer fetches it at its next start. The roadmap in the program lists the planned topics by area and offers a ready-made request for each.
+Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the release. To correct one, paste the remarks that the program has collected. The finished package arrives in this repository. The program fetches it at its next start, and the web app offers it after a few minutes. The roadmap lists the planned topics by area and offers a ready-made request for each.
 
 **Packages in preparation.** A package opens when all important sources have been read and the independent review is passed. If the author cannot reach a text, the library names it. Send it to Claude, for example as a PDF, and Claude completes the package.
 
@@ -58,12 +86,13 @@ Ask Claude: "Create a Primer package on …". The skill `primer-package` guides 
 | Folder | Content |
 | :-- | :-- |
 | `packages` | Learning packages, each sealed with checksums after its release, and `areas.json` with the roadmap |
-| `app` | The program: rules in `crates/primer-core`, window in `src-tauri`, interface in `ui` |
+| `app` | The program, and what it shares with the web app: rules in `crates/primer-core`, commands in `crates/primer-commands`, interface in `ui` |
+| `web` | What only the web app needs, the script that builds its site, and tests in real browsers |
 | `skill` | The skill for Claude with its instructions, templates and checking scripts |
 | `fixtures` | A small test package and a list of faults that both validators have to find |
 | `docs` | [Concept note](docs/concept-note.md), [specification](docs/spec.md), [package format](docs/package-format.md) |
 
-Your progress and your code stay on your computer in `%LOCALAPPDATA%\io.github.kalleef.primer`, in open text formats.
+The program keeps your progress and your code in `%LOCALAPPDATA%\io.github.kalleef.primer`, in open text formats.
 
 ## Licence
 
@@ -72,7 +101,8 @@ Copyright 2026 Karl Emmert-Fees.
 - **Program and skill:** [MIT licence](LICENSE). You may use, change and pass on the code if you keep the copyright notice.
 - **Learning packages in `packages` and texts in `docs`:** [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). You may use, change and pass them on if you name the author, the title and this repository, and say what you have changed.
 - **Data of the practices:** the terms in `practice/data.json` of each package apply. Data files that were taken from an R package keep its licence: the road data of the package on fixed effects regression the [GNU General Public License](LICENSES/GPL-3.0.txt), the factory data of the package on g-computation [version 2](LICENSES/GPL-2.0.txt) of it, and the breast cancer data of the package on clinical prediction modelling the [GNU Lesser General Public License](LICENSES/LGPL-2.1.txt).
-- **Components of others in the program:** their licences are listed in `app/ui/licences.txt` and in the settings of Primer.
+- **Components of others in the program and in the web app:** their licences are listed in `app/ui/licences.txt` and in the settings of Primer.
+- **R in the web app:** [webR](https://github.com/r-wasm/webr) has compiled R and its packages for browsers. The [page on R](https://kalleef.github.io/primer/r/) of the web app names all of them with their licences and offers their source code.
 
 ## Development
 
@@ -87,4 +117,16 @@ npx tauri build             build the installer (Windows)
 
 `app/tests/tutor` describes the test of the tutor and of the marking. The scripts of the skill are checked with `ruff check skill`, `ruff format --check skill` and `python3 -m unittest discover -s skill/tests`. `check_practice.py` runs the practice of a package in R and needs the packages it names, rmarkdown and Pandoc.
 
-`npm run window` tests the complete program. It needs R with data.table, and `tauri-driver` on Linux or the matching Edge driver on Windows, see `.github/workflows/app.yml`. To test a branch on Windows, start the workflow App by hand. With "Trial", failed window tests appear as a warning. A tag such as `v1.1.0` publishes a release. If you create the release on the website together with its tag, the workflow adds the programs about ten minutes later.
+The web app:
+
+```text
+cd web
+npm ci                      webR, the test browser and tools
+npm run build               build the site in web/site, without the R packages of the practices
+npm run serve               open it at http://localhost:8080/primer/
+npm test                    work through it in a real browser
+```
+
+The build needs Rust with the target `wasm32-unknown-unknown` and the program `wasm-bindgen` in the version of `app/Cargo.lock`. `node r-packages.mjs` fetches the R packages, and `npm run build -- --r-packages r-packages` adds them to the site. The workflow "Web app" does all of this in three browsers and puts the site on GitHub Pages. For a copy of this repository, choose Settings, Pages, Source: GitHub Actions.
+
+`npm run window` in `app` tests the complete program. It needs R with data.table, and `tauri-driver` on Linux or the matching Edge driver on Windows, see `.github/workflows/app.yml`. To test a branch on Windows, start the workflow App by hand. With "Trial", failed window tests appear as a warning. A tag such as `v1.1.0` publishes a release. If you create the release on the website together with its tag, the workflow adds the programs about ten minutes later.

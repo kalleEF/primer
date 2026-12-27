@@ -1,14 +1,14 @@
 # Primer: concept note
 
-Status: 26 December 2026. This note explains what Primer is for, how it should help the learner, and which rules keep its content trustworthy. The technical specification in `spec.md` builds on it.
+Status: 27 December 2026. This note explains what Primer is for, how it should help the learner, and which rules keep its content trustworthy. The technical specification in `spec.md` builds on it.
 
 ## 1. Purpose
 
-Primer helps one researcher learn new scientific concepts and refresh old ones. It has three components:
+Primer helps a researcher learn new scientific concepts and refresh old ones. It has three components:
 
 1. **A skill** that Claude follows to turn a concept into a learning package. It works from textbooks, methods papers, teaching material and policy documents, it checks every statement against its source, and it has every package judged by independent reviewers.
 2. **A learning package**: a small, sealed folder with an explainer, a toy example, a real-world example, a quiz and an R practice with real data.
-3. **A Windows application**, written in Rust, that presents the released packages, runs the R practice, records progress, collects what has been learned on cheat sheets, and offers a tutor who knows the package on screen.
+3. **An application**, written in Rust, that presents the released packages, runs the R practice, records progress and collects what has been learned on cheat sheets. It comes in two forms with the same rules and the same interface: a **program for Windows**, which also offers a tutor who knows the package on screen, and a public **web app** for the browser of a computer, tablet or phone, which has no tutor.
 
 The measure of success is the learner's progress. After the first session with a package, the learner can do what its learning goals say, in their own words and with numbers. After the second session, they can do it with data in R. A few months later, a short refresher shows what has stayed and what needs another look.
 
@@ -17,10 +17,10 @@ The measure of success is the learner's progress. After the first session with a
 - A public health researcher with a solid foundation in statistics who works mainly in R, is still learning to code well, and wants to learn from every line.
 - Learns topics that are new, and refreshes those that are known. All packages therefore have one level: they are written for somebody with basic knowledge in the area who meets the topic for the first time or has forgotten it.
 - Wants concise and critical explanations in which every step can be followed.
-- Requests packages in Claude, often from a phone, and works through them on a Windows PC.
-- Uses the material alone, without a class or teacher. The tutor and the quiz feedback fill that gap.
+- Requests packages in Claude, often from a phone, and works through them on a Windows PC, or in the browser wherever there is time.
+- Uses the material alone, without a class or teacher. The quiz feedback and, in the program, the tutor fill that gap.
 
-Primer serves this single user. Accounts, sharing and classroom functions are outside its scope.
+Primer is made for this user. The web app is public, so everybody can learn with the same packages. It has no accounts and knows nothing about its visitors. Classroom functions are outside the scope.
 
 ## 3. How the design supports learning
 
@@ -53,7 +53,7 @@ A package covers one concept and takes two sessions. The target is 60 minutes fo
 | Quiz | Test progress | Multiple choice, calculations, explanations in the learner's own words, and a confidence rating for each answer. Ten questions at first, five more reserved for refreshers. | 20 to 23 min |
 | R practice | Bring the concept into the learner's work | Real open data, if possible from Germany or Europe, from the raw table to an interpreted result: worked steps, the interval of each main result, tasks that the application checks, at least one of them without a template, and the complete analysis as a script for the learner's own data. | 60 to 75 min, second session |
 
-The practice runs in the R installation of the learner's computer. It is an R Markdown document, so it also opens in RStudio.
+The practice runs in the R installation of the learner's computer. In the web app, R itself runs inside the page, so nothing has to be installed. The practice is an R Markdown document, so it also opens in RStudio.
 
 **Choice.** Before the first part, the learner decides what to work through: the full primer, the quiz first and then only the sections behind the mistakes, only the quiz, only the practice, or a selection of parts. Quiz and practice are therefore understandable without the other parts. Every part stays open, whatever the choice.
 
@@ -123,7 +123,7 @@ Eight criteria were named by the learner for whom Primer is made: didactic quali
 
 ### 5.4 Release
 
-The application opens a package only after its release. Three conditions apply: no important text is missing, the review is passed for exactly this content, and the checksums stored in the seal fit the files. Until then, the library lists the package as being in preparation.
+The application opens a package only after its release. Three conditions apply: no important text is missing, the review is passed for exactly this content, and the checksums stored in the seal fit the files. Until then, the library of the program lists the package as being in preparation. The web app contains released packages only.
 
 The learner sees what matters for learning: which packages are ready, which text is still needed, and what remains uncertain about the content. While a new version is being prepared, the released one stays available. Ratings and objections belong to the work of the author and stay out of the application.
 
@@ -137,13 +137,15 @@ The repository is public. It holds finished packages in own words, together with
 
 ## 6. The tutor
 
-The tutor is Claude, reached through Claude Code on the learner's PC. It receives the package as its teaching material and has no tools that write files, so the content stays as verified. In the R practice, it sees the code and output of a step when the learner asks about it. The step for the learner's own data stays on the computer.
+The tutor works only in the downloaded program. It is Claude, reached through Claude Code on the learner's PC. It receives the package as its teaching material and has no tools that write files, so the content stays as verified. In the R practice, it sees the code and output of a step when the learner asks about it. The step for the learner's own data stays on the computer.
 
 **Teaching style.** When the learner does not understand something, the tutor gives a short, plain explanation with an example and then asks one question to check whether it helped. For quiz questions that are still open, it offers hints of increasing strength and leaves the answer to the learner.
 
 **Boundaries.** Answers from the package point to the statement and source they rest on. The tutor may search the web when the package has no answer. The application marks such replies and lists the pages used. When the tutor is unsure, it says so.
 
-**Marking.** For answers in the learner's own words, the tutor applies a rubric stored in the package. It judges each criterion separately, and the application calculates the points.
+**Marking.** For answers in the learner's own words, the tutor applies a rubric stored in the package. It judges each criterion separately, and the application calculates the points. Without the tutor, as in the web app, the learner sees the rubric and a model answer after writing and judges each criterion. The answer can then no longer be changed.
+
+**Why the web app has no tutor.** The tutor needs the learner's own Claude plan. A public page cannot reach Claude Code on a computer, and an access of the author's would be open to everybody. All that matters for learning alone is therefore part of the package: explanations of every answer, hints, solutions, and the way back to the section.
 
 **Remarks.** The learner can mark any passage as wrong or unclear. The application collects these remarks and hands them to Claude as one message. The package is corrected there and passes the review again, so neither the tutor nor the application ever changes a text.
 
@@ -154,8 +156,8 @@ The tutor is Claude, reached through Claude Code on the learner's PC. It receive
 1. The learner names a concept in Claude and answers a short intake: goals and preferred example.
 2. Claude searches, proposes the scope, asks for closed sources if needed, writes the parts and verifies them.
 3. Three independent reviewers judge the package. Claude solves their objections until all three approve, and then releases and seals the package.
-4. The package goes to the GitHub repository `kalleEF/primer`, and the application fetches it when it starts.
-5. The learner chooses what to work through, asks the tutor, and takes the quiz. The R practice follows in a second session. Whoever passes both opens the section on the cheat sheet. Remarks on passages go back to Claude.
+4. The package goes to the GitHub repository `kalleEF/primer`. The program fetches it when it starts, and a workflow puts it into the web app.
+5. The learner chooses what to work through, asks the tutor in the program, and takes the quiz. The R practice follows in a second session. Whoever passes both opens the section on the cheat sheet. Remarks on passages go back to Claude.
 6. Later, a refresher of about ten minutes starts with free recall, continues with five questions chosen from earlier weak points and unused questions, and names the sections to read again.
 
 ## 8. Principles for the application
@@ -163,8 +165,9 @@ The tutor is Claude, reached through Claude Code on the learner's PC. It receive
 - **Reading comes first.** Text, figures and formulas receive the space, and controls stay in the background.
 - **Evidence is always one step away.** Each supported passage shows its source in the margin.
 - **It serves the learner.** The application shows what helps to learn. How a package came about is work of the author.
-- **It works offline.** Only the tutor, the search for new packages and the installation of R packages need a connection.
-- **The data belongs to the learner.** Progress is stored on the PC in an open text format. Code and output of the step for own data never leave the computer.
+- **It works offline.** The program needs a connection only for the tutor, the search for new packages and the installation of R packages. The web app works without one after the first visit, and its R after the first practice.
+- **The data belongs to the learner.** Progress is stored on the PC or in the browser, in an open text format, and a file takes it from one to the other. Code and output of the step for own data never leave the computer. The web app loads nothing from other addresses and counts nobody.
+- **One set of rules.** Program and web app share the code that marks answers, chooses questions, checks tasks and opens packages. A result means the same in both.
 - **One purpose.** Features that do not help with learning or refreshing stay out.
 
 ## 9. Risks and responses
@@ -180,13 +183,15 @@ The tutor is Claude, reached through Claude Code on the learner's PC. It receive
 | Packages grow too large | Three to five learning goals, word limits, follow-up list, an estimate of the minutes from the content |
 | Author and reviewers are the same language model and share blind spots | Statements are compared with their sources, numbers are calculated by several routes, and the learner reports what the reviews have missed |
 | Claude Code changes its interface | The connection sits in one small module with its own tests, and all other parts work without it |
-| R or its packages are missing | The application says what is missing, installs packages from CRAN on request, and all other parts work without R |
+| R or its packages are missing | The program says what is missing, installs packages from CRAN on request, and all other parts work without R. The web app brings R and all packages of the practices along. |
+| A browser deletes the progress | The web app asks the browser to keep it, says when this can happen, and saves the progress as a file |
+| R in a browser is slow or runs out of memory | Every step and solution of all practices is tested in three browsers before a release, and the program for Windows uses the learner's own R |
 | Unsigned program on a university computer | Installation for the current user without administrator rights. Windows may show a warning at first start. |
 | Copyright | Packages paraphrase, quote at most one short phrase per source, and link to the original |
 
 ## 10. Outside the scope
 
-Reminders and automatic schedules, several users, editing packages inside the application, a phone version, other programming languages than R, and grading for third parties.
+Reminders and automatic schedules, accounts, a tutor in the web app, progress that moves between devices on its own, editing packages inside the application, other programming languages than R, and grading for third parties.
 
 Sources are checked for retractions and corrections whenever a package is created or revised. Released packages are not checked again on a schedule.
 

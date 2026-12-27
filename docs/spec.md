@@ -1,32 +1,37 @@
 # Primer: specification
 
-Status: 26 December 2026. Based on `concept-note.md`. The package format has its own document, `package-format.md`.
+Status: 27 December 2026. Based on `concept-note.md`. The package format has its own document, `package-format.md`.
 
 ## 1. Overview
 
 ```text
    Claude (chat, phone or PC)             GitHub: kalleEF/primer             Windows PC
  ┌──────────────────────────┐          ┌─────────────────────────┐     ┌────────────────────────┐
- │ Skill "primer-package"   │  push    │ packages/<id>/          │ git │ Primer (Rust, Tauri)   │
- │ intake, sources, writing,├─────────►│ app/ docs/ skill/       ├────►│ library, reader, quiz, │
- │ checks, three reviewers, │          │ workflow builds the app │     │ practice, progress,    │
- │ release                  │          │                         │     │ tutor panel            │
- └──────────────────────────┘          └─────────────────────────┘     └─────┬────────────┬─────┘
-                                                                             │ starts     │ starts
-                                                                  ┌──────────▼─────────┐ ┌▼───────────────┐
-                                                                  │ Claude Code        │ │ R of the       │
-                                                                  │ (claude -p) with   │ │ computer, for  │
-                                                                  │ the learner's plan │ │ the practice   │
-                                                                  └────────────────────┘ └────────────────┘
+ │ Skill "primer-package"   │  push    │ packages/<id>/          │ git │ Program (Rust, Tauri)  │
+ │ intake, sources, writing,├─────────►│ app/ web/ docs/ skill/  ├────►│ library, reader, quiz, │
+ │ checks, three reviewers, │          │ workflows build the     │     │ practice, progress,    │
+ │ release                  │          │ program and the web app │     │ tutor panel            │
+ └──────────────────────────┘          └────────────┬────────────┘     └─────┬────────────┬─────┘
+                                                    │ GitHub Pages           │ starts     │ starts
+                                       ┌────────────▼────────────┐ ┌─────────▼──────────┐ ┌▼───────────────┐
+                                       │ Web app in any browser: │ │ Claude Code        │ │ R of the       │
+                                       │ the same without tutor, │ │ (claude -p) with   │ │ computer, for  │
+                                       │ with R inside the page  │ │ the learner's plan │ │ the practice   │
+                                       └─────────────────────────┘ └────────────────────┘ └────────────────┘
 ```
+
+Sections 3 to 9 describe the program. Section 10 says what is different in the web app. Everything else applies to both.
 
 Repository layout:
 
 | Folder | Content |
 | :-- | :-- |
 | `app/crates/primer-core` | All rules without a user interface: packages, release, rendering, quiz, practice, progress, library, tutor protocol |
-| `app/src-tauri` | The Windows program: window, commands, processes |
+| `app/crates/primer-commands` | What the interface can ask for: state, views, commands, and the work with a running R |
+| `app/crates/primer-web` | The commands for the browser, compiled to WebAssembly |
+| `app/src-tauri` | The Windows program: window, Git, tutor, R as a process, dialogs |
 | `app/ui` | Interface in HTML, CSS and JavaScript modules, without a build step |
+| `web` | The web app: bridge to the core, R in the page, storage, service worker, build of the site, tests |
 | `skill/primer-package` | The skill: instructions, templates, checking scripts |
 | `packages` | Released packages, and packages in preparation that wait for a text |
 | `fixtures` | A small valid package and a list of faults for the tests of both validators |
@@ -72,7 +77,9 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 | `remarks` | Remarks on passages, and the message that takes them to Claude |
 | `settings` | User settings |
 
-**`primer-app`** connects the core to the window. Long operations (Git, tutor, R) run in the background and report through channels.
+**`primer-commands`** holds what the interface sees. It has the state of the application, turns packages and results into views, and carries out the commands. It also controls the R of the practice: which steps run, in which order, and what their output means. How R is started and how text reaches it is left to a small interface, `Engine`, which the program fulfils with a process and the web app with webR.
+
+**`primer-app`** connects this to the window. Long operations (Git, tutor, R) run in the background and report through channels.
 
 ## 4. Screens and behaviour
 
@@ -176,6 +183,14 @@ An interrupted session can be continued, also with an answer that was not sent y
 
 GitHub address and state of the library, path and state of Claude Code, model, web search on or off, folder and state of R, appearance (system, light, dark), text size, and the location of the data folder.
 
+"Save my progress as a file" writes one JSON file with all learning events, the learner's code with the state of the tasks, the sessions that are not finished, and the remarks. "Load progress from a file" adds what is new:
+
+- Events and remarks that are there already are recognised and left out. The others are sorted in by their time.
+- For the code of a step, the newer version counts. A solved task stays solved.
+- Of two quizzes or refreshers, the one that started later counts, or the one with more answers if both come from the same start.
+
+Conversations with the tutor, settings and the learner's own data files are not part of it. Loading the same file twice changes nothing.
+
 ## 5. Tutor connection
 
 ### 5.1 Process
@@ -274,7 +289,57 @@ Files are written to a temporary file first and then renamed, so an interruption
 - The interface may call only the commands that are declared in `build.rs` and listed in the capability file.
 - Programs that Primer starts belong to one group of Windows (a job object), which ends together with Primer, also after a crash. An entry of the search path that is not absolute is skipped, so no program from the current folder can take the place of Git, Claude Code or R.
 
-## 10. Interface design
+## 10. Web app
+
+The web app is public at `https://kalleef.github.io/primer/`. It uses the interface and the rules of the program without changes. A visitor needs no account and installs nothing.
+
+### 10.1 What is different
+
+| Topic | Web app |
+| :-- | :-- |
+| Tutor | There is none. Its panel, its buttons and its settings do not exist. The introduction for new visitors, the page "About" and the README say that the tutor works only in the downloaded program. |
+| Answers in own words | The learner compares them with the rubric and the model answer (section 4.3). |
+| Library | The released packages of the main branch. Packages in preparation, the search for packages and the import of ZIP files belong to the program. |
+| R practice | R runs inside the page (section 10.3). |
+| Remarks | "Copy for Claude" is there as well. For visitors without the skill, the page leads to the issues of the project. |
+| Settings | Appearance, the learner's data, and the licences. "Delete everything here" removes progress, code, remarks, settings and R from the browser. |
+| About | How a primer is made, what differs from the program, what happens to the data, and who is behind the project. |
+
+On screens narrower than about 760 pixels, the contents become a bar at the top with a menu, and the whole page scrolls. On touch screens, buttons and fields are larger. A figure of a toy example that is wider than the screen moves sideways within its frame.
+
+### 10.2 Parts
+
+- **Core.** `primer-web` compiles `primer-core` and `primer-commands` to WebAssembly, about 0.9 MB on the way to the browser. The page calls the same commands with the same JSON as in the program.
+- **Bridge.** `web/ui/js/bridge.js` takes the place of the file with the same name in `app/ui`. It is the only part of the interface that differs, and it does what the program does through Windows: dialogs, downloads, links, storage.
+- **Packages.** `library.json` has the cards of all packages and the roadmap. The content of a package is one file, which is fetched when the package is opened.
+- **Storage.** The core works in memory, with the same files as in section 8. After each command, the bridge brings the changes into the database of the browser (IndexedDB) and asks the browser to keep it. If the browser refuses to store anything, the learner is told.
+- **One tab.** Each tab keeps the files in its memory, so only one of them works at a time. Another tab says so and can take over.
+
+### 10.3 R inside the page
+
+- webR 0.6.1 (R 4.6.0) runs in a thread of its own. Everything else is as in section 6: one session, separate workspaces, the order of the steps, the second barrier, the limits of the output, and the same script `runner.R`. Its commands arrive at the prompt of R, and its reports come back as lines of the console.
+- The learner decides when R is loaded, with the size in view. R and the packages of a practice, up to about 40 MB, stay in the browser. Later visits start R from there, also without a connection.
+- "Stop" ends the thread at once. The next run starts R again.
+- A file for the step with own data stays in the memory of the page. It may have up to 200 MB, and it has to be chosen again after a new start of the page.
+- All R packages of the practices have to exist for webR. If one is missing, the build warns, and the practice says that it works in the program.
+
+### 10.4 Versions, and use without a connection
+
+A service worker keeps the site in the browser. `site.json` lists all files of a version with their checksums. At each start, the worker compares this list with the one on the server and fetches the files that are new. Once all of them are there, the next start uses them. So files of two versions never mix, and an open page keeps its version. R has a folder for each version and a store of its own.
+
+### 10.5 Protection of the visitor
+
+- The rules of the page (content security policy) allow only files of the site itself. Of scripts inside the page, only those of the toy examples may run, each named by its checksum.
+- The toy example runs in a closed frame, as in the program, under its own rules without any network.
+- The R of the page has no access to files of the computer, except for those that the learner chooses. Primer sends neither them nor the code anywhere. The second barrier (section 6) keeps delivered code from the network. Code that the learner writes may use it, as in the program.
+- The site sets no cookies, asks for no names, and does not count its visitors. GitHub stores internet addresses for security, which the page "About" says.
+- Most parts of R are free software under the GNU licence. The page `r/` names them with version and licence, and offers the source code of all packages.
+
+### 10.6 Build and publication
+
+`web/build.mjs` puts the site together: the interface, the core, all released packages, webR, the R packages, the rules of the page and the list of files. `web/r-packages.mjs` fetches the compiled R packages from the repository of webR and their source code from CRAN. The workflow `web.yml` does this for every change on the main branch, runs the tests in three browsers and hands the site to GitHub Pages. This needs one setting of the repository: Settings, Pages, Source: GitHub Actions. Without it, the workflow ends after the tests and says so.
+
+## 11. Interface design
 
 - **Idea.** Paper, ink and highlighter by day, a chalkboard by night. The highlighter has one meaning: this passage is supported by evidence.
 - **Type.** Literata for reading, Fira Sans for controls and numbers, Fira Mono for code. All fonts are included.
@@ -282,7 +347,7 @@ Files are written to a temporary file first and then renamed, so an interruption
 - **Accessibility.** Contrast of at least 4.5 to 1 for text, complete keyboard operation, visible focus, results marked by symbol and text in addition to colour, reduced motion respected, text size adjustable.
 - **Language.** British English. The tutor answers in the language of the question.
 
-## 11. Build and tests
+## 12. Build and tests
 
 | Check | Where |
 | :-- | :-- |
@@ -292,6 +357,7 @@ Files are written to a temporary file first and then renamed, so an interruption
 | Validation of all files in `packages/` with both validators, including review and seal, and recalculation of every toy example and every practice | Linux |
 | Build of the installer and the portable program | Windows |
 | Window tests of the installed program with a stand-in for Claude Code: the path of a learner from the first fetch to the refresher, and interruptions and faults such as lost connections, damaged files, unsent answers and foreign packages | Windows (WebView2), during development also Linux (WebKit) |
+| Tests of the web app: every step and every solution of all practices, the path of a visitor, progress as a file, two tabs, a new version, use without a connection, screens from 320 pixels, no request to other addresses | Linux, in Chromium, WebKit and Firefox |
 
 `app/tests/tutor` holds a test of the tutor with invented learners and of the marking with sample answers. It needs Claude and a reader who judges the replies, so it runs by hand, whenever the rules for the tutor or the marking change.
 
@@ -301,22 +367,26 @@ The workflow App can also be started by hand for a branch. With its option `tria
 
 The Windows installer works for the current user without administrator rights. The program is not signed.
 
-## 12. Acceptance criteria
+## 13. Acceptance criteria
 
 1. A package that follows the format is accepted by both validators. Each faulty example in `fixtures/` is rejected by both with the same error code.
 2. A package opens only if all important sources have been read, the independent review is passed for the current content, the seal fits, and its code follows the rules. A change of a single character closes it. A released version stays open while the next one is in preparation.
 3. Every supported passage leads to a statement with source and exact location in at most two clicks.
 4. The answer key of an open question and the solution of an open task never reach the tutor. The interface receives them after an attempt or, for a task, after the last hint. In a repeated quiz, the tutor no longer knows what was said about the answers.
 5. The tutor process has no tools except web search and web fetch, and the application enforces this for each reply.
-6. All parts except the tutor work without a network connection. The practice needs R with the named packages.
+6. All parts except the tutor work without a network connection. The practice needs R with the named packages. In the web app, this holds after the first visit and the first practice.
 7. Progress, code and unsent answers survive a look at another page, a restart, a new version of a package and the loss of a running session.
 8. The refresher follows the selection rules in section 4.4.
 9. The complete interface can be operated with the keyboard.
 10. The program starts on Windows 11 without administrator rights.
 11. The library names every missing text with its reference, link and use. No rating and no finding of the review appears in the application.
-12. Every step of the practice runs in the R of the computer, and every result is confirmed by a second route.
+12. Every step of the practice runs in the R of the computer and in the R of the web app, and every result is confirmed by a second route.
 13. The code and output of the step for own data never reach the tutor.
 14. A section of a cheat sheet opens with 75 per cent in the quiz and a finished practice. The interface receives nothing of a closed section except its title.
 15. The R lines of every cheat sheet run on the data of the practice and agree with another calculation.
 16. The learner can start with any part. No choice closes a part, and the choice survives a restart.
-17. Every passage of a package can be marked as wrong or unclear. The message for Claude contains each remark with package, version, place, passage and comment, and nothing of the step for own data.
+17. The web app has no tutor and says where to find it. The README says so as well.
+18. The web app itself asks no other address for anything, and sends nothing that the learner enters.
+19. No page of the web app is wider than a screen of 320 pixels.
+20. A file with progress adds to what a device knows. Loading it twice changes nothing.
+21. Every passage of a package can be marked as wrong or unclear. The message for Claude contains each remark with package, version, place, passage and comment, and nothing of the step for own data.
