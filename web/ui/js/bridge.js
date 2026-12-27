@@ -170,22 +170,51 @@ function asProblem(error) {
 
 /** Lets the learner choose a file. @param {string} [accept] @returns {Promise<File | null>} */
 function chooseFile(accept) {
+  document.getElementById("file-choice")?.remove();
   return new Promise((resolve) => {
-    const input = /** @type {HTMLInputElement} */ (h("input", { type: "file", accept }));
-    input.addEventListener("change", () => resolve(input.files?.[0] ?? null));
-    input.addEventListener("cancel", () => resolve(null));
+    // Safari reports the choice only if the field is part of the page
+    const input = /** @type {HTMLInputElement} */ (
+      h("input", { type: "file", accept, id: "file-choice", hidden: true })
+    );
+    const finish = (/** @type {File | null} */ file) => {
+      input.remove();
+      resolve(file);
+    };
+    input.addEventListener("change", () => finish(input.files?.[0] ?? null));
+    input.addEventListener("cancel", () => finish(null));
+    document.body.append(input);
     input.click();
   });
 }
 
-/** Saves content as a file of the learner. @param {string} name @param {BlobPart} content @param {string} type */
-function download(name, content, type) {
-  const address = URL.createObjectURL(new Blob([content], { type }));
+/**
+ * Gives a file to the learner. A phone or tablet asks where it should go, if the browser allows this for
+ * the type of file. Otherwise it lands in the downloads.
+ *
+ * @param {string} name
+ * @param {BlobPart} content
+ * @param {string} type
+ * @returns {Promise<string | null>} The name in the downloads.
+ */
+async function handOut(name, content, type) {
+  const file = new File([content], name, { type });
+  if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      return null;
+    } catch (error) {
+      // The learner has closed the dialog
+      if (error instanceof DOMException && error.name === "AbortError") return null;
+      console.info(error);
+    }
+  }
+  const address = URL.createObjectURL(file);
   const link = h("a", { href: address, download: name });
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(address), 60_000);
+  return name;
 }
 
 /** Commands that the core does not know, because they concern the browser. @type {Record<string, (args: any) => any>} */
@@ -212,8 +241,7 @@ const OWN = {
 
   save_progress: async () => {
     const { name, content } = await call("progress_file", {});
-    download(name, content, "application/json");
-    return name;
+    return handOut(name, content, "application/json");
   },
   load_progress: async () => {
     const file = await chooseFile(".json,application/json");
@@ -231,13 +259,13 @@ const OWN = {
   save_practice: async ({ id }) => {
     const core = await ready;
     await call("open_practice", { id });
-    const name = `${id}-practice.zip`;
+    let content;
     try {
-      download(name, new Uint8Array(core.practiceCopy(id)), "application/zip");
+      content = new Uint8Array(core.practiceCopy(id));
     } catch (error) {
       throw asProblem(error);
     }
-    return name;
+    return handOut(`${id}-practice.zip`, content, "application/zip");
   },
 };
 

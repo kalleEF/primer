@@ -49,6 +49,8 @@ nlme and survival come with R. Each package starts with goals and prerequisites,
 
 Your progress, code and remarks stay in your browser. The page loads nothing from other addresses, sets no cookies and does not count its visitors. The page "About" in the web app says more about your data. The step for your own data stays in the browser as well: neither the file nor your code is sent anywhere.
 
+![Explainer, toy example and quiz of the web app on a phone](docs/pictures/phone.png)
+
 ## Take your progress along
 
 The web app and the program do not know of each other. "Save my progress as a file" in the settings writes your progress, code and remarks into one file. "Load progress from a file" adds it on another device, in another browser or in the program, and keeps what is already there.

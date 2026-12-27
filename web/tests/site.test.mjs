@@ -176,6 +176,25 @@ test("progress moves to another browser as a file", async () => {
   await second.end();
 });
 
+test("a phone that can hand over files asks where the progress should go", async () => {
+  const { page, context, open, end } = await visit("phone");
+  await context.addInitScript(() => {
+    const phone = /** @type {any} */ (navigator);
+    phone.canShare = () => true;
+    phone.share = async (/** @type {{ files: File[] }} */ { files }) => {
+      document.title = `${files[0].name} ${(await files[0].text()).includes("primer_progress")}`;
+    };
+  });
+  await open("#/settings");
+  await page.click("#save-progress");
+  await until(
+    async () => /^primer-progress-.*json true$/.test(await page.title()),
+    "the file is handed over",
+  );
+  assert.equal(await page.locator(".notice").count(), 0, "nothing lies in the downloads");
+  await end();
+});
+
 test("Primer works in one tab at a time", async () => {
   const { page, context, address, open, end } = await visit();
   await open();
