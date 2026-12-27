@@ -40,10 +40,6 @@ macro_rules! with {
 }
 
 /// Carries out a command.
-#[expect(
-    clippy::too_many_lines,
-    reason = "a list with one entry for each command"
-)]
 pub async fn run(
     state: &AppState,
     practice: &Bench<Browser>,

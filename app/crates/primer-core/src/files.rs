@@ -165,14 +165,12 @@ mod shared {
     }
 
     /// Writes a file.
-    #[expect(clippy::unnecessary_wraps, reason = "writing to a disk can fail")]
     pub fn replace(path: &Path, content: &[u8]) -> io::Result<()> {
         memory().replace(path, content);
         Ok(())
     }
 
     /// Adds content to the end of a file.
-    #[expect(clippy::unnecessary_wraps, reason = "writing to a disk can fail")]
     pub fn append(path: &Path, content: &[u8]) -> io::Result<()> {
         memory().append(path, content);
         Ok(())
