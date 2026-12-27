@@ -19,7 +19,9 @@ The yardstick is the best teaching that you know from a leading research univers
 | `neighbours/` | Cheat sheets of the released packages in the same area, if there are any |
 | `report.json` | Your report. All fields are prepared; replace every `null` and every `TODO`. |
 
-`package/toy/index.html` is the interactive figure. Its texts, experiments and model are readable in the file. If you can open a page in a browser, play through it.
+Work with these files, and open no web page with any tool. Such a request stops you until the learner has answered it, and the learner wants to be left alone while you work. Only the reviewer "method" uses a web search.
+
+`package/toy/index.html` is the interactive figure. Its texts, experiments and model are readable in the file. If you can open a local file in a browser, play through it.
 
 ## How the learner meets the package
 
