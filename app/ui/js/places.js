@@ -14,8 +14,14 @@ const KEY = "primer-places";
 /** Number of places that outlast a visit. */
 const MOST = 30;
 
-/** Longest wait for the pictures of a page, in milliseconds. Without them, everything would still move. */
-const PATIENCE = 1500;
+/** Longest wait for the pictures and letters of a page, in milliseconds. Until then, the text still moves. */
+const PATIENCE = 2000;
+
+/** Number of times that the learner has scrolled, pressed a key or touched the page. */
+let inputs = 0;
+for (const name of ["wheel", "touchmove", "keydown", "pointerdown"]) {
+  addEventListener(name, () => (inputs += 1), { capture: true, passive: true });
+}
 
 /** @typedef {{ block: number, distance: number, lasting: boolean }} Place */
 
@@ -75,10 +81,11 @@ export async function returnTo(address) {
   const pictures = [...document.querySelectorAll("#page img")].map((picture) =>
     /** @type {HTMLImageElement} */ (picture).decode().catch(() => {}),
   );
-  const before = scroller().scrollTop;
-  await Promise.race([Promise.all(pictures), new Promise((done) => setTimeout(done, PATIENCE))]);
-  // The learner may have scrolled or opened another page in the meantime
-  if (location.hash === address && scroller().scrollTop === before) move(place);
+  const before = inputs;
+  const complete = Promise.all([document.fonts.ready, ...pictures]);
+  await Promise.race([complete, new Promise((done) => setTimeout(done, PATIENCE))]);
+  // The learner may have gone on in the meantime
+  if (location.hash === address && inputs === before) move(place);
 }
 
 /** @param {Place} place */

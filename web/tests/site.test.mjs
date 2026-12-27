@@ -180,7 +180,9 @@ test("a page opens where the learner has left it, also after a new start", async
   const heading = page.locator(".prose h2").nth(3);
   await heading.evaluate((element) => scrollBy(0, element.getBoundingClientRect().top - 120));
   const place = () => heading.evaluate((element) => Math.round(element.getBoundingClientRect().top));
-  const isBack = () => until(async () => Math.abs((await place()) - 120) < 4, "the page is at its old place");
+  // Formulas change their height a little when their letters arrive
+  const isBack = () =>
+    until(async () => Math.abs((await place()) - 120) < 30, "the page is at its old place");
   await isBack();
   // A click of Playwright would scroll the page first
   await page.evaluate((part) => {
