@@ -12,7 +12,9 @@ pub use marking::{
     UnreadableMarking, marking_instructions, marking_message, marking_schema, read_marking,
 };
 pub use stream::{Failure, StreamEvent, StreamReader, WebUse};
-pub use teaching::{AttachedStep, Situation, Work, instructions, message, resumed_message};
+pub use teaching::{
+    AttachedStep, Neighbour, Situation, Surroundings, Work, instructions, message, resumed_message,
+};
 
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};

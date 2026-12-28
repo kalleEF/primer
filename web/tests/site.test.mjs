@@ -14,15 +14,59 @@ const ID = "concentration-index";
 const TITLE = "The concentration index";
 const PARTS = ["explainer", "toy", "case", "quiz", "practice", "refresher", "evidence"];
 
+/** The skill tree and the primers of the site. */
+const { tree, packages } = JSON.parse(readFileSync(join(SITE, "library.json"), "utf8"));
+
+/** All sections of the skill tree. @type {any[]} */
+const sections = tree.areas.flatMap((/** @type {any} */ area) => area.sections);
+
+/** Whether a primer is released. @param {string} id */
+const isReleased = (id) => packages.some((/** @type {any} */ entry) => entry.id === id);
+
+/** The section with the primer of the tests, and one that is planned. */
+const SECTION = sections.find((section) => section.primers.some((/** @type {any} */ one) => one.id === ID));
+const PLANNED = sections.flatMap((section) => section.primers).find(({ id }) => !isReleased(id));
+
+/**
+ * A copy of the site that a test may change. R is not part of it, because copying it would take long.
+ *
+ * @param {(site: string, change: (path: string, edit: (text: string) => string) => void) => Promise<void>} work
+ */
+async function withCopy(work) {
+  const site = mkdtempSync(join(tmpdir(), "primer-site-"));
+  const list = join(site, "site.json");
+  try {
+    cpSync(SITE, site, { recursive: true, filter: (path) => !/[\\/]r[\\/](\d|packages|sources)/.test(path) });
+    await work(site, (path, edit) => {
+      const text = edit(readFileSync(join(site, path), "utf8"));
+      writeFileSync(join(site, path), text);
+      const files = JSON.parse(readFileSync(list, "utf8"));
+      files[path] = createHash("sha256").update(text).digest("hex");
+      writeFileSync(list, JSON.stringify(files));
+    });
+  } finally {
+    rmSync(site, { recursive: true, force: true });
+  }
+}
+
+/** Adds progress from a file, on the page of the settings. @param {import("playwright").Page} page @param {unknown} progress */
+async function addProgress(page, progress) {
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.click("#load-progress")]);
+  const buffer = Buffer.from(JSON.stringify(progress));
+  await chooser.setFiles({ name: "progress.json", mimeType: "application/json", buffer });
+}
+
 test("a visitor learns what Primer is, and can begin at once", async () => {
   const { page, open, end } = await visit();
   await open();
   assert.match(await textOf(page, "#introduction"), /Every statement names its source/);
   assert.match(await textOf(page, "#introduction"), /The program for Windows also has a tutor/);
-  assert.ok((await page.locator(".package").count()) >= 7);
+  assert.equal(await textOf(page, "#next-steps h2"), "Where to start");
+  assert.ok((await page.locator("#next-steps .button.primary").count()) >= 1);
+  assert.ok((await page.locator(".primer-card.open").count()) >= 7);
   assert.equal(await page.locator("#update").count(), 0, "a visitor cannot look for packages");
 
-  await page.locator(`[data-package="${ID}"] .button.primary`).click();
+  await page.locator(`[data-primer="${ID}"] a`).click();
   await page.waitForSelector("#chooser");
   await page.click("#start-plan");
   await page.waitForSelector(".prose h2");
@@ -31,14 +75,154 @@ test("a visitor learns what Primer is, and can begin at once", async () => {
 
   await open();
   assert.equal(await page.locator("#introduction").count(), 0, "the introduction is for new visitors");
-  assert.match(await textOf(page, `[data-package="${ID}"]`), /Explainer done/);
+  assert.equal(await textOf(page, "#next-steps h2"), "Next steps for you");
+  assert.match(await textOf(page, `#next-steps [data-package="${ID}"]`), /1 of 5 parts done/);
+  assert.match(await textOf(page, `[data-primer="${ID}"]`), /Started/);
+  await end();
+});
+
+test("the lines of the skill tree lead from each primer to those that build on it", async () => {
+  const primers = new Set(SECTION.primers.map((/** @type {any} */ primer) => primer.id));
+  const children = SECTION.primers.filter((/** @type {any} */ primer) =>
+    primer.builds_on.some((/** @type {string} */ id) => primers.has(id)),
+  );
+  for (const device of ["computer", "phone"]) {
+    const { page, open, end } = await visit(device);
+    await open(`#/tree/${SECTION.id}`);
+    const section = page.locator(`#section-${SECTION.id}`);
+    assert.equal(await section.locator("li").count(), SECTION.primers.length);
+    const lines = section.locator(".lines path");
+    await until(async () => (await lines.count()) === children.length, "each of them has its line");
+    // A line begins at the card of its foundation and ends at the one that builds on it
+    const ends = () =>
+      section.evaluate((root) =>
+        [...root.querySelectorAll("li[data-parent]")].map((entry, index) => {
+          const box = root.querySelector(".branches")?.getBoundingClientRect();
+          const parent = root.querySelector(`[data-primer="${entry.getAttribute("data-parent")}"]`);
+          const [from, to] = [parent, entry].map((one) => one?.firstElementChild?.getBoundingClientRect());
+          const path = /** @type {SVGPathElement} */ (root.querySelectorAll(".lines path")[index]);
+          if (!box || !from || !to) return "a card is missing";
+          const [start, end] = [path.getPointAtLength(0), path.getPointAtLength(path.getTotalLength())];
+          const starts =
+            Math.abs(start.x + box.left - from.right) < 2 || Math.abs(start.y + box.top - from.bottom) < 2;
+          const stops =
+            Math.abs(end.x + box.left - to.left) < 2 &&
+            Math.abs(end.y + box.top - (to.top + to.bottom) / 2) < 2;
+          return starts && stops ? "right" : JSON.stringify({ start, end, from, to, box });
+        }),
+      );
+    assert.deepEqual([...new Set(await ends())], ["right"], device);
+    if (device === "computer") {
+      // In a narrower window, the cards move and the lines with them
+      await page.setViewportSize({ width: 820, height: 800 });
+      await until(async () => (await ends()).every((entry) => entry === "right"), "the lines follow");
+    }
+    await end();
+  }
+});
+
+test("a primer opens when its foundation is completed, or by a setting", async () => {
+  const [first] = packages.filter((/** @type {any} */ entry) => entry.id !== ID);
+  await withCopy(async (site, change) => {
+    change("library.json", (text) => {
+      const library = JSON.parse(text);
+      for (const area of library.tree.areas) {
+        for (const { primers } of area.sections) {
+          for (const primer of primers) primer.builds_on = primer.id === ID ? [first.id] : [];
+        }
+      }
+      return JSON.stringify(library);
+    });
+    const { page, open, end } = await visit("computer", { site });
+    await open();
+    assert.match(await textOf(page, `[data-primer="${ID}"]`), new RegExp(`Opens after ${first.card.title}`));
+
+    // Links and old addresses lead to the overview, which says what is missing
+    await open(`#/package/${ID}/explainer`);
+    await page.waitForSelector("#locked");
+    assert.equal(await page.evaluate(() => location.hash), `#/package/${ID}`);
+    assert.equal(await page.getByRole("link", { name: "R practice", exact: true }).count(), 0);
+    assert.equal(await page.locator("#chooser").count(), 0);
+    await page.locator("#locked h3 a").click();
+    await page.waitForSelector(`h1:has-text("${first.card.title}")`);
+
+    await open("#/settings");
+    await page.check("#open-all");
+    await open(`#/package/${ID}`);
+    await page.waitForSelector("#chooser");
+    await open("#/settings");
+    await page.uncheck("#open-all");
+    await open(`#/package/${ID}`);
+    await page.waitForSelector("#locked");
+
+    await open("#/settings");
+    await addProgress(page, completed([first]));
+    await page.waitForSelector('.notice:has-text("Your progress was added")');
+    await open(`#/package/${first.id}`);
+    assert.match(
+      await textOf(page, "#cheat-sheet"),
+      new RegExp(`In the skill tree, it leads to ${TITLE}\\.`),
+    );
+    await open();
+    assert.match(await textOf(page, "#next-steps li"), new RegExp(TITLE), "it is the next step");
+    await page.locator(`[data-primer="${ID}"] a`).click();
+    await page.waitForSelector("#chooser");
+    await end();
+  });
+});
+
+test("a planned primer has a page, and a wish goes to the project", async () => {
+  const { page, context, faults, open, close } = await visit("phone");
+  await context.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }));
+  const sent = async (/** @type {() => Promise<void>} */ click) => {
+    const [opened] = await Promise.all([context.waitForEvent("page"), click()]);
+    await opened.waitForURL("https://github.com/**");
+    const { pathname, searchParams } = new URL(opened.url());
+    assert.equal(pathname, "/kalleEF/primer/issues/new");
+    await opened.close();
+    return `${searchParams.get("title")}: ${searchParams.get("body")}`;
+  };
+  await open(`#/package/${PLANNED.id}`);
+  assert.equal(await textOf(page, "h1"), PLANNED.title);
+  assert.match(await textOf(page, "#planned"), /has not been written yet/);
+  assert.match(await sent(() => page.click("#planned a")), new RegExp(`^Wish: ${PLANNED.title}: `));
+
+  // Earlier versions had a page for the roadmap
+  await open("#/roadmap");
+  assert.equal(await textOf(page, "h1"), "Skill tree");
+  await page.fill("#wish", "Why do trends & levels differ?");
+  assert.match(
+    await sent(() => page.click("#wishes .wish a")),
+    /skill tree: [^]*Why do trends & levels differ\?/,
+  );
+  assert.equal(faults.filter((fault) => !fault.includes("github.com")).length, 0);
+  await close();
+});
+
+test("a link in a text leads to another primer", async () => {
+  const { page, open, end } = await visit();
+  await open(`#/package/${ID}/explainer`);
+  const link = page.locator('.prose a[href^="#/package/"]').first();
+  const target = await link.getAttribute("href");
+  await link.click();
+  await page.waitForSelector("#chooser");
+  assert.equal(await page.evaluate(() => location.hash), target);
+  await page.goBack();
+  await page.waitForSelector(".prose");
   await end();
 });
 
 test("the tutor appears nowhere except where the page explains that it is missing", async () => {
   const { page, open, end } = await visit();
   await open();
-  const pages = ["", "#/roadmap", "#/sheets", "#/sheet/health-inequality", "#/remarks", "#/settings"];
+  const pages = [
+    "",
+    `#/package/${PLANNED.id}`,
+    "#/sheets",
+    `#/sheet/${SECTION.id}`,
+    "#/remarks",
+    "#/settings",
+  ];
   for (const hash of [...pages, `#/package/${ID}`, ...PARTS.map((part) => `#/package/${ID}/${part}`)]) {
     await open(hash);
     await page.locator("#introduction").evaluateAll((all) => all.forEach((part) => part.remove()));
@@ -303,12 +487,12 @@ test("a page opens where the learner has left it, also after a new start", async
     page.evaluate((target) => {
       location.hash = target;
     }, hash);
-  await goTo("#/roadmap");
-  await page.waitForSelector(".areas");
+  await goTo("#/tree");
+  await page.waitForSelector(".tree");
   await goTo(`#/package/${ID}/explainer`);
   await isBack();
   await page.goBack();
-  await page.waitForSelector(".areas");
+  await page.waitForSelector(".tree");
   await goTo(`#/package/${ID}/explainer`);
   await isBack();
 
@@ -344,7 +528,7 @@ test("a page opens where the learner has left it, also after a new start", async
 
 test("a figure opens larger, and closes with a tap beside it or with Back", async () => {
   const { page, open, end } = await visit("phone");
-  await open("#/roadmap");
+  await open("#/tree");
   await page.evaluate((id) => (location.hash = `#/package/${id}/explainer`), ID);
   await page.getByRole("button", { name: "Enlarge the figure" }).first().press("Enter");
   await page.waitForSelector("#picture[open] img");
@@ -353,7 +537,7 @@ test("a figure opens larger, and closes with a tap beside it or with Back", asyn
   await page.locator(".prose img").first().click();
   await page.waitForSelector("#picture[open] img");
   await page.goBack();
-  await page.waitForSelector(".areas");
+  await page.waitForSelector(".tree");
   assert.equal(await page.locator("#picture[open]").count(), 0);
   await end();
 });
@@ -396,7 +580,7 @@ test("progress moves to another browser as a file", async () => {
   await load();
   await second.page.waitForSelector('.notice:has-text("Everything in this file was already here.")');
   await second.open();
-  assert.match(await textOf(second.page, `[data-package="${ID}"]`), /Explainer done/);
+  assert.match(await textOf(second.page, `[data-package="${ID}"]`), /1 of 5 parts done/);
 
   // Whoever leaves can take everything along
   first.page.on("dialog", (dialog) => dialog.accept());
@@ -432,11 +616,11 @@ test("Primer works in one tab at a time", async () => {
   await other.goto(address);
   await other.waitForSelector('h1:has-text("Primer is open in another tab")');
   await other.click("#use-this-tab");
-  await other.waitForSelector(".package");
+  await other.waitForSelector(".primer-card");
   await page.waitForSelector('h1:has-text("Primer has moved to another tab")');
   assert.deepEqual(page.workers(), [], "R has ended in the tab that was left");
   await page.click("#use-this-tab");
-  await page.waitForSelector(".package");
+  await page.waitForSelector(".primer-card");
   await other.waitForSelector('h1:has-text("Primer has moved to another tab")');
   await end();
 });
@@ -462,25 +646,12 @@ test(
 );
 
 test("a new version takes over at the next start", { skip: ENGINE !== "chromium" }, async () => {
-  const site = mkdtempSync(join(tmpdir(), "primer-site-"));
-  try {
-    // R is not part of this test, and copying it would take long
-    cpSync(SITE, site, { recursive: true, filter: (path) => !/[\\/]r[\\/](\d|packages|sources)/.test(path) });
+  await withCopy(async (site, change) => {
     const { page, open, reload, end } = await visit("computer", { site });
     await open();
     await page.evaluate(() => navigator.serviceWorker.ready);
-
-    const list = join(site, "site.json");
-    const files = JSON.parse(readFileSync(list, "utf8"));
-    /** @type {(path: string, old: string, now: string) => void} */
-    const change = (path, old, now) => {
-      const text = readFileSync(join(site, path), "utf8").replaceAll(old, now);
-      writeFileSync(join(site, path), text);
-      files[path] = createHash("sha256").update(text).digest("hex");
-    };
-    change("library.json", TITLE, "A new title");
-    change("js/views/about.js", "About Primer", "About the new Primer");
-    writeFileSync(list, JSON.stringify(files));
+    change("library.json", (text) => text.replaceAll(TITLE, "A new title"));
+    change("js/views/about.js", (text) => text.replaceAll("About Primer", "About the new Primer"));
 
     await reload();
     assert.match(await textOf(page, "#page"), new RegExp(TITLE), "the first version is still complete");
@@ -488,14 +659,12 @@ test("a new version takes over at the next start", { skip: ENGINE !== "chromium"
       page.evaluate(async () => Boolean(await (await caches.open("primer-site")).match("./?next")));
     await until(fetched, "the browser has fetched the new version");
     await reload();
-    await page.waitForSelector('.package:has-text("A new title")');
+    await page.waitForSelector('.primer-card:has-text("A new title")');
     // Chrome keeps scripts in its memory. They have to be new as well.
     await open("#/about");
     assert.equal(await textOf(page, "#page h1"), "About the new Primer");
     await end();
-  } finally {
-    rmSync(site, { recursive: true, force: true });
-  }
+  });
 });
 
 test("the evidence of a passage opens and closes with a finger", async () => {
@@ -536,7 +705,6 @@ function completed(packages) {
 }
 
 test("no page is wider than the screen of a phone, not even an open cheat sheet", async () => {
-  const { packages, areas } = JSON.parse(readFileSync(join(SITE, "library.json"), "utf8"));
   for (const width of [390, 320]) {
     DEVICES.phone.viewport = { width, height: 800 };
     const { page, open, end } = await visit("phone");
@@ -550,27 +718,22 @@ test("no page is wider than the screen of a phone, not even an open cheat sheet"
       assert.ok(real <= width, `${place} is ${real} pixels wide on a screen of ${width}`);
     };
     await open("#/settings");
-    const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.click("#load-progress")]);
-    const buffer = Buffer.from(JSON.stringify(completed(packages)));
-    await chooser.setFiles({ name: "progress.json", mimeType: "application/json", buffer });
+    await addProgress(page, completed(packages));
     await page.waitForSelector('.notice:has-text("Your progress was added")');
 
-    const pages = ["", "#/roadmap", "#/sheets", "#/remarks", "#/settings", "#/about"];
-    for (const { id, topics } of areas.areas) {
-      const known = topics.some((/** @type {any} */ topic) =>
-        packages.some((/** @type {any} */ one) => one.id === topic.id),
-      );
-      if (known) pages.push(`#/sheet/${id}`);
+    const pages = ["", `#/package/${PLANNED.id}`, "#/sheets", "#/remarks", "#/settings", "#/about"];
+    for (const { id, primers } of sections) {
+      if (primers.some((/** @type {any} */ one) => isReleased(one.id))) pages.push(`#/sheet/${id}`);
     }
     for (const { id } of packages) {
       pages.push(`#/package/${id}`, ...PARTS.map((part) => `#/package/${id}/${part}`));
     }
-    let sections = 0;
+    let entries = 0;
     for (const hash of pages) {
       await open(hash);
       await page.waitForTimeout(60);
       await check(hash);
-      sections += await page.locator(".sheet-section").count();
+      entries += await page.locator(".sheet-entry").count();
       if (!hash.endsWith("/quiz")) continue;
       for (const [index, step] of (await page.locator(".steps button").all()).entries()) {
         await step.click();
@@ -578,14 +741,14 @@ test("no page is wider than the screen of a phone, not even an open cheat sheet"
         await check(`${hash}, question ${index + 1}`);
       }
     }
-    assert.ok(sections >= 7, "the cheat sheets are open");
+    assert.ok(entries >= 7, "the cheat sheets are open");
     await open("#/settings");
     await page.locator("#text-size").fill("160");
     const size = () => page.evaluate(() => document.documentElement.style.getPropertyValue("--text-size"));
     await until(async () => (await size()) === "1.6", "the text gets larger");
-    // The library comes last, because its address starts the page again
+    // The first page comes last, because its address starts the page again
     const some = ["", "/quiz", "/evidence"].map((part) => `#/package/${ID}${part}`);
-    for (const hash of ["#/about", "#/remarks", "#/roadmap", ...some, ""]) {
+    for (const hash of ["#/about", "#/remarks", "#/sheets", ...some, ""]) {
       await open(hash);
       await check(`${hash} with large text`);
       assert.equal(await size(), "1.6");

@@ -1,0 +1,777 @@
+{
+  "next": [
+    "absolute-and-relative-inequality",
+    "decomposing-the-concentration-index",
+    "measures-of-social-position",
+    "causal-diagrams",
+    "inverse-probability-weighting",
+    "difference-in-differences",
+    "staggered-policies",
+    "bayesian-thinking",
+    "hierarchical-models",
+    "hierarchical-related-regression",
+    "multiparameter-evidence-synthesis"
+  ],
+  "areas": [
+    {
+      "id": "social-epidemiology",
+      "title": "Social epidemiology",
+      "description": "How social conditions shape health, and how to measure it.",
+      "sections": [
+        {
+          "id": "measuring-health-inequalities",
+          "title": "Measuring health inequalities",
+          "question": "How large is an inequality in health, and has it grown?",
+          "primers": [
+            {
+              "id": "absolute-and-relative-inequality",
+              "title": "Absolute and relative inequality",
+              "why": "A gap can shrink in points and grow as a ratio. Shows how both come about, and why a report needs the two of them.",
+              "builds_on": []
+            },
+            {
+              "id": "slope-and-relative-index-of-inequality",
+              "title": "Slope and relative index of inequality",
+              "why": "Compare the two ends of the social scale and use every group in between.",
+              "builds_on": [
+                "absolute-and-relative-inequality"
+              ]
+            },
+            {
+              "id": "concentration-index",
+              "title": "The concentration index",
+              "why": "Measures inequality along the whole income ranking in one number.",
+              "builds_on": [
+                "absolute-and-relative-inequality"
+              ]
+            },
+            {
+              "id": "decomposing-the-concentration-index",
+              "title": "Decomposing the concentration index",
+              "why": "Shows how much education, smoking or other factors contribute to an inequality, and why this split is no proof of a cause.",
+              "builds_on": [
+                "concentration-index"
+              ]
+            },
+            {
+              "id": "kitagawa-oaxaca-blinder-decomposition",
+              "title": "Kitagawa-Oaxaca-Blinder decomposition",
+              "why": "Splits the difference between two groups into a part for different characteristics and a part for different associations.",
+              "builds_on": [
+                "absolute-and-relative-inequality"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "social-position-and-place",
+          "title": "Social position and place",
+          "question": "Who counts as disadvantaged, and what if nobody has asked?",
+          "primers": [
+            {
+              "id": "measures-of-social-position",
+              "title": "Measures of social position",
+              "why": "Education, income, occupation and wealth stand for different mechanisms, so the choice can change the result.",
+              "builds_on": []
+            },
+            {
+              "id": "area-deprivation",
+              "title": "Indices of area deprivation",
+              "why": "Describe the social position of places, and stand in when nothing is known about the people.",
+              "builds_on": [
+                "measures-of-social-position"
+              ]
+            },
+            {
+              "id": "intersectional-multilevel-models",
+              "title": "Intersectional multilevel models (MAIHDA)",
+              "why": "Examine inequality across combinations of sex, class and origin, also when some groups are small.",
+              "builds_on": [
+                "measures-of-social-position",
+                "multilevel-models"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "from-society-to-the-body",
+          "title": "From society to the body",
+          "question": "How do social conditions turn into illness?",
+          "primers": [
+            {
+              "id": "life-course-epidemiology",
+              "title": "Life-course epidemiology",
+              "why": "Explains how conditions early in life can shape health decades later.",
+              "builds_on": []
+            },
+            {
+              "id": "allostatic-load",
+              "title": "Allostatic load",
+              "why": "Summarises traces of long strain on the body in one score.",
+              "builds_on": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "causal-inference",
+      "title": "Causal inference",
+      "description": "From the question to the quantity to the method.",
+      "sections": [
+        {
+          "id": "asking-causal-questions",
+          "title": "Asking causal questions",
+          "question": "Which comparison would show an effect, and what stands in its way?",
+          "primers": [
+            {
+              "id": "causal-diagrams",
+              "title": "Causal diagrams and the choice of confounders",
+              "why": "Show which variables have to be controlled, and which ones must not be.",
+              "builds_on": []
+            },
+            {
+              "id": "target-trial-emulation",
+              "title": "Target trial emulation",
+              "why": "Describes the trial that one would like to run, and imitates it with observational data.",
+              "builds_on": [
+                "causal-diagrams"
+              ]
+            },
+            {
+              "id": "unmeasured-confounding",
+              "title": "Unmeasured confounding",
+              "why": "E-values, negative controls and bias analysis show how far a hidden cause could change a result.",
+              "builds_on": [
+                "causal-diagrams"
+              ]
+            },
+            {
+              "id": "mediation-analysis",
+              "title": "Mediation analysis",
+              "why": "Asks how much of an effect runs through a step in between, and which assumptions this takes.",
+              "builds_on": [
+                "causal-diagrams",
+                "g-computation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "adjusting-for-confounders",
+          "title": "Adjusting for measured confounders",
+          "question": "What would the outcome be if everybody had been exposed, or nobody?",
+          "primers": [
+            {
+              "id": "g-computation",
+              "title": "G-computation",
+              "why": "Turns a regression model into an answer to a what-if question.",
+              "builds_on": [
+                "causal-diagrams",
+                "generalised-linear-models"
+              ]
+            },
+            {
+              "id": "inverse-probability-weighting",
+              "title": "Inverse probability weighting and marginal structural models",
+              "why": "Reweights people until the exposure no longer depends on the measured confounders, also over time.",
+              "builds_on": [
+                "causal-diagrams"
+              ]
+            },
+            {
+              "id": "doubly-robust-estimation",
+              "title": "Doubly robust estimation (AIPW and TMLE)",
+              "why": "Combines a model for the outcome with one for the exposure. In large samples, it is enough if one of them is right.",
+              "builds_on": [
+                "g-computation",
+                "inverse-probability-weighting"
+              ]
+            },
+            {
+              "id": "parametric-g-formula",
+              "title": "The parametric g-formula",
+              "why": "Extends g-computation to exposures and confounders that change over time.",
+              "builds_on": [
+                "g-computation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "natural-experiments",
+          "title": "Natural experiments",
+          "question": "Did a policy change anything, although nobody has run a trial?",
+          "primers": [
+            {
+              "id": "interrupted-time-series",
+              "title": "Interrupted time series",
+              "why": "Compares level and trend before and after a policy that reached everyone at once.",
+              "builds_on": []
+            },
+            {
+              "id": "difference-in-differences",
+              "title": "Difference in differences",
+              "why": "Compares the change in places with a new policy with the change in places without it.",
+              "builds_on": []
+            },
+            {
+              "id": "staggered-policies",
+              "title": "Policies that start at different times",
+              "why": "Shows why the usual regression can mislead when places start one after another, and what to use in its place.",
+              "builds_on": [
+                "difference-in-differences",
+                "fixed-effects-regression"
+              ]
+            },
+            {
+              "id": "synthetic-control",
+              "title": "Synthetic control",
+              "why": "Builds the comparison for one region from a weighted mix of others.",
+              "builds_on": [
+                "difference-in-differences"
+              ]
+            },
+            {
+              "id": "regression-discontinuity",
+              "title": "Regression discontinuity",
+              "why": "Uses a threshold that decides who receives a treatment.",
+              "builds_on": []
+            },
+            {
+              "id": "instrumental-variables",
+              "title": "Instrumental variables and Mendelian randomisation",
+              "why": "Use something that shifts the exposure and reaches the outcome in no other way.",
+              "builds_on": [
+                "causal-diagrams"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regression-modelling",
+      "title": "Regression modelling",
+      "description": "Which model fits which outcome and which structure of the data.",
+      "sections": [
+        {
+          "id": "outcomes-and-shapes",
+          "title": "Outcomes and shapes",
+          "question": "Which model fits the outcome, and which form does the relation have?",
+          "primers": [
+            {
+              "id": "generalised-linear-models",
+              "title": "Generalised linear models and effect measures",
+              "why": "Risk difference, risk ratio, odds ratio or rate ratio: which one answers the question, and which model gives it.",
+              "builds_on": []
+            },
+            {
+              "id": "interaction",
+              "title": "Interaction on two scales",
+              "why": "An effect can differ between groups on the additive scale and be equal on the multiplicative one.",
+              "builds_on": [
+                "generalised-linear-models"
+              ]
+            },
+            {
+              "id": "splines",
+              "title": "Splines for curved relations",
+              "why": "Let a curve follow the data without cutting a variable into groups.",
+              "builds_on": [
+                "generalised-linear-models"
+              ]
+            },
+            {
+              "id": "survival-analysis",
+              "title": "Survival analysis and competing risks",
+              "why": "Handles times until an event, people who leave early, and events that prevent each other.",
+              "builds_on": [
+                "generalised-linear-models"
+              ]
+            },
+            {
+              "id": "cost-data",
+              "title": "Models for cost data",
+              "why": "Two-part and gamma models deal with many zeros and a few very high values.",
+              "builds_on": [
+                "generalised-linear-models"
+              ]
+            },
+            {
+              "id": "distributional-regression",
+              "title": "Distributional and quantile regression",
+              "why": "Models the whole distribution of an outcome, where ordinary regression describes its mean.",
+              "builds_on": [
+                "generalised-linear-models"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "observations-that-belong-together",
+          "title": "Observations that belong together",
+          "question": "What changes if people share a place, or are asked several times?",
+          "primers": [
+            {
+              "id": "fixed-effects-regression",
+              "title": "Fixed effects regression",
+              "why": "Compares people, towns or countries with themselves over time.",
+              "builds_on": []
+            },
+            {
+              "id": "multilevel-models",
+              "title": "Multilevel models",
+              "why": "Separate the variation between places from the variation between the people in them.",
+              "builds_on": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bayesian-statistics",
+      "title": "Bayesian statistics and evidence synthesis",
+      "description": "How to combine knowledge with data, and several sources with each other.",
+      "sections": [
+        {
+          "id": "bayesian-models",
+          "title": "Bayesian models",
+          "question": "How do data change what we believe?",
+          "primers": [
+            {
+              "id": "bayesian-thinking",
+              "title": "Bayesian thinking",
+              "why": "Prior, likelihood and posterior: how data change what we believe.",
+              "builds_on": []
+            },
+            {
+              "id": "hierarchical-models",
+              "title": "Hierarchical models and shrinkage",
+              "why": "Let small groups borrow strength from the others.",
+              "builds_on": [
+                "bayesian-thinking"
+              ]
+            },
+            {
+              "id": "small-area-estimation",
+              "title": "Small-area estimation",
+              "why": "Gives stable estimates for districts with few cases.",
+              "builds_on": [
+                "hierarchical-models"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "combining-sources",
+          "title": "Combining sources",
+          "question": "What do several studies or data sets say together?",
+          "primers": [
+            {
+              "id": "meta-analysis",
+              "title": "Meta-analysis",
+              "why": "Combines the results of several studies and describes how much they differ.",
+              "builds_on": []
+            },
+            {
+              "id": "multiparameter-evidence-synthesis",
+              "title": "Multiparameter evidence synthesis",
+              "why": "Estimates quantities that no single source measures, from sources that each inform a part of them.",
+              "builds_on": [
+                "meta-analysis",
+                "hierarchical-models"
+              ]
+            },
+            {
+              "id": "hierarchical-related-regression",
+              "title": "Hierarchical related regression",
+              "why": "Combines data on people with data on areas in one model.",
+              "builds_on": [
+                "hierarchical-models",
+                "multilevel-models"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burden-of-disease",
+      "title": "Burden of disease and demography",
+      "description": "From an exposure to its burden, and from death rates to years of life.",
+      "sections": [
+        {
+          "id": "mortality-and-life-expectancy",
+          "title": "Mortality and life expectancy",
+          "question": "What do death rates say about the length of life?",
+          "primers": [
+            {
+              "id": "age-standardisation",
+              "title": "Age standardisation",
+              "why": "Compares populations as if they had the same age structure.",
+              "builds_on": []
+            },
+            {
+              "id": "life-tables",
+              "title": "Life tables and life expectancy",
+              "why": "Turn the death rates of one period into years of life.",
+              "builds_on": [
+                "age-standardisation"
+              ]
+            },
+            {
+              "id": "mortality-forecasting",
+              "title": "Mortality forecasting",
+              "why": "Projects death rates into the future, as the Lee-Carter model does.",
+              "builds_on": [
+                "life-tables"
+              ]
+            },
+            {
+              "id": "age-period-cohort-models",
+              "title": "Age, period and cohort",
+              "why": "Three kinds of time that no data set can separate without an assumption.",
+              "builds_on": [
+                "age-standardisation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "burden-of-risks-and-diseases",
+          "title": "Burden of risks and diseases",
+          "question": "How much health is lost, and through what?",
+          "primers": [
+            {
+              "id": "attributable-fractions",
+              "title": "Attributable fractions and comparative risk assessment",
+              "why": "Estimate the share of a disease that a risk factor accounts for, compared with a better distribution of the risk.",
+              "builds_on": []
+            },
+            {
+              "id": "disability-adjusted-life-years",
+              "title": "DALYs and the Global Burden of Disease study",
+              "why": "Put early death and life with disease on one scale.",
+              "builds_on": [
+                "life-tables"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simulation-modelling",
+      "title": "Simulation modelling",
+      "description": "From a population to a result with its uncertainty.",
+      "sections": [
+        {
+          "id": "building-a-model",
+          "title": "Building a model",
+          "question": "How do people move between health and disease in a model?",
+          "primers": [
+            {
+              "id": "cohort-models",
+              "title": "Markov and multistate cohort models",
+              "why": "Follow a group through states of health with probabilities of moving between them.",
+              "builds_on": []
+            },
+            {
+              "id": "microsimulation",
+              "title": "Microsimulation with a synthetic population",
+              "why": "Simulates single people, so that their risks and histories can differ.",
+              "builds_on": [
+                "cohort-models"
+              ]
+            },
+            {
+              "id": "correlated-exposures",
+              "title": "Correlated exposures",
+              "why": "Ranks and copulas give simulated people combinations of risks that occur together.",
+              "builds_on": [
+                "microsimulation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trusting-a-model",
+          "title": "Trusting a model",
+          "question": "Does the model agree with the world, and how sure is its result?",
+          "primers": [
+            {
+              "id": "calibration-and-validation",
+              "title": "Calibration and validation",
+              "why": "Adjusts a model to known figures and tests it with others.",
+              "builds_on": [
+                "cohort-models"
+              ]
+            },
+            {
+              "id": "uncertainty-analysis",
+              "title": "Uncertainty analysis and value of information",
+              "why": "Carries the uncertainty of the inputs to the result, and shows what more research could be worth.",
+              "builds_on": [
+                "cohort-models"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "health-economic-evaluation",
+      "title": "Health economic evaluation",
+      "description": "How to read, judge and report an economic evaluation.",
+      "sections": [
+        {
+          "id": "costs-and-effects",
+          "title": "Costs and effects",
+          "question": "Is a programme worth its money?",
+          "primers": [
+            {
+              "id": "costs-and-perspectives",
+              "title": "Costs, perspectives and productivity",
+              "why": "The result depends on whose costs count, and for how long.",
+              "builds_on": []
+            },
+            {
+              "id": "quality-adjusted-life-years",
+              "title": "QALYs and utilities",
+              "why": "Combine length and quality of life in one number.",
+              "builds_on": []
+            },
+            {
+              "id": "cost-effectiveness-analysis",
+              "title": "Cost-effectiveness analysis and net benefit",
+              "why": "Relates additional costs to additional health, and compares the ratio with a threshold.",
+              "builds_on": [
+                "quality-adjusted-life-years",
+                "costs-and-perspectives"
+              ]
+            },
+            {
+              "id": "distributional-cost-effectiveness",
+              "title": "Distributional cost-effectiveness analysis",
+              "why": "Asks who gains and who pays, and what a fairer distribution is worth.",
+              "builds_on": [
+                "cost-effectiveness-analysis"
+              ]
+            },
+            {
+              "id": "future-medical-costs",
+              "title": "Future medical costs",
+              "why": "People who live longer use health care later. Whether these costs count is disputed.",
+              "builds_on": [
+                "costs-and-perspectives"
+              ]
+            },
+            {
+              "id": "evaluation-with-natural-experiments",
+              "title": "Cost-effectiveness from natural experiments",
+              "why": "Links effects from a design without randomisation with costs.",
+              "builds_on": [
+                "cost-effectiveness-analysis",
+                "difference-in-differences"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prices-and-demand",
+          "title": "Prices and demand",
+          "question": "How do people react when a price changes?",
+          "primers": [
+            {
+              "id": "price-elasticities",
+              "title": "Price elasticities and demand systems",
+              "why": "Describe how purchases of a product and of its substitutes react to prices.",
+              "builds_on": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imperfect-data",
+      "title": "Imperfect data",
+      "description": "What to do about gaps, weights and errors.",
+      "sections": [
+        {
+          "id": "who-is-in-the-data",
+          "title": "Who is in the data",
+          "question": "Do the people in the data speak for everybody?",
+          "primers": [
+            {
+              "id": "survey-weights",
+              "title": "Survey weights and complex designs",
+              "why": "Let a sample speak for a population, with intervals that respect the design.",
+              "builds_on": []
+            },
+            {
+              "id": "selection-bias",
+              "title": "Selection and participation bias",
+              "why": "What happens to a result when taking part depends on health or social position.",
+              "builds_on": []
+            }
+          ]
+        },
+        {
+          "id": "what-is-missing-or-wrong",
+          "title": "What is missing or wrong",
+          "question": "What if values are missing or have been measured badly?",
+          "primers": [
+            {
+              "id": "multiple-imputation",
+              "title": "Multiple imputation",
+              "why": "Fills gaps several times, so that the result carries the uncertainty about the missing values.",
+              "builds_on": []
+            },
+            {
+              "id": "statistical-matching",
+              "title": "Statistical matching of two surveys",
+              "why": "Joins two surveys of different people, and names the assumption behind it.",
+              "builds_on": [
+                "multiple-imputation"
+              ]
+            },
+            {
+              "id": "measurement-error",
+              "title": "Measurement error",
+              "why": "What misreported diet or weight does to an association, and how to correct for it.",
+              "builds_on": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prediction",
+      "title": "Prediction and machine learning",
+      "description": "How to build, judge and report a model that predicts.",
+      "sections": [
+        {
+          "id": "risks-of-single-people",
+          "title": "Risks of single people",
+          "question": "How likely is an outcome for this person?",
+          "primers": [
+            {
+              "id": "clinical-prediction-modelling",
+              "title": "Clinical prediction modelling",
+              "why": "How to judge, repair and use a model that gives each person a risk.",
+              "builds_on": [
+                "generalised-linear-models"
+              ]
+            },
+            {
+              "id": "prognostic-survival-models",
+              "title": "Prognostic models for survival times",
+              "why": "Predict risks over time when some people leave the study early.",
+              "builds_on": [
+                "clinical-prediction-modelling",
+                "survival-analysis"
+              ]
+            },
+            {
+              "id": "fairness-of-prediction-models",
+              "title": "Fairness of prediction models",
+              "why": "Examines whether a model serves all groups, and why criteria of fairness can contradict each other.",
+              "builds_on": [
+                "clinical-prediction-modelling"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "learning-from-many-variables",
+          "title": "Learning from many variables",
+          "question": "How can a model use hundreds of variables without learning chance?",
+          "primers": [
+            {
+              "id": "penalised-regression",
+              "title": "Penalised regression",
+              "why": "Pulls coefficients towards zero, so that a model with many variables predicts better in new data.",
+              "builds_on": [
+                "clinical-prediction-modelling"
+              ]
+            },
+            {
+              "id": "random-forests-and-boosting",
+              "title": "Random forests and boosting",
+              "why": "Combine many trees into one prediction.",
+              "builds_on": [
+                "penalised-regression"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reproducible-computing",
+      "title": "Reproducible computing",
+      "description": "How an analysis can be repeated, checked and passed on.",
+      "sections": [
+        {
+          "id": "analyses-that-can-be-repeated",
+          "title": "Analyses that can be repeated",
+          "question": "Would somebody else get the same result, also in five years?",
+          "primers": [
+            {
+              "id": "version-control",
+              "title": "Version control with Git",
+              "why": "Keeps every state of an analysis with the reason for each change, so that a result leads back to its code.",
+              "builds_on": []
+            },
+            {
+              "id": "project-structure-and-pipelines",
+              "title": "Project structure and pipelines",
+              "why": "Connect raw data, scripts and results, so that one command repeats the analysis and skips what has not changed.",
+              "builds_on": [
+                "version-control"
+              ]
+            },
+            {
+              "id": "package-versions-and-containers",
+              "title": "Package versions and containers",
+              "why": "Fix the software behind an analysis, from the versions of R packages to a complete Docker image.",
+              "builds_on": [
+                "project-structure-and-pipelines"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "better-code",
+          "title": "Better code",
+          "question": "Is the code right, and is it fast enough?",
+          "primers": [
+            {
+              "id": "functions-and-tests",
+              "title": "Functions and tests",
+              "why": "Turn repeated steps into one tested piece of code, so that a change cannot break a result unnoticed.",
+              "builds_on": []
+            },
+            {
+              "id": "simulation-studies",
+              "title": "Simulation studies of methods",
+              "why": "Test a method on data whose truth is known, and plan enough repetitions for a clear answer.",
+              "builds_on": [
+                "functions-and-tests"
+              ]
+            },
+            {
+              "id": "fast-and-parallel-code",
+              "title": "Fast and parallel code",
+              "why": "Finds the slow step first, and then uses vectors, several cores or C++, with random numbers that can be repeated.",
+              "builds_on": [
+                "functions-and-tests"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

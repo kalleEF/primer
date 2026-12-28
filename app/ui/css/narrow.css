@@ -184,22 +184,6 @@
     margin-top: 0.4rem;
   }
 
-  .area-topics,
-  .area-about,
-  .area h4 {
-    margin-left: 0;
-  }
-
-  .area-topics li {
-    grid-template-columns: 1.1rem minmax(0, 1fr);
-  }
-
-  .area-topics li > :last-child {
-    grid-column: 2;
-    justify-self: start;
-    margin-top: 0.4rem;
-  }
-
   .area > summary {
     grid-template-columns: 1rem minmax(0, 1fr);
   }
@@ -208,17 +192,18 @@
     grid-column: 2;
   }
 
-  .in-line .topic {
-    grid-template-columns: 1.9rem minmax(0, 1fr);
+  .place {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+
+  .place dd + dt,
+  .place > div + div > dt {
+    margin-top: 0.5rem;
   }
 
   .topic > * {
     max-width: 100%;
-  }
-
-  .in-line .topic .button {
-    grid-column: 2;
-    justify-self: start;
   }
 
   .remark {

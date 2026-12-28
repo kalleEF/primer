@@ -64,7 +64,7 @@ export async function visit(device = "computer", { site = SITE } = {}) {
   const page = await context.newPage();
   page.setDefaultTimeout(20_000);
 
-  /** Opens a page of Primer, such as `#/roadmap`. @param {string} [hash] */
+  /** Opens a page of Primer, such as `#/sheets`. @param {string} [hash] */
   const open = async (hash = "") => {
     await page.goto(address + hash);
     await page.waitForSelector("#page h1");

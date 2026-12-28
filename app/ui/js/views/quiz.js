@@ -942,7 +942,7 @@ class SessionView {
           { type: "button", id: "again", onclick: () => this.restart() },
           this.session.mode === "quiz" ? "Take the quiz again" : "Start a new refresher",
         ),
-        h("button.button.plain", { type: "button", onclick: () => go() }, "Back to the library"),
+        h("button.button.plain", { type: "button", onclick: () => go() }, "Back to the skill tree"),
       ),
     );
     this.report();
@@ -967,7 +967,7 @@ class SessionView {
           h(
             "p",
             {},
-            `The quiz is passed. After the R practice, the section of this primer on the cheat sheet “${view.title}” opens.`,
+            `The quiz is passed. After the R practice, the entry of this primer on the cheat sheet “${view.section.title}” opens.`,
           ),
         );
       }

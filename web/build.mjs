@@ -160,8 +160,8 @@ for (const id of readdirSync(PACKAGES).sort()) {
   listed.push({ id, card, content });
 }
 listed.sort((one, other) => one.card.title.toLowerCase().localeCompare(other.card.title.toLowerCase(), "en"));
-const areas = JSON.parse(readFileSync(join(PACKAGES, "areas.json"), "utf8"));
-write("library.json", JSON.stringify({ areas, packages: listed }));
+const tree = JSON.parse(readFileSync(join(PACKAGES, "tree.json"), "utf8"));
+write("library.json", JSON.stringify({ tree, packages: listed }));
 
 // R ------------------------------------------------------------------------------------------------
 

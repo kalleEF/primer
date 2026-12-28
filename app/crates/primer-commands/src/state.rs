@@ -3,7 +3,6 @@
 use crate::error::{Kind, Problem, Result};
 use jiff::{SignedDuration, Timestamp};
 use primer_core::Package;
-use primer_core::areas::Areas;
 use primer_core::library::{self, Card, Entry, Origin};
 use primer_core::practice::{Private, StepKind, Workbook};
 use primer_core::progress::{Event, EventKind, History, Record};
@@ -11,6 +10,7 @@ use primer_core::quiz::{Mode, Session};
 use primer_core::remarks::Remark;
 use primer_core::settings::Settings;
 use primer_core::storage::{self, DataFolder};
+use primer_core::tree::Tree;
 use primer_core::tutor::Conversation;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -52,8 +52,8 @@ pub struct AppState {
     private: Mutex<HashMap<String, Private>>,
     settings: RwLock<Settings>,
     library: RwLock<Vec<Entry>>,
-    /// Roadmap of the library. Packages without a topic are part of it.
-    areas: RwLock<Areas>,
+    /// Skill tree of the library. Packages without a place are part of it.
+    tree: RwLock<Tree>,
     record: Mutex<Record>,
     /// Prevents two changes of a session, a conversation or a workbook at the same time.
     changing: Mutex<()>,
@@ -74,7 +74,7 @@ impl AppState {
             private: Mutex::new(HashMap::new()),
             settings: RwLock::new(Settings::default()),
             library: RwLock::new(Vec::new()),
-            areas: RwLock::new(Areas::default()),
+            tree: RwLock::new(Tree::default()),
             changing: Mutex::new(()),
             running: Mutex::new(HashMap::new()),
             notices: Mutex::new(Vec::new()),
@@ -124,21 +124,21 @@ impl AppState {
         std::mem::take(&mut *self.notices.lock().unwrap_or_else(PoisonError::into_inner))
     }
 
-    /// Reads all packages and the roadmap from the disk again.
+    /// Reads all packages and the skill tree from the disk again.
     pub fn scan(&self) {
         let shelves = self.data.shelves();
-        let areas = Areas::load(&shelves.library.join("packages").join("areas.json"));
-        self.set_library(library::scan(&shelves), areas);
+        let tree = Tree::load(&shelves.library.join("packages").join("tree.json"));
+        self.set_library(library::scan(&shelves), tree);
     }
 
-    /// Takes over packages and roadmap.
-    pub fn set_library(&self, entries: Vec<Entry>, areas: Areas) {
-        let areas = areas.with_others(
+    /// Takes over packages and skill tree.
+    pub fn set_library(&self, entries: Vec<Entry>, tree: Tree) {
+        let tree = tree.with_others(
             entries
                 .iter()
                 .map(|entry| (entry.id.clone(), entry.title())),
         );
-        *self.areas.write().unwrap_or_else(PoisonError::into_inner) = areas;
+        *self.tree.write().unwrap_or_else(PoisonError::into_inner) = tree;
         *self.library.write().unwrap_or_else(PoisonError::into_inner) = entries;
     }
 
@@ -154,9 +154,9 @@ impl AppState {
         }
     }
 
-    /// Roadmap of all topics.
-    pub fn areas(&self) -> Areas {
-        self.areas
+    /// Skill tree with all primers.
+    pub fn tree(&self) -> Tree {
+        self.tree
             .read()
             .unwrap_or_else(PoisonError::into_inner)
             .clone()

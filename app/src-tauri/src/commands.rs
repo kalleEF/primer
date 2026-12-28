@@ -14,6 +14,7 @@ use crate::practice::{self, Practice};
 use crate::tutor::{self, Status};
 use primer_commands::commands::{self, Start};
 use primer_commands::practice::{Status as RStatus, StepResult, Update as RunUpdate};
+use primer_commands::tree::PlaceView;
 use primer_commands::views::{
     self, CompletionView, ConversationView, LibraryView, MessageView, PackageView, PracticeView,
     SessionView, SheetView, TaskView,
@@ -124,16 +125,22 @@ pub fn open_package(state: App<'_>, id: String) -> Result<PackageView> {
     commands::open_package(&state, &id)
 }
 
-/// Says how far a package is on the way to its section of the cheat sheet.
+/// Says how far a package is on the way to its entry on the cheat sheet, and what it opens.
 #[tauri::command]
 pub fn completion(state: App<'_>, id: String) -> Result<CompletionView> {
     commands::completion(&state, &id)
 }
 
-/// Returns the cheat sheet of an area.
+/// Returns the cheat sheet of a section.
 #[tauri::command]
-pub fn cheat_sheet(state: App<'_>, area: String) -> Result<SheetView> {
-    commands::cheat_sheet(&state, &area)
+pub fn cheat_sheet(state: App<'_>, section: String) -> Result<SheetView> {
+    commands::cheat_sheet(&state, &section)
+}
+
+/// Says where a primer stands in the skill tree, also if it has no package yet.
+#[tauri::command]
+pub fn place(state: App<'_>, id: String) -> Result<PlaceView> {
+    commands::place(&state, &id)
 }
 
 /// Marks a part as done or takes the mark back.

@@ -27,6 +27,8 @@ pub struct Settings {
     pub theme: Theme,
     /// Text size in per cent.
     pub text_size: u16,
+    /// Whether every released primer opens, also before its foundations are completed.
+    pub open_all: bool,
 }
 
 /// Appearance of the window.
@@ -51,6 +53,7 @@ impl Default for Settings {
             web_search: true,
             theme: Theme::System,
             text_size: 100,
+            open_all: false,
         }
     }
 }

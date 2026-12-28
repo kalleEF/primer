@@ -9,6 +9,7 @@ import {
   asProblem,
   IMPRESSUM,
   inBrowser,
+  isLocked,
   listen,
   notify,
   nowhere,
@@ -26,14 +27,14 @@ import { waitingRemarks } from "./remarks.js";
 import { markPage } from "./selection.js";
 import { connectTutor, drawContext, toggleTutor, tutorIsOpen } from "./tutor.js";
 import { aboutView } from "./views/about.js";
-import { libraryView } from "./views/library.js";
 import { documentView, evidenceView, overviewView, sendTheme, toyView } from "./views/package.js";
+import { plannedView } from "./views/planned.js";
 import { practiceView } from "./views/practice.js";
 import { quizView } from "./views/quiz.js";
 import { remarksView } from "./views/remarks.js";
-import { roadmapView } from "./views/roadmap.js";
 import { settingsView } from "./views/settings.js";
 import { sheetsView, sheetView } from "./views/sheets.js";
+import { startView } from "./views/start.js";
 
 /** @import * as T from "./types.js" */
 
@@ -98,6 +99,9 @@ function pageOfAddress() {
   return address(...parts.filter((entry) => entry !== undefined));
 }
 
+/** Whether nobody can open a primer yet. @param {T.Place} place */
+const isPlanned = ({ primer }) => primer.state === "planned" || primer.state === "preparing";
+
 async function show() {
   leave();
   openMenu(false);
@@ -111,11 +115,25 @@ async function show() {
   app.pressKey = null;
   app.scroll = null;
   try {
-    if (view === "package" && id) {
+    // The tree also knows primers without a package
+    const place = view === "package" && id ? await api.place(id) : null;
+    if (own !== current) return;
+    if (place && isPlanned(place)) {
+      app.package = null;
+      const sheet = newSheet();
+      page.replaceChildren(sheet);
+      await plannedView(sheet, place);
+    } else if (view === "package" && id) {
       if (app.package?.manifest.id !== id || part === undefined || part === "evidence") {
         const opened = await api.openPackage(id);
         if (own !== current) return;
         app.package = opened;
+      }
+      if (isLocked(openPackage()) && part !== undefined && part !== "evidence") {
+        // The overview says what has to be completed first
+        history.replaceState(null, "", address("package", id));
+        show();
+        return;
       }
       app.situation.part =
         part && part in PARTS ? /** @type {T.Part} */ (part) : part === "refresher" ? "quiz" : null;
@@ -126,12 +144,11 @@ async function show() {
       const sheet = newSheet();
       page.replaceChildren(sheet);
       if (view === "settings") settingsView(sheet);
-      else if (view === "roadmap") await roadmapView(sheet);
       else if (view === "remarks") await remarksView(sheet);
       else if (view === "sheets") await sheetsView(sheet);
       else if (view === "sheet" && id) await sheetView(sheet, id, part);
       else if (view === "about") aboutView(sheet, id);
-      else await libraryView(sheet);
+      else await startView(sheet, view === "tree" ? id : undefined);
     }
   } catch (error) {
     if (own !== current) return;
@@ -149,7 +166,13 @@ async function show() {
   history.scrollRestoration = "manual";
   document.title = titleOfPage();
   drawContents();
-  const target = app.package ? section : view === "sheet" ? part : view === "about" ? id : undefined;
+  const target = app.package
+    ? section
+    : view === "sheet"
+      ? part
+      : view === "about" || view === "tree"
+        ? id
+        : undefined;
   if (!target || (returns && hasPlace(onScreen))) returnTo(onScreen);
   page.focus({ preventScroll: true });
   if (!inBrowser()) {
@@ -213,6 +236,7 @@ function showPart(part, section) {
 function drawContents() {
   const { view, part } = readAddress();
   const open = app.package;
+  const locked = open !== null && isLocked(open);
 
   /**
    * @param {string} name
@@ -241,7 +265,7 @@ function drawContents() {
       extra.count ? h("span.time", {}, extra.count) : null,
     );
 
-  const brand = h("a.brand", { href: address(), "aria-label": "Primer, library" });
+  const brand = h("a.brand", { href: address(), "aria-label": "Primer, skill tree" });
   brand.innerHTML =
     '<svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M0 640 1024 560V760L0 840Z" fill="#ffe45e"/><path fill="currentColor" d="M620 208H484a184 184 0 0 0 0 368h52v256h84ZM560 208h244v80h-40v544h-84V288H560Z"/></svg><span>Primer</span>';
 
@@ -256,15 +280,20 @@ function drawContents() {
         "div.tabs",
         {},
         tab("Overview", address("package", id), part === undefined),
-        Object.entries(PARTS).map(([name, label]) => {
-          const key = /** @type {T.Part} */ (name);
-          return tab(label, address("package", id, name), part === name, {
-            done: done(key),
-            minutes: minutes[key],
-            optional: !plan.includes(key),
-          });
-        }),
-        tab("Refresher", address("package", id, "refresher"), part === "refresher"),
+        // The parts of a locked primer appear once its foundations are completed
+        locked
+          ? null
+          : [
+              Object.entries(PARTS).map(([name, label]) => {
+                const key = /** @type {T.Part} */ (name);
+                return tab(label, address("package", id, name), part === name, {
+                  done: done(key),
+                  minutes: minutes[key],
+                  optional: !plan.includes(key),
+                });
+              }),
+              tab("Refresher", address("package", id, "refresher"), part === "refresher"),
+            ].flat(),
         tab("Evidence", address("package", id, "evidence"), part === "evidence"),
       ),
       h(
@@ -308,8 +337,7 @@ function drawContents() {
   const end = h(
     "div.contents-end.tabs",
     {},
-    tab("Library", address(), !open && view === "library"),
-    tab("Roadmap", address("roadmap"), view === "roadmap"),
+    tab("Skill tree", address(), view === "tree"),
     tab("Cheat sheets", address("sheets"), view === "sheets" || view === "sheet"),
     tab("Remarks", address("remarks"), view === "remarks", { count: waitingRemarks() }),
     tab("Settings", address("settings"), view === "settings"),

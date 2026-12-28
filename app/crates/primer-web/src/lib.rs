@@ -15,10 +15,10 @@ use js_sys::{Function, Map, Uint8Array};
 use primer_commands::practice::{Bench, copy};
 use primer_commands::{AppState, Kind, Place, Problem};
 use primer_core::Package;
-use primer_core::areas::Areas;
 use primer_core::files;
 use primer_core::library::{Card, Entry};
 use primer_core::package::FileMap;
+use primer_core::tree::Tree;
 use r::{Browser, Machine};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -44,7 +44,7 @@ pub struct Primer {
 /// The packages of the site as its index lists them.
 #[derive(Deserialize)]
 struct Index {
-    areas: Areas,
+    tree: Tree,
     packages: Vec<Listed>,
 }
 
@@ -113,7 +113,7 @@ impl Primer {
         }
     }
 
-    /// Takes over the index of the site: the cards of all packages, and the roadmap.
+    /// Takes over the index of the site: the cards of all packages, and the skill tree.
     #[wasm_bindgen(js_name = setLibrary)]
     pub fn set_library(&self, index: &str) -> Result<(), JsValue> {
         let index: Index = serde_json::from_str(index)
@@ -123,7 +123,7 @@ impl Primer {
             .into_iter()
             .map(|listed| Entry::listed(listed.id, listed.card))
             .collect();
-        self.state.set_library(entries, index.areas);
+        self.state.set_library(entries, index.tree);
         Ok(())
     }
 

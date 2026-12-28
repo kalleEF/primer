@@ -2,7 +2,7 @@
 
 use crate::process;
 use primer_commands::commands::marking_name;
-use primer_commands::{AppState, Kind, Problem, Result};
+use primer_commands::{AppState, Kind, Problem, Result, views};
 use primer_core::Package;
 use primer_core::markdown::render_reply;
 use primer_core::package::Question;
@@ -260,8 +260,8 @@ async fn answer(
         program = locate(&settings) => program?,
     };
     let instructions = state.data.instructions(id);
-    storage::write_file(&instructions, tutor::instructions(package).as_bytes())
-        .map_err(Problem::from)?;
+    let text = tutor::instructions(package, &views::surroundings(state, id)?);
+    storage::write_file(&instructions, text.as_bytes()).map_err(Problem::from)?;
     let arguments = |session| {
         command::chat(
             program.abilities,

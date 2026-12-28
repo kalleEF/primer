@@ -9,6 +9,7 @@ import {
   copy,
   go,
   inBrowser,
+  isLocked,
   notify,
   openPackage,
   ORDER,
@@ -19,13 +20,15 @@ import {
   readableDate,
   scroller,
 } from "../app.js";
-import { conditions, openedNote } from "../completion.js";
+import { conditions, openedMessage, openedNote, PASS } from "../completion.js";
 import { fill, h, rendered } from "../dom.js";
 import { addNotes, connectCites } from "../evidence.js";
 import { codeBlock } from "../highlight.js";
 import { addEnlargers } from "../picture.js";
 import { duration, nextPart, planOf, PLANS, planWith, shortDuration } from "../plan.js";
+import { requestButton } from "../preparing.js";
 import { radioGroup } from "../radios.js";
+import { inWords, placeBlock, signedLink } from "../tree.js";
 
 /** @import * as T from "../types.js" */
 
@@ -37,6 +40,7 @@ export function overviewView(page) {
     page,
     h("h1", {}, manifest.title),
     h("p.lead", {}, manifest.subtitle),
+    placeBlock(view.place),
     h(
       "div.block-of-page",
       {},
@@ -47,7 +51,11 @@ export function overviewView(page) {
         manifest.goals.map((goal) => h("li", {}, goal.text)),
       ),
     ),
-    view.plan === null && view.parts.length === 0 ? chooser() : wayOn(),
+    isLocked(view)
+      ? foundations(view.place)
+      : view.plan === null && view.parts.length === 0
+        ? chooser()
+        : wayOn(),
     view.revisit.length > 0
       ? h(
           "section.block-of-page",
@@ -140,6 +148,36 @@ export function overviewView(page) {
   );
 }
 
+/** What the learner has to complete before this primer opens. @param {T.Place} place */
+function foundations({ primer, builds_on }) {
+  const missing = builds_on.filter((entry) => primer.waits_for.includes(entry.id));
+  return h(
+    "section.block-of-page",
+    { id: "locked" },
+    h("h2", {}, `Opens after ${inWords(missing.map((entry) => entry.title))}`),
+    h(
+      "p",
+      {},
+      `This primer uses what ${missing.length === 1 ? "that one explains" : "those explain"}. It opens when you have reached ${PASS} per cent in the quiz and have finished the R practice there.`,
+    ),
+    missing.map((entry) =>
+      h(
+        "div.foundation",
+        {},
+        h("h3", {}, h("a", { href: address("package", entry.id) }, entry.title)),
+        conditions(entry.id, entry.completion),
+      ),
+    ),
+    h(
+      "p.soft.after-list",
+      {},
+      "You know this already? Then the quiz and the practice are enough. You can also ",
+      h("a", { href: address("settings") }, "open all primers in the settings"),
+      ".",
+    ),
+  );
+}
+
 /** What comes next in the plan, and the way to another plan. */
 function wayOn() {
   const view = openPackage();
@@ -171,18 +209,18 @@ function wayOn() {
         "Refresh this concept",
       ),
       ...(rest.length > 0
-        ? [h("span.soft", {}, `You have finished your plan. Still open: ${inWords(rest)}.`), change]
+        ? [
+            h(
+              "span.soft",
+              {},
+              `You have finished your plan. Still open: ${inWords(rest.map(partInSentence))}.`,
+            ),
+            change,
+          ]
         : []),
     );
   }
   return place;
-}
-
-/** Names of parts as a list in a sentence. @param {T.Part[]} parts */
-function inWords(parts) {
-  const names = parts.map(partInSentence);
-  const last = names.pop();
-  return names.length > 0 ? `${names.join(", ")} and ${last}` : String(last);
 }
 
 /** The choice of what to work through. */
@@ -262,9 +300,8 @@ function chooser() {
   return section;
 }
 
-/** Way to the section on the cheat sheet. @param {string} id @param {T.CompletionView} view */
+/** Way to the entry on the cheat sheet. @param {string} id @param {T.CompletionView} view */
 function cheatSheet(id, view) {
-  if (!view.area) return null;
   return h(
     "section.block-of-page",
     { id: "cheat-sheet" },
@@ -272,32 +309,24 @@ function cheatSheet(id, view) {
     view.completion.complete
       ? openedNote(view, id)
       : [
-          h("p", {}, `The section of this primer on the sheet “${view.title}” opens with both of these:`),
+          h(
+            "p",
+            {},
+            `The entry of this primer on the sheet “${view.section.title}” opens with both of these:`,
+          ),
           conditions(id, view.completion),
         ],
   );
 }
 
 /** @param {T.PackageView["follow_ups"][number]} topic @param {string} from */
-function followUp(topic, from) {
-  const request = `Please create a Primer package on "${topic.title}". ${topic.why} It follows my package "${from}".`;
+function followUp({ title, why, primer }, from) {
+  const request = `Please create a Primer package on "${title}". ${why} It follows the package "${from}". Look for its place in the skill tree first.`;
   return h(
     "li.topic",
     {},
-    h("div", {}, h("strong", {}, topic.title), h("p.soft", {}, topic.why)),
-    topic.package
-      ? h("a", { href: address("package", topic.package) }, "Open the primer")
-      : inBrowser()
-        ? null
-        : h(
-            "button.button.small",
-            {
-              type: "button",
-              "aria-label": `Copy the request for ${topic.title}`,
-              onclick: () => copy(request, "Copied. Paste the request into a conversation with Claude."),
-            },
-            "Copy request",
-          ),
+    h("div", {}, primer ? signedLink(primer) : h("strong", {}, title), h("p.soft", {}, why)),
+    primer || inBrowser() ? null : requestButton(title, () => request),
   );
 }
 
@@ -445,10 +474,8 @@ export function endOfPart(part) {
 
 /** Tells the learner that the practice was the last condition for the cheat sheet. @param {string} id */
 async function tellCompletion(id) {
-  const { title, completion } = await api.completion(id);
-  if (completion.complete) {
-    notify(`This primer is completed. Its section on the cheat sheet “${title}” is open.`);
-  }
+  const view = await api.completion(id);
+  if (view.completion.complete) notify(openedMessage(view));
 }
 
 /** Time in which the figure of the toy example has to appear, in milliseconds. */

@@ -11,7 +11,7 @@ use primer_core::package::Package;
 use primer_core::practice::Workbook;
 use primer_core::quiz::{Answer, Confidence, Mode, Session};
 use primer_core::tutor::{
-    Author, Message, Situation, Work, instructions, message, resumed_message,
+    Author, Message, Situation, Surroundings, Work, instructions, message, resumed_message,
 };
 use serde::Deserialize;
 use std::collections::BTreeMap;
@@ -62,7 +62,10 @@ fn main() -> Result<(), Box<dyn Error>> {
             .map_err(|issues| format!("{name}: {}", issues[0]))?;
         let folder = Path::new(folder).join(name);
         fs::create_dir_all(&folder)?;
-        fs::write(folder.join("instructions.md"), instructions(&package))?;
+        fs::write(
+            folder.join("instructions.md"),
+            instructions(&package, &Surroundings::default()),
+        )?;
         for (number, scenario) in scenarios.iter().enumerate() {
             let file = folder.join(format!("{:02}.md", number + 1));
             fs::write(file, full_message(&package, scenario)?)?;

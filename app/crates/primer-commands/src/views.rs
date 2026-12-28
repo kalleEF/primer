@@ -3,32 +3,34 @@
 
 use crate::error::{Kind, Problem, Result};
 use crate::state::{AppState, Place};
-use primer_core::areas::Topic;
-use primer_core::library::{Entry, Origin, Upcoming, git};
+use crate::tree::{AreaView, Named, NextStep, Overview, PlaceView, TopicState, TopicView};
+use primer_core::library::{Origin, Upcoming, git};
 use primer_core::markdown::{Section, render_fragment, render_reply};
 use primer_core::package::{
     Basis, Claim, ClaimKind, Goal, Manifest, Part, ReadDepth, Release, Seal, SheetField, Source,
     SourceKind, Variable,
 };
 use primer_core::practice::{Block, Step, StepKind, Workbook};
-use primer_core::progress::{Completion, Event, History, SessionRecord};
+use primer_core::progress::{Completion, History, SessionRecord};
 use primer_core::quiz::{self, Mode, QuestionView, Recall, Session, Summary};
-use primer_core::tutor::{Author, Conversation, Message, WebUse};
+use primer_core::tutor::{Author, Conversation, Message, Surroundings, WebUse};
 use primer_core::{Issue, Package};
 use serde::Serialize;
 use std::collections::BTreeSet;
 use uuid::Uuid;
 
-/// Library with its packages and the roadmap.
+/// Library with its packages and the skill tree.
 #[derive(Debug, Clone, Serialize)]
 pub struct LibraryView {
     /// Whether the library was fetched from GitHub before.
     pub fetched: bool,
     /// All packages.
     pub packages: Vec<PackageCard>,
-    /// All topics by area, whether they have a package or not.
+    /// All primers by area and section, whether they have a package or not.
     pub areas: Vec<AreaView>,
-    /// Planned topics in the order in which they are meant to be prepared.
+    /// What the learner could do next.
+    pub steps: Vec<NextStep>,
+    /// Planned primers in the order in which they are meant to be prepared.
     pub next: Vec<String>,
     /// Number of unreadable lines in the record of learning events.
     pub damaged_events: usize,
@@ -67,70 +69,6 @@ pub struct PackageCard {
     pub upcoming: Option<Upcoming>,
 }
 
-/// Area of the roadmap.
-#[derive(Debug, Clone, Serialize)]
-pub struct AreaView {
-    /// Identifier.
-    pub id: String,
-    /// Name.
-    pub title: String,
-    /// What the area is about.
-    pub description: String,
-    /// Topics in order.
-    pub topics: Vec<TopicView>,
-}
-
-/// Whether the learner can work on a topic.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "snake_case")]
-pub enum TopicState {
-    /// There is no package yet.
-    Planned,
-    /// The package is not released yet.
-    Preparing,
-    /// The package is open for learning.
-    Open,
-}
-
-/// Topic of the roadmap.
-#[derive(Debug, Clone, Serialize)]
-pub struct TopicView {
-    /// Identifier of the package, also before it exists.
-    pub id: String,
-    /// Name.
-    pub title: String,
-    /// What the topic is for.
-    pub why: String,
-    /// Whether the area cannot do without it.
-    pub core: bool,
-    /// Whether the learner can work on it.
-    pub state: TopicState,
-    /// Whether the learner has begun.
-    pub started: bool,
-    /// What is done, and what is missing.
-    pub completion: Completion,
-}
-
-impl TopicView {
-    fn new(topic: &Topic, entries: &[Entry], events: &[Event]) -> Self {
-        let entry = entries.iter().find(|entry| entry.id == topic.id);
-        let history = History::of(events, &topic.id);
-        Self {
-            id: topic.id.clone(),
-            title: entry.map_or_else(|| topic.title.clone(), Entry::title),
-            why: topic.why.clone(),
-            core: topic.core,
-            state: match entry {
-                None => TopicState::Planned,
-                Some(entry) if entry.is_open() => TopicState::Open,
-                Some(_) => TopicState::Preparing,
-            },
-            started: history.last_activity.is_some(),
-            completion: history.completion(),
-        }
-    }
-}
-
 /// Creates the view of the library.
 pub fn library(state: &AppState) -> Result<LibraryView> {
     let (events, damaged_events) = state.events()?;
@@ -159,28 +97,36 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
             })
             .collect();
 
-        let roadmap = state.areas();
+        let tree = state.tree();
+        let overview = Overview::new(&tree, entries, &events, state.settings().open_all);
         LibraryView {
             fetched: state.place == Place::Browser || git::is_copy(&state.data.shelves().library),
             packages,
-            areas: roadmap
-                .areas
-                .iter()
-                .map(|area| AreaView {
-                    id: area.id.clone(),
-                    title: area.title.clone(),
-                    description: area.description.clone(),
-                    topics: area
-                        .topics
-                        .iter()
-                        .map(|topic| TopicView::new(topic, entries, &events))
-                        .collect(),
-                })
-                .collect(),
-            next: roadmap.next,
+            areas: overview.areas(),
+            steps: overview.next_steps(jiff::Timestamp::now()),
+            next: tree.next.clone(),
             damaged_events,
         }
     }))
+}
+
+/// Works with the skill tree and the state of each primer in it.
+fn with_overview<T>(state: &AppState, read: impl FnOnce(&Overview<'_>) -> T) -> Result<T> {
+    let (events, _) = state.events()?;
+    let tree = state.tree();
+    let open_all = state.settings().open_all;
+    Ok(state.with_library(|entries| read(&Overview::new(&tree, entries, &events, open_all))))
+}
+
+/// Place of a primer in the skill tree.
+pub fn place(state: &AppState, id: &str) -> Result<PlaceView> {
+    with_overview(state, |overview| overview.place(id))?
+        .ok_or_else(|| Problem::new(Kind::Input, "This primer does not exist."))
+}
+
+/// What the tutor hears about the place of a primer in the skill tree.
+pub fn surroundings(state: &AppState, id: &str) -> Result<Surroundings> {
+    with_overview(state, |overview| overview.surroundings(id))
 }
 
 /// Complete package.
@@ -196,6 +142,8 @@ pub struct PackageView {
     pub toy: ToyView,
     /// Topics that could follow.
     pub follow_ups: Vec<FollowUpView>,
+    /// Where the primer stands in the skill tree.
+    pub place: PlaceView,
     /// What is missing for the cheat sheet.
     pub completion: CompletionView,
     /// Checked statements.
@@ -225,8 +173,8 @@ pub struct FollowUpView {
     pub title: String,
     /// Why it is a useful next topic.
     pub why: String,
-    /// Package on this topic, if it is open for learning.
-    pub package: Option<String>,
+    /// The primer on it, if the skill tree has one with this name.
+    pub primer: Option<TopicView>,
 }
 
 /// Text as HTML.
@@ -352,7 +300,8 @@ pub fn package(state: &AppState, package: &Package) -> Result<PackageView> {
             address: state.place.address(id, "toy/index.html"),
             script: package.toy_script.clone(),
         },
-        follow_ups: state.with_library(|entries| follow_ups(package, entries)),
+        follow_ups: with_overview(state, |overview| follow_ups(package, overview))?,
+        place: place(state, id)?,
         completion: completion(state, package)?,
         claims: package.claims.iter().map(ClaimView::new).collect(),
         sources: package.sources.iter().map(SourceView::new).collect(),
@@ -385,66 +334,62 @@ fn revisit(state: &AppState, package: &Package) -> Result<Vec<quiz::Review>> {
     Ok(sections)
 }
 
-/// Topics that could follow a package, with the packages that exist already.
-fn follow_ups(package: &Package, entries: &[Entry]) -> Vec<FollowUpView> {
+/// Topics that could follow a package, with the primers that the skill tree has on them.
+fn follow_ups(package: &Package, overview: &Overview<'_>) -> Vec<FollowUpView> {
     let topics = package.manifest.follow_ups.iter();
     topics
         .map(|topic| FollowUpView {
             title: topic.title.clone(),
             why: topic.why.clone(),
-            package: entries
-                .iter()
-                .find(|entry| {
-                    entry.title().to_lowercase() == topic.title.to_lowercase() && entry.is_open()
-                })
-                .map(|entry| entry.id.clone()),
+            primer: overview.named(&topic.title),
         })
         .collect()
 }
 
-/// How far a package is, and where its section of the cheat sheet stands.
+/// How far a package is, on which cheat sheet it has its entry, and which primers it has opened.
 #[derive(Debug, Clone, Serialize)]
 pub struct CompletionView {
-    /// Identifier of the area.
-    pub area: String,
-    /// Name of the area.
-    pub title: String,
+    /// Section to which the cheat sheet belongs.
+    pub section: Named,
     /// What is done, and what is missing.
     pub completion: Completion,
+    /// Primers that build on this one and can be started now that it is completed.
+    pub opened: Vec<TopicView>,
 }
 
 /// Creates the view of the progress towards the cheat sheet.
 pub fn completion(state: &AppState, package: &Package) -> Result<CompletionView> {
     let id = &package.manifest.id;
-    let areas = state.areas();
-    let area = areas.area_of(id);
+    let (place, opened) = with_overview(state, |overview| {
+        (overview.place(id), overview.opened_by(id))
+    })?;
     Ok(CompletionView {
-        area: area.map(|area| area.id.clone()).unwrap_or_default(),
-        title: area.map(|area| area.title.clone()).unwrap_or_default(),
+        section: place
+            .map(|place| place.section)
+            .ok_or_else(|| Problem::new(Kind::Package, "This package is not in the library."))?,
         completion: state.history(id)?.completion(),
+        opened,
     })
 }
 
-/// Cheat sheet of an area. Only the sections of completed packages have content.
+/// Cheat sheet of a section. Only completed packages have an entry.
 #[derive(Debug, Clone, Serialize)]
 pub struct SheetView {
-    /// Identifier of the area.
+    /// Identifier of the section.
     pub id: String,
-    /// Name of the area.
+    /// Name of the section.
     pub title: String,
-    /// What the area is about.
-    pub description: String,
-    /// Sections of completed packages.
-    pub sections: Vec<SheetSection>,
-    /// Topics whose section is still closed.
+    /// The question of the section.
+    pub question: String,
+    /// Entries of completed packages.
+    pub entries: Vec<SheetEntry>,
+    /// Primers whose entry is still closed.
     pub closed: Vec<TopicView>,
-    /// Whether all core topics are completed, so that the methods can be compared.
-    pub comparison: bool,
 }
 
-/// Section of a cheat sheet. All texts are HTML, except the code.
+/// Entry on a cheat sheet. All texts are HTML, except the code.
 #[derive(Debug, Clone, Serialize)]
-pub struct SheetSection {
+pub struct SheetEntry {
     /// Identifier of the package.
     pub id: String,
     /// Title of the package.
@@ -471,43 +416,35 @@ pub struct SheetSection {
     pub paper: String,
     /// Full references to cite.
     pub references: Vec<SourceView>,
-    /// Statements that the section names.
+    /// Statements that the entry names.
     pub claims: Vec<ClaimView>,
     /// Sources of these statements.
     pub sources: Vec<SourceView>,
 }
 
-/// Creates the cheat sheet of an area.
-pub fn sheet(state: &AppState, area: &str) -> Result<SheetView> {
-    let areas = state.areas();
-    let area = areas
-        .area(area)
-        .ok_or_else(|| Problem::new(Kind::Input, "This area does not exist."))?;
-    let (events, _) = state.events()?;
-    let topics: Vec<TopicView> = state.with_library(|entries| {
-        area.topics
-            .iter()
-            .map(|topic| TopicView::new(topic, entries, &events))
-            .collect()
-    });
+/// Creates the cheat sheet of a section.
+pub fn sheet(state: &AppState, section: &str) -> Result<SheetView> {
+    let found = with_overview(state, |overview| {
+        let mut sections = overview.areas().into_iter().flat_map(|area| area.sections);
+        sections.find(|entry| entry.id == section)
+    })?;
+    let section =
+        found.ok_or_else(|| Problem::new(Kind::Input, "This cheat sheet does not exist."))?;
     let is_open = |topic: &TopicView| topic.state == TopicState::Open && topic.completion.complete;
-    let mut core = topics.iter().filter(|topic| topic.core).peekable();
-    let comparison = core.peek().is_some() && core.all(is_open);
-    let (open, closed): (Vec<_>, Vec<_>) = topics.into_iter().partition(is_open);
+    let (open, closed): (Vec<_>, Vec<_>) = section.primers.into_iter().partition(is_open);
     Ok(SheetView {
-        id: area.id.clone(),
-        title: area.title.clone(),
-        description: area.description.clone(),
-        sections: open
+        id: section.id,
+        title: section.title,
+        question: section.question,
+        entries: open
             .iter()
-            .map(|topic| Ok(section(&*state.package(&topic.id)?)))
+            .map(|topic| Ok(sheet_entry(&*state.package(&topic.id)?)))
             .collect::<Result<_>>()?,
         closed,
-        comparison,
     })
 }
 
-fn section(package: &Package) -> SheetSection {
+fn sheet_entry(package: &Package) -> SheetEntry {
     let sheet = &package.sheet;
     let named = sheet.summary().claims;
     let claims: Vec<&Claim> = named.iter().filter_map(|id| package.claim(id)).collect();
@@ -516,7 +453,7 @@ fn section(package: &Package) -> SheetSection {
         .flat_map(|claim| claim.support.iter().map(|support| support.source.as_str()))
         .collect();
     let source = |id: &str| package.source(id).map(SourceView::new);
-    SheetSection {
+    SheetEntry {
         id: package.manifest.id.clone(),
         title: package.manifest.title.clone(),
         version: package.manifest.version.clone(),

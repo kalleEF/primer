@@ -1,0 +1,305 @@
+// @ts-check
+/** The skill tree: areas, their sections, and the primers in them with lines from each to the next. */
+
+import { address } from "./app.js";
+import { h, symbol } from "./dom.js";
+
+/** @import * as T from "./types.js" */
+
+const SVG = "http://www.w3.org/2000/svg";
+
+/** Radius of a bend in a line, in pixels. */
+const BEND = 7;
+
+/** What the signs stand for, in the order of learning. @type {[Sign, string][]} */
+const SIGNS = [
+  ["completed", "Completed"],
+  ["started", "Started"],
+  ["open", "Ready"],
+  ["locked", "Opens after others"],
+  ["planned", "Planned"],
+];
+
+/** @typedef {"completed" | "started" | "open" | "locked" | "preparing" | "planned"} Sign */
+
+/** Where the learner stands with a primer. @param {T.Primer} primer @returns {Sign} */
+export function signOf(primer) {
+  if (primer.completion.complete) return "completed";
+  if (primer.state !== "open") return primer.state;
+  return primer.started ? "started" : "open";
+}
+
+/** Sign in front of the name of a primer. The text beside it says the same in words. @param {Sign} sign */
+export function drawSign(sign) {
+  const holder = h("span.sign", { class: sign, "aria-hidden": "true" });
+  if (sign === "locked") holder.append(symbol("lock"));
+  return holder;
+}
+
+/** The meaning of all signs in one line. */
+export function legend() {
+  return h(
+    "ul.legend",
+    { "aria-label": "Signs" },
+    SIGNS.map(([sign, meaning]) => h("li", {}, drawSign(sign), meaning)),
+  );
+}
+
+/** All primers of some areas by their identifier. @param {T.Area[]} areas */
+export function primersOf(areas) {
+  const primers = areas.flatMap((area) => area.sections.flatMap((section) => section.primers));
+  return new Map(primers.map((primer) => [primer.id, primer]));
+}
+
+/** Names as a list in a sentence. @param {string[]} names */
+export function inWords(names) {
+  const last = names[names.length - 1] ?? "";
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${last}` : last;
+}
+
+/**
+ * Area with its sections. It is open at once if there is something to learn in it.
+ *
+ * @param {T.Area} area
+ * @param {Map<string, T.Primer>} all All primers of the tree.
+ */
+export function areaBlock(area, all) {
+  const primers = area.sections.flatMap((section) => section.primers);
+  const ready = primers.some(isReleased);
+  return h(
+    "details.area",
+    { open: ready, id: `area-${area.id}` },
+    h("summary", {}, h("h2", {}, area.title), h("span.soft", {}, progress(primers))),
+    area.description ? h("p.area-about", {}, area.description) : null,
+    area.sections.map((section) => sectionBlock(section, all)),
+  );
+}
+
+/** Whether the learner can work on a primer, now or after its foundations. @param {T.Primer} primer */
+function isReleased(primer) {
+  return primer.state === "open" || primer.state === "locked";
+}
+
+/** How far the learner is, and what is still to come. @param {T.Primer[]} primers */
+function progress(primers) {
+  const released = primers.filter(isReleased);
+  const done = released.filter((primer) => primer.completion.complete).length;
+  const waiting = primers.length - released.length;
+  const parts = [
+    released.length > 0 ? `${done} of ${released.length} completed` : null,
+    waiting > 0 ? `${waiting} planned` : null,
+  ];
+  return parts.filter(Boolean).join(", ");
+}
+
+/** @param {T.Section} section @param {Map<string, T.Primer>} all */
+function sectionBlock(section, all) {
+  const lines = document.createElementNS(SVG, "svg");
+  lines.setAttribute("class", "lines");
+  lines.setAttribute("aria-hidden", "true");
+  const places = placesOf(section.primers);
+  const columns = Math.max(...[...places.values()].map(({ column }) => column + 1), 1);
+  const branches = h(
+    "div.branches",
+    {},
+    lines,
+    h(
+      "ul.primers",
+      { style: `--columns: ${Math.max(columns, 3)}`, "aria-label": section.title },
+      [...places].map(([primer, place]) => primerEntry(primer, place, all)),
+    ),
+  );
+  new ResizeObserver(() => drawLines(branches)).observe(branches);
+  return h(
+    "section.tree-section",
+    { id: `section-${section.id}`, "aria-labelledby": `title-${section.id}` },
+    h(
+      "div.tree-head",
+      {},
+      h("h3", { id: `title-${section.id}`, tabindex: -1 }, section.title),
+      section.primers.some(isReleased) ? h("a", { href: address("sheet", section.id) }, "Cheat sheet") : null,
+    ),
+    h("p.soft", {}, section.question),
+    branches,
+  );
+}
+
+/** Column and row of a primer, and the one from which its line comes. @typedef {{ column: number, row: number, parent: T.Primer | null }} Place */
+
+/**
+ * Gives each primer its place: one column for each step, and the first one that builds on a primer in the
+ * same row. The line comes from the first foundation in this section. The order is the one for reading.
+ *
+ * @param {T.Primer[]} primers
+ */
+function placesOf(primers) {
+  const parentOf = (/** @type {T.Primer} */ primer) =>
+    primer.builds_on
+      .map((id) => primers.find((other) => other.id === id))
+      .find((other) => other !== undefined) ?? null;
+  /** @type {Map<T.Primer, Place>} */
+  const places = new Map();
+  let row = -1;
+  /** @param {T.Primer | null} parent @param {number} column */
+  const branch = (parent, column) => {
+    primers
+      .filter((primer) => parentOf(primer) === parent && !places.has(primer))
+      .forEach((primer, index) => {
+        if (index > 0 || parent === null) row += 1;
+        places.set(primer, { column, row, parent });
+        branch(primer, column + 1);
+      });
+  };
+  branch(null, 0);
+  return places;
+}
+
+/**
+ * @param {T.Primer} primer
+ * @param {Place} place
+ * @param {Map<string, T.Primer>} all
+ */
+function primerEntry(primer, { column, row, parent }, all) {
+  const sign = signOf(primer);
+  // The line shows one foundation, and a locked primer names those that are missing
+  const others = primer.builds_on
+    .filter((id) => id !== parent?.id && !primer.waits_for.includes(id))
+    .flatMap((id) => all.get(id)?.title ?? []);
+  return h(
+    "li",
+    {
+      style: `--column: ${column}; --row: ${row}`,
+      "data-primer": primer.id,
+      "data-parent": parent?.id,
+    },
+    h(
+      "a.primer-card",
+      { href: address("package", primer.id), class: sign, title: primer.why || null },
+      drawSign(sign),
+      h(
+        "span",
+        {},
+        h("strong", {}, primer.title),
+        h("span.state-of-primer", {}, stateInWords(primer, all)),
+        others.length > 0
+          ? h("span.state-of-primer", {}, `${parent ? "Also builds" : "Builds"} on: ${inWords(others)}`)
+          : null,
+        parent ? h("span.unseen", {}, `Builds on ${parent.title}.`) : null,
+      ),
+    ),
+  );
+}
+
+/** @param {T.Primer} primer @param {Map<string, T.Primer>} all */
+function stateInWords(primer, all) {
+  switch (signOf(primer)) {
+    case "completed":
+      return "Completed";
+    case "started":
+      return "Started";
+    case "open":
+      return "Ready";
+    case "locked":
+      return `Opens after ${inWords(primer.waits_for.flatMap((id) => all.get(id)?.title ?? []))}`;
+    case "preparing":
+      return "In preparation";
+    default:
+      return "Planned";
+  }
+}
+
+/** Draws the lines of a section for its present size. @param {HTMLElement} box */
+function drawLines(box) {
+  const frame = box.getBoundingClientRect();
+  const cards = new Map(
+    [...box.querySelectorAll("li")].map((entry) => {
+      const { left, right, top, bottom } = /** @type {Element} */ (
+        entry.firstElementChild
+      ).getBoundingClientRect();
+      const place = {
+        left: left - frame.left,
+        right: right - frame.left,
+        bottom: bottom - frame.top,
+        middle: (top + bottom) / 2 - frame.top,
+      };
+      return [entry.dataset.primer, { entry, place }];
+    }),
+  );
+  const paths = [...cards.values()].flatMap(({ entry, place }) => {
+    const parent = cards.get(entry.dataset.parent);
+    if (!parent) return [];
+    const path = document.createElementNS(SVG, "path");
+    path.setAttribute("d", line(parent.place, place));
+    if (parent.entry.querySelector(".completed")) path.setAttribute("class", "done");
+    return path;
+  });
+  box.querySelector(".lines")?.replaceChildren(...paths);
+}
+
+/** Sides of a card within its section. @typedef {{ left: number, right: number, bottom: number, middle: number }} Sides */
+
+/** The line between two cards that stand side by side, or below each other on a narrow screen. @param {Sides} from @param {Sides} to */
+function line(from, to) {
+  const { middle: end, left } = to;
+  if (left <= from.right) {
+    const x = from.left + (left - from.left) / 2;
+    return `M${x} ${from.bottom}V${end - BEND}Q${x} ${end} ${x + BEND} ${end}H${left}`;
+  }
+  const { middle: start, right } = from;
+  if (Math.abs(end - start) < 2 * BEND) return `M${right} ${start}L${left} ${end}`;
+  const x = (right + left) / 2;
+  const bend = end > start ? BEND : -BEND;
+  return `M${right} ${start}H${x - BEND}Q${x} ${start} ${x} ${start + bend}V${end - bend}Q${x} ${end} ${x + BEND} ${end}H${left}`;
+}
+
+/** Name of a primer with its sign. @param {T.Primer} primer */
+export function signedLink(primer) {
+  return h(
+    "span.signed",
+    {},
+    drawSign(signOf(primer)),
+    h(
+      "span",
+      {},
+      h("a", { href: address("package", primer.id) }, primer.title),
+      primer.state === "planned" ? h("span.soft", {}, " planned") : null,
+    ),
+  );
+}
+
+/**
+ * Where a primer stands: its section, what it builds on, and what builds on it.
+ *
+ * @param {T.Place} place
+ */
+export function placeBlock({ area, section, builds_on, leads_to }) {
+  const row = (/** @type {string} */ name, /** @type {T.Primer[]} */ primers) =>
+    primers.length > 0
+      ? h(
+          "div",
+          {},
+          h("dt", {}, name),
+          h(
+            "dd",
+            {},
+            h(
+              "ul.neighbours",
+              {},
+              primers.map((primer) => h("li", {}, signedLink(primer))),
+            ),
+          ),
+        )
+      : null;
+  return h(
+    "dl.place",
+    { "aria-label": "Place in the skill tree" },
+    h(
+      "div",
+      {},
+      h("dt", {}, area.title),
+      h("dd", {}, h("a", { href: address("tree", section.id) }, section.title)),
+    ),
+    row("Builds on", builds_on),
+    row("Leads to", leads_to),
+  );
+}

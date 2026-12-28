@@ -1,7 +1,7 @@
 /* Cheat sheet: fields with their names on the left, like the entries of a dictionary. It also has to
    work on paper, because it is meant to lie beside the keyboard. */
 
-.cheat-sheet > :is(.comparison, .sheet-section, .closed-sections, .printed) {
+.cheat-sheet > :is(.comparison, .sheet-entry, .closed-entries, .printed) {
   max-width: none;
 }
 
@@ -9,12 +9,12 @@
   display: none;
 }
 
-.sheet-section {
+.sheet-entry {
   margin-top: 3rem;
   scroll-margin-top: 1.5rem;
 }
 
-.section-head {
+.entry-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -169,13 +169,13 @@
 
 /* What is still missing */
 
-.closed-sections {
+.closed-entries {
   display: grid;
   gap: 1rem;
   margin-top: 3.5rem;
 }
 
-.closed-sections > p {
+.closed-entries > p {
   max-width: 44rem;
   color: var(--ink-soft);
 }
@@ -195,7 +195,7 @@
   }
 }
 
-/* On paper: short fields side by side, so that each section fits on a page of its own. The size of the
+/* On paper: short fields side by side, so that each entry fits on a page of its own. The size of the
    letters follows from the limits of the package format. */
 
 @media print {
@@ -232,7 +232,7 @@
   #notice,
   #evidence,
   .skip,
-  .cheat-sheet :is(button, .actions, .closed-sections) {
+  .cheat-sheet :is(button, .actions, .closed-entries) {
     display: none !important;
   }
 
@@ -265,16 +265,16 @@
     font-size: 0.85rem;
   }
 
-  .cheat-sheet .sheet-section {
+  .cheat-sheet .sheet-entry {
     margin-top: 0.6rem;
   }
 
-  .cheat-sheet :is(.comparison, .sheet-section) + .sheet-section {
+  .cheat-sheet :is(.comparison, .sheet-entry) + .sheet-entry {
     margin-top: 0;
     break-before: page;
   }
 
-  .cheat-sheet .section-head {
+  .cheat-sheet .entry-head {
     padding-bottom: 0.3rem;
     break-after: avoid;
   }

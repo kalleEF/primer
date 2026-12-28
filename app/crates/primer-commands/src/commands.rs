@@ -2,6 +2,7 @@
 
 use crate::error::{Kind, Problem, Result};
 use crate::state::{AppState, Place};
+use crate::tree::PlaceView;
 use crate::views::{
     self, CompletionView, LibraryView, PackageView, PracticeView, SessionView, SheetView, TaskView,
 };
@@ -57,14 +58,19 @@ pub fn open_package(state: &AppState, id: &str) -> Result<PackageView> {
     views::package(state, &*state.package(id)?)
 }
 
-/// Says how far a package is on the way to its section of the cheat sheet.
+/// Says how far a package is on the way to its entry on the cheat sheet, and what it opens.
 pub fn completion(state: &AppState, id: &str) -> Result<CompletionView> {
     views::completion(state, &*state.package(id)?)
 }
 
-/// Returns the cheat sheet of an area.
-pub fn cheat_sheet(state: &AppState, area: &str) -> Result<SheetView> {
-    views::sheet(state, area)
+/// Returns the cheat sheet of a section.
+pub fn cheat_sheet(state: &AppState, section: &str) -> Result<SheetView> {
+    views::sheet(state, section)
+}
+
+/// Says where a primer stands in the skill tree, also if it has no package yet.
+pub fn place(state: &AppState, id: &str) -> Result<PlaceView> {
+    views::place(state, id)
 }
 
 /// Marks a part as done or takes the mark back.
@@ -474,7 +480,7 @@ mod tests {
             let id = package.manifest.id.clone();
             state.set_library(
                 vec![Listed::listed(id, card)],
-                primer_core::areas::Areas::default(),
+                primer_core::tree::Tree::default(),
             );
             state.add_content(package);
             Self {
@@ -591,7 +597,7 @@ mod tests {
         let card = listed.expect("the example can be read");
         device.state.set_library(
             vec![Listed::listed(ID.to_owned(), card)],
-            primer_core::areas::Areas::default(),
+            primer_core::tree::Tree::default(),
         );
         assert_eq!(library(&device.state).expect("listed").packages.len(), 1);
         let problem = open_package(&device.state, ID).expect_err("not there yet");

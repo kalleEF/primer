@@ -1,8 +1,9 @@
 // @ts-check
-/** What completes a primer, and where its section of the cheat sheet stands. */
+/** What completes a primer, and what this opens: its entry on the cheat sheet, and the primers behind it. */
 
 import { address } from "./app.js";
 import { h } from "./dom.js";
+import { inWords } from "./tree.js";
 
 /** @import * as T from "./types.js" */
 
@@ -12,11 +13,6 @@ export const PASS = 75;
 /** A share in per cent, rounded down, so that 74.9 never looks like a pass. @param {number} share */
 export function percent(share) {
   return Math.floor(share * 100 + 1e-6);
-}
-
-/** Address of a section on the cheat sheet of its area. @param {T.CompletionView} view @param {string} id */
-export function sheetAddress(view, id) {
-  return address("sheet", view.area, id);
 }
 
 /**
@@ -47,13 +43,36 @@ export function conditions(id, completion) {
   );
 }
 
-/** Link to the section of a completed primer. @param {T.CompletionView} view @param {string} id */
-export function openedNote(view, id) {
+/** What a completed primer has opened. @param {T.CompletionView} view @param {string} id */
+export function openedNote({ section, opened }, id) {
   return h(
-    "p",
+    "div.opened",
     {},
-    "This primer is completed, and its section on the cheat sheet is open: ",
-    h("a", { href: sheetAddress(view, id) }, view.title),
-    ".",
+    h(
+      "p",
+      {},
+      "This primer is completed, and its entry on the cheat sheet is open: ",
+      h("a", { href: address("sheet", section.id, id) }, section.title),
+      ".",
+    ),
+    opened.length > 0
+      ? h(
+          "p",
+          {},
+          "In the skill tree, it leads to ",
+          opened.flatMap((primer, index) => [
+            index === 0 ? "" : index === opened.length - 1 ? " and " : ", ",
+            h("a", { href: address("package", primer.id) }, primer.title),
+          ]),
+          ".",
+        )
+      : null,
   );
+}
+
+/** The same in one sentence, for a message at the edge of the window. @param {T.CompletionView} view */
+export function openedMessage({ section, opened }) {
+  const next =
+    opened.length > 0 ? ` You can go on with ${inWords(opened.map((primer) => primer.title))}.` : "";
+  return `This primer is completed. Its entry on the cheat sheet “${section.title}” is open.${next}`;
 }

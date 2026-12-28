@@ -14,7 +14,7 @@
  *
  * @typedef {{
  *   repository: string, claude_path: string, r_path: string, model: string, web_search: boolean,
- *   theme: "system" | "light" | "dark", text_size: number
+ *   theme: "system" | "light" | "dark", text_size: number, open_all: boolean
  * }} Settings
  * @typedef {{
  *   settings: Settings, version: string, place: "program" | "browser", data_folder: string
@@ -40,14 +40,20 @@
  * @typedef {{
  *   best_quiz: number | null, quiz: boolean, practice: boolean, complete: boolean
  * }} Completion
- * @typedef {{ area: string, title: string, completion: Completion }} CompletionView
+ * @typedef {{ id: string, title: string }} Named
  * @typedef {{
- *   id: string, title: string, why: string, core: boolean,
- *   state: "planned" | "preparing" | "open", started: boolean, completion: Completion
- * }} Topic
- * @typedef {{ id: string, title: string, description: string, topics: Topic[] }} Area
+ *   id: string, title: string, why: string, state: "planned" | "preparing" | "locked" | "open",
+ *   started: boolean, completion: Completion, builds_on: string[], waits_for: string[]
+ * }} Primer
+ * @typedef {{ section: Named, completion: Completion, opened: Primer[] }} CompletionView
+ * @typedef {{ id: string, title: string, question: string, primers: Primer[] }} Section
+ * @typedef {{ id: string, title: string, description: string, sections: Section[] }} Area
  * @typedef {{
- *   fetched: boolean, packages: PackageCard[], areas: Area[], next: string[],
+ *   area: Named, section: Named, primer: Primer, builds_on: Primer[], leads_to: Primer[]
+ * }} Place
+ * @typedef {{ id: string, kind: "continue" | "start" | "refresh" }} NextStep
+ * @typedef {{
+ *   fetched: boolean, packages: PackageCard[], areas: Area[], steps: NextStep[], next: string[],
  *   damaged_events: number
  * }} Library
  *
@@ -74,10 +80,9 @@
  *   id: string, title: string, version: string, question: string, needs: string, gives: string,
  *   alternative: string, formula: string, code: string, reading: string, mistakes: string,
  *   paper: string, references: Source[]
- * } & Material} SheetSection
+ * } & Material} SheetEntry
  * @typedef {{
- *   id: string, title: string, description: string, sections: SheetSection[], closed: Topic[],
- *   comparison: boolean
+ *   id: string, title: string, question: string, entries: SheetEntry[], closed: Primer[]
  * }} Sheet
  * @typedef {{
  *   file: string, title: string, source: string, licence: string, rows: number,
@@ -86,8 +91,8 @@
  * @typedef {{
  *   manifest: Manifest, explainer: DocumentView, case: DocumentView,
  *   toy: { address: string, script: string }, claims: Claim[], sources: Source[],
- *   follow_ups: { title: string, why: string, package: string | null }[],
- *   completion: CompletionView, data: DataFile[], open_points: string[], released: string, parts: Part[],
+ *   follow_ups: { title: string, why: string, primer: Primer | null }[],
+ *   place: Place, completion: CompletionView, data: DataFile[], open_points: string[], released: string, parts: Part[],
  *   plan: Part[] | null, sessions: SessionRecord[], revisit: Review[]
  * }} PackageView
  *

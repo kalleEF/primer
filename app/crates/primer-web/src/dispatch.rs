@@ -58,7 +58,10 @@ pub async fn run(
         "library" => json(&commands::library(state)?),
         "open_package" => with!(arguments, id: String => commands::open_package(state, &id)),
         "completion" => with!(arguments, id: String => commands::completion(state, &id)),
-        "cheat_sheet" => with!(arguments, area: String => commands::cheat_sheet(state, &area)),
+        "cheat_sheet" => {
+            with!(arguments, section: String => commands::cheat_sheet(state, &section))
+        }
+        "place" => with!(arguments, id: String => commands::place(state, &id)),
         "mark_part" => with!(arguments, id: String, part: Part, done: bool =>
             commands::mark_part(state, &id, part, done)),
         "choose_plan" => with!(arguments, id: String, parts: BTreeSet<Part> =>

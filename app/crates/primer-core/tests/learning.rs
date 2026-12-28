@@ -8,7 +8,9 @@ use primer_core::progress::{self, Event, EventKind, History};
 use primer_core::quiz::{
     self, Answer, AnswerError, Confidence, CriterionResult, Marker, Marking, Mode, Session, Verdict,
 };
-use primer_core::tutor::{self, AttachedStep, Situation, Work, instructions, message};
+use primer_core::tutor::{
+    self, AttachedStep, Neighbour, Situation, Surroundings, Work, instructions, message,
+};
 use std::path::Path;
 use uuid::Uuid;
 
@@ -77,7 +79,7 @@ fn the_quiz_contains_the_core_questions_in_order() {
 fn the_key_of_an_open_question_is_never_shown() {
     let package = package();
     let session = start(&package);
-    let teaching = instructions(&package);
+    let teaching = instructions(&package, &Surroundings::default());
     for item in &session.items {
         let question = package.question(&item.question).expect("known question");
         let view =
@@ -519,9 +521,44 @@ fn an_answer_becomes_an_event() {
 }
 
 #[test]
+fn the_tutor_knows_what_comes_before_and_after() {
+    let neighbour = |id: &str, released| Neighbour {
+        id: id.to_owned(),
+        title: id.to_uppercase(),
+        why: format!("Why {id}."),
+        released,
+    };
+    let place = Surroundings {
+        section: "Averages".to_owned(),
+        question: "What is a typical value?".to_owned(),
+        before: vec![neighbour("sum", true), neighbour("count", false)],
+        after: vec![neighbour("variance", true)],
+    };
+    let text = instructions(&package(), &place);
+    let expected = "\
+## Place in the skill tree
+
+The package belongs to the section \"Averages\": What is a typical value?
+
+It builds on:
+
+- [SUM](primer:sum): Why sum.
+- COUNT (planned, the learner cannot open it yet): Why count.
+
+What builds on it:
+
+- [VARIANCE](primer:variance): Why variance.
+";
+    assert!(text.contains(expected), "{text}");
+    // Without a place, only the rules mention the tree
+    let alone = instructions(&package(), &Surroundings::default());
+    assert!(!alone.contains("## Place in the skill tree"));
+}
+
+#[test]
 fn the_teaching_material_is_complete() {
     let package = package();
-    let text = instructions(&package);
+    let text = instructions(&package, &Surroundings::default());
     for part in [
         "You are the tutor for one Primer package",
         "# Package: Arithmetic mean",

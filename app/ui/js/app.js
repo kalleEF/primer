@@ -144,15 +144,18 @@ export function address(...parts) {
 
 /**
  * Splits the address on screen, such as `#/package/concentration-index/explainer/binary`. The section
- * `new` belongs to the refresher and starts another one. `#/sheet/health-inequality/concentration-index`
- * leads to a section of a cheat sheet.
+ * `new` belongs to the refresher and starts another one. `#/tree/measuring-health-inequalities` leads to a
+ * section of the skill tree, and `#/sheet/measuring-health-inequalities/concentration-index` to an entry of
+ * its cheat sheet.
  */
 export function readAddress() {
-  const [view = "library", id, part, section] = location.hash
+  const [name = "tree", id, part, section] = location.hash
     .replace(/^#\/?/, "")
     .split("/")
     .filter(Boolean)
     .map(decodeURIComponent);
+  // Earlier versions had pages of their own for the library and the roadmap
+  const view = name === "library" || name === "roadmap" ? "tree" : name;
   return { view, id, part, section };
 }
 
@@ -164,6 +167,9 @@ export function readAddress() {
 export function go(...parts) {
   location.hash = address(...parts);
 }
+
+/** Whether a primer waits for its foundations. Its overview can be read all the same. @param {T.PackageView} open */
+export const isLocked = (open) => open.place.primer.state === "locked";
 
 /** The open package. Views of a package are only drawn while there is one. */
 export function openPackage() {

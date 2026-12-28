@@ -85,6 +85,7 @@ const SHAPES = {
   wrong: '<circle cx="12" cy="12" r="10"/><path d="m8.5 8.5 7 7m0-7-7 7"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/>',
+  lock: '<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
 };
 
 /**

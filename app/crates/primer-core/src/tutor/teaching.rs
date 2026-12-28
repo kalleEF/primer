@@ -58,9 +58,35 @@ pub struct Work<'a> {
     pub practice: Option<&'a Workbook>,
 }
 
-/// Writes the instructions for the tutor: rules, package data, texts, statements, sources and
-/// questions. The answer key is left out.
-pub fn instructions(package: &Package) -> String {
+/// Where a package stands in the skill tree, so that the tutor can point to what comes before and after.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Surroundings {
+    /// Name of the section. Without a name, the tutor hears nothing about the tree.
+    pub section: String,
+    /// The question of the section.
+    pub question: String,
+    /// Primers on which the package builds.
+    pub before: Vec<Neighbour>,
+    /// Primers that build on it.
+    pub after: Vec<Neighbour>,
+}
+
+/// Primer beside a package in the skill tree.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Neighbour {
+    /// Identifier.
+    pub id: String,
+    /// Name.
+    pub title: String,
+    /// What it is for.
+    pub why: String,
+    /// Whether it is released, so that the learner can open it.
+    pub released: bool,
+}
+
+/// Writes the instructions for the tutor: rules, package data, place in the skill tree, texts,
+/// statements, sources and questions. The answer key is left out.
+pub fn instructions(package: &Package, surroundings: &Surroundings) -> String {
     let manifest = &package.manifest;
     let mut out = String::from(RULES);
     let _ = write!(
@@ -81,6 +107,7 @@ pub fn instructions(package: &Package) -> String {
     for topic in &manifest.follow_ups {
         let _ = writeln!(out, "- {}: {}", topic.title, topic.why);
     }
+    write_surroundings(&mut out, surroundings);
 
     section(&mut out, "Part 1: explainer", &package.explainer);
     let _ = write!(
@@ -139,6 +166,42 @@ pub fn instructions(package: &Package) -> String {
     }
     section(&mut out, "Briefing for this package", &package.tutor);
     out
+}
+
+fn write_surroundings(out: &mut String, place: &Surroundings) {
+    if place.section.is_empty() {
+        return;
+    }
+    let _ = write!(
+        out,
+        "\n## Place in the skill tree\n\nThe package belongs to the section \"{}\": {}\n",
+        place.section, place.question
+    );
+    for (heading, primers) in [
+        ("It builds on", &place.before),
+        ("What builds on it", &place.after),
+    ] {
+        if primers.is_empty() {
+            continue;
+        }
+        let _ = write!(out, "\n{heading}:\n\n");
+        for Neighbour {
+            id,
+            title,
+            why,
+            released,
+        } in primers
+        {
+            let _ = if *released {
+                writeln!(out, "- [{title}](primer:{id}): {why}")
+            } else {
+                writeln!(
+                    out,
+                    "- {title} (planned, the learner cannot open it yet): {why}"
+                )
+            };
+        }
+    }
 }
 
 /// Writes the R practice: document, data, hints. The solutions are left out.

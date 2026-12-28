@@ -25,8 +25,8 @@ export function settingsView(page) {
   };
 
   const sections = inBrowser()
-    ? [appearance(save), yourData(), about()]
-    : [tutor(save), ownR(save), library(save), appearance(save), yourData(), about()];
+    ? [skillTree(save), appearance(save), yourData(), about()]
+    : [tutor(save), ownR(save), library(save), skillTree(save), appearance(save), yourData(), about()];
   fill(page, h("h1", {}, "Settings"), problem, h("div.settings", {}, sections));
 }
 
@@ -152,6 +152,28 @@ function library(save) {
       "repository",
       "Primer fetches new packages from here each time it starts.",
     ),
+  );
+}
+
+/** @param {Save} save */
+function skillTree(save) {
+  return h(
+    "section",
+    {},
+    h("h2", {}, "Skill tree"),
+    h(
+      "label.switch",
+      {},
+      h("input", {
+        type: "checkbox",
+        id: "open-all",
+        checked: app.start.settings.open_all,
+        onchange: (/** @type {Event} */ event) =>
+          save({ open_all: /** @type {HTMLInputElement} */ (event.target).checked }),
+      }),
+      "Open all primers, also those whose foundations I have not completed.",
+    ),
+    h("p.soft", {}, "This is for people who know the foundations already, or who check primers."),
   );
 }
 

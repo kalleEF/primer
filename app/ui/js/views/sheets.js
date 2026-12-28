@@ -1,5 +1,5 @@
 // @ts-check
-/** Cheat sheets: one page for each area, with a section for each completed primer. */
+/** Cheat sheets: one page for each section of the skill tree, with an entry for each completed primer. */
 
 import { api } from "../api.js";
 import { address, copy, readableDate } from "../app.js";
@@ -13,62 +13,73 @@ import { colour } from "../highlight.js";
 /** The list of all sheets. @param {HTMLElement} page */
 export async function sheetsView(page) {
   const { areas } = await api.library();
-  const known = areas.filter((area) => area.topics.some((topic) => topic.state === "open"));
+  const known = areas.flatMap((area) =>
+    area.sections
+      .filter((section) => section.primers.some(isReleased))
+      .map((section) => sheetEntry(section, area.title)),
+  );
   fill(
     page,
     h("h1", {}, "Cheat sheets"),
     h(
       "p.lead",
       {},
-      `Each area has one sheet for looking things up. A primer opens its section when you reach ${PASS} per cent in the quiz and finish the R practice.`,
+      `Each section of the skill tree has one sheet for looking things up. A primer opens its entry when you reach ${PASS} per cent in the quiz and finish the R practice.`,
     ),
     known.length > 0
-      ? h("ul.packages.block-of-page", {}, known.map(sheetEntry))
-      : h("p.block-of-page", {}, "There are no packages yet. Look for new packages in the library."),
+      ? h("ul.packages.block-of-page", {}, known)
+      : h(
+          "p.block-of-page",
+          {},
+          "There are no packages yet. Look for new ones on the page of the skill tree.",
+        ),
   );
 }
 
-/** @param {T.Area} area */
-function sheetEntry(area) {
-  const ready = area.topics.filter((topic) => topic.state === "open");
-  const open = ready.filter((topic) => topic.completion.complete);
-  const closed = ready.filter((topic) => !topic.completion.complete);
+/** Whether a primer can have an entry, now or later. @param {T.Primer} primer */
+const isReleased = (primer) => primer.state === "open" || primer.state === "locked";
+
+/** @param {T.Section} section @param {string} area */
+function sheetEntry(section, area) {
+  const ready = section.primers.filter(isReleased);
+  const open = ready.filter((primer) => primer.completion.complete);
+  const closed = ready.filter((primer) => !primer.completion.complete);
   return h(
     "li.package",
-    { "data-area": area.id },
+    { "data-section": section.id },
     h(
       "div",
       {},
-      h("h2", {}, h("a", { href: address("sheet", area.id) }, area.title)),
-      h("p.subtitle", {}, area.description),
+      h("h2", {}, h("a", { href: address("sheet", section.id) }, section.title)),
+      h("p.subtitle", {}, `${area}. ${section.question}`),
       open.length > 0
         ? h(
             "p.facts",
             {},
             "Open: ",
-            open.flatMap((topic, index) => [
+            open.flatMap((primer, index) => [
               index > 0 ? ", " : "",
-              h("a", { href: address("sheet", area.id, topic.id) }, topic.title),
+              h("a", { href: address("sheet", section.id, primer.id) }, primer.title),
             ]),
           )
         : null,
       closed.length > 0
-        ? h("p.facts", {}, `Still closed: ${closed.map((topic) => topic.title).join(", ")}`)
+        ? h("p.facts", {}, `Still closed: ${closed.map((primer) => primer.title).join(", ")}`)
         : null,
     ),
   );
 }
 
 /**
- * The sheet of an area.
+ * The sheet of a section.
  *
  * @param {HTMLElement} page
  * @param {string} id
- * @param {string | undefined} topic Section to go to.
+ * @param {string | undefined} primer Entry to go to.
  */
-export async function sheetView(page, id, topic) {
+export async function sheetView(page, id, primer) {
   const sheet = await api.cheatSheet(id);
-  const { sections } = sheet;
+  const { entries } = sheet;
   page.classList.add("cheat-sheet");
   fill(
     page,
@@ -76,27 +87,27 @@ export async function sheetView(page, id, topic) {
       "div.page-head",
       {},
       h("h1", {}, sheet.title),
-      sections.length > 0
+      entries.length > 0
         ? h("button.button", { type: "button", onclick: () => print() }, "Print or save as PDF")
         : null,
     ),
-    h("p.lead", {}, sheet.description),
+    h("p.lead", {}, sheet.question),
     h("p.printed", {}, printedNote(sheet)),
-    sheet.comparison ? comparison(sections) : null,
-    sections.map(section),
+    entries.length > 1 ? comparison(entries) : null,
+    entries.map(entryOf),
     stillClosed(sheet),
   );
-  if (topic) document.getElementById(`sheet-${topic}`)?.scrollIntoView({ block: "start" });
+  if (primer) document.getElementById(`sheet-${primer}`)?.scrollIntoView({ block: "start" });
 }
 
 /** Origin of a printed sheet. @param {T.Sheet} sheet */
 function printedNote(sheet) {
-  const versions = sheet.sections.map((entry) => `${entry.title} ${entry.version}`).join(", ");
+  const versions = sheet.entries.map((entry) => `${entry.title} ${entry.version}`).join(", ");
   return `Cheat sheet from Primer, printed on ${readableDate(new Date().toISOString())}. Primers: ${versions}.`;
 }
 
-/** All methods of the area side by side. @param {T.SheetSection[]} sections */
-function comparison(sections) {
+/** All completed primers of the section side by side. @param {T.SheetEntry[]} entries */
+function comparison(entries) {
   return h(
     "section.comparison",
     {},
@@ -119,7 +130,7 @@ function comparison(sections) {
         h(
           "tbody",
           {},
-          sections.map((entry) =>
+          entries.map((entry) =>
             h(
               "tr",
               {},
@@ -135,8 +146,8 @@ function comparison(sections) {
   );
 }
 
-/** Section of a completed primer. @param {T.SheetSection} entry */
-function section(entry) {
+/** Entry of a completed primer. @param {T.SheetEntry} entry */
+function entryOf(entry) {
   const paper = rendered("div", entry.paper);
   const cited = entry.references.map((source) => source.reference);
   /** @type {[string, string, (HTMLElement | null)[]][]} Name for the styles, title, content */
@@ -171,10 +182,10 @@ function section(entry) {
     ["references", "References", [h("ul.cited", {}, entry.references.map(citation))]],
   ];
   return h(
-    "article.sheet-section",
+    "article.sheet-entry",
     { id: `sheet-${entry.id}` },
     h(
-      "div.section-head",
+      "div.entry-head",
       {},
       h("h2", {}, entry.title),
       h(
@@ -221,37 +232,31 @@ function copyButton(label, text, confirmation) {
 /** What is not on the sheet yet, and what opens it. @param {T.Sheet} sheet */
 function stillClosed(sheet) {
   const { closed } = sheet;
-  const ready = closed.filter((topic) => topic.state === "open");
-  const core = closed.filter((topic) => topic.core);
+  const ready = closed.filter(isReleased);
   if (closed.length === 0) return null;
   return h(
-    "section.closed-sections",
+    "section.closed-entries",
     {},
-    h("h2", {}, sheet.sections.length > 0 ? "Still closed" : "Nothing is open yet"),
+    h("h2", {}, sheet.entries.length > 0 ? "Still closed" : "Nothing is open yet"),
     ready.length > 0
       ? h(
           "ul.packages",
           {},
-          ready.map((topic) =>
-            h("li.closed", {}, h("h3", {}, topic.title), conditions(topic.id, topic.completion)),
+          ready.map((primer) =>
+            h("li.closed", {}, h("h3", {}, primer.title), conditions(primer.id, primer.completion)),
           ),
         )
       : null,
-    !sheet.comparison && core.length > 0
-      ? h(
-          "p",
-          {},
-          "The table “Which method for which question” opens when all core topics of this area are completed. ",
-          `Missing: ${core.map((topic) => topic.title).join(", ")}.`,
-        )
+    sheet.entries.length < 2 && ready.length > 1
+      ? h("p", {}, "The table “Which method for which question” appears with the second completed primer.")
       : null,
     ready.length < closed.length
       ? h(
           "p",
           {},
           "The ",
-          h("a", { href: address("roadmap") }, "roadmap"),
-          " shows what else belongs to this area.",
+          h("a", { href: address("tree", sheet.id) }, "skill tree"),
+          " shows what else belongs to this section.",
         )
       : null,
   );

@@ -5,7 +5,6 @@
 //! date, collecting remarks, and talking to the tutor. The Windows program and the web app connect these
 //! parts to the screen.
 
-pub mod areas;
 pub mod files;
 pub mod library;
 pub mod markdown;
@@ -17,6 +16,7 @@ pub mod remarks;
 pub mod settings;
 pub mod storage;
 pub mod transfer;
+pub mod tree;
 pub mod tutor;
 
 pub use package::{Issue, IssueCode, Package};

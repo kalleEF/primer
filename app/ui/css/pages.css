@@ -1,4 +1,4 @@
-/* Library, roadmap, overview, evidence list and settings */
+/* First page with the skill tree, overview, evidence list and settings */
 
 .page-head {
   display: flex;
@@ -18,7 +18,7 @@
   margin-bottom: 0.9rem;
 }
 
-/* Library */
+/* First page */
 
 .introduction {
   margin-bottom: 2.5rem;
@@ -35,28 +35,6 @@
   padding: 1rem 1.1rem;
   border-left: 4px solid var(--pen);
   background: var(--pen-soft);
-}
-
-.packages-of-area {
-  max-width: none !important;
-}
-
-.packages-of-area + .packages-of-area {
-  margin-top: 3rem;
-}
-
-.area-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  margin-bottom: 0.6rem;
-}
-
-.area-head h2 {
-  color: var(--ink-soft);
-  font: 600 1.1rem/1.4 var(--interface);
 }
 
 .packages {
@@ -140,20 +118,6 @@
   border-left: 3px solid var(--rule);
 }
 
-.upcoming {
-  max-width: 41rem;
-  margin-top: 0.75rem;
-}
-
-.upcoming > summary {
-  color: var(--ink-soft);
-  cursor: pointer;
-}
-
-.upcoming > .actions {
-  margin-top: 0.9rem;
-}
-
 .topics {
   display: grid;
   gap: 1.1rem;
@@ -161,10 +125,6 @@
 
 .after-list {
   margin-top: 1.2rem;
-}
-
-.before-list {
-  margin: -0.4rem 0 1.2rem;
 }
 
 .topic {
@@ -178,25 +138,88 @@
   font: 600 1.1rem/1.4 var(--reading);
 }
 
-/* Roadmap */
+/* Skill tree: areas that open, sections, and cards with lines between them */
 
-.in-line {
-  counter-reset: topic;
+.next-steps {
+  max-width: none !important;
+  margin-bottom: 3rem;
 }
 
-.in-line .topic {
-  grid-template-columns: 1.9rem minmax(0, 1fr) auto;
-  counter-increment: topic;
+.next-steps h2 {
+  margin-bottom: 0.9rem;
 }
 
-.in-line .topic::before {
-  content: counter(topic) ".";
+.next-steps .package {
+  align-items: center;
+  padding: 0.9rem 0;
+}
+
+.next-steps .title {
+  font-size: 1.25rem;
+}
+
+.tree {
+  max-width: none !important;
+}
+
+.tree > .soft {
+  max-width: 41rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 1rem 0 1.4rem;
   color: var(--ink-soft);
-  font-weight: 600;
+  font-size: 0.92rem;
 }
 
-.areas {
-  max-width: 52rem !important;
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sign {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--pen);
+  border-radius: 50%;
+}
+
+.sign.completed {
+  border-color: var(--right);
+  background: var(--right)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.3 7 11l5-6'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
+}
+
+:root[data-theme="dark"] .sign.completed {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2317251f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.3 7 11l5-6'/%3E%3C/svg%3E");
+}
+
+.sign.started {
+  background: linear-gradient(90deg, var(--pen) 50%, transparent 50%);
+}
+
+.sign.locked {
+  border: 0;
+  border-radius: 0;
+  color: var(--ink-soft);
+}
+
+.sign.locked svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.sign:is(.planned, .preparing) {
+  border-color: var(--rule-strong);
+  border-style: dashed;
 }
 
 .area {
@@ -212,7 +235,7 @@
   grid-template-columns: 1rem minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 0.5rem;
-  padding: 0.85rem 0;
+  padding: 0.95rem 0;
   list-style: none;
   cursor: pointer;
 }
@@ -231,51 +254,235 @@
   transform: rotate(45deg);
 }
 
-.area > summary:hover h3 {
+.area > summary:hover h2 {
   color: var(--pen);
 }
 
-.area h3 {
-  font: 620 1.2rem/1.35 var(--reading);
-}
-
-.area h4 {
-  margin: 1.4rem 0 0.4rem 1.5rem;
-  color: var(--ink-soft);
-  font: 600 0.95rem/1.4 var(--interface);
+.area > summary h2 {
+  font: 620 1.45rem/1.3 var(--reading);
 }
 
 .area-about {
-  margin: 0 0 0.8rem 1.5rem;
-}
-
-.area-topics {
-  display: grid;
-  gap: 0.9rem;
-  margin-left: 1.5rem;
-}
-
-.area > .area-topics:last-child {
-  padding-bottom: 1.6rem;
-}
-
-.area-topics li {
-  display: grid;
-  grid-template-columns: 1.1rem minmax(0, 1fr) auto;
-  gap: 0 0.8rem;
-  align-items: start;
-}
-
-.area-topics .tick {
-  margin-top: 0.2rem;
-}
-
-.area-topics :is(a, .name) {
-  font-weight: 600;
-}
-
-.state-of-topic {
+  max-width: 41rem;
   color: var(--ink-soft);
+  font: 400 1.05rem/1.45 var(--reading);
+}
+
+.tree-section {
+  padding: 1.5rem 0 1.9rem;
+  scroll-margin-top: 1rem;
+}
+
+.tree-section + .tree-section {
+  padding-top: 0.4rem;
+}
+
+.tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.tree-head h3 {
+  font: 600 1.1rem/1.4 var(--interface);
+}
+
+.branches {
+  position: relative;
+  margin-top: 0.9rem;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lines path {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1.5;
+}
+
+.lines path.done {
+  stroke: var(--right);
+}
+
+.primers {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 0.8rem 2.25rem;
+  align-items: center;
+}
+
+.primers > li {
+  grid-column: calc(var(--column) + 1);
+  grid-row: calc(var(--row) + 1);
+}
+
+.primer-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.65rem 0.8rem 0.7rem;
+  border: 1.5px solid var(--pen);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.primer-card:hover {
+  background: var(--pen-soft);
+  color: var(--ink);
+}
+
+.primer-card .sign {
+  margin-top: 0.12rem;
+}
+
+.primer-card strong {
+  display: block;
+  font: 600 1.02rem/1.32 var(--reading);
+}
+
+.primer-card.completed {
+  border-color: var(--right);
+}
+
+.primer-card.completed:hover {
+  background: var(--right-soft);
+}
+
+.primer-card:is(.locked, .planned, .preparing) {
+  border-color: var(--rule-strong);
+  color: var(--ink-soft);
+}
+
+.primer-card:is(.planned, .preparing) {
+  border-style: dashed;
+}
+
+.primer-card:is(.locked, .planned, .preparing):hover {
+  background: color-mix(in srgb, var(--desk) 45%, var(--paper));
+}
+
+.state-of-primer {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Below each other, a step to the right for each level */
+@container desk (max-width: 46rem) {
+  .primers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .primers > li {
+    grid-column: auto;
+    grid-row: auto;
+    margin-left: calc(var(--column) * 1.4rem);
+  }
+}
+
+/* Place of a primer in the tree */
+
+.place {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1.2rem;
+  margin-top: 1.4rem;
+  padding: 0.8rem 0;
+  border: solid var(--rule);
+  border-width: 1px 0;
+}
+
+.place > div {
+  display: contents;
+}
+
+.place dt {
+  color: var(--ink-soft);
+}
+
+.neighbours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+}
+
+.signed {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.45rem;
+}
+
+.signed .sign {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.27em;
+}
+
+.topic .signed a {
+  font: 600 1.1rem/1.4 var(--reading);
+}
+
+.foundation {
+  margin-top: 1.1rem;
+}
+
+.foundation h3 {
+  font: 620 1.15rem/1.35 var(--reading);
+}
+
+/* Wishes */
+
+.wish {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.wish textarea {
+  min-height: 4.2rem;
+}
+
+.in-line {
+  margin-top: 2rem;
+}
+
+.in-line h3 {
+  margin-bottom: 0.7rem;
+  font: 600 1.1rem/1.4 var(--interface);
+}
+
+.in-line .topics {
+  counter-reset: topic;
+}
+
+.in-line .topic {
+  grid-template-columns: 1.3rem minmax(0, 1fr);
+  gap: 0 0.4rem;
+  counter-increment: topic;
+}
+
+.in-line .topic::before {
+  content: counter(topic) ".";
+  color: var(--ink-soft);
+}
+
+.in-line a {
+  font: 600 1.05rem/1.4 var(--reading);
 }
 
 /* Conditions for the cheat sheet */

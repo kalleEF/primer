@@ -9,6 +9,7 @@ pub mod commands;
 pub mod error;
 pub mod practice;
 pub mod state;
+pub mod tree;
 pub mod views;
 
 pub use error::{Kind, Problem, Result};

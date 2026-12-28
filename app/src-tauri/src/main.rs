@@ -59,6 +59,7 @@ fn main() {
             commands::open_package,
             commands::completion,
             commands::cheat_sheet,
+            commands::place,
             commands::mark_part,
             commands::choose_plan,
             commands::open_session,

@@ -30,8 +30,10 @@ export const api = {
   openPackage: (id) => invoke("open_package", { id }),
   /** @param {string} id @returns {Promise<T.CompletionView>} */
   completion: (id) => invoke("completion", { id }),
-  /** @param {string} area @returns {Promise<T.Sheet>} */
-  cheatSheet: (area) => invoke("cheat_sheet", { area }),
+  /** Where a primer stands in the skill tree, also if it has no package yet. @param {string} id @returns {Promise<T.Place>} */
+  place: (id) => invoke("place", { id }),
+  /** @param {string} section @returns {Promise<T.Sheet>} */
+  cheatSheet: (section) => invoke("cheat_sheet", { section }),
   /** @param {string} id @param {T.Part} part @param {boolean} done @returns {Promise<T.Part[]>} */
   markPart: (id, part, done) => {
     /** @type {Promise<T.Part[]>} */
