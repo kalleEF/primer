@@ -221,14 +221,19 @@ function wayOn() {
   // The end of a plan is not always the end of the primer
   const missing = missingPart(primer.completion);
   const rest = ORDER.filter((part) => !plan.includes(part) && !view.parts.includes(part));
-  const again = view.parts.includes("quiz") ? " again" : "";
+  // Without this, the button would lead to the result of the last quiz
+  const again = missing === "quiz" && view.parts.includes("quiz") ? ["new"] : [];
   const refresh = { type: "button", onclick: () => go("package", id, "refresher", "new") };
   if (missing) {
     place.append(
       h(
         "button.button.primary",
-        { type: "button", onclick: () => go("package", id, missing) },
-        missing === "quiz" ? `Take the quiz${again}` : "Go to the R practice",
+        { type: "button", onclick: () => go("package", id, missing, ...again) },
+        missing === "practice"
+          ? "Go to the R practice"
+          : again.length > 0
+            ? "Take the quiz again"
+            : "Take the quiz",
       ),
     );
   }

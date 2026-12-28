@@ -959,7 +959,7 @@ class SessionView {
           h(
             "p",
             {},
-            `The quiz is passed with ${PASS} per cent of the points. Go through the points below, and take it again.`,
+            `This is not enough yet. You pass the quiz with ${PASS} per cent of the points. Go through the points below, and take it again.`,
           ),
         );
       } else if (!practice) {

@@ -240,8 +240,8 @@ function factsOf(entry, kind, all) {
   if (kind === "refresh") {
     return `${primer?.completion.complete ? "Completed" : "You finished your plan"} some time ago.${result}`;
   }
-  const half = primer?.completion.quiz || primer?.completion.practice;
-  const rest = primer && half ? ` ${stillNeeded(primer)}` : "";
+  const tried = primer && (primer.completion.best_quiz !== null || primer.completion.practice);
+  const rest = tried ? ` ${stillNeeded(primer)}` : "";
   return `${parts.length} of ${ORDER.length} parts done.${result}${rest}`;
 }
 

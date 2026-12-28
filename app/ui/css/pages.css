@@ -407,6 +407,16 @@
 
 /* With large letters on a small screen, a single word can be longer than its card */
 @container desk (max-width: 21rem) {
+  .primers > li {
+    margin-left: calc(var(--column) * 0.75rem);
+  }
+
+  .primer-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    padding: 0.55rem 0.6rem 0.6rem;
+  }
+
   .primer-card strong {
     hyphens: auto;
     hyphenate-limit-chars: 9 3 3;

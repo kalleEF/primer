@@ -7,6 +7,7 @@ import { conditions, PASS } from "../completion.js";
 import { fill, h, rendered } from "../dom.js";
 import { openCard } from "../evidence.js";
 import { colour } from "../highlight.js";
+import { markPage } from "../selection.js";
 
 /** @import * as T from "../types.js" */
 
@@ -221,6 +222,14 @@ function entryOf(entry) {
               "Evidence",
             )
           : null,
+        h(
+          "button.button.small",
+          {
+            type: "button",
+            onclick: (/** @type {Event} */ event) => markPage(/** @type {Element} */ (event.currentTarget)),
+          },
+          "Mark as wrong or unclear",
+        ),
         h("a", { href: address("package", entry.id) }, "Open the primer"),
       ),
     ),

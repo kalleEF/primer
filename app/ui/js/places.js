@@ -27,7 +27,14 @@ for (const name of ["wheel", "touchmove", "keydown", "pointerdown"]) {
 /**
  * The block by its identifier, or by its number on the page if it has none.
  *
- * @typedef {{ block: string | number, distance: number, lasting: boolean, link?: string | null }} Place
+ * @typedef {{ block: string | number, distance: number, lasting: boolean, link?: Link | null }} Place
+ */
+
+/**
+ * A link by its address. Several on a page can have the same one, so the element around it counts as well,
+ * and its number in there.
+ *
+ * @typedef {{ address: string, around: string, number: number }} Link
  */
 
 /** Places by page, the latest one at the end. @type {Map<string, Place>} */
@@ -55,7 +62,7 @@ const blocks = () => [...document.querySelectorAll(BLOCKS)];
  */
 export function notePlace(page, lasting) {
   places.delete(page);
-  const link = document.activeElement?.closest("#page a")?.getAttribute("href");
+  const link = linkInUse();
   if (scroller().scrollTop <= 0 && !link) return;
   const all = blocks();
   // A block encloses the blocks inside it, so the last fitting one is the closest one
@@ -68,6 +75,24 @@ export function notePlace(page, lasting) {
   const { top: distance } = block.getBoundingClientRect();
   places.set(page, { block: block.id || all.indexOf(block), distance, lasting, link });
 }
+
+/** The link on which the keyboard is. With a mouse or a finger, the page itself has the keys afterwards. @returns {Link | null} */
+function linkInUse() {
+  const link = /** @type {HTMLElement | null} */ (
+    document.activeElement?.closest("#page a[href]:focus-visible") ?? null
+  );
+  const around = link?.parentElement?.closest("[id]");
+  const address = link?.getAttribute("href");
+  if (!link || !around || !address) return null;
+  return { address, around: around.id, number: linksTo(address, around).indexOf(link) };
+}
+
+/** @param {string} address @param {Element | null} around */
+const linksTo = (address, around) => [
+  .../** @type {NodeListOf<HTMLElement>} */ (
+    around?.querySelectorAll(`a[href="${CSS.escape(address)}"]`) ?? []
+  ),
+];
 
 /** @param {string} page */
 export const hasPlace = (page) => places.has(page);
@@ -89,7 +114,7 @@ export function clearPlaces() {
  * Goes to the place where the learner has left a page, or to its top.
  *
  * @param {string} page
- * @returns {HTMLElement | null} The link that led away from it.
+ * @returns {HTMLElement | null} The link that led away from it with the keyboard.
  */
 export function returnTo(page) {
   scroller().scrollTo({ top: 0 });
@@ -105,7 +130,9 @@ export function returnTo(page) {
   observer.observe(view);
   setTimeout(() => observer.disconnect(), PATIENCE);
   move(place);
-  return place.link ? view.querySelector(`a[href="${CSS.escape(place.link)}"]`) : null;
+  if (!place.link) return null;
+  const { address, around, number } = place.link;
+  return linksTo(address, document.getElementById(around))[number] ?? null;
 }
 
 /** @param {Place} place */

@@ -13,7 +13,7 @@ import {
   TITLE,
   withCopy,
 } from "./library.mjs";
-import { endBrowser, textOf, until, visit } from "./visit.mjs";
+import { DEVICES, endBrowser, ENGINE, textOf, until, visit } from "./visit.mjs";
 
 after(endBrowser);
 
@@ -216,6 +216,8 @@ test("a finished plan is not the end while another primer waits", async () => {
     const about = { package: FOUNDATION.id, version: FOUNDATION.card.version };
     const plan = { ...about, at: "2026-12-19T10:00:00Z", event: "plan_chosen", parts: ["quiz"] };
     await addProgress(visitor, { events: [plan, quiz(FOUNDATION, 5)] });
+    await open();
+    assert.match(await step(), /you still need 75 per cent in the quiz and the R practice\./);
     await open(`#/package/${FOUNDATION.id}`);
     assert.deepEqual(await ways(), ["Take the quiz again", "Refresh this concept", "Change the plan"]);
 
@@ -251,7 +253,13 @@ test("the way back to the tree leads to the same place", async () => {
     const before = await place();
     assert.ok(Math.abs(before - 400) < 5, "the card is on screen");
     await card.focus();
-    await page.keyboard.press("Enter");
+    // The focus counts as one of the keyboard as soon as a key has moved it. Safari can pass over links.
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    const byKey = await card.evaluate((element) => element.matches(":focus-visible"));
+    assert.ok(byKey || ENGINE !== "chromium");
+    if (byKey) await page.keyboard.press("Enter");
+    else await card.evaluate((element) => /** @type {HTMLElement} */ (element).click());
     await page.click("#start-plan");
     await page.waitForSelector(".prose h2");
     await page.goBack();
@@ -261,8 +269,19 @@ test("the way back to the tree leads to the same place", async () => {
     await until(async () => Math.abs((await place()) - before) < 5, `the card is at ${before} again`);
     assert.equal(await page.locator("#introduction").count(), 0);
     assert.ok(await page.locator(`#${name}`).evaluate((one) => one.hasAttribute("open")), "it is still open");
-    const focused = () => page.evaluate(() => document.activeElement?.getAttribute("href"));
-    assert.equal(await focused(), link, "the keyboard goes on from the card");
+    // The same primer also stands among the next steps now
+    assert.ok((await page.locator(`#page a[href="${link}"]`).count()) > 1);
+    const focused = await page.evaluate(() =>
+      document.activeElement?.closest("[data-primer]")?.getAttribute("data-primer"),
+    );
+    if (byKey) assert.equal(focused, link?.split("/").pop(), "the keyboard goes on from the card");
+
+    // A section that does not exist leaves the page at its top
+    await goTo(page, "#/tree/no-section");
+    await until(
+      () => page.evaluate(() => scrollY + (document.getElementById("desk")?.scrollTop ?? 0) === 0),
+      "the top",
+    );
 
     // A link to a section leads the keyboard there as well
     await goTo(page, `#/tree/${SECTION.id}`);
@@ -337,6 +356,22 @@ test("with large text, the name of an area and its progress stand apart", async 
     );
     assert.deepEqual(overlaps, [], `in a window of ${width} pixels`);
   }
+  await end();
+});
+
+test("on the smallest screen with the largest text, nearly every word fits onto its card", async () => {
+  DEVICES.phone.viewport = { width: 320, height: 700 };
+  const { page, open, end } = await visit("phone", { settings: { open_all: true, text_size: 160 } });
+  await open();
+  const cut = await page.evaluate(() => {
+    for (const area of document.querySelectorAll("details.area")) area.setAttribute("open", "");
+    return [...document.querySelectorAll(".primer-card strong")].flatMap((title) => {
+      const { style } = /** @type {HTMLElement} */ (title);
+      style.overflowWrap = "normal";
+      return title.scrollWidth > title.clientWidth + 1 ? [title.textContent] : [];
+    });
+  });
+  assert.ok(cut.length <= 4, cut.join(", "));
   await end();
 });
 

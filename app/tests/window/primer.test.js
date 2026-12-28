@@ -416,7 +416,7 @@ test("an interrupted quiz continues after a restart", async () => {
 test("the summary shows goals, confidence and points to revisit", async () => {
   // 1 + 0 + 0.8333 + 1 + 1 + 0.5 + 0 + 1
   await browser.sees("You reached 5.33 of 8 points.");
-  await browser.sees("The quiz is passed with 75 per cent of the points.", ".completion");
+  await browser.sees("You pass the quiz with 75 per cent of the points.", ".completion");
   const table = await browser.run(() =>
     [...document.querySelectorAll(".confidence-table td strong")].map((cell) => cell.innerText),
   );

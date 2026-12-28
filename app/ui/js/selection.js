@@ -143,9 +143,9 @@ document.addEventListener(
   { capture: true, passive: true },
 );
 
-/** Marks the page on screen, or the passage if one is selected. */
-export function markPage() {
+/** Marks the selected passage, or without one the page on screen, or the part of it with an element. @param {Element | null} [element] */
+export function markPage(element = null) {
   const passage = tools.hidden ? null : selected;
-  const place = placeOf(passage?.element ?? null);
+  const place = placeOf(passage?.element ?? element);
   if (place) openRemark(place, passage && textOf(passage.range));
 }

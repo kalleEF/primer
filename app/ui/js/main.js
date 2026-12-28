@@ -204,8 +204,11 @@ async function show() {
     // The reason stands at the top
     scroller().scrollTo({ top: 0 });
     goal = document.getElementById("lock-title");
-  } else if (target && !(returns && hasPlace(onScreen))) goal = headingOf(view, target);
-  else goal = returnTo(onScreen);
+  } else if (target && !(returns && hasPlace(onScreen))) {
+    goal = headingOf(view, target);
+    // A section that does not exist, or no longer
+    if (!goal) scroller().scrollTo({ top: 0 });
+  } else goal = returnTo(onScreen);
   (goal ?? page).focus({ preventScroll: true });
   if (!inBrowser()) {
     if (!app.package) toggleTutor(false);
@@ -364,7 +367,7 @@ function drawContents() {
             ),
         h(
           "button.button",
-          { type: "button", id: "mark-page", onclick: markPage },
+          { type: "button", id: "mark-page", onclick: () => markPage() },
           "Mark as wrong or unclear",
         ),
       ),

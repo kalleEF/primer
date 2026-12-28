@@ -269,6 +269,11 @@ test("a passage on a cheat sheet can be marked, and its old address still works"
   await page.waitForSelector(".notice");
   await open("#/remarks");
   assert.match(await textOf(page, ".remark"), /Cheat sheet, field “Reading the result”/);
+  await page.locator(".remark a").click();
+  // Without a passage, for example with the keyboard alone, the whole entry can be marked
+  await page.locator(`#sheet-${ID}`).getByRole("button", { name: "Mark as wrong or unclear" }).press("Enter");
+  assert.match(await textOf(page, "#remark"), /Cheat sheet/);
+  await page.keyboard.press("Escape");
   await open("#/sheet/no-section/no-primer");
   await page.waitForSelector('h1:has-text("Cheat sheets")');
 

@@ -16,15 +16,24 @@ const LONGEST = 7000;
 
 /** @param {HTMLElement} page */
 export async function remarksView(page) {
-  const [remarks, { packages }] = await Promise.all([api.remarks(), api.library()]);
-  /** Current versions of the packages. @type {Map<string, string>} */
-  const versions = new Map(packages.flatMap((entry) => (entry.version ? [[entry.id, entry.version]] : [])));
+  const [remarks, { packages, areas }] = await Promise.all([api.remarks(), api.library()]);
+  /** @type {Known} */
+  const known = {
+    versions: new Map(packages.flatMap((entry) => (entry.version ? [[entry.id, entry.version]] : []))),
+    sections: new Map(
+      areas
+        .flatMap((area) => area.sections)
+        .flatMap((section) => section.primers.map((primer) => [primer.id, section.id])),
+    ),
+  };
   app.remarks = remarks;
-  draw(page, versions);
+  draw(page, known);
 }
 
-/** @param {HTMLElement} page @param {Map<string, string>} versions */
-function draw(page, versions) {
+/** Version of each primer in the library, and its section in the skill tree. @typedef {{ versions: Map<string, string>, sections: Map<string, string> }} Known */
+
+/** @param {HTMLElement} page @param {Known} known */
+function draw(page, known) {
   const { remarks } = app;
   const waiting = remarks.filter((remark) => remark.copied === null);
   const copied = remarks.filter((remark) => remark.copied !== null);
@@ -32,13 +41,13 @@ function draw(page, versions) {
   const update = (changed) => {
     app.remarks = changed;
     announce("remarks");
-    draw(page, versions);
+    draw(page, known);
   };
   const list = (/** @type {T.Remark[]} */ entries) =>
     h(
       "ul.remarks",
       {},
-      entries.map((remark) => entryOf(remark, versions.get(remark.package), update)),
+      entries.map((remark) => entryOf(remark, known, update)),
     );
   fill(
     page,
@@ -209,13 +218,17 @@ async function handOver(remarks, update) {
 
 /**
  * @param {T.Remark} remark
- * @param {string | undefined} current Version of the primer in the library.
+ * @param {Known} known
  * @param {(changed: T.Remark[]) => void} update
  */
-function entryOf(remark, current, update) {
+function entryOf(remark, { versions, sections }, update) {
+  const current = versions.get(remark.package);
+  const section = sections.get(remark.package);
   const target =
     remark.part === "sheet"
-      ? address("sheets")
+      ? section
+        ? address("sheet", section, remark.package)
+        : address("sheets")
       : address(
           "package",
           remark.package,
