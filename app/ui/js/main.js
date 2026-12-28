@@ -14,12 +14,13 @@ import {
   notify,
   nowhere,
   openPackage,
+  partInSentence,
   PARTS,
   problemBox,
   readAddress,
   scroller,
 } from "./app.js";
-import { byId, h } from "./dom.js";
+import { byId, h, symbol } from "./dom.js";
 import "./picture.js";
 import { hasPlace, notePlace, returnTo, storePlaces } from "./places.js";
 import { planOf } from "./plan.js";
@@ -33,7 +34,7 @@ import { practiceView } from "./views/practice.js";
 import { quizView } from "./views/quiz.js";
 import { remarksView } from "./views/remarks.js";
 import { settingsView } from "./views/settings.js";
-import { sheetsView, sheetView } from "./views/sheets.js";
+import { addressOfSheet, sheetsView, sheetView } from "./views/sheets.js";
 import { startView } from "./views/start.js";
 
 /** @import * as T from "./types.js" */
@@ -102,10 +103,26 @@ function pageOfAddress() {
 /** Whether nobody can open a primer yet. @param {T.Place} place */
 const isPlanned = ({ primer }) => primer.state === "planned" || primer.state === "preparing";
 
+/**
+ * The heading to which an address leads. The keyboard goes on from there.
+ *
+ * @param {string} view
+ * @param {string} target
+ */
+function headingOf(view, target) {
+  const prefixes = { package: "sec-", sheet: "entry-", tree: "title-", about: "about-" };
+  const prefix = /** @type {Record<string, string>} */ (prefixes)[view];
+  const heading = document.getElementById(`${prefix}${target}`);
+  heading?.setAttribute("tabindex", "-1");
+  return heading;
+}
+
 async function show() {
   leave();
   openMenu(false);
-  const { view, id, part, section } = readAddress();
+  const { view, id } = readAddress();
+  /** @type {{ part?: string, section?: string }} */
+  let { part, section } = readAddress();
   // "Back" and a new start return to the place on a page, and a link leads to its section
   const returns = history.state?.seen === true;
   const own = ++current;
@@ -114,6 +131,8 @@ async function show() {
   app.situation = nowhere();
   app.pressKey = null;
   app.scroll = null;
+  /** Name of the page to which a link has led although the primer is locked. @type {string | undefined} */
+  let wanted;
   try {
     // The tree also knows primers without a package
     const place = view === "package" && id ? await api.place(id) : null;
@@ -132,15 +151,26 @@ async function show() {
       if (isLocked(openPackage()) && part !== undefined && part !== "evidence") {
         // The overview says what has to be completed first
         history.replaceState(null, "", address("package", id));
-        show();
-        return;
+        wanted = part in PARTS ? partInSentence(/** @type {T.Part} */ (part)) : NAMES[part]?.toLowerCase();
+        part = undefined;
+        section = undefined;
       }
       app.situation.part =
         part && part in PARTS ? /** @type {T.Part} */ (part) : part === "refresher" ? "quiz" : null;
       if (part && part in KEPT) await showKept(/** @type {keyof typeof KEPT} */ (part), section, own);
-      else showPart(part, section);
+      else showPart(part, section, wanted);
+      if (own === current) noteStart(id, app.situation.part);
     } else {
       app.package = null;
+      if (view === "sheet" && id) {
+        const right = await addressOfSheet(id, part);
+        if (own !== current) return;
+        if (right !== address("sheet", id, ...(part ? [part] : []))) {
+          history.replaceState(null, "", right);
+          show();
+          return;
+        }
+      }
       const sheet = newSheet();
       page.replaceChildren(sheet);
       if (view === "settings") settingsView(sheet);
@@ -166,20 +196,30 @@ async function show() {
   history.scrollRestoration = "manual";
   document.title = titleOfPage();
   drawContents();
-  const target = app.package
-    ? section
-    : view === "sheet"
-      ? part
-      : view === "about" || view === "tree"
-        ? id
-        : undefined;
-  if (!target || (returns && hasPlace(onScreen))) returnTo(onScreen);
-  page.focus({ preventScroll: true });
+  const targets = { package: section, sheet: part, about: id, tree: id };
+  const target = /** @type {Record<string, string | undefined>} */ (targets)[view];
+  /** Where the keyboard goes on. @type {HTMLElement | null} */
+  let goal;
+  if (wanted) {
+    // The reason stands at the top
+    scroller().scrollTo({ top: 0 });
+    goal = document.getElementById("lock-title");
+  } else if (target && !(returns && hasPlace(onScreen))) goal = headingOf(view, target);
+  else goal = returnTo(onScreen);
+  (goal ?? page).focus({ preventScroll: true });
   if (!inBrowser()) {
     if (!app.package) toggleTutor(false);
     await connectTutor();
   }
   for (const message of await api.takeNotices()) notify(message, { lasting: true });
+}
+
+/** Notes that the learner has begun with a primer. From then on, it never locks. @param {string} id @param {T.Part | null} part */
+function noteStart(id, part) {
+  const { primer } = openPackage().place;
+  if (part === null || primer.started) return;
+  primer.started = true;
+  api.openPart(id, part);
 }
 
 /**
@@ -216,8 +256,9 @@ function createKept(part) {
 /**
  * @param {string | undefined} part
  * @param {string | undefined} section
+ * @param {string | undefined} wanted
  */
-function showPart(part, section) {
+function showPart(part, section, wanted) {
   const sheet = newSheet();
   page.replaceChildren(sheet);
   switch (part) {
@@ -229,7 +270,7 @@ function showPart(part, section) {
     case "evidence":
       return evidenceView(sheet);
     default:
-      return overviewView(sheet);
+      return overviewView(sheet, wanted);
   }
 }
 
@@ -265,6 +306,16 @@ function drawContents() {
       extra.count ? h("span.time", {}, extra.count) : null,
     );
 
+  /** A part of a locked primer. @param {string} name */
+  const later = (name) =>
+    h(
+      "span.tab.later",
+      {},
+      h("span.sign.locked", { role: "img", "aria-label": "opens later" }, symbol("lock")),
+      h("span", {}, name),
+      h("span.time", { "aria-hidden": "true" }, "later"),
+    );
+
   const brand = h("a.brand", { href: address(), "aria-label": "Primer, skill tree" });
   brand.innerHTML =
     '<svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M0 640 1024 560V760L0 840Z" fill="#ffe45e"/><path fill="currentColor" d="M620 208H484a184 184 0 0 0 0 368h52v256h84ZM560 208h244v80h-40v544h-84V288H560Z"/></svg><span>Primer</span>';
@@ -280,9 +331,8 @@ function drawContents() {
         "div.tabs",
         {},
         tab("Overview", address("package", id), part === undefined),
-        // The parts of a locked primer appear once its foundations are completed
         locked
-          ? null
+          ? Object.values(PARTS).map(later)
           : [
               Object.entries(PARTS).map(([name, label]) => {
                 const key = /** @type {T.Part} */ (name);
@@ -323,7 +373,7 @@ function drawContents() {
   // On a narrow screen, the contents are a bar at the top that names the page and opens the rest
   const here = open ? (NAMES[part ?? ""] ?? "Overview") : "";
   const bar = h(
-    "div.bar",
+    "div.top-bar",
     {},
     brand,
     open ? h("p.here", {}, h("strong", {}, here), h("span", {}, open.manifest.title)) : null,
@@ -373,11 +423,18 @@ function applyAppearance() {
 // Links to the internet open in the browser of the computer, never inside this window. In the web app,
 // they open in another tab.
 document.addEventListener("click", (event) => {
-  // Until Primer has started, a link works as on any other page
-  if (!app.start) return;
   const element = event.target instanceof Element ? event.target : null;
   const link = element?.closest("a");
   const target = link?.getAttribute("href") ?? "";
+  if (link?.classList.contains("skip")) {
+    // Its address would open another page
+    event.preventDefault();
+    openMenu(false);
+    page.focus();
+    return;
+  }
+  // Until Primer has started, a link works as on any other page
+  if (!app.start) return;
   // A new page closes the menu. The page on screen and everything beside the menu have to do it here.
   if ((link && target === location.hash) || !element?.closest("#contents")) openMenu(false);
   if (!link || target.startsWith("#") || link.hasAttribute("download")) return;

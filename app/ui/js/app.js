@@ -103,6 +103,22 @@ export function partInSentence(part) {
   return part === "practice" ? "R practice" : PARTS[part].toLowerCase();
 }
 
+/** Text with a capital letter at its start. @param {string} text */
+export function sentenceCase(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** Names as a list in a sentence. @param {string[]} names */
+export function inWords(names) {
+  const last = names[names.length - 1] ?? "";
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${last}` : last;
+}
+
+/** Titles as a list in a sentence. Some contain "and" themselves, so several stand in quotation marks. @param {string[]} titles */
+export function titlesInWords(titles) {
+  return inWords(titles.length > 1 ? titles.map((title) => `“${title}”`) : titles);
+}
+
 const events = new EventTarget();
 
 /**

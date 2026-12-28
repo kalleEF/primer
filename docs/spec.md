@@ -89,12 +89,13 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 
 ### 4.1 First page: the skill tree
 
-- **Next steps for you**, at most three, each with one button: up to two started primers, the latest one first, then new ones that are open, and one completed primer that has rested for more than 30 days. Among the new ones, those that a completed primer has opened come first, and the others follow the order of the tree.
+- **Next steps for you**, at most three, each with one button: up to two started primers, the latest one first, then new ones that are open, and one completed primer that has rested for more than 30 days. Among the new ones, those that a completed primer has opened come first, and the others follow the order of the tree. A primer whose plan is finished stays a next step as long as another one waits for it. Its entry says what is missing and who waits.
 - **The tree**: all areas with their sections, and in each section its question and its primers. A line leads from each primer to the first of its foundations in the same section. Foundations elsewhere are named in words. Area and section say how much is completed and planned, and a section with a released primer leads to its cheat sheet.
-- A primer is completed, started, ready, locked, in preparation or planned. Sign, colour and words say which. Every title leads to a page of its own. A planned primer has a page with its purpose, its place and a request.
+- A primer is completed, started, ready, locked, in preparation or planned. Sign, colour and words say which, here and wherever a page names its neighbours. Every title leads to a page of its own. A planned primer has a page with its purpose, its place and a request.
+- **The way back.** Whoever returns finds the page as they left it: the same section at the top, the same areas open, and the focus of the keyboard on the link that led away.
 - **In preparation** lists packages that are not released, with their title and one sentence on what is outstanding. If a text is missing, the list names it with its reference, a link and its use, and "Copy request" puts a ready-made message for Claude on the clipboard. These packages cannot be opened. Ratings and findings of the review do not appear anywhere in the application.
 - **A new version in preparation** leaves the released one open. Its entry says that a new version is coming and which texts it still needs.
-- **What do you want to learn?** A field for a wish. "Copy the request for Claude" puts it into a message that asks for its place in the tree, the missing foundations and a proposal. Below stand the first planned primers in the order of their preparation.
+- **What do you want to learn?** A field for a wish. "Copy the request for Claude" puts it into a message that asks for its place in the tree, the missing foundations and a proposal. The web app leads to GitHub instead, and says beforehand that GitHub publishes the text. The text stays while the learner looks at other pages. An empty field asks for a text. Below stand the first planned primers in the order of their preparation.
 - Actions: look for new packages, import a ZIP file.
 - On first start it asks for the GitHub address of the library and offers to fetch it.
 
@@ -103,7 +104,7 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 - Navigation: overview, explainer, toy example, real-world example, quiz, R practice, evidence. Each part shows whether it is done and its expected duration.
 - **Overview**: learning goals, the way on, the parts with their minutes, what still opens the entry on the cheat sheet, scope, exclusions with reasons, prerequisites, follow-up topics. Its place in the tree stands at the top: area and section, the primers on which it builds, and those that build on it. A follow-up topic with a primer in the tree leads there. A package from a ZIP file is marked as such.
 - **Links between primers.** A link in a text leads to the overview of another primer or into a section of its explainer. The place on the page stays, so "back" returns to it.
-- **Plan.** At the first visit, the overview asks what the learner wants to work through: the full primer, quiz first, only the quiz, only the R practice, or an own choice of parts, each with its minutes. The plan decides which part the program suggests next. It can be changed at any time, and every part stays open.
+- **Plan.** At the first visit, the overview asks what the learner wants to work through: the full primer, quiz first, only the quiz, only the R practice, or an own choice of parts, each with its minutes. The plan decides which part the program suggests next. It can be changed at any time, and every part stays open. If a plan does not complete the primer, the page says so before the start. At its end, the missing condition is the main way on, before the refresher.
 - After a finished quiz, the overview lists the sections behind the mistakes, so that whoever started with the quiz reads only what is missing.
 - **Notes on skipping.** A section can start with a note that says who can pass it. Its button leads to the next section.
 - **Explainer and real-world example**: reading column with formulas. Sources appear in the margin beside each supported passage. "Show evidence" marks all supported passages, so that unsupported text is visible as such. Pointing at a passage or its margin note highlights both. The note opens the full record: statement, source, exact location, what was read. Numbers that the package has calculated itself are labelled as own calculation.
@@ -165,17 +166,19 @@ An interrupted session can be continued, also with an answer that was not sent y
 
 ### 4.7 Foundations and locks
 
-- A primer is locked while one of the released primers on which it builds is not completed. Section 4.8 says when that is the case. Its page then shows the overview, the evidence and what is missing in each foundation, and the other parts say that they open later.
+- A primer is locked while one of the released primers on which it builds is not completed. Section 4.8 says when that is the case. Overview and evidence can be read all the same. The overview begins with the reason and what each foundation still needs. The contents name the other parts as text with a lock and the word "later". No link leads to them, and an old address of such a part opens the overview, whose heading then says what opens this part.
 - Four cases never lock: a foundation that is only planned or in preparation, a primer that the learner has started, a circle in the file, and the setting "Open all primers".
+- A primer is started as soon as the learner has opened one of its parts, has chosen a plan, or has changed code in its practice. A look at the overview is not enough.
 - When a primer is completed, a message names the primers that it has opened.
-- Areas, sections and foundations come from `packages/tree.json`. Packages without a place there stand in an area of their own at the end. Without this file, all packages form one section.
+- Areas, sections and foundations come from `packages/tree.json`. Packages without a place there stand in an area of their own at the end. An entry without identifier or title is left out, and a missing description stays empty. Without this file, all packages form one section. If it cannot be read, the program says so and does the same.
 - The rules stand in the core, so program and web app agree. The interface only shows them.
 
 ### 4.8 Cheat sheets
 
 - One page for each section of the tree with at least one released primer. Each completed primer has an entry with ten fields: question, what the method needs and gives, another method, formula, R lines, reading the result, typical mistakes, sentences for a paper, references.
 - **Completion.** A primer is completed when its best finished quiz reaches 75 per cent of the points and the R practice is marked as done. Refreshers do not count, because they repeat questions. Both conditions stand on the overview of the package, below the result of the quiz, and on the sheet. The program calculates the state from the record of progress. If the learner opens the practice again, the entry closes again.
-- The program sends the interface only entries that are open. For the others it names the title and the missing conditions.
+- The program sends the interface only entries that are open. For the others it names the title and the missing conditions. A locked primer names its foundations first.
+- An address with a section of an earlier version leads to the sheet that has the primer now, or to the list of all sheets.
 - **Which method for which question.** From the second open entry on, a table on top of the sheet compares question, requirements and result of the completed methods.
 - "Copy the lines" and "Copy text and references" serve the work outside. "Evidence" opens the statements behind an entry.
 - **On paper.** "Print or save as PDF" uses a layout of its own. The limits of the package format let each entry fit on one page A4.
@@ -275,7 +278,7 @@ The data folder is `%LOCALAPPDATA%\io.github.kalleef.primer\`. The program itsel
 | File | Content |
 | :-- | :-- |
 | `settings.json` | Settings |
-| `progress.jsonl` | One JSON object per line for each learning event: plan chosen, part completed, answer, recall text, solved task, session start and end |
+| `progress.jsonl` | One JSON object per line for each learning event: first part opened, plan chosen, part completed, answer, recall text, solved task, session start and end |
 | `sessions/<package>.quiz.json`, `sessions/<package>.refresher.json` | Latest quiz or refresher, with answers that were not sent yet |
 | `practice/<package>.json` | The learner's code, hints and results of the tasks |
 | `practice/<package>/` | Working folder of R with a copy of the data |
@@ -406,6 +409,6 @@ The Windows installer works for the current user without administrator rights. T
 18. The web app itself asks no other address for anything, and sends nothing that the learner enters.
 19. No page of the web app is wider than a screen of 320 pixels.
 20. A file with progress adds to what a device knows. Loading it twice changes nothing, and its code runs only with permission. Failed storage never overwrites earlier progress.
-21. A primer is locked if and only if a released foundation is not completed, the primer is not started, and the setting does not open everything. No fault in `tree.json` locks a primer for ever.
+21. A primer is locked if and only if a released foundation is not completed, the primer is not started, and the setting does not open everything. No fault in `tree.json` locks a primer for ever. A locked primer says at the top of its page what opens it.
 22. Every link between primers leads to a package and a section that exist. No primer builds on itself through others.
 23. Every passage of a package can be marked as wrong or unclear. The message for Claude contains each remark with package, version, place, passage and comment, and nothing of the step for own data.

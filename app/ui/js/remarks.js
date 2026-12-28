@@ -34,7 +34,7 @@ const PAGES = { refresher: "Refresher", evidence: "Evidence" };
  * @returns {Place | null}
  */
 export function placeOf(element) {
-  const sheet = element?.closest(".sheet-section");
+  const sheet = element?.closest(".sheet-entry");
   if (sheet) {
     const field = element?.closest("[data-field]")?.querySelector("dt")?.textContent;
     const place = `Cheat sheet${field ? `, field “${field}”` : ""}`;

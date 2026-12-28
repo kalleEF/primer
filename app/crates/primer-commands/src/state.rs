@@ -14,7 +14,7 @@ use primer_core::tree::Tree;
 use primer_core::tutor::Conversation;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, RwLock};
@@ -128,6 +128,13 @@ impl AppState {
     pub fn scan(&self) {
         let shelves = self.data.shelves();
         let tree = Tree::load(&shelves.library.join("packages").join("tree.json"));
+        let tree = tree.unwrap_or_else(|_| {
+            self.tell(
+                "The skill tree of the library cannot be read at the moment, so all primers stand in one list. Your progress is not affected."
+                    .to_owned(),
+            );
+            Tree::default()
+        });
         self.set_library(library::scan(&shelves), tree);
     }
 
@@ -190,6 +197,18 @@ impl AppState {
                     .ok_or_else(|| Problem::new(Kind::NotLoaded, id)),
             }
         })
+    }
+
+    /// Packages in whose practice the learner has written code, opened a hint or tried a task. This leaves
+    /// no event in the record.
+    pub fn practised(&self) -> BTreeSet<String> {
+        let ids: Vec<String> =
+            self.with_library(|entries| entries.iter().map(|entry| entry.id.clone()).collect());
+        let has_work = |id: &String| {
+            let workbook = self.workbook(id);
+            workbook.is_ok_and(|workbook| workbook != Workbook::default())
+        };
+        ids.into_iter().filter(has_work).collect()
     }
 
     /// Whether a package comes from a ZIP file.
@@ -470,6 +489,20 @@ mod tests {
             .expect("writable");
         let kept = std::fs::read(path.with_file_name("a.unreadable-1.json")).expect("still there");
         assert_eq!(kept, b"{\"code\": {},}");
+        std::fs::remove_dir_all(state.data.root()).expect("removable");
+    }
+
+    #[test]
+    fn the_learner_hears_that_the_skill_tree_cannot_be_read() {
+        let state = state();
+        let path = state.data.shelves().library.join("packages/tree.json");
+        storage::write_file(&path, b"{\"areas\": [], \"next\": []}").expect("writable");
+        state.scan();
+        assert!(state.take_notices().is_empty());
+        storage::write_file(&path, b"{\"areas\": 3}").expect("writable");
+        state.scan();
+        assert!(state.take_notices()[0].contains("skill tree"));
+        assert_eq!(state.tree(), Tree::default());
         std::fs::remove_dir_all(state.data.root()).expect("removable");
     }
 

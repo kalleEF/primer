@@ -6,7 +6,7 @@ use primer_core::progress::{Completion, Event, History};
 use primer_core::tree::{Topic, Tree};
 use primer_core::tutor::{Neighbour, Surroundings};
 use serde::Serialize;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Largest number of next steps.
 const STEPS: usize = 3;
@@ -84,7 +84,9 @@ pub struct TopicView {
     /// Primers on which it builds directly, the closest one first.
     pub builds_on: Vec<String>,
     /// Those of them that still have to be completed.
-    pub waits_for: Vec<String>,
+    pub waits_for: Vec<Named>,
+    /// Primers that stay locked until this one is completed.
+    pub waiting: Vec<Named>,
 }
 
 /// Where a primer stands, and its neighbours in the tree.
@@ -128,12 +130,20 @@ pub struct Overview<'a> {
     tree: &'a Tree,
     entries: &'a [Entry],
     histories: BTreeMap<&'a str, History>,
+    /// Packages with work of the learner that is no event of the record.
+    practised: BTreeSet<String>,
     open_all: bool,
 }
 
 impl<'a> Overview<'a> {
     /// Brings tree, library and record together. With `open_all`, no primer waits for its foundations.
-    pub fn new(tree: &'a Tree, entries: &'a [Entry], events: &[Event], open_all: bool) -> Self {
+    pub fn new(
+        tree: &'a Tree,
+        entries: &'a [Entry],
+        events: &[Event],
+        practised: BTreeSet<String>,
+        open_all: bool,
+    ) -> Self {
         let histories = entries
             .iter()
             .map(|entry| (entry.id.as_str(), History::of(events, &entry.id)))
@@ -142,6 +152,7 @@ impl<'a> Overview<'a> {
             tree,
             entries,
             histories,
+            practised,
             open_all,
         }
     }
@@ -155,7 +166,7 @@ impl<'a> Overview<'a> {
     }
 
     fn has_started(&self, id: &str) -> bool {
-        self.last_activity(id).is_some()
+        self.last_activity(id).is_some() || self.practised.contains(id)
     }
 
     fn last_activity(&self, id: &str) -> Option<Timestamp> {
@@ -167,19 +178,43 @@ impl<'a> Overview<'a> {
         history.map(History::completion).unwrap_or_default()
     }
 
-    /// Whether the learner has reached what they wanted: the whole primer, or their own plan.
+    /// Whether the learner has reached what they wanted: the whole primer, or their own plan. A plan is not
+    /// the end as long as another primer waits for the rest.
     fn is_finished(&self, id: &str) -> bool {
         self.histories.get(id).is_some_and(|history| {
-            let plan_is_done = |plan: &std::collections::BTreeSet<_>| {
-                plan.iter().all(|part| history.parts.contains_key(part))
-            };
-            history.completion().complete || history.plan.as_ref().is_some_and(plan_is_done)
+            let plan_is_done =
+                |plan: &BTreeSet<_>| plan.iter().all(|part| history.parts.contains_key(part));
+            history.completion().complete
+                || history.plan.as_ref().is_some_and(plan_is_done) && self.waiting(id).is_empty()
         })
+    }
+
+    /// Released primers that wait for this one.
+    fn waiting(&self, id: &str) -> Vec<&Topic> {
+        let successors = self.tree.successors(id).into_iter();
+        successors
+            .filter(|topic| self.is_released(&topic.id))
+            .filter(|topic| self.waits_for(&topic.id).iter().any(|other| other.id == id))
+            .collect()
+    }
+
+    /// Name of a primer. The package has the latest one.
+    fn title(&self, topic: &Topic) -> String {
+        self.entry(&topic.id)
+            .map_or_else(|| topic.title.clone(), Entry::title)
+    }
+
+    fn named_all(&self, topics: &[&Topic]) -> Vec<Named> {
+        let named = |topic: &&Topic| Named {
+            id: topic.id.clone(),
+            title: self.title(topic),
+        };
+        topics.iter().map(named).collect()
     }
 
     /// Released foundations that the learner has not completed. A foundation without a released package
     /// cannot be completed, so it holds nobody up. Whoever has begun a primer can always go on.
-    fn waits_for(&self, id: &str) -> Vec<String> {
+    fn waits_for(&self, id: &str) -> Vec<&Topic> {
         if self.open_all || self.has_started(id) {
             return Vec::new();
         }
@@ -187,7 +222,6 @@ impl<'a> Overview<'a> {
             .foundations(id)
             .into_iter()
             .filter(|topic| self.is_released(&topic.id) && !self.completion(&topic.id).complete)
-            .map(|topic| topic.id.clone())
             .collect()
     }
 
@@ -197,7 +231,7 @@ impl<'a> Overview<'a> {
         let waits_for = self.waits_for(id);
         TopicView {
             id: id.to_owned(),
-            title: entry.map_or_else(|| topic.title.clone(), Entry::title),
+            title: self.title(topic),
             why: topic.why.clone(),
             state: match entry {
                 None => TopicState::Planned,
@@ -213,7 +247,8 @@ impl<'a> Overview<'a> {
                 .iter()
                 .map(|topic| topic.id.clone())
                 .collect(),
-            waits_for,
+            waits_for: self.named_all(&waits_for),
+            waiting: self.named_all(&self.waiting(id)),
         }
     }
 
@@ -275,7 +310,7 @@ impl<'a> Overview<'a> {
                 .into_iter()
                 .map(|topic| Neighbour {
                     id: topic.id.clone(),
-                    title: self.topic(topic).title,
+                    title: self.title(topic),
                     why: topic.why.clone(),
                     released: self.is_released(&topic.id),
                 })
@@ -357,6 +392,7 @@ mod tests {
         tree: Tree,
         entries: Vec<Entry>,
         events: Vec<Event>,
+        practised: BTreeSet<String>,
         open_all: bool,
     }
 
@@ -421,6 +457,7 @@ mod tests {
                 tree,
                 entries,
                 events: Vec::new(),
+                practised: BTreeSet::new(),
                 open_all: false,
             }
         }
@@ -464,12 +501,20 @@ mod tests {
         }
 
         fn overview(&self) -> Overview<'_> {
-            Overview::new(&self.tree, &self.entries, &self.events, self.open_all)
+            let practised = self.practised.clone();
+            Overview::new(
+                &self.tree,
+                &self.entries,
+                &self.events,
+                practised,
+                self.open_all,
+            )
         }
 
         fn state(&self, id: &str) -> (TopicState, Vec<String>) {
             let primer = self.overview().place(id).expect("known").primer;
-            (primer.state, primer.waits_for)
+            let names = primer.waits_for.into_iter().map(|topic| topic.title);
+            (primer.state, names.collect())
         }
 
         fn steps(&self, day: i64) -> Vec<(StepKind, String)> {
@@ -493,6 +538,14 @@ mod tests {
         );
         let waits = vec!["line".to_owned(), "other".to_owned()];
         assert_eq!(learner.state("expert"), (TopicState::Locked, waits));
+        let waiting = learner
+            .overview()
+            .place("base")
+            .expect("known")
+            .primer
+            .waiting;
+        let ids: Vec<&str> = waiting.iter().map(|other| other.id.as_str()).collect();
+        assert_eq!(ids, ["line", "curve"], "drafts do not wait");
 
         learner.begin(1, "base");
         assert_eq!(
@@ -522,6 +575,36 @@ mod tests {
         assert_eq!(learner.state("late").0, TopicState::Locked);
         learner.begin(1, "late");
         assert_eq!(learner.state("late"), (TopicState::Open, vec![]));
+    }
+
+    #[test]
+    fn whoever_has_opened_a_part_or_written_code_can_always_go_on() {
+        let mut learner = Learner::new();
+        let part = Part::Explainer;
+        learner.note(1, "line", EventKind::PartOpened { part });
+        assert_eq!(learner.state("line"), (TopicState::Open, vec![]));
+        learner.practised.insert("curve".to_owned());
+        assert_eq!(learner.state("curve"), (TopicState::Open, vec![]));
+        let steps = learner.steps(2);
+        assert_eq!(steps[0], (StepKind::Continue, "line".to_owned()));
+        assert_eq!(steps[1], (StepKind::Continue, "curve".to_owned()));
+    }
+
+    #[test]
+    fn a_finished_plan_is_not_the_end_while_others_wait() {
+        let mut learner = Learner::new();
+        let parts: BTreeSet<Part> = [Part::Explainer].into();
+        for id in ["base", "late"] {
+            let parts = parts.clone();
+            learner.note(1, id, EventKind::PlanChosen { parts });
+            learner.begin(2, id);
+        }
+        // Two primers wait for `base`, and none for `late`
+        let steps = learner.steps(3);
+        assert_eq!(steps[0], (StepKind::Continue, "base".to_owned()));
+        assert!(steps.iter().all(|(_, id)| id != "late"));
+        learner.open_all = true;
+        assert!(learner.steps(3).iter().all(|(_, id)| id != "base"));
     }
 
     #[test]

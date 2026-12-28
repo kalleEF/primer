@@ -1,9 +1,8 @@
 // @ts-check
 /** What completes a primer, and what this opens: its entry on the cheat sheet, and the primers behind it. */
 
-import { address } from "./app.js";
+import { address, inWords, titlesInWords } from "./app.js";
 import { h } from "./dom.js";
-import { inWords } from "./tree.js";
 
 /** @import * as T from "./types.js" */
 
@@ -16,35 +15,59 @@ export function percent(share) {
 }
 
 /**
- * The two conditions with their state.
+ * What completes a primer, with the state of each condition. A locked primer names its foundations first,
+ * and its own pages have no links yet.
  *
- * @param {string} id
- * @param {T.Completion} completion
+ * @param {T.Primer} primer
  */
-export function conditions(id, completion) {
+export function conditions({ id, state, completion, waits_for }) {
   const { best_quiz, quiz, practice } = completion;
   const best = best_quiz === null ? "not taken yet" : `best result ${percent(best_quiz)} per cent`;
-  /** @type {[boolean, string, string][]} */
-  const rows = [
-    [quiz, `Quiz with at least ${PASS} per cent of the points, ${best}`, "quiz"],
-    [practice, `R practice, ${practice ? "done" : "not done yet"}`, "practice"],
-  ];
+  const row = (/** @type {boolean} */ done, /** @type {(string | HTMLElement)[]} */ ...text) =>
+    h(
+      "li",
+      {},
+      h("span.tick", { class: done ? "done" : "", role: "img", "aria-label": done ? "met" : "open" }),
+      h("span", {}, text),
+    );
+  const own = (/** @type {boolean} */ done, /** @type {string} */ text, /** @type {T.Part} */ part) =>
+    row(done, done || state === "locked" ? text : h("a", { href: address("package", id, part) }, text));
   return h(
     "ul.conditions",
     {},
-    rows.map(([done, text, part]) =>
-      h(
-        "li",
-        {},
-        h("span.tick", { class: done ? "done" : "", role: "img", "aria-label": done ? "met" : "open" }),
-        done ? h("span", {}, text) : h("a", { href: address("package", id, part) }, text),
-      ),
+    waits_for.map((other) =>
+      row(false, "First: ", h("a", { href: address("package", other.id) }, other.title)),
     ),
+    own(quiz, `Quiz with at least ${PASS} per cent of the points, ${best}`, "quiz"),
+    own(practice, `R practice, ${practice ? "done" : "not done yet"}`, "practice"),
   );
 }
 
-/** What a completed primer has opened. @param {T.CompletionView} view @param {string} id */
-export function openedNote({ section, opened }, id) {
+/** The part that is still missing before a primer is completed. @param {T.Completion} completion @returns {"quiz" | "practice" | null} */
+export function missingPart({ quiz, practice }) {
+  if (!quiz) return "quiz";
+  return practice ? null : "practice";
+}
+
+/** What a primer still needs, and who waits for it. @param {T.Primer} primer */
+export function stillNeeded(primer) {
+  const { quiz, practice } = primer.completion;
+  const needed = [quiz ? null : `${PASS} per cent in the quiz`, practice ? null : "the R practice"].filter(
+    (part) => part !== null,
+  );
+  return `To complete this primer, you still need ${inWords(needed)}.${waitingNote(primer)}`;
+}
+
+/** Who waits for a primer, as a further sentence. @param {T.Primer} primer */
+export function waitingNote({ waiting }) {
+  const names = waiting.map((other) => other.title);
+  if (names.length === 0) return "";
+  if (names.length > 2) return ` ${names.length} primers wait for it.`;
+  return ` ${titlesInWords(names)} ${names.length === 1 ? "waits" : "wait"} for it.`;
+}
+
+/** What a completed primer has opened. @param {T.CompletionView} view */
+export function openedNote({ section, primer, opened }) {
   return h(
     "div.opened",
     {},
@@ -52,7 +75,7 @@ export function openedNote({ section, opened }, id) {
       "p",
       {},
       "This primer is completed, and its entry on the cheat sheet is open: ",
-      h("a", { href: address("sheet", section.id, id) }, section.title),
+      h("a", { href: address("sheet", section.id, primer.id) }, section.title),
       ".",
     ),
     opened.length > 0
@@ -60,9 +83,9 @@ export function openedNote({ section, opened }, id) {
           "p",
           {},
           "In the skill tree, it leads to ",
-          opened.flatMap((primer, index) => [
+          opened.flatMap((other, index) => [
             index === 0 ? "" : index === opened.length - 1 ? " and " : ", ",
-            h("a", { href: address("package", primer.id) }, primer.title),
+            h("a", { href: address("package", other.id) }, other.title),
           ]),
           ".",
         )
@@ -73,6 +96,6 @@ export function openedNote({ section, opened }, id) {
 /** The same in one sentence, for a message at the edge of the window. @param {T.CompletionView} view */
 export function openedMessage({ section, opened }) {
   const next =
-    opened.length > 0 ? ` You can go on with ${inWords(opened.map((primer) => primer.title))}.` : "";
+    opened.length > 0 ? ` You can go on with ${titlesInWords(opened.map((primer) => primer.title))}.` : "";
   return `This primer is completed. Its entry on the cheat sheet “${section.title}” is open.${next}`;
 }

@@ -4,7 +4,7 @@
 import { api } from "../api.js";
 import { inBrowser } from "../app.js";
 import { fill, h } from "../dom.js";
-import { closedNote, requestButton } from "../preparing.js";
+import { closedNote, ON_GITHUB, requestButton } from "../preparing.js";
 import { placeBlock } from "../tree.js";
 
 /** @import * as T from "../types.js" */
@@ -41,7 +41,7 @@ export async function plannedView(page, place) {
             "p",
             {},
             inBrowser()
-              ? "This primer has not been written yet. Would it help you? Say so on GitHub."
+              ? `This primer has not been written yet. Would it help you? Say so on GitHub. ${ON_GITHUB}`
               : "This primer has not been written yet. Claude can prepare it when you send the request.",
           ),
           h("div.actions.after-list", {}, requestButton(`Wish: ${primer.title}`, request)),

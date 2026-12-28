@@ -1,60 +1,25 @@
 // The web app in a browser: learning, progress, phones, no tutor, and nothing from other addresses.
 import assert from "node:assert/strict";
-import { createHash, randomUUID } from "node:crypto";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { after, test } from "node:test";
-import { DEVICES, disconnect, endBrowser, ENGINE, SITE, textOf, until, visit } from "./visit.mjs";
+import {
+  addProgress,
+  completed,
+  ID,
+  isReleased,
+  packages,
+  PLANNED,
+  SECTION,
+  sections,
+  TITLE,
+  withCopy,
+} from "./library.mjs";
+import { DEVICES, disconnect, endBrowser, ENGINE, textOf, until, visit } from "./visit.mjs";
 
 after(endBrowser);
 
-/** A primer with everything that the tests need. */
-const ID = "concentration-index";
-const TITLE = "The concentration index";
+/** All pages of a primer besides its overview. */
 const PARTS = ["explainer", "toy", "case", "quiz", "practice", "refresher", "evidence"];
-
-/** The skill tree and the primers of the site. */
-const { tree, packages } = JSON.parse(readFileSync(join(SITE, "library.json"), "utf8"));
-
-/** All sections of the skill tree. @type {any[]} */
-const sections = tree.areas.flatMap((/** @type {any} */ area) => area.sections);
-
-/** Whether a primer is released. @param {string} id */
-const isReleased = (id) => packages.some((/** @type {any} */ entry) => entry.id === id);
-
-/** The section with the primer of the tests, and one that is planned. */
-const SECTION = sections.find((section) => section.primers.some((/** @type {any} */ one) => one.id === ID));
-const PLANNED = sections.flatMap((section) => section.primers).find(({ id }) => !isReleased(id));
-
-/**
- * A copy of the site that a test may change. R is not part of it, because copying it would take long.
- *
- * @param {(site: string, change: (path: string, edit: (text: string) => string) => void) => Promise<void>} work
- */
-async function withCopy(work) {
-  const site = mkdtempSync(join(tmpdir(), "primer-site-"));
-  const list = join(site, "site.json");
-  try {
-    cpSync(SITE, site, { recursive: true, filter: (path) => !/[\\/]r[\\/](\d|packages|sources)/.test(path) });
-    await work(site, (path, edit) => {
-      const text = edit(readFileSync(join(site, path), "utf8"));
-      writeFileSync(join(site, path), text);
-      const files = JSON.parse(readFileSync(list, "utf8"));
-      files[path] = createHash("sha256").update(text).digest("hex");
-      writeFileSync(list, JSON.stringify(files));
-    });
-  } finally {
-    rmSync(site, { recursive: true, force: true });
-  }
-}
-
-/** Adds progress from a file, on the page of the settings. @param {import("playwright").Page} page @param {unknown} progress */
-async function addProgress(page, progress) {
-  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.click("#load-progress")]);
-  const buffer = Buffer.from(JSON.stringify(progress));
-  await chooser.setFiles({ name: "progress.json", mimeType: "application/json", buffer });
-}
 
 test("a visitor learns what Primer is, and can begin at once", async () => {
   const { page, open, end } = await visit("computer", { settings: null });
@@ -81,124 +46,6 @@ test("a visitor learns what Primer is, and can begin at once", async () => {
   assert.match(await textOf(page, `#next-steps [data-package="${id}"]`), /1 of 5 parts done/);
   assert.match(await textOf(page, `[data-primer="${id}"]`), /Started/);
   await end();
-});
-
-test("the lines of the skill tree lead from each primer to those that build on it", async () => {
-  const primers = new Set(SECTION.primers.map((/** @type {any} */ primer) => primer.id));
-  const children = SECTION.primers.filter((/** @type {any} */ primer) =>
-    primer.builds_on.some((/** @type {string} */ id) => primers.has(id)),
-  );
-  for (const device of ["computer", "phone"]) {
-    const { page, open, end } = await visit(device);
-    await open(`#/tree/${SECTION.id}`);
-    const section = page.locator(`#section-${SECTION.id}`);
-    assert.equal(await section.locator("li").count(), SECTION.primers.length);
-    const lines = section.locator(".lines path");
-    await until(async () => (await lines.count()) === children.length, "each of them has its line");
-    // A line begins at the card of its foundation and ends at the one that builds on it
-    const ends = () =>
-      section.evaluate((root) =>
-        [...root.querySelectorAll("li[data-parent]")].map((entry, index) => {
-          const box = root.querySelector(".branches")?.getBoundingClientRect();
-          const parent = root.querySelector(`[data-primer="${entry.getAttribute("data-parent")}"]`);
-          const [from, to] = [parent, entry].map((one) => one?.firstElementChild?.getBoundingClientRect());
-          const path = /** @type {SVGPathElement} */ (root.querySelectorAll(".lines path")[index]);
-          if (!box || !from || !to) return "a card is missing";
-          const [start, end] = [path.getPointAtLength(0), path.getPointAtLength(path.getTotalLength())];
-          const starts =
-            Math.abs(start.x + box.left - from.right) < 2 || Math.abs(start.y + box.top - from.bottom) < 2;
-          const stops =
-            Math.abs(end.x + box.left - to.left) < 2 &&
-            Math.abs(end.y + box.top - (to.top + to.bottom) / 2) < 2;
-          return starts && stops ? "right" : JSON.stringify({ start, end, from, to, box });
-        }),
-      );
-    assert.deepEqual([...new Set(await ends())], ["right"], device);
-    if (device === "computer") {
-      // In a narrower window, the cards move and the lines with them
-      await page.setViewportSize({ width: 820, height: 800 });
-      await until(async () => (await ends()).every((entry) => entry === "right"), "the lines follow");
-    }
-    await end();
-  }
-});
-
-test("a primer opens when its foundation is completed, or by a setting", async () => {
-  const [first] = packages.filter((/** @type {any} */ entry) => entry.id !== ID);
-  await withCopy(async (site, change) => {
-    change("library.json", (text) => {
-      const library = JSON.parse(text);
-      for (const area of library.tree.areas) {
-        for (const { primers } of area.sections) {
-          for (const primer of primers) primer.builds_on = primer.id === ID ? [first.id] : [];
-        }
-      }
-      return JSON.stringify(library);
-    });
-    const { page, open, end } = await visit("computer", { site, settings: null });
-    await open();
-    assert.match(await textOf(page, `[data-primer="${ID}"]`), new RegExp(`Opens after ${first.card.title}`));
-
-    // Links and old addresses lead to the overview, which says what is missing
-    await open(`#/package/${ID}/explainer`);
-    await page.waitForSelector("#locked");
-    assert.equal(await page.evaluate(() => location.hash), `#/package/${ID}`);
-    assert.equal(await page.getByRole("link", { name: "R practice", exact: true }).count(), 0);
-    assert.equal(await page.locator("#chooser").count(), 0);
-    await page.locator("#locked h3 a").click();
-    await page.waitForSelector(`h1:has-text("${first.card.title}")`);
-
-    await open("#/settings");
-    await page.check("#open-all");
-    await open(`#/package/${ID}`);
-    await page.waitForSelector("#chooser");
-    await open("#/settings");
-    await page.uncheck("#open-all");
-    await open(`#/package/${ID}`);
-    await page.waitForSelector("#locked");
-
-    await open("#/settings");
-    await addProgress(page, completed([first]));
-    await page.waitForSelector('.notice:has-text("Your progress was added")');
-    await open(`#/package/${first.id}`);
-    assert.match(
-      await textOf(page, "#cheat-sheet"),
-      new RegExp(`In the skill tree, it leads to ${TITLE}\\.`),
-    );
-    await open();
-    assert.match(await textOf(page, "#next-steps li"), new RegExp(TITLE), "it is the next step");
-    await page.locator(`[data-primer="${ID}"] a`).click();
-    await page.waitForSelector("#chooser");
-    await end();
-  });
-});
-
-test("a planned primer has a page, and a wish goes to the project", async () => {
-  const { page, context, faults, open, close } = await visit("phone");
-  await context.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }));
-  const sent = async (/** @type {() => Promise<void>} */ click) => {
-    const [opened] = await Promise.all([context.waitForEvent("page"), click()]);
-    await opened.waitForURL("https://github.com/**");
-    const { pathname, searchParams } = new URL(opened.url());
-    assert.equal(pathname, "/kalleEF/primer/issues/new");
-    await opened.close();
-    return `${searchParams.get("title")}: ${searchParams.get("body")}`;
-  };
-  await open(`#/package/${PLANNED.id}`);
-  assert.equal(await textOf(page, "h1"), PLANNED.title);
-  assert.match(await textOf(page, "#planned"), /has not been written yet/);
-  assert.match(await sent(() => page.click("#planned a")), new RegExp(`^Wish: ${PLANNED.title}: `));
-
-  // Earlier versions had a page for the roadmap
-  await open("#/roadmap");
-  assert.equal(await textOf(page, "h1"), "Skill tree");
-  await page.fill("#wish", "Why do trends & levels differ?");
-  assert.match(
-    await sent(() => page.click("#wishes .wish a")),
-    /skill tree: [^]*Why do trends & levels differ\?/,
-  );
-  assert.equal(faults.filter((fault) => !fault.includes("github.com")).length, 0);
-  await close();
 });
 
 test("a link in a text leads to another primer", async () => {
@@ -401,6 +248,47 @@ test("a remark is saved and goes to the clipboard", async () => {
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(copied, /This needs an example\./);
   }
+  await end();
+});
+
+test("a passage on a cheat sheet can be marked, and its old address still works", async () => {
+  const visitor = await visit();
+  const { page, open, end } = visitor;
+  await addProgress(visitor, { events: completed(packages) });
+  // Earlier versions had sections with other names
+  await open(`#/sheet/health-inequality/${ID}`);
+  await page.waitForSelector(`#sheet-${ID}`);
+  assert.equal(await page.evaluate(() => location.hash), `#/sheet/${SECTION.id}/${ID}`);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), `entry-${ID}`);
+  const passage = page.locator(`#sheet-${ID} [data-field="reading"] p`).first();
+  await passage.scrollIntoViewIfNeeded();
+  await passage.selectText();
+  await page.click("#mark-selection");
+  await page.fill("#remark-comment", "Which direction is meant?");
+  await page.getByRole("button", { name: "Save the remark" }).click();
+  await page.waitForSelector(".notice");
+  await open("#/remarks");
+  assert.match(await textOf(page, ".remark"), /Cheat sheet, field “Reading the result”/);
+  await open("#/sheet/no-section/no-primer");
+  await page.waitForSelector('h1:has-text("Cheat sheets")');
+
+  // Only the sheet itself goes to the printer
+  await open(`#/sheet/${SECTION.id}`);
+  assert.ok(await page.locator(".foot").isVisible());
+  await page.emulateMedia({ media: "print" });
+  assert.ok(await page.locator(`#sheet-${ID}`).isVisible());
+  assert.ok(!(await page.locator(".foot").isVisible()));
+  await end();
+});
+
+test("the first link of a page leads to its content, and to no other page", async () => {
+  const { page, open, end } = await visit();
+  await open(`#/package/${ID}/explainer`);
+  await page.focus(".skip");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.evaluate(() => location.hash), `#/package/${ID}/explainer`);
+  assert.equal(await textOf(page, "h1"), TITLE);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "page");
   await end();
 });
 
@@ -710,23 +598,11 @@ test("a phone has a menu", async () => {
   await end();
 });
 
-/** A file with the progress of somebody who has completed all primers. @param {any[]} packages */
-function completed(packages) {
-  const events = packages.flatMap(({ id, card }) => {
-    const about = { at: "2026-12-20T10:00:00Z", package: id, version: card.version };
-    const session = { session: randomUUID(), mode: "quiz" };
-    return [
-      { ...about, event: "session_finished", ...session, score: 9, total: 10 },
-      { ...about, event: "part_marked", part: "practice", done: true },
-    ];
-  });
-  return { primer_progress: 1, saved: "2026-12-21T10:00:00Z", events };
-}
-
 test("no page is wider than the screen of a phone, not even an open cheat sheet", async () => {
   for (const width of [390, 320]) {
     DEVICES.phone.viewport = { width, height: 800 };
-    const { page, open, end } = await visit("phone");
+    const visitor = await visit("phone");
+    const { page, open, end } = visitor;
     // Chrome widens the view of a phone if the content does not fit, so only the real width counts
     const check = async (/** @type {string} */ place) => {
       const real = await page.evaluate(async () => {
@@ -736,9 +612,7 @@ test("no page is wider than the screen of a phone, not even an open cheat sheet"
       });
       assert.ok(real <= width, `${place} is ${real} pixels wide on a screen of ${width}`);
     };
-    await open("#/settings");
-    await addProgress(page, completed(packages));
-    await page.waitForSelector('.notice:has-text("Your progress was added")');
+    await addProgress(visitor, { events: completed(packages) });
 
     const pages = ["", `#/package/${PLANNED.id}`, "#/sheets", "#/remarks", "#/settings", "#/about"];
     for (const { id, primers } of sections) {

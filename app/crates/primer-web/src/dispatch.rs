@@ -62,6 +62,8 @@ pub async fn run(
             with!(arguments, section: String => commands::cheat_sheet(state, &section))
         }
         "place" => with!(arguments, id: String => commands::place(state, &id)),
+        "open_part" => with!(arguments, id: String, part: Part =>
+            commands::open_part(state, &id, part)),
         "mark_part" => with!(arguments, id: String, part: Part, done: bool =>
             commands::mark_part(state, &id, part, done)),
         "choose_plan" => with!(arguments, id: String, parts: BTreeSet<Part> =>

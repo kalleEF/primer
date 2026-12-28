@@ -61,7 +61,7 @@
     background: var(--desk);
   }
 
-  .bar {
+  .top-bar {
     display: grid;
     grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
     align-items: center;
@@ -70,13 +70,13 @@
     padding: 0 1rem;
   }
 
-  .bar > #menu {
+  .top-bar > #menu {
     display: inline-flex;
     grid-column: 3;
     min-height: 2.4rem;
   }
 
-  .bar > .here {
+  .top-bar > .here {
     display: grid;
     line-height: 1.25;
   }
@@ -93,7 +93,7 @@
   }
 
   /* With large letters on a small screen, the name moves to a second line, which nobody sees */
-  .bar .brand {
+  .top-bar .brand {
     flex-wrap: wrap;
     align-content: start;
     height: 1.75rem;
@@ -106,7 +106,7 @@
   }
 
   /* Inside a primer, the sign is enough */
-  .bar:has(.here) .brand > span {
+  .top-bar:has(.here) .brand > span {
     display: none;
   }
 
@@ -182,14 +182,6 @@
     grid-column: 2;
     justify-self: start;
     margin-top: 0.4rem;
-  }
-
-  .area > summary {
-    grid-template-columns: 1rem minmax(0, 1fr);
-  }
-
-  .area > summary .soft {
-    grid-column: 2;
   }
 
   .surroundings {

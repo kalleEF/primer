@@ -1,7 +1,7 @@
 // @ts-check
 /** The skill tree: areas, their sections, and the primers in them with lines from each to the next. */
 
-import { address } from "./app.js";
+import { address, sentenceCase, titlesInWords } from "./app.js";
 import { h, symbol } from "./dom.js";
 
 /** @import * as T from "./types.js" */
@@ -51,24 +51,26 @@ export function primersOf(areas) {
   return new Map(primers.map((primer) => [primer.id, primer]));
 }
 
-/** Names as a list in a sentence. @param {string[]} names */
-export function inWords(names) {
-  const last = names[names.length - 1] ?? "";
-  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${last}` : last;
-}
+/** Areas that the learner has seen open or has closed. @type {Map<string, boolean>} */
+const unfolded = new Map();
 
 /**
- * Area with its sections. It is open at once if there is something to learn in it.
+ * Area with its sections. It is as the learner has left it, and at first open if there is something to
+ * learn in it.
  *
  * @param {T.Area} area
  * @param {Map<string, T.Primer>} all All primers of the tree.
  */
 export function areaBlock(area, all) {
   const primers = area.sections.flatMap((section) => section.primers);
-  const ready = primers.some(isReleased);
   return h(
     "details.area",
-    { open: ready, id: `area-${area.id}` },
+    {
+      id: `area-${area.id}`,
+      open: unfolded.get(area.id) ?? primers.some(isReleased),
+      ontoggle: (/** @type {Event} */ event) =>
+        unfolded.set(area.id, /** @type {HTMLDetailsElement} */ (event.currentTarget).open),
+    },
     h("summary", {}, h("h2", {}, area.title), h("span.soft", {}, progress(primers))),
     area.description ? h("p.area-about", {}, area.description) : null,
     area.sections.map((section) => sectionBlock(section, all)),
@@ -117,7 +119,13 @@ function sectionBlock(section, all) {
       "div.tree-head",
       {},
       h("h3", { id: `title-${section.id}`, tabindex: -1 }, section.title),
-      section.primers.some(isReleased) ? h("a", { href: address("sheet", section.id) }, "Cheat sheet") : null,
+      section.primers.some(isReleased)
+        ? h(
+            "a",
+            { href: address("sheet", section.id), "aria-label": `Cheat sheet: ${section.title}` },
+            "Cheat sheet",
+          )
+        : null,
     ),
     h("p.soft", {}, section.question),
     branches,
@@ -161,9 +169,10 @@ function placesOf(primers) {
  */
 function primerEntry(primer, { column, row, parent }, all) {
   const sign = signOf(primer);
-  // The line shows one foundation, and a locked primer names those that are missing
+  // The line shows one foundation, and the state of a locked primer names those that are missing
+  const named = sign === "locked" ? primer.waits_for.map(({ id }) => id) : [];
   const others = primer.builds_on
-    .filter((id) => id !== parent?.id && !primer.waits_for.includes(id))
+    .filter((id) => id !== parent?.id && !named.includes(id))
     .flatMap((id) => all.get(id)?.title ?? []);
   return h(
     "li",
@@ -180,9 +189,9 @@ function primerEntry(primer, { column, row, parent }, all) {
         "span",
         {},
         h("strong", {}, primer.title),
-        h("span.state-of-primer", {}, stateInWords(primer, all)),
+        h("span.state-of-primer", {}, sentenceCase(stateInWords(primer))),
         others.length > 0
-          ? h("span.state-of-primer", {}, `${parent ? "Also builds" : "Builds"} on: ${inWords(others)}`)
+          ? h("span.state-of-primer", {}, `${parent ? "Also builds" : "Builds"} on: ${titlesInWords(others)}`)
           : null,
         parent ? h("span.unseen", {}, `Builds on ${parent.title}.`) : null,
       ),
@@ -190,22 +199,34 @@ function primerEntry(primer, { column, row, parent }, all) {
   );
 }
 
-/** @param {T.Primer} primer @param {Map<string, T.Primer>} all */
-function stateInWords(primer, all) {
+/**
+ * What the sign of a primer means, as part of a sentence.
+ *
+ * @param {T.Primer} primer
+ * @param {string} [here] The primer on whose page this stands.
+ */
+function stateInWords(primer, here) {
   switch (signOf(primer)) {
     case "completed":
-      return "Completed";
+      return "completed";
     case "started":
-      return "Started";
+      return "started";
     case "open":
-      return "Ready";
+      return "ready";
     case "locked":
-      return `Opens after ${inWords(primer.waits_for.flatMap((id) => all.get(id)?.title ?? []))}`;
+      return `opens after ${afterWhat(primer, here)}`;
     case "preparing":
-      return "In preparation";
+      return "in preparation";
     default:
-      return "Planned";
+      return "planned";
   }
+}
+
+/** What a locked primer waits for. @param {T.Primer} primer @param {string} [here] */
+function afterWhat({ waits_for }, here) {
+  const others = waits_for.filter(({ id }) => id !== here).map(({ title }) => title);
+  const names = others.length > 0 ? [titlesInWords(others)] : [];
+  return [...(others.length < waits_for.length ? ["this one"] : []), ...names].join(" and ");
 }
 
 /** Draws the lines of a section for its present size. @param {HTMLElement} box */
@@ -252,8 +273,13 @@ function line(from, to) {
   return `M${right} ${start}H${x - BEND}Q${x} ${start} ${x} ${start + bend}V${end - bend}Q${x} ${end} ${x + BEND} ${end}H${left}`;
 }
 
-/** Name of a primer with its sign. @param {T.Primer} primer */
-export function signedLink(primer) {
+/**
+ * Name of a primer with its sign and what this means.
+ *
+ * @param {T.Primer} primer
+ * @param {string} here The primer on whose page this stands.
+ */
+export function signedLink(primer, here) {
   return h(
     "span.signed",
     {},
@@ -262,7 +288,7 @@ export function signedLink(primer) {
       "span",
       {},
       h("a", { href: address("package", primer.id) }, primer.title),
-      primer.state === "planned" ? h("span.soft", {}, " planned") : null,
+      h("span.soft", {}, `, ${stateInWords(primer, here)}`),
     ),
   );
 }
@@ -272,7 +298,7 @@ export function signedLink(primer) {
  *
  * @param {T.Place} place
  */
-export function placeBlock({ area, section, builds_on, leads_to }) {
+export function placeBlock({ area, section, primer: { id: here }, builds_on, leads_to }) {
   const row = (/** @type {string} */ name, /** @type {T.Primer[]} */ primers) =>
     primers.length > 0
       ? h(
@@ -285,7 +311,7 @@ export function placeBlock({ area, section, builds_on, leads_to }) {
             h(
               "ul.neighbours",
               {},
-              primers.map((primer) => h("li", {}, signedLink(primer))),
+              primers.map((primer) => h("li", {}, signedLink(primer, here))),
             ),
           ),
         )

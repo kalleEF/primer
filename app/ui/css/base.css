@@ -202,7 +202,9 @@ a:hover {
   border-radius: 3px;
 }
 
-#page:focus {
+/* The focus leads the keyboard to these places. They are no controls. */
+#page:focus,
+:is(h1, h2, h3)[tabindex="-1"]:focus-visible {
   outline: none;
 }
 
@@ -367,8 +369,8 @@ select:focus-visible {
 }
 
 /* The bar holds the sign of Primer. On a narrow screen, it also names the page and opens the menu. */
-.bar > .here,
-.bar > #menu {
+.top-bar > .here,
+.top-bar > #menu {
   display: none;
 }
 
@@ -419,7 +421,7 @@ select:focus-visible {
   text-decoration: none;
 }
 
-.tab:hover {
+a.tab:hover {
   background: color-mix(in srgb, var(--paper) 55%, transparent);
   color: var(--ink);
 }
@@ -432,6 +434,7 @@ select:focus-visible {
 /* Two short names in one line, so that a small window shows both */
 .half-tabs {
   display: flex;
+  flex-wrap: wrap;
 }
 
 .half-tabs > .tab {
@@ -452,7 +455,7 @@ select:focus-visible {
   font-size: 0.92rem;
 }
 
-.tab.optional {
+.tab:is(.optional, .later) {
   color: var(--ink-soft);
 }
 

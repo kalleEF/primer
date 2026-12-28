@@ -1,23 +1,41 @@
 //! The skill tree: areas, their sections, and the primers in them with what each one builds on.
 //!
 //! `packages/tree.json` in the library lists every primer, also those that are only planned. Without this
-//! file, all packages stand in one section.
+//! file, all packages stand in one section. An entry that cannot be read is left out, and the rest of the
+//! tree stays as it is.
 
 use crate::storage;
-use serde::Deserialize;
+use serde::de::DeserializeOwned;
+use serde::{Deserialize, Deserializer};
+use serde_json::Value;
 use std::collections::BTreeSet;
+use std::io;
 use std::path::Path;
 
 /// Identifier of area and section for packages without a place in the tree.
 const FURTHER: &str = "further-primers";
+
+/// Reads the entries of a list and leaves out those that cannot be read.
+fn readable<'de, D, T>(source: D) -> Result<Vec<T>, D::Error>
+where
+    D: Deserializer<'de>,
+    T: DeserializeOwned,
+{
+    let entries = Vec::<Value>::deserialize(source)?.into_iter();
+    Ok(entries
+        .filter_map(|entry| serde_json::from_value(entry).ok())
+        .collect())
+}
 
 /// Contents of `tree.json`. Fields of later versions are ignored.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
 #[serde(default)]
 pub struct Tree {
     /// Planned primers in the order in which they are meant to be prepared.
+    #[serde(deserialize_with = "readable")]
     pub next: Vec<String>,
     /// All areas in order.
+    #[serde(deserialize_with = "readable")]
     pub areas: Vec<Area>,
 }
 
@@ -29,8 +47,10 @@ pub struct Area {
     /// Name.
     pub title: String,
     /// What the area is about.
+    #[serde(default)]
     pub description: String,
     /// Sections in order.
+    #[serde(default, deserialize_with = "readable")]
     pub sections: Vec<Section>,
 }
 
@@ -42,8 +62,10 @@ pub struct Section {
     /// Name.
     pub title: String,
     /// The question of the section.
+    #[serde(default)]
     pub question: String,
     /// Primers in order, foundations first.
+    #[serde(default, deserialize_with = "readable")]
     pub primers: Vec<Topic>,
 }
 
@@ -55,12 +77,13 @@ pub struct Topic {
     /// Name.
     pub title: String,
     /// What the primer is for.
+    #[serde(default)]
     pub why: String,
     /// Primers that come directly before this one, the closest one first.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "readable")]
     pub builds_on: Vec<String>,
     /// Other titles under which packages recommend this primer.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "readable")]
     pub also: Vec<String>,
 }
 
@@ -76,9 +99,9 @@ pub struct Position<'a> {
 }
 
 impl Tree {
-    /// Reads the file. A missing or damaged one leaves the tree empty.
-    pub fn load(path: &Path) -> Self {
-        storage::read_json(path).ok().flatten().unwrap_or_default()
+    /// Reads the file. Without one, the tree is empty.
+    pub fn load(path: &Path) -> io::Result<Self> {
+        Ok(storage::read_json(path)?.unwrap_or_default())
     }
 
     /// Adds a section for all packages without a place.
@@ -232,7 +255,7 @@ mod tests {
     #[test]
     fn the_file_of_the_repository_can_be_read() {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../packages/tree.json");
-        let tree = Tree::load(&path);
+        let tree = Tree::load(&path).expect("readable");
         assert!(!tree.areas.is_empty() && !tree.next.is_empty());
         let place = tree.find("concentration-index").expect("known primer");
         assert_eq!(place.section.id, "measuring-health-inequalities");
@@ -245,21 +268,50 @@ mod tests {
     }
 
     #[test]
-    fn a_file_of_a_later_version_can_be_read_and_a_damaged_one_is_empty() {
+    fn a_file_of_a_later_version_can_be_read_and_a_damaged_one_is_reported() {
         let folder = tempfile::tempdir().expect("temporary folder");
         let path = folder.path().join("tree.json");
-        assert_eq!(Tree::load(&path), Tree::default());
-        fs::write(&path, r#"{"areas": [{"id": "a", "colour": 1}]}"#).expect("writable");
-        assert_eq!(Tree::load(&path), Tree::default());
+        assert_eq!(Tree::load(&path).expect("no file"), Tree::default());
+        fs::write(&path, r#"{"areas": 3}"#).expect("writable");
+        assert!(Tree::load(&path).is_err());
         let primer = r#"{"id": "t", "title": "T", "why": "W", "hours": 2}"#;
         let section =
             format!(r#"{{"id": "s", "title": "S", "question": "Q", "primers": [{primer}]}}"#);
         let area =
             format!(r#"{{"id": "a", "title": "A", "description": "D", "sections": [{section}]}}"#);
         fs::write(&path, format!(r#"{{"areas": [{area}], "colours": []}}"#)).expect("writable");
-        let tree = Tree::load(&path);
+        let tree = Tree::load(&path).expect("readable");
         assert_eq!(tree.find("t").expect("known").area.title, "A");
         assert_eq!(tree.section("s").expect("known").title, "S");
+    }
+
+    #[test]
+    fn a_damaged_entry_leaves_the_rest_of_the_tree_as_it_is() {
+        let tree: Tree = serde_json::from_str(
+            r#"{
+                "next": ["b", 7],
+                "areas": [
+                    {"title": "An area without a name of its own"},
+                    {"id": "area", "title": "Area", "sections": [
+                        {"id": "section", "title": "Section", "primers": [
+                            {"id": "a", "title": "A"},
+                            {"title": "A primer without an identifier"},
+                            {"id": "b", "title": "B", "builds_on": ["a", null], "why": "W"}
+                        ]},
+                        "no section at all"
+                    ]}
+                ]
+            }"#,
+        )
+        .expect("readable");
+        let known: Vec<&str> = tree
+            .positions()
+            .map(|place| place.topic.id.as_str())
+            .collect();
+        assert_eq!((tree.areas.len(), known), (1, vec!["a", "b"]));
+        assert_eq!(tree.find("a").expect("known").area.description, "");
+        assert_eq!(names(&tree.foundations("b")), ["a"]);
+        assert_eq!(tree.next, ["b"]);
     }
 
     #[test]

@@ -75,6 +75,11 @@ test("the evidence card takes the keyboard and gives it back", async () => {
   await hasFocus("#evidence");
   await browser.press("Escape");
   await hasFocus(".note");
+  // Whoever has opened a part has begun, and no lock can close the primer from now on
+  assert.deepEqual(
+    events().map((event) => [event.event, event.part]),
+    [["part_opened", "explainer"]],
+  );
 });
 
 test("the quiz works with the keyboard alone, and keys never act on another page", async () => {

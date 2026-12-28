@@ -9,6 +9,7 @@ import {
   copy,
   go,
   inBrowser,
+  inWords,
   isLocked,
   notify,
   openPackage,
@@ -19,28 +20,34 @@ import {
   problemBox,
   readableDate,
   scroller,
+  titlesInWords,
 } from "../app.js";
-import { conditions, openedMessage, openedNote, PASS } from "../completion.js";
+import { conditions, missingPart, openedMessage, openedNote, PASS, stillNeeded } from "../completion.js";
 import { fill, h, rendered } from "../dom.js";
 import { addNotes, connectCites } from "../evidence.js";
 import { codeBlock } from "../highlight.js";
 import { addEnlargers } from "../picture.js";
-import { duration, nextPart, planOf, PLANS, planWith, shortDuration } from "../plan.js";
+import { COMPLETING, duration, nextPart, planOf, PLANS, planWith, shortDuration } from "../plan.js";
 import { requestButton } from "../preparing.js";
 import { radioGroup } from "../radios.js";
-import { inWords, placeBlock, signedLink } from "../tree.js";
+import { drawSign, placeBlock, signedLink } from "../tree.js";
 
 /** @import * as T from "../types.js" */
 
-/** @param {HTMLElement} page */
-export function overviewView(page) {
+/**
+ * @param {HTMLElement} page
+ * @param {string | undefined} wanted Page to which a link has led although the primer is locked.
+ */
+export function overviewView(page, wanted) {
   const view = openPackage();
   const { manifest } = view;
+  const locked = isLocked(view);
   fill(
     page,
     h("h1", {}, manifest.title),
     h("p.lead", {}, manifest.subtitle),
     view.imported ? h("p.facts", {}, "Imported from a ZIP file.") : null,
+    locked ? foundations(view.place, wanted) : null,
     placeBlock(view.place),
     h(
       "div.block-of-page",
@@ -52,11 +59,7 @@ export function overviewView(page) {
         manifest.goals.map((goal) => h("li", {}, goal.text)),
       ),
     ),
-    isLocked(view)
-      ? foundations(view.place)
-      : view.plan === null && view.parts.length === 0
-        ? chooser()
-        : wayOn(),
+    locked ? null : view.plan === null && view.parts.length === 0 ? chooser() : wayOn(),
     view.revisit.length > 0
       ? h(
           "section.block-of-page",
@@ -77,7 +80,7 @@ export function overviewView(page) {
           ),
         )
       : null,
-    cheatSheet(manifest.id, view.completion),
+    cheatSheet(view.completion),
     manifest.prerequisites.length > 0
       ? h(
           "section.block-of-page",
@@ -149,13 +152,24 @@ export function overviewView(page) {
   );
 }
 
-/** What the learner has to complete before this primer opens. @param {T.Place} place */
-function foundations({ primer, builds_on }) {
-  const missing = builds_on.filter((entry) => primer.waits_for.includes(entry.id));
+/**
+ * What the learner has to complete before this primer opens.
+ *
+ * @param {T.Place} place
+ * @param {string | undefined} wanted
+ */
+function foundations({ primer, builds_on }, wanted) {
+  const missing = builds_on.filter((entry) => primer.waits_for.some(({ id }) => id === entry.id));
+  const what = wanted ? `The ${wanted} opens` : "Opens";
   return h(
-    "section.block-of-page",
-    { id: "locked" },
-    h("h2", {}, `Opens after ${inWords(missing.map((entry) => entry.title))}`),
+    "section.lock",
+    { id: "locked", "aria-labelledby": "lock-title" },
+    h(
+      "h2",
+      { id: "lock-title", tabindex: -1 },
+      drawSign("locked"),
+      h("span", {}, `${what} after ${titlesInWords(missing.map((entry) => entry.title))}`),
+    ),
     h(
       "p",
       {},
@@ -166,7 +180,7 @@ function foundations({ primer, builds_on }) {
         "div.foundation",
         {},
         h("h3", {}, h("a", { href: address("package", entry.id) }, entry.title)),
-        conditions(entry.id, entry.completion),
+        conditions(entry),
       ),
     ),
     h(
@@ -183,9 +197,9 @@ function foundations({ primer, builds_on }) {
 function wayOn() {
   const view = openPackage();
   const { id, minutes } = view.manifest;
+  const { primer } = view.place;
   const plan = planOf(view);
   const next = nextPart(view);
-  const rest = ORDER.filter((part) => !plan.includes(part) && !view.parts.includes(part));
   const place = h("div.actions.block-of-page", { id: "way-on" });
   const change = h(
     "button.button.plain",
@@ -202,24 +216,26 @@ function wayOn() {
       h("span.soft", {}, `Your plan: ${planWith(plan).title.toLowerCase()}. ${duration(plan, minutes)}`),
       change,
     );
-  } else {
+    return place;
+  }
+  // The end of a plan is not always the end of the primer
+  const missing = missingPart(primer.completion);
+  const rest = ORDER.filter((part) => !plan.includes(part) && !view.parts.includes(part));
+  const again = view.parts.includes("quiz") ? " again" : "";
+  const refresh = { type: "button", onclick: () => go("package", id, "refresher", "new") };
+  if (missing) {
     place.append(
       h(
         "button.button.primary",
-        { type: "button", onclick: () => go("package", id, "refresher", "new") },
-        "Refresh this concept",
+        { type: "button", onclick: () => go("package", id, missing) },
+        missing === "quiz" ? `Take the quiz${again}` : "Go to the R practice",
       ),
-      ...(rest.length > 0
-        ? [
-            h(
-              "span.soft",
-              {},
-              `You have finished your plan. Still open: ${inWords(rest.map(partInSentence))}.`,
-            ),
-            change,
-          ]
-        : []),
     );
+  }
+  place.append(h("button.button", { ...refresh, class: missing ? "" : "primary" }, "Refresh this concept"));
+  if (missing || rest.length > 0) {
+    const open = missing ? stillNeeded(primer) : `Still open: ${inWords(rest.map(partInSentence))}.`;
+    place.append(h("span.soft", {}, `You have finished your plan. ${open}`), change);
   }
   return place;
 }
@@ -228,6 +244,7 @@ function wayOn() {
 function chooser() {
   const view = openPackage();
   const { id, minutes } = view.manifest;
+  const { completion, waiting } = view.place.primer;
   const chosen = view.plan ? PLANS.indexOf(planWith(view.plan)) : 0;
   let plan = PLANS[chosen];
 
@@ -258,12 +275,18 @@ function chooser() {
     ),
   );
   const start = h("button.button.primary", { type: "button", id: "start-plan", onclick: () => begin() });
+  const note = h("span.soft", { id: "about-plan", "aria-live": "polite" });
   const problem = h("div");
   const draw = () => {
     own.hidden = plan.parts !== null;
     const [first] = parts().filter((part) => !view.parts.includes(part));
     start.textContent = first ? `Start with the ${partInSentence(first)}` : "Keep this plan";
     start.toggleAttribute("disabled", parts().length === 0);
+    const left = COMPLETING.filter((part) => !parts().includes(part) && !completion[part]);
+    const without = inWords(left.map((part) => `the ${partInSentence(part)}`));
+    note.textContent = without
+      ? `Without ${without}, this does not complete the primer${waiting.length > 0 ? " or open those that wait for it" : ""}. You can change your plan at any time.`
+      : "You can change this at any time. Every part stays open.";
   };
   const begin = async () => {
     try {
@@ -289,33 +312,24 @@ function chooser() {
     h("h2", {}, view.plan ? "Change your plan" : "How do you want to start?"),
     group.element,
     own,
-    h(
-      "div.actions",
-      {},
-      start,
-      h("span.soft", {}, "You can change this at any time. Every part stays open."),
-    ),
+    h("div.actions", {}, start, note),
     problem,
   );
   draw();
   return section;
 }
 
-/** Way to the entry on the cheat sheet. @param {string} id @param {T.CompletionView} view */
-function cheatSheet(id, view) {
+/** Way to the entry on the cheat sheet. @param {T.CompletionView} view */
+function cheatSheet(view) {
   return h(
     "section.block-of-page",
     { id: "cheat-sheet" },
     h("h2", {}, "Cheat sheet"),
-    view.completion.complete
-      ? openedNote(view, id)
+    view.primer.completion.complete
+      ? openedNote(view)
       : [
-          h(
-            "p",
-            {},
-            `The entry of this primer on the sheet “${view.section.title}” opens with both of these:`,
-          ),
-          conditions(id, view.completion),
+          h("p", {}, `This opens the entry of this primer on the sheet “${view.section.title}”:`),
+          conditions(view.primer),
         ],
   );
 }
@@ -323,10 +337,11 @@ function cheatSheet(id, view) {
 /** @param {T.PackageView["follow_ups"][number]} topic @param {string} from */
 function followUp({ title, why, primer }, from) {
   const request = `Please create a Primer package on "${title}". ${why} It follows the package "${from}". Look for its place in the skill tree first.`;
+  const here = openPackage().manifest.id;
   return h(
     "li.topic",
     {},
-    h("div", {}, primer ? signedLink(primer) : h("strong", {}, title), h("p.soft", {}, why)),
+    h("div", {}, primer ? signedLink(primer, here) : h("strong", {}, title), h("p.soft", {}, why)),
     primer || inBrowser() ? null : requestButton(title, () => request),
   );
 }
@@ -476,7 +491,7 @@ export function endOfPart(part) {
 /** Tells the learner that the practice was the last condition for the cheat sheet. @param {string} id */
 async function tellCompletion(id) {
   const view = await api.completion(id);
-  if (view.completion.complete) notify(openedMessage(view));
+  if (view.primer.completion.complete) notify(openedMessage(view));
 }
 
 /** Time in which the figure of the toy example has to appear, in milliseconds. */

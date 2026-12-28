@@ -4,7 +4,7 @@
  * open, whatever the plan says.
  */
 
-import { ORDER, partInSentence } from "./app.js";
+import { ORDER, partInSentence, sentenceCase } from "./app.js";
 
 /** @import * as T from "./types.js" */
 
@@ -40,6 +40,9 @@ export const PLANS = [
   },
   { id: "own", title: "My own choice", about: "Pick the parts that you need.", parts: null },
 ];
+
+/** The parts that together complete a primer. */
+export const COMPLETING = /** @type {const} */ (["quiz", "practice"]);
 
 /** Parts of the plan. Before the choice, it is the full primer. @param {T.PackageView} view */
 export function planOf(view) {
@@ -81,9 +84,4 @@ export function shortDuration(parts, minutes) {
   const first = parts.filter((part) => part !== "practice").reduce((sum, part) => sum + minutes[part], 0);
   const both = [first, parts.includes("practice") ? minutes.practice : 0].filter((sum) => sum > 0);
   return `${both.join(" + ")} min`;
-}
-
-/** @param {string} text */
-function sentenceCase(text) {
-  return text.charAt(0).toUpperCase() + text.slice(1);
 }

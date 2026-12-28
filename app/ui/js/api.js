@@ -8,8 +8,16 @@ import { Channel, invoke } from "./bridge.js";
 
 /** @import * as T from "./types.js" */
 
-/** Parts that are being marked. The program has not confirmed them yet. @type {Set<Promise<T.Part[]>>} */
-const marking = new Set();
+/** Changes of the progress that the core has not confirmed yet. @type {Set<Promise<unknown>>} */
+const underway = new Set();
+
+/** Keeps a change of the progress in mind until it is stored. @template T @param {Promise<T>} change */
+function track(change) {
+  const end = () => underway.delete(change);
+  underway.add(change);
+  change.then(end, end);
+  return change;
+}
 
 export const api = {
   /** @returns {Promise<T.Start>} */
@@ -34,19 +42,14 @@ export const api = {
   place: (id) => invoke("place", { id }),
   /** @param {string} section @returns {Promise<T.Sheet>} */
   cheatSheet: (section) => invoke("cheat_sheet", { section }),
+  /** Notes that the learner has begun with a primer. @param {string} id @param {T.Part} part @returns {Promise<void>} */
+  openPart: (id, part) => track(invoke("open_part", { id, part })),
   /** @param {string} id @param {T.Part} part @param {boolean} done @returns {Promise<T.Part[]>} */
-  markPart: (id, part, done) => {
-    /** @type {Promise<T.Part[]>} */
-    const change = invoke("mark_part", { id, part, done });
-    const end = () => marking.delete(change);
-    marking.add(change);
-    change.then(end, end);
-    return change;
-  },
+  markPart: (id, part, done) => track(invoke("mark_part", { id, part, done })),
   /** @param {string} id @param {T.Part[]} parts @returns {Promise<T.Part[]>} */
   choosePlan: (id, parts) => invoke("choose_plan", { id, parts }),
-  /** Waits until all marked parts are stored. Whatever reads the progress afterwards is up to date. */
-  partsStored: () => Promise.allSettled(marking),
+  /** Waits until opened and marked parts are stored. Whatever reads the progress afterwards is up to date. */
+  partsStored: () => Promise.allSettled(underway),
 
   /** @param {string} id @param {T.Mode} mode @param {boolean} fresh @returns {Promise<T.Session>} */
   openSession: (id, mode, fresh) => invoke("open_session", { id, mode, fresh }),

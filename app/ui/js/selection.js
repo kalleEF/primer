@@ -9,7 +9,7 @@ import { openRemark, placeOf } from "./remarks.js";
 const SUITABLE = ".prose, .prompt, .explanation, .script, .output, .reply";
 
 /** Texts that can be marked in addition: everything on a page of a package and on a cheat sheet. */
-const MARKABLE = "#page .view, .sheet-section";
+const MARKABLE = "#page .view, .sheet-entry";
 
 const tools = byId("selection-tools");
 const ask = byId("ask-selection");

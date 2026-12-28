@@ -10,7 +10,7 @@ export function aboutView(page, section) {
   const link = (/** @type {string} */ href, /** @type {string} */ text) => h("a", { href }, text);
   /** @param {string} id @param {string} title @param {...HTMLElement} content */
   const block = (id, title, ...content) =>
-    h("section.block-of-page.about", { id: `about-${id}` }, h("h2", {}, title), content);
+    h("section.block-of-page.about", {}, h("h2", { id: `about-${id}` }, title), content);
   fill(
     page,
     h("h1", {}, "About Primer"),

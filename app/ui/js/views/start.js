@@ -16,9 +16,9 @@ import {
   remember,
   remembered,
 } from "../app.js";
-import { PASS } from "../completion.js";
+import { PASS, stillNeeded } from "../completion.js";
 import { h } from "../dom.js";
-import { closedNote, requestButton, upcomingNote } from "../preparing.js";
+import { closedNote, ON_GITHUB, requestButton, upcomingNote } from "../preparing.js";
 import { areaBlock, legend, primersOf } from "../tree.js";
 
 /** @import * as T from "../types.js" */
@@ -28,6 +28,9 @@ let looked = false;
 
 /** Number of planned primers that the page names. The tree shows all of them. */
 const IN_LINE = 3;
+
+/** What the learner has written into the field for wishes. It outlasts a look at another page. */
+let wish = "";
 
 /**
  * @param {HTMLElement} page
@@ -102,7 +105,7 @@ function draw(page, library) {
   }
   page.append(
     ...[
-      nextSteps(library),
+      nextSteps(library, all),
       known.length > 0
         ? h(
             "section.tree",
@@ -181,8 +184,8 @@ function homeScreen() {
   return note;
 }
 
-/** The primers with which the learner could go on. @param {T.Library} library */
-function nextSteps({ steps, packages }) {
+/** The primers with which the learner could go on. @param {T.Library} library @param {Map<string, T.Primer>} all */
+function nextSteps({ steps, packages }, all) {
   if (steps.length === 0) return null;
   const isNew = packages.every((entry) => entry.last_activity === null);
   return h(
@@ -193,14 +196,14 @@ function nextSteps({ steps, packages }) {
       "ul.packages",
       {},
       steps.flatMap(({ id, kind }) =>
-        packages.filter((entry) => entry.id === id).map((entry) => card(entry, kind)),
+        packages.filter((entry) => entry.id === id).map((entry) => card(entry, kind, all)),
       ),
     ),
   );
 }
 
-/** @param {T.PackageCard} entry @param {T.NextStep["kind"]} kind */
-function card(entry, kind) {
+/** @param {T.PackageCard} entry @param {T.NextStep["kind"]} kind @param {Map<string, T.Primer>} all */
+function card(entry, kind, all) {
   const open = () =>
     kind === "refresh" ? go("package", entry.id, "refresher", "new") : go("package", entry.id);
   return h(
@@ -210,23 +213,36 @@ function card(entry, kind) {
       "div",
       {},
       h("h3.title", {}, h("a", { href: address("package", entry.id) }, entry.title)),
-      h("p.soft", {}, factsOf(entry, kind)),
+      h("p.soft", {}, factsOf(entry, kind, all)),
     ),
-    h("div.actions", {}, h("button.button.primary", { type: "button", onclick: open }, WORDS[kind])),
+    h(
+      "div.actions",
+      {},
+      h(
+        "button.button.primary",
+        { type: "button", onclick: open, "aria-label": `${WORDS[kind]}: ${entry.title}` },
+        WORDS[kind],
+      ),
+    ),
   );
 }
 
 const WORDS = { start: "Start", continue: "Continue", refresh: "Refresh" };
 
-/** What the learner has to know for the decision. @param {T.PackageCard} entry @param {T.NextStep["kind"]} kind */
-function factsOf(entry, kind) {
+/** What the learner has to know for the decision. @param {T.PackageCard} entry @param {T.NextStep["kind"]} kind @param {Map<string, T.Primer>} all */
+function factsOf(entry, kind, all) {
   const { minutes, practice_minutes, parts, last_session: last } = entry;
+  const primer = all.get(entry.id);
   if (kind === "start") return `About ${minutes} minutes, and ${practice_minutes} for the R practice.`;
   const result = last
     ? ` ${last.mode === "quiz" ? "Quiz" : "Refresher"} on ${readableDate(last.at)}: ${points(last.score)} of ${last.total} points.`
     : "";
-  if (kind === "refresh") return `Finished some time ago.${result}`;
-  return `${parts.length} of ${ORDER.length} parts done.${result}`;
+  if (kind === "refresh") {
+    return `${primer?.completion.complete ? "Completed" : "You finished your plan"} some time ago.${result}`;
+  }
+  const half = primer?.completion.quiz || primer?.completion.practice;
+  const rest = primer && half ? ` ${stillNeeded(primer)}` : "";
+  return `${parts.length} of ${ORDER.length} parts done.${result}${rest}`;
 }
 
 /** Packages that are closed, and new versions of open ones. @param {T.PackageCard[]} packages */
@@ -271,11 +287,24 @@ function wishes({ next }, all) {
     h("textarea", {
       id: "wish",
       rows: 2,
+      value: wish,
       placeholder: "For example: when is a difference between two hospitals more than chance?",
+      oninput: () => {
+        wish = field.value;
+        missing.replaceChildren();
+      },
     })
   );
-  const request = () =>
-    `I have a wish for the skill tree of Primer: ${field.value.trim() || "…"}\n\nPlease find its place in the tree, name the foundations that are still missing, and propose the primers to me before you write anything.`;
+  const missing = h("div", { role: "alert" });
+  const request = () => {
+    const text = field.value.trim();
+    if (text === "") {
+      missing.replaceChildren(h("p.problem", {}, "Write down first what you want to learn."));
+      field.focus();
+      return null;
+    }
+    return `I have a wish for the skill tree of Primer: ${text}\n\nPlease find its place in the tree, name the foundations that are still missing, and propose the primers to me before you write anything.`;
+  };
   const planned = next.flatMap((id) => all.get(id) ?? []).filter((primer) => primer.state === "planned");
   return h(
     "section.block-of-page",
@@ -289,7 +318,15 @@ function wishes({ next }, all) {
         ? "The project looks for its place in the tree and for the primers that have to come before it."
         : "Claude looks for its place in the tree, says which primers have to come before it, and asks you before anything is written.",
     ),
-    h("div.wish", {}, h("label.unseen", { for: "wish" }, "Your wish"), field, wishButton(request)),
+    h(
+      "div.wish",
+      {},
+      h("label.unseen", { for: "wish" }, "Your wish"),
+      field,
+      missing,
+      h("div.actions", {}, requestButton("A wish for the skill tree", request, { primary: true })),
+      inBrowser() ? h("p.soft", {}, ON_GITHUB) : null,
+    ),
     planned.length > 0
       ? h(
           "div.in-line",
@@ -316,11 +353,6 @@ function wishes({ next }, all) {
         )
       : null,
   );
-}
-
-/** @param {() => string} request */
-function wishButton(request) {
-  return h("div.actions", {}, requestButton("A wish for the skill tree", request, { primary: true }));
 }
 
 /** @param {HTMLElement} page */
@@ -387,13 +419,9 @@ async function update(page, quiet) {
   if (button) button.textContent = "Looking for new packages…";
   try {
     const { changed, library } = await api.updateLibrary();
-    // The learner may have opened another page in the meantime, or have begun to write down a wish.
-    const wish = /** @type {HTMLTextAreaElement | null} */ (page.querySelector("#wish"));
-    if (page.querySelector("#update") && (changed || !quiet)) {
-      draw(page, library);
-      const field = /** @type {HTMLTextAreaElement | null} */ (page.querySelector("#wish"));
-      if (field && wish) field.value = wish.value;
-    } else resetButton(button);
+    // The learner may have opened another page in the meantime
+    if (page.querySelector("#update") && (changed || !quiet)) draw(page, library);
+    else resetButton(button);
     if (changed) announce("updated");
     if (changed) notify("The library is up to date and has new content.");
     else if (!quiet) notify("The library is up to date.");

@@ -16,7 +16,7 @@ import {
   scroller,
   showDone,
 } from "../app.js";
-import { openedNote, PASS } from "../completion.js";
+import { openedNote, PASS, waitingNote } from "../completion.js";
 import { byId, fill, h, rendered, symbol } from "../dom.js";
 import { citeButtons, connectCites } from "../evidence.js";
 import { radioGroup } from "../radios.js";
@@ -952,8 +952,8 @@ class SessionView {
   drawCompletion() {
     const place = h("div.completion");
     api.completion(this.id).then((view) => {
-      const { quiz, practice, complete } = view.completion;
-      if (complete) place.append(openedNote(view, this.id));
+      const { quiz, practice, complete } = view.primer.completion;
+      if (complete) place.append(openedNote(view));
       else if (!quiz) {
         place.append(
           h(
@@ -967,7 +967,7 @@ class SessionView {
           h(
             "p",
             {},
-            `The quiz is passed. After the R practice, the entry of this primer on the cheat sheet “${view.section.title}” opens.`,
+            `The quiz is passed. After the R practice, the entry of this primer on the cheat sheet “${view.section.title}” opens.${waitingNote(view.primer)}`,
           ),
         );
       }

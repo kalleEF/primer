@@ -4,6 +4,7 @@
 import { api } from "../api.js";
 import { address, announce, app, inBrowser, notify, PROJECT, readableDate } from "../app.js";
 import { fill, h } from "../dom.js";
+import { ON_GITHUB } from "../preparing.js";
 import { KINDS } from "../remarks.js";
 
 /** @import * as T from "../types.js" */
@@ -115,7 +116,7 @@ function ways(remarks, update) {
     h(
       "p.soft.after-list",
       {},
-      "GitHub shows the text before you send it, asks you to sign in, and publishes it under your name there. The message for Claude is for people who maintain primers with it.",
+      `${ON_GITHUB} The message for Claude is for people who maintain primers with it.`,
     ),
   );
 }

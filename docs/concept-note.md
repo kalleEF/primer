@@ -199,7 +199,7 @@ The tutor works only in the downloaded program. It is Claude, reached through Cl
 | The learner relies on the tutor and thinks less | Hints before solutions, check questions, refreshers that start without help |
 | Packages grow too large | Three to five learning goals, word limits, follow-up list, an estimate of the minutes from the content |
 | The tree grows into a heap of texts that contradict or repeat each other | One home for each idea, shared terms, a script for structure and links, neighbours in every review, an independent reading of each section |
-| Locked primers discourage | Only direct foundations count, planned ones lock nothing, quiz and practice alone are enough, and a setting opens everything |
+| Locked primers discourage | Only direct foundations count, planned ones lock nothing, a locked primer says at its top what opens it, quiz and practice alone are enough, and a setting opens everything |
 | Author and reviewers are the same language model and share blind spots | Statements are compared with their sources, numbers are calculated by several routes, and the learner reports what the reviews have missed |
 | Claude Code changes its interface | The connection sits in one small module with its own tests, and all other parts work without it |
 | R or its packages are missing | The program says what is missing, installs packages from CRAN on request, and all other parts work without R. The web app brings R and all packages of the practices along. |

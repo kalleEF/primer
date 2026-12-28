@@ -73,6 +73,16 @@ pub fn place(state: &AppState, id: &str) -> Result<PlaceView> {
     views::place(state, id)
 }
 
+/// Notes that the learner has begun with a primer, when a part of it is opened for the first time. Whoever
+/// has begun can always go on, also when a primer is released on which this one builds.
+pub fn open_part(state: &AppState, id: &str, part: Part) -> Result<()> {
+    let package = state.package(id)?;
+    if state.history(id)?.last_activity.is_none() {
+        state.note(&package, EventKind::PartOpened { part })?;
+    }
+    Ok(())
+}
+
 /// Marks a part as done or takes the mark back.
 pub fn mark_part(state: &AppState, id: &str, part: Part, done: bool) -> Result<Vec<Part>> {
     let package = state.package(id)?;
@@ -523,6 +533,24 @@ mod tests {
         assert_eq!(load_progress(&phone.state, &back), Ok(1));
         assert_eq!(parts(&phone), parts(&computer));
         assert!(load_progress(&phone.state, "{}").is_err());
+    }
+
+    #[test]
+    fn whoever_opens_a_part_or_writes_code_has_started() {
+        let started = |device: &Device| place(&device.state, ID).expect("known").primer.started;
+        let reader = Device::new();
+        assert!(!started(&reader));
+        open_part(&reader.state, ID, Part::Explainer).expect("stored");
+        assert!(started(&reader));
+        open_part(&reader.state, ID, Part::Toy).expect("stored");
+        let (events, _) = reader.state.events().expect("readable");
+        assert_eq!(events.len(), 1, "one event is enough");
+
+        // Code leaves no event, and in earlier versions nothing else did
+        let writer = Device::new();
+        save_code(&writer.state, ID, "load-data", "visits <- 1").expect("a step of the example");
+        assert!(writer.state.events().expect("readable").0.is_empty());
+        assert!(started(&writer));
     }
 
     #[test]

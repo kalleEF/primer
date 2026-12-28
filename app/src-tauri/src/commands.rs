@@ -143,6 +143,12 @@ pub fn place(state: App<'_>, id: String) -> Result<PlaceView> {
     commands::place(&state, &id)
 }
 
+/// Notes that the learner has begun with a primer.
+#[tauri::command]
+pub fn open_part(state: App<'_>, id: String, part: Part) -> Result<()> {
+    commands::open_part(&state, &id, part)
+}
+
 /// Marks a part as done or takes the mark back.
 #[tauri::command]
 pub fn mark_part(state: App<'_>, id: String, part: Part, done: bool) -> Result<Vec<Part>> {

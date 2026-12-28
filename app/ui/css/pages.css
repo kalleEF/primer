@@ -212,9 +212,11 @@
   color: var(--ink-soft);
 }
 
+/* The lock is larger than the other signs, and has the same centre */
 .sign.locked svg {
   width: 1.2rem;
   height: 1.2rem;
+  margin: -0.05rem;
 }
 
 .sign:is(.planned, .preparing) {
@@ -383,6 +385,14 @@
 
 /* Below each other, a step to the right for each level */
 @container desk (max-width: 46rem) {
+  .area > summary {
+    grid-template-columns: 1rem minmax(0, 1fr);
+  }
+
+  .area > summary .soft {
+    grid-column: 2;
+  }
+
   .primers {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.7rem;
@@ -392,6 +402,14 @@
     grid-column: auto;
     grid-row: auto;
     margin-left: calc(var(--column) * 1.4rem);
+  }
+}
+
+/* With large letters on a small screen, a single word can be longer than its card */
+@container desk (max-width: 21rem) {
+  .primer-card strong {
+    hyphens: auto;
+    hyphenate-limit-chars: 9 3 3;
   }
 }
 
@@ -433,8 +451,33 @@
   margin-top: 0.27em;
 }
 
+.signed .sign.locked svg {
+  margin: -0.125rem;
+}
+
 .topic .signed a {
   font: 600 1.1rem/1.4 var(--reading);
+}
+
+/* Why a primer is locked, and what opens it */
+
+.lock {
+  margin-top: 1.6rem;
+  padding: 1rem 1.2rem 1.15rem;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 8px;
+}
+
+.lock > h2 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  font: 620 1.25rem/1.35 var(--reading);
+}
+
+.lock > h2 .sign {
+  margin-top: 0.2rem;
 }
 
 .foundation {

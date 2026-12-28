@@ -11,7 +11,7 @@ use primer_core::package::{
     SourceKind, Variable,
 };
 use primer_core::practice::{Block, Step, StepKind, Workbook};
-use primer_core::progress::{Completion, History, SessionRecord};
+use primer_core::progress::{History, SessionRecord};
 use primer_core::quiz::{self, Mode, QuestionView, Recall, Session, Summary};
 use primer_core::tutor::{Author, Conversation, Message, Surroundings, WebUse};
 use primer_core::{Issue, Package};
@@ -72,6 +72,7 @@ pub struct PackageCard {
 /// Creates the view of the library.
 pub fn library(state: &AppState) -> Result<LibraryView> {
     let (events, damaged_events) = state.events()?;
+    let practised = state.practised();
     Ok(state.with_library(|entries| {
         let packages: Vec<PackageCard> = entries
             .iter()
@@ -98,7 +99,8 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
             .collect();
 
         let tree = state.tree();
-        let overview = Overview::new(&tree, entries, &events, state.settings().open_all);
+        let open_all = state.settings().open_all;
+        let overview = Overview::new(&tree, entries, &events, practised, open_all);
         LibraryView {
             fetched: state.place == Place::Browser || git::is_copy(&state.data.shelves().library),
             packages,
@@ -113,9 +115,13 @@ pub fn library(state: &AppState) -> Result<LibraryView> {
 /// Works with the skill tree and the state of each primer in it.
 fn with_overview<T>(state: &AppState, read: impl FnOnce(&Overview<'_>) -> T) -> Result<T> {
     let (events, _) = state.events()?;
+    let practised = state.practised();
     let tree = state.tree();
     let open_all = state.settings().open_all;
-    Ok(state.with_library(|entries| read(&Overview::new(&tree, entries, &events, open_all))))
+    Ok(state.with_library(|entries| {
+        let overview = Overview::new(&tree, entries, &events, practised, open_all);
+        read(&overview)
+    }))
 }
 
 /// Place of a primer in the skill tree.
@@ -354,8 +360,8 @@ fn follow_ups(package: &Package, overview: &Overview<'_>) -> Vec<FollowUpView> {
 pub struct CompletionView {
     /// Section to which the cheat sheet belongs.
     pub section: Named,
-    /// What is done, and what is missing.
-    pub completion: Completion,
+    /// The primer with what is done, and what is missing.
+    pub primer: TopicView,
     /// Primers that build on this one and can be started now that it is completed.
     pub opened: Vec<TopicView>,
 }
@@ -366,11 +372,11 @@ pub fn completion(state: &AppState, package: &Package) -> Result<CompletionView>
     let (place, opened) = with_overview(state, |overview| {
         (overview.place(id), overview.opened_by(id))
     })?;
+    let place =
+        place.ok_or_else(|| Problem::new(Kind::Package, "This package is not in the library."))?;
     Ok(CompletionView {
-        section: place
-            .map(|place| place.section)
-            .ok_or_else(|| Problem::new(Kind::Package, "This package is not in the library."))?,
-        completion: state.history(id)?.completion(),
+        section: place.section,
+        primer: place.primer,
         opened,
     })
 }

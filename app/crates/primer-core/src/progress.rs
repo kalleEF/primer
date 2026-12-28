@@ -31,6 +31,11 @@ pub struct Event {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "event", rename_all = "snake_case")]
 pub enum EventKind {
+    /// The learner opened a part of a primer for the first time.
+    PartOpened {
+        /// The part.
+        part: Part,
+    },
     /// The learner marked a part as done or took the mark back.
     PartMarked {
         /// The part.
@@ -260,7 +265,8 @@ impl History {
                         history.parts.insert(Part::Quiz, event.at);
                     }
                 }
-                EventKind::SessionStarted { .. }
+                EventKind::PartOpened { .. }
+                | EventKind::SessionStarted { .. }
                 | EventKind::Recalled { .. }
                 | EventKind::TaskSolved { .. } => {}
             }

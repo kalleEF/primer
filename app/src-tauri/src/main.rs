@@ -60,6 +60,7 @@ fn main() {
             commands::completion,
             commands::cheat_sheet,
             commands::place,
+            commands::open_part,
             commands::mark_part,
             commands::choose_plan,
             commands::open_session,

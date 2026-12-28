@@ -100,6 +100,21 @@ export async function sheetView(page, id, primer) {
   if (primer) document.getElementById(`sheet-${primer}`)?.scrollIntoView({ block: "start" });
 }
 
+/**
+ * Address of the sheet that an address means. The sections of earlier versions had other names, so the
+ * primer decides if the section is unknown, and without one, the list of all sheets.
+ *
+ * @param {string} id
+ * @param {string | undefined} primer
+ */
+export async function addressOfSheet(id, primer) {
+  const { areas } = await api.library();
+  const sections = areas.flatMap((area) => area.sections);
+  if (sections.some((section) => section.id === id)) return address("sheet", id, ...(primer ? [primer] : []));
+  const known = sections.find((section) => section.primers.some((entry) => entry.id === primer));
+  return known && primer ? address("sheet", known.id, primer) : address("sheets");
+}
+
 /** Origin of a printed sheet. @param {T.Sheet} sheet */
 function printedNote(sheet) {
   const versions = sheet.entries.map((entry) => `${entry.title} ${entry.version}`).join(", ");
@@ -187,7 +202,7 @@ function entryOf(entry) {
     h(
       "div.entry-head",
       {},
-      h("h2", {}, entry.title),
+      h("h2", { id: `entry-${entry.id}` }, entry.title),
       h(
         "div.actions",
         {},
@@ -242,9 +257,7 @@ function stillClosed(sheet) {
       ? h(
           "ul.packages",
           {},
-          ready.map((primer) =>
-            h("li.closed", {}, h("h3", {}, primer.title), conditions(primer.id, primer.completion)),
-          ),
+          ready.map((primer) => h("li.closed", {}, h("h3", {}, primer.title), conditions(primer))),
         )
       : null,
     sheet.entries.length < 2 && ready.length > 1

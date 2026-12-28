@@ -136,12 +136,16 @@ function requestFor(title, sources) {
   );
 }
 
+/** What a visitor has to know before a text goes to the project. */
+export const ON_GITHUB =
+  "GitHub shows the text before you send it, asks you to sign in, and publishes it under your name there.";
+
 /**
  * The way to the people who write the primers: to Claude in the program, and to the project on GitHub in
  * the web app.
  *
  * @param {string} title Title of a report on GitHub.
- * @param {() => string} text
+ * @param {() => string | null} text Without a text, nothing happens.
  * @param {{ primary?: boolean }} [options]
  */
 export function requestButton(title, text, { primary = false } = {}) {
@@ -150,7 +154,10 @@ export function requestButton(title, text, { primary = false } = {}) {
     const properties = {
       type: "button",
       "aria-label": `Copy the request for Claude: ${title}`,
-      onclick: () => copy(text(), "Copied. Paste it into a conversation with Claude."),
+      onclick: () => {
+        const request = text();
+        if (request) copy(request, "Copied. Paste it into a conversation with Claude.");
+      },
     };
     return h(`button.button.${style}`, properties, "Copy the request for Claude");
   }
@@ -158,8 +165,10 @@ export function requestButton(title, text, { primary = false } = {}) {
   const link = /** @type {HTMLAnchorElement} */ (
     h(`a.button.${style}`, { href: `${PROJECT}/issues/new` }, "Suggest it on GitHub")
   );
-  link.addEventListener("click", () => {
-    link.href = `${PROJECT}/issues/new?${new URLSearchParams({ title, body: text() })}`;
+  link.addEventListener("click", (event) => {
+    const body = text();
+    if (body) link.href = `${PROJECT}/issues/new?${new URLSearchParams({ title, body })}`;
+    else event.preventDefault();
   });
   return link;
 }
