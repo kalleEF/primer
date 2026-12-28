@@ -669,6 +669,23 @@ test("a new version takes over at the next start", { skip: ENGINE !== "chromium"
   });
 });
 
+test("a source stands beside its passage, with its place directly below the name", async () => {
+  const { page, open, end } = await visit();
+  await open(`#/package/${ID}/explainer`);
+  const gaps = await page.locator(".note").evaluateAll((notes) =>
+    notes.map((note) => {
+      const name = document.createRange();
+      name.selectNode(/** @type {Node} */ (note.firstChild));
+      const place = note.querySelector(".place");
+      return place
+        ? Math.round(place.getBoundingClientRect().top - name.getBoundingClientRect().bottom)
+        : NaN;
+    }),
+  );
+  assert.ok(gaps.length > 10 && gaps.every((gap) => Math.abs(gap) <= 4), `${gaps}`);
+  await end();
+});
+
 test("the evidence of a passage opens and closes with a finger", async () => {
   const { page, open, end } = await visit("phone");
   await open(`#/package/${ID}/explainer`);

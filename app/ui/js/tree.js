@@ -291,7 +291,7 @@ export function placeBlock({ area, section, builds_on, leads_to }) {
         )
       : null;
   return h(
-    "dl.place",
+    "dl.surroundings",
     { "aria-label": "Place in the skill tree" },
     h(
       "div",

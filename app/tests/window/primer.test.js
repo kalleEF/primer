@@ -78,7 +78,7 @@ test("the skill tree shows what is ready, and what is planned", async () => {
   );
   await browser.click("#section-averages .primer-card", "Weighted mean");
   await browser.sees("This primer has not been written yet.", "#planned");
-  await browser.sees("Arithmetic mean", ".place");
+  await browser.sees("Arithmetic mean", ".surroundings");
   await picture("03-planned");
   await browser.click(".tab", "Skill tree");
 });

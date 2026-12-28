@@ -7,6 +7,8 @@ Primer teaches one scientific concept at a time, and orders the concepts in a sk
 
 **The skill tree** has areas such as social epidemiology, and sections that answer one question, such as "How large is an inequality in health, and has it grown?". In each section, primers build on each other, from simple topics to advanced methods. You complete a primer with 75 per cent in its quiz and with its practice. This opens the primers that build on it, and its entry on the cheat sheet of the section: formula, R lines, typical mistakes and sentences for a paper on one page. Planned primers appear in grey and lock nothing. If you know the foundations already, the settings open everything.
 
+![One area of the skill tree: a completed primer, a started one, and planned ones around them](docs/pictures/tree.png)
+
 Every package is written for somebody with basic knowledge in the area. If you know a topic, choose at the start what you want: everything, the quiz first, only the practice, or your own selection. Notes at the start of some sections say who can skip them.
 
 If a passage seems wrong or unclear, mark it. Primer collects your remarks, so that you can pass them on: from the web app to this project on GitHub, from the program to Claude.
@@ -51,7 +53,7 @@ nlme and survival come with R. Each package starts with goals and prerequisites,
 
 Your progress, code and remarks stay in your browser. The page loads nothing from other addresses, sets no cookies and does not count its visitors. The step for your own data stays in the browser as well: neither the file nor your code is sent anywhere. The page "About" in the web app says more about your data. The [Impressum](https://kalleef.github.io/primer/impressum.html) names the provider.
 
-![Explainer, toy example and quiz of the web app on a phone](docs/pictures/phone.png)
+![Skill tree, toy example and quiz of the web app on a phone](docs/pictures/phone.png)
 
 ## Take your progress along
 
