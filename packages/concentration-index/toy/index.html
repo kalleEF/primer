@@ -338,7 +338,10 @@ function drawBars(view) {
     parts.push(column(start, value, "bar"));
     parts.push(label(start, value, "strong"));
     const handle = draw("rect", { class: "column", x: middle - band / 2, y: PLOT.top - 14, width: band, height: PLOT.height + 14 });
-    handle.addEventListener("pointerdown", (event) => drag(event, group));
+    handle.addEventListener("pointerdown", (event) => drag(event, (pointer, box) => {
+      const y = ((pointer.clientY - box.top) / box.height) * 270;
+      setGroup(group, 100 * (1 - (y - PLOT.top) / PLOT.height));
+    }));
     parts.push(handle);
   });
   const svg = document.getElementById("bars");
@@ -356,33 +359,31 @@ function column(x, percent, name) {
   });
 }
 
-/* Follows one finger, or the mouse, until it is released. The bar under it is drawn anew with every
-   movement, and the mouse can leave the page, so the drawing keeps hold of both. If a second finger joins
-   to enlarge the page, the browser cancels the movement, and everything is as before. */
-function drag(event, group) {
-  if (locked() || !event.isPrimary) return;
+/* Follows one finger, or the left button of the mouse, until it is released. The bar under it is drawn anew
+   with every movement, and the mouse can leave the page, so the drawing keeps hold of both. If a second finger
+   joins to enlarge the page, the figure returns to the values from before. */
+function drag(event, follow) {
+  if (locked() || !event.isPrimary || event.button !== 0) return;
   event.preventDefault();
   const before = view;
-  const svg = document.getElementById("bars");
+  const svg = event.currentTarget.ownerSVGElement;
+  const listeners = { pointermove: move, pointerup: stop, pointercancel: stop, pointerdown: join };
+  function move(pointer) {
+    if (pointer.pointerId === event.pointerId) follow(pointer, svg.getBoundingClientRect());
+  }
+  function stop(pointer) {
+    if (pointer.pointerId !== event.pointerId) return;
+    for (const [name, listener] of Object.entries(listeners)) removeEventListener(name, listener);
+    svg.style.cursor = "";
+    if (pointer.type !== "pointerup") view = before;
+    refresh();
+  }
+  function join(pointer) {
+    if (!pointer.isPrimary) stop({ type: "pointercancel", pointerId: event.pointerId });
+  }
+  for (const [name, listener] of Object.entries(listeners)) addEventListener(name, listener);
   svg.setPointerCapture(event.pointerId);
   svg.style.cursor = getComputedStyle(event.currentTarget).cursor;
-  const move = (pointer) => {
-    if (pointer.pointerId !== event.pointerId) return;
-    const box = svg.getBoundingClientRect();
-    const y = ((pointer.clientY - box.top) / box.height) * 270;
-    setGroup(group, 100 * (1 - (y - PLOT.top) / PLOT.height));
-  };
-  const stop = (pointer) => {
-    if (pointer.pointerId !== event.pointerId) return;
-    removeEventListener("pointermove", move);
-    removeEventListener("pointerup", stop);
-    removeEventListener("pointercancel", stop);
-    svg.style.cursor = "";
-    if (pointer.type === "pointercancel") { view = before; refresh(); }
-  };
-  addEventListener("pointermove", move);
-  addEventListener("pointerup", stop);
-  addEventListener("pointercancel", stop);
   move(event);
 }
 

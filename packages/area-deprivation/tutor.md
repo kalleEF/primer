@@ -36,7 +36,7 @@ If the learner is stuck with the second task under "Your turn", ask what happens
 ## Real-world example
 
 - **What the learner calculates.** 0.73 − 0.29 = 0.44, times 7.2 years gives 3.2, compared with 3.5 in study B. The rest comes from different releases and years, and from a gradient that is not exactly a line.
-- **Study A resembles the slope index of inequality.** The slope index uses ranks from 0 to 1 in place of scores, also rising towards the disadvantaged. The concentration index ranks in the other direction. Name both primers.
+- **Study A resembles the slope index of inequality.** The [slope index](primer:slope-and-relative-index-of-inequality) uses ranks from 0 to 1 in place of scores, also rising towards the disadvantaged. The [concentration index](primer:concentration-index) ranks in the other direction. Name both primers.
 - **The trend.** The score cannot separate two developments: one unit stands for larger differences than before, or the same difference matters more. The practice looks at unemployment.
 - **What is contested.** Whether 7.2 or 3.5 years should stand in a headline on districts. Both are right for their distance {C41 C44}.
 

@@ -69,5 +69,5 @@ The objects follow each other: `people`, `adults`, `long`, `cutoffs`, `scores`. 
 - The package recommends no list of biomarkers. It gives five questions for a methods section.
 - Not covered: grade of membership models, latent variables, growth of the load over a life, genetics, and methods for missing values. Answer briefly and name the follow-up topic, if the package has one.
 - The open points of the package name the articles that were read in part or not at all.
-- The gradient of a count along income: divide it by the number of biomarkers, then use the primer on the concentration index or on the slope index (linear model).
+- The gradient of a count along income: divide it by the number of biomarkers, then use the primer on the [concentration index](primer:concentration-index) or on the [slope index](primer:slope-and-relative-index-of-inequality) (linear model).
 - For questions on own values, refer to a doctor.

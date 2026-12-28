@@ -12,7 +12,7 @@ SII: the gap between both ends of the ranking, in the unit of the outcome (0: no
 
 ## Another method
 
-Two groups: difference and ratio. [Groups without an order: mean difference from the population average.]{C51} [Economists often prefer the concentration index.]{C57} It starts with the worst off, so its sign turns round.
+Two groups: difference and ratio. [Groups without an order: mean difference from the population average.]{C51} [Economists often prefer the [concentration index](primer:concentration-index).]{C57} It starts with the worst off, so its sign turns round.
 
 ## Formula
 

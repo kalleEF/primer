@@ -10,7 +10,7 @@
 - **A corrected index contains no judgement.** Ask which change in all groups leaves it the same. Equal points: GC and E. Equal percentages among the people who are counted: C. None of these: W {C20 C25}.
 - **E removes the ceiling.** Ask for the largest E at a coverage of 95 per cent. It is 4 × 0.95 × 0.05 = 0.19. Only W has the same range at every mean {C58}.
 - **Rank and weight are mixed up.** Ask for the weight of the richest fifth. 0.8 is right. The answer 0.9 is the rank, and 0.4 is rank − 0.5, which gives half of the index.
-- **C and the slope index contradict each other.** Often only the start of the ranking differs: C begins with the poorest, some reports on the slope index with the best off {C82}. Ask at which end the rank 0 stands in each of the two.
+- **C and the slope index contradict each other.** Often only the start of the ranking differs: C begins with the poorest, some reports on the [slope index](primer:slope-and-relative-index-of-inequality) with the best off {C82}. Ask at which end the rank 0 stands in each of the two.
 - **Groups of different size are treated as equal.** In the check on smoking by education (shares 0.2, 0.5 and 0.3 with 40, 30 and 10 per cent), this gives −0.25 instead of −0.22. Ask which stretch of the line the middle group covers, and where the middle of this stretch lies {C5}.
 
 ## Other explanations

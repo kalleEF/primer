@@ -12,7 +12,7 @@ A score, a rank or a fifth for each area. It describes the place: [people with a
 
 ## Another method
 
-If you know the income or education of the people themselves, use that. [Areas hide differences between their people.]{C29} Does the place matter in addition? Put both into a multilevel model. One number for the gradient: the slope index, or the concentration index with the most deprived areas first.
+If you know the income or education of the people themselves, use that. [Areas hide differences between their people.]{C29} Does the place matter in addition? Put both into a multilevel model. One number for the gradient: the [slope index](primer:slope-and-relative-index-of-inequality), or the [concentration index](primer:concentration-index) with the most deprived areas first.
 
 ## Formula
 

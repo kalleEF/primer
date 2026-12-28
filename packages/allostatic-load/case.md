@@ -2,7 +2,7 @@ Does a poor neighbourhood get under the skin, and can money from the state reach
 
 ## Neighbourhoods in three cities {#neighbourhoods}
 
-[Ribeiro and colleagues studied 16,364 adults in London (1991 to 1993), Porto (1999 to 2003) and Lausanne (2009 to 2013). They counted ten biomarkers: CRP, body mass index, waist, total, HDL and LDL cholesterol, triglycerides, glucose, and systolic and diastolic blood pressure. In each city, an index of deprivation sorted the neighbourhoods into fifths]{C35}, [in Porto another index than in London and Lausanne.]{C40} [A value counted if it belonged to the worst quarter among people of the same sex and age group.]{C36}
+[Ribeiro and colleagues studied 16,364 adults in London (1991 to 1993), Porto (1999 to 2003) and Lausanne (2009 to 2013). They counted ten biomarkers: CRP, body mass index, waist, total, HDL and LDL cholesterol, triglycerides, glucose, and systolic and diastolic blood pressure. In each city, an [index of deprivation](primer:area-deprivation) sorted the neighbourhoods into fifths]{C35}, [in Porto another index than in London and Lausanne.]{C40} [A value counted if it belonged to the worst quarter among people of the same sex and age group.]{C36}
 
 | [Mean score]{C37} | Least deprived fifth | Most deprived fifth | Whole city | Share with a point for CRP |
 | :-- | --: | --: | --: | --: |

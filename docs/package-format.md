@@ -52,14 +52,14 @@ Until then, the library lists the package under "In preparation" and names the m
 
 | Field | Rule |
 | :-- | :-- |
-| `format`, `format_version` | `"primer-package"`, `4` |
+| `format`, `format_version` | `"primer-package"`, `5` |
 | `id` | Lower-case letters, digits and single hyphens, at most 60 characters, equal to the folder name |
 | `version` | `MAJOR.MINOR.PATCH`. Corrections raise PATCH, new parts and new or changed questions raise MINOR. |
 | `title`, `subtitle`, `field` | At most 80, 160 and 80 characters |
 | `language` | Language tag such as `en-GB` |
 | `created` | Date |
 | `learner` | `note`: what the reader knows and does not know, in at most 300 characters. All packages are written for somebody with basic knowledge in the area. |
-| `minutes` | `explainer`, `toy`, `case`, `quiz` as whole numbers, 40 to 100 in total; `practice` with 15 to 75 |
+| `minutes` | `explainer`, `toy`, `case`, `quiz` as whole numbers, 40 to 120 in total; `practice` with 15 to 75 |
 | `goals` | Three to five entries with `id` (`G1`, `G2`, …) and `text`. Each text starts with a verb that can be observed, such as "calculate" or "explain". |
 | `prerequisites` | Up to six entries with `term` and `explanation` |
 | `scope` | `includes` is a list of topics; `excludes` is a list of entries with `topic` and `reason` |
@@ -73,6 +73,8 @@ CommonMark with tables, plus the additions below. Some notations are errors, bec
 **Formulas.** `$…$` inside a line, `$$…$$` as a block, in LaTeX notation that KaTeX supports. The rules of Pandoc apply: the opening sign is followed directly by a character, the closing sign follows directly on a character, and no digit stands after it. A dollar sign that belongs to no formula is written `\$`, as in `US\$5,000`.
 
 **Sections.** Every second-level heading carries an identifier: `## Binary outcomes {#binary}`. Quiz questions refer to these identifiers.
+
+**Motivation.** The first or the second section of the explainer has the identifier `motivation`. It says why the topic matters before the method begins, and it contains at least one supported passage, because an example from the real world needs a source.
 
 **Supported passages.** A passage that rests on a checked statement is wrapped in square brackets and followed by the identifiers of the statements:
 
@@ -96,9 +98,9 @@ A skip note stands directly below a second-level heading. It is one paragraph of
 
 **Images.** `![description](figures/name.svg)`. Only files from `figures/`. The description says what the image shows, for people who cannot see it.
 
-**Links.** Only `https://`, also between angle brackets.
+**Links.** Addresses that start with `https://`, also between angle brackets, and other primers: `[slope index](primer:slope-and-relative-index-of-inequality)` leads to the overview of this primer, and `[trends](primer:slope-and-relative-index-of-inequality#trend)` to a section of its explainer. The application opens them in place. A copy of the practice for RStudio contains the address of the web app. `tree.py` checks that the target exists.
 
-**Length.** Explainer: 900 to 2,300 words outside `formal` blocks, at most 900 words inside them. Case: 450 to 1,300 words. Numbers, formulas, descriptions of images and skip notes do not count.
+**Length.** Explainer: 900 to 3,000 words outside `formal` blocks, at most 900 words inside them. Case: 450 to 1,300 words. Numbers, formulas, descriptions of images and skip notes do not count.
 
 ## 4. `claims.json`
 

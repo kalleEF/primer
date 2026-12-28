@@ -10,7 +10,7 @@ Take the role of an experienced course designer at a leading university.
 
 | Criterion | Ask | A rating of 3 requires |
 | :-- | :-- | :-- |
-| `didactic_quality` | Does the part build understanding step by step? | It starts from a problem or an example, moves from the concrete to the abstract, shows a complete worked example before it asks for independent work, and reduces support gradually. |
+| `didactic_quality` | Does the part build understanding step by step? | It starts from a problem or an example and says why the topic matters before the method begins. Sections are linked by sentences that lead from one question to the next. It moves from the concrete to the abstract, shows a complete worked example before it asks for independent work, and reduces support gradually. |
 | `teaching_practice` | Does the part use what is known to help learning? | Prior knowledge is activated, examples contrast with each other, typical misunderstandings are named and resolved, words and pictures complement each other, decoration and repetition are absent. |
 | `coherence` | Is there one thread within the part and between the parts? | Terms, symbols, names and numbers are the same everywhere, also in comparison with the neighbours. Each section prepares the next. Nothing contradicts another part. For `sheet`: it says the same as the parts, the choice of another method agrees with the explainer, and nothing essential is missing. |
 | `accessibility` | Can everyone use the part, and does it speak of people with respect? | Every figure has a text alternative that conveys its message, colour is never the only carrier, language is plain, groups are named precisely and without judgement. |

@@ -503,31 +503,33 @@ function drawRanking(view) {
     + (other ? ` For comparison, ${view.labels[1]}: ${words(other)}.` : ""));
 }
 
-/* Follows one finger, or the mouse, in the units of the drawing until it is released. The bar under it is
-   drawn anew with every movement, and the mouse can leave the page, so the drawing keeps hold of both. If a
-   second finger joins to enlarge the page, the browser cancels the movement, and everything is as before. */
+/* Follows one finger, or the left button of the mouse, in the units of the drawing until it is released. The
+   bar under it is drawn anew with every movement, and the mouse can leave the page, so the drawing keeps hold
+   of both. If a second finger joins to enlarge the page, the figure returns to the values from before. */
 function drag(event, follow) {
-  if (locked() || !event.isPrimary) return;
+  if (locked() || !event.isPrimary || event.button !== 0) return;
   event.preventDefault();
   const before = view;
-  const svg = document.getElementById("ranking");
-  svg.setPointerCapture(event.pointerId);
-  svg.style.cursor = getComputedStyle(event.currentTarget).cursor;
-  const move = (pointer) => {
+  const svg = event.currentTarget.ownerSVGElement;
+  const listeners = { pointermove: move, pointerup: stop, pointercancel: stop, pointerdown: join };
+  function move(pointer) {
     if (pointer.pointerId !== event.pointerId) return;
     const box = svg.getBoundingClientRect();
     follow(((pointer.clientX - box.left) / box.width) * 430, ((pointer.clientY - box.top) / box.height) * 300);
-  };
-  const stop = (pointer) => {
+  }
+  function stop(pointer) {
     if (pointer.pointerId !== event.pointerId) return;
-    for (const name of ["pointerup", "pointercancel"]) removeEventListener(name, stop);
-    removeEventListener("pointermove", move);
+    for (const [name, listener] of Object.entries(listeners)) removeEventListener(name, listener);
     svg.style.cursor = "";
-    if (pointer.type === "pointercancel") view = before;
+    if (pointer.type !== "pointerup") view = before;
     setTimeout(refresh, 0); // the scale may adapt again
-  };
-  addEventListener("pointermove", move);
-  for (const name of ["pointerup", "pointercancel"]) addEventListener(name, stop);
+  }
+  function join(pointer) {
+    if (!pointer.isPrimary) stop({ type: "pointercancel", pointerId: event.pointerId });
+  }
+  for (const [name, listener] of Object.entries(listeners)) addEventListener(name, listener);
+  svg.setPointerCapture(event.pointerId);
+  svg.style.cursor = getComputedStyle(event.currentTarget).cursor;
   move(event);
 }
 

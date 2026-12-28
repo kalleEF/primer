@@ -12,7 +12,7 @@ One number, in general [between −1 and 1]{C11}: [negative if the outcome is co
 
 ## Another method
 
-[A difference or a ratio compares only two groups. Groups without a natural order, such as regions, need other measures.]{C59} [The slope index reads the same gradient in points.]{C79} [Some reports rank from the top there, and the sign turns round.]{C82}
+[A difference or a ratio compares only two groups. Groups without a natural order, such as regions, need other measures.]{C59} [The [slope index](primer:slope-and-relative-index-of-inequality) reads the same gradient in points.]{C79} [Some reports rank from the top there, and the sign turns round.]{C82}
 
 ## Formula
 

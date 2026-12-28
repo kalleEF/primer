@@ -1,12 +1,22 @@
 [To reduce inequalities in health care, NHS England starts with the most deprived fifth of the population, found with an index of small areas.]{C35} A team offers check-ups to everyone who lives there. What share of all people with low incomes in England does it reach: a quarter, two fifths or four fifths? Make a guess.
 
+## Why ask about the place? {#motivation}
+
+[In Germany, people with low incomes die several years earlier than people with high incomes.]{C43} Differences like this are a central topic of public health, and whoever wants to reduce them has to see them first. This is harder than it sounds. [National data on deaths in Germany, for example, say nothing about the income or education of the people who died.]{C48}
+
+What such data often do contain is a place of residence. [If we know how deprived each place is, we can study social inequalities even so.]{C3} In this way, researchers found that [life expectancy in the most deprived districts of Germany is years shorter than in the least deprived ones.]{C40 C42}
+
+How do we know how deprived a place is? A single number such as the unemployment rate is quickly found, but a region can have little unemployment and low wages at the same time. An index of area deprivation therefore brings several indicators together. [England has published one since 2000]{C71}, and [the German index GISD covers every year from 1998 to 2023.]{C16} Researchers work with them, and so do authorities, as the example of NHS England shows.
+
+The result looks simple: one number for each place. Two things are hidden in it, the decisions that went into it and the mix of people who live there. After this text, you can build an index yourself, choose one for a study, and say what it tells you about people and what it leaves open. The [slope index](primer:slope-and-relative-index-of-inequality) and the [concentration index](primer:concentration-index) can then say how large the health gap between deprived and less deprived places is.
+
 ## What an area index measures {#idea}
 
 :::skip
 Skip this section if you can name four jobs of an area index in a study, and say which of them need further data on the people.
 :::
 
-[People live in poverty if they lack the money to meet their needs. Deprivation is wider: needs stay unmet because resources of any kind are missing.]{C1} An area index turns this into a number for a place. [The place itself is not deprived. It is called deprived if a larger share of its residents is affected than elsewhere.]{C2}
+Before we build an index, we need to know what it is supposed to measure, because two words are easily mixed up. [People live in poverty if they lack the money to meet their needs. Deprivation is wider: needs stay unmet because resources of any kind are missing.]{C1} An area index turns this into a number for a place. [The place itself is not deprived. It is called deprived if a larger share of its residents is affected than elsewhere.]{C2}
 
 The number has one of four jobs:
 
@@ -21,7 +31,7 @@ The number has one of four jobs:
 Skip this section if you can choose indicators for an index, turn three of them into a score from 0 to 1 with one turned round, and say when z-scores or ranks fit better.
 :::
 
-Which of these invented districts is the most deprived? The three indicators disagree:
+How do several indicators become one number? Take five invented districts. Which of them is the most deprived? The three indicators disagree:
 
 | District | Unemployed, % | No school certificate, % | Income, € per month |
 | :-- | --: | --: | --: |
@@ -67,7 +77,7 @@ For an extreme value, take logarithms first, cap it (replace it by an upper limi
 Skip this section if you can name three ways to weight the indicators of an index, and say why none of them is neutral.
 :::
 
-[Weights are value judgements, whichever method produces them, and equal weights are weights too.]{C9} Indices group their indicators into domains. Three ways of weighting are common:
+In the example, each indicator counted one third. This looks like a neutral choice, and it is a decision like any other. [Weights are value judgements, whichever method produces them, and equal weights are weights too.]{C9} Indices group their indicators into domains. Three ways of weighting are common:
 
 - **Equal weights for all indicators.** [A domain with many indicators then counts more than one with few.]{C37}
 - **Weights from theory.** [The weights of the English domains go back to the literature on poverty and to how reliable the indicators are.]{C55}
@@ -100,6 +110,8 @@ Compare two areas in two domains with equal weights. Area A is the most deprived
 :::skip
 Skip this section if you can say which domains the two German indices and the English index contain, and at which end of its numbers each one is the most deprived.
 :::
+
+What do real indices look like? Here are three that you will meet in German and English studies. They differ in content, in the size of the areas, and in the direction of their numbers:
 
 | | [GISD, German Index of Socioeconomic Deprivation]{C15 C16 C50 C53} | [GIMD, German Index of Multiple Deprivation]{C17 C53 C67} | [IMD 2025, Index of Multiple Deprivation, England]{C18 C53 C70 C71} |
 | :-- | :-- | :-- | :-- |
@@ -136,13 +148,15 @@ The list of the IMD. [Its tenth 1 is the most deprived tenth in England, while f
 Skip this section if you can say what the ranks 500 and 1,000 tell about two areas, why scores of two years or of two countries cannot be compared, and why a fifth of the areas can hold more than a fifth of the people.
 :::
 
+Published indices come as scores, ranks or fifths. Each of these numbers is easily taken for more than it says, above all when years or countries are compared.
+
 **In one year.** A GISD score of 0.6 is not twice the deprivation of 0.3: 0 only marks the least deprived district. [Ranks tell which of two areas is more deprived and not by how much. Rank 1,000 is not half as deprived as rank 500.]{C20} A fifth of the areas need not be a fifth of the people: [the least deprived fifth of the German districts holds 24 per cent of the population.]{C66}
 
 **Over time.** [The GISD is rescaled every year. A score shows the position between the least and the most deprived region of that year, so a lower score need not mean less deprivation.]{C22} [An English area, too, can improve and still move to a more deprived rank.]{C23} For a trend, look at the indicators themselves.
 
 **Between countries.** [Indicators, years and sizes of areas differ, so scores and fifths of two countries cannot be compared directly.]{C24}
 
-**As a ranking for other measures.** An area index sorts the places. The slope index and the concentration index, which have primers of their own, sum up in one number how health changes along this order. Mind the direction: the GISD rises with deprivation, as does the ranking in the primer on the slope index. The concentration index starts with the worst off, so turn the score round for it (1 − score).
+**As a ranking for other measures.** An area index sorts the places. The [slope index](primer:slope-and-relative-index-of-inequality) and the [concentration index](primer:concentration-index) sum up in one number how health changes along this order. Mind the direction: the GISD rises with deprivation, as does the ranking in the primer on the slope index. The concentration index starts with the worst off, so turn the score round for it (1 − score).
 
 :::check
 A German district had the GISD score 0.60 in 2012 and has 0.52 now. An English neighbourhood lies in tenth 1. What do these numbers say, and what do they leave open?
@@ -193,6 +207,8 @@ A survey without incomes uses the GISD fifth of the home district. The paper say
 Skip this section if you can choose between two indices and two sizes of areas for a study, justify the choice in a methods section, and say what to do if the index contains your outcome.
 :::
 
+Suppose you plan a study and need an index. Which one do you take, and for areas of which size? Four points decide:
+
 1. **Level.** The job decides. A stand-in or a covariate needs the smallest areas. A feature of the place needs the area in which it works, such as the neighbourhood for noise. A signpost needs the level at which the decision is made. For a stand-in with the GISD, start with the municipality. The district (Kreis) is a defensible second choice, [because six of the nine indicators are known for districts only and all municipalities of a district share them]{C65}. [Still, one in four people gets another fifth if you take the fifth of the district in place of the fifth of the municipality. Part of the reason is that the cut-offs differ.]{C82}
 2. **Content.** [The authors of the GISD prefer purely socioeconomic indicators for explaining health. Indices with more domains, they add, show the need for care better.]{C68}
 3. **Time.** To explain an outcome, take data from before. To describe a gap, take the same years.
@@ -221,6 +237,8 @@ Support: the GIMD can fit better, as point 2 says. For data of 2019, the team as
 :::
 
 ## What a report needs {#summary}
+
+Readers can only judge a result if they know what the number for a place contains. A report names:
 
 1. The index with its release and year, the size of the areas, and its job in the study
 2. The domains, the scale, the weights, and any overlap with the outcome

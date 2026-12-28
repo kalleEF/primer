@@ -1,5 +1,13 @@
 A man of 45 has a check-up. His pulse is 84, his HDL cholesterol 41 mg/dL and his HbA1c 5.9 per cent. None of these values counts as a disease, and his doctor sends him home. Would you call him healthy? Allostatic load asks what several values say together. Two careful studies can give him different scores.
 
+## How do living conditions get into the body? {#motivation}
+
+[In a German survey of the years 1992 to 2016, men with low incomes lived almost nine years less than men with high incomes, and women more than four years less.]{C82} What happens in the body during all this time? Between a rent that is hard to pay and a heart attack can lie decades in which a doctor finds nothing that deserves the name of a disease. If we could see in these years that something is building up, we could study how social conditions turn into illness. We could also tell whether a programme helps, long before it shows in the number of deaths.
+
+Measuring a single value, such as blood pressure, is a start. It misses people like the man of 45, whose values all look harmless on their own. The idea of allostatic load is that small changes in the heart, the metabolism and the immune system belong together and add up. [When the first score was tested in Americans in their seventies, it predicted deaths and a decline of physical abilities better than its parts did alone.]{C81} Since then, researchers have used such scores to ask [whether [deprived neighbourhoods](primer:area-deprivation) leave traces in the body]{C35}, or [whether a tax credit for families with low incomes improves the health of mothers.]{C41 C42}
+
+The idea is attractive, and a score is harder to build than it looks. [Experts still disagree on which biomarkers belong in it]{C22 C23}, and different rules can turn the same people into healthy or worn-out ones. After this text, you can calculate a score in three ways, judge which of them fits a comparison, and say what a difference between groups means.
+
 ## From stress to wear {#idea}
 
 :::skip
@@ -31,6 +39,8 @@ Your rise helps for a short time and ends: allostasis. In the nurse, the adjustm
 Skip this section if you can say which of cortisol, blood pressure and diabetes is a primary mediator, a secondary and a tertiary outcome, and name the two stress systems.
 :::
 
+If challenges wear the body out over the years, where along this way can we measure it? Researchers distinguish three levels:
+
 ![Four boxes from left to right, joined by arrows. Challenge: work, money, conflict, discrimination, illness. Primary mediators: cortisol, adrenaline, noradrenaline, DHEA-S. Secondary outcomes: blood pressure, pulse, HDL cholesterol, HbA1c, waist, CRP, the level that nearly every score measures. Tertiary outcomes: diabetes, heart attack, stroke. Genes, early life, age, diet, alcohol, tobacco and exercise act on mediators and secondary outcomes as well.](figures/chain.svg)
 
 [Primary mediators are the messengers of the stress response. Secondary outcomes are the risk factors that follow, and tertiary outcomes are the diseases.]{C6} [The messengers belong to two stress systems. The fast one works with adrenaline and noradrenaline. The slower one is the HPA axis (hypothalamus, pituitary, adrenal glands), and cortisol and DHEA-S show how it works.]{C71}
@@ -47,7 +57,7 @@ All four are secondary outcomes. They can be high because of stress, and also be
 Skip this section if you can give a person a score from five biomarkers in three ways: with quartiles, with clinical limits, and with z-scores in which a low HDL counts as risk.
 :::
 
-[The first score used ten measures, four of them primary mediators.]{C7} [For each measure, the quarter of the sample with the highest risk gets one point, and the points are added up.]{C8} Eight invented adults and five biomarkers show how it works. A quarter of eight is two, so the two worst values of each row count (in bold). Finn's column is left for you. For HDL cholesterol, low values are the risk.
+How do ten measurements become one number? The authors of the first score chose a simple way. [It used ten measures, four of them primary mediators.]{C7} [For each measure, the quarter of the sample with the highest risk gets one point, and the points are added up.]{C8} Eight invented adults and five biomarkers show how it works. A quarter of eight is two, so the two worst values of each row count (in bold). Finn's column is left for you. For HDL cholesterol, low values are the risk.
 
 | | Ana | Ben | Carla | Dan | Eva | Finn | Greta | Hugo | [Clinical limit]{C32 C33 C34} |
 | :-- | --: | --: | --: | --: | --: | --: | --: | --: | :-- |
@@ -96,6 +106,8 @@ With quartiles he has 1 point, for HbA1c. With clinical limits he has 2, for HbA
 Skip this section if you can say why quartiles cannot compare two surveys, and which rule can.
 :::
 
+Three rules, and sometimes three results. Which one should you take? This depends on what you want to compare:
+
 | Rule | Choose it to compare | Strength | Weakness |
 | :-- | :-- | :-- | :-- |
 | Quartiles | groups within one sample | [also count raised values that are no disease yet]{C15} | [the cut-offs move with the sample]{C15} |
@@ -132,6 +144,8 @@ A subgroup has shares of its own, between 0 and 1. Groups within one sample can 
 Skip this section if you can name four decisions behind a score, and say how a medicine can move the gap between two groups.
 :::
 
+The rule is only one of the choices behind a score. Whoever reads a study or plans one meets four more.
+
 **Which biomarkers?** [21 studies with the same US survey calculated the score in 18 ways.]{C11} Experts differ in what should decide:
 
 - [Johnson, Cavallaro and Leon start from the concept: only a score with a marker of the HPA axis, such as cortisol, should be called allostatic load.]{C23}
@@ -164,6 +178,8 @@ For example: "We compare groups within one survey, so we use the quartiles of th
 Skip this section if you can turn a difference in points into years of age, and say why the link of a score with deaths shrinks at equal age.
 :::
 
+After so many decisions, does a score still tell us something about the health of people? Studies have tested this in two ways, with social position and with deaths.
+
 **It follows social position.** [In a review of 26 studies, all but three found a higher load among people with a lower position.]{C13}
 
 **It predicts death.** [In a Scottish survey of adults of all ages, each further point went along with a 46 per cent higher risk of dying within ten years. At equal age, sex and deprivation, 8 per cent remained (95 per cent interval 1 to 16).]{C27} Scores and deaths both rise with age, so compare people of the same age. [The first score was tested in people in their seventies. At equal age, income and earlier diseases, each further point went along with 23 per cent higher odds of dying within seven years (9 to 39).]{C26} If every step counts the same, three points more mean 1.23 × 1.23 × 1.23 = 1.86 times the odds. If you only want to predict deaths, look at biological age as well, another score of biomarkers. [Their weights come from the link with age or with deaths. In one US survey, this score was linked with deaths more closely than allostatic load.]{C79}
@@ -188,7 +204,7 @@ The studies differ strongly. The interval belongs to their average, so the resul
 
 With clinical limits, none of his three values gives a point. [Among US adults in 2009 and 2010, all three belong to the quarter with the highest risk]{C49}, so with these quartiles he has 3 points. He has no disease, and two systems show signs of wear. For him alone, the score says little.
 
-Use a score for questions on groups and several systems at once, and single biomarkers for one system or for the way from stress to disease. In a study of social inequality, the score is the outcome. If it is a count, the concentration index or the linear model of the slope index of inequality can turn its gradient along income into one number. Divide the count by the number of biomarkers first, so that it runs from 0 to 1. Mean z-scores do not fit the concentration index, which divides by the mean, because the mean of z-scores is 0. An index of area deprivation can serve as the exposure.
+Use a score for questions on groups and several systems at once, and single biomarkers for one system or for the way from stress to disease. In a study of social inequality, the score is the outcome. If it is a count, the [concentration index](primer:concentration-index) or the linear model of the [slope index of inequality](primer:slope-and-relative-index-of-inequality) can turn its gradient along income into one number. Divide the count by the number of biomarkers first, so that it runs from 0 to 1. Mean z-scores do not fit the concentration index, which divides by the mean, because the mean of z-scores is 0. An index of [area deprivation](primer:area-deprivation) can serve as the exposure.
 
 Questions for the next methods section:
 

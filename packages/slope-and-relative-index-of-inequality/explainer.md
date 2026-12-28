@@ -15,7 +15,15 @@ Smoking has become rarer in every group. Has inequality become smaller as well? 
 Two simple measures point in opposite directions. The difference between the outer groups fell from 24 to 21 percentage points, while their ratio rose from 3.0 to 4.5. The section "In short" answers the question.
 :::
 
-The difference and the ratio of the outer groups leave out the two groups in the middle, half of the population. [The slope index and the relative index of inequality use all groups and their sizes.]{C20}
+## Why measure a whole gradient? {#motivation}
+
+Health rarely divides a society into two camps. More often, it changes step by step along the whole social ladder. [In Germany, 4 per cent of people in the richest income fifth rated their health as bad or very bad in 2024. In the next fifths, it was 7, 10 and 14 per cent, and in the poorest 20.]{C60} This pattern is the social gradient in health. Has it become flatter over the years? Would a tax on sugary drinks change it, or a new service in schools?
+
+To answer such questions, we need a number for the whole gradient. The difference and the ratio of the outer groups are the natural start, and every report should show them. However, they leave out everybody in the middle, in our example half of the population. They also do not notice how large the groups are: a lowest group with 2 per cent of the people counts as much as one with 40.
+
+[The slope index and the relative index of inequality use all groups and their sizes.]{C20} [This is what Wagstaff, Paci and van Doorslaer demanded of a good measure in 1991, and both indices passed their test.]{C16} Today, [the Office for National Statistics uses the slope index for the gap in life expectancy in England]{C31}, and [the KiGGS study follows the health of children in Germany with both.]{C27} [Public health researchers tend to prefer them]{C57}, while economists often take the [concentration index](primer:concentration-index).
+
+The difficult part begins when the two indices move in opposite directions, as the difference and the ratio did in the example. After this text, you can calculate both, choose a model that fits your outcome, and say whether an inequality has grown.
 
 ## From groups to ranks {#rank}
 
@@ -23,7 +31,7 @@ The difference and the ratio of the outer groups leave out the two groups in the
 Skip this section if you can give the ranks of three education groups that hold 50, 30 and 20 per cent of the people.
 :::
 
-Imagine all adults in one line, from the highest to the lowest education. [Each group covers a stretch that is as wide as its share of the population. Its **rank** is the middle of this stretch, on a scale from 0 to 1.]{C2}
+To use all groups, we first need a common scale on which each of them has its place. Imagine all adults in one line, from the highest to the lowest education. [Each group covers a stretch that is as wide as its share of the population. Its **rank** is the middle of this stretch, on a scale from 0 to 1.]{C2}
 
 $$\text{rank} = \text{share of people in front} + \tfrac{1}{2} \cdot \text{own share}$$
 
@@ -44,6 +52,8 @@ Here, 0 is the top and 1 the bottom of the ranking. [The German KiGGS study does
 :::skip
 Skip this section if you can calculate the slope index of three groups with different sizes, and the values at both ends of the line.
 :::
+
+Every group now has a place between 0 and 1. So we can draw how smoking changes along this scale:
 
 ![Shares of smokers of 12, 20, 28 and 36 per cent in four education groups. A line through the middles of the groups starts at 8 per cent at rank 0 and ends at 40 per cent at rank 1. The difference of 32 points is the slope index.](figures/line.svg)
 
@@ -101,7 +111,7 @@ Three groups hold 50, 30 and 20 per cent of the people, so their ranks are 0.25,
 Skip this section if you know three definitions of the relative index, what each gives without inequality, and what changes if you count the people without the outcome.
 :::
 
-The SII describes **absolute** inequality, in the unit of the outcome. The **relative index of inequality** (RII) puts the gap in relation to the level. Three definitions share this name:
+Are 32 points much? This depends on how frequent smoking is in the first place. The SII describes **absolute** inequality, in the unit of the outcome, and leaves this open. The **relative index of inequality** (RII) puts the gap in relation to the level. Three definitions share this name:
 
 | Definition | In the example | Without inequality |
 | :-- | :-- | --: |
@@ -128,7 +138,7 @@ A study reports a mean of 15 per cent, an SII of 21 points and an RII of 1.4. Wh
 Skip this section if you can say which model suits rare, medium and frequent outcomes, and how both indices follow from a logistic model.
 :::
 
-With data on people, each person gets the rank of their group. A regression on the rank then predicts a share for the top (rank 0) and one for the bottom (rank 1), and both indices follow from these two shares. For a yes/no outcome, three models are common:
+So far, four published shares were enough. In a study of your own, you have data on single people, and you need a regression. Each person gets the rank of their group. A regression on the rank then predicts a share for the top (rank 0) and one for the bottom (rank 1), and both indices follow from these two shares. For a yes/no outcome, three models are common:
 
 | Model | Expects from step to step | Top and bottom | SII | RII |
 | :-- | :-- | :-- | --: | --: |
@@ -167,7 +177,7 @@ In a logistic model, $e^b$ is an odds ratio. In the example it is 6.2, while the
 
 **What do robust standard errors do?** They take the variance from the data and no longer from the model. [They are advisable for both indices, because every model is only an approximation of the real shares.]{C12}
 
-**What if the groups differ in age?** Put age into the model. In the linear model and on the log scale, the coefficient of the rank is still all you need. In a logistic model, the shares now depend on age as well. [Predict everybody's share at rank 0 and again at rank 1, and compare the two averages.]{C49} The primer on g-computation explains the idea. The R package survey does it in one step. The model contains age only, and the function adds the rank:
+**What if the groups differ in age?** Put age into the model. In the linear model and on the log scale, the coefficient of the rank is still all you need. In a logistic model, the shares now depend on age as well. [Predict everybody's share at rank 0 and again at rank 1, and compare the two averages.]{C49} The primer on [g-computation](primer:g-computation) explains the idea. The R package survey does it in one step. The model contains age only, and the function adds the rank:
 
 ```r
 model <- svyglm(smoker ~ age, design,
@@ -217,7 +227,7 @@ All values are multiplied by 0.7, and so are both ends. The SII falls by 30 per 
 Skip this section if you can say why both indices change when more people reach a high education, although the share of smokers in each group stays the same.
 :::
 
-Education rises from one generation to the next. Suppose the four shares of smokers stay the same, while the highest group grows from 25 to 40 per cent of the population and the lowest shrinks from 25 to 10. Still, the SII falls from 32 to 30 points, and the RII of the line rises from 5.0 to 6.3.
+Both indices can also move without any change in the way people live, because the sizes of the groups change. Education rises from one generation to the next. Suppose the four shares of smokers stay the same, while the highest group grows from 25 to 40 per cent of the population and the lowest shrinks from 25 to 10. Still, the SII falls from 32 to 30 points, and the RII of the line rises from 5.0 to 6.3.
 
 The ranks are the reason. The middle of the highest group moves from 0.125 to 0.2. The line reaches the 12 per cent of this group later, so it starts lower, at 5.6 in place of 8.0 per cent.
 
@@ -240,7 +250,7 @@ Smaller. The middle of the highest group lies at 0.05, so the line starts higher
 Skip this section if you can name two patterns that both indices hide, and three cases in which other measures fit better.
 :::
 
-Both indices need three or more [groups with a natural order]{C20}, such as education, income or deprivation of the area. [They also work if every person has a rank of their own, as with income in euros.]{C57} Other measures fit in three cases:
+When are the two indices the right choice? Both need three or more [groups with a natural order]{C20}, such as education, income or deprivation of the area. [They also work if every person has a rank of their own, as with income in euros.]{C57} Other measures fit in three cases:
 
 - Two groups: difference and ratio.
 - Groups without an order, such as regions: [for example the mean difference from the average of the population.]{C51}
@@ -268,7 +278,7 @@ Report the start of the ranking, the side of the outcome that you count, the def
 Skip this section if you can turn a slope index into a concentration index, and know why their signs can differ.
 :::
 
-[Economists often prefer the concentration index C.]{C57} It asks how strongly an outcome is concentrated at one end of the ranking. [In 2024, these shares of people in Germany aged 16 or older rated their health as bad or very bad:]{C60}
+In articles from health economics, you will often find another index in place of these two. [Economists often prefer the [concentration index](primer:concentration-index) C.]{C57} It asks how strongly an outcome is concentrated at one end of the ranking. [In 2024, these shares of people in Germany aged 16 or older rated their health as bad or very bad:]{C60}
 
 | Income fifth | Richest | 2nd | 3rd | 4th | Poorest | Mean |
 | :-- | --: | --: | --: | --: | --: | --: |
@@ -278,6 +288,6 @@ Skip this section if you can turn a slope index into a concentration index, and 
 - [The SII is 18.9 points:]{C61} along the line, bad health is 18.9 points more frequent at the bottom of the income ranking than at the top.
 - [C is −0.28:]{C61} bad health is concentrated among people with low incomes. [C lies between −1 and 1, and it is 0 without any inequality.]{C66} Like the SII, it is also 0 if deviations in both directions cancel.
 
-[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean.]{C19} The third definition of the RII, SII divided by the mean, gives 18.9 ÷ 10.9 = 1.73 here. The five ranks have the variance 0.08, so C has the size 0.16 × 1.73 = 0.28. The primer on the concentration index explains C.
+[Both describe the same line. C is twice the variance of the ranks times the SII divided by the mean.]{C19} The third definition of the RII, SII divided by the mean, gives 18.9 ÷ 10.9 = 1.73 here. The five ranks have the variance 0.08, so C has the size 0.16 × 1.73 = 0.28. The primer on the [concentration index](primer:concentration-index) explains C.
 
 The signs differ because the ranking starts at different ends. [For C, it is usual to begin with the worst off]{C3}, and an outcome that is more frequent among them gets a negative value. With this ranking, the SII would be −18.9 points as well.

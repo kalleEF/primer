@@ -5,7 +5,7 @@ description: Turns a scientific concept into a verified learning package for the
 
 # Primer package
 
-Version 1.4.0 of the skill, for package format 4.
+Version 1.5.0 of the skill, for package format 5.
 
 A Primer package teaches one concept in two sessions: explainer, toy example, real-world example and quiz in the first, and an R practice with real data in the second. The target is 60 and 30 minutes. More is fine if every part serves a goal and the stated minutes are honest. Three goals keep a package closer to the target than four. It is a folder that Primer presents in two forms with the same rules: the program on the user's Windows PC, and the public web app at https://kalleef.github.io/primer/ for browsers and phones. "The app" below means both. A tutor discusses the package with the learner in the program only. The web app has none, so a package has to be understandable without help. Whoever reaches 75 per cent in the quiz and finishes the practice has completed the primer, and its section on the cheat sheet of its area opens.
 
@@ -19,7 +19,7 @@ The yardstick is the best teaching of a leading research university: material th
 
 Whoever knows a section can pass it: a skip note at its start names the ability that makes it unnecessary. The app also asks at the start what the learner wants to work through, such as everything, only the quiz, or only the practice. Quiz and practice therefore stand on their own.
 
-Good material for this learner is concise and critical, explains each step and each symbol, uses British English, and states directly what is the case. Dashes as punctuation and "not X but Y" constructions stay out. A preference in the current conversation outranks these notes. `assets/review/standing-wishes.md` lists what the user has asked for in all packages, and the reviewers check it.
+**Write like a good teacher who talks to this reader.** A primer first says why its topic matters, in the voice of somebody who cares about it, and each section says why it comes now. Then it explains every step and every symbol, and it stays critical. General preferences of the user such as "concise", "direct" or "without small talk" describe how they want your answers in the conversation. They do not hold for the texts of a primer: the first seven primers followed them and read like notes for somebody who already wanted to know the method. British English holds for both, and so does the wish for no dashes as punctuation and no "not X but Y" constructions. `assets/review/standing-wishes.md` lists what the user has asked for in all packages, and the reviewers check it.
 
 ## Choose the task
 

@@ -12,7 +12,7 @@ Order: [the C statistic (AUC), the share of pairs in which the person with the o
 
 ## Another method
 
-[A predictor does not have to be a cause, so the coefficients do not tell what a change would bring.]{C2} For this causal question: g-computation. People observed for different times: a survival model.
+[A predictor does not have to be a cause, so the coefficients do not tell what a change would bring.]{C2} For this causal question: [g-computation](primer:g-computation). People observed for different times: a survival model.
 
 ## Formula
 

@@ -12,7 +12,7 @@ A score per person, from 0 to the number of biomarkers, and a mean per group wit
 
 ## Another method
 
-Single biomarkers for one system. For the gradient of a count, divide it by the number of biomarkers, then take the concentration index or the linear model of the slope index (skip the 0/1 check).
+Single biomarkers for one system. For the gradient of a count, divide it by the number of biomarkers, then take the [concentration index](primer:concentration-index) or the linear model of the [slope index](primer:slope-and-relative-index-of-inequality) (skip the 0/1 check).
 
 ## Formula
 

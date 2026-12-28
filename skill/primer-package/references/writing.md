@@ -5,6 +5,7 @@
 Each rule has a reason that helps to decide in cases the rule does not cover.
 
 - **Start with a decision.** Open with a question from the learner's work that cannot be answered without the concept, ask for a guess, and answer it at the end with everything that was learned.
+- **Then say why the topic matters.** The section `motivation` comes next, before any method. See "Motivation" below.
 - **Concrete before abstract.** Start with a situation or a small set of numbers. The formula then names something the learner has already seen.
 - **One running example.** Use the start of the toy example throughout. New numbers cost attention that the concept needs.
 - **Show every step.** In a worked example, each line follows from the line above by one operation. State what is done and why.
@@ -17,6 +18,26 @@ Each rule has a reason that helps to decide in cases the rule does not cover.
 - **Let the learner act.** Put a `check` block after each main idea, three to five in total, also in the last third, where the ideas are hardest. Its question needs the idea just explained.
 - **Mistakes are teaching material.** A `pitfall` describes a situation, the consequence, and the way out.
 - **Close the circle.** The last section answers the opening question and the goals in a few sentences.
+
+## Motivation
+
+The user missed this in the first seven primers: they began with a good example and went straight into the method. A reader wants to know first why people care about the question. So the explainer has a section with the identifier `motivation`, directly after the opening example and with a heading that names the purpose, such as "Why put inequality into one number?". Write 150 to 300 words of connected prose, the way a good teacher speaks before the first formula:
+
+1. **The question of the field.** Pick up the opening example and say what kind of question it is, and for whom it matters. "In social epidemiology, we often want to know how health differs between social groups."
+2. **A real case, with its source.** One fact from the world makes the question concrete: "In Germany, 20 per cent of people in the poorest income fifth rated their health as bad or very bad in 2024, compared with 4 per cent in the richest." Every real example is a statement in `claims.json` with an exact place, and the text marks it. Look for a case from Germany or Europe, and from the reader's kind of work.
+3. **What one does at first, and where it falls short.** The obvious approach is usually a good one with a gap. Name both fairly.
+4. **What this method adds.** One or two sentences on the idea, where it comes from, and who uses it today.
+5. **What remains difficult, and what the reader can do afterwards.** This leads to the first section.
+
+Do not give away the answer to the opening question, or a result that the learner is supposed to find. Read the section aloud: if it sounds like an abstract, it needs more connection between its sentences.
+
+**Link the sections in the same voice.** A section that begins abruptly leaves the reader to guess why it is there. Its first sentence picks up what the last one has left open. "The area has a shortcut" became "Nobody wants to measure areas in a figure, and most data come as a table. Fortunately, the area has a shortcut." One or two sentences are enough. They stand after the skip note, and a reader who has skipped the section before has to understand them.
+
+The other parts need less. The real-world example says who asked and why the answer mattered, and the practice names its question.
+
+## Links between primers
+
+Whenever a text names a method that has a released primer, it links to it at the first mention in this part: `[slope index of inequality](primer:slope-and-relative-index-of-inequality)`. With `#` and the identifier of a section, the link leads into the explainer: `(primer:slope-and-relative-index-of-inequality#trend)`. The words of the link say what the reader will find there. The motivation names the primers on which this one builds and those that belong beside it. `scripts/tree.py` reports a link that leads nowhere and names methods that are mentioned without one.
 
 ## One level for everybody
 
@@ -38,7 +59,7 @@ Before a text sends the reader to a neighbouring method, run the lines of its ch
 
 ## Style
 
-Short, complete sentences with one idea each. Active verbs. British English. Say what is the case; a sentence that first rejects something nobody claimed can go. Commas, colons and full stops do the work of dashes. Headings name content, for example "Why the ceiling moves". Words such as "simply", "obviously" and "of course" discourage a learner who does not find it simple.
+Complete sentences with one idea each, in connected prose. A text in which every sentence stands alone reads like notes: words such as "therefore", "however" and "for example" show how the ideas hang together, and a longer sentence between short ones gives them rhythm. Active verbs. British English. Say what is the case; a sentence that first rejects something nobody claimed can go. Commas, colons and full stops do the work of dashes. Headings name content, for example "Why the ceiling moves". Words such as "simply", "obviously" and "of course" discourage a learner who does not find it simple.
 
 Speak of people as people: "people with low incomes" says more than "the poor". An amount in dollars is written `US\$5,000`, because a dollar sign alone starts a formula.
 
@@ -55,7 +76,7 @@ A passage in square brackets with `{C3}` tells the learner that a source support
 
 ## Explainer
 
-900 to 2,300 words. About 1,500 come close to the target of 60 minutes for the first session. Leave about 50 free below the limit in the first version, because corrections need room. A structure that works for most methods: the question, the idea in words, the definition, a worked example, reading the result, where it goes wrong, the versions and how to choose, when to use it, in short. Derivations go into `formal` blocks that open on request.
+900 to 3,000 words. About 1,800 come close to the target of 60 minutes for the first session. The number is no reason to write tersely: if a text becomes too long, move a derivation or a special case into a `formal` block or into another primer, and keep the motivation, the links between sections and the explanations. Leave about 100 words free below the limit in the first version, because corrections need room. A structure that works for most methods: the question, the motivation, the idea in words, the definition, a worked example, reading the result, where it goes wrong, the versions and how to choose, when to use it, in short. Derivations go into `formal` blocks that open on request.
 
 Say that a result from a sample needs a measure of its uncertainty, even if the package leaves its calculation out.
 
@@ -65,7 +86,7 @@ If a text sends the learner back to an earlier figure or question, the answer ha
 
 450 to 1,300 words about one study or document:
 
-1. **Question and data.** Who asked, about whom, measured how, and why it mattered.
+1. **Question and data.** Who asked, about whom, measured how, and why the answer mattered to somebody.
 2. **Published numbers.** A small table with the few values that carry the example. Name the table in the original.
 3. **How to read them.** Work through one result step by step. Then let the learner calculate and judge the next ones: put the question into a `check` block before the text gives the answer, two to four times.
 4. **What they support and what stays open.** Separate what the numbers show, what the authors conclude, and what would need other evidence. For a policy document, describe the recommendation or decision itself. A claim that a study caused a decision needs a source that says so. So does the claim that nobody knows its part: read the full guideline with its evidence tables, because press releases and summaries rarely name studies. If two volumes of a document disagree, name both or leave the point out.

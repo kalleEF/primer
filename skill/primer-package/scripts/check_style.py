@@ -8,7 +8,8 @@ used as punctuation, negative contrasts ("not X but Y"), long sentences and Amer
 lists places in the quiz and the practice that point to another part, because the learner may start
 with either of them, and standard errors or limits that a script contains as finished numbers, because
 the learner is supposed to calculate them. Typical errors with too few digits are listed as well: the
-app would not recognise them, and the learner would not read the feedback.
+app would not recognise them, and the learner would not read the feedback. A motivation that is much
+shorter or longer than 150 to 300 words is listed, too.
 
 Each hit is a suggestion. A sentence that has to state what something is not, such as a warning, may
 stay, and so may a name such as World Health Organization or a program that runs on a computer.
@@ -34,6 +35,7 @@ from pathlib import Path
 from primer_format import load_json, require_package
 
 LONGEST_SENTENCE = 35  # words
+MOTIVATION = (130, 330)  # words, with some room around the recommended 150 to 300
 SHARED_WORDS = 8  # so many words in a row, the same as in a source, are reported
 
 PATTERNS = {
@@ -187,6 +189,15 @@ def lost_slips(folder: Path) -> Iterator[tuple[str, str]]:
                     )
 
 
+def length_of_the_motivation(folder: Path) -> Iterator[tuple[str, str]]:
+    """The section that says why the topic matters, if it is a mere remark or an essay of its own."""
+    explainer = (folder / "explainer.md").read_text(encoding="utf-8")
+    found = re.search(r"^## [^\n]*\{#motivation\}\n(.*?)(?=^## |\Z)", explainer, re.MULTILINE | re.DOTALL)
+    words = len(readable(found.group(1)).split()) if found else 0
+    if found and not MOTIVATION[0] <= words <= MOTIVATION[1]:
+        yield "explainer.md", f"{words} words"
+
+
 def words_of(text: str) -> list[str]:
     """The words of a text without case, punctuation and the notation of the package."""
     return re.findall(r"[^\W_]+", text.casefold())
@@ -262,6 +273,7 @@ def main() -> int:
         "points to another part": dependent_places(options.folder),
         "finished number": finished_numbers(options.folder),
         "slip with too few digits": lost_slips(options.folder),
+        "length of the motivation": length_of_the_motivation(options.folder),
     }.items():
         for place, words in places:
             print(f"{place}  {name}: {words.strip()}")

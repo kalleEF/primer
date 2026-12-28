@@ -10,13 +10,23 @@ A region has data from three towns over three years (invented numbers): protecte
 
 A regression line through all nine points rises: 0.81 more injured cyclists for each further kilometre. Should the region stop building? Note what you would tell the council.
 
+## Why compare a town with itself? {#motivation}
+
+Does a higher tax on alcohol save lives on the roads? Does losing a job make people ill? Do cycle lanes protect cyclists? For many questions of this kind, nobody can run a trial, and we have to learn from places and people as they are. They differ in so many ways at once that a simple comparison is hard to read. A state with a high tax on alcohol may also have other roads, other laws and other habits than a state with a low one.
+
+One way out is to measure these differences and put them into a model, as in [g-computation](primer:g-computation). This works for everything that somebody has recorded. The habits of a town or the character of a person rarely belong to it.
+
+If the same units are observed several times, there is another way: compare each of them with itself. Whatever influences a town in the same way every year cannot explain why its numbers change from one year to the next. Fixed effects regression builds on this idea. [It removes the influence of everything that stays the same, whether anybody has measured it or not.]{C2} This is why [most US studies in a review on alcohol taxes and crashes followed the same states over the years]{C40}, and why [researchers from Finland followed the same people to study unemployment and health.]{C24}
+
+The method has its price. It says nothing about differences that never change, and it does not help if something else changes at the same time. After this text, you can calculate the estimate yourself, say which confounders it removes in a study and which remain, and choose between fixed and random effects.
+
 ## Two comparisons in one table {#two-comparisons}
 
 :::skip
 Skip this section if you can say how a comparison between units and one within units can have opposite signs, and which of the two fixed effects use.
 :::
 
-The table answers two questions.
+Back to the three towns. Their table answers two questions.
 
 - **Between towns:** do towns with more lanes have more injured cyclists? From A to C, the mean of the lanes rises by 6 and the mean of the injured by 8. The slope is 8 / 6 = 1.33.
 - **Within towns:** does a town have more injured cyclists in years in which it has more lanes? In B and C, the number falls by 2 for each new kilometre.
@@ -32,6 +42,8 @@ Many people cycle in town C, which can explain its many lanes and its many injur
 :::skip
 Skip this section if you can calculate a slope from three towns with three years each after subtracting the mean of each town.
 :::
+
+How do we get the comparison within towns out of the table? Three steps are enough:
 
 1. Calculate the mean of each town, for the lanes and for the injured.
 2. Subtract it from the values of this town.
@@ -65,6 +77,8 @@ It stays at −2. The lanes of D never change, so its deviations are 0, and it a
 Skip this section if you can write down the model with an intercept for each unit, and name three ways to the same slope.
 :::
 
+Articles write the same idea as a regression model. This form is worth knowing, because it shows what the method takes out:
+
 $$y_{it} = \alpha_i + \beta x_{it} + u_{it}$$
 
 Here, $y_{it}$ is the outcome of unit $i$ in year $t$ and $x_{it}$ its exposure. The fixed effect $\alpha_i$ is an intercept for each unit. It contains everything about the unit that stays the same, measured or not. $\beta$ is the slope that all units share, and $u_{it}$ is the rest.
@@ -93,7 +107,7 @@ This is the calculation from the example. A unit with large deviations in its ex
 Skip this section if you can explain the slope of a simple regression as a weighted average of two comparisons.
 :::
 
-The simple regression, often called pooled, uses both comparisons at once, and [its slope is their weighted average.]{C5} The weights follow from where the exposure varies. The squared deviations of the lanes from their overall mean, 4 km, add up to 64. The differences between towns make up 3 years × (9 + 0 + 9) = 54, and the changes within them 10:
+One puzzle is left from the beginning: the line through all nine points rises, although the numbers fall in both towns that build. The simple regression, often called pooled, uses both comparisons at once, and [its slope is their weighted average.]{C5} The weights follow from where the exposure varies. The squared deviations of the lanes from their overall mean, 4 km, add up to 64. The differences between towns make up 3 years × (9 + 0 + 9) = 54, and the changes within them 10:
 
 $$\tfrac{54}{64} \times 1.33 + \tfrac{10}{64} \times (-2) = 0.81$$
 
@@ -105,7 +119,7 @@ So the simple regression mainly shows how the towns differ.
 Skip this section if you can name four problems that fixed effects for units leave in the estimate, and say which variables belong into the model.
 :::
 
-Fixed effects remove a confounder if both it and its influence stay the same.
+Does this solve the problem of confounding? For a part of it, yes. Fixed effects remove a confounder if both it and its influence stay the same.
 
 | In our region | Does a fixed effect for each town remove it? |
 | :-- | :-- |
@@ -133,7 +147,7 @@ Childhood poverty and genetic risk, if their influence on the symptoms stays the
 Skip this section if you know what fixed effects for years take out, what common trends are, and which limits remain with both sets.
 :::
 
-Suppose e-bikes spread, and every town has 3 more injured cyclists per 10,000 with each year. The deviations of the injured are −1 and 1 in B, 1 and −1 in C. The products add up to 2 − 4 = −2, and the estimate is −2 / 10 = −0.2, although the lanes work as before. Lanes and e-bikes grow over the same years, so the lanes get the blame.
+Some changes reach all towns at the same time, such as a hot summer, a new law or a fashion. Suppose e-bikes spread, and every town has 3 more injured cyclists per 10,000 with each year. The deviations of the injured are −1 and 1 in B, 1 and −1 in C. The products add up to 2 − 4 = −2, and the estimate is −2 / 10 = −0.2, although the lanes work as before. Lanes and e-bikes grow over the same years, so the lanes get the blame.
 
 A second set of fixed effects solves this, one for each year:
 
@@ -168,6 +182,8 @@ Three limits remain:
 Skip this section if you can choose a typical change of the exposure, and say why standard errors are clustered by unit and when a jackknife is needed.
 :::
 
+A coefficient from such a model is easily taken for more than it says. Three questions help to read it.
+
 **Who changes?** With town effects, the result describes units whose exposure changes: B, and above all C. The slope rests on the squared deviations of the lanes, and C holds 8 of their sum of 10. Whether A would benefit in the same way is an assumption. With year effects as well, A counts too.
 
 **How large is a realistic change?** The standard deviation of the lanes is 2.8 km over all nine values, 1.1 km for the deviations from the town means, and 0.7 km if the means of the years are taken out as well. [A change by one overall standard deviation often lies far beyond what units go through. Describe the effect for a change that is typical after the fixed effects of your model are taken out.]{C13}
@@ -188,7 +204,7 @@ It compares people with themselves, in years with more and with less sleep than 
 Skip this section if you can say when fixed effects, random effects and the within-between model fit, which slopes each reports, and what the Hausman test examines.
 :::
 
-A random effects model gives each unit its own intercept as well. [It treats these intercepts as random draws from one distribution.]{C47} If they have nothing to do with the exposure, the comparison between units may count too. The interval becomes narrower, and constant characteristics fit into the model.
+In articles with repeated measurements, you will also meet a second family of models. A random effects model gives each unit its own intercept as well. [It treats these intercepts as random draws from one distribution.]{C47} If they have nothing to do with the exposure, the comparison between units may count too. The interval becomes narrower, and constant characteristics fit into the model.
 
 In our three towns, the slope is 1.33 between the towns and −2 within them, and the simple regression weights both by the variation of the lanes: 0.81. A random effects model with one slope averages them as well, but [the more certain comparison counts more.]{C47} Within the towns, nothing scatters. With the slope of −2 that all towns share, their lines begin at 10, 20 and 30 injured cyclists for 0 km of lanes. The model takes these differences for chance, so for it, a comparison between three towns is uncertain and counts for almost nothing here. Random effects would also give −2. In real data, both comparisons scatter, and the slope lies somewhere between them.
 

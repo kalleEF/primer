@@ -1,12 +1,22 @@
 In one country, 20 per cent of the poorest fifth and 60 per cent of the richest fifth take part in a free screening test. In a second country, every group reaches 10 points more: 30 and 70 per cent. Which country is more unequal? Make a guess. The concentration index gives a single number, yet three careful researchers could give three answers.
 
+## Why put inequality into one number? {#motivation}
+
+In social epidemiology, we often want to know how health differs between social groups. That it does is rarely in doubt: [in Germany, 20 per cent of people in the poorest income fifth rated their health as bad or very bad in 2024, compared with 4 per cent in the richest.]{C80} The harder questions come next. Is the gap growing? Is it wider here than in the Netherlands? Did a new programme reach those who needed it most?
+
+To answer them, we need a measure that can be compared between years, countries and outcomes. The obvious first choice is the gap between the poorest and the richest group. It is easy to explain and belongs in every report. However, [it uses two groups only.]{C59} With income fifths, it says nothing about the 60 per cent of people in between.
+
+Several summary measures therefore use the whole ranking from poor to rich. [When Wagstaff, Paci and van Doorslaer compared the common ones in 1991, only two convinced them: the [slope index of inequality](primer:slope-and-relative-index-of-inequality), which has a primer of its own, and the concentration index.]{C90} [The concentration index works like the Gini coefficient for income.]{C69} [Economists tend to prefer it]{C78}, and you will meet it in reports [of the OECD]{C30} and [the World Health Organization.]{C10}
+
+Squeezing inequality into one number takes decisions, though. This is why three careful researchers can give three answers to the question above. After this text, you can calculate the index, say what a value means, and defend the version you choose.
+
 ## The idea {#idea}
 
 :::skip
 Skip this section if you can say what a point on the concentration curve shows, how C follows from the area, and on which side of the diagonal it is negative.
 :::
 
-Line up all people from the poorest to the richest, walk along the line and collect everyone who was screened.
+Before any formula, it helps to picture what the index looks at. Line up all people from the poorest to the richest, walk along the line and collect everyone who was screened.
 
 [The concentration curve draws this walk: the cumulative share of people on the horizontal axis, poorest first, and the cumulative share of screened people on the vertical axis.]{C2} If screening were spread equally, the curve would follow the diagonal.
 
@@ -20,7 +30,7 @@ Line up all people from the poorest to the richest, walk along the line and coll
 Skip this section if you can calculate C for three education groups that hold 20, 50 and 30 per cent of the people, and for four single persons.
 :::
 
-The area has a shortcut. [Give each person a weight that depends on the position in the income ranking, average the weighted values, and divide by the mean:]{C4}
+Nobody wants to measure areas in a figure, and most data come as a table. Fortunately, the area has a shortcut. [Give each person a weight that depends on the position in the income ranking, average the weighted values, and divide by the mean:]{C4}
 
 $$C = \frac{1}{n}\sum_{i=1}^{n} \frac{h_i}{\mu}\,(2R_i - 1)$$
 
@@ -86,7 +96,7 @@ The area is therefore $A = \sum_j \frac{h_j}{5\mu}\,(1 - R_j)$. The shares $h_j/
 Skip this section if you can say what sign and size of C = −0.12 for diabetes mean, and name two different patterns that give an index of zero.
 :::
 
-Say what was counted: a positive index means more screening, or more disease, among richer people.
+A value such as 0.2 means little to most readers, so a report has to translate it. Begin with the sign, and say what was counted: a positive index means more screening, or more disease, among richer people.
 
 For the size, imagine that everyone in the richer half gives something away, and more the further they stand from the middle of the line. [To reach zero, C × 75 per cent of the variable would have to move to the poorer half in this way.]{C7} With C = 0.2, this is 15 per cent of all screenings. For a negative index, the direction turns round. We call this the rule of 75. [In articles, it is the redistributive interpretation of Koolman and van Doorslaer.]{C7}
 
@@ -112,7 +122,7 @@ With the five groups of the first country, the average of $(2R_i - 1)^2$ is 0.32
 Skip this section if you can calculate the generalised index from C and the mean, and know which of the two stays the same when every group gains 10 points.
 :::
 
-[C is a relative measure: it stays the same when all values are multiplied by the same number and changes when everyone gains the same amount.]{C8}
+In the second country, every group has 10 points more than in the first, and yet C falls from 0.20 to 0.16. The reason lies in the division by the mean. [C is a relative measure: it stays the same when all values are multiplied by the same number and changes when everyone gains the same amount.]{C8}
 
 The weighted average, 8 points or 0.08, is also an index. [This generalised concentration index GC equals C times the mean. It is an absolute measure and stays the same when everyone gains the same amount.]{C9}
 
@@ -121,6 +131,8 @@ The weighted average, 8 points or 0.08, is also an index. [This generalised conc
 :::skip
 Skip this section if you can say how large C can become at a coverage of 95 per cent, and calculate C of the unscreened from C of the screened.
 :::
+
+Most outcomes in public health have two values: screened or not, smoker or not. With them, the index behaves in two ways that are easy to overlook.
 
 **The ceiling moves.** [In general, C lies between −1 and 1. For a yes/no (binary) outcome with the mean μ, it can only lie between μ − 1 and 1 − μ.]{C11} At a coverage of 10 per cent, C can reach 0.9, at 95 per cent only 0.05, because even the most unequal pattern leaves out only the poorest 5 per cent. [Experts disagree on whether C can still compare places with different coverage.]{C73}
 
@@ -144,7 +156,7 @@ The weighted average keeps its 8 points and only changes its sign. C divides it 
 Skip this section if you know the mirror property, and can calculate the generalised, Erreygers and Wagstaff index and their largest sizes from C and the mean.
 :::
 
-Three other versions have the mirror property: the same size with the opposite sign when the people with a no are counted.
+It is awkward if the size of an inequality depends on whether we count the screened or the others. Three other versions avoid this. They have the mirror property: the same size with the opposite sign when the people with a no are counted.
 
 | Version | Formula | First country, μ = 0.4 | [Mirror property]{C17} | [Largest size at the mean μ]{C58} | [Other names]{C10 C27 C30} |
 | :-- | :-- | --: | :-- | :-- | :-- |
@@ -163,7 +175,7 @@ Three other versions have the mirror property: the same size with the opposite s
 Skip this section if you can say for each index which change in all groups leaves it the same, and why experts disagree on E and W.
 :::
 
-[Three answers are common, and each is a value judgement:]{C25}
+Which of the versions is the right one? No calculation can settle this, because they answer one question differently: which change leaves inequality the same? [Three answers are common, and each is a value judgement:]{C25}
 
 | Inequality stays the same if | Example, poorest and richest fifth | Index that stays the same |
 | :-- | :-- | :-- |
@@ -206,6 +218,8 @@ A new service reaches the richest 10 per cent of the people first, then the rich
 Skip this section if you know which data the index needs, can choose a version for a given purpose, and can test whether a ranking holds in every version.
 :::
 
+If experts disagree, how can you decide? Start from your own question and your data, and ask three things.
+
 **Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, and [groups hide the differences inside them.]{C76} So compare only indices with the same ranking and groups.
 
 **Which view fits the purpose?**
@@ -247,7 +261,7 @@ It is −0.16 × 0.5 / 0.5 = −0.160. The first country is more unequal among t
 Skip this section if you can say what the slope index of inequality measures, and why the same gradient can have a negative C and a positive slope index.
 :::
 
-[Economists tend to prefer the concentration index. Public health reports often use the slope index of inequality (SII) and its relative version.]{C78} Both rest on the same ranks. [The SII lays a straight line through the groups and reads off the distance between the two ends of the ranking, in the unit of the outcome.]{C79} The primer on the slope and relative index of inequality shows how to calculate it, and starts the ranking at the top.
+In reports, you will often find another index beside this one or in its place. [Economists tend to prefer the concentration index. Public health reports often use the slope index of inequality (SII) and its relative version.]{C78} Both rest on the same ranks. [The SII lays a straight line through the groups and reads off the distance between the two ends of the ranking, in the unit of the outcome.]{C79} The primer on the [slope and relative index of inequality](primer:slope-and-relative-index-of-inequality) shows how to calculate it, and starts the ranking at the top.
 
 [In 2024, these shares of people in Germany aged 16 or older rated their health as bad or very bad:]{C80}
 
@@ -265,6 +279,8 @@ Skip this section if you can say what the slope index of inequality measures, an
 :::
 
 ## What a report needs {#summary}
+
+Readers can only judge your index if they know the decisions behind it. A report names:
 
 1. What you count, and what ranks the people
 2. The mean and the values of the groups. Say whether they are adjusted for age, and whether the curve crosses the diagonal

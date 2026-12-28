@@ -12,15 +12,25 @@ After discharge from hospital, some patients are back within 30 days. A nurse co
 
 "The model tells high from low risk almost as well as in the university hospital," says your director. "Let us call everybody with a risk of 20 per cent or more." Would you agree? Note your answer.
 
+## Why predict a risk for each person? {#motivation}
+
+Health care has to choose all the time. Who gets an appointment first? Who needs a further test? For whom does a drug bring more benefit than harm? It helps to know how likely an illness or a complication is for this person. [In England, for example, official guidance recommends calculating the ten-year risk of cardiovascular disease, such as a heart attack or a stroke, with a formula, and offering a statin from a risk of 10 per cent.]{C43}
+
+The first idea is often a rule, such as calling everybody over 75. It is easy to use, and it misses the 50-year-old with three admissions in the last year. A clinical prediction model combines several such characteristics and gives each person a risk.
+
+There is no lack of models. [In the first twelve months of the pandemic, at least 731 studies on models for COVID-19 appeared.]{C61} Good ones are harder to find: [a review of 363 models for cardiovascular disease found the usefulness of most of them unclear, partly because they had not been tested in other people.]{C62} So the question is often whether a model that somebody hands you can be trusted, as with your director.
+
+You can examine this yourself. After this text, you can check whether a model puts your patients in the right order, whether its risks have the right size, and whether its use would do more good than harm.
+
 ## What a prediction model is for {#purpose}
 
 :::skip
 Skip this section if you can say why a predictor does not have to be a cause, and name the three steps in which a model is judged.
 :::
 
-[A clinical prediction model combines several characteristics of a person, the predictors, into the probability of an outcome. The outcome can be present now (a diagnosis) or lie in the future (a prognosis).]{C1}
+The word model can mean many things, so we start with what it means here. [A clinical prediction model combines several characteristics of a person, the predictors, into the probability of an outcome. The outcome can be present now (a diagnosis) or lie in the future (a prognosis).]{C1}
 
-Its question is: "How likely is this for this person?" Research on causes asks: "What would happen if we changed something?" [A predictor does not have to be a cause, so its coefficient does not tell what a change would bring.]{C2} In the model of the university hospital, ten medicines at discharge raise the predicted risk. The reason may be the illnesses, the medicines, or both. Whether fewer medicines would help, the model cannot tell. [The two questions are often mixed up: in 46 of 180 articles from leading medical journals.]{C3}
+Its question is: "How likely is this for this person?" Research on causes, the subject of the primer on [g-computation](primer:g-computation), asks: "What would happen if we changed something?" [A predictor does not have to be a cause, so its coefficient does not tell what a change would bring.]{C2} In the model of the university hospital, ten medicines at discharge raise the predicted risk. The reason may be the illnesses, the medicines, or both. Whether fewer medicines would help, the model cannot tell. [The two questions are often mixed up: in 46 of 180 articles from leading medical journals.]{C3}
 
 :::formal From predictors to a risk (optional, 2 minutes)
 Many models use logistic regression. It adds up the predictors $x_1, x_2, \dots$ with their coefficients:
@@ -48,7 +58,7 @@ A model is judged in three steps: does it put people into the right **order**, d
 Skip this section if you can calculate a C statistic for two people with the outcome and three without it, and say why no fixed value makes C good.
 :::
 
-[The C statistic is the probability that a randomly chosen person with the outcome has a higher predicted risk than a randomly chosen person without it. The value 0.5 is as good as chance, 1 is a perfect order. For yes/no outcomes, it equals the AUC, the area under the ROC curve.]{C4} To draw this curve, choose a limit and count every risk above it as high. For each limit, it shows how many of the people with the outcome have a high risk, and how many of the others.
+The first step is the one that your director has looked at: does the model put people in the right order? [The C statistic is the probability that a randomly chosen person with the outcome has a higher predicted risk than a randomly chosen person without it. The value 0.5 is as good as chance, 1 is a perfect order. For yes/no outcomes, it equals the AUC, the area under the ROC curve.]{C4} To draw this curve, choose a limit and count every risk above it as high. For each limit, it shows how many of the people with the outcome have a high risk, and how many of the others.
 
 :::check
 Two of five patients were readmitted, with predicted risks of 50 and 25 per cent. The three others had 25, 10 and 5 per cent. Compare each of the two with each of the three, and calculate C. A tie counts one half.
@@ -73,7 +83,7 @@ C uses ranks only. If you divide all risks by ten, C stays the same.
 Skip this section if you can read a calibration plot, and say what O/E = 0.5 and a calibration slope of 0.7 mean.
 :::
 
-[A model is well calibrated if predicted and observed risks agree: of 100 people with a predicted risk of 10 per cent, about 10 get the outcome.]{C6} A calibration plot shows this for all risks. The points of the university hospital lie on the diagonal, where both agree. Yours do not:
+The nurse is to call from a risk of 20 per cent, so the size of the risks matters as well as their order. [A model is well calibrated if predicted and observed risks agree: of 100 people with a predicted risk of 10 per cent, about 10 get the outcome.]{C6} A calibration plot shows this for all risks. The points of the university hospital lie on the diagonal, where both agree. Yours do not:
 
 ![Two calibration plots, predicted risk on the horizontal axis and observed share on the vertical axis. Left, your hospital: for predicted risks of 5, 10, 25 and 50 per cent, 2.5, 5, 12.5 and 25 per cent were observed. All points lie below the diagonal. O/E is 0.50 and the slope 0.87. Right, another model: 8, 12, 22.5 and 37 per cent were observed. The points cross the diagonal. O/E is 1.00 and the slope 0.65.](figures/calibration.svg)
 
@@ -96,6 +106,8 @@ Fewer than 40 per cent get the outcome. The model is right on average and too ex
 :::skip
 Skip this section if you can explain optimism and the bootstrap, and say when a new intercept, a new slope or a new model is needed.
 :::
+
+Your hospital is no exception: [many models do worse in new patients than in the data from which they came.]{C16} There are two reasons, and there is a remedy.
 
 **The model has learnt chance.** [A model that is too complex for the number of outcomes also learns chance patterns in its data (overfitting). In new people, it sorts less well, and its risks are too extreme.]{C11} So [its performance in its own data is usually too good, above all in small studies.]{C12} [A random split into one part for the development and one for the test is advised against: in small studies, both are too small.]{C14} The bootstrap uses all data:
 
@@ -158,7 +170,7 @@ Both stay, because all log odds move by the same step. Correcting the slope woul
 Skip this section if you can calculate a net benefit at a threshold of 20 per cent, and say how thresholds are chosen and why a model in use can seem to overestimate.
 :::
 
-From which risk is a call worthwhile? Your hospital accepts four calls that were not needed for one that reaches a patient who would come back. So a call is worthwhile for a patient whose risk is at least one in five: the threshold is 20 per cent. [A threshold expresses this weighing. Its odds, here 0.2 / 0.8 = 1/4, say how much an unneeded call counts.]{C23}
+Order and size describe the model. In the end, its use has to lead to better decisions. From which risk is a call worthwhile? Your hospital accepts four calls that were not needed for one that reaches a patient who would come back. So a call is worthwhile for a patient whose risk is at least one in five: the threshold is 20 per cent. [A threshold expresses this weighing. Its odds, here 0.2 / 0.8 = 1/4, say how much an unneeded call counts.]{C23}
 
 [The net benefit adds up both sides: the true positives (people who are treated and have the outcome) minus the false positives (treated without the outcome) times the odds of the threshold.]{C22} For 1,000 patients of your hospital:
 

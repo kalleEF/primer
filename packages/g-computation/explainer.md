@@ -8,13 +8,23 @@ The nurses went to people in poor health first. So the table also shows health:
 | Poor (400 people) | 280 | 35% | 120 | 50% |
 | All | 400 | 26% | 600 | 18% |
 
+## Why ask what would have happened? {#motivation}
+
+The question of the council is typical of public health. What would happen if a programme ended, if nobody smoked, if everybody ate as recommended? The answer matters before money is spent, and nobody can observe it, because each person lives in one world only. All we see are people with the programme and other people without it, and the two groups usually differ in more than the programme.
+
+The usual tool for such data is a regression that adjusts for these differences. It returns a coefficient, often an odds ratio such as 0.5 for the visits. A council can do little with this number. It wants to know how many admissions there would be with the visits, and how many without them.
+
+G-computation uses the same regression and goes one step further: it lets the model describe both worlds and compares them. [James Robins laid the ground for this in 1986, when he extended the old idea of standardisation.]{C25} Today, [the US authority for medicines describes the method in its advice on trials]{C36}, and researchers use it to ask, for example, [how many deaths a healthier diet would prevent.]{C30 C31}
+
+The method cannot work miracles. If an important difference between the groups was never measured, the result is wrong, however careful the calculation is. After this text, you can carry out the four steps, choose the people and the measure that fit a decision, and say what has to hold before a result may be called an effect. For differences that nobody has measured but that stay the same over the years, [fixed effects regression](primer:fixed-effects-regression) can help.
+
 ## Two worlds {#idea}
 
 :::skip
 Skip this section if you can say what the average effect of a programme means in terms of two worlds with the same people.
 :::
 
-In good and in poor health, the visited do better. Over all 1,000 people, the visited do worse, because 280 of these 400 were in poor health. The simple comparison mixes the visits with the health of the people who got them. This is confounding.
+Look at the table of the town once more. In good and in poor health, the visited do better. Over all 1,000 people, the visited do worse, because 280 of these 400 were in poor health. The simple comparison mixes the visits with the health of the people who got them. This is confounding.
 
 Do the visits work? [Think of two worlds with the same 1,000 people: in one, everyone is visited, in the other, nobody is. The difference between the two is the average effect of the visits.]{C1} Each person lives in only one of them. G-computation uses a model to describe both.
 
@@ -23,6 +33,8 @@ Do the visits work? [Think of two worlds with the same 1,000 people: in one, eve
 :::skip
 Skip this section if you can name the four steps and carry them out for a small table with two groups by hand.
 :::
+
+How do we get from the table to these two worlds? G-computation takes four steps:
 
 1. **Model.** [Describe how the outcome depends on the exposure and the confounders.]{C2} In our town, the four percentages for good and poor health are the model.
 2. **Copy.** Take the data of all 1,000 people twice. In one copy, set everyone to visited, in the other nobody. Leave everything else as it is.
@@ -62,7 +74,7 @@ The benefit is larger than the 9 points for everyone, because visits help more i
 Skip this section if you know what ATE, ATT and ATU average over, and which question each of them answers.
 :::
 
-An average needs a population, and the question decides which one. ATE means average treatment effect, ATT the effect in the treated, ATU in the untreated.
+The councillor and the nurses do not ask the same thing. The one wonders whether to stop the visits, the others want to know what they have achieved. An average needs a population, and the question decides which one. ATE means average treatment effect, ATT the effect in the treated, ATU in the untreated.
 
 | Averaged over | Question that it answers | Our town |
 | :-- | :-- | --: |
@@ -94,7 +106,7 @@ The rest of this box uses three conditions that "What has to hold" explains, so 
 Skip this section if you can say what a regression adds to a table of groups, and which variables belong into the model.
 :::
 
-One confounder with two levels fits into a table. [The practice adjusts for nine, among them age, weight and years of smoking. They form millions of combinations, and most contain nobody.]{C9} A regression fills the gaps: it assumes a shape, such as a curve for age, and learns from similar people.
+So far, four percentages did the work of a model. In real studies, people differ in far more than good or poor health. One confounder with two levels fits into a table. [The practice adjusts for nine, among them age, weight and years of smoking. They form millions of combinations, and most contain nobody.]{C9} A regression fills the gaps: it assumes a shape, such as a curve for age, and learns from similar people.
 
 Which variables belong in it? Confounders: they influence the outcome and go along with the exposure. Other causes of the outcome help too: [in a simulation study, models with all of them did best.]{C26} Leave out what the exposure itself changes, such as health after the visits. [If you know that a variable reaches the outcome only through the exposure, leave it out too: it can worsen bias from missing confounders. If unsure about this, keep it.]{C50} The distance to the nurses' office stays out, if it only decides who gets visits.
 
@@ -106,7 +118,7 @@ Which variables belong in it? Confounders: they influence the outcome and go alo
 Skip this section if you can say when the coefficient of a regression equals the average effect, why the odds ratio of a population differs from the one in a logistic model, and which measure a decision needs.
 :::
 
-Only in the first row of this table is the coefficient of the exposure the result of g-computation:
+If there is a regression anyway, why not report its coefficient? Because it often answers another question. Only in the first row of this table is the coefficient of the exposure the result of g-computation:
 
 | Model | Coefficient of the exposure | G-computation |
 | :-- | :-- | :-- |
@@ -149,7 +161,7 @@ Some software predicts with every confounder set to its mean. In our town, this 
 Skip this section if you can explain exchangeability, positivity and consistency with an example, and say which of them the data can show and what a model does for a group in which nobody was exposed.
 :::
 
-G-computation is arithmetic. [Its result is an effect only under conditions:]{C16}
+The four steps give a number for any data, also for bad ones. G-computation is arithmetic. [Its result is an effect only under conditions:]{C16}
 
 | Condition | In our town | Can the data show it? |
 | :-- | :-- | :-- |
@@ -174,7 +186,7 @@ From the people in poor health. The model takes over their odds ratio, and no da
 Skip this section if you can describe how a bootstrap leads to an interval for the difference between two averaged predictions.
 :::
 
-A regression gives no standard error for the average of the predictions. [The usual way is the bootstrap: draw as many people as the study has, with replacement, repeat all four steps, and do this about 1,000 times. The standard deviation of the results is the standard error. An alternative is the delta method, a formula that derives the standard error from the uncertainty of the coefficients.]{C20} The 95 per cent interval is the result plus and minus 1.96 standard errors, or the middle 95 per cent of the 1,000 results. It covers chance only.
+A council should also know how far chance could have moved the result. A regression gives no standard error for the average of the predictions. [The usual way is the bootstrap: draw as many people as the study has, with replacement, repeat all four steps, and do this about 1,000 times. The standard deviation of the results is the standard error. An alternative is the delta method, a formula that derives the standard error from the uncertainty of the coefficients.]{C20} The 95 per cent interval is the result plus and minus 1.96 standard errors, or the middle 95 per cent of the 1,000 results. It covers chance only.
 
 ## A second opinion {#neighbours}
 
@@ -182,7 +194,7 @@ A regression gives no standard error for the average of the predictions. [The us
 Skip this section if you can say how inverse probability weighting answers the same question, and what it means if both methods disagree.
 :::
 
-[Inverse probability weighting answers the same question with another model: it describes who gets the exposure. Each person then counts with a weight, 1 divided by the probability of the exposure that they really had, so rare cases count more. If the two results differ strongly, this is a warning that a model may be wrong]{C21}, or that a few people have very large weights. [Doubly robust methods combine the two models and need only one of them to be right.]{C22}
+Would another method come to the same result? This is worth knowing before a decision rests on it. [Inverse probability weighting answers the same question with another model: it describes who gets the exposure. Each person then counts with a weight, 1 divided by the probability of the exposure that they really had, so rare cases count more. If the two results differ strongly, this is a warning that a model may be wrong]{C21}, or that a few people have very large weights. [Doubly robust methods combine the two models and need only one of them to be right.]{C22}
 
 :::formal Weights in our town (optional, 1 minute)
 In good health, 20 per cent were visited. Each of these 120 people counts 1 / 0.2 = 5 times, so together they stand for all 600. In poor health, 70 per cent were visited. Each of these 280 counts 1 / 0.7 = 1.43 times, and they stand for all 400. The weighted average of the visited is 17 per cent, as in the world with visits for everyone. The others have weights of 1.25 and 3.33 and arrive at 26 per cent.
