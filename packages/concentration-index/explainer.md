@@ -2,11 +2,11 @@ In one country, 20 per cent of the poorest fifth and 60 per cent of the richest 
 
 ## Why put inequality into one number? {#motivation}
 
-In social epidemiology, we often want to know how health differs between social groups. That it does is rarely in doubt: [in Germany, 20 per cent of people in the poorest income fifth rated their health as bad or very bad in 2024, compared with 4 per cent in the richest.]{C80} The harder questions come next. Is the gap growing? Is it wider here than in the Netherlands? Did a new programme reach those who needed it most?
+In social epidemiology, we often want to know how health differs between social groups. That it does is rarely in doubt: [in Germany, 20 per cent of people in the poorest income fifth rated their health as bad or very bad in 2024, compared with 4 per cent in the richest.]{C80} The harder questions come next. Is the gap growing? Is it wider here than in the Netherlands? Did a new programme reach poorer people as well as richer ones?
 
 To answer them, we need a measure that can be compared between years, countries and outcomes. The obvious first choice is the gap between the poorest and the richest group. It is easy to explain and belongs in every report. However, [it uses two groups only.]{C59} With income fifths, it says nothing about the 60 per cent of people in between.
 
-Several summary measures therefore use the whole ranking from poor to rich. [When Wagstaff, Paci and van Doorslaer compared the common ones in 1991, only two convinced them: the [slope index of inequality](primer:slope-and-relative-index-of-inequality), which has a primer of its own, and the concentration index.]{C90} [The concentration index works like the Gini coefficient for income.]{C69} [Economists tend to prefer it]{C78}, and you will meet it in reports [of the OECD]{C30} and [the World Health Organization.]{C10}
+Several summary measures therefore use the whole ranking from poor to rich. [In 1991, Wagstaff, Paci and van Doorslaer examined the measures of inequality in health that were in use, among them the gap between the outer groups. Only two convinced them: the [slope index of inequality](primer:slope-and-relative-index-of-inequality), which has a primer of its own, and the concentration index.]{C90} [The concentration index works like the Gini coefficient, which sums up inequality in income in one number.]{C69} [Economists tend to prefer this index]{C78}, and you will meet it in reports [of the OECD]{C30} and [the World Health Organization.]{C10}
 
 Squeezing inequality into one number takes decisions, though. This is why three careful researchers can give three answers to the question above. After this text, you can calculate the index, say what a value means, and defend the version you choose.
 
@@ -114,7 +114,7 @@ The richer half makes up one half of the people, and its average weight is one h
 With the five groups of the first country, the average of $(2R_i - 1)^2$ is 0.32, so $a$ is 8 / 0.32 = 25. The richest fifth gives away 25 × 0.8 = 20 points and the 4th fifth 10. Together, this is 30 of the 200 points in all fifths, again $0.75\,C$.
 :::
 
-[The index is zero if all groups have the same share, or if a curve crosses the diagonal with equal areas on both sides.]{C6}
+And an index of zero? [It appears if all groups have the same share, and also if a curve crosses the diagonal with equal areas on both sides.]{C6} So look at the groups before you call a distribution equal.
 
 ## Relative and absolute {#relative}
 
@@ -132,7 +132,7 @@ The weighted average, 8 points or 0.08, is also an index. [This generalised conc
 Skip this section if you can say how large C can become at a coverage of 95 per cent, and calculate C of the unscreened from C of the screened.
 :::
 
-Most outcomes in public health have two values: screened or not, smoker or not. With them, the index behaves in two ways that are easy to overlook.
+[In a review of 44 studies that used the index or one of its variants, 40 had an outcome with only two values]{C91}, such as screened or not, smoker or not. With such outcomes, the index behaves in two ways that are easy to overlook.
 
 **The ceiling moves.** [In general, C lies between −1 and 1. For a yes/no (binary) outcome with the mean μ, it can only lie between μ − 1 and 1 − μ.]{C11} At a coverage of 10 per cent, C can reach 0.9, at 95 per cent only 0.05, because even the most unequal pattern leaves out only the poorest 5 per cent. [Experts disagree on whether C can still compare places with different coverage.]{C73}
 
@@ -156,7 +156,7 @@ The weighted average keeps its 8 points and only changes its sign. C divides it 
 Skip this section if you know the mirror property, and can calculate the generalised, Erreygers and Wagstaff index and their largest sizes from C and the mean.
 :::
 
-It is awkward if the size of an inequality depends on whether we count the screened or the others. Three other versions avoid this. They have the mirror property: the same size with the opposite sign when the people with a no are counted.
+In the last section, one country had two sizes of inequality, 0.200 for the screened and 0.133 for the others. [Erreygers and Van Ourti recommend an index without this difference, and call this a value judgement that readers have to make for themselves.]{C23} Three other versions have the mirror property: the same size with the opposite sign when the people with a no are counted.
 
 | Version | Formula | First country, μ = 0.4 | [Mirror property]{C17} | [Largest size at the mean μ]{C58} | [Other names]{C10 C27 C30} |
 | :-- | :-- | --: | :-- | :-- | :-- |
@@ -191,13 +191,19 @@ Vaccination rises by a quarter in every group, for example from 40 to 50 and fro
 The relative view of the vaccinated: their C stays the same. The gap has grown from 40 to 50 points, so GC and E rise.
 :::
 
-[No index with weights by rank can be purely relative and have the mirror property.]{C18} Experts differ:
+[No index with weights by rank can be purely relative and have the mirror property.]{C18} Experts differ. Read their positions with the two countries from the beginning in mind, where every group of the second one has 10 points more:
 
 - [Erreygers requires four properties: the index reacts if health moves from a richer to a poorer person, ignores equal gains, is the same in shares and in per cent, and has the mirror property. E meets all four.]{C21}
 - [If the two relative views disagree, Wagstaff suggests W for its fixed ceiling and mirror property.]{C60} [W reacts to equal gains. To his critics he replies that this matters only if the aim is absolute inequality.]{C22}
 - [Erreygers and Van Ourti find W hard to justify, because it can rise while relative differences among the screened shrink and absolute ones stay the same.]{C23}
-- [In 2022, Ataguba named a weakness of E and W: they can hide that a service reaches poorer and poorer people.]{C68} The box below shows how.
+- [In 2022, Ataguba named a weakness of E and W: they can hide that a service reaches poorer and poorer people.]{C68} The last box of this section shows how.
 - [Kjellsson, Gerdtham and Petrie see no single best measure and advise showing all three views.]{C24}
+
+:::check
+Which of these experts would call both countries equally unequal?
++++
+Erreygers, because his index ignores equal gains. Those who look at relative differences see less inequality among the screened of the second country. Wagstaff's index also changes a little. Kjellsson and colleagues would show you all three views.
+:::
 
 :::formal A service that spreads from the richest downwards (optional, 1 minute)
 A new service reaches the richest 10 per cent of the people first, then the richest 20, 50 and 80 per cent. At each step, no pattern could be more unequal, so [every index has its largest size:]{C58}
@@ -220,7 +226,7 @@ Skip this section if you know which data the index needs, can choose a version f
 
 If experts disagree, how can you decide? Start from your own question and your data, and ask three things.
 
-**Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the deprivation of an area.]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, and [groups hide the differences inside them.]{C76} So compare only indices with the same ranking and groups.
+**Is it the right tool?** [The index uses all groups, a gap only two of them. The ranking needs a natural order, such as income, education or the [deprivation of an area](primer:area-deprivation).]{C59} [C needs an outcome with a true zero and no negative values. Ordered answers, such as self-rated health, need a cut into yes and no, or numbers with fixed distances between the answers.]{C65} [Another ranking variable can give another index, because people change places in the line]{C74}, and [groups hide the differences inside them.]{C76} So compare only indices with the same ranking and groups.
 
 **Which view fits the purpose?**
 

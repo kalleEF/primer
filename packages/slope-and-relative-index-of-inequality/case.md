@@ -64,7 +64,7 @@ No. Low, medium and high are defined as fifths of the ranking, so the groups hol
 
 ## Optional: the slope index in official statistics {#policy}
 
-[The Office for National Statistics in the United Kingdom reports the slope index of life expectancy, as the gap between the most and the least deprived areas.]{C31} [In England in 2022 to 2024, it was 10.4 years for men and 8.0 years for women, across ten groups of areas.]{C30} The unit is that of the outcome, here years. The groups are areas, so the index does not say how long poorer and richer people live.
+[The Office for National Statistics in the United Kingdom reports the slope index of life expectancy, as the gap between the most and the least [deprived areas](primer:area-deprivation).]{C31} [In England in 2022 to 2024, it was 10.4 years for men and 8.0 years for women, across ten groups of areas.]{C30} The unit is that of the outcome, here years. The groups are areas, so the index does not say how long poorer and richer people live.
 
 :::check
 People live longer in the least deprived areas, and still the published index is a positive number. What does this tell you about the ranking?

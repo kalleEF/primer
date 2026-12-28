@@ -89,7 +89,7 @@
  *   preparation: string, variables: { name: string, description: string }[]
  * }} DataFile
  * @typedef {{
- *   manifest: Manifest, explainer: DocumentView, case: DocumentView,
+ *   manifest: Manifest, imported: boolean, explainer: DocumentView, case: DocumentView,
  *   toy: { address: string, script: string }, claims: Claim[], sources: Source[],
  *   follow_ups: { title: string, why: string, primer: Primer | null }[],
  *   place: Place, completion: CompletionView, data: DataFile[], open_points: string[], released: string, parts: Part[],

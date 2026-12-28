@@ -12,6 +12,7 @@ const COMMANDS: &[&str] = &[
     "open_package",
     "completion",
     "cheat_sheet",
+    "place",
     "mark_part",
     "choose_plan",
     "open_session",

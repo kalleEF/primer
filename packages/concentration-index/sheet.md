@@ -4,7 +4,7 @@ How strongly is an outcome concentrated among poorer or richer people, over the 
 
 ## You need
 
-One row per person, or per group with its size: outcome, ranking from worst to best off (income, education, deprivation), sample weights. For intervals: strata and sampled areas. [The outcome needs a true zero and no negative values.]{C65}
+One row per person, or per group with its size: outcome, ranking from worst to best off (income, education, [area deprivation](primer:area-deprivation)), sample weights. For intervals: strata and sampled areas. [The outcome needs a true zero and no negative values.]{C65}
 
 ## You get
 

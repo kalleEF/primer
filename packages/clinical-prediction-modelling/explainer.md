@@ -20,7 +20,7 @@ The first idea is often a rule, such as calling everybody over 75. It is easy to
 
 There is no lack of models. [In the first twelve months of the pandemic, at least 731 studies on models for COVID-19 appeared.]{C61} Good ones are harder to find: [a review of 363 models for cardiovascular disease found the usefulness of most of them unclear, partly because they had not been tested in other people.]{C62} So the question is often whether a model that somebody hands you can be trusted, as with your director.
 
-You can examine this yourself. After this text, you can check whether a model puts your patients in the right order, whether its risks have the right size, and whether its use would do more good than harm.
+You can examine this yourself. The table above is all you need, and at the end, you compare the result with your note.
 
 ## What a prediction model is for {#purpose}
 
@@ -28,7 +28,7 @@ You can examine this yourself. After this text, you can check whether a model pu
 Skip this section if you can say why a predictor does not have to be a cause, and name the three steps in which a model is judged.
 :::
 
-The word model can mean many things, so we start with what it means here. [A clinical prediction model combines several characteristics of a person, the predictors, into the probability of an outcome. The outcome can be present now (a diagnosis) or lie in the future (a prognosis).]{C1}
+Before we judge the model, we have to know which question it answers and which it does not. [A clinical prediction model combines several characteristics of a person, the predictors, into the probability of an outcome. The outcome can be present now (a diagnosis) or lie in the future (a prognosis).]{C1}
 
 Its question is: "How likely is this for this person?" Research on causes, the subject of the primer on [g-computation](primer:g-computation), asks: "What would happen if we changed something?" [A predictor does not have to be a cause, so its coefficient does not tell what a change would bring.]{C2} In the model of the university hospital, ten medicines at discharge raise the predicted risk. The reason may be the illnesses, the medicines, or both. Whether fewer medicines would help, the model cannot tell. [The two questions are often mixed up: in 46 of 180 articles from leading medical journals.]{C3}
 
@@ -107,7 +107,7 @@ Fewer than 40 per cent get the outcome. The model is right on average and too ex
 Skip this section if you can explain optimism and the bootstrap, and say when a new intercept, a new slope or a new model is needed.
 :::
 
-Your hospital is no exception: [many models do worse in new patients than in the data from which they came.]{C16} There are two reasons, and there is a remedy.
+Your hospital is no exception: [many models do worse in new patients than in the data from which they came.]{C16} One reason is quickly told: [predictors or outcomes can be measured in another way than in the study, for example with other devices.]{C63} Two others need more room.
 
 **The model has learnt chance.** [A model that is too complex for the number of outcomes also learns chance patterns in its data (overfitting). In new people, it sorts less well, and its risks are too extreme.]{C11} So [its performance in its own data is usually too good, above all in small studies.]{C12} [A random split into one part for the development and one for the test is advised against: in small studies, both are too small.]{C14} The bootstrap uses all data:
 

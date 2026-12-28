@@ -192,16 +192,21 @@ impl AppState {
         })
     }
 
+    /// Whether a package comes from a ZIP file.
+    pub fn is_imported(&self, id: &str) -> bool {
+        self.with_library(|entries| {
+            entries
+                .iter()
+                .any(|entry| entry.id == id && entry.origin == Origin::Imported)
+        })
+    }
+
     /// Whether the learner still has to allow the code of a package. Packages from the learner's own
     /// repository are trusted. A ZIP file can come from anywhere.
     pub fn needs_trust(&self, package: &Package) -> Result<bool> {
         let id = &package.manifest.id;
-        let imported = self.with_library(|entries| {
-            entries
-                .iter()
-                .any(|entry| entry.id == *id && entry.origin == Origin::Imported)
-        });
-        Ok(imported && self.workbook(id)?.trusted.as_ref() != Some(&package.content))
+        let trusted = self.workbook(id)?.trusted;
+        Ok(self.is_imported(id) && trusted.as_ref() != Some(&package.content))
     }
 
     /// Works with what is known about the step for own data of a package.

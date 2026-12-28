@@ -86,7 +86,7 @@ The institute chose a newly developed formula and no updated Framingham. What sp
 
 +++
 
-For a new formula: the records of very many British patients, and [predictors that Framingham lacks, such as the deprivation of the area and renal disease]{C52}. They matter if a score should not overlook people in poor areas. For an update: the order was almost as good. In men, a new average would probably have repaired much of the error, and a second plot would have had to show it. In women, the effect of age would have had to be estimated again.
+For a new formula: the records of very many British patients, and [predictors that Framingham lacks, such as the [deprivation of the area](primer:area-deprivation) and renal disease]{C52}. They matter if a score should not overlook people in poor areas. For an update: the order was almost as good. In men, a new average would probably have repaired much of the error, and a second plot would have had to show it. In women, the effect of age would have had to be estimated again.
 :::
 
 Go back to your first choice. Which of your questions did the article answer, and which not?

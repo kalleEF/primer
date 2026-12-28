@@ -2,13 +2,13 @@
 
 ## Why ask about the place? {#motivation}
 
-[In Germany, people with low incomes die several years earlier than people with high incomes.]{C43} Differences like this are a central topic of public health, and whoever wants to reduce them has to see them first. This is harder than it sounds. [National data on deaths in Germany, for example, say nothing about the income or education of the people who died.]{C48}
+[A household survey shows that people with low incomes in Germany die several years earlier than people with high incomes.]{C43} Differences like this are a central topic of public health, and whoever wants to reduce them has to see them first. This is harder than it sounds. [The survey contains about 4,200 deaths. The national data cover every death]{C57}, but they [say nothing about the income or education of the people who died.]{C48}
 
 What such data often do contain is a place of residence. [If we know how deprived each place is, we can study social inequalities even so.]{C3} In this way, researchers found that [life expectancy in the most deprived districts of Germany is years shorter than in the least deprived ones.]{C40 C42}
 
-How do we know how deprived a place is? A single number such as the unemployment rate is quickly found, but a region can have little unemployment and low wages at the same time. An index of area deprivation therefore brings several indicators together. [England has published one since 2000]{C71}, and [the German index GISD covers every year from 1998 to 2023.]{C16} Researchers work with them, and so do authorities, as the example of NHS England shows.
+How do we know how deprived a place is? A single number such as the unemployment rate is quickly found, but a region can have little unemployment and low wages at the same time. An index of area deprivation therefore brings several indicators together. [The English index has appeared in seven editions since 2000]{C71}, and [the German index GISD covers every year from 1998 to 2023.]{C16} Researchers work with them, and so do authorities, as the example of NHS England shows.
 
-The result looks simple: one number for each place. Two things are hidden in it, the decisions that went into it and the mix of people who live there. After this text, you can build an index yourself, choose one for a study, and say what it tells you about people and what it leaves open. The [slope index](primer:slope-and-relative-index-of-inequality) and the [concentration index](primer:concentration-index) can then say how large the health gap between deprived and less deprived places is.
+The result looks simple: one number for each place. Two things are hidden in it, the decisions that went into it and the mix of people who live there. You will now build such an index yourself, find out how many of the people with low incomes the team in England reaches, and choose an index for a study. The [slope index](primer:slope-and-relative-index-of-inequality) and the [concentration index](primer:concentration-index) can then sum up in one number how health changes from the least to the most deprived places.
 
 ## What an area index measures {#idea}
 
@@ -77,7 +77,7 @@ For an extreme value, take logarithms first, cap it (replace it by an upper limi
 Skip this section if you can name three ways to weight the indicators of an index, and say why none of them is neutral.
 :::
 
-In the example, each indicator counted one third. This looks like a neutral choice, and it is a decision like any other. [Weights are value judgements, whichever method produces them, and equal weights are weights too.]{C9} Indices group their indicators into domains. Three ways of weighting are common:
+With three indicators, each can simply count one third, as in the five districts above. This looks like a neutral choice, and it is a decision like any other. [Weights are value judgements, whichever method produces them, and equal weights are weights too.]{C9} Indices group their indicators into domains. Three ways of weighting are common:
 
 - **Equal weights for all indicators.** [A domain with many indicators then counts more than one with few.]{C37}
 - **Weights from theory.** [The weights of the English domains go back to the literature on poverty and to how reliable the indicators are.]{C55}
@@ -238,7 +238,7 @@ Support: the GIMD can fit better, as point 2 says. For data of 2019, the team as
 
 ## What a report needs {#summary}
 
-Readers can only judge a result if they know what the number for a place contains. A report names:
+Nobody can see from the number for a place how it was made and what it covers. A report therefore names:
 
 1. The index with its release and year, the size of the areas, and its job in the study
 2. The domains, the scale, the weights, and any overlap with the outcome

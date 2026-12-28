@@ -33,34 +33,54 @@ test("the first start fetches the library", async () => {
   await browser.sees("Learn a concept, check yourself, come back later");
   await picture("01-welcome");
   await browser.click("button", "Fetch the packages");
-  await browser.sees("Arithmetic mean", ".package");
+  await browser.sees("Arithmetic mean", "#next-steps .package");
   await browser.sees("About 60 minutes, and 25 for the R practice.");
   assert.ok(existsSync(join(data, "library/packages/arithmetic-mean/quiz.json")));
-  await browser.sees("Averages", ".packages-of-area h2");
-  await browser.sees("Cheat sheet: 0 of 1 section open", ".packages-of-area");
-  await browser.sees("Weighted mean", "#next .topic");
-  await picture("02-library");
+  await browser.sees("Averages", ".tree-section h3");
+  await browser.sees("Weighted mean", ".in-line .topic");
+  await picture("02-tree");
 });
 
-test("the roadmap orders all topics by area", async () => {
-  await browser.click("#next a", "See the whole roadmap");
-  await browser.sees("2 areas with 3 topics.");
-  const planned = await browser.run(() =>
-    [...document.querySelectorAll(".in-line strong")].map((title) => title.innerText),
-  );
-  assert.deepEqual(planned, ["Weighted mean", "Variance"]);
-  await browser.sees("0 of 1 core topics completed", "#area-averages");
-  await browser.sees("Ready", "#area-averages .state-of-topic");
-  await browser.sees("Beyond the core", "#area-averages");
-  const open = await browser.run(() =>
+test("the skill tree shows what is ready, and what is planned", async () => {
+  await browser.sees("0 of 1 completed, 1 planned", "#area-describing-data summary");
+  const areas = await browser.run(() =>
     [...document.querySelectorAll(".area")].map((area) => [area.id, area.open]),
   );
-  assert.deepEqual(open, [
-    ["area-averages", true],
-    ["area-spread", false],
+  assert.deepEqual(areas, [
+    ["area-describing-data", true],
+    ["area-differences", false],
   ]);
-  await picture("03-roadmap");
-  await browser.click(".tab", "Library");
+  const cards = await browser.run(() =>
+    [...document.querySelectorAll("#section-averages .primer-card")].map((card) => card.innerText.trim()),
+  );
+  assert.deepEqual(cards, ["Arithmetic mean\nReady", "Weighted mean\nPlanned\nBuilds on Arithmetic mean."]);
+  await browser.until(
+    "the line between them",
+    () => document.querySelectorAll("#section-averages .lines path").length === 1,
+  );
+  const next = await browser.run(() =>
+    [...document.querySelectorAll(".in-line a")].map((title) => title.innerText),
+  );
+  assert.deepEqual(next, ["Weighted mean", "Variance"]);
+
+  // Both the wish and a planned primer lead to Claude
+  const copied = await browser.runAsync(async () => {
+    const texts = [];
+    navigator.clipboard.writeText = async (text) => void texts.push(text);
+    document.querySelector("#wish").value = "How do I compare two means?";
+    document.querySelector("#wishes button").click();
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    return texts[0];
+  });
+  assert.match(
+    copied,
+    /skill tree of Primer: How do I compare two means\?\n\nPlease find its place in the tree/,
+  );
+  await browser.click("#section-averages .primer-card", "Weighted mean");
+  await browser.sees("This primer has not been written yet.", "#planned");
+  await browser.sees("Arithmetic mean", ".place");
+  await picture("03-planned");
+  await browser.click(".tab", "Skill tree");
 });
 
 test("the overview shows goals and scope, and the learner chooses how to start", async () => {
@@ -183,8 +203,8 @@ test("the explainer links every supported passage to its evidence", async () => 
     errors: document.querySelectorAll(".katex-error").length,
     images: [...document.querySelectorAll(".prose img")].map((image) => image.naturalWidth > 0),
   }));
-  assert.equal(counts.passages, 6);
-  assert.equal(counts.notes, 6);
+  assert.equal(counts.passages, 7);
+  assert.equal(counts.notes, 7);
   assert.ok(counts.formulas >= 3);
   assert.equal(counts.errors, 0);
   await browser.until("the figure", () => document.querySelector(".prose img").naturalWidth > 0);
@@ -228,8 +248,9 @@ test("the tutor receives what is on screen and has no other tools than the web",
   assert.equal(call.apiKey, null, "the API key must not reach the process");
   assert.equal(call.args[call.args.indexOf("--tools") + 1], "WebSearch,WebFetch");
   assert.equal(call.args[call.args.indexOf("--disallowedTools") + 1], "mcp__*");
-  assert.match(call.message, /Part on screen: explainer\nSection: The idea/);
+  assert.match(call.message, /Part on screen: explainer\nSection: Why one number for many/);
   assert.match(call.instructions, /You are the tutor for one Primer package/);
+  assert.match(call.instructions, /belongs to the section "Averages": Which number can stand for many\?/);
   assert.doesNotMatch(call.instructions, /Each value enters the sum with its full size/, "answer key");
   assert.equal(resolve(call.folder), resolve(join(data, "tutor")));
 });
@@ -377,7 +398,8 @@ test("without the tutor, the learner marks the text", async () => {
 test("an interrupted quiz continues after a restart", async () => {
   await stop();
   await start();
-  await browser.sees("Explainer done", ".package");
+  await browser.sees("3 of 5 parts done.", ".package");
+  await browser.sees("Started", ".primer-card");
   await browser.click(".package button", "Continue");
   await browser.click(".tab", "Quiz");
   await browser.sees("Question 7 of 8");
@@ -569,7 +591,7 @@ test("the evidence page names sources, open points and statements", async () => 
   await picture("20-evidence");
 });
 
-test("the practice alone opens no section, and nothing of it reaches the window", async () => {
+test("the practice alone opens no entry, and nothing of it reaches the window", async () => {
   await browser.click(".tab", "Cheat sheets");
   await browser.sees("Still closed: Arithmetic mean", ".package");
   await browser.click(".package a", "Averages");
@@ -577,14 +599,14 @@ test("the practice alone opens no section, and nothing of it reaches the window"
   await browser.sees("Quiz with at least 75 per cent of the points, best result 66 per cent", ".conditions");
   await browser.sees("R practice, done", ".conditions");
   const sheet = await browser.runAsync(
-    (area) => window.__TAURI__.core.invoke("cheat_sheet", { area }),
+    (section) => window.__TAURI__.core.invoke("cheat_sheet", { section }),
     "averages",
   );
-  assert.deepEqual([sheet.sections, sheet.comparison], [[], false]);
+  assert.deepEqual(sheet.entries, []);
   await picture("22-sheet-closed");
 });
 
-test("a passed quiz completes the primer and opens its section", async () => {
+test("a passed quiz completes the primer and opens its entry", async () => {
   await browser.click(".conditions a", "Quiz with at least 75 per cent");
   await browser.click("button", "Take the quiz again");
   const answers = [
@@ -606,7 +628,7 @@ test("a passed quiz completes the primer and opens its section", async () => {
   }
   await browser.sees("This primer is completed", ".completion");
   await browser.click(".completion a", "Averages");
-  await browser.sees("How large would each value be", ".sheet-section .leading");
+  await browser.sees("How large would each value be", ".sheet-entry .leading");
   const page = await browser.run(() => ({
     fields: [...document.querySelectorAll(".fields dt")].map((name) => name.innerText),
     formulas: document.querySelectorAll(".fields .katex").length > 0,
@@ -617,15 +639,16 @@ test("a passed quiz completes the primer and opens its section", async () => {
   assert.equal(page.fields.length, 10);
   assert.deepEqual([page.formulas, page.errors, page.references], [true, 0, 2]);
   assert.match(page.code, /^# dt: one row per person.*\nmean_value <- dt/);
-  await browser.sees("Arithmetic mean", ".comparison tbody th");
+  // The table that compares the methods needs a second one
+  assert.equal(await browser.run(() => document.querySelectorAll(".comparison").length), 0);
   await picture("23-sheet");
-  await browser.click(".section-head button", "Evidence");
+  await browser.click(".entry-head button", "Evidence");
   await browser.sees("The arithmetic mean is the sum of all values", "#evidence");
   await browser.press("Escape");
 });
 
-test("the section belongs to the record of progress, and the tutor never sees it", async () => {
-  await browser.click(".section-head a", "Open the primer");
+test("the entry belongs to the record of progress, and the tutor never sees it", async () => {
+  await browser.click(".entry-head a", "Open the primer");
   await browser.sees("This primer is completed", "#cheat-sheet");
   await browser.click(".tab", "R practice");
   // On a slow computer, the learner can be on the next page before the program has stored the part
@@ -647,14 +670,18 @@ test("the section belongs to the record of progress, and the tutor never sees it
   assert.equal(await browser.run(() => document.querySelectorAll(".notice").length), 0);
   await browser.run(() => history.back());
   await browser.click("button", "Done, go to the overview");
-  await browser.sees("Its section on the cheat sheet “Averages” is open.", ".notice");
+  await browser.sees("Its entry on the cheat sheet “Averages” is open.", ".notice");
   await browser.click("#tutor-switch");
   await ask("What is on the cheat sheet?");
   await browser.until("a reply", () => document.querySelector("#send").innerText === "Ask");
   assert.doesNotMatch(calls().at(-1).instructions, /median_value <- dt/);
   await closeTutor();
-  await browser.click(".tab", "Library");
-  await browser.sees("Cheat sheet: 1 of 1 section open", ".packages-of-area");
+  await browser.click(".tab", "Skill tree");
+  await browser.sees("1 of 1 completed, 1 planned", "#area-describing-data summary");
+  await browser.until(
+    "the line of a completed primer",
+    () => document.querySelector(".lines .done") !== null,
+  );
 });
 
 test("a package without an important source stays closed and names the text", async () => {
@@ -669,11 +696,13 @@ test("a package without an important source stays closed and names the text", as
   await browser.sees("One important text is missing.", ".in-preparation");
   await browser.sees("An application for tests.", ".in-preparation .missing");
   await browser.sees("Copy request", ".in-preparation button");
+  // It has no place in the tree yet
+  await browser.sees("Further primers", ".area h2");
   await picture("24-in-preparation");
   await browser.run(() => {
     location.hash = "#/package/geometric-mean/quiz";
   });
-  await browser.sees("This package is still in preparation.");
+  await browser.sees("One important text is missing.", "#in-preparation");
 });
 
 test("a package opens only after its review, and only in the released version", async () => {
@@ -710,8 +739,8 @@ test("settings are applied and kept", async () => {
   await browser.click(".choices label", "Chalkboard");
   await browser.until("the dark theme", () => document.documentElement.dataset.theme === "dark");
   await browser.until("the stored setting", () => true);
-  await browser.click(".tab", "Library");
-  await browser.click(".package button", "Open");
+  await browser.click(".tab", "Skill tree");
+  await browser.click(".primer-card.completed", "Arithmetic mean");
   await browser.click(".tab", "Explainer");
   await browser.click(".reading-tools input");
   await picture("26-chalkboard");

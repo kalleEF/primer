@@ -134,6 +134,8 @@ pub fn surroundings(state: &AppState, id: &str) -> Result<Surroundings> {
 pub struct PackageView {
     /// Contents of `package.json`.
     pub manifest: Manifest,
+    /// Whether the package comes from a ZIP file.
+    pub imported: bool,
     /// Explainer.
     pub explainer: DocumentView,
     /// Real-world example.
@@ -294,6 +296,7 @@ pub fn package(state: &AppState, package: &Package) -> Result<PackageView> {
     };
     Ok(PackageView {
         manifest: package.manifest.clone(),
+        imported: state.is_imported(id),
         explainer: document(package.render_explainer(&figure)),
         case: document(package.render_case(&figure)),
         toy: ToyView {

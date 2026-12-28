@@ -2,11 +2,11 @@ A man of 45 has a check-up. His pulse is 84, his HDL cholesterol 41 mg/dL and hi
 
 ## How do living conditions get into the body? {#motivation}
 
-[In a German survey of the years 1992 to 2016, men with low incomes lived almost nine years less than men with high incomes, and women more than four years less.]{C82} What happens in the body during all this time? Between a rent that is hard to pay and a heart attack can lie decades in which a doctor finds nothing that deserves the name of a disease. If we could see in these years that something is building up, we could study how social conditions turn into illness. We could also tell whether a programme helps, long before it shows in the number of deaths.
+[In a German survey of the years 1992 to 2016, women with low incomes lived more than four years less than women with high incomes, and among men the gap was wider still.]{C82} Between a rent that is hard to pay and a heart attack can lie decades in which a doctor finds nothing that deserves the name of a disease. What happens in the body during all this time? If we could see in these years that something is building up, we could study how social conditions turn into illness. We could also look for early signs that a programme helps, long before it shows in the number of deaths.
 
-Measuring a single value, such as blood pressure, is a start. It misses people like the man of 45, whose values all look harmless on their own. The idea of allostatic load is that small changes in the heart, the metabolism and the immune system belong together and add up. [When the first score was tested in Americans in their seventies, it predicted deaths and a decline of physical abilities better than its parts did alone.]{C81} Since then, researchers have used such scores to ask [whether [deprived neighbourhoods](primer:area-deprivation) leave traces in the body]{C35}, or [whether a tax credit for families with low incomes improves the health of mothers.]{C41 C42}
+Measuring a single value, such as blood pressure, is a start. It cannot show whether several values that look harmless on their own, like those of the man of 45, mean something together. The idea of allostatic load is that small changes in the heart, the metabolism and the immune system belong together and add up. [When the first score was tested in Americans in their seventies, it predicted deaths and a decline of physical abilities better than either of its two parts alone: six risk factors such as blood pressure, and four messengers of the stress response.]{C81} Since then, researchers have used such scores to ask [whether [deprived neighbourhoods](primer:area-deprivation) leave traces in the body]{C35}, or [whether a tax credit for families with low incomes improves the health of mothers.]{C41 C42}
 
-The idea is attractive, and a score is harder to build than it looks. [Experts still disagree on which biomarkers belong in it]{C22 C23}, and different rules can turn the same people into healthy or worn-out ones. After this text, you can calculate a score in three ways, judge which of them fits a comparison, and say what a difference between groups means.
+The idea is attractive, and a score is harder to build than it looks. [Experts still disagree on which biomarkers belong in it]{C22 C23}, and different rules can turn the same people into healthy or worn-out ones. You will calculate a score in three ways and see which of them fits a comparison. Then we ask what a difference between groups means, and come back to the man of 45.
 
 ## From stress to wear {#idea}
 
@@ -178,7 +178,7 @@ For example: "We compare groups within one survey, so we use the quartiles of th
 Skip this section if you can turn a difference in points into years of age, and say why the link of a score with deaths shrinks at equal age.
 :::
 
-After so many decisions, does a score still tell us something about the health of people? Studies have tested this in two ways, with social position and with deaths.
+After so many decisions, does a score still tell us something about the health of people? Studies have tested this in several ways. This section takes up two of them, social position and deaths.
 
 **It follows social position.** [In a review of 26 studies, all but three found a higher load among people with a lower position.]{C13}
 

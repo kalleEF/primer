@@ -40,6 +40,7 @@ export function overviewView(page) {
     page,
     h("h1", {}, manifest.title),
     h("p.lead", {}, manifest.subtitle),
+    view.imported ? h("p.facts", {}, "Imported from a ZIP file.") : null,
     placeBlock(view.place),
     h(
       "div.block-of-page",

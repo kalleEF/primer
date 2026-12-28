@@ -14,11 +14,11 @@ A regression line through all nine points rises: 0.81 more injured cyclists for 
 
 Does a higher tax on alcohol save lives on the roads? Does losing a job make people ill? Do cycle lanes protect cyclists? For many questions of this kind, nobody can run a trial, and we have to learn from places and people as they are. They differ in so many ways at once that a simple comparison is hard to read. A state with a high tax on alcohol may also have other roads, other laws and other habits than a state with a low one.
 
-One way out is to measure these differences and put them into a model, as in [g-computation](primer:g-computation). This works for everything that somebody has recorded. The habits of a town or the character of a person rarely belong to it.
+One way out is to measure these differences and put them into a model, as the primer on [g-computation](primer:g-computation) shows. This can work for every confounder that somebody has recorded. The habits of a town or the character of a person are rarely among them.
 
-If the same units are observed several times, there is another way: compare each of them with itself. Whatever influences a town in the same way every year cannot explain why its numbers change from one year to the next. Fixed effects regression builds on this idea. [It removes the influence of everything that stays the same, whether anybody has measured it or not.]{C2} This is why [most US studies in a review on alcohol taxes and crashes followed the same states over the years]{C40}, and why [researchers from Finland followed the same people to study unemployment and health.]{C24}
+If the same units are observed several times, there is another way: compare each of them with itself. Whatever influences a town in the same way every year cannot explain why its numbers change from one year to the next. Fixed effects regression builds on this idea. [It removes the influence of everything that stays the same, whether anybody has measured it or not.]{C2} There are many such data: [most US studies in a review on alcohol taxes and crashes followed the same states over the years, with fixed or with random effects]{C40}, and [researchers from Finland followed the same people to study unemployment and health.]{C24}
 
-The method has its price. It says nothing about differences that never change, and it does not help if something else changes at the same time. After this text, you can calculate the estimate yourself, say which confounders it removes in a study and which remain, and choose between fixed and random effects.
+The method has its price. It says nothing about differences that never change, and it does not help if something else changes at the same time. With the three towns, you will now calculate the estimate yourself. Then you can say which confounders it removes in a study and which remain, and when random effects are the better choice.
 
 ## Two comparisons in one table {#two-comparisons}
 
@@ -119,7 +119,7 @@ So the simple regression mainly shows how the towns differ.
 Skip this section if you can name four problems that fixed effects for units leave in the estimate, and say which variables belong into the model.
 :::
 
-Does this solve the problem of confounding? For a part of it, yes. Fixed effects remove a confounder if both it and its influence stay the same.
+Does the comparison within towns solve the problem of confounding? For a part of it, yes. Fixed effects remove a confounder if both it and its influence stay the same.
 
 | In our region | Does a fixed effect for each town remove it? |
 | :-- | :-- |
@@ -182,7 +182,7 @@ Three limits remain:
 Skip this section if you can choose a typical change of the exposure, and say why standard errors are clustered by unit and when a jackknife is needed.
 :::
 
-A coefficient from such a model is easily taken for more than it says. Three questions help to read it.
+The result is a single number, −2 in our three towns. Three questions show what it says, and for whom.
 
 **Who changes?** With town effects, the result describes units whose exposure changes: B, and above all C. The slope rests on the squared deviations of the lanes, and C holds 8 of their sum of 10. Whether A would benefit in the same way is an assumption. With year effects as well, A counts too.
 

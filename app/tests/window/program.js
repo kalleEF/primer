@@ -74,24 +74,55 @@ export function publish(change, id = "arithmetic-mean") {
   commit();
 }
 
-/** The roadmap of the replacement for GitHub: an area with the example, and one that is only planned. */
-const areas = {
+/** The skill tree of the replacement for GitHub: an area with the example, and one that is only planned. */
+const tree = {
   next: ["weighted-mean", "variance"],
   areas: [
     {
-      id: "averages",
-      title: "Averages",
-      description: "One number that stands for many.",
-      topics: [
-        { id: "arithmetic-mean", title: "Arithmetic mean", why: "Shares a total equally.", core: true },
-        { id: "weighted-mean", title: "Weighted mean", why: "Lets some values count more.", core: false },
+      id: "describing-data",
+      title: "Describing data",
+      description: "What a column of numbers has to say.",
+      sections: [
+        {
+          id: "averages",
+          title: "Averages",
+          question: "Which number can stand for many?",
+          primers: [
+            {
+              id: "arithmetic-mean",
+              title: "Arithmetic mean",
+              why: "Shares a total equally.",
+              builds_on: [],
+            },
+            {
+              id: "weighted-mean",
+              title: "Weighted mean",
+              why: "Lets some values count more.",
+              builds_on: ["arithmetic-mean"],
+            },
+          ],
+        },
       ],
     },
     {
-      id: "spread",
-      title: "Spread",
+      id: "differences",
+      title: "Differences",
       description: "How far values lie apart.",
-      topics: [{ id: "variance", title: "Variance", why: "Measures distances from the mean.", core: true }],
+      sections: [
+        {
+          id: "spread",
+          title: "Spread",
+          question: "How far do values lie from their mean?",
+          primers: [
+            {
+              id: "variance",
+              title: "Variance",
+              why: "Measures distances from the mean.",
+              builds_on: ["arithmetic-mean"],
+            },
+          ],
+        },
+      ],
     },
   ],
 };
@@ -188,7 +219,7 @@ export async function closeTutor() {
 /** Fetches the current state of the replacement for GitHub. */
 export async function update() {
   await browser.until("the end of the message", () => document.querySelectorAll(".notice").length === 0);
-  await browser.click(".tab", "Library");
+  await browser.click(".tab", "Skill tree");
   await browser.click("button", "Look for new packages");
   await browser.sees("The library is up to date and has new content.");
 }
@@ -244,7 +275,7 @@ export async function setUp(prepare) {
   writeFileSync(join(origin, ".gitattributes"), "packages/** -text\n");
   writeFileSync(join(origin, "README.md"), "Not needed by the program\n");
   mkdirSync(join(origin, "packages"));
-  writeFileSync(join(origin, "packages", "areas.json"), JSON.stringify(areas));
+  writeFileSync(join(origin, "packages", "tree.json"), JSON.stringify(tree));
   publish();
 
   // Git replaces the address of the test library by the local folder.

@@ -174,7 +174,7 @@ test("a reply goes on while the learner reads another package", async () => {
     release(folder);
   }, "geometric-mean");
   await update();
-  await browser.sees("Geometric mean", ".packages");
+  await browser.sees("Geometric mean", ".primer-card");
 
   await open("explainer");
   await browser.click("#tutor-switch");
@@ -308,10 +308,10 @@ test("a new version in preparation leaves the released one open", async () => {
     });
   });
   await update();
-  await browser.click(".upcoming summary", "Version 1.1.0 is in preparation.");
-  await browser.sees("An application for tests.", ".upcoming .missing");
+  await browser.sees("Version 1.1.0 is in preparation. You can go on with version 1.0.0.", "#in-preparation");
+  await browser.sees("An application for tests.", "#in-preparation .missing");
   await picture("31-new-version");
-  await browser.click(".package a", "Arithmetic mean");
+  await browser.click(".primer-card", "Arithmetic mean");
   await browser.click(".tab", "Evidence");
   await browser.sees("Version 1.0.0, released on");
 
@@ -322,8 +322,8 @@ test("a new version in preparation leaves the released one open", async () => {
     release(folder);
   });
   await update();
-  assert.equal(await browser.run(() => document.querySelector(".upcoming")), null);
-  await browser.click(".package a", "Arithmetic mean");
+  assert.equal(await browser.run(() => document.querySelector("#in-preparation")), null);
+  await browser.click(".primer-card", "Arithmetic mean");
   await browser.click(".tab", "Evidence");
   await browser.sees("Version 1.1.0, released on");
   await open("quiz");
@@ -392,7 +392,8 @@ test("the code of a package from a ZIP file runs only after the learner has agre
     release(folder);
   });
   await update();
-  await browser.sees("Imported from a ZIP file.", `[data-package="${ID}"]`);
+  await open();
+  await browser.sees("Imported from a ZIP file.", "#desk .facts");
   await open("practice");
   await browser.sees("Allow it only if you know where the file comes from.", "#r-state");
   await browser.click(cell("load-data", "[data-action='run']"), "Run");

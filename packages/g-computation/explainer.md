@@ -12,11 +12,11 @@ The nurses went to people in poor health first. So the table also shows health:
 
 The question of the council is typical of public health. What would happen if a programme ended, if nobody smoked, if everybody ate as recommended? The answer matters before money is spent, and nobody can observe it, because each person lives in one world only. All we see are people with the programme and other people without it, and the two groups usually differ in more than the programme.
 
-The usual tool for such data is a regression that adjusts for these differences. It returns a coefficient, often an odds ratio such as 0.5 for the visits. A council can do little with this number. It wants to know how many admissions there would be with the visits, and how many without them.
+The usual tool for such data is a regression that adjusts for these differences. It returns one number for the visits, often an odds ratio such as 0.5. A council can do little with this number. It wants to know how many admissions there would be with the visits, and how many without them.
 
 G-computation uses the same regression and goes one step further: it lets the model describe both worlds and compares them. [James Robins laid the ground for this in 1986, when he extended the old idea of standardisation.]{C25} Today, [the US authority for medicines describes the method in its advice on trials]{C36}, and researchers use it to ask, for example, [how many deaths a healthier diet would prevent.]{C30 C31}
 
-The method cannot work miracles. If an important difference between the groups was never measured, the result is wrong, however careful the calculation is. After this text, you can carry out the four steps, choose the people and the measure that fit a decision, and say what has to hold before a result may be called an effect. For differences that nobody has measured but that stay the same over the years, [fixed effects regression](primer:fixed-effects-regression) can help.
+The method cannot work miracles. If an important difference between the groups was never measured, the result is wrong, however careful the calculation is. For differences that nobody has measured but that stay the same over the years, [fixed effects regression](primer:fixed-effects-regression) can help. With the numbers of the town, you will now carry out the four steps by hand, find out whose effect the council needs, and see what has to hold before a result may be called an effect.
 
 ## Two worlds {#idea}
 
@@ -74,7 +74,7 @@ The benefit is larger than the 9 points for everyone, because visits help more i
 Skip this section if you know what ATE, ATT and ATU average over, and which question each of them answers.
 :::
 
-The councillor and the nurses do not ask the same thing. The one wonders whether to stop the visits, the others want to know what they have achieved. An average needs a population, and the question decides which one. ATE means average treatment effect, ATT the effect in the treated, ATU in the untreated.
+The nurses want to know what they have achieved among the 400 people they visited. Somebody else in the council would like to extend the visits to the 600 others. Both ask about the effect of the visits, and each of them for other people. An average needs a population, and the question decides which one. ATE means average treatment effect, ATT the effect in the treated, ATU in the untreated.
 
 | Averaged over | Question that it answers | Our town |
 | :-- | :-- | --: |
@@ -82,7 +82,9 @@ The councillor and the nurses do not ask the same thing. The one wonders whether
 | [the exposed (ATT)]{C4} | [What has the programme done for those it reached?]{C5} | −12 |
 | [the unexposed (ATU)]{C4} | [What would it bring to reach the others too?]{C5} | −7 |
 
-[The three agree if the difference is the same at every level of the confounders, or if both groups have the same mix.]{C6} A linear model without products assumes the first.
+The councillor wants to know whether to stop the visits. Which row of the table answers this? Decide now. The answer stands at the end, in "Back to the council".
+
+[The three averages agree if the difference is the same at every level of the confounders, or if both groups have the same mix.]{C6} A linear model without products assumes the first.
 
 :::formal The g-formula (optional, 3 minutes)
 $A$ is the exposure (1 visited, 0 not), $L$ the confounder (health), and $Y$ the outcome (1 admitted, 0 not). $Y^{a}$ is the outcome that a person would have with the exposure $a$. [If the conditions below hold,]{C7}
