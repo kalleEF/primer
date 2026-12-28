@@ -26,11 +26,11 @@ python tree.py packages --place ID    what surrounds one primer: goals, examples
 
 ## Foundations
 
-`builds_on` names a primer if somebody with basic knowledge could not follow the new one without it. Test this with the terms and steps of its explainer. A primer that is similar, older or useful as well is a neighbour, and the texts mention it.
+`builds_on` names a primer if the new one uses its idea all the way through, so that somebody who has never met it would have to learn two things at once. Test this with the first half of the explainer: which idea would you have to explain before the new one can begin? A primer that is similar, older or useful as well is a neighbour, and the texts mention it.
 
 - **Direct foundations only.** If C builds on B, and B on A, then C names B.
 - **One or two are usual.** Each foundation means about two and a half hours before the next door opens. With three or more, the new primer is probably too large, or a reminder in the text would do.
-- **The way down ends at basic knowledge**, which is a first course in statistics and epidemiology: share and mean, standard deviation, standard error and 95 per cent interval, a regression with several variables, odds ratio, confounding, a short script in R. The prerequisites of a package recall what it takes from there. The user can wish for a primer on these subjects as well. It then stands at the bottom of its section.
+- **The way down ends at basic knowledge**, which is a first course in statistics and epidemiology: share and mean, risk, rate and prevalence, standard deviation, standard error and 95 per cent interval, linear and logistic regression with several variables, odds ratio, confounding, a short script in R. The prerequisites of a package recall what it takes from there. The user can wish for a primer on these subjects as well. It then stands at the bottom of its section, and only those primers get a line to it whose idea grows out of it.
 
 ## A wish
 
@@ -43,15 +43,15 @@ A wish is a question, a method, an article or a whole field. It comes in the con
    - It is planned. Check its size and its foundations with steps 4 and 6.
    - It is a passage or a term of another primer. Say where it stands. If this is not enough, extend that primer or make the idea a primer of its own.
    - It is new.
-4. **Cut it to size** with the table above. "Survival analysis" is a section: survival curves, hazard ratios, competing risks. "What is a quintile?" is a sentence.
+4. **Cut it to size** with the table above. "Psychometrics" is a section: reliability, validity, factor analysis. "What is a quintile?" is a sentence. A planned primer can turn out to be too large as well, and then the proposal splits it.
 5. **Find its place.** It belongs to the section whose question it answers. A new section needs a question that no other section asks, and three primers that you can name. A new area needs two such sections.
 6. **Go down.** List every term and every step that the new primer takes for granted beyond basic knowledge. Each one needs a home: a primer that becomes a foundation, a passage to which the text links, or an explanation in the text itself. If the explanation would take more than a page, it becomes a primer below, and you go down from there in the same way.
 7. **Look up and sideways.** Which existing primers should build on the new one? Which ones explain already what it will teach? A new foundation below a released primer closes that primer for everybody who has not started it, from the day on which the foundation is released. The proposal has to say so.
-8. **Propose, and let the user decide.** Show the section as a small tree in the conversation: the new primers marked, one sentence on what each is for, the lines that change, the order of preparation from the bottom up, and what you have left out. Ask about place, size and order, with your recommendation. Write nothing into the files before.
-9. **Write it down.** Change `tree.json`, put the shared terms into `terms.json`, and add the new primers to `next` in the order of their preparation. Run `tree.py packages`, solve all problems, and look at each suggestion. Commit and push. The app shows planned primers in grey.
-10. **Prepare one primer after the other**, from the bottom up. Each one passes all stages and is released before the next one starts, because the upper one rests on the finished text of the lower one.
+8. **Propose, and let the user decide.** Show the section as a small tree in the conversation: the new primers marked, one sentence on what each is for, the foundations that are missing, the lines that change, the order of preparation, and what you have left out. Name a line that you have considered and rejected if the user could miss it. One screen of text beside the tree is enough. Ask about place, size and order, with your recommendation, and write nothing into the files before.
+9. **Write it down.** Change `tree.json`. Put the new primers into `next`, together with planned foundations that they need, foundations first. The wish comes before older entries unless the user wants another order. Into `terms.json` go the names that several primers will have to agree on, above all those with two meanings, such as "incidence". The other terms of a primer follow when it is written. Run `tree.py packages`, solve all problems, and look at each suggestion. Commit and push. The app shows planned primers in grey.
+10. **Prepare one primer after the other**, from the bottom up. Each one passes all stages and is released before the next one starts, because the upper one rests on the finished text of the lower one. If the user wants an upper one first, its text explains what it needs itself.
 
-**An example.** The user writes: "I want to understand propensity scores." The tree has no primer with this name. It has "Inverse probability weighting and marginal structural models", which is planned and builds on causal diagrams. The propensity score is the probability of being exposed, given the confounders. Weighting uses it, and so do matching and doubly robust estimation, so it is an idea of its own with a place below them. It needs a logistic regression, which is basic knowledge, and a choice of confounders, which causal diagrams teach. The proposal:
+**An example.** The user writes: "I want to understand propensity scores." The tree has no primer with this name. It has "Inverse probability weighting and marginal structural models", which is planned and builds on causal diagrams. The propensity score is the probability of being exposed, given the confounders. Weighting uses it, and so do matching and doubly robust estimation, so it is an idea of its own with a place below them. It uses a logistic regression, which is basic knowledge, and it rests on the choice of confounders, which causal diagrams teach. The proposal:
 
 ```text
 Causal inference, section "Adjusting for measured confounders"
@@ -78,7 +78,7 @@ Inverse probability weighting then names propensity scores alone, because causal
 
 ## Shared terms
 
-- A term enters `terms.json` when a second primer uses it, when it is easily confused, or when it is the name of a method with a primer of its own. The last kind has a practical use: `tree.py` finds places that name the method without a link to its primer.
+- A term enters `terms.json` when a second primer uses it, when it is easily confused, or when it is the name of a method with a primer of its own. The last kind has a practical use: `tree.py` finds places that name the method without a link to its primer. An everyday word such as "risk" gets no home, because the script would ask for a link in every text.
 - **Two things never share a word.** Several fields use the same word for different things. Calibration checks a prediction model, and it also fits a simulation model to data. Net benefit judges a prediction model, and in economics it is health gain in money minus costs. Each gets a name that says which one is meant.
 - **A change of a term reaches every primer that uses it**, so decide early and change rarely.
 
