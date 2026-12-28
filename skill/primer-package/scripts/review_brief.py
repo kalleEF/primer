@@ -10,8 +10,9 @@ without the records of the author, the quiz without and with its key, and a prep
     --results DIR   pictures and printed output of check_toy.py and check_practice.py
     --wishes FILE   what the learner has asked for in this package, as a short text. The wishes for all
                     packages stand in assets/review/standing-wishes.md, and every reviewer reads them.
-    --packages DIR  folder with all packages and areas.json, by default the folder around the package.
-                    The reviewers receive the cheat sheets of the released packages in the same area.
+    --packages DIR  folder with all packages, tree.json and terms.json, by default the folder around the
+                    package. The reviewers learn from it where the primer stands in the skill tree, and
+                    they receive the cheat sheets of its released neighbours.
     --zip           also pack each folder, for reviews in separate conversations
 
 A reviewer who has approved the current content is left out. If little has changed since a reviewer in
@@ -52,6 +53,7 @@ from primer_format import (
 )
 from quiz_sheet import sheet
 from review_report import form, rating_form, work_form
+from tree import RELEASED, Tree, place, problems
 
 BRIEFS = Path(__file__).resolve().parents[1] / "assets" / "review"
 SMALL_CHANGE = 0.1  # added and removed words, as a share of all words, for a look at the changes only
@@ -211,15 +213,31 @@ def section(name: str, **values: str) -> str:
     return text
 
 
-def neighbours(packages: Path, name: str) -> list[Path]:
-    """Released packages in the same area of the roadmap."""
-    path = packages / "areas.json"
-    if not path.exists():
-        return []
-    areas = [[topic["id"] for topic in area["topics"]] for area in load_json(path)["areas"]]
-    same = next((topics for topics in areas if name in topics), [])
-    folders = [packages / topic for topic in same if topic != name]
-    return [folder for folder in folders if (folder / "seal.json").exists()]
+def read_tree(options: argparse.Namespace) -> Tree | None:
+    """The skill tree around the package, if there is one."""
+    packages = options.packages or options.folder.resolve().parent
+    return Tree(packages) if (packages / "tree.json").exists() else None
+
+
+def problems_of_the_place(tree: Tree, name: str) -> Iterator[str]:
+    """What the reviewers would stumble over: the primer has no place, or its method has no term."""
+    yield from problems(tree)
+    if name not in tree.primers:
+        yield f"{name} has no place in tree.json"
+    elif name not in tree.homes:
+        yield f"terms.json has no term with its home in {name}"
+
+
+def surroundings(tree: Tree, name: str, target: Path) -> None:
+    """Where the primer stands, and the cheat sheets of its released neighbours."""
+    (target / "place.md").write_text("\n".join(place(tree, name)), encoding="utf-8", newline="\n")
+    for neighbour in tree.neighbours(name):
+        if tree.state(neighbour) != RELEASED:
+            continue
+        path = target / "neighbours" / f"{neighbour}.md"
+        path.parent.mkdir(exist_ok=True)
+        text = f"# {tree.primers[neighbour]['title']}\n\n{tree.packages[neighbour].text('sheet.md')}"
+        path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def described_learner(package: Path) -> str:
@@ -259,7 +277,12 @@ def open_findings(package: Path, reviewer: str) -> list[dict]:
 
 
 def prepare(
-    package: Path, round_: Path, reviewer: str, options: argparse.Namespace, missing: list[str]
+    package: Path,
+    round_: Path,
+    reviewer: str,
+    options: argparse.Namespace,
+    missing: list[str],
+    tree: Tree | None,
 ) -> list[str] | None:
     """Creates the folder of one reviewer. Returns the changed files if only these are to be judged, and
     `None` for the complete package."""
@@ -273,13 +296,8 @@ def prepare(
         shutil.copytree(options.texts, target / "sources")
     if options.results:
         shutil.copytree(options.results, target / "results")
-    name = data["package.json"]["id"]
-    for neighbour in neighbours(options.packages or package.resolve().parent, name):
-        path = target / "neighbours" / f"{neighbour.name}.md"
-        path.parent.mkdir(exist_ok=True)
-        title = load_json(neighbour / "package.json")["title"]
-        text = (neighbour / "sheet.md").read_text(encoding="utf-8")
-        path.write_text(f"# {title}\n\n{text}", encoding="utf-8", newline="\n")
+    if tree:
+        surroundings(tree, data["package.json"]["id"], target)
 
     findings = open_findings(package, reviewer)
     work, ratings = work_form(reviewer, data), rating_form(reviewer)
@@ -387,9 +405,11 @@ def main() -> int:
     options = read_options()
     issues = validate(options.folder, DRAFT)
     missing = [issue.message for issue in issues if issue.code in LOCK_CODES]
-    if len(missing) < len(issues):
+    tree = read_tree(options)
+    misplaced = list(problems_of_the_place(tree, options.folder.resolve().name)) if tree else []
+    if len(missing) < len(issues) or misplaced:
         print("The review starts when these problems are solved:")
-        for issue in issues:
+        for issue in [*issues, *misplaced]:
             print(f"  {issue}")
         return 1
     reviews = options.folder / "reviews.json"
@@ -418,7 +438,7 @@ def main() -> int:
             path.write_bytes(data)
     changes_only = {}
     for reviewer in reviewers:
-        only = prepare(options.folder, round_, reviewer, options, missing)
+        only = prepare(options.folder, round_, reviewer, options, missing, tree)
         if only is not None:
             changes_only[reviewer] = only
         if options.zip:

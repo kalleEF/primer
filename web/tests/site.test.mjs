@@ -57,17 +57,19 @@ async function addProgress(page, progress) {
 }
 
 test("a visitor learns what Primer is, and can begin at once", async () => {
-  const { page, open, end } = await visit();
+  const { page, open, end } = await visit("computer", { settings: null });
   await open();
   assert.match(await textOf(page, "#introduction"), /Every statement names its source/);
   assert.match(await textOf(page, "#introduction"), /The program for Windows also has a tutor/);
   assert.equal(await textOf(page, "#next-steps h2"), "Where to start");
   assert.ok((await page.locator("#next-steps .button.primary").count()) >= 1);
-  assert.ok((await page.locator(".primer-card.open").count()) >= 7);
   assert.equal(await page.locator("#update").count(), 0, "a visitor cannot look for packages");
 
-  await page.locator(`[data-primer="${ID}"] a`).click();
+  const first = page.locator("#next-steps [data-package]").first();
+  const id = await first.getAttribute("data-package");
+  await first.locator(".button.primary").click();
   await page.waitForSelector("#chooser");
+  assert.equal(await page.evaluate(() => location.hash), `#/package/${id}`);
   await page.click("#start-plan");
   await page.waitForSelector(".prose h2");
   await page.locator(".end-of-part .button.primary").click();
@@ -76,8 +78,8 @@ test("a visitor learns what Primer is, and can begin at once", async () => {
   await open();
   assert.equal(await page.locator("#introduction").count(), 0, "the introduction is for new visitors");
   assert.equal(await textOf(page, "#next-steps h2"), "Next steps for you");
-  assert.match(await textOf(page, `#next-steps [data-package="${ID}"]`), /1 of 5 parts done/);
-  assert.match(await textOf(page, `[data-primer="${ID}"]`), /Started/);
+  assert.match(await textOf(page, `#next-steps [data-package="${id}"]`), /1 of 5 parts done/);
+  assert.match(await textOf(page, `[data-primer="${id}"]`), /Started/);
   await end();
 });
 
@@ -133,7 +135,7 @@ test("a primer opens when its foundation is completed, or by a setting", async (
       }
       return JSON.stringify(library);
     });
-    const { page, open, end } = await visit("computer", { site });
+    const { page, open, end } = await visit("computer", { site, settings: null });
     await open();
     assert.match(await textOf(page, `[data-primer="${ID}"]`), new RegExp(`Opens after ${first.card.title}`));
 

@@ -1,4 +1,4 @@
-# Package format, version 4
+# Package format, version 5
 
 A package is a folder with fixed file names. The skill writes it, two validators check it (Python in the skill, Rust in the application), and the application presents it. Both validators run against the same example packages in `fixtures/`, which keeps them in agreement.
 
@@ -24,7 +24,7 @@ concentration-index/          folder name = package id
 │   └── data/                 the data (.csv)
 ├── sources.json              every source, with its identity check
 ├── claims.json               every checked statement, with its place in the source
-├── sheet.md                  section for the cheat sheet of the area
+├── sheet.md                  entry for the cheat sheet of the section
 ├── tutor.md                  briefing for the tutor
 ├── verification.json         record of the author's checks
 ├── reviews.json              independent review: verdicts, ratings and findings
@@ -306,7 +306,7 @@ The data are open: everyone may use and pass them on. `files` contains one entry
 
 ## 9. Cheat sheet
 
-Each package brings one section for the cheat sheet of its area (section 14). The application opens the section once the learner has reached 75 per cent in the quiz and has finished the practice. It is a reminder for someone who has learned the method, so it contains nothing that the parts do not teach.
+Each package brings one entry for the cheat sheet of its section in the skill tree (section 14 below). The application opens the entry once the learner has reached 75 per cent in the quiz and has finished the practice. It is a reminder for someone who has learned the method, so it contains nothing that the parts do not teach.
 
 ### `sheet.md`
 
@@ -328,7 +328,7 @@ Ten headings in this order, each with content:
 - The texts have 120 to 450 words in total. Code, formulas, numbers and identifiers do not count.
 - The dialect of section 3 applies, without blocks, images and further headings.
 - Supported passages name their statements, as in `[text]{C3}`. The sheet contains at least one, and every statement on it is also used in another part.
-- The first three fields also stand in the table "Which method for which question", which compares all methods of an area. They have to be understandable on their own.
+- The first three fields also stand in the table "Which method for which question", which compares the completed methods of a section. They have to be understandable on their own.
 - The R lines use plain names that the learner replaces, such as a table `dt` with the columns `health` and `income`. They start with a comment that says what they expect. The rules for code in section 8 apply.
 
 ### `practice/sheet_test.R`
@@ -432,24 +432,33 @@ Texts of the reviewers have at most 5,000 characters.
 
 `files` lists every file of the package except `seal.json`, with paths in forward-slash notation. The application compares the list and the checksums with the folder. A package with a difference stays closed until the released files are back.
 
-## 14. Areas: `packages/areas.json`
+## 14. The skill tree: `packages/tree.json`
 
-This file lies beside the packages and belongs to none of them. It orders all topics by area. The application makes two things from it: the roadmap, which shows what is ready and what could come next, and one cheat sheet for each area.
+This file lies beside the packages and belongs to none of them. It holds all primers, also the planned ones, in areas and sections, and it says what each one builds on. The application makes three things from it: the tree on its first page, the order in which primers open, and one cheat sheet for each section.
 
 ```json
 {
-  "next": ["slope-and-relative-index-of-inequality"],
+  "next": ["absolute-and-relative-inequality"],
   "areas": [
     {
-      "id": "health-inequality",
-      "title": "Health inequality",
-      "description": "Which measure fits, and which value judgement it contains.",
-      "topics": [
+      "id": "social-epidemiology",
+      "title": "Social epidemiology",
+      "description": "How social conditions shape health, and how to measure it.",
+      "sections": [
         {
-          "id": "concentration-index",
-          "title": "The concentration index",
-          "why": "Measures inequality along the whole income ranking in one number.",
-          "core": true
+          "id": "measuring-health-inequalities",
+          "title": "Measuring health inequalities",
+          "question": "How large is an inequality in health, and has it grown?",
+          "read": "2027-01-31",
+          "primers": [
+            {
+              "id": "concentration-index",
+              "title": "The concentration index",
+              "why": "Measures inequality along the whole income ranking in one number.",
+              "builds_on": ["absolute-and-relative-inequality"],
+              "also": ["Concentration curve and index"]
+            }
+          ]
         }
       ]
     }
@@ -459,13 +468,57 @@ This file lies beside the packages and belongs to none of them. It orders all to
 
 | Field | Rule |
 | :-- | :-- |
-| `next` | Identifiers of planned topics, in the order in which they are meant to be prepared |
-| `areas` | Entries with `id`, `title` (at most 80 characters), `description` (at most 160) and `topics` |
-| `topics` | Entries with `id`, `title` (at most 80 characters), `why` (one sentence, at most 200) and `core` |
+| `next` | Identifiers of planned primers, in the order in which they are meant to be prepared |
+| `areas` | Entries with `id`, `title` (at most 80 characters), `description` (at most 160) and `sections` |
+| `sections` | Entries with `id`, `title` (at most 80 characters), `question` (at most 120) and `primers`. `read` is optional: the date on which somebody has read all its released primers together. |
+| `primers` | Entries with `id`, `title` (at most 80 characters), `why` (one sentence, at most 200) and `builds_on`. `also` is optional: other titles under which packages recommend this primer. |
+| `builds_on` | Identifiers of the direct foundations, the closest one first. The tree draws its line to the first one that stands in the same section. |
 
-- The `id` of a topic is the identifier of its package, also before the package exists.
-- A topic stands in one area only. Every package of the repository belongs to a topic.
-- `core` marks the topics that an area cannot do without. The table "Which method for which question" opens when all of them are completed.
-- The repository is public, so the file describes topics in general words.
+- The `id` of a primer is the identifier of its package, also before the package exists. The `title` is the title of the package.
+- A primer stands in one section only, and after its foundations if they stand there too. Every package of the repository has a place.
+- A primer opens when the released primers in `builds_on` are completed. A planned foundation keeps nobody out, and a primer that the learner has started stays open.
+- No primer builds on itself through others, and none names a foundation that another one brings along.
+- A follow-up topic of a package leads into the tree if a primer has the same title there, in `title` or in `also`.
+- The repository is public, so the file describes primers in general words.
 
-`scripts/areas.py` of the skill checks the file and prints the roadmap. The application ignores fields that it does not know. Packages without a topic appear under "Further topics".
+The application ignores fields that it does not know. Packages without a place appear under "Further primers".
+
+## 15. Shared terms: `packages/terms.json`
+
+Primers that build on each other have to speak one language. This file holds it for their authors and reviewers. The application does not read it.
+
+```json
+{
+  "terms": [
+    {
+      "term": "slope index of inequality",
+      "symbol": "SII",
+      "meaning": "Gap in the outcome between the two ends of a social ranking, in the unit of the outcome.",
+      "home": "slope-and-relative-index-of-inequality#slope"
+    },
+    {
+      "term": "risk ratio",
+      "meaning": "The share of people with the outcome in one group divided by the share in another.",
+      "home": "generalised-linear-models",
+      "avoid": ["relative risk"]
+    }
+  ],
+  "conventions": [
+    {
+      "sections": ["measuring-health-inequalities"],
+      "rule": "A gap is the worst-off end minus the best-off end."
+    }
+  ]
+}
+```
+
+| Field | Rule |
+| :-- | :-- |
+| `term` | The one name that all primers use. Each stands there once. |
+| `symbol` | Optional. No symbol stands for two terms. |
+| `meaning` | At most 240 characters |
+| `home` | The primer that explains the term in full, with the section if there is one. Without a home, each primer explains the term where it uses it. Every released package is the home of at least one term. |
+| `avoid` | Optional: names that no primer uses for this |
+| `conventions` | Rules with at most 400 characters for signs, units, directions and the names of columns. `sections` names where a rule holds; an empty list stands for the whole tree. |
+
+`scripts/tree.py` of the skill checks both files and the links between the packages, prints the tree and suggests what deserves a look. `references/tree.md` says how the tree grows.

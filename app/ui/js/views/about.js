@@ -1,7 +1,8 @@
 // @ts-check
 /** What Primer is, and what happens to the visitor's data. Only the web app has this page. */
 
-import { app, IMPRESSUM, PROJECT } from "../app.js";
+import { address, app, IMPRESSUM, PROJECT } from "../app.js";
+import { PASS } from "../completion.js";
 import { fill, h } from "../dom.js";
 
 /** @param {HTMLElement} page @param {string | undefined} section */
@@ -25,6 +26,22 @@ export function aboutView(page, section) {
         "p",
         {},
         "Claude, an AI model by Anthropic, writes each primer and checks every statement against its source. Three independent reviewers, which are AI agents as well, judge it for errors, method and teaching. A primer appears here once they have approved it. Mistakes are still possible, so each primer names its sources and what remains uncertain.",
+      ),
+    ),
+    block(
+      "tree",
+      "How the skill tree works",
+      h(
+        "p",
+        {},
+        `The first page orders all primers by area and section. Lines lead from each primer to those that build on it. You complete a primer with ${PASS} per cent in its quiz and with its practice. This opens the next ones, and its entry on the cheat sheet of the section. Planned primers appear in grey and lock nothing.`,
+      ),
+      h(
+        "p",
+        {},
+        "If you know the foundations already, you can ",
+        link(address("settings"), "open all primers in the settings"),
+        ". If something that you want to learn is missing, the first page takes your wish.",
       ),
     ),
     block(

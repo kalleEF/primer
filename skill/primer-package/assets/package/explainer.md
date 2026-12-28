@@ -34,9 +34,9 @@ TODO A short question that the learner can answer from this section.
 TODO The answer with its reason.
 :::
 
-## Another method in this area {#neighbour}
+## Another method in this section {#neighbour}
 
-TODO How the concept is related to the released packages of the same area, with both results for one small example. Leave this section out if there is no such package.
+TODO How the concept is related to its released neighbours in the skill tree, with both results for one small example. Leave this section out if there is none.
 
 ## Where it goes wrong {#pitfalls}
 

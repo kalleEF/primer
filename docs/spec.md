@@ -1,6 +1,6 @@
 # Primer: specification
 
-Status: 27 December 2026. Based on `concept-note.md`. The package format has its own document, `package-format.md`.
+Status: 28 December 2026. Based on `concept-note.md`. The package format has its own document, `package-format.md`.
 
 ## 1. Overview
 
@@ -41,20 +41,24 @@ The repository is public: program and skill under the MIT licence, packages and 
 
 ## 2. Skill
 
-The skill works through eight stages. A stage starts when the previous one is complete.
+**The tree first.** A wish of the learner gets a place in the skill tree before a package is written. `references/tree.md` describes the way: read the tree and the shared terms, look for an existing home, cut the wish to the size of a primer, find its section, go down to the missing foundations, propose the result in the conversation, and change `packages/tree.json` and `packages/terms.json` when the learner has decided. `tree.py` checks structure, foundations, terms and links, prints the tree, and suggests what deserves a look. `tree.py --place ID` prints everything that surrounds a primer.
+
+**Then one package after the other.** The skill works through eight stages. A stage starts when the previous one is complete.
 
 | Stage | Result |
 | :-- | :-- |
 | 1. Intake | Up to three things the learner wants to be able to do, preferred example. The level is the same for every package: basic knowledge in the area. |
 | 2. Sources | Candidate list for each required kind of source; identity confirmed by `check_refs.py`, which also lists open versions; one request for all closed key sources |
-| 3. Scope | Three to five learning goals, exclusions, follow-up topics; told to the learner in conversation. Names, signs and orders follow the released packages of the area. |
+| 3. Scope | Three to five learning goals that no neighbour in the tree has, exclusions, follow-up topics; told to the learner in conversation. Names, signs and orders follow the shared terms. |
 | 4. Statements | `claims.json` with exact places, written before the prose |
-| 5. Parts | Toy example with R script, explainer, case, R practice with data, quiz, section for the cheat sheet, tutor briefing |
+| 5. Parts | Toy example with R script, explainer, case, R practice with data, quiz, entry for the cheat sheet, tutor briefing |
 | 6. Own checks | Every statement compared with its source; `check_style.py --texts` finds passages that follow the wording of a source; `check_toy.py` and `check_practice.py` recalculate all numbers and run each solution twice, as learners do; the quiz solved without the key; `marking_test.py` tests the rubrics with sample answers; `validate_package.py` also estimates the minutes |
-| 7. Independent review | Three separate agents judge the package. `review_brief.py` prepares their folders without the author's notes and adds the standing wishes of the learner and the cheat sheets of the neighbouring packages. `collect_reviews.py` takes the reports over. Rounds follow until all three approve; `seal_package.py` then releases the package. |
-| 8. Delivery | Place of the topic in `packages/areas.json`, push to `packages/<id>/`, or a ZIP file if GitHub is not available |
+| 7. Independent review | Three separate agents judge the package. `review_brief.py` prepares their folders without the author's notes and adds the standing wishes of the learner, the place in the tree with goals and terms of the neighbours, and their cheat sheets. `collect_reviews.py` takes the reports over. Rounds follow until all three approve; `seal_package.py` then releases the package. |
+| 8. Delivery | Tree and terms brought up to date, push to `packages/<id>/`, or a ZIP file if GitHub is not available |
 
 **Review.** The reviewers `learner`, `teaching` and `method` rate 20 criteria, together 68 ratings, on a scale from 1 to 4. `package-format.md` lists the criteria, `skill/primer-package/references/review.md` the procedure and the sources of the standard. While an important text is missing, an early round is possible. The release needs a round after the text has been read.
+
+**Reading of a section.** As soon as a section has three released primers, and again after further ones, `section_brief.py` prepares their texts for one more independent agent, who reads them in their order and looks for contradictions, repetitions and gaps. The date stands in `tree.json`, and `tree.py` says when the next reading is due.
 
 The skill also offers a tutor mode for conversations in Claude. It follows the same `tutor-rules.md` that the application uses.
 
@@ -71,7 +75,7 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 | `quiz` | Sessions, marking, selection for refreshers, summary |
 | `practice` | Reader for the R Markdown document, rules for code, tasks and their marking, the learner's code, protocol for R |
 | `progress` | Append-only record of learning events, completion of a primer |
-| `areas` | Areas with their topics, and the order of the next topics |
+| `tree` | Areas, sections and primers with their foundations, and the primers that come next |
 | `library` | Package folders, ZIP import, Git commands |
 | `tutor` | Teaching instructions, command line, stream parser, rubric marking |
 | `remarks` | Remarks on passages, and the message that takes them to Claude |
@@ -83,20 +87,22 @@ The skill also offers a tutor mode for conversations in Claude. It follows the s
 
 ## 4. Screens and behaviour
 
-### 4.1 Library
+### 4.1 First page: the skill tree
 
-- Lists all released packages by area, with title, subtitle, completed parts, duration of both sessions, and last quiz result with date. The heading of an area says how many sections of its cheat sheet are open and leads there.
+- **Next steps for you**, at most three, each with one button: up to two started primers, the latest one first, then new ones that are open, and one completed primer that has rested for more than 30 days. Among the new ones, those that a completed primer has opened come first, and the others follow the order of the tree.
+- **The tree**: all areas with their sections, and in each section its question and its primers. A line leads from each primer to the first of its foundations in the same section. Foundations elsewhere are named in words. Area and section say how much is completed and planned, and a section with a released primer leads to its cheat sheet.
+- A primer is completed, started, ready, locked, in preparation or planned. Sign, colour and words say which. Every title leads to a page of its own. A planned primer has a page with its purpose, its place and a request.
 - **In preparation** lists packages that are not released, with their title and one sentence on what is outstanding. If a text is missing, the list names it with its reference, a link and its use, and "Copy request" puts a ready-made message for Claude on the clipboard. These packages cannot be opened. Ratings and findings of the review do not appear anywhere in the application.
 - **A new version in preparation** leaves the released one open. Its entry says that a new version is coming and which texts it still needs.
-- A package from a ZIP file is marked as such.
-- Actions: open, refresh, look for new packages, import a ZIP file.
-- Shows the next three planned topics of the roadmap. "Copy request" works in the same way.
+- **What do you want to learn?** A field for a wish. "Copy the request for Claude" puts it into a message that asks for its place in the tree, the missing foundations and a proposal. Below stand the first planned primers in the order of their preparation.
+- Actions: look for new packages, import a ZIP file.
 - On first start it asks for the GitHub address of the library and offers to fetch it.
 
 ### 4.2 Package
 
 - Navigation: overview, explainer, toy example, real-world example, quiz, R practice, evidence. Each part shows whether it is done and its expected duration.
-- **Overview**: learning goals, the way on, the parts with their minutes, what still opens the section on the cheat sheet, scope, exclusions with reasons, prerequisites, follow-up topics. A follow-up topic that has a package leads to it.
+- **Overview**: learning goals, the way on, the parts with their minutes, what still opens the entry on the cheat sheet, scope, exclusions with reasons, prerequisites, follow-up topics. Its place in the tree stands at the top: area and section, the primers on which it builds, and those that build on it. A follow-up topic with a primer in the tree leads there. A package from a ZIP file is marked as such.
+- **Links between primers.** A link in a text leads to the overview of another primer or into a section of its explainer. The place on the page stays, so "back" returns to it.
 - **Plan.** At the first visit, the overview asks what the learner wants to work through: the full primer, quiz first, only the quiz, only the R practice, or an own choice of parts, each with its minutes. The plan decides which part the program suggests next. It can be changed at any time, and every part stays open.
 - After a finished quiz, the overview lists the sections behind the mistakes, so that whoever started with the quiz reads only what is missing.
 - **Notes on skipping.** A section can start with a note that says who can pass it. Its button leads to the next section.
@@ -157,20 +163,22 @@ An interrupted session can be continued, also with an answer that was not sent y
 - A reply that used the web carries a mark and a list of the pages.
 - Statement identifiers in a reply become the same evidence links as in the text.
 
-### 4.7 Roadmap
+### 4.7 Foundations and locks
 
-- First the agreed next topics in their order, then all areas with their topics. Core topics stand first in each area, followed by those beyond the core. An area opens at once if it contains a released package.
-- A topic is planned, in preparation, ready, started or completed. "Copy request" puts a request for a planned topic on the clipboard, with its identifier, so that the new package finds its place.
-- The order and the areas come from `packages/areas.json`. Packages without a topic there stand in an area of their own at the end. Without this file, all packages form one area.
+- A primer is locked while one of the released primers on which it builds is not completed. Section 4.8 says when that is the case. Its page then shows the overview, the evidence and what is missing in each foundation, and the other parts say that they open later.
+- Four cases never lock: a foundation that is only planned or in preparation, a primer that the learner has started, a circle in the file, and the setting "Open all primers".
+- When a primer is completed, a message names the primers that it has opened.
+- Areas, sections and foundations come from `packages/tree.json`. Packages without a place there stand in an area of their own at the end. Without this file, all packages form one section.
+- The rules stand in the core, so program and web app agree. The interface only shows them.
 
 ### 4.8 Cheat sheets
 
-- One page for each area with at least one released package. Each completed primer has a section with ten fields: question, what the method needs and gives, another method, formula, R lines, reading the result, typical mistakes, sentences for a paper, references.
-- **Completion.** A primer is completed when its best finished quiz reaches 75 per cent of the points and the R practice is marked as done. Refreshers do not count, because they repeat questions. Both conditions stand on the overview of the package, below the result of the quiz, and on the sheet. The program calculates the state from the record of progress. If the learner opens the practice again, the section closes again.
-- The program sends the interface only sections that are open. For the others it names the title and the missing conditions.
-- **Which method for which question.** When all core topics of an area are completed, a table on top of the sheet compares question, requirements and result of its methods.
-- "Copy the lines" and "Copy text and references" serve the work outside. "Evidence" opens the statements behind a section.
-- **On paper.** "Print or save as PDF" uses a layout of its own. The limits of the package format let each section fit on one page A4.
+- One page for each section of the tree with at least one released primer. Each completed primer has an entry with ten fields: question, what the method needs and gives, another method, formula, R lines, reading the result, typical mistakes, sentences for a paper, references.
+- **Completion.** A primer is completed when its best finished quiz reaches 75 per cent of the points and the R practice is marked as done. Refreshers do not count, because they repeat questions. Both conditions stand on the overview of the package, below the result of the quiz, and on the sheet. The program calculates the state from the record of progress. If the learner opens the practice again, the entry closes again.
+- The program sends the interface only entries that are open. For the others it names the title and the missing conditions.
+- **Which method for which question.** From the second open entry on, a table on top of the sheet compares question, requirements and result of the completed methods.
+- "Copy the lines" and "Copy text and references" serve the work outside. "Evidence" opens the statements behind an entry.
+- **On paper.** "Print or save as PDF" uses a layout of its own. The limits of the package format let each entry fit on one page A4.
 - The tutor does not receive the sheet, because its R lines contain solutions of tasks.
 
 ### 4.9 Remarks
@@ -181,7 +189,7 @@ An interrupted session can be continued, also with an answer that was not sent y
 
 ### 4.10 Settings
 
-GitHub address and state of the library, path and state of Claude Code, model, web search on or off, folder and state of R, appearance (system, light, dark), text size, and the location of the data folder.
+"Open all primers" for learners who know the foundations already, GitHub address and state of the library, path and state of Claude Code, model, web search on or off, folder and state of R, appearance (system, light, dark), text size, and the location of the data folder.
 
 "Save my progress as a file" writes one JSON file with all learning events, the learner's code with the state of the tasks, the sessions that are not finished, and the remarks. "Load progress from a file" adds what is new:
 
@@ -216,9 +224,9 @@ claude -p --system-prompt-file <file> --output-format stream-json --verbose
 
 ### 5.2 Teaching material
 
-The instruction file contains, in this order: the teaching rules (`tutor-rules.md`), the package data, explainer, R script of the toy example, case, quiz questions, R practice with its tasks, statements with sources, open points, and the package's `tutor.md`.
+The instruction file contains, in this order: the teaching rules (`tutor-rules.md`), the package data, the place in the skill tree with the neighbours and what is released, explainer, R script of the toy example, case, quiz questions, R practice with its tasks, statements with sources, open points, and the package's `tutor.md`.
 
-The answer key and the solutions of the tasks are withheld. No statement may contain an expected result, which both validators check. For questions that have been answered, the message context adds the learner's answer and the result.
+The answer key and the solutions of the tasks are withheld. No statement may contain an expected result, which both validators check. In a reply, a link to another primer opens it if the instruction file or the package names this primer. For questions that have been answered, the message context adds the learner's answer and the result.
 
 Each message starts with a short situation report: visible part and section, selected text, state of the toy example, open question, attached step of the practice. For a task that is still open, the tutor is asked to give hints only. A task that is solved, or whose solution is open, may be discussed freely. The learner's text follows separately.
 
@@ -253,7 +261,7 @@ The practice uses the R installation of the computer, version 4.1 or newer. The 
 ## 7. Library
 
 - **Location.** Inside the data folder (section 8), `library` for the copy of the repository, `kept` for released versions and `imported` for ZIP files. The folder lies outside OneDrive because synchronisation services can block Git files.
-- **First fetch.** `git clone --depth 1 --filter=blob:none --sparse`, restricted to `packages/` with the packages and the areas, into a folder of its own that moves to its place at the end. A copy without a valid state is fetched again.
+- **First fetch.** `git clone --depth 1 --filter=blob:none --sparse`, restricted to `packages/` with the packages and the skill tree, into a folder of its own that moves to its place at the end. A copy without a valid state is fetched again.
 - **Update.** At each start and on request: fetch, then set the copy to the state on GitHub. This also restores files that were changed or deleted. The copy only serves for reading.
 - **Kept versions.** Before a new state is taken over, the program copies all released packages to `kept`. A copy stays until the repository has a released version of the package again, or no longer contains it.
 - **Sign-in.** Handled by Git Credential Manager. The application stores no access data.
@@ -303,18 +311,18 @@ The web app is public at `https://kalleef.github.io/primer/`. It uses the interf
 | Library | The released packages of the main branch. Packages in preparation, the search for packages and the import of ZIP files belong to the program. |
 | R practice | R runs inside the page (section 10.3). |
 | Remarks | "Report on GitHub" is a link to a new issue of the project with the text of the remarks. The visitor reads and sends it there. A text that is too long for an address is copied first. "Copy for Claude" stands beside it for whoever maintains the packages. |
-| Requests | "Copy request" stands only at the topics in line on the roadmap, with a note for whom it is. |
+| Wishes | "Suggest it on GitHub" takes the place of "Copy the request for Claude". It leads to a new issue of the project with the text of the wish. |
 | Settings | Appearance, the learner's data, and the licences. "Delete everything here" removes progress, code, remarks, settings and R from the browser. |
 | About | How a primer is made, what differs from the program, what happens to the data, and who is behind the project. |
 | Impressum | A page of its own (`impressum.html`) with name and address of the provider and the note that the site is no official web presence of the university. It works without scripts and without a second Primer in another tab. The menu, the foot of every page, all messages in place of a page, and the page on R lead to it. |
 
-On screens narrower than about 760 pixels, the contents become a bar at the top with a menu, and the whole page scrolls. On touch screens, buttons and fields are larger. A figure opens in a readable size with a tap on it or with the button below it. A table or a toy example that is wider than the screen moves sideways within its frame, and a shadow shows that there is more. On an iPhone or iPad, the library advises to put Primer on the home screen first, because Safari deletes what websites have stored after some time without a visit.
+On screens narrower than about 760 pixels, the contents become a bar at the top with a menu, and the whole page scrolls. On touch screens, buttons and fields are larger. A figure opens in a readable size with a tap on it or with the button below it. A table or a toy example that is wider than the screen moves sideways within its frame, and a shadow shows that there is more. On an iPhone or iPad, the first page advises to put Primer on the home screen first, because Safari deletes what websites have stored after some time without a visit.
 
 ### 10.2 Parts
 
 - **Core.** `primer-web` compiles `primer-core` and `primer-commands` to WebAssembly, about 0.9 MB on the way to the browser. The page calls the same commands with the same JSON as in the program.
 - **Bridge.** `web/ui/js/bridge.js` takes the place of the file with the same name in `app/ui`. It is the only part of the interface that differs, and it does what the program does through Windows: dialogs, downloads, links, storage.
-- **Packages.** `library.json` has the cards of all packages and the roadmap. The content of a package is one file, which is fetched when the package is opened.
+- **Packages.** `library.json` has the cards of all packages and the skill tree. The content of a package is one file, which is fetched when the package is opened.
 - **Storage.** The core works in memory, with the same files as in section 8. After each command, the bridge brings the changes into the database of the browser (IndexedDB) and asks the browser to keep it. A change that cannot be stored waits and is tried again every few seconds. Until it is safe, a message stays on the page. If the files cannot be read at the start, nothing is written, so that nothing is overwritten.
 - **Files for the learner.** Progress and practice are saved as downloads. A phone asks where the file should go, if its browser allows this.
 - **One tab.** Each tab keeps the files in its memory, so only one of them works at a time. Another tab says so and can take over. If the first one has changes that the browser could not store, it offers to save them as a file.
@@ -388,14 +396,16 @@ The Windows installer works for the current user without administrator rights. T
 8. The refresher follows the selection rules in section 4.4.
 9. The complete interface can be operated with the keyboard.
 10. The program starts on Windows 11 without administrator rights.
-11. The library names every missing text with its reference, link and use. No rating and no finding of the review appears in the application.
+11. The first page names every missing text with its reference, link and use. No rating and no finding of the review appears in the application.
 12. Every step of the practice runs in the R of the computer and in the R of the web app, and every result is confirmed by a second route.
 13. The code and output of the step for own data never reach the tutor.
-14. A section of a cheat sheet opens with 75 per cent in the quiz and a finished practice. The interface receives nothing of a closed section except its title.
+14. An entry of a cheat sheet opens with 75 per cent in the quiz and a finished practice. The interface receives nothing of a closed entry except its title.
 15. The R lines of every cheat sheet run on the data of the practice and agree with another calculation.
-16. The learner can start with any part. No choice closes a part, and the choice survives a restart.
+16. The learner can start with any part of an open primer. No choice closes a part, and the choice survives a restart.
 17. The web app has no tutor and says where to find it. The README says so as well. Every page leads to the Impressum, also without scrolling.
 18. The web app itself asks no other address for anything, and sends nothing that the learner enters.
 19. No page of the web app is wider than a screen of 320 pixels.
 20. A file with progress adds to what a device knows. Loading it twice changes nothing, and its code runs only with permission. Failed storage never overwrites earlier progress.
-21. Every passage of a package can be marked as wrong or unclear. The message for Claude contains each remark with package, version, place, passage and comment, and nothing of the step for own data.
+21. A primer is locked if and only if a released foundation is not completed, the primer is not started, and the setting does not open everything. No fault in `tree.json` locks a primer for ever.
+22. Every link between primers leads to a package and a section that exist. No primer builds on itself through others.
+23. Every passage of a package can be marked as wrong or unclear. The message for Claude contains each remark with package, version, place, passage and comment, and nothing of the step for own data.

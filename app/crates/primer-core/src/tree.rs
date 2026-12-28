@@ -48,7 +48,7 @@ pub struct Section {
 }
 
 /// Place of a primer, also before its package exists.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
 pub struct Topic {
     /// Identifier of the package.
     pub id: String,
@@ -59,6 +59,9 @@ pub struct Topic {
     /// Primers that come directly before this one, the closest one first.
     #[serde(default)]
     pub builds_on: Vec<String>,
+    /// Other titles under which packages recommend this primer.
+    #[serde(default)]
+    pub also: Vec<String>,
 }
 
 /// Where a primer stands.
@@ -87,8 +90,7 @@ impl Tree {
             .map(|(id, title)| Topic {
                 id,
                 title,
-                why: String::new(),
-                builds_on: Vec::new(),
+                ..Topic::default()
             })
             .collect();
         let (title, description) = if self.areas.is_empty() {
@@ -128,6 +130,15 @@ impl Tree {
     /// Finds a primer.
     pub fn find(&self, primer: &str) -> Option<Position<'_>> {
         self.positions().find(|place| place.topic.id == primer)
+    }
+
+    /// Finds a primer by its title or by another title under which packages recommend it.
+    pub fn named(&self, title: &str) -> Option<Position<'_>> {
+        let title = title.to_lowercase();
+        self.positions().find(|place| {
+            let mut titles = std::iter::once(&place.topic.title).chain(&place.topic.also);
+            titles.any(|name| name.to_lowercase() == title)
+        })
     }
 
     /// Finds a section.
@@ -188,6 +199,7 @@ mod tests {
             title: id.to_uppercase(),
             why: "W".to_owned(),
             builds_on: builds_on.iter().map(|&id| id.to_owned()).collect(),
+            also: vec![format!("More on {id}")],
         }
     }
 
@@ -260,6 +272,16 @@ mod tests {
         let place = tree.find("c").expect("known");
         assert_eq!(place.section.title, "Further primers");
         assert_eq!(Tree::default().with_others([]), Tree::default());
+    }
+
+    #[test]
+    fn a_primer_is_found_by_each_of_its_titles() {
+        let tree = tree(vec![vec![topic("base", &[]), topic("line", &["base"])]]);
+        for title in ["LINE", "line", "more on line"] {
+            let place = tree.named(title).expect("known");
+            assert_eq!(place.topic.id, "line", "{title}");
+        }
+        assert!(tree.named("on line").is_none());
     }
 
     #[test]

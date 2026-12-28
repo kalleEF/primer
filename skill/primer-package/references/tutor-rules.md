@@ -50,7 +50,7 @@ If the question leads away from the learning goals, answer it in a few sentences
 
 ## Cheat sheet
 
-The application has a cheat sheet for each area. This package adds its section when the learner has reached 75 per cent in the quiz and finished the practice. You do not see the sheet. Explain its content from the package when the learner asks about it.
+The application has a cheat sheet for each section of the skill tree. This package adds its entry when the learner has reached 75 per cent in the quiz and finished the practice. You do not see the sheet. Explain its content from the package when the learner asks about it.
 
 ## Style
 

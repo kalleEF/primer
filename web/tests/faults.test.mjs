@@ -10,12 +10,29 @@ import { endBrowser, ENGINE, SITE, textOf, until, visit } from "./visit.mjs";
 
 after(endBrowser);
 
-const ID = "concentration-index";
-
 const read = (/** @type {string} */ path) => JSON.parse(readFileSync(join(SITE, path), "utf8"));
 const offer = read("r/files.json");
-/** A primer whose practice runs on this site. */
-const practised = read("library.json").packages.find((/** @type {any} */ { content }) => {
+const library = read("library.json");
+
+/**
+ * Primers that a new visitor can open. Without its storage, Primer knows no setting that opens the others.
+ *
+ * @type {any[]}
+ */
+const ready = library.packages.filter((/** @type {any} */ { id }) => {
+  const sections = library.tree.areas.flatMap((/** @type {any} */ area) => area.sections);
+  const place = sections
+    .flatMap((/** @type {any} */ section) => section.primers)
+    .find((/** @type {any} */ primer) => primer.id === id);
+  const released = (/** @type {string} */ name) =>
+    library.packages.some((/** @type {any} */ entry) => entry.id === name);
+  return !place?.builds_on.some(released);
+});
+const ID = ready[0].id;
+const TITLE = ready[0].card.title;
+
+/** One of them whose practice runs on this site. */
+const practised = ready.find(({ content }) => {
   const { packages } = JSON.parse(read(content).texts["practice/tasks.json"]);
   return packages.every((/** @type {string} */ name) => name in offer.packages);
 })?.id;
@@ -63,7 +80,7 @@ test("a change that could not be stored is stored as soon as possible", async ()
   await page.waitForSelector('.notice:has-text("Your progress is stored again.")');
   assert.equal(await page.locator('.notice:has-text("could not be stored")').count(), 0);
   await reload();
-  assert.match(await cardOf(visitor), /Explainer done/);
+  assert.match(await cardOf(visitor), /1 of 5 parts done/);
   await close();
 });
 
@@ -87,7 +104,7 @@ test("everything can be deleted while a change waits", async () => {
   await open(`#/package/${ID}/explainer`);
   await finishPart(page);
   await page.waitForSelector("iframe.toy-frame");
-  assert.match(await cardOf(visitor), /Explainer done/, "new work is stored");
+  assert.match(await cardOf(visitor), /1 of 5 parts done/, "new work is stored");
   await close();
 });
 
@@ -102,7 +119,7 @@ test("if nothing can be deleted, Primer says so and goes on storing", async () =
   await page.evaluate((id) => (location.hash = `#/package/${id}/explainer`), ID);
   await finishPart(page);
   await page.waitForSelector("iframe.toy-frame");
-  assert.match(await cardOf(visitor), /Explainer done/);
+  assert.match(await cardOf(visitor), /1 of 5 parts done/);
   await close();
 });
 
@@ -144,7 +161,7 @@ test("progress that cannot be read is not replaced", async () => {
   await finishPart(page);
   await page.waitForTimeout(500);
   await reload();
-  assert.match(await cardOf(visitor), /Explainer done/);
+  assert.match(await cardOf(visitor), /1 of 5 parts done/);
   await close();
 });
 
@@ -371,7 +388,7 @@ test("without space, Primer still opens after a new version", { skip: ENGINE !==
     await open();
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => null));
     const [index, list] = ["library.json", "site.json"].map((name) => join(site, name));
-    writeFileSync(index, readFileSync(index, "utf8").replaceAll("The concentration index", "A new title"));
+    writeFileSync(index, readFileSync(index, "utf8").replaceAll(TITLE, "A new title"));
     const files = JSON.parse(readFileSync(list, "utf8"));
     files["library.json"] = createHash("sha256").update(readFileSync(index)).digest("hex");
     writeFileSync(list, JSON.stringify(files));

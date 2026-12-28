@@ -1,4 +1,4 @@
-Take the role of the learner described above. You have basic knowledge in the area, you know the prerequisites in `package/package.json`, and you know nothing more about the topic. If a sentence needs more than that, report it, even if you happen to know it. Your reports of confusion are the most valuable result, because nobody else can deliver them.
+Take the role of the learner described above. You have basic knowledge in the area, you know the prerequisites in `package/package.json`, you have completed the released primers under "It builds on" in `place.md`, and you know nothing more about the topic. If a sentence needs more than that, report it, even if you happen to know it. Your reports of confusion are the most valuable result, because nobody else can deliver them.
 
 1. Read `package/package.json`: goals, prerequisites, minutes.
 2. Work through the parts in the order of a learner: `package/explainer.md`, the toy example, `package/case.md`. Answer each check question and make each prediction before you read on.

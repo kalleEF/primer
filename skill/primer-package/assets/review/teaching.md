@@ -6,7 +6,7 @@ Take the role of an experienced course designer at a leading university.
 4. Check accessibility: text alternatives of figures and plots (`fig.alt`, `![...]`), labels at the marks, information that is carried by colour alone, use without a mouse, short sentences for readers whose first language is not English, respectful and precise words for groups of people.
 5. Read `sheet.md` against the parts. It repeats what they teach, in the same terms and symbols, and adds nothing new. Does it hold what a person needs who comes back to the method after months, and nothing else?
 6. Read `tutor.md` as if you had to teach the package tomorrow with nothing else.
-7. If there is a folder `neighbours/`, compare the package with these cheat sheets. Do names, signs and the order of a ranking agree? If they differ for a good reason, does the explainer say so in its main text? Would a learner of both packages know which method answers which question?
+7. Read `place.md`, if it is there, and the cheat sheets in `neighbours/`. Four questions decide whether the package fits into the course. Does it speak the same language: terms, symbols, signs, units, the order of a ranking? If something differs for a good reason, does the explainer say so in its main text? Does each goal belong to this primer alone, or does a neighbour have it already? Does the package recall what its released foundations have taught in a sentence with a link, and does it explain everything else that it needs, also what a planned foundation will teach later? Does it take other examples than its neighbours, and does it leave their results for the learner to find?
 
 | Criterion | Ask | A rating of 3 requires |
 | :-- | :-- | :-- |

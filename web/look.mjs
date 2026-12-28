@@ -10,6 +10,10 @@ import { chromium } from "playwright";
 const [address, checksum] = process.argv.slice(2);
 if (!address) throw new Error("Which address? node look.mjs ADDRESS [CHECKSUM]");
 
+/** Opens every primer. A new visitor would find some of them locked, because they build on others. */
+const SETTINGS = "#/settings";
+const OPEN_ALL = "#open-all";
+
 /** A practice that needs several R packages, and what one of its steps has to print. */
 const PRACTICE = "#/package/concentration-index/practice";
 const STEP = '[data-step="index"]';
@@ -34,6 +38,8 @@ while (checksum && (await published()) !== checksum) {
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
+  await page.goto(new URL(SETTINGS, address).href);
+  await page.locator(OPEN_ALL).check({ timeout: 60_000 });
   await page.goto(new URL(PRACTICE, address).href);
   await page.locator(`${STEP} [data-action="run"]`).click({ timeout: 60_000 });
   const output = page.locator(`${STEP} .output`);

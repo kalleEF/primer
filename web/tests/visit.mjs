@@ -32,13 +32,16 @@ export async function endBrowser() {
   browser = null;
 }
 
+/** Somebody who has opened all primers, so that a test can look into each one. */
+const EXPERIENCED = { open_all: true };
+
 /**
- * A visitor with a browser of their own, without any traces of earlier visits.
+ * A visitor with a browser of their own, without any traces of earlier visits except for the settings.
  *
  * @param {string} [device]
- * @param {{ site?: string }} [options]
+ * @param {{ site?: string, settings?: object | null }} [options] `settings: null` stands for a new visitor.
  */
-export async function visit(device = "computer", { site = SITE } = {}) {
+export async function visit(device = "computer", { site = SITE, settings = EXPERIENCED } = {}) {
   browser ??= await playwright[/** @type {"chromium"} */ (ENGINE)].launch(
     process.env.PRIMER_CHROME
       ? { executablePath: process.env.PRIMER_CHROME, args: ["--no-sandbox"] }
@@ -63,6 +66,11 @@ export async function visit(device = "computer", { site = SITE } = {}) {
   });
   const page = await context.newPage();
   page.setDefaultTimeout(20_000);
+  if (settings) {
+    // This page has no script, so Primer starts later and finds the file as if it had written it
+    await page.goto(`${address}impressum.html`);
+    await page.evaluate(store, ["settings.json", JSON.stringify(settings)]);
+  }
 
   /** Opens a page of Primer, such as `#/sheets`. @param {string} [hash] */
   const open = async (hash = "") => {
@@ -85,6 +93,24 @@ export async function visit(device = "computer", { site = SITE } = {}) {
     assert.deepEqual(faults, []);
   };
   return { page, context, server, address, faults, open, reload, close, end };
+}
+
+/** Writes a file into the storage of Primer. Runs in the page. @param {string[]} file */
+function store([name, text]) {
+  return new Promise((done, fail) => {
+    const request = indexedDB.open("primer", 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("files");
+    request.onerror = () => fail(request.error);
+    request.onsuccess = () => {
+      const transaction = request.result.transaction("files", "readwrite");
+      transaction.objectStore("files").put(new TextEncoder().encode(text), name);
+      transaction.onerror = () => fail(transaction.error);
+      transaction.oncomplete = () => {
+        request.result.close();
+        done(null);
+      };
+    };
+  });
 }
 
 /**

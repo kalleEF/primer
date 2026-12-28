@@ -9,5 +9,5 @@ The learner has these wishes for every package. A wish that is not met is a find
 - **Everything a paper needs.** In the practice, the learner calculates the estimate, its interval and, if the method is used for comparisons, the interval of a difference. No finished standard error is handed out.
 - **Independent work.** At least one task of the practice has no template.
 - **Data from Germany or Europe**, where open data exist. Otherwise the practice says why the data come from elsewhere.
-- **One curriculum.** The package fits the released packages of its area: the same names, the same order of a ranking, and an explanation of how the methods are related.
+- **One course.** The package fits its place in the skill tree. It uses the same terms, signs and order of a ranking as its neighbours and explains how the methods are related. It recalls in a sentence with a link what its released foundations teach, and it brings examples of its own.
 - **R for learning.** Flat scripts with data.table that run from top to bottom, with comments that explain every step.

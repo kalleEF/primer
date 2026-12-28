@@ -1,13 +1,15 @@
 # Primer
 
-Primer teaches one scientific concept at a time. Claude, an AI model, writes a learning package and checks every statement against its source. Three independent reviewers, which are AI agents as well, then judge the package for errors, method and teaching. Mistakes are still possible, so each package names its sources and what remains uncertain. You work through it in two sessions:
+Primer teaches one scientific concept at a time, and orders the concepts in a skill tree that grows with your wishes. Claude, an AI model, writes a learning package and checks every statement against its source. Three independent reviewers, which are AI agents as well, then judge the package for errors, method and teaching. Mistakes are still possible, so each package names its sources and what remains uncertain. You work through it in two sessions:
 
 1. **About an hour and a half:** an explainer, an interactive toy example with an R script, a real-world example from published research or policy, and a quiz.
 2. **About an hour, on another day:** a practice in R with real open data, with worked steps, tasks that Primer checks, and a script for your own data.
 
+**The skill tree** has areas such as social epidemiology, and sections that answer one question, such as "How large is an inequality in health, and has it grown?". In each section, primers build on each other, from simple topics to advanced methods. You complete a primer with 75 per cent in its quiz and with its practice. This opens the primers that build on it, and its entry on the cheat sheet of the section: formula, R lines, typical mistakes and sentences for a paper on one page. Planned primers appear in grey and lock nothing. If you know the foundations already, the settings open everything.
+
 Every package is written for somebody with basic knowledge in the area. If you know a topic, choose at the start what you want: everything, the quiz first, only the practice, or your own selection. Notes at the start of some sections say who can skip them.
 
-If a passage seems wrong or unclear, mark it. Primer collects your remarks, so that you can pass them on: from the web app to this project on GitHub, from the program to Claude. A primer that you complete, with 75 per cent in the quiz and the finished practice, opens its section on the cheat sheet of its area: formula, R lines, typical mistakes and sentences for a paper on one page.
+If a passage seems wrong or unclear, mark it. Primer collects your remarks, so that you can pass them on: from the web app to this project on GitHub, from the program to Claude.
 
 ![The explainer of the first package with its evidence margin](docs/pictures/explainer.png)
 
@@ -18,7 +20,7 @@ If a passage seems wrong or unclear, mark it. Primer collects your remarks, so t
 | | [Web app](https://kalleef.github.io/primer/) | Program for Windows |
 | :-- | :-- | :-- |
 | Where | In the browser of a computer, tablet or phone, without an account | On a Windows PC, after [installing it](#install-the-program) |
-| Primers, quiz, refresher, cheat sheets, roadmap, remarks | Yes | Yes |
+| Skill tree, primers, quiz, refresher, cheat sheets, remarks | Yes | Yes |
 | **Tutor for your questions** | **No** | **Yes, with Claude Code and your Claude plan** |
 | Quiz answers in your own words | You compare them with the criteria | The tutor marks them, or you compare them yourself |
 | R practice | R runs inside the page. There is nothing to install. | Your own R |
@@ -79,9 +81,9 @@ The tutor can search the web and read web pages. It has no tools to change files
 
 This part is for whoever maintains a library: the author of this one, or you with a copy of this repository, whose address you enter in the settings of the program. Visitors of the web app are welcome to report errors and wishes as an [issue](https://github.com/kalleEF/primer/issues).
 
-Ask Claude: "Create a Primer package on …". The skill `primer-package` guides the work, from a short intake to the release. To correct one, paste the remarks that the program has collected. The finished package arrives in this repository. The program fetches it at its next start, and the web app offers it after a few minutes. The roadmap lists the planned topics by area and has ready-made requests.
+Tell Claude what you want to learn: a question, a method or an article. The first page of Primer has a field for such a wish and turns it into a message. The skill `primer-package` looks for its place in the skill tree, names the foundations that are still missing, and proposes the new primers before anything is written. Then it prepares one after the other, from a short intake to the release. To correct one, paste the remarks that the program has collected. The finished package arrives in this repository. The program fetches it at its next start, and the web app offers it after a few minutes.
 
-**Packages in preparation.** A package opens when all important sources have been read and the independent review is passed. If Claude cannot reach a text, the library of the program names it. Send it to Claude, for example as a PDF, and Claude completes the package.
+**Packages in preparation.** A package opens when all important sources have been read and the independent review is passed. If Claude cannot reach a text, the first page of the program names it. Send it to Claude, for example as a PDF, and Claude completes the package.
 
 **Texts of sources stay private.** This repository is public. It holds finished packages, written in own words, and never the text of a source. A PDF that you send to Claude is read for the checks only.
 
@@ -89,7 +91,7 @@ Ask Claude: "Create a Primer package on …". The skill `primer-package` guides 
 
 | Folder | Content |
 | :-- | :-- |
-| `packages` | Learning packages, each sealed with checksums after its release, and `areas.json` with the roadmap |
+| `packages` | Learning packages, each sealed with checksums after its release, `tree.json` with the skill tree, and `terms.json` with the terms that all primers share |
 | `app` | The program, and what it shares with the web app: rules in `crates/primer-core`, commands in `crates/primer-commands`, interface in `ui` |
 | `web` | What only the web app needs, the script that builds its site, and tests in real browsers |
 | `skill` | The skill for Claude with its instructions, templates and checking scripts |

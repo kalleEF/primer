@@ -1,13 +1,13 @@
 # Primer: concept note
 
-Status: 27 December 2026. This note explains what Primer is for, how it should help the learner, and which rules keep its content trustworthy. The technical specification in `spec.md` builds on it.
+Status: 28 December 2026. This note explains what Primer is for, how it should help the learner, and which rules keep its content trustworthy. The technical specification in `spec.md` builds on it.
 
 ## 1. Purpose
 
 Primer helps a researcher learn new scientific concepts and refresh old ones. It has three components:
 
 1. **A skill** that Claude follows to turn a concept into a learning package. It works from textbooks, methods papers, teaching material and policy documents, it checks every statement against its source, and it has every package judged by three independent reviewers. Author and reviewers are AI agents, and every primer says so.
-2. **A learning package**: a small, sealed folder with an explainer, a toy example, a real-world example, a quiz and an R practice with real data.
+2. **Learning packages**, called primers: small, sealed folders with an explainer, a toy example, a real-world example, a quiz and an R practice with real data. They stand in a **skill tree** that grows with the wishes of the learner.
 3. **An application**, written in Rust, that presents the released packages, runs the R practice, records progress and collects what has been learned on cheat sheets. It comes in two forms with the same rules and the same interface: a **program for Windows**, which also offers a tutor who knows the package on screen, and a public **web app** for the browser of a computer, tablet or phone, which has no tutor.
 
 The measure of success is the learner's progress. After the first session with a package, the learner can do what its learning goals say, in their own words and with numbers. After the second session, they can do it with data in R. A few months later, a short refresher shows what has stayed and what needs another look.
@@ -28,8 +28,10 @@ Each part of a package has one job. The table links the job to published evidenc
 
 | Design decision | Why it should help | Evidence |
 | :-- | :-- | :-- |
+| Primers build on each other, and one opens when its foundations are completed | A new idea needs what it rests on | In a meta-analysis of 108 controlled evaluations, programmes in which students master one unit before the next raised examination results. Versions at the students' own pace often lowered the completion rates in college classes [32]. The relation between earlier knowledge and learning gains varies widely between studies [33]. So a line in the tree stands only where the text needs it, quiz and practice are enough for a completion, and a setting opens everything. |
+| Each explainer says early why its topic matters, with a case from the real world | A reason to learn comes before the effort | The evidence is mixed. In laboratory studies with a technique of mental arithmetic, being told about its use harmed learners with little confidence, unless they could also think of examples of their own [34]. Pupils who wrote about the relevance of their science lessons for their own lives gained interest and better grades if they had expected little success [35]. Primers therefore begin with a decision by the learner and end with the learner's own data. |
 | Every package ends in a quiz, and refreshers start with recall | Retrieving knowledge strengthens it | Practice tests improved learning more than restudying in a meta-analysis [1]. After two days and one week, tested students remembered more than students who had restudied [2]. |
-| The library shows when a concept was last studied and offers a refresher on demand | Returning to material after a pause supports retention | Practice testing and distributed practice are the two techniques rated as highly useful in a review of ten learning techniques [3]. The best gap grows with the time over which knowledge should last [4]. |
+| The first page shows when a concept was last studied and suggests a refresher | Returning to material after a pause supports retention | Practice testing and distributed practice are the two techniques rated as highly useful in a review of ten learning techniques [3]. The best gap grows with the time over which knowledge should last [4]. |
 | Each answer gets an explanation that names the reason and points to the section | Informative feedback supports learning | A meta-analysis found a medium average effect of feedback (d = 0.48), with large variation that depends on how much information the feedback carries [5]. |
 | The learner rates their confidence before seeing the result | Shows where certainty and knowledge diverge | Errors made with high confidence were the most likely to be corrected after feedback [6]. Feedback also doubled the retention of correct answers given with low confidence [7]. |
 | Explanations contain a worked example with real steps | Worked examples support the first phase of skill acquisition | Review and theory of example-based learning [8]. |
@@ -43,27 +45,42 @@ Two limits deserve attention. Many of these studies worked with pupils or studen
 
 ## 4. The learning package
 
-A package covers one concept and takes two sessions. The target is 60 minutes for the first four parts and 30 minutes for the R practice on another day. More is accepted if every part serves a goal. The first seven packages take 83 to 99 and 60 to 75 minutes, estimated from the length of the texts and the number of questions and steps. Three to five learning goals define the scope. Whatever goes beyond them becomes a suggested follow-up topic.
+A package covers one concept and takes two sessions. The target is 60 minutes for the first four parts and 30 minutes for the R practice on another day. More is accepted if every part serves a goal. The first seven packages take 87 to 106 and 60 to 75 minutes, estimated from the length of the texts and the number of questions and steps. Three to five learning goals define the scope. Whatever goes beyond them becomes a suggested follow-up topic.
 
 | Part | Job | Content | Time |
 | :-- | :-- | :-- | :-- |
-| Explainer | Build a correct mental model | Intuition, definition, worked example by hand, interpretation, typical mistakes, points of disagreement. Formal derivations sit in sections that open on request. | 27 to 35 min |
+| Explainer | Build a correct mental model | Why the topic matters, intuition, definition, worked example by hand, interpretation, typical mistakes, points of disagreement. Formal derivations sit in sections that open on request. | 31 to 43 min |
 | Toy example | Let the learner experiment | An interactive figure with a few controls, three to four guided experiments in the order predict, try, explain, two or three challenges for free exploration, and a fully commented R script (data.table, top to bottom) that reproduces the same numbers. | 20 min |
 | Real-world example | Show how the concept works in practice | A published study or policy document: the question, the data, the published numbers, how to read them, what they support and what they leave open. The learner calculates and judges part of it. | 15 to 22 min |
-| Quiz | Test progress | Multiple choice, calculations, explanations in the learner's own words, and a confidence rating for each answer. Ten to twelve questions at first, five or six more reserved for refreshers. | 20 to 23 min |
+| Quiz | Test progress | Multiple choice, calculations, explanations in the learner's own words, and a confidence rating for each answer. Ten to twelve questions at first, five or six more reserved for refreshers. | 20 to 25 min |
 | R practice | Bring the concept into the learner's work | Real open data, if possible from Germany or Europe, from the raw table to an interpreted result: worked steps, the interval of each main result, tasks that the application checks, at least one of them without a template, and the complete analysis as a script for the learner's own data. | 60 to 75 min, second session |
 
 The practice runs in the R installation of the learner's computer. In the web app, R itself runs inside the page, so nothing has to be installed. The practice is an R Markdown document, so it also opens in RStudio.
 
 **Choice.** Before the first part, the learner decides what to work through: the full primer, the quiz first and then only the sections behind the mistakes, only the quiz, only the practice, or a selection of parts. Quiz and practice are therefore understandable without the other parts. Every part stays open, whatever the choice.
 
-Each package also carries its sources, a list of all checked statements, a verification record, the record of the independent review, a briefing for the tutor, and a section for the cheat sheet of its area.
+Each package also carries its sources, a list of all checked statements, a verification record, the record of the independent review, a briefing for the tutor, and an entry for the cheat sheet of its section.
 
-### 4.1 Areas, roadmap and cheat sheets
+### 4.1 The skill tree
 
-Concepts belong together: fixed effects regression, multilevel models and splines are neighbours in regression modelling. The packages of an area use the same names, signs and orders, and each explainer says how its method is related to those that are already there. Primer therefore orders all topics by area and shows them as a **roadmap**, with the topics that come next in an agreed order. Each area has a few core topics. Together they let the learner choose between the methods of the area.
+Concepts build on each other. The slope index of inequality makes sense to somebody who knows why a gap can shrink in points and grow as a ratio, and its decomposition makes sense after the index. Primer therefore orders all primers in a tree with three levels:
 
-Each area has one **cheat sheet**, a page for looking things up during an analysis or while writing. It grows with the learner. A primer is completed with at least 75 per cent of the points in its quiz and with a finished R practice. It then opens its section: the question that the method answers, what it needs and gives, the formula, a few lines of R, how to read the result, typical mistakes, sentences for a methods section, and references. When the core of an area is complete, a table of all its methods opens as well: which method for which question.
+- An **area** is a field with its own way of asking, such as social epidemiology or causal inference.
+- A **section** holds primers that answer one question together, such as "How large is an inequality in health, and has it grown?"
+- A **primer** teaches one idea. It names the primers on which it builds. Simple topics are primers like all others and form the lower steps.
+
+A primer is completed with at least 75 per cent of the points in its quiz and with a finished R practice. It then opens the primers that build on it. A primer that is only planned keeps nobody out, a started one stays open, and whoever knows the foundations already can open everything in the settings. The tree is the first page of the application: next steps for the learner, then all areas and sections with the progress, and planned primers in grey.
+
+**The tree grows from wishes.** The learner names a question, a method or an article. Claude looks for its place, cuts it to the size of a primer, goes down to the foundations that are still missing, and proposes the result before anything is written. Over many wishes, the tree has to remain one course. Four measures serve this aim:
+
+1. Every idea has one home, where it is explained in full. Other primers recall it in a sentence and link to it.
+2. A list of shared terms fixes names, symbols, signs and conventions for all primers. A script finds circles, detours, dead links and methods that are mentioned without a link.
+3. Author and reviewers receive the surroundings of each new primer: goals, examples, data and terms of its neighbours.
+4. An independent agent reads the primers of a section one after the other, as soon as there are three, and looks for contradictions, repetitions and gaps that nobody sees in a single package.
+
+### 4.2 Cheat sheets
+
+Each section of the tree has one **cheat sheet**, a page for looking things up during an analysis or while writing. It grows with the learner. A completed primer opens its entry: the question that the method answers, what it needs and gives, the formula, a few lines of R, how to read the result, typical mistakes, sentences for a methods section, and references. From the second entry on, a table compares the completed methods: which method for which question.
 
 The sheet comes last on purpose. Before the quiz, a summary would invite reading in place of remembering. Afterwards it saves the way back into the primer. Its content is a shortened form of what the primer has explained, contains no new statement, and passes the same checks and the same review.
 
@@ -123,13 +140,13 @@ Eight criteria were named by the learner for whom Primer is made: didactic quali
 
 ### 5.4 Release
 
-The application opens a package only after its release. Three conditions apply: no important text is missing, the review is passed for exactly this content, and the checksums stored in the seal fit the files. Until then, the library of the program lists the package as being in preparation. The web app contains released packages only.
+The application opens a package only after its release. Three conditions apply: no important text is missing, the review is passed for exactly this content, and the checksums stored in the seal fit the files. Until then, the program lists the package as being in preparation. The web app contains released packages only.
 
 The learner sees what matters for learning: which packages are ready, which text is still needed, and what remains uncertain about the content. While a new version is being prepared, the released one stays available. Ratings and objections belong to the work of the author and stay out of the application.
 
 ### 5.5 Sources behind a paywall
 
-A package cannot do without some sources, such as the original paper of a method that it teaches. If such a text is closed, the skill looks for a free version, then asks for the PDF, and the package stays closed until the text has been read. The library names the text, says what it is needed for, and offers a ready-made message for the request. Closed texts of minor importance are listed as further reading. In the real-world example, a statement may rest on an abstract and then carries a visible note.
+A package cannot do without some sources, such as the original paper of a method that it teaches. If such a text is closed, the skill looks for a free version, then asks for the PDF, and the package stays closed until the text has been read. The program names the text, says what it is needed for, and offers a ready-made message for the request. Closed texts of minor importance are listed as further reading. In the real-world example, a statement may rest on an abstract and then carries a visible note.
 
 ### 5.6 What is public
 
@@ -137,7 +154,7 @@ The repository is public. It holds finished packages in own words, together with
 
 ## 6. The tutor
 
-The tutor works only in the downloaded program. It is Claude, reached through Claude Code on the learner's PC. It receives the package as its teaching material and has no tools that write files, so the content stays as verified. In the R practice, it sees the code and output of a step when the learner asks about it. The step for the learner's own data stays on the computer.
+The tutor works only in the downloaded program. It is Claude, reached through Claude Code on the learner's PC. It receives the package and its place in the skill tree as teaching material and has no tools that write files, so the content stays as verified. In the R practice, it sees the code and output of a step when the learner asks about it. The step for the learner's own data stays on the computer.
 
 **Teaching style.** When the learner does not understand something, the tutor gives a short, plain explanation with an example and then asks one question to check whether it helped. For quiz questions that are still open, it offers hints of increasing strength and leaves the answer to the learner.
 
@@ -153,11 +170,11 @@ The tutor works only in the downloaded program. It is Claude, reached through Cl
 
 ## 7. From request to refresher
 
-1. The learner names a concept in Claude and answers a short intake: goals and preferred example.
-2. Claude searches, proposes the scope, asks for closed sources if needed, writes the parts and verifies them.
+1. The learner names a wish, in Claude or in the application. Claude proposes its place in the skill tree and the primers that have to come before it, and the learner decides.
+2. For each new primer, from the bottom up, the learner answers a short intake: goals and preferred example. Claude searches, asks for closed sources if needed, writes the parts and verifies them.
 3. Three independent AI reviewers judge the package. Claude solves their objections until all three approve, and then releases and seals the package.
 4. The package goes to the GitHub repository `kalleEF/primer`. The program fetches it when it starts, and a workflow puts it into the web app.
-5. The learner chooses what to work through, asks the tutor in the program, and takes the quiz. The R practice follows in a second session. Whoever passes both opens the section on the cheat sheet. Remarks on passages go back to Claude.
+5. The learner chooses what to work through, asks the tutor in the program, and takes the quiz. The R practice follows in a second session. Whoever passes both opens the entry on the cheat sheet and the next primers of the tree. Remarks on passages go back to Claude.
 6. Later, a refresher of about ten minutes starts with free recall, continues with five questions chosen from earlier weak points and unused questions, and names the sections to read again.
 
 ## 8. Principles for the application
@@ -181,6 +198,8 @@ The tutor works only in the downloaded program. It is Claude, reached through Cl
 | Code in the practice harms the computer or its files | Rules for code that two validators check, functions that are blocked while the code runs, a separate working folder, R runs only on request |
 | The learner relies on the tutor and thinks less | Hints before solutions, check questions, refreshers that start without help |
 | Packages grow too large | Three to five learning goals, word limits, follow-up list, an estimate of the minutes from the content |
+| The tree grows into a heap of texts that contradict or repeat each other | One home for each idea, shared terms, a script for structure and links, neighbours in every review, an independent reading of each section |
+| Locked primers discourage | Only direct foundations count, planned ones lock nothing, quiz and practice alone are enough, and a setting opens everything |
 | Author and reviewers are the same language model and share blind spots | Statements are compared with their sources, numbers are calculated by several routes, and the learner reports what the reviews have missed |
 | Claude Code changes its interface | The connection sits in one small module with its own tests, and all other parts work without it |
 | R or its packages are missing | The program says what is missing, installs packages from CRAN on request, and all other parts work without R. The web app brings R and all packages of the practices along. |
@@ -197,7 +216,7 @@ Sources are checked for retractions and corrections whenever a package is create
 
 ## References
 
-References 1 to 16, 19, 20, 23 to 27 and 29 to 31 were confirmed in Crossref on 24 and 25 December 2026. None is marked as retracted. The statements above rest on the abstracts, except for reference 14, which was read in the relevant sections. The pages of the universities (17, 18, 21, 22, 28) were read on 24 December 2026.
+References 1 to 16, 19, 20, 23 to 27 and 29 to 31 were confirmed in Crossref on 24 and 25 December 2026, and references 32 to 35 on 28 December. None is marked as retracted. The statements above rest on the abstracts, except for reference 14, which was read in the relevant sections. The pages of the universities (17, 18, 21, 22, 28) were read on 24 December 2026.
 
 1. Adesope OO, Trevisan DA, Sundararajan N. Rethinking the use of tests: a meta-analysis of practice testing. *Review of Educational Research* 2017;87(3):659–701. doi:10.3102/0034654316689306 (a correction was published in 2017, doi:10.3102/0034654317700823)
 2. Roediger HL, Karpicke JD. Test-enhanced learning. *Psychological Science* 2006;17(3):249–255. doi:10.1111/j.1467-9280.2006.01693.x
@@ -230,3 +249,7 @@ References 1 to 16, 19, 20, 23 to 27 and 29 to 31 were confirmed in Crossref on 
 29. Wilson G, Bryan J, Cranston K, Kitzes J, Nederbragt L, Teal TK. Good enough practices in scientific computing. *PLOS Computational Biology* 2017;13(6):e1005510. doi:10.1371/journal.pcbi.1005510
 30. Sandve GK, Nekrutenko A, Taylor J, Hovig E. Ten simple rules for reproducible computational research. *PLOS Computational Biology* 2013;9(10):e1003285. doi:10.1371/journal.pcbi.1003285
 31. Hernán MA. The C-word: scientific euphemisms do not improve causal inference from observational data. *American Journal of Public Health* 2018;108(5):616–619. doi:10.2105/AJPH.2018.304337
+32. Kulik CLC, Kulik JA, Bangert-Drowns RL. Effectiveness of mastery learning programs: a meta-analysis. *Review of Educational Research* 1990;60(2):265–299. doi:10.3102/00346543060002265
+33. Simonsmeier BA, Flaig M, Deiglmayr A, Schalk L, Schneider M. Domain-specific prior knowledge and learning: a meta-analysis. *Educational Psychologist* 2022;57(1):31–54. doi:10.1080/00461520.2021.1939700
+34. Canning EA, Harackiewicz JM. Teach it, don't preach it: the differential effects of directly-communicated and self-generated utility-value information. *Motivation Science* 2015;1(1):47–71. doi:10.1037/mot0000015
+35. Hulleman CS, Harackiewicz JM. Promoting interest and performance in high school science classes. *Science* 2009;326(5958):1410–1412. doi:10.1126/science.1177067

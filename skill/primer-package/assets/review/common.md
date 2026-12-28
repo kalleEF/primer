@@ -16,7 +16,8 @@ The yardstick is the best teaching that you know from a leading research univers
 | `quiz.md`, `quiz-key.md` | The quiz without and with answers. Options have numbers in both. |
 | `results/` | Pictures of the toy example, plots and printed output of the practice, if the author has added them |
 | `sources/` | Texts that the author has collected, if there are any |
-| `neighbours/` | Cheat sheets of the released packages in the same area, if there are any |
+| `place.md` | Where the primer stands in the skill tree: what it builds on, what builds on it, what stands beside it, the terms and conventions that all of them share |
+| `neighbours/` | Cheat sheets of the released primers among them, if there are any |
 | `report.json` | Your report. All fields are prepared; replace every `null` and every `TODO`. |
 
 Work with these files, and open no web page with any tool. Such a request stops you until the learner has answered it, and the learner wants to be left alone while you work. Only the reviewer "method" uses a web search.
@@ -33,7 +34,8 @@ An app presents these files, as a program for Windows and as a web app for brows
 - The practice runs in the learner's own R or, in the web app, in an R inside the page. The text after a worked step opens only when the step has run. A task compares the results with `tasks.json`, shows the feedback for typical errors, opens hints on request and a solution after the first attempt, and gives the explanation in the end.
 - In the program, a tutor with the knowledge of `tutor.md` answers questions at any time. The web app has no tutor, so the package has to be understandable without help.
 - On a phone, texts and figures are 360 to 400 pixels wide, and a finger takes the place of the mouse.
-- `sheet.md` is the section of the package on the cheat sheet of its area. It opens when the learner has reached 75 per cent in the quiz and has finished the practice, and it is meant for looking things up months later. The app shows its ten fields one below the other, with the R lines and the model text ready to copy. "Question", "You need" and "You get" also stand in a table that compares all methods of the area.
+- `sheet.md` is the entry of the package on the cheat sheet of its section. It opens when the learner has reached 75 per cent in the quiz and has finished the practice, and it is meant for looking things up months later. The app shows its ten fields one below the other, with the R lines and the model text ready to copy. "Question", "You need" and "You get" also stand in a table that compares the methods of the section.
+- The primer is one step in a tree. It opens when the learner has completed the released primers on which it builds (`place.md`). What these teach is known, though perhaps some weeks old. A foundation that is only planned has taught the learner nothing yet.
 - `open_points` in `package.json` tell the learner what stays uncertain.
 
 ## How to judge

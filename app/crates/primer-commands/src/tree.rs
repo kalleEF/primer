@@ -243,13 +243,10 @@ impl<'a> Overview<'a> {
             .collect()
     }
 
-    /// Finds a primer by its name.
+    /// Finds a primer by one of its titles.
     pub fn named(&self, title: &str) -> Option<TopicView> {
-        let title = title.to_lowercase();
-        self.tree
-            .positions()
-            .map(|place| self.topic(place.topic))
-            .find(|topic| topic.title.to_lowercase() == title)
+        let place = self.tree.named(title)?;
+        Some(self.topic(place.topic))
     }
 
     /// Place of a primer with its neighbours.
@@ -370,8 +367,8 @@ mod tests {
             let topic = |id: &str, builds_on: &[&str]| Topic {
                 id: id.to_owned(),
                 title: id.to_owned(),
-                why: String::new(),
                 builds_on: builds_on.iter().map(|&id| id.to_owned()).collect(),
+                ..Topic::default()
             };
             let section = |id: &str, primers: Vec<Topic>| Section {
                 id: id.to_owned(),

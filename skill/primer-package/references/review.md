@@ -10,7 +10,7 @@ The user has asked for these separate agents as a fixed part of every package. S
 | `teaching` | Judges the course design | didactic quality, teaching practice, coherence, accessibility, assessment, alignment, focus, transfer, self-regulation, tutoring |
 | `method` | Checks every statement, number and line of code | correctness, evidence, method rigour, code transparency, depth, responsibility |
 
-They judge every part, the section of the cheat sheet included: whether it can be understood in the middle of work, whether it agrees with the other parts, and whether its statements and R lines are right.
+They judge every part, the entry for the cheat sheet included: whether it can be understood in the middle of work, whether it agrees with the other parts, and whether its statements and R lines are right.
 
 The yardstick is the best teaching of a leading research university. A release needs a rating of at least 3 of 4 everywhere, 4 for correctness and evidence, no serious finding that is open, and the approval of all three. `docs/concept-note.md` in the repository explains where the criteria come from.
 
@@ -22,7 +22,7 @@ The yardstick is the best teaching of a leading research university. A release n
    python review_brief.py FOLDER WORK/review --texts WORK/texts --results WORK/results --wishes WORK/wishes.md
    ```
 
-   `--texts` gives the method reviewer the texts of the sources, `--results` gives everybody the pictures and the printed output of your checks, and `--wishes` tells them what the learner has asked for in this package. The standing wishes for all packages are always part of the brief. If the draft lies outside the folder with the packages, add `--packages` with that folder, so that the reviewers receive the cheat sheets of the neighbours. The work folder of the review therefore contains texts of others and stays outside the repository.
+   `--texts` gives the method reviewer the texts of the sources, `--results` gives everybody the pictures and the printed output of your checks, and `--wishes` tells them what the learner has asked for in this package. The standing wishes for all packages are always part of the brief. They also learn where the primer stands in the skill tree, with the goals, terms and cheat sheets of its neighbours, so tree and terms have to be in order before the review begins. If the draft lies outside the folder with the packages, add `--packages` with that folder. The work folder of the review therefore contains texts of others and stays outside the repository.
 
    While important texts are missing, the script prepares only the reviewers `learner` and `teaching`. Such an early round saves time later. The method reviewer starts when all texts have been read, and the others look again.
 
@@ -53,6 +53,10 @@ The yardstick is the best teaching of a leading research university. A release n
 Minor findings may stay open. Solve them together with other changes, or leave them with a reason, since every change needs another look, and each look finds new small points. After three approvals, change the package again only if a finding could lead to a wrong result in the learner's own work or stops somebody who meets the topic for the first time. Keep the others for the next version.
 
 If a point is still disputed after the third round, describe both positions to the user in one sentence each and let them decide. Write their decision into `resolution`; a reviewer settles the finding in the next round.
+
+## The section as a whole
+
+Each reviewer sees one package and the cheat sheets around it. Contradictions between two explainers, the same example twice, or a method that everybody mentions and nobody explains only show when somebody reads the primers one after the other. `references/tree.md` says when a section is due for this. `scripts/section_brief.py` prepares the folder for one independent agent.
 
 ## Without separate agents
 

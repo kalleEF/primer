@@ -6,7 +6,6 @@ import json
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 from collections.abc import Callable
@@ -14,36 +13,21 @@ from contextlib import AbstractContextManager
 from pathlib import Path
 from unittest import mock
 
-ROOT = Path(__file__).resolve().parents[2]
-SKILL = ROOT / "skill" / "primer-package"
-EXAMPLE = ROOT / "fixtures" / "valid" / "arithmetic-mean"
-sys.path.insert(0, str(SKILL / "scripts"))
+from helpers import EXAMPLE, ROOT, SKILL, run  # isort: skip
 
-import areas  # noqa: E402
-import check_practice  # noqa: E402
-import check_refs  # noqa: E402
-import check_style  # noqa: E402
-import check_toy  # noqa: E402
-import collect_reviews  # noqa: E402
-import marking_test  # noqa: E402
-import new_package  # noqa: E402
-import primer_format  # noqa: E402
-import quiz_sheet  # noqa: E402
-import review_brief  # noqa: E402
-import review_report  # noqa: E402
-import seal_package  # noqa: E402
-import validate_package  # noqa: E402
-
-
-def run(script, *arguments: object) -> tuple[int, str]:
-    """Runs a script with arguments and returns its exit code and output."""
-    output = io.StringIO()
-    with (
-        mock.patch.object(sys, "argv", [script.__name__, *map(str, arguments)]),
-        contextlib.redirect_stdout(output),
-    ):
-        code = script.main()
-    return code, output.getvalue()
+import check_practice
+import check_refs
+import check_style
+import check_toy
+import collect_reviews
+import marking_test
+import new_package
+import primer_format
+import quiz_sheet
+import review_brief
+import review_report
+import seal_package
+import validate_package
 
 
 def accepted_calculations(practice: tuple[str, ...] = ()) -> AbstractContextManager:
@@ -54,12 +38,6 @@ def accepted_calculations(practice: tuple[str, ...] = ()) -> AbstractContextMana
     context.enter_context(toy)
     context.enter_context(script)
     return context
-
-
-def packages_file(folder: Path) -> Path:
-    """Place of the areas in a new folder for packages."""
-    folder.mkdir()
-    return folder / "areas.json"
 
 
 def source(**changes: object) -> dict:
@@ -774,17 +752,29 @@ class Review(unittest.TestCase):
 
     def test_every_reviewer_knows_the_standing_wishes_and_the_neighbours(self) -> None:
         packages = self.work.parent / "packages"
-        topics = [{"id": name} for name in ("arithmetic-mean", "median", "mode")]
-        primer_format.save_json(packages_file(packages), {"areas": [{"topics": topics}], "next": []})
         for name in ("median", "mode"):
             shutil.copytree(EXAMPLE, packages / name)
-        (packages / "mode" / "seal.json").unlink()  # in preparation, so it is no neighbour yet
-        self.start("--packages", packages)
+        (packages / "mode" / "seal.json").unlink()  # in preparation, so it has no cheat sheet yet
+        titles = {"median": "Arithmetic mean", "mode": "Mode", "arithmetic-mean": "The mean"}
+        manifest = primer_format.load_json(packages / "mode" / "package.json")
+        primer_format.save_json(packages / "mode" / "package.json", {**manifest, "title": "Mode"})
+        primers = [{"id": name, "title": titles[name], "why": "W", "builds_on": []} for name in titles]
+        section = {"id": "one", "title": "One", "question": "Q?", "primers": primers}
+        area = {"id": "area", "title": "Area", "description": "D", "sections": [section]}
+        primer_format.save_json(packages / "tree.json", {"next": [], "areas": [area]})
+        code, output = self.start("--packages", packages)
+        self.assertEqual(code, 1)
+        self.assertIn("terms.json has no term with its home in arithmetic-mean", output)
+        terms = [{"term": name, "meaning": "M", "home": name} for name in titles]
+        primer_format.save_json(packages / "terms.json", {"terms": terms, "conventions": []})
+        code, output = self.start("--packages", packages)
+        self.assertEqual(code, 0, output)
         for reviewer in primer_format.REVIEWERS:
             folder = self.work / "round-1" / reviewer
             brief = (folder / "brief.md").read_text(encoding="utf-8")
             self.assertIn("**One level.**", brief)
             self.assertNotIn("{{", brief)
+            self.assertIn('Place of "The mean"', (folder / "place.md").read_text(encoding="utf-8"))
             self.assertEqual([path.name for path in (folder / "neighbours").iterdir()], ["median.md"])
 
     def test_empty_reports_are_refused(self) -> None:
@@ -1048,38 +1038,6 @@ class Marking(unittest.TestCase):
         for sample in samples:
             with self.subTest(sample["package"], question=sample["question"], note=sample["note"]):
                 marking_test.read_question(ROOT / "packages", sample)
-
-
-class Areas(unittest.TestCase):
-    """The roadmap of all topics."""
-
-    def setUp(self) -> None:
-        self.content = primer_format.load_json(ROOT / "packages" / "areas.json")
-
-    def test_the_repository_has_a_topic_for_every_package(self) -> None:
-        code, output = run(areas, ROOT / "packages")
-        self.assertEqual(code, 0, output)
-        self.assertIn("The concentration index (concentration-index): ready, core", output)
-        self.assertIn("      data: NHANES 2009-2010", output)
-
-    def test_mistakes_are_reported(self) -> None:
-        first = self.content["areas"][0]
-        first["topics"][1]["id"] = first["topics"][0]["id"]
-        first["topics"][2]["why"] = "x" * 201
-        self.content["next"][0] = "unknown-topic"
-        self.content["next"][1] = "concentration-index"
-        found = "\n".join(areas.problems(self.content, ["concentration-index", "new-package"]))
-        for text in [
-            "concentration-index stands there 2 times",
-            "why needs 1 to 200 characters",
-            "The package new-package belongs to no area",
-            "next names the unknown topic unknown-topic",
-            "next names concentration-index, which has a package",
-        ]:
-            with self.subTest(text):
-                self.assertIn(text, found)
-        del self.content["next"]
-        self.assertEqual(list(areas.problems(self.content, [])), ['the file lacks the field "next"'])
 
 
 class Documents(unittest.TestCase):
