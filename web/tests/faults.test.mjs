@@ -175,22 +175,22 @@ test("a browser that allows no storage still opens Primer", async () => {
 });
 
 test("a damaged file of R is found and fetched again", { skip: !practised }, async () => {
-  const { page, context, open, close } = await visit();
-  await context.clock.install();
+  const { page, context, open, reload, close } = await visit();
   await open(`#/package/${practised}/practice`);
   await page.waitForSelector("#load-r");
+  await page.click("#load-r");
+  await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
   await page.evaluate(async () => {
     const { base } = await (await fetch("r/files.json")).json();
     const { path } = base.find((/** @type {any} */ part) => part.path.endsWith("R.wasm"));
     const store = await caches.open("primer-r");
     await store.put(new URL(`r/${path}`, location.href), new Response("damaged"));
   });
-  // Below, the clock runs faster than the browser, so the worker of the site has to be there before
-  const answers = () => page.evaluate(() => navigator.serviceWorker.controller !== null);
-  await until(answers, "the worker answers the page");
-  await page.click("#load-r");
+  // From here on, the clock runs faster than the browser. This start needs no download, whose time would
+  // run out.
+  await context.clock.install();
+  await reload();
   await page.waitForSelector('#r-state :text("Starting R")');
-  // The time for the start begins a moment after these words
   const given = page.locator('#r-state .problem:has-text("R has not started")');
   await until(async () => {
     await context.clock.runFor("01:00");
