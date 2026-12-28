@@ -33,8 +33,8 @@ from practice_format import (
     safety_problems,
 )
 
-FORMAT_VERSION = 4
-SKILL_VERSION = "1.4.0"
+FORMAT_VERSION = 5
+SKILL_VERSION = "1.5.0"
 FILES = [
     "package.json",
     "explainer.md",
@@ -455,6 +455,10 @@ AUTOLINK = re.compile(r"<([A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*|[^\s<>@/]+@[^\s<
 COMMAND = re.compile(r"\\[A-Za-z]+(?:\{[^{}]*\})?")
 AMOUNT = re.compile(r"[0-9][0-9.,]*[ \n]+[^A-Za-z0-9]?[A-Za-z]{2,}")
 
+# Another primer and a section of its explainer: primer:g-computation#model
+PRIMER = re.compile(r"primer:([a-z0-9]+(?:-[a-z0-9]+)*)(?:#([a-z0-9]+(?:-[a-z0-9]+)*))?")
+LINK_RULE = "Links must start with https:// or name a primer, as in primer:g-computation"
+
 
 @dataclass
 class Document:
@@ -463,6 +467,7 @@ class Document:
     sections: dict[str, str] = field(default_factory=dict)
     claims: list[str] = field(default_factory=list)
     images: list[str] = field(default_factory=list)
+    primers: list[tuple[str, str | None]] = field(default_factory=list)  # links to other primers
     problems: list[tuple[str, str]] = field(default_factory=list)
     words_main: int = 0
     words_formal: int = 0
@@ -752,8 +757,10 @@ def read_text(
                 target = re.match(r"\(\s*<?([^\s)>]*)", source[position + 1 :])[1]
                 if start > 0 and source[start - 1] == "!":
                     check_image(target, source[start + 1 : position], document, allowed=images)
+                elif found := PRIMER.fullmatch(target):
+                    document.primers.append((found[1], found[2]))
                 elif not target.startswith("https://"):
-                    problem("link", f"Links must start with https://: {target[:80]}")
+                    problem("link", f"{LINK_RULE}: {target[:80]}")
         elif character == "{":
             if found := CLAIM_ANYWHERE.match(source, position):
                 problem(
@@ -773,7 +780,7 @@ def read_text(
         problem("raw-html", f"HTML is not allowed: {found[0][:60]}")
     for found in AUTOLINK.finditer(text):
         if not found[1].startswith("https://"):
-            problem("link", f"Links must start with https://: {found[1][:80]}")
+            problem("link", f"{LINK_RULE}: {found[1][:80]}")
     for found in HEADING.finditer(text):
         check_heading(len(found[1]), found[2], document, fragment)
 
@@ -1298,10 +1305,10 @@ def check_manifest(manifest: dict, report: Report) -> None:
     practice = manifest["minutes"]["practice"]
     minutes = [value for part, value in manifest["minutes"].items() if part != "practice"]
     report.require(
-        40 <= sum(minutes) <= 100 and all(part > 0 for part in minutes),
+        40 <= sum(minutes) <= 120 and all(part > 0 for part in minutes),
         "minutes",
         file,
-        f"The parts from the explainer to the quiz take {sum(minutes)} minutes; 40 to 100 are allowed.",
+        f"The parts from the explainer to the quiz take {sum(minutes)} minutes; 40 to 120 are allowed.",
     )
     report.require(
         15 <= practice <= 75,
@@ -1354,7 +1361,7 @@ def check_unfinished(package: Package, report: Report) -> None:
 
 def check_texts(package: Package, report: Report) -> None:
     for file, document, low, high in [
-        ("explainer.md", package.explainer, 900, 2300),
+        ("explainer.md", package.explainer, 900, 3000),
         ("case.md", package.case, 450, 1300),
     ]:
         for code, message in document.problems:
@@ -1369,12 +1376,26 @@ def check_texts(package: Package, report: Report) -> None:
             f"allowed are {low} to {high} and at most 900.",
         )
     report.require(
+        is_motivated(package.texts.get("explainer.md", "")),
+        "motivation",
+        "explainer.md",
+        'The first or second section needs the identifier "motivation". It says why the topic matters '
+        "and rests on at least one statement.",
+    )
+    report.require(
         package.explainer.skips >= 2,
         "skip",
         "explainer.md",
         f"Sections with a skip note: {package.explainer.skips}. At least two are needed, so that a "
         "learner who knows a part can pass it.",
     )
+
+
+def is_motivated(explainer: str) -> bool:
+    """Whether one of the first two sections says why the topic matters, and names a statement."""
+    sections = re.split(r"^## ", explainer, flags=re.MULTILINE)[1:3]
+    found = next((text for text in sections if "{#motivation}" in text.split("\n", 1)[0]), "")
+    return CLAIM_ANYWHERE.search(found) is not None
 
 
 def is_author(name: str) -> bool:

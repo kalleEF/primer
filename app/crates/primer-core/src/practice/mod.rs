@@ -23,7 +23,7 @@ pub use tasks::{Calculated, CheckResult, Judgement, judge};
 pub use workbook::{Attempt, Change, Workbook, has_blank, has_open_step};
 pub use worksheet::{Block, Step, StepKind, Worksheet, rewrite, sections};
 
-use crate::markdown::{Problem, Rendered, render_series};
+use crate::markdown::{Problem, Rendered, render_series, with_public_links};
 use crate::package::{DataFiles, IssueCode, Task, Tasks};
 use regex::Regex;
 use std::sync::LazyLock;
@@ -126,7 +126,7 @@ impl Practice {
 
     /// The document with the learner's code, ready for `RStudio`.
     pub fn document_of(&self, workbook: &Workbook) -> String {
-        rewrite(&self.source, &|label| {
+        rewrite(&with_public_links(&self.source), &|label| {
             let step = self.worksheet.step(label)?;
             let text = workbook.text(step);
             let complete = step.kind == StepKind::Task && !has_blank(text);

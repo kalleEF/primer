@@ -192,11 +192,11 @@ fn check_manifest(manifest: &Manifest, report: &mut Report) {
     let minutes = manifest.minutes;
     let each = [minutes.explainer, minutes.toy, minutes.case, minutes.quiz];
     report.require(
-        (40..=100).contains(&minutes.first_session()) && each.iter().all(|&part| part > 0),
+        (40..=120).contains(&minutes.first_session()) && each.iter().all(|&part| part > 0),
         IssueCode::Minutes,
         FILE,
         format!(
-            "The parts from the explainer to the quiz take {} minutes; 40 to 100 are allowed.",
+            "The parts from the explainer to the quiz take {} minutes; 40 to 120 are allowed.",
             minutes.first_session()
         ),
     );
@@ -312,8 +312,21 @@ fn check_texts(package: &Package, files: &FileMap, report: &mut Report) {
             ),
         );
     };
-    check("explainer.md", &explainer, (900, 2300), 900);
+    check("explainer.md", &explainer, (900, 3000), 900);
     check("case.md", &case, (450, 1300), 900);
+    // The part before the first heading comes first
+    let motivation = explainer
+        .html
+        .split("<h2 ")
+        .skip(1)
+        .take(2)
+        .find(|section| section.starts_with(r#"id="sec-motivation""#));
+    report.require(
+        motivation.is_some_and(|section| section.contains("data-claims=")),
+        IssueCode::Motivation,
+        "explainer.md",
+        "The first or second section needs the identifier \"motivation\". It says why the topic matters and rests on at least one statement.",
+    );
     report.require(
         explainer.skips >= 2,
         IssueCode::Skip,

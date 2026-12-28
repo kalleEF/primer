@@ -1,11 +1,12 @@
 //! Conversion of the package dialect of Markdown into safe HTML.
 //!
-//! The dialect adds four things to `CommonMark`: formulas, section identifiers, blocks such as
-//! `:::pitfall`, and supported passages such as `[text]{C3}`. Raw HTML never reaches the output.
-//! `docs/package-format.md` describes the rules.
+//! The dialect adds five things to `CommonMark`: formulas, section identifiers, blocks such as
+//! `:::pitfall`, supported passages such as `[text]{C3}`, and links to other primers such as
+//! `[text](primer:g-computation)`. Raw HTML never reaches the output. `docs/package-format.md`
+//! describes the rules.
 
 use crate::package::{IssueCode, Package};
-use pulldown_cmark::{CowStr, Event, HeadingLevel, Options, Parser, Tag, TagEnd, html};
+use pulldown_cmark::{CowStr, Event, HeadingLevel, LinkType, Options, Parser, Tag, TagEnd, html};
 use regex::Regex;
 use serde::Serialize;
 use std::fmt::Write as _;
@@ -31,6 +32,12 @@ static BRACES: LazyLock<Regex> = LazyLock::new(|| pattern(r"\{[^}\n]*\}"));
 static IMAGE: LazyLock<Regex> = LazyLock::new(|| pattern(r"!\[[^\]\n]*\]\([^)\n]*\)"));
 static LINK_TARGET: LazyLock<Regex> = LazyLock::new(|| pattern(r"\]\([^)\n]*\)"));
 static WORD: LazyLock<Regex> = LazyLock::new(|| pattern(r"[^\W_]+(?:[\u{2019}'\-.,][^\W_]+)*"));
+/// A primer and a section of its explainer: `primer:g-computation#model`.
+static PRIMER: LazyLock<Regex> = LazyLock::new(|| {
+    pattern(r"^primer:([a-z0-9]+(?:-[a-z0-9]+)*)(?:#([a-z0-9]+(?:-[a-z0-9]+)*))?$")
+});
+static LINK_TO_PRIMER: LazyLock<Regex> =
+    LazyLock::new(|| pattern(r"\]\((primer:[a-z0-9-]+(?:#[a-z0-9-]+)?)\)"));
 
 // Forms that readers of Markdown understand in different ways. The dialect leaves them out.
 static MARK_TYPO: LazyLock<Regex> = LazyLock::new(|| pattern(r"^\{[ \t]*\.?[cC][0-9][^{}\n]*\}"));
@@ -49,6 +56,9 @@ static AMOUNT: LazyLock<Regex> =
 fn pattern(source: &str) -> Regex {
     Regex::new(source).expect("the pattern is a constant and was tested")
 }
+
+/// Address of the web app. A text that leaves the application leads to other primers there.
+const WEB_APP: &str = "https://kalleef.github.io/primer/";
 
 /// A problem found while reading a text.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -311,6 +321,28 @@ pub fn wrong_marks(text: &str) -> Vec<&str> {
             whole.is_none_or(|found| found.as_str() != *mark)
         })
         .collect()
+}
+
+/// Address of a primer inside the application, for a target such as `primer:g-computation#model`.
+/// Without a section, it leads to the overview.
+fn primer_address(target: &str) -> Option<String> {
+    let found = PRIMER.captures(target)?;
+    let section = found.get(2).map(|section| section.as_str());
+    let place = section.map_or_else(String::new, |section| format!("/explainer/{section}"));
+    Some(format!("#/package/{}{place}", &found[1]))
+}
+
+/// Turns links to other primers into addresses of the web app, for a text that the learner opens in
+/// another program.
+pub fn with_public_links(source: &str) -> String {
+    LINK_TO_PRIMER
+        .replace_all(source, |found: &regex::Captures<'_>| {
+            primer_address(&found[1]).map_or_else(
+                || found[0].to_owned(),
+                |address| format!("]({WEB_APP}{address})"),
+            )
+        })
+        .into_owned()
 }
 
 /// Counts words the same way as the Python validator. Numbers, formulas and descriptions of images
@@ -953,12 +985,18 @@ fn render_into(
                 title,
                 id,
             }) => {
+                let primer = (link_type == LinkType::Inline).then(|| primer_address(&dest_url));
                 let dest_url = if dest_url.starts_with("https://") {
                     dest_url
+                } else if let Some(address) = primer.flatten() {
+                    CowStr::from(address)
                 } else {
                     out.problem(
                         IssueCode::Link,
-                        format!("Links must start with https://: {}", shorten(&dest_url, 80)),
+                        format!(
+                            "Links must start with https:// or name a primer, as in primer:g-computation: {}",
+                            shorten(&dest_url, 80)
+                        ),
                     );
                     CowStr::Borrowed("#")
                 };
@@ -1249,6 +1287,41 @@ mod tests {
         let block = document("<div onclick=\"x()\">\nHi\n</div>\n");
         assert!(!block.html.contains("<div onclick"));
         assert!(codes(&block).contains(&IssueCode::RawHtml));
+    }
+
+    #[test]
+    fn links_to_other_primers_lead_to_their_pages() {
+        let out = document(
+            "[See the [slope index](primer:slope-index).]{C1} More on [trends](primer:slope-index#trend).\n",
+        );
+        assert_eq!(out.problems, []);
+        assert!(
+            out.html
+                .contains(r##"<a href="#/package/slope-index">slope index</a>"##),
+            "{}",
+            out.html
+        );
+        assert!(
+            out.html
+                .contains(r##"<a href="#/package/slope-index/explainer/trend">trends</a>"##),
+            "{}",
+            out.html
+        );
+        assert!(
+            render_reply("See [the primer](primer:slope-index).").contains("#/package/slope-index")
+        );
+        assert_eq!(
+            codes(&document("<primer:slope-index>\n")),
+            [IssueCode::Link]
+        );
+    }
+
+    #[test]
+    fn links_to_other_primers_leave_the_application_as_addresses() {
+        assert_eq!(
+            with_public_links("[a](primer:slope-index#trend) and [b](https://example.org)"),
+            "[a](https://kalleef.github.io/primer/#/package/slope-index/explainer/trend) and [b](https://example.org)"
+        );
     }
 
     #[test]

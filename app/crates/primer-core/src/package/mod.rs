@@ -259,8 +259,10 @@ issue_codes! {
     Block => "block",
     /// A note on skipping a section is missing, stands in the wrong place or has the wrong form.
     Skip => "skip",
-    /// A link does not start with `https://`.
+    /// A link neither starts with `https://` nor names a primer.
     Link => "link",
+    /// The explainer does not say why its topic matters.
+    Motivation => "motivation",
     /// An image is missing, has no description or lies outside `figures/`.
     Image => "image",
     /// A text is too short or too long.
