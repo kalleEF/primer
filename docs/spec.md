@@ -326,7 +326,7 @@ On screens narrower than about 760 pixels, the contents become a bar at the top 
 - The learner decides when R is loaded, with the size in view. R and the packages of a practice, 28 to 46 MB for the first seven, stay in the browser. Later visits start R from there, also without a connection.
 - "Stop" ends the thread at once. The next run starts R again.
 - R gets two minutes for its start after the download, because webR does not report every failure. Then the page says what to do, and stored files whose checksum is wrong are fetched again. If the download breaks off, or no byte arrives for a minute, the page says that the connection was interrupted, and a new attempt fetches only the files that are missing. Time in the background does not count, because a phone halts pages there.
-- R asks for its files itself, and only the service worker can answer from the store. If the browser has no space to keep R, or allows no service worker, as in some private windows, R is fetched for each practice.
+- R asks for its files itself, and only the service worker can answer from the store. The start of R therefore waits for a worker that is still on its way. After a reload that passes all stores, the page asks the worker to take over. If the browser has no space to keep R, or allows no service worker, as in some private windows, R is fetched for each practice.
 - A file for the step with own data stays in the memory of the page. It may have up to 200 MB, and it has to be chosen again after a new start of the page.
 - All R packages of the practices have to exist for webR. If one is missing, the build warns, and the practice says that it works in the program.
 

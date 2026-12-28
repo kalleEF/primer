@@ -237,12 +237,11 @@ test("a connection that breaks off while R arrives is named", { skip: !practised
       const reply = await fetch(address, options);
       if (!String(address).endsWith("R.wasm")) return reply;
       window.fetch = fetch;
-      let pieces = 0;
+      // Safari hands over the whole file in one or two pieces, so the first one has to break off
       const broken = new TransformStream({
         transform(piece, target) {
-          pieces += 1;
-          if (pieces > 3) target.error(new TypeError("network error"));
-          else target.enqueue(piece);
+          target.enqueue(piece.slice(0, 1000));
+          target.error(new TypeError("network error"));
         },
       });
       return new Response(reply.body?.pipeThrough(broken), { headers: reply.headers });
@@ -281,6 +280,62 @@ test("R starts without the worker of the site, and is not loaded twice", { skip:
   assert.equal(sent, 1, "the server sends the largest file once");
   await close();
 });
+
+/** Notes every message that the page shows for a moment. @param {import("playwright").BrowserContext} context */
+async function messagesOf(context) {
+  /** @type {string[]} */
+  const messages = [];
+  await context.exposeFunction("note", (/** @type {string} */ text) => messages.push(text));
+  await context.addInitScript(() => {
+    new MutationObserver((changes) => {
+      for (const node of changes.flatMap(({ addedNodes }) => [...addedNodes])) {
+        if (node instanceof HTMLElement && node.matches(".notice"))
+          Reflect.get(window, "note")(node.innerText);
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  return messages;
+}
+
+test("R waits for a worker that is slow to arrive", { skip: !practised }, async () => {
+  const { page, context, open, close } = await visit();
+  const messages = await messagesOf(context);
+  await context.addInitScript(() => {
+    const { register } = ServiceWorkerContainer.prototype;
+    /** @param {string} address */
+    ServiceWorkerContainer.prototype.register = async function (address) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      return register.call(this, address);
+    };
+  });
+  await open(`#/package/${practised}/practice`);
+  await page.waitForSelector("#load-r");
+  await page.click("#load-r");
+  await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
+  assert.deepEqual(messages, []);
+  await close();
+});
+
+test(
+  "a reload that passes all stores still finds R",
+  { skip: !practised || ENGINE !== "chromium" },
+  async () => {
+    const { page, context, open, close } = await visit();
+    const messages = await messagesOf(context);
+    await open(`#/package/${practised}/practice`);
+    await page.waitForSelector("#load-r");
+    await page.click("#load-r");
+    await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
+    // As with Shift and the button of the browser
+    const tools = await context.newCDPSession(page);
+    const loaded = page.waitForEvent("load");
+    await tools.send("Page.reload", { ignoreCache: true });
+    await loaded;
+    await page.waitForSelector('#r-state :text("is ready")', { timeout: 120_000 });
+    assert.deepEqual(messages, []);
+    await close();
+  },
+);
 
 /** Leaves the site no more space than it uses. @param {Awaited<ReturnType<typeof visit>>} visitor @param {number} rest */
 async function fill({ page, context, address }, rest) {

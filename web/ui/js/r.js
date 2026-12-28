@@ -6,6 +6,7 @@
  */
 
 import { announce, notify } from "./app.js";
+import { expectsWorker, hasWorker } from "./offline.js";
 
 /** Folder with everything for R on this site. */
 const PLACE = new URL("../r/", import.meta.url);
@@ -28,12 +29,6 @@ const PATIENCE = { stored: 120, fetched: 900 };
 
 /** Time without any new byte after which a download has failed, in seconds. */
 const SILENCE = 60;
-
-/**
- * Time that the worker of this site gets to take over the page, in milliseconds: while it still fetches
- * the site during the first visit, and otherwise.
- */
-const TAKE_OVER = { first: 120_000, later: 2000 };
 
 const NO_CONNECTION =
   "R could not be loaded. The practice needs a connection to the internet the first time. Check it and try again.";
@@ -181,35 +176,6 @@ function countDown(seconds, onEnd) {
   };
 }
 
-/** The worker of this site that is on its way during the first visit. */
-async function comingWorker() {
-  const registration = await navigator.serviceWorker?.getRegistration().catch(() => null);
-  if (!registration) return null;
-  const { installing, waiting, active } = registration;
-  return installing ?? waiting ?? (active?.state === "activating" ? active : null);
-}
-
-/**
- * Whether R of this page can use the store. It asks for its files itself, and only the worker of this site
- * can answer from there. Some browsers have no worker in private windows.
- */
-const canUseStore = async () => Boolean(navigator.serviceWorker?.controller ?? (await comingWorker()));
-
-/** Waits until the worker has taken over, and says whether it has. @returns {Promise<boolean>} */
-async function hasWorker() {
-  const workers = navigator.serviceWorker;
-  if (workers.controller) return true;
-  const coming = await comingWorker();
-  return new Promise((resolve) => {
-    const answer = () => resolve(workers.controller !== null);
-    workers.addEventListener("controllerchange", answer, { once: true });
-    coming?.addEventListener("statechange", () => {
-      if (coming.state === "redundant") answer();
-    });
-    setTimeout(answer, coming ? TAKE_OVER.first : TAKE_OVER.later);
-  });
-}
-
 /** Code that installs packages from this site. R knows their list already. @param {string[]} packages */
 function installation(packages) {
   const names = packages.map((name) => `"${name}"`).join(", ");
@@ -253,7 +219,8 @@ export class Machine {
       if (turn !== this.#turn) throw new Error("The start of R was stopped.");
     };
     let stored = false;
-    if (await canUseStore()) stored = (await this.#load(packages)) && (await hasWorker());
+    // R asks for its files itself, and only the worker of this site can answer from the store
+    if (await expectsWorker()) stored = (await this.#load(packages)) && (await hasWorker());
     else {
       notify(
         "Primer cannot use the storage of this browser for R, so R is loaded anew. With a slow connection, this takes some minutes.",

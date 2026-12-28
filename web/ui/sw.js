@@ -177,6 +177,9 @@ worker.addEventListener("install", (event) => {
 
 worker.addEventListener("activate", (event) => event.waitUntil(worker.clients.claim()));
 
+// After a reload that passes all stores, the page has no worker and asks for it
+worker.addEventListener("message", (event) => event.waitUntil(worker.clients.claim()));
+
 worker.addEventListener("fetch", (event) => {
   const { request } = event;
   const { origin, pathname, href } = new URL(request.url);

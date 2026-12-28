@@ -8,6 +8,7 @@
 import init, { Primer } from "../core/primer.js";
 import { IMPRESSUM, notify } from "./app.js";
 import { byId, h } from "./dom.js";
+import { keepOffline } from "./offline.js";
 import { clearPlaces } from "./places.js";
 import { Machine, stillToLoad, STORE } from "./r.js";
 import * as store from "./store.js";
@@ -72,18 +73,8 @@ async function start() {
   const core = new Primer(files, machine);
   core.setLibrary(index);
   for (const { id, content } of JSON.parse(index).packages) contents.set(id, content);
-  void keepOffline();
+  keepOffline();
   return core;
-}
-
-/** Lets the browser keep the web app, so that it also opens without a connection. */
-async function keepOffline() {
-  try {
-    await navigator.serviceWorker?.register("sw.js");
-  } catch (error) {
-    // Private windows can refuse this. The web app then needs a connection each time.
-    console.info(error);
-  }
 }
 
 /** @returns {Promise<Map<string, Uint8Array>>} */
