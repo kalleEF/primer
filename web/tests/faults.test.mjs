@@ -185,6 +185,9 @@ test("a damaged file of R is found and fetched again", { skip: !practised }, asy
     const store = await caches.open("primer-r");
     await store.put(new URL(`r/${path}`, location.href), new Response("damaged"));
   });
+  // Below, the clock runs faster than the browser, so the worker of the site has to be there before
+  const answers = () => page.evaluate(() => navigator.serviceWorker.controller !== null);
+  await until(answers, "the worker answers the page");
   await page.click("#load-r");
   await page.waitForSelector('#r-state :text("Starting R")');
   // The time for the start begins a moment after these words
