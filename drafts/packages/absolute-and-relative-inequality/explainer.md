@@ -48,7 +48,7 @@ Two decisions come before the calculation, and a report has to state them.
 :::check
 In a country, 5 per cent of adults with high income and 6 per cent of those with low income cannot pay for a dentist. In another country, it is 20 and 24 per cent. Compare the two countries with both measures.
 +++
-The ratio is 1.2 in both. The difference is 1 percentage point in the first country and 4 points in the second. Of 100 people with low income, four times as many are affected beyond the level of the others, although the relative gap is the same.
+The ratio is 1.2 in both. The difference is 1 percentage point in the first country and 4 points in the second. Of 100 people with low income, four times as many are affected beyond the level of the others in the second country as in the first, although the relative gap is the same.
 :::
 
 ## Why the two part {#level}
@@ -62,7 +62,7 @@ How can the same gap shrink and grow? The answer lies in the level. Both measure
 - If both groups fall by the same number of points, the difference stays and the ratio rises. From 24 and 8 per cent to 20 and 4, the difference remains 16, while the ratio jumps from 3 to 5.
 - If both groups fall by the same percentage, the ratio stays and the difference shrinks. From 24 and 8 to 12 and 4, the ratio remains 3, while the difference is halved.
 
-Between these two cases lies a corridor in which the difference falls and the ratio rises. The figure shows it for the town. Each point stands for one year: the group with high education on the horizontal axis, the group with low education on the vertical one.
+Between these two cases lies a wedge in which the difference falls and the ratio rises. The figure shows it for the town. Each point stands for one year: the group with high education on the horizontal axis, the group with low education on the vertical one.
 
 ![A map with the share of children with tooth decay among parents with high education on the horizontal axis and with low education on the vertical axis. The year 2005 lies at 20 and 40 per cent, the year 2025 at 8 and 24. A straight line through the first point runs parallel to the diagonal: on it, the difference is 20 points. Another line runs from the origin through the first point: on it, the ratio is 2. The second point lies in the wedge between the two lines, where the difference is smaller and the ratio is larger.](figures/map.svg)
 
@@ -73,10 +73,10 @@ Along the line parallel to the diagonal, the difference is always 20 points. Alo
 :::check
 A disease rises in both groups: from 10 to 15 per cent among people with high education, and from 20 to 27 among those with low education. What do both measures say?
 +++
-The difference grows from 10 to 12 points, the ratio falls from 2.0 to 1.8. This is the same corridor in the other direction. [When an outcome becomes more frequent in both groups, the difference can grow while the ratio shrinks.]{C10}
+The difference grows from 10 to 12 points, the ratio falls from 2.0 to 1.8. This is the same wedge in the other direction. [When an outcome becomes more frequent in both groups, the difference can grow while the ratio shrinks.]{C10}
 :::
 
-[If one group improves while the other gets worse, the two measures agree]{C9}, as long as the same group stays worse off. And the pattern is a tendency and no law. [Across 43 countries with low and middle incomes, the ratio tended to be larger where an outcome was rarer. Still, there were countries with comparatively few deaths of children and a small ratio.]{C35} So a rising ratio is no automatic price of progress.
+[If one group improves while the other gets worse, the two measures agree]{C9}, as long as the same group stays worse off. And the pattern is a tendency and no law. [Tanja Houweling and colleagues (2007) compared 43 countries with low and middle incomes. The ratio tended to be larger where an outcome was rarer. Still, there were countries with comparatively few deaths of children and a small ratio.]{C35} So a rising ratio is no automatic price of progress.
 
 :::pitfall The baseline that nobody mentions
 "The risk is twice as high" sounds the same for 40 against 20 per cent and for 2 against 1 in 100,000. In the first case, 20 of 100 people more are ill, in the second 1 of 100,000. Always give the level of at least one group next to a ratio.
@@ -90,14 +90,14 @@ Skip this section if you can say what happens to both measures when you count th
 
 The third newspaper counted healthy teeth. For the difference, this changes nothing but the sign: 76 − 92 is −16 points. The ratio, however, becomes another number. For tooth decay, it moved away from 1, from 2.0 to 3.0. For healthy teeth, it moved towards 1, from 0.75 to 0.83.
 
-The reason is again the level. A gap of 16 points is large compared with 8 per cent and small compared with 92. [For an outcome with two sides, such as ill and healthy, a relative measure depends on the side that is counted. Choosing a side is therefore a judgement: is the aim less illness or more health?]{C11} [Tanja Houweling and colleagues (2007) warn against choosing the side by habit. Each describes another aspect of reality, and it can be useful to show both.]{C12}
+The reason is again the level. A gap of 16 points is large compared with 8 per cent and small compared with 92. [For an outcome with two sides, such as ill and healthy, a relative measure depends on the side that is counted. Choosing a side is therefore a judgement: is the aim less illness or more health?]{C11} [Houweling and colleagues warn against choosing the side by habit. Each describes another aspect of reality, and it can be useful to show both.]{C12}
 
 The level also sets limits. If 40 per cent of the better-off group have a disease, the ratio can never exceed 100 ÷ 40 = 2.5. [At a very high level, a small ratio is unavoidable and therefore no success. A small difference is unavoidable at a very low and at a very high level.]{C13}
 
 :::check
 In region A, 95 per cent of children from rich and 90 per cent of children from poor families are vaccinated. In region B, it is 60 and 50 per cent. Which region has the larger relative inequality? Answer once for the vaccinated and once for the unvaccinated children.
 +++
-Vaccinated: rich divided by poor gives 1.06 in A and 1.20 in B, so B has the larger inequality. Unvaccinated: poor divided by rich gives 10 ÷ 5 = 2.0 in A and 50 ÷ 40 = 1.25 in B, so now it is A. The difference is 5 points in A and 10 points in B on either side.
+Poor divided by rich, as always in this primer. Vaccinated: 90 ÷ 95 = 0.95 in A and 50 ÷ 60 = 0.83 in B. The second lies further from 1, so B has the larger inequality. Unvaccinated: 10 ÷ 5 = 2.0 in A and 50 ÷ 40 = 1.25 in B, so now it is A. The difference is 5 points in A and 10 points in B on either side.
 :::
 
 ## How sure is the gap? {#intervals}
@@ -149,17 +149,17 @@ So far, each comparison had two groups. They are easy to explain, and this is th
 Therefore, show the values and the sizes of all groups in a table, and choose the two groups because of the question, before you have seen the result. Groups without an order, such as regions, have no top and no bottom. There, name a reference that everybody understands, such as the whole population. If you want one number for the whole gradient, take the [slope and the relative index of inequality](primer:slope-and-relative-index-of-inequality), which use all groups and their sizes. For [areas ranked by deprivation](primer:area-deprivation), many reports compare the outer fifths, and the same limits apply.
 
 :::check
-A survey has five levels of education. Fix two groups for a report before you look at the last column. Then compare your result with the pair that gives the largest gap.
+A report on smoking is planned. The survey has five levels of education, and so far you only know their sizes. Which two groups do you compare, and why? Decide before you open the answer.
 
-| Education | Share of the adults | Smokers |
-| :-- | --: | --: |
-| No certificate | 4% | 45% |
-| Lower school certificate | 26% | 36% |
-| Vocational training | 40% | 28% |
-| Upper school certificate | 12% | 22% |
-| Degree | 18% | 14% |
+| Education | Share of the adults |
+| :-- | --: |
+| No certificate | 4% |
+| Lower school certificate | 26% |
+| Vocational training | 40% |
+| Upper school certificate | 12% |
+| Degree | 18% |
 +++
-One good plan joins the two lowest levels, because 4 per cent are few, and compares them with the degree. The joined group has (4 × 45 + 26 × 36) ÷ 30 = 37.2 per cent smokers. The difference is 23.2 points and the ratio 2.7. The largest gap is the one between no certificate and degree: 31 points and a ratio of 3.2. It is just as true, but it describes 22 per cent of the adults, and whoever searches for the largest pair will also find those that are large by chance. A report should name the groups, their sizes and the reason for the choice.
+The shares of smokers are, from the first to the last row, 45, 36, 28, 22 and 14 per cent. One good plan joins the two lowest levels, because 4 per cent are few, and compares them with the degree. The joined group has (4 × 45 + 26 × 36) ÷ 30 = 37.2 per cent smokers. The difference is 23.2 points and the ratio 2.7. The largest gap is the one between no certificate and degree: 31 points and a ratio of 3.2. It is just as true, but it describes 22 per cent of the adults, and whoever searches for the largest pair will also find those that are large by chance. A report should name the groups, their sizes and the reason for the choice.
 :::
 
 ## Which of the two matters? {#choice}

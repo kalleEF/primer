@@ -33,7 +33,7 @@ The authors used 22 groups, one for each week. You can come close with two. From
 :::check
 Calculate both parts with the averages of the two years as weights. How close do you come to the published result?
 +++
-Composition: −0.0083 × 33.24 + 0.0083 × 2.23 = −0.26 per 1,000. Rates: −3.40 × 0.0994 − 0.23 × 0.9007 = −0.55 per 1,000. The composition makes up 32 per cent of the decline, against 31 per cent with 22 groups. Two groups are enough here for a simple reason: from 37 weeks on, the death rates of the single weeks lie close together. Many births moved from one of these weeks to another, but this hardly counts. If the rates within a group differ much, you need finer ones.
+Composition: −0.0083 × 33.24 + 0.0083 × 2.23 = −0.26 per 1,000. Rates: −3.40 × 0.0994 − 0.23 × 0.9007 = −0.55 per 1,000. The composition makes up 32 per cent of the decline, against 31 per cent with 22 groups. The two groups come this close by luck. [Inside both of them, births moved as well. Before 37 weeks, they moved towards earlier weeks, which is worth +0.05 per 1,000. From 37 weeks on, the new mix of the weeks is worth −0.04.]{C16} The two cancel each other out. [In the first group, the death rates run from 884 per 1,000 at 22 weeks to 7 at 36 weeks.]{C16} If rates differ this much within a group, a report needs the finer ones.
 :::
 
 The two parts have the same sign, so the percentages can be read safely. Both changes went in a good direction, and survival at the same week made up the larger piece.

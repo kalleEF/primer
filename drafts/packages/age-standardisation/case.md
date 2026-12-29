@@ -28,7 +28,7 @@ Rates at some ages, also from Table 1:
 :::check
 The crude rate of the Aboriginal and Torres Strait Islander population is 38 per cent lower than that of other Australians. Does this mean that fewer of them die than of other Australians of the same age?
 +++
-No. At every age in the table, their death rate is higher, up to almost four times. The crude rate is low because few of them are old. This is the university town of the explainer: a young population with high rates.
+No. At every age in the table, their death rate is higher, up to almost four times. The crude rate is low because few of them are 75 or older. This is the university town of the explainer: a young population with high rates.
 :::
 
 Give both populations the same ages, and the ratio turns from 0.62 to 1.61 or to 2.05. Both standardised ratios are correct. They answer the question "How much more often would people die if both groups had these ages?", and the ages differ.
@@ -41,7 +41,13 @@ The ratio is largest among younger adults and small among people of 75 and older
 
 The choice also changes the level. With the Australian ages, the rate of the Aboriginal and Torres Strait Islander population is 908, more than twice the 414 deaths per 100,000 that really happened. With their own ages, it is 418, close to the real number. [If a standard is required, the authors therefore recommend this one, because it describes the population that the report is about.]{C16} [Eurostat and the WHO keep one standard for all, so that countries and years can be compared.]{C18} Both have a good reason, so name yours.
 
-Has the gap closed? Here, both standards agree. [Between 2001 and 2016, the difference fell from 436 to 343 deaths with the Australian ages and from 280 to 214 with the others. The ratio changed little, from 1.68 to 1.61 and from 2.12 to 2.05.]{C17} With the Australian ages, the interval of the difference was 374 to 497 at first and 303 to 382 later. So the fall by 93 deaths has an interval from about 20 to 166, calculated with the steps of the explainer. The absolute gap has shrunk, and the relative one has nearly stayed. If both standards lead to the same conclusion, a report can say so in one sentence, and this makes it stronger.
+Has the gap closed? Here, both standards agree. [Between 2001 and 2016, the difference fell from 436 to 343 deaths with the Australian ages and from 280 to 214 with the others. The ratio changed little, from 1.68 to 1.61 and from 2.12 to 2.05.]{C17} The absolute gap has shrunk, and the relative one has nearly stayed. If both standards lead to the same conclusion, a report can say so in one sentence, and this makes it stronger.
+
+:::check
+Could the fall by 93 deaths, from 436 to 343, be chance? The article gives the intervals 374 to 497 for 2001 and 303 to 382 for 2016. A 95 per cent interval is 3.92 standard errors wide.
++++
+The standard errors are (497 − 374) ÷ 3.92 = 31.4 and (382 − 303) ÷ 3.92 = 20.2. Their squares add up: √(31.4² + 20.2²) = 37.3. The interval of the fall is 93 ± 1.96 × 37.3, from about 20 to 166 deaths. It does not contain 0, so chance alone hardly explains the fall. This way works for every published interval of a difference or a rate.
+:::
 
 ## What the numbers support, and what stays open {#limits}
 

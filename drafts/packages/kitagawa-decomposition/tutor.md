@@ -46,8 +46,8 @@ The study does not say why births moved to later weeks. The authors name several
 ## R practice
 
 - **women:** the first blank is `(share_2015 - share_2000) * (rate_2015 + rate_2000) / 2`. −3.26 and −0.70 come from the rates of a single year, −3.97 from a missing division by 2. If the sum of both parts is not −6.08, one product has the wrong average.
-- **women-weights:** −0.70 against −3.26 points. The shares of women with primary and tertiary education changed most, and in 2000 these two groups smoked about equally often (26 and 23 per cent), so another mix changed little. In 2015, smoking had become rare among women with tertiary education (13 per cent against 36 with primary), so the same change of the mix counts much more. This is the smoking epidemic at work.
-- **village:** composition +10.3, rates −8.1. At each level of education, fewer people smoke in villages. Villages have more people with primary and vocational education. The whole gap of 2.2 points is uncertain (−0.3 to 4.8), both parts are clear.
+- **women-weights:** −0.70 against −3.26 points. The shares of women with primary and tertiary education changed most, and in 2000 these two groups smoked about equally often (26 and 23 per cent), so another mix changed little. In 2015, smoking had become rare among women with tertiary education (13 per cent against 36 with primary), so the same change of the mix counts much more.
+- **village:** composition +10.3, rates −8.1. At each level of education, fewer people smoke in villages. Villages have more people with primary and vocational education. The whole gap of 2.2 points is uncertain (limits about −0.3 and 4.8, a little different with every seed), both parts are clear. If the limits have the opposite signs, the places stand the other way round in `population`.
 - **The bootstrap** draws rows of people. The study drew households, and 438 people of 2000 stand in the data of 2015 as well. With whole households, the author found nearly the same intervals.
 - **Own data:** the script stops if a group is empty in one population. Join groups, and say so in the report. For several variables, `my_groups <- c("education", "sex")`.
 

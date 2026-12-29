@@ -151,8 +151,8 @@ svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: va
       <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="equal points" d="M0 4H30"/></svg>same difference</span>
       <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="equal" d="M0 4H30"/></svg>same ratio</span>
       <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="guide" d="M0 4H30"/></svg>no inequality</span>
-      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="way" d="M0 4H30"/></svg>way from the first to the second place</span>
-      <span><svg viewBox="0 0 30 8" aria-hidden="true"><rect class="zone" width="30" height="8"/></svg>smaller difference, larger ratio</span>
+      <span class="compared"><svg viewBox="0 0 30 8" aria-hidden="true"><path class="way" d="M0 4H30"/></svg>way from the first to the second place</span>
+      <span class="compared"><svg viewBox="0 0 30 8" aria-hidden="true"><rect class="zone" width="30" height="8"/></svg>smaller difference, larger ratio</span>
     </p>
     <svg id="map" viewBox="0 0 430 400" role="img"></svg>
     <p class="verdict" id="verdict" aria-live="polite"></p>
@@ -329,7 +329,7 @@ const INTRODUCTION = {
   title: "The figure",
   text: [
     "One dot stands for two groups. Its place from left to right is the share of ill people in the group with high education, its height the share in the group with low education. The numbers are invented. On the dotted line, both groups are equal.",
-    "Two lines run through the dot. Wherever you go on the dashed one, the difference stays the same. Wherever you go on the solid one, the ratio stays the same. Move the dot, or use the fields below, and watch both measures and the ratio of the healthy.",
+    "Two lines run through the dot. Wherever you go on the dashed one, the difference stays the same. Wherever you go on the solid one, the ratio stays the same. Move the dot, or use the fields below, and watch both measures and the ratio of the healthy. In the experiments, both lines stay at the first place, so that you see what has changed.",
   ],
 };
 
@@ -448,6 +448,8 @@ function drawFigure(view) {
   // Both lines run through the dot of the comparison, because the question is what has changed since then
   const anchor = other ?? now;
   const hidden = secret("ratio");
+  // The legend names the way and the wedge only while they are drawn
+  for (const entry of document.querySelectorAll(".compared")) entry.hidden = !other || hidden;
   if (other && !hidden) {
     // The wedge: smaller difference and larger ratio than in the comparison
     const { difference } = toyModel.compute(other);

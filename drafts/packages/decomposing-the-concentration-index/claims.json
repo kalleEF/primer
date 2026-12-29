@@ -2,7 +2,7 @@
   "claims": [
     {
       "id": "C1",
-      "text": "For 34 European countries and the years 2003 to 2016, income-related inequality in self-reported poor or fair health was split among five conditions: income security and social protection 35 per cent, living conditions 29, social and human capital 19, health services 10, employment and working conditions 7 per cent.",
+      "text": "For 34 European countries and the years 2003 to 2016, income-related inequality in self-reported poor or fair health was split among five conditions: 35 per cent for income security and social protection, 29 for living conditions, 19 for social and human capital, 10 for health services and 7 for employment and working conditions.",
       "kind": "number",
       "support": [
         {
@@ -11,13 +11,17 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "C2",
       "text": "Wagstaff, van Doorslaer and Watanabe introduced the decomposition of the concentration index in 2003 with the height for age of children in Vietnam in 1993 and 1998.",
       "kind": "fact",
       "support": [
+        {
+          "source": "S12",
+          "locator": "Summary, and section 2"
+        },
         {
           "source": "S2",
           "locator": "section The health-oriented decomposition"
@@ -28,13 +32,17 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "C3",
       "text": "With a linear regression, the concentration index of health is the sum of the concentration indices of the characteristics, each multiplied by the elasticity of health with respect to it (coefficient times mean over the mean of health), plus a rest from the residuals. The rest is the inequality that the characteristics do not account for.",
       "kind": "definition",
       "support": [
+        {
+          "source": "S12",
+          "locator": "section 2, equations 2 to 4"
+        },
         {
           "source": "S1",
           "locator": "chapter 13, equations 13.1 and 13.2, p. 160"
@@ -45,20 +53,20 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "C4",
-      "text": "In a decomposition of income-related inequality in mental distress in northern Sweden, the ages 45 to 64 had a contribution of 13.9 per cent and the ages 65 to 84 of -15.6 per cent. The text names age with 11.3 per cent among the largest contributors, from adjusted percentages that leave out negative contributions.",
+      "text": "In a decomposition of income-related inequality in mental distress in northern Sweden, the ages 45 to 64 had a contribution of 13.9 per cent and the ages 65 to 84 of -15.6 per cent. The summary and the results name age with 11.3 per cent among the largest contributors, from adjusted percentages that leave out negative contributions. The discussion mentions that the youngest and the oldest group offset the inequality.",
       "kind": "number",
       "support": [
         {
           "source": "S5",
-          "locator": "Table 2, and Results, Income-related inequality in mental health"
+          "locator": "Table 2, Results, Income-related inequality in mental health, and Discussion"
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "C5",
@@ -105,7 +113,7 @@
     },
     {
       "id": "C8",
-      "text": "The usual decomposition explains health with a regression and holds the ranking by income fixed. It assumes that the characteristics that go along with health do not affect the rank. The index itself is a covariance of health and rank.",
+      "text": "The usual decomposition describes health with a regression and holds the ranking by income fixed. It assumes that the characteristics that go along with health do not affect the rank. The index itself is a covariance of health and rank.",
       "kind": "fact",
       "support": [
         {
@@ -118,7 +126,7 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "C9",
@@ -132,6 +140,50 @@
       ],
       "basis": "full_text",
       "checked": "2026-12-29"
+    },
+    {
+      "id": "C22",
+      "text": "In a probit model, the points of a characteristic can be calculated for an average person or averaged over all people. With the data of the practice, education as a whole gets 45.2, 42.9 or 40.8 per cent of the index in the first way, with high, medium or low education left out. In the second way, it gets 42.3 per cent, whatever is left out.",
+      "kind": "number",
+      "support": [
+        {
+          "source": "S6",
+          "locator": "Methods, Decomposition of a binary outcome, and Discussion and conclusion"
+        },
+        {
+          "source": "S9",
+          "locator": "pp. 8-11 and 19"
+        }
+      ],
+      "basis": "computed",
+      "note": "Probit models for inactivity with the data file of the practice. Step from 0 to 1 at the weighted means of all columns, and the same step averaged over all people with the other columns of education at 0.",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "C23",
+      "text": "Strictly speaking, the decompositions apply only to the generalised (absolute) concentration index and to the index of Erreygers. In the other versions, the characteristics also influence the factor by which the index is multiplied, such as 1 over the mean.",
+      "kind": "interpretation",
+      "support": [
+        {
+          "source": "S2",
+          "locator": "section on the rank-dependent indicators, last paragraph, and Discussion"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "C24",
+      "text": "The regression with the recentred influence function does not need the assumption that the characteristics leave the ranking alone. Its coefficients describe small changes of the index itself. For a reading as cause and effect, the errors still have to be unrelated to the characteristics.",
+      "kind": "fact",
+      "support": [
+        {
+          "source": "S3",
+          "locator": "pp. 5-8, 12-13, 26-27 and 33-34"
+        }
+      ],
+      "basis": "full_text",
+      "checked": "2026-12-30"
     },
     {
       "id": "C10",
@@ -240,7 +292,7 @@
     },
     {
       "id": "C18",
-      "text": "According to the handbook of the World Bank, the rest of the decomposition should be near zero for a well specified model.",
+      "text": "The handbook of the World Bank expects a rest close to zero if the model is a good one.",
       "kind": "position",
       "support": [
         {
@@ -249,7 +301,7 @@
         }
       ],
       "basis": "full_text",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     {
       "id": "C21",

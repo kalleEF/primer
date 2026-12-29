@@ -31,13 +31,23 @@ even_index
 ## ---- smoking ----
 # The same characteristics, with smoking as the outcome
 for_smoking <- smokes ~ education + abroad + ill + alone + sex + age
+model_smoking <- lm(for_smoking, people, weights = weight)
+
+# Being born abroad: its share of all smoking, and its own index
+average_smoking <- weighted.mean(people$smokes, people$weight)
+average_abroad <- weighted.mean(people$abroad, people$weight)
+share_abroad <- coef(model_smoking)[["abroad"]] * average_abroad / average_smoking
+index_abroad <- absolute_index(people$abroad) / average_abroad
+c(share = share_abroad, own_index = index_abroad)
+smoking_abroad <- share_abroad * index_abroad
+
+# The function gives the same number, and education as a whole
 smoking <- decompose(people, for_smoking)
 smoking
+smoking_education <- smoking[["education"]]
 
 # In per cent of the index
 round(100 * smoking / smoking[["index"]], 1)
-smoking_education <- smoking[["education"]]
-smoking_abroad <- smoking[["abroad"]]
 
 # Interval of the contribution of education from 200 new samples
 set.seed(1)

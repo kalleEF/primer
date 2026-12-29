@@ -3,7 +3,7 @@ title: "Decomposing the concentration index in practice"
 output: html_document
 ---
 
-In Spain, adults with low incomes far more often do no exercise at all in their free time. What goes along with this inequality: education, illness, living alone? You will calculate the contribution of each characteristic from its two ingredients, make the rest disappear with a trick, calculate intervals, and test what a contribution means. The practice takes about 45 minutes. A good place for a break is before "How sure are the parts?".
+In Spain, adults with low incomes far more often do no exercise at all in their free time. What goes along with this inequality: education, illness, living alone? You will calculate the contribution of each characteristic from its two ingredients, make the rest disappear with a trick, calculate intervals, and test what a contribution means. The practice takes about 50 minutes. A good place for a break is before "How sure are the parts?".
 
 ## The method in short {#short}
 
@@ -46,6 +46,7 @@ Skip this section if you can say what `keyby`, `:=`, `on` and `model.matrix()` d
 
 - `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result.
 - `:=` adds a column. `people[line, rank := i.rank, on = "income"]` looks up the rank of each income in the table `line`.
+- `parts[term %like% "education"]` keeps the rows whose `term` contains the word education.
 - `model.matrix()` turns the variables of a formula into columns of numbers. A variable with three categories becomes two columns of 0 and 1.
 
 ## The index {#index}
@@ -105,7 +106,7 @@ index - sum(parts$contribution)
 ::: check
 Compare the rows `ill` and `abroad`. A long-term illness goes along with 8 per cent of all inactivity, being born abroad with 6 per cent. Why do their contributions differ so much?
 +++
-Because of the second ingredient. Long-term illness is about equally frequent at all incomes in this age group, with an own index of +0.02. A product with a number close to zero stays small. This index is unusual, since most illness is more frequent among poorer people. The question of the survey also covers mild problems that a doctor has to find first, which is one possible reason. People born abroad are concentrated among lower incomes, with an own index of −0.31. Their contribution is 10 per cent of the index.
+Because of the second ingredient. Long-term illness is about equally frequent at all incomes in this age group, with an own index of +0.02. A product with a number close to zero stays small. Two things go along with this flat pattern here. People with higher incomes are somewhat older in this group, 47 against 45 years on average. And people born abroad, who have lower incomes, report less long-term illness, 45 against 56 per cent. Being born abroad itself is concentrated among lower incomes, with an own index of −0.31. Their contribution is 10 per cent of the index.
 :::
 
 Three things help to read this table.
@@ -186,6 +187,24 @@ t(apply(100 * t(draws) / draws["index", ], 2, limits))
 
 The index of −0.180 has an interval from about −0.201 to −0.162. Education as a whole goes along with 42 per cent of it (37 to 47), being born abroad with 10 (7 to 13), and 48 per cent belong to none of the characteristics (43 to 53). This bootstrap treats people as drawn one by one. The survey drew areas and households first, so the intervals can be too narrow.
 
+Do the contributions differ between women and men? Two intervals side by side do not answer this. Take the difference in each pair of new samples, and then its limits. Each group gets its own line by income, because `decompose()` ranks the people of its table.
+
+```{r two-groups}
+# Sex is no characteristic here, since each table holds only women or only men
+within_sex <- inactive ~ education + abroad + ill + alone + age
+women <- people[sex == "female"]
+men <- people[sex == "male"]
+rbind(women = decompose(women, within_sex), men = decompose(men, within_sex))
+
+# The difference, women minus men, in 200 pairs of new samples
+set.seed(1)
+differences <- replicate(200, decompose(women[sample(.N, replace = TRUE)], within_sex) -
+  decompose(men[sample(.N, replace = TRUE)], within_sex))
+t(apply(differences, 1, limits))
+```
+
+Education contributes −0.077 to the index among women, and the same among men. The interval of the difference runs from about −0.017 to 0.019. So the data show no clear difference, and up to 0.02 in either direction would fit them as well.
+
 ## Tasks {#tasks}
 
 The two rows of education compare low and medium with high education. Leave out low education in place of high, and compare the rows of both versions.
@@ -224,16 +243,23 @@ even_index <- ____
 even_index
 ```
 
-Now without a template. Decompose the concentration index of daily smoking with the same characteristics and without the rank. Store the contribution of education in `smoking_education` and the one of being born abroad in `smoking_abroad`, both in units of the index. Then store the interval of the first one in `smoking_limits`: two numbers, the lower limit first. The function `decompose()` helps.
+Now without a template. Decompose the concentration index of daily smoking with the same characteristics and without the rank.
+
+1. Calculate the contribution of being born abroad yourself, from its ingredients, and store it in `smoking_abroad`.
+2. Let `decompose()` check it, and take the contribution of education from its result: `smoking_education`. Both are in units of the index.
+3. Store the interval of the contribution of education in `smoking_limits`: two numbers, the lower limit first.
 
 One of the contributions points against the inequality. Write two sentences for a report on this result before you open the explanation.
 
-Ten to fifteen minutes are normal for this task.
+Fifteen minutes are normal for this task.
 
 ```{r smoking, exercise=TRUE, eval=FALSE}
-# Contributions of education and of being born abroad to the index of smoking, and an interval
-smoking_education <- NULL
+# Contribution of being born abroad to the index of smoking, from its ingredients
 smoking_abroad <- NULL
+____
+
+# Contribution of education, and its interval
+smoking_education <- NULL
 smoking_limits <- NULL
 ____
 ```
@@ -242,10 +268,12 @@ ____
 
 The script decomposes the concentration index of an outcome. It needs one row per person with an outcome, a variable for the ranking, and the characteristics. As delivered, it repeats the analysis of this practice.
 
+- The ranking runs from worse off to better off: a low value means worse off. For a score of deprivation, put a minus sign in front of it first.
 - Leave the ranking variable out of the characteristics, or show the result without it as well.
 - For an outcome of yes or no, the script uses a linear model and needs the values 1 and 0. The contributions then add up, and the one of a whole variable does not depend on the category that is left out.
 - The index is the usual, relative one. The contributions in per cent are the same for the other versions.
 - The intervals come from a bootstrap of single people. If your sample has clusters, they can be too narrow. For a paper, take 500 new samples or more.
+- To compare two groups, such as women and men, run the script once for each and store `draws` under two names. The quantiles of `draws_1 - draws_2` are the limits of the difference. This is right for groups of different people.
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
 # ---- 1. Your data: change this part ----------------------------------------------------------
@@ -253,7 +281,8 @@ library(data.table)
 my_file <- "data/inactivity.csv"
 own <- fread(my_file, na.strings = c("", "NA"))
 
-# Names of your columns. Without weights: my_weight <- NULL
+# Names of your columns. In the ranking, a low value means worse off. Without weights:
+# my_weight <- NULL
 my_outcome <- "inactive"
 my_ranking <- "income"
 my_variables <- c("education", "abroad", "ill", "alone", "sex", "age")
@@ -304,7 +333,7 @@ belongs_to <- rep(my_variables, sapply(my_variables,
   function(v) ncol(model.matrix(reformulate(v), own)) - 1))
 
 # Index, contributions and rest for the chosen rows
-decompose <- function(rows) {
+parts_of <- function(rows) {
   d <- base[rows]
   x <- columns[rows, , drop = FALSE]
 
@@ -325,9 +354,9 @@ decompose <- function(rows) {
 }
 
 # Estimates, and intervals from new samples of people
-estimate <- decompose(seq_len(nrow(base)))
+estimate <- parts_of(seq_len(nrow(base)))
 set.seed(1)
-draws <- replicate(my_draws, decompose(sample(nrow(base), replace = TRUE)))
+draws <- replicate(my_draws, parts_of(sample(nrow(base), replace = TRUE)))
 round(cbind(estimate, t(apply(draws, 1, quantile, c(0.025, 0.975)))), 3)
 ```
 

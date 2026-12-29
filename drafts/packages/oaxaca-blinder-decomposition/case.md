@@ -23,7 +23,7 @@ Contributions to the composition part, in percentage points:
 | **Composition part** | [**9.3**]{C19} |
 | **Remaining part** | [**5.1**]{C19} |
 
-The article heads these columns with "log odds" and prints 0.286, 0.142 and so on. Log odds of 0.286 would mean that 57 per cent of the women are in distress, so the numbers can only be shares. Read tables with such a test in mind.
+The article heads these columns with "log odds" and prints 0.286, 0.142 and so on. Log odds are the logarithm of share ÷ (1 − share), so the way back is exp(0.286) ÷ (1 + exp(0.286)) = 0.57. This would mean that 57 per cent of the women are in distress, so the numbers can only be shares. Read tables with such a test in mind.
 
 ## Read it like a reviewer {#reading}
 
@@ -38,7 +38,7 @@ Whether it contained a variable for the group. Without it, money and contacts wo
 :::check
 The first row is negative. Its largest part is education with −1.8 points. At this age, more of the unemployed had a low education. What does the minus sign say?
 +++
-In this model, women with less education report distress less often, at the same income, support and so on. Since unemployed women have less education, this makes the gap smaller than it could be. With the same education in both groups, the gap would be about 1.8 points larger. The text of the article says the opposite, that education was "increasing the health gap". In such a case, trust the arithmetic of the table. The row does not say that education harms anybody. It describes who reports distress among people with the same money and contacts.
+The row is a product: the difference in education between the two groups, times the coefficient. The article shows the education of the unemployed for women and men together, and it is lower. If this also holds for women, the minus sign means that women with less education report distress less often in this model, at the same income, support and so on. Then their lower education makes the gap smaller than it could be. With the same education in both groups, the gap would be about 1.8 points larger. The text of the article says the opposite, that education was "increasing the health gap". In such a case, trust the arithmetic of the table. The row does not say that education harms anybody. It describes who reports distress among people with the same money and contacts.
 :::
 
 :::check
@@ -47,7 +47,7 @@ A newspaper writes: "Two thirds of the distress of unemployed women are caused b
 First, the 65 per cent belong to the gap of 14.4 points, and not to all distress of the unemployed, which is 28.6 per cent. Second, the analysis shows no cause. All questions were asked at the same time. Women in distress may see their bills and their friends in a darker light, or lose contacts and jobs because of their distress.
 :::
 
-The groups differ a lot. [Among men aged 26 to 39, the composition part was 92 per cent of the gap, among women of this age 42 per cent.]{C20} The groups of the unemployed are small, though: behind the table above stand [172 unemployed women.]{C23} Differences of this kind need intervals before anybody builds a story on them, and the article gives none.
+The groups differ a lot. [Among men aged 26 to 39, the composition part was 92 per cent of the gap, among women of this age 42 per cent.]{C20} The groups of the unemployed are small, though: behind the table above stand [at most 172 unemployed women, and fewer after people with missing answers were left out.]{C23} Differences of this kind need intervals before anybody builds a story on them, and the article gives none.
 
 ## What the numbers support, and what stays open {#limits}
 

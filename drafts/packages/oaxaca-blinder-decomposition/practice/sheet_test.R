@@ -9,6 +9,9 @@ dt <- na.omit(fread("data/distress.csv")[work != "other"])[, .(
   x2 = support)]
 
 ## ---- after ----
+# The result of the lines, without the intervals
+result <- parts(r1, r2)
+
 # Second calculation: predictions of each model for the people of both groups
 model_1 <- lm(outcome ~ x1 + x2, dt[group == 1], weights = weight)
 model_2 <- lm(outcome ~ x1 + x2, dt[group == 2], weights = weight)

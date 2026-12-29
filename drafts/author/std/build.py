@@ -37,16 +37,16 @@ p.claim("C17", "number", "From 2001 to 2016, the difference between both groups 
 p.claim("C18", "position", "Eurostat and the World Health Organization keep one standard for all their member states, so that results of different countries and years can be compared.", [("S4", "Introduction, and p. 26"), ("S5", "section Proposing a new WHO Standard Population")])
 p.claim("C19", "fact", "The tables swedeaths and swepop of the R package eha hold the deaths and the average population of Sweden by single year of age, sex and calendar year, 1969 to 2020. Their source is Statistics Sweden.", [("S10", "help pages of swedeaths and swepop"), ("S9", "tables of deaths and population")])
 p.claim("C20", "fact", "In the reports up to 9 March 2020, the share of deaths among confirmed cases of COVID-19 was lower in Italy than in China in every age group, and higher in total. The cases in Italy were much older.", [("S8", "section II, and Figure 1")])
-p.claim("C22", "position", "It is disputed how much the different ages disturb a comparison of SMRs. According to Kim and Lim, Gustafson and also Court and Cheng see no serious problem for practical purposes, while others ask for directly standardised figures.", [("S7", "Discussion, first paragraphs, and Introduction")])
+p.claim("C22", "position", "It is disputed how much the different ages disturb a comparison of SMRs. As Kim and colleagues report, Gustafson saw no serious problem in practice, on the presumption that the ages of the populations are not very different. Court and Cheng call the results robust. Others ask for directly standardised figures.", [("S7", "Discussion, first paragraphs, and Introduction")])
 p.claim("C21", "fact", "Most government reports on the gap between Aboriginal and Torres Strait Islander people and other Australians use the ratio of rates with the Australian standard. In the study, it was between 1.61 and 1.68.", [("S1", "Results, Age-standardized rates")])
 
 p.choice("Q1", "core", "G1", "Country X has a higher crude death rate from cancer than country Y. At every age, however, its cancer death rate is lower. Which explanation fits?",
-  [("Country X has more residents of 65 and older.", True, "Yes. Cancer deaths are more frequent at higher ages, so a country with many older people has a higher average."),
-   ("Country X has a larger number of residents.", False, "The number of residents does not matter, because both rates are per person."),
+  [("Country X has a larger share of older people.", True, "Yes. Cancer deaths are more frequent at higher ages, so a country in which more of 100 people are older has a higher average."),
+   ("Country X has a larger number of residents, so more of them die.", False, "The number of residents does not matter, because both rates are per person."),
    ("Country X treats cancer worse.", False, "Then its rate would be higher at some ages at least. It is lower at every age."),
    ("One of the rates must be wrong.", False, "Both can be right. A crude rate is an average, and the weights differ.")],
   ["How does a crude rate come about from the rates at each age?", "What differs between the countries if it is not the rates at each age?"],
-  "A crude rate is the average of the rates at each age, weighted with the shares of the ages. If all rates are lower and the average is higher, the weights must differ: country X has more people at the ages with high rates.",
+  "A crude rate is the average of the rates at each age, weighted with the shares of the ages. If all rates are lower and the average is higher, the weights must differ: a larger share of the people of country X is at the ages with high rates.",
   "explainer#crude", ["C2"])
 p.number("Q2", "core", "G2", "The death rates of a region are 1 per 1,000 among people under 40, 6 per 1,000 from 40 to 69, and 40 per 1,000 from 70 on. In the region, the shares of these age groups are 70, 20 and 10 per cent. In the standard population, they are 50, 30 and 20 per cent. What is the directly standardised rate per 1,000? Give one decimal.", 10.3, 0.05, 1,
   [(5.9, "This is the crude rate. You used the shares of the region in place of the standard."),
@@ -102,7 +102,7 @@ p.choice("Q8", "core", "G3", "An atlas shows SMRs for districts, with the whole 
   ["Whose ages stand behind the expected deaths of each district?"],
   "Each SMR compares a district with the country, with the ages of this district. If the districts have different ages, and the ratio to the country differs by age, the order of two SMRs can be the opposite of the order at every age. For a ranking, take directly standardised rates.",
   "explainer#indirect", ["C10"])
-p.text("Q9", "core", "G3", "A health office wants to describe the deaths of 60 villages with about 500 residents each. A student suggests directly standardised rates. Which difficulty will he meet, what does the indirect method need instead, and which price does it have?",
+p.text("Q9", "core", "G3", "A health office wants to describe the deaths of 60 villages with about 500 residents each. A student suggests directly standardised rates. Which difficulty does this bring, what does the indirect method need instead, and which price does it have?",
   [(2, "Names the difficulty: with a few deaths per village, the rates at each age rest on none or one death and vary by chance (or the method should not be used below 10 events)."),
    (2, "Says what the indirect method needs: the residents of each village by age, the total number of deaths, and standard rates such as those of the state."),
    (1, "Names the price: SMRs cannot simply be compared or ranked with each other, or they hide the pattern by age.")],
@@ -148,13 +148,13 @@ p.choice("Q14", "refresh", "G3", "What does a standardised mortality ratio of 0.
   ["Which two numbers are divided?"],
   "The SMR divides the observed deaths by those that would be expected if the residents had the standard rates at each age. 0.8 means that 80 deaths happened for every 100 expected ones.",
   "explainer#indirect", ["C8"])
-p.choice("Q15", "refresh", "G4", "You change from a young to an old standard population. What happens for sure?",
-  [("All standardised death rates rise.", True, "Yes. Old ages have high death rates, and they now count more."),
+p.choice("Q15", "refresh", "G4", "You standardise the death rates of European countries from all causes together. Then you change from a younger to an older standard population. What happens for sure?",
+  [("All of these rates rise.", True, "Yes. From childhood on, death rates rise with age, and the higher ages now count more."),
    ("The order of the populations turns round.", False, "This can only happen if their rates cross."),
    ("The ratio of two standardised rates rises.", False, "It can rise, fall or stay. This depends on how the ratio changes with age."),
    ("The crude rates rise as well.", False, "Crude rates do not use a standard.")],
   ["Which ages have the highest death rates?"],
-  "Death rates rise with age, so more weight for old ages raises every average. The ratio of two populations stays the same only if it is the same at every age. This is why each standardised rate needs the name of its standard.",
+  "From childhood on, death rates from all causes rise with age, so more weight for higher ages raises every average. For a cause that is most frequent among babies, it would be the other way round. The ratio of two populations stays the same only if it is the same at every age. This is why each standardised rate needs the name of its standard.",
   "explainer#standard", ["C4", "C5"])
 p.text("Q16", "refresh", "G4", "A press release says: \"Fewer people die of strokes: the standardised rate fell by 30 per cent.\" The hospital association replies that it has never treated so many patients with strokes. Can both be right? Explain in two or three sentences.",
   [(2, "Says that both can be right: the risk at a given age has fallen (or is lower), while the number of older people has grown, so the number of patients can rise."),

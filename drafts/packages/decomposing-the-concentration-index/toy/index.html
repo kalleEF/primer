@@ -136,6 +136,7 @@ svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: va
 .flat.education { stroke: var(--mark); }
 .flat.job { stroke: var(--ink); }
 .names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names span { display: inline-flex; align-items: center; }
 .names svg { width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; vertical-align: -0.1rem; }
 </style>
 </head>
@@ -361,7 +362,7 @@ const INTRODUCTION = {
   title: "The figure",
   text: [
     "The first picture shows how many adults in each income group have pain on most days, and what goes along with it: low education, no job, and a level that is the same for everybody. The numbers are invented.",
-    "The second picture shows the two ingredients. The width is the share of all pain that goes along with a characteristic, the height its own concentration index. The area is the contribution. The third picture puts the parts of the index side by side. Change the shares and the points in the fields.",
+    "The second picture shows the two ingredients. The width is the share of all pain that goes along with a characteristic, the height its own concentration index. The area is the contribution. A rectangle hangs down from zero if the characteristic is more frequent among poorer people, because its own index is then negative. The third picture puts the parts of the index side by side, in the same direction. Change the shares and the points in the fields.",
   ],
 };
 
@@ -494,19 +495,19 @@ function drawFigure(view) {
   });
   fifths.show(`Pain from the poorest to the richest fifth: ${sums.map((sum) => fixed(1)(sum)).join(", ")} per cent.`);
 
-  // Two rectangles. An index towards the richer side goes downwards
+  // Two rectangles. An index below zero hangs down from the axis, as in the picture of the parts
   const highest = Math.max(0.4, Math.ceil(Math.max(Math.abs(values.height1), Math.abs(values.height2)) * 5) / 5);
-  const down = Math.min(values.height1, values.height2) < -0.001 && Math.max(values.height1, values.height2) > 0.001 ? -highest : Math.max(values.height1, values.height2) > 0.001 ? -highest : 0;
-  const areas = chart("areas", { height: 300, x: [0, 1], y: [down, highest], xTicks: [0, 0.25, 0.5, 0.75, 1], yTicks: down < 0 ? [-highest, -highest / 2, 0, highest / 2, highest] : [0, highest / 2, highest], xText: (value) => `${fixed(0)(value * 100)}%`, yText: (value) => plain(1)(-value), xTitle: "Share of all pain", yTitle: "Own concentration index" });
+  const above = Math.max(values.height1, values.height2) > 0.001 ? highest : 0;
+  const areas = chart("areas", { height: 300, x: [0, 1], y: [-highest, above], xTicks: [0, 0.25, 0.5, 0.75, 1], yTicks: above > 0 ? [-highest, -highest / 2, 0, highest / 2, highest] : [-highest, -highest / 2, 0], xText: (value) => `${fixed(0)(value * 100)}%`, yText: plain(1), xTitle: "Share of all pain", yTitle: "Own concentration index" });
   if (!hidden) {
-    const parts = [[0, values.width1, -values.height1, "education", values.education], [values.width1, values.width1 + values.width2, -values.height2, "job", values.job]];
+    const parts = [[0, values.width1, values.height1, "education", values.education], [values.width1, values.width1 + values.width2, values.height2, "job", values.job]];
     for (const [from, to, height, kind, contribution] of parts) {
       areas.bar(from, to, height, `piece ${kind}`, 0);
       // A rectangle without height becomes a thick line on the axis
       if (Math.abs(height) < 0.004 && to - from > 0.01) areas.line([[from, 0], [to, 0]], `flat ${kind}`);
       const name = kind === "job" ? "no job" : "education";
       const flat = Math.abs(height) < 0.004;
-      if (to - from > 0.01) areas.text((from + to) / 2, height, `${name} ${plain(3)(contribution)}`, { dy: flat ? -10 : height < 0 ? 16 : -7 });
+      if (to - from > 0.01) areas.text((from + to) / 2, height, `${name} ${plain(3)(contribution)}`, { dy: flat ? 18 : height < 0 ? 16 : -7 });
     }
   }
   areas.show(hidden ? "Two rectangles, hidden until you answer." : `Low education: ${fixed(2)(values.width1)} times ${plain(2)(values.height1)}. No job: ${fixed(2)(values.width2)} times ${plain(2)(values.height2)}.`);

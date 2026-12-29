@@ -18,7 +18,7 @@ All ordered groups at once: [slope and relative index of inequality](primer:slop
 
 $$\text{difference} = p_1 - p_0 \qquad \text{ratio} = \frac{p_1}{p_0} \qquad p_0 = \frac{\text{difference}}{\text{ratio} - 1}$$
 
-$p_1$ is the group that is worse off, $p_0$ the other one. Standard errors: $\sqrt{\text{SE}_1^2 + \text{SE}_0^2}$ for the difference, $\sqrt{(\text{SE}_1/p_1)^2 + (\text{SE}_0/p_0)^2}$ for the logarithm of the ratio. [The interval of the ratio is calculated on the log scale.]{C14} These formulas need two independent samples.
+$p_1$ is the group that is worse off, $p_0$ the other one. Standard errors: $\sqrt{\text{SE}_1^2 + \text{SE}_0^2}$ for the difference, $\sqrt{(\text{SE}_1/p_1)^2 + (\text{SE}_0/p_0)^2}$ for the logarithm of the ratio. [The interval of the ratio is calculated on the log scale.]{C14} From a published interval of a ratio: SE = (ln upper − ln lower) ÷ 3.92. [These formulas need two independent samples.]{C20} The change between two years adds the squared SE of both years.
 
 | Both groups | Difference | Ratio |
 | :-- | :-- | :-- |
@@ -35,6 +35,7 @@ stopifnot(!anyNA(dt), all(dt$outcome %in% 0:1), all(dt$weight > 0))
 dt[, .(n = .N, share = weighted.mean(outcome, weight)), keyby = .(year, group)]
 two <- dt[group %in% c("low", "high")]  # your two groups
 two[, worse := as.numeric(group == "low")]  # 1: worse off
+# The same people in both years (a panel): ids = ~person, without strata
 design <- svydesign(ids = ~cluster, strata = ~year, weights = ~weight,
   data = two, nest = TRUE)
 last <- subset(design, year == max(year))
@@ -60,7 +61,7 @@ exp(c(change = coef(r)[[4]], confint(r)[4, ]))
 - A ratio without the level, or without the side that is counted: [the healthy give another ratio]{C11}.
 - [Comparing two overlapping intervals]{C15}: the change needs its own.
 - Choosing groups, side or measure after the result.
-- Groups of different age: add age to the model, or [standardise](primer:age-standardisation).
+- Groups of different age: [standardise both](primer:age-standardisation), or compare within age groups.
 
 ## In a paper
 

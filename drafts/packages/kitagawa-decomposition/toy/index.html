@@ -136,7 +136,10 @@ svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: va
 .piece.composition { fill: var(--mark); opacity: 0.55; }
 .piece.rates { fill: var(--ink); opacity: 0.8; }
 .whole { fill: var(--ink-soft); opacity: 0.35; }
+.dot.b { fill: var(--ink-soft); }
+.dot.earlier { opacity: 0.35; }
 .names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names span { display: inline-flex; align-items: center; }
 .names svg { width: 1.8rem; height: 0.6rem; margin-right: 0.35rem; }
 </style>
 </head>
@@ -337,7 +340,7 @@ const INTRODUCTION = {
   title: "The figure",
   text: [
     "At the start, city A is North and city B is South from the explainer. Each city is a dot on its line. The place from left to right is the share of adults with low education, the height the share in poor health. The numbers are invented. At the left end of a line, everybody has a high education, at the right end nobody.",
-    "The dashed line is the average of both lines. The thick bar straight below or above city A is the composition part: it shows how much the dashed line rises on the way from the share of B to the share of A. The thick bar from one line to the other is the rate part. The second figure shows both parts again as steps. Drag a dot along its line, or use the fields. In the experiments, the cities have other numbers.",
+    "The dashed line is the average of both lines. The thick bar straight below or above city A is the composition part: it shows how much the dashed line rises on the way from the share of B to the share of A. The thick bar from one line to the other is the rate part. The second figure shows both parts again as steps. Drag a dot along its line, or use the fields. In the experiments, the cities have other numbers, and a pale dot marks the earlier place of city A.",
   ],
 };
 
@@ -369,8 +372,8 @@ const EXPERIMENTS = [
     correct: 1,
     button: "Give A the composition of B",
     hide: ["composition", "rates"],
-    before: { now: { ...EQUAL, sA: 60 }, labels: ["Its own"] },
-    after: { now: { ...EQUAL, sA: 20 }, other: { ...EQUAL, sA: 60 }, labels: ["That of B", "Its own"] },
+    before: { now: { ...EQUAL, sA: 60 }, labels: ["A as it is"] },
+    after: { now: { ...EQUAL, sA: 20 }, other: { ...EQUAL, sA: 60 }, labels: ["A mixed like B", "A as it is"] },
     explanation: [
       "At each level of education, city A has 10 points less poor health than city B. With the same composition, it stands at 15 against 25 per cent.",
       "In the real situation, a composition part of +10 points and a rate part of −10 meet at zero. \"No difference\" can hide a disadvantage and an advantage of the same size.",
@@ -378,14 +381,14 @@ const EXPERIMENTS = [
   },
   {
     title: "Whose rates?",
-    text: "In city A, 45 per cent are in poor health with low and 15 per cent with high education. In city B, it is 30 and 20 per cent. The rates of all adults are 36 and 23 per cent. With the rates of city B as weights, the composition part is 4 of the 13 points.",
+    text: "In city A, 45 per cent are in poor health with low and 15 per cent with high education. In city B, it is 30 and 20 per cent. The rates of all adults are 36 and 23 per cent. With the rates of city B as weights, that is, along its line, the composition part is 4 of the 13 points.",
     question: "What does it become with the rates of city A?",
     options: ["It stays at 4 points, because the shares are the same", "It rises, because the groups lie further apart in A", "It falls, because the rates of A are part of the other piece"],
     correct: 1,
     button: "Take the rates of A",
     hide: ["composition", "rates"],
-    before: { now: { ...STEEP, weights: 2 }, labels: ["Rates of B"] },
-    after: { now: { ...STEEP, weights: 1 }, other: { ...STEEP, weights: 2 }, labels: ["Rates of A", "Rates of B"] },
+    before: { now: { ...STEEP, weights: 2 }, labels: ["Along B"] },
+    after: { now: { ...STEEP, weights: 1 }, other: { ...STEEP, weights: 2 }, labels: ["Along A", "Along B"] },
     explanation: [
       "It rises to 12 points. The shares differ by 40 points. Along the line of B, this is worth 0.4 × 10 = 4 points of poor health, along the steeper line of A 0.4 × 30 = 12 points. The averages give 8.",
       "Both ways lead from one dot to the other. The more the slopes of the lines differ, the more the choice matters. Here, a report could claim that a third or nearly all of the gap goes along with education. In such a case, it should show both versions.",
@@ -466,7 +469,9 @@ function drawFigure(view) {
     map.line([[state.sA, walk(state.sB)], [state.sA, walk(state.sA)]], "way composition");
     map.line([[place, lineB(place)], [place, lineA(place)]], "way rates");
   }
-  map.dot(state.sB, values.rateB, "dot other");
+  // The earlier place of city A, if it has moved, as a pale dot
+  if (view.other && view.other.sA !== state.sA) map.dot(view.other.sA, toyModel.compute(view.other).rateA, "dot earlier");
+  map.dot(state.sB, values.rateB, "dot b");
   map.dot(state.sA, values.rateA, "dot");
   // The lines mostly rise to the right, so the names have room above on the left and below on the right
   map.text(state.sA, values.rateA, `A ${fixed(1)(values.rateA)}`, { anchor: "end", dx: -7, dy: -13 });

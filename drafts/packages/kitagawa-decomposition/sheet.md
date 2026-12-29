@@ -26,6 +26,8 @@ $s$ shares and $r$ rates of the groups $k$, $\bar r_k$ and $\bar s_k$ averages o
 # dt: people. population: "A" or "B", group, outcome (0/1 or a number), weight
 library(data.table)
 stopifnot(!anyNA(dt), all(table(dt$group, dt$population) > 0))
+# Rates of every group: look at them, and print them in the appendix
+dt[, .(rate = weighted.mean(outcome, weight)), keyby = .(group, population)]
 split_gap <- function(d) {
   g <- d[, .(n = sum(weight), rate = sum(weight * outcome) / sum(weight)),
     keyby = .(population, group)]
@@ -60,7 +62,7 @@ cbind(estimate = parts, t(apply(draws, 1, quantile, c(0.025, 0.975))))
 
 ## In a paper
 
-We decomposed the difference in [outcome] between A and B with Kitagawa's method into a part that goes along with [education] and a part within its levels. The weights are averages of both populations. Intervals come from a bootstrap (500 samples), and the appendix shows other weights.
+We decomposed the difference in [outcome] between A and B with Kitagawa's method into a part that goes along with [education] and a part within its levels. The weights are averages of both populations. Intervals come from a bootstrap (500 samples), and the appendix shows the shares and rates of all groups and other weights.
 
 ## References
 

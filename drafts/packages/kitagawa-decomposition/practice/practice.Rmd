@@ -3,7 +3,7 @@ title: "Kitagawa decomposition in practice"
 output: html_document
 ---
 
-In Poland, 38 per cent of the people aged 25 to 64 smoked in 2000, and 28 per cent in 2015. Over the same years, many more people finished university. How much of the decline goes along with this new mix of people? You will calculate both parts with averages, look at other weights, and find a gap whose parts pull in opposite directions. The practice takes about 40 minutes. A good place for a break is before "Other weights".
+In Poland, 38 per cent of the people aged 25 to 64 smoked in 2000, and 28 per cent in 2015. Over the same years, many more people finished university. How much of the decline goes along with this new mix of people? You will calculate both parts with averages, look at other weights, and find a gap whose parts pull in opposite directions. The practice takes about 45 minutes. A good place for a break is before "Other weights".
 
 ## The method in short {#short}
 
@@ -122,7 +122,7 @@ coarse_wide <- dcast(coarse, tertiary ~ year, value.var = c("share", "rate"))
 100 * coarse_wide[, sum((share_2015 - share_2000) * (rate_2015 + rate_2000) / 2)]
 ```
 
-The composition part shrinks from −2.8 to −2.3 points. The broad group "all others" changed inside: fewer people with primary, more with secondary education. Two groups cannot see this, and count it as a change of the rates.
+The composition part shrinks from −2.8 to −2.3 points. The broad group "all others" changed inside. As a share of this group, primary education fell from 22 to 12 per cent, and secondary education rose from 38 to 43. Two groups cannot see this, and count it as a change of the rates.
 
 ## How sure are the parts? {#intervals}
 
@@ -220,7 +220,11 @@ with_2015 <- 100 * women_wide[, ____]
 c(with_2000 = with_2000, with_2015 = with_2015)
 ```
 
-Now without a template. In 2015, 27.8 per cent smoked in villages and 25.6 per cent in large cities. Split this difference by education, village minus large city, with averages as weights. Store both parts in percentage points in `village_composition` and `village_rates`. Then look at the rates of each group, and write two sentences for a report before you open the explanation. They should give both parts in points, avoid percentages of the gap, and claim no cause.
+Now without a template. In 2015, 27.8 per cent smoked in villages and 25.6 per cent in large cities. Split this difference by education, village minus large city, with averages as weights. Store both parts in percentage points in `village_composition` and `village_rates`. Then look at the rates of each group.
+
+How sure is the whole gap? Use the function `split_gap()` from the step "How sure are the parts?" with 200 new samples, and store the two limits of the whole gap in `village_limits`.
+
+At last, write two sentences for a report before you open the explanation. They should give both parts in points, avoid percentages of the gap, and claim no cause.
 
 A name such as `large city` has a space, which is a nuisance in the names of columns. Give the places short names before you use `dcast()`.
 
@@ -230,6 +234,10 @@ Ten to fifteen minutes are normal for this task.
 # People in villages and large cities in 2015, their shares and rates by education, and both parts
 village_composition <- NULL
 village_rates <- NULL
+____
+
+# Limits of the whole gap from new samples
+village_limits <- NULL
 ____
 ```
 

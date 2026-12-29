@@ -15,14 +15,14 @@
 - **Two school classes.** Class A has a better average grade than class B in total, but boys and girls are both worse in A. How? A has more of the group with the better grades. Give both classes the same mix, and the order turns round.
 - **A price basket.** Two countries have prices for bread and rent. To compare the cost of living, you fill the same basket in both. The basket is the standard population, the prices are the rates at each age.
 - **Direct and indirect in one line.** Direct: my rates, your ages. Indirect: your rates, my ages.
-- **Why a rate can be uncertain in a large town.** In the university town, only 1,000 residents are 65 or older, but in the standard this group counts for 20 per cent. Its 50 deaths carry almost the whole uncertainty of the rate.
+- **Why a rate can be uncertain in a large town.** In the university town, only 2,000 of 20,000 residents are 65 or older, but in the standard this group counts for 20 per cent. Its 100 deaths carry almost the whole uncertainty of the rate.
 - **Why the last age group matters.** In Sweden in 2019, women of 85 and older were older on average than men in the same group, so the ratio of the death rates in this group is too small.
 
 ## Toy example
 
 The state holds the per cent of people aged 65 or older in both towns (`a`, `b`) and in the standard (`s`). The deaths per 1,000 are `youngA` and `youngB` under 65, `oldA` and `oldB` from 65 on. `same` = 1 draws both towns with the ages of the standard. It changes no result.
 
-Experiments: 1. The same ages: crude 6.8 and 14.2 (ratio 0.48), standardised 11.6 and 9.8 (1.18). 2. Crossing rates, 1 and 60 against 4 and 40: standard 10 per cent gives 6.9 and 7.6, standard 30 per cent 18.7 and 14.8. 3. Twice as high at every age: crude ratio 0.87, standardised 2.00 with every standard.
+Experiments: 1. Where does the ratio land? Two other towns with 3 and 40 against 2 and 36 deaths per 1,000: crude 8.6 and 13.9 (ratio 0.62), standardised 14.1 and 12.2 (1.16). This lies close to the 1.11 of the older residents and far from the 1.50 of the younger ones, because most deaths happen from 65 on. 2. Crossing rates, 1 and 60 against 4 and 40: standard 10 per cent gives 6.9 and 7.6, standard 30 per cent 18.7 and 14.8. 3. Twice as high at every age: crude ratio 0.87, standardised 2.00 with every standard.
 
 Challenges, with a solution each: equal crude rates (b = 13). Crude equals standardised rate of town A (s = a = 10). Equal standardised rates with crossing rates (1 and 60 against 4 and 40, s = 13).
 

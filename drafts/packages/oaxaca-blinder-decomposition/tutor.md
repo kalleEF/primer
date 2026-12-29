@@ -46,7 +46,7 @@ If the learner asks for a better design: follow people from before they lose the
 - **borrowed-means:** `sum(mean_2 * coefficient_1)` gives 1.82. The means of the employed meet the coefficients of the unemployed. The real mean of the unemployed is 2.33, so the difference of 0.51 is the composition part with their coefficients.
 - **women:** composition +0.17 (about 0.10 to 0.24), remaining +0.17 (about 0.00 to 0.30). The variable work contributes most, +0.15 for its two rows together. If the learner reads `workother` or `workunemployed` alone, let them leave out another category: the rows change, and the sum stays.
 - **intervals:** the limits differ a little with every seed. The checks allow for it.
-- **If `merge()` returns no rows,** the two groups have different columns, for example because a category is missing in one of them.
+- **If `split_gap()` stops with "A category is missing in one of the groups",** the two regressions have different columns. Join categories, or leave the variable out. Without this check, `merge()` would drop the row, and both parts would no longer add up to the gap.
 - **Own data:** text columns become categories. The first one in the alphabet is left out.
 
 ## Limits

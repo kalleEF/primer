@@ -11,7 +11,7 @@
       "hints": [
         "Which of the two groups stands first in both measures, and what does a value above 1 mean?",
         "In a table with the columns low and high, the difference is low - high, and the ratio is low / high. The model needs both variables and their product.",
-        "The first model has the formula of the step \"Has the gap changed?\", the second one that of the step \"The same age\"."
+        "The first model has the formula of the step \"Has the gap changed?\", the second one the same. For equal ages, the new weights are made separately for each group in each year, as in the step \"The same age\"."
       ],
       "checks": [
         {
@@ -74,24 +74,28 @@
           ]
         },
         {
-          "label": "Change of the difference at the same age",
+          "label": "Change of the difference with the same ages",
           "value": "same_age_women[[1]]",
           "needs": "three numbers in `same_age_women`, in percentage points",
-          "expected": -2.708873,
+          "expected": -0.059659,
           "tolerance": 0.01,
           "slips": [
             {
               "value": 0.9494889,
-              "feedback": "This is the change without age. The model needs the age groups."
+              "feedback": "This is the change without equal ages. Use the standardised design in the model."
             },
             {
-              "value": -0.02708873,
-              "feedback": "Multiply by 100 for percentage points."
+              "value": 0.452,
+              "feedback": "This comes from a model with age groups as further variables. It assumes the same gap at every age. Use svystandardize()."
+            },
+            {
+              "value": -2.708873,
+              "feedback": "This comes from a model with age groups as further variables. It assumes the same gap at every age. Use svystandardize()."
             }
           ]
         }
       ],
-      "explanation": "Among women, daily smoking is rarer and the gap is smaller: 13.2 per cent with high and 21.2 per cent with low education in 2023, a difference of 8.0 points and a ratio of 1.61. In 2012, it was 7.1 points and 1.33, so both measures seem to point upwards. At the same age, the picture turns round: the difference falls by 2.7 points, with an interval from −6.9 to 1.4. In 2012, women with low education were 7 years older than those with high education, and older women of that time had rarely smoked. This hid a part of the gap. A report should give the numbers at the same age, and say that the data show no clear change.",
+      "explanation": "Among women, daily smoking is rarer and the gap is smaller: 13.2 per cent with high and 21.2 per cent with low education in 2023, a difference of 8.0 points and a ratio of 1.61. In 2012, it was 7.1 points and 1.33, so both measures seem to point upwards. With the same ages, the small rise of the difference disappears: it is 8.6 points in both years, a change of −0.1 points (−4.2 to 4.1). In 2012, women with low education were 7 years older than those with high education. Among women from 55 to 64, 13 per cent smoked daily with low and 19 with high education, among those from 25 to 34 it was 41 and 20 per cent. So the many older women hid a part of the gap of 2012. A report should give the numbers with the same ages, and say that the data show no clear change of the difference.",
       "claims": [
         "C5",
         "C6",
@@ -215,6 +219,10 @@
             {
               "value": 0.5732325,
               "feedback": "This is the logarithm of the ratio of both ratios. The difference needs the linear model, without a family."
+            },
+            {
+              "value": 12.25695,
+              "feedback": "This is right in percentage points. The task asks for shares, so divide by 100."
             }
           ]
         },
@@ -223,7 +231,13 @@
           "value": "change_exercise[[3]]",
           "needs": "three numbers in `change_exercise`",
           "expected": 0.1696637,
-          "tolerance": 0.0008
+          "tolerance": 0.0008,
+          "slips": [
+            {
+              "value": 16.96637,
+              "feedback": "This is right in percentage points. The task asks for shares, so divide by 100."
+            }
+          ]
         }
       ],
       "explanation": "Here, both measures agree. Among women, the difference grew from 13.5 to 25.8 points, by 12.3 points (95 per cent interval 7.5 to 17.0), and the ratio from 1.34 to 2.38. Among men, it grew from 19.7 to 24.9 points and from 1.69 to 2.68. Exercise became more common in both groups, and by far more among people with high education. If you compare this with smoking, you see why both measures belong in every report: sometimes they part, and sometimes they do not.",

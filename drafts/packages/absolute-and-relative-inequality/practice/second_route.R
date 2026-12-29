@@ -63,18 +63,18 @@ exercise_men$change
 people$no_daily <- 1 - people$smokes_daily
 others <- gap(people[people$sex == "male", ], "no_daily")
 
-# The difference at the same age: weighted least squares with columns for the age groups, solved by
-# the normal equations, once for each year
-at_same_age <- function(one_year) {
-  d <- people[people$sex == "female" & people$year == one_year &
-    people$education %in% c("low", "high") & !is.na(people$smokes_daily), ]
+# The difference with the same ages: share of smokers in each cell of year, education and age group
+d <- people[people$sex == "female" & people$education %in% c("low", "high") &
+  !is.na(people$smokes_daily), ]
+group <- findInterval(d$age, c(25, 35, 45, 55))
+cells <- list(d$year, d$education, group)
+cell_shares <- tapply(d$weight * d$smokes_daily, cells, sum) / tapply(d$weight, cells, sum)
 
-  # Columns: level, low education, and three of the four age groups
-  x <- cbind(1, d$education == "low", d$age >= 35 & d$age < 45, d$age >= 45 & d$age < 55,
-    d$age >= 55)
-  solve(crossprod(x, x * d$weight), crossprod(x, d$weight * d$smokes_daily))[2, 1]
-}
-same_age <- 100 * (at_same_age(2023) - at_same_age(2012))
+# Average over the age groups, with the ages of all these women as weights
+ages <- tapply(d$weight, group, sum) / sum(d$weight)
+even <- apply(cell_shares, c(1, 2), function(s) sum(s * ages))
+same_age <- 100 * ((even["2023", "low"] - even["2023", "high"]) -
+  (even["2012", "low"] - even["2012", "high"]))
 
 # All values in the order of the tasks
 results <- data.table(
@@ -82,7 +82,7 @@ results <- data.table(
 
   # Names of the checks, as in tasks.json
   check = c("Difference among women in 2023", "Ratio among women in 2023", "Change of the ratio",
-    "Change of the difference at the same age",
+    "Change of the difference with the same ages",
     "Difference in 2023", "Ratio in 2023",
     "Ratio among men in 2023", "Difference among women in 2023",
     "Change of the difference among women", "Upper limit of its interval"),

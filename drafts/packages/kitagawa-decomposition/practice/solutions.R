@@ -28,3 +28,15 @@ village_composition <- 100 *
 village_rates <- 100 *
   places_wide[, sum((rate_village - rate_city) * (share_village + share_city) / 2)]
 c(composition = village_composition, rates = village_rates)
+
+# split_gap() takes the second minus the first population, so the villages are the second one
+both_places <- poland[year == 2015 & place %in% c("village", "large city"), .(
+  population = fifelse(place == "village", "second", "first"), education, smokes, weight)]
+split_gap(both_places)
+
+# Limits of the whole gap from 200 new samples
+set.seed(1)
+village_draws <- replicate(200, split_gap(
+  both_places[, .SD[sample(.N, replace = TRUE)], by = population]))
+village_limits <- quantile(village_draws["total", ], probs = c(0.025, 0.975))
+village_limits

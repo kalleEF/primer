@@ -26,10 +26,11 @@ m.line(20, 40, 8, 24, stroke=BLUE, stroke_width=2.5)
 m.dot(20, 40); m.text(20, 40, "2005", dx=12, dy=30, weight="600"); m.dot(8, 24); m.text(8, 24, "2025", dx=-10, dy=22, anchor="end", weight="600", fill=BLUE)
 m.text(0.5, 17, "smaller difference,", dy=0, size=14, fill=BLUE); m.text(0.5, 17, "larger ratio", dy=18, size=14, fill=BLUE)
 m.save("map.svg")
-m = Map(640, 500, 1100, 1800, x0=400, y0=900)
+m = Map(640, 540, 1180, 1800)
 f = lambda v: f"{v:,}"
-m.axes([400, 600, 800, 1000], [900, 1200, 1500, 1800], "Men with high education, deaths per 100,000 and year", "Men with low education, deaths per 100,000 and year", f)
-m.line(900, 900, 1100, 1100, stroke=GREY, stroke_width=1.5); m.text(1000, 1000, "no inequality", dx=-10, dy=-10, anchor="end", fill=GREY)
+m.axes([0, 200, 400, 600, 800, 1000], [0, 300, 600, 900, 1200, 1500, 1800], "Men with high education, deaths per 100,000 and year", "Men with low education, deaths per 100,000 and year", f)
+m.line(0, 0, 1180, 1180, stroke=GREY, stroke_width=1.5); m.text(900, 900, "no inequality", dx=10, dy=24, fill=GREY)
+r = 1522 / 841; m.line(0, 0, 1800 / r, 1800, stroke=INK, stroke_width=1.2, stroke_dasharray="2 4"); m.text(330, 330 * r, "ratio 1.81", dx=-12, dy=-4, anchor="end")
 import math
 for a, b, c, d in [(997, 1655, 629, 1296), (800, 1488, 506, 1063), (841, 1522, 605, 1107)]:
     X0, Y0, X1, Y1 = m.x(a), m.y(b), m.x(c), m.y(d); an = math.atan2(Y1 - Y0, X1 - X0)

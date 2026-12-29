@@ -32,15 +32,27 @@ women_parts <- split_two(women[women$year == 2015, ], women[women$year == 2000, 
 last <- poland[poland$year == 2015, ]
 village <- split_two(last[last$place == "village", ], last[last$place == "large city", ])
 
+# Limits of the whole gap: variance of two weighted shares from the influence of each person
+variance <- function(d) {
+  p <- sum(d$weight * d$smokes) / sum(d$weight)
+  influence <- d$weight * (d$smokes - p) / sum(d$weight)
+  nrow(d) / (nrow(d) - 1) * sum(influence^2)
+}
+error <- 100 * sqrt(variance(last[last$place == "village", ]) +
+  variance(last[last$place == "large city", ]))
+limits <- village[["composition"]] + village[["rates"]] + c(-1.96, 1.96) * error
+
 # All values in the order of the tasks
 results <- data.table(
-  task = c("women", "women", "women-weights", "women-weights", "village", "village"),
+  task = c("women", "women", "women-weights", "women-weights", "village", "village",
+    "village", "village"),
 
   # Names of the checks, as in tasks.json
   check = c("Composition part of women", "Rate part of women", "With the rates of 2000",
     "With the rates of 2015", "Composition part, village minus large city",
-    "Rate part, village minus large city"),
+    "Rate part, village minus large city", "Lower limit of the whole gap",
+    "Upper limit of the whole gap"),
   value = c(women_parts[["composition"]], women_parts[["rates"]], women_parts[["with_second"]],
-    women_parts[["with_first"]], village[["composition"]], village[["rates"]])
+    women_parts[["with_first"]], village[["composition"]], village[["rates"]], limits)
 )
 results

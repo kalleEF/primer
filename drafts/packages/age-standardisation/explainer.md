@@ -78,7 +78,7 @@ For age groups $i = 1, \dots, k$, let $d_i$ be the deaths and $n_i$ the people (
 
 $$\text{crude rate} = \frac{\sum d_i}{n} = \sum \frac{n_i}{n}\,\frac{d_i}{n_i} \qquad \text{standardised rate} = \sum w_i\,\frac{d_i}{n_i}$$
 
-Here, $n = \sum n_i$ is the number of all people. Both are weighted averages of the same rates and differ in the weights alone. The ratio of the section "When rates at each age are missing" uses rates $r_i$ from outside: $\text{SMR} = \sum d_i / \sum n_i r_i$.
+Here, $n = \sum n_i$ is the number of all people. Both are weighted averages of the same rates and differ in the weights alone.
 :::
 
 :::check
@@ -102,9 +102,9 @@ The standard is a choice, and it decides about the level of the result.
 There is no true standard. Use one that is usual in your field, so that others can compare: for Europe, the standard of 2013, and for the world, the one of the WHO. [In September 2026, the WHO published a new one for the years 2026 to 2050. It replaces the standard for 2000 to 2025 and is much older, so older results cannot be continued without a new calculation.]{C6} If your question is about two groups alone, the ages of both together or those of the group in question are reasonable as well. State the choice and make it before you see the results.
 
 :::check
-You compare the deaths of people without a home in Hamburg, Munich and Berlin. Most of them are between 30 and 60 years old. Which standard do you take, and which sentence names it in the report?
+An invented example: you compare the deaths of people without a home in three cities. Most of them are between 30 and 60 years old. Which standard do you take, and which sentence names it in the report?
 +++
-Two answers have a good reason. The ages of all homeless people in the three cities together describe the people of the report, and no rate gets a large weight from ages that hardly occur among them. "Rates were directly standardised to the ages of all people without a home in the three cities." The European standard of 2013 allows a comparison with other German reports, but it gives much weight to ages with very few homeless people, so these rates would be uncertain. Whatever you choose, all three cities get the same standard, and the crude rates stand beside it.
+Two answers have a good reason. The ages of all homeless people in the three cities together describe the people of the report, and no rate gets a large weight from ages that hardly occur among them. "Rates were directly standardised to the ages of all people without a home in the three cities." The European standard of 2013 allows a comparison with other reports, but it gives much weight to ages with very few homeless people, so these rates would be uncertain. Whatever you choose, all three cities get the same standard, and the crude rates stand beside it.
 :::
 
 :::pitfall The ages of the age groups
@@ -123,12 +123,12 @@ $$\text{SE} = \sqrt{\sum w_i^2\,\frac{d_i}{n_i^2}}$$
 
 An age group with few people and a large weight in the standard can dominate this sum. That is the price of direct standardisation: an unusual population makes the rate uncertain.
 
-:::example The two towns with 10,000 residents each
-In the university town, 18 of 9,000 younger and 50 of 1,000 older residents die, at the seaside 7 of 7,000 and 135 of 3,000. With the standard of 80 and 20 per cent:
+:::example The two towns with 20,000 residents each
+In the university town, 36 of 18,000 younger and 100 of 2,000 older residents die, at the seaside 14 of 14,000 and 270 of 6,000. With the standard of 80 and 20 per cent:
 
-- University town: SE = $\sqrt{0.8^2 \times 18/9000^2 + 0.2^2 \times 50/1000^2}$ = 0.00146, or 1.46 deaths per 1,000. Seaside: 0.83.
-- Difference: 11.6 − 9.8 = 1.8. The squared standard errors add up, $\sqrt{1.46^2 + 0.83^2}$ = 1.68, so the 95 per cent interval is 1.8 ± 1.96 × 1.68, from −1.5 to 5.1.
-- Ratio: 1.18. On the logarithmic scale, the squared *relative* errors add up: $\sqrt{(1.46/11.6)^2 + (0.83/9.8)^2}$ = 0.152. The limits are 1.18 divided by and multiplied with exp(1.96 × 0.152) = 1.35, from 0.88 to 1.60.
+- University town: SE = $\sqrt{0.8^2 \times 36/18000^2 + 0.2^2 \times 100/2000^2}$ = 0.00103, or 1.03 deaths per 1,000. Seaside: 0.59.
+- Difference: 11.6 − 9.8 = 1.8. The squared standard errors add up, $\sqrt{1.03^2 + 0.59^2}$ = 1.19, so the 95 per cent interval is 1.8 ± 1.96 × 1.19, from −0.5 to 4.1.
+- Ratio: 1.18. On the logarithmic scale, the squared *relative* errors add up: $\sqrt{(1.03/11.6)^2 + (0.59/9.8)^2}$ = 0.107. The limits are 1.18 divided by and multiplied with exp(1.96 × 0.107) = 1.23, from 0.96 to 1.46.
 
 After one year, chance could explain the difference between the towns.
 :::
@@ -151,6 +151,14 @@ The village has 800 residents under 65 and 200 aged 65 or older. The country has
 Expected: 0.8 × 2 + 0.2 × 50 = 11.6 deaths. Observed: 15. The SMR is 15 ÷ 11.6 = 1.29. The village has 29 per cent more deaths than expected from its ages. With only 15 deaths, the interval is wide. [It takes the exact limits of the observed number and divides them by the expected one.]{C9} The limits of 15 are 8.4 and 24.7 (in R with `qchisq()`, as in the practice). Divided by 11.6, they give 0.72 to 2.13.
 :::
 
+:::formal The SMR as a formula
+With the villagers $n_i$ at each age, their deaths $d_i$, and the rates $r_i$ of the country:
+
+$$\text{SMR} = \frac{\sum d_i}{\sum n_i\,r_i}$$
+
+The sum above the line is the total number of deaths, so the deaths at each age need not be known.
+:::
+
 The SMR has a trap. [It compares each population with the standard. Two SMRs cannot simply be compared with each other]{C10}, because each one uses the ages of its own population as weights.
 
 :::check
@@ -159,7 +167,7 @@ Town A has 12 deaths per 1,000 residents under 65 and 50 per 1,000 older ones. T
 Town A: observed 0.5 × 12 + 0.5 × 50 = 31, expected 0.5 × 2 + 0.5 × 50 = 26 per 1,000. SMR = 1.19. Town B: observed 0.95 × 6 + 0.05 × 25 = 6.95, expected 0.95 × 2 + 0.05 × 50 = 4.4. SMR = 1.58. The town with twice the death rate at every age has the lower SMR.
 :::
 
-Two SMRs only agree with the direct way if each population differs from the standard by the same factor at every age, or if both have similar ages. How much this matters in practice is disputed. [Ikhan Kim and colleagues (2020) report both sides: some authors hold that comparisons of SMRs are robust enough, others ask for the direct way.]{C22} If rates at each age exist, the direct way is safer.
+Two SMRs only agree with the direct way if each population differs from the standard by the same factor at every age, or if both have similar ages. How much this matters in practice is disputed. [Ikhan Kim and colleagues (2020) report both sides. Some authors see no serious problem in practice, one of them as long as the ages do not differ much. Others ask for the direct way.]{C22} If rates at each age exist, the direct way is safer.
 
 ## What one number hides {#hides}
 

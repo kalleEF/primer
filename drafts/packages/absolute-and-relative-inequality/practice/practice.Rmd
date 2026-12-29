@@ -3,7 +3,7 @@ title: "Absolute and relative inequality in practice"
 output: html_document
 ---
 
-Did the gap in daily smoking between men with low and with high education become smaller in Spain from 2012 to 2023? You will answer with a difference, a ratio and their intervals, and you will see that the two answers are not the same. The primer on the [slope index](primer:slope-and-relative-index-of-inequality) goes on from here and uses all groups in place of two. The practice takes about 40 minutes. A good place for a break is before "Has the gap changed?".
+Did the gap in daily smoking between men with low and with high education become smaller in Spain from 2012 to 2023? You will answer with a difference, a ratio and their intervals, and you will see that the two answers are not the same. The primer on the [slope index](primer:slope-and-relative-index-of-inequality) goes on from here and uses all groups in place of two. The practice takes about 45 minutes. A good place for a break is before "Has the gap changed?".
 
 ## The method in short {#short}
 
@@ -29,7 +29,7 @@ When an outcome becomes rarer in both groups, [the difference can fall while the
 - `no_exercise`: 1 for people who say that they do no exercise in their leisure time, 0 for everyone else.
 - `weight`: the number of people in the population that this person stands for. [It corrects for the chance to be drawn and for households that did not answer.]{.C31}
 
-All answers are self-reports. [The ministry allows everybody to use and pass on the data, if the source is named and the content is not distorted.]{.C32}
+All answers are self-reports. [The ministry allows everybody to use and pass on the data, if the source and the date of the last update are named and the content is not distorted.]{.C32}
 
 ```{r load-data}
 # data.table reads and summarises tables, survey calculates intervals for samples with weights
@@ -196,24 +196,41 @@ The interval from −3.6 to 4.9 points allows a gap that has become noticeably s
 
 ## The same age {#age}
 
-In both years, the men with low education are three years older on average than those with high education. Does this change the comparison? A model with age groups compares men of the same age.
+In both years, the men with low education are three years older on average than those with high education. Does this change the comparison? First look at the gap in each age group.
 
-```{r same-age}
-# Four age groups, added to the design. In the model, the coefficient of low now compares men
-# in the same age group.
-design <- update(design, ages = cut(age, c(24, 34, 44, 54, 64)))
-same_age <- svyglm(smokes_daily ~ low * factor(year) + ages * factor(year), design = design)
+```{r by-age}
+# Four age groups. (24,34] means older than 24 and up to 34.
+outer_men[, ages := cut(age, c(24, 34, 44, 54, 64))]
 
-# The difference in 2012, and its change until 2023, in percentage points
-100 * coef(same_age)[c("low", "low:factor(year)2023")]
-100 * confint(same_age)["low:factor(year)2023", ]
+# Daily smokers in per cent, with low and high education side by side, and the gap in points
+by_age <- outer_men[, .(smokers = 100 * weighted.mean(smokes_daily, weight)),
+  keyby = .(year, ages, education)]
+by_age <- dcast(by_age, year + ages ~ education, value.var = "smokers")
+by_age[, gap := low - high]
+by_age
 ```
 
-At the same age, the difference is 18.3 points in 2012, and its change until 2023 is 0.0 points (−4.4 to 4.3). Among men, age makes little difference here. In the first task, it does.
+In both years, the gap is more than 20 points among the younger men and 10 or less among the oldest. So the gap for everybody depends on how many older men a group has. [Standardisation for age](primer:age-standardisation) removes this: it gives all four groups the same ages.
+
+```{r same-age}
+# The standard: the ages of all these men, both years together
+design <- update(design, ages = cut(age, c(24, 34, 44, 54, 64)))
+standard <- svytable(~ages, design)
+
+# New weights, so that both groups have these ages in both years
+same_ages <- svystandardize(design, by = ~ages, over = ~low + year, population = standard)
+
+# The model from above. The difference in 2012, and its change until 2023, in percentage points
+same_age <- svyglm(smokes_daily ~ low * factor(year), design = same_ages)
+100 * coef(same_age)[c(2, 4)]
+100 * confint(same_age)[4, ]
+```
+
+With the same ages, the difference is 17.0 points in 2012, and its change until 2023 is 1.8 points (−2.6 to 6.2). Among men, age makes little difference here. In the first task, watch what it does among women.
 
 ## Tasks {#tasks}
 
-Smoking has another history among women. Calculate both measures for women, the change of the ratio with its interval, and the change of the difference at the same age.
+Smoking has another history among women. Calculate both measures for women, the change of the ratio with its interval, and the change of the difference with the same ages in all groups.
 
 ```{r women, exercise=TRUE, eval=FALSE}
 # Women in the two outer groups
@@ -236,11 +253,12 @@ model_women <- svyglm(____, design = design_women, family = quasipoisson())
 change_women <- exp(c(coef(model_women)[[4]], confint(model_women)[4, ]))
 change_women
 
-# Change of the difference in points, among women of the same age group
+# Change of the difference in points, if both groups had the same ages in both years
 design_women <- update(design_women, ages = cut(age, c(24, 34, 44, 54, 64)))
-model_age <- svyglm(smokes_daily ~ low * factor(year) + ____, design = design_women)
-same_age_women <- 100 * c(coef(model_age)[["low:factor(year)2023"]],
-  confint(model_age)["low:factor(year)2023", ])
+same_ages_women <- svystandardize(design_women, by = ~ages, over = ____,
+  population = svytable(~ages, design_women))
+model_age <- svyglm(smokes_daily ~ low * factor(year), design = same_ages_women)
+same_age_women <- 100 * c(coef(model_age)[[4]], confint(model_age)[4, ])
 same_age_women
 ```
 
@@ -259,7 +277,7 @@ other_side
 Now without a template. Use the column `no_exercise` for men and for women: who does no exercise in the leisure time? Compare low with high education in both years.
 
 1. Make a table `exercise` with one row per `sex` and `year` and the columns `difference` (as a share) and `ratio`.
-2. Store the change of the difference among women from 2012 to 2023, with its interval, as three numbers in `change_exercise`: estimate, lower and upper limit.
+2. Store the change of the difference among women from 2012 to 2023, with its interval, as three numbers in `change_exercise`: estimate, lower and upper limit. Give shares here as well, such as 0.05 for 5 points.
 
 Then write two sentences for a report before you open the explanation. Ten to fifteen minutes are normal for this task.
 
@@ -279,6 +297,7 @@ The script compares two groups at one or at two points in time. It needs one row
 
 - For one point in time, write `my_time <- NULL`. For a survey without weights, write `my_weight <- NULL`.
 - If the survey has drawn areas or clinics first, name the column in `my_cluster`. Without it, the intervals are too narrow.
+- If the same people answered at both times (a panel), name the column with their number in `my_cluster`, and write `my_panel <- TRUE`.
 - `stopifnot()` checks the table and stops with a message in plain words.
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
@@ -297,6 +316,9 @@ my_group <- "education"
 my_time <- "year"
 my_weight <- "weight"
 my_cluster <- NULL
+
+# TRUE if the same people were asked at both times
+my_panel <- FALSE
 
 # The two groups that you compare: first the worse off, then the better off
 my_two_groups <- c("low", "high")
@@ -334,7 +356,13 @@ stopifnot(
 # ---- 3. The analysis: runs as it is ----------------------------------------------------------
 # worse is 1 for the first and 0 for the second of the two groups
 dt[, worse := as.numeric(group == my_two_groups[1])]
-design <- svydesign(ids = ~cluster, strata = ~time, weights = ~weight, data = dt, nest = TRUE)
+
+# Two separate samples, or one sample that was asked twice
+if (my_panel) {
+  design <- svydesign(ids = ~cluster, weights = ~weight, data = dt)
+} else {
+  design <- svydesign(ids = ~cluster, strata = ~time, weights = ~weight, data = dt, nest = TRUE)
+}
 
 # Shares of both groups
 dt[, .(n = .N, cases = sum(outcome), share = weighted.mean(outcome, weight)),

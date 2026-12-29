@@ -120,9 +120,9 @@ The 4 points between the versions belong to both sides at once: A has more peopl
 No version is the true one. The average treats both populations alike, and this suits most comparisons. If your question has a direction, such as "What if A had the composition of B?", take the rates of A. If the versions lead to different conclusions, show both.
 
 :::check
-Which question do the 4 points answer, and which one the 8?
+With the rates of B as weights, the composition part is 4 points, with the rates of A it is 8 points. Which question does each of the two numbers answer?
 +++
-The 4 points use the rates of B: by how much would poor health rise in region B if it had the composition of A? The 8 points use the rates of A: by how much would it fall in region A if it had the composition of B? In both questions, everybody keeps the rate of the own region. This is an assumption, and the calculation cannot test it.
+The 4 points use the rates of B: by how much would poor health rise in region B if it had the composition of A? The 8 points use the rates of A: by how much would it fall in region A if it had the composition of B? In both questions, everybody keeps the rate of their own region. This is an assumption, and the calculation cannot test it.
 :::
 
 ## The choice of the categories {#categories}

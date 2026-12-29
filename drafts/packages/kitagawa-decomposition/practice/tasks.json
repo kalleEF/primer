@@ -178,9 +178,51 @@
               "feedback": "This is the share. Multiply it by 100 for percentage points."
             }
           ]
+        },
+        {
+          "label": "Lower limit of the whole gap",
+          "value": "village_limits[[1]]",
+          "needs": "two numbers in `village_limits`, in percentage points",
+          "expected": -0.33,
+          "tolerance": 0.9,
+          "slips": [
+            {
+              "value": 8.8,
+              "feedback": "This is the interval of the composition part. Take the row total."
+            },
+            {
+              "value": -11,
+              "feedback": "This is the interval of the rate part. Take the row total."
+            },
+            {
+              "value": -4.8,
+              "feedback": "Large city minus village. The villages have to be the second population."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the whole gap",
+          "value": "village_limits[[2]]",
+          "needs": "two numbers in `village_limits`, in percentage points",
+          "expected": 4.75,
+          "tolerance": 0.9,
+          "slips": [
+            {
+              "value": 11.6,
+              "feedback": "This is the interval of the composition part. Take the row total."
+            },
+            {
+              "value": -5.3,
+              "feedback": "This is the interval of the rate part. Take the row total."
+            },
+            {
+              "value": 0.33,
+              "feedback": "Large city minus village. The villages have to be the second population."
+            }
+          ]
         }
       ],
-      "explanation": "The gap of 2.2 points consists of +10.3 and −8.1. At every level of education, people in villages smoke less often: 12 against 17 per cent with tertiary and 39 against 53 per cent with primary education. But 55 per cent of the villagers have primary or vocational education, against 17 per cent in large cities. The script for own data gives the intervals: −0.3 to 4.8 for the whole gap, so chance could explain it, but 8.8 to 11.6 and −11.0 to −5.3 for the parts. A report could say: \"Smoking is about equally common in villages and large cities. Villagers have less schooling, which goes along with 10 points more, and at the same level of education, 8 points fewer of them smoke.\"",
+      "explanation": "The gap of 2.2 points consists of +10.3 and −8.1. At every level of education, people in villages smoke less often: 12 against 17 per cent with tertiary and 39 against 53 per cent with primary education. But 55 per cent of the villagers have primary or vocational education, against 17 per cent in large cities. The whole gap is uncertain: its interval runs from about −0.3 to 4.8, so chance could explain it. Both parts are clear, with intervals from about 8.8 to 11.6 and from −11.0 to −5.3. A report could say: \"Smoking is about equally common in villages and large cities. Villagers have less schooling, which goes along with 10 points more, and at the same level of education, 8 points fewer of them smoke.\"",
       "claims": [
         "C4"
       ]

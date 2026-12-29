@@ -36,10 +36,10 @@ rates <- dt[, .(events = sum(events), crude = 1e5 * sum(events) / sum(people),
 ex <- function(p, d) qchisq(p, 2 * d + 2 * (p > 0.5)) / 2 - d
 rates[, lower := rate + se / sqrt(events) * ex(0.025, events)]
 rates[, upper := rate + se / sqrt(events) * ex(0.975, events)]
-# Ratio to the first group
+# Ratio to the first group, which has no interval itself
 rates[, ratio := rate / rate[1]]
 rates[, f := exp(1.96 * sqrt((se / rate)^2 + (se[1] / rate[1])^2))]
-rates[, `:=`(ratio_lower = ratio / f, ratio_upper = ratio * f)][]
+rates[-1, `:=`(ratio_lower = ratio / f, ratio_upper = ratio * f)][]
 # Indirect: events of the last group, expected with the rates of the first
 first <- dt[group == rates$group[1], .(age, base = events / people)]
 last <- dt[group == rates$group[nrow(rates)]][first, on = "age"]

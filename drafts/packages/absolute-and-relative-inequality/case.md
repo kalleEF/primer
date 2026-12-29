@@ -10,10 +10,10 @@ Deaths per 100,000 people and year, men with low compared with men with high edu
 
 | Men | Difference 1990–94 | Difference 2005–09 | Ratio 1990–94 | Ratio 2005–09 |
 | :-- | --: | --: | --: | --: |
-| Finland | [658 (631 to 683)]{C24} | [667 (647 to 686)]{C24} | [1.66 (1.62 to 1.70)]{C24} | [2.06 (2.02 to 2.11)]{C24} |
-| Switzerland | [688 (663 to 712)]{C24} | [557 (531 to 585)]{C24} | [1.86 (1.82 to 1.90)]{C24} | [2.10 (2.03 to 2.17)]{C24} |
-| Scotland | [681 (542 to 821)]{C24} | [502 (419 to 580)]{C24} | [1.81 (1.56 to 2.15)]{C24} | [1.83 (1.64 to 2.04)]{C24} |
-| Lithuania | [569 (521 to 618)]{C24} | [1722 (1667 to 1776)]{C24} | [1.56 (1.49 to 1.63)]{C24} | [2.89 (2.79 to 3.00)]{C24} |
+| Finland | [658 (631 to 683)]{C24} | [667 (647 to 686)]{C24} | [1.66 (1.62 to 1.70)]{C39} | [2.06 (2.02 to 2.11)]{C39} |
+| Switzerland | [688 (663 to 712)]{C24} | [557 (531 to 585)]{C24} | [1.86 (1.82 to 1.90)]{C39} | [2.10 (2.03 to 2.17)]{C39} |
+| Scotland | [681 (542 to 821)]{C24} | [502 (419 to 580)]{C24} | [1.81 (1.56 to 2.15)]{C39} | [1.83 (1.64 to 2.04)]{C39} |
+| Lithuania | [569 (521 to 618)]{C24} | [1722 (1667 to 1776)]{C24} | [1.56 (1.49 to 1.63)]{C39} | [2.89 (2.79 to 3.00)]{C39} |
 
 The article also tests whether each measure has changed. [Both changed clearly in Switzerland and Lithuania. In Finland, the ratio did and the difference did not. In Scotland, the difference fell, and for the ratio no change was found.]{C36}
 
@@ -33,9 +33,9 @@ Work out both rates for Finland in 1990–94 and in 2005–09. Why did the diffe
 1990–94: 658 ÷ 0.66 = 997 with high and 1,655 with low education. 2005–09: 667 ÷ 1.06 = 629 and 1,296. Both groups fell by about the same number, 368 and 359 deaths. The 368 deaths are 37 per cent of 997, the lower starting value. The 359 deaths are only 22 per cent of 1,655, the higher one. So the ratio rose. The published ratios have two decimals, therefore these rates are exact to about 1 per cent.
 :::
 
-The next figure shows three of the countries on the map of the explainer. Each arrow begins in 1990–94 and ends in 2005–09. An arrow parallel to the grey line keeps the difference, and one that points at the lower left corner of a full map keeps the ratio.
+The next figure shows three of the countries on the map of the explainer. Each arrow begins in 1990–94 and ends in 2005–09. An arrow parallel to the grey line keeps the difference. An arrow that follows a line from the lower left corner, where both rates are 0, keeps the ratio. The dotted line shows this for Scotland.
 
-![Three arrows on a map. The horizontal axis shows deaths per 100,000 men with high education, the vertical axis men with low education. Finland moves from 997 and 1655 to 629 and 1296, parallel to the line of no inequality. Switzerland moves from 800 and 1488 to 506 and 1063, and Scotland from 841 and 1522 to 605 and 1107.](figures/countries.svg)
+![Three arrows on a map with both axes from 0. The horizontal axis shows deaths per 100,000 men with high education, the vertical axis men with low education. Finland moves from 997 and 1655 to 629 and 1296, parallel to the line of no inequality. Switzerland moves from 800 and 1488 to 506 and 1063, and Scotland from 841 and 1522 to 605 and 1107, almost along a dotted line from the corner on which the ratio is 1.81.](figures/countries.svg)
 
 Lithuania is missing. Its second value of 2,633 deaths among men with low education lies far above the map, and its first values cannot be worked out: the authors lowered both measures afterwards.
 
@@ -54,7 +54,7 @@ Yes. The rates are 328 ÷ 0.65 = 505 and 833 at first, and 392 ÷ 1.05 = 373 and
 ## What the numbers support, and what stays open {#limits}
 
 - **Fewer deaths in both groups, a mixed result for the gap.** [The authors conclude that trends were more favourable in most countries than is commonly assumed.]{C26} This judgement rests on the absolute view. With the ratio alone, the same table reads as a failure.
-- **Chance.** The intervals of Scotland are much wider than those of Switzerland, because fewer people were followed. For its ratio, "it has not changed" would say too much. The data allow a fall as well as a rise.
+- **Chance.** The intervals of Scotland are much wider than those of Switzerland, which points to fewer deaths in its data. For its ratio, "it has not changed" would say too much. The data allow a fall as well as a rise.
 - **The groups have changed.** [In all populations, the group with low education became much smaller. The authors therefore also used [indices that take the sizes into account](primer:slope-and-relative-index-of-inequality). The patterns were similar, and the changes often looked more favourable.]{C27} Who has a low education today may differ from those who had it in 1990 in many other ways, and no index corrects for this.
 - **Different groups under one name.** [In England and Wales, low and medium education had to be combined, and the numbers for Spain and Italy come from Barcelona and Turin. For Lithuania, the authors lowered the first values, because its older data were known to exaggerate the gap, and deaths from the age of 70 on are missing.]{C28} Read rankings of countries with care.
 - **Why did the difference shrink?** [The authors think of changes of behaviour, prevention and treatment that reached the whole population, more than of policies aimed at inequality.]{C26} The study describes trends. It cannot show which policy had which effect.

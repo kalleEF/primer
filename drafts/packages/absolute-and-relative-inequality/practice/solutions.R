@@ -19,12 +19,12 @@ model_women <- svyglm(smokes_daily ~ low * factor(year), design = design_women,
 change_women <- exp(c(coef(model_women)[[4]], confint(model_women)[4, ]))
 change_women
 
-# Change of the difference in points, among women of the same age group
+# Change of the difference in points, if both groups had the same ages in both years
 design_women <- update(design_women, ages = cut(age, c(24, 34, 44, 54, 64)))
-model_age <- svyglm(smokes_daily ~ low * factor(year) + ages * factor(year),
-  design = design_women)
-same_age_women <- 100 * c(coef(model_age)[["low:factor(year)2023"]],
-  confint(model_age)["low:factor(year)2023", ])
+same_ages_women <- svystandardize(design_women, by = ~ages, over = ~low + year,
+  population = svytable(~ages, design_women))
+model_age <- svyglm(smokes_daily ~ low * factor(year), design = same_ages_women)
+same_age_women <- 100 * c(coef(model_age)[[4]], confint(model_age)[4, ])
 same_age_women
 
 ## ---- other-side ----

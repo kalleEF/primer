@@ -24,26 +24,29 @@ $b^*_j$ comes from a regression in each group. Coefficients of A: what would A g
 
 ```r
 # dt: rows of people. group: 1 or 2, outcome, weight, and the variables
+x <- c("x1", "x2")  # your variables
 stopifnot(!anyNA(dt), all(dt$weight > 0))
-X <- model.matrix(outcome ~ x1 + x2, dt)
+X <- model.matrix(reformulate(x), dt)
+# Number of columns of each variable: 1, or the categories minus 1
+k <- sapply(x, function(v) ncol(model.matrix(reformulate(v), dt)) - 1)
 # Means and coefficients for the row numbers r
 side <- function(r) list(
   mean = colSums(X[r, ] * dt$weight[r]) / sum(dt$weight[r]),
   b = lm.wfit(X[r, ], dt$outcome[r], dt$weight[r])$coefficients)
 parts <- function(r1, r2) {
   a <- side(r1); b <- side(r2); d <- a$mean - b$mean
-  # Contribution of each column with average coefficients
+  # Average coefficients. One contribution for each variable
   each <- d * (a$b + b$b) / 2
   gap <- sum(a$mean * a$b) - sum(b$mean * b$b)
-  c(each[-1], composition = sum(each), remaining = gap - sum(each),
+  c(tapply(each[-1], factor(rep(x, k), x), sum), composition = sum(each),
+    remaining = gap - sum(each),
     with_1 = sum(d * a$b), with_2 = sum(d * b$b)) # coefficients of 1 or of 2
 }
 r1 <- which(dt$group == 1); r2 <- which(dt$group == 2)
 # Intervals from 500 new samples of people (with clusters: whole clusters)
 draws <- replicate(500,
   parts(sample(r1, replace = TRUE), sample(r2, replace = TRUE)))
-result <- parts(r1, r2)
-cbind(result, t(apply(draws, 1, quantile, c(0.025, 0.975))))
+cbind(result = parts(r1, r2), t(apply(draws, 1, quantile, c(0.025, 0.975))))
 ```
 
 ## Reading the result

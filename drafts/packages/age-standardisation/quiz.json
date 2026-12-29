@@ -9,13 +9,13 @@
       "options": [
         {
           "id": "a",
-          "text": "Country X has more residents of 65 and older.",
+          "text": "Country X has a larger share of older people.",
           "correct": true,
-          "feedback": "Yes. Cancer deaths are more frequent at higher ages, so a country with many older people has a higher average."
+          "feedback": "Yes. Cancer deaths are more frequent at higher ages, so a country in which more of 100 people are older has a higher average."
         },
         {
           "id": "b",
-          "text": "Country X has a larger number of residents.",
+          "text": "Country X has a larger number of residents, so more of them die.",
           "correct": false,
           "feedback": "The number of residents does not matter, because both rates are per person."
         },
@@ -36,7 +36,7 @@
         "How does a crude rate come about from the rates at each age?",
         "What differs between the countries if it is not the rates at each age?"
       ],
-      "explanation": "A crude rate is the average of the rates at each age, weighted with the shares of the ages. If all rates are lower and the average is higher, the weights must differ: country X has more people at the ages with high rates.",
+      "explanation": "A crude rate is the average of the rates at each age, weighted with the shares of the ages. If all rates are lower and the average is higher, the weights must differ: a larger share of the people of country X is at the ages with high rates.",
       "review": "explainer#crude",
       "claims": [
         "C2"
@@ -319,7 +319,7 @@
       "set": "core",
       "type": "text",
       "goal": "G3",
-      "prompt": "A health office wants to describe the deaths of 60 villages with about 500 residents each. A student suggests directly standardised rates. Which difficulty will he meet, what does the indirect method need instead, and which price does it have?",
+      "prompt": "A health office wants to describe the deaths of 60 villages with about 500 residents each. A student suggests directly standardised rates. Which difficulty does this bring, what does the indirect method need instead, and which price does it have?",
       "rubric": [
         {
           "id": "r1",
@@ -536,13 +536,13 @@
       "set": "refresh",
       "type": "choice",
       "goal": "G4",
-      "prompt": "You change from a young to an old standard population. What happens for sure?",
+      "prompt": "You standardise the death rates of European countries from all causes together. Then you change from a younger to an older standard population. What happens for sure?",
       "options": [
         {
           "id": "a",
-          "text": "All standardised death rates rise.",
+          "text": "All of these rates rise.",
           "correct": true,
-          "feedback": "Yes. Old ages have high death rates, and they now count more."
+          "feedback": "Yes. From childhood on, death rates rise with age, and the higher ages now count more."
         },
         {
           "id": "b",
@@ -566,7 +566,7 @@
       "hints": [
         "Which ages have the highest death rates?"
       ],
-      "explanation": "Death rates rise with age, so more weight for old ages raises every average. The ratio of two populations stays the same only if it is the same at every age. This is why each standardised rate needs the name of its standard.",
+      "explanation": "From childhood on, death rates from all causes rise with age, so more weight for higher ages raises every average. For a cause that is most frequent among babies, it would be the other way round. The ratio of two populations stays the same only if it is the same at every age. This is why each standardised rate needs the name of its standard.",
       "review": "explainer#standard",
       "claims": [
         "C4",

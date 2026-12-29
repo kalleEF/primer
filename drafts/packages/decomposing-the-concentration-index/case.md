@@ -29,7 +29,7 @@ Estimate the concentration index from these five shares, as if the groups had th
 −0.8 × 38.6 − 0.4 × 29.9 + 0.4 × 21.5 + 0.8 × 16.8 = −20.8. Divided by 5, this is −4.2, and divided by the mean of 26.2 it is −0.16. Differences within the five groups add a little, but not enough for −0.224.
 :::
 
-For outcomes of yes or no, one version of the index divides by 1 minus the mean. Here this is 0.743, and −0.16 becomes about −0.22. So the article most likely prints this version as the index, while its contributions are products of the usual kind, such as 0.137 × −0.096. In the usual version, the index is about −0.166, and all contributions are a third larger:
+For outcomes of yes or no, [Wagstaff's version](primer:concentration-index#versions) of the index divides the usual one by 1 minus the mean. Here this is 0.743, and −0.16 becomes about −0.22. So the article most likely prints this version as the index, while its contributions are products of the usual kind, such as 0.137 × −0.096. In the usual version, the index is about −0.166, and all contributions are a third larger:
 
 | | As printed | In one version |
 | :-- | --: | --: |
@@ -52,7 +52,7 @@ The first two sentences are forecasts, and the third one takes away their ground
 
 ## What the numbers support, and what stays open {#limits}
 
-- **A pattern among all children born in 1991.** The study covers a whole year of births, so chance plays a small role for the index. For the contributions, the article gives no intervals.
+- **A pattern among all children born in Sweden in 1991.** Children who came to the country later are missing, so the row on the origin of the parents says nothing about them. The study covers a whole year of births, so chance plays a small role for the index. For the contributions, the article gives no intervals.
 - **Who is missing.** The poorest of the five groups has 20,881 children, the richest 24,702. The article does not say why the groups differ in size.
 - **The measure of health.** A prescription needs a doctor. Children without a diagnosis count as healthy, and access to care can differ between families.
-- **The model.** The authors used a probit model. With it, even the contribution of a whole variable depends on the categories that were left out.
+- **The model.** The authors used points from a probit model and do not say how they calculated them. If they belong to an average person, even the contribution of a whole variable depends on the category that was left out.

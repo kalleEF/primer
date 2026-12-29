@@ -14,7 +14,7 @@ Only in part. The incomes differ by 1,200 euros. Along the line of the single pa
 
 Health differs on average between apprentices and pupils, between people with and without work, between single parents and couples. A natural next question is what else differs between them. Usually, the answer is a long list, and many entries are quantities: income, age, hours of work. The method of Kitagawa needs a table with one row for each kind of person. With ten characteristics, this table would have thousands of rows, most of them without anybody in them. Regression solves the problem. It says in a few numbers how the outcome goes along with each characteristic.
 
-Sandra Chyderiotis and colleagues (2020) did this for young people in France. [In 2017, about 46 per cent of the apprentices smoked every day at the age of 17, but only 22 per cent of the pupils at high schools.]{C1} What goes along with this gap? [Cannabis came first, with 13 to 17 per cent of the gap, followed by the money that the young people receive, by alcohol and by parents who smoke. All measured characteristics together made up 29 to 51 per cent, depending on the year and the model. Without cannabis and alcohol, it was 18 to 35 per cent.]{C2} The rest remained between young people who were alike in all measured characteristics.
+Sandra Chyderiotis and colleagues (2020) did this for young people in France. [In 2017, about 46 per cent of the apprentices smoked every day at the age of 17, but only 22 per cent of the pupils at high schools.]{C1} What goes along with this gap? [Cannabis came first, with 13 to 17 per cent of the gap, and the money that the young people receive second, with 9 to 13 per cent.]{C2} [The place of money is uncertain, because its intervals contain 0.]{C24} [All measured characteristics together made up 29 to 51 per cent, depending on the year and the model. Without cannabis and alcohol, it was 18 to 35 per cent.]{C2} The rest remained between young people who were alike in all measured characteristics.
 
 These last numbers show a theme of this primer. The result depends on the list of characteristics, and some of them, like cannabis, may simply be companions of the outcome.
 
@@ -112,9 +112,9 @@ In the composition part, read the contribution of each variable. For a variable 
 :::
 
 :::check
-Now count the income from 2,000 euros on. What do both rows of the remaining part become, and their sum?
+Now count the income from 2,200 euros on, the average of both groups. What do both rows of the remaining part become, and their sum?
 +++
-At 2,000 euros, the lines stand at 62.4 and 66.8 points, so the row of the levels is +4.4. The average income is 0.2 thousand euros above the new zero, so the row of the slopes is −2 × 0.2 = −0.4. The sum is 4.0 again. With this zero, income seems to have nothing to do with the remaining part.
+At 2,200 euros, the lines stand at 63.6 and 67.6 points, so the row of the levels is +4.0. The average income lies at the new zero, so the row of the slopes is −2 × 0 = 0. The sum is 4.0 again. With this zero, income seems to have nothing to do with the remaining part. With the first one, its row was −4.4.
 :::
 
 ## Which coefficients? {#coefficients}
@@ -143,7 +143,7 @@ Skip this section if you can name two reasons why a composition part of 60 per c
 
 The calculation is finished. What may a report say about it?
 
-- **The composition part describes.** 6 of the 10 points go along with the different incomes. [Nothing in the method takes care of confounding. Reading the part as the effect of equal incomes needs the assumptions of a causal analysis.]{C11} The overview primer on causal questions in this area is about them. Illness, for example, can lower the score and the income.
+- **The composition part describes.** 6 of the 10 points go along with the different incomes. [Nothing in the method takes care of confounding. Reading the part as the effect of equal incomes needs the assumptions of a causal analysis.]{C11} They are the topic of the primer "Causal questions in social epidemiology" in this area. Illness, for example, can lower the score and the income.
 - **Some characteristics are consequences.** Single parents have less money partly because they are alone with their children. Their income is then a way in which the gap arises. A large composition part says nothing about whether the gap is fair.
 - **The remaining part has no name.** [It is often called discrimination. It also contains every characteristic that is missing in the model.]{C12} With another list of variables, it changes.
 - **The model is part of the result.** Both parts rest on straight lines. If one group has no people with a high income, its line is a guess there. For an outcome of yes or no, a line can even leave the range from 0 to 100 per cent, above all if the outcome is rare or very frequent. [For such outcomes, there are versions with logistic regression.]{C13} The idea stays the same, and all points of this list hold for them too.

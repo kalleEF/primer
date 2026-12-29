@@ -63,8 +63,8 @@ const EXPERIMENTS = [
     correct: 1,
     button: "Give both the same ages",
     hide: ["standardA", "standardB", "standardRatio"],
-    before: { now: { ...HILLS, same: 0 }, labels: ["Own ages"] },
-    after: { now: { ...HILLS, same: 1 }, labels: ["Same ages"] },
+    before: { now: { ...HILLS, same: 0 }, labels: ["Towns"] },
+    after: { now: { ...HILLS, same: 1 }, labels: ["Towns"] },
     explanation: [
       "With the same widths, the averages are 14.1 and 12.2 deaths per 1,000, a ratio of 1.16. Town A has the higher rate at both ages, so it also has the higher average.",
       "The ratio is a mixture of 1.50 and 1.11. Most deaths happen from 65 on, so this age has most of the weight. The larger relative gap among younger residents can hardly be seen in the one number.",
@@ -78,8 +78,8 @@ const EXPERIMENTS = [
     correct: 1,
     button: "Take the older standard",
     hide: ["standardA", "standardB", "standardRatio"],
-    before: { now: { ...CROSSING, s: 10 }, labels: ["Young"] },
-    after: { now: { ...CROSSING, s: 30 }, other: { ...CROSSING, s: 10 }, labels: ["Older", "Young"] },
+    before: { now: { ...CROSSING, s: 10 }, labels: ["With 10%"] },
+    after: { now: { ...CROSSING, s: 30 }, other: { ...CROSSING, s: 10 }, labels: ["With 30%", "With 10%"] },
     explanation: [
       "Both rates rise, to 18.7 and 14.8, because deaths are more frequent from 65 on, and this age now counts three times as much. A rate alone therefore says nothing without its standard.",
       "The order has turned round as well. This can only happen if the rates cross. Then a single number depends on the choice of the standard, and the rates at each age belong in the report.",
@@ -93,8 +93,8 @@ const EXPERIMENTS = [
     correct: 0,
     button: "Give both the same ages",
     hide: ["standardA", "standardB", "standardRatio"],
-    before: { now: { ...DOUBLE, same: 0 }, labels: ["Own ages"] },
-    after: { now: { ...DOUBLE, same: 1 }, labels: ["Same ages"] },
+    before: { now: { ...DOUBLE, same: 0 }, labels: ["Towns"] },
+    after: { now: { ...DOUBLE, same: 1 }, labels: ["Towns"] },
     explanation: [
       "If the ratio is the same at every age, each average with equal weights has this ratio too. Change the standard: the rates move, and the ratio stays at 2.00.",
       "If the ratio differs by age, the standardised ratio is a mixture, and the standard decides which age counts most. This is why the rates at each age come first.",

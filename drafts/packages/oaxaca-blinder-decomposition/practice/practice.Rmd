@@ -3,7 +3,7 @@ title: "Oaxaca-Blinder decomposition in practice"
 output: html_document
 ---
 
-In the Spanish health survey of 2011 and 2012, 23 per cent of the people aged 25 to 59 who had work or looked for it were unemployed. They report far more signs of mental distress than employed people. How much of this gap goes along with less money and less support? You will calculate both parts from two regressions, look at the contribution of each variable, and test which numbers of the table can be trusted. The practice takes about 40 minutes. A good place for a break is before "Other coefficients".
+In the Spanish health survey of 2011 and 2012, 23 per cent of the people aged 25 to 59 who had work or looked for it were unemployed. They report far more signs of mental distress than employed people. How much of this gap goes along with less money and less support? You will calculate both parts from two regressions, look at the contribution of each variable, and test which numbers of the table can be trusted. The practice takes about 45 minutes. A good place for a break is before "Other coefficients".
 
 ## The method in short {#short}
 
@@ -21,7 +21,7 @@ Skip this section if you can write down both parts of the Oaxaca-Blinder decompo
 
 - `work`: employed, unemployed, or other (retired, at home, in education, unable to work).
 - `distress`: [score of the GHQ-12, a questionnaire on mental distress, from 0 to 12 symptoms]{.C15}.
-- `income`: net income of the household per month in 1,000 euros. It is not adjusted for the number of people in the household, unlike the income in the explainer. People chose one of ten brackets, and the file holds the middle of the bracket. A quarter of the people did not answer.
+- `income`: net income of the household per month in 1,000 euros. It is not adjusted for the number of people in the household, unlike the income in the explainer. People chose one of ten brackets, and the file holds the middle of the bracket. The outer brackets have no real middle. The author set the lowest one (up to 550 euros) to 450 and the highest one (more than 3,450) to 4,200. A quarter of the people did not answer.
 - `support`: [score of social support from 11 to 55, higher is better]{.C16}.
 - `partner`: 1 for people who live with a partner, `education`: low, medium or high, `sex` and `age`.
 - `weight`: makes the sample resemble the population of Spain.
@@ -125,8 +125,10 @@ one_side <- function(formula, people) {
 
 # Both sides next to each other, one row per coefficient. The gap is first minus second group.
 split_gap <- function(formula, first, second) {
-  both <- merge(one_side(formula, first), one_side(formula, second), by = "term",
-    suffixes = c("_1", "_2"), sort = FALSE)
+  a <- one_side(formula, first)
+  b <- one_side(formula, second)
+  stopifnot("A category is missing in one of the groups" = setequal(a$term, b$term))
+  both <- merge(a, b, by = "term", suffixes = c("_1", "_2"), sort = FALSE)
 
   # Composition: difference of the means times the average coefficient.
   # Remaining: difference of the coefficients times the average mean.
