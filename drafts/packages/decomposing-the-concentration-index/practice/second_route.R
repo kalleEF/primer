@@ -33,16 +33,33 @@ index <- curve_index(people$inactive)
 index
 inactive
 
+# Interval of one contribution in another way: a jackknife, in which each of 100 random blocks of
+# people is left out once, and a normal approximation
+set.seed(3)
+everybody <- people
+block <- sample(rep(1:100, length.out = nrow(everybody)))
+without <- sapply(1:100, function(k) {
+  people <<- everybody[block != k, ]
+  contribution("smokes", "education")
+})
+people <- everybody
+
+# Standard error, and 1.96 of them to each side
+smoking <- contribution("smokes", "education")
+se <- sqrt(99 / 100 * sum((without - mean(without))^2))
+limits <- smoking + c(-1.96, 1.96) * se
+
 # All values in the order of the tasks
+education <- 100 * inactive[["education"]] / index
 results <- data.table(
-  task = c("whole-variable", "whole-variable", "even-spread", "smoking", "smoking", "smoking"),
+  task = c("whole-variable", "whole-variable", "even-spread", rep("smoking", 4)),
 
   # Names of the checks, as in tasks.json
-  check = c("Education, per cent of the index", "Rest, per cent of the index",
-    "Index with education spread evenly", "Concentration index of smoking",
-    "Contribution of education to smoking", "Contribution of being born abroad to smoking"),
-  value = c(100 * inactive[["education"]] / index, 100 * (index - sum(inactive)) / index,
-    index - inactive[["education"]], curve_index(people$smokes),
-    contribution("smokes", "education"), contribution("smokes", "abroad"))
+  check = c("Education, high left out", "Education, low left out",
+    "Index with education spread evenly", "Contribution of education to smoking",
+    "Contribution of being born abroad to smoking", "Lower limit for education",
+    "Upper limit for education"),
+  value = c(education, education, index - inactive[["education"]], smoking,
+    contribution("smokes", "abroad"), limits)
 )
 results

@@ -1,10 +1,22 @@
 ## ---- whole-variable ----
-# Add up the rows of education
-education_per_cent <- parts[term %like% "education", sum(per_cent)]
+# The same people, with low education as the first level
+people[, education_2 := factor(education, levels = c("low", "medium", "high"))]
+model_2 <- lm(inactive ~ education_2 + abroad + ill + alone + sex + age, people,
+  weights = weight)
 
-# The rest in per cent of the index
-rest_per_cent <- 100 * (index - sum(parts$contribution)) / index
-c(education = education_per_cent, rest = rest_per_cent)
+# Contributions in per cent of the index
+columns_2 <- model.matrix(model_2)[, -1]
+part_2 <- coef(model_2)[-1] * apply(columns_2, 2, absolute_index) / average
+per_cent_2 <- 100 * part_2 / index
+
+# The rows of education in both versions
+parts[term %like% "education", .(term, per_cent)]
+per_cent_2[c("education_2medium", "education_2high")]
+
+# Education as a whole in both versions
+education_before <- parts[term %like% "education", sum(per_cent)]
+education_after <- sum(per_cent_2[c("education_2medium", "education_2high")])
+c(before = education_before, after = education_after)
 
 ## ---- even-spread ----
 # Points that go along with the education of each person
@@ -17,17 +29,18 @@ even_index <- absolute_index(people$even) / weighted.mean(people$even, people$we
 even_index
 
 ## ---- smoking ----
-# Mean and index of daily smoking
-smoking_average <- weighted.mean(people$smokes, people$weight)
-smoking_index <- absolute_index(people$smokes) / smoking_average
+# The same characteristics, with smoking as the outcome
+for_smoking <- smokes ~ education + abroad + ill + alone + sex + age
+smoking <- decompose(people, for_smoking)
+smoking
 
-# The same characteristics as before, so the columns can be used again
-smoking_model <- lm(smokes ~ education + abroad + ill + alone + sex + age, people,
-  weights = weight)
-smoking_parts <- coef(smoking_model)[-1] * apply(columns, 2, absolute_index) / smoking_average
+# In per cent of the index
+round(100 * smoking / smoking[["index"]], 1)
+smoking_education <- smoking[["education"]]
+smoking_abroad <- smoking[["abroad"]]
 
-# Contributions of education as a whole and of being born abroad
-smoking_education <- sum(smoking_parts[c("educationmedium", "educationlow")])
-smoking_abroad <- smoking_parts[["abroad"]]
-c(index = smoking_index, education = smoking_education, abroad = smoking_abroad)
-round(100 * smoking_parts / smoking_index, 1)
+# Interval of the contribution of education from 200 new samples
+set.seed(1)
+smoking_draws <- replicate(200, decompose(people[sample(.N, replace = TRUE)], for_smoking))
+smoking_limits <- quantile(smoking_draws["education", ], probs = c(0.025, 0.975))
+smoking_limits

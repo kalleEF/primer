@@ -5,6 +5,9 @@
 .piece.job { fill: var(--ink); opacity: 0.8; }
 .piece.income { fill: none; stroke: var(--mark); stroke-width: 2; }
 .piece.rest { fill: var(--ink-soft); opacity: 0.55; }
+.flat { fill: none; stroke-width: 6; }
+.flat.education { stroke: var(--mark); }
+.flat.job { stroke: var(--ink); }
 .names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
 .names svg { width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; vertical-align: -0.1rem; }
 <!--@ places -->
@@ -13,8 +16,8 @@
 <p class="names">
   <span><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="piece education" width="10" height="10"/></svg>low education</span>
   <span><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="piece job" width="10" height="10"/></svg>no job</span>
-  <span><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="piece rest" width="10" height="10"/></svg>not measured, or rest</span>
-  <span><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="piece base" width="10" height="10"/></svg>everybody alike</span>
+  <span><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="piece rest" width="10" height="10"/></svg>not measured (in the index: rest)</span>
+  <span><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="piece base" width="10" height="10"/></svg>the same for everybody</span>
 </p>
 <div class="figures">
   <div>
@@ -75,7 +78,7 @@ globalThis.toyModel = {
 const INTRODUCTION = {
   title: "The figure",
   text: [
-    "The first picture shows how many adults in each income group have pain on most days, and what goes along with it: low education, no job, and a rest that everybody shares. The numbers are invented.",
+    "The first picture shows how many adults in each income group have pain on most days, and what goes along with it: low education, no job, and a level that is the same for everybody. The numbers are invented.",
     "The second picture shows the two ingredients. The width is the share of all pain that goes along with a characteristic, the height its own concentration index. The area is the contribution. The third picture puts the parts of the index side by side. Change the shares and the points in the fields.",
   ],
 };
@@ -95,13 +98,13 @@ const EXPERIMENTS = [
     before: { now: { ...START }, labels: ["First country"] },
     after: { now: { ...START, p1: 36, p5: 36, e1: 30 }, other: { ...START }, labels: ["Other country", "First country"] },
     explanation: [
-      "Low education now goes along with 63 per cent of all pain. The rectangle is wide, but it has no height, because the characteristic is spread evenly over the incomes. The poor and the rich have the same burden from it.",
-      "The index falls to −0.05, although pain has become more frequent. An important cause of ill health and a characteristic behind the inequality in health are two different things.",
+      "Low education now goes along with 63 per cent of all pain. The rectangle is wide, but it has no height, because the characteristic is spread evenly over the incomes. It has become a line on the axis.",
+      "The index falls to −0.05, although pain has become more frequent. What goes along with much pain and what goes along with the inequality in pain are two different things.",
     ],
   },
   {
     title: "Take it away",
-    text: "Having no job contributes −0.08, half of the index of −0.16. A programme finds a job for everybody, and the pain that goes along with having no job disappears.",
+    text: "Having no job contributes −0.08, half of the index of −0.16. Suppose that a programme finds a job for everybody, that the pain which goes along with having no job really ends with it, and that nobody moves in the ranking by income.",
     question: "What does the index become?",
     options: ["−0.08, because its half disappears", "−0.11, less than half of it disappears", "−0.16, because the ranking by income stays"],
     correct: 1,
@@ -109,13 +112,13 @@ const EXPERIMENTS = [
     before: { now: { ...START }, labels: ["Before"] },
     after: { now: { ...START, e2: 0 }, other: { ...START }, labels: ["After", "Before"] },
     explanation: [
-      "Pain falls from 10 to 7.6 per cent on average, most of all among the poor. The index is measured in relation to this average, so the same differences now count for more. It becomes −0.105.",
-      "The contribution of −0.08 answers another question: what if joblessness were spread evenly, 12 per cent in each fifth? Try it: the index is then exactly −0.08. A contribution is about the spread of a characteristic and not about its removal.",
+      "Pain falls from 10 to 7.6 per cent on average, most of all in the poorest fifth. The index is measured in relation to this average, so the same differences now count for more. It becomes −0.105.",
+      "The contribution of −0.08 answers another question: what if joblessness were spread evenly? Try it: set the points of no job back to 20 and both sliders for no job to 12 per cent. The index is then exactly −0.08. A contribution describes an even spread. The removal of a characteristic is another question, and it needs assumptions like the two above.",
     ],
   },
   {
     title: "The rest disappears",
-    text: "In this country, something that nobody has measured also makes pain more frequent among the poor. The index is −0.20. The two characteristics in the regression leave a rest of −0.06, or 29 per cent. The team adds income to the regression.",
+    text: "In this country, pain also goes along with something that nobody has measured and that is more frequent among poorer people. The index is −0.20. The two characteristics in the regression leave a rest of −0.06, or 29 per cent. The team adds income to the regression.",
     question: "What happens to the rest?",
     options: ["It stays, because nobody has measured anything new", "It disappears", "It becomes larger, because the model has more terms"],
     correct: 1,
@@ -124,7 +127,7 @@ const EXPERIMENTS = [
     before: { now: { ...HIDDEN }, labels: ["Without income"] },
     after: { now: { ...HIDDEN, income: 1 }, other: { ...HIDDEN }, labels: ["With income", "Without income"] },
     explanation: [
-      "Income contributes −0.067, and the rest is zero. The model seems to be complete. But the team knows as little as before: whatever makes pain more frequent among the poor now has the name \"income\", and income is what ranks the people in the index.",
+      "Income contributes −0.067, and the rest is zero. The model seems to be complete. But the team knows as little as before: whatever else goes along with pain and is more frequent among poorer people now has the name \"income\", and income is what ranks the people in the index.",
       "The two other contributions change a little as well. Without income, they had taken over a piece of what was not measured, because it goes along with them.",
     ],
   },
@@ -178,10 +181,10 @@ function buildControls() {
   ]);
   fields("strength", [
     { key: "income", label: "Income in the model", options: [[0, "no"], [1, "yes"]] },
-    { key: "e1", label: "Points, low education", min: 0, max: 40, step: 1 },
-    { key: "e2", label: "Points, no job", min: 0, max: 40, step: 1 },
-    { key: "base", label: "Points, everybody", min: 0, max: 20, step: 1 },
-    { key: "hidden", label: "Not measured", min: 0, max: 3, step: 0.5 },
+    { key: "e1", label: "Points of pain, low education", min: 0, max: 40, step: 1 },
+    { key: "e2", label: "Points of pain, no job", min: 0, max: 40, step: 1 },
+    { key: "base", label: "Points of pain, everybody", min: 0, max: 20, step: 1 },
+    { key: "hidden", label: "Points per step to the poorer fifth, not measured", min: 0, max: 3, step: 0.5 },
   ]);
   document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
 }
@@ -217,7 +220,11 @@ function drawFigure(view) {
     const parts = [[0, values.width1, -values.height1, "education", values.education], [values.width1, values.width1 + values.width2, -values.height2, "job", values.job]];
     for (const [from, to, height, kind, contribution] of parts) {
       areas.bar(from, to, height, `piece ${kind}`, 0);
-      if (to - from > 0.01) areas.text((from + to) / 2, height, plain(3)(contribution), { dy: height < 0 ? 16 : -7 });
+      // A rectangle without height becomes a thick line on the axis
+      if (Math.abs(height) < 0.004 && to - from > 0.01) areas.line([[from, 0], [to, 0]], `flat ${kind}`);
+      const name = kind === "job" ? "no job" : "education";
+      const flat = Math.abs(height) < 0.004;
+      if (to - from > 0.01) areas.text((from + to) / 2, height, `${name} ${plain(3)(contribution)}`, { dy: flat ? -10 : height < 0 ? 16 : -7 });
     }
   }
   areas.show(hidden ? "Two rectangles, hidden until you answer." : `Low education: ${fixed(2)(values.width1)} times ${plain(2)(values.height1)}. No job: ${fixed(2)(values.width2)} times ${plain(2)(values.height2)}.`);

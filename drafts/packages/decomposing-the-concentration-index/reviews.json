@@ -446,7 +446,7 @@
       "criterion": "clarity",
       "severity": "serious",
       "finding": "Experiment 2 \"Take it away\", second paragraph after the prediction: \"what if joblessness were spread evenly, 12 per cent in each fifth? Try it: the index is then exactly −0.08.\" I tried it: both sliders for \"No job\" at 12 per cent give −0.105, the same value as after the removal. The button \"Find a job for everybody\" has set \"Points, no job\" to 0 and has left the shares at 22 and 2 per cent. So the sliders have no influence any more, and \"Back to the experiment\" leads to the same state. Whoever follows the instruction sees that spreading evenly and removing give the same index, which is the misunderstanding that this experiment is meant to remove, and it is the core of goal G4. Only with 20 typed into the field for the points does −0.08 appear. Solution: let the button set the shares of people without a job to 0 (the sliders have to allow this) and keep the 20 points. Then the instruction works, and the sliders also show what the text says. Or add a button \"Spread it evenly\".",
-      "resolution": "",
+      "resolution": "The text now says what to set: the points of no job back to 20 and both sliders to 12 per cent. The index is then −0.08.",
       "settled": false
     },
     {
@@ -456,7 +456,7 @@
       "criterion": "clarity",
       "severity": "serious",
       "finding": "Section \"Your own data\", second point: with a linear model, the contributions \"do not depend on the categories that are left out\". This holds for a variable as a whole. The script prints one row for each category, and these rows do depend on it. In the data of the practice, low education stands at 39 per cent if high education is left out, and at 20 per cent if medium is. With low left out, medium education turns from +3 to −4 per cent. Only the sum of 42 per cent stays. The explainer says the same in short (\"which a linear model avoids\"), and the guided text uses the single row three times: \"Low education has the largest contribution\", \"goes along with 30 per cent of all inactivity\", and the question on the fall \"from 39 to 32 per cent\". The learner takes from this that the row can be reported, against the rule to add up the rows, which stands in the explainer, on the sheet and at the end of the script. Solution: write \"the contribution of a variable as a whole does not depend on the category left out, its single rows do\", and use education as a whole in the text and in the question (42 to 35 per cent).",
-      "resolution": "",
+      "resolution": "Corrected in explainer, C5, practice, sheet and case: single rows depend on the omitted category in every model, and with a probit model even the sum of a variable does. The guided part no longer reads single rows, the first task shows the change with another omitted category, and the script for own data prints one number for each variable.",
       "settled": false
     },
     {
@@ -466,7 +466,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Q16: the correct sentence for a report is \"low education goes along with 39 per cent of the income-related inequality in inactivity\". The number is the row of one of two categories in the practice. The sheet lists \"Single categories read alone\" among the typical mistakes, and Q6 teaches the same. In the explanation of Q2, 30 per cent are called \"a third of the poor sleep\". Solution: \"education goes along with 42 per cent\" in Q16, with the wrong options changed in the same way, and \"30 per cent\" in Q2.",
-      "resolution": "",
+      "resolution": "Q16 now says that education goes along with 42 per cent, and Q2 speaks of 30 per cent.",
       "settled": false
     },
     {
@@ -476,7 +476,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Q12 and Q14 give the hints \"Think of the rectangle: what gives its width, and what its height?\" and \"Think of the two rectangles with the same area\". The rectangles stand in the explainer and in the toy example only. Somebody who begins with the quiz cannot use these hints, and the learner wants to be able to start anywhere. The practice does the same in the answer on illness (\"its rectangle has almost no height\"). Solution: name the two ingredients in the hint, \"share of the outcome\" and \"own index\", and keep the rectangle as an addition.",
-      "resolution": "",
+      "resolution": "The hints and explanations of Q12 and Q14 name the two factors and no longer the rectangles. The answer on illness in the practice does the same.",
       "settled": false
     },
     {
@@ -486,7 +486,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Section \"A minus sign, and rows that belong together\": the text tells me to add up the rows of a variable and shows a case in which two rows cancel each other out, but it does not say why a single row cannot be read: it compares one category with the one that is left out. The next sentence, on probit models, sounds as if a linear model had no such problem. Solution: one sentence with the reason, and \"for the variable as a whole\" in the sentence on the linear model.",
-      "resolution": "",
+      "resolution": "The section gives the reason: each row compares one category with the omitted one. The sentence on models was rewritten.",
       "settled": false
     },
     {
@@ -496,7 +496,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Check question under \"The calculation\": \"In a third of the households, somebody smokes indoors (mean 0.30).\" A third is 0.33, and with it the contribution becomes −0.089, or 89 per cent, in place of −0.08 and 80. Who calculates with one third looks for a mistake. It is also unclear whether the mean counts households or children. Solution: \"30 per cent of the children live in a household in which somebody smokes indoors (mean 0.30).\"",
-      "resolution": "",
+      "resolution": "The check now speaks of 30 of 100 children.",
       "settled": false
     },
     {
@@ -506,7 +506,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The explainer never says that the contributions are estimates from a sample and need an interval. The real-world example covers a whole birth cohort, so the point does not come up there either. The sentence for a report under \"In short\" gives \"half of this inequality\" without a hint. Solution: two sentences before \"In short\", with a pointer to the bootstrap in the practice.",
-      "resolution": "",
+      "resolution": "New paragraph in the section on the meaning: contributions are estimates, percentages are the least certain, with the example of smoking and a pointer to the practice.",
       "settled": false
     },
     {
@@ -516,7 +516,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "After the check question in \"The calculation\", three sections follow (minus signs, the rest, the meaning, a third of the text) without a question to me, although they hold the goals G2 to G4. Solution: one question in each of two sections, for example a table with a small rest and a row for income to comment on, and \"What would the index be if low education were spread evenly?\" before the thought experiment.",
-      "resolution": "",
+      "resolution": "New checks on a variable with three categories and on a table with income and a small rest. The section on the calculation begins with a sentence that takes up the rectangles.",
       "settled": false
     },
     {
@@ -526,7 +526,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "Two studies are not named in the text: \"In a Swedish study of mental health\" (section on the rows) and \"Researchers in Lund\" (section on the meaning). The report of the WHO has no year. The learner has asked that every example from the real world names its source. The first one is also criticised (\"The article counted only the first row\"), so a reader wants to know whom the remark concerns. Solution: names and years at first mention.",
-      "resolution": "",
+      "resolution": "Amroussia and colleagues (2017), Yiengprugsawan and colleagues (2010), Kessels and Erreygers (2016) and Heckley, Gerdtham and Kjellsson (2016) are named, and so is the report of the WHO. Its year is not in the excerpt that was read.",
       "settled": false
     },
     {
@@ -536,7 +536,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "Some sentences sound like a cause, which the learner has excluded for this section: \"An important cause of ill health and a characteristic behind the inequality in health are two different things\" (experiment 1, about low education), \"something that nobody has measured also makes pain more frequent among the poor\" (experiment 3). In the explainer, \"Without low education, there would be ... 3.6 points less pain\" and \"The method explains health only\" stand beside the advice not to write \"explain\". Solution: \"goes along with\" in all four places.",
-      "resolution": "",
+      "resolution": "The sentences now speak of what goes along with pain, in the toy example and in the explainer (\"3.6 of the 10 points of pain belong to low education\").",
       "settled": false
     },
     {
@@ -546,7 +546,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "The field \"Not measured, 0 to 3\" has no unit. It holds points of pain per step towards the poorest fifth, which one finds out only by changing it and reading the first picture. The first sentence of the figure speaks of \"a rest that everybody shares\", while the legend calls this \"everybody alike\" and uses \"rest\" for something else. Solution: \"Not measured, points per step to the poorer fifth\", and \"a level that everybody shares\".",
-      "resolution": "",
+      "resolution": "The field says \"Points per step to the poorer fifth, not measured\", and the base is called the same for everybody. \"Rest\" is used for the index only.",
       "settled": false
     },
     {
@@ -556,7 +556,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "The four steps and three tasks calculate no interval, although the learner has asked for the estimate and its interval in every practice. Only the script for own data draws new samples, and no text explains it. It gives −0.079 to −0.062 for low education and none for education as a whole, which is the number that one should report. Solution: a step that repeats the decomposition with new samples, with the rows of education added up inside the loop, and one interval among the checks.",
-      "resolution": "",
+      "resolution": "New section \"How sure are the parts?\" with the whole calculation in one function and 200 new samples, in units of the index and in per cent, with education as a whole. The last task asks for an interval.",
       "settled": false
     },
     {
@@ -566,7 +566,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "The answer to the check question on illness says that long-term illness is \"about equally frequent at all incomes\", with an index of +0.02. In the data, it even rises from 50 per cent in the poorest to 57 per cent in the richest fifth. For somebody who knows the literature on social inequalities, this is so unusual that one looks for a mistake in the rank. Only tutor.md gives a reason (the survey counts mild problems that a doctor has to find first), and the web app has no tutor. Solution: add this sentence to the answer.",
-      "resolution": "",
+      "resolution": "The answer says that this index is unusual and gives one possible reason, and the briefing names a second one.",
       "settled": false
     },
     {
@@ -576,7 +576,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "\"In R\" ends with \"Interval: repeat all lines with new samples of people, 500 times\", while the model text for a paper promises a bootstrap. The lines are not written as a function, and the rank has to be calculated again in each sample, so after three months I could not add the loop without looking things up. Solution: put the lines into a function of the rows, as in the script for own data, and add replicate() and quantile().",
-      "resolution": "",
+      "resolution": "The sheet has a function of the row numbers, 500 new samples and a table with limits, ready to copy, and a comment on clusters.",
       "settled": false
     },
     {
@@ -586,7 +586,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "tutor.md, section \"Quiz\": the remark on Q2 (\"if −0.4 comes out ... If 20 comes out, the learner forgot to divide by the mean\") fits none of the slips of Q2 or Q1. The remark on Q10 (\"accept every answer that names association and the fixed ranking\") belongs to Q11, because Q10 is a choice. The one on Q5 speaks of an \"effect\". A tutor with this briefing answers past the question. Solution: check each remark against the final numbers of the questions.",
-      "resolution": "",
+      "resolution": "The notes on the quiz were written again from the final questions. The number for smoking is −0.063, and the reasons for the illness gradient are called possible.",
       "settled": false
     },
     {
@@ -596,7 +596,7 @@
       "criterion": "coherence",
       "severity": "serious",
       "finding": "practice.Rmd #own says that with a linear model the contributions 'do not depend on the categories that are left out', and the script then prints the rows educationlow and educationmedium. For single rows, this is wrong. I repeated the calculation: with high education left out, low education goes along with 38.9 per cent, with medium education left out with 20.2 per cent; only education as a whole stays at 42.2. The guided part makes the same mistake: 'Low education has the largest contribution', and the check on 39 against 32 per cent calls both numbers correct answers without a word on the coding. Explainer #rows ('which a linear model avoids') and case #limits ('a probit model. The single rows can therefore depend …') lead in the same direction. Learners will report a number that a colleague with another first level cannot reproduce. Solution: say everywhere that the contribution of the variable as a whole does not depend on the coding in a linear model, and that single rows always do; use 42 per cent in the text; add the comparison of two codings as a step.",
-      "resolution": "",
+      "resolution": "Corrected in explainer, C5, practice, sheet and case: single rows depend on the omitted category in every model, and with a probit model even the sum of a variable does. The guided part no longer reads single rows, the first task shows the change with another omitted category, and the script for own data prints one number for each variable.",
       "settled": false
     },
     {
@@ -606,7 +606,7 @@
       "criterion": "alignment",
       "severity": "minor",
       "finding": "The practice has no step for uncertainty. The guided part and the three tasks give the index, the contributions and the rest as bare numbers, and the bootstrap appears only in the script for own data, without an explanation. The explainer does not mention uncertainty at all. The learner asked for everything that a paper needs, calculated in the practice. Solution: a step after #ingredients that repeats the calculation with replicate() (the script for own data gives −0.201 to −0.162 for the index and −0.105 to −0.070 for the rest), and a task that asks for the interval of the contribution of education as a whole, which the script does not print.",
-      "resolution": "",
+      "resolution": "New section \"How sure are the parts?\" with the whole calculation in one function and 200 new samples, in units of the index and in per cent, with education as a whole. The last task asks for an interval.",
       "settled": false
     },
     {
@@ -616,7 +616,7 @@
       "criterion": "tutoring",
       "severity": "minor",
       "finding": "tutor.md, section Quiz: the note on Q2 explains the wrong results −0.4 (share missing) and 20 (not divided by the mean). Q2 has the values −0.10, 30 per cent and −0.08; without the share one gets 80, as the slip in the quiz says, and there is no mean to divide by. 'Q10: accept every answer that names association and the fixed ranking' belongs to the free question Q11. Solution: align the notes with the present numbers, and add one for Q4, where three signs have to be combined.",
-      "resolution": "",
+      "resolution": "The notes on the quiz were written again from the final questions. The number for smoking is −0.063, and the reasons for the illness gradient are called possible.",
       "settled": false
     },
     {
@@ -626,7 +626,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "The R lines stop at the estimates. The last line is the comment 'Interval: repeat all lines with new samples of people, 500 times', while the model text says 'Intervals come from a bootstrap (500 samples)'. The sheet is meant to have lines that are ready to copy, as the sheet of the concentration index has for its intervals. Solution: put the calculation into one function, as the script for own data does, and add replicate() and quantile().",
-      "resolution": "",
+      "resolution": "The sheet has a function of the row numbers, 500 new samples and a table with limits, ready to copy, and a comment on clusters.",
       "settled": false
     },
     {
@@ -636,7 +636,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "In the first two drawings, the parts differ by colour only. Low education is blue, no job dark (white in the dark theme), and 'not measured, or rest' and 'everybody alike' are two greys that are hard to tell apart, above all in the dark theme. The rectangles show their value but no name, and in the start both values are −0.080. Solution: write the names into or above the rectangles, as in the figure of the explainer, and label the parts of the first bar directly.",
-      "resolution": "",
+      "resolution": "The names stand above the rectangles, together with the contribution, and the third picture names its bars on the axis.",
       "settled": false
     },
     {
@@ -646,7 +646,7 @@
       "criterion": "teaching_practice",
       "severity": "minor",
       "finding": "Experiment 1 explains: 'The rectangle is wide, but it has no height.' In the drawing, this rectangle is not there at all, because its height is zero, and its value 0.000 is printed over the axis label 25%. The learner sees a gap where the most important object should be. Solution: draw it as a thick line on the axis from 0 to 63 per cent, with the label above it.",
-      "resolution": "",
+      "resolution": "A rectangle without height is drawn as a thick line on the axis, with its name above.",
       "settled": false
     },
     {
@@ -656,7 +656,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "The introduction describes the pain that is equal in all fifths as 'a rest that everybody shares'. 'Rest' is the central term for the part of the index that belongs to no characteristic, and the legend uses it for something not measured. A learner will look for this pain in the bar 'Rest', which stands at 0. Solution: 'and a part that is the same for everybody'.",
-      "resolution": "",
+      "resolution": "The field says \"Points per step to the poorer fifth, not measured\", and the base is called the same for everybody. \"Rest\" is used for the index only.",
       "settled": false
     },
     {
@@ -666,7 +666,7 @@
       "criterion": "alignment",
       "severity": "minor",
       "finding": "Experiment 3 says that something nobody has measured 'also makes pain more frequent among the poor', and the explanation repeats 'whatever makes pain more frequent among the poor'. The learner has asked that nothing in the sections on decomposition sounds like a cause, and G4 teaches the difference. Solution: 'In this country, pain also goes along with something that nobody has measured and that is more frequent among poorer people.'",
-      "resolution": "",
+      "resolution": "The sentences now speak of what goes along with pain, in the toy example and in the explainer (\"3.6 of the 10 points of pain belong to low education\").",
       "settled": false
     },
     {
@@ -676,7 +676,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "Q16: the right sentence says that 'low education goes along with 39 per cent'. In the practice, 39 is the row of one of three categories, and explainer #rows, Q6 and the sheet tell the learner to add up the rows (42 per cent). A learner who has understood the rule hesitates at the only right option. Solution: 'education goes along with 42 per cent …'.",
-      "resolution": "",
+      "resolution": "Q16 now says that education goes along with 42 per cent, and Q2 speaks of 30 per cent.",
       "settled": false
     },
     {
@@ -686,7 +686,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "In seven of nine choice questions, the right option is the longest: Q4 119 against 70 characters, Q10 128 against 58, Q15 85 against 29, Q16 133 against 65, and less clearly Q3, Q7 and Q14. Who guesses by length gets seven of nine right. Solution: shorten the right options, and move the reasons into the feedback.",
-      "resolution": "",
+      "resolution": "The right options were shortened. In two of nine questions, the right one is still slightly longer than the others.",
       "settled": false
     },
     {
@@ -696,7 +696,7 @@
       "criterion": "alignment",
       "severity": "minor",
       "finding": "The model answer of Q5 says that 'loneliness raises depression everywhere by a similar amount', which states a cause, while the question is about an association of 20 points. The explanation of Q3 says that smoking 'does not make the poor more ill than the rich'. Solution: 'then the 20 points stand beside every income alike', and 'Smoking is as frequent among poorer as among richer people here, so it does not go along with the inequality'.",
-      "resolution": "",
+      "resolution": "Both sentences were rewritten without an effect.",
       "settled": false
     },
     {
@@ -706,7 +706,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "Check in #steps: 'In a third of the households, somebody smokes indoors (mean 0.30).' A third is 0.33 and leads to −0.089 in place of −0.080. The explanation of Q2 also calls 30 per cent 'a third'. Learners who check their arithmetic will search for a mistake of their own. Solution: 'In 30 of 100 households'.",
-      "resolution": "",
+      "resolution": "The check now speaks of 30 of 100 children.",
       "settled": false
     },
     {
@@ -716,7 +716,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "All examples are yes/no outcomes (pain, asthma, school, inactivity, smoking). The primer on the concentration index, on which this one builds, teaches that such outcomes need a choice between versions of the index, with a reason. The explainer never says which version it uses, and that the contributions in per cent stay the same for the relative, the absolute and the corrected versions; only package.json and tutor.md know it. Solution: one sentence with a link in #steps, and the version in the model text of the sheet.",
-      "resolution": "",
+      "resolution": "A paragraph in the section on the calculation names the version, links the primer on the concentration index, and says what stays the same and under which condition. The sheet names the version in the model text.",
       "settled": false
     },
     {
@@ -726,7 +726,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "#steps begins with a table, without a sentence that takes up the rectangles. After #steps, the learner is not asked anything any more, although #rows, #rest and #meaning are the parts in which published studies go wrong. Solution: a sentence such as 'The two sides of the rectangles come from four numbers', and a check in #rest, for example with a table in which income stands among the characteristics.",
-      "resolution": "",
+      "resolution": "New checks on a variable with three categories and on a table with income and a small rest. The section on the calculation begins with a sentence that takes up the rectangles.",
       "settled": false
     },
     {
@@ -736,7 +736,7 @@
       "criterion": "alignment",
       "severity": "minor",
       "finding": "Two real examples have no name in the text: 'a Swedish study of mental health' in #rows and 'Researchers in Lund' in #meaning. The names stand only behind the links, although the first example criticises the authors' reading. The learner wants the source of every real example named. Solution: 'Amroussia and colleagues (2017)' and 'Heckley, Gerdtham and Kjellsson (2014)'.",
-      "resolution": "",
+      "resolution": "Amroussia and colleagues (2017), Yiengprugsawan and colleagues (2010), Kessels and Erreygers (2016) and Heckley, Gerdtham and Kjellsson (2016) are named, and so is the report of the WHO. Its year is not in the excerpt that was read.",
       "settled": false
     },
     {
@@ -746,7 +746,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "Words for people: 'the poor' and 'the rich' in the toy example (experiments 1 to 3), in Q3 and in tutor.md, while the explainer and the case say 'poorer people' and 'poorer families'. Solution: 'poorer people' or 'the poorest fifth' everywhere.",
-      "resolution": "",
+      "resolution": "\"The poor\" and \"the rich\" were replaced everywhere.",
       "settled": false
     },
     {
@@ -756,7 +756,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "The last hint of each task is the finished code, for smoking the whole expression for all contributions, although this is the task without a template. Hints open before the first attempt, the solution only after it. Solution: name the steps (new mean, new model, same columns) and stop there.",
-      "resolution": "",
+      "resolution": "The last hints name the step and leave the code to the solution.",
       "settled": false
     },
     {
@@ -766,7 +766,7 @@
       "criterion": "correctness",
       "severity": "serious",
       "finding": "'Published numbers', C12 and C14: the rest of 21 per cent, and with it all percentages of the second table, compare two versions of the index. The article does not say so; it follows from its own tables. (1) Table 1 gives the share without a certificate in five income groups (38.6, 29.9, 24.0, 21.5 and 16.8 per cent). The index as this primer defines it is then -0.158 between the groups and about -0.165 for single children, if the gradient continues inside the groups; -0.224 would need a gradient inside them about nine times as steep. It comes out after division by 1 minus the mean (-0.165 / 0.743 = -0.222), the version of Wagstaff on the sheet of the foundation. The published standard error of 0.004 also fits this version (0.0038; the plain index would have 0.0028), and the same team says in S5 that it used it there. (2) The contributions are plain products (0.084 x -0.821 = -0.069 for the poorest fifth) and add up to -0.177. In one version, they make about 106 per cent of the index, and the rest is about -6. This is what the primer predicts, 'close to zero as soon as income is one of them', but the case shows 21 per cent for a model with five income groups and does not notice the contradiction. With the Spanish data I can reproduce it: a probit model with income fifths leaves 0 per cent, and 28 per cent if only the total is divided by 1 minus the mean. So the learner practises goal G3 on a rest that is hardly one. Solution: show this check, give the shares in one version (income 52, education 25, siblings 10, mental health 8 per cent) and say that the version is inferred; or take another study. As an exercise in reading like a reviewer, it would be excellent.",
-      "resolution": "",
+      "resolution": "The finding was checked with the tables of the article and is right. The case now lets the learner find it: the index from the five shares, the division by 1 minus the mean, and all shares in one version (rest −6 per cent). The text, C20 and the open points say that this is an inference of the author and that the article does not name its version.",
       "settled": false
     },
     {
@@ -776,7 +776,7 @@
       "criterion": "correctness",
       "severity": "serious",
       "finding": "'A minus sign, and rows that belong together', last sentence, and C5: with probit models, contributions 'depend on the category that is left out, which a linear model avoids'. This is false for single rows. In Table 2 of the source, they change in the linear model as well (men aged 30 to 44: -1.7 or 14.6 per cent); only the sum of a variable stays the same. In the practice, medium education goes from +3.3 to -3.6 per cent if low education is left out in place of high, and 'low education, 39 per cent' becomes 'high education, 46 per cent'. The practice repeats the mistake ('they do not depend on the categories that are left out'), and the case draws the wrong conclusion that single rows depend on the category because of the probit model ('therefore'). The learner will report a single row of a linear model as if the reference did not matter. Solution: 'In every model, single rows depend on the category that is left out, and only their sum can be interpreted. With probit models, even the sums can change.' This also gives the second reason for adding up the rows.",
-      "resolution": "",
+      "resolution": "Corrected in explainer, C5, practice, sheet and case: single rows depend on the omitted category in every model, and with a probit model even the sum of a variable does. The guided part no longer reads single rows, the first task shows the change with another omitted category, and the script for own data prints one number for each variable.",
       "settled": false
     },
     {
@@ -786,7 +786,7 @@
       "criterion": "method_rigour",
       "severity": "serious",
       "finding": "No worked step and none of the three tasks contains an interval. The learner reports 42 per cent for education, 48 for the rest and 75 for smoking as if they were exact, although the wishes ask for the estimate, its interval and the interval of a difference. The finished own-data script prints intervals for single rows in units of the index, but not for the numbers that the texts report: a variable as a whole, per cent of the index, and differences. The open points speak of 'the intervals of the practice'. With 1,000 new samples, I get 42 per cent (37 to 48) for education, 48 (41 to 53) for the rest, and for education in smoking 75 per cent (57 to 102). Two comparisons of the text would be good examples: born abroad in inactivity and in smoking (-0.018 against +0.029, difference -0.047, -0.058 to -0.037), and low education without and with the rank (difference 6.7 points, 5.6 to 7.8). Solution: a section 'How sure are the parts?' with a function that adds up the rows of a variable, replicate() around it, and one interval of a difference in a task.",
-      "resolution": "",
+      "resolution": "New section \"How sure are the parts?\" with the whole calculation in one function and 200 new samples, in units of the index and in per cent, with education as a whole. The last task asks for an interval.",
       "settled": false
     },
     {
@@ -796,7 +796,7 @@
       "criterion": "code_transparency",
       "severity": "serious",
       "finding": "The R lines give wrong numbers without a message for ordinary tables. (1) An outcome coded 1 = yes and 2 = no, as in many survey files: C is +0.030 in place of -0.180, and the percentages stay at 32, 12 and 57, so the output looks right; with 1 = no and 2 = yes, C is -0.040. (2) Income as text: C is +0.012, and with brackets such as 'under 900' +0.091, because the lines sort by the alphabet. (3) A further column with the name x: C is 2.10, because the function reads the column in place of its argument. (4) The lines do not load data.table and stop in an empty session with 'unused argument (keyby = income)'; with one characteristic, they stop with 'dim(X) must have a positive length'. The sheet of the concentration index has the two missing checks, is.numeric(dt$income) and outcome from 0 to 1, so the learner relies on them. Solution: add both checks, library(data.table) and drop = FALSE, give the argument another name, and name the coding in the first comment.",
-      "resolution": "",
+      "resolution": "The lines load data.table, stop for an outcome with two values that are not 0 and 1 and for an income that is no number, use drop = FALSE, and no longer have a name that clashes with a column.",
       "settled": false
     },
     {
@@ -806,7 +806,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "'The calculation', check: 'In a third of the households, somebody smokes indoors (mean 0.30).' A third is not 0.30. With a third, the contribution is -0.089, or 89 per cent of -0.10, and not -0.08 and 80 per cent. The calculation also needs the share of the children and not of the households. Here the learner calculates alone for the first time. Solution: '30 per cent of the children live with somebody who smokes indoors.' The feedback of Q2 has the same slip ('a third' for 30 per cent).",
-      "resolution": "",
+      "resolution": "The check now speaks of 30 of 100 children.",
       "settled": false
     },
     {
@@ -816,7 +816,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "'The rest that disappears', last sentence: the contribution of income 'is the part of the inequality for which the study has no other name'. It is larger than this, because income also takes over what had another name before. In the practice, the rest is 48 per cent, but the rank contributes 60; in S2, Table 3, the numbers are 40 and 66. A learner who takes the sentence at its word will read the row of income in an article as the size of the open part. The case has it right ('some of the income's share would move'). Solution: 'It contains this part, and a piece of the characteristics that go along with income.'",
-      "resolution": "",
+      "resolution": "The sentence now says that the contribution of income contains the unnamed part and a piece of the characteristics that go along with income.",
       "settled": false
     },
     {
@@ -826,7 +826,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "'What a contribution means', C9: with the other method, the 'contribution was close to zero'. In the notes on S3, 0.001 is a coefficient, the change of the index with one more year of schooling, while 0.008 (28 per cent) is a contribution. They have different units and cannot be compared: the whole index is about 0.028, so three more years would already move it by a tenth. 'Not significant' is also no proof of 'close to zero', and no interval is given. Q11 repeats it ('close to nothing'). The learner takes this for a direct refutation of the 28 per cent. Solution: 'found no clear sign of a contribution', with the unit, or the comparable numbers from the article of 2016.",
-      "resolution": "",
+      "resolution": "The text and Q11 say that the second method found no clear link, C9 gives the unit, and a sentence says that this is no proof that there is none.",
       "settled": false
     },
     {
@@ -836,7 +836,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "'From one number to its parts', C1: the five shares of the WHO report add up to exactly 100. Either there was no rest, or it was left out and the shares refer to the explained part only. The text says 35 per cent 'of it', of the whole inequality. Later, the primer teaches to ask exactly this and to look for income in the list, but it never returns to its first example, whose largest share is income security. The notes do not say how the report calculated, nor whether it used this index. Solution: read the method in the report, say what the 100 per cent are, and use the example again in 'The rest that disappears'.",
-      "resolution": "",
+      "resolution": "The text points out that the five shares add up to 100 and that one of them is income security, and the section on the rest returns to it. The excerpt of the handbook does not say how the report calculated.",
       "settled": false
     },
     {
@@ -846,7 +846,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "Two positions of the package's own sources are missing. (1) S6, the source of C5, concludes that a linear regression should not be used for yes/no outcomes and recommends a binomial model with identity link. The practice, the own-data step and the sheet use the linear model for such outcomes, and S6 is cited as support. A peer reviewer may raise exactly this. The choice can be defended: with the Spanish data, education has 42.2 per cent in the linear model, 42.0 with S6's model and 41.4 with a logit, and all predictions lie between 0.08 and 0.53. (2) According to the notes on S1, the rest should be near zero in a well specified model, while Q15 calls a large rest 'no failure'. Solution: show both sides with their sources in two or three sentences each.",
-      "resolution": "",
+      "resolution": "Both positions are in the text with their sources: the advice of Yiengprugsawan and colleagues against the linear model, with the comparison for the data of the practice, and the view of the World Bank on a small rest (new statement C18) beside the one of Kessels and Erreygers.",
       "settled": false
     },
     {
@@ -856,7 +856,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "The explainer never says that contributions are estimates; the words interval, sample and chance do not occur, and the model sentence for a report ('Half of this inequality goes along with low education') has none either. Percentages are especially uncertain if the index is small, because it stands in the denominator (smoking in the practice: 57 to 102 per cent). A learner who only reads the explainer will report them as exact. Solution: a short paragraph in 'What a contribution means' with a link to the practice.",
-      "resolution": "",
+      "resolution": "New paragraph in the section on the meaning: contributions are estimates, percentages are the least certain, with the example of smoking and a pointer to the practice.",
       "settled": false
     },
     {
@@ -866,7 +866,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "All outcomes are of the yes/no kind, and all are decomposed with the standard index, without a word on this choice. The foundation has just taught that such an outcome needs a version that is chosen and justified. S2 (Methods and Discussion) adds that, strictly speaking, only the generalised index and the one of Erreygers can be decomposed, because the mean in the denominator depends on the characteristics; C8 takes only the fixed ranking from this list of conditions. That percentages are the same for the versions stands only in the scope and in tutor.md. Solution: three sentences on which version is used, what stays the same and what changes. They would also have revealed the problem of the case.",
-      "resolution": "",
+      "resolution": "A paragraph in the section on the calculation names the version, links the primer on the concentration index, and says what stays the same and under which condition. The sheet names the version in the model text.",
       "settled": false
     },
     {
@@ -876,7 +876,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "Experiment 2 asks what the index becomes when a programme finds a job for everybody, and answers -0.105. This number has two conditions that the text does not name: the 20 points are an effect of having no job, and nobody moves in the ranking, although many people now earn more. The explainer and goal G4 say that a decomposition cannot answer exactly this question. The learner may conclude that it can, as long as one divides by the new mean. Solution: 'This assumes that the pain really ends with a job, and that nobody moves in the ranking', with a look back to 'What a contribution means'.",
-      "resolution": "",
+      "resolution": "The text of the experiment names both assumptions, and the explanation says that a removal needs them.",
       "settled": false
     },
     {
@@ -886,7 +886,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "Experiment 3, explanation: 'whatever makes pain more frequent among the poor now has the name \"income\"'. Two thirds of the index still have the names low education and no job (-0.067 each); only the unmeasured part has got the new name. The learner would think that income swallows everything. Solution: 'whatever else makes pain more frequent among the poor'.",
-      "resolution": "",
+      "resolution": "The sentence now says \"whatever else\".",
       "settled": false
     },
     {
@@ -896,7 +896,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "'No cause', C16: the case shows the authors only where they are careful. In the abstract and the conclusion, they call mental health a central target for reducing the income-related inequality, and in 'Overall assessment of the model' they write that much of the gap would disappear if all children had the same characteristics. This is the step from a description to a forecast that goal G4 is about, in a real article. The case also calls the contribution 'modest' and the spread 'only slightly' unequal, where the authors write 'notable' and 'decidedly'. Solution: let the learner comment on these places, and mark the milder reading as the primer's own.",
-      "resolution": "",
+      "resolution": "The second check quotes both forecasts of the authors and their own limitation, and asks for a reviewer's comment. The word \"modest\" was removed.",
       "settled": false
     },
     {
@@ -906,7 +906,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "'A description of all children': the study 'covers a whole birth cohort. Chance and refusals play almost no role.' (1) The five income groups of Table 1 have between 20,881 (poorest) and 24,771 children. So they were probably cut in a larger group; if they were equal then, about one child in six of the poorest fifth is missing, and hardly any of the richer ones. The article does not explain it. (2) The standard error of the index stands in C12 but not in the text, and nobody tells the learner that the article gives no interval for any contribution. Solution: name both, with the interval of the index (-0.232 to -0.216).",
-      "resolution": "",
+      "resolution": "The limits name the different sizes of the five groups, the interval of the index stands in the text, and a sentence says that the article gives no intervals for the contributions.",
       "settled": false
     },
     {
@@ -916,7 +916,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "Q7: in study B, 'the rest only has the new name \"income\"'. It is not only the rest: the other contributions become smaller as well (education from 42 to 35 per cent in the practice, place of residence from 18 to 9 in S2). A learner who has done the practice may reject the right option for this reason, although the other three are clearly wrong. Solution: 'most of the rest has got the new name'. Q16: the right sentence gives 39 per cent for a model 'with education, age and illness'; the number belongs to the model of the practice with six characteristics, and with these three I get 40. The primer asks for the complete list, so its model answer should have it.",
-      "resolution": "",
+      "resolution": "The option now says that most of the rest is called income, and the feedback mentions the piece of the other characteristics. Q16 has the number for education as a whole and no longer names a shorter model.",
       "settled": false
     },
     {
@@ -926,7 +926,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "Q7, explanation: 'It is best to report the result with and without income.' The advice has no source; Q8 and the own-data step are similar. S2, which carries C6, calls it good practice to leave out the variable that ranks the people, and misleading to include it. S2 also counts the article that introduced the method among the studies that include it. So there are two positions, and the learner hears a third one as if it were settled. Solution: name both, and mark the advice as the primer's own.",
-      "resolution": "",
+      "resolution": "The explanation of Q7 and the explainer name both positions, and the advice is marked as the one of this primer.",
       "settled": false
     },
     {
@@ -936,7 +936,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "Three inexact places. (1) 'Your own data': with a linear model, the contributions 'do not depend on the categories that are left out'. This holds only for the sum of a variable, and the script below prints single rows (see the finding on C5 in the explainer). (2) 'The data': income is 'the middle of the bracket'. The lowest bracket ends at 1,100 euros, so its middle is 550 and not 800, and the highest one has no upper end. These are choices, and they do little harm: with 550 to 1,000 and 4,400 to 7,000 euros, I get an index from -0.174 to -0.181 and 42 to 43 per cent for education. The text should say so. (3) tasks.json, smoking: the slips 75.049 and -33.944 come from rounded values; the data give 74.998 and -33.937. With the tolerance of 0.0005, the feedback on per cent may never appear.",
-      "resolution": "",
+      "resolution": "The rule on omitted categories, the text on the brackets, the slips and the checks of the script were corrected. The script stops for an outcome coded 1 and 2 and for a ranking that is text, and it uses a table of its own.",
       "settled": false
     },
     {
@@ -946,7 +946,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "Task 'Education as a whole', explanation: the rest can hold much 'that the survey did not ask'. Nothing in the package shows this. The rest holds what the model leaves out, also things that a health survey does ask, such as the work situation (the notes on S10 name it for the survey of 2011/12). The learner would blame the survey for a choice of the analysis. Second task: 'people with more education would also earn more' is a statement on an effect without a source. Solution: 'that the model does not contain', and 'may also earn more'.",
-      "resolution": "",
+      "resolution": "The first task has a new explanation. In the second one, the sentence now says that people with more education may also earn more.",
       "settled": false
     },
     {
@@ -956,7 +956,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "'The two ingredients': the table gives men a share of -5 per cent of all inactivity and age one of -10 per cent, without a word. Share and own index depend on the coding: for women in place of men, they are +5 per cent and -0.021 in place of -5 per cent and +0.021; for age minus 45, -0.1 per cent and +0.91. Only the product stays the same. The learner was told to read width and height one by one and cannot make sense of a negative share. Living alone is also part of the ranking, because income is divided by the size of the household; ranked by the bracket alone, it contributes -4 and not -1 per cent. That 1,143 of 12,444 people were left out stands only in data.json. Solution: a short paragraph on coding, and one sentence each on the other two.",
-      "resolution": "",
+      "resolution": "New list after the table: two rows for education, shares below zero, and living alone as a part of the ranking. The number of people who were left out stands in the section on the data.",
       "settled": false
     },
     {
@@ -966,7 +966,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "Own-data step: section 2 is called 'Checks', but two frequent tables pass. With an outcome coded 1 = yes and 2 = no, the script reports +0.030 in place of -0.180 without a message. With income brackets as text, it reports an index of 0 with an interval from 0 to 0, and only R's general warning on NAs. If the ranking column is called y, the script overwrites it and ranks by the outcome (+0.72). It uses 200 samples, the sheet recommends 500. Solution: stop if a yes/no outcome has other values than 0 and 1 or if the ranking is no number, and choose names that a table hardly has.",
-      "resolution": "",
+      "resolution": "The rule on omitted categories, the text on the brackets, the slips and the checks of the script were corrected. The script stops for an outcome coded 1 and 2 and for a ranking that is text, and it uses a table of its own.",
       "settled": false
     },
     {
@@ -976,7 +976,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "The model text says 'Intervals come from a bootstrap (500 samples)', but the lines only have the comment 'repeat all lines with new samples of people'. The learner who copies both claims something that was not done, or has to write the loop alone. The function for this stands in the own-data step. Solution: a function of the row numbers, two lines with replicate() and quantile(), and a comment on areas and households, for which the foundation's sheet already has a solution.",
-      "resolution": "",
+      "resolution": "The sheet has a function of the row numbers, 500 new samples and a table with limits, ready to copy, and a comment on clusters.",
       "settled": false
     },
     {
@@ -986,7 +986,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "References and 'In a paper': the learner wants to use the sheet for articles. The list (S1, S2, S3) lacks the article of 2003 that introduced the method and that a methods section has to cite, and S6, which argues against the linear model that the text describes. The model text also leaves out which version of the index was used, the weights and the design of the survey. Solution: add both references and these three points.",
-      "resolution": "",
+      "resolution": "The sheet refers to the article of 2003 and to the one that recommends another model, and the model text names the version of the index, the weights and the sampling units.",
       "settled": false
     },
     {
@@ -996,7 +996,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "tutor.md: (1) The hint for Q2 explains the results -0.4 and 20, which do not occur in Q2 (its slips are 80, 30, 2.4 and -24). The hint for Q10, 'accept every answer that names association and the fixed ranking', fits Q11; Q10 is a choice. (2) 'education -0.064' for smoking: the data give -0.0635, as the task says. (3) Long-term illness is more frequent among higher incomes because the survey also counts 'mild ones that a doctor has to find first': this has no source. In the data, the gradient stands mainly among people under 35 (32 to 45 per cent), and the richest part is 2.5 years older. The tutor would pass on a guess. Solution: correct the numbers of the questions, and write 'possible reasons are'.",
-      "resolution": "",
+      "resolution": "The notes on the quiz were written again from the final questions. The number for smoking is −0.063, and the reasons for the illness gradient are called possible.",
       "settled": false
     },
     {
@@ -1006,7 +1006,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "claims.json gives 'full_text' as basis of C1, C9 and C17 and of the parts of C2, C3, C7 and C8 that rest on S1 and S3, although these sources were read in part through a tool that paraphrases, as sources.json says. S6 carries a position (C5) but is not marked as key. The original article of 2003 is not in the list, and S1, the later text by two of its authors, was read in part only, so it does not replace it. My search lists a free version, World Bank Policy Research Working Paper 2714 (I did not open it). Solution: correct basis and key, and read the original.",
-      "resolution": "",
+      "resolution": "S6 is marked as key, and the article of 2003 is listed as not read. The format knows full text, abstract and calculation as basis; which sources were read in parts stands in the list of sources and in the open points.",
       "settled": false
     },
     {
@@ -1016,7 +1016,7 @@
       "criterion": "responsibility",
       "severity": "minor",
       "finding": "The learner asked that nothing in this section sounds like a cause. Toy, experiment 1: low education in invented data becomes 'an important cause of ill health', and poor and rich have 'the same burden from it'. Explainer, 'Two ingredients': 'Without low education, there would be ... 3.6 points less pain'. Solution: 'goes along with much pain', '3.6 of the 10 points belong to low education'. data.json: according to the notes, the terms ask for the date of the last update of the file, but only the date of the copy is given, and the terms of the INE, which runs the survey with the ministry, are not mentioned.",
-      "resolution": "",
+      "resolution": "The sentences now speak of what goes along with pain, in the toy example and in the explainer (\"3.6 of the 10 points of pain belong to low education\").",
       "settled": false
     }
   ]

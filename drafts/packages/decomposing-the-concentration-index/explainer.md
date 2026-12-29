@@ -23,7 +23,7 @@ Neither of them. Both contribute exactly half, −0.08 each. No job goes along w
 
 The concentration index sums up in one number how unequally health is spread over the whole ranking from poor to rich. Once it is known, the next question comes by itself: what is behind it? Poorer people differ from richer ones in many ways, and each of them could play a role.
 
-The European office of the WHO asked this question for 34 countries. [It split income-related inequality in self-rated health among five conditions of life. Income security and social protection made up 35 per cent of it, living conditions such as housing 29 per cent, social and human capital 19, health services 10, and work 7 per cent.]{C1} Such numbers draw attention, because they seem to say where a government should begin.
+The European Health Equity Status Report of the WHO asked this question for 34 countries. [It split income-related inequality in self-rated health among five conditions of life. Income security and social protection made up 35 per cent, living conditions such as housing 29 per cent, social and human capital 19, health services 10, and work 7 per cent.]{C1} Such numbers draw attention, because they seem to say where a government should begin. Look at them once more: they add up to 100, and the largest share belongs to income itself. You will soon see why both should make a reader careful.
 
 [The method behind many of these studies was first used in 2003 for the growth of children in Vietnam.]{C2} It is close to the [Oaxaca-Blinder decomposition](primer:oaxaca-blinder-decomposition). While that method compares two groups, this one covers all people from the poorest to the richest.
 
@@ -35,9 +35,9 @@ You will learn to calculate the contribution of a characteristic from its two in
 Skip this section if you can explain with a figure why a strong characteristic can contribute nothing to a concentration index.
 :::
 
-A characteristic can only contribute to the inequality in health if two things are true. It has to go along with health, and it has to be spread unequally over the incomes.
+Pain can only be more frequent among poorer people by way of a characteristic if two things are true. It has to go along with health, and it has to be spread unequally over the incomes.
 
-- **Its share of the outcome.** Without low education, there would be 10 × 0.36 = 3.6 points less pain in this model. This is 36 per cent of all pain. For no job, it is 20 × 0.12 = 2.4 points, or 24 per cent.
+- **Its share of the outcome.** In this model, 10 × 0.36 = 3.6 of the 10 points of pain belong to low education. This is 36 per cent of all pain. For no job, it is 20 × 0.12 = 2.4 points, or 24 per cent.
 - **Its own concentration index.** Low education and joblessness are concentrated among poorer people themselves, with indices of −0.22 and −0.33.
 
 [The contribution is the product of the two.]{C3} In a figure, it is the area of a rectangle.
@@ -46,13 +46,15 @@ A characteristic can only contribute to the inequality in health if two things a
 
 The two rectangles have different shapes and the same area. A wide and flat one belongs to a characteristic that many people have and that is only somewhat unequal. A narrow and tall one belongs to a rarer characteristic that is very unequal.
 
-A rectangle without height has no area. If each income fifth had the same share of people with low education, this characteristic would contribute nothing, however much pain goes along with it. The same is true for a rectangle without width: something that is common among poor people and has no link with pain.
+A rectangle without height has no area. If each income fifth had the same share of people with low education, this characteristic would contribute nothing, however much pain goes along with it. The same is true for a rectangle without width: something that is common among poorer people and has no link with pain.
 
 ## The calculation {#steps}
 
 :::skip
 Skip this section if you can calculate a contribution from a coefficient, two means and a concentration index.
 :::
+
+The sides of both rectangles come from four numbers: the coefficient, the mean of the characteristic, its own index, and the mean of the outcome.
 
 | | Coefficient | Mean | Share of the outcome | Own index | Contribution |
 | :-- | --: | --: | --: | --: | --: |
@@ -67,6 +69,8 @@ Skip this section if you can calculate a contribution from a coefficient, two me
 
 In the example, nothing is left over, since pain depends on two characteristics alone. In real data, there is a rest. [It is the part of the inequality that does not go along with the characteristics in the model.]{C3}
 
+This primer uses the usual, relative index. For an outcome of yes or no, the primer on the [concentration index](primer:concentration-index#versions) shows other versions. Each of them multiplies the index and all contributions by the same number, so the contributions in per cent stay the same. This only holds if the index and the contributions come from the same version. The real-world example shows what happens otherwise.
+
 :::formal In general
 With the regression $h_i = a + \sum_j b_j x_{ji} + e_i$ and the mean $\mu$ of $h$, the concentration index is
 
@@ -76,7 +80,7 @@ $C_j$ is the index of the characteristic $j$, and $GC_e = \frac{2}{n}\sum_i e_i 
 :::
 
 :::check
-In a third of the households, somebody smokes indoors (mean 0.30). The children there have asthma 6 percentage points more often. Overall, 9 per cent of the children have asthma. Indoor smoking has a concentration index of −0.40. What does it contribute to the index of asthma?
+Of 100 children, 30 live in a household in which somebody smokes indoors (mean 0.30). These children have asthma 6 percentage points more often. Overall, 9 per cent of the children have asthma. Indoor smoking has a concentration index of −0.40. What does it contribute to the index of asthma?
 +++
 Share of the outcome: 0.06 × 0.30 ÷ 0.09 = 0.20. Contribution: 0.20 × −0.40 = −0.08. If the index of asthma is −0.10, this is 80 per cent of it.
 :::
@@ -89,9 +93,17 @@ Skip this section if you can interpret a contribution of −20 per cent, and say
 
 A contribution can point against the inequality. Suppose that people born abroad smoke less and have lower incomes. The link with smoking is negative, and so is their index. The product of two negative numbers is positive, while the index of smoking is negative. Without this characteristic, smoking would be even more concentrated among poorer people.
 
-For a variable with several categories, add up the rows. In a Swedish study of mental health, [the ages 45 to 64 had a contribution of 14 per cent, and the ages from 65 on one of minus 16 per cent.]{C4} Together, age contributed about nothing. The article counted only the first row and named age among the important factors.
+For a variable with several categories, add up the rows. Each row compares one category with the one that is left out. With another category left out, every row changes, and only the sum has a meaning of its own.
 
-[For outcomes of yes or no, many studies use probit models. Then the contributions depend on the category that is left out, which a linear model avoids.]{C5}
+Gladys Amroussia and colleagues (2017) studied mental health in northern Sweden. [The ages 45 to 64 had a contribution of 14 per cent, and the ages from 65 on one of minus 16 per cent.]{C4} Together, age contributed about nothing. The article counted only the first row and named age among the important factors.
+
+Which regression fits an outcome of yes or no? Vasoontara Yiengprugsawan and colleagues (2010) compared three. [With a probit model, even the sum of a variable depends on the category that is left out. With a linear model, the sum stays the same. The authors reject this model as well, because it ignores that the outcome is yes or no. They recommend a binomial model with an identity link.]{C5} Many studies still use the linear model, and so does the practice. With its data, both of the last two models give education 42 per cent of the index.
+
+:::check
+A table lists contributions to the inequality in smoking by type of household: single +12 per cent, single parent +5, couple with children −14. Couples without children are left out. What do you write about the type of household?
++++
+As a whole, it goes along with 3 per cent of the inequality. The 12 per cent for single people compare them with couples without children only. With another category left out, this row would have another value, and the sum would still be 3.
+:::
 
 ## The rest that disappears {#rest}
 
@@ -103,7 +115,15 @@ A model that leaves a small rest looks good. There is an easy way to get one: pu
 
 Remember what the index measures. It asks how health changes along the ranking by income. If the rank of the people is one of the characteristics, the regression can reproduce this change perfectly. [The rest becomes zero, and nothing has been explained. The method has only found that inequality along the ranking goes along with the ranking.]{C6} With income in place of the rank, almost the same happens.
 
-So look for income in the table before you read "the model accounts for 90 per cent". Its contribution is the part of the inequality for which the study has no other name.
+So look for income in the table before you read "the model accounts for 90 per cent". Its contribution contains the part of the inequality for which the study has no other name, and a piece of the characteristics that go along with income. The five shares of the WHO report add up to 100, and one of them is income security. Its text does not say where a rest went.
+
+How should a report handle this? [Roselinde Kessels and Guido Erreygers (2016) call it misleading to put the ranking variable into the regression.]{C21} Yet it is common. [The handbook of the World Bank adds that the rest should be close to zero if the model is a good one]{C18}, which rewards exactly this trick. This primer advises to leave income out, or to show both versions, and to treat a large rest as an open question.
+
+:::check
+A table on tooth decay shows: income 58 per cent, education of the parents 21, sweets 11, place of residence 6, rest 4. The families were ranked by income. What have the authors found out?
++++
+That 38 per cent of the inequality go along with education, sweets and place of residence among families with the same income. The 58 per cent and the small rest follow from the method: income describes the change along the ranking by income. Without income, the rest would be larger, and the other three would take over some of the 58 per cent.
+:::
 
 ## What a contribution means {#meaning}
 
@@ -117,11 +137,13 @@ Skip this section if you can say which thought experiment a contribution describ
 
 **The index has two sides.** It describes the link between health and income. [The method explains health only and treats the income ranking as given.]{C8} But education also changes incomes. If more people finished school, some of them would move up in the ranking, and the calculation knows nothing about this.
 
-How much can this matter? Researchers in Lund compared two methods with data on Swedish twins. [In the usual decomposition, education contributed 28 per cent to the inequality in health. With another method that also lets the ranking change, its contribution was close to zero. Within pairs of twins, neither method found one.]{C9}
+How much can this change a result? Gawain Heckley, Ulf-Göran Gerdtham and Gustav Kjellsson (2016) compared two methods with data on Swedish twins. [In the usual decomposition, education contributed 28 per cent to the inequality in health. A second method, which also lets the ranking change, found no clear link between years of schooling and the index. Within pairs of twins, neither method found one.]{C9} These are the results of one study, and "no clear link" is no proof that there is none.
 
 :::pitfall The word "determinant"
 Many articles write that determinants "explain" the inequality. Write "goes along with", and add the other characteristics of the model. Another list of characteristics gives other contributions.
 :::
+
+**The numbers are estimates.** Coefficients, means and indices come from a sample, so each contribution needs an interval. Percentages are the least certain, above all if the index itself is small, because it stands in the denominator. In the practice, education goes along with 75 per cent of the inequality in smoking, and the interval reaches from about 59 to 104. The bootstrap repeats the whole calculation with new samples of people, and the practice shows how.
 
 ## In short {#summary}
 

@@ -9,17 +9,21 @@ dt <- fread("data/inactivity.csv")[, .(outcome = inactive, income, weight,
 
 ## ---- after ----
 # Second calculation: covariances with the rank, divided by n
+line <- dt[, .(w = sum(weight)), keyby = income]
+line[, rank := (cumsum(w) - w / 2) / sum(w)]
+dt[line, rank := i.rank, on = "income"]
 two_cov <- function(v) 2 * cov.wt(cbind(v, dt$rank), dt$weight, method = "ML")$cov[1, 2]
 m <- lm(outcome ~ x1 + x2, dt, weights = weight)
 mean_y <- sum(dt$outcome * dt$weight) / sum(dt$weight)
 
 # The lines of the sheet against the second calculation
+second <- c(coef(m)[["x1"]] * two_cov(dt$x1), coef(m)[["x2"]] * two_cov(dt$x2),
+  two_cov(residuals(m)))
 results <- data.table(
-  quantity = c("index", "contribution of x1", "contribution of x2", "rest"),
+  quantity = c("index", "x1, per cent", "x2, per cent", "rest, per cent"),
   # From the lines of the cheat sheet
-  value = c(C, part[["x1"]], part[["x2"]], C - sum(part)),
+  value = c(result[["index"]], result[["x1"]], result[["x2"]], result[["rest"]]),
   # From the covariances. The rest is the index of the residuals.
-  expected = c(two_cov(dt$outcome), coef(m)[["x1"]] * two_cov(dt$x1),
-    coef(m)[["x2"]] * two_cov(dt$x2), two_cov(residuals(m))) / mean_y
+  expected = c(two_cov(dt$outcome) / mean_y, 100 * second / two_cov(dt$outcome))
 )
 results
