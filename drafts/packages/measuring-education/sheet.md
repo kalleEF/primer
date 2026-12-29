@@ -32,6 +32,7 @@ gaps <- function(d) {
   p <- d[, .(w = sum(weight)), keyby = .(cohort, group)]
   p[, place := (cumsum(w) - w / 2) / sum(w), by = cohort]
   x <- p$place[match(paste(d$cohort, d$group), paste(p$cohort, p$group))]
+  # Average of each level, then the size of the lowest level and both gaps
   y <- tapply(d$weight * d$outcome, d$group, sum) /
     tapply(d$weight, d$group, sum)
   c(share_lowest = d[, sum(weight[group == levels(group)[1]]) / sum(weight)],

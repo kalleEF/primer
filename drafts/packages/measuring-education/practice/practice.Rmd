@@ -208,6 +208,7 @@ Between certificates, the gap among men grew by 5.7 points, with an interval fro
 Now women. Calculate both gaps for each period, and then the interval of the change from the bottom to the top. Before you begin, look at the table of the cohorts: what do you expect?
 
 ```{r women, exercise=TRUE, eval=FALSE}
+# All women of both periods
 women <- poland[sex == "female"]
 
 # Primary minus tertiary education, in points, for each period
@@ -308,6 +309,8 @@ dt <- data.table(
   weight = if (is.null(my_weight)) 1 else as.numeric(own[[my_weight]]),
   unit = as.character(own[[my_unit]])
 )
+
+# The script stops with a message if one of these three points is not true
 stopifnot(
   "A level of education is missing in my_levels" = !anyNA(dt$education),
   "Weights have to be positive" = all(dt$weight > 0),

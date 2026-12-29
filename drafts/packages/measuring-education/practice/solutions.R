@@ -1,4 +1,5 @@
 ## ---- women ----
+# All women of both periods
 women <- poland[sex == "female"]
 
 # Primary minus tertiary education, in points, for each period
@@ -51,5 +52,7 @@ fit <- late_men[, .(
   line = 100 * weighted.mean(line, weight)
 ), keyby = education]
 fit
+
+# Real share minus the average of the line, in points
 misfit <- fit[, real - line]
 misfit

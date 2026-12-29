@@ -12,6 +12,8 @@ place_of <- function(d) {
   for (k in unique(d$cohort)) {
     rows <- d$cohort == k
     size <- tapply(d$weight[rows], factor(d$level[rows], levels = 1:4), sum, default = 0)
+
+    # Weight of the lower levels plus half of the level itself, over the total weight
     middle <- (c(0, cumsum(size)[1:3]) + size / 2) / sum(size)
     place[rows] <- middle[d$level[rows]]
   }
@@ -65,8 +67,12 @@ table(row$level[covered <= 0.2])
 # Years of schooling: slope from covariances, and the residuals by level
 late <- poland[poland$sex == "male" & poland$late & !is.na(poland$school), ]
 x <- late$school - mean_w(late$school, late$weight)
+
+# Slope, and what the line leaves over for each person
 slope <- mean_w(x * late$smokes, late$weight) / mean_w(x^2, late$weight)
 residual <- late$smokes - mean_w(late$smokes, late$weight) - slope * x
+
+# Average of what is left over in each level, in points
 misfit <- 100 * sapply(1:4, function(k) mean_w(residual[late$level == k],
   late$weight[late$level == k]))
 
