@@ -4,7 +4,7 @@ How much of a gap between the means of two groups goes along with their characte
 
 ## You need
 
-Rows of people with an outcome, the group and the characteristics. Or, for both groups, the means and the coefficients of one regression each.
+Rows of people with an outcome, the group and the characteristics, at least 10 people of both groups in each category. Or, for both groups, the means and the coefficients of one regression each.
 
 ## You get
 

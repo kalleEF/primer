@@ -263,7 +263,7 @@ ____
 
 The script splits the gap between the means of two groups. It needs one row per person with an outcome (a number, or 0 and 1) and weights if you have them. As delivered, it repeats the analysis of this practice.
 
-- Choose variables that both groups can have. If nobody in one group has a value, the regression has to guess.
+- Choose variables that both groups can have. If nobody in one group has a value, the regression has to guess. Join small categories before: each one needs at least 10 people in both groups.
 - Think about each variable: does it come before the outcome, or could it be a consequence of it?
 - The intervals come from a bootstrap of single people. If your sample has clusters, they are too narrow.
 
@@ -303,7 +303,17 @@ own[, y := as.numeric(own[[my_outcome]])]
 own[, w := if (is.null(my_weight)) 1 else as.numeric(own[[my_weight]])]
 own[, first := own[[my_group]] == my_two[1]]
 formula <- reformulate(my_variables, response = "y")
-stopifnot("Weights have to be positive" = all(own$w > 0))
+
+# The smallest category of each variable, counted in both groups. A new sample can miss a rare
+# one, and then the regression has no coefficient for it. Numbers have no categories.
+smallest <- sapply(my_variables, function(v) {
+  x <- own[[v]]
+  if (is.numeric(x) && uniqueN(x) > 2) Inf else min(table(x, own$first))
+})
+stopifnot(
+  "Weights have to be positive" = all(own$w > 0),
+  "Join categories with fewer than 10 people in one of the two groups" = all(smallest >= 10)
+)
 
 # ---- 3. The analysis: runs as it is ----------------------------------------------------------
 # All columns of numbers are made once, so that both groups have the same ones

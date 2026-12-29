@@ -25,7 +25,7 @@ Challenges, with a solution each: count from 2.2. A slope of 9 for single parent
 
 ## Real-world example
 
-The usual error is to read 65 per cent as a share of all distress. It is a share of 14.4 points. The second error is to take the minus sign of education as "education protects unemployed women". The sign comes from two facts together: unemployed women have less education, and less education goes along with less reported distress in this model.
+The usual error is to read 65 per cent as a share of all distress. It is a share of 14.4 points. The second error is to take the minus sign of education as "education protects unemployed women". The sign comes from a product: the difference in education, which the article shows for women and men together only, and a coefficient that lets less education go along with less reported distress.
 
 The coefficients come from a pooled model. The authors write that it was a model "as an additional variable", which most likely means that the group was in it {C22}. The article prints its results as log odds. The numbers fit shares of people, such as 0.286 and 0.142, and the primer reads them so. If the learner has the article open, mention this.
 

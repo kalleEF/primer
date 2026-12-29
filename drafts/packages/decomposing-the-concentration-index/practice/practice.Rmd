@@ -273,13 +273,16 @@ The script decomposes the concentration index of an outcome. It needs one row pe
 - For an outcome of yes or no, the script uses a linear model and needs the values 1 and 0. The contributions then add up, and the one of a whole variable does not depend on the category that is left out.
 - The index is the usual, relative one. The contributions in per cent are the same for the other versions.
 - The intervals come from a bootstrap of single people. If your sample has clusters, they can be too narrow. For a paper, take 500 new samples or more.
-- To compare two groups, such as women and men, run the script once for each and store `draws` under two names. The quantiles of `draws_1 - draws_2` are the limits of the difference. This is right for groups of different people.
+- To compare two groups, such as women and men, run the script once for each. Use the line for one group, and take the variable that separates them out of `my_variables`. Store `draws` under two names. The quantiles of `draws_1 - draws_2` are the limits of the difference. This is right for groups of different people.
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
 # ---- 1. Your data: change this part ----------------------------------------------------------
 library(data.table)
 my_file <- "data/inactivity.csv"
 own <- fread(my_file, na.strings = c("", "NA"))
+
+# For one group only, remove the # here, and take sex out of my_variables
+# own <- own[sex == "female"]
 
 # Names of your columns. In the ranking, a low value means worse off. Without weights:
 # my_weight <- NULL
@@ -322,7 +325,21 @@ stopifnot(
 # A small table with fixed names
 base <- data.table(y = outcome, place = own[[my_ranking]],
   w = if (is.null(my_weight)) 1 else as.numeric(own[[my_weight]]))
-stopifnot("Weights have to be positive" = all(base$w > 0))
+
+# How many values does each characteristic have, and how many people are in its smallest category?
+# A new sample can miss a rare one, and then the regression has no coefficient for it.
+values <- sapply(my_variables, function(v) uniqueN(own[[v]]))
+smallest <- sapply(my_variables, function(v) {
+  x <- own[[v]]
+  if (is.numeric(x) && uniqueN(x) > 2) Inf else min(table(x))
+})
+
+# Stop with a message in plain words if one of them does not fit
+stopifnot(
+  "Weights have to be positive" = all(base$w > 0),
+  "One characteristic is the same for everybody: take it out of my_variables" = all(values > 1),
+  "Join categories with fewer than 10 people" = all(smallest >= 10)
+)
 
 # ---- 3. The analysis: runs as it is ----------------------------------------------------------
 # All columns of numbers are made once, so that every sample has the same ones

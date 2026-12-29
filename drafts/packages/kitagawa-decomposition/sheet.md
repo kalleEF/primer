@@ -26,8 +26,9 @@ $s$ shares and $r$ rates of the groups $k$, $\bar r_k$ and $\bar s_k$ averages o
 # dt: people. population: "A" or "B", group, outcome (0/1 or a number), weight
 library(data.table)
 stopifnot(!anyNA(dt), all(table(dt$group, dt$population) > 0))
-# Rates of every group: look at them, and print them in the appendix
-dt[, .(rate = weighted.mean(outcome, weight)), keyby = .(group, population)]
+# Shares and rates of every group: look at them, and print them in the appendix
+dt[, .(n = sum(weight), rate = weighted.mean(outcome, weight)),
+  keyby = .(population, group)][, share := n / sum(n), by = population][]
 split_gap <- function(d) {
   g <- d[, .(n = sum(weight), rate = sum(weight * outcome) / sum(weight)),
     keyby = .(population, group)]

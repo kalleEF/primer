@@ -99,7 +99,7 @@ Gladys Amroussia and colleagues (2017) studied mental health in northern Sweden.
 
 Which regression fits an outcome of yes or no? Vasoontara Yiengprugsawan and colleagues (2010) compared three:
 
-- **A probit model** bends the line, so that no share leaves the range from 0 to 100 per cent. [In the article, even the sum of a variable then depended on the category that was left out.]{C5} [This happens if the points are calculated for an average person. If they are averaged over all people, the sum stays the same.]{C22}
+- **A probit model** bends the line, so that no share leaves the range from 0 to 100 per cent. On a bent line, the points of a characteristic differ from person to person. [In the article, even the sum of a variable then depended on the category that was left out.]{C5} [This happens if the points are calculated for an average person. If they are averaged over all people, the sum stays the same.]{C22}
 - **A linear model** keeps the line straight. [The sum stays the same, but the model ignores that the outcome is yes or no.]{C5}
 - **A binomial model with an identity link** keeps the line straight and takes the kind of outcome into account. [The authors recommend this one.]{C5}
 
@@ -108,7 +108,7 @@ Many studies still use the linear model, and so does the practice. With its data
 :::check
 A table lists contributions to the inequality in smoking by type of household: single +12 per cent, single parent +5, couple with children −14. Couples without children are left out. What do you write about the type of household?
 +++
-As a whole, it goes along with 3 per cent of the inequality. The 12 per cent for single people compare them with couples without children only. With another category left out, this row would have another value, and the sum would still be 3.
+As a whole, it goes along with 3 per cent of the inequality. The 12 per cent for single people compare them with couples without children only. In a linear model with another category left out, this row would have another value, and the sum would still be 3.
 :::
 
 ## The rest that disappears {#rest}
@@ -121,7 +121,7 @@ A model that leaves a small rest looks good. There is an easy way to get one: pu
 
 Remember what the index measures. It asks how health changes along the ranking by income. If the rank of the people is one of the characteristics, the regression can reproduce this change perfectly. [The rest becomes zero, and nothing has been explained. The method has only found that inequality along the ranking goes along with the ranking.]{C6} With income in place of the rank, almost the same happens.
 
-So look for income in the table before you read "the model accounts for 90 per cent". Its contribution contains the part of the inequality for which the study has no other name, and a piece of the characteristics that go along with income. The five shares of the WHO report add up to 100, and one of them is income security. The summary in the WHO handbook does not say where a rest went.
+So look for income in the table before you read "the model accounts for 90 per cent". Its contribution contains the part of the inequality for which the study has no other name, and a piece of the characteristics that go along with income. The five shares of the WHO report add up to 100, and one of them is income security. This primer takes them from a summary in a handbook of the WHO (2024), which does not say where a rest went.
 
 How should a report handle this? [Roselinde Kessels and Guido Erreygers (2016) call it misleading to put the ranking variable into the regression.]{C21} Yet it is common. [The handbook of the World Bank adds that the rest should be close to zero if the model is a good one]{C18}, which rewards exactly this trick. This primer advises to leave income out, or to show both versions, and to treat a large rest as an open question.
 
@@ -137,7 +137,7 @@ That 38 per cent of the inequality go along with education, sweets and place of 
 Skip this section if you can say which thought experiment a contribution describes, and name two reasons why it is no share of a cause.
 :::
 
-**The thought experiment.** Low education contributes −0.08. This says: if low education were spread evenly, with 36 per cent in each fifth, and everything else stayed, the index would be −0.08 in place of −0.16. It does not say what would happen if low education disappeared. Then the mean of pain would fall as well, and the index is measured in relation to the mean. [For this reason, some authors hold that, strictly speaking, only versions without this mean can be split: the absolute index and the one of Erreygers.]{C23}
+**The thought experiment.** Low education contributes −0.08. This says: if low education were spread evenly, with 36 per cent in each fifth, and everything else stayed, the index would be −0.08 in place of −0.16. It does not say what would happen if low education disappeared. Then the mean of pain would fall as well, and the index is measured in relation to the mean. [For this reason, some authors hold that, strictly speaking, only versions without this mean can be split: the absolute index and the one of Erreygers.]{C23} In per cent, the contributions are the same in all these versions. If a paper reports them in units of the index, it can avoid the objection: it splits one of these two and says so.
 
 **The coefficients are associations.** People with low education differ from others in childhood, health and work. [As a description, the decomposition is a kind of accounting. To read it as cause and effect, the coefficients would have to be effects.]{C7}
 

@@ -4,7 +4,7 @@ How much of a concentration index goes along with each of several characteristic
 
 ## You need
 
-Rows of people with an outcome, a variable for the ranking such as income, and the characteristics.
+Rows of people with an outcome, a variable for the ranking such as income, and the characteristics, with at least 10 people in each category.
 
 ## You get
 

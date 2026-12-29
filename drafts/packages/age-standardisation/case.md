@@ -46,7 +46,7 @@ Has the gap closed? Here, both standards agree. [Between 2001 and 2016, the diff
 :::check
 Could the fall by 93 deaths, from 436 to 343, be chance? The article gives the intervals 374 to 497 for 2001 and 303 to 382 for 2016. A 95 per cent interval is 3.92 standard errors wide.
 +++
-The standard errors are (497 − 374) ÷ 3.92 = 31.4 and (382 − 303) ÷ 3.92 = 20.2. Their squares add up: √(31.4² + 20.2²) = 37.3. The interval of the fall is 93 ± 1.96 × 37.3, from about 20 to 166 deaths. It does not contain 0, so chance alone hardly explains the fall. This way works for every published interval of a difference or a rate.
+The standard errors are (497 − 374) ÷ 3.92 = 31.4 and (382 − 303) ÷ 3.92 = 20.2. Their squares add up: √(31.4² + 20.2²) = 37.3. The interval of the fall is 93 ± 1.96 × 37.3, from about 20 to 166 deaths. It does not contain 0, so chance alone hardly explains the fall. This way works for a 95 per cent interval that reaches equally far to both sides. For a ratio, take the logarithms of the limits first, as in the primer on [absolute and relative inequality](primer:absolute-and-relative-inequality#intervals). For rates from few deaths, whose intervals are uneven, it is only rough.
 :::
 
 ## What the numbers support, and what stays open {#limits}

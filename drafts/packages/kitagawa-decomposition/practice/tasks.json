@@ -133,8 +133,8 @@
       "goal": "G4",
       "hints": [
         "Which steps did you use for the two years, and what takes the place of the year?",
-        "Keep the rows of 2015 with village or large city. Calculate people, rate and share by place and education, put both places side by side with dcast(), and calculate both parts.",
-        "fifelse() gives the places short names before dcast(). With \"village\" and \"city\", the columns are called share_village, share_city, rate_village and rate_city."
+        "Keep the rows of 2015 with village or large city. Calculate people, rate and share by place and education, put both places side by side with dcast(), and calculate both parts. fifelse() gives the places short names first: with \"village\" and \"city\", the columns are called share_village, share_city, rate_village and rate_city.",
+        "For the limits, split_gap() needs a table with the columns population, education, smokes and weight. The population is \"second\" for villages and \"first\" for large cities. Draw new samples with replicate() as in the step on the intervals, and take the 2.5 and 97.5 per cent limits of the row total."
       ],
       "checks": [
         {
@@ -222,7 +222,7 @@
           ]
         }
       ],
-      "explanation": "The gap of 2.2 points consists of +10.3 and −8.1. At every level of education, people in villages smoke less often: 12 against 17 per cent with tertiary and 39 against 53 per cent with primary education. But 55 per cent of the villagers have primary or vocational education, against 17 per cent in large cities. The whole gap is uncertain: its interval runs from about −0.3 to 4.8, so chance could explain it. Both parts are clear, with intervals from about 8.8 to 11.6 and from −11.0 to −5.3. A report could say: \"Smoking is about equally common in villages and large cities. Villagers have less schooling, which goes along with 10 points more, and at the same level of education, 8 points fewer of them smoke.\"",
+      "explanation": "The gap of 2.2 points consists of +10.3 and −8.1. At every level of education, people in villages smoke less often: 12 against 17 per cent with tertiary and 39 against 53 per cent with primary education. But 55 per cent of the villagers have primary or vocational education, against 17 per cent in large cities. The whole gap is uncertain: its interval runs from about −0.3 to 4.8, so chance could explain it. (Your limits can lie some tenths beside these, because the new samples are drawn at random.) Both parts are clear, with intervals from about 8.8 to 11.6 and from −11.0 to −5.3. A report could say: \"Smoking is about equally common in villages and large cities. Villagers have less schooling, which goes along with 10 points more, and at the same level of education, 8 points fewer of them smoke.\"",
       "claims": [
         "C4"
       ]

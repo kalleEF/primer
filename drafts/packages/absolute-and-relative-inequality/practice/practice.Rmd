@@ -217,7 +217,8 @@ In both years, the gap is more than 20 points among the younger men and 10 or le
 design <- update(design, ages = cut(age, c(24, 34, 44, 54, 64)))
 standard <- svytable(~ages, design)
 
-# New weights, so that both groups have these ages in both years
+# New weights, so that both groups have these ages in both years. by: what becomes equal.
+# over: the groups that each get these ages, here low and high education in each year.
 same_ages <- svystandardize(design, by = ~ages, over = ~low + year, population = standard)
 
 # The model from above. The difference in 2012, and its change until 2023, in percentage points
@@ -297,7 +298,7 @@ The script compares two groups at one or at two points in time. It needs one row
 
 - For one point in time, write `my_time <- NULL`. For a survey without weights, write `my_weight <- NULL`.
 - If the survey has drawn areas or clinics first, name the column in `my_cluster`. Without it, the intervals are too narrow.
-- If the same people answered at both times (a panel), name the column with their number in `my_cluster`, and write `my_panel <- TRUE`.
+- If the same people answered at both times (a panel), write `my_panel <- TRUE`, and name the column with their number in `my_cluster`. If the panel has drawn areas as well, name the areas: everybody belongs to the same area both times.
 - `stopifnot()` checks the table and stops with a message in plain words.
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
@@ -317,7 +318,7 @@ my_time <- "year"
 my_weight <- "weight"
 my_cluster <- NULL
 
-# TRUE if the same people were asked at both times
+# TRUE if the same people were asked at both times. Then my_cluster has to be filled.
 my_panel <- FALSE
 
 # The two groups that you compare: first the worse off, then the better off
@@ -327,7 +328,9 @@ my_two_groups <- c("low", "high")
 stopifnot(
   "A name is no column of the table" =
     all(c(my_outcome, my_group, my_time, my_weight, my_cluster) %in% names(own)),
-  "One of the two groups does not occur" = all(my_two_groups %in% own[[my_group]])
+  "One of the two groups does not occur" = all(my_two_groups %in% own[[my_group]]),
+  "A panel needs my_cluster: the number of the person, or the area" =
+    !my_panel || !is.null(my_cluster)
 )
 
 # A small table with fixed names. Missing parts get a neutral value.
