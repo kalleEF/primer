@@ -19,11 +19,11 @@ No. Check the last row: 0.20 × 37.0 + 0.50 × 26.5 + 0.30 × 14.5 = 25.0. Peopl
 
 Education is the measure of social position that is asked most easily. Nearly everybody can answer, and the answer stays the same from young adulthood on. This is why so many studies compare people by their certificates, and why one trap in this measure has travelled far.
 
-In 2012, Jay Olshansky and colleagues wrote that the least educated white people in the United States were losing years of life. [Within 18 years, life expectancy without a high school diploma had fallen by 5.3 years among women and by 3.4 years among men.]{C1} Such losses are known from wars and collapsing states, and newspapers around the world took up the story.
+Jay Olshansky and colleagues (2012) wrote that the least educated white people in the United States were losing years of life. [Within 18 years, life expectancy without a high school diploma had fallen by 5.3 years among women and by 3.4 years among men.]{C1} Such losses are known from wars and collapsing states, and newspapers around the world took up the story.
 
-John Bound and colleagues (2015) looked at the group behind the number. [In 1990, women without a diploma had been the lowest 55 per cent of their generations. In 2008, they were the lowest 37 per cent.]{C2} The team then compared the lowest quarter of each birth year in both years. [For women, a loss of 3.9 years shrank to 1.2 years. For men, a loss of 2.2 years became a gain of 0.4.]{C3} Something was going wrong for people with low positions, but the catastrophe was largely a matter of measurement.
+John Bound and colleagues (2015) looked at the group behind the number. [Among the white women who died around 1990, those without a diploma had been the lowest 55 per cent of their generations. Around 2008, they were the lowest 37 per cent.]{C2} The team then compared the lowest quarter of each birth cohort in both years. [For women, a loss of 3.9 years shrank to 1.2 years. For men, a loss of 2.2 years became a gain of 0.4.]{C3} Something was going wrong for people with low positions, but the catastrophe was largely a matter of measurement.
 
-This primer shows how to measure education so that this does not happen to you. You will turn answers on school and training into categories, and learn what years of school assume in comparison. Then you will rank people within their generation, and see what this can and cannot repair.
+This primer shows how to measure education so that this does not happen to you. You will turn answers on school and training into categories, and see what a count of school years assumes. Then you will rank people within their generation, and see what this can and cannot repair.
 
 ## From answers to categories {#categories}
 
@@ -55,11 +55,11 @@ With the school certificate alone, she lands in the low group. With her training
 Skip this section if you can name the assumption behind a coefficient "per year of school".
 :::
 
-Instead of categories, many studies use the years of school. One number per person is convenient: a regression gives a single slope, "per year of education". This slope makes a strong assumption. It says that each year goes along with the same difference in health, the step from 8 to 9 years as much as the step from 12 to 13.
+Many studies use the years of school in place of categories. One number per person is convenient: a regression gives a single slope, "per year of education". This slope makes a strong assumption. It says that each year goes along with the same difference in health, the step from 8 to 9 years as much as the step from 12 to 13.
 
 Is this so? Jennifer Montez and colleagues (2012) compared 13 forms with data on a million adults in the United States. [In the form that fitted best, mortality fell slowly with each year up to the eleventh, dropped by a step with the high school diploma, and fell faster with each year after it.]{C9} So both sides have a point: years go along with better health, and so does the certificate itself.
 
-Two more traps wait in the years. [Somebody who repeats a class gets a year more without having learned more.]{C10} And the years that a certificate takes have changed over time. For Germany, it is safer to assign standard years to each certificate, or to keep the categories.
+Two more traps wait in the years. [If somebody repeats a class, this year counts like every other one.]{C10} And the years that a certificate takes have changed over time. For Germany, it is safer to assign standard years to each certificate, or to keep the categories.
 
 :::check
 In a regression, smoking falls by 3 percentage points per year of school. According to this model, how do people with 9 and with 13 years differ? What would you look at before you report it?
@@ -89,7 +89,7 @@ The remedy is to use the place in place of the name. Take the share of each grou
 
 From 0.10 to 0.85, poor health falls by 22.5 points. For the whole way from 0 to 1, this makes 22.5 ÷ 0.75 = 30 points. For the first year, the same calculation gives 21 ÷ 0.70 = 30 points. By certificates, the gap has grown from 21 to 22.5 points. From the bottom to the top, it is as large as before. With more than two groups, a regression on the middles does this step. It is the [slope index of inequality](primer:slope-and-relative-index-of-inequality), here with ranks inside each birth cohort.
 
-Why the birth cohort, and not everybody in the survey? In a survey of all adults, "no certificate" mostly means "old". Older people have fewer certificates and more illness for reasons of their own. [In the EU, 28 per cent of the people aged 55 to 74 had low education in 2025, and 17 per cent of those aged 25 to 54.]{C7}
+Why the birth cohort, and not everybody in the survey? In a survey of all adults, many people without a certificate are simply older. Older people have fewer certificates, and they are ill more often for reasons of their own. [In the EU, 28 per cent of the people aged 55 to 74 had low education in 2025, and 17 per cent of those aged 25 to 54.]{C7}
 
 :::check
 In a cohort, 30 per cent have low, 50 per cent medium and 20 per cent high education. Smoking is at 40, 30 and 20 per cent. How large is the gap from the bottom to the top, calculated from the lowest and the highest group?
@@ -103,10 +103,10 @@ The middles are 0.15 and 0.90. Between them, smoking falls by 20 points over 0.7
 Skip this section if you can name two things that change with a certificate while the ranks stay the same.
 :::
 
-With ranks, two years can be compared on the same footing. Bound and colleagues therefore recommend them. Other researchers warn against too much trust, for three reasons.
+With ranks, two years can be compared on the same footing. [Bound and colleagues recommend them, because the group without a diploma is another and more vulnerable part of the population each year.]{C26} Inequality does not vanish by this. [Arun Hendi and colleagues (2021) compared fifths of education in place of certificates. Between the 1980s and the 2000s, the difference in life expectancy between the top and the bottom fifth of white Americans grew by about three years.]{C25} Ranks also have limits, and three of them deserve a thought.
 
 - **The people behind a rank change as well.** [Françoise Renard and colleagues (2019) point out that the lowest group has become more alike and more negatively selected. A ranking takes the smaller size into account, but not this change.]{C11}
-- **A certificate also has a value of its own.** Reading, calculating and knowledge about the body may help whatever the others have. If everybody learns more, nobody's rank changes. A ranking cannot show such progress. Look at the average of the whole population beside it.
+- **A certificate may also have a value of its own.** Reading, calculating and knowledge about the body can be useful whatever the others have learned. If everybody learns more, nobody's rank changes, so a ranking cannot show such progress. Look at the average of the whole population beside it.
 - **Expansion can change the labour market.** [Olof Östergren and colleagues (2017) found larger relative inequalities in mortality where fewer people had low education, in 18 European populations. They discuss two reasons: another composition of the groups, and people with little education who are pushed out of jobs.]{C12} The second one is a real disadvantage, and no artefact.
 
 So show both views: the gap between certificates with the size of the groups beside it, and the gap from bottom to top within the cohort. If both grow, inequality has grown. If only the first one does, look at the sizes before you write a headline.
@@ -118,14 +118,14 @@ Ask first who these people are, then and now. A sentence such as "people without
 ## Who, when and whose {#who}
 
 :::skip
-Skip this section if you can say from which age on you would use the own education of people, and what you do about missing answers.
+Skip this section if you can say from which age on you would use people's own education, and what you do about missing answers.
 :::
 
-Three practical decisions remain before the analysis.
+Whichever form you choose, three practical decisions remain before the analysis.
 
 **When?** Many people finish their education in their mid-twenties or later. [Studies of adults therefore often begin at the age of 25.]{C13} Younger people without a degree may be on their way to one.
 
-**Whose?** For children, studies take the education of the parents. [The Robert Koch Institute uses the parent with the higher level.]{C14} For adults, the own education describes the person, and that of the partner adds something about the household.
+**Whose?** For children, studies take the education of the parents. [The Robert Koch Institute uses the parent with the higher level.]{C14} For adults, their own education describes the person, and that of the partner adds something about the household.
 
 **Who is missing?** Education is asked easily, yet some answers are missing, and they are no random part. [In earlier Belgian censuses, people with a low level were less inclined to state it. In 2011, the level of new migrants was unknown.]{C15} Certificates from abroad need a category of their own or a careful translation.
 
@@ -141,4 +141,4 @@ If the data come from a survey, gaps and slopes are uncertain, and even more so 
 | Comparison over time or between generations | rank within the birth cohort, beside the certificates |
 | Age | from 25 or 30 on; for children, the parents |
 
-A sentence for a report: "Between the two surveys, the gap in smoking between low and high education grew by 5 points. The share of men with low education fell from 14 to 10 per cent. From the bottom to the top of the education ranking within birth cohorts, the gap did not change."
+A sentence for a report: "Between the two surveys, the gap in smoking between men with low and with high education grew by 6 points. The share of men with low education fell from 14 to 10 per cent. From the bottom to the top of the ranking within birth cohorts, the gap changed by 1 point only. Both changes have wide intervals."

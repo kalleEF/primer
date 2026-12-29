@@ -1,0 +1,352 @@
+---
+title: "Measuring education in practice"
+output: html_document
+---
+
+Has the gap in smoking between people with little and with much education grown in Poland? Four rounds of a household survey, from 2003 to 2015, seem to say so for men. You will calculate the gap by certificates, give all people a place in their birth cohort, compare again, and find out how sure both answers are. The practice takes about 45 minutes. A good place for a break is before "How sure is the change?".
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can calculate the place of a certificate in a birth cohort, and the gap from the bottom to the top.
+:::
+
+1. Sort the levels of education from the lowest to the highest, and calculate their shares in each birth cohort.
+2. [Each level covers a range of places](primer:measuring-education#cohort) between 0 and 1. Everybody in it gets the middle of this range.
+3. Fit a straight line of the outcome over the place. Its value at 0 minus its value at 1 is the gap from the bottom to the top.
+
+## The data {#data}
+
+[The Social Diagnosis is a panel study of households in Poland with eight rounds between 2000 and 2015.]{.C23} The file `poland.csv` holds the people aged 40 to 59 of four rounds, one row for each person and round:
+
+- `person`: a number for each person. About half of the people took part in two or more of these rounds.
+- `year`: 2003, 2005, 2013 or 2015, and `born`: the year of birth, 1945 to 1974.
+- `sex`: male or female.
+- `education`: primary, vocational, secondary or tertiary. [Vocational includes basic vocational and lower secondary schools, tertiary includes post-secondary schools.]{.C24}
+- `school`: years of schooling, as the person stated them.
+- `smokes`: 1 for people who smoke cigarettes, 0 for all others.
+- `dissatisfied`: 1 for people who are dissatisfied with their health, 0 for all others.
+- `weight`: makes the sample resemble the population of Poland.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# Show four digits. The calculations keep full precision.
+options(digits = 4)
+
+# One row for each person and round
+poland <- fread("data/poland.csv")
+
+# Two periods: the rounds of 2003 and 2005, and those of 2013 and 2015
+poland[, period := fifelse(year < 2010, "early", "late")]
+
+# The four levels in their order, so that no table sorts them by the alphabet
+levels_in_order <- c("primary", "vocational", "secondary", "tertiary")
+poland[, education := factor(education, levels = levels_in_order)]
+
+# Birth cohorts of five years, named by their first year
+poland[, cohort := 5 * (born %/% 5)]
+poland
+```
+
+## Reading data.table {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby`, `:=`, `cumsum()` and `x[y, z := i.z, on = "k"]` do.
+:::
+
+The grammar of data.table is `table[rows, columns, by]`. Five signs for this practice:
+
+- `.()` collects results in a new table, and `.N` is the number of rows.
+- `keyby` calculates for each group and sorts the result.
+- `:=` adds a column to an existing table.
+- `cumsum()` adds up from the first row to the present one: 1, 2, 3 becomes 1, 3, 6.
+- `people[places, place := i.place, on = "education"]` looks up, for each person, the value of `place` in the second table. The `i.` says that the column comes from there.
+
+## Who has which certificate? {#cohorts}
+
+```{r cohorts}
+# Sum of the weights for each birth cohort and level, women and men together
+sizes <- poland[, .(weight = sum(weight)), keyby = .(cohort, education)]
+
+# Share of each level in its cohort, in per cent
+sizes[, per_cent := 100 * weight / sum(weight), by = cohort]
+
+# One row for each cohort, with the levels side by side
+dcast(sizes, cohort ~ education, value.var = "per_cent")
+```
+
+A quarter of the people born between 1945 and 1949 have primary education only. Of those born from 1970 to 1974, it is one in twelve.
+
+::: check
+The early period covers mostly people born between 1945 and 1964, the late one those born between 1955 and 1974. What does this do to the group with primary education?
++++
+It becomes smaller, and it stands lower in its generation. In the older cohorts, a quarter of all people were in it, and in the younger ones only those at the very bottom. A comparison of both periods therefore compares two different kinds of groups under one name.
+:::
+
+## The gap between certificates {#certificates}
+
+```{r certificates}
+# Men by period and level: number, weight and smokers in per cent
+men <- poland[sex == "male"]
+by_level <- men[, .(
+  people = .N,
+  total = sum(weight),
+  smoking = 100 * weighted.mean(smokes, weight)
+), keyby = .(period, education)]
+
+# Share of each level in its period
+by_level[, share := 100 * total / sum(total), by = period]
+by_level[, .(period, education, people, share, smoking)]
+
+# Primary minus tertiary education, in percentage points: the first minus the fourth row
+by_level[, .(gap = smoking[1] - smoking[4]), keyby = period]
+```
+
+Smoking became rarer at every level. With tertiary education, it fell by 7 points, with primary education only by 1. So the gap grew from 28.6 to 34.3 points. A headline could now say that men with little education were left behind. But look at the column `share`: primary education fell from 14 to 10 per cent of the men.
+
+## A place in the birth cohort {#places}
+
+First one cohort step by step, the men born from 1970 to 1974.
+
+```{r one-cohort}
+# Shares of the four levels
+one <- men[cohort == 1970, .(weight = sum(weight)), keyby = education]
+one[, share := weight / sum(weight)]
+
+# Each level covers a range of places. It ends at the sum of all shares up to this level.
+one[, end := cumsum(share)]
+one[, start := end - share]
+
+# The middle of the range is the place of everybody in this level
+one[, place := (start + end) / 2]
+one[, .(education, share, start, end, place)]
+```
+
+Among these men, primary education covers the lowest 8 per cent, and its middle is the place 0.04. Now the same for all cohorts, for women and men separately.
+
+```{r all-cohorts}
+# Shares and places. The middle of a range is its end minus half of the share.
+places <- poland[, .(weight = sum(weight)), keyby = .(sex, cohort, education)]
+places[, share := weight / sum(weight), by = .(sex, cohort)]
+places[, place := cumsum(share) - share / 2, by = .(sex, cohort)]
+
+# All people get the place of their level in their cohort
+poland[places, place := i.place, on = .(sex, cohort, education)]
+
+# Primary education among men, from the oldest to the youngest cohort
+places[sex == "male" & education == "primary", .(cohort, share, place)]
+```
+
+## From the bottom to the top {#ends}
+
+```{r ends}
+# One straight line of smoking over the place for each period
+men <- poland[sex == "male"]
+line_early <- lm(smokes ~ place, men[period == "early"], weights = weight)
+line_late <- lm(smokes ~ place, men[period == "late"], weights = weight)
+
+# The slope is top minus bottom. Turned round and in points, it is bottom minus top.
+-100 * c(early = coef(line_early)[["place"]], late = coef(line_late)[["place"]])
+```
+
+From the bottom to the top of their cohorts, the gap was 35.4 points and is 36.0 points now. By places, it has hardly changed.
+
+::: check
+In the early period, the gap is 28.6 points between certificates and 35.4 from the bottom to the top. Why is the second number larger?
++++
+It covers the whole row, from place 0 to place 1. Primary and tertiary education stand in the middle of their ranges, at about 0.07 and 0.93. The way between them is shorter, so the difference is smaller.
+:::
+
+## How sure is the change? {#intervals}
+
+Both gaps are estimates from a sample, and a change contains the uncertainty of two of them. The bootstrap draws new samples of people and repeats everything, also the places. For this, the whole calculation has to stand in one function.
+
+```{r function}
+# Change of both gaps from the early to the late period, for one table of people
+changes_of <- function(people) {
+  # Places, calculated anew from these people
+  p <- people[, .(weight = sum(weight)), keyby = .(cohort, education)]
+  p[, share := weight / sum(weight), by = cohort]
+  p[, new_place := cumsum(share) - share / 2, by = cohort]
+  people <- merge(people, p[, .(cohort, education, new_place)], by = c("cohort", "education"))
+
+  # Both gaps in each period. lm.wfit() is the fast core of lm(): it takes a column of ones and
+  # the place, the outcome and the weights.
+  gaps <- people[, .(
+    lowest = weighted.mean(smokes[education == "primary"], weight[education == "primary"]),
+    highest = weighted.mean(smokes[education == "tertiary"], weight[education == "tertiary"]),
+    ends = -lm.wfit(cbind(1, new_place), smokes, weight)$coefficients[[2]]
+  ), keyby = period]
+
+  # Late minus early, in percentage points
+  100 * gaps[, c(certificates = diff(lowest - highest), ends = diff(ends))]
+}
+changes_of(men)
+```
+
+```{r bootstrap}
+# Draw as many people as there are, with repetition. Somebody who took part in two rounds comes
+# with both rows, so the join has to allow several rows for each number.
+ids <- unique(men$person)
+new_sample <- function() {
+  drawn <- data.table(person = sample(ids, replace = TRUE))
+  men[drawn, on = "person", allow.cartesian = TRUE]
+}
+
+# replicate() repeats the calculation 200 times. The limits enclose the middle 95 per cent.
+set.seed(1)
+draws <- replicate(200, changes_of(new_sample()))
+apply(draws, 1, quantile, probs = c(0.025, 0.975))
+```
+
+Between certificates, the gap among men grew by 5.7 points, with an interval from about −4 to 16. From the bottom to the top, the change is 0.5 points, from about −9 to 10. So the first number is uncertain as well: the survey cannot exclude that nothing has changed. A sentence for a report would name both and their intervals, and the falling share of primary education.
+
+## Tasks {#tasks}
+
+Now women. Calculate both gaps for each period, and then the interval of the change from the bottom to the top. Before you begin, look at the table of the cohorts: what do you expect?
+
+```{r women, exercise=TRUE, eval=FALSE}
+women <- poland[sex == "female"]
+
+# Primary minus tertiary education, in points, for each period
+women_levels <- women[, .(smoking = 100 * weighted.mean(smokes, weight)),
+  keyby = .(period, education)]
+women_certificates <- women_levels[, .(gap = ____), keyby = period]
+women_certificates
+
+# From the bottom to the top: the slope of a line, turned round, in points
+women_ends <- women[, .(gap = -100 * coef(lm(____, weights = weight))[[2]]), keyby = period]
+women_ends
+
+# Interval of the change from the bottom to the top: lower and upper limit
+ids_women <- unique(women$person)
+women_draws <- replicate(200, changes_of(____))
+women_limits <- quantile(women_draws["ends", ], probs = c(0.025, 0.975))
+women_limits
+```
+
+John Bound and his team compared the lowest quarter of each cohort. Do the same with the lowest fifth of the men born from 1970 to 1974. The table `one` says how large each level is.
+
+```{r lowest-fifth, exercise=TRUE, eval=FALSE}
+# Smokers by level in this cohort, in per cent
+smoking <- men[cohort == 1970, .(smoking = 100 * weighted.mean(smokes, weight)),
+  keyby = education]
+smoking
+
+# The lowest fifth holds everybody with primary education and some with vocational education
+from_primary <- one[education == "primary", share]
+from_vocational <- ____
+
+# Smokers in the lowest fifth, in per cent
+lowest_fifth <- ____
+lowest_fifth
+```
+
+Now without a template. A colleague uses the years of schooling and fits one straight line for the men of the late period. Store the slope in percentage points per year in `per_year`. Then test the line: calculate, for each level of education, the real share of smokers minus the average value of the line, in points. Store these four numbers in the order of the levels in `misfit`. What does the pattern say about the assumption of a straight line? Write one sentence before you open the explanation.
+
+Ten to fifteen minutes are normal for this task. A few men have no value in `school`, so leave them out first.
+
+```{r years, exercise=TRUE, eval=FALSE}
+# A line over the years of schooling, and how far it misses each level
+per_year <- NULL
+misfit <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script compares the lowest and the highest level of education, and the bottom and the top of the birth cohorts, in one or several periods. It needs one row per person with an outcome, the level of education and the year of birth. It loads its packages itself, so you can take it along. As delivered, it looks at women who are dissatisfied with their health.
+
+- Run it for women and men separately. Their certificates differ, so each sex needs a ranking of its own.
+- `my_levels` has to name all levels from the lowest to the highest.
+- `my_unit` names the units that are drawn for the intervals: the person, or a cluster such as the household or the school.
+- The cohorts need enough people. As a rule of thumb, take wider ones if a cohort has fewer than 100.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+my_file <- "data/poland.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Keep the rows that belong to the question, and name the periods
+own <- own[sex == "female"]
+own[, period := fifelse(year < 2010, "2003 and 2005", "2013 and 2015")]
+
+# Names of your columns. Without weights: my_weight <- NULL. With one period: make a column.
+my_outcome <- "dissatisfied"
+my_education <- "education"
+my_born <- "born"
+my_period <- "period"
+my_weight <- "weight"
+my_unit <- "person"
+
+# All levels from the lowest to the highest, the width of a cohort in years, and the new samples
+my_levels <- c("primary", "vocational", "secondary", "tertiary")
+my_cohort <- 5
+my_draws <- 200
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+stopifnot(
+  "A name is no column of the table" =
+    all(c(my_outcome, my_education, my_born, my_period, my_weight, my_unit) %in% names(own))
+)
+
+# Rows with a missing value in one of the columns leave the analysis and are counted
+used <- c(my_outcome, my_education, my_born, my_period, my_weight, my_unit)
+complete <- complete.cases(own[, used, with = FALSE])
+c(rows = nrow(own), complete = sum(complete))
+own <- own[complete]
+
+# A small table with fixed names
+dt <- data.table(
+  outcome = as.numeric(own[[my_outcome]]),
+  education = factor(own[[my_education]], levels = my_levels),
+  cohort = my_cohort * (own[[my_born]] %/% my_cohort),
+  period = as.character(own[[my_period]]),
+  weight = if (is.null(my_weight)) 1 else as.numeric(own[[my_weight]]),
+  unit = as.character(own[[my_unit]])
+)
+stopifnot(
+  "A level of education is missing in my_levels" = !anyNA(dt$education),
+  "Weights have to be positive" = all(dt$weight > 0),
+  "Every period needs people in the lowest and in the highest level" =
+    all(table(dt$period, dt$education)[, c(1, length(my_levels))] > 0)
+)
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# Size of the lowest level and both gaps for each period, and their changes if there are two
+gaps_of <- function(d) {
+  p <- d[, .(w = sum(weight)), keyby = .(cohort, education)]
+  p[, place := (cumsum(w) - w / 2) / sum(w), by = cohort]
+  d <- merge(d, p[, .(cohort, education, place)], by = c("cohort", "education"))
+
+  # Weighted mean of the outcome in one level
+  mean_in <- function(o, w, inside) sum((o * w)[inside]) / sum(w[inside])
+  g <- d[, .(
+    share_lowest = sum(weight[education == my_levels[1]]) / sum(weight),
+    certificates = mean_in(outcome, weight, education == my_levels[1]) -
+      mean_in(outcome, weight, education == my_levels[length(my_levels)]),
+
+    # The slope runs from the bottom to the top, so it is turned round
+    bottom_to_top = -lm.wfit(cbind(1, place), outcome, weight)$coefficients[[2]]
+  ), keyby = period]
+
+  # One long row of numbers with names, and the changes between two periods
+  m <- as.matrix(g[, -1])
+  result <- setNames(as.vector(t(m)), paste(rep(g$period, each = 3), colnames(m)))
+  if (nrow(m) == 2) result <- c(result, setNames(m[2, ] - m[1, ], paste("change", colnames(m))))
+  result
+}
+
+# Estimates, and intervals from new samples of units with all their rows
+estimate <- gaps_of(dt)
+units <- unique(dt$unit)
+set.seed(1)
+draws <- replicate(my_draws, gaps_of(
+  dt[data.table(unit = sample(units, replace = TRUE)), on = "unit", allow.cartesian = TRUE]))
+round(cbind(estimate, t(apply(draws, 1, quantile, c(0.025, 0.975)))), 3)
+```
+
+Read the size of the lowest level first. If it changed much, report both gaps, and base a statement on inequality over time on the one from the bottom to the top.

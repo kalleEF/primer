@@ -1,0 +1,115 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "measuring-education",
+  "version": "1.0.0",
+  "title": "Measuring education",
+  "subtitle": "How certificates become categories, years or ranks, and why a gap between certificates can grow although nobody's health has changed",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-29",
+  "learner": {
+    "note": "Has compared health between groups with low and high education and wants to know what such a comparison assumes. Knows percentages, averages and a straight regression line."
+  },
+  "minutes": {
+    "explainer": 27,
+    "toy": 18,
+    "case": 12,
+    "quiz": 28,
+    "practice": 48
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Turn answers on school and training into categories or years, and say what each of them assumes."
+    },
+    {
+      "id": "G2",
+      "text": "Explain with the sizes of the groups why a gap between certificates can grow although nobody's health has changed."
+    },
+    {
+      "id": "G3",
+      "text": "Compare generations and years by the rank within the birth cohort, by hand and in R, with intervals."
+    },
+    {
+      "id": "G4",
+      "text": "Judge how a study has measured education, and correct a statement that overlooks the sizes of the groups."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Percentage point",
+      "explanation": "The unit of a difference between two percentages. From 20 to 30 per cent is 10 percentage points."
+    },
+    {
+      "term": "Weighted average",
+      "explanation": "An average in which larger groups count more. A country's rate is the average of its groups, weighted with their shares."
+    },
+    {
+      "term": "Birth cohort",
+      "explanation": "All people born in the same year or in the same few years."
+    },
+    {
+      "term": "Slope of a line",
+      "explanation": "How much the outcome changes if the variable on the horizontal axis rises by one."
+    },
+    {
+      "term": "Bootstrap (for the practice)",
+      "explanation": "Draws many new samples from the people of a study, with replacement, and repeats the calculation. The spread of the results shows how uncertain the estimate is."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar in short before it is needed."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Certificates from school and from training, and the levels of ISCED",
+      "Years of schooling",
+      "Sizes of the groups and moving borders",
+      "Ranks within birth cohorts",
+      "Limits of ranks",
+      "Age, parents and missing answers"
+    ],
+    "excludes": [
+      {
+        "topic": "Quality of schools and skills",
+        "reason": "Tests such as PISA measure what people can do. This primer is about certificates as a measure of social position."
+      },
+      {
+        "topic": "Effects of education on health",
+        "reason": "This needs a causal question and its assumptions. The section on causes of health inequalities begins there."
+      },
+      {
+        "topic": "Relative and slope index in detail",
+        "reason": "They have a primer of their own."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Slope and relative index of inequality",
+      "why": "Works out the comparison from the bottom to the top, with relative versions and intervals for surveys.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Measuring income",
+      "why": "Asks the same questions for another measure of social position: what to ask, how to group, who is missing.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Social position in a causal diagram",
+      "why": "Shows where education stands between childhood, work and income, and what this means for an analysis.",
+      "relation": "background"
+    }
+  ],
+  "open_points": [
+    "The article of Olshansky and colleagues (2012) was not read. Its numbers are given as reported by Bound and colleagues.",
+    "The pages of Eurostat, the table of the German report on education and the chapter of the International Agency for Research on Cancer were read through a tool that returns paraphrases or in excerpts.",
+    "How far ranks repair the changed composition of the groups is disputed. The primer shows both positions.",
+    "The makers of the Social Diagnosis call their database public and free of charge. A written licence was not found.",
+    "The intervals of the practice draw people with all their rows. The study draws households, so the true intervals can be somewhat wider.",
+    "Within a level, all people get the same place. Differences inside a level stay hidden.",
+    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them."
+  ]
+}

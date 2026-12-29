@@ -143,7 +143,7 @@ Skip this section if you can name two reasons why a composition part of 60 per c
 
 The calculation is finished. What may a report say about it?
 
-- **The composition part describes.** 6 of the 10 points go along with the different incomes. [Nothing in the method takes care of confounding. Reading the part as the effect of equal incomes needs the assumptions of a causal analysis.]{C11} The primer on [causal questions](primer:causal-questions-in-social-epidemiology) shows them. Illness, for example, can lower the score and the income.
+- **The composition part describes.** 6 of the 10 points go along with the different incomes. [Nothing in the method takes care of confounding. Reading the part as the effect of equal incomes needs the assumptions of a causal analysis.]{C11} The overview primer on causal questions in this area is about them. Illness, for example, can lower the score and the income.
 - **Some characteristics are consequences.** Single parents have less money partly because they are alone with their children. Their income is then a way in which the gap arises. A large composition part says nothing about whether the gap is fair.
 - **The remaining part has no name.** [It is often called discrimination. It also contains every characteristic that is missing in the model.]{C12} With another list of variables, it changes.
 - **The model is part of the result.** Both parts rest on straight lines. If one group has no people with a high income, its line is a guess there. For an outcome of yes or no, a line can even leave the range from 0 to 100 per cent, above all if the outcome is rare or very frequent. [For such outcomes, there are versions with logistic regression.]{C13} The idea stays the same, and all points of this list hold for them too.

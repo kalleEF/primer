@@ -1,0 +1,192 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "women",
+      "title": "Women",
+      "goal": "G3",
+      "hints": [
+        "Which steps did you use for the men? Only the table changes.",
+        "The gap is the first minus the fourth row of each period. The line is smokes over place. new_sample() draws men, so write the same join with the table women and ids_women.",
+        "The join has the form table[data.table(person = sample(numbers, replace = TRUE)), on = \"person\", allow.cartesian = TRUE]."
+      ],
+      "checks": [
+        {
+          "label": "Gap between certificates, late",
+          "value": "women_certificates[period == \"late\", gap]",
+          "needs": "a table `women_certificates` with the columns `period` and `gap`",
+          "expected": 19.14476,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 6.4896,
+              "feedback": "This is the early period."
+            },
+            {
+              "value": 34.34,
+              "feedback": "This is the result for men."
+            },
+            {
+              "value": -19.14476,
+              "feedback": "The sign is turned round: primary minus tertiary."
+            }
+          ]
+        },
+        {
+          "label": "Bottom to top, late",
+          "value": "women_ends[period == \"late\", gap]",
+          "needs": "a table `women_ends` with the columns `period` and `gap`",
+          "expected": 20.30322,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 12.129,
+              "feedback": "This is the early period."
+            },
+            {
+              "value": 35.96,
+              "feedback": "This is the result for men."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit of the change",
+          "value": "women_limits[[1]]",
+          "needs": "two numbers in `women_limits`",
+          "expected": 0,
+          "tolerance": 2.5,
+          "slips": [
+            {
+              "value": 5.5,
+              "feedback": "This is the interval of the gap between certificates. Take the row ends."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the change",
+          "value": "women_limits[[2]]",
+          "needs": "two numbers in `women_limits`",
+          "expected": 16.6,
+          "tolerance": 1.9,
+          "slips": [
+            {
+              "value": 20.6,
+              "feedback": "This is the interval of the gap between certificates. Take the row ends."
+            }
+          ]
+        }
+      ],
+      "explanation": "Among women, both numbers have grown: between certificates from 6.5 to 19.1 points, from the bottom to the top from 12.1 to 20.3. The second change of 8.2 points has an interval from about 0 to 17, so a rise is likely, and its size is open. The table shows where it comes from. Women with tertiary education smoke much less than before, 18 in place of 27 per cent, and those with primary education slightly more, 37 in place of 33. For men, the certificates alone suggested growing inequality. For women, the places support it.",
+      "claims": [
+        "C26"
+      ]
+    },
+    {
+      "chunk": "lowest-fifth",
+      "title": "The lowest fifth",
+      "goal": "G3",
+      "hints": [
+        "How much of the lowest 20 per cent is filled by primary education?",
+        "Primary education fills 0.083 of the 0.2. The rest comes from vocational education.",
+        "The average of the fifth weights both levels with their parts: part times smoking for each, added up and divided by 0.2."
+      ],
+      "checks": [
+        {
+          "label": "Smokers in the lowest fifth",
+          "value": "lowest_fifth",
+          "needs": "a number `lowest_fifth` in per cent",
+          "expected": 49.80896,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 57.46,
+              "feedback": "This is primary education alone. It fills only 8 of the 20 per cent."
+            },
+            {
+              "value": 50.905,
+              "feedback": "This is the simple mean of both levels. Weight them with their parts of the fifth."
+            },
+            {
+              "value": 46.48,
+              "feedback": "This weights both levels with their whole size. Only a part of vocational education belongs to the fifth."
+            },
+            {
+              "value": 0.4980896,
+              "feedback": "This is a share. Give per cent."
+            }
+          ]
+        }
+      ],
+      "explanation": "In the lowest fifth, 50 per cent smoke. With primary education, it is 57 per cent, but this group holds only 8 per cent of the cohort. A fixed fifth can be compared between cohorts and countries. The calculation assumes that people within a level are alike: those with vocational education who fall into the fifth may in fact smoke more than the rest of their level.",
+      "claims": [
+        "C26"
+      ]
+    },
+    {
+      "chunk": "years",
+      "title": "One line for all years",
+      "goal": "G1",
+      "hints": [
+        "Which variable takes the place of the level, and what does fitted() give for each person?",
+        "Fit smokes over school with the weights. Add the fitted values as a column, and compare weighted means of smokes and of this column for each level.",
+        "Keep the men of the late period with a value in school. After lm(), late_men[, line := fitted(model)] adds the line. Then calculate both means with keyby = education."
+      ],
+      "checks": [
+        {
+          "label": "Points per year of schooling",
+          "value": "per_year",
+          "needs": "a number `per_year` in percentage points",
+          "expected": -3.437643,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -0.03437643,
+              "feedback": "This is a share. Multiply it by 100 for percentage points."
+            },
+            {
+              "value": 3.437643,
+              "feedback": "The sign is turned round: with more years, fewer men smoke."
+            }
+          ]
+        },
+        {
+          "label": "Misfit for primary education",
+          "value": "misfit[[1]]",
+          "needs": "four numbers in `misfit` in points, in the order of the levels",
+          "expected": 5.00033,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": -5.00033,
+              "feedback": "The sign is turned round: real minus line."
+            },
+            {
+              "value": 0.0500033,
+              "feedback": "This is a share. Give points."
+            }
+          ]
+        },
+        {
+          "label": "Misfit for secondary education",
+          "value": "misfit[[3]]",
+          "needs": "four numbers in `misfit` in points, in the order of the levels",
+          "expected": -4.55931,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 4.55931,
+              "feedback": "The sign is turned round: real minus line."
+            }
+          ]
+        }
+      ],
+      "explanation": "Each year goes along with 3.4 points fewer smokers on the line. The real numbers lie above the line for primary (+5.0) and tertiary education (+2.4) and below it for secondary education (−4.6). From vocational to secondary education, smoking falls by 12 points within two years of schooling, and from secondary to tertiary by 8 points within more than four. So the years do not go along with equal steps. A report should show the levels, or say that the slope is an average over an uneven way.",
+      "claims": [
+        "C9",
+        "C10"
+      ]
+    }
+  ]
+}

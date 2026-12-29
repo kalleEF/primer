@@ -1,7 +1,7 @@
 #!/bin/bash
 # prep.sh SHORT PACKAGE TEXTFILES...  prepares the review folders of one package (work folder p/SHORT/review)
 a=$1; f=$2; shift 2; V=/home/claude/work/v16; P=/home/claude/primer; R=$V/p/$a/rt; rm -rf $R; mkdir -p $R $V/all
-for d in $P/packages/*/; do ln -sfn ${d%/} $V/all/$(basename $d); done; for d in $V/draft/*/; do [ -f $d/package.json ] && ln -sfn ${d%/} $V/all/$(basename $d); done
+for d in $P/packages/*/; do ln -sfn ${d%/} $V/all/$(basename $d); done; rm -f $V/all/*; for d in $P/packages/*/; do ln -sfn ${d%/} $V/all/$(basename $d); done; for d in $V/draft/*/; do case " $SKIP " in *" $(basename $d) "*) continue;; esac; [ -f $d/package.json ] && ln -sfn ${d%/} $V/all/$(basename $d); done
 rm -f $V/all/tree.json $V/all/terms.json; cp $P/packages/terms.json $V/all/; python3 - <<Q
 import json,os
 t=json.load(open("$P/packages/tree.json")); t["next"]=[x for x in t["next"] if not os.path.exists("$V/all/"+x+"/package.json")]; json.dump(t,open("$V/all/tree.json","w"),ensure_ascii=False,indent=2)
