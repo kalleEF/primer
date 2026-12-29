@@ -9,11 +9,11 @@ One analysis puts women and men into six groups. All of them are compared with m
 | | Low prestige | Medium | High |
 | :-- | --: | --: | --: |
 | **Women,** age taken into account | 6.06 | 3.59 | 2.93 |
-| ... also education and income | 2.56 | 2.11 | 2.38 |
-| ... also class, type of work and sector | 1.68 | 2.01 | 2.25 |
+| ... also marital status, earlier sick leave, education and income | 2.56 | 2.11 | 2.38 |
+| ... also class, contract, hours and sector | 1.68 | 2.01 | 2.25 |
 | **Men,** age taken into account | 3.60 | 2.15 | 1.00 |
-| ... also education and income | 1.93 | 1.43 | 1.00 |
-| ... also class, type of work and sector | 1.37 | 1.17 | 1.00 |
+| ... also marital status, earlier sick leave, education and income | 1.93 | 1.43 | 1.00 |
+| ... also class, contract, hours and sector | 1.37 | 1.17 | 1.00 |
 
 :::check
 Read the first and the third line for women. What happens to the order of the three groups?

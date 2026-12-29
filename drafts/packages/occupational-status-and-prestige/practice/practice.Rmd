@@ -1,0 +1,340 @@
+---
+title: "Occupational status and prestige in practice"
+output: html_document
+---
+
+Does poor health follow the status of occupations as it follows their prestige? You will give 13,762 people in Poland two scores for their job, describe health along both scales, and calculate how sure the difference between the two gradients is. Then you look for the occupations on which the scales disagree. The practice takes about 45 minutes. A good place for a break is before "How sure are the gradients?".
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can attach a scale to job codes and calculate a gradient per standard deviation.
+:::
+
+1. [Look up the score of each job in the list of the scale.](primer:occupational-status-and-prestige#idea)
+2. [Standardise: subtract the mean and divide by the standard deviation.](primer:occupational-status-and-prestige#use) Then one unit is one standard deviation on every scale.
+3. Put the standardised score into a regression of the outcome, together with sex and age. Its coefficient is the gradient.
+4. Do the same with the second scale, and calculate the interval of the difference between both gradients.
+
+## The data {#data}
+
+[The Social Diagnosis asked people in Poland about their life and work, for the last time in 2015.]{.C24} The file `people.csv` holds 13,762 people aged 25 to 64. Another 592 had no known job, and 73 did not answer a question that is needed here. All of them were left out.
+
+- `job`: the occupation as a code of ISCO-08 with three digits. For people without work, it is the last job.
+- `dissatisfied`: 1 for people who are dissatisfied with their health, 0 for others.
+- `education`: primary, vocational, secondary or tertiary.
+- `household`, `sex`, `age`, and `works`: 1 for people who have work now.
+- `weight`: makes the sample resemble the population.
+
+The file `scales.csv` is the list of scores: one row for each job code, with its name and three scores.
+
+- `isei`: [the status score, from the list with decimals.]{.C10}
+- `isei_whole`: [the status score, from the list with whole numbers.]{.C10}
+- `siops`: the prestige.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# Show three digits. The calculations keep full precision.
+options(digits = 3)
+people <- fread("data/people.csv")
+scales <- fread("data/scales.csv")
+people
+
+# Office clerks, farmers with crops and animals, and cleaners
+scales[job %in% c(411, 613, 911)]
+```
+
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby`, `:=`, `melt()` and a join with `on` do.
+:::
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `.N` counts rows.
+- `:=` adds or changes a column. With several columns at once, it is written `` `:=`(a = ..., b = ...) ``.
+- `people[scales, isei := i.isei, on = "job"]` looks up each job in the table `scales` and writes its score into `people`. The `i.` stands for the table inside the brackets.
+- `melt()` turns columns into rows. Two columns with scores become one column with scores and one with the name of the scale.
+
+## A score for each job {#score}
+
+A join leaves empty cells for codes that the list does not know. So we look for such codes first.
+
+```{r score}
+# Codes in the data that are missing in the list: none
+setdiff(people$job, scales$job)
+
+# Look up both scores
+people[scales, `:=`(isei = i.isei, siops = i.siops), on = "job"]
+
+# Mean and standard deviation of ISEI, with the weights of the survey. The standard deviation
+# is the root of the average squared distance from the mean.
+mean_isei <- people[, weighted.mean(isei, weight)]
+sd_isei <- people[, sqrt(weighted.mean((isei - mean_isei)^2, weight))]
+c(mean = mean_isei, sd = sd_isei)
+
+# A farmer (17.79 points) in standard deviations from the mean
+(17.79 - mean_isei) / sd_isei
+```
+
+Farmers stand one standard deviation below the mean of all people. The same step for both scales and for everybody works with a small function.
+
+```{r standardise}
+# Distance from the mean in standard deviations. x: scores, w: weights
+standardise <- function(x, w) {
+  distance <- x - weighted.mean(x, w)
+  distance / sqrt(weighted.mean(distance^2, w))
+}
+people[, isei_z := standardise(isei, weight)]
+people[, siops_z := standardise(siops, weight)]
+
+# Clerks, farmers and cleaners on both scales. unique() shows each occupation once.
+unique(people[job %in% c(411, 613, 911), .(job, isei, isei_z, siops, siops_z)])
+```
+
+On the prestige scale, farmers stand 0.2 standard deviations above the mean, close to the office clerks (0.1). On the status score, they stand close to the cleaners.
+
+## A first look in five groups {#fifths}
+
+Before a gradient becomes one number, look at groups. We sort the people along each scale and cut the line into five parts with about equally many people. Everybody with the same score has to stay in the same part.
+
+```{r fifths, fig.alt="Two lines over five groups from low to high. Both fall from about 13 per cent to 6 per cent dissatisfied with their health. The line of the status score has a small bump in the third group, the one of prestige in the fourth."}
+# One row for each person and scale
+long <- melt(people, id.vars = c("job", "dissatisfied", "weight"),
+  measure.vars = c("isei", "siops"), variable.name = "scale", value.name = "score")
+
+# Where does each score stand in the line of people? Middle of the people who share it, from 0 to 1
+line <- long[, .(w = sum(weight)), keyby = .(scale, score)]
+line[, place := (cumsum(w) - w / 2) / sum(w), by = scale]
+
+# ceiling() rounds up: places up to 0.2 become group 1, up to 0.4 group 2, and so on
+long[line, group := ceiling(5 * i.place), on = c("scale", "score")]
+
+# Per cent dissatisfied with their health, and per cent of farmers (codes 611 to 613)
+groups <- long[, .(dissatisfied = 100 * weighted.mean(dissatisfied, weight),
+  farmers = 100 * weighted.mean(job %in% 611:613, weight)), keyby = .(scale, group)]
+groups
+
+# Both lines in one picture. type = "b" draws points and lines.
+plot(groups[scale == "isei", .(group, dissatisfied)], type = "b", pch = 19, ylim = c(0, 15),
+  xlab = "Fifth of the people, from low to high", ylab = "Dissatisfied with health, per cent")
+lines(groups[scale == "siops", .(group, dissatisfied)], type = "b", pch = 1, lty = 2)
+legend("bottomleft", c("Status score (ISEI)", "Prestige (SIOPS)"), pch = c(19, 1), lty = 1:2)
+```
+
+Along both scales, dissatisfaction falls from 13 to 6 per cent. The steps are uneven, but a straight line is a fair summary. Look at the farmers: they fill nearly half of the lowest group by status score, and two fifths of the fourth group by prestige.
+
+## The gradient in one number {#gradient}
+
+Older people have other jobs than younger ones and more illness, so the regression contains age and sex. The outcome is 0 or 1. A linear model then gives differences between shares, and `100 *` turns them into percentage points.
+
+```{r gradient}
+# Along the status score
+model_isei <- lm(dissatisfied ~ isei_z + sex + age, data = people, weights = weight)
+100 * coef(model_isei)[["isei_z"]]
+
+# The same gradient per 10 points of ISEI
+100 * coef(model_isei)[["isei_z"]] / sd_isei * 10
+
+# Along prestige
+model_siops <- lm(dissatisfied ~ siops_z + sex + age, data = people, weights = weight)
+100 * coef(model_siops)[["siops_z"]]
+```
+
+One standard deviation higher on the status score goes along with 1.8 percentage points less dissatisfaction, and one on the prestige scale with 1.9 points.
+
+::: check
+Along the line of the status score, how many percentage points lie between a cleaner (15 points) and a software developer (75 points)?
++++
+60 points are 60 ÷ 21.3 = 2.8 standard deviations. With 1.83 points for each, this makes 5.2 percentage points. With the gradient per 10 points, it is 6 × 0.86 = 5.2.
+:::
+
+## How sure are the gradients? {#intervals}
+
+Both gradients come from the same people. So each new sample has to give both gradients and their difference. The survey drew whole households, and the bootstrap does the same.
+
+```{r intervals}
+# Both gradients and their difference (status score minus prestige), for one table of people
+gradients <- function(d) {
+  slope <- function(formula) 100 * coef(lm(formula, data = d, weights = weight))[[2]]
+  a <- slope(dissatisfied ~ isei_z + sex + age)
+  b <- slope(dissatisfied ~ siops_z + sex + age)
+  c(isei = a, siops = b, difference = a - b)
+}
+gradients(people)
+
+# 200 new samples: draw households with repetition, and take all their people. A household that is
+# drawn twice comes in twice, which data.table only does with allow.cartesian = TRUE.
+households <- unique(people$household)
+setkey(people, household)
+set.seed(1)
+draws <- replicate(200,
+  gradients(people[.(sample(households, replace = TRUE)), allow.cartesian = TRUE]))
+
+# Limits of the middle 95 per cent for each row
+t(apply(draws, 1, quantile, probs = c(0.025, 0.975)))
+```
+
+The gradient along the status score has an interval from about −2.4 to −1.2 points, the one along prestige from −2.6 to −1.3. The difference of 0.03 points lies between about −0.3 and 0.4. So the data show no difference between the two scales, and one of more than half a point would hardly fit them.
+
+::: check
+Each gradient has an interval that is 1.2 to 1.3 points wide. The one of the difference is only 0.7 points wide. How can this be?
++++
+Both gradients come from the same people in each new sample. If a sample happens to hold many cleaners who are dissatisfied with their health, both gradients become steeper together. In the difference, this common part cancels out. Whoever compares the two separate intervals would miss this.
+:::
+
+## Where do the scales disagree? {#disagree}
+
+The two results hide that some people change their place. We look for occupations whose two standardised scores lie far apart.
+
+```{r disagree}
+# One row for each occupation: people, both scores, and dissatisfaction with health
+by_job <- people[, .(people = .N, isei_z = mean(isei_z), siops_z = mean(siops_z),
+  dissatisfied = 100 * weighted.mean(dissatisfied, weight)), keyby = job]
+by_job[, apart := isei_z - siops_z]
+by_job[scales, occupation := i.occupation, on = "job"]
+
+# The larger occupations with the largest distances, in both directions
+by_job[people >= 100 & abs(apart) > 0.7, .(occupation, people, isei_z, siops_z, apart,
+  dissatisfied)][order(apart)]
+```
+
+Farmers who sell their products (the first two rows) stand 1.2 to 1.3 standard deviations higher by prestige than by status score. People who grow food for themselves stand much lower by prestige. They have 5 points, the lowest value of the whole scale. The two results for everybody look alike, and still they give these groups other places.
+
+## Tasks {#tasks}
+
+Suppose that another team has used the list with whole numbers. Does this change the gradient? Look up `isei_whole`, standardise it, and calculate the gradient in percentage points per standard deviation.
+
+```{r second-list, exercise=TRUE, eval=FALSE}
+# Look up the other list and standardise it
+people[scales, isei_whole := ____, on = "job"]
+people[, whole_z := ____]
+
+# Percentage points of dissatisfaction per standard deviation, with sex and age in the model
+model_whole <- lm(____, data = people, weights = weight)
+gradient_whole <- 100 * coef(model_whole)[["whole_z"]]
+gradient_whole
+```
+
+A colleague suggests to add people's own education to the model with `isei_z`. First look how far apart the levels of education stand on the status score. Then calculate the gradient that is left.
+
+```{r education, exercise=TRUE, eval=FALSE}
+# Average status score of each level of education, in standard deviations
+levels <- people[, .(isei_z = ____), keyby = education]
+levels
+
+# From primary to tertiary education, in standard deviations
+distance <- levels[education == "tertiary", isei_z] - levels[education == "primary", isei_z]
+distance
+
+# The gradient among people with the same education, sex and age
+model_education <- lm(____, data = people, weights = weight)
+with_education <- 100 * coef(model_education)[["isei_z"]]
+with_education
+```
+
+Now without a template. Leave out the farmers who sell their products (codes 611 to 613). Keep the columns `isei_z` and `siops_z` as they are, so that the units stay the same. Calculate both gradients and store them in `gradient_isei` and `gradient_siops`. Then find the interval of their difference, status score minus prestige, with 200 new samples of households, and store both limits in `limits`. The function `gradients()` helps.
+
+Write two sentences for a report before you open the explanation: what do the farmers change, and how sure is it? Ten to fifteen minutes are normal for this task.
+
+```{r no-farmers, exercise=TRUE, eval=FALSE}
+# Both gradients without the farmers, and the limits of their difference
+gradient_isei <- NULL
+gradient_siops <- NULL
+limits <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script gives each job two scores and compares an outcome along both scales. As delivered, it repeats the analysis of this practice.
+
+- Your job codes have to be ISCO-08 with three digits. Four digits become three with `job %/% 10`. ISCO-88 needs other lists.
+- Give people without work the code of their last job, and mention in the report how many have none.
+- Put sex and age into `my_adjust`. Education or income in this list would change the question: they are part of what a status score measures.
+- The script compares two columns of `scales.csv`: `isei`, `isei_whole` or `siops`. You can add columns of your own to this file.
+- An outcome of yes or no needs the values 1 and 0. Multiply the results by 100 for percentage points.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+my_file <- "data/people.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Names of your columns. Without weights or clusters: NULL
+my_job <- "job"
+my_outcome <- "dissatisfied"
+my_adjust <- c("sex", "age")
+my_weight <- "weight"
+my_cluster <- "household"
+
+# The two scales that you compare: columns of scales.csv
+my_scales <- c("isei", "siops")
+
+# Number of new samples for the intervals. For a paper: 500 or more
+my_draws <- 200
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+used <- c(my_job, my_outcome, my_adjust, my_weight, my_cluster)
+scales <- fread("data/scales.csv")
+stopifnot(
+  "A name is no column of the table" = all(used %in% names(own)),
+  "A scale is no column of scales.csv" = all(my_scales %in% names(scales)),
+  "The outcome is no number" = is.numeric(own[[my_outcome]])
+)
+
+# Codes that the lists do not know. More than a few point to another version of ISCO.
+own[!own[[my_job]] %in% c(NA, scales$job), .(people = .N), by = my_job]
+
+# A small table with fixed names
+base <- data.table(job = as.integer(own[[my_job]]), y = as.numeric(own[[my_outcome]]),
+  # Without weights or clusters, everybody counts once and stands alone
+  w = if (is.null(my_weight)) 1 else own[[my_weight]],
+  cluster = if (is.null(my_cluster)) seq_len(nrow(own)) else own[[my_cluster]])
+base <- cbind(base, own[, my_adjust, with = FALSE])
+
+# Both scores of each job. match() finds the row of each code in the list.
+row <- match(base$job, scales$job)
+base[, `:=`(first = scales[[my_scales[1]]][row], second = scales[[my_scales[2]]][row])]
+
+# Who stays out: no job code, a code without a score, or another missing value
+complete <- complete.cases(base)
+c(rows = nrow(base), complete = sum(complete))
+base <- base[complete]
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# Mean and standard deviation of both scales: they belong into the report
+spread <- function(x, w) sqrt(weighted.mean((x - weighted.mean(x, w))^2, w))
+base[, .(scale = my_scales, mean = c(weighted.mean(first, w), weighted.mean(second, w)),
+  sd = c(spread(first, w), spread(second, w)))]
+
+# Distance from the mean in standard deviations
+base[, first_z := (first - weighted.mean(first, w)) / spread(first, w)]
+base[, second_z := (second - weighted.mean(second, w)) / spread(second, w)]
+
+# Gradients along both scales and their difference
+gradients <- function(d) {
+  slope <- function(score) {
+    coef(lm(reformulate(c(score, my_adjust), response = "y"), data = d, weights = w))[[2]]
+  }
+  result <- c(slope("first_z"), slope("second_z"))
+  setNames(c(result, result[1] - result[2]), c(my_scales, "difference"))
+}
+
+# Intervals from new samples of whole clusters
+setkey(base, cluster)
+clusters <- unique(base$cluster)
+set.seed(1)
+draws <- replicate(my_draws,
+  gradients(base[.(sample(clusters, replace = TRUE)), allow.cartesian = TRUE]))
+round(cbind(estimate = gradients(base), t(apply(draws, 1, quantile, c(0.025, 0.975)))), 4)
+
+# The occupations whose places differ most, among those with 1 per cent of the people or more
+by_job <- base[, .(people = .N, apart = mean(first_z - second_z), y = weighted.mean(y, w)),
+  keyby = job][people >= 0.01 * nrow(base)]
+by_job[scales, occupation := i.occupation, on = "job"]
+by_job[order(-abs(apart))][1:5]
+```
+
+The report names both scales with the source and version of their lists, the version of the job code, the standard deviation of each scale, and how people without work were treated.

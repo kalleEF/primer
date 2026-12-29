@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two scales for eight occupations: toy example</title>
+<style>
+/* ---------- Shell: colours and type of the Primer application ---------- */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --desk: #e4e9f0; --ink: #1b2c4f; --ink-soft: #51607c;
+  --rule: #c9d3e1; --rule-strong: #74829b;
+  --pen: #2446c8; --on-pen: #ffffff; --pen-soft: #e8edfb;
+  --mark: #2446c8; --other: #74829b;
+  --right: #1a7350; --right-soft: #e2f2ea;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20312b; --desk: #17251f; --ink: #eef3ed; --ink-soft: #b5c4bb;
+  --rule: #41574e; --rule-strong: #7d9488;
+  --pen: #a8c6ff; --on-pen: #17251f; --pen-soft: #2c4048;
+  --mark: #6e9bf5; --other: #7d9488;
+  --right: #86dab3; --right-soft: #264b3c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 2px; background: var(--paper); color: var(--ink);
+  font: 400 16px/1.5 "Segoe UI", "Fira Sans", system-ui, sans-serif;
+}
+[hidden] { display: none !important; }
+h2, h3, p, ol, fieldset { margin: 0; padding: 0; border: 0; }
+h2 { font-size: 1.15rem; line-height: 1.3; }
+h3 { font-size: 1rem; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; border-bottom: 1px solid var(--rule); }
+.tabs button {
+  padding: 0.4rem 0 0.5rem; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--ink-soft); cursor: pointer;
+}
+.tabs button[aria-selected="true"] { border-color: var(--pen); color: var(--ink); font-weight: 600; }
+.tabs .tried::after { content: " ✓"; color: var(--right); }
+
+.task { padding: 1.1rem 0 0.4rem; max-width: 46rem; min-height: 9.5rem; }
+.task p { margin-top: 0.35rem; }
+.task fieldset { margin-top: 0.8rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin-top: 0.7rem; }
+.choices label {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer;
+}
+.choices label:has(input:checked) { border-color: var(--pen); background: var(--pen-soft); }
+.choices input { accent-color: var(--pen); margin: 0; }
+.button {
+  padding: 0.45rem 0.95rem; border: 1px solid var(--rule-strong); border-radius: 6px;
+  background: var(--paper); cursor: pointer;
+}
+.button.primary { border-color: var(--pen); background: var(--pen); color: var(--on-pen); font-weight: 600; }
+.button:disabled { opacity: 0.5; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; }
+.soft { color: var(--ink-soft); }
+
+.figures { display: flex; flex-wrap: wrap; gap: 1.4rem 2.4rem; margin-top: 1rem; }
+.figures > div { flex: 1 1 19rem; min-width: 0; max-width: 27rem; }
+svg { display: block; width: 100%; height: auto; margin-top: 0.4rem; overflow: visible; }
+svg text { fill: var(--ink-soft); font-size: 13px; }
+svg .strong { fill: var(--ink); font-weight: 600; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--rule-strong); stroke-width: 1; }
+
+.values { width: 100%; max-width: 56rem; margin-top: 1.3rem; border-collapse: collapse; }
+.values th, .values td { padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.values th { font-weight: 600; }
+.values thead th { color: var(--ink-soft); font-weight: 400; }
+.values .number { width: 7.2rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Names of cases may need two lines in a narrow window */
+.values thead .number { white-space: normal; }
+.values .meaning { padding-left: 1.6rem; }
+@media (max-width: 23rem) { .values th, .values td { padding-right: 0.4rem; } .values .meaning { padding-left: 0.4rem; } }
+.key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.9rem; }
+.key.other { border: 2px solid var(--other); background: var(--paper); }
+.live { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
+.live strong { font-size: 1.15rem; }
+/* The name of the case has its own line. A longer name then moves nothing below it. */
+.live .whose { flex-basis: 100%; }
+
+.outcome { margin-top: 0.7rem; padding: 0.8rem 1.1rem; border-left: 4px solid var(--right); background: var(--right-soft); }
+.outcome.missed { border-color: var(--pen); background: var(--pen-soft); }
+.outcome:focus { outline: none; }
+.outcome p + p { margin-top: 0.5rem; }
+.challenges { display: grid; gap: 0.6rem; margin-top: 0.7rem; padding-left: 1.3rem; }
+.challenges .solved strong { color: var(--right); }
+/* The place for the comment is kept free, so that the figure stays where it is when a tick appears */
+.challenges .comment { min-height: 3.1rem; }
+.challenges summary { width: fit-content; color: var(--ink-soft); cursor: pointer; }
+/* Only for screen readers */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Shell: figure kit ---------- */
+/* On a phone held sideways, the drawing leaves room beside it, where a finger can scroll */
+.figures > div.wide { max-width: 40rem; }
+@media (pointer: coarse) and (max-width: 44rem) { .figures > div.wide { max-width: 27rem; } }
+.bar { fill: var(--mark); opacity: 0.25; }
+.bar.other { fill: var(--other); }
+.edge { stroke: var(--mark); stroke-width: 2.5; }
+.edge.other { stroke: var(--other); stroke-dasharray: 4 3; }
+.fit { fill: none; stroke: var(--mark); stroke-width: 3; }
+.fit.other { stroke: var(--other); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.guide { fill: none; stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.dot { fill: var(--mark); stroke: var(--paper); stroke-width: 1.5; }
+.dot.other { fill: var(--paper); stroke: var(--other); stroke-width: 2.5; }
+.grip { fill: transparent; cursor: grab; }
+/* Numbers that stand on lines and bars keep a margin in the colour of the paper */
+svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+/* A finger that moves a part must not scroll the page, but two fingers may enlarge it */
+.movable { touch-action: none; touch-action: pinch-zoom; }
+.inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem 1rem; margin-top: 0.8rem; }
+.inputs label { display: grid; align-content: end; gap: 0.15rem; color: var(--ink-soft); font-size: 0.9rem; }
+.inputs input { width: 100%; min-width: 0; accent-color: var(--pen); }
+.inputs input[type="number"] { padding: 0.2rem 0.4rem; border: 1px solid var(--rule-strong); border-radius: 5px; background: var(--paper); }
+.inputs .options { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.2rem; }
+.inputs .options label { display: flex; align-items: center; gap: 0.4rem; color: var(--ink); font-size: 1rem; cursor: pointer; }
+.inputs .options input { width: auto; margin: 0; }
+.message { min-height: 1.5rem; margin-top: 0.5rem; color: var(--ink-soft); }
+
+/* ---------- Content: parts that only this example needs ---------- */
+.dot.other { fill: var(--ink-soft); opacity: 0.55; }
+.dot.farmer { fill: var(--accent, #b4540a); }
+.dot.gone { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.dot.earlier { fill: var(--accent, #b4540a); opacity: 0.3; }
+.dot.before { fill: var(--ink-soft); opacity: 0.35; }
+.fit { fill: none; stroke: var(--mark); stroke-width: 2.4; }
+.fit.before { stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.same { fill: none; stroke: var(--rule-strong, var(--ink-soft)); stroke-width: 1.2; stroke-dasharray: 3 5; }
+.names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names span { display: inline-flex; align-items: center; }
+.names svg { width: 1.4rem; height: 0.8rem; margin: 0 0.35rem 0 0; }
+</style>
+</head>
+<body>
+
+<div class="tabs" role="tablist" aria-label="Experiments"></div>
+<div class="task" id="task" role="tabpanel"></div>
+
+<!-- ---------- Content: places for the figure and its controls ---------- -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>Two numbers for each occupation</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="dot" cx="8" cy="4.5" r="4"/></svg>an occupation</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="dot farmer" cx="8" cy="4.5" r="4"/></svg>farmer</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="dot gone" cx="8" cy="4.5" r="3.6"/></svg>left out</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="same" d="M0 8L16 1"/></svg>equal on both scales</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="dot before" cx="8" cy="4.5" r="4"/></svg>place before a change</span>
+    </p>
+    <svg id="map" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+  <div>
+    <h3>Health along the chosen scale</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="fit" d="M0 1L16 8"/></svg>straight line through the dots</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="fit before" d="M0 1L16 8"/></svg>line before a change</span>
+    </p>
+    <svg id="link" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+</div>
+<div id="choices"></div>
+<div id="numbers"></div>
+<div class="actions" id="tools"></div>
+
+<!-- ---------- Shell: results for screen readers, and the table ---------- -->
+<p class="unseen" id="spoken" role="status"></p>
+<table class="values">
+  <thead><tr id="columns"></tr></thead>
+  <tbody id="values"></tbody>
+</table>
+
+<!-- ---------- Model: only the calculation. The R script contains the same steps. ---------- -->
+<script id="toy-model">
+globalThis.toyModel = {
+  // Eight occupations with equally many people. Average years of schooling, average pay in 1,000 euros a month,
+  // prestige as rated in a survey (0 to 100), and per cent in poor health.
+  names: ["Cleaner", "Farmer", "Driver", "Carpenter", "Clerk", "Nurse", "Developer", "Doctor"],
+  schooling: [9, 10, 10, 11, 13, 16, 15, 19],
+  pay: [1.5, 1.6, 2.3, 2.4, 2.6, 2.9, 5, 7],
+  prestige: [20, 44, 32, 37, 42, 54, 51, 78],
+  poor: [26, 30, 22, 19, 14, 11, 8, 6],
+  // scale: 0 = prestige, 1 = status score. weight: per cent of the status score that comes from schooling, the rest
+  // comes from pay. farmers: per cent of the farmers in poor health. counted: 1 = farmers are in the data.
+  // nursePay: pay of the nurses.
+  defaults: { scale: 0, weight: 50, farmers: 30, counted: 1, nursePay: 2.9 },
+
+  // Both ingredients run from 0 (lowest occupation) to 100 (highest), and the score is their weighted average
+  scores({ weight, nursePay }) {
+    const share = (value, low, high) => (100 * (value - low)) / (high - low);
+    return this.schooling.map((years, k) => {
+      const pay = k === 5 ? nursePay : this.pay[k];
+      return (weight * share(years, 9, 19) + (100 - weight) * share(pay, 1.5, 7)) / 100;
+    });
+  },
+
+  compute(state) {
+    const status = this.scores(state);
+    const poor = this.poor.map((value, k) => (k === 1 ? state.farmers : value));
+    const used = this.names.map((_, k) => k).filter((k) => k !== 1 || state.counted > 0.5);
+    const mean = (values) => used.reduce((sum, k) => sum + values[k], 0) / used.length;
+    // Points of poor health per standard deviation of a scale, and the line itself
+    const line = (scale) => {
+      const [mx, my] = [mean(scale), mean(poor)];
+      const variance = mean(scale.map((value) => (value - mx) ** 2));
+      const slope = mean(scale.map((value, k) => (value - mx) * (poor[k] - my))) / variance;
+      return { slope, level: my - slope * mx, perSD: slope * Math.sqrt(variance) };
+    };
+    const byPrestige = line(this.prestige);
+    const byStatus = line(status);
+    const chosen = state.scale > 0.5 ? byStatus : byPrestige;
+    return { farmer: status[1], nurse: status[5], developer: status[6], linkPrestige: byPrestige.perSD, linkStatus: byStatus.perSD, slope: chosen.slope, level: chosen.level };
+  },
+};
+</script>
+
+<!-- ---------- Shell: figure kit. Drawings with axes, moving parts and fields for most examples. ---------- -->
+<script>
+/* Numbers for people: fixed(1, "%") writes −3.25 as "−3.3%", and −0.01 as "0.0%" */
+const signed = (text) => text.replace(/^-(0(?:\.0+)?)$/, "$1").replace("-", "−");
+const fixed = (digits, unit = "") => (value) => (Number.isFinite(value) ? signed(value.toFixed(digits)) + unit : "none");
+
+/* A drawing with two axes in the svg element `id`. `x` and `y` hold the lowest and the highest value.
+   The parts are collected and appear together with show(). Places are given in values of the axes. */
+function chart(id, { width = 430, height = 290, left = 46, right = 16, top = 26, bottom = 46, x: [x0, x1], y: [y0, y1],
+  xTicks = [], yTicks = [], xText = (value) => signed(`${value}`), yText = (value) => signed(`${value}`), xTitle = "", yTitle = "" }) {
+  const svg = document.getElementById(id);
+  const wide = width - left - right, high = height - top - bottom;
+  const x = (value) => left + ((value - x0) / (x1 - x0)) * wide;
+  const y = (value) => top + high - ((value - y0) / (y1 - y0)) * high;
+  const parts = [];
+  const add = (name, attributes, text) => {
+    parts.push(draw(name, attributes, text));
+    return parts.at(-1);
+  };
+  for (const tick of yTicks) {
+    add("line", { class: tick === 0 ? "axis" : "grid", x1: x(x0), x2: x(x1), y1: y(tick), y2: y(tick) });
+    add("text", { x: x(x0) - 7, y: y(tick) + 4, "text-anchor": "end" }, yText(tick));
+  }
+  if (!yTicks.includes(0) || y0 > 0) add("line", { class: "axis", x1: x(x0), x2: x(x1), y1: y(y0), y2: y(y0) });
+  for (const tick of xTicks) add("text", { x: x(tick), y: y(y0) + 18, "text-anchor": "middle" }, xText(tick));
+  if (xTitle) add("text", { x: x(x1), y: height - 6, "text-anchor": "end" }, xTitle);
+  if (yTitle) add("text", { x: 2, y: 13 }, yTitle);
+  return {
+    x, y, add,
+    line: (points, kind = "fit") => add("path", { class: kind, d: points.map(([a, b], index) => `${index ? "L" : "M"}${x(a).toFixed(2)} ${y(b).toFixed(2)}`).join("") }),
+    bar: (from, to, value, kind = "bar", start = Math.max(0, y0)) => add("rect", { class: kind, x: x(from), width: Math.max(0, x(to) - x(from)), y: Math.min(y(value), y(start)), height: Math.abs(y(start) - y(value)) }),
+    dot: (a, b, kind = "dot", r = 7) => add("circle", { class: kind, cx: x(a), cy: y(b), r }),
+    text: (a, b, text, { kind = "value", anchor = "middle", dx = 0, dy = 0 } = {}) => add("text", { class: kind, x: x(a) + dx, y: y(b) + dy, "text-anchor": anchor }, text),
+    /* An invisible part on top that the learner can hold and move. follow receives the values of the axes. */
+    grip(a, b, follow, r = 20) {
+      if (locked()) return;
+      svg.dataset.moves = "yes";
+      const part = add("circle", { class: "grip", cx: x(a), cy: y(b), r: matchMedia("(pointer: coarse)").matches ? Math.max(r, 22) : r });
+      part.addEventListener("pointerdown", (event) => drag(event, (px, py) => follow(x0 + ((px - left) / wide) * (x1 - x0), y0 + ((top + high - py) / high) * (y1 - y0))));
+    },
+    /* The description says to people who cannot see the figure what it shows */
+    show(description) {
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", description);
+      svg.replaceChildren(...parts);
+      svg.classList.toggle("movable", !locked() && svg.dataset.moves === "yes");
+    },
+  };
+}
+
+/* Follows one finger, or the left button of the mouse, in the units of the drawing until it is released. The
+   part under it is drawn anew with every movement, and the mouse can leave the page, so the drawing keeps hold
+   of both. If a second finger joins to enlarge the page, the figure returns to the values from before. */
+function drag(event, follow) {
+  if (locked() || !event.isPrimary || event.button !== 0) return;
+  event.preventDefault();
+  const before = view, svg = event.currentTarget.ownerSVGElement;
+  const listeners = { pointermove: move, pointerup: stop, pointercancel: stop, pointerdown: join };
+  function move(pointer) {
+    if (pointer.pointerId !== event.pointerId) return;
+    const box = svg.getBoundingClientRect(), size = svg.viewBox.baseVal;
+    follow(((pointer.clientX - box.left) / box.width) * size.width, ((pointer.clientY - box.top) / box.height) * size.height);
+  }
+  function stop(pointer) {
+    if (pointer.pointerId !== event.pointerId) return;
+    for (const [name, listener] of Object.entries(listeners)) removeEventListener(name, listener);
+    svg.style.cursor = "";
+    if (pointer.type !== "pointerup") view = before;
+    setTimeout(refresh, 0);
+  }
+  function join(pointer) {
+    if (!pointer.isPrimary) stop({ type: "pointercancel", pointerId: event.pointerId });
+  }
+  for (const [name, listener] of Object.entries(listeners)) addEventListener(name, listener);
+  svg.setPointerCapture(event.pointerId);
+  svg.style.cursor = "grabbing";
+  move(event);
+}
+
+/* A value inside the range of a field, on one of its steps */
+const within = (value, { min, max, step = 1 }) => Number((Math.round(Math.min(max, Math.max(min, value)) / step) * step).toFixed(6));
+
+/* Fields for entries of the state in the element `id`. Each has a `key` and a `label`. A number has `min`, `max`,
+   and if needed `step`, `unit` and `slider: true`. A choice has `options: [[value, name], ...]`. `both: true`
+   changes the comparison as well: for everything that decides how something is counted or shown. `set` receives
+   the new value and takes the place of change(), for example if two entries depend on each other. */
+const FIELDS = [];
+function fields(id, list) {
+  const place = document.getElementById(id);
+  place.classList.add("inputs");
+  FIELDS.push(...list);
+  place.replaceChildren(...list.map((field) => {
+    const { key, label, min, max, step = 1, unit = "", slider, options } = field;
+    const apply = field.set ?? ((value) => (field.both ? changeBoth : change)({ [key]: value }));
+    if (options) {
+      return element("div", { class: "options", role: "radiogroup", "aria-label": label }, element("span", { style: "font-weight: 600" }, `${label}:`),
+        ...options.map(([value, name]) => element("label", {}, element("input", { type: "radio", name: `field-${key}`, value: `${value}`, "data-field": key, onchange: () => apply(value) }), name)));
+    }
+    const range = `${signed(`${min}`)} to ${max}${unit}`;
+    if (slider) {
+      return element("label", {}, element("span", {}, `${label}: `, element("output", { "data-field": key })),
+        element("input", { type: "range", min, max, step, "data-field": key, "aria-label": `${label}, ${range}`, oninput: (event) => apply(Number(event.target.value)) }));
+    }
+    const enter = (event) => {
+      const value = Number(event.target.value);
+      const fits = event.target.value !== "" && value >= min && value <= max;
+      say(fits ? "" : `${label} can be ${range}. The value before is back.`);
+      if (fits) apply(within(value, field));
+      else refresh();
+    };
+    return element("label", {}, `${label}, ${range}`, element("input", { type: "number", min, max, step, "data-field": key, onchange: enter }));
+  }));
+}
+
+/* A message below the buttons. It is read aloud. */
+function say(text) {
+  const place = document.getElementById("message") ?? document.getElementById("tools").insertAdjacentElement("afterend", element("p", { id: "message", class: "message", role: "status" }));
+  place.textContent = text;
+}
+
+/* Brings all fields up to date. drawFigure() ends with it. */
+function showFields(state) {
+  const digits = (step) => (`${step}`.split(".")[1] ?? "").length;
+  for (const node of document.querySelectorAll("[data-field]")) {
+    const field = FIELDS.find((entry) => entry.key === node.dataset.field);
+    if (field.options) node.checked = node.value === `${state[field.key]}`;
+    else if (node.localName === "output") node.textContent = `${signed(Number(state[field.key]).toFixed(digits(field.step ?? 1)))}${field.unit ?? ""}`;
+    else if (node !== document.activeElement || node.type === "range" || locked()) node.value = Number(state[field.key]).toFixed(digits(field.step ?? 1));
+    else if (Number(node.value) !== state[field.key] && !movement) node.value = state[field.key];
+    if (node.localName === "input") node.disabled = locked();
+  }
+  for (const button of document.querySelectorAll("#tools button")) button.hidden = locked();
+}
+</script>
+
+<!-- ---------- Content: experiments, figure and controls of this example ---------- -->
+<script>
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "The first picture shows eight occupations. From left to right stands their prestige, as rated in a survey. From bottom to top stands their status score, made from the average schooling and the average pay in each occupation. On the dotted line, both numbers would be equal. The numbers are invented.",
+    "The second picture shows how many people in each occupation are in poor health, along the scale that you choose. The line is a regression with equally many people in each occupation. The numbers above the pictures give its slope in percentage points of poor health per standard deviation, for both scales.",
+  ],
+};
+
+const START = { scale: 0, weight: 50, farmers: 30, counted: 1, nursePay: 2.9 };
+
+const EXPERIMENTS = [
+  {
+    title: "Another recipe",
+    text: "The status score is made half from schooling and half from pay. Doctors have 19 years of schooling and 7,000 euros a month on average, developers 15 years and 5,000 euros, nurses 16 years and 2,900 euros, clerks 13 years and 2,600 euros. Now schooling is taken out, and only pay counts.",
+    question: "Which of these occupations loses the most points on the status score?",
+    options: ["The doctor", "The developer", "The nurse", "The clerk"],
+    correct: 2,
+    button: "Let only pay count",
+    before: { now: { ...START, scale: 1 }, labels: ["Half and half"] },
+    after: { now: { ...START, scale: 1, weight: 0 }, other: { ...START, scale: 1 }, labels: ["Pay alone", "Half and half"] },
+    explanation: [
+      "Nurses fall from 48 to 25 points. On the way from the lowest to the highest occupation, they stand at 70 per cent for schooling and at 25 per cent for pay. Clerks lose 10 points, developers gain 2, and doctors stay at 100, because they are first in both.",
+      "Nurses do the same work as before. A status score carries the choice of its ingredients with it, so a report names the scale and its source. Prestige has not moved, because nobody was asked again.",
+    ],
+  },
+  {
+    title: "Healthy farmers",
+    text: "In this country, farmers are the occupation with the poorest health: 30 per cent. Imagine a second country in which only one thing differs. There, farmers are among the healthiest, with 10 per cent in poor health.",
+    question: "Which link with health changes clearly, the one with prestige or the one with the status score?",
+    options: ["Both, by about the same amount", "Only the one with the status score", "Only the one with prestige"],
+    correct: 1,
+    button: "Go to the second country",
+    hide: ["linkPrestige", "linkStatus"],
+    before: { now: { ...START, scale: 1 }, labels: ["Ill farmers"] },
+    after: { now: { ...START, scale: 1, farmers: 10 }, other: { ...START, scale: 1 }, labels: ["Healthy farmers", "Ill farmers"] },
+    explanation: [
+      "Per standard deviation of the status score, poor health falls by 5.1 points in place of 7.3. Per standard deviation of prestige, it falls by 5.9 in place of 6.1.",
+      "On the prestige scale, farmers stand in the middle of all occupations. A dot in the middle moves the line up or down and hardly turns it. On the status score they stand at the end, and there one dot can turn the line.",
+    ],
+  },
+  {
+    title: "Leave them out",
+    text: "Back to the first country, with 30 per cent of the farmers in poor health. The link with the status score (−7.3) is stronger than the one with prestige (−6.1). A reader asks where the difference comes from. The team leaves the farmers out.",
+    question: "What do the two links look like then?",
+    options: ["Nearly equal", "Still as different as before", "Now prestige has the stronger link"],
+    correct: 0,
+    button: "Leave out the farmers",
+    hide: ["linkPrestige", "linkStatus"],
+    before: { now: { ...START, scale: 1 }, labels: ["With farmers"] },
+    after: { now: { ...START, scale: 1, counted: 0 }, other: { ...START, scale: 1 }, labels: ["Without", "With farmers"] },
+    explanation: [
+      "Without the farmers, poor health falls by 6.4 points per standard deviation on both scales. One occupation out of eight had made nearly the whole difference.",
+      "If two scales give different results, look for the occupations that stand at different places. This is a better answer than calling one of the scales wrong. In a report, the farmers belong into the results, shown on their own.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Change the recipe of the status score so that the nurse stands above the developer. The pay stays as it is.",
+    solved: (state, values) => values.nurse > values.developer && Math.abs(state.nursePay - 2.9) < 0.05,
+    hint: "Nurses have one year more of schooling than developers here, and much less pay.",
+    comment: "The order of a status score depends on the weights. Somebody has to choose them, or an algorithm does.",
+    example: { ...START, scale: 1, weight: 85 },
+  },
+  {
+    text: "Let both scales show the same link with health, within 0.2 points. All eight occupations stay in the data, and the recipe stays at 50 per cent.",
+    solved: (state, values) => state.counted > 0.5 && Math.abs(state.weight - 50) < 0.5 && Math.abs(values.linkPrestige - values.linkStatus) <= 0.2,
+    hint: "Which occupation stands at different places on the two scales? Drag its dot in the second picture.",
+    comment: "With about as much poor health as the average of all, farmers fit on both scales. Then nobody would notice that the scales disagree about them.",
+    example: { ...START, scale: 1, farmers: 18 },
+  },
+  {
+    text: "Let the link with the status score be at least 1 point weaker than the one with prestige.",
+    solved: (state, values) => state.counted > 0.5 && Math.abs(values.linkPrestige) - Math.abs(values.linkStatus) >= 1,
+    hint: "The healthier the farmers, the less they fit to the bottom of the status score.",
+    comment: "The same two scales can lead to either result. No scale has the stronger link with health by nature.",
+    example: { ...START, scale: 1, farmers: 7 },
+  },
+];
+
+const inWords = (state) => `${state.scale > 0.5 ? "status score" : "prestige"} chosen, ${fixed(0)(state.weight)} per cent schooling in the recipe, ${state.counted > 0.5 ? `${fixed(0)(state.farmers)} per cent of the farmers in poor health` : "farmers left out"}, and ${fixed(1)(state.nursePay)} thousand euros of pay for nurses`;
+
+const ROWS = [
+  ["linkPrestige", "Prestige", "Points of poor health per standard deviation", fixed(1)],
+  ["linkStatus", "Status", "Points of poor health per standard deviation", fixed(1)],
+  ["farmer", "Farmer", "Status score, 0 to 100", fixed(0)],
+  ["nurse", "Nurse", "Status score, 0 to 100", fixed(0)],
+  ["developer", "Developer", "Status score, 0 to 100", fixed(0)],
+];
+const LIVE = ["linkPrestige", "linkStatus", "farmer"];
+
+function buildControls() {
+  fields("choices", [
+    { key: "scale", label: "Scale in the second picture", options: [[0, "prestige"], [1, "status score"]] },
+    { key: "counted", label: "Farmers", options: [[1, "in the data"], [0, "left out"]] },
+  ]);
+  fields("numbers", [
+    { key: "weight", label: "Schooling in the recipe, the rest is pay", min: 0, max: 100, step: 5, unit: "%", slider: true },
+    { key: "farmers", label: "Farmers in poor health", min: 0, max: 40, step: 1, unit: "%", slider: true },
+    { key: "nursePay", label: "Pay of nurses, 1,000 euros", min: 1.5, max: 7, step: 0.1, slider: true },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+function drawFigure(view) {
+  const state = view.now;
+  const values = toyModel.compute(state);
+  const status = toyModel.scores(state);
+  const { names, prestige } = toyModel;
+  const poor = toyModel.poor.map((value, k) => (k === 1 ? state.farmers : value));
+  const noStatus = secret("farmer");
+  const noLink = secret("linkStatus");
+  const kind = (k) => (k !== 1 ? "dot" : state.counted > 0.5 ? "dot farmer" : "dot gone");
+  // Places of the names, so that they do not cover each other
+  const besideMap = [[10, 5, "start"], [10, 5, "start"], [-9, 13, "end"], [-9, 0, "end"], [-9, -9, "end"], [10, 5, "start"], [-9, -5, "end"], [-10, 5, "end"]];
+  const besideLink = [[9, 5, "start"], [9, -9, "start"], [-8, 15, "end"], [-8, 15, "end"], [-9, 7, "end"], [8, 17, "start"], [-7, 19, "end"], [6, -10, "middle"]];
+
+  const map = chart("map", { height: 340, x: [0, 100], y: [0, 105], xTicks: [0, 25, 50, 75, 100], yTicks: [0, 25, 50, 75, 100], xText: fixed(0), yText: fixed(0), xTitle: "Prestige", yTitle: "Status score" });
+  map.line([[0, 0], [100, 100]], "same");
+  // Faint dots show the places before a change of the recipe
+  const old = view.other ? toyModel.scores(view.other) : null;
+  names.forEach((name, k) => {
+    if (!noStatus && old && Math.abs(old[k] - status[k]) > 0.5) map.dot(prestige[k], old[k], "dot before", 5);
+    if (noStatus) {
+      map.dot(prestige[k], 0, kind(k), 5);
+      return;
+    }
+    map.dot(prestige[k], status[k], kind(k), 6);
+    const [dx, dy, anchor] = besideMap[k];
+    map.text(prestige[k], status[k], name, { dx, dy, anchor });
+  });
+  map.show(noStatus ? "The status score is hidden until you answer." : `Status score: ${names.map((name, k) => `${name} ${fixed(0)(status[k])}`).join(", ")}.`);
+
+  // Health along the chosen scale
+  const byStatus = state.scale > 0.5;
+  const place = byStatus ? status : prestige;
+  const link = chart("link", { height: 340, x: [0, 100], y: [0, 40], xTicks: [0, 25, 50, 75, 100], yTicks: [0, 10, 20, 30, 40], xText: fixed(0), yText: fixed(0), xTitle: byStatus ? "Status score" : "Prestige", yTitle: "Poor health, %" });
+  if (view.other && !noLink && (view.other.scale > 0.5) === byStatus) {
+    const earlier = toyModel.compute(view.other);
+    link.line([[0, earlier.level], [100, earlier.level + 100 * earlier.slope]], "fit before");
+    if (view.other.farmers !== state.farmers) link.dot(place[1], view.other.farmers, "dot earlier", 6);
+  }
+  if (!(noLink && (byStatus || noStatus === false))) link.line([[0, values.level], [100, values.level + 100 * values.slope]], "fit");
+  names.forEach((name, k) => {
+    link.dot(place[k], poor[k], kind(k), 6);
+    const [dx, dy, anchor] = besideLink[k];
+    link.text(place[k], poor[k], name, { dx: place[k] > 90 ? 0 : dx, dy, anchor: place[k] > 90 ? "end" : anchor });
+  });
+  if (state.counted > 0.5) link.grip(place[1], state.farmers, (_, y) => change({ farmers: within(y, { min: 0, max: 40, step: 1 }) }), 18);
+  link.show(`Poor health along ${byStatus ? "the status score" : "prestige"}: ${names.map((name, k) => `${name} ${fixed(0)(poor[k])}`).join(", ")} per cent.`);
+  showFields(state);
+}
+</script>
+
+<!-- ---------- Shell: tabs, predictions, table, transition and messages. Keep as it is. ---------- -->
+<script>
+/* Creates an HTML element. Attributes starting with "on" become listeners. */
+function element(name, attributes = {}, ...children) {
+  const node = document.createElement(name);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value === true) node.setAttribute(key, "");
+    else if (value !== false && value !== null) node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+}
+
+/* Creates an SVG element */
+function draw(name, attributes = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+const LAST = EXPERIMENTS.length + 1; // tab with the challenges
+let current = 0; // tab: 0 is the introduction
+let held = false; // true while the learner holds a bar or a slider
+let view = { now: { ...toyModel.defaults } }; // what the figure shows
+const progress = EXPERIMENTS.map(() => ({ prediction: null, tried: false }));
+const solved = CHALLENGES.map(() => ""); // the state that has solved each challenge, in words
+
+const now = () => view.now;
+/* The experiment on screen, or undefined in the introduction and the challenges */
+const experiment = () => EXPERIMENTS[current - 1];
+/* Before the first try of an experiment the controls rest, so that the prediction comes first */
+const locked = () => experiment() !== undefined && !progress[current - 1].tried;
+
+/* The learner moves a control. The figure then no longer shows the case that the experiment has named. */
+function change(part) {
+  view = { ...view, now: { ...view.now, ...part }, ...(view.labels ? { labels: ["Your setting", ...view.labels.slice(1)] } : {}) };
+  refresh();
+}
+
+/* The same for a control that decides how something is counted or shown. It changes the comparison as well,
+   and both keep their names. */
+function changeBoth(part) {
+  view = { ...view, now: { ...view.now, ...part }, ...(view.other ? { other: { ...view.other, ...part } } : {}) };
+  refresh();
+}
+
+/* Moves smoothly to another view. Only numbers are animated. */
+let movement = null;
+function show(target) {
+  const run = (movement = {});
+  const from = view.now, start = performance.now();
+  const texts = Object.keys(target.now).some((key) => typeof target.now[key] !== "number" && target.now[key] !== from[key]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || texts || document.hidden;
+  view = target;
+  if (still) return refresh();
+  const step = (time) => {
+    if (run !== movement) return;
+    const part = Math.min(1, Math.max(0, (time - start) / 600));
+    if (part === 1) return refresh();
+    const eased = part * part * (3 - 2 * part);
+    const between = Object.fromEntries(Object.entries(target.now).map(([key, value]) =>
+      [key, typeof value === "number" ? from[key] + (value - from[key]) * eased : value]));
+    drawFigure({ ...target, now: between });
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Shows the view as it is and ends a movement */
+let pause = 0;
+function refresh() {
+  movement = null;
+  drawFigure(view);
+  drawLegend();
+  drawLive();
+  drawTable();
+  report();
+  clearTimeout(pause);
+  pause = setTimeout(rest, 1000);
+}
+
+/* A held control is not at rest: a tick would move the figure away under the pointer. Letting go
+   starts the second again. */
+addEventListener("pointerdown", () => { held = true; }, true);
+for (const end of ["pointerup", "pointercancel"]) {
+  addEventListener(end, () => {
+    held = false;
+    clearTimeout(pause);
+    pause = setTimeout(rest, 1000);
+  }, true);
+}
+
+/* Whoever enters a value gets a figure at rest, so that a movement cannot overwrite the entry */
+document.addEventListener("focusin", (event) => {
+  if (movement && event.target.matches("input")) refresh();
+});
+
+function number(value) {
+  return Number.isFinite(value) ? value.toFixed(3).replace(/^-(0\.0+)$/, "$1").replace("-", "−") : "undefined";
+}
+
+/* Values that would give the answer away stay hidden until the learner has made a prediction */
+const secret = (key) => locked() && (experiment().hide ?? []).includes(key);
+
+/* Names what the figure shows. A second distribution is drawn as an outline. */
+function drawLegend() {
+  const legend = document.getElementById("legend");
+  const [first, second] = view.labels ?? [];
+  legend.hidden = !first;
+  legend.replaceChildren(
+    ...(view.other ? [element("span", {}, element("span", { class: "key other" }), second)] : []),
+    element("span", {}, element("span", { class: "key", style: "background: var(--mark)" }), first ?? ""),
+  );
+}
+
+/* With a comparison, the results belong to one of two states, so its name stands in front of them */
+const nameOfView = () => (view.other ? `${view.labels[0]}: ` : "");
+
+/* The main results stand above the figure, so that they can be watched while a control moves */
+function drawLive() {
+  const results = toyModel.compute(view.now);
+  document.getElementById("live").replaceChildren(
+    ...(view.other ? [element("span", { class: "whose" }, nameOfView())] : []),
+    ...ROWS.filter((row) => LIVE.includes(row[0])).map(([key, name, , format = number]) =>
+      element("span", {}, `${name}: `, element("strong", {}, secret(key) ? "?" : format(results[key])))),
+  );
+}
+
+function drawTable() {
+  const [first, second] = view.labels ?? ["Value", ""];
+  const both = Boolean(view.other);
+  const results = toyModel.compute(view.now), others = both ? toyModel.compute(view.other) : {};
+  document.getElementById("columns").replaceChildren(
+    element("th", { scope: "col" }, "Quantity"),
+    ...(both ? [element("th", { scope: "col", class: "number" }, element("span", { class: "key other" }), second)] : []),
+    element("th", { scope: "col", class: "number" }, ...(both ? [element("span", { class: "key", style: "background: var(--mark)" })] : []), first),
+    element("th", { scope: "col", class: "meaning" }, "Meaning"),
+  );
+  document.getElementById("values").replaceChildren(...ROWS.map(([key, name, meaning, format = number]) =>
+    element("tr", {},
+      element("th", { scope: "row" }, name),
+      ...(both ? [element("td", { class: "number" }, format(others[key]))] : []),
+      element("td", { class: "number" }, secret(key) ? "?" : format(results[key])),
+      element("td", { class: "meaning soft" }, meaning),
+    ),
+  ));
+}
+
+function openTab(index) {
+  current = index;
+  drawTabs();
+  drawTask();
+  if (experiment()) show(progress[index - 1].tried ? experiment().after : experiment().before);
+  else show({ now: { ...toyModel.defaults } });
+}
+
+/* The button below the figure leads back to what the text above describes */
+function restart() {
+  show(experiment() ? experiment().after : { now: { ...toyModel.defaults } });
+}
+
+/* Opens a tab from a button. The keyboard goes on with the new tab. */
+function goTo(index) {
+  openTab(index);
+  document.querySelector('.tabs [aria-selected="true"]').focus();
+}
+
+function drawTabs() {
+  const names = [INTRODUCTION.title, ...EXPERIMENTS.map((entry, index) => `${index + 1} ${entry.title}`), "Your turn"];
+  const done = (index) => (index === LAST ? solved.every(Boolean) : index > 0 && progress[index - 1].tried);
+  document.querySelector(".tabs").replaceChildren(...names.map((name, index) =>
+    element("button", {
+      type: "button", role: "tab", "aria-selected": String(index === current), "aria-controls": "task",
+      tabindex: index === current ? 0 : -1, class: done(index) ? "tried" : null,
+      onclick: () => openTab(index),
+      onkeydown: (event) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (move) goTo((index + move + names.length) % names.length);
+      },
+    }, name),
+  ));
+}
+
+function drawTask() {
+  const task = document.getElementById("task");
+  document.getElementById("restart").textContent = experiment() ? "Back to the experiment" : "Start values";
+  // Solved challenges are read out while the learner works on the figure
+  task.setAttribute("aria-live", current === LAST ? "polite" : "off");
+  if (current === 0) {
+    task.replaceChildren(
+      ...INTRODUCTION.text.map((text) => element("p", {}, text)),
+      element("div", { class: "actions" }, element("button", { type: "button", class: "button primary", onclick: () => goTo(1) }, "Go to the first experiment")),
+    );
+  } else if (current === LAST) {
+    task.replaceChildren(
+      element("p", {}, "The figure is yours now. Change it until each statement is true. A tick appears when the figure has rested for a second."),
+      element("ol", { class: "challenges" }, ...CHALLENGES.map((challenge, index) =>
+        element("li", { class: solved[index] ? "solved" : null }, challenge.text,
+          ...(challenge.hint && !solved[index] ? [element("details", {}, element("summary", {}, "Hint"), challenge.hint)] : []),
+          element("p", { class: "comment" }, ...(solved[index] ? [element("strong", {}, `✓ Solved with ${solved[index]}. `), challenge.comment] : []))))),
+    );
+  } else {
+    task.replaceChildren(
+      element("p", {}, experiment().text),
+      progress[current - 1].tried ? outcome(experiment(), progress[current - 1]) : prediction(experiment(), progress[current - 1]),
+    );
+  }
+}
+
+/* Question and options. The button works as soon as an option is chosen. */
+function prediction(entry, state) {
+  const start = element("button", { type: "button", class: "button primary", disabled: state.prediction === null, onclick: tryIt }, entry.button);
+  return element("div", {},
+    // Says what the figure shows until then, if it is not the case that the text describes
+    ...(entry.still ? [element("p", {}, entry.still)] : []),
+    element("fieldset", {},
+      element("legend", { style: "font-weight: 600; padding: 0" }, `Predict first: ${entry.question}`),
+      element("div", { class: "choices" }, ...entry.options.map((option, index) =>
+        element("label", {}, element("input", {
+          type: "radio", name: `prediction-${current}`, checked: state.prediction === index,
+          onchange: () => { state.prediction = index; start.disabled = false; report(); },
+        }), option),
+      )),
+    ),
+    element("div", { class: "actions" }, start),
+  );
+}
+
+/* The answer takes the place of the question, so that it appears where the learner looks */
+function outcome(entry, state) {
+  const right = state.prediction === entry.correct;
+  return element("div", { id: "outcome", class: right ? "outcome" : "outcome missed", tabindex: -1 },
+    element("p", {}, element("strong", {}, `${entry.question} ${entry.options[entry.correct]}.`), right ? " You predicted this." : ` You predicted: ${entry.options[state.prediction]}.`),
+    ...entry.explanation.map((text) => element("p", {}, text)),
+    element("div", { class: "actions" }, element("button", { type: "button", class: "button", onclick: () => goTo(current + 1) }, current + 1 < LAST ? "Next experiment" : "Your turn")),
+  );
+}
+
+function tryIt() {
+  progress[current - 1].tried = true;
+  drawTabs();
+  drawTask();
+  document.getElementById("outcome").focus({ preventScroll: true });
+  show(experiment().after);
+}
+
+/* The figure has not changed for a second. Screen readers hear the main results, and the open challenges are
+   compared with the figure. A value on the way to another one therefore does not count. */
+function rest() {
+  if (held) return;
+  const results = toyModel.compute(view.now);
+  const rows = ROWS.filter(([key]) => LIVE.includes(key) && !secret(key));
+  document.getElementById("spoken").textContent = nameOfView()
+    + rows.map(([key, name, , format = number]) => `${name} ${format(results[key])}`).join(", ");
+  if (current !== LAST) return;
+  const found = CHALLENGES.map((challenge, index) => !solved[index] && challenge.solved(view.now, results));
+  if (!found.includes(true)) return;
+  found.forEach((reached, index) => { if (reached) solved[index] = inWords(view.now); });
+  drawTabs();
+  drawTask();
+  report();
+}
+
+/* Tells the application what the learner sees */
+function report() {
+  const entry = experiment(), state = progress[current - 1];
+  const numbers = solved.flatMap((done, index) => (done ? [index + 1] : []));
+  // Beside the controls, a line names the solved challenges, because their ticks may be out of sight
+  const beside = document.getElementById("solved") ?? document.getElementById("tools").appendChild(element("span", { id: "solved", class: "soft" }));
+  beside.textContent = current === LAST ? `Solved: ${numbers.join(", ") || "none yet"}` : "";
+  const note = entry
+    ? `Experiment ${current} "${entry.title}". Prediction: ${state.prediction === null ? "none yet" : entry.options[state.prediction]}. ${state.tried ? "Result and explanation are visible." : "Not tried yet."}`
+    : current === LAST ? `Challenges. Solved: ${numbers.join(", ") || "none yet"}.` : "Introduction and free exploration";
+  const message = { source: "primer-toy", type: "state", state: view.now, values: toyModel.compute(view.now), note };
+  if (view.other) message.compared = { label: view.labels[1], state: view.other, values: toyModel.compute(view.other) };
+  parent.postMessage(message, "*");
+  parent.postMessage({ source: "primer-toy", type: "height", height: document.body.offsetHeight + 8 }, "*");
+}
+
+addEventListener("message", (event) => {
+  if (event.data?.source === "primer" && event.data.type === "theme") document.documentElement.dataset.theme = event.data.theme;
+});
+addEventListener("resize", report);
+buildControls();
+openTab(0);
+</script>
+</body>
+</html>

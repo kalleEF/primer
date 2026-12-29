@@ -1,0 +1,45 @@
+## ---- second-list ----
+# Look up the other list and standardise it
+people[scales, isei_whole := i.isei_whole, on = "job"]
+people[, whole_z := standardise(isei_whole, weight)]
+
+# Percentage points of dissatisfaction per standard deviation, with sex and age in the model
+model_whole <- lm(dissatisfied ~ whole_z + sex + age, data = people, weights = weight)
+gradient_whole <- 100 * coef(model_whole)[["whole_z"]]
+gradient_whole
+
+## ---- education ----
+# Average status score of each level of education, in standard deviations
+levels <- people[, .(isei_z = weighted.mean(isei_z, weight)), keyby = education]
+levels
+
+# From primary to tertiary education, in standard deviations
+distance <- levels[education == "tertiary", isei_z] - levels[education == "primary", isei_z]
+distance
+
+# The gradient among people with the same education, sex and age
+model_education <- lm(dissatisfied ~ isei_z + education + sex + age, data = people,
+  weights = weight)
+with_education <- 100 * coef(model_education)[["isei_z"]]
+with_education
+
+## ---- no-farmers ----
+# Everybody except farmers who sell their products
+others <- people[!job %in% 611:613]
+
+# Both gradients, in the same units as before
+result <- gradients(others)
+gradient_isei <- result[["isei"]]
+gradient_siops <- result[["siops"]]
+result
+
+# 200 new samples of whole households
+others_households <- unique(others$household)
+setkey(others, household)
+set.seed(1)
+others_draws <- replicate(200,
+  gradients(others[.(sample(others_households, replace = TRUE)), allow.cartesian = TRUE]))
+
+# The limits of the difference: the third row
+limits <- quantile(others_draws["difference", ], c(0.025, 0.975))
+limits

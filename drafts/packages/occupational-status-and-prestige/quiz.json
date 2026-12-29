@@ -1,0 +1,614 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Interviewers ask 2,000 people how much standing 60 occupations have, from 0 to 100. The averages form a scale. What does this scale measure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The income that people in these occupations have on average",
+          "correct": false,
+          "feedback": "Nobody was asked about income. A status score would use it."
+        },
+        {
+          "id": "b",
+          "text": "How others rate the occupations",
+          "correct": true,
+          "feedback": "Yes. Averages of such ratings are a scale of prestige."
+        },
+        {
+          "id": "c",
+          "text": "How content people are with their own work",
+          "correct": false,
+          "feedback": "The interviewers asked about 60 occupations, and not about people's own work."
+        },
+        {
+          "id": "d",
+          "text": "The place that people give themselves in society",
+          "correct": false,
+          "feedback": "This is subjective social status. People were asked about occupations."
+        }
+      ],
+      "hints": [
+        "Who gave the numbers, and about what?"
+      ],
+      "explanation": "Prestige comes from the judgement of others. People's own schooling, income or contentment do not enter the number.",
+      "review": "explainer#idea",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "A team wants to know whether people whose work is little respected sleep worse. The job codes are known. Which scale answers the question best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ISEI, because it contains schooling and income",
+          "correct": false,
+          "feedback": "These are the resources of an occupation. The question is about respect."
+        },
+        {
+          "id": "b",
+          "text": "ESeC, because its nine classes describe the contract",
+          "correct": false,
+          "feedback": "Employment relations are another idea, and the classes have no order."
+        },
+        {
+          "id": "c",
+          "text": "SIOPS, because it rests on ratings by others",
+          "correct": true,
+          "feedback": "Yes. It is the closest measure of the respect for an occupation, though not of the respect that one person feels."
+        },
+        {
+          "id": "d",
+          "text": "Either of them, because all scales go together closely",
+          "correct": false,
+          "feedback": "For farmers and some others, they differ a lot, and exactly there the question could be tested."
+        }
+      ],
+      "hints": [
+        "Which scale asks how others see an occupation?"
+      ],
+      "explanation": "The question decides. SIOPS measures the general respect for an occupation. How much respect people meet at their own workplace would need questions of its own.",
+      "review": "explainer#disagree",
+      "claims": [
+        "C3",
+        "C14"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "You make a status score. Schooling runs from 8 to 20 years and pay from 1,200 to 6,200 euros in your list. Librarians have 17 years of schooling and 2,700 euros on average. Both count the same, and each runs from 0 to 100. Which score do librarians get? Give one decimal.",
+      "answer": 52.5,
+      "tolerance": 0.3,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 75,
+          "feedback": "This is the schooling alone. Take the average with the pay."
+        },
+        {
+          "value": 30,
+          "feedback": "This is the pay alone. Take the average with the schooling."
+        },
+        {
+          "value": 105,
+          "feedback": "This is the sum. The score is the average of both."
+        },
+        {
+          "value": 64.3,
+          "feedback": "You divided by the highest value. The lowest value has to become 0: subtract it first."
+        }
+      ],
+      "hints": [
+        "How far is each value on the way from the lowest to the highest one?",
+        "Schooling: (17 − 8) ÷ (20 − 8) = 75 per cent of the way."
+      ],
+      "explanation": "Schooling: 9 ÷ 12 = 75 per cent of the way. Pay: 1,500 ÷ 5,000 = 30 per cent. The average is 52.5.",
+      "review": "explainer#recipe",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "In a status score of schooling and pay, schooling gets more weight than before. Which occupation moves up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pilots, with 14 years of schooling and very high pay",
+          "correct": false,
+          "feedback": "Their pay places them higher than their schooling. They lose."
+        },
+        {
+          "id": "b",
+          "text": "Judges, who are first in schooling and in pay",
+          "correct": false,
+          "feedback": "At the top of both, they keep 100 points with any weights."
+        },
+        {
+          "id": "c",
+          "text": "Occupations with little schooling and little pay",
+          "correct": false,
+          "feedback": "At the bottom of both, they keep 0 points with any weights."
+        },
+        {
+          "id": "d",
+          "text": "Actors, with a long training and low pay",
+          "correct": true,
+          "feedback": "Yes. Their schooling places them higher than their pay, so they gain."
+        }
+      ],
+      "hints": [
+        "For which occupation is the place by schooling higher than the place by pay?"
+      ],
+      "explanation": "The weights only move occupations whose two places differ. Who stands higher by schooling than by pay gains if schooling counts more.",
+      "review": "explainer#recipe",
+      "claims": [
+        "C5",
+        "C8"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "In a survey, back pain is 0.9 percentage points less frequent with every 10 points of a scale. The standard deviation of the scale is 18 points. How many percentage points is this per standard deviation?",
+      "answer": 1.62,
+      "tolerance": 0.02,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.5,
+          "feedback": "You divided by 1.8. A standard deviation is a larger step than 10 points, so the number grows."
+        },
+        {
+          "value": 16.2,
+          "feedback": "You multiplied by 18. The 0.9 points belong to 10 points of the scale."
+        },
+        {
+          "value": 0.05,
+          "feedback": "You divided by 18. The 0.9 points belong to a step of 10 points, and a standard deviation is 1.8 such steps."
+        },
+        {
+          "value": 0.09,
+          "feedback": "This is the gradient per point. Multiply it by the standard deviation."
+        }
+      ],
+      "hints": [
+        "How many steps of 10 points are in one standard deviation?"
+      ],
+      "explanation": "One standard deviation is 1.8 steps of 10 points: 0.9 × 1.8 = 1.62 percentage points.",
+      "review": "explainer#use",
+      "claims": [
+        "C11"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "In one survey, asthma falls by 2.1 points per standard deviation of scale A (interval 2.9 to 1.3) and by 1.5 points for scale B (2.3 to 0.7). Is the gradient along A steeper?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, because the two intervals overlap for the most part",
+          "correct": false,
+          "feedback": "Overlap is no test. The difference can still be clear."
+        },
+        {
+          "id": "b",
+          "text": "Open: the difference needs an interval of its own",
+          "correct": true,
+          "feedback": "Yes. Both gradients come from the same people, so each new sample has to give both of them and their difference."
+        },
+        {
+          "id": "c",
+          "text": "Yes, because 2.1 is larger than 1.5",
+          "correct": false,
+          "feedback": "Both numbers are estimates from a sample. The difference of 0.6 points could be chance."
+        },
+        {
+          "id": "d",
+          "text": "Yes, because both intervals leave out 0",
+          "correct": false,
+          "feedback": "This says that each gradient differs from zero. It does not compare the two."
+        }
+      ],
+      "hints": [
+        "Which number does the question ask about, and what do you know about its uncertainty?"
+      ],
+      "explanation": "The number in question is the difference, 0.6 points. Its interval cannot be read from the two others, because both gradients move together from sample to sample.",
+      "review": "explainer#use",
+      "claims": [
+        "C11"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "In a coastal region, many people are fishermen: their prestige is in the middle, and their status score is close to the lowest. With ISEI, smoking is 20 points more frequent in the lowest than in the highest fifth, with SIOPS 14 points. A newspaper asks which number is true. What do you answer, and what do you look up in the data?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that both numbers can be right, because the lowest fifth holds other people on each scale: with ISEI, the fishermen belong to it, with SIOPS they do not.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says what each scale describes (respect for the occupation; schooling and income in it).",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Asks for the smoking and the number of people of the occupations that change their place, above all fishermen, or for the comparison without them.",
+          "points": 2
+        }
+      ],
+      "model_answer": "Both numbers can be right. The two scales ask different questions, so they put other people into the lowest fifth. With the status score, the fishermen belong to it, because their schooling and income are low. By prestige, they stand in the middle. If many of them smoke, the gap is larger with ISEI. I would look up how many fishermen there are, how many of them smoke, and what both gaps are without them. For the report I would name the scale and show the fishermen on their own.",
+      "hints": [
+        "Who is in the lowest fifth on each scale?"
+      ],
+      "explanation": "A difference between two scales is a hint to a group of people. Look for the large occupations whose places lie far apart.",
+      "review": "explainer#disagree",
+      "claims": [
+        "C26"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Diabetes falls by 1.8 points per standard deviation of ISEI. With people's own education in the model, it falls by 0.8 points. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Among people with the same education, the gradient is 0.8 points.",
+          "correct": true,
+          "feedback": "Yes. This is the question that the second model answers."
+        },
+        {
+          "id": "b",
+          "text": "The inequality by occupational status is only 0.8 points.",
+          "correct": false,
+          "feedback": "The inequality is described by the first number. The second one compares people with the same education."
+        },
+        {
+          "id": "c",
+          "text": "Education causes more than half of the gradient.",
+          "correct": false,
+          "feedback": "The models compare groups of people. They do not show causes."
+        },
+        {
+          "id": "d",
+          "text": "ISEI measures the occupation badly, because its number has changed.",
+          "correct": false,
+          "feedback": "Education is a part of ISEI by design. A change was to be expected."
+        }
+      ],
+      "hints": [
+        "Which people does the second model compare?"
+      ],
+      "explanation": "A status score contains the education of an occupation. With people's own education in the model, a large part of the difference between high and low scores is no longer compared.",
+      "review": "explainer#inside",
+      "claims": [
+        "C5",
+        "C15"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "An article compares men in respected professions with men in unskilled jobs. \"After adjustment for education, income, class and working hours, the professionals had 1.3 times as many burnouts.\" In a table, the ratio without any adjustment is 0.7. A friend, a physician, asks whether respect makes people ill. What do you say about the two numbers, and about the question?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains the 0.7: in fact, men in respected professions have burnouts less often.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains the 1.3: it compares men who are alike in education, income, class and hours, and few such pairs exist, because these characteristics are part of a respected profession.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Says that neither number shows whether respect makes people ill, and that this would need another kind of study or that other reasons are possible.",
+          "points": 1
+        }
+      ],
+      "model_answer": "The 0.7 tells what one would see: men in respected professions have fewer burnouts than men in unskilled jobs. The 1.3 answers another question. It compares men with the same education, income, class and working hours. Such men are rare, because a long education and a high income belong to a respected profession. So the 1.3 rests on unusual people and on the assumptions of the model. Neither number shows that respect makes people ill. For this, one would have to follow people whose respect at work changes while the rest stays the same.",
+      "hints": [
+        "Which men does each of the two numbers compare?"
+      ],
+      "explanation": "If a sign turns round after adjustment, first ask who is compared with whom. The answer often lies in characteristics that belong to the exposure itself.",
+      "review": "case#model",
+      "claims": [
+        "C18",
+        "C20"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "number",
+      "goal": "G4",
+      "prompt": "All groups in a table are compared with men in occupations with high prestige. Women with low prestige have a ratio of 3.5 and women with high prestige of 2.8. How many times as many days of sick leave do women with low prestige have, compared with women with high prestige? Give two decimals.",
+      "answer": 1.25,
+      "tolerance": 0.01,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.8,
+          "feedback": "You divided the other way round. The question compares low with high prestige."
+        },
+        {
+          "value": 0.7,
+          "feedback": "This is the difference. Ratios with the same reference are divided."
+        },
+        {
+          "value": 9.8,
+          "feedback": "You multiplied the two ratios. They share a reference, so divide them."
+        }
+      ],
+      "hints": [
+        "Both ratios have the same number below the line."
+      ],
+      "explanation": "3.5 ÷ 2.8 = 1.25. The common reference cancels out.",
+      "review": "case#numbers",
+      "claims": [
+        "C18"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Two articles use ISEI-08. In one, nurses have 69 points, in the other 54. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of the teams used the older codes of ISCO-88.",
+          "correct": false,
+          "feedback": "Then the article would name ISEI-88. Both say ISEI-08."
+        },
+        {
+          "id": "b",
+          "text": "Nurses earn more in one of the two countries.",
+          "correct": false,
+          "feedback": "The lists are international. A country does not change the score."
+        },
+        {
+          "id": "c",
+          "text": "The teams used the two published lists of ISEI-08.",
+          "correct": true,
+          "feedback": "Yes. One list has decimals, the other whole numbers, and they differ a lot for some occupations."
+        },
+        {
+          "id": "d",
+          "text": "One of the two teams has made an error in its calculation.",
+          "correct": false,
+          "feedback": "Possible, but the scores come from a list, and two lists exist."
+        }
+      ],
+      "hints": [
+        "Where do the scores come from?"
+      ],
+      "explanation": "Both lists come from the same author and agree for most occupations. A report that names the list spares its readers this riddle.",
+      "review": "explainer#recipe",
+      "claims": [
+        "C10"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "An electrician earns twice as much as other electricians. Which ISEI score does he get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A higher one, because of his income",
+          "correct": false,
+          "feedback": "The income of one person plays no role. The list has one score for the occupation."
+        },
+        {
+          "id": "b",
+          "text": "The same as all other electricians",
+          "correct": true,
+          "feedback": "Yes. The score belongs to the occupation and is looked up by the job code."
+        },
+        {
+          "id": "c",
+          "text": "The average of his income and of the occupation's score",
+          "correct": false,
+          "feedback": "Nothing is averaged for a single person."
+        },
+        {
+          "id": "d",
+          "text": "None, because his income does not fit the occupation",
+          "correct": false,
+          "feedback": "Everybody with a job code gets a score."
+        }
+      ],
+      "hints": [
+        "From where does a person get the score?"
+      ],
+      "explanation": "ISEI describes occupations. Differences within an occupation stay invisible, which is a reason to measure income as well if it is part of the question.",
+      "review": "explainer#idea",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Which statement fits ISEI and does not fit SIOPS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It uses the job codes of ISCO.",
+          "correct": false,
+          "feedback": "Both do."
+        },
+        {
+          "id": "b",
+          "text": "Priests get a high score if many people respect them.",
+          "correct": false,
+          "feedback": "This describes prestige, so it fits SIOPS."
+        },
+        {
+          "id": "c",
+          "text": "It gives everybody in an occupation the same number.",
+          "correct": false,
+          "feedback": "This holds for both scales."
+        },
+        {
+          "id": "d",
+          "text": "Its scores come from data on schooling and income.",
+          "correct": true,
+          "feedback": "Yes. SIOPS comes from ratings of standing."
+        }
+      ],
+      "hints": [
+        "What are the two scales made from?"
+      ],
+      "explanation": "Both scales give a number to each job code. They differ in what the number is made from.",
+      "review": "explainer#summary",
+      "claims": [
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "On a way from 0 to 100, social workers stand at 80 for schooling and at 20 for pay. In a status score, schooling counts twice as much as pay. Which score do they get?",
+      "answer": 60,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "slips": [
+        {
+          "value": 50,
+          "feedback": "Here, both count the same. Schooling has to count twice."
+        },
+        {
+          "value": 40,
+          "feedback": "Here, pay counts twice. It is the other way round."
+        },
+        {
+          "value": 180,
+          "feedback": "This is the sum 2 × 80 + 20. Divide it by the three parts."
+        }
+      ],
+      "hints": [
+        "There are three parts: two of schooling and one of pay."
+      ],
+      "explanation": "(2 × 80 + 20) ÷ 3 = 60.",
+      "review": "explainer#recipe",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "A prestige scale has a mean of 42 and a standard deviation of 12 points in a survey. Musicians have 45 points on it. How many standard deviations above the mean is this? Give two decimals.",
+      "answer": 0.25,
+      "tolerance": 0.01,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 3,
+          "feedback": "This is the distance in points. Divide it by the standard deviation."
+        },
+        {
+          "value": 3.75,
+          "feedback": "You divided the score itself. Subtract the mean first."
+        },
+        {
+          "value": 4,
+          "feedback": "You divided the other way round."
+        }
+      ],
+      "hints": [
+        "First the distance from the mean, then its size in standard deviations."
+      ],
+      "explanation": "(45 − 42) ÷ 12 = 0.25 standard deviations.",
+      "review": "explainer#use",
+      "claims": [
+        "C11"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "With income in the model, a gradient of poor health by ISEI disappears. What may a report conclude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Occupational status plays no role for health.",
+          "correct": false,
+          "feedback": "The first model still shows the gradient, and income is part of the score."
+        },
+        {
+          "id": "b",
+          "text": "Among people with equal income, no gradient by ISEI is visible.",
+          "correct": true,
+          "feedback": "Yes. This is what the model compares, and no more."
+        },
+        {
+          "id": "c",
+          "text": "Income is the cause of the gradient by occupational status in this population.",
+          "correct": false,
+          "feedback": "The model describes. It does not show a cause."
+        },
+        {
+          "id": "d",
+          "text": "ISEI should not have been used in this study.",
+          "correct": false,
+          "feedback": "It was a fair choice for the first question. The second model asks another one."
+        }
+      ],
+      "hints": [
+        "Whom does the second model compare?"
+      ],
+      "explanation": "Each model answers one question. A report should print both and say which one describes the inequality.",
+      "review": "explainer#inside",
+      "claims": [
+        "C5",
+        "C15"
+      ]
+    }
+  ]
+}

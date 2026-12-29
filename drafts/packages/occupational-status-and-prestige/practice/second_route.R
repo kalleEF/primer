@@ -1,0 +1,66 @@
+# A second way to the results of the tasks: the equations of the regression, solved with matrices,
+# and intervals from the residuals of whole households in place of new samples.
+library(data.table)
+people <- fread("data/people.csv")
+scales <- fread("data/scales.csv")
+
+# ---- 1. Scores, put on a scale of standard deviations -------------------------------------------
+# match() finds the row of each job in the list
+row <- match(people$job, scales$job)
+w <- people$weight / sum(people$weight)
+in_sd <- function(x) {
+  # Weighted mean, and the average of the squares minus the square of the average
+  m <- sum(w * x)
+  (x - m) / sqrt(sum(w * x^2) - m^2)
+}
+isei_z <- in_sd(scales$isei[row])
+siops_z <- in_sd(scales$siops[row])
+whole_z <- in_sd(scales$isei_whole[row])
+
+# ---- 2. Weighted regression with matrices -------------------------------------------------------
+# Columns: level, score, sex, age, and more if needed
+columns <- function(score, more = NULL) {
+  cbind(1, score, people$sex == "male", people$age, more)
+}
+
+# Solves the normal equations for the chosen rows. Returns the coefficients and, for each row,
+# its pull on the coefficient of the score.
+fit <- function(x, rows = rep(TRUE, nrow(people))) {
+  x <- x[rows, ]
+  y <- 100 * people$dissatisfied[rows]
+  inverse <- solve(crossprod(x * w[rows], x))
+
+  # Coefficients, and what is left of the outcome
+  b <- inverse %*% crossprod(x * w[rows], y)
+  left <- as.vector(y - x %*% b)
+  list(slope = b[2], pull = as.vector((x %*% inverse)[, 2]) * w[rows] * left)
+}
+
+# ---- 3. The tasks -------------------------------------------------------------------------------
+whole <- fit(columns(whole_z))$slope
+
+# Three columns for four levels of education
+levels <- sapply(c("vocational", "secondary", "tertiary"), function(l) people$education == l)
+education <- fit(columns(isei_z, levels))$slope
+average <- function(level) weighted.mean(isei_z[people$education == level],
+  w[people$education == level])
+distance <- average("tertiary") - average("primary")
+
+# Without farmers: both gradients. The error of the difference comes from the difference of the
+# two pulls, added up within households, because people of one household are drawn together.
+rows <- !people$job %in% 611:613
+a <- fit(columns(isei_z), rows)
+b <- fit(columns(siops_z), rows)
+by_household <- tapply(a$pull - b$pull, people$household[rows], sum)
+error <- sqrt(sum(by_household^2))
+limits <- a$slope - b$slope + c(-1.96, 1.96) * error
+
+# All values in one table, with the names of the tasks and of their checks
+results <- data.table(
+  task = c("second-list", "education", "education", rep("no-farmers", 4)),
+  check = c("Gradient with the other list", "Distance between primary and tertiary education",
+    "Gradient among people with the same education", "Gradient along the status score",
+    "Gradient along prestige", "Lower limit of the difference", "Upper limit of the difference"),
+  value = c(whole, distance, education, a$slope, b$slope, limits)
+)
+results

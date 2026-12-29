@@ -1,0 +1,78 @@
+{
+  "files": [
+    {
+      "file": "data/people.csv",
+      "title": "Social Diagnosis, Poland 2015, people aged 25 to 64 with their present or last job",
+      "source": "S8",
+      "licence": "Its makers call the database public and free of charge. No written licence was found. Source: Council for Social Monitoring (2015), Social Diagnosis: integrated database, www.diagnoza.com, copied from the R package Diagnoza on 29 December 2026, a selection of rows and columns.",
+      "retrieved": "2026-12-29",
+      "rows": 13762,
+      "preparation": "Taken from the integrated database of the Social Diagnosis as it stands in the R package Diagnoza (github.com/pbiecek/Diagnoza). Rows: people aged 25 to 64 with a weight in the round of 2015 (14,427). Left out: 592 without a code for the present or last job, 56 without an answer on satisfaction with health, 17 without a level of education. The codes are those of the Polish version of ISCO-08. People with codes that exist only there (227, 228, 229, 244, 743 and 939) got the group with two digits. dissatisfied is 1 for the answers 5 and 6 on satisfaction with one's own health (hp63_04, from 1, very satisfied, to 6, very dissatisfied). education has the four levels of the database (eduk4_2015). The households have new numbers.",
+      "variables": [
+        {
+          "name": "household",
+          "description": "Number of the household, the same for all its members"
+        },
+        {
+          "name": "sex",
+          "description": "female or male"
+        },
+        {
+          "name": "age",
+          "description": "Age in years"
+        },
+        {
+          "name": "education",
+          "description": "primary (or less), vocational, secondary, tertiary"
+        },
+        {
+          "name": "job",
+          "description": "Occupation, ISCO-08 with three digits; for people without work the last one"
+        },
+        {
+          "name": "works",
+          "description": "1 has work, 0 has no work"
+        },
+        {
+          "name": "dissatisfied",
+          "description": "1 dissatisfied with one's own health, 0 not"
+        },
+        {
+          "name": "weight",
+          "description": "Weight of the person for the population of Poland, rounded to three decimals"
+        }
+      ]
+    },
+    {
+      "file": "data/scales.csv",
+      "title": "ISEI-08 and SIOPS-08 for ISCO-08 with three digits",
+      "source": "S7",
+      "licence": "MIT licence, copyright 2019 Ben Jann. Copied from the code lists isco08-iseisps, isco08-isei and isco08-siops of the Stata module iscogen, which go back to files by Harry Ganzeboom. Names of the occupations: R package DIGCLASS.",
+      "retrieved": "2026-12-30",
+      "rows": 183,
+      "preparation": "The rows of the three code lists whose code with four digits ends in 0, shortened to three digits and joined by the code. The names come from the R package DIGCLASS (github.com/cimentadaj/DIGCLASS), file labels/isco08.csv.",
+      "variables": [
+        {
+          "name": "job",
+          "description": "ISCO-08 with three digits; a zero in the third place stands for a group with two digits"
+        },
+        {
+          "name": "occupation",
+          "description": "Name of the occupation"
+        },
+        {
+          "name": "isei",
+          "description": "ISEI-08, list with decimals"
+        },
+        {
+          "name": "isei_whole",
+          "description": "ISEI-08, list with whole numbers"
+        },
+        {
+          "name": "siops",
+          "description": "SIOPS-08, prestige"
+        }
+      ]
+    }
+  ]
+}

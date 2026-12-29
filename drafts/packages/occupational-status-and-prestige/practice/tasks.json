@@ -1,0 +1,196 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "second-list",
+      "title": "The other list",
+      "goal": "G2",
+      "hints": [
+        "Which column of scales holds the other list, and which function brings scores to standard deviations?",
+        "The first blank is a lookup like the ones for isei and siops. The formula is the one of the first gradient with another score.",
+        "In a lookup, i. stands before the name of the column in scales. standardise() needs the scores and the weights."
+      ],
+      "checks": [
+        {
+          "label": "Gradient with the other list",
+          "value": "gradient_whole",
+          "needs": "a number `gradient_whole` in percentage points",
+          "expected": -1.7823431,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -1.8277108,
+              "feedback": "This is the gradient with the first list. Use whole_z."
+            },
+            {
+              "value": -0.10828194,
+              "feedback": "This is the gradient per point. Standardise the scores first."
+            },
+            {
+              "value": -2.5638683,
+              "feedback": "Sex and age are missing in the model."
+            },
+            {
+              "value": -1.5388827,
+              "feedback": "The weights are missing in the model."
+            }
+          ]
+        }
+      ],
+      "explanation": "The gradient is −1.78 points per standard deviation, close to the −1.83 points of the first list. For this question, the choice of the list hardly changes the result. It can do so for others: in a study on nurses, 15 points lie between the two lists. A report names the list, so that others can repeat the analysis.",
+      "claims": [
+        "C10"
+      ]
+    },
+    {
+      "chunk": "education",
+      "title": "People with the same education",
+      "goal": "G4",
+      "hints": [
+        "What is the average score of a level, and which additional variable does the second model need?",
+        "The first blank is a weighted mean of isei_z. The formula gets education as one more variable. R makes a column for each level but one.",
+        "Write the outcome on the left of ~ and the four variables on the right, with + between them, and isei_z first."
+      ],
+      "checks": [
+        {
+          "label": "Distance between primary and tertiary education",
+          "value": "distance",
+          "needs": "a number `distance` in standard deviations",
+          "expected": 1.8060002,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -1.8060002,
+              "feedback": "The sign is turned round: tertiary minus primary."
+            },
+            {
+              "value": 38.519621,
+              "feedback": "These are points of ISEI. Use isei_z."
+            },
+            {
+              "value": 1.804955,
+              "feedback": "The weights are missing."
+            }
+          ]
+        },
+        {
+          "label": "Gradient among people with the same education",
+          "value": "with_education",
+          "needs": "a number `with_education` in percentage points",
+          "expected": -0.8540679,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": -1.8277108,
+              "feedback": "This model does not contain education yet."
+            },
+            {
+              "value": -0.980958,
+              "feedback": "This is the gradient along prestige. Use isei_z."
+            },
+            {
+              "value": -0.0085407,
+              "feedback": "This is a share. Give percentage points."
+            }
+          ]
+        }
+      ],
+      "explanation": "Primary and tertiary education lie 1.8 standard deviations apart on the status score, and half of all variation in the score lies between the four levels. No wonder: schooling is one of its two ingredients. With education in the model, the gradient falls from −1.8 to −0.9 points. This number compares people with the same education in occupations of different status. For the size of the inequality along the occupations, −1.8 is the answer. Neither number says that education or occupation makes people healthy.",
+      "claims": [
+        "C5",
+        "C15"
+      ]
+    },
+    {
+      "chunk": "no-farmers",
+      "title": "Without the farmers",
+      "goal": "G3",
+      "hints": [
+        "Which rows stay, and which function gives both gradients and their difference?",
+        "Make a table without the codes 611 to 613 and give it to gradients(). For the interval, repeat the step with new samples of households, with the households of the new table.",
+        "setkey() has to be used on the new table as well. The limits come from the row difference of the draws, with quantile() and the two probabilities 0.025 and 0.975."
+      ],
+      "checks": [
+        {
+          "label": "Gradient along the status score",
+          "value": "gradient_isei",
+          "needs": "a number `gradient_isei` in percentage points",
+          "expected": -2.024763,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": -1.8277108,
+              "feedback": "This is the gradient with the farmers."
+            },
+            {
+              "value": 4.2857411,
+              "feedback": "These are the farmers alone. Leave them out."
+            },
+            {
+              "value": -2.0071856,
+              "feedback": "You standardised again. Keep isei_z as it is, so that the unit stays the same."
+            }
+          ]
+        },
+        {
+          "label": "Gradient along prestige",
+          "value": "gradient_siops",
+          "needs": "a number `gradient_siops` in percentage points",
+          "expected": -1.8833538,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": -1.858801,
+              "feedback": "This is the gradient with the farmers."
+            },
+            {
+              "value": -1.9747719,
+              "feedback": "You standardised again. Keep siops_z as it is, so that the unit stays the same."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit of the difference",
+          "value": "limits[[1]]",
+          "needs": "two numbers in `limits`, the lower one first",
+          "expected": -0.436,
+          "tolerance": 0.095,
+          "slips": [
+            {
+              "value": -2.63,
+              "feedback": "This is a limit of the gradient along the status score. Take the row difference."
+            },
+            {
+              "value": -0.155,
+              "feedback": "Prestige minus status score. The question asks for the status score minus prestige."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the difference",
+          "value": "limits[[2]]",
+          "needs": "two numbers in `limits`, the lower one first",
+          "expected": 0.155,
+          "tolerance": 0.1,
+          "slips": [
+            {
+              "value": -1.39,
+              "feedback": "This is a limit of the gradient along the status score. Take the row difference."
+            },
+            {
+              "value": 0.436,
+              "feedback": "Prestige minus status score. The question asks for the status score minus prestige."
+            }
+          ]
+        }
+      ],
+      "explanation": "Without the farmers, the gradient along the status score is steeper, −2.0 in place of −1.8 points. The one along prestige stays at −1.9. The reason lies in their place: farmers stand near the bottom of the status score. Of the farmers, 12 per cent are dissatisfied with their health, and of the other people there 15 per cent. The difference between both gradients is now −0.14 points, with an interval from about −0.4 to 0.2, so chance could still explain it. A report could say: \"Along both scales, dissatisfaction with health was about 2 points less frequent per standard deviation. The results differed little, with and without farmers.\"",
+      "claims": [
+        "C26",
+        "C27"
+      ]
+    }
+  ]
+}

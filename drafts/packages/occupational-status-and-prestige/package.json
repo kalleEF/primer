@@ -1,0 +1,123 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "occupational-status-and-prestige",
+  "version": "1.0.0",
+  "title": "Occupational status and prestige",
+  "subtitle": "How an occupation gets a number, what two well-known scales measure, and whether the choice changes a health gradient",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-30",
+  "learner": {
+    "note": "Knows how jobs are sorted into classes. Has met ISEI or a prestige score in articles or in an index and wants to know what the number says and how to use it."
+  },
+  "minutes": {
+    "explainer": 32,
+    "toy": 18,
+    "case": 14,
+    "quiz": 28,
+    "practice": 45
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Say what a prestige scale and a status score measure, and choose the one that fits a question."
+    },
+    {
+      "id": "G2",
+      "text": "Make a simple status score by hand, and say what the choice of its ingredients and of a list changes."
+    },
+    {
+      "id": "G3",
+      "text": "Describe health along a scale per standard deviation, compare two scales with an interval, and find the occupations on which they disagree."
+    },
+    {
+      "id": "G4",
+      "text": "Judge studies that adjust a gradient by status or prestige for education, income or class."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Percentage point",
+      "explanation": "The unit of a difference between two percentages. From 20 to 30 per cent is 10 percentage points."
+    },
+    {
+      "term": "Standard deviation",
+      "explanation": "The typical distance of single values from their mean. In many distributions, about two thirds of the values lie within one standard deviation of the mean."
+    },
+    {
+      "term": "Regression coefficient",
+      "explanation": "How much the outcome changes on average if a variable is one unit higher and the other variables in the model stay the same."
+    },
+    {
+      "term": "95 per cent interval",
+      "explanation": "A range that shows how much an estimate from a sample can differ by chance. Narrow means precise."
+    },
+    {
+      "term": "Correlation",
+      "explanation": "How closely two numbers go together, from −1 over 0 (no straight link) to 1."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains the other functions in short."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Prestige from ratings, a status score from schooling and income",
+      "A simple status score by hand",
+      "Gradients per point and per standard deviation",
+      "Occupations on which the scales disagree",
+      "Adjusting a status score for its own ingredients"
+    ],
+    "excludes": [
+      {
+        "topic": "Classes of occupations",
+        "reason": "They are groups without an order and have a primer of their own."
+      },
+      {
+        "topic": "One index from education, income and occupation of a person",
+        "reason": "This joins several measures in one number, which is the topic of the primer on indices of socioeconomic status."
+      },
+      {
+        "topic": "The place that people give themselves in society",
+        "reason": "Subjective social status is asked from the person and has a primer of its own."
+      },
+      {
+        "topic": "Whether respect or status changes health",
+        "reason": "This is a causal question. It needs a design for it, and this primer describes."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Indices of socioeconomic status",
+      "why": "Joins the status of the occupation with education and income, and asks what one number can still say.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Subjective social status",
+      "why": "Asks people themselves where they stand, in place of rating their occupation.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Occupational class",
+      "why": "Sorts the same job codes into groups by employment relations.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Stress at work",
+      "why": "Looks at what differs between jobs from day to day.",
+      "relation": "background"
+    }
+  ],
+  "open_points": [
+    "The review by Connelly and colleagues and the page of the BIBB on ISEI were read through a tool that returns paraphrases. The handbook chapter on cancer and the working paper on the occupational earning potential were read in the same way. The documentation of PISA was seen for one variable only.",
+    "The original article on ISEI (1992) was not available in full. Only its abstract was read, and no statement rests on it. The working paper on the occupational earning potential says that ISEI-08 rests on the income of households. This was not checked in the documentation of ISEI-08.",
+    "Two lists of ISEI-08 are in use. The help of the module iscogen says that it is unclear which one is to be preferred. The primer uses the one with decimals, because PISA uses it.",
+    "The explanation why two analyses of the Swedish study contradict each other for women is a reading by the author of the primer. The article does not discuss it.",
+    "The codes of the practice are those of the Polish version of ISCO-08. For people without work, it is the last job. 592 people without a known job were left out.",
+    "The file of the practice does not tell how the households were drawn, so its intervals treat them as a simple random sample.",
+    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them."
+  ]
+}
