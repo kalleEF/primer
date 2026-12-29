@@ -26,6 +26,8 @@ ends_of <- function(d) {
   x <- d$place - mean_w(d$place, d$weight)
   -100 * mean_w(x * d$smokes, d$weight) / mean_w(x^2, d$weight)
 }
+
+# Lowest minus highest level
 certificates_of <- function(d) {
   100 * (mean_w(d$smokes[d$level == 1], d$weight[d$level == 1]) -
     mean_w(d$smokes[d$level == 4], d$weight[d$level == 4]))
