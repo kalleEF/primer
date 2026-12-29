@@ -1,0 +1,82 @@
+{
+  "files": [
+    {
+      "file": "data/jobs.csv",
+      "title": "Social Diagnosis, Poland 2015, people aged 25 to 64 with their present or last job",
+      "source": "S10",
+      "licence": "Its makers call the database public and free of charge. No written licence was found. Source: Council for Social Monitoring (2015), Social Diagnosis: integrated database, www.diagnoza.com, copied from the R package Diagnoza on 29 December 2026, a selection of rows and columns.",
+      "retrieved": "2026-12-29",
+      "rows": 13489,
+      "preparation": "Taken from the integrated database of the Social Diagnosis as it stands in the R package Diagnoza (github.com/pbiecek/Diagnoza). Rows: people aged 25 to 64 with a weight in the round of 2015 (14,427). Left out: 592 without a code for the present or last job, 56 without an answer on satisfaction with health, 198 at work without a statement on the kind of work, 92 employees without a usable answer on leading others. The codes are those of the Polish version of ISCO-08. 107 people with codes that exist only there (227, 228, 229, 244, 743 and 939) got the group with two digits. kind is \"own business\" for entrepreneurs, self-employed people, farmers and family members who help. leads is the number of people under somebody (hp120). For 31 of 213 entrepreneurs with staff, the number was missing or 0, and the author set it to 1. dissatisfied is 1 for the answers 5 and 6 on satisfaction with one's own health (hp63_04, from 1, very satisfied, to 6, very dissatisfied). The households have new numbers.",
+      "variables": [
+        {
+          "name": "household",
+          "description": "Number of the household, the same for all its members"
+        },
+        {
+          "name": "sex",
+          "description": "female or male"
+        },
+        {
+          "name": "age",
+          "description": "Age in years"
+        },
+        {
+          "name": "kind",
+          "description": "employee, own business, or none (without work)"
+        },
+        {
+          "name": "job",
+          "description": "Occupation, ISCO-08 with three digits; for people without work the last one"
+        },
+        {
+          "name": "leads",
+          "description": "Number of people whom somebody leads or employs, empty for people without work"
+        },
+        {
+          "name": "dissatisfied",
+          "description": "1 dissatisfied with one's own health, 0 not"
+        },
+        {
+          "name": "weight",
+          "description": "Weight of the person for the population of Poland, rounded to three decimals"
+        }
+      ]
+    },
+    {
+      "file": "data/key.csv",
+      "title": "Key from ISCO-08 (three digits) to the classes of ESeC",
+      "source": "S8",
+      "licence": "MIT licence, copyright 2019 Ben Jann. Copied from the code list isco08-esec of the Stata module iscogen, which was made from the table esec_08_3_digit_public.xlsx by Eric Harrison.",
+      "retrieved": "2026-12-30",
+      "rows": 179,
+      "preparation": "The rows of the code list, with names for the columns. For the codes 960 to 962, the module took over the classes of 950 to 952. The key was compared with the one in the R package DIGCLASS: 176 rows agree, and the three just named are missing there.",
+      "variables": [
+        {
+          "name": "job",
+          "description": "ISCO-08 with three digits; a zero in the third place stands for a group with two digits"
+        },
+        {
+          "name": "employee",
+          "description": "Class of an employee who does not supervise others"
+        },
+        {
+          "name": "supervisor",
+          "description": "Class of an employee who supervises others"
+        },
+        {
+          "name": "alone",
+          "description": "Class of a self-employed person without employees"
+        },
+        {
+          "name": "small_firm",
+          "description": "Class of an employer with 1 to 9 employees"
+        },
+        {
+          "name": "large_firm",
+          "description": "Class of an employer with 10 or more employees"
+        }
+      ]
+    }
+  ]
+}

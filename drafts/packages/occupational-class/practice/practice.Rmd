@@ -1,0 +1,343 @@
+---
+title: "Occupational class in practice"
+output: html_document
+---
+
+Does health differ between occupational classes in Poland, and what happens to the gap if people without work are counted as well? You will turn job codes into classes with a key, see whom a missing question moves, and compare health in two ways of counting. The practice takes about 50 minutes. A good place for a break is before "People without work".
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can derive a class from a job code and a position.
+:::
+
+1. [Find out the position of each person: employee, supervisor, self-employed or employer, and the size of the firm.](primer:occupational-class#pieces)
+2. Look up the class in a key, by the code of the job and the position.
+3. [Give people without work the class of their last job.]{.C15}
+4. Compare each class with one that you name.
+
+## The data {#data}
+
+[The Social Diagnosis asked people in Poland about their life and work, for the last time in 2015.]{.C31} The file `jobs.csv` holds 13,489 people aged 25 to 64. Another 592 had no known job, and 346 did not answer a question that is needed here. All of them were left out.
+
+- `job`: the occupation as a code of ISCO-08 with three digits. For people without work, it is the last job.
+- `kind`: employee, own business (also for family members who help there), or none for people without work.
+- `leads`: how many people somebody leads at work. For an own business, this is the number of employees. Empty for people without work.
+- `dissatisfied`: 1 for people who are dissatisfied with their health, 0 for others.
+- `household`, `sex`, `age`, and `weight`, which makes the sample resemble the population.
+
+The file `key.csv` is the key of ESeC: one row for each code and one column for each position.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# Show three digits. The calculations keep full precision.
+options(digits = 3)
+jobs <- fread("data/jobs.csv")
+key <- fread("data/key.csv")
+jobs
+
+# The key for carpenters, bricklayers and others who build houses
+key[job == 711]
+```
+
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby`, `:=`, `fcase()`, `melt()` and a join with `on` do.
+:::
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `.N` counts rows.
+- `:=` adds or changes a column. `fcase()` checks conditions one after the other and gives the value behind the first one that is true.
+- `melt()` turns columns into rows. Afterwards, the key has one row for each code and position.
+- `jobs[key_long, class := i.class, on = c("job", "position")]` looks up each pair of code and position in the table `key_long` and writes its class into `jobs`.
+
+## From job to class {#class}
+
+First the position. [As a rule of thumb, somebody who leads at least three people counts as a supervisor.]{.C32}
+
+```{r class}
+# Conditions from top to bottom: an own business comes first, then employees
+jobs[, position := fcase(
+  kind == "own business" & leads >= 10, "large_firm",
+  kind == "own business" & leads >= 1, "small_firm",
+  kind == "own business", "alone",
+  kind == "employee" & leads >= 3, "supervisor",
+  kind == "employee", "employee"
+)]
+
+# The key with one row for each code and position, and the class of each person
+key_long <- melt(key, id.vars = "job", variable.name = "position", value.name = "class",
+  variable.factor = FALSE)
+jobs[key_long, class := i.class, on = c("job", "position")]
+
+# People at work, and their classes
+at_work <- jobs[kind != "none"]
+at_work[, .(people = .N, per_cent = 100 * sum(weight) / at_work[, sum(weight)]), keyby = class]
+```
+
+A third of the people at work are managers and professionals (classes 1 and 2). Class 5, small farms, holds 11 per cent.
+
+## What does a missing question change? {#missing}
+
+Many surveys do not ask everything. We leave out one question after the other and count who keeps the same class.
+
+```{r shorter}
+# Without the question on leading others, supervisors look like other employees
+at_work[, short := fifelse(position == "supervisor", "employee", position)]
+at_work[key_long, class_short := i.class, on = c("job", short = "position")]
+
+# With the job code alone, everybody looks like an employee
+at_work[key, class_job := i.employee, on = "job"]
+
+# Per cent of the people who keep their class
+at_work[, .(without_leading = 100 * weighted.mean(class == class_short, weight),
+  job_alone = 100 * weighted.mean(class == class_job, weight))]
+
+# Who changes the class if the job code stands alone? The larger groups only
+at_work[class != class_job, .(people = .N), keyby = .(class, class_job)][people > 50]
+```
+
+Without the question on leading others, 98 per cent keep their class. With the job code alone, it is 82 per cent. The largest group that moves are 1,340 farmers. The key takes them for employed skilled workers (class 8), because the code does not say that the farm is their own.
+
+::: check
+The makers of ESeC found 88 per cent without the question on supervision. Why could it be 98 per cent here?
++++
+Only 8 per cent of the people at work lead three or more others, and most of them would be in class 1 or 2 anyway: a head of department is a manager by the job code. The question only matters for people who supervise in sales, services and manual work. Its wording plays a role as well. Here, people were asked for a managing function, which a foreman may answer with no.
+:::
+
+## Health among people at work {#health}
+
+```{r at-work, fig.alt="Nine bars, one for each class. The share of people dissatisfied with their health lies between 4.5 and 7.7 per cent in eight classes and at 11.2 per cent in class 6."}
+# Per cent of people who are dissatisfied with their health, in each class
+by_class <- at_work[, .(people = .N,
+  dissatisfied = 100 * weighted.mean(dissatisfied, weight)), keyby = class]
+by_class
+
+# Bars without a line through them, because the classes have no order
+barplot(by_class$dissatisfied, names.arg = by_class$class, ylim = c(0, 12),
+  xlab = "Class", ylab = "Dissatisfied with health, per cent", col = "#8898e0")
+```
+
+Look at skilled workers (class 8). With 5.5 per cent, they seem to be as satisfied as office clerks (class 3) and close to managers (class 1, 5.1 per cent). Is hard manual work so easy on health? Class 6 stands out with 11 per cent, but it holds 165 people only, so chance can play a large role.
+
+## People without work {#without}
+
+So far, 3,899 people without work were missing. For them, the file knows the last job, but neither the position nor how many people they led. So everybody now gets the class by the same short rule: the class of an employee with this code, and class 5 for the codes of farmers (611 to 613).
+
+```{r last-job}
+# The short rule for everybody, so that both ways of counting use the same classes
+jobs[key, simple := i.employee, on = "job"]
+jobs[job %in% 611:613, simple := 5L]
+
+# Four groups. Farmers stand on their own.
+jobs[, group := fcase(simple %in% 1:2, "managers", simple %in% c(3, 4, 6), "intermediate",
+  simple == 5, "farmers", simple %in% 7:9, "workers")]
+
+# Per cent dissatisfied with their health: among people at work, and among everybody
+health <- jobs[, .(
+  at_work = 100 * weighted.mean(dissatisfied[kind != "none"], weight[kind != "none"]),
+  everybody = 100 * weighted.mean(dissatisfied, weight)
+), keyby = group]
+health
+
+# The gap between workers and managers, once by hand for people at work
+health[group == "workers", at_work] - health[group == "managers", at_work]
+```
+
+Among people at work, the gap between workers and managers is 1.8 percentage points. Before you read on, calculate the second gap from the table.
+
+::: check
+How large is the gap among everybody, and what lies behind the change?
++++
+11.9 − 6.4 = 5.5 points, three times the gap among people at work. The share among managers rises from 4.9 to 6.4 per cent, and among workers from 6.7 to 11.9. So many workers who are dissatisfied with their health were hidden among the people without work. The next step shows them.
+:::
+
+```{r who-works}
+# Per cent of the people who have work, by group and by health (dissatisfied: 1 = yes, 0 = no)
+jobs[, .(works = 100 * weighted.mean(kind != "none", weight)), keyby = .(group, dissatisfied)]
+```
+
+Of the workers who are dissatisfied with their health, 38 per cent have work. Of the managers with the same answer, it is 66 per cent.
+
+::: check
+Does this prove that poor health drives workers out of their jobs?
++++
+No. The table shows both facts at one point in time. Poor health can make people leave, and losing a job can wear on health. Age plays a role as well, since half of the people without work are over 55. For the question of this practice, the order does not matter: whoever counts only people at work misses these workers.
+:::
+
+## How sure are the gaps? {#intervals}
+
+Both gaps come from the same sample, and we want to know how much they differ. So each new sample has to give both gaps and their difference. The survey drew whole households, and the bootstrap does the same.
+
+```{r intervals}
+# Both gaps between workers and managers, and their difference, for one table of people
+gaps <- function(people) {
+  share <- function(d, name) d[group == name, 100 * weighted.mean(dissatisfied, weight)]
+  working <- people[kind != "none"]
+  at_work <- share(working, "workers") - share(working, "managers")
+  everybody <- share(people, "workers") - share(people, "managers")
+  c(at_work = at_work, everybody = everybody, difference = everybody - at_work)
+}
+gaps(jobs)
+
+# 200 new samples: draw households with repetition, and take all their people. A household that is
+# drawn twice comes in twice, which data.table only does with allow.cartesian = TRUE.
+households <- unique(jobs$household)
+setkey(jobs, household)
+set.seed(1)
+draws <- replicate(200,
+  gaps(jobs[.(sample(households, replace = TRUE)), allow.cartesian = TRUE]))
+
+# Limits of the middle 95 per cent for each row
+t(apply(draws, 1, quantile, probs = c(0.025, 0.975)))
+```
+
+The gap among people at work has an interval from about 0.4 to 3.1 points, the one among everybody from 4.3 to 7.0. The difference of 3.7 points lies between about 2.8 and 4.8, clearly above zero. The file does not tell how the households were drawn, so the intervals treat them as a simple random sample.
+
+## Tasks {#tasks}
+
+Public files often give the job with two digits only. Suppose that this were the case here. The key holds rows for groups with two digits as well, such as 710 for all building workers. How many people would keep their class?
+
+```{r two-digits, exercise=TRUE, eval=FALSE}
+# People at work without the armed forces, whose codes begin with 0
+civil <- at_work[job >= 100]
+
+# Two digits and a zero: 711 becomes 710. %/% divides and drops the rest.
+civil[, job_2 := job %/% 10 * 10]
+
+# Look up the class for the shorter code and the position
+civil[____, class_2 := i.class, on = c(job_2 = "job", "position")]
+
+# Per cent of the people whose class stays the same
+same_class <- 100 * civil[, weighted.mean(____, weight)]
+same_class
+```
+
+Now join the nine classes to three: managers and professionals (1 and 2), intermediate (3 to 6) and working class (7 to 9). Compare health in the working class with the first group, among people at work and with the full key.
+
+```{r three-classes, exercise=TRUE, eval=FALSE}
+# Three classes from nine
+at_work[, joined := fcase(____)]
+
+# Per cent dissatisfied with their health in each of them
+shares <- at_work[, .(dissatisfied = 100 * weighted.mean(dissatisfied, weight)), keyby = joined]
+shares
+
+# Working class minus managers and professionals, in percentage points
+gap_three <- NULL
+____
+```
+
+Now without a template. Does the way of counting change the picture for men as much as for women? Calculate by how many points the gap between workers and managers grows if people without work are counted, once for men (`men_grows`) and once for women (`women_grows`). Then find the interval of the difference between the two numbers, men minus women, and store both limits in `limits`. The function `gaps()` helps.
+
+Write two sentences for a report before you open the explanation. Fifteen minutes are normal for this task.
+
+```{r men-women, exercise=TRUE, eval=FALSE}
+# How much the gap grows for men and for women, and the limits of the difference between them
+men_grows <- NULL
+women_grows <- NULL
+limits <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script turns job codes into classes of ESeC and compares an outcome between them. As delivered, it repeats the analysis of this practice.
+
+- Your job codes have to be ISCO-08 with three digits. Four digits become three with `job %/% 10`. Codes of ISCO-88 need another key.
+- The script needs to know who has a business of their own and how many people somebody leads or employs. If you do not know who leads others, write 0 there and mention it in the report.
+- People without work get the class of their last job, as if they had been employees, and farmers class 5. Without a last job, they are listed as missing.
+- Classes have no order. The table compares the working class and the intermediate class with managers and professionals.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+my_file <- "data/jobs.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Names of your columns. Without weights or clusters: NULL
+my_job <- "job"
+my_kind <- "kind"
+my_leads <- "leads"
+my_outcome <- "dissatisfied"
+my_weight <- "weight"
+my_cluster <- "household"
+
+# The words in the column my_kind: own business, and without work. All others are employees.
+my_business <- "own business"
+my_none <- "none"
+
+# Number of new samples for the intervals. For a paper: 500 or more
+my_draws <- 200
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+used <- c(my_job, my_kind, my_leads, my_outcome, my_weight, my_cluster)
+stopifnot("A name is no column of the table" = all(used %in% names(own)))
+
+# The key from ISCO-08 with three digits to the classes of ESeC
+key <- fread("data/key.csv")
+
+# A small table with fixed names
+base <- data.table(job = as.integer(own[[my_job]]), kind = own[[my_kind]],
+  leads = own[[my_leads]], y = own[[my_outcome]],
+  # Without weights or clusters, everybody counts once and stands alone
+  w = if (is.null(my_weight)) 1 else own[[my_weight]],
+  cluster = if (is.null(my_cluster)) seq_len(nrow(own)) else own[[my_cluster]])
+stopifnot("The outcome is no number" = is.numeric(base$y))
+
+# Codes that the key does not know. More than a few point to another version of ISCO.
+base[!is.na(job) & !job %in% key$job, .(people = .N), keyby = job]
+
+# Who stays out: no job code, a code without a row in the key, or no outcome
+base[, .(people = .N, no_job = sum(is.na(job)), not_in_key = sum(!is.na(job) & !job %in% key$job),
+  no_outcome = sum(is.na(y)))]
+base <- base[job %in% key$job & !is.na(y)]
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# Position and class with all information, for people at work
+base[, position := fcase(
+  kind == my_none, NA_character_,
+  kind == my_business & leads >= 10, "large_firm",
+  kind == my_business & leads >= 1, "small_firm",
+  kind == my_business, "alone",
+  leads >= 3, "supervisor",
+  default = "employee"
+)]
+
+# One row for each code and position, and the class of each person at work
+key_long <- melt(key, id.vars = "job", variable.name = "position", value.name = "class",
+  variable.factor = FALSE)
+base[key_long, class := i.class, on = c("job", "position")]
+base[!is.na(position), .(people = .N, outcome = weighted.mean(y, w)), keyby = class]
+
+# Three classes for everybody by the short rule: like an employee, and farmers in class 5
+base[key, simple := i.employee, on = "job"]
+base[job %in% 611:613, simple := 5L]
+base[, group := fcase(simple %in% 1:2, "salariat", simple %in% 3:6, "intermediate",
+  simple %in% 7:9, "working")]
+
+# Differences from managers and professionals (salariat), among people at work and everybody
+compare <- function(people) {
+  mean_of <- function(d, name) d[group == name, weighted.mean(y, w)]
+  minus_top <- function(d, name) mean_of(d, name) - mean_of(d, "salariat")
+  working <- people[kind != my_none]
+
+  # Working class and intermediate class, in both ways of counting
+  c(working_class_at_work = minus_top(working, "working"),
+    working_class_everybody = minus_top(people, "working"),
+    intermediate_at_work = minus_top(working, "intermediate"),
+    intermediate_everybody = minus_top(people, "intermediate"))
+}
+
+# Intervals from new samples of whole clusters
+setkey(base, cluster)
+clusters <- unique(base$cluster)
+set.seed(1)
+draws <- replicate(my_draws,
+  compare(base[.(sample(clusters, replace = TRUE)), allow.cartesian = TRUE]))
+round(cbind(estimate = compare(base), t(apply(draws, 1, quantile, c(0.025, 0.975)))), 4)
+```
+
+The report names the scheme, the version of the job code, the source of the key, how people without work were treated, and how many people had no class.

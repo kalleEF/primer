@@ -1,0 +1,112 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "occupational-class",
+  "version": "1.0.0",
+  "title": "Occupational class",
+  "subtitle": "How a job becomes a class, why the classes are no scale, and what happens to a health gap if people without work are left out",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-30",
+  "learner": {
+    "note": "Has read studies that compare health between occupational classes and wants to know how the classes are made and what they leave out. Knows percentages and simple comparisons of groups."
+  },
+  "minutes": {
+    "explainer": 33,
+    "toy": 18,
+    "case": 13,
+    "quiz": 28,
+    "practice": 50
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Derive the class of a person from the job code, the position and the size of the firm with a key, by hand and in R."
+    },
+    {
+      "id": "G2",
+      "text": "Explain what an occupational class measures, and choose comparisons that fit classes without an order."
+    },
+    {
+      "id": "G3",
+      "text": "Predict and show how a gap in health changes if people without work are left out."
+    },
+    {
+      "id": "G4",
+      "text": "Judge a study with occupational classes: its scheme, its job codes, the people who are missing, and numbers that do not fit together."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Percentage point",
+      "explanation": "The unit of a difference between two percentages. From 20 to 30 per cent is 10 percentage points."
+    },
+    {
+      "term": "Ratio and difference of two rates",
+      "explanation": "Two ways to compare groups. With 30 and 10 deaths per 1,000, the ratio is 3 and the difference 20 per 1,000."
+    },
+    {
+      "term": "Rate standardised for age",
+      "explanation": "A rate as it would be if all groups had the same ages. It makes groups of different ages comparable."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains the other functions in short."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Employment relations as the idea behind the classes",
+      "The way from a job code to a class",
+      "What a missing question changes",
+      "People without work and their last job",
+      "Classes without an order",
+      "EGP, ESeC, NS-SEC and ESeG in comparison"
+    ],
+    "excludes": [
+      {
+        "topic": "Scales of status and prestige",
+        "reason": "They give each occupation a number, and have a primer of their own."
+      },
+      {
+        "topic": "Whether work makes people ill",
+        "reason": "This needs data over time and measures of strain at work, which are topics of their own."
+      },
+      {
+        "topic": "Moves between classes",
+        "reason": "Origin, destination and the move itself cannot be told apart easily. Social mobility has a primer of its own."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Occupational status and prestige",
+      "why": "Uses the same job codes and gives each occupation a number on a scale.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Indices of socioeconomic status",
+      "why": "Joins occupation, education and income in one number, and asks what this number can still say.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Causation, selection and common causes",
+      "why": "Asks whether work shapes health, or health decides who works.",
+      "relation": "background"
+    },
+    {
+      "title": "Stress at work",
+      "why": "Looks at what differs between jobs from day to day.",
+      "relation": "background"
+    }
+  ],
+  "open_points": [
+    "The guide of ESeC, the page of the British statistical office and the paper on ESeG were read through a tool that returns paraphrases or in excerpts. The page of the International Labour Organization and the slides on the revision were seen as excerpts of a search.",
+    "The article on 14 populations prints a ratio for farmers and self-employed people in Lithuania that does not fit its own rates. The primer shows this and has not asked the authors.",
+    "The study on Finland (1999) was read as an abstract. It is used in the real-world example only.",
+    "The classes of the practice rest on the Polish version of the job codes. For people without work, the file does not tell whether they were employees, so the short rule may put former owners of small businesses into the working class.",
+    "The survey asked whether somebody holds a managing function. This is close to supervision, and foremen may have answered no.",
+    "The file of the practice does not tell how the households were drawn, so its intervals treat them as a simple random sample.",
+    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them."
+  ]
+}

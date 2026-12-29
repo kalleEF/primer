@@ -1,0 +1,637 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Mira runs a small restaurant, cooks herself and has four employees. The key says for cooks (code 512): employee 7, supervisor 6, self-employed with up to 9 employees 4, with 10 or more 1. In which class does she stand?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Class 7, because she works as a cook",
+          "correct": false,
+          "feedback": "This is the class of cooks who are employed. Mira has a business of her own."
+        },
+        {
+          "id": "b",
+          "text": "Class 6, because she leads four people",
+          "correct": false,
+          "feedback": "In the key, supervisors are employees. For a business of one's own, there are other columns."
+        },
+        {
+          "id": "c",
+          "text": "Class 4, as a small employer",
+          "correct": true,
+          "feedback": "Yes. The position decides: a business of her own with fewer than ten employees."
+        },
+        {
+          "id": "d",
+          "text": "Class 1, like every employer",
+          "correct": false,
+          "feedback": "Class 1 starts at ten employees. Smaller businesses stand in class 4."
+        }
+      ],
+      "hints": [
+        "First ask whether she is employed or has a business of her own."
+      ],
+      "explanation": "The job gives the row and the position the column. Mira has a business of her own with four employees, so the third column counts: class 4. An employed cook stands in class 7, and one who supervises others in class 6.",
+      "review": "explainer#pieces",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "A survey has 2,000 people at work, and 190 of them lead others. For 70 of these 190, the key gives the same class to supervisors and to other employees. How many per cent of all people keep their class if the question on leading others is missing?",
+      "answer": 94,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "unit": "%",
+      "slips": [
+        {
+          "value": 90.5,
+          "feedback": "This counts everybody who leads others as moved. 70 of them keep their class."
+        },
+        {
+          "value": 96.5,
+          "feedback": "You subtracted the 70 people who keep their class. The other 120 are the ones who move."
+        },
+        {
+          "value": 36.8,
+          "feedback": "This is the share among the people who lead others. The question asks for all people."
+        },
+        {
+          "value": 6,
+          "feedback": "This is the share of people who move."
+        }
+      ],
+      "hints": [
+        "How many people get another class?",
+        "190 − 70 = 120 people move."
+      ],
+      "explanation": "Only 190 − 70 = 120 people get another class. So 1,880 of 2,000 keep theirs, or 94 per cent.",
+      "review": "explainer#pieces",
+      "claims": [
+        "C10"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "What do two people in the same class of ESeC have in common?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They earn about the same",
+          "correct": false,
+          "feedback": "Income can differ a lot within a class. It is a measure of its own."
+        },
+        {
+          "id": "b",
+          "text": "They are respected equally for their jobs",
+          "correct": false,
+          "feedback": "This would be prestige, which has scales of its own."
+        },
+        {
+          "id": "c",
+          "text": "They needed the same training for their jobs",
+          "correct": false,
+          "feedback": "Training belongs to education and skill. The classes do not measure it."
+        },
+        {
+          "id": "d",
+          "text": "They work on similar terms",
+          "correct": true,
+          "feedback": "Yes. The classes sort people by their employment relation: employer, self-employed, service relationship or labour contract."
+        }
+      ],
+      "hints": [
+        "What did the first step of the classification separate?"
+      ],
+      "explanation": "The classification asks how somebody is tied to the labour market. Income, training and respect often go along with this, and each of them has a measure of its own.",
+      "review": "explainer#idea",
+      "claims": [
+        "C3",
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "A report says: \"Per step down the nine classes of ESeC, the risk of a heart attack rises by 8 per cent.\" Explain what is wrong with this sentence, and say how you would present the result.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that the classes have no common order: for example, nobody can say whether self-employed people and farmers (4 and 5) stand below class 3 and above class 6.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says that one number per step assumes equal steps between all classes.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Suggests a fitting presentation: classes as categories, each compared with a named class, with differences or ratios and their intervals.",
+          "points": 2
+        }
+      ],
+      "model_answer": "The sentence treats the numbers 1 to 9 as a scale. But the classes differ in kind. A farmer in class 5 is not one step below a shop owner in class 4, and nobody can say whether either stands above a clerk. In addition, one number per step claims that the step from 1 to 2 is as large as the one from 8 to 9. I would enter the class as a category, take class 1 as the reference, and show the ratio or difference of each other class with its interval.",
+      "hints": [
+        "Where do farmers and self-employed people stand in this order?"
+      ],
+      "explanation": "The makers of the classification themselves say that its classes are not ordered throughout. The numbers are names.",
+      "review": "explainer#order",
+      "claims": [
+        "C17",
+        "C18"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "In a town, 200 people had their last job in a factory, and 60 of them are in poor health. Of these 60, 36 have left work, and of the other 140, 14 have. How many per cent of those who are still at work are in poor health?",
+      "answer": 16,
+      "tolerance": 0.4,
+      "decimals": 0,
+      "unit": "%",
+      "slips": [
+        {
+          "value": 30,
+          "feedback": "This is the share among all 200. The question asks for those at work."
+        },
+        {
+          "value": 17.1,
+          "feedback": "You divided by the 140 people in good health. 14 of them have left, and the 24 in poor health belong to the total."
+        },
+        {
+          "value": 12,
+          "feedback": "You divided by all 200. Only 150 people are still at work."
+        },
+        {
+          "value": 40,
+          "feedback": "This is the share of people in poor health who still work."
+        }
+      ],
+      "hints": [
+        "How many people of each kind are still at work?",
+        "In poor health: 60 − 36 = 24. In good health: 140 − 14 = 126."
+      ],
+      "explanation": "At work are 24 people in poor and 126 in good health, together 150. 24 ÷ 150 = 16 per cent. Among all 200 people, it is 30 per cent.",
+      "review": "explainer#who",
+      "claims": [
+        "C14"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Two studies use the same survey. Study A counts people with a job, study B everybody by the last job. The gap in poor health between the working class and managers is 4 points in A and 11 in B. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "People in poor health have left work more often in the working class.",
+          "correct": true,
+          "feedback": "Yes. Then the working class at work looks healthier than the working class as a whole."
+        },
+        {
+          "id": "b",
+          "text": "The last job says less about a person than the present one, so B exaggerates.",
+          "correct": false,
+          "feedback": "An uncertain class usually blurs a gap. It would not nearly triple it."
+        },
+        {
+          "id": "c",
+          "text": "Study B includes older people, and everybody becomes ill with age.",
+          "correct": false,
+          "feedback": "Age raises poor health in both classes. The gap only grows if one class is hit more."
+        },
+        {
+          "id": "d",
+          "text": "The classes of both studies cannot be compared.",
+          "correct": false,
+          "feedback": "Both use the same key. They differ in the people whom they count."
+        }
+      ],
+      "hints": [
+        "Who is in B and missing in A?"
+      ],
+      "explanation": "The studies differ only in the people without work. If the gap is larger with them, poor health must be more frequent among the people without work from the working class. This is the usual pattern in European data.",
+      "review": "explainer#who",
+      "claims": [
+        "C13",
+        "C14"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A ministry reports: \"Among employed people, the gap in diabetes between manual workers and office staff has disappeared within eight years.\" In the same years, unemployment among manual workers doubled. Write to the ministry: why may the report mislead, and which analysis do you ask for?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains that manual workers with diabetes may have lost their jobs more often and are then missing in the report, so that the gap shrinks although nobody is healthier.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Asks for the gap with people without work, counted by their last job, in both years, or for the share of missing people by class and health.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Presents this as a possibility that has to be tested, and does not claim that the gap has stayed.",
+          "points": 1
+        }
+      ],
+      "model_answer": "The report covers people with a job. If manual workers with diabetes lost their work more often than healthy ones, they have disappeared from the figures, and the gap shrinks although no one has become healthier. The rising unemployment makes this possible. Please show the gap for everybody of working age, with people without work counted by their last job, in the first and in the last year. Then we can see whether health has changed or only the group of people who are counted.",
+      "hints": [
+        "Who has left the group of employed people in these eight years?"
+      ],
+      "explanation": "A trend among employed people mixes health with the question of who still has a job. Two numbers would settle the matter: the gap by the last job, and how many people have no known job.",
+      "review": "explainer#who",
+      "claims": [
+        "C14"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "An article says: \"Occupational class was derived from the job.\" Which information is missing most urgently if you want to repeat the analysis?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many people belong to each class",
+          "correct": false,
+          "feedback": "Useful for reading the table. It does not tell how the classes were made."
+        },
+        {
+          "id": "b",
+          "text": "The scheme, the version of the job code and the key",
+          "correct": true,
+          "feedback": "Yes. With another scheme or another version of the code, the same person can stand in another class."
+        },
+        {
+          "id": "c",
+          "text": "The average income in each class",
+          "correct": false,
+          "feedback": "This would describe the classes. It does not help to form them."
+        },
+        {
+          "id": "d",
+          "text": "Which of the nine classes turned out to have the best health",
+          "correct": false,
+          "feedback": "This is a result. You need the way to the classes."
+        }
+      ],
+      "hints": [
+        "What do you need to put a carpenter into the same class as the authors?"
+      ],
+      "explanation": "ISCO-88 and ISCO-08 have different codes, and the schemes differ in the information that they use. A report names the scheme, the version of the code and the source of the key, and says how people without work were treated.",
+      "review": "explainer#pieces",
+      "claims": [
+        "C7",
+        "C12"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "A public file gives the job code and no other information on work. You treat everybody as an employee. For which occupation will most people get a wrong class?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nurses",
+          "correct": false,
+          "feedback": "Most nurses are employed, so the rule fits nearly all of them."
+        },
+        {
+          "id": "b",
+          "text": "Bus drivers",
+          "correct": false,
+          "feedback": "Most bus drivers are employed. A few with a taxi or bus of their own would be wrong."
+        },
+        {
+          "id": "c",
+          "text": "Farmers",
+          "correct": true,
+          "feedback": "Yes. Most of them work on a farm of their own and belong to class 5. As employees, they would be skilled workers."
+        },
+        {
+          "id": "d",
+          "text": "Primary school teachers",
+          "correct": false,
+          "feedback": "Nearly all of them are employed."
+        }
+      ],
+      "hints": [
+        "In which of these occupations do most people have a business of their own?"
+      ],
+      "explanation": "The rule goes wrong where many people work for themselves. The short version of ESeC therefore gives each occupation the class of its most common position. For farmers, this is class 5.",
+      "review": "explainer#pieces",
+      "claims": [
+        "C9",
+        "C36"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "number",
+      "goal": "G4",
+      "prompt": "A table shows deaths per 100,000: 210 among managers, 390 among skilled workers, and 300 among farmers. The article prints ratios to managers of 1.86 for skilled workers and 1.93 for farmers. Which ratio for farmers would fit the rates? Give two decimals.",
+      "answer": 1.43,
+      "tolerance": 0.012,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.7,
+          "feedback": "You divided the other way round. Managers are the reference."
+        },
+        {
+          "value": 0.77,
+          "feedback": "You divided by the rate of skilled workers. The reference are the managers."
+        },
+        {
+          "value": 1.86,
+          "feedback": "This is the ratio of skilled workers, and it fits: 390 ÷ 210."
+        },
+        {
+          "value": 90,
+          "feedback": "This is the difference. The question asks for the ratio."
+        }
+      ],
+      "hints": [
+        "Test the ratio of skilled workers first: 390 ÷ 210 = 1.86."
+      ],
+      "explanation": "300 ÷ 210 = 1.43. The printed 1.93 does not fit, while 390 ÷ 210 = 1.86 does. A small gap between both numbers can come from the way of adjusting for age. One of this size needs a question to the authors.",
+      "review": "case#check",
+      "claims": [
+        "C26"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "You have shares of poor health in the nine classes of ESeC. Which presentation fits these classes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A slope index of inequality from class 1 to class 9",
+          "correct": false,
+          "feedback": "It needs groups with an order. Small employers and farmers have no fixed place between the others."
+        },
+        {
+          "id": "b",
+          "text": "The difference of each class from class 1",
+          "correct": true,
+          "feedback": "Yes. It compares each class with a named one and needs no order."
+        },
+        {
+          "id": "c",
+          "text": "The correlation between the class number and poor health",
+          "correct": false,
+          "feedback": "It would calculate with the numbers as if they were a scale."
+        },
+        {
+          "id": "d",
+          "text": "A line through the nine shares, with its slope",
+          "correct": false,
+          "feedback": "A line suggests steps of a scale. Bars or points without a line fit better."
+        }
+      ],
+      "hints": [
+        "Which of the four does not use the order of the numbers?"
+      ],
+      "explanation": "Without an order, only comparisons between named classes are safe. For a summary in one number, take a version without self-employed people and farmers, or a measure that needs no order.",
+      "review": "explainer#order",
+      "claims": [
+        "C17"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A study compares class differences in depression among women with a job in two countries. In country X, 80 per cent of the women aged 25 to 64 have a job, in country Y 45 per cent. The gap is larger in X. The authors write: \"Country Y has less social inequality among women.\" What do you object, and what do you ask for?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that in Y more than half of the women are missing, and that they are probably no random part: women with depression may be missing more often, above all in some classes.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Concludes that the two gaps describe differently selected groups, so that the ranking of the countries is uncertain.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Asks for the gap by the last job, or by the class of the household, and for the share of women without a known class in both countries.",
+          "points": 2
+        }
+      ],
+      "model_answer": "In Y, the study knows less than half of the women. Those with depression may have left work more often, and perhaps more so in the lower classes. Then the gap among women at work is too small, and the error is larger in Y than in X. The comparison could show the labour markets more than social inequality. I would ask for both gaps with all women, counted by their last job or by the class of their household, and for the number of women without a known class in each country.",
+      "hints": [
+        "Which women are missing in Y, and is it the same share as in X?"
+      ],
+      "explanation": "In the study on 14 populations, women were left out for this reason: for more than 30 per cent of them, the job was unknown in most countries.",
+      "review": "explainer#who",
+      "claims": [
+        "C2",
+        "C14",
+        "C16"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "The key says for electricians: employee 8, supervisor 6, self-employed with up to 9 employees 4, with 10 or more 1. Jonas is an employed electrician and shows two apprentices how to work. Supervisors have to lead at least three people. Which class does he get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6",
+          "correct": false,
+          "feedback": "He leads two people only, so he does not count as a supervisor here."
+        },
+        {
+          "id": "b",
+          "text": "4",
+          "correct": false,
+          "feedback": "This column is for a business of one's own. Jonas is employed."
+        },
+        {
+          "id": "c",
+          "text": "1",
+          "correct": false,
+          "feedback": "This is for employers with ten or more employees."
+        },
+        {
+          "id": "d",
+          "text": "8",
+          "correct": true,
+          "feedback": "Yes. With two apprentices, he stays below the limit of three and counts as an employee."
+        }
+      ],
+      "hints": [
+        "Is he an employee or a supervisor by this rule?"
+      ],
+      "explanation": "The limit of three is a rule of thumb, and a report should mention it. With a limit of one person, Jonas would stand in class 6.",
+      "review": "explainer#pieces",
+      "claims": [
+        "C7",
+        "C32"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "In ESeC, class 5 follows class 4. What does this tell you about the health of the people in both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "People in class 5 are a little less healthy.",
+          "correct": false,
+          "feedback": "The numbers carry no information on health. They are names."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because the numbers are names.",
+          "correct": true,
+          "feedback": "Yes. Class 4 holds small businesses, class 5 small farms. Their health has to be looked up in the data."
+        },
+        {
+          "id": "c",
+          "text": "The difference is as large as the one between 1 and 2.",
+          "correct": false,
+          "feedback": "Equal steps would need a scale. The classes do not form one."
+        },
+        {
+          "id": "d",
+          "text": "People in class 5 have a lower income, so their health must be worse.",
+          "correct": false,
+          "feedback": "The classes are formed by employment relations. Income and health are other questions."
+        }
+      ],
+      "hints": [
+        "Are the classes ordered by one principle?"
+      ],
+      "explanation": "The classes sort people by kinds of employment relations. Where farmers stand in health differs between countries.",
+      "review": "explainer#order",
+      "claims": [
+        "C17",
+        "C23"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A retired nurse takes part in a health survey. How does she get a class in ESeC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By her last main job",
+          "correct": true,
+          "feedback": "Yes. This holds for most people without work, also for retired people."
+        },
+        {
+          "id": "b",
+          "text": "She gets no class, because she has no job",
+          "correct": false,
+          "feedback": "Then the survey would lose many older people, and among them many who are ill."
+        },
+        {
+          "id": "c",
+          "text": "By the income of her pension",
+          "correct": false,
+          "feedback": "Income is a measure of its own and plays no role in forming the class."
+        },
+        {
+          "id": "d",
+          "text": "She belongs to the tenth class of people without work",
+          "correct": false,
+          "feedback": "This class is for people who never worked or have been unemployed for a long time."
+        }
+      ],
+      "hints": [
+        "What did she do before she retired?"
+      ],
+      "explanation": "The last main job stands for her position. In the European groups of the statistical offices (ESeG), it would be different: there, retired people form a group of their own.",
+      "review": "explainer#who",
+      "claims": [
+        "C15",
+        "C22"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "In a comparison of two countries, the class is unknown for 3 per cent of the people in country A and for 25 per cent in country B. The health gap is larger in A. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Report that inequality is larger in A",
+          "correct": false,
+          "feedback": "The difference may come from the people who are missing in B."
+        },
+        {
+          "id": "b",
+          "text": "Leave out country B, because its data are poor",
+          "correct": false,
+          "feedback": "This is too early. First find out who is missing."
+        },
+        {
+          "id": "c",
+          "text": "Look up who is missing in B",
+          "correct": true,
+          "feedback": "Yes. If people in poor health from lower classes are missing, the gap in B is too small."
+        },
+        {
+          "id": "d",
+          "text": "Compare only the class of managers",
+          "correct": false,
+          "feedback": "One class shows no gap."
+        }
+      ],
+      "hints": [
+        "When do missing people change a gap?"
+      ],
+      "explanation": "Missing people do no harm if they are a fair sample of all. In European data they usually are not: people in poor health and from manual jobs are missing more often.",
+      "review": "explainer#who",
+      "claims": [
+        "C2",
+        "C14"
+      ]
+    }
+  ]
+}
