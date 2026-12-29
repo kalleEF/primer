@@ -1,0 +1,218 @@
+<!--@ style -->
+.one { fill: none; stroke: var(--ink-soft); stroke-width: 2.4; }
+.two { fill: none; stroke: var(--mark); stroke-width: 2.4; }
+.middle { fill: none; stroke: var(--rule-strong, var(--ink-soft)); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.way { fill: none; stroke-width: 6; }
+.way.composition { stroke: var(--mark); opacity: 0.6; }
+.way.remaining { stroke: var(--ink); }
+.across { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; stroke-dasharray: 2 4; }
+.piece.composition { fill: var(--mark); opacity: 0.55; }
+.piece.remaining { fill: var(--ink); opacity: 0.8; }
+.piece.row { fill: var(--ink-soft); opacity: 0.45; }
+.names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names svg { width: 1.8rem; height: 0.6rem; margin-right: 0.35rem; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>Two regression lines</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="one" d="M0 4H30"/></svg>single parents</span>
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="two" d="M0 4H30"/></svg>couples</span>
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="way composition" d="M8 4H22"/></svg>composition</span>
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="way remaining" d="M8 4H22"/></svg>remaining</span>
+    </p>
+    <svg id="map" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+  <div>
+    <h3>The parts of the gap</h3>
+    <svg id="parts" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+</div>
+<div id="means"></div>
+<div id="lines"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // Average income in 1,000 euros of single parents (xS) and couples (xC). Each line is given by its score at
+  // 2,000 euros (hS, hC) and by the points per 1,000 euros (bS, bC). ref: coefficient for the composition part,
+  // 0 average, 1 of the single parents, 2 of the couples. zero: the income from which the counting starts.
+  defaults: { xS: 1.6, hS: 62.4, bS: 6, xC: 2.8, hC: 66.8, bC: 4, ref: 0, zero: 0 },
+
+  compute({ xS, hS, bS, xC, hC, bC, ref, zero }) {
+    // The means of a group lie on its line
+    const single = hS + bS * (xS - 2);
+    const couples = hC + bC * (xC - 2);
+    const gap = couples - single;
+    const choice = Math.round(ref);
+    const composition = (xC - xS) * [(bS + bC) / 2, bS, bC][choice];
+
+    // The remaining part is the distance between the lines at one income. It has two rows: the distance at the
+    // point zero, and what the different slopes add until this income
+    const place = [(xS + xC) / 2, xC, xS][choice];
+    const level = hC + bC * (zero - 2) - (hS + bS * (zero - 2));
+    return { single, couples, gap, composition, remaining: gap - composition, level, slope: (bC - bS) * (place - zero) };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "Each line is the regression of one group, and the dot on it shows the average income and the average score. The numbers are invented. The blue bar is the composition part: it shows how much the dashed line rises between the two incomes. The dark bar is the remaining part, the distance between the lines.",
+    "The bars on the right show both parts, and the two rows into which software splits the remaining part. Drag a dot along its line, or use the fields.",
+  ],
+};
+
+const START = { xS: 1.6, hS: 62.4, bS: 6, xC: 2.8, hC: 66.8, bC: 4, ref: 0, zero: 0 };
+const CROSS = { hS: 62.4, bS: 8, hC: 63.6, bC: 2, ref: 0, zero: 0 };
+
+const EXPERIMENTS = [
+  {
+    title: "The same income",
+    text: "Single parents have 1,600 euros a month, couples 2,800. The gap is 10 points. Now a thought experiment: single parents get the income of the couples and stay on their own line.",
+    question: "How many points of the gap remain?",
+    options: ["None, because the incomes are equal", "2.8 points, the distance between the lines at 2,800 euros", "4 points, the remaining part from before"],
+    correct: 1,
+    button: "Give them 2,800 euros",
+    before: { now: { ...START }, labels: ["1,600 euros"] },
+    after: { now: { ...START, xS: 2.8 }, other: { ...START }, labels: ["2,800 euros", "1,600 euros"] },
+    explanation: [
+      "On their own line, 1,200 euros are worth 1.2 × 6 = 7.2 points. Single parents reach 67.2, and 2.8 points remain.",
+      "The remaining part of 4 points belongs to another income, the average of both groups. The lines are not parallel, so their distance depends on where you measure it. This is the reason why the choice of the coefficients matters.",
+    ],
+  },
+  {
+    title: "Another zero",
+    text: "Software splits the remaining part into a row for the level, +8.4, and a row for the slope of income, −4.4. Now we count the income from 1,500 euros on: 1,600 euros become 100. Nobody has more or less money than before.",
+    question: "Which numbers change?",
+    options: ["The composition part and the remaining part", "Only the two rows of the remaining part", "None, because nobody has more or less money"],
+    correct: 1,
+    button: "Count from 1,500 euros",
+    hide: ["level", "slope"],
+    before: { now: { ...START }, labels: ["From 0"] },
+    after: { now: { ...START, zero: 1.5 }, other: { ...START }, labels: ["From 1,500", "From 0"] },
+    explanation: [
+      "The level is the distance between the lines at the point zero. At 0 euros, the lines are 8.4 points apart, at 1,500 euros 5.4. The row of the slope takes the difference, −1.4 in place of −4.4. Their sum stays at 4.0.",
+      "Two researchers with the same data can print different rows, depending on how they count. So read the remaining part as a whole.",
+    ],
+  },
+  {
+    title: "Nothing remains?",
+    text: "Two other groups of parents. The gap is 6 points, the composition part 6 points, and the remaining part 0. A report says: \"At the same income, both groups fare alike.\"",
+    question: "Compare people with 1,000 euros a month. What do you find?",
+    options: ["Both groups have the same score, because nothing remains", "Single parents score about 7 points lower", "Single parents score about 7 points higher"],
+    correct: 1,
+    button: "Compare at 1,000 euros",
+    before: { now: { ...CROSS, xS: 1.6, xC: 2.8 }, labels: ["Average incomes"] },
+    after: { now: { ...CROSS, xS: 1, xC: 1 }, other: { ...CROSS, xS: 1.6, xC: 2.8 }, labels: ["Both 1,000", "Average incomes"] },
+    explanation: [
+      "At 1,000 euros, single parents stand at 54.4 and couples at 61.6 points, 7.2 points apart. The lines cross at 2,200 euros. Above this income, single parents score higher.",
+      "The remaining part is measured at one income only. A value of zero can come from two lines that cross. Look at the coefficients of both groups before you write that nothing remains.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Let the row of the slope disappear (0.0) while the lines have different slopes and the remaining part is at least 1 point.",
+    solved: (state, values) => Math.abs(values.slope) < 0.05 && Math.abs(state.bC - state.bS) >= 1 && Math.abs(values.remaining) >= 1,
+    hint: "In the second experiment, the row became smaller when the zero moved to 1,500 euros. Go further.",
+    comment: "If the income is counted from the point at which the lines are compared, the whole remaining part stands in the row of the level. The row of the slope says something about the counting and nothing about the parents.",
+    example: { ...START, zero: 2.2 },
+  },
+  {
+    text: "The composition part changes by at least 5 points when you switch from the coefficients of one group to those of the other. Show one of the two settings.",
+    solved: (state, values) => Math.abs(state.xC - state.xS) * Math.abs(state.bC - state.bS) >= 5 && Math.round(state.ref) > 0,
+    hint: "Two things make the choice important: how far the incomes lie apart, and how different the slopes are.",
+    comment: "The versions differ by the difference of the incomes times the difference of the slopes. This product is the third part, called interaction, in some articles.",
+    example: { ...START, bS: 9, bC: 4, ref: 1 },
+  },
+  {
+    text: "Couples have a lower average income than single parents and still score at least 3 points higher.",
+    solved: (state, values) => state.xC < state.xS - 0.05 && values.gap >= 3,
+    hint: "The composition part is then negative. What has to make up for it?",
+    comment: "The remaining part is now larger than the gap. With different signs, percentages of the gap make no sense, so a report gives the points.",
+    example: { ...START, xC: 1.4 },
+  },
+];
+
+const inWords = (state) => `single parents with ${fixed(1)(state.xS)} and couples with ${fixed(1)(state.xC)} thousand euros`;
+
+/* Points with their sign */
+const points = (value) => `${value >= 0.05 ? "+" : ""}${fixed(1)(value)}`;
+
+const ROWS = [
+  ["single", "Single", "Average score of single parents", fixed(1)],
+  ["couples", "Couples", "Average score of couples", fixed(1)],
+  ["gap", "Gap", "Couples minus single parents", points],
+  ["composition", "Composition", "Goes along with the incomes", points],
+  ["remaining", "Remaining", "At the same income", points],
+  ["level", "of it: level", "Distance of the lines at the point zero", points],
+  ["slope", "of it: slope", "What the different slopes add", points],
+];
+const LIVE = ["gap", "composition", "remaining"];
+
+function buildControls() {
+  fields("means", [
+    { key: "ref", label: "Coefficients", options: [[0, "average"], [1, "single parents"], [2, "couples"]] },
+    { key: "xS", label: "Income, single", min: 0.5, max: 4, step: 0.1, unit: "", slider: true },
+    { key: "xC", label: "Income, couples", min: 0.5, max: 4, step: 0.1, unit: "", slider: true },
+    { key: "zero", label: "Count from", min: 0, max: 3, step: 0.1, unit: "", slider: true },
+  ]);
+  fields("lines", [
+    { key: "bS", label: "Points per 1,000 euros, single", min: 0, max: 10, step: 0.5 },
+    { key: "bC", label: "Couples", min: 0, max: 10, step: 0.5 },
+    { key: "hS", label: "Score at 2,000 euros, single", min: 50, max: 80, step: 0.1 },
+    { key: "hC", label: "Couples at 2,000 euros", min: 50, max: 80, step: 0.1 },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+function drawFigure(view) {
+  const state = view.now;
+  const values = toyModel.compute(state);
+  const choice = Math.round(state.ref);
+  const single = (x) => state.hS + state.bS * (x - 2);
+  const couples = (x) => state.hC + state.bC * (x - 2);
+  const walk = [(x) => (single(x) + couples(x)) / 2, single, couples][choice];
+
+  const map = chart("map", { height: 340, x: [0, 4], y: [35, 95], xTicks: [0, 1, 2, 3, 4], yTicks: [35, 50, 65, 80, 95], xText: fixed(0), yText: fixed(0), xTitle: "Income, 1,000 euros a month", yTitle: "Mental health, points" });
+  // Parts of a line that would leave the figure are cut off
+  const line = (at, kind) => {
+    const inside = Array.from({ length: 81 }, (_, index) => index / 20).filter((x) => at(x) >= 35 && at(x) <= 95);
+    if (inside.length > 1) map.line([[inside[0], at(inside[0])], [inside.at(-1), at(inside.at(-1))]], kind);
+  };
+  if (choice === 0) line(walk, "middle");
+  line(single, "one");
+  line(couples, "two");
+  const place = [(state.xS + state.xC) / 2, state.xC, state.xS][choice];
+  map.line([[state.xS, walk(state.xS)], [state.xC, walk(state.xS)]], "across");
+  map.line([[state.xC, walk(state.xS)], [state.xC, walk(state.xC)]], "way composition");
+  map.line([[place, single(place)], [place, couples(place)]], "way remaining");
+  map.dot(state.xS, values.single, "dot other");
+  map.dot(state.xC, values.couples, "dot");
+  const above = values.couples >= values.single;
+  map.text(state.xC, values.couples, `couples ${fixed(1)(values.couples)}`, { anchor: "end", dx: -7, dy: above ? -13 : 24 });
+  map.text(state.xS, values.single, `single ${fixed(1)(values.single)}`, { anchor: "start", dx: 7, dy: above ? 24 : -13 });
+  map.grip(state.xS, values.single, (x) => change({ xS: within(x, { min: 0.5, max: 4, step: 0.1 }) }), 18);
+  map.grip(state.xC, values.couples, (x) => change({ xC: within(x, { min: 0.5, max: 4, step: 0.1 }) }), 18);
+  map.show(`${inWords(state)}: ${fixed(1)(values.single)} and ${fixed(1)(values.couples)} points.`);
+
+  // Bars from zero, upwards or downwards
+  const hidden = secret("level") || secret("slope");
+  const all = [values.composition, values.remaining, values.level, values.slope];
+  const high = Math.max(10, Math.ceil(Math.max(...all) / 5) * 5 + 5);
+  const low = Math.min(-5, Math.floor(Math.min(...all) / 5) * 5 - 5);
+  const step = high - low > 40 ? 20 : high - low > 25 ? 10 : 5;
+  const ticks = Array.from({ length: 41 }, (_, index) => (index - 20) * step).filter((tick) => tick >= low && tick <= high);
+  const chartOfParts = chart("parts", { height: 340, x: [0, 4], y: [low, high], xTicks: [0.5, 1.5, 2.5, 3.5], yTicks: ticks, xText: (at) => ["Composition", "Remaining", "level", "slope"][Math.floor(at)], yTitle: "Points of the gap" });
+  const kinds = ["piece composition", "piece remaining", "piece row", "piece row"];
+  all.forEach((value, index) => {
+    if (index > 1 && hidden) return;
+    chartOfParts.bar(index + 0.15, index + 0.85, value, kinds[index], 0);
+    chartOfParts.text(index + 0.5, value, points(value), { dy: value < -0.04 ? 18 : -8 });
+  });
+  chartOfParts.show(`Composition ${points(values.composition)}, remaining ${points(values.remaining)} points.${hidden ? "" : ` Rows of the remaining part: level ${points(values.level)}, slope ${points(values.slope)}.`}`);
+  showFields(state);
+}

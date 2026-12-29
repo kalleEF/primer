@@ -1,0 +1,623 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "In a country, 20 per cent of the adults have high blood pressure. Obesity goes along with 25 percentage points more high blood pressure, 16 per cent of the adults are obese, and the concentration index of obesity is −0.15. How large is the contribution of obesity to the concentration index of high blood pressure? Give three decimals.",
+      "answer": -0.03,
+      "tolerance": 0.0012,
+      "decimals": 3,
+      "slips": [
+        {
+          "value": -0.0375,
+          "feedback": "You multiplied the coefficient by the index. The first ingredient is the share of the outcome: coefficient times mean of the characteristic, over the mean of the outcome."
+        },
+        {
+          "value": -0.006,
+          "feedback": "The division by the mean of the outcome, 0.20, is missing."
+        },
+        {
+          "value": 0.2,
+          "feedback": "This is the share of the outcome that goes along with obesity. Multiply it by the index of obesity."
+        },
+        {
+          "value": 0.03,
+          "feedback": "Mind the sign: obesity is concentrated among poorer people."
+        },
+        {
+          "value": -0.15,
+          "feedback": "This is the index of obesity itself."
+        }
+      ],
+      "hints": [
+        "Which share of all high blood pressure goes along with obesity?",
+        "0.25 × 0.16 ÷ 0.20 = 0.20"
+      ],
+      "explanation": "Share of the outcome: 0.25 × 0.16 ÷ 0.20 = 0.20. Contribution: 0.20 × −0.15 = −0.03.",
+      "review": "explainer#steps",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "The concentration index of poor sleep is −0.10. Noise at night goes along with 30 per cent of all poor sleep, and its own concentration index is −0.08. How many per cent of the inequality go along with noise?",
+      "answer": 24,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "unit": "%",
+      "slips": [
+        {
+          "value": 80,
+          "feedback": "This compares the two indices. The share of the outcome is missing."
+        },
+        {
+          "value": 30,
+          "feedback": "This is the share of poor sleep. The question asks for the share of the inequality."
+        },
+        {
+          "value": 2.4,
+          "feedback": "The contribution is −0.024. Compare it with the index of −0.10."
+        },
+        {
+          "value": -24,
+          "feedback": "Both indices have the same sign, so the contribution points in the direction of the inequality."
+        }
+      ],
+      "hints": [
+        "First the contribution in units of the index, then its share of −0.10."
+      ],
+      "explanation": "Contribution: 0.30 × −0.08 = −0.024. This is 24 per cent of −0.10. Noise goes along with a third of the poor sleep, but it is spread less unequally than poor sleep itself.",
+      "review": "explainer#steps",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "In a country, 40 per cent of all lung disease goes along with smoking. Smoking is equally frequent at all incomes. What does it contribute to the concentration index of lung disease?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because it is spread evenly over the incomes",
+          "correct": true,
+          "feedback": "Yes. Its own index is zero, and so is the product."
+        },
+        {
+          "id": "b",
+          "text": "40 per cent of the index",
+          "correct": false,
+          "feedback": "This is the share of the disease. The second ingredient, the unequal spread, is missing."
+        },
+        {
+          "id": "c",
+          "text": "More than any other characteristic",
+          "correct": false,
+          "feedback": "Its link with the disease is strong. For the inequality, it also matters who smokes."
+        },
+        {
+          "id": "d",
+          "text": "It depends on how many people have lung disease",
+          "correct": false,
+          "feedback": "The second ingredient is zero, whatever the first one is."
+        }
+      ],
+      "hints": [
+        "What is the concentration index of a characteristic that is equally frequent everywhere?"
+      ],
+      "explanation": "A contribution is the share of the outcome times the own index of the characteristic, 0.40 × 0 = 0. Smoking is still an important cause of lung disease in this country. It only does not make the poor more ill than the rich.",
+      "review": "explainer#idea",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Obesity is concentrated among poorer people in a country. Living in the countryside goes along with more obesity, and people there have higher incomes than in the cities. What does the row of this characteristic look like in the decomposition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has a negative percentage: without this characteristic, obesity would be even more concentrated among poorer people.",
+          "correct": true,
+          "feedback": "Yes. More obesity where the richer people live works against the inequality."
+        },
+        {
+          "id": "b",
+          "text": "It has a positive percentage, because it goes along with more obesity.",
+          "correct": false,
+          "feedback": "The sign of the coefficient is only one half. Who has the characteristic is the other one."
+        },
+        {
+          "id": "c",
+          "text": "It is zero, because the countryside is no cause.",
+          "correct": false,
+          "feedback": "The calculation does not ask for causes. Both ingredients differ from zero."
+        },
+        {
+          "id": "d",
+          "text": "It has a positive percentage, because rural people are poorer.",
+          "correct": false,
+          "feedback": "In this country, they have higher incomes."
+        }
+      ],
+      "hints": [
+        "Which sign has the own index of the characteristic, and which one the index of obesity?"
+      ],
+      "explanation": "The link with obesity is positive, and the own index is positive as well, because the characteristic is concentrated among richer people. The product is positive. The index of obesity is negative, so in per cent of it, the contribution is negative.",
+      "review": "explainer#rows",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "An officer reads that loneliness goes along with more depression than any other characteristic in a study: 20 percentage points. She concludes: \"Loneliness must be the main reason why depression is concentrated among poorer people.\" In the table, it contributes 3 per cent. Explain to her how both can be true.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that a contribution needs two ingredients: the link with depression (with the frequency of loneliness) and the unequal spread of loneliness over the incomes.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Concludes that loneliness must be about equally frequent at all incomes, or rare, so that the product is small.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Adds that loneliness can still be important for preventing depression as a whole.",
+          "points": 1
+        }
+      ],
+      "model_answer": "Both are true, because they answer different questions. The 20 points say how much more often lonely people are depressed. For the inequality, it also matters who is lonely. If rich and poor people are lonely about equally often, loneliness raises depression everywhere by a similar amount and does not make it more unequal. It could also be rare. The table says that this product is small. For the number of depressed people in the country, loneliness may still matter a lot.",
+      "hints": [
+        "What would the contribution be if loneliness were equally frequent at all incomes?"
+      ],
+      "explanation": "Causes of cases and characteristics behind the inequality are two lists with a different order. A programme against loneliness could prevent much depression and leave the inequality as it is.",
+      "review": "explainer#idea",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "A table lists these contributions for marital status: divorced +9 per cent, widowed −7 per cent, single +1 per cent. Married people are left out. What should the text say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Marital status as a whole goes along with about 3 per cent of the inequality.",
+          "correct": true,
+          "feedback": "Yes. The rows are parts of one variable, so they are added up."
+        },
+        {
+          "id": "b",
+          "text": "Divorce is the most important characteristic with 9 per cent.",
+          "correct": false,
+          "feedback": "One row compares divorced with married people only. The other rows of the same variable work against it."
+        },
+        {
+          "id": "c",
+          "text": "Marital status goes along with 10 per cent, because negative rows do not count.",
+          "correct": false,
+          "feedback": "A negative row belongs to the sum like every other one. Leaving it out makes the variable look too important."
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because the rows have different signs.",
+          "correct": false,
+          "feedback": "Different signs are normal. The sum has a meaning."
+        }
+      ],
+      "hints": [
+        "What do the three rows have in common?"
+      ],
+      "explanation": "The three rows describe one variable, each in comparison with married people. Their sum is 9 − 7 + 1 = 3 per cent. In the study from northern Sweden, only the positive row of age was counted, and age looked important although its rows cancelled each other out.",
+      "review": "explainer#rows",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Two studies decompose the same index with the same data. Study A leaves a rest of 45 per cent, study B of 3 per cent. The only difference: B has income among the characteristics. The people are ranked by income. Which study tells you more about the inequality?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neither: in B, the rest only has the new name \"income\".",
+          "correct": true,
+          "feedback": "Yes. Whatever goes along with income and was not measured now stands in this row."
+        },
+        {
+          "id": "b",
+          "text": "Study B, because it leaves almost nothing open.",
+          "correct": false,
+          "feedback": "The small rest follows from the method. Income ranks the people in the index."
+        },
+        {
+          "id": "c",
+          "text": "Study A, because a large rest is more honest.",
+          "correct": false,
+          "feedback": "A large rest is no quality of its own. Both studies measured the same things."
+        },
+        {
+          "id": "d",
+          "text": "Study B, because income is the true cause.",
+          "correct": false,
+          "feedback": "The calculation cannot show this. Income stands for everything that changes along the ranking."
+        }
+      ],
+      "hints": [
+        "What does the concentration index measure, and which variable makes the ranking?"
+      ],
+      "explanation": "The index describes how health changes along the ranking by income. A regression with income can describe this change almost completely, so almost nothing is left. The team of B has not learned more about the reasons. It is best to report the result with and without income.",
+      "review": "explainer#rest",
+      "claims": [
+        "C6"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A report on children's teeth says: \"Our model is excellent. It explains 96 per cent of the income-related inequality. Household income alone explains 58 per cent.\" Write a short comment for the authors. What is wrong, and what should they show?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains that income makes the ranking of the index, so that a model with income leaves almost no rest whatever the reasons are.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says that the 96 per cent are therefore no sign of a good model, and that 38 per cent go along with the other characteristics.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Suggests to show the decomposition without income (or both versions), and to avoid the word explain.",
+          "points": 2
+        }
+      ],
+      "model_answer": "The 96 per cent do not show that the model is good. The index asks how tooth decay changes along the incomes, and income is one of your characteristics. Such a model leaves almost no rest, whatever stands behind the inequality. The informative part are the other characteristics with 38 per cent. Please show the decomposition without income as well, with its larger rest, and write \"goes along with\" in place of \"explains\". Then readers can see what you have found out and what is still open.",
+      "hints": [
+        "What would the rest be if income were the only characteristic?"
+      ],
+      "explanation": "With the rank as the only characteristic, the model would account for 100 per cent of the inequality, and everybody would see that nothing has been learned. With several characteristics, the same effect hides in the table.",
+      "review": "explainer#rest",
+      "claims": [
+        "C6"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "A concentration index is −0.25. Three characteristics contribute −0.10, −0.04 and +0.02. How many per cent of the index are the rest?",
+      "answer": 52,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "unit": "%",
+      "slips": [
+        {
+          "value": 48,
+          "feedback": "This is the part that goes along with the three characteristics."
+        },
+        {
+          "value": 36,
+          "feedback": "You counted +0.02 as if it had a minus sign. It works against the others."
+        },
+        {
+          "value": 13,
+          "feedback": "This is the rest in units of the index, 0.13. Divide it by 0.25."
+        },
+        {
+          "value": 44,
+          "feedback": "You left out the positive contribution. All three belong to the sum."
+        }
+      ],
+      "hints": [
+        "Add up the three contributions with their signs."
+      ],
+      "explanation": "The sum is −0.10 − 0.04 + 0.02 = −0.12. The rest is −0.25 + 0.12 = −0.13, and this is 52 per cent of −0.25.",
+      "review": "explainer#steps",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "The index of asthma is −0.15. Damp housing contributes −0.05. What does this number say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If damp housing were spread evenly over the incomes, with the same number of damp flats, the index would be −0.10 in this model.",
+          "correct": true,
+          "feedback": "Yes. This is the thought experiment behind a contribution."
+        },
+        {
+          "id": "b",
+          "text": "If all damp flats were repaired, the index would be −0.10.",
+          "correct": false,
+          "feedback": "Then the mean of asthma would fall as well, and the index is measured in relation to it."
+        },
+        {
+          "id": "c",
+          "text": "A third of all asthma is caused by damp housing.",
+          "correct": false,
+          "feedback": "The number is a part of the inequality and not of the cases, and it shows no cause."
+        },
+        {
+          "id": "d",
+          "text": "Damp housing is three times as unequal as asthma.",
+          "correct": false,
+          "feedback": "The own index of damp housing does not follow from the contribution alone."
+        }
+      ],
+      "hints": [
+        "What stays the same in the thought experiment, and what changes?"
+      ],
+      "explanation": "A contribution compares the real index with the one that would appear if the characteristic had no gradient and everything else stayed: its total, its link with asthma and the ranking. Repairs would change the total.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "In a study, education contributes 28 per cent to the income-related inequality in health. A politician wants to lower the inequality by 28 per cent with more education for all. Give two reasons why the number does not promise this.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names one reason, for example that the coefficient is an association: people with more education also differ in childhood, health or family.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Names a second one, for example that education also changes incomes and so the ranking, which the method keeps fixed, or that the number describes an equal spread and not a rise for everybody.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Keeps the answer free of the claim that education has no effect.",
+          "points": 1
+        }
+      ],
+      "model_answer": "First, the 28 per cent rest on a comparison of people with different education, and these people also differ in other ways, such as their childhood or their health at school. Part of the difference would stay with more education. Second, education changes who earns how much. The method treats the ranking by income as given and ignores that people would move in it. Besides, the number describes what would happen if education were spread evenly, and more education for all is something else. So education may well lower the inequality, but the study does not say by how much.",
+      "hints": [
+        "What else differs between people with more and with less education?",
+        "What happens to the income ranking if education changes?"
+      ],
+      "explanation": "The researchers in Lund found 28 per cent with the usual method, and close to nothing with a method that also lets the ranking change. Within pairs of twins, who share their childhood, neither method found a contribution. This is one study, and it shows how much can depend on the assumptions.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C7",
+        "C8",
+        "C9"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Which numbers do you need for the contribution of a characteristic, besides the mean of the outcome?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its coefficient, its mean and its own concentration index",
+          "correct": true,
+          "feedback": "Yes. The first two give the share of the outcome, the third one the spread."
+        },
+        {
+          "id": "b",
+          "text": "Its coefficient and the concentration index of the outcome",
+          "correct": false,
+          "feedback": "The index of the outcome is what you split. The spread of the characteristic itself is missing."
+        },
+        {
+          "id": "c",
+          "text": "Its mean in the poorest and in the richest fifth",
+          "correct": false,
+          "feedback": "This describes the spread roughly. The link with the outcome is missing."
+        },
+        {
+          "id": "d",
+          "text": "Its p-value and its own concentration index",
+          "correct": false,
+          "feedback": "A p-value says nothing about the size of the link."
+        }
+      ],
+      "hints": [
+        "Think of the rectangle: what gives its width, and what its height?"
+      ],
+      "explanation": "Width: coefficient × mean ÷ mean of the outcome. Height: the concentration index of the characteristic, with the same ranking. A published table with these columns can be checked with a pocket calculator.",
+      "review": "explainer#steps",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "Half of all headaches go along with stress at work. The own concentration index of stress at work is +0.06. How large is its contribution to the concentration index of headaches? Give two decimals.",
+      "answer": 0.03,
+      "tolerance": 0.002,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 0.06,
+          "feedback": "This is the own index. Multiply it by the share of the headaches."
+        },
+        {
+          "value": 0.12,
+          "feedback": "You divided. The contribution is a product."
+        },
+        {
+          "value": -0.03,
+          "feedback": "The own index is positive here: stress at work is more frequent among richer people."
+        }
+      ],
+      "hints": [
+        "Share of the outcome times own index"
+      ],
+      "explanation": "0.50 × 0.06 = +0.03. Stress at work is somewhat more frequent among richer people, so this characteristic moves headaches towards them.",
+      "review": "explainer#steps",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Two characteristics have the same contribution. One is rare and very unequal. What must the other one be, if it is only slightly unequal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It goes along with a large share of the outcome.",
+          "correct": true,
+          "feedback": "Yes. A flat rectangle needs a large width for the same area."
+        },
+        {
+          "id": "b",
+          "text": "It is rare as well.",
+          "correct": false,
+          "feedback": "Rare and only slightly unequal would give a much smaller contribution, unless its link with the outcome were enormous."
+        },
+        {
+          "id": "c",
+          "text": "It has the opposite sign.",
+          "correct": false,
+          "feedback": "Then the contributions would not be the same."
+        },
+        {
+          "id": "d",
+          "text": "It has no link with the outcome.",
+          "correct": false,
+          "feedback": "Then its contribution would be zero."
+        }
+      ],
+      "hints": [
+        "Think of the two rectangles with the same area."
+      ],
+      "explanation": "Width times height is the same for both. If the height is small, the width has to be large: a characteristic that many people have, or one with a strong link with the outcome.",
+      "review": "explainer#idea",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "What does a large rest in a decomposition without income tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Much of the inequality does not go along with the characteristics that were measured.",
+          "correct": true,
+          "feedback": "Yes. It is an open question and no failure."
+        },
+        {
+          "id": "b",
+          "text": "The calculation is wrong.",
+          "correct": false,
+          "feedback": "The parts and the rest always add up to the index. A large rest is a result."
+        },
+        {
+          "id": "c",
+          "text": "Income causes the rest.",
+          "correct": false,
+          "feedback": "The rest goes along with income in some way, because this is what the index measures. The reasons are unknown."
+        },
+        {
+          "id": "d",
+          "text": "The rest is caused by chance.",
+          "correct": false,
+          "feedback": "Chance makes all numbers uncertain. A large rest usually stands for things that nobody measured."
+        }
+      ],
+      "hints": [
+        "What is missing in the list of characteristics?"
+      ],
+      "explanation": "The rest is the inequality that remains among people who are alike in the measured characteristics. It can hold working conditions, housing, childhood and much else. A report should name it and give its size.",
+      "review": "explainer#rest",
+      "claims": [
+        "C3",
+        "C6"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Which sentence may stand in a report on a decomposition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In a model with education, age and illness, low education goes along with 39 per cent of the income-related inequality in inactivity.",
+          "correct": true,
+          "feedback": "Yes. It names the model and claims no cause."
+        },
+        {
+          "id": "b",
+          "text": "Low education causes 39 per cent of the inequality in inactivity.",
+          "correct": false,
+          "feedback": "The coefficients are associations, so the parts are descriptions."
+        },
+        {
+          "id": "c",
+          "text": "39 per cent of inactive people have low education.",
+          "correct": false,
+          "feedback": "This would be a share of people. The number is a share of the inequality."
+        },
+        {
+          "id": "d",
+          "text": "Better schools would lower the inequality by 39 per cent.",
+          "correct": false,
+          "feedback": "This is a forecast. It needs an effect of schools and says nothing about how the ranking would change."
+        }
+      ],
+      "hints": [
+        "Which sentence tells the reader what the number depends on?"
+      ],
+      "explanation": "A contribution belongs to a model and describes a pattern. The first sentence says both. The others turn a part of an index into a cause, a share of people or a promise.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C7"
+      ]
+    }
+  ]
+}

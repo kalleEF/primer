@@ -1,0 +1,291 @@
+---
+title: "Oaxaca-Blinder decomposition in practice"
+output: html_document
+---
+
+In 2011 and 2012, Spain was in a deep economic crisis. In the health survey of that time, 23 per cent of the people aged 25 to 59 who had work or looked for it were unemployed. They report far more signs of mental distress than employed people. How much of this gap goes along with less money and less support? You will calculate both parts from two regressions, look at the contribution of each variable, and test which numbers of the table can be trusted. The practice takes about 40 minutes. A good place for a break is before "Other coefficients".
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can write down both parts of the Oaxaca-Blinder decomposition.
+:::
+
+1. Fit the same regression in both groups. [Each regression passes through the means](primer:oaxaca-blinder-decomposition#idea) of its group.
+2. [Composition part: for each variable, multiply the difference of the means by the average coefficient, and add up.]{.C5}
+3. Remaining part: the rest of the gap. It is the distance between the two regressions for people with average characteristics.
+
+## The data {#data}
+
+[The national health survey of Spain 2011/12 interviewed adults in 21,007 households.]{.C14} The file `distress.csv` holds the people aged 25 to 59 who answered for themselves:
+
+- `work`: employed, unemployed, or other (retired, at home, in education, unable to work).
+- `distress`: [score of the GHQ-12, a questionnaire on mental distress, from 0 to 12 symptoms]{.C15}.
+- `income`: net income of the household per month in 1,000 euros. People chose one of ten brackets, and the file holds the middle of the bracket. A quarter of the people did not answer.
+- `support`: [score of social support from 11 to 55, higher is better]{.C16}.
+- `partner`: 1 for people who live with a partner, `education`: low, medium or high, `sex` and `age`.
+- `weight`: makes the sample resemble the population of Spain.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# Show three digits. The calculations keep full precision.
+options(digits = 3)
+
+# Rows with a missing income leave the analysis. Count them first.
+distress <- fread("data/distress.csv")
+distress[, .(people = .N, without_income = sum(is.na(income))), keyby = work]
+distress <- distress[!is.na(income)]
+
+# Low education is the first level, so the others are compared with it
+distress[, education := factor(education, levels = c("low", "medium", "high"))]
+```
+
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `lm(y ~ x, weights = w)`, `model.matrix()` and `.SD` do.
+:::
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group.
+- `lm(distress ~ income, data, weights = weight)` fits a line, and `coef()` returns its level and its slope.
+- `model.matrix()` turns the variables of a formula into columns of numbers. A variable with three categories becomes two columns of 0 and 1. The first column, `(Intercept)`, is always 1 and belongs to the level.
+
+## The gap and two lines {#lines}
+
+```{r means}
+# Two groups for the first part of the practice
+two <- distress[work != "other"]
+
+# Weighted means of the outcome and of two variables
+means <- two[, lapply(.SD, weighted.mean, w = weight), keyby = work,
+  .SDcols = c("distress", "income", "support", "partner")]
+means
+
+# One line for each group, with income as the only variable
+line_unemployed <- coef(lm(distress ~ income, two[work == "unemployed"], weights = weight))
+line_employed <- coef(lm(distress ~ income, two[work == "employed"], weights = weight))
+rbind(unemployed = line_unemployed, employed = line_employed)
+```
+
+Unemployed people report 2.33 signs of distress on average, employed people 1.10. The gap is 1.23 points. The households of the unemployed have 1,200 euros a month, those of the employed 2,000.
+
+```{r plot-lines, fig.width=7, fig.height=4.5, fig.alt="Two falling lines of distress over income. The line of the unemployed starts at 3.0 and is steeper, the line of the employed starts at 1.6. They nearly meet at 4,000 euros. The mean of the unemployed is at 1.2 thousand euros and 2.3 signs, the mean of the employed at 2.0 and 1.1."}
+# An empty frame, then both lines and the means of both groups
+plot(NULL, xlim = c(0, 4), ylim = c(0, 3.2), xlab = "Income of the household, 1,000 euros a month",
+  ylab = "Signs of distress (0 to 12)", las = 1)
+abline(line_unemployed, col = "firebrick", lwd = 2)
+abline(line_employed, col = "steelblue", lwd = 2)
+
+# The mean of each group lies on its line
+points(means$income, means$distress, pch = 19, cex = 1.6,
+  col = c("steelblue", "firebrick"))
+legend("bottomleft", c("unemployed", "employed"), col = c("firebrick", "steelblue"),
+  lwd = 2, bty = "n")
+```
+
+::: check
+Look at the figure. Which part of the gap looks larger, the one along the lines or the one between them? And for whom does income matter more?
++++
+The one between the lines. From 2,000 to 1,200 euros, the lines rise only by some tenths of a point, but they lie almost a whole point apart at the same income. Income matters more among the unemployed, because their line is steeper. With 4,000 euros in the household, the lines have almost met.
+:::
+
+## Both parts with several variables {#parts}
+
+The calculation is the same for one or for many variables. A small function does it for any formula, so that you can use it again below.
+
+```{r parts}
+# Coefficients and means of one group. The means of the columns include the 1 of the level.
+one_side <- function(formula, people) {
+  columns <- model.matrix(formula, people)
+  model <- lm(formula, people, weights = weight)
+  data.table(term = names(coef(model)),
+    mean = colSums(columns * people$weight) / sum(people$weight), coefficient = coef(model))
+}
+
+# Both sides next to each other, one row per coefficient. The gap is first minus second group.
+split_gap <- function(formula, first, second) {
+  both <- merge(one_side(formula, first), one_side(formula, second), by = "term",
+    suffixes = c("_1", "_2"), sort = FALSE)
+
+  # Composition: difference of the means times the average coefficient. Remaining: the other way.
+  both[, composition := (mean_1 - mean_2) * (coefficient_1 + coefficient_2) / 2]
+  both[, remaining := (coefficient_1 - coefficient_2) * (mean_1 + mean_2) / 2]
+  both[]
+}
+
+# Unemployed minus employed, with five variables
+everything <- distress ~ income + support + partner + education + age
+gap <- split_gap(everything, two[work == "unemployed"], two[work == "employed"])
+gap
+
+# The sums of both columns
+gap[, .(composition = sum(composition), remaining = sum(remaining),
+  total = sum(composition) + sum(remaining))]
+```
+
+About 0.36 of the 1.23 points go along with the five variables, or 30 per cent. The largest contribution comes from income with 0.24 points, followed by support with 0.08. At the same income, support, family situation, education and age, 0.87 points remain.
+
+## Which rows can be read? {#rows}
+
+The column `remaining` looks as if it told a story: support seems to lower the gap, and the level seems to raise it by more than two points. Test this. Count support from its lowest value 11 on, so that 0 means "no support at all".
+
+```{r zero-point}
+# The same variable with another zero. Nothing else changes.
+two[, support_from_11 := support - 11]
+shifted <- split_gap(distress ~ income + support_from_11 + partner + education + age,
+  two[work == "unemployed"], two[work == "employed"])
+
+# The rows before and after
+rbind(gap[term %in% c("(Intercept)", "support"), .(term, composition, remaining)],
+  shifted[term %in% c("(Intercept)", "support_from_11"), .(term, composition, remaining)])
+
+# The sums
+shifted[, .(composition = sum(composition), remaining = sum(remaining))]
+```
+
+The composition part of support stays. Its row in the remaining part shrinks from −0.71 to −0.55, and the level changes by the same amount. The sum of the column does not move. [Rows of the remaining part depend on where a variable has its zero.]{.C8} Read the column as a whole.
+
+## Other coefficients {#coefficients}
+
+```{r other-coefficients}
+# The composition part with the coefficients of one of the two groups
+versions <- gap[, .(
+  of_the_unemployed = sum((mean_1 - mean_2) * coefficient_1),
+  average = sum(composition),
+  of_the_employed = sum((mean_1 - mean_2) * coefficient_2)
+)]
+versions
+
+# In per cent of the gap
+versions / gap[, sum(composition) + sum(remaining)] * 100
+```
+
+::: check
+The composition part is 0.51 points with the coefficients of the unemployed and 0.22 with those of the employed. Which question does each number answer?
++++
+0.51: by how much would the distress of the unemployed be lower with the income, support and other characteristics of the employed, if their own coefficients stayed? 0.22: by how much would the distress of the employed be higher with the characteristics of the unemployed? Income matters more for people without a job, so the first number is larger. Both are descriptions, and neither promises that a change would have this effect.
+:::
+
+## Tasks {#tasks}
+
+Education has three categories, and low education is the one that is left out. Now leave out high education in its place, and compare the rows of both versions.
+
+```{r category, exercise=TRUE, eval=FALSE}
+# The same people, with high education as the first level
+two[, education_2 := factor(education, levels = c(____))]
+other <- split_gap(distress ~ income + support + partner + education_2 + age,
+  two[work == "unemployed"], two[work == "employed"])
+
+# Contribution of education to the composition part: the sum of its two rows, in both versions
+education_before <- gap[term %like% "education", sum(____)]
+education_after <- other[term %like% "education", sum(____)]
+c(before = education_before, after = education_after)
+
+# The rows of the remaining part, to compare
+gap[term %like% "education|Intercept", .(term, composition, remaining)]
+other[term %like% "education|Intercept", .(term, composition, remaining)]
+```
+
+The two groups differ in their income, and income matters more for the unemployed. What would the average distress of unemployed people be in this model if they had the means of the employed in all variables and kept their own coefficients?
+
+```{r borrowed-means, exercise=TRUE, eval=FALSE}
+# Sum over all rows of the table gap: a mean times a coefficient
+borrowed <- gap[, ____]
+borrowed
+```
+
+Now without a template. Women report more distress than men. Take all people of `distress`, also those with `work` equal to "other". Split the gap, women minus men, with the variables `work`, `income`, `support`, `partner`, `education` and `age`, and with average coefficients. Store both sums in `women_composition` and `women_remaining`. Which row of the composition part is the largest, and what does it say?
+
+Ten to fifteen minutes are normal for this task.
+
+```{r women, exercise=TRUE, eval=FALSE}
+# Women minus men with six variables, both sums
+women_composition <- NULL
+women_remaining <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script splits the gap between the means of two groups. It needs one row per person with an outcome (a number, or 0 and 1) and weights if you have them. As delivered, it repeats the analysis of this practice.
+
+- Choose variables that both groups can have. If nobody in one group has a value, the regression has to guess.
+- Think about each variable: does it come before the outcome, or could it be a consequence of it?
+- The intervals come from a bootstrap of single people. If your sample has clusters, they are too narrow.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+my_file <- "data/distress.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Names of your columns. Without weights: my_weight <- NULL
+my_outcome <- "distress"
+my_variables <- c("income", "support", "partner", "education", "age")
+my_weight <- "weight"
+
+# The two groups: the gap is the first minus the second one
+my_group <- "work"
+my_two <- c("unemployed", "employed")
+
+# Number of new samples for the intervals
+my_draws <- 200
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+stopifnot(
+  "A name is no column of the table" =
+    all(c(my_outcome, my_variables, my_weight, my_group) %in% names(own)),
+  "One of the two groups does not occur" = all(my_two %in% own[[my_group]])
+)
+
+# Rows with a missing value in one of the columns leave the analysis
+own <- own[own[[my_group]] %in% my_two]
+complete <- complete.cases(own[, c(my_outcome, my_variables, my_weight), with = FALSE])
+c(rows = nrow(own), complete = sum(complete))
+own <- own[complete]
+
+# Fixed names for the outcome, the weight and the group. Text becomes categories.
+own[, y := as.numeric(own[[my_outcome]])]
+own[, w := if (is.null(my_weight)) 1 else as.numeric(own[[my_weight]])]
+own[, first := own[[my_group]] == my_two[1]]
+formula <- reformulate(my_variables, response = "y")
+stopifnot("Weights have to be positive" = all(own$w > 0))
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# All columns of numbers are made once, so that both groups have the same ones
+columns <- model.matrix(formula, own)
+
+# Means and coefficients of the chosen rows
+side <- function(rows) {
+  x <- columns[rows, , drop = FALSE]
+  fit <- lm.wfit(x, own$y[rows], own$w[rows])
+  list(mean = colSums(x * own$w[rows]) / sum(own$w[rows]), b = fit$coefficients)
+}
+
+# Contribution of each column, both sums, and the composition with other coefficients
+parts_of <- function(rows_1, rows_2) {
+  a <- side(rows_1)
+  b <- side(rows_2)
+  each <- (a$mean - b$mean) * (a$b + b$b) / 2
+  gap <- sum(a$mean * a$b) - sum(b$mean * b$b)
+
+  # The first column is the level, which adds nothing to the composition
+  c(each[-1], composition = sum(each), remaining = gap - sum(each), gap = gap,
+    composition_b_1 = sum((a$mean - b$mean) * a$b),
+    composition_b_2 = sum((a$mean - b$mean) * b$b))
+}
+
+# Estimates, and intervals from new samples of people in both groups
+rows_1 <- which(own$first)
+rows_2 <- which(!own$first)
+set.seed(1)
+draws <- replicate(my_draws,
+  parts_of(sample(rows_1, replace = TRUE), sample(rows_2, replace = TRUE)))
+result <- cbind(estimate = parts_of(rows_1, rows_2),
+  t(apply(draws, 1, quantile, c(0.025, 0.975))))
+round(result, 3)
+```
+
+Rows of single variables may be read in the composition part. For a variable with several categories, add up its rows first. The two last rows show how much the choice of the coefficients matters.

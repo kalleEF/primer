@@ -1,0 +1,111 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "oaxaca-blinder-decomposition",
+  "version": "1.0.0",
+  "title": "Oaxaca-Blinder decomposition",
+  "subtitle": "How to split a gap between two means with regression, and which numbers of the result can be read",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-29",
+  "learner": {
+    "note": "Knows the Kitagawa decomposition and linear regression with several variables. Wants to split gaps in outcomes on a scale and to read published decompositions."
+  },
+  "minutes": {
+    "explainer": 21,
+    "toy": 18,
+    "case": 10,
+    "quiz": 24,
+    "practice": 40
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Split a gap between two means into a composition part and a remaining part, from two regressions by hand and in R."
+    },
+    {
+      "id": "G2",
+      "text": "Read a table with contributions of single variables, and tell which rows can be interpreted."
+    },
+    {
+      "id": "G3",
+      "text": "Choose the reference coefficients that fit a question, and show how much the choice matters."
+    },
+    {
+      "id": "G4",
+      "text": "Judge what a published decomposition shows, and which statements on causes or discrimination it does not support."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Linear regression with several variables",
+      "explanation": "Describes the average of an outcome as a level plus a coefficient for each variable. A coefficient compares people who are alike in all other variables."
+    },
+    {
+      "term": "Intercept",
+      "explanation": "The level of a regression: the average outcome that it gives if all variables are zero."
+    },
+    {
+      "term": "Composition part",
+      "explanation": "The part of a gap that goes along with different kinds of people in two populations. It was the first part of the Kitagawa decomposition."
+    },
+    {
+      "term": "Category that is left out",
+      "explanation": "A variable with three categories enters a regression as two columns of 0 and 1. Both compare their category with the third one, which is left out."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains the functions for regression in short."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Two parts from two regressions",
+      "The picture with quantities",
+      "Contributions of single variables",
+      "Zero points and omitted categories",
+      "The choice of the coefficients",
+      "Confounding and consequences",
+      "Intervals from a bootstrap"
+    ],
+    "excludes": [
+      {
+        "topic": "Details of versions for logistic regression",
+        "reason": "The idea is the same, and the rules for the contributions of single variables would need a primer of their own."
+      },
+      {
+        "topic": "Gaps at other points than the mean",
+        "reason": "Differences in the highest or lowest tenth need regressions for quantiles."
+      },
+      {
+        "topic": "Effects of an intervention",
+        "reason": "This needs a causal question and its assumptions, which have primers of their own."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Decomposing the concentration index",
+      "why": "Applies contributions of single variables to an inequality along the whole range of incomes.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Unequal exposure and unequal vulnerability",
+      "why": "Asks the same question for a risk: different exposure, or different harm at the same exposure?",
+      "relation": "next_step"
+    },
+    {
+      "title": "Causal questions in social epidemiology",
+      "why": "Shows what is needed before a part of a gap may be called an effect.",
+      "relation": "background"
+    }
+  ],
+  "open_points": [
+    "The article by Jann (2008) and chapter 12 of the handbook of the World Bank were read in excerpts. These cover both parts, the coefficients, the contributions of single variables and the interpretation.",
+    "The Swedish article prints its results as log odds. Its numbers, such as 0.286 and 0.142, can only be shares of people. The primer reads them as percentages.",
+    "The two articles of 1973 were not read. The history follows Jann (2008).",
+    "The income of the practice is the middle of a bracket, and a quarter of the people did not state it. People without an answer were left out.",
+    "The intervals of the practice treat people as drawn one by one. The Spanish survey drew areas and households first, so the true intervals are somewhat wider.",
+    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them."
+  ]
+}

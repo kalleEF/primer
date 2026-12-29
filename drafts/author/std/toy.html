@@ -1,0 +1,182 @@
+<!--@ style -->
+.age { stroke: var(--mark); stroke-width: 1.5; fill: var(--mark); }
+.age.young { fill-opacity: 0.22; }
+.age.old { fill-opacity: 0.5; }
+.mean { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 7 5; fill: none; }
+.verdict { margin-top: 0.4rem; color: var(--pen); }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>Town A</h3>
+    <svg id="town-a" viewBox="0 0 430 300" role="img"></svg>
+  </div>
+  <div>
+    <h3>Town B</h3>
+    <svg id="town-b" viewBox="0 0 430 300" role="img"></svg>
+  </div>
+</div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+<div id="ages"></div>
+<div id="rates"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // a and b: per cent of residents aged 65 or older in both towns, s: the same in the standard.
+  // Death rates per 1,000 residents: under 65 (young) and from 65 on (old). same: 1 draws both towns
+  // with the ages of the standard, and changes no result.
+  defaults: { a: 10, b: 30, s: 20, youngA: 2, oldA: 50, youngB: 1, oldB: 45, same: 0 },
+
+  compute({ a, b, s, youngA, oldA, youngB, oldB }) {
+    // Average of both rates. The weight of the older rate is the share of older people.
+    const mean = (young, old, older) => ((100 - older) * young + older * old) / 100;
+    const crudeA = mean(youngA, oldA, a);
+    const crudeB = mean(youngB, oldB, b);
+    const standardA = mean(youngA, oldA, s);
+    const standardB = mean(youngB, oldB, s);
+    return { crudeA, crudeB, crudeRatio: crudeA / crudeB, standardA, standardB, standardRatio: standardA / standardB };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "Each town has two rectangles: residents under 65 on the left, and those of 65 or older on the right. The width is their share of the residents, the height their death rate per 1,000 and year. The numbers are invented.",
+    "The dashed line is the average of both rates, weighted with the widths. With the own ages of a town, it is the crude rate. Choose \"the same ages\", and both towns get the widths of the standard. Drag the border between the rectangles to change the ages.",
+  ],
+};
+
+/* The towns of the start, and two other pairs for the experiments */
+const START = { a: 10, b: 30, s: 20, youngA: 2, oldA: 50, youngB: 1, oldB: 45 };
+const CROSSING = { a: 20, b: 20, youngA: 1, oldA: 60, youngB: 4, oldB: 40, same: 1 };
+const DOUBLE = { ...START, youngA: 4, oldA: 80, youngB: 2, oldB: 40 };
+
+const EXPERIMENTS = [
+  {
+    title: "The same ages",
+    text: "Town A has more deaths at each age than town B. Yet its crude rate is only half as high, because just 10 of 100 residents are 65 or older, against 30 in town B.",
+    question: "Now both towns get the ages of the country, with 20 of 100 residents aged 65 or older. What happens?",
+    options: ["The gap becomes smaller, and town B still has the higher rate", "The order turns round, and town A has the higher rate", "Nothing, because the rates at each age stay the same"],
+    correct: 1,
+    button: "Give both the same ages",
+    hide: ["standardA", "standardB", "standardRatio"],
+    before: { now: { ...START, same: 0 }, labels: ["Own ages"] },
+    after: { now: { ...START, same: 1 }, other: { ...START, same: 0 }, labels: ["Same ages", "Own ages"] },
+    explanation: [
+      "Town A has the higher rate at both ages, so it also has the higher average as soon as the widths are equal: 11.6 against 9.8 deaths per 1,000. The ratio goes from 0.48 to 1.18.",
+      "The heights have not changed. Standardisation only touches the widths. It answers the question of what would happen if both towns had the same residents by age.",
+    ],
+  },
+  {
+    title: "Another standard",
+    text: "Here, the rates cross. Under 65, town A is safer (1 against 4 deaths per 1,000). From 65 on, town B is (40 against 60). With a young standard, 10 per cent of the people are 65 or older, and town A has the lower standardised rate: 6.9 against 7.6.",
+    question: "What does an older standard with 30 per cent do?",
+    options: ["Both rates rise, and town A keeps the lower one", "Both rates rise, and now town B has the lower one", "The rates stay, because only the standard has changed"],
+    correct: 1,
+    button: "Take the older standard",
+    hide: ["standardA", "standardB", "standardRatio"],
+    before: { now: { ...CROSSING, s: 10 }, labels: ["Young"] },
+    after: { now: { ...CROSSING, s: 30 }, other: { ...CROSSING, s: 10 }, labels: ["Older", "Young"] },
+    explanation: [
+      "Both rates rise, to 18.7 and 14.8, because deaths are more frequent among the old, and they now count three times as much. A rate alone therefore says nothing without its standard.",
+      "The order has turned round as well. This can only happen if the rates cross. Then a single number depends on the choice of the standard, and the rates at each age belong in the report.",
+    ],
+  },
+  {
+    title: "Twice as high",
+    text: "At every age, the death rate in town A is twice as high as in town B: 4 against 2 under 65, and 80 against 40 from 65 on. The crude rates are 11.6 and 13.4, a ratio of 0.87.",
+    question: "Which ratio do you get after standardisation?",
+    options: ["2, whichever standard you take", "2, but only with the ages of the country", "Something between 0.87 and 2, depending on the standard"],
+    correct: 0,
+    button: "Give both the same ages",
+    hide: ["standardA", "standardB", "standardRatio"],
+    before: { now: { ...DOUBLE, same: 0 }, labels: ["Own ages"] },
+    after: { now: { ...DOUBLE, same: 1 }, other: { ...DOUBLE, same: 0 }, labels: ["Same ages", "Own ages"] },
+    explanation: [
+      "If the ratio is the same at every age, each average with equal weights has this ratio too. Change the standard: the rates move, and the ratio stays at 2.00.",
+      "If the ratio differs by age, the standardised ratio is a mixture, and the standard decides which age counts most. This is why the rates at each age come first.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Town A has the higher death rate at both ages. Change nothing but the ages of town B, so that both crude rates are the same.",
+    solved: (state, values) => state.youngA === 2 && state.oldA === 50 && state.youngB === 1 && state.oldB === 45 && state.a === 10 && Math.abs(values.crudeA - values.crudeB) < 0.3,
+    hint: "The crude rate of town A is 6.8. How many old residents does town B need for it?",
+    comment: "Two equal crude rates can hide that one town is more dangerous at every age. An equal crude rate in two years can hide progress in the same way.",
+    example: { ...START, b: 13, same: 0 },
+  },
+  {
+    text: "Choose the standard so that the crude and the standardised rate of town A agree.",
+    solved: (state, values) => Math.abs(values.crudeA - values.standardA) < 0.005 && state.youngA !== state.oldA,
+    hint: "Both are averages of the same two rates. When do they have the same weights?",
+    comment: "If a population is its own standard, nothing changes for it. Some authors choose the ages of the group in question for this reason: its number stays close to reality.",
+    example: { ...START, s: 10, same: 0 },
+  },
+  {
+    text: "Let the rates cross: town A is safer under 65, and town B from 65 on. Then find a standard with which both have the same standardised rate (a ratio between 0.99 and 1.01).",
+    solved: (state, values) => state.youngA < state.youngB && state.oldA > state.oldB && Math.abs(values.standardRatio - 1) <= 0.01,
+    hint: "Take the rates of the second experiment, 1 and 60 against 4 and 40. With 10 per cent, A is lower, with 30 per cent, B is.",
+    comment: "Both towns look equal, although they differ at every age. Somebody who may choose the standard after seeing the results can prove almost anything here.",
+    example: { ...CROSSING, s: 13 },
+  },
+];
+
+const inWords = (state) => `${fixed(0)(state.a)} and ${fixed(0)(state.b)} per cent of residents aged 65 or older, standard ${fixed(0)(state.s)} per cent`;
+
+const ROWS = [
+  ["crudeA", "Crude, A", "Crude rate per 1,000", fixed(1)],
+  ["crudeB", "Crude, B", "Crude rate per 1,000", fixed(1)],
+  ["crudeRatio", "Crude, A ÷ B", "Ratio of both", fixed(2)],
+  ["standardA", "Same ages, A", "Standardised rate per 1,000", fixed(1)],
+  ["standardB", "Same ages, B", "Standardised rate per 1,000", fixed(1)],
+  ["standardRatio", "Same ages, A ÷ B", "Ratio of both", fixed(2)],
+];
+const LIVE = ["crudeRatio", "standardRatio"];
+
+function buildControls() {
+  fields("ages", [
+    { key: "same", label: "Draw the towns with", options: [[0, "their own ages"], [1, "the same ages"]] },
+    { key: "a", label: "65 or older in town A", min: 1, max: 60, step: 1, unit: "%", slider: true },
+    { key: "b", label: "65 or older in town B", min: 1, max: 60, step: 1, unit: "%", slider: true },
+    { key: "s", label: "65 or older in the standard", min: 1, max: 60, step: 1, unit: "%", slider: true },
+  ]);
+  fields("rates", [
+    { key: "youngA", label: "Deaths per 1,000 under 65, town A", min: 0.5, max: 100, step: 0.5 },
+    { key: "oldA", label: "From 65 on, town A", min: 0.5, max: 100, step: 0.5 },
+    { key: "youngB", label: "Under 65, town B", min: 0.5, max: 100, step: 0.5 },
+    { key: "oldB", label: "From 65 on, town B", min: 0.5, max: 100, step: 0.5 },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+/* One town: two rectangles and the average of their heights */
+function drawTown(id, name, state, other, key) {
+  const [young, old] = key === "a" ? [state.youngA, state.oldA] : [state.youngB, state.oldB];
+  const share = state.same ? state.s : state[key];
+  const top = Math.max(60, Math.ceil((Math.max(state.oldA, state.oldB, state.youngA, state.youngB) + 4) / 20) * 20);
+  const figure = chart(id, { height: 300, x: [0, 100], y: [0, top], xTicks: [0, 50, 100], yTicks: [0, top / 4, top / 2, (3 * top) / 4, top], xText: fixed(0), yText: fixed(0), xTitle: "Residents, %", yTitle: "Deaths per 1,000" });
+  const box = (from, to, value, kind) => figure.add("rect", { class: `age ${kind}`, x: figure.x(from), width: Math.max(0, figure.x(to) - figure.x(from)), y: figure.y(value), height: figure.y(0) - figure.y(value) });
+  box(0, 100 - share, young, "young");
+  box(100 - share, 100, old, "old");
+  const mean = ((100 - share) * young + share * old) / 100;
+  const hidden = state.same && secret("standardA");
+  if (!hidden) {
+    figure.line([[0, mean], [100, mean]], "mean");
+    figure.text(0, mean, `average ${fixed(1)(mean)}`, { anchor: "start", dx: 6, dy: -8 });
+  }
+  figure.grip(100 - share, old / 2, (x) => change(state.same ? { s: within(100 - x, { min: 1, max: 60, step: 1 }) } : { [key]: within(100 - x, { min: 1, max: 60, step: 1 }) }), 18);
+  figure.show(`${name}: ${fixed(0)(100 - share)} per cent of residents under 65 with ${fixed(1)(young)} deaths per 1,000, and ${fixed(0)(share)} per cent aged 65 or older with ${fixed(1)(old)}.${hidden ? "" : ` The average is ${fixed(1)(mean)}.`}`);
+}
+
+function drawFigure(view) {
+  const { now, other } = view;
+  drawTown("town-a", "Town A", now, other, "a");
+  drawTown("town-b", "Town B", now, other, "b");
+  document.getElementById("verdict").textContent = now.same
+    ? `Both towns have the ages of the standard: ${fixed(0)(now.s)} per cent are 65 or older. The averages are the standardised rates.`
+    : "Each town has its own ages. The averages are the crude rates.";
+  showFields(now);
+}

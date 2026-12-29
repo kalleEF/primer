@@ -1,0 +1,184 @@
+<!--@ style -->
+.zone { fill: var(--mark); opacity: 0.1; }
+.equal { fill: none; stroke: var(--ink-soft); stroke-width: 1.8; }
+.equal.points { stroke-dasharray: 7 5; }
+.verdict { margin-top: 0.4rem; color: var(--pen); }
+.verdict:empty { display: none; }
+.lines { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.lines svg { width: 1.8rem; height: 0.6rem; margin-right: 0.35rem; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div class="wide">
+    <h3>A map of two groups</h3>
+    <p class="lines">
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="equal points" d="M0 4H30"/></svg>same difference</span>
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="equal" d="M0 4H30"/></svg>same ratio</span>
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="guide" d="M0 4H30"/></svg>no inequality</span>
+    </p>
+    <svg id="map" viewBox="0 0 430 400" role="img"></svg>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+    <div id="fields"></div>
+  </div>
+</div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // Share of ill people in the group with high education and in the group with low education, in per cent
+  defaults: { high: 20, low: 40 },
+
+  compute({ high, low }) {
+    return {
+      // Absolute: how many more of 100 are ill
+      difference: low - high,
+      // Relative, counting the ill. 0 stands for "none", because nothing can be divided by 0.
+      ratio: high > 0 ? low / high : 0,
+      // Relative, counting the healthy
+      healthy: high < 100 ? (100 - low) / (100 - high) : 0,
+    };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "One dot stands for two groups. Its place from left to right is the share of ill people in the group with high education, its height the share in the group with low education. The numbers are invented. On the dotted line, both groups are equal.",
+    "Two lines run through the dot. Wherever you go on the dashed one, the difference stays the same. Wherever you go on the solid one, the ratio stays the same. Move the dot, or use the fields below, and watch both measures and the ratio of the healthy.",
+  ],
+};
+
+const EXPERIMENTS = [
+  {
+    title: "Two towns",
+    text: "In town A, 2 per cent of the children from families with high education have an untreated illness, and 6 per cent of those with low education. In town B, it is 30 and 45 per cent.",
+    still: "The figure shows town A, close to the lower left corner.",
+    question: "In which town would closing the gap help more of 100 children from families with low education?",
+    options: ["In town A, because the ratio is larger", "In town B, because the difference is larger", "It would be the same in both"],
+    correct: 1,
+    button: "Show town B",
+    before: { now: { high: 2, low: 6 }, labels: ["Town A"] },
+    after: { now: { high: 30, low: 45 }, other: { high: 2, low: 6 }, labels: ["Town B", "Town A"] },
+    explanation: [
+      "In town B, 15 more of 100 children are ill than in the other group, in town A only 4. The difference counts them.",
+      "The ratio says something else. In town A, the illness is 3.00 times as frequent in one group as in the other, in town B 1.50 times. The chances of a child depend more on the family in A, and more children pay for it in B.",
+    ],
+  },
+  {
+    title: "Keep the pace",
+    text: "In the group with high education, an illness falls from 30 to 15 per cent. The group with low education starts at 45 per cent.",
+    question: "To which value does the second group have to fall, so that relative inequality is no larger than before?",
+    options: ["To 30 per cent, with the same decline in points", "To 22.5 per cent, with the same decline in per cent", "Any decline is enough"],
+    correct: 1,
+    button: "Show this decline",
+    hide: ["ratio", "healthy"],
+    before: { now: { high: 30, low: 45 }, labels: ["Before"] },
+    after: { now: { high: 15, low: 22.5 }, other: { high: 30, low: 45 }, labels: ["After", "Before"] },
+    explanation: [
+      "The first group has halved its value, so the second one has to do the same. The dot moves along the solid line, and the ratio stays at 1.50. Try 30 per cent for the low group: the difference is 15 points as before, and the ratio jumps to 2.00.",
+      "A decline of 22.5 points is much more than the 15 points of the other group. The group that starts from a higher level has to gain more points only to keep its place. This is why the ratio so often rises while health improves.",
+    ],
+  },
+  {
+    title: "More of it",
+    text: "An illness becomes more frequent, by 20 points in both groups: from 50 to 70 per cent with high education, and from 70 to 90 per cent with low education.",
+    question: "What happens to relative inequality?",
+    options: ["It shrinks for the ill and grows for the healthy", "It grows for the ill and shrinks for the healthy", "It shrinks for both", "It stays, because both groups have changed alike"],
+    correct: 0,
+    button: "Let it rise",
+    hide: ["ratio", "healthy"],
+    before: { now: { high: 50, low: 70 }, labels: ["Before"] },
+    after: { now: { high: 70, low: 90 }, other: { high: 50, low: 70 }, labels: ["After", "Before"] },
+    explanation: [
+      "The difference is 20 points in both cases. Among the ill, the ratio falls from 1.40 to 1.29, because the same 20 points now stand beside a larger value.",
+      "Among the healthy, it falls from 0.60 to 0.33. This is a move away from 1, so health is shared less equally than before. Only 10 of 100 people with low education are still healthy, against 30 in the other group. A report should say which side it counts.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Start from 20 and 40 per cent. Find a place where both groups are better off, the difference is smaller than 20 points and the ratio larger than 2.",
+    solved: (state, values) => state.high < 20 && state.low < 40 && values.difference < 20 && values.ratio > 2 && values.difference > 0,
+    hint: "Which group has to gain more points, and which one more per cent?",
+    comment: "You are in the wedge between the two lines. Here, one newspaper can report that the gap has shrunk and another one that it has grown.",
+    example: { high: 8, low: 24 },
+  },
+  {
+    text: "A ratio below 1.3, although 20 more of 100 people are ill in the group with low education.",
+    solved: (state, values) => values.ratio > 1 && values.ratio < 1.3 && values.difference >= 20,
+    hint: "The same 20 points can stand beside a small or a large value.",
+    comment: "If an outcome is frequent in both groups, the ratio is small whatever happens. A small ratio alone does not tell that a gap is small.",
+    example: { high: 75, low: 95 },
+  },
+  {
+    text: "A ratio of at least 8, although the difference is less than 5 points.",
+    solved: (state, values) => values.ratio >= 8 && values.difference < 5,
+    hint: "Where on the map does a small step change the ratio most?",
+    comment: "If an outcome is rare in the better-off group, the ratio becomes large with a few cases. In a study, its interval is then wide. Give the shares next to it.",
+    example: { high: 0.5, low: 4.5 },
+  },
+];
+
+const inWords = (state) => `${fixed(1)(state.high).replace(".0", "")} and ${fixed(1)(state.low).replace(".0", "")} per cent`;
+
+const ROWS = [
+  ["difference", "Difference", "Low minus high education, in points", fixed(1)],
+  ["ratio", "Ratio of the ill", "Low ÷ high education", (value) => (value > 0 ? fixed(2)(value) : "none")],
+  ["healthy", "Ratio of the healthy", "The same for the people without the illness", (value) => (value > 0 ? fixed(2)(value) : "none")],
+];
+const LIVE = ["difference", "ratio"];
+
+function buildControls() {
+  fields("fields", [
+    { key: "high", label: "Ill with high education", min: 0.5, max: 99.5, step: 0.5, unit: "%" },
+    { key: "low", label: "Ill with low education", min: 0.5, max: 99.5, step: 0.5, unit: "%" },
+  ]);
+  document.getElementById("tools").replaceChildren(
+    element("button", { type: "button", class: "button", id: "restart", onclick: restart }),
+  );
+}
+
+/* The part of a line that lies on the map: points (a, b) with 0 to 100 on both axes */
+function across(start, slope) {
+  const at = (a) => start + slope * a;
+  const ends = [0, 100, ...(slope ? [(0 - start) / slope, (100 - start) / slope] : [])]
+    .filter((a) => a >= -1e-9 && a <= 100 + 1e-9 && at(a) >= -1e-9 && at(a) <= 100 + 1e-9).sort((one, two) => one - two);
+  return ends.length > 1 ? [[ends[0], at(ends[0])], [ends.at(-1), at(ends.at(-1))]] : [];
+}
+
+/* What has changed, in words */
+function verdict(now, other) {
+  const [a, b] = [toyModel.compute(now), toyModel.compute(other)];
+  const compare = (one, two, close) => (Math.abs(one - two) < close ? "the same" : one > two ? "larger" : "smaller");
+  // Relative inequality is the distance from 1, on either side
+  const far = (value) => Math.abs(Math.log(value));
+  return `Compared with "${view.labels[1]}": difference ${compare(Math.abs(a.difference), Math.abs(b.difference), 0.05)}, relative inequality of the ill ${compare(far(a.ratio), far(b.ratio), 0.003)}, of the healthy ${compare(far(a.healthy), far(b.healthy), 0.003)}.`;
+}
+
+function drawFigure(view) {
+  const { now, other } = view;
+  const figure = chart("map", { height: 400, x: [0, 100], y: [0, 100], xTicks: [0, 25, 50, 75, 100], yTicks: [0, 25, 50, 75, 100],
+    xText: fixed(0), yText: fixed(0), xTitle: "Ill with high education, %", yTitle: "Ill with low education, %" });
+  // Both lines run through the dot of the comparison, because the question is what has changed since then
+  const anchor = other ?? now;
+  const hidden = secret("ratio");
+  if (other && !hidden) {
+    // The wedge: smaller difference and larger ratio than in the comparison
+    const { difference } = toyModel.compute(other);
+    if (difference > 0) figure.add("path", { class: "zone", d: `M${figure.x(0)} ${figure.y(0)}L${figure.x(other.high)} ${figure.y(other.low)}L${figure.x(0)} ${figure.y(difference)}Z` });
+  }
+  figure.line([[0, 0], [100, 100]], "guide");
+  figure.line(across(anchor.low - anchor.high, 1), "equal points");
+  figure.line(across(0, anchor.low / anchor.high), "equal");
+  if (other) {
+    figure.line([[other.high, other.low], [now.high, now.low]], "fit other");
+    figure.dot(other.high, other.low, "dot other");
+  }
+  figure.dot(now.high, now.low, "dot", 8);
+  figure.text(now.high, now.low, `${fixed(1)(now.high).replace(".0", "")} | ${fixed(1)(now.low).replace(".0", "")}`, { dx: now.high > 80 ? -14 : 14, dy: 18, anchor: now.high > 80 ? "end" : "start" });
+  figure.grip(now.high, now.low, (a, b) => change({ high: within(a, { min: 1, max: 99 }), low: within(b, { min: 1, max: 99 }) }), 26);
+  figure.show(`${inWords(now)} are ill in the groups with high and with low education.${other ? ` For comparison, ${view.labels[1]}: ${inWords(other)}.` : ""}`);
+  document.getElementById("verdict").textContent = other && !hidden ? verdict(now, other) : "";
+  showFields(now);
+}

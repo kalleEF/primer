@@ -1,0 +1,237 @@
+<!--@ style -->
+.piece { stroke: var(--paper, transparent); stroke-width: 1; }
+.piece.base { fill: var(--ink-soft); opacity: 0.25; }
+.piece.education { fill: var(--mark); opacity: 0.75; }
+.piece.job { fill: var(--ink); opacity: 0.8; }
+.piece.income { fill: none; stroke: var(--mark); stroke-width: 2; }
+.piece.rest { fill: var(--ink-soft); opacity: 0.55; }
+.names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names svg { width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; vertical-align: -0.1rem; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<p class="names">
+  <span><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="piece education" width="10" height="10"/></svg>low education</span>
+  <span><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="piece job" width="10" height="10"/></svg>no job</span>
+  <span><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="piece rest" width="10" height="10"/></svg>not measured, or rest</span>
+  <span><svg viewBox="0 0 10 10" aria-hidden="true"><rect class="piece base" width="10" height="10"/></svg>everybody alike</span>
+</p>
+<div class="figures">
+  <div>
+    <h3>Pain in five income groups</h3>
+    <svg id="fifths" viewBox="0 0 430 300" role="img"></svg>
+  </div>
+  <div>
+    <h3>Contribution = width × height</h3>
+    <svg id="areas" viewBox="0 0 430 300" role="img"></svg>
+  </div>
+  <div>
+    <h3>The parts of the index</h3>
+    <svg id="split" viewBox="0 0 430 230" role="img"></svg>
+  </div>
+</div>
+<div id="spread"></div>
+<div id="strength"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // Five income groups of equal size. Per cent with low education and without a job in the poorest and the
+  // richest fifth, with equal steps between them. e1 and e2: points of pain that go along with each of them.
+  // base: pain that everybody has. hidden: points per step towards the poorest that nobody has measured.
+  // income: 1 if income is one of the characteristics in the regression.
+  defaults: { p1: 56, p5: 16, n1: 22, n5: 2, e1: 10, e2: 20, base: 4, hidden: 0, income: 0 },
+
+  compute({ p1, p5, n1, n5, e1, e2, base, hidden, income }) {
+    const groups = [0, 1, 2, 3, 4];
+    const mean = (values) => values.reduce((sum, value) => sum + value, 0) / 5;
+    const low = groups.map((k) => (p1 + ((p5 - p1) * k) / 4) / 100);
+    const jobless = groups.map((k) => (n1 + ((n5 - n1) * k) / 4) / 100);
+    const other = groups.map((k) => hidden * (4 - k));
+    const pain = groups.map((k) => base + e1 * low[k] + e2 * jobless[k] + other[k]);
+
+    // Concentration index: the weights run from -0.8 in the poorest to 0.8 in the richest fifth
+    const weighted = (values) => mean(values.map((value, k) => value * (0.4 * k - 0.8)));
+    const all = mean(pain);
+    const index = all > 0 ? weighted(pain) / all : 0;
+
+    // Without income in the regression, both coefficients also carry a piece of what was not measured, as far as
+    // it goes along with them. This is the solution of the normal equations for people with 0 and 1.
+    const together = (a, b) => mean(a.map((value, k) => value * b[k])) - mean(a) * mean(b);
+    const single = (a) => mean(a) * (1 - mean(a));
+    const [s1, s2, s12] = [single(low), single(jobless), together(low, jobless)];
+    const determinant = s1 * s2 - s12 * s12;
+    const [c1, c2] = [together(low, other), together(jobless, other)];
+    const use = income > 0.5 || determinant < 1e-9 ? 0 : 1;
+    const b1 = e1 + (use * (c1 * s2 - c2 * s12)) / Math.max(determinant, 1e-9);
+    const b2 = e2 + (use * (c2 * s1 - c1 * s12)) / Math.max(determinant, 1e-9);
+
+    const education = (b1 * weighted(low)) / all;
+    const job = (b2 * weighted(jobless)) / all;
+    const ownIncome = income > 0.5 ? weighted(other) / all : 0;
+    return { mean: all, index, education, job, ownIncome, rest: index - education - job - ownIncome, width1: (b1 * mean(low)) / all, height1: weighted(low) / mean(low), width2: (b2 * mean(jobless)) / all, height2: weighted(jobless) / mean(jobless) };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "The first picture shows how many adults in each income group have pain on most days, and what goes along with it: low education, no job, and a rest that everybody shares. The numbers are invented.",
+    "The second picture shows the two ingredients. The width is the share of all pain that goes along with a characteristic, the height its own concentration index. The area is the contribution. The third picture puts the parts of the index side by side. Change the shares and the points in the fields.",
+  ],
+};
+
+const START = { p1: 56, p5: 16, n1: 22, n5: 2, e1: 10, e2: 20, base: 4, hidden: 0, income: 0 };
+const HIDDEN = { ...START, hidden: 1 };
+
+const EXPERIMENTS = [
+  {
+    title: "Strong, but even",
+    text: "Both characteristics contribute half of the index of −0.16. Now imagine another country. There, low education goes along with 30 points more pain in place of 10. And it is equally frequent at all incomes: 36 per cent in each fifth.",
+    question: "What does low education contribute to the index there?",
+    options: ["Three times as much as before", "Nothing", "The same as before, because its average share is the same"],
+    correct: 1,
+    button: "Go to the other country",
+    hide: ["education", "index"],
+    before: { now: { ...START }, labels: ["First country"] },
+    after: { now: { ...START, p1: 36, p5: 36, e1: 30 }, other: { ...START }, labels: ["Other country", "First country"] },
+    explanation: [
+      "Low education now goes along with 63 per cent of all pain. The rectangle is wide, but it has no height, because the characteristic is spread evenly over the incomes. The poor and the rich have the same burden from it.",
+      "The index falls to −0.05, although pain has become more frequent. An important cause of ill health and a characteristic behind the inequality in health are two different things.",
+    ],
+  },
+  {
+    title: "Take it away",
+    text: "Having no job contributes −0.08, half of the index of −0.16. A programme finds a job for everybody, and the pain that goes along with having no job disappears.",
+    question: "What does the index become?",
+    options: ["−0.08, because its half disappears", "−0.11, less than half of it disappears", "−0.16, because the ranking by income stays"],
+    correct: 1,
+    button: "Find a job for everybody",
+    before: { now: { ...START }, labels: ["Before"] },
+    after: { now: { ...START, e2: 0 }, other: { ...START }, labels: ["After", "Before"] },
+    explanation: [
+      "Pain falls from 10 to 7.6 per cent on average, most of all among the poor. The index is measured in relation to this average, so the same differences now count for more. It becomes −0.105.",
+      "The contribution of −0.08 answers another question: what if joblessness were spread evenly, 12 per cent in each fifth? Try it: the index is then exactly −0.08. A contribution is about the spread of a characteristic and not about its removal.",
+    ],
+  },
+  {
+    title: "The rest disappears",
+    text: "In this country, something that nobody has measured also makes pain more frequent among the poor. The index is −0.20. The two characteristics in the regression leave a rest of −0.06, or 29 per cent. The team adds income to the regression.",
+    question: "What happens to the rest?",
+    options: ["It stays, because nobody has measured anything new", "It disappears", "It becomes larger, because the model has more terms"],
+    correct: 1,
+    button: "Add income",
+    hide: ["ownIncome"],
+    before: { now: { ...HIDDEN }, labels: ["Without income"] },
+    after: { now: { ...HIDDEN, income: 1 }, other: { ...HIDDEN }, labels: ["With income", "Without income"] },
+    explanation: [
+      "Income contributes −0.067, and the rest is zero. The model seems to be complete. But the team knows as little as before: whatever makes pain more frequent among the poor now has the name \"income\", and income is what ranks the people in the index.",
+      "The two other contributions change a little as well. Without income, they had taken over a piece of what was not measured, because it goes along with them.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Let both characteristics contribute equally, at least 0.02 in size, although one of them goes along with at least three times as many points of pain.",
+    solved: (state, values) => Math.abs(values.education - values.job) < 0.002 && Math.abs(values.education) >= 0.02 && Math.max(state.e1, state.e2) >= 3 * Math.min(state.e1, state.e2) && Math.min(state.e1, state.e2) > 0,
+    hint: "A larger number of points has to meet a smaller difference between the poorest and the richest fifth.",
+    comment: "What counts is the product: points times the difference between the fifths. So the size of a coefficient alone says nothing about a contribution.",
+    example: { ...START, p1: 55, p5: 16, e1: 10, n1: 15, n5: 2, e2: 30 },
+  },
+  {
+    text: "The index is zero (0.00), although both characteristics contribute at least 0.03 in size.",
+    solved: (state, values) => Math.abs(values.index) < 0.005 && Math.abs(values.education) >= 0.03 && Math.abs(values.job) >= 0.03,
+    hint: "The contributions have to point in opposite directions. Which fifth needs more people without a job?",
+    comment: "An index of zero can hide two inequalities that cancel each other out. Only the parts show them.",
+    example: { ...START, n1: 2, n5: 22 },
+  },
+  {
+    text: "Make the index larger in size than 0.20, without raising any share or any number of points above the start values, and without anything unmeasured.",
+    solved: (state, values) => Math.abs(values.index) > 0.2 && state.p1 <= 56 && state.p5 <= 16 && state.n1 <= 22 && state.n5 <= 2 && state.e1 <= 10 && state.e2 <= 20 && state.base <= 4 && state.hidden === 0,
+    hint: "The index is measured in relation to the average pain. What lowers the average for everybody alike?",
+    comment: "Less pain for everybody can go along with a larger index. This is the relative side of the concentration index: the same differences count for more if the average is small.",
+    example: { ...START, base: 1 },
+  },
+];
+
+const inWords = (state) => `${fixed(0)(state.p1)} to ${fixed(0)(state.p5)} per cent with low education and ${fixed(0)(state.n1)} to ${fixed(0)(state.n5)} per cent without a job, from the poorest to the richest fifth`;
+
+/* An index with its sign, and no minus in front of a zero */
+const plain = (digits) => (value) => fixed(digits)(Math.abs(value) < 0.5 / 10 ** digits ? 0 : value);
+
+const ROWS = [
+  ["mean", "Mean", "Pain among all, per cent", fixed(1)],
+  ["index", "Index", "Index of pain", plain(3)],
+  ["education", "Education", "Part of low education", plain(3)],
+  ["job", "No job", "Part of having no job", plain(3)],
+  ["ownIncome", "Income", "Part of income, if it is in the model", plain(3)],
+  ["rest", "Rest", "Part of none of them", plain(3)],
+];
+const LIVE = ["index", "education", "job", "rest"];
+
+function buildControls() {
+  fields("spread", [
+    { key: "p1", label: "Low education, poorest", min: 1, max: 90, step: 1, unit: "%", slider: true },
+    { key: "p5", label: "Low education, richest", min: 1, max: 90, step: 1, unit: "%", slider: true },
+    { key: "n1", label: "No job, poorest", min: 1, max: 40, step: 1, unit: "%", slider: true },
+    { key: "n5", label: "No job, richest", min: 1, max: 40, step: 1, unit: "%", slider: true },
+  ]);
+  fields("strength", [
+    { key: "income", label: "Income in the model", options: [[0, "no"], [1, "yes"]] },
+    { key: "e1", label: "Points, low education", min: 0, max: 40, step: 1 },
+    { key: "e2", label: "Points, no job", min: 0, max: 40, step: 1 },
+    { key: "base", label: "Points, everybody", min: 0, max: 20, step: 1 },
+    { key: "hidden", label: "Not measured", min: 0, max: 3, step: 0.5 },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+function drawFigure(view) {
+  const state = view.now;
+  const values = toyModel.compute(state);
+  const hidden = secret("education") || secret("ownIncome");
+  const groups = [0, 1, 2, 3, 4];
+  const between = (a, b, k) => a + ((b - a) * k) / 4;
+
+  // Stacks: what everybody has, education, job, and what was not measured
+  const stacks = groups.map((k) => [state.base, (state.e1 * between(state.p1, state.p5, k)) / 100, (state.e2 * between(state.n1, state.n5, k)) / 100, state.hidden * (4 - k)]);
+  const sums = stacks.map((stack) => stack.reduce((sum, value) => sum + value, 0));
+  const top = Math.max(20, Math.ceil(Math.max(...sums) / 10) * 10 + (Math.max(...sums) % 10 > 8 ? 10 : 0));
+  const step = top > 60 ? 20 : top > 20 ? 10 : 5;
+  const fifths = chart("fifths", { height: 300, x: [0, 5], y: [0, top], xTicks: groups.map((k) => k + 0.5), yTicks: Array.from({ length: Math.floor(top / step) + 1 }, (_, index) => index * step), xText: (at) => ["Poorest", "2nd", "3rd", "4th", "Richest"][Math.floor(at)], yText: fixed(0), yTitle: "Pain on most days, %" });
+  groups.forEach((k) => {
+    let from = 0;
+    stacks[k].forEach((value, part) => {
+      if (value > 0) fifths.bar(k + 0.14, k + 0.86, from + value, `piece ${["base", "education", "job", "rest"][part]}`, from);
+      from += value;
+    });
+    fifths.text(k + 0.5, from, fixed(1)(from), { dy: -7 });
+  });
+  fifths.show(`Pain from the poorest to the richest fifth: ${sums.map((sum) => fixed(1)(sum)).join(", ")} per cent.`);
+
+  // Two rectangles. An index towards the richer side goes downwards
+  const highest = Math.max(0.4, Math.ceil(Math.max(Math.abs(values.height1), Math.abs(values.height2)) * 5) / 5);
+  const down = Math.min(values.height1, values.height2) < -0.001 && Math.max(values.height1, values.height2) > 0.001 ? -highest : Math.max(values.height1, values.height2) > 0.001 ? -highest : 0;
+  const areas = chart("areas", { height: 300, x: [0, 1], y: [down, highest], xTicks: [0, 0.25, 0.5, 0.75, 1], yTicks: down < 0 ? [-highest, -highest / 2, 0, highest / 2, highest] : [0, highest / 2, highest], xText: (value) => `${fixed(0)(value * 100)}%`, yText: (value) => plain(1)(-value), xTitle: "Share of all pain", yTitle: "Own concentration index" });
+  if (!hidden) {
+    const parts = [[0, values.width1, -values.height1, "education", values.education], [values.width1, values.width1 + values.width2, -values.height2, "job", values.job]];
+    for (const [from, to, height, kind, contribution] of parts) {
+      areas.bar(from, to, height, `piece ${kind}`, 0);
+      if (to - from > 0.01) areas.text((from + to) / 2, height, plain(3)(contribution), { dy: height < 0 ? 16 : -7 });
+    }
+  }
+  areas.show(hidden ? "Two rectangles, hidden until you answer." : `Low education: ${fixed(2)(values.width1)} times ${plain(2)(values.height1)}. No job: ${fixed(2)(values.width2)} times ${plain(2)(values.height2)}.`);
+
+  // The parts of the index as bars
+  const list = [["education", values.education], ["job", values.job], ["income", values.ownIncome], ["rest", values.rest]];
+  const largest = Math.max(0.1, ...list.map(([, value]) => Math.abs(value)));
+  const lower = Math.min(...list.map(([, value]) => value)) < -0.0005 ? Math.ceil(largest * 20) / 20 + 0.05 : 0.05;
+  const upper = Math.max(...list.map(([, value]) => value)) > 0.0005 ? Math.ceil(largest * 20) / 20 + 0.05 : 0.02;
+  const split = chart("split", { height: 230, x: [0, 4], y: [-lower, upper], xTicks: [0.5, 1.5, 2.5, 3.5], yTicks: [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3].filter((tick) => tick >= -lower && tick <= upper), xText: (at) => ["Education", "No job", "Income", "Rest"][Math.floor(at)], yText: plain(1), yTitle: "Parts of the index" });
+  if (!hidden) list.forEach(([kind, value], index) => {
+    split.bar(index + 0.2, index + 0.8, value, `piece ${kind}`, 0);
+    split.text(index + 0.5, value, plain(3)(value), { dy: value < -0.0005 ? 17 : -7 });
+  });
+  split.show(hidden ? "The parts of the index, hidden until you answer." : `Index ${plain(3)(values.index)}: education ${plain(3)(values.education)}, no job ${plain(3)(values.job)}, income ${plain(3)(values.ownIncome)}, rest ${plain(3)(values.rest)}.`);
+  showFields(state);
+}

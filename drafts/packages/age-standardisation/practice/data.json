@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "file": "data/sweden.csv",
+      "title": "Deaths and population of Sweden by age group and sex, 1969, 2003 and 2019",
+      "source": "S9",
+      "licence": "Statistics Sweden allows reuse if it is named as the source. Copied from the R package eha 2.12.0 (GPL, version 2 or later). Source: Statistics Sweden, deaths and population by age, sex and year. The table was summed up in age groups by the author of the primer.",
+      "retrieved": "2026-12-29",
+      "rows": 108,
+      "preparation": "Taken from the tables swedeaths and swepop of the R package eha 2.12.0 (single years of age 0 to 100 and older, sex and calendar year). Three years were kept. Deaths and average population were added up in age groups of five years, with one open group from 85 on. No value was changed.",
+      "variables": [
+        {
+          "name": "year",
+          "description": "Calendar year: 1969, 2003 or 2019"
+        },
+        {
+          "name": "sex",
+          "description": "men or women"
+        },
+        {
+          "name": "age",
+          "description": "First year of the age group: 0 for 0 to 4, 5 for 5 to 9, and so on, 85 for 85 and older"
+        },
+        {
+          "name": "deaths",
+          "description": "Number of deaths in the year"
+        },
+        {
+          "name": "population",
+          "description": "Average number of people in the year (mean of the beginning and the end)"
+        }
+      ]
+    },
+    {
+      "file": "data/standards.csv",
+      "title": "World standard population 2026 and European standard population 2013",
+      "source": "S5",
+      "licence": "Facts from two public documents of the World Health Organization (September 2026) and of Eurostat (2013), copied by hand with the source named. Eurostat allows reuse if the source is named (Commission Decision 2011/833/EU).",
+      "retrieved": "2026-12-29",
+      "rows": 18,
+      "preparation": "World: Table 1 of the document of the World Health Organization, five-year age groups up to 85 and older, in per cent. The published numbers add up to 100.02 because of rounding. Europe: Annex F of the report of Eurostat, people per 100,000. The groups 0 and 1 to 4 were joined (1,000 + 4,000), and so were 85 to 89, 90 to 94 and 95 and older (1,500 + 800 + 200).",
+      "variables": [
+        {
+          "name": "age",
+          "description": "First year of the age group, as in the other file"
+        },
+        {
+          "name": "world_2026",
+          "description": "World standard population for 2026 to 2050, in per cent"
+        },
+        {
+          "name": "europe_2013",
+          "description": "European standard population of 2013, people per 100,000"
+        }
+      ]
+    }
+  ]
+}

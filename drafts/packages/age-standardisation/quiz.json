@@ -1,0 +1,607 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Country X has a higher crude death rate from cancer than country Y. At every age, however, its cancer death rate is lower. Which explanation fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Country X has more old residents.",
+          "correct": true,
+          "feedback": "Yes. Cancer deaths are more frequent at old ages, so a country with many old people has a higher average."
+        },
+        {
+          "id": "b",
+          "text": "Country X has more residents.",
+          "correct": false,
+          "feedback": "The number of residents does not matter, because both rates are per person."
+        },
+        {
+          "id": "c",
+          "text": "Country X treats cancer worse.",
+          "correct": false,
+          "feedback": "Then its rate would be higher at some ages at least. It is lower at every age."
+        },
+        {
+          "id": "d",
+          "text": "One of the rates must be wrong.",
+          "correct": false,
+          "feedback": "Both can be right. A crude rate is an average, and the weights differ."
+        }
+      ],
+      "hints": [
+        "How does a crude rate come about from the rates at each age?",
+        "What differs between the countries if it is not the rates at each age?"
+      ],
+      "explanation": "A crude rate is the average of the rates at each age, weighted with the shares of the ages. If all rates are lower and the average is higher, the weights must differ: country X has more people at the ages with high rates.",
+      "review": "explainer#crude",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "The death rates of a region are 1 per 1,000 among people under 40, 6 per 1,000 from 40 to 69, and 40 per 1,000 from 70 on. In the region, the shares of these age groups are 70, 20 and 10 per cent. In the standard population, they are 50, 30 and 20 per cent. What is the directly standardised rate per 1,000? Give one decimal.",
+      "answer": 10.3,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 5.9,
+          "feedback": "This is the crude rate. You used the shares of the region in place of the standard."
+        },
+        {
+          "value": 15.7,
+          "feedback": "This is the simple mean of the three rates. Each rate counts with the share of its age in the standard."
+        },
+        {
+          "value": 47,
+          "feedback": "You added the rates. Each one has to be multiplied by its share first."
+        }
+      ],
+      "hints": [
+        "Whose rates and whose ages does the direct method take?",
+        "Multiply each rate by the share of its age group in the standard, and add up."
+      ],
+      "explanation": "0.5 × 1 + 0.3 × 6 + 0.2 × 40 = 0.5 + 1.8 + 8.0 = 10.3 deaths per 1,000. The crude rate is 0.7 + 1.2 + 4.0 = 5.9. The standard has twice as many old people as the region, so the standardised rate is higher. No region has this rate. It is a number for comparisons.",
+      "review": "explainer#direct",
+      "claims": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "An old report gives a standardised death rate of 620 per 100,000 for the year 2008, with the European standard of 1976. A new one gives 1,010 for 2020, with the standard of 2013. What can you say about the change of mortality?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mortality has risen by about 60 per cent.",
+          "correct": false,
+          "feedback": "The standard of 2013 is older and gives higher rates, even if nothing else changes."
+        },
+        {
+          "id": "b",
+          "text": "Mortality has risen, but the size of the change is unknown.",
+          "correct": false,
+          "feedback": "Even the direction is open. The change of the standard alone can explain such a difference."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, until both rates are calculated with the same standard.",
+          "correct": true,
+          "feedback": "Yes. Only rates with the same standard can be compared."
+        },
+        {
+          "id": "d",
+          "text": "Mortality has not changed, because both rates are standardised.",
+          "correct": false,
+          "feedback": "Being standardised is not enough. The standards differ."
+        }
+      ],
+      "hints": [
+        "What does an older standard do to the level of a rate?",
+        "What do two standardised rates need in common?"
+      ],
+      "explanation": "The two standards differ in their ages. The newer one has more old people, which raised the rates of earlier years by about 79 per cent on average. A comparison needs the rates at each age for one of the two years, so that it can be calculated again with the other standard.",
+      "review": "explainer#standard",
+      "claims": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "A small town has 800 residents under 65 and 200 aged 65 or older. In one year, 9 of them die. The national death rates are 1.5 per 1,000 under 65 and 55 per 1,000 from 65 on. What is the standardised mortality ratio? Give two decimals.",
+      "answer": 0.74,
+      "tolerance": 0.006,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 1.36,
+          "feedback": "You divided the expected by the observed deaths. The observed ones stand on top."
+        },
+        {
+          "value": 12.2,
+          "feedback": "This is the expected number of deaths. Divide the observed number by it."
+        },
+        {
+          "value": 0.16,
+          "feedback": "You added the two rates and took 56.5 as the expected number. Multiply each rate by the residents of its age group first."
+        }
+      ],
+      "hints": [
+        "How many deaths would you expect with the national rates?",
+        "800 people with 1.5 per 1,000 give 1.2 deaths. How many do the older residents add?"
+      ],
+      "explanation": "Expected: 0.8 × 1.5 + 0.2 × 55 = 1.2 + 11.0 = 12.2 deaths. Observed: 9. The SMR is 9 ÷ 12.2 = 0.74, so 26 per cent fewer deaths than expected. With 9 deaths, the interval is wide, from about 0.34 to 1.40, and chance can explain the difference.",
+      "review": "explainer#indirect",
+      "claims": [
+        "C8",
+        "C9"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A state wants to know how many places in nursing homes it will need in 2040. Which number helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The age-standardised prevalence of need for care",
+          "correct": false,
+          "feedback": "It shows whether the risk changes at the same ages. The state needs places for the people it will have."
+        },
+        {
+          "id": "b",
+          "text": "The expected number of people in need of care",
+          "correct": true,
+          "feedback": "Yes. It contains the risk at each age and the ages of the future population."
+        },
+        {
+          "id": "c",
+          "text": "The ratio of the standardised prevalence in 2040 to that of today",
+          "correct": false,
+          "feedback": "This describes the change of the risk. It leaves out that there will be more old people."
+        },
+        {
+          "id": "d",
+          "text": "The standardised ratio of observed to expected cases",
+          "correct": false,
+          "feedback": "This compares a population with a standard. It does not count people."
+        }
+      ],
+      "hints": [
+        "Who needs a place: a person of the standard population or a real one?"
+      ],
+      "explanation": "Planning needs real people. If the population ages, the number in need of care can rise strongly while the standardised prevalence stays the same, as in the forecast for dementia in Germany. The standardised number answers another question: does a person of a given age have a higher risk than today?",
+      "review": "explainer#hides",
+      "claims": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "text",
+      "goal": "G1",
+      "prompt": "In a company, 40 per cent of the employees with low and 28 per cent of those with high education have high blood pressure. The first group is 52 years old on average, the second 41. A newspaper writes: \"Low education raises blood pressure.\" Explain why the 12 points do not show this, and say what you would calculate and compare.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains that high blood pressure becomes more frequent with age and that the groups differ in age, so a part of the gap or all of it can come from age.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Suggests to compare the shares at each age, or to standardise both groups to the same ages, and to compare the new difference with the 12 points (or with 0).",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Adds that even a gap at the same ages does not show a cause, because the groups can differ in other ways.",
+          "points": 1
+        }
+      ],
+      "model_answer": "High blood pressure becomes more frequent with age, and the group with low education is eleven years older. A gap would appear even if education played no role. I would calculate the shares by education within age groups and standardise both to the same ages, for example those of all employees. If the gap then shrinks from 12 to 4 points, two thirds of it went along with age. What remains is a difference between the groups at the same age, and still no proof of a cause.",
+      "hints": [
+        "What else differs between the two groups?",
+        "Which comparison would be free of this difference?"
+      ],
+      "explanation": "The crude shares mix age and education. Rates by age are the first step, and standardised shares sum them up. The remaining gap describes a difference at the same ages. Whether education causes it is another question, because income, work or origin can stand behind both.",
+      "review": "explainer#crude",
+      "claims": [
+        "C2",
+        "C11"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "After standardisation to the ages of the world, a region has a death rate of 720 per 100,000. Its crude rate is 1,150. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the region, 720 of 100,000 people die each year.",
+          "correct": false,
+          "feedback": "This is what the crude rate says, with 1,150."
+        },
+        {
+          "id": "b",
+          "text": "The region has an older population than the world standard.",
+          "correct": true,
+          "feedback": "Yes. Its own ages give the high rates at old ages more weight than the standard does."
+        },
+        {
+          "id": "c",
+          "text": "Without age, 720 of 100,000 people would die.",
+          "correct": false,
+          "feedback": "Nobody is without age. The rate belongs to the ages of the standard."
+        },
+        {
+          "id": "d",
+          "text": "The death rate of the region is lower than that of the world.",
+          "correct": false,
+          "feedback": "You need the standardised rate of the world for this comparison. The crude rate of the region is no substitute."
+        }
+      ],
+      "hints": [
+        "Both numbers are averages of the same rates. What differs?",
+        "Which ages have the high death rates?"
+      ],
+      "explanation": "Both rates average the same rates at each age. The crude one gives more weight to the ages with high death rates, so the region has more old people than the standard. The number 720 only becomes useful beside another rate with the same standard.",
+      "review": "explainer#direct",
+      "claims": [
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "An atlas shows SMRs for districts, with the whole country as the standard. District A has 1.2 and district B has 1.4. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mortality is higher in B than in A at every age.",
+          "correct": false,
+          "feedback": "The SMR is one number per district. It does not show the ages, and it can even turn the order round."
+        },
+        {
+          "id": "b",
+          "text": "B has 0.2 more deaths per person than A.",
+          "correct": false,
+          "feedback": "An SMR is a ratio of observed to expected deaths and has no such unit."
+        },
+        {
+          "id": "c",
+          "text": "Each district has more deaths than expected from its ages. The two cannot be ranked with these numbers alone.",
+          "correct": true,
+          "feedback": "Yes. Each SMR uses the ages of its own district as weights."
+        },
+        {
+          "id": "d",
+          "text": "The SMRs are useless, because the districts have different ages.",
+          "correct": false,
+          "feedback": "The comparison of each district with the country is meaningful. Only the comparison with each other is not."
+        }
+      ],
+      "hints": [
+        "Whose ages stand behind the expected deaths of each district?"
+      ],
+      "explanation": "Each SMR compares a district with the country, with the ages of this district. If the districts have different ages, and the ratio to the country differs by age, the order of two SMRs can be the opposite of the order at every age. For a ranking, take directly standardised rates.",
+      "review": "explainer#indirect",
+      "claims": [
+        "C10"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A health office wants to describe the deaths of 60 villages with about 500 residents each. A student suggests directly standardised rates. Which difficulty will he meet, what does the indirect method need instead, and which price does it have?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names the difficulty: with a few deaths per village, the rates at each age rest on none or one death and vary by chance (or the method should not be used below 10 events).",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says what the indirect method needs: the residents of each village by age, the total number of deaths, and standard rates such as those of the state.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Names the price: SMRs cannot simply be compared or ranked with each other, or they hide the pattern by age.",
+          "points": 1
+        }
+      ],
+      "model_answer": "With 500 residents, a village has about five deaths a year. Rates by age would rest on none or one death and jump by chance, so directly standardised rates are not reasonable. The indirect method needs only the residents of each village by age, the total number of deaths, and rates by age from the whole state. The price: each SMR compares its village with the state. A ranking of the 60 villages would mix mortality and ages, and with so few deaths the intervals are wide as well.",
+      "hints": [
+        "How many deaths does a village have in each age group?",
+        "Which method gets along without rates at each age for the village?"
+      ],
+      "explanation": "Direct standardisation needs a rate at each age in every population. The indirect method borrows the rates from a large standard and needs only the total number of events. It answers whether a village has more deaths than expected. Joining several years helps against chance, and methods for small areas go further.",
+      "review": "explainer#indirect",
+      "claims": [
+        "C7",
+        "C8",
+        "C10"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "Two regions have directly standardised death rates of 620 and 500 per 100,000, with standard errors of 12 and 10. What is the lower limit of the 95 per cent interval of their ratio (620 ÷ 500)? Give two decimals.",
+      "answer": 1.17,
+      "tolerance": 0.006,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 1.24,
+          "feedback": "This is the ratio itself. Go down by 1.96 standard errors on the log scale."
+        },
+        {
+          "value": 1.31,
+          "feedback": "This is the upper limit."
+        },
+        {
+          "value": 1.21,
+          "feedback": "You used one standard error. A 95 per cent interval needs 1.96 of them."
+        }
+      ],
+      "hints": [
+        "What is the relative error of each rate, SE ÷ rate?",
+        "The squared relative errors add up. The interval is calculated on the log scale."
+      ],
+      "explanation": "The relative errors are 12 ÷ 620 = 0.0194 and 10 ÷ 500 = 0.0200, together √(0.0194² + 0.0200²) = 0.0278. The factor is exp(1.96 × 0.0278) = 1.056. So the limits are 1.24 ÷ 1.056 = 1.17 and 1.24 × 1.056 = 1.31.",
+      "review": "explainer#intervals",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "Unemployed people are compared with employed people of the same age. Their death rate is 3.0 times as high at 25 to 44, 2.0 times at 45 to 59 and 1.1 times at 60 to 64. With an old standard population, the standardised ratio is 1.3. A colleague wants to report only this number. What gets lost, and what do you suggest?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that the ratio falls strongly with age and that 1.3 hides the large ratio among younger people (or gives most weight to the oldest group).",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says that the standardised ratio depends on the standard here, because the ratio differs by age; a younger standard would give a larger one.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Suggests to show the rates or ratios at each age, with the standardised ratio and its standard beside them (or a separate number for younger and older people).",
+          "points": 2
+        }
+      ],
+      "model_answer": "The ratio falls from 3.0 to 1.1 with age. The number 1.3 lies close to the oldest group, because most deaths happen there and the standard gives it much weight. Readers would believe that unemployment hardly matters at 30, where the death rate is three times as high. With a younger standard, the ratio would be larger, so the number says as much about the standard as about the people. I would show the rates at each age in a table or figure, and give the standardised ratio with its standard in the text.",
+      "hints": [
+        "At which ages do most deaths happen?",
+        "What would a younger standard do to 1.3?"
+      ],
+      "explanation": "One number can stand for several only if they are similar. If the ratio changes with age, the standardised ratio is a mixture, and the standard decides about the mix. The rates at each age are the result, and the standardised number is a summary.",
+      "review": "explainer#hides",
+      "claims": [
+        "C11"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Which of these comparisons needs the ages of the groups least?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Heart attacks per 1,000 residents in a mountain village and in a new housing estate",
+          "correct": false,
+          "feedback": "Heart attacks depend strongly on age, and the residents probably differ in age."
+        },
+        {
+          "id": "b",
+          "text": "The share of smokers among 15-year-olds in two types of schools",
+          "correct": true,
+          "feedback": "Yes. All pupils have the same age, so age cannot explain a difference."
+        },
+        {
+          "id": "c",
+          "text": "The share of people with back pain among workers and pensioners",
+          "correct": false,
+          "feedback": "The groups differ in age by their very definition."
+        },
+        {
+          "id": "d",
+          "text": "Deaths per 1,000 residents in 1980 and in 2020",
+          "correct": false,
+          "feedback": "The population has aged between the two years."
+        }
+      ],
+      "hints": [
+        "In which case do the groups have the same ages by design?"
+      ],
+      "explanation": "Age matters for a comparison if it goes along with the outcome and differs between the groups. Among 15-year-olds, it does not differ. Restricting a study to one age is the simplest way to remove its influence.",
+      "review": "explainer#motivation",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "A town has 3 deaths per 1,000 residents under 65 and 60 per 1,000 from 65 on. In the standard, 20 per cent of the people are 65 or older. What is the standardised death rate per 1,000? Give one decimal.",
+      "answer": 14.4,
+      "tolerance": 0.06,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 31.5,
+          "feedback": "This is the simple mean of both rates. The older one counts with 20 per cent only."
+        },
+        {
+          "value": 48.6,
+          "feedback": "You exchanged the weights. The younger group has 80 per cent."
+        },
+        {
+          "value": 12,
+          "feedback": "This is the part of the older group. Add the part of the younger one."
+        }
+      ],
+      "hints": [
+        "Which weight does each rate have in the standard?"
+      ],
+      "explanation": "0.80 × 3 + 0.20 × 60 = 2.4 + 12 = 14.4 deaths per 1,000. Most of it comes from the older group, although only a fifth of the people belong to it.",
+      "review": "explainer#direct",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "What does a standardised mortality ratio of 0.8 mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "80 per cent of the residents survive.",
+          "correct": false,
+          "feedback": "The SMR compares numbers of deaths and says nothing about survivors."
+        },
+        {
+          "id": "b",
+          "text": "20 per cent fewer deaths than expected from the ages of the residents and the standard rates.",
+          "correct": true,
+          "feedback": "Yes. Observed ÷ expected is 0.8."
+        },
+        {
+          "id": "c",
+          "text": "0.8 deaths per 1,000 residents.",
+          "correct": false,
+          "feedback": "The SMR is a ratio and no rate."
+        },
+        {
+          "id": "d",
+          "text": "20 per cent fewer deaths than in the neighbouring district.",
+          "correct": false,
+          "feedback": "The SMR compares with the standard. The neighbour has an SMR of its own."
+        }
+      ],
+      "hints": [
+        "Which two numbers are divided?"
+      ],
+      "explanation": "The SMR divides the observed deaths by those that would be expected if the residents had the standard rates at each age. 0.8 means that 80 deaths happened for every 100 expected ones.",
+      "review": "explainer#indirect",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "You change from a young to an old standard population. What happens for sure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The standardised death rates of all populations rise.",
+          "correct": true,
+          "feedback": "Yes. Old ages have high death rates, and they now count more."
+        },
+        {
+          "id": "b",
+          "text": "The order of the populations turns round.",
+          "correct": false,
+          "feedback": "This can only happen if their rates cross."
+        },
+        {
+          "id": "c",
+          "text": "The ratio of two standardised rates rises.",
+          "correct": false,
+          "feedback": "It can rise, fall or stay. This depends on how the ratio changes with age."
+        },
+        {
+          "id": "d",
+          "text": "The crude rates rise as well.",
+          "correct": false,
+          "feedback": "Crude rates do not use a standard."
+        }
+      ],
+      "hints": [
+        "Which ages have the highest death rates?"
+      ],
+      "explanation": "Death rates rise with age, so more weight for old ages raises every average. The ratio of two populations stays the same only if it is the same at every age. This is why each standardised rate needs the name of its standard.",
+      "review": "explainer#standard",
+      "claims": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A press release says: \"Fewer people die of strokes: the standardised rate fell by 30 per cent.\" The hospital association replies that it has never treated so many patients with strokes. Can both be right? Explain in two or three sentences.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that both can be right: the risk at a given age has fallen (or is lower), while the number of old people has grown, so the number of patients can rise.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says which number belongs to which question: standardised rate for the change of the risk, number of cases for hospitals and planning.",
+          "points": 1
+        }
+      ],
+      "model_answer": "Yes. The standardised rate says that people of the same age die of strokes less often than before. The number of patients also depends on how many old people there are, and it grows when the population ages, or when more patients survive and need treatment. The first number suits the question of progress, the second one the planning of beds.",
+      "hints": [
+        "What does the standardised rate hold constant?",
+        "What has happened to the number of old people?"
+      ],
+      "explanation": "A standardised rate removes the growth and the ageing of the population. Both are real for a hospital. A good report gives the number of cases, the crude rate and the standardised rate, and says which question each answers.",
+      "review": "explainer#hides",
+      "claims": [
+        "C1",
+        "C3"
+      ]
+    }
+  ]
+}

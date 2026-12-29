@@ -1,0 +1,182 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "women-men",
+      "title": "Women and men with the same ages",
+      "goal": "G2",
+      "hints": [
+        "Which two sums make a crude rate, and which weights does the standardised one take?",
+        "Crude: all deaths divided by all people. Standardised: the sum of share times deaths / population.",
+        "The two expressions are sum(deaths) / sum(population) and sum(share * deaths / population)."
+      ],
+      "checks": [
+        {
+          "label": "Crude rate of women",
+          "value": "by_sex[sex == \"women\", crude]",
+          "needs": "a table `by_sex` with the columns `sex` and `crude`",
+          "expected": 875.5791,
+          "tolerance": 0.5,
+          "slips": [
+            {
+              "value": 8.755791,
+              "feedback": "The multiplier 100000 is missing or too small."
+            },
+            {
+              "value": 1329.0807,
+              "feedback": "This is the simple mean of the rates. Divide the sum of the deaths by the sum of the people."
+            }
+          ]
+        },
+        {
+          "label": "Standardised rate of women",
+          "value": "by_sex[sex == \"women\", standardised]",
+          "needs": "a table `by_sex` with the columns `sex` and `standardised`",
+          "expected": 579.6996,
+          "tolerance": 0.5,
+          "slips": [
+            {
+              "value": 740.0884,
+              "feedback": "This is the rate with the European standard."
+            },
+            {
+              "value": 776.7207,
+              "feedback": "This is the rate of men."
+            }
+          ]
+        },
+        {
+          "label": "Ratio of men to women",
+          "value": "ratio_men_women",
+          "needs": "a number `ratio_men_women`",
+          "expected": 1.3398676,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 0.9727399,
+              "feedback": "This is the ratio of the crude rates. Take the column standardised."
+            },
+            {
+              "value": 0.7463424,
+              "feedback": "This is women divided by men."
+            }
+          ]
+        }
+      ],
+      "explanation": "The crude rate is higher among women, 876 against 852 deaths per 100,000. With the same ages, it is 580 against 777, so men die 1.34 times as often. Women live longer, and therefore more of them are old: 21 against 18 per cent are 65 or older. Their crude rate is high because their rates at each age are low.",
+      "claims": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "chunk": "other-standard",
+      "title": "The European standard",
+      "goal": "G4",
+      "hints": [
+        "What has to add up to 1 for each sex?",
+        "The weights of the standard have to become shares, separately for men and women. Look at the first task.",
+        "europe_2013 / sum(europe_2013), by = sex. The second blank is the same expression as in the first task, with 100000 in front."
+      ],
+      "checks": [
+        {
+          "label": "Standardised rate of men",
+          "value": "european[sex == \"men\", standardised]",
+          "needs": "a table `european` with the columns `sex` and `standardised`",
+          "expected": 987.2,
+          "tolerance": 0.6,
+          "slips": [
+            {
+              "value": 493.6,
+              "feedback": "The shares add up to 0.5. Calculate them separately for each sex: by = sex."
+            },
+            {
+              "value": 776.7207,
+              "feedback": "This is the rate with the world standard."
+            },
+            {
+              "value": 0.009872,
+              "feedback": "The multiplier 100000 is missing."
+            }
+          ]
+        },
+        {
+          "label": "Ratio with the European standard",
+          "value": "ratio_european",
+          "needs": "a number `ratio_european`",
+          "expected": 1.3338946,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 1.3398676,
+              "feedback": "This is the ratio with the world standard."
+            },
+            {
+              "value": 0.7496844,
+              "feedback": "This is women divided by men."
+            }
+          ]
+        }
+      ],
+      "explanation": "The rates rise by more than a quarter, from 777 to 987 for men and from 580 to 740 for women, because the European standard is older. The ratio hardly moves, from 1.340 to 1.334, because the ratio of men to women is similar at most of the ages at which people die. The level belongs to the standard, and the ratio is nearly the same here.",
+      "claims": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "chunk": "smr-men",
+      "title": "Deaths of men with the rates of women",
+      "goal": "G3",
+      "hints": [
+        "Whose rates and whose people make the expected deaths?",
+        "Take the death rates of women at each age, join them to the table of men, multiply by the men, and add up. The SMR is the observed number divided by this.",
+        "limits <- c(qchisq(0.025, 2 * d), qchisq(0.975, 2 * (d + 1))) / 2 with d as the deaths of men, and smr_men <- c(d, limits) / expected"
+      ],
+      "checks": [
+        {
+          "label": "SMR of men",
+          "value": "smr_men[[1]]",
+          "needs": "three numbers in `smr_men`",
+          "expected": 1.3543058,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 0.7383857,
+              "feedback": "This is expected divided by observed."
+            },
+            {
+              "value": 0.7592564,
+              "feedback": "These are the deaths of women, expected with the rates of men."
+            },
+            {
+              "value": 1.3398676,
+              "feedback": "This is the direct ratio with the world standard."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit",
+          "value": "smr_men[[2]]",
+          "needs": "three numbers in `smr_men`",
+          "expected": 1.3416844,
+          "tolerance": 0.002
+        },
+        {
+          "label": "Upper limit",
+          "value": "smr_men[[3]]",
+          "needs": "three numbers in `smr_men`",
+          "expected": 1.3670164,
+          "tolerance": 0.002
+        }
+      ],
+      "explanation": "With the death rates of women, about 32,500 men would have died in 2019. In fact, 44,026 did, 35 per cent more (interval 34 to 37). The SMR of 1.35 lies close to the direct ratio of 1.34. This agreement is no law. It comes from similar ratios at the ages with most deaths.",
+      "claims": [
+        "C8",
+        "C9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "age-standardisation",
+  "version": "1.0.0",
+  "title": "Age standardisation",
+  "subtitle": "How to compare rates of populations with different ages, what the standard population decides, and what one number hides",
+  "field": "Demography and epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-29",
+  "learner": {
+    "note": "Knows rates, shares and confidence intervals from a first course in statistics. Has met standardised rates in reports and wants to calculate and question them."
+  },
+  "minutes": {
+    "explainer": 21,
+    "toy": 18,
+    "case": 10,
+    "quiz": 22,
+    "practice": 40
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Explain with the rates at each age why a crude comparison can mislead, and recognise when age is at work."
+    },
+    {
+      "id": "G2",
+      "text": "Calculate directly standardised rates and their ratio with an interval."
+    },
+    {
+      "id": "G3",
+      "text": "Calculate a standardised mortality ratio, and say when it suits and why two of them cannot simply be compared."
+    },
+    {
+      "id": "G4",
+      "text": "Choose and report a standard population, and say what a standardised rate hides."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Rate",
+      "explanation": "The number of events divided by the number of people and the time, such as deaths per 100,000 people and year. The people are counted in the middle of the year, or as person-years."
+    },
+    {
+      "term": "Weighted average",
+      "explanation": "An average in which some values count more than others. The weights are shares that add up to 1. With weights of 0.9 and 0.1, the values 2 and 50 have the average 6.8."
+    },
+    {
+      "term": "Standard error and 95 per cent interval",
+      "explanation": "The standard error is the typical distance between an estimate and the true value. A 95 per cent interval reaches about two standard errors to each side."
+    },
+    {
+      "term": "Poisson distribution",
+      "explanation": "Describes how often rare events happen in a period. Its variance equals its mean: if 25 deaths are expected, the standard deviation is 5."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar in short before it is needed."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Crude rates as weighted averages",
+      "Direct standardisation",
+      "The choice of the standard population",
+      "Intervals for standardised rates and their ratio",
+      "The standardised mortality ratio",
+      "What a standardised rate hides"
+    ],
+    "excludes": [
+      {
+        "topic": "How much of a gap goes along with the ages",
+        "reason": "This is the question of decomposition methods."
+      },
+      {
+        "topic": "Life expectancy",
+        "reason": "Life tables combine the rates at each age without any standard population. They have a primer of their own."
+      },
+      {
+        "topic": "Standardisation with a regression model",
+        "reason": "With several characteristics at once, a model takes the place of the table. The primer on g-computation shows this."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Kitagawa decomposition",
+      "why": "Asks how much of a difference between two crude rates goes along with the ages, and how much with the rates at each age.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Life tables and life expectancy",
+      "why": "Turns the rates at each age into years of life, without the choice of a standard.",
+      "relation": "alternative"
+    },
+    {
+      "title": "G-computation",
+      "why": "Standardises for many characteristics at once, with a regression model.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Small-area estimation",
+      "why": "Steadies the rates of places with few events by borrowing strength from others.",
+      "relation": "alternative"
+    }
+  ],
+  "open_points": [
+    "The choice of the standard is contested if the ages of two populations differ strongly. The primer shows both positions: one standard for all, and the ages of the group that a report is about.",
+    "The briefing of the English public health observatories, the report of Eurostat and the document of the World Health Organization were read through a tool that returns paraphrases. The weights of both standards were copied from there and add up to 100,000 and 100.02 per cent.",
+    "The help pages of the R package say that the Swedish tables come from Statistics Sweden. The numbers were not compared with the site of the authority.",
+    "The last age group begins at 85. Women in it are older on average than men, so the comparison of women and men leaves a small part of the age difference in the result.",
+    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them."
+  ]
+}

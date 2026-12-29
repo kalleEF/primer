@@ -1,0 +1,212 @@
+<!--@ style -->
+.city { fill: none; stroke: var(--mark); stroke-width: 2.4; }
+.city.b { stroke: var(--ink-soft); }
+.middle { fill: none; stroke: var(--rule-strong, var(--ink-soft)); stroke-width: 1.2; stroke-dasharray: 5 5; }
+.way { fill: none; stroke-width: 6; }
+.way.composition { stroke: var(--mark); opacity: 0.6; }
+.way.rates { stroke: var(--ink); }
+.across { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; stroke-dasharray: 2 4; }
+.piece.composition { fill: var(--mark); opacity: 0.55; }
+.piece.rates { fill: var(--ink); opacity: 0.8; }
+.whole { fill: var(--ink-soft); opacity: 0.35; }
+.names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names svg { width: 1.8rem; height: 0.6rem; margin-right: 0.35rem; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>From city B to city A</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="city" d="M0 4H30"/></svg>city A</span>
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="city b" d="M0 4H30"/></svg>city B</span>
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="way composition" d="M8 4H22"/></svg>composition</span>
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="way rates" d="M8 4H22"/></svg>rates</span>
+    </p>
+    <svg id="map" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+  <div>
+    <h3>The same way in steps</h3>
+    <svg id="steps" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+</div>
+<div id="shares"></div>
+<div id="rates"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // Per cent of adults with low education in both cities (sA, sB), and per cent in poor health among
+  // adults with low and with high education. weights: 0 averages, 1 rates of A, 2 rates of B.
+  defaults: { sA: 60, lowA: 40, highA: 15, sB: 25, lowB: 38, highB: 14, weights: 0 },
+
+  compute({ sA, lowA, highA, sB, lowB, highB, weights }) {
+    // Rate of a city at a share of low education: a point on its line
+    const at = (share, low, high) => (share * low + (100 - share) * high) / 100;
+    const rateA = at(sA, lowA, highA);
+    const rateB = at(sB, lowB, highB);
+    // How much the rate rises with the share: along the line of A, of B, or between both
+    const slope = [(lowA - highA + lowB - highB) / 2, lowA - highA, lowB - highB][Math.round(weights)];
+    const composition = ((sA - sB) * slope) / 100;
+    return { rateA, rateB, difference: rateA - rateB, composition, rates: rateA - rateB - composition };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "Each city is a dot on its line. The place from left to right is the share of adults with low education, the height the share in poor health. The numbers are invented. At the left end of a line, everybody has a high education, at the right end nobody.",
+    "The blue bar is the composition part: it shows how much the dashed line rises on the way from the share of B to the share of A. The dark bar is the rate part, the distance between the two lines. The steps on the right show both again. Drag a dot along its line, or use the fields.",
+  ],
+};
+
+const START = { sA: 60, lowA: 40, highA: 15, sB: 25, lowB: 38, highB: 14, weights: 0 };
+const YEARS = { sB: 20, lowB: 40, highB: 10, weights: 0 };
+const EQUAL = { lowA: 35, highA: 10, sB: 20, lowB: 45, highB: 20, weights: 0 };
+const STEEP = { sA: 60, lowA: 50, highA: 10, sB: 40, lowB: 30, highB: 10 };
+
+const EXPERIMENTS = [
+  {
+    title: "Better and worse",
+    text: "This time, A and B are the same city in two years. In the year B, 20 per cent have a low education, and 16 per cent are in poor health. Until the year A, health improves in both groups: from 40 to 36 per cent with low and from 10 to 8 per cent with high education. In the same time, the share with low education rises to 50 per cent.",
+    question: "What happens to poor health in the whole city?",
+    options: ["It falls, because both groups are healthier than before", "It rises, because there are more people with low education", "It stays, because the two changes cancel each other out"],
+    correct: 1,
+    button: "Go to the year A",
+    before: { now: { ...YEARS, sA: 20, lowA: 40, highA: 10 }, labels: ["Year B"] },
+    after: { now: { ...YEARS, sA: 50, lowA: 36, highA: 8 }, other: { ...YEARS, sA: 20, lowA: 40, highA: 10 }, labels: ["Year A", "Year B"] },
+    explanation: [
+      "Poor health rises from 16 to 22 per cent, although nobody's group got worse. The composition part is +8.7 points, the rate part −2.7.",
+      "A minister who only knows the total sees a failure. The decomposition shows progress within the groups and a large change of who lives in the city. Both parts are needed, with their signs.",
+    ],
+  },
+  {
+    title: "No gap at all?",
+    text: "In both cities, 25 per cent of the adults are in poor health. City A has 60 per cent with low education, city B 20 per cent.",
+    question: "Suppose city A had the composition of city B, and the rates in its groups stayed. Which rate would it have?",
+    options: ["Also 25 per cent, because there is no gap", "15 per cent, much lower than city B", "35 per cent, much higher than city B"],
+    correct: 1,
+    button: "Give A the composition of B",
+    hide: ["composition", "rates"],
+    before: { now: { ...EQUAL, sA: 60 }, labels: ["Its own"] },
+    after: { now: { ...EQUAL, sA: 20 }, other: { ...EQUAL, sA: 60 }, labels: ["That of B", "Its own"] },
+    explanation: [
+      "At each level of education, city A has 10 points less poor health than city B. With the same composition, it stands at 15 against 25 per cent.",
+      "In the real situation, a composition part of +10 points and a rate part of −10 meet at zero. \"No difference\" can hide a disadvantage and an advantage of the same size.",
+    ],
+  },
+  {
+    title: "Whose rates?",
+    text: "In city A, poor health is at 50 per cent with low and at 10 per cent with high education. In city B, it is 30 and 10 per cent. The rates of all adults are 34 and 18 per cent. With the rates of city B as weights, the composition part is 4 of the 16 points.",
+    question: "What does it become with the rates of city A?",
+    options: ["4 points, because the shares are the same", "8 points, because education matters more in city A", "12 points, because the rate part takes the 4 points"],
+    correct: 1,
+    button: "Take the rates of A",
+    hide: ["composition", "rates"],
+    before: { now: { ...STEEP, weights: 2 }, labels: ["Rates of B"] },
+    after: { now: { ...STEEP, weights: 1 }, other: { ...STEEP, weights: 2 }, labels: ["Rates of A", "Rates of B"] },
+    explanation: [
+      "The shares differ by 20 points. Along the line of B, this is worth 0.2 × 20 = 4 points of poor health, along the steeper line of A 0.2 × 40 = 8 points. The averages give 6.",
+      "Both ways lead from one dot to the other. The more the slopes of the lines differ, the more the choice matters. If the versions lead to different conclusions, a report should show them.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Find two cities for which all three choices of weights give the same parts, with both parts at least 1 point away from zero.",
+    solved: (state, values) => Math.abs(state.lowA - state.highA - (state.lowB - state.highB)) < 0.01 && Math.abs(values.composition) >= 1 && Math.abs(values.rates) >= 1,
+    hint: "In the third experiment, the choice mattered because one line was steeper. What if both are equally steep?",
+    comment: "With parallel lines, education matters equally in both cities. Then the way does not depend on the line that you walk along.",
+    example: { ...START, lowB: 38, highB: 13 },
+  },
+  {
+    text: "Let the shares of low education differ by at least 30 points, with a composition part of zero.",
+    solved: (state, values) => Math.abs(state.sA - state.sB) >= 30 && Math.abs(values.composition) < 0.05,
+    hint: "When does it not matter who belongs to which group?",
+    comment: "If both groups have the same rate, another mix changes nothing. A composition only counts if the characteristic goes along with the outcome.",
+    example: { ...START, lowA: 25, highA: 25, lowB: 20, highB: 20 },
+  },
+  {
+    text: "City A has the higher rate, and the rate part is larger than the whole difference.",
+    solved: (state, values) => values.difference > 0.5 && values.rates > values.difference + 0.5,
+    hint: "Then the composition part has to be negative. Which city needs more people with high education?",
+    comment: "In per cent, the rate part would now be more than 100 per cent of the difference. Give the parts in points if their signs differ.",
+    example: { sA: 20, lowA: 45, highA: 25, sB: 50, lowB: 40, highB: 10, weights: 0 },
+  },
+];
+
+const inWords = (state) => `city A with ${fixed(0)(state.sA)} per cent low education, city B with ${fixed(0)(state.sB)} per cent`;
+
+/* Points with their sign */
+const points = (value) => `${value >= 0.05 ? "+" : ""}${fixed(1)(value)}`;
+
+const ROWS = [
+  ["rateA", "City A", "Poor health, per cent", fixed(1)],
+  ["rateB", "City B", "Poor health, per cent", fixed(1)],
+  ["difference", "Difference", "A minus B, in points", points],
+  ["composition", "Composition", "Part that goes along with the shares", points],
+  ["rates", "Rates", "Part at the same composition", points],
+];
+const LIVE = ["difference", "composition", "rates"];
+
+function buildControls() {
+  fields("shares", [
+    { key: "weights", label: "Weights", options: [[0, "averages"], [1, "rates of A"], [2, "rates of B"]] },
+    { key: "sA", label: "Low education in A", min: 0, max: 100, step: 1, unit: "%", slider: true },
+    { key: "sB", label: "Low education in B", min: 0, max: 100, step: 1, unit: "%", slider: true },
+  ]);
+  fields("rates", [
+    { key: "lowA", label: "Poor health, low education, A", min: 0, max: 60, step: 1, unit: "%" },
+    { key: "highA", label: "High education, A", min: 0, max: 60, step: 1, unit: "%" },
+    { key: "lowB", label: "Low education, B", min: 0, max: 60, step: 1, unit: "%" },
+    { key: "highB", label: "High education, B", min: 0, max: 60, step: 1, unit: "%" },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+function drawFigure(view) {
+  const state = view.now;
+  const values = toyModel.compute(state);
+  const hidden = secret("composition") || secret("rates");
+  const lineA = (share) => (share * state.lowA + (100 - share) * state.highA) / 100;
+  const lineB = (share) => (share * state.lowB + (100 - share) * state.highB) / 100;
+  const walk = [(share) => (lineA(share) + lineB(share)) / 2, lineA, lineB][Math.round(state.weights)];
+
+  const map = chart("map", { height: 340, x: [0, 100], y: [0, 60], xTicks: [0, 25, 50, 75, 100], yTicks: [0, 15, 30, 45, 60], xText: fixed(0), yText: fixed(0), xTitle: "Low education, %", yTitle: "Poor health, %" });
+  if (Math.round(state.weights) === 0 && !hidden) map.line([[0, walk(0)], [100, walk(100)]], "middle");
+  map.line([[0, lineB(0)], [100, lineB(100)]], "city b");
+  map.line([[0, lineA(0)], [100, lineA(100)]], "city");
+  if (!hidden) {
+    // Composition: how much the line rises between the two shares. Rates: the distance between the lines, at the
+    // average share, or at the share of the city whose rates are not the weights
+    const place = [(state.sA + state.sB) / 2, state.sB, state.sA][Math.round(state.weights)];
+    map.line([[state.sB, walk(state.sB)], [state.sA, walk(state.sB)]], "across");
+    map.line([[state.sA, walk(state.sB)], [state.sA, walk(state.sA)]], "way composition");
+    map.line([[place, lineB(place)], [place, lineA(place)]], "way rates");
+  }
+  map.dot(state.sB, values.rateB, "dot other");
+  map.dot(state.sA, values.rateA, "dot");
+  // The lines mostly rise to the right, so the names have room above on the left and below on the right
+  map.text(state.sA, values.rateA, `A ${fixed(1)(values.rateA)}`, { anchor: "end", dx: -7, dy: -13 });
+  map.text(state.sB, values.rateB, `B ${fixed(1)(values.rateB)}`, { anchor: "start", dx: 7, dy: 22 });
+  map.grip(state.sB, values.rateB, (x) => change({ sB: within(x, { min: 0, max: 100, step: 1 }) }), 18);
+  map.grip(state.sA, values.rateA, (x) => change({ sA: within(x, { min: 0, max: 100, step: 1 }) }), 18);
+  map.show(`${inWords(state)}: ${fixed(1)(values.rateA)} and ${fixed(1)(values.rateB)} per cent in poor health.`);
+
+  // The steps from B to A: each piece begins where the last one ended
+  const middle = values.rateB + values.composition;
+  const low = Math.min(0, middle);
+  const steps = chart("steps", { height: 340, x: [0, 4], y: [Math.min(0, Math.floor(low / 15) * 15), Math.max(60, Math.ceil(middle / 15) * 15)], xTicks: [0.5, 1.5, 2.5, 3.5], yTicks: [0, 15, 30, 45, 60], xText: (place) => ["City B", "Composition", "Rates", "City A"][Math.floor(place)], yText: fixed(0), yTitle: "Poor health, %" });
+  const bar = (place, from, to, kind, text) => {
+    steps.bar(place + 0.12, place + 0.88, to, kind, from);
+    steps.text(place + 0.5, Math.max(from, to), text, { dy: -8 });
+  };
+  bar(0, 0, values.rateB, "whole", fixed(1)(values.rateB));
+  if (!hidden) {
+    bar(1, values.rateB, middle, "piece composition", points(values.composition));
+    bar(2, middle, values.rateA, "piece rates", points(values.rates));
+  }
+  bar(3, 0, values.rateA, "whole", fixed(1)(values.rateA));
+  steps.show(`From ${fixed(1)(values.rateB)} per cent in city B to ${fixed(1)(values.rateA)} per cent in city A.${hidden ? "" : ` Composition ${points(values.composition)}, rates ${points(values.rates)} points.`}`);
+  showFields(state);
+}

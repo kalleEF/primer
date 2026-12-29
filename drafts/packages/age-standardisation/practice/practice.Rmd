@@ -1,0 +1,294 @@
+---
+title: "Age standardisation in practice"
+output: html_document
+---
+
+In 1969, 1,046 of 100,000 people in Sweden died. In 2003, it was 1,038. Did 34 years of medicine and wealth change nothing? You will compare both years with the same ages, first directly and then with a standardised mortality ratio. The practice takes about 40 minutes. A good place for a break is before "How sure is the result?".
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can say how a standardised rate and a standardised mortality ratio are calculated.
+:::
+
+- [**Direct:** every population keeps its own rates at each age, and all get the ages of one standard population.]{.C2} The result is a rate for comparisons only.
+- [**Indirect:** multiply standard rates by the people of the population at each age. This gives the expected deaths. The SMR is the observed number divided by the expected one.]{.C8}
+- [Only rates with the same standard can be compared.]{.C5} [Two SMRs cannot simply be compared with each other.]{.C10}
+
+## The data {#data}
+
+The file `sweden.csv` holds all deaths in Sweden in 1969, 2003 and 2019, and the average number of people in each year. [The numbers come from Statistics Sweden and were taken from the R package eha.]{.C19} Each row is one age group of one sex in one year:
+
+- `year` and `sex`.
+- `age`: the first year of the age group. 0 stands for 0 to 4, 5 for 5 to 9, and 85 for everybody from 85 on.
+- `deaths`: the number of deaths.
+- `population`: the average number of people in that year, which stands for the person-years.
+
+The file `standards.csv` holds two standard populations by age. The column `world_2026` gives per cent, [published by the WHO in September 2026.]{.C6} The column `europe_2013` gives people per 100,000, [published by Eurostat in 2013.]{.C4}
+
+```{r load-data}
+# data.table reads, joins and summarises tables
+library(data.table)
+
+# Show five digits. The calculations keep full precision.
+options(digits = 5)
+
+# Deaths and people by year, sex and age group, and the standard populations
+sweden <- fread("data/sweden.csv")
+standards <- fread("data/standards.csv")
+sweden
+```
+
+## Reading data.table {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby`, `:=` and `x[y, on = "age"]` do.
+:::
+
+The grammar of data.table is `table[rows, columns, by]`. Four signs for this practice:
+
+- `.()` collects results in a new table.
+- `keyby` calculates for each group and sorts the result.
+- `:=` adds a column to an existing table.
+- `x[y, on = "age"]` joins two tables: for each row of `y`, it finds the rows of `x` with the same age.
+
+## The crude rate {#crude}
+
+```{r crude}
+# Men and women together: deaths and people by year and age
+both <- sweden[, .(deaths = sum(deaths), population = sum(population)), keyby = .(year, age)]
+
+# Crude rate per 100,000, and the share of people aged 65 or older
+both[, .(
+  crude = 100000 * sum(deaths) / sum(population),
+  older = sum(population[age >= 65]) / sum(population)
+), keyby = year]
+```
+
+The crude rates of 1969 and 2003 are almost equal. The population is not: people of 65 or older were 13 per cent in 1969 and 17 per cent in 2003.
+
+## The rates at each age {#by-age}
+
+::: check
+Before you run the step: what do you expect for the rates at each age, if the crude rate has stayed the same while the population has become older?
++++
+The rates at most ages must have fallen. A higher share of old people pushes the crude rate up, so something has to pull it down.
+:::
+
+```{r by-age, fig.width=7, fig.height=5, fig.alt="Death rates by age in 1969 and 2003 on a logarithmic axis. Both curves fall after early childhood and then rise steadily. The curve of 2003 lies below the one of 1969 at every age."}
+# Deaths per 100,000 people at each age
+both[, rate := 100000 * deaths / population]
+
+# One row per age, with the years side by side
+wide <- dcast(both[year < 2019], age ~ year, value.var = "rate")
+wide[, ratio := `2003` / `1969`]
+wide
+
+# Rates rise by a factor of 100 with age, so the axis is logarithmic
+matplot(wide$age, wide[, .(`1969`, `2003`)], type = "b", pch = c(1, 19), lty = c(2, 1),
+  col = "black", log = "y", xlab = "Age group (first year)", ylab = "Deaths per 100,000")
+legend("topleft", c("1969", "2003"), pch = c(1, 19), lty = c(2, 1), bty = "n")
+```
+
+At every age, fewer people died in 2003. The ratios run from about 0.3 for the youngest to 0.8 for the oldest.
+
+## The same ages for both years {#direct}
+
+```{r direct}
+# Join the standard population to each age, and turn its weights into shares that add up to 1
+both <- both[standards, on = "age"]
+both[, share := world_2026 / sum(world_2026), by = year]
+
+# Each rate counts with the share of its age in the standard
+direct <- both[, .(
+  crude = 100000 * sum(deaths) / sum(population),
+  standardised = sum(share * rate)
+), keyby = year]
+direct
+```
+
+With the ages of the world standard, 1,341 of 100,000 people would have died in 1969 and 858 in 2003. The standardised rate has fallen by 36 per cent, while the crude rate has hardly moved. An older population has hidden the progress.
+
+::: check
+The standardised rate of 1969 is 1,341 and the crude rate 1,046. Which of the two says how many people died? And why is the standardised one higher?
++++
+The crude rate counts what happened. The standard is older than the Swedish population of 1969, so the high rates at old ages get more weight.
+:::
+
+## How sure is the result? {#intervals}
+
+With more than 80,000 deaths a year, chance plays a small role. The calculation is the same for a town with 200 deaths, where it matters.
+
+```{r intervals}
+# Standard error of each standardised rate: squared shares times deaths over squared people
+both[, part := share^2 * deaths / population^2]
+errors <- both[, .(
+  standardised = sum(share * rate),
+  se = 100000 * sqrt(sum(part))
+), keyby = year]
+errors
+
+# Ratio of 2003 to 1969. On the log scale, the squared relative errors add up.
+old <- errors[year == 1969]
+new <- errors[year == 2003]
+log_ratio <- log(new$standardised / old$standardised)
+log_se <- sqrt((new$se / new$standardised)^2 + (old$se / old$standardised)^2)
+exp(log_ratio + c(estimate = 0, lower = -1.96, upper = 1.96) * log_se)
+```
+
+At the same ages, mortality in 2003 was 0.64 times that of 1969, with an interval from 0.634 to 0.646.
+
+## The indirect way {#indirect}
+
+How many deaths would Sweden have had in 2003 with the rates of 1969?
+
+```{r indirect}
+# Rates of 1969 as the standard rates, joined to the people of 2003
+standard_rates <- both[year == 1969, .(age, standard_rate = deaths / population)]
+later <- both[year == 2003][standard_rates, on = "age"]
+
+# Expected deaths: people at each age times the standard rate
+expected <- later[, sum(population * standard_rate)]
+observed <- later[, sum(deaths)]
+c(observed = observed, expected = expected, SMR = observed / expected)
+```
+
+With the rates of 1969, about 143,800 people would have died in 2003. In fact, 92,961 did, so the SMR is 0.65. It is close to the direct ratio of 0.64, because the rates fell at every age. The SMR uses the ages of 2003 as weights, and the direct ratio those of the world standard.
+
+## Tasks {#tasks}
+
+In 2019, the crude death rate of women in Sweden was higher than that of men. Compare both with the ages of the world standard.
+
+```{r women-men, exercise=TRUE, eval=FALSE}
+# Men and women in 2019, with the shares of the world standard
+last <- sweden[year == 2019][standards, on = "age"]
+last[, share := world_2026 / sum(world_2026), by = sex]
+
+# Crude and standardised rate per 100,000, one row per sex
+by_sex <- last[, .(
+  crude = 100000 * ____,
+  standardised = 100000 * ____
+), keyby = sex]
+by_sex
+
+# Ratio of men to women with the same ages
+ratio_men_women <- by_sex[sex == "men", standardised] / by_sex[sex == "women", standardised]
+ratio_men_women
+```
+
+A colleague uses the European standard. What happens to the two rates and to their ratio?
+
+```{r other-standard, exercise=TRUE, eval=FALSE}
+# The same table with the shares of the European standard
+last <- sweden[year == 2019][standards, on = "age"]
+last[, share := ____]
+
+# Standardised rates per 100,000, and the ratio of men to women
+european <- last[, .(standardised = ____), keyby = sex]
+european
+ratio_european <- european[sex == "men", standardised] / european[sex == "women", standardised]
+ratio_european
+```
+
+Now without a template. How many men would have died in 2019 if they had had the death rates of women at each age? Calculate the SMR of men with the women as the standard. Store three numbers in `smr_men`: the SMR and the lower and upper limit of its 95 per cent interval. [For the limits, divide the limits of the observed number by the expected deaths.]{.C9} In R, the limits of a number of deaths `d` are `qchisq(0.025, 2 * d) / 2` and `qchisq(0.975, 2 * (d + 1)) / 2`.
+
+Ten minutes are normal for this task.
+
+```{r smr-men, exercise=TRUE, eval=FALSE}
+# Expected deaths of men with the rates of women, then the SMR with its limits
+smr_men <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script standardises rates for any number of groups. It needs one row per group and age with the number of events and of people or person-years. It loads its packages itself, so you can take it along. As delivered, it compares men and women in 2019.
+
+- `my_standard` names a column with the weights of the standard population. Its numbers can be shares, per cent or people.
+- If you have no standard, write `my_standard <- NULL`. The script then uses the ages of all groups together.
+- The interval follows the method of Dobson, which also suits small numbers. [Below 10 events, no standardised rate should be reported.]{.C7}
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+my_file <- "data/sweden.csv"
+own <- fread(my_file)
+
+# Keep the rows that belong to the question, and add the standard population by age
+own <- own[year == 2019]
+own <- merge(own, fread("data/standards.csv"), by = "age")
+
+# Names of your columns
+my_group <- "sex"
+my_age <- "age"
+my_events <- "deaths"
+my_people <- "population"
+my_standard <- "world_2026"
+
+# The group with which all others are compared, and the size of the rate: per 100,000
+my_reference <- "women"
+my_per <- 100000
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+stopifnot(
+  "A name is no column of the table" =
+    all(c(my_group, my_age, my_events, my_people, my_standard) %in% names(own)),
+  "The reference group does not occur" = my_reference %in% own[[my_group]]
+)
+
+# A small table with fixed names
+dt <- data.table(
+  group = as.character(own[[my_group]]),
+  age = own[[my_age]],
+  events = as.numeric(own[[my_events]]),
+  people = as.numeric(own[[my_people]])
+)
+
+# Without a standard, the ages of all groups together serve as one
+dt[, weight := if (is.null(my_standard)) NA_real_ else as.numeric(own[[my_standard]])]
+if (is.null(my_standard)) dt[, weight := sum(people), by = age]
+
+# Every group needs every age once
+stopifnot(
+  "Values are missing" = !anyNA(dt),
+  "Each group needs each age exactly once" = all(table(dt$group, dt$age) == 1),
+  "People have to be more than 0" = all(dt$people > 0),
+  "Events cannot be negative" = all(dt$events >= 0)
+)
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+dt[, share := weight / sum(weight), by = group]
+
+# Crude and standardised rates, and the standard error
+rates <- dt[, .(
+  events = sum(events),
+  crude = my_per * sum(events) / sum(people),
+  standardised = my_per * sum(share * events / people),
+  se = my_per * sqrt(sum(share^2 * events / people^2))
+), keyby = group]
+
+# Interval after Dobson: the exact limits of the number of events, moved to the scale of the rate
+rates[, step := se / sqrt(events)]
+rates[, lower := standardised + step * (qchisq(0.025, 2 * events) / 2 - events)]
+rates[, upper := standardised + step * (qchisq(0.975, 2 * events + 2) / 2 - events)]
+
+# Ratio to the reference group, with an interval on the log scale
+reference <- rates[group == my_reference]
+rates[, ratio := standardised / reference$standardised]
+rates[, ratio_se := sqrt((se / standardised)^2 + (reference$se / reference$standardised)^2)]
+rates[, `:=`(
+  ratio_lower = ratio * exp(-1.96 * ratio_se),
+  ratio_upper = ratio * exp(1.96 * ratio_se)
+)]
+
+# The reference group has no interval for its ratio of 1
+rates[group == my_reference, `:=`(ratio_lower = NA, ratio_upper = NA)]
+rates[, .(group, events, crude, standardised, lower, upper)]
+rates[, .(group, ratio, ratio_lower, ratio_upper)]
+
+# Rates at each age, side by side. Look at them before you report one number.
+dcast(dt, age ~ group, value.var = "events", fun.aggregate = sum)
+dcast(dt[, .(age, group, rate = my_per * events / people)], age ~ group, value.var = "rate")
+```
+
+Look at the last table first. If the ratio between two groups changes much with age, or if the rates cross, report them by age, and the standardised rate only beside them.

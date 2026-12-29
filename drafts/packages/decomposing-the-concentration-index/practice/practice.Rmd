@@ -1,0 +1,254 @@
+---
+title: "Decomposing the concentration index in practice"
+output: html_document
+---
+
+In Spain, adults with low incomes far more often do no exercise at all in their free time. What goes along with this inequality: education, illness, living alone? You will calculate the contribution of each characteristic from its two ingredients, make the rest disappear with a trick, and test what a contribution means. The practice takes about 35 minutes. A good place for a break is before "The rest, and a trick".
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can write down the contribution of a characteristic as a product.
+:::
+
+1. Fit a regression of the outcome with all characteristics.
+2. [Contribution of a characteristic = its share of the outcome × its own concentration index.](primer:decomposing-the-concentration-index#idea) The share is coefficient × mean ÷ mean of the outcome.
+3. [The rest is the index of the outcome minus the sum of all contributions.]{.C3}
+
+## The data {#data}
+
+[The health survey of Spain 2023 interviewed one adult in each household.]{.C17} The file `inactivity.csv` holds people aged 25 to 64 who answered for themselves:
+
+- `inactive`: 1 for people who do no exercise in their free time and spend it sitting, 0 for all others. `smokes`: 1 for people who smoke daily.
+- `income`: monthly net income in euros, adjusted for the size of the household. The public file of the survey gives five brackets. Here, it is the middle of the bracket divided by the square root of the number of people in the household.
+- `education`: low, medium or high.
+- `abroad`: 1 for people born outside Spain, `ill`: 1 for people with a long-term illness, `alone`: 1 for people who live alone, `sex` and `age`.
+- `weight`: makes the sample resemble the population of Spain.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# Show three digits. The calculations keep full precision.
+options(digits = 3)
+
+# High education is the first level, so the others are compared with it
+people <- fread("data/inactivity.csv")
+people[, education := factor(education, levels = c("high", "medium", "low"))]
+people
+```
+
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby`, `:=`, `on` and `model.matrix()` do.
+:::
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result.
+- `:=` adds a column. `people[line, rank := i.rank, on = "income"]` looks up the rank of each income in the table `line`.
+- `model.matrix()` turns the variables of a formula into columns of numbers. A variable with three categories becomes two columns of 0 and 1.
+
+## The index {#index}
+
+First, all people stand in line by income. People with the same income share the middle of their stretch.
+
+```{r index}
+# Weight of each income, and the middle of its stretch in the line from 0 to 1
+line <- people[, .(weight = sum(weight)), keyby = income]
+line[, rank := (cumsum(weight) - weight / 2) / sum(weight)]
+people[line, rank := i.rank, on = "income"]
+
+# Absolute index of a variable: weights from -1 for the poorest to 1 for the richest
+absolute_index <- function(x) {
+  2 * sum(people$weight * x * (people$rank - 0.5)) / sum(people$weight)
+}
+
+# Mean and concentration index of inactivity
+average <- weighted.mean(people$inactive, people$weight)
+index <- absolute_index(people$inactive) / average
+c(average = average, index = index)
+
+# Inactivity in five parts of the line
+people[, .(inactive = weighted.mean(inactive, weight)), keyby = .(fifth = ceiling(rank * 5))]
+```
+
+28 per cent of the adults are inactive. The index of −0.18 says that inactivity is concentrated among people with lower incomes. The shares show the same: 41 per cent in the poorest part of the line and 17 in the richest.
+
+## The two ingredients {#ingredients}
+
+```{r parts}
+# Points of inactivity that go along with each characteristic, alike in all others
+model <- lm(inactive ~ education + abroad + ill + alone + sex + age, people, weights = weight)
+
+# The characteristics as columns of numbers, without the first column of ones
+columns <- model.matrix(model)[, -1]
+
+# Both ingredients of each characteristic
+parts <- data.table(
+  term = colnames(columns),
+  coefficient = coef(model)[-1],
+  mean = colSums(columns * people$weight) / sum(people$weight),
+  absolute = apply(columns, 2, absolute_index)
+)
+parts[, share := coefficient * mean / average]
+parts[, own_index := absolute / mean]
+
+# Contribution, and its size in per cent of the index
+parts[, contribution := share * own_index]
+parts[, per_cent := 100 * contribution / index]
+parts[, .(term, coefficient, share, own_index, contribution, per_cent)]
+
+# The rest
+index - sum(parts$contribution)
+```
+
+::: check
+Compare the rows `ill` and `abroad`. A long-term illness goes along with 8 per cent of all inactivity, being born abroad with 6 per cent. Why do their contributions differ so much?
++++
+Because of the second ingredient. Long-term illness is about equally frequent at all incomes in this age group, with an own index of +0.02. So its rectangle has almost no height. People born abroad are concentrated among lower incomes, with an own index of −0.31. Their contribution is 10 per cent of the index.
+:::
+
+Low education has the largest contribution. It goes along with 30 per cent of all inactivity and is unequally spread. Almost half of the index, −0.09 of −0.18, does not go along with any of the characteristics.
+
+## The rest, and a trick {#rest}
+
+A colleague finds this rest embarrassing and adds the rank by income to the model.
+
+```{r trick}
+# The same calculation with one more characteristic: the place in the line
+model_rank <- lm(inactive ~ education + abroad + ill + alone + sex + age + rank, people,
+  weights = weight)
+columns_rank <- model.matrix(model_rank)[, -1]
+contributions <- coef(model_rank)[-1] * apply(columns_rank, 2, absolute_index) / average
+
+# In per cent of the index, and the rest
+round(100 * contributions / index, 1)
+rest_rank <- index - sum(contributions)
+round(100 * rest_rank / index, 1)
+```
+
+The rest is gone, and the rank makes up 60 per cent. [This is a property of the method and no discovery.]{.C6} The index measures how inactivity changes along the line. With the place in the line as a characteristic, the regression describes this change completely.
+
+::: check
+The contribution of low education fell from 39 to 32 per cent. Which of the two numbers is the right one?
++++
+Both are correct answers to different questions. The first one compares people with the same illness, age and so on. The second one also compares people at the same place in the line. If education works through better paid jobs, the second number leaves this way out. Say in a report which characteristics the model contains.
+:::
+
+## Tasks {#tasks}
+
+How much of the inequality goes along with education as a whole? And how large is the rest in per cent? Use the table `parts`.
+
+```{r whole-variable, exercise=TRUE, eval=FALSE}
+# Add up the rows of education
+education_per_cent <- parts[term %like% "education", ____]
+
+# The rest in per cent of the index
+rest_per_cent <- ____
+c(education = education_per_cent, rest = rest_per_cent)
+```
+
+Now the thought experiment behind a contribution. Suppose the same number of people had low and medium education, but spread evenly over all incomes. What would the index be? The first lines give every person the average points of education in place of their own ones.
+
+```{r even-spread, exercise=TRUE, eval=FALSE}
+# Points that go along with the education of each person
+own_points <- predict(model, type = "terms")[, "education"]
+average_points <- weighted.mean(own_points, people$weight)
+people[, even := inactive - own_points + average_points]
+
+# The concentration index of this new variable
+even_index <- ____
+even_index
+```
+
+Now without a template. Decompose the concentration index of daily smoking with the same characteristics and without the rank. Store the index in `smoking_index`, the contribution of education in `smoking_education` and the one of being born abroad in `smoking_abroad`, both in units of the index. One of them points against the inequality. What does this mean?
+
+Ten to fifteen minutes are normal for this task.
+
+```{r smoking, exercise=TRUE, eval=FALSE}
+# Index of smoking, and the contributions of education and of being born abroad
+smoking_index <- NULL
+smoking_education <- NULL
+smoking_abroad <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script decomposes the concentration index of an outcome. It needs one row per person with an outcome, a variable for the ranking, and the characteristics. As delivered, it repeats the analysis of this practice.
+
+- Leave the ranking variable out of the characteristics, or show the result without it as well.
+- For an outcome of yes or no, the script uses a linear model. The contributions then add up, and they do not depend on the categories that are left out.
+- The intervals come from a bootstrap of single people. If your sample has clusters, they are too narrow.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+my_file <- "data/inactivity.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Names of your columns. Without weights: my_weight <- NULL
+my_outcome <- "inactive"
+my_ranking <- "income"
+my_variables <- c("education", "abroad", "ill", "alone", "sex", "age")
+my_weight <- "weight"
+
+# Number of new samples for the intervals
+my_draws <- 200
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+stopifnot(
+  "A name is no column of the table" =
+    all(c(my_outcome, my_ranking, my_variables, my_weight) %in% names(own))
+)
+if (my_ranking %in% my_variables) {
+  warning("The ranking is one of the characteristics: the rest will be close to zero.")
+}
+
+# Rows with a missing value in one of the columns leave the analysis
+used <- c(my_outcome, my_ranking, my_variables, my_weight)
+complete <- complete.cases(own[, used, with = FALSE])
+c(rows = nrow(own), complete = sum(complete))
+own <- own[complete]
+
+# Fixed names for the outcome, the ranking and the weight
+own[, y := as.numeric(own[[my_outcome]])]
+own[, place := as.numeric(own[[my_ranking]])]
+own[, w := if (is.null(my_weight)) 1 else as.numeric(own[[my_weight]])]
+stopifnot(
+  "Weights have to be positive" = all(own$w > 0),
+  "The mean of the outcome must not be zero" = mean(own$y) != 0
+)
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# All columns of numbers are made once, so that every sample has the same ones
+columns <- model.matrix(reformulate(my_variables), own)
+
+# Index, contributions and rest for the chosen rows
+decompose <- function(rows) {
+  d <- own[rows, .(y, place, w)]
+  x <- columns[rows, , drop = FALSE]
+
+  # Rank: the middle of the stretch of people with the same value
+  line <- d[, .(w = sum(w)), keyby = place]
+  line[, rank := (cumsum(w) - w / 2) / sum(w)]
+  rank <- line$rank[match(d$place, line$place)]
+  absolute <- function(v) 2 * sum(d$w * v * (rank - 0.5)) / sum(d$w)
+
+  # Contribution of each column, without the first one, which is always 1
+  b <- lm.wfit(x, d$y, d$w)$coefficients[-1]
+  part <- b * apply(x[, -1, drop = FALSE], 2, absolute) / weighted.mean(d$y, d$w)
+  index <- absolute(d$y) / weighted.mean(d$y, d$w)
+  c(index = index, part, rest = index - sum(part))
+}
+
+# Estimates, and intervals from new samples of people
+estimate <- decompose(seq_len(nrow(own)))
+set.seed(1)
+draws <- replicate(my_draws, decompose(sample(nrow(own), replace = TRUE)))
+result <- cbind(estimate, t(apply(draws, 1, quantile, c(0.025, 0.975))),
+  per_cent = 100 * estimate / estimate[["index"]])
+round(result, 3)
+```
+
+Add up the rows of a variable with several categories before you interpret them. Give the characteristics of the model with every contribution.

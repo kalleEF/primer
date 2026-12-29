@@ -1,0 +1,140 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "category",
+      "title": "Another category is left out",
+      "goal": "G2",
+      "hints": [
+        "Which category stands first in levels, and which column holds the contributions?",
+        "The first level is left out: high, then medium and low. Both sums use the column of the composition part.",
+        "levels = c(\"high\", \"medium\", \"low\") and sum(composition) in both lines"
+      ],
+      "checks": [
+        {
+          "label": "Education, low left out",
+          "value": "education_before",
+          "needs": "a number `education_before` in points of the score",
+          "expected": 0.03419076,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.1995,
+              "feedback": "This is the sum of the remaining part. Take the column composition."
+            },
+            {
+              "value": 0.00379,
+              "feedback": "This is one row only. Add both rows of education."
+            }
+          ]
+        },
+        {
+          "label": "Education, high left out",
+          "value": "education_after",
+          "needs": "a number `education_after` in points of the score",
+          "expected": 0.03419076,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.2036,
+              "feedback": "This is the sum of the remaining part. Take the column composition."
+            }
+          ]
+        }
+      ],
+      "explanation": "Both versions give 0.034 points for education in the composition part. The single rows differ, because each one is a comparison with the category that was left out. In the remaining part, even the sum of the rows changes: from −0.20 to +0.20, and the row of the level takes up the difference. So give the contribution of education as one number, and leave the rows of the remaining part alone.",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "chunk": "borrowed-means",
+      "title": "The means of the other group",
+      "goal": "G3",
+      "hints": [
+        "Whose means do you need, and whose coefficients?",
+        "The means of the employed stand in mean_2, the coefficients of the unemployed in coefficient_1. Multiply them row by row, and add up.",
+        "sum(mean_2 * coefficient_1)"
+      ],
+      "checks": [
+        {
+          "label": "Mean with borrowed means",
+          "value": "borrowed",
+          "needs": "a number `borrowed`, the average score",
+          "expected": 1.822546,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 1.320234,
+              "feedback": "These are the means of the unemployed with the coefficients of the employed."
+            },
+            {
+              "value": 2.331893,
+              "feedback": "This is the real mean of the unemployed. Use the means of the employed."
+            },
+            {
+              "value": 1.102494,
+              "feedback": "This is the real mean of the employed. Use the coefficients of the unemployed."
+            }
+          ]
+        }
+      ],
+      "explanation": "With the characteristics of the employed and their own coefficients, the model gives the unemployed an average of 1.82 signs of distress in place of 2.33. The difference of 0.51 points is the composition part with the coefficients of the unemployed. The step from 1.82 to 1.10 is the remaining part of this version. One extra mean is all that the method needs.",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "chunk": "women",
+      "title": "Women and men",
+      "goal": "G4",
+      "hints": [
+        "What changes compared with the guided part: the formula, the first group, the second group?",
+        "Use split_gap() with a formula that also contains work, and with the rows of women and of men from the table distress. Then add up the columns composition and remaining.",
+        "split_gap(distress ~ work + income + support + partner + education + age, distress[sex == \"female\"], distress[sex == \"male\"])"
+      ],
+      "checks": [
+        {
+          "label": "Composition part, women minus men",
+          "value": "women_composition",
+          "needs": "a number `women_composition` in points of the score",
+          "expected": 0.1656,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": -0.1656,
+              "feedback": "The sign is turned round: women minus men."
+            },
+            {
+              "value": 0.3358,
+              "feedback": "This is the whole gap."
+            }
+          ]
+        },
+        {
+          "label": "Remaining part, women minus men",
+          "value": "women_remaining",
+          "needs": "a number `women_remaining` in points of the score",
+          "expected": 0.1702,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": -0.1702,
+              "feedback": "The sign is turned round: women minus men."
+            },
+            {
+              "value": 0.3358,
+              "feedback": "This is the whole gap."
+            }
+          ]
+        }
+      ],
+      "explanation": "Women report 0.34 signs of distress more than men. Half of it, 0.17 points, goes along with the six characteristics. The largest row is workother with +0.19: 21 per cent of the women and 6 per cent of the men have neither a job nor look for one, and these people report more distress. Unemployment works in the other direction with −0.04, because fewer women were unemployed in this group. Be careful with a cause here. Some people have no job because they are ill, and caring for others can lead to both.",
+      "claims": [
+        "C11"
+      ]
+    }
+  ]
+}

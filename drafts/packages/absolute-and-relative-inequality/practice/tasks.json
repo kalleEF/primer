@@ -1,0 +1,232 @@
+{
+  "packages": [
+    "data.table",
+    "survey"
+  ],
+  "tasks": [
+    {
+      "chunk": "women",
+      "title": "The gap among women",
+      "goal": "G1",
+      "hints": [
+        "Which of the two groups stands first in both measures, and what does a value above 1 mean?",
+        "In a table with the columns low and high, the difference is low - high, and the ratio is low / high. The model needs both variables and their product.",
+        "The formula is the one of the step \"Has the gap changed?\": the outcome on the left, low * factor(year) on the right."
+      ],
+      "checks": [
+        {
+          "label": "Difference among women in 2023",
+          "value": "gap_women[year == 2023, difference]",
+          "needs": "a table `gap_women` with the columns `year` and `difference`",
+          "expected": 0.0802725,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.0802725,
+              "feedback": "The sign is turned round. Subtract the share with high from the share with low education."
+            },
+            {
+              "value": 0.0707836,
+              "feedback": "This is the difference of 2012."
+            },
+            {
+              "value": 0.1756206,
+              "feedback": "This is the difference for men. Use the table women."
+            }
+          ]
+        },
+        {
+          "label": "Ratio among women in 2023",
+          "value": "gap_women[year == 2023, ratio]",
+          "needs": "a table `gap_women` with the columns `year` and `ratio`",
+          "expected": 1.6081708,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": 0.6218245,
+              "feedback": "This is high divided by low education. The group with low education belongs in the numerator."
+            },
+            {
+              "value": 1.3336371,
+              "feedback": "This is the ratio of 2012."
+            },
+            {
+              "value": 2.1084795,
+              "feedback": "This is the ratio for men. Use the table women."
+            }
+          ]
+        },
+        {
+          "label": "Change of the ratio",
+          "value": "change_women[[1]]",
+          "needs": "three numbers in `change_women`",
+          "expected": 1.2058534,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": 1.1865215,
+              "feedback": "This is the change for men. Use the design of the women."
+            },
+            {
+              "value": 0.187188,
+              "feedback": "This is still on the logarithmic scale. Apply exp()."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of its interval",
+          "value": "change_women[[3]]",
+          "needs": "three numbers in `change_women`",
+          "expected": 1.4657367,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": 1.4168014,
+              "feedback": "This is the limit for men."
+            }
+          ]
+        }
+      ],
+      "explanation": "Among women, daily smoking is rarer, and so is the gap: 13.2 per cent with high and 21.2 per cent with low education in 2023, a difference of 8.0 points and a ratio of 1.61. In 2012, it was 7.1 points and 1.33. The ratio became 1.21 times as large, with an interval from 0.99 to 1.47. Both measures point upwards, and chance could still explain the change.",
+      "claims": [
+        "C5",
+        "C6",
+        "C14"
+      ]
+    },
+    {
+      "chunk": "other-side",
+      "title": "The men who do not smoke daily",
+      "goal": "G2",
+      "hints": [
+        "If 39 per cent smoke daily, how many do not?",
+        "Take each share away from 1. The columns of the table gap are called low and high.",
+        "low = 1 - low, high = 1 - high"
+      ],
+      "checks": [
+        {
+          "label": "Difference in 2023",
+          "value": "other_side[year == 2023, difference]",
+          "needs": "a table `other_side` with the columns `year` and `difference`",
+          "expected": -0.1756206,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.1756206,
+              "feedback": "The size is right. For the men who do not smoke daily, the share is smaller with low education, so the sign turns round."
+            }
+          ]
+        },
+        {
+          "label": "Ratio in 2023",
+          "value": "other_side[year == 2023, ratio]",
+          "needs": "a table `other_side` with the columns `year` and `ratio`",
+          "expected": 0.7913169,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 2.1084795,
+              "feedback": "This is the ratio of the daily smokers. Take each share away from 1 first."
+            },
+            {
+              "value": 1.2637162,
+              "feedback": "This is high divided by low education. The group with low education belongs in the numerator."
+            },
+            {
+              "value": 0.7840108,
+              "feedback": "This is the ratio of 2012."
+            }
+          ]
+        }
+      ],
+      "explanation": "The difference has only changed its sign, −17.6 points in 2023. The ratio tells another story: from 0.78 in 2012 to 0.79 in 2023, it came a little closer to 1, while the ratio of the smokers moved away from 1. A report on \"men who do not smoke\" would find that relative inequality has hardly changed, and a report on smokers that it has grown.",
+      "claims": [
+        "C11",
+        "C12"
+      ]
+    },
+    {
+      "chunk": "exercise-gap",
+      "title": "Leisure time without exercise",
+      "goal": "G3",
+      "hints": [
+        "Which steps did you use for smoking, and what changes if men and women stand in one table?",
+        "For the table: keep low and high education, drop missing answers, and group with keyby = .(sex, year). For the change: svydesign(), subset() for women, and svyglm() with low * factor(year).",
+        "The shares are sum(weight * no_exercise * low) / sum(weight * low) for low education, and the same with (1 - low) for high education. The change of a difference comes from the linear model, without exp()."
+      ],
+      "checks": [
+        {
+          "label": "Ratio among men in 2023",
+          "value": "exercise[sex == \"male\" & year == 2023, ratio]",
+          "needs": "a table `exercise` with the columns `sex`, `year` and `ratio`",
+          "expected": 2.680218,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 0.373104,
+              "feedback": "This is high divided by low education."
+            },
+            {
+              "value": 1.6898314,
+              "feedback": "This is the ratio of 2012."
+            },
+            {
+              "value": 2.7113,
+              "feedback": "These shares do not use the weights."
+            }
+          ]
+        },
+        {
+          "label": "Difference among women in 2023",
+          "value": "exercise[sex == \"female\" & year == 2023, difference]",
+          "needs": "a table `exercise` with the columns `sex`, `year` and `difference`",
+          "expected": 0.2580505,
+          "tolerance": 0.0008,
+          "slips": [
+            {
+              "value": -0.2580505,
+              "feedback": "The sign is turned round. Subtract the share with high from the share with low education."
+            },
+            {
+              "value": 0.1354811,
+              "feedback": "This is the difference of 2012."
+            },
+            {
+              "value": 0.2527653,
+              "feedback": "These shares do not use the weights."
+            }
+          ]
+        },
+        {
+          "label": "Change of the difference among women",
+          "value": "change_exercise[[1]]",
+          "needs": "three numbers in `change_exercise`",
+          "expected": 0.1225695,
+          "tolerance": 0.0008,
+          "slips": [
+            {
+              "value": 0.0517782,
+              "feedback": "This is the change for men. Use subset() with sex == \"female\"."
+            },
+            {
+              "value": 0.5732325,
+              "feedback": "This is the logarithm of the ratio of both ratios. The difference needs the linear model, without a family."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of its interval",
+          "value": "change_exercise[[3]]",
+          "needs": "three numbers in `change_exercise`",
+          "expected": 0.1696637,
+          "tolerance": 0.0008
+        }
+      ],
+      "explanation": "Here, both measures agree. Among women, the difference grew from 13.5 to 25.8 points, by 12.3 points (95 per cent interval 7.5 to 17.0), and the ratio from 1.34 to 2.38. Among men, it grew from 19.7 to 24.9 points and from 1.69 to 2.68. Exercise became more common in both groups, and by far more among people with high education. If you compare this with smoking, you see why both measures belong in every report: sometimes they part, and sometimes they do not.",
+      "claims": [
+        "C8",
+        "C19"
+      ]
+    }
+  ]
+}
