@@ -169,9 +169,9 @@ test("a locked primer says at once what opens it, and leads to nothing that is c
       await reload();
       assert.equal(await textOf(page, "#locked h2"), `Opens after ${BEFORE}`);
       await open(`#/sheet/${SECTION.id}`);
-      assert.equal(await own.count(), 0, "the cheat sheet has no such link either");
       const entry = page.locator("li.closed", { has: page.locator("h3", { hasText: TITLE }) });
       assert.match(await entry.innerText(), new RegExp(`First: ${BEFORE}`));
+      assert.equal(await own.count(), 0, "the cheat sheet has no such link either");
       await end();
     }
   });
@@ -204,7 +204,10 @@ test("a finished plan is not the end while another primer waits", async () => {
     const visitor = await visit("computer", { site, settings: null });
     const { page, open, end } = visitor;
     const step = () => textOf(page, `#next-steps [data-package="${FOUNDATION.id}"]`);
-    const ways = () => page.locator("#way-on .button").allInnerTexts();
+    const ways = async () => {
+      await page.waitForSelector("#way-on");
+      return page.locator("#way-on .button").allInnerTexts();
+    };
     await open(`#/package/${FOUNDATION.id}`);
     assert.match(await textOf(page, "#about-plan"), /Every part stays open/);
     await page.getByRole("radio", { name: "Only the quiz" }).click();
@@ -225,7 +228,6 @@ test("a finished plan is not the end while another primer waits", async () => {
     await open();
     assert.match(await step(), new RegExp(`you still need the R practice\\. ${TITLE} waits for it`));
     await page.getByRole("button", { name: `Continue: ${BEFORE}` }).click();
-    await page.waitForSelector("#way-on");
     assert.deepEqual(await ways(), ["Go to the R practice", "Refresh this concept", "Change the plan"]);
     await end();
   });

@@ -279,6 +279,7 @@ test("a passage on a cheat sheet can be marked, and its old address still works"
 
   // Only the sheet itself goes to the printer
   await open(`#/sheet/${SECTION.id}`);
+  await page.waitForSelector(`#sheet-${ID}`);
   assert.ok(await page.locator(".foot").isVisible());
   await page.emulateMedia({ media: "print" });
   assert.ok(await page.locator(`#sheet-${ID}`).isVisible());
