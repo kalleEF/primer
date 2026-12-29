@@ -1,10 +1,51 @@
 {
   "next": [
     "absolute-and-relative-inequality",
+    "age-standardisation",
+    "kitagawa-decomposition",
+    "oaxaca-blinder-decomposition",
     "decomposing-the-concentration-index",
     "measures-of-social-position",
+    "measuring-education",
+    "measuring-income",
+    "occupational-class",
+    "occupational-status-and-prestige",
+    "indices-of-socioeconomic-status",
+    "subjective-social-status",
+    "multilevel-models",
+    "intersectional-multilevel-models",
+    "differential-exposure-and-vulnerability",
+    "alcohol-harm-paradox",
+    "smoking-harm-paradox",
+    "physical-activity-paradox",
+    "smoking-epidemic",
+    "context-or-composition",
+    "income-inequality-and-health",
+    "life-course-epidemiology",
+    "critical-periods-and-accumulation",
     "causal-diagrams",
+    "long-arm-of-childhood",
+    "tracking-of-health-behaviours",
+    "trajectory-groups",
+    "social-mobility-and-health",
+    "living-conditions-stress-or-behaviour",
+    "stress-at-work",
+    "biological-age-and-epigenetic-clocks",
+    "causal-questions-in-social-epidemiology",
+    "causation-selection-and-common-causes",
+    "social-position-in-causal-diagrams",
+    "time-varying-confounding",
+    "sibling-comparisons",
+    "fundamental-causes",
+    "aversion-to-inequality",
+    "life-tables",
+    "life-expectancy-gap",
+    "migration-background",
+    "widening-with-age",
+    "onset-and-survival",
+    "social-relationships-and-health",
     "inverse-probability-weighting",
+    "marginal-structural-models",
     "difference-in-differences",
     "staggered-policies",
     "bayesian-thinking",
@@ -26,7 +67,7 @@
             {
               "id": "absolute-and-relative-inequality",
               "title": "Absolute and relative inequality",
-              "why": "A gap can shrink in points and grow as a ratio. Shows how both come about, and why a report needs the two of them.",
+              "why": "Shows why a gap between two groups can shrink in points and grow as a ratio, and how to report both.",
               "builds_on": []
             },
             {
@@ -46,17 +87,231 @@
               ]
             },
             {
+              "id": "aversion-to-inequality",
+              "title": "Aversion to inequality",
+              "why": "Shows how much weight a measure gives to the poorest or to the sickest, and how to make this choice openly.",
+              "builds_on": [
+                "concentration-index"
+              ],
+              "also": [
+                "Extended concentration index and aversion to inequality"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decomposing-health-inequalities",
+          "title": "Decomposing health inequalities",
+          "question": "Which groups, characteristics, ages or causes of death make up a gap?",
+          "primers": [
+            {
+              "id": "kitagawa-decomposition",
+              "title": "Kitagawa decomposition",
+              "why": "Splits a difference between two rates into a part from who belongs to each group and a part from the rates themselves.",
+              "builds_on": [
+                "age-standardisation"
+              ],
+              "also": [
+                "Kitagawa-Oaxaca-Blinder decomposition"
+              ]
+            },
+            {
+              "id": "oaxaca-blinder-decomposition",
+              "title": "Oaxaca-Blinder decomposition",
+              "why": "Splits a difference between two means with regression, and shows what the parts say and what they leave open.",
+              "builds_on": [
+                "kitagawa-decomposition"
+              ]
+            },
+            {
               "id": "decomposing-the-concentration-index",
               "title": "Decomposing the concentration index",
-              "why": "Shows how much education, smoking or other factors contribute to an inequality, and why this split is no proof of a cause.",
+              "why": "Shows how much of an income-related inequality goes along with each factor, and why this is no share of a cause.",
               "builds_on": [
                 "concentration-index"
               ]
             },
             {
-              "id": "kitagawa-oaxaca-blinder-decomposition",
-              "title": "Kitagawa-Oaxaca-Blinder decomposition",
-              "why": "Splits the difference between two groups into a part for different characteristics and a part for different associations.",
+              "id": "life-expectancy-gap",
+              "title": "Decomposing a gap in life expectancy",
+              "why": "Shows which ages and which causes of death make up the difference in life expectancy between two groups.",
+              "builds_on": [
+                "life-tables"
+              ],
+              "after": [
+                "kitagawa-decomposition"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "measuring-social-position",
+          "title": "Measuring social position",
+          "question": "Who counts as disadvantaged, and by which measure?",
+          "primers": [
+            {
+              "id": "measures-of-social-position",
+              "title": "Measures of social position",
+              "why": "Shows which measure of social position fits which question, and how much an inequality changes with it.",
+              "builds_on": [],
+              "overview": true,
+              "also": [
+                "Individual measures of social position"
+              ]
+            },
+            {
+              "id": "measuring-education",
+              "title": "Measuring education",
+              "why": "Shows how to turn certificates and years into groups that can be compared across countries and birth cohorts.",
+              "builds_on": []
+            },
+            {
+              "id": "measuring-income",
+              "title": "Measuring income",
+              "why": "Shows what household size, missing answers and the year of the question do to income and its groups.",
+              "builds_on": []
+            },
+            {
+              "id": "occupational-class",
+              "title": "Occupational class",
+              "why": "Shows how job titles become classes, and what employment relations have to do with health.",
+              "builds_on": []
+            },
+            {
+              "id": "occupational-status-and-prestige",
+              "title": "Occupational status and prestige",
+              "why": "Shows what status scores and prestige scales measure, where they come from, and when they part from class.",
+              "builds_on": [
+                "occupational-class"
+              ]
+            },
+            {
+              "id": "indices-of-socioeconomic-status",
+              "title": "Indices of socioeconomic status",
+              "why": "Shows how one score joins education, occupation and income, what it hides, and when to keep the three apart.",
+              "builds_on": [],
+              "after": [
+                "measuring-education",
+                "measuring-income",
+                "occupational-status-and-prestige"
+              ]
+            },
+            {
+              "id": "subjective-social-status",
+              "title": "Subjective social status",
+              "why": "Shows what people say when they place themselves on a ladder, and what this adds to the objective measures.",
+              "builds_on": []
+            },
+            {
+              "id": "intersectional-multilevel-models",
+              "title": "Intersectional inequality (MAIHDA)",
+              "why": "Shows how sex, class, origin and other positions add up or combine, with a multilevel model of their strata.",
+              "builds_on": [
+                "multilevel-models"
+              ],
+              "also": [
+                "Intersectional multilevel models (MAIHDA)"
+              ]
+            },
+            {
+              "id": "migration-background",
+              "title": "Migration background and what replaces it",
+              "why": "Shows what the old category mixes, and which questions on birthplace, language and duration of stay fit a study.",
+              "builds_on": []
+            }
+          ]
+        },
+        {
+          "id": "place-and-health",
+          "title": "Place and health",
+          "question": "Does it matter for health where people live, and how unequal that place is?",
+          "primers": [
+            {
+              "id": "area-deprivation",
+              "title": "Indices of area deprivation",
+              "why": "Describe the social position of places, and stand in when nothing is known about the people.",
+              "builds_on": []
+            },
+            {
+              "id": "context-or-composition",
+              "title": "Context or composition?",
+              "why": "Separates what a place does from who lives there, and shows why this split has limits.",
+              "builds_on": [
+                "multilevel-models"
+              ]
+            },
+            {
+              "id": "income-inequality-and-health",
+              "title": "Income inequality and health",
+              "why": "Asks whether unequal incomes harm health by themselves, or whether the curve between income and health is enough.",
+              "builds_on": []
+            },
+            {
+              "id": "residential-segregation",
+              "title": "Residential segregation",
+              "why": "Shows how to measure whether groups live apart, and what the size of the areas does to the result.",
+              "builds_on": []
+            }
+          ]
+        },
+        {
+          "id": "health-over-the-life-course",
+          "title": "Health over the life course",
+          "question": "How do health and its inequalities develop over a life?",
+          "primers": [
+            {
+              "id": "life-course-epidemiology",
+              "title": "Life-course epidemiology",
+              "why": "Shows which questions about a life can be asked, which concept answers each, and which data it needs.",
+              "builds_on": [],
+              "overview": true
+            },
+            {
+              "id": "critical-periods-and-accumulation",
+              "title": "Critical periods and accumulation of risk",
+              "why": "Shows what each life-course model predicts, and which of them the data at hand can tell apart.",
+              "builds_on": []
+            },
+            {
+              "id": "long-arm-of-childhood",
+              "title": "The long arm of childhood",
+              "why": "Shows what childhood does to health in later life, and when its direct part can be separated from the rest.",
+              "builds_on": [
+                "causal-diagrams"
+              ],
+              "after": [
+                "critical-periods-and-accumulation"
+              ]
+            },
+            {
+              "id": "tracking-of-health-behaviours",
+              "title": "Tracking of health behaviours",
+              "why": "Shows how far smoking, weight or activity stay with people over the years, and what chance adds to the picture.",
+              "builds_on": []
+            },
+            {
+              "id": "trajectory-groups",
+              "title": "Trajectory groups",
+              "why": "Finds typical courses over time, and shows how easily a model finds groups that do not exist.",
+              "builds_on": [],
+              "after": [
+                "tracking-of-health-behaviours",
+                "multilevel-models"
+              ]
+            },
+            {
+              "id": "social-mobility-and-health",
+              "title": "Social mobility and health",
+              "why": "Asks whether origin, destination or the move itself goes along with health, and why data alone cannot tell.",
+              "builds_on": [],
+              "after": [
+                "critical-periods-and-accumulation"
+              ]
+            },
+            {
+              "id": "widening-with-age",
+              "title": "Does the gap widen with age?",
+              "why": "Separates growing inequality over a life from differences between birth cohorts and from who survives.",
               "builds_on": [
                 "absolute-and-relative-inequality"
               ]
@@ -64,34 +319,63 @@
           ]
         },
         {
-          "id": "social-position-and-place",
-          "title": "Social position and place",
-          "question": "Who counts as disadvantaged, and what if nobody has asked?",
+          "id": "unequal-risks-and-unequal-harm",
+          "title": "Unequal risks and unequal harm",
+          "question": "Are people in lower positions more exposed to a risk, harmed more by it, or worse off once they are ill?",
           "primers": [
             {
-              "id": "measures-of-social-position",
-              "title": "Measures of social position",
-              "why": "Education, income, occupation and wealth stand for different mechanisms, so the choice can change the result.",
-              "builds_on": [],
+              "id": "differential-exposure-and-vulnerability",
+              "title": "Unequal exposure and unequal vulnerability",
+              "why": "Splits a gap in disease into more exposure, a stronger effect, both together, and what remains without the risk.",
+              "builds_on": [
+                "absolute-and-relative-inequality"
+              ],
+              "after": [
+                "kitagawa-decomposition"
+              ],
               "also": [
-                "Individual measures of social position"
+                "Differential exposure and vulnerability"
               ]
             },
             {
-              "id": "area-deprivation",
-              "title": "Indices of area deprivation",
-              "why": "Describe the social position of places, and stand in when nothing is known about the people.",
+              "id": "alcohol-harm-paradox",
+              "title": "The alcohol harm paradox",
+              "why": "Asks why people in lower positions suffer more harm although they do not drink more on average.",
               "builds_on": [
-                "measures-of-social-position"
+                "differential-exposure-and-vulnerability"
               ]
             },
             {
-              "id": "intersectional-multilevel-models",
-              "title": "Intersectional multilevel models (MAIHDA)",
-              "why": "Examine inequality across combinations of sex, class and origin, also when some groups are small.",
+              "id": "smoking-harm-paradox",
+              "title": "The smoking harm paradox",
+              "why": "Asks whether the same cigarettes harm more in lower positions, and what the word smoker hides.",
               "builds_on": [
-                "measures-of-social-position",
-                "multilevel-models"
+                "differential-exposure-and-vulnerability"
+              ]
+            },
+            {
+              "id": "physical-activity-paradox",
+              "title": "The physical activity paradox",
+              "why": "Asks why activity at work and activity in leisure time go along with health in opposite directions.",
+              "builds_on": [],
+              "after": [
+                "differential-exposure-and-vulnerability"
+              ]
+            },
+            {
+              "id": "smoking-epidemic",
+              "title": "The smoking epidemic and social position",
+              "why": "Shows how a habit of the well-off became one of the poor, and what this says about gradients that turn round.",
+              "builds_on": [
+                "absolute-and-relative-inequality"
+              ]
+            },
+            {
+              "id": "onset-and-survival",
+              "title": "Unequal onset, unequal survival",
+              "why": "Shows at which step a gap in a disease arises, and why the number of people living with it can hide the gap.",
+              "builds_on": [
+                "absolute-and-relative-inequality"
               ]
             }
           ]
@@ -102,9 +386,26 @@
           "question": "How do social conditions turn into illness?",
           "primers": [
             {
-              "id": "life-course-epidemiology",
-              "title": "Life-course epidemiology",
-              "why": "Explains how conditions early in life can shape health decades later.",
+              "id": "living-conditions-stress-or-behaviour",
+              "title": "Living conditions, stress or behaviour?",
+              "why": "Asks how much of a gradient goes along with each group of factors, and what such a share does not show.",
+              "builds_on": [
+                "causal-diagrams"
+              ],
+              "after": [
+                "absolute-and-relative-inequality"
+              ]
+            },
+            {
+              "id": "stress-at-work",
+              "title": "Stress at work",
+              "why": "Shows what the models of job strain and of effort and reward measure, and how strongly both go along with illness.",
+              "builds_on": []
+            },
+            {
+              "id": "social-relationships-and-health",
+              "title": "Social relationships and health",
+              "why": "Tells isolation, loneliness and support apart, and shows how each goes along with illness and death.",
               "builds_on": []
             },
             {
@@ -112,6 +413,67 @@
               "title": "Allostatic load",
               "why": "Summarises traces of long strain on the body in one score.",
               "builds_on": []
+            },
+            {
+              "id": "biological-age-and-epigenetic-clocks",
+              "title": "Biological age and epigenetic clocks",
+              "why": "Shows how a clock is built from the body, what it predicts, and how to read a social difference in it.",
+              "builds_on": []
+            }
+          ]
+        },
+        {
+          "id": "causes-of-health-inequalities",
+          "title": "Causes of health inequalities",
+          "question": "Does social position make people ill, how could we know, and why does the gap persist?",
+          "primers": [
+            {
+              "id": "causal-questions-in-social-epidemiology",
+              "title": "Causal questions in social epidemiology",
+              "why": "Asks what the effect of education or income could mean, and which design answers which question.",
+              "builds_on": [],
+              "overview": true
+            },
+            {
+              "id": "causation-selection-and-common-causes",
+              "title": "Causation, selection and common causes",
+              "why": "Separates three reasons why health and social position go together, and shows what repeated measurements can tell.",
+              "builds_on": []
+            },
+            {
+              "id": "social-position-in-causal-diagrams",
+              "title": "Social position in a causal diagram",
+              "why": "Shows how education, income and occupation change their roles with the question, and what to adjust for.",
+              "builds_on": [
+                "causal-diagrams"
+              ]
+            },
+            {
+              "id": "time-varying-confounding",
+              "title": "Fixed and time-varying confounding",
+              "why": "Shows what to do with confounders that stay and with those that change, when health is both result and cause of income.",
+              "builds_on": [
+                "social-position-in-causal-diagrams"
+              ],
+              "after": [
+                "causation-selection-and-common-causes"
+              ]
+            },
+            {
+              "id": "sibling-comparisons",
+              "title": "Sibling comparisons",
+              "why": "Compares brothers and sisters to remove what a family shares, and shows which errors grow on the way.",
+              "builds_on": [
+                "fixed-effects-regression"
+              ]
+            },
+            {
+              "id": "fundamental-causes",
+              "title": "Fundamental causes",
+              "why": "Asks why a gradient survives although the diseases and risks behind it have changed.",
+              "builds_on": [
+                "absolute-and-relative-inequality"
+              ]
             }
           ]
         }
@@ -174,10 +536,22 @@
             },
             {
               "id": "inverse-probability-weighting",
-              "title": "Inverse probability weighting and marginal structural models",
-              "why": "Reweights people until the exposure no longer depends on the measured confounders, also over time.",
+              "title": "Inverse probability weighting",
+              "why": "Weights people so that exposed and unexposed resemble each other, as in a trial.",
               "builds_on": [
                 "causal-diagrams"
+              ],
+              "also": [
+                "Inverse probability weighting and marginal structural models"
+              ]
+            },
+            {
+              "id": "marginal-structural-models",
+              "title": "Marginal structural models",
+              "why": "Estimates the effect of an exposure that changes over time, with weights in place of adjustment.",
+              "builds_on": [
+                "inverse-probability-weighting",
+                "time-varying-confounding"
               ]
             },
             {

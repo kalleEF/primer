@@ -43,13 +43,14 @@
  * @typedef {{ id: string, title: string }} Named
  * @typedef {{
  *   id: string, title: string, why: string, state: "planned" | "preparing" | "locked" | "open",
- *   started: boolean, completion: Completion, builds_on: string[], waits_for: Named[], waiting: Named[]
+ *   overview: boolean, started: boolean, completion: Completion, builds_on: string[], waits_for: Named[],
+ *   after: Named[], waiting: Named[]
  * }} Primer
  * @typedef {{ section: Named, primer: Primer, opened: Primer[] }} CompletionView
  * @typedef {{ id: string, title: string, question: string, primers: Primer[] }} Section
  * @typedef {{ id: string, title: string, description: string, sections: Section[] }} Area
  * @typedef {{
- *   area: Named, section: Named, primer: Primer, builds_on: Primer[], leads_to: Primer[]
+ *   area: Named, section: Named, primer: Primer, builds_on: Primer[], after: Primer[], leads_to: Primer[]
  * }} Place
  * @typedef {{ id: string, kind: "continue" | "start" | "refresh" }} NextStep
  * @typedef {{

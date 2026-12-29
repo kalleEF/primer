@@ -471,8 +471,11 @@ This file lies beside the packages and belongs to none of them. It holds all pri
 | `next` | Identifiers of planned primers, in the order in which they are meant to be prepared |
 | `areas` | Entries with `id`, `title` (at most 80 characters), `description` (at most 160) and `sections` |
 | `sections` | Entries with `id`, `title` (at most 80 characters), `question` (at most 120) and `primers`. `read` is optional: the date on which somebody has read all its released primers together. |
-| `primers` | Entries with `id`, `title` (at most 80 characters), `why` (one sentence, at most 200) and `builds_on`. `also` is optional: other titles under which packages recommend this primer. |
+| `primers` | Entries with `id`, `title` (at most 80 characters), `why` (one sentence, at most 200) and `builds_on`. Three fields are optional: `after`, `overview` and `also`. |
 | `builds_on` | Identifiers of the direct foundations, the closest one first. The tree draws its line to the first one that stands in the same section. |
+| `after` | Identifiers of primers that help with this one. The card says "Best after", and nothing is locked. |
+| `overview` | `true` for the primer that shows the field of its section. It comes first there, no other primer builds on it, and each section has at most one. |
+| `also` | Other titles under which packages recommend this primer |
 
 - The `id` of a primer is the identifier of its package, also before the package exists. The `title` is the title of the package.
 - A primer stands in one section only, and after its foundations if they stand there too. Every package of the repository has a place.

@@ -169,6 +169,7 @@ An interrupted session can be continued, also with an answer that was not sent y
 - A primer is locked while one of the released primers on which it builds is not completed. Section 4.8 says when that is the case. Overview and evidence can be read all the same. The overview begins with the reason and what each foundation still needs. The contents name the other parts as text with a lock and the word "later". No link leads to them, and an old address of such a part opens the overview, whose heading then says what opens this part.
 - Four cases never lock: a foundation that is only planned or in preparation, a primer that the learner has started, a circle in the file, and the setting "Open all primers".
 - A primer is started as soon as the learner has opened one of its parts, has chosen a plan, or has changed code in its practice. A look at the overview is not enough.
+- A primer can also name others that help with it. Its card and its page say "Best after", and nothing is locked. The overview of a section carries the word "Overview" and comes first.
 - When a primer is completed, a message names the primers that it has opened.
 - Areas, sections and foundations come from `packages/tree.json`. Packages without a place there stand in an area of their own at the end. An entry without identifier or title is left out, and a missing description stays empty. Without this file, all packages form one section. If it cannot be read, the program says so and does the same.
 - The rules stand in the core, so program and web app agree. The interface only shows them.

@@ -75,6 +75,8 @@ pub struct TopicView {
     pub title: String,
     /// What the primer is for.
     pub why: String,
+    /// Whether it shows the field of its section.
+    pub overview: bool,
     /// Whether the learner can work on it.
     pub state: TopicState,
     /// Whether the learner has begun.
@@ -85,6 +87,8 @@ pub struct TopicView {
     pub builds_on: Vec<String>,
     /// Those of them that still have to be completed.
     pub waits_for: Vec<Named>,
+    /// Primers that help with this one and lock nothing.
+    pub after: Vec<Named>,
     /// Primers that stay locked until this one is completed.
     pub waiting: Vec<Named>,
 }
@@ -100,6 +104,8 @@ pub struct PlaceView {
     pub primer: TopicView,
     /// Primers on which it builds directly.
     pub builds_on: Vec<TopicView>,
+    /// Primers that help with it.
+    pub after: Vec<TopicView>,
     /// Primers that build directly on it.
     pub leads_to: Vec<TopicView>,
 }
@@ -233,6 +239,7 @@ impl<'a> Overview<'a> {
             id: id.to_owned(),
             title: self.title(topic),
             why: topic.why.clone(),
+            overview: topic.overview,
             state: match entry {
                 None => TopicState::Planned,
                 Some(entry) if !entry.is_open() => TopicState::Preparing,
@@ -248,6 +255,7 @@ impl<'a> Overview<'a> {
                 .map(|topic| topic.id.clone())
                 .collect(),
             waits_for: self.named_all(&waits_for),
+            after: self.named_all(&self.tree.helpers(id)),
             waiting: self.named_all(&self.waiting(id)),
         }
     }
@@ -296,6 +304,7 @@ impl<'a> Overview<'a> {
             section: named(&place.section.id, &place.section.title),
             primer: self.topic(place.topic),
             builds_on: self.topics(&self.tree.foundations(id)),
+            after: self.topics(&self.tree.helpers(id)),
             leads_to: self.topics(&self.tree.successors(id)),
         })
     }

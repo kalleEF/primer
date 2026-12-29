@@ -15,19 +15,30 @@ python tree.py packages --place ID    what surrounds one primer: goals, examples
 
 | Level | What holds it together | Usual size | Example |
 | :-- | :-- | :-- | :-- |
-| Area | A field with its own way of asking | 2 to 6 sections | Social epidemiology |
+| Area | A field with its own way of asking | 2 to 8 sections | Social epidemiology |
 | Section | One question, which its primers answer together. They share a cheat sheet. | 3 to 8 primers | How large is an inequality in health, and has it grown? |
 | Primer | One idea that somebody can use afterwards | 3 to 5 goals | Absolute and relative inequality |
 
 - **One idea for each primer.** Its goals fit into one sentence that begins with "After this, I can". Two ideas that can be understood apart are two primers. An idea that needs less than a page is a passage or a term in another primer.
 - **Simple topics are primers like all others**, with the same parts and the same care. They are the lower steps of the tree. Absolute and relative inequality comes before the slope index, because the index only makes sense to somebody who knows why a gap can shrink in points and grow as a ratio.
-- **One home for each idea.** One primer explains it in full. The others recall it in a sentence and link to it. If two primers need the same long explanation, one becomes the foundation of the other, or the shared part becomes a primer below both.
+- **One home for each idea.** One primer explains it in full and may build its toy example on it. The others recall it in a sentence or two and link to it. If two primers need the same long explanation, one becomes the foundation of the other, or the shared part becomes a primer below both. Before you write several primers of an area, list the ideas that stand in the goals of more than one of them, and name the home of each.
 - **A primer stands where its question is asked**, and only there. Lines cross sections and areas: difference in differences belongs to natural experiments, and an economic evaluation can build on it.
+
+## Overview primers
+
+A section can be a field of its own, such as life-course epidemiology or the measures of social position. It can then begin with an overview, marked with `overview`. The overview has the same five parts as every primer and about the same length, and it differs in three points:
+
+- **It asks one question that no other primer of the section asks**, usually which of them to take: "Which life-course question can my data answer?" A list of the other primers is a table of contents and no overview.
+- **It says which concept answers which question**, with a link to each primer, and explains none of them in full.
+- **It comes first and locks nothing.** Whoever knows the field can begin with any other primer.
+
+A section has at most one, and most sections need none, because their first primer opens the subject.
 
 ## Foundations
 
 `builds_on` names a primer if the new one uses its idea all the way through, so that somebody who has never met it would have to learn two things at once. Test this with the first half of the explainer: which idea would you have to explain before the new one can begin? A primer that is similar, older or useful as well is a neighbour, and the texts mention it.
 
+- **A primer that helps locks nothing.** An index of education, income and occupation is easier to judge for somebody who knows the three, and it can be understood without them. Such primers stand in `after`, and the card says "Best after".
 - **Direct foundations only.** If C builds on B, and B on A, then C names B.
 - **One or two are usual.** Each foundation means about two and a half hours before the next door opens. With three or more, the new primer is probably too large, or a reminder in the text would do.
 - **The way down ends at basic knowledge**, which is a first course in statistics and epidemiology: share and mean, risk, rate and prevalence, standard deviation, standard error and 95 per cent interval, linear and logistic regression with several variables, odds ratio, confounding, a short script in R. The prerequisites of a package recall what it takes from there. The user can wish for a primer on these subjects as well. It then stands at the bottom of its section, and only those primers get a line to it whose idea grows out of it.

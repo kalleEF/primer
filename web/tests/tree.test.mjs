@@ -111,6 +111,34 @@ test("every card names all foundations of its primer, also if it is only planned
   await end();
 });
 
+test("an overview is named as such, and a card says what helps without a lock", async () => {
+  await withCopy(async (site, change) => {
+    change("library.json", (text) => {
+      const library = JSON.parse(text);
+      for (const { sections } of library.tree.areas) {
+        for (const { primers } of sections) {
+          primers.forEach((/** @type {any} */ primer) => {
+            primer.builds_on = [];
+            primer.after = primer.id === ID ? [FOUNDATION.id] : [];
+            primer.overview = primer.id === ID;
+          });
+        }
+      }
+      return JSON.stringify(library);
+    });
+    const { page, open, end } = await visit("phone", { site });
+    await open();
+    const card = page.locator(`[data-primer="${ID}"]`);
+    assert.equal(await card.locator(".kind").textContent(), "Overview");
+    assert.match((await card.textContent()) ?? "", new RegExp(`Ready.*Best after: ${BEFORE}`));
+    assert.equal(await page.locator(".kind").count(), 1);
+    await open(`#/package/${ID}`);
+    assert.match(await textOf(page, ".surroundings"), new RegExp(`Best after\\s+${BEFORE}, ready`));
+    assert.equal(await page.locator("#locked").count(), 0);
+    await end();
+  });
+});
+
 test("a primer opens when its foundation is completed, or by a setting", async () => {
   await withLock(async (site) => {
     const visitor = await visit("computer", { site, settings: null });

@@ -82,6 +82,12 @@ pub struct Topic {
     /// Primers that come directly before this one, the closest one first.
     #[serde(default, deserialize_with = "readable")]
     pub builds_on: Vec<String>,
+    /// Primers that help with this one and lock nothing.
+    #[serde(default, deserialize_with = "readable")]
+    pub after: Vec<String>,
+    /// Whether it shows the field of its section and names the primer for each question.
+    #[serde(default)]
+    pub overview: bool,
     /// Other titles under which packages recommend this primer.
     #[serde(default, deserialize_with = "readable")]
     pub also: Vec<String>,
@@ -184,6 +190,16 @@ impl Tree {
             .collect()
     }
 
+    /// Primers that help with this one, as far as they are in the tree.
+    pub fn helpers(&self, primer: &str) -> Vec<&Topic> {
+        let entries = self.find(primer).into_iter();
+        entries
+            .flat_map(|place| &place.topic.after)
+            .filter_map(|id| self.find(id))
+            .map(|place| place.topic)
+            .collect()
+    }
+
     /// Primers that build directly on this one, in the order of the tree.
     pub fn successors(&self, primer: &str) -> Vec<&Topic> {
         self.positions()
@@ -223,6 +239,7 @@ mod tests {
             why: "W".to_owned(),
             builds_on: builds_on.iter().map(|&id| id.to_owned()).collect(),
             also: vec![format!("More on {id}")],
+            ..Topic::default()
         }
     }
 
@@ -265,6 +282,16 @@ mod tests {
             let found = tree.foundations(&place.topic.id).len();
             assert_eq!(found, place.topic.builds_on.len(), "{}", place.topic.id);
         }
+    }
+
+    #[test]
+    fn a_primer_can_name_others_that_help_and_lock_nothing() {
+        let mut second = topic("b", &[]);
+        second.after = vec!["a".to_owned(), "unknown".to_owned()];
+        let tree = tree(vec![vec![topic("a", &[]), second]]);
+        assert_eq!(names(&tree.helpers("b")), ["a"]);
+        assert!(tree.helpers("a").is_empty() && tree.helpers("unknown").is_empty());
+        assert!(tree.foundations("b").is_empty() && tree.successors("a").is_empty());
     }
 
     #[test]

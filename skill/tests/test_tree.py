@@ -111,6 +111,40 @@ class Rules(SkillTree):
             ],
         )
 
+    def test_helpful_primers_are_known_and_come_first(self) -> None:
+        self.write(
+            section("one", primer("a"), primer("b", "a", after=["far"]), primer("c", after=["a", "b"])),
+            section("two", primer("far")),
+        )
+        self.assertEqual(self.problems(), [])
+        self.assertIn("best after a, b", run(tree, self.packages)[1])
+        self.write(section("one", primer("b", after=["c"]), primer("c", "b", after=["b", "nobody"])))
+        self.assertEqual(
+            self.problems(),
+            [
+                "b comes best after c and stands before it",
+                "c comes best after b, but it builds on it or is the same primer",
+                "c comes best after nobody, which is not in the tree",
+            ],
+        )
+
+    def test_a_section_has_one_overview_that_comes_first(self) -> None:
+        self.write(section("one", primer("a", overview=True), primer("b")))
+        self.assertEqual(self.problems(), [])
+        self.assertIn("A (a, overview)", run(tree, self.packages)[1])
+        self.write(
+            section("one", primer("a"), primer("b", overview=True), primer("c", "b")),
+            section("two", primer("d", overview=True), primer("e", overview=True)),
+        )
+        self.assertEqual(
+            self.problems(),
+            [
+                "b is the overview of one and does not come first",
+                "c builds on the overview b, which should lock nothing",
+                "two has 2 overviews: d, e",
+            ],
+        )
+
     def test_foundations_come_first(self) -> None:
         self.write(
             section("one", primer("b", "a"), primer("a")),

@@ -51,7 +51,15 @@ TREE = {
                     "question": str,
                     "read": Optional_(str),
                     "primers": [
-                        {"id": str, "title": str, "why": str, "builds_on": [str], "also": Optional_([str])}
+                        {
+                            "id": str,
+                            "title": str,
+                            "why": str,
+                            "builds_on": [str],
+                            "after": Optional_([str]),
+                            "overview": Optional_(bool),
+                            "also": Optional_([str]),
+                        }
                     ],
                 }
             ],
@@ -193,10 +201,11 @@ class Tree:
         return [primer["id"] for primer in self.place(name)[1]["primers"] if primer["id"] != name]
 
     def neighbours(self, name: str) -> list[str]:
-        """Foundations, primers that build on this one, and the rest of the section, each one once."""
+        """Foundations, primers that help, those that build on this one, and the rest of the section."""
         if name not in self.primers:
             return []
-        lists = (self.primers[name]["builds_on"], self.successors(name), self.siblings(name))
+        primer = self.primers[name]
+        lists = (primer["builds_on"], primer.get("after", []), self.successors(name), self.siblings(name))
         return list(dict.fromkeys(entry for entries in lists for entry in entries))
 
 
@@ -216,6 +225,8 @@ def problems(tree: Tree) -> Iterator[str]:
             return
     yield from wrong_entries(tree)
     yield from wrong_foundations(tree)
+    yield from wrong_helpers(tree)
+    yield from wrong_overviews(tree)
     yield from wrong_order(tree)
     yield from wrong_terms(tree)
     yield from wrong_links(tree)
@@ -302,6 +313,32 @@ def wrong_foundations(tree: Tree) -> Iterator[str]:
                     f"{name} builds on {entry} already through {through[0]}. "
                     "Only direct foundations belong there."
                 )
+
+
+def wrong_helpers(tree: Tree) -> Iterator[str]:
+    """Primers that help are no foundations, and they stand before the one that names them."""
+    for name, primer in tree.primers.items():
+        siblings = [entry["id"] for entry in tree.place(name)[1]["primers"]]
+        for entry in primer.get("after", []):
+            if entry not in tree.primers:
+                yield f"{name} comes best after {entry}, which is not in the tree"
+            elif entry == name or entry in tree.below(name):
+                yield f"{name} comes best after {entry}, but it builds on it or is the same primer"
+            elif entry in siblings and siblings.index(entry) > siblings.index(name):
+                yield f"{name} comes best after {entry} and stands before it"
+
+
+def wrong_overviews(tree: Tree) -> Iterator[str]:
+    """A section has at most one overview. It comes first and locks nothing."""
+    for section in tree.sections:
+        names = [primer["id"] for primer in section["primers"] if primer.get("overview")]
+        if len(names) > 1:
+            yield f"{section['id']} has {len(names)} overviews: {', '.join(names)}"
+        elif names and names[0] != section["primers"][0]["id"]:
+            yield f"{names[0]} is the overview of {section['id']} and does not come first"
+        for name in names:
+            if waiting := tree.successors(name):
+                yield f"{', '.join(waiting)} builds on the overview {name}, which should lock nothing"
 
 
 def wrong_order(tree: Tree) -> Iterator[str]:
@@ -474,9 +511,12 @@ def print_tree(tree: Tree) -> None:
             print(f"\n  {section['title']} ({section['id']}): {section['question']}")
             for primer in section["primers"]:
                 name = primer["id"]
-                print(f"    {tree.state(name):<15}{primer['title']} ({name})")
+                kind = ", overview" if primer.get("overview") else ""
+                print(f"    {tree.state(name):<15}{primer['title']} ({name}{kind})")
                 if primer["builds_on"]:
                     print(f"{'':19}builds on {', '.join(primer['builds_on'])}")
+                if primer.get("after"):
+                    print(f"{'':19}best after {', '.join(primer['after'])}")
                 for title in tree.packages[name].data if name in tree.packages else []:
                     print(f"{'':19}data: {title}")
     print("\nNext primers:")
@@ -520,6 +560,7 @@ def place(tree: Tree, name: str) -> Iterator[str]:
 
     groups = {
         "It builds on": primer["builds_on"],
+        "It comes best after": primer.get("after", []),
         "These primers build on it": tree.successors(name),
         "Beside it in the section": tree.siblings(name),
     }

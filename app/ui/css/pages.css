@@ -354,6 +354,21 @@
   font: 600 1.02rem/1.32 var(--reading);
 }
 
+.kind {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  padding: 0.02rem 0.45rem;
+  border-radius: 4px;
+  background: var(--pen-soft);
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.primer-card:hover .kind {
+  background: var(--paper);
+}
+
 .primer-card.completed {
   border-color: var(--right);
 }
@@ -401,14 +416,14 @@
   .primers > li {
     grid-column: auto;
     grid-row: auto;
-    margin-left: calc(var(--column) * 1.4rem);
+    margin-left: calc(var(--step) * 1.4rem);
   }
 }
 
 /* With large letters on a small screen, a single word can be longer than its card */
 @container desk (max-width: 21rem) {
   .primers > li {
-    margin-left: calc(var(--column) * 0.75rem);
+    margin-left: calc(var(--step) * 0.75rem);
   }
 
   .primer-card {

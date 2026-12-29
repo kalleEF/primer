@@ -11,6 +11,9 @@ const SVG = "http://www.w3.org/2000/svg";
 /** Radius of a bend in a line, in pixels. */
 const BEND = 7;
 
+/** Cards side by side on a wide screen. A longer chain of steps makes them narrower. */
+const COLUMNS = 3;
+
 /** What the signs stand for, in the order of learning. @type {[Sign, string][]} */
 const SIGNS = [
   ["completed", "Completed"],
@@ -107,7 +110,7 @@ function sectionBlock(section, all) {
     lines,
     h(
       "ul.primers",
-      { style: `--columns: ${Math.max(columns, 3)}`, "aria-label": section.title },
+      { style: `--columns: ${Math.max(columns, COLUMNS)}`, "aria-label": section.title },
       [...places].map(([primer, place]) => primerEntry(primer, place, all)),
     ),
   );
@@ -132,11 +135,16 @@ function sectionBlock(section, all) {
   );
 }
 
-/** Column and row of a primer, and the one from which its line comes. @typedef {{ column: number, row: number, parent: T.Primer | null }} Place */
+/**
+ * Column and row of a primer, how many steps lead to it, and the primer from which its line comes.
+ *
+ * @typedef {{ column: number, row: number, step: number, parent: T.Primer | null }} Place
+ */
 
 /**
  * Gives each primer its place: one column for each step, and the first one that builds on a primer in the
- * same row. The line comes from the first foundation in this section. The order is the one for reading.
+ * same row. The line comes from the first foundation in this section. Primers without a line stand side by
+ * side, and an overview has a row of its own. The order is the one for reading.
  *
  * @param {T.Primer[]} primers
  */
@@ -145,20 +153,30 @@ function placesOf(primers) {
     primer.builds_on
       .map((id) => primers.find((other) => other.id === id))
       .find((other) => other !== undefined) ?? null;
+  const childrenOf = (/** @type {T.Primer | null} */ parent) =>
+    primers.filter((primer) => parentOf(primer) === parent);
   /** @type {Map<T.Primer, Place>} */
   const places = new Map();
   let row = -1;
-  /** @param {T.Primer | null} parent @param {number} column */
-  const branch = (parent, column) => {
-    primers
-      .filter((primer) => parentOf(primer) === parent && !places.has(primer))
+  // Where the next primer without a line goes, or 0 for a new row
+  let free = 0;
+  /** @param {T.Primer} parent @param {number} step */
+  const branch = (parent, step) => {
+    childrenOf(parent)
+      .filter((primer) => !places.has(primer))
       .forEach((primer, index) => {
-        if (index > 0 || parent === null) row += 1;
-        places.set(primer, { column, row, parent });
-        branch(primer, column + 1);
+        if (index > 0) row += 1;
+        places.set(primer, { column: step, row, step, parent });
+        branch(primer, step + 1);
       });
   };
-  branch(null, 0);
+  for (const primer of childrenOf(null)) {
+    const single = childrenOf(primer).length === 0 && !primer.overview;
+    if (!single || free === 0) row += 1;
+    places.set(primer, { column: single ? free : 0, row, step: 0, parent: null });
+    free = single ? (free + 1) % COLUMNS : 0;
+    branch(primer, 1);
+  }
   return places;
 }
 
@@ -167,17 +185,19 @@ function placesOf(primers) {
  * @param {Place} place
  * @param {Map<string, T.Primer>} all
  */
-function primerEntry(primer, { column, row, parent }, all) {
+function primerEntry(primer, { column, row, step, parent }, all) {
   const sign = signOf(primer);
   // The line shows one foundation, and the state of a locked primer names those that are missing
   const named = sign === "locked" ? primer.waits_for.map(({ id }) => id) : [];
   const others = primer.builds_on
     .filter((id) => id !== parent?.id && !named.includes(id))
     .flatMap((id) => all.get(id)?.title ?? []);
+  // A hint for those who choose a primer. Whoever has begun has chosen.
+  const hint = ["completed", "started"].includes(sign) ? [] : primer.after.map(({ title }) => title);
   return h(
     "li",
     {
-      style: `--column: ${column}; --row: ${row}`,
+      style: `--column: ${column}; --row: ${row}; --step: ${step}`,
       "data-primer": primer.id,
       "data-parent": parent?.id,
     },
@@ -188,11 +208,13 @@ function primerEntry(primer, { column, row, parent }, all) {
       h(
         "span",
         {},
+        primer.overview ? h("span.kind", {}, "Overview") : null,
         h("strong", {}, primer.title),
         h("span.state-of-primer", {}, sentenceCase(stateInWords(primer))),
         others.length > 0
           ? h("span.state-of-primer", {}, `${parent ? "Also builds" : "Builds"} on: ${titlesInWords(others)}`)
           : null,
+        hint.length > 0 ? h("span.state-of-primer", {}, `Best after: ${titlesInWords(hint)}`) : null,
         parent ? h("span.unseen", {}, `Builds on ${parent.title}.`) : null,
       ),
     ),
@@ -294,11 +316,11 @@ export function signedLink(primer, here) {
 }
 
 /**
- * Where a primer stands: its section, what it builds on, and what builds on it.
+ * Where a primer stands: its section, what it builds on, what helps with it, and what builds on it.
  *
  * @param {T.Place} place
  */
-export function placeBlock({ area, section, primer: { id: here }, builds_on, leads_to }) {
+export function placeBlock({ area, section, primer: { id: here }, builds_on, after, leads_to }) {
   const row = (/** @type {string} */ name, /** @type {T.Primer[]} */ primers) =>
     primers.length > 0
       ? h(
@@ -326,6 +348,7 @@ export function placeBlock({ area, section, primer: { id: here }, builds_on, lea
       h("dd", {}, h("a", { href: address("tree", section.id) }, section.title)),
     ),
     row("Builds on", builds_on),
+    row("Best after", after),
     row("Leads to", leads_to),
   );
 }
