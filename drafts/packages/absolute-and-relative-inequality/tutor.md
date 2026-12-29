@@ -17,7 +17,7 @@
 - **Prices.** A loaf costs 2 euros in one shop and 3 in another. If both raise the price by 1 euro, the difference stays, and the ratio falls from 1.5 to 1.33. This is the case of an outcome that becomes more frequent {C10}.
 - **The rule in one line.** Difference: compare the declines in points. Ratio: compare them in per cent.
 - **Why the logarithm?** Doubling and halving are the same step in opposite directions. The logarithm turns them into +0.69 and −0.69, so an interval can reach equally far to both sides {C14}.
-- **The dispute, with the best argument of each side.** Absolute: the additional deaths affect people's lives {C17}. Relative: as long as the ratio does not shrink, the gap is not on its way to disappear {C18}. Low and Low add that a policy that wants the health of the poorest to improve fastest needs relative targets.
+- **The dispute, with the best argument of each side.** Absolute: the additional deaths affect people's lives {C17}. Relative: as long as the ratio does not shrink, the gap is not on its way to disappear {C18}.
 
 ## Toy example
 

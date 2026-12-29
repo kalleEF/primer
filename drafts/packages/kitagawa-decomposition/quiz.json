@@ -9,19 +9,19 @@
       "options": [
         {
           "id": "a",
-          "text": "4 of the 5 deaths go along with the older patients of A. At the same age, 1 remains.",
+          "text": "4 of the 5 deaths go along with the higher ages in A.",
           "correct": true,
           "feedback": "Yes. The composition part belongs to the different ages, the rate part to patients of the same age."
         },
         {
           "id": "b",
-          "text": "4 of the 5 deaths go along with worse care in A.",
+          "text": "4 of the 5 deaths go along with worse care of the patients in A.",
           "correct": false,
           "feedback": "The composition part describes who the patients are. What happens to patients of the same age stands in the rate part."
         },
         {
           "id": "c",
-          "text": "1 of the 5 deaths goes along with the older patients of A.",
+          "text": "1 of the 5 deaths goes along with the higher ages in A.",
           "correct": false,
           "feedback": "This is the rate part. The ages stand in the composition part."
         },
@@ -47,30 +47,38 @@
       "set": "core",
       "type": "number",
       "goal": "G1",
-      "prompt": "In factory A, 70 per cent of the staff work in shifts, in factory B 30 per cent. Of the shift workers, 40 per cent (A) and 36 per cent (B) sleep badly, of the day workers 20 and 16 per cent. How large is the composition part of the difference A minus B, with averages as weights? Give percentage points.",
-      "answer": 8,
+      "prompt": "In factory A, 70 per cent of the staff work in shifts, in factory B 30 per cent. Of the shift workers, 44 per cent (A) and 36 per cent (B) sleep badly, of the day workers 20 and 16 per cent. How large is the composition part of the difference A minus B, with averages as weights? Give percentage points with one decimal.",
+      "answer": 8.8,
       "tolerance": 0.06,
       "decimals": 1,
       "unit": "points",
       "slips": [
         {
-          "value": 12,
-          "feedback": "This is the whole difference, 34 − 22 per cent."
+          "value": 14.8,
+          "feedback": "This is the whole difference, 36.8 − 22.0 per cent."
         },
         {
-          "value": 4,
+          "value": 6,
           "feedback": "This is the rate part. For the composition part, multiply the differences of the shares by the average rates."
         },
         {
-          "value": 15.2,
+          "value": 9.6,
+          "feedback": "This uses the rates of factory A alone. Take the average of both factories."
+        },
+        {
+          "value": 8,
+          "feedback": "This uses the rates of factory B alone. Take the average of both factories."
+        },
+        {
+          "value": 16,
           "feedback": "This is the row of the shift workers alone. Add the row of the day workers, whose share is 40 points lower in A."
         }
       ],
       "hints": [
         "By how much do the shares of both groups differ?",
-        "The average rates are 38 per cent for shift and 18 per cent for day work."
+        "Calculate the average rate of each group first, then multiply it by the difference of the shares."
       ],
-      "explanation": "Shift workers: +0.40 × 38 = 15.2. Day workers: −0.40 × 18 = −7.2. Together 8.0 points. The rate part is 4 × 0.5 + 4 × 0.5 = 4.0 points. The factories have 34 and 22 per cent, and 8 + 4 = 12.",
+      "explanation": "The average rates are 40 per cent for shift and 18 per cent for day work. Shift workers: +0.40 × 40 = 16.0. Day workers: −0.40 × 18 = −7.2. Together 8.8 points. The rate part is 8 × 0.5 + 4 × 0.5 = 6.0 points. The factories have 36.8 and 22.0 per cent, and 8.8 + 6.0 = 14.8.",
       "review": "explainer#steps",
       "claims": [
         "C4"
@@ -85,13 +93,13 @@
       "options": [
         {
           "id": "a",
-          "text": "The calculation is wrong, because there is no difference to decompose.",
+          "text": "The calculation is wrong, because without a gap there is nothing to decompose.",
           "correct": false,
           "feedback": "Two parts of the same size with different signs add up to zero. This is a result."
         },
         {
           "id": "b",
-          "text": "Region A has more unemployed people, and at the same work status fewer people with depression.",
+          "text": "A has more unemployed people, and less depression at the same work status.",
           "correct": true,
           "feedback": "Yes. The two facts cancel each other out in the total."
         },
@@ -127,19 +135,19 @@
       "options": [
         {
           "id": "a",
-          "text": "If the gap between the groups is equally large in A and in B",
+          "text": "If the groups lie equally far apart in A and B",
           "correct": true,
-          "feedback": "Yes. Then the two lines are parallel, and a shift of the shares is worth the same everywhere."
+          "feedback": "Yes. Then a shift of the shares is worth the same number of points everywhere."
         },
         {
           "id": "b",
-          "text": "If both populations have the same total rate",
+          "text": "If both populations have the same rate in total",
           "correct": false,
           "feedback": "The total can be equal although the gaps between the groups differ."
         },
         {
           "id": "c",
-          "text": "If both populations are equally large",
+          "text": "If both populations have equally many members",
           "correct": false,
           "feedback": "The size of the populations does not enter the calculation."
         },
@@ -151,7 +159,7 @@
         }
       ],
       "hints": [
-        "Think of the picture with two lines. When is it the same to walk along one or the other?"
+        "With two groups, the composition part is the difference of the shares times the gap between the groups. Whose gap do you take?"
       ],
       "explanation": "The composition part is the difference of the shares times the gap between the groups. If the gap is 20 points in both populations, all weights give the same. The more the gaps differ, the larger the piece that belongs to both sides at once, and the more the choice matters.",
       "review": "explainer#weights",
@@ -198,23 +206,27 @@
       "set": "core",
       "type": "number",
       "goal": "G1",
-      "prompt": "In 2005, 60 per cent of the people in a town had a physically hard job, in 2020 40 per cent. Heavy back pain fell from 30 to 25 per cent among them, and from 10 to 5 per cent among all others. How large is the rate part of the change, 2020 minus 2005, with averages as weights? Give percentage points with the sign.",
-      "answer": -5,
+      "prompt": "In a hospital, 20 per cent of the mothers were 35 or older in 2008, and 40 per cent in 2022. Caesarean sections fell from 40 to 36 per cent of the births among them, and from 25 to 19 per cent among younger mothers. How large is the rate part of the change, 2022 minus 2008, with averages as weights? Give percentage points with the sign and one decimal.",
+      "answer": -5.4,
       "tolerance": 0.06,
       "decimals": 1,
       "unit": "points",
       "slips": [
         {
-          "value": -4,
-          "feedback": "This is the composition part: −0.2 × 27.5 + 0.2 × 7.5."
+          "value": 3.2,
+          "feedback": "This is the composition part: 0.2 × 38 − 0.2 × 22."
         },
         {
-          "value": -9,
-          "feedback": "This is the whole change, from 22 to 13 per cent."
+          "value": -2.2,
+          "feedback": "This is the whole change, from 28.0 to 25.8 per cent."
         },
         {
-          "value": 5,
-          "feedback": "Mind the sign: 2020 minus 2005. The rates have fallen."
+          "value": 5.4,
+          "feedback": "Mind the sign: 2022 minus 2008. The rates have fallen."
+        },
+        {
+          "value": -5,
+          "feedback": "This gives both groups the same weight. Each one counts with its average share."
         },
         {
           "value": -10,
@@ -223,9 +235,9 @@
       ],
       "hints": [
         "What are the average shares of both groups?",
-        "Both rates have changed by −5 points. Multiply by the average shares, and add up."
+        "Multiply the change of each rate by the average share of its group, and add up."
       ],
-      "explanation": "Both rates fell by 5 points, and the average shares are 50 per cent each: −5 × 0.5 − 5 × 0.5 = −5.0 points. The composition part is −4.0. Together, they give −9 points, from 22 to 13 per cent.",
+      "explanation": "The average shares are 30 and 70 per cent: −4 × 0.3 − 6 × 0.7 = −1.2 − 4.2 = −5.4 points. The composition part is +3.2, because there are more older mothers. Together, they give −2.2 points, from 28.0 to 25.8 per cent. The total hides that caesarean sections became much rarer at the same age.",
       "review": "explainer#steps",
       "claims": [
         "C4"
@@ -274,7 +286,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Within the two broad levels, the countries have different mixes, and the coarse groups count this as a difference of rates.",
+          "text": "Within the two broad levels, the countries have different mixes.",
           "correct": true,
           "feedback": "Yes. Finer groups move such differences to the composition part."
         },
@@ -321,7 +333,7 @@
         },
         {
           "id": "b",
-          "text": "Of the 10 points, 3 go along with the higher education of the population, and 7 with less smoking at the same education.",
+          "text": "3 of the 10 points go along with higher education, 7 remain at the same education.",
           "correct": true,
           "feedback": "Yes. Both parts are named, and no cause is claimed."
         },
@@ -352,11 +364,11 @@
       "set": "core",
       "type": "text",
       "goal": "G3",
-      "prompt": "For the difference between two regions of 16 points, the composition part is 8 with the rates of region A, 4 with those of region B, and 6 with the average. A colleague reports only the 8. Say which question the 8 and the 4 answer, why they differ, and what you would write in the report.",
+      "prompt": "Two regions differ by 8 points. The composition part is 7 with the rates of region A, 1 with those of region B, and 4 with the average. A colleague reports only the 7: \"Almost the whole gap goes along with education.\" Say which question the 7 and the 1 answer, why they differ, and what you would write in the report.",
       "rubric": [
         {
           "id": "r1",
-          "criterion": "Says which question each version answers: the 8 say how much A would change with the composition of B, the 4 how much B would change with the composition of A.",
+          "criterion": "Says which question each version answers: the 7 say how much A would change with the composition of B, the 1 how much B would change with the composition of A.",
           "points": 2
         },
         {
@@ -366,16 +378,16 @@
         },
         {
           "id": "r3",
-          "criterion": "Suggests to report the average or the version that fits the question, chosen before the results, and to mention the range of 4 to 8.",
+          "criterion": "Suggests to report the average or the version that fits the question, chosen before the results, and to show the range of 1 to 7, because the versions lead to different conclusions.",
           "points": 2
         }
       ],
-      "model_answer": "The 8 points say how much lower the rate of A would be if A had the composition of B and kept its own rates. The 4 points say how much higher the rate of B would be with the composition of A. They differ because the groups lie further apart in A, so the same shift matters more there. Without a direction in the question, I would give the average of 6 as the main result and add that other weights give 4 to 8. My colleague should at least say why he chose the rates of A, because this is the version with the largest number.",
+      "model_answer": "The 7 points say how much lower the rate of A would be if A had the composition of B and kept its own rates. The 1 point says how much higher the rate of B would be with the composition of A. They differ because the groups lie much further apart in A, so the same shift of the shares is worth more there. Without a direction in the question, I would give the average of 4 as the main result and add that other weights give 1 to 7. This range is so wide that the sentence of my colleague does not hold: with the rates of B, almost nothing goes along with education.",
       "hints": [
         "Whose rates stay, and whose composition changes in each version?",
-        "What would a reader want to know who only sees the 8?"
+        "What would a reader want to know who only sees the 7?"
       ],
-      "explanation": "All three versions are correct, and each one belongs to a question. The choice should come from the question and not from the result. If 4 and 8 lead to the same conclusion, one sentence on the range is enough. If they do not, the reader needs both.",
+      "explanation": "All three versions are correct, and each one belongs to a question. The choice should come from the question and not from the result. If all versions lead to the same conclusion, one sentence on the range is enough. Here they do not, so the reader needs both ends.",
       "review": "explainer#weights",
       "claims": [
         "C4"
@@ -463,25 +475,25 @@
       "options": [
         {
           "id": "a",
-          "text": "The composition part: it is the difference between two crude rates.",
+          "text": "The composition part: a difference between two crude rates",
           "correct": false,
           "feedback": "The difference between the crude rates is the whole that is split."
         },
         {
           "id": "b",
-          "text": "The rate part: it is the difference between two directly standardised rates.",
+          "text": "The rate part: a difference between two standardised rates",
           "correct": true,
           "feedback": "Yes. The standard is the average composition of both populations."
         },
         {
           "id": "c",
-          "text": "Both: they are the two SMRs.",
+          "text": "Both: one part is the SMR of A, and the other the SMR of B",
           "correct": false,
           "feedback": "An SMR is a ratio of observed to expected events. The parts are differences."
         },
         {
           "id": "d",
-          "text": "None: standardisation and decomposition have nothing in common.",
+          "text": "None: the two methods have nothing in common",
           "correct": false,
           "feedback": "Both ask what remains if the ages are equal."
         }
@@ -510,13 +522,13 @@
         },
         {
           "id": "b",
-          "text": "Everything that differs between people of the same age group in both populations",
+          "text": "All differences within the same age group",
           "correct": true,
           "feedback": "Yes, also a different mix of ages within a broad group."
         },
         {
           "id": "c",
-          "text": "Everything that differs in the ages",
+          "text": "All differences between the ages of both sides",
           "correct": false,
           "feedback": "This is the composition part."
         },
@@ -545,13 +557,13 @@
       "options": [
         {
           "id": "a",
-          "text": "Would fewer people be ill if the state built more universities?",
+          "text": "Would fewer people be ill in ten years if the state built more universities?",
           "correct": false,
           "feedback": "This asks for the effect of a policy. It needs a causal design."
         },
         {
           "id": "b",
-          "text": "How much of a gap would remain if both regions had the same mix of education and kept their rates?",
+          "text": "How large would a gap be if both regions had the same mix of education?",
           "correct": true,
           "feedback": "Yes. This is the rate part, as an answer to a calculation."
         },

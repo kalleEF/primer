@@ -12,36 +12,38 @@ Rows of people with an outcome, the group and the characteristics. Or, for both 
 
 ## Another method
 
-Only groups and a yes/no outcome: [Kitagawa decomposition](primer:kitagawa-decomposition), without data on single people. [Many outcomes of yes or no: a version with logistic regression.]{C13}
+Only groups and a yes/no outcome: [Kitagawa decomposition](primer:kitagawa-decomposition), without data on single people. [Outcomes of yes or no that are rare or very frequent: a version with logistic regression.]{C13}
 
 ## Formula
 
 $$\bar y_A - \bar y_B = \sum_j (\bar x_{Aj} - \bar x_{Bj})\, b^*_j + \text{remaining part}$$
 
-$b^*_j$ is the coefficient of A, of B or their average, from a regression in each group.
+$b^*_j$ comes from a regression in each group. Coefficients of A: what would A gain or lose with the means of B? Of B: the reverse. Average: no direction. [Pooled: only with a variable for the group.]{C9}
 
 ## In R
 
 ```r
 # dt: rows of people. group: 1 or 2, outcome, weight, and the variables
-f <- outcome ~ x1 + x2
 stopifnot(!anyNA(dt), all(dt$weight > 0))
-X <- model.matrix(f, dt)
-# Means and coefficients of one group
-side <- function(k) {
-  r <- dt$group == k
-  w <- dt$weight[r]
-  b <- lm.wfit(X[r, ], dt$outcome[r], w)$coefficients
-  list(b = b, mean = colSums(X[r, ] * w) / sum(w))
+X <- model.matrix(outcome ~ x1 + x2, dt)
+# Means and coefficients for the row numbers r
+side <- function(r) list(
+  mean = colSums(X[r, ] * dt$weight[r]) / sum(dt$weight[r]),
+  b = lm.wfit(X[r, ], dt$outcome[r], dt$weight[r])$coefficients)
+parts <- function(r1, r2) {
+  a <- side(r1); b <- side(r2); d <- a$mean - b$mean
+  # Contribution of each column with average coefficients
+  each <- d * (a$b + b$b) / 2
+  gap <- sum(a$mean * a$b) - sum(b$mean * b$b)
+  c(each[-1], composition = sum(each), remaining = gap - sum(each),
+    with_1 = sum(d * a$b), with_2 = sum(d * b$b)) # coefficients of 1 or of 2
 }
-one <- side(1); two <- side(2)
-# Contribution of each column with average coefficients
-each <- (one$mean - two$mean) * (one$b + two$b) / 2
-gap <- sum(one$mean * one$b) - sum(two$mean * two$b)
-c(each[-1], composition = sum(each), remaining = gap - sum(each))
-# Other choices: the coefficients of group 1 or of group 2
-c(sum((one$mean - two$mean) * one$b), sum((one$mean - two$mean) * two$b))
-# Interval: repeat with new samples of people from both groups, 500 times
+r1 <- which(dt$group == 1); r2 <- which(dt$group == 2)
+# Intervals from 500 new samples of people (with clusters: whole clusters)
+draws <- replicate(500,
+  parts(sample(r1, replace = TRUE), sample(r2, replace = TRUE)))
+result <- parts(r1, r2)
+cbind(result, t(apply(draws, 1, quantile, c(0.025, 0.975))))
 ```
 
 ## Reading the result

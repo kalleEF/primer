@@ -63,19 +63,33 @@ exercise_men$change
 people$no_daily <- 1 - people$smokes_daily
 others <- gap(people[people$sex == "male", ], "no_daily")
 
+# The difference at the same age: weighted least squares with columns for the age groups, solved by
+# the normal equations, once for each year
+at_same_age <- function(one_year) {
+  d <- people[people$sex == "female" & people$year == one_year &
+    people$education %in% c("low", "high") & !is.na(people$smokes_daily), ]
+
+  # Columns: level, low education, and three of the four age groups
+  x <- cbind(1, d$education == "low", d$age >= 35 & d$age < 45, d$age >= 45 & d$age < 55,
+    d$age >= 55)
+  solve(crossprod(x, x * d$weight), crossprod(x, d$weight * d$smokes_daily))[2, 1]
+}
+same_age <- 100 * (at_same_age(2023) - at_same_age(2012))
+
 # All values in the order of the tasks
 results <- data.table(
   task = c(rep("women", 4), rep("other-side", 2), rep("exercise-gap", 4)),
 
   # Names of the checks, as in tasks.json
   check = c("Difference among women in 2023", "Ratio among women in 2023", "Change of the ratio",
-    "Upper limit of its interval", "Difference in 2023", "Ratio in 2023",
+    "Change of the difference at the same age",
+    "Difference in 2023", "Ratio in 2023",
     "Ratio among men in 2023", "Difference among women in 2023",
     "Change of the difference among women", "Upper limit of its interval"),
 
   # Values from the shares and their influences
   value = c(women[["2023"]][["difference"]], women[["2023"]][["ratio"]],
-    women$ratio_of_ratios[1], women$ratio_of_ratios[3],
+    women$ratio_of_ratios[1], same_age,
     others[["2023"]][["difference"]], others[["2023"]][["ratio"]],
     exercise_men[["2023"]][["ratio"]], exercise_women[["2023"]][["difference"]],
     exercise_women$change[1], exercise_women$change[3])

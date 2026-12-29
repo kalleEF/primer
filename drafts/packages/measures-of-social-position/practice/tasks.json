@@ -1,0 +1,149 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "smoking",
+      "title": "Three measures for smoking",
+      "goal": "G4",
+      "hints": [
+        "Which three ranks belong in the model, and what is the outcome?",
+        "The names of the ranks stand in the vector ranks. The outcome is the column on smoking, written as text.",
+        "In the guided part, the same line stands in the chunk one-model. Only the outcome changes."
+      ],
+      "checks": [
+        {
+          "label": "Education in one model",
+          "value": "smoking_together[[\"rank_education\"]]",
+          "needs": "a vector `smoking_together` with the element rank_education",
+          "expected": 25.1008,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 33.28,
+              "feedback": "This is education alone. Use the model with all three ranks."
+            },
+            {
+              "value": 1.96,
+              "feedback": "This is the result for dissatisfaction. The outcome is smokes."
+            }
+          ]
+        },
+        {
+          "label": "Income in one model",
+          "value": "smoking_together[[\"rank_income\"]]",
+          "needs": "a vector `smoking_together` with the element rank_income",
+          "expected": 5.1486,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 18.99,
+              "feedback": "This is income alone. Use the model with all three ranks."
+            },
+            {
+              "value": 18.94,
+              "feedback": "This is the result for dissatisfaction. The outcome is smokes."
+            }
+          ]
+        }
+      ],
+      "explanation": "Education keeps 25 of its 33 points, occupation 9 of 28 and income 5 of 19. For satisfaction with health, it was the other way round: income kept almost everything. One reason lies in the time. Most smokers begin before they earn money of their own, so education and the family of origin are close to this decision. How satisfied people are with their health today can depend on their present income, and illness can lower it. No measure is the best one for all outcomes.",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "chunk": "generations",
+      "title": "Low education in each generation",
+      "goal": "G2",
+      "hints": [
+        "You need a yes/no question on education and its weighted mean.",
+        "education == \"primary\" is true or false for each person. The second blank is the column with the weights.",
+        "The first blank compares education with the text \"primary\". Two equal signs ask whether both are the same."
+      ],
+      "checks": [
+        {
+          "label": "Primary education, 30-64",
+          "value": "primary[ages == \"30-64\", share]",
+          "needs": "a table `primary` with the columns ages and share",
+          "expected": 0.0952,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": 0.1064,
+              "feedback": "This share has no weights. Give the column weight as the second argument."
+            }
+          ]
+        },
+        {
+          "label": "Primary education, 65+",
+          "value": "primary[ages == \"65+\", share]",
+          "needs": "a table `primary` with the columns ages and share",
+          "expected": 0.3885,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": 0.4115,
+              "feedback": "This share has no weights. Give the column weight as the second argument."
+            }
+          ]
+        }
+      ],
+      "explanation": "Only 2 per cent of the people in their twenties have no more than primary education, 10 per cent of those aged 30 to 64, and 39 per cent from 65 on. The same certificate is the exception in one generation and common in another. A gap between primary and tertiary education therefore means something else at each age. Ranks help here too, if they are calculated within a generation. The primer on measuring education shows how.",
+      "claims": [
+        "C16"
+      ]
+    },
+    {
+      "chunk": "obesity",
+      "title": "Obesity by income in women and men",
+      "goal": "G3",
+      "hints": [
+        "The guided part has a function for gaps, but it uses all people of main. What do you have to change?",
+        "You need one regression for the women and one for the men, each with the rank of income and age. The gap is the slope of the rank with the sign turned round, times 100.",
+        "The function gap_by() can do it if you give it the rows of one sex as d, the rank of income, and age as the only other variable."
+      ],
+      "checks": [
+        {
+          "label": "Gap among women",
+          "value": "obesity_women",
+          "needs": "a number `obesity_women` in percentage points",
+          "expected": 7.2866,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": -7.2866,
+              "feedback": "The sign is turned round: positive means more obesity at the bottom."
+            },
+            {
+              "value": 0.072866,
+              "feedback": "Multiply by 100 for percentage points."
+            }
+          ]
+        },
+        {
+          "label": "Gap among men",
+          "value": "obesity_men",
+          "needs": "a number `obesity_men` in percentage points",
+          "expected": -2.9199,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 2.9199,
+              "feedback": "The sign is turned round: positive means more obesity at the bottom."
+            },
+            {
+              "value": -0.029199,
+              "feedback": "Multiply by 100 for percentage points."
+            }
+          ]
+        }
+      ],
+      "explanation": "Among women, obesity is 7 percentage points more frequent at the bottom of the incomes than at the top. Among men, the gap has the other sign: obesity is about 3 points more frequent at the top. One number for both sexes, 2 points, hides this. A sentence for a report: \"At the same age, obesity was 7 percentage points more frequent at the bottom of the incomes than at the top among women, and 3 points less frequent among men.\" The survey cannot say why, and 3 points are small for a sample of this size. By education, both sexes show more obesity at the bottom. Before you choose a measure, look at the groups for whom it should work.",
+      "claims": [
+        "C2"
+      ]
+    }
+  ]
+}

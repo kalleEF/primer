@@ -6,16 +6,16 @@ library(data.table)
 # a, b, s: per cent of people aged 65 or older in town A, in town B and in the standard.
 # The other columns are deaths per 1,000 residents under 65 (young) and from 65 on (old).
 cases <- data.table(
-  case = c("default", "same ages", "young standard", "older standard", "twice as high",
+  case = c("default", "two towns", "two towns, same ages", "young standard", "older standard", "twice as high",
     "twice as high, same ages", "equal crude rates", "own ages as standard",
     "crossing rates, equal result"),
-  a = c(10, 10, 20, 20, 10, 10, 10, 10, 20),
-  b = c(30, 30, 20, 20, 30, 30, 13, 30, 20),
-  s = c(20, 20, 10, 30, 20, 20, 20, 10, 13),
-  youngA = c(2, 2, 1, 1, 4, 4, 2, 2, 1),
-  oldA = c(50, 50, 60, 60, 80, 80, 50, 50, 60),
-  youngB = c(1, 1, 4, 4, 2, 2, 1, 1, 4),
-  oldB = c(45, 45, 40, 40, 40, 40, 45, 45, 40)
+  a = c(10, 15, 15, 20, 20, 10, 10, 10, 10, 20),
+  b = c(30, 35, 35, 20, 20, 30, 30, 13, 30, 20),
+  s = c(20, 30, 30, 10, 30, 20, 20, 20, 10, 13),
+  youngA = c(2, 3, 3, 1, 1, 4, 4, 2, 2, 1),
+  oldA = c(50, 40, 40, 60, 60, 80, 80, 50, 50, 60),
+  youngB = c(1, 2, 2, 4, 4, 2, 2, 1, 1, 4),
+  oldB = c(45, 36, 36, 40, 40, 40, 40, 45, 45, 40)
 )
 
 # ---- 2. A crude rate is an average --------------------------------------------------------------

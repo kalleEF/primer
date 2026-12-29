@@ -19,6 +19,14 @@ model_women <- svyglm(smokes_daily ~ low * factor(year), design = design_women,
 change_women <- exp(c(coef(model_women)[[4]], confint(model_women)[4, ]))
 change_women
 
+# Change of the difference in points, among women of the same age group
+design_women <- update(design_women, ages = cut(age, c(24, 34, 44, 54, 64)))
+model_age <- svyglm(smokes_daily ~ low * factor(year) + ages * factor(year),
+  design = design_women)
+same_age_women <- 100 * c(coef(model_age)[["low:factor(year)2023"]],
+  confint(model_age)["low:factor(year)2023", ])
+same_age_women
+
 ## ---- other-side ----
 # Shares of men who do not smoke daily, one row per year
 other_side <- gap[, .(year, low = 1 - low, high = 1 - high)]

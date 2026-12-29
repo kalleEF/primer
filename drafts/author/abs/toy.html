@@ -2,6 +2,7 @@
 .zone { fill: var(--mark); opacity: 0.1; }
 .equal { fill: none; stroke: var(--ink-soft); stroke-width: 1.8; }
 .equal.points { stroke-dasharray: 7 5; }
+.way { fill: none; stroke: var(--mark); stroke-width: 1.6; }
 .verdict { margin-top: 0.4rem; color: var(--pen); }
 .verdict:empty { display: none; }
 .lines { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
@@ -16,6 +17,8 @@
       <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="equal points" d="M0 4H30"/></svg>same difference</span>
       <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="equal" d="M0 4H30"/></svg>same ratio</span>
       <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="guide" d="M0 4H30"/></svg>no inequality</span>
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><path class="way" d="M0 4H30"/></svg>way from the first to the second place</span>
+      <span><svg viewBox="0 0 30 8" aria-hidden="true"><rect class="zone" width="30" height="8"/></svg>smaller difference, larger ratio</span>
     </p>
     <svg id="map" viewBox="0 0 430 400" role="img"></svg>
     <p class="verdict" id="verdict" aria-live="polite"></p>
@@ -61,7 +64,7 @@ const EXPERIMENTS = [
     after: { now: { high: 30, low: 45 }, other: { high: 2, low: 6 }, labels: ["Town B", "Town A"] },
     explanation: [
       "In town B, 15 more of 100 children are ill than in the other group, in town A only 4. The difference counts them.",
-      "The ratio says something else. In town A, the illness is 3.00 times as frequent in one group as in the other, in town B 1.50 times. The chances of a child depend more on the family in A, and more children pay for it in B.",
+      "The ratio says something else. In town A, the illness is 3.00 times as frequent in one group as in the other, in town B 1.50 times. The two groups differ more in proportion in A, and more of 100 children are ill beyond the level of the other group in B.",
     ],
   },
   {
@@ -101,7 +104,7 @@ const CHALLENGES = [
     text: "Start from 20 and 40 per cent. Find a place where both groups are better off, the difference is smaller than 20 points and the ratio larger than 2.",
     solved: (state, values) => state.high < 20 && state.low < 40 && values.difference < 20 && values.ratio > 2 && values.difference > 0,
     hint: "Which group has to gain more points, and which one more per cent?",
-    comment: "You are in the wedge between the two lines. Here, one newspaper can report that the gap has shrunk and another one that it has grown.",
+    comment: "Compared with 20 and 40 per cent, your place has a smaller difference and a larger ratio. One newspaper can report that the gap has shrunk, and another one that it has grown.",
     example: { high: 8, low: 24 },
   },
   {
@@ -114,7 +117,7 @@ const CHALLENGES = [
   {
     text: "A ratio of at least 8, although the difference is less than 5 points.",
     solved: (state, values) => values.ratio >= 8 && values.difference < 5,
-    hint: "Where on the map does a small step change the ratio most?",
+    hint: "Where on the map does a small step change the ratio most? Half points are possible.",
     comment: "If an outcome is rare in the better-off group, the ratio becomes large with a few cases. In a study, its interval is then wide. Give the shares next to it.",
     example: { high: 0.5, low: 4.5 },
   },
@@ -172,12 +175,12 @@ function drawFigure(view) {
   figure.line(across(anchor.low - anchor.high, 1), "equal points");
   figure.line(across(0, anchor.low / anchor.high), "equal");
   if (other) {
-    figure.line([[other.high, other.low], [now.high, now.low]], "fit other");
+    figure.line([[other.high, other.low], [now.high, now.low]], "way");
     figure.dot(other.high, other.low, "dot other");
   }
   figure.dot(now.high, now.low, "dot", 8);
   figure.text(now.high, now.low, `${fixed(1)(now.high).replace(".0", "")} | ${fixed(1)(now.low).replace(".0", "")}`, { dx: now.high > 80 ? -14 : 14, dy: 18, anchor: now.high > 80 ? "end" : "start" });
-  figure.grip(now.high, now.low, (a, b) => change({ high: within(a, { min: 1, max: 99 }), low: within(b, { min: 1, max: 99 }) }), 26);
+  figure.grip(now.high, now.low, (a, b) => change({ high: within(a, { min: 0.5, max: 99.5, step: 0.5 }), low: within(b, { min: 0.5, max: 99.5, step: 0.5 }) }), 26);
   figure.show(`${inWords(now)} are ill in the groups with high and with low education.${other ? ` For comparison, ${view.labels[1]}: ${inWords(other)}.` : ""}`);
   document.getElementById("verdict").textContent = other && !hidden ? verdict(now, other) : "";
   showFields(now);

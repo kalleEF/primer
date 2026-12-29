@@ -1,0 +1,211 @@
+<!--@ style -->
+.curve { fill: none; stroke: var(--ink-soft); stroke-width: 2; }
+.ends { fill: var(--mark); opacity: 0.55; }
+.ends.other { fill: var(--ink-soft); opacity: 0.4; }
+.piece.alone { fill: var(--mark); opacity: 0.6; }
+.piece.same { fill: var(--ink); opacity: 0.8; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>Poor health along the ranking by education</h3>
+    <svg id="education" viewBox="0 0 430 290" role="img"></svg>
+  </div>
+  <div>
+    <h3>Gap between the lowest and the highest group</h3>
+    <svg id="gaps" viewBox="0 0 430 306" role="img"></svg>
+  </div>
+</div>
+<div id="society"></div>
+<div id="study"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // e, i: points of poor health that education itself and income itself go along with, between the lowest and
+  // the highest fifth. r: correlation of education and income. p: share of the people in the lowest and in the
+  // highest education group. w: correlation of the stated with the true income (1 = no errors).
+  defaults: { e: 4, i: 8, r: 0.5, p: 0.2, w: 1 },
+
+  // Height of the bell curve at the point below which the share p of the people lies. The point is found by
+  // halving an interval, and the share below a point by adding up thin slices of the bell curve.
+  height(p) {
+    const bell = (z) => Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI);
+    const below = (z) => {
+      const slices = 60;
+      const wide = z / slices;
+      let sum = bell(0) + bell(z);
+      for (let k = 1; k < slices; k += 1) sum += (k % 2 ? 4 : 2) * bell(k * wide);
+      return 0.5 + (sum * wide) / 3;
+    };
+    let low = -8;
+    let high = 8;
+    for (let step = 0; step < 40; step += 1) {
+      const middle = (low + high) / 2;
+      if (below(middle) < p) low = middle;
+      else high = middle;
+    }
+    return { place: (low + high) / 2, bell: bell((low + high) / 2) };
+  },
+
+  compute({ e, i, r, p, w }) {
+    // Distance between the average of the two end groups, compared with fifths
+    const stretch = toyModel.height(p).bell / p / (toyModel.height(0.2).bell / 0.2);
+
+    // Each measure alone carries its own part and a part of the other one
+    const education = e + r * i;
+    const income = w * (i + r * e);
+
+    // Both in one regression: the usual formula for two variables with the correlation r * w
+    const both = r * w;
+    const sameIncome = (education - both * income) / (1 - both * both);
+    const sameEducation = (income - both * education) / (1 - both * both);
+    return { education: stretch * education, income, sameIncome: stretch * sameIncome, sameEducation, stretch };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "The left figure ranks the people of an invented country by education. The curve shows how frequent poor health is at each place, and the two bars are the averages of the lowest and the highest education group. Drag the dot to change the size of both groups.",
+    "The right figure shows the gaps that a study would report: by education, and by income in fifths. For each measure, the left bar stands for a study with this measure alone, the right one for a model with both. You decide what education and income themselves go along with, and how the study measures them.",
+  ],
+};
+
+const START = { e: 4, i: 8, r: 0.5, p: 0.2, w: 1 };
+const MONEY = { e: 0, i: 10, r: 0, p: 0.2, w: 1 };
+const EQUAL = { e: 6, i: 6, r: 0.5, p: 0.2, w: 1 };
+const ERRORS = { e: 0, i: 10, r: 0.6, p: 0.2, w: 1 };
+
+const EXPERIMENTS = [
+  {
+    title: "Money alone",
+    text: "In this country, health goes along with income alone: 10 points between the lowest and the highest fifth. Education itself goes along with nothing, and at first it has no connection with income. Now people with more education earn more. The correlation rises to 0.5.",
+    question: "A study knows the education of the people and nothing else. Which gap does it find?",
+    options: ["None, because education itself goes along with nothing", "5 points", "10 points, as by income"],
+    correct: 1,
+    button: "Let education and income go together",
+    hide: ["education"],
+    before: { now: { ...MONEY }, labels: ["Not linked"] },
+    after: { now: { ...MONEY, r: 0.5 }, other: { ...MONEY }, labels: ["Linked", "Not linked"] },
+    explanation: [
+      "People with more education now have more money, so education carries half of the gap by income: 0.5 × 10 = 5 points.",
+      "The gap by education is real. People with little education are more often ill in this country. Only the sentence \"education is the reason\" would be wrong. In one model, education shows 0 points.",
+    ],
+  },
+  {
+    title: "Fewer people at the ends",
+    text: "Education and income go along with 6 points each, and with a correlation of 0.5 both show a gap of 9 points. Another study in the same country compares the 5 per cent without any certificate with the 5 per cent with a doctorate. Income stays in fifths.",
+    question: "What does this study report?",
+    options: ["9 points for both, because nobody's health has changed", "About 13 points by education and 9 by income", "Fewer points by education, because the groups are smaller"],
+    correct: 1,
+    button: "Compare the outer 5 per cent",
+    before: { now: { ...EQUAL }, labels: ["Fifths"] },
+    after: { now: { ...EQUAL, p: 0.05 }, other: { ...EQUAL }, labels: ["Outer 5%", "Fifths"] },
+    explanation: [
+      "The curve has not moved. The two bars have wandered to its ends, where poor health is most and least frequent. The gap grows by the factor 1.47, from 9 to 13.3 points.",
+      "A report could call education the stronger dividing line of the two. The difference comes from the cut alone. This is why measures are compared with groups of the same size, or with the slope index of inequality.",
+    ],
+  },
+  {
+    title: "Income with errors",
+    text: "Again, health goes along with money alone: 10 points, and nothing for education itself. The correlation of both is 0.6. Both measures stand in one model, and the model gives the right answer: 0 and 10. Now people state their income from memory. The stated and the true income correlate with 0.7.",
+    question: "What does the common model say about education now?",
+    options: ["Still 0 points", "Nearly 4 points at the same stated income", "Fewer than 0 points"],
+    correct: 1,
+    button: "Ask for the income from memory",
+    hide: ["sameIncome"],
+    before: { now: { ...ERRORS }, labels: ["Exact income"] },
+    after: { now: { ...ERRORS, w: 0.7 }, other: { ...ERRORS }, labels: ["Stated income", "Exact income"] },
+    explanation: [
+      "Among people who state the same income, those with more education have a higher true income on average. Education now tells something about the money that the stated income has missed, and the model credits 3.7 points to it. Income falls to 5.4.",
+      "So a gap by education at the same income can also mean that income was measured badly. The measure with fewer errors wins.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Education itself goes along with nothing (0 points). Make the gap by education alone at least 1 point larger than the gap by income.",
+    solved: (state, values) => state.e < 0.05 && values.education >= values.income + 0.95,
+    hint: "Use what you saw in the first two experiments: a strong connection and small groups at the ends. Errors in the income help as well.",
+    comment: "Three ordinary features of a study are enough to turn the order of two measures round. Before you write \"education is the stronger determinant\", check the connection, the cut and the errors.",
+    example: { e: 0, i: 10, r: 0.8, p: 0.05, w: 1 },
+  },
+  {
+    text: "Both measures show at least 8 points when each stands alone, and in one model both fall below 5.",
+    solved: (state, values) => values.education >= 7.95 && values.income >= 7.95 && values.sameIncome < 5 && values.sameEducation < 5,
+    hint: "The two measures have to be alike. What happens to the numbers of the common model if they share almost everything?",
+    comment: "Most of the inequality now belongs to both measures together, and the model gives it to neither. A reader of the common model alone would take the inequality for small.",
+    example: { e: 4.5, i: 4.5, r: 0.9, p: 0.2, w: 1 },
+  },
+  {
+    text: "Education and income go along with the same number of points, at least 3 each, in fifths. Still, the common model shows at least twice as many points for education as for income.",
+    solved: (state, values) => Math.abs(state.e - state.i) < 0.05 && state.e >= 3 && Math.abs(state.p - 0.2) < 0.005 && values.sameIncome >= 2 * values.sameEducation,
+    hint: "One of the two has to be measured worse than the other.",
+    comment: "The model compares measurements. A rough question on income is enough to make education look twice as important.",
+    example: { e: 5, i: 5, r: 0.5, p: 0.2, w: 0.6 },
+  },
+];
+
+const inWords = (state) => `education itself ${fixed(1)(state.e)}, income itself ${fixed(1)(state.i)} points`;
+
+const ROWS = [
+  ["education", "Education alone", "Gap in points", fixed(1)],
+  ["income", "Income alone", "Gap of the fifths", fixed(1)],
+  ["sameIncome", "Education, both", "At the same income", fixed(1)],
+  ["sameEducation", "Income, both", "At the same education", fixed(1)],
+  ["stretch", "Cut", "Factor compared with fifths", fixed(2)],
+];
+const LIVE = ["education", "income", "sameIncome", "sameEducation"];
+
+function buildControls() {
+  fields("society", [
+    { key: "e", label: "Education itself, points", min: 0, max: 10, step: 0.5, slider: true },
+    { key: "i", label: "Income itself, points", min: 0, max: 10, step: 0.5, slider: true },
+    { key: "r", label: "Correlation of both", min: 0, max: 0.9, step: 0.05, slider: true },
+  ]);
+  fields("study", [
+    { key: "p", label: "Share in each end group", min: 0.05, max: 0.4, step: 0.01, slider: true },
+    { key: "w", label: "Stated and true income, correlation", min: 0.3, max: 1, step: 0.05, slider: true },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+function drawFigure(view) {
+  const state = view.now;
+  const values = toyModel.compute(state);
+  const hiddenEducation = secret("education");
+  const hiddenSame = secret("sameIncome");
+
+  // Poor health is 20 per cent on average. A step of one standard deviation changes it by this number of points
+  const fifth = toyModel.height(0.2).bell / 0.2;
+  const slope = (state.e + state.r * state.i) / (2 * fifth);
+  const map = chart("education", { x: [0, 100], y: [0, 45], xTicks: [0, 20, 40, 60, 80, 100], yTicks: [0, 10, 20, 30, 40], xText: fixed(0), yText: fixed(0), xTitle: "Place in the ranking by education, %", yTitle: "Poor health, %" });
+  if (!hiddenEducation) {
+    const end = values.education / 2;
+    map.bar(0, state.p * 100, Math.max(0, 20 + end), "ends", 0);
+    map.bar(100 - state.p * 100, 100, Math.max(0, 20 - end), "ends other", 0);
+    const points = [];
+    for (let place = 0.01; place < 0.995; place += 0.01) points.push([place * 100, Math.max(0, 20 - slope * toyModel.height(place).place)]);
+    map.line(points, "curve");
+    map.text(state.p * 100, 20 + end, `${fixed(1)(20 + end)}%`, { anchor: "start", dx: 10, dy: -8 });
+    map.text(100 - state.p * 100, 20 - end, `${fixed(1)(20 - end)}%`, { anchor: "end", dx: -6, dy: 16 });
+    map.dot(state.p * 100, 20 + end, "dot");
+    map.grip(state.p * 100, 20 + end, (place) => change({ p: within(place / 100, { min: 0.05, max: 0.4, step: 0.01 }) }), 18);
+  }
+  map.show(hiddenEducation ? "The figure appears after your answer." : `Lowest group ${fixed(1)(20 + values.education / 2)}, highest group ${fixed(1)(20 - values.education / 2)} per cent.`);
+
+  const high = Math.max(16, Math.ceil(Math.max(values.education, values.income) / 4) * 4 + 2);
+  const bars = chart("gaps", { x: [0, 4], y: [Math.min(0, Math.floor(Math.min(values.sameIncome, values.sameEducation))), high], bottom: 62, height: 306, xTicks: [0.55, 1.45, 2.55, 3.45], yTicks: [0, 4, 8, 12, 16, 20, 24, 28].filter((tick) => tick <= high), xText: (at) => (Math.floor(at) % 2 ? "both" : "alone"), yText: fixed(0), yTitle: "Percentage points" });
+  bars.add("text", { x: bars.x(1), y: 288, "text-anchor": "middle", class: "value" }, "Education");
+  bars.add("text", { x: bars.x(3), y: 288, "text-anchor": "middle", class: "value" }, "Income");
+  const all = [[0.15, 0.95, values.education, "piece alone", hiddenEducation], [1.05, 1.85, values.sameIncome, "piece same", hiddenEducation || hiddenSame], [2.15, 2.95, values.income, "piece alone", false], [3.05, 3.85, values.sameEducation, "piece same", hiddenSame]];
+  for (const [from, to, value, kind, hidden] of all) {
+    if (hidden) continue;
+    bars.bar(from, to, value, kind, 0);
+    bars.text((from + to) / 2, value, fixed(1)(value), { dy: -7 });
+  }
+  bars.show(`Gaps for ${inWords(state)}.${hiddenEducation ? "" : ` Education alone ${fixed(1)(values.education)}`}, income alone ${fixed(1)(values.income)}.`);
+  showFields(state);
+}

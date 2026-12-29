@@ -12,7 +12,7 @@ Shares and rates of the same groups in two populations. No data on single people
 
 ## Another method
 
-Many variables or outcomes on a scale: [Oaxaca-Blinder decomposition](primer:oaxaca-blinder-decomposition). [For groups and a yes/no outcome, both agree.]{C6}
+Many variables or outcomes on a scale: [Oaxaca-Blinder decomposition](primer:oaxaca-blinder-decomposition). [For groups and a yes/no outcome, both agree if they use the same weights.]{C6}
 
 ## Formula
 
@@ -26,21 +26,24 @@ $s$ shares and $r$ rates of the groups $k$, $\bar r_k$ and $\bar s_k$ averages o
 # dt: people. population: "A" or "B", group, outcome (0/1 or a number), weight
 library(data.table)
 stopifnot(!anyNA(dt), all(table(dt$group, dt$population) > 0))
-g <- dt[, .(n = sum(weight), rate = sum(weight * outcome) / sum(weight)),
-  keyby = .(population, group)]
-g[, share := n / sum(n), by = population]
-w <- dcast(g, group ~ population, value.var = c("share", "rate")); w
-# Difference of one side times the average of the other side
-parts <- w[, .(
-  composition = sum((share_A - share_B) * (rate_A + rate_B) / 2),
-  rates = sum((rate_A - rate_B) * (share_A + share_B) / 2),
-  total = sum(share_A * rate_A) - sum(share_B * rate_B))]
-parts
-# Other weights: the composition part with the rates of A or of B
-w[, .(with_A = sum((share_A - share_B) * rate_A),
-  with_B = sum((share_A - share_B) * rate_B))]
-# Interval: repeat all lines with new samples of people, for example 500 times
-# dt[, .SD[sample(.N, replace = TRUE)], by = population]
+split_gap <- function(d) {
+  g <- d[, .(n = sum(weight), rate = sum(weight * outcome) / sum(weight)),
+    keyby = .(population, group)]
+  g[, share := n / sum(n), by = population]
+  w <- dcast(g, group ~ population, value.var = c("share", "rate"))
+  # Difference of one side times the average of the other side
+  w[, c(total = sum(share_A * rate_A) - sum(share_B * rate_B),
+    composition = sum((share_A - share_B) * (rate_A + rate_B) / 2),
+    rates = sum((rate_A - rate_B) * (share_A + share_B) / 2),
+    # Other weights: the composition part with the rates of A or of B
+    with_A = sum((share_A - share_B) * rate_A),
+    with_B = sum((share_A - share_B) * rate_B))]
+}
+# Intervals from 500 new samples of people (with clusters: draw whole clusters)
+draws <- replicate(500,
+  split_gap(dt[, .SD[sample(.N, replace = TRUE)], by = population]))
+parts <- split_gap(dt)
+cbind(estimate = parts, t(apply(draws, 1, quantile, c(0.025, 0.975))))
 ```
 
 ## Reading the result

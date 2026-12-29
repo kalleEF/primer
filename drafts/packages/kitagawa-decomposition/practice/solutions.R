@@ -13,7 +13,7 @@ with_2015 <- 100 * women_wide[, sum((share_2015 - share_2000) * rate_2015)]
 c(with_2000 = with_2000, with_2015 = with_2015)
 
 ## ---- village ----
-# Shares and rates by place and education in 2015
+# Shares and rates by place and education in 2015, with short names for the places
 places <- poland[year == 2015 & place %in% c("village", "large city"), .(
   people = sum(weight),
   rate = sum(weight * smokes) / sum(weight)

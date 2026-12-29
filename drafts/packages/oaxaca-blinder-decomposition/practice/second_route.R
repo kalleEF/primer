@@ -45,13 +45,28 @@ gap <- weighted.mean(women$distress, women$weight) - weighted.mean(men$distress,
 # The whole composition of the guided part, for comparison
 composition_of(formula, jobless, working)
 
+# Interval of the composition part in another way: normal approximation with a jackknife over
+# 100 random blocks of people, where each block is left out once
+set.seed(3)
+block <- sample(rep(1:100, length.out = nrow(people)))
+formula_6 <- update(formula, ~ . + work)
+without <- sapply(1:100, function(k) {
+  rest <- people[block != k, ]
+  composition_of(formula_6, rest[rest$sex == "female", ], rest[rest$sex == "male", ])
+})
+
+# Standard error of the jackknife, and 1.96 of them to each side
+se <- sqrt(99 / 100 * sum((without - mean(without))^2))
+limits <- composition + c(-1.96, 1.96) * se
+
 # All values in the order of the tasks
 results <- data.table(
-  task = c("category", "category", "borrowed-means", "women", "women"),
+  task = c("category", "category", "borrowed-means", rep("women", 4)),
 
   # Names of the checks, as in tasks.json
   check = c("Education, low left out", "Education, high left out", "Mean with borrowed means",
-    "Composition part, women minus men", "Remaining part, women minus men"),
-  value = c(education, education, borrowed, composition, gap - composition)
+    "Composition part, women minus men", "Remaining part, women minus men",
+    "Lower limit of the composition part", "Upper limit of the composition part"),
+  value = c(education, education, borrowed, composition, gap - composition, limits)
 )
 results

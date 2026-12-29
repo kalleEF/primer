@@ -8,13 +8,14 @@
 - **"An SMR of 1.29 means 1.29 per cent more."** It means 29 per cent more events than expected {C8}.
 - **"After standardisation, the rest is caused by the place."** Only age has been made equal. Sex, income and habits can differ, and wide age groups can hide older people.
 - **"The crude rate is useless."** Ask how many nursing homes Germany needs in 2050 {C1}.
+- **"The standard errors of two rates add up."** Their squares do, and for a ratio the squares of the relative errors on the logarithmic scale. Let the learner go through the example of the two towns once more.
 
 ## Other explanations
 
 - **Two school classes.** Class A has a better average grade than class B in total, but boys and girls are both worse in A. How? A has more of the group with the better grades. Give both classes the same mix, and the order turns round.
 - **A price basket.** Two countries have prices for bread and rent. To compare the cost of living, you fill the same basket in both. The basket is the standard population, the prices are the rates at each age.
 - **Direct and indirect in one line.** Direct: my rates, your ages. Indirect: your rates, my ages.
-- **A further real case.** In spring 2020, the share of deaths among people with a confirmed COVID-19 infection was higher in Italy than in China. In every age group it was lower. The infected people in Italy were much older {C20}.
+- **Why a rate can be uncertain in a large town.** In the university town, only 1,000 residents are 65 or older, but in the standard this group counts for 20 per cent. Its 50 deaths carry almost the whole uncertainty of the rate.
 - **Why the last age group matters.** In Sweden in 2019, women of 85 and older were older on average than men in the same group, so the ratio of the death rates in this group is too small.
 
 ## Toy example
@@ -41,16 +42,17 @@ The authors recommend the ages of the Indigenous population as the standard {C16
 - **Q6:** many write "standardise" and stop. Ask: with which number would you compare the 12 points afterwards?
 - **Q8:** if the answer is that district B is worse, go back to the towns with half and double the rates.
 - **Q9:** the price is the comparison between populations, and that a pattern by age stays hidden.
-- **Q11:** ask for the ages at which unemployed people have the higher risk, and whether anybody could see this in 1.2.
+- **Q10:** 1.21 comes from one standard error, 1.31 is the upper limit. If the learner adds 12 and 10, go back to the squares.
+- **Q11:** ask for the ages at which the gap is largest, and whether anybody could see this in 1.3.
 
 ## R practice
 
-- **women-men:** if both rates agree, the shares of the population were used in place of `share`. The crude rate needs the sum of deaths divided by the sum of people, and not the mean of the rates.
+- **women-men:** the limits are the ratio divided by and multiplied with exp(1.96 × relative error), 1.32 and 1.36. If both rates agree, the shares of the population were used in place of `share`. The crude rate needs the sum of deaths divided by the sum of people, and not the mean of the rates.
 - **other-standard:** the blank is `europe_2013 / sum(europe_2013), by = sex`. Without `by = sex`, the shares add up to a half per sex, and both rates are half as high. The ratio is still right, which is a good moment to ask why.
 - **smr-men:** the usual slip is the direction of the join. The rates of women belong to the people among the men. The expected number is about 32,500.
-- **Why are SMR and direct ratio so close?** The ratio between men and women is similar at the ages at which most deaths happen.
+- **Why are SMR and direct ratio so close?** The ratio between men and women lies between 1.4 and 1.6 from 45 to 84 and is 1.18 from 85 on. Both sets of ages give the oldest group a similar weight in the expected deaths.
 - **The objects:** `sweden` (108 rows), `standards`, `both` (54 rows, men and women together), `wide`, `direct`, `errors`, `old` and `new`, `later`.
-- **Own data:** most errors come from ages that are missing in one group. The script stops then. Rows with 0 events belong into the table.
+- **Own data:** most errors come from ages that are missing in one group. The script stops then. Rows with 0 events belong in the table.
 
 ## Limits
 

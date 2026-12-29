@@ -88,7 +88,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Because each line runs through the mean of x and the mean of y of its group",
+          "text": "Because each line runs through the means of its group",
           "correct": true,
           "feedback": "Yes. So the gap is the distance between two points on the two lines, and there is a way from one to the other."
         },
@@ -129,13 +129,13 @@
       "options": [
         {
           "id": "a",
-          "text": "People in A are taller, which goes along with larger lungs. With equal height, the gap would be about 60 ml larger.",
+          "text": "With equal height, the gap would be about 60 ml larger.",
           "correct": true,
           "feedback": "Yes. A contribution against the gap hides a piece of it."
         },
         {
           "id": "b",
-          "text": "People in A are smaller, and this makes up 60 ml of the gap.",
+          "text": "People in A are smaller, which makes up 60 ml of the gap.",
           "correct": false,
           "feedback": "Smaller people have smaller lungs, so this contribution would have a minus sign, like the gap."
         },
@@ -204,9 +204,9 @@
       "options": [
         {
           "id": "a",
-          "text": "Income and education go along with each other. In the first model, income stood for some of the education as well.",
+          "text": "In the first model, income also stood for some of the education.",
           "correct": true,
-          "feedback": "Yes. The contribution belongs to the model, and it changes when a related variable joins."
+          "feedback": "Yes. Both go along with each other. The contribution belongs to the model, and it changes when a related variable joins."
         },
         {
           "id": "b",
@@ -320,7 +320,7 @@
       "set": "core",
       "type": "text",
       "goal": "G3",
-      "prompt": "A newspaper writes: \"Income explains 80 per cent of the health gap between the two districts.\" In the article, the authors used the coefficients of the district in which income matters most. With the other district, the share would be 35 per cent, with the average 58 per cent. The article mentions this only in an appendix. What do you write to the newspaper?",
+      "prompt": "A newspaper writes: \"Income explains 80 per cent of the health gap between the two districts.\" In the article, the authors used the coefficients of the district with the steeper line for income. With the other district, the share would be 35 per cent, with the average 58 per cent. The article mentions this only in an appendix. What do you write to the newspaper?",
       "rubric": [
         {
           "id": "r1",
@@ -338,7 +338,7 @@
           "points": 2
         }
       ],
-      "model_answer": "The 80 per cent depend on a choice. The authors asked what would change if the people of one district had the incomes of the other, in the district in which income matters most. Seen from the other district, the share is 35 per cent, and with the average of both 58. A fair text would give this range, or say which question the 80 per cent answer. The word \"explains\" is also too strong. The share goes along with the different incomes, and other things that differ with income can stand behind it.",
+      "model_answer": "The 80 per cent depend on a choice. The authors asked what would change if the people of one district had the incomes of the other, and they took the line of the district in which health differs most by income. Seen from the other district, the share is 35 per cent, and with the average of both 58. A fair text would give this range, or say which question the 80 per cent answer. The word \"explains\" is also too strong. The share goes along with the different incomes, and other things that differ with income can stand behind it.",
       "hints": [
         "What would the headline be with the coefficients of the other district?",
         "Which word in the sentence claims too much?"
@@ -389,23 +389,23 @@
       "set": "core",
       "type": "choice",
       "goal": "G4",
-      "prompt": "In a study of wages, 9 per cent of a gap of 20 per cent remain after education, age and profession. Which statement do the numbers support?",
+      "prompt": "In a study, women earn 20 per cent less than men. After education, age and profession, 9 of these 20 points remain. Which statement do the numbers support?",
       "options": [
         {
           "id": "a",
-          "text": "At the same education, age and profession, a difference remains. It can contain discrimination and all characteristics that were not measured.",
+          "text": "Women and men who are alike in the three characteristics still differ.",
           "correct": true,
-          "feedback": "Yes. This is all that the remaining part shows."
+          "feedback": "Yes. Discrimination and all characteristics that were not measured can stand in this part."
         },
         {
           "id": "b",
-          "text": "The discrimination is 9 per cent.",
+          "text": "Discrimination of women makes up 9 of the 20 points.",
           "correct": false,
           "feedback": "Other characteristics, such as working hours or years in the firm, can stand in this part."
         },
         {
           "id": "c",
-          "text": "There is no discrimination in the other 11 per cent, because they are explained.",
+          "text": "The other 11 points are fair, because education, age and profession explain them.",
           "correct": false,
           "feedback": "Unequal access to professions would stand in the composition part."
         },
@@ -446,13 +446,13 @@
         },
         {
           "id": "c",
-          "text": "Visits to a psychiatrist in the last year",
+          "text": "Visits to a psychiatrist",
           "correct": true,
           "feedback": "Yes. The visits are a consequence of the depression, so they \"explain\" it without telling anything about work."
         },
         {
           "id": "d",
-          "text": "Country of birth",
+          "text": "Country of birth of the mother",
           "correct": false,
           "feedback": "It is settled long before the outcome."
         }
@@ -460,7 +460,7 @@
       "hints": [
         "Which of the variables could be a result of the depression itself?"
       ],
-      "explanation": "People with depression see a psychiatrist more often, whatever their work. If the variable is in the model, it takes over a large piece of the gap, and the composition part looks impressive. A characteristic belongs into the model only if it can come before the outcome.",
+      "explanation": "People with depression see a psychiatrist more often, whatever their work. If the variable is in the model, it takes over a large piece of the gap, and the composition part looks impressive. A characteristic belongs in the model only if it can come before the outcome.",
       "review": "explainer#meaning",
       "claims": [
         "C11"
@@ -554,9 +554,9 @@
       "options": [
         {
           "id": "a",
-          "text": "Without it, the coefficients of the characteristics take over a piece of the gap, and the composition part comes out too large.",
+          "text": "Without it, the composition part comes out too large.",
           "correct": true,
-          "feedback": "Yes. A characteristic that is frequent in one group then also stands for the group itself."
+          "feedback": "Yes. The other coefficients take over a piece of the gap. A characteristic that is frequent in one group then also stands for the group itself."
         },
         {
           "id": "b",
@@ -566,13 +566,13 @@
         },
         {
           "id": "c",
-          "text": "The variable makes the remaining part zero.",
+          "text": "With it, the remaining part of the gap becomes zero.",
           "correct": false,
           "feedback": "The variable takes up the difference between the groups, so that the other coefficients do not have to."
         },
         {
           "id": "d",
-          "text": "Otherwise the smaller group does not count.",
+          "text": "Without it, the smaller group does not count in the regression.",
           "correct": false,
           "feedback": "People of both groups count in the regression, with or without the variable."
         }

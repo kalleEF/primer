@@ -11,7 +11,7 @@
       "hints": [
         "Which of the two groups stands first in both measures, and what does a value above 1 mean?",
         "In a table with the columns low and high, the difference is low - high, and the ratio is low / high. The model needs both variables and their product.",
-        "The formula is the one of the step \"Has the gap changed?\": the outcome on the left, low * factor(year) on the right."
+        "The first model has the formula of the step \"Has the gap changed?\", the second one that of the step \"The same age\"."
       ],
       "checks": [
         {
@@ -74,20 +74,24 @@
           ]
         },
         {
-          "label": "Upper limit of its interval",
-          "value": "change_women[[3]]",
-          "needs": "three numbers in `change_women`",
-          "expected": 1.4657367,
-          "tolerance": 0.005,
+          "label": "Change of the difference at the same age",
+          "value": "same_age_women[[1]]",
+          "needs": "three numbers in `same_age_women`, in percentage points",
+          "expected": -2.708873,
+          "tolerance": 0.01,
           "slips": [
             {
-              "value": 1.4168014,
-              "feedback": "This is the limit for men."
+              "value": 0.9494889,
+              "feedback": "This is the change without age. The model needs the age groups."
+            },
+            {
+              "value": -0.02708873,
+              "feedback": "Multiply by 100 for percentage points."
             }
           ]
         }
       ],
-      "explanation": "Among women, daily smoking is rarer, and so is the gap: 13.2 per cent with high and 21.2 per cent with low education in 2023, a difference of 8.0 points and a ratio of 1.61. In 2012, it was 7.1 points and 1.33. The ratio became 1.21 times as large, with an interval from 0.99 to 1.47. Both measures point upwards, and chance could still explain the change.",
+      "explanation": "Among women, daily smoking is rarer and the gap is smaller: 13.2 per cent with high and 21.2 per cent with low education in 2023, a difference of 8.0 points and a ratio of 1.61. In 2012, it was 7.1 points and 1.33, so both measures seem to point upwards. At the same age, the picture turns round: the difference falls by 2.7 points, with an interval from −6.9 to 1.4. In 2012, women with low education were 7 years older than those with high education, and older women of that time had rarely smoked. This hid a part of the gap. A report should give the numbers at the same age, and say that the data show no clear change.",
       "claims": [
         "C5",
         "C6",
@@ -101,7 +105,7 @@
       "hints": [
         "If 39 per cent smoke daily, how many do not?",
         "Take each share away from 1. The columns of the table gap are called low and high.",
-        "low = 1 - low, high = 1 - high"
+        "All men together are 1. Subtract the share of the smokers from it, in both columns."
       ],
       "checks": [
         {
@@ -152,7 +156,7 @@
       "hints": [
         "Which steps did you use for smoking, and what changes if men and women stand in one table?",
         "For the table: keep low and high education, drop missing answers, and group with keyby = .(sex, year). For the change: svydesign(), subset() for women, and svyglm() with low * factor(year).",
-        "The shares are sum(weight * no_exercise * low) / sum(weight * low) for low education, and the same with (1 - low) for high education. The change of a difference comes from the linear model, without exp()."
+        "The first task shows how to put the shares of both groups side by side. The change of a difference comes from the linear model, without exp()."
       ],
       "checks": [
         {

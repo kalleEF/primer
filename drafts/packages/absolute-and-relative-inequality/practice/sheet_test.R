@@ -8,7 +8,7 @@ library(data.table)
 dt <- fread("data/spain.csv", na.strings = "")[sex == "male" & !is.na(education) &
   !is.na(smokes_daily)]
 setnames(dt, c("education", "smokes_daily"), c("group", "outcome"))
-dt[, cluster := .I]
+dt <- dt[, .(outcome, group, year, weight, cluster = .I)]
 
 ## ---- after ----
 # Second calculation from the shares alone, with influences in place of a regression
@@ -32,7 +32,7 @@ results <- data.table(
     "change of the difference", "ratio of both ratios"),
   # From the lines of the cheat sheet
   value = c(100 * coef(points)[[2]], exp(coef(ratio)[[2]]), 100 * SE(points)[[2]],
-    100 * coef(change$points)[[4]], exp(coef(change$ratio)[[4]])),
+    100 * coef(m)[[4]], exp(coef(r)[[4]])),
   # From the second calculation
   expected = c(100 * last_year[["difference"]], last_year[["ratio"]], 100 * last_year[["error"]],
     100 * (last_year[["difference"]] - first_year[["difference"]]),

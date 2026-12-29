@@ -32,16 +32,24 @@ both <- function(year) {
 }
 rbind("1969" = both(1969), "2003" = both(2003))
 
+# Lower limit of the ratio: the variance of a sum of independent Poisson numbers, with matrices
+w <- shares[, "world_2026"]
+variance <- 1e10 * colSums(w^2 * deaths / people^2)
+relative <- variance / standardised["world_2026", names(variance)]^2
+ratio <- standardised["world_2026", "men"] / standardised["world_2026", "women"]
+lower <- exp(log(ratio) - 1.96 * sqrt(sum(relative)))
+
 # All values in the order of the tasks
 results <- data.table(
-  task = c(rep("women-men", 3), rep("other-standard", 2), rep("smr-men", 3)),
+  task = c(rep("women-men", 4), rep("other-standard", 2), rep("smr-men", 3)),
 
   # Names of the checks, as in tasks.json
   check = c("Crude rate of women", "Standardised rate of women", "Ratio of men to women",
+    "Lower limit of the ratio",
     "Standardised rate of men", "Ratio with the European standard",
     "SMR of men", "Lower limit", "Upper limit"),
   value = c(crude[["women"]], standardised["world_2026", "women"],
-    standardised["world_2026", "men"] / standardised["world_2026", "women"],
+    ratio, lower,
 
     # The European standard, and the ratio of observed to expected deaths
     standardised["europe_2013", "men"],

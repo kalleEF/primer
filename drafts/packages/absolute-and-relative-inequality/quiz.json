@@ -9,25 +9,25 @@
       "options": [
         {
           "id": "a",
-          "text": "Damp homes are 18 per cent more frequent among tenants.",
+          "text": "The share is 18 per cent higher among tenants than among owners.",
           "correct": false,
           "feedback": "18 is the difference in percentage points. In per cent of the owners' share, it is 150 per cent more."
         },
         {
           "id": "b",
-          "text": "Damp homes are 18 percentage points more frequent among tenants, and 2.5 times as frequent as among owners.",
+          "text": "The share is 18 percentage points higher among tenants.",
           "correct": true,
           "feedback": "Yes. 30 − 12 = 18 points, and 30 ÷ 12 = 2.5."
         },
         {
           "id": "c",
-          "text": "Damp homes are 250 per cent more frequent among tenants.",
+          "text": "The share is 250 per cent higher among tenants than among owners.",
           "correct": false,
           "feedback": "2.5 times as frequent means 150 per cent more. The first 100 per cent are the share of the owners."
         },
         {
           "id": "d",
-          "text": "Damp homes are 2.5 percentage points more frequent among tenants.",
+          "text": "The share is 2.5 percentage points higher among tenants.",
           "correct": false,
           "feedback": "2.5 is the ratio. It has no unit."
         }
@@ -48,7 +48,7 @@
       "set": "core",
       "type": "number",
       "goal": "G1",
-      "prompt": "A report on men aged 40 to 64 gives two numbers for deaths of the heart: 240 more deaths per 100,000 and year among manual workers than among other employees, and 1.6 times as many. How many deaths per 100,000 are there among the other employees?",
+      "prompt": "A report on men aged 40 to 64 gives two numbers for deaths from heart disease, both from the same rates: 240 more deaths per 100,000 and year among manual workers than among other employees, and 1.6 times as many. How many deaths per 100,000 are there among the other employees?",
       "answer": 400,
       "tolerance": 2,
       "decimals": 0,
@@ -71,7 +71,7 @@
         "If the lower rate is h, how do you write the higher one with the ratio?",
         "The difference is h × 1.6 − h."
       ],
-      "explanation": "If the lower rate is h, the higher one is 1.6 × h, and the difference is 0.6 × h = 240. So h is 240 ÷ 0.6 = 400, and the manual workers have 640. Difference and ratio together always contain both rates. You can use this if a report leaves out the level.",
+      "explanation": "If the lower rate is h, the higher one is 1.6 × h, and the difference is 0.6 × h = 240. So h is 240 ÷ 0.6 = 400, and the manual workers have 640. Difference and ratio of the same two rates always contain both of them. You can use this if a report leaves out the level.",
       "review": "case#reading",
       "claims": [
         "C25"
@@ -166,25 +166,25 @@
       "options": [
         {
           "id": "a",
-          "text": "The gap has grown, because the ratio rose from 2.5 to 3.0.",
+          "text": "The gap has grown: the ratio rose from 2.5 to 3.0, so people with low income fell further behind.",
           "correct": false,
           "feedback": "The ratio is right, and this is half of the picture. The difference fell from 18 to 12 points, and long waiting became rarer in both groups."
         },
         {
           "id": "b",
-          "text": "The gap has shrunk, because the difference fell from 18 to 12 points.",
+          "text": "The gap has shrunk: the difference fell from 18 to 12 points, so the city has become more equal.",
           "correct": false,
           "feedback": "The difference is right, and this is half of the picture. Relative to the level, people with low income fell back."
         },
         {
           "id": "c",
-          "text": "Long waiting became rarer in both groups. The difference fell from 18 to 12 points, while the ratio rose from 2.5 to 3.0.",
+          "text": "Waiting became rarer in both groups. The difference fell to 12 points, and the ratio rose to 3.0.",
           "correct": true,
           "feedback": "Yes. The sentence gives the level and both measures, and leaves the judgement to the readers."
         },
         {
           "id": "d",
-          "text": "The gap is unchanged, because one measure rose and the other fell.",
+          "text": "The gap is unchanged: one measure rose and the other one fell, so that they cancel each other out.",
           "correct": false,
           "feedback": "The two measures do not cancel each other out. They answer different questions."
         }
@@ -224,8 +224,8 @@
           "feedback": "This is the upper limit."
         },
         {
-          "value": 14.2,
-          "feedback": "You used the variance in place of the standard error, or forgot a root. Check: the standard errors of the two shares are 2.40 and 2.00 points."
+          "value": 15.8,
+          "feedback": "You used the variances in place of the standard errors. Take the root of their sum: it is 0.0312, or 3.12 points."
         }
       ],
       "hints": [
@@ -310,7 +310,7 @@
         "Which number describes the change of a ratio?",
         "Which value of this number means \"no change\"?"
       ],
-      "explanation": "The question is about the change, so the change needs an estimate and an interval. For ratios, it is the ratio of both ratios, 2.1 ÷ 1.5 = 1.4, calculated on the logarithmic scale. Here, its interval runs from about 1.02 to 1.91, so chance alone is an unlikely explanation, although the two intervals overlap.",
+      "explanation": "The question is about the change, so the change needs an estimate and an interval. For ratios, it is the ratio of both ratios, 2.1 ÷ 1.5 = 1.4, calculated on the logarithmic scale. A published interval gives the standard error: (ln 1.9 − ln 1.2) ÷ 3.92 = 0.117 for 2005 and (ln 2.6 − ln 1.7) ÷ 3.92 = 0.108 for 2020. The interval of 1.4 then runs from about 1.02 to 1.91. It does not contain 1, so the data fit badly with an unchanged ratio, although the two intervals overlap.",
       "review": "explainer#intervals",
       "claims": [
         "C15",
@@ -333,13 +333,13 @@
         },
         {
           "id": "b",
-          "text": "The gap between the two groups is the same. In A, it concerns many more people, and in B, the lowest group may be a more extreme one.",
+          "text": "The gap is the same, but it concerns ten times as many people in A.",
           "correct": true,
           "feedback": "Yes. Difference and ratio do not contain the sizes of the groups, so a report has to add them."
         },
         {
           "id": "c",
-          "text": "The regions cannot be compared at all.",
+          "text": "The two regions cannot be compared, because their groups differ in size.",
           "correct": false,
           "feedback": "The 10 points can be compared. What is missing is the information on the sizes, and on the groups in between."
         },
@@ -394,7 +394,7 @@
         "Start with what happened in each group.",
         "Name both measures with their units, and say in which direction each has moved."
       ],
-      "explanation": "Both groups fell by nearly the same number of points, 15 and 10. This is 30 per cent of the higher and 50 per cent of the lower starting value. So the difference shrank and the ratio grew. The order level, difference, ratio lets readers understand why both statements hold.",
+      "explanation": "The group with low income fell by more points, 15 against 10, but by a smaller percentage, 30 against 50. So the difference shrank and the ratio grew. The order level, difference, ratio lets readers understand why both statements hold.",
       "review": "explainer#summary",
       "claims": [
         "C8",
@@ -442,7 +442,7 @@
       "set": "refresh",
       "type": "choice",
       "goal": "G2",
-      "prompt": "In two groups, an outcome falls by the same number of percentage points. What is always true?",
+      "prompt": "Two groups have different shares of an outcome, and both fall by the same number of percentage points. What is always true?",
       "options": [
         {
           "id": "a",
@@ -526,25 +526,25 @@
       "options": [
         {
           "id": "a",
-          "text": "The size of the risk in at least one of the two groups.",
+          "text": "The size of the risk in one of the two groups",
           "correct": true,
           "feedback": "Yes. Twice as many can mean 2 and 1 in a million, or 20 and 10 per cent."
         },
         {
           "id": "b",
-          "text": "The p value.",
+          "text": "The p value of the comparison of both groups",
           "correct": false,
           "feedback": "It says whether chance could explain the ratio, and nothing about the number of people who are ill."
         },
         {
           "id": "c",
-          "text": "The odds ratio.",
+          "text": "The odds ratio in place of the ratio of the risks",
           "correct": false,
           "feedback": "This is one more relative measure. It leaves out the level as well."
         },
         {
           "id": "d",
-          "text": "The number of areas in the study.",
+          "text": "The number of areas and of people in the study",
           "correct": false,
           "feedback": "This helps to judge how certain the result is. How much it matters depends on the level."
         }
@@ -618,9 +618,9 @@
         },
         {
           "id": "d",
-          "text": "Has the difference between the two groups changed since the last report?",
+          "text": "In which of the two fifths is the outcome more frequent?",
           "correct": false,
-          "feedback": "With both reports and the interval of the change, this can be answered."
+          "feedback": "The two shares show it. The report can answer it."
         }
       ],
       "hints": [

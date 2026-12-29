@@ -10,7 +10,7 @@
       "hints": [
         "Which difference belongs to the composition, and with which average do you multiply it?",
         "Composition: the change of the share times the average rate. Rates: the change of the rate times the average share. The columns are called share_2000, share_2015, rate_2000 and rate_2015.",
-        "The first blank is (share_2015 - share_2000) * (rate_2015 + rate_2000) / 2. In the second one, share and rate change places."
+        "The step \"Both parts\" does the same for women and men together. Only the table has another name."
       ],
       "checks": [
         {
@@ -76,7 +76,7 @@
       "hints": [
         "Which rates stay, and what changes?",
         "Both blanks are sums of the change of the share times a rate. The rate comes from one year only.",
-        "sum((share_2015 - share_2000) * rate_2000) and the same with rate_2015"
+        "The step \"Other weights\" shows the expression for everybody."
       ],
       "checks": [
         {
@@ -122,7 +122,7 @@
           ]
         }
       ],
-      "explanation": "The composition part is −0.7 points with the rates of 2000 and −3.3 with those of 2015. In 2000, women at all levels of education smoked about equally often (23 to 34 per cent), so more education changed little. In 2015, 36 per cent smoked with primary and 13 per cent with tertiary education, so the same change of the mix is worth much more. Here, the choice matters, and a report should show the range.",
+      "explanation": "The composition part is −0.7 points with the rates of 2000 and −3.3 with those of 2015. The shares of women with primary and with tertiary education changed most. In 2000, these two groups smoked about equally often (26 and 23 per cent), so the new mix was worth little. In 2015, it was 36 against 13 per cent, so the same change of the mix is worth much more. Here, the choice matters, and a report should show the range.",
       "claims": [
         "C4"
       ]
@@ -134,7 +134,7 @@
       "hints": [
         "Which steps did you use for the two years, and what takes the place of the year?",
         "Keep the rows of 2015 with village or large city. Calculate people, rate and share by place and education, put both places side by side with dcast(), and calculate both parts.",
-        "Give the places short names before dcast(), for example fifelse(place == \"village\", \"village\", \"city\"). The columns are then called share_village, share_city, rate_village and rate_city."
+        "fifelse() gives the places short names before dcast(). With \"village\" and \"city\", the columns are called share_village, share_city, rate_village and rate_city."
       ],
       "checks": [
         {
@@ -180,7 +180,7 @@
           ]
         }
       ],
-      "explanation": "The gap of 2.2 points consists of +10.3 and −8.1. At every level of education, people in villages smoke less often: 12 against 17 per cent with tertiary and 39 against 53 per cent with primary education. But 55 per cent of the villagers have primary or vocational education, against 17 per cent in large cities. The sentence \"smoking is slightly more common in villages\" is true and misses both facts. Since the signs differ, percentages of the gap would make no sense here.",
+      "explanation": "The gap of 2.2 points consists of +10.3 and −8.1. At every level of education, people in villages smoke less often: 12 against 17 per cent with tertiary and 39 against 53 per cent with primary education. But 55 per cent of the villagers have primary or vocational education, against 17 per cent in large cities. The script for own data gives the intervals: −0.3 to 4.8 for the whole gap, so chance could explain it, but 8.8 to 11.6 and −11.0 to −5.3 for the parts. A report could say: \"Smoking is about equally common in villages and large cities. Villagers have less schooling, which goes along with 10 points more, and at the same level of education, 8 points fewer of them smoke.\"",
       "claims": [
         "C4"
       ]

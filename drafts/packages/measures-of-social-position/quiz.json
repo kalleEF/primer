@@ -1,0 +1,622 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Mrs Berger had a stroke at 52, gave up her job as a manager and now works part-time in an archive. Which measure still tells where she stood before the stroke?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Her education",
+          "correct": true,
+          "feedback": "Yes. Her certificates date from her twenties, and illness later in life cannot change them."
+        },
+        {
+          "id": "b",
+          "text": "Her current occupational class",
+          "correct": false,
+          "feedback": "It describes the job in the archive. The stroke has changed it."
+        },
+        {
+          "id": "c",
+          "text": "Her income",
+          "correct": false,
+          "feedback": "She earns less since she works part-time. The stroke has changed it."
+        },
+        {
+          "id": "d",
+          "text": "Her own place on a ladder",
+          "correct": false,
+          "feedback": "How she sees herself today will also depend on the years since the stroke."
+        }
+      ],
+      "hints": [
+        "Which of the four was settled long before the age of 52?"
+      ],
+      "explanation": "Illness in adult life can lower job, income and the view of oneself. For a study of the consequences of social position, this turns the direction round. Education is safe from it, except for illness in childhood and youth.",
+      "review": "explainer#life",
+      "claims": [
+        "C9",
+        "C5"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G4",
+      "prompt": "In a country, education itself goes along with 4 percentage points of asthma between the lowest and the highest fifth, and income itself with 10. The correlation of both is 0.3. How many points does a study find that knows the education of the people and nothing else?",
+      "answer": 7,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 14,
+          "feedback": "You added both numbers. Education carries only the part of income that goes along with it."
+        },
+        {
+          "value": 11.2,
+          "feedback": "This is the gap by income alone: 10 + 0.3 × 4."
+        },
+        {
+          "value": 4,
+          "feedback": "This is the gap by education at the same income. The study does not know the income."
+        },
+        {
+          "value": 3,
+          "feedback": "This is the part that education carries for income. Its own 4 points come on top."
+        }
+      ],
+      "hints": [
+        "Which part of the 10 points does education carry with a correlation of 0.3?"
+      ],
+      "explanation": "4 + 0.3 × 10 = 7. The study compares people with much and little education, and these differ in income as well. With income in the model, the number would fall to 4.",
+      "review": "explainer#together",
+      "claims": [
+        "C28"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "In a country, patients pay 10 euros for each prescription. A team wants to know whether this keeps people from getting their medicines. Which measure comes first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The income of the household",
+          "correct": true,
+          "feedback": "Yes. The reason lies in money, and a household pays from its common purse."
+        },
+        {
+          "id": "b",
+          "text": "Education",
+          "correct": false,
+          "feedback": "It would fit a question on understanding the leaflet. Here, the barrier is a fee."
+        },
+        {
+          "id": "c",
+          "text": "Occupational class",
+          "correct": false,
+          "feedback": "It describes relations at work. They have little to do with a fee at the pharmacy."
+        },
+        {
+          "id": "d",
+          "text": "The deprivation of the district",
+          "correct": false,
+          "feedback": "It would fit a question on the distance to the next pharmacy."
+        }
+      ],
+      "hints": [
+        "Begin with the reason: why should people in lower positions get fewer medicines here?"
+      ],
+      "explanation": "The measure should lie close to the reason. If the fee is the barrier, the income of the household is the closest. Education can be shown as a second measure. If the gap appeared by education and not by income, the fee would be an unlikely reason.",
+      "review": "explainer#choice",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "Poor sleep falls evenly from 40 per cent at the very bottom of the ranking to 20 per cent at the very top. A study compares the lowest quarter of the people with the highest quarter. How many percentage points does it find?",
+      "answer": 15,
+      "tolerance": 0.2,
+      "decimals": 0,
+      "slips": [
+        {
+          "value": 20,
+          "feedback": "This is the whole way from the bottom to the top. Each quarter stands for its middle."
+        },
+        {
+          "value": 10,
+          "feedback": "You took the inner edges of both quarters, 25 and 75 per cent. Take their middles."
+        },
+        {
+          "value": 5,
+          "feedback": "This is the fall over one quarter of the ranking."
+        }
+      ],
+      "hints": [
+        "Where in the ranking lies the middle of the lowest quarter, and where the middle of the highest?"
+      ],
+      "explanation": "The middles lie at 12.5 and 87.5 per cent of the ranking, 75 per cent of the way apart. 0.75 × 20 = 15 points: from 37.5 to 22.5 per cent.",
+      "review": "explainer#compare",
+      "claims": [
+        "C16"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "Check-ups for children are free in your country, but some parents do not come. The ministry wants to know which families it misses. Which measure of social position do you propose first, and which second? Give a reason for each, and say one thing that you would fix before the analysis.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Proposes a measure of the parents (not of the child) with a reason that fits the outcome, for example education: knowledge of the offer and practice with letters from offices.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Adds a second measure with another reason, for example occupational class: shift work and no time off on weekdays, or area: distance to the next doctor.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Says that the choice of the measures, their categories or the handling of missing values is fixed before the results are seen.",
+          "points": 1
+        }
+      ],
+      "model_answer": "First, I propose the education of the parents. Whoever reads letters from offices with ease learns about the check-ups and trusts them. Education is also known for nearly all parents, with or without a job. Second, I propose the occupational class of the parents, because a visit on a weekday is hard for people in shift work. Money is an unlikely reason, since the check-ups are free. I would fix the choice of both measures and their categories in a plan before I see any results.",
+      "hints": [
+        "Whose position counts for a small child?",
+        "Money is no barrier here. Which other reasons could there be?"
+      ],
+      "explanation": "Other answers are fine if the reason fits. The deprivation of the district can stand first if the ministry thinks of missing practices. The measure follows from the reason, and the reason should stand in the report.",
+      "review": "explainer#choice",
+      "claims": [
+        "C2",
+        "C13"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "In 1990, 18 per cent of the adults in a country had no school certificate, in 2020 only 4 per cent. The gap in smoking between people without a certificate and people with a degree has grown. What should be checked first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the slope from bottom to top has grown as well",
+          "correct": true,
+          "feedback": "Yes. The lowest group has become small and stands further out, so its gap would grow even if nothing else had changed."
+        },
+        {
+          "id": "b",
+          "text": "Whether smoking has become more frequent among all adults",
+          "correct": false,
+          "feedback": "The level of smoking is another question. The gap can grow in both cases."
+        },
+        {
+          "id": "c",
+          "text": "Whether the gap by income has grown in the same way",
+          "correct": false,
+          "feedback": "This helps later. It does not show whether the sizes of the groups are behind the change."
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because the categories still have the same names",
+          "correct": false,
+          "feedback": "The names are the same. The groups behind them are not."
+        }
+      ],
+      "hints": [
+        "What does it mean for a group if it shrinks from 18 to 4 per cent?"
+      ],
+      "explanation": "People without a certificate stood at 0 to 18 per cent of the ranking in 1990 and at 0 to 4 per cent in 2020. The second group is more extreme. The slope index of inequality compares the bottom with the top in both years and does not depend on the size of the groups.",
+      "review": "explainer#compare",
+      "claims": [
+        "C16"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Which pair fits together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Occupational class: who decides at work, and who has a secure contract",
+          "correct": true,
+          "feedback": "Yes. Class describes the relations between people at work."
+        },
+        {
+          "id": "b",
+          "text": "Prestige: what a household can afford",
+          "correct": false,
+          "feedback": "This is what income captures. Prestige is the respect that a job enjoys."
+        },
+        {
+          "id": "c",
+          "text": "Subjective status: the certificates of a person",
+          "correct": false,
+          "feedback": "Certificates belong to education. Subjective status is the place that people give themselves."
+        },
+        {
+          "id": "d",
+          "text": "Education: the present standard of living",
+          "correct": false,
+          "feedback": "Education is settled early. The standard of living depends on present income and wealth."
+        }
+      ],
+      "hints": [
+        "Go through the four measures and say what each one asks."
+      ],
+      "explanation": "Education stands for knowledge and certificates from the start of adult life, class for the relations at work, and prestige for the respect of a job. Income shows what people can afford, and subjective status is their own judgement.",
+      "review": "explainer#families",
+      "claims": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A model of back pain contains education, class and income. Education shows no gap, class shows a large one. The authors write: \"Education does not matter for back pain.\" Which comment hits the point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Education may lead to other jobs, and the model holds the job constant.",
+          "correct": true,
+          "feedback": "Yes. This way is left out. The model answers what education adds among people in the same class with the same income."
+        },
+        {
+          "id": "b",
+          "text": "The model must be wrong, because education goes along with every illness.",
+          "correct": false,
+          "feedback": "The number can be right. It answers another question than the authors think."
+        },
+        {
+          "id": "c",
+          "text": "Class should never stand in a model with education, because it comes later.",
+          "correct": false,
+          "feedback": "That depends on the question. For the role of the job, the model needs both."
+        },
+        {
+          "id": "d",
+          "text": "The authors are right, because the model contains all three measures at once.",
+          "correct": false,
+          "feedback": "Putting everything into one model holds the later steps constant. It does not show the whole role of the first one."
+        }
+      ],
+      "hints": [
+        "What comes first in life, education or the job?"
+      ],
+      "explanation": "Education comes first and helps to decide who carries heavy loads later. Among people with the same job, little of its role is left. The whole gap by education needs a model without class and income.",
+      "review": "explainer#together",
+      "claims": [
+        "C29"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A table shows for poor health: \"Education alone: 10 points between bottom and top. Education, adjusted for occupation and income: 3 points.\" A colleague asks which number belongs in a report on the size of health inequalities by education. Explain both numbers to her and give your advice.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains 10 points as the whole gap between people with little and much education, with everything that goes along with it.",
+          "points": 1
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains 3 points as the gap among people with the same occupation and income, and says that job and income come after education in life.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Advises the 10 points for the size of the inequality, and sees the 3 points as an answer to another question.",
+          "points": 2
+        }
+      ],
+      "model_answer": "The 10 points compare people at the bottom and at the top of education as they are, with their jobs and incomes. The 3 points compare people who have different education but the same kind of job and the same income. Job and income come after education and depend on it, so the 3 points leave out a large part of what education stands for. For the size of the inequality, I would report the 10 points. The 3 points can stand beside them for the question what education goes along with beyond job and income.",
+      "hints": [
+        "Which of the measures is settled first in life?",
+        "Who is compared with whom in each of the two numbers?"
+      ],
+      "explanation": "A report on size needs the whole gap. Adjusted numbers belong to a question about ways, and such a question needs a picture of what comes first. The primer on causal diagrams shows how to draw one.",
+      "review": "explainer#together",
+      "claims": [
+        "C28",
+        "C29"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "A study in several cities asks 18- to 22-year-olds about their health. Which measure describes their social position best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The education or the job of their parents",
+          "correct": true,
+          "feedback": "Yes. Their own education, job and income are not settled yet."
+        },
+        {
+          "id": "b",
+          "text": "Their own income",
+          "correct": false,
+          "feedback": "A student with 900 euros and a trained nurse with 2,300 euros say little about where both will stand later."
+        },
+        {
+          "id": "c",
+          "text": "Their own occupational class",
+          "correct": false,
+          "feedback": "Many still study or are in training, and they have no class yet."
+        },
+        {
+          "id": "d",
+          "text": "Their own highest certificate",
+          "correct": false,
+          "feedback": "At 18 to 22, many have only finished school. Later degrees are still missing."
+        }
+      ],
+      "hints": [
+        "Which measures are settled at this age?"
+      ],
+      "explanation": "Young adults are between two positions. The position of the parents describes where they come from, and it is known for students and people in training alike. Their own education should be asked as well, as a plan or as the kind of school.",
+      "review": "explainer#life",
+      "claims": [
+        "C9",
+        "C4"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A newspaper writes: \"Income is a stronger dividing line than education. Between the poorest and the richest tenth, obesity differs by 20 points. Between people without a degree and people with one, it differs by 12 points.\" In this country, 70 per cent have no degree. Give two reasons why the comparison is not fair or needs a check, and say how to compare better.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names the size of the groups: two outer tenths against two large groups whose middles lie closer together.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Names a second reason, such as age, errors in one of the measures, or people without a value.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Proposes the same footing: ranks or the slope index of inequality, or groups of the same size, in the same people.",
+          "points": 2
+        }
+      ],
+      "model_answer": "First, the groups have different sizes. The middles of the outer tenths lie at 5 and 95 per cent of the ranking. The middles of the two education groups lie at 35 and 85 per cent. So the income gap covers 90 per cent of the way and the education gap 50 per cent. Second, age can play a role, because older people more often have no degree and more often have obesity. A fair comparison ranks the same people by each measure and compares the whole way from the bottom to the top, at the same age.",
+      "hints": [
+        "Where do the middles of the four groups lie in the ranking?"
+      ],
+      "explanation": "With an even fall, 20 points over 90 per cent of the way make 22 points from bottom to top, and 12 points over 50 per cent make 24. On the same footing, the order could turn round.",
+      "review": "explainer#compare",
+      "claims": [
+        "C16"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "In a survey, people give their education in nine levels and tick one of three broad brackets for their income. In one model, education shows a large gap in health and income hardly any. What is a possible reason, besides a stronger role of education?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Income was measured more roughly than education.",
+          "correct": true,
+          "feedback": "Yes. Within a bracket, people with more education have higher incomes, and the model credits this to education."
+        },
+        {
+          "id": "b",
+          "text": "Nine levels always give larger gaps than three brackets, whatever is measured.",
+          "correct": false,
+          "feedback": "The number of groups changes the gap between the ends. In one model on ranks, the roughness of a measure is the point."
+        },
+        {
+          "id": "c",
+          "text": "Income and education are not correlated.",
+          "correct": false,
+          "feedback": "Then errors in income could not move anything to education."
+        },
+        {
+          "id": "d",
+          "text": "People with low income did not take part.",
+          "correct": false,
+          "feedback": "This could distort both gaps. It would not explain why education takes over."
+        }
+      ],
+      "hints": [
+        "Think of two people in the same income bracket. Who of them earns more on average?"
+      ],
+      "explanation": "The model compares measurements. A bracket hides differences in income, and education can tell something about them. So the points of a badly measured variable partly appear in the row of a well measured one that goes along with it.",
+      "review": "explainer#together",
+      "claims": [
+        "C28"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "In which order are the measures usually settled in life?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Education, job, income",
+          "correct": true,
+          "feedback": "Yes. Each one carries a part of those before it."
+        },
+        {
+          "id": "b",
+          "text": "Income, education, job",
+          "correct": false,
+          "feedback": "For children, the income of the parents comes first. Their own income follows their job."
+        },
+        {
+          "id": "c",
+          "text": "Job, education, income",
+          "correct": false,
+          "feedback": "Most people finish school before they begin their working life."
+        },
+        {
+          "id": "d",
+          "text": "All at the same time",
+          "correct": false,
+          "feedback": "There are decades between a school certificate and the income at 60."
+        }
+      ],
+      "hints": [
+        "Think of your own life."
+      ],
+      "explanation": "Education is settled by the late twenties in most cases, the job can change until retirement, and income moves every year. This order decides which measure illness can disturb, and how to read a common model.",
+      "review": "explainer#life",
+      "claims": [
+        "C9",
+        "C29"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Who usually has no value if a survey measures social position by the current job?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Students, retired people and people who care for their family",
+          "correct": true,
+          "feedback": "Yes. Ways out are the last job, the job of the partner, or another measure."
+        },
+        {
+          "id": "b",
+          "text": "People with more than one job",
+          "correct": false,
+          "feedback": "They can name their main job."
+        },
+        {
+          "id": "c",
+          "text": "Self-employed people",
+          "correct": false,
+          "feedback": "Most classifications have groups for them."
+        },
+        {
+          "id": "d",
+          "text": "People in elementary jobs",
+          "correct": false,
+          "feedback": "They have a job and a class. They stand at the lower end."
+        }
+      ],
+      "hints": [
+        "Who has no current job?"
+      ],
+      "explanation": "These groups are large, and their health differs from the health of employed people. If they are left out, the study describes employed people, and its title should say so.",
+      "review": "explainer#missing",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "The lowest education group holds 30 per cent of the people, the highest one 20 per cent. How many per cent of the ranking lie between the middles of these two groups?",
+      "answer": 75,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "unit": "%",
+      "slips": [
+        {
+          "value": 50,
+          "feedback": "This is the distance between the inner edges, from 30 to 80 per cent. Take the middles."
+        },
+        {
+          "value": 100,
+          "feedback": "This is the whole ranking."
+        },
+        {
+          "value": 25,
+          "feedback": "This is the part that is missing at both ends together."
+        }
+      ],
+      "hints": [
+        "The middle of the lowest group lies at 15 per cent."
+      ],
+      "explanation": "The middles lie at 15 and 90 per cent, so 75 per cent of the ranking lie between them. A gap between these groups shows about three quarters of the way from bottom to top.",
+      "review": "explainer#compare",
+      "claims": [
+        "C16"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "What does \"the gap by income at the same education\" say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How people with low and high incomes differ who have the same education",
+          "correct": true,
+          "feedback": "Yes. What income shares with education is taken out."
+        },
+        {
+          "id": "b",
+          "text": "Which share of the whole inequality in this outcome is caused by income",
+          "correct": false,
+          "feedback": "It is a comparison between people. It shows no cause and no share of the whole."
+        },
+        {
+          "id": "c",
+          "text": "The whole inequality between people with low and high incomes",
+          "correct": false,
+          "feedback": "The whole gap by income also contains what goes along with education."
+        },
+        {
+          "id": "d",
+          "text": "The inequality by income among people who have no certificate",
+          "correct": false,
+          "feedback": "The comparison is made at each level of education and then put together."
+        }
+      ],
+      "hints": [
+        "Who is compared with whom?"
+      ],
+      "explanation": "Each number of a common model compares people who are alike in the other measures. It answers a narrower question than the gap by one measure alone, and both can stand in a report if the text says which is which.",
+      "review": "explainer#together",
+      "claims": [
+        "C28"
+      ]
+    }
+  ]
+}

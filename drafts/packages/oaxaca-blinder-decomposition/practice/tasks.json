@@ -10,14 +10,14 @@
       "hints": [
         "Which category stands first in levels, and which column holds the contributions?",
         "The first level is left out: high, then medium and low. Both sums use the column of the composition part.",
-        "levels = c(\"high\", \"medium\", \"low\") and sum(composition) in both lines"
+        "Write the three names in quotation marks, beginning with high. The two sums differ only in the table they come from."
       ],
       "checks": [
         {
           "label": "Education, low left out",
           "value": "education_before",
           "needs": "a number `education_before` in points of the score",
-          "expected": 0.03419076,
+          "expected": 0.03419377,
           "tolerance": 0.0005,
           "slips": [
             {
@@ -34,7 +34,7 @@
           "label": "Education, high left out",
           "value": "education_after",
           "needs": "a number `education_after` in points of the score",
-          "expected": 0.03419076,
+          "expected": 0.03419377,
           "tolerance": 0.0005,
           "slips": [
             {
@@ -56,7 +56,7 @@
       "hints": [
         "Whose means do you need, and whose coefficients?",
         "The means of the employed stand in mean_2, the coefficients of the unemployed in coefficient_1. Multiply them row by row, and add up.",
-        "sum(mean_2 * coefficient_1)"
+        "The blank is a sum() over a product of two columns."
       ],
       "checks": [
         {
@@ -89,26 +89,26 @@
     {
       "chunk": "women",
       "title": "Women and men",
-      "goal": "G4",
+      "goal": "G1",
       "hints": [
         "What changes compared with the guided part: the formula, the first group, the second group?",
         "Use split_gap() with a formula that also contains work, and with the rows of women and of men from the table distress. Then add up the columns composition and remaining.",
-        "split_gap(distress ~ work + income + support + partner + education + age, distress[sex == \"female\"], distress[sex == \"male\"])"
+        "The first table holds the rows with sex equal to female, the second one those with male. limits_of() takes the same three inputs as split_gap(), and its row composition holds the two limits."
       ],
       "checks": [
         {
           "label": "Composition part, women minus men",
           "value": "women_composition",
           "needs": "a number `women_composition` in points of the score",
-          "expected": 0.1656,
+          "expected": 0.1658984,
           "tolerance": 0.002,
           "slips": [
             {
-              "value": -0.1656,
+              "value": -0.1658984,
               "feedback": "The sign is turned round: women minus men."
             },
             {
-              "value": 0.3358,
+              "value": 0.3355026,
               "feedback": "This is the whole gap."
             }
           ]
@@ -117,21 +117,47 @@
           "label": "Remaining part, women minus men",
           "value": "women_remaining",
           "needs": "a number `women_remaining` in points of the score",
-          "expected": 0.1702,
+          "expected": 0.1696042,
           "tolerance": 0.002,
           "slips": [
             {
-              "value": -0.1702,
+              "value": -0.1696042,
               "feedback": "The sign is turned round: women minus men."
             },
             {
-              "value": 0.3358,
+              "value": 0.3355026,
               "feedback": "This is the whole gap."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit of the composition part",
+          "value": "women_limits[[1]]",
+          "needs": "two numbers in `women_limits`",
+          "expected": 0.102,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": 0.01,
+              "feedback": "This is a limit of the remaining part or of income. Take the row composition."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the composition part",
+          "value": "women_limits[[2]]",
+          "needs": "two numbers in `women_limits`",
+          "expected": 0.236,
+          "tolerance": 0.025,
+          "slips": [
+            {
+              "value": 0.31,
+              "feedback": "This is a limit of the remaining part. Take the row composition."
             }
           ]
         }
       ],
-      "explanation": "Women report 0.34 signs of distress more than men. Half of it, 0.17 points, goes along with the six characteristics. The largest row is workother with +0.19: 21 per cent of the women and 6 per cent of the men have neither a job nor look for one, and these people report more distress. Unemployment works in the other direction with −0.04, because fewer women were unemployed in this group. Be careful with a cause here. Some people have no job because they are ill, and caring for others can lead to both.",
+      "explanation": "Women report 0.34 signs of distress more than men. Half of it, 0.17 points (0.10 to 0.24), goes along with the six characteristics. Almost all of this belongs to work: +0.15 for its two rows together. The single rows, +0.19 and −0.04, depend on the category that is left out, so nobody should read them. Of the women, 21 per cent have neither a job nor look for one, against 6 per cent of the men. The other half of the gap is less certain (about 0.00 to 0.30). A report could say: \"Of the gap of 0.34 points, 0.17 (95 per cent interval 0.10 to 0.24) go along with the measured characteristics, mainly with work.\" Whether work or illness came first stays open.",
       "claims": [
         "C11"
       ]

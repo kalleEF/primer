@@ -7,17 +7,17 @@ library(data.table)
 # 2,000 euros. bS, bC: points per 1,000 euros. ref: 0 average coefficient, 1 of the single parents,
 # 2 of the couples. zero: the income from which the counting starts.
 cases <- data.table(
-  case = c("default", "same income", "zero at 1.5", "crossing lines", "both at 1.0",
+  case = c("default", "other groups", "same income", "zero at 1.5", "crossing lines", "both at 1.0",
     "coefficients of single parents", "coefficients of couples", "zero at the average",
     "large choice", "lower income of couples"),
-  xS = c(1.6, 2.8, 1.6, 1.6, 1.0, 1.6, 1.6, 1.6, 1.6, 1.6),
-  hS = 62.4,
-  bS = c(6, 6, 6, 8, 8, 6, 6, 6, 9, 6),
-  xC = c(2.8, 2.8, 2.8, 2.8, 1.0, 2.8, 2.8, 2.8, 2.8, 1.4),
-  hC = c(66.8, 66.8, 66.8, 63.6, 63.6, 66.8, 66.8, 66.8, 66.8, 66.8),
-  bC = c(4, 4, 4, 2, 2, 4, 4, 4, 4, 4),
-  ref = c(0, 0, 0, 0, 0, 1, 2, 0, 1, 0),
-  zero = c(0, 0, 1.5, 0, 0, 0, 0, 2.2, 0, 0)
+  xS = c(1.6, 1.2, 1.2, 1.2, 1.6, 1.0, 1.6, 1.6, 1.6, 1.6, 1.6),
+  hS = c(62.4, 60, 60, 60, 62.4, 62.4, 62.4, 62.4, 62.4, 62.4, 62.4),
+  bS = c(6, 7, 7, 7, 8, 8, 6, 6, 6, 9, 6),
+  xC = c(2.8, 2.6, 1.2, 2.6, 2.8, 1.0, 2.8, 2.8, 2.8, 2.8, 1.4),
+  hC = c(66.8, 64, 64, 64, 63.6, 63.6, 66.8, 66.8, 66.8, 66.8, 66.8),
+  bC = c(4, 3, 3, 3, 2, 2, 4, 4, 4, 4, 4),
+  ref = c(0, 0, 0, 0, 0, 0, 1, 2, 0, 1, 0),
+  zero = c(0, 0, 0, 1.5, 0, 0, 0, 0, 2.2, 0, 0)
 )
 
 # ---- 2. The average scores ----------------------------------------------------------------------

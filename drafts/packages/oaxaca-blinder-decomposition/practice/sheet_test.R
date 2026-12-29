@@ -21,8 +21,8 @@ means <- sapply(list(model_1, model_2), function(model) {
 results <- data.table(
   quantity = c("composition", "remaining", "with group 1", "with group 2"),
   # From the lines of the cheat sheet
-  value = c(sum(each), gap - sum(each), sum((one$mean - two$mean) * one$b),
-    sum((one$mean - two$mean) * two$b)),
+  value = c(result[["composition"]], result[["remaining"]], result[["with_1"]],
+    result[["with_2"]]),
   # From the predictions
   expected = c(mean(means[1, ] - means[2, ]),
     means[1, 1] - means[2, 2] - mean(means[1, ] - means[2, ]),

@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "file": "data/poland.csv",
+      "title": "Social Diagnosis, Poland 2015, people aged 20 and over",
+      "source": "S8",
+      "licence": "The report calls the database public, and everybody may download it free of charge. Source: Council for Social Monitoring (2015), Social Diagnosis: integrated database, www.diagnoza.com, copied from the R package Diagnoza on 29 December 2026. A selection of rows and columns.",
+      "retrieved": "2026-12-29",
+      "rows": 21215,
+      "preparation": "Taken from the integrated database of the Social Diagnosis (persons and households) as it stands in the R package Diagnoza (github.com/pbiecek/Diagnoza). Rows: people aged 20 and over with an individual weight in the round of 2015 who answered at least one of the questions on smoking, satisfaction with health, and problems with health. Education is the variable eduk4. Job is the current or last occupation in nine groups. Income is the net income of the household in the last month per equivalent adult, rounded to one zloty. dissatisfied is 1 for the answers rather dissatisfied, dissatisfied and very dissatisfied to the question on the state of one's own health. obese is 1 for a body mass index of 30 or more from stated height and weight. Weights were rounded to two decimals.",
+      "variables": [
+        {
+          "name": "age",
+          "description": "Age in years, 20 and over"
+        },
+        {
+          "name": "sex",
+          "description": "female or male"
+        },
+        {
+          "name": "education",
+          "description": "primary (or lower), vocational (basic vocational or lower secondary school), secondary, tertiary (including post-secondary schools)"
+        },
+        {
+          "name": "job",
+          "description": "Current or last job: managers, professionals, technicians, clerks, service, farmers, craft, operators, elementary. Empty if there was none or it is unknown"
+        },
+        {
+          "name": "income",
+          "description": "Net household income per month and equivalent adult in zloty. Empty if not known"
+        },
+        {
+          "name": "dissatisfied",
+          "description": "1 = dissatisfied with the state of one's health, 0 = satisfied"
+        },
+        {
+          "name": "obese",
+          "description": "1 = body mass index of 30 or more, 0 = below"
+        },
+        {
+          "name": "smokes",
+          "description": "1 = smokes cigarettes, 0 = does not"
+        },
+        {
+          "name": "weight",
+          "description": "Individual weight of the round 2015"
+        }
+      ]
+    }
+  ]
+}

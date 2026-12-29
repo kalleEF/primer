@@ -3,7 +3,7 @@ title: "Absolute and relative inequality in practice"
 output: html_document
 ---
 
-Did the gap in daily smoking between men with low and with high education become smaller in Spain from 2012 to 2023? You will answer with a difference, a ratio and their intervals, and you will see that the two answers are not the same. The practice takes about 40 minutes. A good place for a break is before "Has the gap changed?".
+Did the gap in daily smoking between men with low and with high education become smaller in Spain from 2012 to 2023? You will answer with a difference, a ratio and their intervals, and you will see that the two answers are not the same. The primer on the [slope index](primer:slope-and-relative-index-of-inequality) goes on from here and uses all groups in place of two. The practice takes about 40 minutes. A good place for a break is before "Has the gap changed?".
 
 ## The method in short {#short}
 
@@ -130,7 +130,7 @@ exp(confint(ratio_model)["low", ])
 
 In 2023, daily smoking was 17.6 percentage points more frequent with low than with high education (95 per cent interval 14.6 to 20.5), and 2.11 times as frequent (1.84 to 2.41).
 
-[Both surveys first draw small areas, then dwellings in them.]{.C33} People in the same area resemble each other, and this can make intervals wider. The public file of 2023 does not say who lives in the same area, so this step has to ignore it. For 2012, the areas are known, and they change the limits of the difference by less than a tenth of a point.
+[Both surveys first draw small areas, then dwellings in them.]{.C33} People in the same area resemble each other, and this can make intervals wider. The public file of 2023 does not say who lives in the same area, so this step has to ignore it. For 2012, the author knew the areas and compared both ways: with them, the interval of the difference runs from 13.8 to 20.0 points, and without them as well.
 
 ## Look at it {#plot}
 
@@ -148,11 +148,16 @@ abline(a = 0, b = 1, col = "grey60")
 abline(a = 100 * start$difference, b = 1, lty = 2, lwd = 2)
 abline(a = 0, b = start$ratio, lwd = 2)
 
-# The two years, connected by an arrow
+# An arrow in another colour from 2012 to 2023. It ends a little before the second point.
 end <- gap[year == 2023]
-arrows(100 * start$high, 100 * start$low, 100 * end$high, 100 * end$low, length = 0.1, lwd = 2)
+reach <- 0.88
+arrows(100 * start$high, 100 * start$low,
+  100 * (start$high + reach * (end$high - start$high)),
+  100 * (start$low + reach * (end$low - start$low)), length = 0.1, lwd = 3, col = "firebrick")
+
+# The points and their years, the first on the right and the second on the left
 points(100 * gap$high, 100 * gap$low, pch = 19, cex = 1.3)
-text(100 * gap$high, 100 * gap$low, gap$year, pos = 4)
+text(100 * gap$high, 100 * gap$low, gap$year, pos = c(4, 2))
 legend("bottomright", c("Same difference as 2012", "Same ratio as 2012", "No inequality"),
   lty = c(2, 1, 1), lwd = c(2, 2, 1), col = c("black", "black", "grey60"), bty = "n")
 ```
@@ -179,7 +184,7 @@ exp(coef(change_ratio)[4])
 exp(confint(change_ratio)[4, ])
 ```
 
-The difference has changed by 0.7 points, with an interval from −3.6 to 4.9. The ratio has become 1.19 times as large, with an interval from 0.99 to 1.42. Chance could explain both changes, the second one only just. An honest sentence is therefore: "The absolute gap changed little, the relative gap has probably grown, and chance cannot be excluded for either."
+The difference has changed by 0.7 points, with an interval from −3.6 to 4.9. The ratio has become 1.19 times as large, with an interval from 0.99 to 1.42. An honest sentence is therefore: "The estimate of the absolute gap hardly moved, and the data allow a fall by 4 as well as a rise by 5 points. The relative gap points upwards, by 19 per cent (−1 to 42)."
 
 Chance is one source of doubt, the method another one. [In 2011/12, interviewers visited everybody. In 2023, people could first answer on the internet.]{.C38} If this changes the answers in one group more than in the other, the gap changes without any change in smoking. No interval shows this.
 
@@ -189,16 +194,34 @@ A colleague writes: "The gap in smoking has not changed, because the change of t
 The interval from −3.6 to 4.9 points allows a gap that has become noticeably smaller or larger. The data show no clear change, and this is something else than showing that there was none. The sentence also hides that smoking fell in both groups, and that the ratio points upwards.
 :::
 
+## The same age {#age}
+
+In both years, the men with low education are three years older on average than those with high education. Does this change the comparison? A model with age groups compares men of the same age.
+
+```{r same-age}
+# Four age groups, added to the design. In the model, the coefficient of low now compares men
+# in the same age group.
+design <- update(design, ages = cut(age, c(24, 34, 44, 54, 64)))
+same_age <- svyglm(smokes_daily ~ low * factor(year) + ages * factor(year), design = design)
+
+# The difference in 2012, and its change until 2023, in percentage points
+100 * coef(same_age)[c("low", "low:factor(year)2023")]
+100 * confint(same_age)["low:factor(year)2023", ]
+```
+
+At the same age, the difference is 18.3 points in 2012, and its change until 2023 is 0.0 points (−4.4 to 4.3). Among men, age makes little difference here. In the first task, it does.
+
 ## Tasks {#tasks}
 
-Smoking has another history among women. Calculate both measures for women, and the change of the ratio with its interval.
+Smoking has another history among women. Calculate both measures for women, the change of the ratio with its interval, and the change of the difference at the same age.
 
 ```{r women, exercise=TRUE, eval=FALSE}
 # Women in the two outer groups
 women <- people[sex == "female" & education %in% c("low", "high") & !is.na(smokes_daily)]
 women[, low := as.numeric(education == "low")]
 
-# Shares per year, and both measures
+# Shares per year, side by side. Multiplying by low keeps the women with low education, because
+# low is 0 for the others. Multiplying by 1 - low keeps the others.
 gap_women <- women[, .(
   low = sum(weight * smokes_daily * low) / sum(weight * low),
   high = sum(weight * smokes_daily * (1 - low)) / sum(weight * (1 - low))
@@ -212,6 +235,13 @@ design_women <- svydesign(ids = ~1, strata = ~year, weights = ~weight, data = wo
 model_women <- svyglm(____, design = design_women, family = quasipoisson())
 change_women <- exp(c(coef(model_women)[[4]], confint(model_women)[4, ]))
 change_women
+
+# Change of the difference in points, among women of the same age group
+design_women <- update(design_women, ages = cut(age, c(24, 34, 44, 54, 64)))
+model_age <- svyglm(smokes_daily ~ low * factor(year) + ____, design = design_women)
+same_age_women <- 100 * c(coef(model_age)[["low:factor(year)2023"]],
+  confint(model_age)["low:factor(year)2023", ])
+same_age_women
 ```
 
 An official report counts the people who do not smoke. How does the picture for men change? Use the table `gap` from above, whose columns `low` and `high` hold the shares of daily smokers.
@@ -231,7 +261,7 @@ Now without a template. Use the column `no_exercise` for men and for women: who 
 1. Make a table `exercise` with one row per `sex` and `year` and the columns `difference` (as a share) and `ratio`.
 2. Store the change of the difference among women from 2012 to 2023, with its interval, as three numbers in `change_exercise`: estimate, lower and upper limit.
 
-Ten minutes are normal for this task.
+Then write two sentences for a report before you open the explanation. Ten to fifteen minutes are normal for this task.
 
 ```{r exercise-gap, exercise=TRUE, eval=FALSE}
 # 1. Shares of both groups by sex and year, then both measures
@@ -340,4 +370,4 @@ if (uniqueN(dt$time) == 2) {
 }
 ```
 
-The table with the shares belongs into every report. If one group has fewer than about ten people with the outcome at one point in time, trust neither interval of this comparison, and give the numbers of cases.
+The table with the shares belongs in every report. As a rule of thumb, trust neither interval if one group has fewer than about ten people with the outcome at one point in time, and give the numbers of cases. For rates with cases and person-years, use a Poisson model with the logarithm of the person-years as offset.

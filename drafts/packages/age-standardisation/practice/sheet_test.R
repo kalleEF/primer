@@ -19,12 +19,17 @@ second_se <- 100000 * sqrt(colSums(weight^2 * events / people^2))
 # The lines of the sheet compare all groups with the first one, here the men
 results <- data.table(
   quantity = c("standardised rate of men", "standardised rate of women", "standard error, women",
-    "ratio of women to men", "SMR of the last group with the rates of the first"),
+    "ratio of women to men", "SMR of the last group with the rates of the first",
+    "lower limit of the rate, men"),
   # From the lines of the cheat sheet
-  value = c(rates$rate, rates$se[2], rates$ratio[2], smr),
+  value = c(rates$rate, rates$se[2], rates$ratio[2], o / e, rates$lower[1]),
   # From the second calculation
   expected = c(second[["men"]], second[["women"]], second_se[["women"]],
     second[["women"]] / second[["men"]],
-    sum(events[, "women"]) / sum(people[, "women"] * events[, "men"] / people[, "men"]))
+    sum(events[, "women"]) / sum(people[, "women"] * events[, "men"] / people[, "men"]),
+
+    # Dobson: exact limit of the number of deaths, moved to the scale of the rate
+    second[["men"]] + second_se[["men"]] / sqrt(sum(events[, "men"])) *
+      (poisson.test(sum(events[, "men"]))$conf.int[1] - sum(events[, "men"])))
 )
 results

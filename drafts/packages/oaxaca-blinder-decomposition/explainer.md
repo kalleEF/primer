@@ -14,7 +14,9 @@ Only in part. The incomes differ by 1,200 euros. Along the line of the single pa
 
 Health differs on average between apprentices and pupils, between people with and without work, between single parents and couples. A natural next question is what else differs between them. Usually, the answer is a long list, and many entries are quantities: income, age, hours of work. The method of Kitagawa needs a table with one row for each kind of person. With ten characteristics, this table would have thousands of rows, most of them without anybody in them. Regression solves the problem. It says in a few numbers how the outcome goes along with each characteristic.
 
-France offers an example. [In 2017, about 46 per cent of the apprentices smoked every day at the age of 17, but only 22 per cent of the pupils at high schools.]{C1} Apprentices have more money, more of their parents smoke, and more of them are boys. [Depending on the year and the characteristics, 29 to 51 per cent of the gap went along with such differences.]{C2} The rest remained between young people who were alike in all of them.
+Sandra Chyderiotis and colleagues (2020) did this for young people in France. [In 2017, about 46 per cent of the apprentices smoked every day at the age of 17, but only 22 per cent of the pupils at high schools.]{C1} What goes along with this gap? [Cannabis came first, with 13 to 17 per cent of the gap, followed by the money that the young people receive, by alcohol and by parents who smoke. All measured characteristics together made up 29 to 51 per cent, depending on the year and the model. Without cannabis and alcohol, it was 18 to 35 per cent.]{C2} The rest remained between young people who were alike in all measured characteristics.
+
+These last numbers show a theme of this primer. The result depends on the list of characteristics, and some of them, like cannabis, may simply be companions of the outcome.
 
 [Two economists, Ronald Oaxaca and Alan Blinder, made this analysis popular in 1973. It is often used to ask why one group earns more than another.]{C3} Today, it is common in research on health inequalities as well.
 
@@ -32,13 +34,17 @@ A regression line runs through the means of its data. So the point with the aver
 
 ![Two rising lines. The horizontal axis is the monthly income in 1,000 euros, the vertical one the score of mental health. The steeper line of the single parents runs through the point 1.6 and 60, the higher line of the couples through 2.8 and 70. A dashed line in the middle rises by 6.0 points between the two incomes: the composition part. At the average income of 2.2, the two lines are 4.0 points apart: the remaining part.](figures/lines.svg)
 
-The way from the single parents to the couples has two pieces again. The first one leads **along the lines**, from the lower to the higher income. This is the composition part. The second one leads **from one line to the other**, at the same income. This is the remaining part.
+The dashed line is the average of both lines. Follow it from 1,600 to 2,800 euros, and it rises by 6.0 points.
+
+The way from the single parents to the couples has two pieces again. The first one leads **along the lines**, from the lower to the higher income. This is the composition part, measured on the dashed line. The second one leads **from one line to the other**, at the same income. This is the remaining part.
 
 ## The calculation {#steps}
 
 :::skip
 Skip this section if you can calculate both parts from the means and the coefficients of two regressions.
 :::
+
+The calculation needs the means of both groups and the two lines. We take couples minus single parents, because more points mean better health: this way round, the gap is a positive number. For an outcome such as illness, the group that is worse off usually comes first.
 
 | | Single parents | Couples | Difference | Average |
 | :-- | --: | --: | --: | --: |
@@ -87,7 +93,7 @@ The contribution of income has fallen from 6.0 to 4.8. Why? Parents with more mo
 
 Contributions can also be negative. If single parents were younger, and younger parents had higher scores, age would make the gap smaller than it could be. Equal ages would then widen it.
 
-[With groups as the only characteristics and an outcome of yes or no, the method gives exactly Kitagawa's result.]{C4}
+[With groups as the only characteristics, an outcome of yes or no and average coefficients, the method gives exactly Kitagawa's result.]{C4}
 
 ## Rows that nobody should read {#rows}
 
@@ -99,10 +105,16 @@ Software prints a row for each variable in the remaining part as well. It is tem
 
 The remaining part of 4.0 points consists of the different levels at income zero, +8.4, and of the different slopes, −2 × 2.2 = −4.4. Now count the income from 1,000 euros on. Then, 0 stands for 1,000 euros, and all means are 1 lower. The levels at this new zero are 56.4 and 62.8, a difference of +6.4. The row of the slopes becomes −2 × 1.2 = −2.4. The sum is 4.0 as before, but both rows have changed, although nothing happened to the parents.
 
-[For the remaining part, single rows depend on where a variable has its zero.]{C7} Income and age have a zero, a score from 11 to 55 has none. [For a variable with several categories, the rows also depend on the category that is left out.]{C8}
+[For the remaining part, single rows depend on where a variable has its zero. Ben Jann (2008) therefore allows readings only for variables with a natural zero.]{C7} Income has one, and yet somebody may count from another point. A score of social support from 11 to 55 has none at all. This primer goes the safe way and reads the remaining part as a whole. [For a variable with several categories, the rows also depend on the category that is left out.]{C8}
 
 :::pitfall Which rows can be read?
 In the composition part, read the contribution of each variable. For a variable with several categories, add up its rows first. [Their sum does not depend on the category that is left out.]{C8} In the remaining part, read only the total.
+:::
+
+:::check
+Now count the income from 2,000 euros on. What do both rows of the remaining part become, and their sum?
++++
+At 2,000 euros, the lines stand at 62.4 and 66.8 points, so the row of the levels is +4.4. The average income is 0.2 thousand euros above the new zero, so the row of the slopes is −2 × 0.2 = −0.4. The sum is 4.0 again. With this zero, income seems to have nothing to do with the remaining part.
 :::
 
 ## Which coefficients? {#coefficients}
@@ -110,6 +122,8 @@ In the composition part, read the contribution of each variable. For a variable 
 :::skip
 Skip this section if you can say which question belongs to the coefficients of either group, to their average and to a pooled regression.
 :::
+
+The question at the beginning had two answers, 7.2 and 4.8 points. Each of them belongs to a question of its own.
 
 | Coefficient of income | Composition | Remaining | The question behind it |
 | :-- | --: | --: | :-- |
@@ -127,12 +141,26 @@ The choice can change the message. [In a handbook of the World Bank, the composi
 Skip this section if you can name two reasons why a composition part of 60 per cent is no effect of the characteristics.
 :::
 
-- **The composition part describes.** 6 of the 10 points go along with the different incomes. [Nothing in the method takes care of confounding. Reading the part as the effect of equal incomes needs the assumptions of a causal analysis.]{C11} Illness, for example, can lower the score and the income.
+The calculation is finished. What may a report say about it?
+
+- **The composition part describes.** 6 of the 10 points go along with the different incomes. [Nothing in the method takes care of confounding. Reading the part as the effect of equal incomes needs the assumptions of a causal analysis.]{C11} The primer on [causal questions](primer:causal-questions-in-social-epidemiology) shows them. Illness, for example, can lower the score and the income.
 - **Some characteristics are consequences.** Single parents have less money partly because they are alone with their children. Their income is then a way in which the gap arises. A large composition part says nothing about whether the gap is fair.
 - **The remaining part has no name.** [It is often called discrimination. It also contains every characteristic that is missing in the model.]{C12} With another list of variables, it changes.
-- **The model matters.** Both parts rest on straight lines. If one group has no people with a high income, its line is a guess there.
+- **The model is part of the result.** Both parts rest on straight lines. If one group has no people with a high income, its line is a guess there. For an outcome of yes or no, a line can even leave the range from 0 to 100 per cent, above all if the outcome is rare or very frequent. [For such outcomes, there are versions with logistic regression.]{C13} The idea stays the same, and all points of this list hold for them too.
 
-[For outcomes of yes or no, there are versions with logistic regression.]{C13} The idea stays the same, and all four points above hold for them too.
+:::check
+A press text on the two kinds of families says: "60 per cent of the mental health problems of single parents are explained by low income. With a benefit that closes the income gap, they would be gone." Find three mistakes.
++++
+First, the 60 per cent belong to the gap of 10 points, and not to all problems of single parents. Second, "explained by" sounds like a cause, but the part only goes along with the income. Illness can also lower the income. Third, the forecast assumes that new money would act like the money that people have today, and even then 4 points would remain with average coefficients.
+:::
+
+## How sure are the parts? {#uncertainty}
+
+:::skip
+Skip this section if you know what is uncertain in both parts, and how a bootstrap gives an interval.
+:::
+
+With data from a sample, the means and the coefficients are both uncertain, and both parts inherit this. Coefficients vary more than means, above all in a small group. So a part can look large and still have an interval that reaches from almost nothing to half of the gap. The usual way is the bootstrap: draw new samples of people from both groups, fit both regressions again, and take the middle 95 per cent of the results. The practice does this for both parts and for single contributions. In a paper, each of these numbers needs its interval.
 
 ## In short {#summary}
 

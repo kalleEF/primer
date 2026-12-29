@@ -1,0 +1,963 @@
+{
+  "reviewers": [
+    {
+      "id": "learner",
+      "independent": true,
+      "completed": "2026-12-29",
+      "content": "e36f4575e60165c66130c0eb0c629dfacf13189717ef1b20cd48bb50196f91a9",
+      "approach": "I took the role of the learner: Kitagawa decomposition and linear regression with several variables known, decompositions of means met in articles but never calculated. I read package.json, then the explainer (about 1,810 words, 9 sections, 2 check questions answered before opening them) and recalculated every number in it, and looked at the figure at full size and at phone width. I played the toy example in a browser without a network: the introduction, 3 predictions with their results, and the 3 challenges, and ran toy.R. I worked through the real-world example with its 2 check questions and added up the contributions in its table. I answered the 16 quiz questions in quiz.md before opening the key; all 12 answers with a fixed solution agree with it, and my 4 texts contain what the key asks for. I ran the 6 guided steps of the practice from top to bottom, solved the 3 tasks before I looked at solutions.R and tasks.json (all 5 checks passed), repeated the last task with each of the three categories of work left out, and ran the script for own data as delivered and in 4 variations. I read the cheat sheet as if three months had passed, and the briefing in tutor.md. I estimated the time of each part from 150 words a minute plus thinking, calculating and running code.",
+      "verdict": "The package explains a difficult method with one clear picture, and its best section shows with six numbers why rows of the remaining part should not be read. The last task of the practice then breaks this rule: it asks for the largest single row and reads two categories of work one by one, although the explainer, Q14 and the first task teach to add up the categories first. With another category left out, the row for unemployment even changes its sign, so the learner ends with two contradicting lessons on goal G2. Second, the practice calculates no interval in its steps and tasks, which the learner has asked for in every package; only the script for own data does. For the reviewer of the facts: in the practice, the sentence on the zero point is linked to C8 (left-out category), while C7 holds the statement.",
+      "approved": false
+    },
+    {
+      "id": "teaching",
+      "independent": true,
+      "completed": "2026-12-29",
+      "content": "e36f4575e60165c66130c0eb0c629dfacf13189717ef1b20cd48bb50196f91a9",
+      "approach": "Read all files of the package, the quiz with and without key, and place.md; there are no neighbouring cheat sheets. Mapped 4 goals to sections, checks, experiments, questions and tasks. Checked 16 questions with 32 options, 22 hints, 17 numeric slips and 4 rubrics, and 3 tasks with 5 checks and 10 slips. Recalculated every number in explainer, case, quiz, toy example and tutor briefing. Ran the guided steps, all solutions, toy.R, the lines of the cheat sheet and the script for own data in three variants in a copy, and repeated the decomposition of women and men with each category of work left out. Played the toy example from the local file in a browser without network at 375 pixels: 3 experiments and 3 challenges. Looked at all pictures in results/ and at the figure.",
+      "verdict": "The explainer is among the clearest introductions to this method that I know: the picture with a quantity, the rows that change with the zero point, and the question behind each coefficient. The package is not ready, because its last and most independent task asks for the largest row and reads single categories, which every other part forbids; the direction of one of these rows depends on the coding. The practice also lacks the interval that the learner has asked for, the plot relies on colour alone, and the sheet leaves out the choice of the coefficients. For the reviewer of the method: the link of the sentence on the zero point goes to the claim on categories (C8 in place of C7).",
+      "approved": false
+    },
+    {
+      "id": "method",
+      "independent": true,
+      "completed": "2026-12-29",
+      "content": "e36f4575e60165c66130c0eb0c629dfacf13189717ef1b20cd48bb50196f91a9",
+      "approach": "I solved the quiz before opening the key, compared all 21 statements with sources/ (12 with full articles, 9 with the author's notes only: C3, C5 to C10, C14 and C16), read all texts, and recalculated about 140 numbers with my own Python code, including both regressions and every row of the decompositions from the Spanish data. In a copy I ran toy.R, all worked steps with the three solutions, the own-data step alone, second_route.R and sheet_test.R with the lines of the sheet, compared 70 toy values in JavaScript and R, tried the sheet on nine tables, and calculated the missing intervals with a bootstrap of my own. Two web searches showed titles only: no correction to S7, and pages of the two articles of 1973. I opened no web page and have seen no report or notes of another role.",
+      "verdict": "The method is explained correctly and with unusual care for what the parts do not show; the figures, the toy and the lines of the cheat sheet are right. It cannot be released yet for two reasons: the opening gives a wrong picture of the French study, whose largest contributions it does not name, and the practice reports all results without an interval. The other findings are small, but tasks.json should be calculated again from the present data file.",
+      "approved": false
+    }
+  ],
+  "ratings": [
+    {
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The picture from the Kitagawa primer returns with one change, a quantity on the axis, and the table below it gives every number that the text uses. All of them are right when recalculated (6.0 and 4.0; 63.6 and 67.6; 6.8 and 3.2; +6.4 and −2.4). \"Rows that nobody should read\" proves its point with six numbers. Weaker places are the dashed line of the figure, which no visible text explains, the direction of the gap, which is never stated, and \"a score from 11 to 55\", which comes without a context."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "Map and bars show the same parts, the table explains each quantity in a few words, and the three texts agree with the values (2.8; 5.4 and −1.4; 54.4 and 61.6). The sliders give the income without a unit (\"Income, single: 1.6\", \"Count from: 0.0\") while the texts speak of 1,600 and 1,500 euros, and one field is called only \"Couples\". I could work out both from the axis and the neighbouring field."
+    },
+    {
+      "artifact": "case",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The questionnaire, the people and the version of the method are explained in three sentences, and the table of the contributions adds up (−3.3 + 5.4 + 5.5 + 1.7 = 9.3; 9.3 + 5.1 = 14.4). The answer on the minus sign of education is the clearest explanation of a negative contribution that I have read, because it names both facts behind the sign. No sentence needed a second reading."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The prompts can be understood without the other parts, units and directions are given (shift minus office workers, A minus B), and each question has one defensible answer. The key is right in every number, and the feedback names the slip behind it, for example which group's coefficient leads to 3.6 or 2.4 in Q1. In the explanation of Q12, \"belongs into the model\" should be \"belongs in the model\"."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "clarity",
+      "rating": 2,
+      "reason": "Up to the tasks, the practice is clear: the data are described column by column, and the texts agree with the output (2.33 and 1.10; 0.36, 0.87 and 30 per cent; −0.71 to −0.55; 0.51 and 0.22). The last task asks \"Which row of the composition part is the largest, and what does it say?\", and the explanation reads \"workother\" with +0.19 and unemployment with −0.04. The explainer has told me to add up the rows of a variable with several categories, which gives +0.15 for work. I did not know which of the two answers counts."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The page says what I need, gives the formula with the meaning of the chosen coefficient, and the R lines ran on the practice data without a change. The typical mistakes are the right ones, above all the rows of the remaining part and single categories. For the interval, there is only the comment \"repeat with new samples of people from both groups, 500 times\", so I would have to write these lines myself."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The step from shares to means is small, because the picture stays, and the text names what is new each time. One idea follows the other: two parts, several variables, rows, coefficients, meaning. The general formula stands in a box that can be left out. The skip notes ask for abilities that I can test. The text does not mention that all parts are estimates with an uncertainty, although the scope lists intervals."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "Each experiment changes one thing, the income, the zero point or the slopes, and the bars show at once what follows. With one choice, three sliders and four fields, there is much to operate, but the predictions need one button, and the challenges lead to the controls one after the other. The first challenge, a zero that makes a row disappear, is demanding and has a helpful hint."
+    },
+    {
+      "artifact": "case",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The example uses a version for outcomes of yes or no, but the text keeps to what I know: a gap, contributions, a remaining part. The first question asks for the reading of a sign, the second for two mistakes in a newspaper, and both can be answered with the explainer in mind. The limits build on the section about the meaning and add nothing that would need more knowledge."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The questions go from one variable (Q1) to two regressions given as formulas (Q2), a sign (Q4), the choice of coefficients (Q7, Q8) and the critique of conclusions (Q9, Q10, Q16). Each goal has at least three questions. Q14 is the hardest, because it needs both rules on rows at once, and it can be solved with the explainer."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The steps go from one line per group to five variables, the zero point and other coefficients, and the tasks take the help away. The two functions with model.matrix() and merge() are the hardest code of the package, but the comments say what each part returns. The grammar section leaves out .SD, although its skip note names it and the first step uses it. The tasks have a good range, from two blanks to no template."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The first question, whether the gap would close with the same income, made me calculate before I knew the method, and the two answers of 7.2 and 4.8 points carry the tension to the section on the coefficients. After the first page I know what the field asks, why a table of groups falls short, and that I will learn to read published tables. After \"The calculation\", no question is put to me in four sections. The French example names no authors."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "Experiment 3 is the best one: a remaining part of zero, and yet two groups that differ by 7 points at a low income. Experiments 1 and 2 use the families and the numbers of the explainer, where the answers stand already, so there is little to predict for somebody who comes from there. The challenges are worth the time, because they turn the rules round."
+    },
+    {
+      "artifact": "case",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "Whether unemployment is about money, contacts or something else is a question that I want to have answered, and the table gives a first idea. I had to find two mistakes in a sentence that I have read in similar form in newspapers. The remark that the composition part was 92 per cent for one group and 42 for another keeps me from generalising."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The contexts are varied and near to research: blood pressure of shift workers, wages, tenants, migrants in hospitals. Q5 with two colleagues who are both right and Q9 with the letter to a newspaper ask for more than a calculation. The wrong options are conclusions that authors do draw, such as a discrimination of 9 per cent in Q11."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The question on unemployment and distress in the Spanish crisis carries through all steps, and the test with another zero lets me catch the software myself. The tasks add something new each time, above all the exchange of the means in the second one. For my own papers, I miss an interval before the last script, because no journal would take the parts without one."
+    },
+    {
+      "artifact": "package",
+      "criterion": "pace",
+      "rating": 3,
+      "reason": "My times against the stated ones: explainer 25 to 21, toy 17 to 18, example 10 to 10, quiz 30 to 24, practice 46 to 40 minutes. All stay within a third. The quiz takes longest in relation to its time, because four answers are written. The first four parts take about 82 minutes. Each section serves one of the goals, and the package ends when they are reached."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "The first check sets the problem at once: 7.2 or 4.8 points, and how to choose. France shows why a table of groups is not enough, the known picture gets a quantity as its axis, and a table with every step precedes the formula. #rows is a small masterpiece: the same data, another zero, other rows. Weaker: #steps and #coefficients begin with a bare table and #meaning with a list, so the learner does not hear why they come now, and after #steps no section has a check."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "The experiments go from the distance of the lines at one income over the zero point to crossing lines with a remaining part of zero, which corrects a wrong belief that most texts leave alone. The challenges need the idea and not luck. I solved all three. Experiment 1 asks for 2.8 points, a number that the table in explainer #coefficients has already shown."
+    },
+    {
+      "artifact": "case",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "A published table with sums of related variables is a good first contact with real results. The two checks train exactly what a reader needs, a minus sign and a wrong headline, and they come after the numbers and before the limits. There is no calculation, and the section 'Read it like a reviewer' does not ask the question that #coefficients has prepared: did the pooled regression contain the group?"
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Q1 and Q2 ask for both parts from means and coefficients, Q3 for the reason why it works, Q4 to Q6 for rows, Q7 to Q9 for coefficients, Q10 to Q12 for judgement. Q2 in particular needs the whole chain, from two equations to the rest. The refresh questions come back to each goal with less text. Hints lead to the first step and stop there."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Means and two lines first, then both parts, then two tests of what can be trusted. The tasks fade from three blanks over one to none. Two obstacles: the central calculation sits inside two functions, so the learner never sees one variable worked out in plain lines, and the first step uses lapply(.SD, …, .SDcols = …), which the skip note names but the section does not explain."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Recalls the picture of two rates and says what is new. The change of a contribution from 6.0 to 4.8 is shown with numbers and explained in one sentence. The table of coefficients pairs each choice with the question behind it, the best way to teach this choice. The pitfall says plainly which rows can be read. #meaning gives four warnings without letting the learner use one."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Two drawings side by side, lines and bars, and predictions with tempting wrong options ('None, because the incomes are equal'). Explanations name the consequence for a report. In experiments 1 and 3, both average incomes are moved to one place, so the drawing shows a composition part of 0.0, and the table with two columns helps to compare."
+    },
+    {
+      "artifact": "case",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "The minus sign for education is the best case for a contribution against the gap, and the answer explains it from two facts. The newspaper sentence contains two different mistakes, about the base and about the cause. The section on limits applies three of the four warnings of the explainer to this study, for example that a lost job lowers the income; the straight lines of the model are left out."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "New settings throughout (lung volume, sleep, tenants, wages, migrants), and slips that name the coefficient that was taken by mistake. The feedback on Q4 and Q15 corrects a way of thinking, not only a result. Q5 presents two colleagues with different rows, which is how the problem appears in real work."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "The test with another zero is a strong demonstration: the learner sees one row shrink and the sum stay. The question on both coefficients asks for the meaning of 0.51 and 0.22. The task on categories repeats the lesson with new rows. It is a pity that the last task then invites the very reading that the others have ruled out (see coherence)."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "One pair of groups carries all sections, and all numbers agree (50.4 and 58.8, 6.0 and 4.0, 4.8 and 2.0, +8.4 and −4.4, +6.4 and −2.4). Terms follow place.md. One thing differs without a word: the gap is couples minus single parents, best off minus worst off, while the course takes worst off minus best off, as the case and the practice do."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "The start is the example of the explainer, and all ten cases agree with my recalculation and with toy.R. In the experiments, the legend marks the earlier state with an open and the new state with a filled square, but in the drawing an open dot means single parents and a filled one couples. In experiment 1, the open dot therefore looks like '1,600 euros' although it stands at 2,800."
+    },
+    {
+      "artifact": "case",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "The four groups of contributions add up to 9.3, and 9.3 and 5.1 to the gap of 14.4 points; 65 per cent is right. The words composition part and remaining part are used for what the article calls otherwise, and the label 'unexplained' is discussed in the last point. The case follows the rule to read sums of related rows."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "All results are right when recalculated (3.0, 2.0, 3.6, 2.4), also the check at x = 4 in Q2. Terms and signs agree with the explainer. Q11 speaks of '9 per cent of a gap of 20 per cent' where the course would say 9 of 20 points; read literally, this would be 1.8. The options make clear what is meant."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "coherence",
+      "rating": 2,
+      "reason": "Text and output agree in all numbers, but the last task contradicts the package. Explainer #rows, the sheet, Q14 and the task category say that the rows of single categories must be added up, because they depend on the category that is left out. The task women asks for the largest row and reads workother (+0.19) and unemployment (−0.04) alone. With another category left out, the second one becomes +0.01. The sentence on the zero point also links to the claim about categories."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "rating": 2,
+      "reason": "Formula, reading, mistakes and the method for groups agree with the parts, and the lines run. Missing or unclear are three things that a returning reader needs: which question belongs to the coefficients of A, of B and to their average, the core of G3; lines for the interval, for which only a comment stands there although the model text promises a bootstrap; and when to take logistic regression ('Many outcomes of yes or no' cannot be understood)."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "The alternative text of lines.svg gives both points, both parts and where they are measured, and the lines carry their names in the figure. Sentences are short. The formula for the remaining part is long, but the text before it says the same in words, and it is marked as general. 'Ways to work' would be 'commute'."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "rating": 2,
+      "reason": "The introduction identifies the parts by colour: 'The blue bar' and 'The dark bar'. In the dark theme the remaining part is white, so the second sentence is wrong there, and the blue bar is the darker one. The bars on the right have names, but the drawing with the lines has only a colour legend. Keyboard, fields, descriptions with values and the width of 375 pixels are fine."
+    },
+    {
+      "artifact": "case",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "Two short tables, contributions with signs and units, and the questionnaire GHQ-12 is explained in half a sentence. Groups are named neutrally, and the answer on education takes care not to blame anybody. The words 'have work or were looking for it' define the group precisely."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "Short settings, units in every question, no picture needed. Groups are named by their situation. The right options in Q4, Q6, Q11 and Q15 have more than 110 characters and are hard to take in on a phone. 'Migrants and other people' in Q16 is acceptable, 'people born abroad' would be more precise."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "rating": 2,
+      "reason": "The plot has a good alternative text, but the two lines and the two points differ by colour alone (red and blue, same type and width), and the names stand only in a legend that uses the same colours. On a black-and-white print or for people who see red and blue alike, the groups cannot be told apart."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "rating": 3,
+      "reason": "Each question has one defensible answer, the seventeen slips are all right, and the rubrics of the four free questions can be applied. Q2 and Q5 test real understanding. The right option is the longest one in six of eight choice questions, clearly so in Q4, Q11, Q12 and Q15, and the prompt of Q9 uses the causal wording ('income matters most') that its own model answer should avoid."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "assessment",
+      "rating": 2,
+      "reason": "The checks work, and the slips name whose means or coefficients were taken. But the only task without a template asks which row 'is the largest' and what it says, and by the rules of the package this has no defensible answer. Its label G4 (judge a published result) does not fit two sums, no task is assigned to G1, and the last hints hand out the finished code."
+    },
+    {
+      "artifact": "package",
+      "criterion": "alignment",
+      "rating": 2,
+      "reason": "The goals are taught and tested, but wishes of the learner are not met. The practice contains no step for an interval: it appears only in the script for own data, without an explanation, although the learner wants to calculate the estimate and its interval. 'Income matters more' stands in two answers of the practice and in Q9, in a section in which nothing should sound like a cause. The scripts are built on functions where the learner wanted flat ones."
+    },
+    {
+      "artifact": "package",
+      "criterion": "focus",
+      "rating": 3,
+      "reason": "Seven topics for four goals, and the exclusions (logistic details, other points than the mean, effects) are named with a reason. 73 minutes without the practice are near the target, and nothing is there for decoration. The zero point is treated three times (explainer, toy example, practice), each time with a purpose."
+    },
+    {
+      "artifact": "package",
+      "criterion": "transfer",
+      "rating": 3,
+      "reason": "The table of questions behind the coefficients, a sentence for a report, a model text and a script with intervals bring the method to the learner's own data. I ran the script as delivered, with other variables and without weights, and with a wrong group; it works and stops clearly. Advice on when to take the linear and when a logistic version is missing."
+    },
+    {
+      "artifact": "package",
+      "criterion": "self_regulation",
+      "rating": 3,
+      "reason": "Skip notes name a concrete ability, for example two reasons why 60 per cent is no effect. Each experiment asks for a prediction, the practice asks what one sees before it calculates, and the questions point to sections. In the explainer, the learner gets no signal after #steps whether rows, coefficients and meaning have been understood."
+    },
+    {
+      "artifact": "package",
+      "criterion": "tutoring",
+      "rating": 3,
+      "reason": "Seven misunderstandings, each with a question or a number that resolves it, other pictures (a trip in two stages, a bill), solutions of the challenges and object names with values. I recalculated all numbers. The note on the task women repeats the reading of single categories and has to change with the task. A note on intervals is missing here as well."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "rating": 3,
+      "reason": "The calculation, the picture, the formula in the box and the table of coefficients are right; I checked that the box adds up to the gap for any reference. The sentence that groups and a yes/no outcome give 'exactly Kitagawa's result' lacks the condition of average coefficients, right before a section that offers three choices."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "The model gives the 70 values of reference.json (largest gap about 1e-14). I recalculated the experiments (67.2 and 2.8; 5.4 and -1.4; 54.4 and 61.6 at 1,000 euros) and the three challenges (10.8 against 4.8; 4.4, -1.0 and +5.4). The texts say what the figure shows."
+    },
+    {
+      "artifact": "case",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "All values of Table 4 are copied correctly, the four sums are right (-3.3, 5.4, 5.5, 1.7), and 9.3 of 14.4 are 65 per cent. The minus sign of education is read correctly from the arithmetic, and the reading of the 'log odds' as shares is the only sensible one."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "rating": 3,
+      "reason": "I solved quiz.md before opening the key and agree with all 16 answers (3.0; 2.0; 3.6; 2.4), and the slips lead back to the named mistakes. The stem of Q11 uses 'per cent' for points of a gap, so that its numbers contradict the feedback if they are read literally."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "correctness",
+      "rating": 3,
+      "reason": "The numbers in the text agree with my calculation (0.36 of 1.23, 30 per cent; -0.71 to -0.55; 0.51 and 0.22). Three expected values in tasks.json do not come from the present data file, although they lie inside the tolerance."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "The formula is right, and the lines agree with the predictions in sheet_test.R and with my calculation (0.349 and 0.881; 0.472 and 0.225). The sentences on the omitted category and on the pooled regression say what S1 says."
+    },
+    {
+      "artifact": "package",
+      "criterion": "correctness",
+      "rating": 3,
+      "reason": "Goals, prerequisites and open points are right, and the numbers in tutor.md agree with the practice (2.63 to 2.22; 1.82; +0.19 and -0.04). One explanation for the tutor is wrong in general: the exchanged mean need not lie between the two real means."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "rating": 2,
+      "reason": "C3 to C13 hold in the sources or notes. But the real example of the opening credits 'such differences' as money, parents who smoke and sex with 29 to 51 per cent of the gap, although cannabis and alcohol use are among the largest contributions in the study. The exception of S1 for variables with a natural zero is missing."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "The introduction says that the numbers are invented, and the texts claim nothing about real parents. The remark on the interaction in the comment of challenge 2 agrees with S1, p. 454."
+    },
+    {
+      "artifact": "case",
+      "criterion": "evidence",
+      "rating": 3,
+      "reason": "Every number stands in S7. The case does not tell the learner that the article heads these columns with 'Log odds', nor that its authors read the minus sign of education in the opposite way. Both would puzzle a learner who opens the article."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "The invented cases need no source. The answers on zero points, categories, pooled regressions, confounding and discrimination follow from C7 to C9, C11 and C12, which I found in the sources or notes."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "evidence",
+      "rating": 3,
+      "reason": "Survey, scores and coding agree with the notes on S8 and S9 and with S7. The sentence on the zero of a variable is linked to C8, which is about omitted categories; C7 would be right."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "Both parts, the sum over the variables, the rows that should not be read, the pooled regression, the version with logistic regression and the warning on effects are linked to C5 to C9, C11 and C13, and each of them holds."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "rating": 2,
+      "reason": "Choice of coefficients, consequences among the characteristics, missing variables and straight lines are treated very well. But the explainer never says that both parts are estimates with an interval, and it takes the gap as better-off minus worse-off group without a word, against the convention of the section."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The figure shows at which income the remaining part is measured, the unit and the direction stand in the table, and the crossing lines show how a zero can mislead. The invented groups are described by their lines, so chance plays no role."
+    },
+    {
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "rating": 2,
+      "reason": "The two directions between work and health, half of the people not answering and missing variables are discussed. But the article marks which contributions are statistically significant, and the case neither shows this nor says that it is missing; it ranks contributions of 1.5 and 3.6 points side by side."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The questions ask for units, direction, choice of coefficients before the results (Q9), assumptions of a causal reading (Q10) and variables that are consequences of the outcome (Q12)."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "rating": 2,
+      "reason": "Missing incomes, zero points, omitted categories and other coefficients are handled well. But neither the guided part nor a task contains an interval; it appears only in the output of the finished own-data script, without a word on how to read it."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "rating": 4,
+      "reason": "toy.R is flat, names units and choices, and checks that level and slope add up to the remaining part. The JavaScript model repeats the same steps with comments. No other files or addresses."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "rating": 3,
+      "reason": "All steps run in order in an empty session, the two small functions are commented, and the own-data step runs alone and gives intervals. second_route.R confirms the solutions, but not all expected values of tasks.json to the digits that are given there."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "rating": 3,
+      "reason": "On nine tables, the lines gave the right result, stopped with an error, or printed NA where a category is missing in one group. Comments say how the table has to look. The interval is only a comment."
+    },
+    {
+      "artifact": "package",
+      "criterion": "depth",
+      "rating": 3,
+      "reason": "The two lines show why the choice of coefficients matters, moving the zero shows with numbers why rows of the remaining part mean little, and crossing lines show the limit of one number. Kitagawa, logistic versions and causal methods are named as neighbours."
+    },
+    {
+      "artifact": "package",
+      "criterion": "responsibility",
+      "rating": 3,
+      "reason": "The terms of the Spanish ministry allow reuse with the source, data.json names it, rows hold no direct identifiers, and discrimination and causes are treated with care. A few sentences on income sound like an effect, see the finding."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "serious",
+      "finding": "Last task: \"Which row of the composition part is the largest, and what does it say?\" The explanation answers with \"workother with +0.19\" and adds \"Unemployment works in the other direction with −0.04\". Work has three categories. The explainer (box \"Which rows can be read?\") says to add up the rows of such a variable first, the first task of this practice shows why, and Q14 calls a single category in the composition part unreadable. By this rule, the answer is work with +0.15. The single rows depend on the category that is left out: with \"other\" left out, unemployment stands at +0.015 in place of −0.039, so the sentence on its direction turns round, while the sum stays at 0.149. The learner has two answers for one question and unlearns the rule of goal G2. Solution: ask for the variable with the largest contribution, answer with +0.15 for work, and describe the shares behind it (21 against 6 per cent neither in work nor looking for it, 18 against 22 per cent unemployed) without reading single rows.",
+      "resolution": "Corrected in the task, its explanation and the briefing: the rows of work are added up (+0.15), and the explanation says why the single rows must not be read.",
+      "settled": false
+    },
+    {
+      "id": "F2",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "The six steps and three tasks calculate no interval. The learner has asked that every practice gives the estimate and its interval, and the scope of this package lists \"Intervals from a bootstrap\". Only the script for own data draws new samples, as a finished block at the end, and no text explains it. A result such as 0.36 of 1.23 points cannot go into a paper in this form. Solution: a step after \"Both parts with several variables\" that repeats split_gap() with new samples of both groups (the script gives 0.26 to 0.49 for the composition part), and one interval among the checks of the tasks.",
+      "resolution": "New step \"How sure are the parts?\" with 200 new samples for both sums and for income, explained in words. The last task asks for the interval of the composition part, with two checks.",
+      "settled": false
+    },
+    {
+      "id": "F3",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "No sentence of the explainer says that both parts are estimates from a sample and need an interval, although the scope names it. Somebody who takes only the explainer and the quiz does not meet the point at all. The sentence for a report under \"In short\" gives 6 and 4 points without any hint. Solution: two sentences before \"In short\", with a pointer to the bootstrap.",
+      "resolution": "New section \"How sure are the parts?\" in the explainer: what is uncertain, why coefficients vary more, and what the bootstrap does, with a pointer to the practice.",
+      "settled": false
+    },
+    {
+      "id": "F4",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"The same picture, with a quantity\": the figure contains a dashed line, and only the description for screen readers says that it lies in the middle and that the composition part is its rise. The visible text says that the way leads \"along the lines\", but the bar of 6.0 lies on neither of the two coloured lines. The first tab of the toy example uses \"the dashed line\" as well without saying what it is. Solution: \"The dashed line is the average of both lines. The composition part is its rise between the two incomes.\"",
+      "resolution": "Two sentences below the figure explain the dashed line, and the introduction of the toy example says the same.",
+      "settled": false
+    },
+    {
+      "id": "F5",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "The direction of the gap is never stated. The table under \"The calculation\" gives couples minus single parents, so the better-off group comes first. The practice and the real-world example take unemployed minus employed, the worse-off group first, as the Kitagawa primer and the shared conventions do. One notices it only at \"Income works against the couples, −4.4 points\", when one has to find out for whom the minus counts. Solution: say above the table \"We take couples minus single parents, because more points mean better health\", and remind the reader in the practice that the order is the other one.",
+      "resolution": "The section on the calculation says why couples come first (more points mean better health), and the practice reminds the reader that the order is the other one there.",
+      "settled": false
+    },
+    {
+      "id": "F6",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"Rows that nobody should read\": \"Income and age have a zero, a score from 11 to 55 has none.\" No such score has been mentioned; I learnt in the practice that it is one of social support. The sentence also sounds as if the rows of income and age could be read after all, because they have a zero, while the example just before has moved the zero of the income. Solution: \"Even for income, one may count from another point, and a score of social support from 11 to 55 has no zero at all.\"",
+      "resolution": "The rule now names Jann (2008) and his exception for variables with a natural zero, gives the example of income and of a score from 11 to 55, and says that this primer reads the remaining part as a whole.",
+      "settled": false
+    },
+    {
+      "id": "F7",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "After the check question on day and night workers, four sections follow (several characteristics, rows, coefficients, meaning, about 45 per cent of the text) without a question to me. They hold the goals G2 to G4. Solution: one question each in two of them, for example a small table with a negative contribution to read, and \"Which question do the 4.8 points answer?\" before the table of the coefficients.",
+      "resolution": "New checks on another zero and on a press text with three mistakes. The tables and lists of three sections now have a sentence before them.",
+      "settled": false
+    },
+    {
+      "id": "F8",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Section \"When a table of groups is not enough\": the French example begins with \"France offers an example\" and names neither the authors nor the survey or a year of publication. The learner has asked that every real example names its source, also in the motivation. Solution: \"Chyderiotis and colleagues (2020) compared ...\".",
+      "resolution": "Sandra Chyderiotis and colleagues (2020) are named in the text, and the primer on causal questions is linked.",
+      "settled": false
+    },
+    {
+      "id": "F9",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Experiments 1 and 2 use the families of the explainer with all their numbers. The answer to the first one (2.8 points) stands in the table under \"Which coefficients?\", the answer to the second one (only the two rows change) in \"Rows that nobody should read\". For a learner who takes the usual order, both predictions are known. Solution: other slopes or incomes in these two experiments.",
+      "resolution": "Experiments 1 and 2 use two other groups (1,200 and 2,600 euros, slopes 7 and 3), and the first one asks for the couples in place of the single parents.",
+      "settled": false
+    },
+    {
+      "id": "F10",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "The sliders show \"Income, single: 1.6\", \"Income, couples: 2.8\" and \"Count from: 0.0\" without a unit, while the texts speak of 1,600, 2,800 and 1,500 euros. Of the four fields, one is called only \"Couples\" and means the points per 1,000 euros. In the second challenge, one has to make the slopes differ more and needs this field or the one beside it. Solution: write \"thousand euros\" behind the values, and give the field its full name.",
+      "resolution": "All sliders and fields name the quantity and its unit.",
+      "settled": false
+    },
+    {
+      "id": "F11",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"Reading the code\": the skip note asks whether I can say what .SD does, but the section does not explain it. The next step begins with lapply(.SD, weighted.mean, w = weight) and .SDcols, so the first line of the analysis is the one that a learner cannot read. The operator %like% in the first task is not explained either. Solution: one bullet for .SD with .SDcols, and a comment for %like%.",
+      "resolution": "The section on the code explains .SD, .SDcols and %like%.",
+      "settled": false
+    },
+    {
+      "id": "F12",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "The script for own data prints an interval for each category (\"educationlow\", \"educationmedium\"), and the text below says that the rows of a variable have to be added up first. For the sum, there is no interval, and it cannot be calculated from those of the rows. So the script gives what nobody should read and leaves out what a paper needs. Solution: add up the columns of each variable inside the bootstrap.",
+      "resolution": "The script for own data adds up the columns of each variable inside every new sample and prints the interval of the sum.",
+      "settled": false
+    },
+    {
+      "id": "F13",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Four places speak as if income acted on distress: \"for whom does income matter more?\", \"Income matters more among the unemployed\", \"Income matters more for people without a job\", \"income matters more for the unemployed\". The learner wants no wording that sounds like a cause in this section, and the explainer itself says that illness can lower the income. Solution: \"income goes along with larger differences in distress among the unemployed\".",
+      "resolution": "\"Matters\" was replaced in all four places and in Q9: distress differs more by income, or the line is steeper.",
+      "settled": false
+    },
+    {
+      "id": "F14",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "\"In R\" ends with \"Interval: repeat with new samples of people from both groups, 500 times\". After three months, I would have to write the loop and the limits myself, while the model text for a paper promises \"a bootstrap (500 samples)\". Solution: put the calculation into a function of the rows, and add replicate() and quantile(), about four lines, as in the script for own data.",
+      "resolution": "The sheet has a function of the row numbers, 500 new samples and the table with limits, ready to copy.",
+      "settled": false
+    },
+    {
+      "id": "F15",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "coherence",
+      "severity": "serious",
+      "finding": "Task women (practice.Rmd #tasks, explanation in tasks.json, note in tutor.md): the learner is asked which row 'is the largest' and what it says, and the answer reads two single categories of the variable work, workother with +0.19 and unemployment with −0.04 'in the other direction'. This is what explainer #rows, the sheet ('Reading single categories. Add up the rows of a variable'), Q14 and the first task forbid. I repeated the calculation with other categories left out: without 'unemployed' as a column the rows are +0.10 (employed) and +0.05 (other), without 'other' +0.13 (employed) and +0.01 (unemployed). Only the sum, +0.15, stays. So the direction of unemployment depends on the coding. This undoes G2 in the last and most independent task. Solution: ask for the contribution of each variable, give work as +0.15, and let the learner show with another first level that the single rows change.",
+      "resolution": "Corrected in the task, its explanation and the briefing: the rows of work are added up (+0.15), and the explanation says why the single rows must not be read.",
+      "settled": false
+    },
+    {
+      "id": "F16",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "The practice has no step for uncertainty. The guided part reports 0.36 of 1.23 points without an interval, no task asks for one, and the bootstrap appears only in the script for own data, without a word on how it works. The explainer does not mention uncertainty either, although the scope lists 'Intervals from a bootstrap'. The learner asked for everything that a paper needs, and that the estimate and its interval are calculated in the practice. Solution: a step after #parts with replicate(), built like the one in the script for own data, with its result (composition 0.26 to 0.49, remaining 0.67 to 1.05), and a task that asks for the interval of one contribution.",
+      "resolution": "New step \"How sure are the parts?\" with 200 new samples for both sums and for income, explained in words. The last task asks for the interval of the composition part, with two checks.",
+      "settled": false
+    },
+    {
+      "id": "F17",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "The plot of the two lines uses two colours and nothing else: both lines are solid and equally wide, both points are filled circles, and the legend repeats the colours. People who cannot tell red from blue, and readers of a grey print, cannot say which group is which. Solution: another line type and another symbol for one group (lty = 2, pch = 1), and the names written at the lines, as in the figure of the explainer.",
+      "resolution": "The plot now uses line types and symbols (solid and filled for the unemployed, dashed and open for the employed) and no colours.",
+      "settled": false
+    },
+    {
+      "id": "F18",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "The introduction says 'The blue bar is the composition part' and 'The dark bar is the remaining part'. In the dark theme, the bar of the remaining part is white, and the blue one is the darker of the two. Solution: describe place and form ('the upright bar at the dot of the couples', 'the bar between the two lines') and write the names beside the bars in the first drawing, as the second drawing does.",
+      "resolution": "The introduction describes both bars by their place.",
+      "settled": false
+    },
+    {
+      "id": "F19",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "The sheet gives the three possible coefficients but not the question behind each of them, which is goal G3 and the best table of the explainer. Whoever comes back to the method has to decide this first. Solution: one line: 'A: what would A lose or gain with the means of B; B: the reverse; average: no direction; pooled: only with a variable for the group'.",
+      "resolution": "The sheet has the question behind each choice of the coefficients in one line.",
+      "settled": false
+    },
+    {
+      "id": "F20",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "The R lines end with the comment 'Interval: repeat with new samples of people from both groups, 500 times', while the model text says 'Intervals come from a bootstrap (500 samples)'. The lines are meant to be ready to copy. Solution: put the calculation into one function and add replicate() and quantile(), as the script for own data does.",
+      "resolution": "The sheet has a function of the row numbers, 500 new samples and the table with limits, ready to copy.",
+      "settled": false
+    },
+    {
+      "id": "F21",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Another method says 'Many outcomes of yes or no: a version with logistic regression'. The word 'many' has no meaning here; perhaps 'rare' or 'most' was meant. The explainer gives no rule either, only that versions exist. Solution: say when the linear version is good enough and when not, for example for shares near 0 or 100 per cent, in both places.",
+      "resolution": "The sheet now says that the version with logistic regression suits outcomes that are rare or very frequent, and the explainer gives the reason.",
+      "settled": false
+    },
+    {
+      "id": "F22",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "Two answers in the practice say 'Income matters more among the unemployed' and 'Income matters more for people without a job'. The task borrowed-means repeats it ('income matters more for the unemployed'), and Q9 speaks of the district 'in which income matters most'. The learner has asked that nothing in this section sounds like a cause, and #meaning teaches why. Solution: 'the line of the unemployed is steeper', 'income goes along with distress more closely among people without a job'.",
+      "resolution": "\"Matters\" was replaced in all four places and in Q9: distress differs more by income, or the line is steeper.",
+      "settled": false
+    },
+    {
+      "id": "F23",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "The labels of the tasks do not fit. women is assigned to G4 (judge what a published decomposition shows), but its checks are two sums from a call of split_gap(), which is G1. No task is assigned to G1, although it says 'by hand and in R'. Solution: name G1 for this task, and add a task for G4, for example a short press text on the result of women and men with two mistakes that the learner has to find.",
+      "resolution": "The task on women and men now belongs to G1. G4 is practised in the quiz and with the two press texts in explainer and case.",
+      "settled": false
+    },
+    {
+      "id": "F24",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "The central calculation is hidden in two functions with merge() and suffixes. The learner asked for flat scripts, and G1 for a calculation in R, but no step shows (mean of the unemployed − mean of the employed) × average coefficient for one variable, although all numbers are there after the step means. Solution: three plain lines with income alone (−0.84 × −0.40 = 0.34), then the function as the same calculation for many columns.",
+      "resolution": "New step with income alone: three plain lines for the difference, the average slope and both parts (−0.84 × −0.40 = 0.34), before the function.",
+      "settled": false
+    },
+    {
+      "id": "F25",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "The skip note of #grammar names .SD, but the section does not explain it, and the first step uses lapply(.SD, weighted.mean, w = weight) with .SDcols. This is the hardest line of the practice for somebody who can 'read table[rows, columns, by]'. %like% in the first task is not explained either. Solution: one line on .SD and .SDcols, or weighted means written out for the four columns.",
+      "resolution": "The section on the code explains .SD, .SDcols and %like%.",
+      "settled": false
+    },
+    {
+      "id": "F26",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "The third hint of each task is the finished code, for the last task the complete call: 'split_gap(distress ~ work + …, distress[sex == \"female\"], distress[sex == \"male\"])'. Hints open before the first attempt, so the task without a template can be solved by copying. Solution: let the last hint name the function and the two tables of rows in words.",
+      "resolution": "The last hints describe the step in words and leave the code to the solution.",
+      "settled": false
+    },
+    {
+      "id": "F27",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "#rows: the sentence on rows that depend on the zero of a variable links to the claim on categories (C8). The claim on the zero point is C7, as in the explainer. A learner who opens the link finds a statement that does not support the sentence. Solution: link to C7.",
+      "resolution": "The link now leads to C7. The sentence on the crisis was removed.",
+      "settled": false
+    },
+    {
+      "id": "F28",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "The gap is calculated as couples minus single parents, so the better-off group comes first. The course has agreed on worst off minus best off, and the case and the practice follow this (unemployed minus employed). The reason is a score in which more is better, but the text does not say so, and the sentence for the report turns the direction round again ('10 points lower'). Solution: one sentence in #steps: 'Because more points mean better health, we take the couples first; the gap is then positive.'",
+      "resolution": "The section on the calculation says why couples come first (more points mean better health), and the practice reminds the reader that the order is the other one there.",
+      "settled": false
+    },
+    {
+      "id": "F29",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "#steps and #coefficients begin with a table, #meaning with a list. The learner wants each section to say why it comes now. After #steps there is also no check, although #rows and #coefficients are the hardest parts. Solution: a sentence each, for example 'The first check gave two answers, 7.2 and 4.8. This table shows which question each of them belongs to', and a check in #rows with another zero.",
+      "resolution": "New checks on another zero and on a press text with three mistakes. The tables and lists of three sections now have a sentence before them.",
+      "settled": false
+    },
+    {
+      "id": "F30",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "#motivation reports on apprentices and pupils in France without the name of the authors or the year of the article; they stand only behind the link. #meaning refers to 'the assumptions of a causal analysis' without a link to the primer on causal questions, which package.json names as a follow-up. Solution: 'Chyderiotis and colleagues (2020)', and the link.",
+      "resolution": "Sandra Chyderiotis and colleagues (2020) are named in the text, and the primer on causal questions is linked.",
+      "settled": false
+    },
+    {
+      "id": "F31",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "After an experiment, the legend shows an open square for the earlier and a filled square for the new state. In the drawing below, an open dot stands for single parents and a filled dot for couples. In experiment 1, the open dot at 2,800 euros is next to the entry 'open square: 1,600 euros'. Solution: use another sign for the states, or name the states only in the table.",
+      "resolution": "The names above the figure show the open and the filled dot of the groups, and the introduction explains them. The squares of the legend stand for the states.",
+      "settled": false
+    },
+    {
+      "id": "F32",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "Experiment 1 asks how many points remain when single parents have 2,800 euros. The table in explainer #coefficients has given the answer (7.2 and 2.8 points), so the prediction is a memory test for those who have read it. Solution: ask the same for the couples with 1,600 euros and another slope, or for the income at which 1 point remains.",
+      "resolution": "Experiments 1 and 2 use two other groups (1,200 and 2,600 euros, slopes 7 and 3), and the first one asks for the couples in place of the single parents.",
+      "settled": false
+    },
+    {
+      "id": "F33",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "In six of eight choice questions, the right option is the longest: Q4 115 against 60 characters, Q11 142 against 80, Q12 41 against 16, Q15 127 against 48. Solution: move the reasons into the feedback, or give the wrong options a reason of similar length.",
+      "resolution": "The right options were shortened. In at most two questions, the right one is still the longest.",
+      "settled": false
+    },
+    {
+      "id": "F34",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Q11 begins with '9 per cent of a gap of 20 per cent remain'. Taken literally, this is 1.8 per cent, while the options mean 9 of the 20. The course has a rule for this case (differences in points). Solution: 'Of a gap of 20 per cent in wages, 9 points remain after …'.",
+      "resolution": "The question now says: women earn 20 per cent less, and 9 of these 20 points remain.",
+      "settled": false
+    },
+    {
+      "id": "F35",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "'Read it like a reviewer' leaves out the reviewer's first question. The text says that the coefficients came from a pooled regression, and explainer #coefficients has just warned that without a variable for the group the composition part comes out too large. Nobody asks whether this study had one, or what it would mean for the 65 per cent. Solution: a check with this question, and the answer that the article gives or does not give.",
+      "resolution": "New check on the pooled regression, with the words of the authors and what they most likely mean (new statement C22).",
+      "settled": false
+    },
+    {
+      "id": "F36",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "serious",
+      "finding": "'When a table of groups is not enough', France: 'Apprentices have more money, more of their parents smoke, and more of them are boys. ... 29 to 51 per cent of the gap went along with such differences.' In the study (S5, Table 3), cannabis use in the last month has the largest contribution (12.9 to 16.9 per cent of the gap), and alcohol use adds 4.3 to 8.0. The three characteristics that the text names reach together about 10 to 16 per cent. Without cannabis and alcohol, the authors get 18 to 35 per cent (Table 4). The learner takes away a wrong picture of the study, and misses that its result depends on variables that may be companions of smoking, against which the primer itself warns (Q12, 'Some characteristics are consequences'). Solution: name cannabis and alcohol, and give both ranges; the example then prepares the section on consequences.",
+      "resolution": "The text names cannabis first, then money, alcohol and parents who smoke, and gives both ranges: 29 to 51 per cent, and 18 to 35 without cannabis and alcohol. C2 has all numbers.",
+      "settled": false
+    },
+    {
+      "id": "F37",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "serious",
+      "finding": "No result of the guided part and of the three tasks has an interval. The learner reports 0.36 of 1.23 points, 0.24 for income and 0.17 for women and men as if they were exact. For every practice, the learner asks to calculate the estimate and its interval, and the scope of the package promises 'Intervals from a bootstrap'. They appear only when the finished own-data script runs, without a sentence on them; the open points speak of 'the intervals of the practice'. With a bootstrap, I get 0.25 to 0.48 for the composition part, and for women minus men 0.10 to 0.23 and 0.03 to 0.32, so the statement 'half of it' is much less certain than it looks. Solution: a section 'How sure are the parts?' as in the Kitagawa primer, with replicate() around split_gap(), and one interval in a task.",
+      "resolution": "New step \"How sure are the parts?\" with 200 new samples for both sums and for income, explained in words. The last task asks for the interval of the composition part, with two checks.",
+      "settled": false
+    },
+    {
+      "id": "F38",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "'Several characteristics at once', last sentence: 'With groups as the only characteristics and an outcome of yes or no, the method gives exactly Kitagawa's result.' This is true with the average of both coefficients, as in the proof of S4 (equation 6). With the coefficients of one group or a pooled regression, which the next but one section offers, the results differ. Solution: 'with average coefficients', also in C4.",
+      "resolution": "The condition of average coefficients was added in the text and in C4.",
+      "settled": false
+    },
+    {
+      "id": "F39",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "'Rows that nobody should read' gives the rule without the exception of its source. According to the notes on Jann (S1, pp. 461-462), rows of the remaining part can be interpreted for variables with a natural zero. The text only hints at it ('Income and age have a zero, a score from 11 to 55 has none') and then forbids reading any row. The learner will meet articles that read the row of income or of a yes/no variable. Solution: state the exception with the source, and say why the primer still advises to read the total.",
+      "resolution": "The rule now names Jann (2008) and his exception for variables with a natural zero, gives the example of income and of a score from 11 to 55, and says that this primer reads the remaining part as a whole.",
+      "settled": false
+    },
+    {
+      "id": "F40",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "The explainer never mentions that the two parts are uncertain; the words interval, sample and chance do not occur, although regressions from a survey are its topic. A learner who reads only the explainer reports 6 and 4 points. Solution: a short paragraph on where the uncertainty comes from (means and coefficients), and a link to the practice.",
+      "resolution": "New section \"How sure are the parts?\" in the explainer: what is uncertain, why coefficients vary more, and what the bootstrap does, with a pointer to the practice.",
+      "settled": false
+    },
+    {
+      "id": "F41",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "The gap is couples minus single parents, in the text, the table and the toy. The convention of the section is the worse-off minus the better-off group, and the case and the practice follow it (unemployed minus employed). Because the score counts good health, the explainer's direction gives a positive number, but nobody tells the learner that it has turned round. When the learner compares signs of contributions, this matters. Solution: one sentence where the gap is defined, or single parents minus couples.",
+      "resolution": "The section on the calculation says why couples come first (more points mean better health), and the practice reminds the reader that the order is the other one there.",
+      "settled": false
+    },
+    {
+      "id": "F42",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "'Published numbers': the case gives 28.6, 14.2 and all contributions 'in percentage points'. The article heads these columns with 'Log odds' and prints .286, .142 and -.018. The primer's reading is right, but the learner finds it only in the open points and the tutor's file. Solution: one sentence below the table: 'The article calls the numbers log odds; they can only be shares.'",
+      "resolution": "A paragraph below the table explains why the numbers cannot be log odds.",
+      "settled": false
+    },
+    {
+      "id": "F43",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "First check, minus sign of education: the answer says that this row 'makes the gap smaller than it could be'. The arithmetic supports this. The authors write the opposite in their results ('a factor increasing the health gap'). The learner who opens the article will doubt one of the two. In addition, 'Unemployed women had less education' rests on Table 1, which shows women and men together (62.0 against 46.8 per cent). Solution: name both points; the contradiction is a good exercise in reading a table against its text.",
+      "resolution": "The answer names the contradiction between the text and the table of the article, and the question speaks of the education at this age for women and men together.",
+      "settled": false
+    },
+    {
+      "id": "F44",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "'Read it like a reviewer' ranks the rows and calls trouble paying bills and trust in others the largest ones. The article marks with stars which contributions differ from zero at the 5 per cent level: among women of this age education, financial strain, trust in others, sports events and trust in health care, but not savings (1.5), practical support or social support. The case does not show this, the only information on uncertainty in the table, and about 170 unemployed women stand behind it. Solution: mark these rows and add a sentence.",
+      "resolution": "The limits of the case name the rows that the article marks, say that savings are not among them, and give the number of 172 unemployed women (new statement C23).",
+      "settled": false
+    },
+    {
+      "id": "F45",
+      "reviewer": "method",
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Q11: '9 per cent of a gap of 20 per cent remain'. Read literally, 9 per cent of the gap remain, that is 1.8 points; the feedback speaks of 'the other 11 per cent', so 9 of the 20 points are meant. The convention of the course asks for points in this place. The right option stays the same, but a learner may stumble over the numbers. Solution: 'Women earn 20 per cent less. After education, age and profession, 9 of these 20 points remain.'",
+      "resolution": "The question now says: women earn 20 per cent less, and 9 of these 20 points remain.",
+      "settled": false
+    },
+    {
+      "id": "F46",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "tasks.json does not match the data file. Expected are 1.822546 (borrowed means), 0.1656 and 0.1702 (women), and 0.03419076 (education). The solutions, second_route.R and my own calculation give 1.823348, 0.165898, 0.169604 and 0.034194. The tolerance hides it. Probably the file was changed after the values were stored, so other numbers may come from an older state as well. The numbers in the texts are right for the present file. Solution: calculate tasks.json again from second_route.R, including the slips.",
+      "resolution": "All expected values were calculated again from the present file with the second route.",
+      "settled": false
+    },
+    {
+      "id": "F47",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "'Which rows can be read?': 'Rows of the remaining part depend on where a variable has its zero' is linked to C8, the statement on omitted categories. The learner who opens the link finds the wrong statement. Solution: C7. In the introduction, 'Spain was in a deep economic crisis' has no source.",
+      "resolution": "The link now leads to C7. The sentence on the crisis was removed.",
+      "settled": false
+    },
+    {
+      "id": "F48",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "'The data': income is the net income of the household, not adjusted for the number of people in it. The explainer uses an income 'per person, adjusted for the size of the household', so the learner expects the same. If households of unemployed people have another size, the contribution of income changes. The text and the open points name the brackets and the missing answers, but not this. Solution: one sentence in 'The data' and in the open points.",
+      "resolution": "The section on the data and the open points say that the income is not adjusted for the size of the household.",
+      "settled": false
+    },
+    {
+      "id": "F49",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "The model text says 'Intervals come from a bootstrap (500 samples)', but the lines only contain the comment 'repeat with new samples of people from both groups'. Months later, the learner has to write this part alone. Solution: wrap the calculation in a function of the row numbers and add replicate() and quantile(), as in the own-data step.",
+      "resolution": "The sheet has a function of the row numbers, 500 new samples and the table with limits, ready to copy.",
+      "settled": false
+    },
+    {
+      "id": "F50",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "tutor.md, 'An exchange of characteristics': 'The mean that comes out lies between the two real means.' This holds only if both parts have the same sign. In the primer's own example from Vietnam, the composition part is up to 120 per cent of the gap, so the exchanged mean lies beyond the other group. Solution: 'usually lies between', with the exception.",
+      "resolution": "The briefing says \"usually lies between\" and names the exception.",
+      "settled": false
+    },
+    {
+      "id": "F51",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "claims.json gives 'full_text' as basis for C3, C5 to C10, C12, C14 and C16, although S1, S2, S8 and S9 were read in part and through a tool that paraphrases, as sources.json and the open points say. S1 is the main reference and carries the rules on rows, categories and pooled regressions. Solution: correct the basis, and read the pages 453 to 463 of S1 in full, since the article is free of charge.",
+      "resolution": "The format knows full text, abstract and calculation as basis. That four sources were read in parts stands in the list of sources and in the open points. The article of Jann could not be opened in full again.",
+      "settled": false
+    },
+    {
+      "id": "F52",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "responsibility",
+      "severity": "minor",
+      "finding": "'Income matters more among the unemployed, because their line is steeper' (practice, check on the figure; again in 'Other coefficients' and in the second task) sounds like an effect, which the learner has excluded for this section. The line of the unemployed may be steeper because illness lowers the income of some of them. Solution: 'distress differs more by income among the unemployed'.",
+      "resolution": "\"Matters\" was replaced in all four places and in Q9: distress differs more by income, or the line is steeper.",
+      "settled": false
+    }
+  ]
+}

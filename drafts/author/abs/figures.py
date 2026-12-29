@@ -36,5 +36,5 @@ for a, b, c, d in [(997, 1655, 629, 1296), (800, 1488, 506, 1063), (841, 1522, 6
     m.p.append(f'<line x1="{X0:.1f}" y1="{Y0:.1f}" x2="{X1 - 9*math.cos(an):.1f}" y2="{Y1 - 9*math.sin(an):.1f}" stroke="{BLUE}" stroke-width="2.5"/>')
     m.p.append('<polygon points="' + " ".join(f"{X1 + r*math.cos(an + t):.1f},{Y1 + r*math.sin(an + t):.1f}" for r, t in [(0, 0), (14, math.pi - 0.42), (14, math.pi + 0.42)]) + f'" fill="{BLUE}"/>')
     m.p.append(f'<circle cx="{X0:.1f}" cy="{Y0:.1f}" r="5" fill="#ffffff" stroke="{BLUE}" stroke-width="2.5"/>')
-m.text(997, 1655, "Finland", dx=12, dy=5, weight="600"); m.text(605, 1107, "Scotland", dx=12, dy=14, weight="600"); m.text(800, 1488, "Switzerland", dx=-12, dy=-8, anchor="end", weight="600")
+m.text(997, 1655, "Finland", dx=12, dy=5, weight="600"); m.text(841, 1522, "Scotland", dx=-4, dy=-14, anchor="end", weight="600"); m.text(800, 1488, "Switzerland", dx=-13, dy=-1, anchor="end", weight="600")
 m.save("countries.svg")

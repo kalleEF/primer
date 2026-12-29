@@ -10,7 +10,7 @@
       "hints": [
         "Which two sums make a crude rate, and which weights does the standardised one take?",
         "Crude: all deaths divided by all people. Standardised: the sum of share times deaths / population.",
-        "The two expressions are sum(deaths) / sum(population) and sum(share * deaths / population)."
+        "The guided part has both expressions in the step \"The same ages for both years\", and the limits of a ratio in the step on the intervals."
       ],
       "checks": [
         {
@@ -63,9 +63,26 @@
               "feedback": "This is women divided by men."
             }
           ]
+        },
+        {
+          "label": "Lower limit of the ratio",
+          "value": "ratio_limits[[1]]",
+          "needs": "two numbers in `ratio_limits`",
+          "expected": 1.322132,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 1.3309,
+              "feedback": "This uses one standard error. A 95 per cent interval needs 1.96 of them."
+            },
+            {
+              "value": 1.357842,
+              "feedback": "This is the upper limit."
+            }
+          ]
         }
       ],
-      "explanation": "The crude rate is higher among women, 876 against 852 deaths per 100,000. With the same ages, it is 580 against 777, so men die 1.34 times as often. Women live longer, and therefore more of them are old: 21 against 18 per cent are 65 or older. Their crude rate is high because their rates at each age are low.",
+      "explanation": "The crude rate is higher among women, 876 against 852 deaths per 100,000. With the same ages, it is 580 against 777, so men die 1.34 times as often. The interval of the ratio runs from 1.32 to 1.36. More women than men are of high age: 21 against 18 per cent are 65 or older. So their crude rate is the higher one, although their death rate is lower at almost every age.",
       "claims": [
         "C2",
         "C3"
@@ -78,7 +95,7 @@
       "hints": [
         "What has to add up to 1 for each sex?",
         "The weights of the standard have to become shares, separately for men and women. Look at the first task.",
-        "europe_2013 / sum(europe_2013), by = sex. The second blank is the same expression as in the first task, with 100000 in front."
+        "The first blank needs the column europe_2013 and by = sex. The second one is the expression of the first task."
       ],
       "checks": [
         {
@@ -133,7 +150,7 @@
       "hints": [
         "Whose rates and whose people make the expected deaths?",
         "Take the death rates of women at each age, join them to the table of men, multiply by the men, and add up. The SMR is the observed number divided by this.",
-        "limits <- c(qchisq(0.025, 2 * d), qchisq(0.975, 2 * (d + 1))) / 2 with d as the deaths of men, and smr_men <- c(d, limits) / expected"
+        "Put the observed number and its two limits into one vector with c(), and divide all three by the expected deaths."
       ],
       "checks": [
         {
@@ -172,7 +189,7 @@
           "tolerance": 0.002
         }
       ],
-      "explanation": "With the death rates of women, about 32,500 men would have died in 2019. In fact, 44,026 did, 35 per cent more (interval 34 to 37). The SMR of 1.35 lies close to the direct ratio of 1.34. This agreement is no law. It comes from similar ratios at the ages with most deaths.",
+      "explanation": "With the death rates of women, about 32,500 men would have died in 2019. In fact, 44,026 did, 35 per cent more (interval 34 to 37). The SMR of 1.35 lies close to the direct ratio of 1.34. This agreement is no law. From 45 to 84, men die 1.4 to 1.6 times as often as women, and from 85 on 1.18 times. Both ways give the oldest group a similar weight, so both mixtures end near the same value.",
       "claims": [
         "C8",
         "C9"

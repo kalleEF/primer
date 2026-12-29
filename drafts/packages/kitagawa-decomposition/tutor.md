@@ -2,11 +2,12 @@
 
 - **"The composition part shows what education causes."** Ask what else differs between people with low and with high education. The part says how the rates go along with the groups, and no more.
 - **"The rate part is discrimination, or bad care."** Ask which variables were not in the groups. All of them are in this part.
-- **"The parts must be positive."** Go back to the two towns: +9.2 and −1.8 make 7.4 {C5}.
+- **"The parts must be positive."** Go back to the two towns: +9.2 and −1.8 make 7.4 {C4}.
 - **"124 per cent is a mistake in the calculation."** It is 9.2 ÷ 7.4. With different signs, percentages stop being useful.
 - **"No difference, nothing to decompose."** Use the second experiment: +10 and −10.
 - **"The average weights are the correct ones."** They are a convention that treats both sides alike {C4}. Let the learner say which question the rates of A answer.
 - **"Low education contributes +13.65."** Ask what happens to this number if everybody in both cities had 10 points more poor health: 17.15. The sum of both rows stays at 8.575.
+- **"The parts are exact, because they add up."** They add up in every sample, and each sample gives other parts. Ask what the bootstrap in the practice repeats.
 - **"More groups always make the composition part larger."** Not always. It covers more, and the extra groups can also pull in the other direction.
 
 ## Other explanations
@@ -20,7 +21,7 @@
 
 The state holds the per cent of adults with low education (`sA`, `sB`) and poor health within the groups (`lowA`, `highA`, `lowB`, `highB`). `weights` is 0 for averages, 1 for the rates of A and 2 for the rates of B.
 
-Experiments: 1. Better and worse: from 16 to 22 per cent, composition +8.7, rates −2.7. 2. Equal rates of 25 per cent: composition +10, rates −10. With the composition of B, city A stands at 15. 3. Composition 4 points with the rates of B, 8 with those of A, 6 with averages, of 16.
+At the start, A is North and B is South. Experiments: 1. Better and worse: city A rises from 16 to 22 per cent while city B stays at 16, composition +8.7, rates −2.7. 2. Equal rates of 25 per cent: composition +10, rates −10. With the composition of B, city A stands at 15. 3. Composition 4 points with the rates of B, 12 with those of A, 8 with averages, of 13.
 
 Challenges, with a solution each: parallel lines (40 and 15 against 38 and 13). No gradient (25 and 25 against 20 and 20 with shares of 60 and 25). Opposite signs (20 per cent low education with 45 and 25, against 50 per cent with 40 and 10: 29 − 25 = 4, composition −7.5, rates +11.5).
 
@@ -34,18 +35,20 @@ The study does not say why births moved to later weeks. The authors name several
 
 ## Quiz
 
-- **Q2:** if 5.0 comes out, the learner has used the rates of one city for the composition.
+- **Q2:** 9.6 and 8.0 come from the rates of one factory. Ask for the average of 44 and 36.
+- **Q6:** the average shares are 30 and 70 per cent. If −5 comes out, both groups got the same weight.
 - **Q5:** ask which other variables could stand behind the remaining points.
 - **Q7:** many say "nothing has happened". Ask for the change in each group first.
+- **Q9 and Q15:** ask what a decomposition would need to become a forecast: that people with new certificates get the rates of those who have them today.
 - **Q10:** a good answer names the question behind each choice. "The average is best" is not enough.
-- **Q12:** ask what a decomposition by education would need to become a forecast.
+- **Q12:** 9 is the row of one group. Ask what happens to the share of the other group.
 
 ## R practice
 
-- **women:** the first blank is `(share_2015 - share_2000) * (rate_2015 + rate_2000) / 2`. If the result is −3.26 or −0.70, the division by 2 or one of the years is missing. If the sum of both parts is not −6.08, one product has the wrong average.
-- **women-weights:** −0.70 against −3.26 points. In 2000, women smoked about equally often at all levels (23 to 34 per cent), so another mix changed little. In 2015, smoking had become rare among women with tertiary education (13 per cent against 36 with primary), so the same change of the mix counts much more. This is the smoking epidemic at work.
-- **village:** composition +10.3, rates −8.1. At each level of education, fewer people smoke in villages. Villages have more people with primary and vocational education. A report with 2.2 points misses both facts.
-- **The bootstrap** draws rows of people. It leaves out that people of one household were drawn together.
+- **women:** the first blank is `(share_2015 - share_2000) * (rate_2015 + rate_2000) / 2`. −3.26 and −0.70 come from the rates of a single year, −3.97 from a missing division by 2. If the sum of both parts is not −6.08, one product has the wrong average.
+- **women-weights:** −0.70 against −3.26 points. The shares of women with primary and tertiary education changed most, and in 2000 these two groups smoked about equally often (26 and 23 per cent), so another mix changed little. In 2015, smoking had become rare among women with tertiary education (13 per cent against 36 with primary), so the same change of the mix counts much more. This is the smoking epidemic at work.
+- **village:** composition +10.3, rates −8.1. At each level of education, fewer people smoke in villages. Villages have more people with primary and vocational education. The whole gap of 2.2 points is uncertain (−0.3 to 4.8), both parts are clear.
+- **The bootstrap** draws rows of people. The study drew households, and 438 people of 2000 stand in the data of 2015 as well. With whole households, the author found nearly the same intervals.
 - **Own data:** the script stops if a group is empty in one population. Join groups, and say so in the report. For several variables, `my_groups <- c("education", "sex")`.
 
 ## Limits
