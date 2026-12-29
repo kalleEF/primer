@@ -1,0 +1,356 @@
+---
+title: "Measuring income in practice"
+output: html_document
+---
+
+How unequal is health in Poland between people with little and with much money? In 2015, a survey asked households for their income of the last month. You will turn it into an income for each person with four rules, form fifths, and compare how many people are dissatisfied with their health at both ends. The practice takes about 45 minutes. A good place for a break is before "How sure are the gaps?".
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can divide a household's income by its needs and form fifths of people.
+:::
+
+1. [Divide the income of the household](primer:measuring-income#scale) by the number of single persons that it counts for. Every member gets the result.
+2. Sort all people by it, and cut the row into five parts of equal weight.
+3. Compare the outcome in the lowest and in the highest part. Repeat everything with a second rule.
+
+## The data {#data}
+
+[The Social Diagnosis is a panel study of households in Poland with eight rounds between 2000 and 2015.]{.C25} The file `households.csv` holds the members of 10,169 households in the round of 2015, one row for each person, children included:
+
+- `household`: a number that all members share.
+- `adults`: members aged 14 or older, and `children`: members under 14.
+- `income`: [net income of the household in the last month]{.C26}, in zloty. It is empty if the household did not state it.
+- `age` in years, and `sex`.
+- `dissatisfied`: 1 for people who are dissatisfied with their health, 0 for others. It is empty for everybody under 16 and for people who were not interviewed.
+- `weight`: makes the sample resemble the population of Poland.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# Show four digits. The calculations keep full precision.
+options(digits = 4)
+
+# One row for each person
+people <- fread("data/households.csv")
+people
+```
+
+## Reading data.table {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby`, `:=`, `cumsum()` and `.SD` do.
+:::
+
+The grammar of data.table is `table[rows, columns, by]`. Five signs for this practice:
+
+- `.()` collects results in a new table, and `.N` is the number of rows.
+- `keyby` calculates for each group and sorts the result.
+- `:=` adds a column to an existing table.
+- `known[places, fifth := i.fifth, on = "modified"]` looks up, for each person, the value of `fifth` in the second table. The `i.` says that the column comes from there.
+- `cumsum()` adds up from the first row to the present one: 1, 2, 3 becomes 1, 3, 6.
+- `.SD` stands for the columns that `.SDcols` names. `lapply(.SD, f)` applies the function `f` to each of them.
+
+## One household {#one}
+
+```{r one-household}
+# Two adults and two children who live together
+home <- people[household == 822]
+home
+
+# Modified OECD scale: the first adult counts 1, each further one 0.5, each child 0.3
+needs <- 1 + 0.5 * (home$adults[1] - 1) + 0.3 * home$children[1]
+needs
+
+# Income that counts for each of the four, in zloty
+home$income[1] / needs
+```
+
+The family has 3,000 zloty and counts for 2.1 single persons. So each member stands in the row with 1,429 zloty.
+
+## Four rules {#rules}
+
+```{r rules}
+# Only households that stated their income
+known <- people[!is.na(income)]
+
+# Income that counts for each member: all shared, square root, modified OECD, nothing shared
+known[, total := income]
+known[, root := round(income / sqrt(adults + children), 2)]
+known[, modified := round(income / (1 + 0.5 * (adults - 1) + 0.3 * children), 2)]
+known[, per_head := round(income / (adults + children), 2)]
+
+# The same family under all four
+known[household == 822, .(age, total, root, modified, per_head)]
+```
+
+## Fifths of people {#fifths}
+
+First with one rule, step by step. Many households state round sums, such as 2,000 zloty. People with the same income get the same place in the row, the middle of the range that they cover together.
+
+```{r fifths}
+# One row for each different income, the lowest first, with the weight of all people who have it
+places <- known[, .(weight = sum(weight)), keyby = modified]
+
+# Place from 0 to 1: the end of the range minus half of its width, over the sum of the weights
+places[, place := (cumsum(weight) - weight / 2) / sum(weight)]
+
+# Cut the row after 20, 40, 60 and 80 per cent. floor() rounds down: 0 to 4 become 1 to 5.
+places[, fifth := 1 + floor(5 * place)]
+known[places, fifth := i.fifth, on = "modified"]
+
+# Share of all people, incomes in zloty, and people dissatisfied with their health in per cent
+known[, .(share = 100 * sum(weight) / sum(known$weight), from = min(modified), to = max(modified),
+  dissatisfied = 100 * weighted.mean(dissatisfied, weight, na.rm = TRUE)), keyby = fifth]
+```
+
+Because equal incomes stay together, the parts hold close to 20 per cent. In the lowest fifth, 19.3 per cent are dissatisfied with their health, in the highest 7.9 per cent. The gap is 11.4 percentage points.
+
+::: check
+The code adds up the weights of people. What would change if each household counted once?
++++
+A family of five would count as much as a person living alone. The lowest fifth of households holds many people who live alone, because their incomes are small and their number is large. Statements about the population need people as the unit, so every person counts once.
+:::
+
+Now for all four rules. The function repeats the three steps for any income.
+
+```{r function}
+# x: income that counts, w: weight. The result is the fifth of each person, in the order of x.
+fifth_of <- function(x, w) {
+  row <- data.table(x, w)[, .(w = sum(w)), keyby = x]
+  row[, fifth := 1 + floor(5 * (cumsum(w) - w / 2) / sum(w))]
+
+  # match() finds the income of each person in the short table
+  row$fifth[match(x, row$x)]
+}
+
+# Four new columns: fifth_total, fifth_root, fifth_modified and fifth_per_head
+rules <- c("total", "root", "modified", "per_head")
+known[, paste0("fifth_", rules) := lapply(.SD, fifth_of, w = weight), .SDcols = rules]
+```
+
+## Who stands at the bottom? {#bottom}
+
+```{r bottom}
+# Three kinds of people in per cent of a group
+who <- function(group) group[, .(
+  living_alone = 100 * sum(weight[adults + children == 1]) / sum(weight),
+  aged_65 = 100 * sum(weight[age >= 65]) / sum(weight),
+  under_14 = 100 * sum(weight[age < 14]) / sum(weight)
+)]
+
+# Everybody, and the lowest fifth under each rule
+rbindlist(list(everybody = who(known),
+  total = who(known[fifth_total == 1]), root = who(known[fifth_root == 1]),
+  modified = who(known[fifth_modified == 1]), per_head = who(known[fifth_per_head == 1])
+), idcol = "lowest_fifth")
+```
+
+Of all people, 9 per cent live alone. In the lowest fifth, it is 35 per cent if total income sorts the row, and 2 per cent if income per head does. Children under 14 take the opposite way, from 9 to 22 per cent.
+
+::: check
+Dissatisfaction with health is frequent among older people. In which order do you expect the gaps under the four rules, from the largest to the smallest?
++++
+Total income, square root, modified OECD, per head. In this order, fewer and fewer people aged 65 or older stand in the lowest fifth: 33, 16, 13 and 6 per cent. The next step shows whether the gaps follow.
+:::
+
+## The gap under four rules {#gap}
+
+```{r gaps, fig.width=7, fig.height=4.8, fig.alt="People dissatisfied with their health in each income fifth, four lines for four rules. Three lines fall from each fifth to the next. The one for total income falls most steeply, from 26 to 6 per cent. The line for income per head is almost flat over the first four fifths, at about 15 per cent, and ends at 10 per cent."}
+# Dissatisfied people in each fifth, in per cent. tapply() adds up within the fifths.
+rates_of <- function(d, rule) {
+  asked <- d[!is.na(dissatisfied)]
+  f <- fifth_of(d[[rule]], d$weight)[!is.na(d$dissatisfied)]
+  100 * tapply(asked$weight * asked$dissatisfied, f, sum) / tapply(asked$weight, f, sum)
+}
+
+# One column for each rule, and the gaps: first minus fifth row, in percentage points
+rates <- sapply(rules, function(rule) rates_of(known, rule))
+rates
+gaps <- rates[1, ] - rates[5, ]
+gaps
+
+# One line for each rule
+matplot(1:5, rates, type = "b", pch = c(17, 1, 19, 4), lty = c(2, 3, 1, 4), col = "black",
+  ylim = c(0, 30), xlab = "Fifth, from the lowest to the highest income",
+  ylab = "Dissatisfied with health, per cent")
+legend("topright", c("Total income", "Square root", "Modified OECD", "Per head"),
+  pch = c(17, 1, 19, 4), lty = c(2, 3, 1, 4), bty = "n")
+```
+
+The same people with the same answers: the gap is 19.7, 14.8, 11.4 or 4.0 points. The order is the expected one. If a study does not name its rule, its readers cannot judge its gap.
+
+## How sure are the gaps? {#intervals}
+
+The four gaps come from a sample. The bootstrap draws new samples from it and repeats the calculation. People in one household share their income, so whole households are drawn.
+
+```{r bootstrap}
+# Draw as many households as there are, with repetition, each with all its members
+ids <- unique(known$household)
+setkey(known, household)
+new_sample <- function() known[.(sample(ids, replace = TRUE)), allow.cartesian = TRUE]
+
+# 200 times: the gap with the modified scale, with the square root, and the difference of both.
+# replicate() repeats a calculation and collects the results as columns.
+set.seed(1)
+draws <- replicate(200, {
+  new <- new_sample()
+  modified <- rates_of(new, "modified")
+  root <- rates_of(new, "root")
+
+  # The names become the rows of the table with the draws
+  c(modified = modified[[1]] - modified[[5]], root = root[[1]] - root[[5]],
+    difference = (root[[1]] - root[[5]]) - (modified[[1]] - modified[[5]]))
+})
+
+# Limits that enclose the middle 95 per cent of the new samples
+apply(draws, 1, quantile, probs = c(0.025, 0.975))
+```
+
+With the modified scale, the interval of the gap goes from about 9 to 13 points, with the square root from 13 to 17. The file does not tell how the households were drawn, so the calculation treats them as a simple random sample.
+
+::: check
+Both intervals overlap. A colleague says: "So the difference between the two rules could be chance." What does the third column say?
++++
+The rules are applied to the same people, so their errors go together. The difference of 3.5 points has an interval of its own, from about 2.5 to 4.8. It is far from 0, so another sample would probably show a similar difference.
+:::
+
+## Tasks {#tasks}
+
+Per head, the gap is only 4.0 points. Is income per head really so weakly linked with health? Look at people from 25 to 64 and from 65 on separately. The fifths stay as they are, formed from everybody.
+
+```{r by-age, exercise=TRUE, eval=FALSE}
+# Two age groups, only adults from 25 on
+grown <- known[age >= 25]
+grown[, group := fifelse(age >= 65, "65 and older", "25 to 64")]
+
+# Dissatisfied people in each fifth of income per head, in per cent
+per_age <- grown[, .(rate = 100 * weighted.mean(____, ____, na.rm = TRUE)),
+  keyby = .(group, fifth_per_head)]
+per_age
+
+# Lowest minus highest fifth in each age group, in percentage points
+age_gaps <- per_age[, .(gap = ____), keyby = group]
+age_gaps
+```
+
+How many people are at risk of poverty? Calculate the line at 60 per cent of the median, with the modified OECD scale, and the share of people below it: all, children under 14, and people aged 65 or older.
+
+```{r risk, exercise=TRUE, eval=FALSE}
+# Weighted median: the first income at which half of all weights is reached
+setorder(known, modified)
+median_income <- known[cumsum(weight) >= ____, modified[1]]
+line <- ____
+line
+
+# People below the line in per cent, for each group
+at_risk <- c(
+  all = known[, 100 * weighted.mean(modified < line, weight)],
+  children = ____,
+  aged_65 = ____
+)
+at_risk
+```
+
+Now without a template. The analysis so far left out everybody whose household did not state an income. How many people are they, in per cent of the population? Store the number in `missing_share`. How many of them are dissatisfied with their health, compared with the people with a stated income? Store the difference, missing minus known, in percentage points in `missing_difference`. Then draw 200 new samples of households from `people` and store both limits of this difference in `missing_limits`. Write one sentence on what leaving them out does to the result, before you open the explanation.
+
+Ten to fifteen minutes are normal for this task.
+
+```{r missing, exercise=TRUE, eval=FALSE}
+# Share of the people without a stated income, their health, and an interval
+missing_share <- NULL
+missing_difference <- NULL
+missing_limits <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script compares an outcome between the lowest and the highest income fifth under three rules. It needs one row per person with the income of the household, the numbers of adults and children in it, and an outcome. It loads its packages itself, so you can take it along. As delivered, it looks at people from 25 to 64.
+
+- The fifths are formed from all rows of the table. If only adults were interviewed, one person from each household, the weights have to make up for it.
+- `my_ages` limits the outcome to some ages after the fifths are formed.
+- Incomes in brackets: take the middle of the bracket, and say so in the text.
+- Codes such as 99999 for "no answer" have to become empty first. The script cannot recognise them.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+my_file <- "data/households.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Names of your columns. Without weights: my_weight <- NULL
+my_household <- "household"
+my_income <- "income"
+my_adults <- "adults"
+my_children <- "children"
+my_age <- "age"
+my_outcome <- "dissatisfied"
+my_weight <- "weight"
+
+# Ages for the comparison, and the number of new samples
+my_ages <- c(25, 64)
+my_draws <- 200
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+used <- c(my_household, my_income, my_adults, my_children, my_age, my_outcome, my_weight)
+stopifnot("A name is no column of the table" = all(used %in% names(own)))
+
+# A small table with fixed names. Incomes below zero count as zero.
+dt <- data.table(
+  household = as.character(own[[my_household]]), income = pmax(0, own[[my_income]]),
+  adults = own[[my_adults]], children = own[[my_children]], age = own[[my_age]],
+  outcome = as.numeric(own[[my_outcome]]),
+  weight = if (is.null(my_weight)) 1 else own[[my_weight]]
+)
+
+# The script stops with a message if one of these points is not true
+stopifnot(
+  "Adults, children, ages, weights and households have to be complete" =
+    !anyNA(dt[, .(household, adults, children, age, weight)]),
+  "Every household needs at least one adult" = all(dt$adults >= 1),
+  "Weights have to be positive" = all(dt$weight > 0)
+)
+
+# The outcome counts only at the chosen ages
+dt[age < my_ages[1] | age > my_ages[2], outcome := NA]
+
+# People without a stated income, in per cent, and their outcome beside the one of all others
+dt[, .(people = .N, per_cent = 100 * sum(weight) / sum(dt$weight),
+  outcome = weighted.mean(outcome, weight, na.rm = TRUE)), keyby = .(no_income = is.na(income))]
+dt <- dt[!is.na(income)]
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# Income that counts for each member, under three rules
+dt[, modified := round(income / (1 + 0.5 * (adults - 1) + 0.3 * children), 2)]
+dt[, root := round(income / sqrt(adults + children), 2)]
+dt[, per_head := round(income / (adults + children), 2)]
+
+# Lowest and highest fifth and the gap between them, for one rule
+ends_of <- function(d, rule) {
+  # One row for each different income, and its place in the row of all people
+  row <- data.table(x = d[[rule]], w = d$weight)[, .(w = sum(w)), keyby = x]
+  row[, place := (cumsum(w) - w / 2) / sum(w)]
+  place <- row$place[match(d[[rule]], row$x)]
+
+  # Weighted mean of the outcome among the people in one part of the row
+  mean_in <- function(part) weighted.mean(d$outcome[part], d$weight[part], na.rm = TRUE)
+  ends <- c(lowest = mean_in(place <= 0.2), highest = mean_in(place > 0.8))
+  c(ends, gap = ends[["lowest"]] - ends[["highest"]])
+}
+all_rules <- function(d) unlist(lapply(
+  c(modified = "modified", root = "root", per_head = "per_head"), ends_of, d = d))
+
+# Estimates, and intervals from new samples of households with all their members
+estimate <- all_rules(dt)
+ids <- unique(dt$household)
+setkey(dt, household)
+set.seed(1)
+draws <- replicate(my_draws,
+  all_rules(dt[.(sample(ids, replace = TRUE)), allow.cartesian = TRUE]))
+round(cbind(estimate, t(apply(draws, 1, quantile, c(0.025, 0.975)))), 3)
+```
+
+Name the rule that you chose before the analysis as the main result, and report the others beside it. If the gaps differ much, look at who stands in the lowest fifth, as in the step above.

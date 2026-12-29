@@ -1,0 +1,201 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "by-age",
+      "title": "Two age groups",
+      "goal": "G3",
+      "hints": [
+        "Which column holds the outcome, and which one the weight?",
+        "The table per_age has five rows for each age group, sorted by the fifth. Which two rows give the gap?",
+        "Inside each group, rate[1] is the lowest fifth. Subtract the last one in the same way."
+      ],
+      "checks": [
+        {
+          "label": "Gap from 25 to 64",
+          "value": "age_gaps[group == \"25 to 64\", gap]",
+          "needs": "a table `age_gaps` with the columns `group` and `gap`",
+          "expected": 7.5584,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": -7.5584,
+              "feedback": "The sign is turned round: lowest minus highest fifth."
+            },
+            {
+              "value": 13.5311,
+              "feedback": "This is the older group."
+            },
+            {
+              "value": 0.075584,
+              "feedback": "This is a share. Give percentage points."
+            }
+          ]
+        },
+        {
+          "label": "Gap from 65 on",
+          "value": "age_gaps[group == \"65 and older\", gap]",
+          "needs": "a table `age_gaps` with the columns `group` and `gap`",
+          "expected": 13.5311,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": -13.5311,
+              "feedback": "The sign is turned round: lowest minus highest fifth."
+            },
+            {
+              "value": 7.5584,
+              "feedback": "This is the younger group."
+            }
+          ]
+        }
+      ],
+      "explanation": "Within each age group, the gap is larger than among everybody: 7.6 points from 25 to 64 and 13.5 points from 65 on, against 4.0 for all. Per head, older people stand in the upper fifths more often, because few people live with them. They are dissatisfied with their health far more often, and they carry this into the upper fifths. So the small gap for everybody mixes income with age. Compare people of similar age, or standardise for age.",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "chunk": "risk",
+      "title": "At risk of poverty",
+      "goal": "G2",
+      "hints": [
+        "When is half of the row reached, if each person counts with a weight?",
+        "Half of all weights is sum(weight) / 2. The line is 0.6 times the median.",
+        "For the children, the first part of the brackets selects the rows: known[age < 14, ...]. The rest is the same as for all."
+      ],
+      "checks": [
+        {
+          "label": "Line in zloty",
+          "value": "line",
+          "needs": "a number `line` in zloty",
+          "expected": 1050,
+          "tolerance": 0.5,
+          "slips": [
+            {
+              "value": 1750,
+              "feedback": "This is the median. The line stands at 60 per cent of it."
+            },
+            {
+              "value": 875,
+              "feedback": "This is half of the median. The line stands at 60 per cent."
+            }
+          ]
+        },
+        {
+          "label": "All below the line",
+          "value": "at_risk[[\"all\"]]",
+          "needs": "three numbers in `at_risk` with the names all, children and aged_65",
+          "expected": 16.33337,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 0.1633337,
+              "feedback": "This is a share. Give per cent."
+            }
+          ]
+        },
+        {
+          "label": "Children below the line",
+          "value": "at_risk[[\"children\"]]",
+          "needs": "three numbers in `at_risk` with the names all, children and aged_65",
+          "expected": 18.20693,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 11.7135,
+              "feedback": "This is the group from 65 on."
+            },
+            {
+              "value": 0.1820693,
+              "feedback": "This is a share. Give per cent."
+            }
+          ]
+        },
+        {
+          "label": "People aged 65 or older below the line",
+          "value": "at_risk[[\"aged_65\"]]",
+          "needs": "three numbers in `at_risk` with the names all, children and aged_65",
+          "expected": 11.7135,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 18.20693,
+              "feedback": "These are the children."
+            }
+          ]
+        }
+      ],
+      "explanation": "The median is 1,750 zloty and the line 1,050. Below it are 16.3 per cent of all people, 18.2 per cent of the children and 11.7 per cent of the people aged 65 or older. With the square root, more older people and fewer children would be below the line, because this rule divides couples and people alone by less. The numbers come from one question on last month's income. Official rates use a full year and ask for each source of income, so they can differ.",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "chunk": "missing",
+      "title": "People without a stated income",
+      "goal": "G4",
+      "hints": [
+        "Which people have an empty income, and how large is their weight?",
+        "Make a column with is.na(income) in people. The share is a sum of weights over the sum of all weights, and the difference is one weighted mean minus another.",
+        "Put the difference in a function of a table. Then draw whole households from people as in the chunk bootstrap: setkey(people, household), and people[.(sample(numbers, replace = TRUE)), allow.cartesian = TRUE]."
+      ],
+      "checks": [
+        {
+          "label": "People without a stated income",
+          "value": "missing_share",
+          "needs": "a number `missing_share` in per cent",
+          "expected": 9.361867,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 8.313638,
+              "feedback": "This counts rows. Use the weights."
+            },
+            {
+              "value": 0.09361867,
+              "feedback": "This is a share. Give per cent."
+            }
+          ]
+        },
+        {
+          "label": "Difference in dissatisfaction",
+          "value": "missing_difference",
+          "needs": "a number `missing_difference` in percentage points",
+          "expected": -3.507,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 3.507,
+              "feedback": "The sign is turned round: missing minus known."
+            },
+            {
+              "value": -0.03507,
+              "feedback": "This is a share. Give percentage points."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit of the difference",
+          "value": "missing_limits[[1]]",
+          "needs": "two numbers in `missing_limits`",
+          "expected": -5.76,
+          "tolerance": 0.9
+        },
+        {
+          "label": "Upper limit of the difference",
+          "value": "missing_limits[[2]]",
+          "needs": "two numbers in `missing_limits`",
+          "expected": -1.23,
+          "tolerance": 0.9
+        }
+      ],
+      "explanation": "Of all people, 9.4 per cent live in households without a stated income. They are dissatisfied with their health 3.5 points less often, with an interval from about −6 to −1. So leaving them out makes the population look a little less healthy than it is. They are younger on average and live in larger households. In which fifth they would stand, nobody knows, and so the effect on the gap stays open. A report should give the 9.4 per cent and this comparison.",
+      "claims": [
+        "C26"
+      ]
+    }
+  ]
+}

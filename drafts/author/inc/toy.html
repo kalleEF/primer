@@ -1,0 +1,240 @@
+<!--@ style -->
+.each { fill: var(--mark); stroke: var(--paper); stroke-width: 1.4; }
+.whole { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.8; }
+.step { fill: none; stroke: var(--rule); stroke-width: 2; }
+.border { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.fifth { fill: var(--mark); opacity: 0.55; }
+.fifth.outer { opacity: 0.9; }
+.earlier { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names svg { width: 1.8rem; height: 0.8rem; margin-right: 0.35rem; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>Five kinds of households</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 30 12" aria-hidden="true"><circle class="whole" cx="15" cy="6" r="4.6"/></svg>income of the household</span>
+      <span><svg viewBox="0 0 30 12" aria-hidden="true"><circle class="each" cx="15" cy="6" r="5.4"/></svg>income that counts for each person</span>
+      <span><svg viewBox="0 0 30 12" aria-hidden="true"><path class="border" d="M15 0V12"/></svg>60 per cent of the median</span>
+    </p>
+    <svg id="homes" viewBox="0 0 430 330" role="img"></svg>
+  </div>
+  <div>
+    <h3>Health from the lowest to the highest fifth</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 30 12" aria-hidden="true"><rect class="fifth outer" x="6" y="1" width="18" height="10"/></svg>people of one fifth</span>
+      <span><svg viewBox="0 0 30 12" aria-hidden="true"><path class="earlier" d="M0 6H30"/></svg>before</span>
+    </p>
+    <svg id="fifths" viewBox="0 0 430 290" role="img"></svg>
+  </div>
+</div>
+<div id="rule"></div>
+<div id="town"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // adult, child: what each further adult and each child counts for, if the first adult counts 1. pension: income of an
+  // older person alone. family: income of a family of four. rise: per cent by which all incomes rise. stated: per cent of
+  // the older people living alone who state their income. outcome: 0 for poor health, 1 for exhaustion.
+  defaults: { adult: 0.5, child: 0.3, pension: 1050, family: 2300, rise: 0, stated: 100, outcome: 0 },
+
+  // Five kinds of households with equally many people: adults, children, income, and per cent with each outcome
+  homes({ pension, family, rise }) {
+    const factor = 1 + rise / 100;
+    return [
+      { name: "Older person alone", adults: 1, children: 0, income: pension * factor, rates: [36, 10] },
+      { name: "Older couple", adults: 2, children: 0, income: 2700 * factor, rates: [28, 8] },
+      { name: "Worker alone", adults: 1, children: 0, income: 1900 * factor, rates: [14, 20] },
+      { name: "Family of four", adults: 2, children: 2, income: family * factor, rates: [8, 30] },
+      { name: "Couple in work", adults: 2, children: 0, income: 3600 * factor, rates: [10, 24] },
+    ];
+  },
+
+  compute(state) {
+    const { adult, child, stated, outcome } = state;
+    const list = this.homes(state).map((home, index) => ({
+      ...home,
+      each: home.income / (1 + adult * (home.adults - 1) + child * home.children),
+      weight: index === 0 ? (20 * stated) / 100 : 20,
+      rate: home.rates[Math.round(outcome)],
+    }));
+
+    // All people in one row, sorted by the income that counts for them
+    const row = [...list].sort((one, two) => one.each - two.each);
+    const total = row.reduce((sum, home) => sum + home.weight, 0);
+    let end = 0;
+    for (const home of row) {
+      home.from = end;
+      end += home.weight;
+      home.to = end;
+    }
+
+    // The median belongs to the person in the middle. The line stands at 60 per cent of it.
+    const median = row.find((home) => home.to >= total / 2 - 1e-9).each;
+    const line = 0.6 * median;
+    const below = row.reduce((sum, home) => sum + (home.each < line - 1e-6 ? home.weight : 0), 0);
+
+    // Average rate of the people between two places of the row
+    const between = (from, to) => row.reduce((sum, home) => sum + home.rate * Math.max(0, Math.min(to, home.to) - Math.max(from, home.from)), 0) / (to - from);
+    const fifths = [0, 1, 2, 3, 4].map((k) => between((k * total) / 5, ((k + 1) * total) / 5));
+    return { counts: 1 + adult + 2 * child, eachOlder: list[0].each, eachFamily: list[3].each, line, risk: (100 * below) / total, lowest: fifths[0], second: fifths[1], third: fifths[2], fourth: fifths[3], highest: fifths[4], gap: fifths[0] - fifths[4] };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "An invented town has five kinds of households, with equally many people in each. The left figure shows what a household has, and what counts for each of its members after the division by the number of single persons that it counts for. The dashed line stands at 60 per cent of the median.",
+    "The right figure sorts all people by the income that counts for them, and cuts the row into fifths. The bars show how many are in poor health in each fifth. Drag the point of the older person alone, or the open circle of the family, or use the fields.",
+  ],
+};
+
+const START = { adult: 0.5, child: 0.3, pension: 1050, family: 2300, rise: 0, stated: 100, outcome: 0 };
+const TIRED = { ...START, outcome: 1 };
+
+const EXPERIMENTS = [
+  {
+    title: "Children count more",
+    text: "The town now looks at another outcome: people who are often exhausted. It is most frequent in families, and rare among older people. The gap is the lowest minus the highest fifth, here −14 points. Then a new rule counts each child as 0.5 in place of 0.3.",
+    question: "What happens to the gap in exhaustion?",
+    options: ["It moves further below zero", "It turns round, from −14 to +6 points", "It stays at −14 points, because nobody is more tired than before"],
+    correct: 1,
+    button: "Count children as 0.5",
+    hide: ["lowest", "gap", "eachFamily"],
+    before: { now: { ...TIRED }, labels: ["Child counts 0.3"] },
+    after: { now: { ...TIRED, child: 0.5 }, other: { ...TIRED }, labels: ["Child counts 0.5", "Child counts 0.3"] },
+    explanation: [
+      "The family now counts for 2.5 persons in place of 2.1. Its members fall from 1,095 to 920 euros and take the last place, below the older person alone. With them, exhaustion enters the lowest fifth: 30 per cent in place of 10.",
+      "Choose poor health as the outcome, and the same change lets the gap shrink, from 26 to −2 points. So a rule has no fixed direction. It depends on who enters the lowest fifth, and on what is frequent among them.",
+    ],
+  },
+  {
+    title: "Everybody gets more",
+    text: "All incomes in the town rise by 20 per cent: pensions, wages, everything. At the start, 20 per cent of the people have less than 60 per cent of the median and count as at risk of poverty.",
+    question: "What happens to the share of people at risk of poverty?",
+    options: ["It falls, because everybody has more", "It stays at 20 per cent", "It rises, because people with much money gain more euros"],
+    correct: 1,
+    button: "Raise all incomes",
+    hide: ["risk", "line"],
+    before: { now: { ...START }, labels: ["Before"] },
+    after: { now: { ...START, rise: 20 }, other: { ...START }, labels: ["After", "Before"] },
+    explanation: [
+      "The older person alone has 1,260 euros in place of 1,050. But the median rises too, and the line moves from 1,080 to 1,296 euros. The same people stay below it.",
+      "The fifths do not change either. Both measures describe a place among others. Whether people can buy more is a question for the euros themselves, after the rise in prices is taken off.",
+    ],
+  },
+  {
+    title: "No answer",
+    text: "Half of the older people who live alone do not state their income. The study leaves them out and forms the fifths from everybody else. Nothing has changed in the town.",
+    question: "What happens to the gap in poor health?",
+    options: ["It stays at 26 points, because the others are the same people", "It falls to about half", "It rises, because the lowest fifth is smaller"],
+    correct: 1,
+    button: "Leave them out",
+    hide: ["lowest", "gap"],
+    before: { now: { ...START }, labels: ["All answers"] },
+    after: { now: { ...START, stated: 50 }, other: { ...START }, labels: ["Half of them missing", "All answers"] },
+    explanation: [
+      "The gap falls from 26 to 13.6 points. Of 100 people, 90 are left, and each fifth holds 18. The lowest one consists of 10 older people and 8 members of families: (10 × 36 + 8 × 8) ÷ 18 = 23.6 per cent in poor health.",
+      "The missing people were a tenth of the town, but they all stood at one end and were often ill. This is why a report has to say how many incomes are missing, and what is known about these people.",
+    ],
+  },
+];
+
+const untouched = (state) => state.pension === 1050 && state.family === 2300 && state.rise === 0 && state.stated === 100 && state.outcome === 0;
+const usual = (state) => Math.abs(state.adult - 0.5) < 1e-9 && Math.abs(state.child - 0.3) < 1e-9;
+const CHALLENGES = [
+  {
+    text: "Keep the rule of the start (0.5 and 0.3). Raise the income of the older people who live alone until nobody in the town is at risk of poverty.",
+    solved: (state, values) => usual(state) && state.rise === 0 && state.stated === 100 && state.family === 2300 && values.risk === 0,
+    hint: "Where does the dashed line stand, and does it move while you drag?",
+    comment: "The line stands at 1,080 euros, 60 per cent of 1,800. The older couple stands in the middle of the town, so its income sets the line.",
+    example: { ...START, pension: 1080 },
+  },
+  {
+    text: "Leave all incomes and everybody's health as they are at the start. Find a rule for which poor health is less frequent in the lowest fifth than in the highest.",
+    solved: (state, values) => untouched(state) && values.gap < 0,
+    hint: "Which household has healthy members and could move to the last place?",
+    comment: "Only the rule has changed, and the gap has turned round. A study therefore names its rule before it looks at the results.",
+    example: { ...START, child: 0.5 },
+  },
+  {
+    text: "Keep the rule of the start. How much money does the family need so that its members stand where the worker who lives alone stands? Come within 15 euros of his income.",
+    solved: (state, values) => usual(state) && state.rise === 0 && Math.abs(values.eachFamily - 1900) <= 15,
+    hint: "For how many single persons does the family count?",
+    comment: "1,900 × 2.1 = 3,990 euros. An income that counts for each person can always be turned back into the money of a household.",
+    example: { ...START, family: 3990 },
+  },
+];
+
+const euros = (value) => Math.round(value).toLocaleString("en-GB");
+const inWords = (state) => `each further adult counts ${fixed(2)(state.adult)} and each child ${fixed(2)(state.child)}`;
+
+const ROWS = [
+  ["counts", "Family counts for", "Single persons", fixed(2)],
+  ["eachFamily", "Family", "Income for each person, euros", euros],
+  ["eachOlder", "Older person alone", "Income, euros", euros],
+  ["line", "Line", "60 per cent of the median, euros", euros],
+  ["risk", "At risk of poverty", "Below the line, per cent", fixed(1)],
+  ["lowest", "Lowest fifth", "Poor health or exhaustion, per cent", fixed(1)],
+  ["highest", "Highest fifth", "Poor health or exhaustion, per cent", fixed(1)],
+  ["gap", "Gap", "Lowest minus highest, in points", fixed(1)],
+];
+const LIVE = ["gap", "risk", "eachFamily"];
+
+function buildControls() {
+  fields("rule", [
+    { key: "adult", label: "Each further adult counts", min: 0, max: 1, step: 0.05, slider: true },
+    { key: "child", label: "Each child counts", min: 0, max: 1, step: 0.05, slider: true },
+    { key: "outcome", label: "Outcome", options: [[0, "poor health"], [1, "exhaustion"]] },
+  ]);
+  fields("town", [
+    { key: "pension", label: "Income of an older person alone", min: 500, max: 3000, step: 10, unit: " euros" },
+    { key: "family", label: "Income of the family", min: 1000, max: 4500, step: 10, unit: " euros" },
+    { key: "rise", label: "Rise of all incomes", min: 0, max: 20, step: 5, unit: "%" },
+    { key: "stated", label: "Older people alone who state their income", min: 10, max: 100, step: 10, unit: "%" },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+function drawFigure(view) {
+  const { now, other } = view;
+  const values = toyModel.compute(now);
+  const before = other ? toyModel.compute(other) : null;
+  const hidden = secret("gap");
+
+  // Left: one row for each kind of household
+  const plan = chart("homes", { height: 330, left: 14, right: 14, x: [0, 5500], y: [0, 5], xTicks: [0, 1000, 2000, 3000, 4000, 5000], xText: euros, xTitle: "Euros a month" });
+  const list = toyModel.homes(now).map((home) => ({ ...home, each: home.income / (1 + now.adult * (home.adults - 1) + now.child * home.children) }));
+  list.forEach((home, index) => {
+    const level = 4.3 - index;
+    // The line leaves the names free
+    if (!secret("line")) plan.line([[values.line, Math.max(0, level - 0.45)], [values.line, level + 0.2]], "border");
+    if (index === 3 && secret("eachFamily")) {
+      plan.dot(home.income, level, "whole", 6);
+    } else {
+      plan.line([[home.each, level], [home.income, level]], "step");
+      if (home.income - home.each > 1) plan.dot(home.income, level, "whole", 6);
+      plan.dot(home.each, level, "each", 7);
+    }
+    plan.text(0, level, home.name, { anchor: "start", dy: -13, kind: "" });
+  });
+  const factor = 1 + now.rise / 100;
+  plan.grip(list[0].income, 4.3, (x) => change({ pension: within(x / factor, { min: 500, max: 3000, step: 10 }) }), 18);
+  if (list[3].income - list[3].each > 1 || !secret("eachFamily")) plan.grip(list[3].income, 1.3, (x) => change({ family: within(x / factor, { min: 1000, max: 4500, step: 10 }) }), 18);
+  plan.show(`Income that counts for each person, if ${inWords(now)}: ${list.map((home) => `${home.name} ${secret("eachFamily") && home.adults + home.children === 4 ? "hidden" : euros(home.each)}`).join(", ")}.`);
+
+  // Right: the five fifths
+  const keys = ["lowest", "second", "third", "fourth", "highest"];
+  const what = Math.round(now.outcome) === 1 ? "Often exhausted, %" : "In poor health, %";
+  const bars = chart("fifths", { height: 290, x: [0, 5], y: [0, 45], xTicks: [0.5, 1.5, 2.5, 3.5, 4.5], yTicks: [0, 10, 20, 30, 40], xText: (place) => ["lowest", "2nd", "3rd", "4th", "highest"][Math.floor(place)], yText: fixed(0), yTitle: what });
+  keys.forEach((key, index) => {
+    if (hidden && other) return;
+    bars.bar(index + 0.18, index + 0.82, values[key], index === 0 || index === 4 ? "fifth outer" : "fifth", 0);
+    bars.text(index + 0.5, values[key], fixed(1)(values[key]), { dy: -8 });
+    if (before) bars.line([[index + 0.14, 0], [index + 0.14, before[key]], [index + 0.86, before[key]], [index + 0.86, 0]], "earlier");
+  });
+  bars.show(hidden ? `${what} by fifth, before the change.` : `${what} from the lowest to the highest fifth: ${keys.map((key) => fixed(1)(values[key])).join(", ")}.`);
+  showFields(now);
+}

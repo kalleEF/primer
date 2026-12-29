@@ -1,0 +1,632 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "A couple lives with three children aged 3, 7 and 15. The household has 4,200 euros net a month. Which income counts for each member with the modified OECD scale? Give whole euros.",
+      "answer": 1615,
+      "tolerance": 1,
+      "decimals": 0,
+      "unit": "euros",
+      "slips": [
+        {
+          "value": 1750,
+          "feedback": "You counted all three children with 0.3. The one of 15 counts 0.5."
+        },
+        {
+          "value": 840,
+          "feedback": "This is income per head. The scale lets the members share a part."
+        },
+        {
+          "value": 1878,
+          "feedback": "This is the square root of 5. The question asks for the modified OECD scale."
+        },
+        {
+          "value": 1909,
+          "feedback": "You counted 2.2 persons. Add up again: 1, then 0.5 twice, then 0.3 twice."
+        }
+      ],
+      "hints": [
+        "From which age on does a child count like an adult?"
+      ],
+      "explanation": "The household counts for 1 + 0.5 + 0.5 + 0.3 + 0.3 = 2.6 single persons. The child of 15 counts like an adult. 4,200 ÷ 2.6 = 1,615 euros.",
+      "review": "explainer#scale",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "A study sorts people by the total income of their household and divides by nothing. What does it assume?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Five people live as cheaply as one.",
+          "correct": true,
+          "feedback": "Yes. Without a division, a second person costs nothing."
+        },
+        {
+          "id": "b",
+          "text": "Every further person needs as much as the first one.",
+          "correct": false,
+          "feedback": "This is the assumption behind income per head."
+        },
+        {
+          "id": "c",
+          "text": "Large households have more income than small ones.",
+          "correct": false,
+          "feedback": "This is often true, but nobody has to assume it."
+        },
+        {
+          "id": "d",
+          "text": "All members of a household earn the same.",
+          "correct": false,
+          "feedback": "Who earns the money plays no role for any of the rules."
+        }
+      ],
+      "hints": [
+        "What does a second person cost if nothing is divided?"
+      ],
+      "explanation": "Total income gives a person in a household of five the same place as somebody who lives alone on the same sum. This would be right if everything could be shared. Heating comes close to it, and food does not.",
+      "review": "explainer#scale",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "In a country, the incomes of the richest tenth double. Nobody else's income changes. What happens to the share of people below 60 per cent of the median?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It stays the same.",
+          "correct": true,
+          "feedback": "Yes. The median belongs to the person in the middle, and this income has not changed."
+        },
+        {
+          "id": "b",
+          "text": "It rises, because the distance to the top has grown.",
+          "correct": false,
+          "feedback": "The distance has grown, but the line follows the middle and not the top."
+        },
+        {
+          "id": "c",
+          "text": "It rises, because the average income is higher.",
+          "correct": false,
+          "feedback": "The average rises. The line uses the median, which does not move."
+        },
+        {
+          "id": "d",
+          "text": "It falls, because the country has become richer.",
+          "correct": false,
+          "feedback": "Nobody at the bottom has more money, and the line has not moved."
+        }
+      ],
+      "hints": [
+        "Whose income is the median?"
+      ],
+      "explanation": "The line depends on the income of the person in the middle. If only the top moves, the median and the line stay. The mean income rises, and so do measures of inequality that look at the whole row. One number never tells everything about a distribution.",
+      "review": "explainer#position",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "Seven people have equivalised incomes of 700, 900, 1,300, 1,500, 1,800, 2,400 and 6,100 euros. Below which income does somebody count as at risk of poverty? Give whole euros.",
+      "answer": 900,
+      "tolerance": 1,
+      "decimals": 0,
+      "unit": "euros",
+      "slips": [
+        {
+          "value": 1260,
+          "feedback": "You took 60 per cent of the mean, 2,100 euros. The line uses the median."
+        },
+        {
+          "value": 750,
+          "feedback": "This is half of the median. The line stands at 60 per cent."
+        },
+        {
+          "value": 1500,
+          "feedback": "This is the median itself."
+        },
+        {
+          "value": 780,
+          "feedback": "You took 60 per cent of 1,300. Count again: which income stands in the middle of seven?"
+        }
+      ],
+      "hints": [
+        "Which income stands in the middle of the row?"
+      ],
+      "explanation": "The median is 1,500 euros, the fourth of seven incomes. 60 per cent of it are 900 euros. Only the person with 700 euros lies below, because 900 is not less than 900. The mean would be 2,100 euros, pulled up by one high income.",
+      "review": "explainer#position",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "In a health survey, asthma is most frequent among children. A team first uses the modified OECD scale, then income per head. What happens to asthma in the lowest fifth?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It becomes more frequent, because more children enter this fifth.",
+          "correct": true,
+          "feedback": "Yes. Per head, households with children move down, and they bring asthma with them."
+        },
+        {
+          "id": "b",
+          "text": "It becomes rarer, because this happened with poor health in the explainer.",
+          "correct": false,
+          "feedback": "There, older people were ill. The direction depends on who has the illness."
+        },
+        {
+          "id": "c",
+          "text": "It stays the same, because nobody gets asthma from a calculation.",
+          "correct": false,
+          "feedback": "Nobody gets ill, but other people form the lowest fifth."
+        },
+        {
+          "id": "d",
+          "text": "It becomes rarer, because larger households share more.",
+          "correct": false,
+          "feedback": "Income per head assumes that nothing is shared, so large households move down."
+        }
+      ],
+      "hints": [
+        "Which households move down if each person counts fully?"
+      ],
+      "explanation": "Income per head divides by the number of people. Households with children lose places, and people who live alone gain some. So the lowest fifth holds more children. An illness of children becomes more frequent there, an illness of old age rarer.",
+      "review": "explainer#bottom",
+      "claims": [
+        "C4",
+        "C6"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Study A finds a gap in poor health of 6 points between the lowest and the highest income fifth, study B one of 14 points in another country. Study A used income per head, study B the square root of household size. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rules have to agree before the gaps are compared.",
+          "correct": true,
+          "feedback": "Yes. The same data can give very different gaps under these two rules."
+        },
+        {
+          "id": "b",
+          "text": "Health is more unequal in the country of study B.",
+          "correct": false,
+          "feedback": "This may be so, but the rules alone can produce such a difference."
+        },
+        {
+          "id": "c",
+          "text": "Health is more unequal in the country of study A.",
+          "correct": false,
+          "feedback": "Nothing in the numbers points to this."
+        },
+        {
+          "id": "d",
+          "text": "Study A made a mistake, because income per head is never used.",
+          "correct": false,
+          "feedback": "Income per head is a rule like others. It assumes that nothing is shared."
+        }
+      ],
+      "hints": [
+        "How would the gap of study B look with the rule of study A?"
+      ],
+      "explanation": "Income per head moves large households down and people who live alone up. If illness is frequent among older people who live alone, the gap shrinks by this alone. Ask one of the teams for a calculation with the other rule.",
+      "review": "explainer#bottom",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A study of people aged 70 and older measures social position by the net household income of the last month. What does this number miss at this age? Suggest what the study should ask in addition, and give a reason.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names wealth: savings, or a home of one's own, which can make people with the same pension live very differently.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Names a second gap, for example the position during working life, the income over many years, or care costs.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Suggests a concrete question, such as whether the household owns its home, the size of its savings, or education and last job, and gives a reason.",
+          "points": 2
+        }
+      ],
+      "model_answer": "Two widows with the same pension can live very differently: one pays rent, the other owns her house and has savings for hard times. The income of one month does not show this. It also says little about the decades before retirement. I would ask whether the household owns its home and how many months it could live on its savings, because wealth cushions a loss. The last job and education would show the position during working life.",
+      "hints": [
+        "What can older people live on besides their pension?"
+      ],
+      "explanation": "Income stays useful at this age, because most people live on a pension. Wealth becomes more important than among young adults, and education is known for nearly everybody and no longer changes. A study with two measures can show whether they tell the same story.",
+      "review": "explainer#limits",
+      "claims": [
+        "C13",
+        "C14"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "In a survey with 2,000 people, 240 do not state their income. The report says: \"People without information on income were excluded.\" It then compares fifths of the other 1,760. What do you want to know before you trust the comparison, and what would you ask the authors to do?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Wants to know whether the 240 differ from the others, for example in age, education, household or health, or whether they stand at one end of the incomes.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Asks for one of the two: a separate row for the 240 with their health, or estimated incomes from other information, and best a comparison with the result without them.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Says that the direction of the error is open without this information.",
+          "points": 1
+        }
+      ],
+      "model_answer": "I want to know who the 240 people are. Are they older, less educated or more often ill than the others? If many of them have very little money and poor health, the lowest fifth looks healthier than it is. If they are wealthy, the highest fifth is affected. Without this information, I cannot say in which direction the gap is wrong. The authors should show the 240 as a group of their own, and repeat the analysis with incomes that are estimated from education, job and household.",
+      "hints": [
+        "Are these 240 people like the others?",
+        "What could the report show about them, although their income is unknown?"
+      ],
+      "explanation": "Twelve per cent are missing here. Leaving them out is only harmless if they resemble the others. A table by age, education and health takes little work and answers this. Estimated incomes use the same information in a more complete way.",
+      "review": "explainer#missing",
+      "claims": [
+        "C17"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A survey of 2024 finds that people in the lowest income fifth have had a stroke more often than others. Which information would help most to judge whether the illness has lowered the income?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their income in the years before the stroke",
+          "correct": true,
+          "feedback": "Yes. If it was already low, the illness cannot be the reason for it."
+        },
+        {
+          "id": "b",
+          "text": "The result with a second equivalence scale",
+          "correct": false,
+          "feedback": "This shows how the rule matters. It says nothing about what came first."
+        },
+        {
+          "id": "c",
+          "text": "A larger sample",
+          "correct": false,
+          "feedback": "The gap would be known more exactly, and its direction would stay open."
+        },
+        {
+          "id": "d",
+          "text": "The share of people below 60 per cent of the median",
+          "correct": false,
+          "feedback": "This is another line in the same incomes of 2024."
+        }
+      ],
+      "hints": [
+        "What has to be known about the time?"
+      ],
+      "explanation": "In one survey, income and illness are measured on the same day. A stroke can end a working life, and a low income can come before it. Incomes from earlier years separate the two. In Germany, incomes from work fell by about a quarter after a diagnosis of cancer.",
+      "review": "explainer#limits",
+      "claims": [
+        "C16",
+        "C27"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "A report forms fifths of households by total income. The lowest fifth of the households holds only 12 per cent of the people. How can this be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Many people who live alone are in it.",
+          "correct": true,
+          "feedback": "Yes. Small households have less income in total, so they fill the lowest fifth, and few people live in them."
+        },
+        {
+          "id": "b",
+          "text": "Poor people do not take part in surveys.",
+          "correct": false,
+          "feedback": "This may happen, but it does not explain why 20 per cent of the households hold 12 per cent of the people."
+        },
+        {
+          "id": "c",
+          "text": "The report has made an error, because a fifth holds 20 per cent.",
+          "correct": false,
+          "feedback": "It holds 20 per cent of the households. The number of people in them differs."
+        },
+        {
+          "id": "d",
+          "text": "Large families have little money.",
+          "correct": false,
+          "feedback": "Then the lowest fifth would hold more than 20 per cent of the people."
+        }
+      ],
+      "hints": [
+        "How many people live in a household of the lowest fifth?"
+      ],
+      "explanation": "A fifth of the households is not a fifth of the people. If total income sorts the row, small households gather at the bottom. A statement about the population needs people as the unit: every person gets the income that counts for the household, and every person counts once.",
+      "review": "explainer#position",
+      "claims": [
+        "C6"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "With one rule, the lowest fifth of a town consists of 60 per cent older people and 40 per cent members of families. Of these two groups, 35 and 10 per cent are in poor health. With another rule, it consists of 20 per cent older people and 80 per cent members of families. By how many percentage points does poor health in the lowest fifth fall?",
+      "answer": 10,
+      "tolerance": 0.1,
+      "decimals": 0,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 15,
+          "feedback": "This is the share in poor health under the second rule. The question asks for the change."
+        },
+        {
+          "value": 25,
+          "feedback": "This is the share in poor health under the first rule, or the difference between both groups."
+        },
+        {
+          "value": 40,
+          "feedback": "This is the change in the share of older people. Now include how often both groups are ill."
+        },
+        {
+          "value": 14,
+          "feedback": "You took 60 minus 20 per cent of the 35. The families that enter are ill as well, with 10 per cent."
+        }
+      ],
+      "hints": [
+        "What is the average of the lowest fifth under each rule?"
+      ],
+      "explanation": "First rule: 0.60 × 35 + 0.40 × 10 = 25 per cent. Second rule: 0.20 × 35 + 0.80 × 10 = 15 per cent. The lowest fifth looks healthier by 10 points, and nobody's health has changed.",
+      "review": "explainer#bottom",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "A mother and a father live with a daughter of 5 years on 2,520 euros net a month. Which income counts for each of them with the modified OECD scale? Give whole euros.",
+      "answer": 1400,
+      "tolerance": 1,
+      "decimals": 0,
+      "unit": "euros",
+      "slips": [
+        {
+          "value": 840,
+          "feedback": "This is income per head."
+        },
+        {
+          "value": 1455,
+          "feedback": "This is the square root of 3. The question asks for the modified OECD scale."
+        },
+        {
+          "value": 1680,
+          "feedback": "You forgot the daughter. She counts 0.3."
+        },
+        {
+          "value": 1260,
+          "feedback": "You counted the daughter as 0.5. She is under 14 and counts 0.3."
+        }
+      ],
+      "hints": [
+        "For how many single persons does this household count?"
+      ],
+      "explanation": "The household counts for 1 + 0.5 + 0.3 = 1.8 single persons, and 2,520 ÷ 1.8 = 1,400 euros.",
+      "review": "explainer#scale",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Which of these numbers could fall to zero in a country?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The share of people below 60 per cent of the median",
+          "correct": true,
+          "feedback": "Yes. If all incomes lie close enough together, nobody is below the line."
+        },
+        {
+          "id": "b",
+          "text": "The share of people in the lowest income fifth",
+          "correct": false,
+          "feedback": "It is 20 per cent by construction, whatever the incomes are."
+        },
+        {
+          "id": "c",
+          "text": "The share of people below the median",
+          "correct": false,
+          "feedback": "Half of the people stand below the middle, or nearly half if many incomes are equal."
+        },
+        {
+          "id": "d",
+          "text": "The number of people in the lowest tenth",
+          "correct": false,
+          "feedback": "A tenth of the people stands there in every country."
+        }
+      ],
+      "hints": [
+        "Which of these groups has a size that is not fixed in advance?"
+      ],
+      "explanation": "Fifths, tenths and halves have a fixed size. The line at 60 per cent of the median looks at the distance from the middle. In a country with small differences, few people or nobody could be below it.",
+      "review": "explainer#position",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Under which rule does a person who lives alone stand highest in the row of all people?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Income per head",
+          "correct": true,
+          "feedback": "Yes. All larger households are divided by the full number of their members and fall behind."
+        },
+        {
+          "id": "b",
+          "text": "Total income of the household",
+          "correct": false,
+          "feedback": "Here the person stands lowest, because larger households keep all their money."
+        },
+        {
+          "id": "c",
+          "text": "The square root of the number of people",
+          "correct": false,
+          "feedback": "It divides by less than income per head, so more households stay in front."
+        },
+        {
+          "id": "d",
+          "text": "The modified OECD scale",
+          "correct": false,
+          "feedback": "A couple is divided by 1.5 and not by 2, so more households stay in front."
+        }
+      ],
+      "hints": [
+        "The own income stays the same under every rule. What happens to the others?"
+      ],
+      "explanation": "A person who lives alone counts 1 under every rule. What changes is the income that counts for all others. The more a rule divides it, the more households fall behind the person living alone.",
+      "review": "explainer#scale",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Two retired teachers have the same pension. One pays rent, the other lives in a flat of her own. Which measure shows the difference between them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wealth",
+          "correct": true,
+          "feedback": "Yes. The flat belongs to it, and it saves her the rent every month."
+        },
+        {
+          "id": "b",
+          "text": "Disposable household income",
+          "correct": false,
+          "feedback": "It is the same for both, because the pension is the same."
+        },
+        {
+          "id": "c",
+          "text": "Education",
+          "correct": false,
+          "feedback": "Both have studied, so they stand in the same group."
+        },
+        {
+          "id": "d",
+          "text": "Equivalised income",
+          "correct": false,
+          "feedback": "Both live alone or with equally many people as far as we know, so it does not differ."
+        }
+      ],
+      "hints": [
+        "What does one of them own?"
+      ],
+      "explanation": "Income is what comes in, wealth is what is there. Among older people, the two can lie far apart. Kyriopoulos and colleagues therefore use wealth for people above 50.",
+      "review": "explainer#limits",
+      "claims": [
+        "C13"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Study A reports that poor health falls by 2 points per 1,000 euros of total household income. Study B reports 4 points per 1,000 euros of income per head. What do the two numbers say about which link is stronger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because 1,000 euros mean different sums.",
+          "correct": true,
+          "feedback": "Yes. For a family of four, 1,000 euros per head are 4,000 euros for the household."
+        },
+        {
+          "id": "b",
+          "text": "The link is twice as strong in study B.",
+          "correct": false,
+          "feedback": "The number is twice as large, but its unit is larger as well."
+        },
+        {
+          "id": "c",
+          "text": "The link is stronger in study A, because its unit is smaller.",
+          "correct": false,
+          "feedback": "The unit alone does not decide this either. The studies need the same measure."
+        },
+        {
+          "id": "d",
+          "text": "The link is equally strong, because both use 1,000 euros.",
+          "correct": false,
+          "feedback": "The word is the same, but one means the household and the other each person."
+        }
+      ],
+      "hints": [
+        "How much money does a family of four need for 1,000 euros more per head?"
+      ],
+      "explanation": "If all incomes are divided by a number, the same difference in health belongs to fewer euros. So a number per 1,000 euros grows with the scale. Fifths, or differences in per cent of income, can be compared.",
+      "review": "explainer#position",
+      "claims": [
+        "C9"
+      ]
+    }
+  ]
+}
