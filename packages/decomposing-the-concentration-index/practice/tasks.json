@@ -1,0 +1,187 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "whole-variable",
+      "title": "Another category is left out",
+      "goal": "G2",
+      "hints": [
+        "Which level has to stand first, and which rows belong to education?",
+        "The first level is left out: low, then medium and high. In both versions, add up the two rows of education.",
+        "per_cent_2 has names. The line above the sums shows how to pick the two rows of education from it."
+      ],
+      "checks": [
+        {
+          "label": "Education, high left out",
+          "value": "education_before",
+          "needs": "a number `education_before` in per cent of the index",
+          "expected": 42.19661,
+          "tolerance": 0.2,
+          "slips": [
+            {
+              "value": 38.868,
+              "feedback": "This is the row of low education only. Add the one of medium education."
+            },
+            {
+              "value": -0.0757685,
+              "feedback": "This is the contribution in units of the index. Take the column per_cent."
+            }
+          ]
+        },
+        {
+          "label": "Education, low left out",
+          "value": "education_after",
+          "needs": "a number `education_after` in per cent of the index",
+          "expected": 42.19661,
+          "tolerance": 0.2,
+          "slips": [
+            {
+              "value": 45.81284,
+              "feedback": "This is the row of high education only. Add the one of medium education."
+            },
+            {
+              "value": 52.106,
+              "feedback": "This is the sum over all characteristics. Take the two rows of education only."
+            }
+          ]
+        }
+      ],
+      "explanation": "With high education left out, the rows are 39 per cent for low and 3 for medium education. With low education left out, they are 46 for high and −4 for medium education. A report that reads single rows would find either low or high education most important, and medium education on both sides of zero. The sum is 42 per cent in both versions, and this is the number to report.",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "chunk": "even-spread",
+      "title": "Education spread evenly",
+      "goal": "G4",
+      "hints": [
+        "The variable even has the same mean as inactive. How did you calculate the concentration index of inactive?",
+        "Use the function absolute_index() with the new column, and divide by the weighted mean of the new column.",
+        "Take the line that begins with index in the first step, and put the new column in both places."
+      ],
+      "checks": [
+        {
+          "label": "Index with education spread evenly",
+          "value": "even_index",
+          "needs": "a number `even_index`",
+          "expected": -0.1037911,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.0293,
+              "feedback": "The division by the mean is missing."
+            },
+            {
+              "value": -0.1795588,
+              "feedback": "This is the index of inactivity itself. Use the column even."
+            },
+            {
+              "value": -0.0757677,
+              "feedback": "This is the difference, the contribution of education. The question asks for the new index."
+            }
+          ]
+        }
+      ],
+      "explanation": "With education spread evenly, the index would be −0.104 in place of −0.180. The difference, −0.076, is exactly the contribution of education. This is what the number says, and nothing more: the total stays, the ranking stays, and all other characteristics stay. In reality, people with more education may also earn more and move in the line.",
+      "claims": [
+        "C3",
+        "C8"
+      ]
+    },
+    {
+      "chunk": "smoking",
+      "title": "The same for smoking",
+      "goal": "G1",
+      "hints": [
+        "Which three numbers does a contribution need, besides the mean of the outcome? And what changes in decompose() if the outcome is smokes?",
+        "Fit lm() with smokes on the left side. The share of being born abroad is its coefficient times its mean, divided by the mean of smokes. Its own index is absolute_index() divided by its mean. In decompose(), only the left side of the formula changes.",
+        "For the interval, repeat the step with replicate() with the new formula, and take the row education of the result."
+      ],
+      "checks": [
+        {
+          "label": "Contribution of education to smoking",
+          "value": "smoking_education",
+          "needs": "a number `smoking_education` in units of the index",
+          "expected": -0.0634822,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.0571,
+              "feedback": "This is low education only. Add the row of medium education."
+            },
+            {
+              "value": 74.998,
+              "feedback": "This is per cent of the index. Give units of the index."
+            }
+          ]
+        },
+        {
+          "label": "Contribution of being born abroad to smoking",
+          "value": "smoking_abroad",
+          "needs": "a number `smoking_abroad` in units of the index",
+          "expected": 0.0287259,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.0287259,
+              "feedback": "Mind the sign: a negative coefficient times a negative index."
+            },
+            {
+              "value": -33.937,
+              "feedback": "This is per cent of the index. Give units of the index."
+            },
+            {
+              "value": -0.0918647,
+              "feedback": "This is the share of all smoking. Multiply it by the own index of being born abroad."
+            },
+            {
+              "value": 0.02152423,
+              "feedback": "You divided by the mean of inactivity. Take the mean of smokes."
+            },
+            {
+              "value": 0.006084,
+              "feedback": "The division by the mean of smoking is missing."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit for education",
+          "value": "smoking_limits[[1]]",
+          "needs": "two numbers in `smoking_limits`",
+          "expected": -0.0735,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": 58.657,
+              "feedback": "This is a limit in per cent. Give units of the index."
+            },
+            {
+              "value": -0.11006,
+              "feedback": "This is a limit of the index. Take the row education."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit for education",
+          "value": "smoking_limits[[2]]",
+          "needs": "two numbers in `smoking_limits`",
+          "expected": -0.0544,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": 104.368,
+              "feedback": "This is a limit in per cent. Give units of the index."
+            }
+          ]
+        }
+      ],
+      "explanation": "Daily smoking is concentrated among poorer people as well, with an index of −0.085. Education goes along with −0.063 of it (−0.074 to −0.055), or 75 per cent (59 to 104). Being born abroad contributes −0.092 × −0.313 = +0.029, or −34 per cent: people born abroad smoke less at the same education and have lower incomes. The same characteristic adds to the inequality in inactivity and works against the one in smoking. A report could say: \"In a model with education, country of birth, long-term illness, living alone, sex and age, education goes along with 75 per cent (95 per cent interval 59 to 104) of the income-related inequality in smoking. Being born abroad works against it. If people born abroad were spread evenly over the incomes, the index would be −0.113 in place of −0.085.\"",
+      "claims": [
+        "C3"
+      ]
+    }
+  ]
+}

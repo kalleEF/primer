@@ -38,6 +38,8 @@
 .prose ul,
 .prose ol {
   display: grid;
+  /* As wide as the text, even around a long formula */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.4em;
   padding-left: 1.4em;
 }
@@ -110,6 +112,13 @@
   overflow-y: hidden;
   padding: 0.35em 0;
   text-align: center;
+}
+
+/* A formula in the text with a term that is wider than the screen of a phone */
+.math.wide {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .katex {

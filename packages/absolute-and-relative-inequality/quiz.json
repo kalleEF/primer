@@ -1,0 +1,636 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "In a survey, 30 per cent of the tenants and 12 per cent of the owners live in a damp home. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The share is 18 per cent higher among tenants than among owners.",
+          "correct": false,
+          "feedback": "18 is the difference in percentage points. In per cent of the owners' share, it is 150 per cent more."
+        },
+        {
+          "id": "b",
+          "text": "The share is 18 percentage points higher among tenants.",
+          "correct": true,
+          "feedback": "Yes. 30 − 12 = 18 points, and 30 ÷ 12 = 2.5."
+        },
+        {
+          "id": "c",
+          "text": "The share is 250 per cent higher among tenants than among owners.",
+          "correct": false,
+          "feedback": "2.5 times as frequent means 150 per cent more. The first 100 per cent are the share of the owners."
+        },
+        {
+          "id": "d",
+          "text": "The share is 2.5 percentage points higher among tenants.",
+          "correct": false,
+          "feedback": "2.5 is the ratio. It has no unit."
+        }
+      ],
+      "hints": [
+        "Which of the two measures keeps the unit of the outcome?",
+        "\"Twice as frequent\" means 100 per cent more. What does 2.5 times mean?"
+      ],
+      "explanation": "The difference is 18 percentage points: of 100 tenants, 18 more live in a damp home than of 100 owners. The ratio is 2.5, which is 150 per cent more. A sentence with \"per cent\" alone leaves open which of the two is meant, so name points or times.",
+      "review": "explainer#measures",
+      "claims": [
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "A report on men aged 40 to 64 gives two numbers for deaths from heart disease, both from the same rates: 240 more deaths per 100,000 and year among manual workers than among other employees, and 1.6 times as many. How many deaths per 100,000 are there among the other employees?",
+      "answer": 400,
+      "tolerance": 2,
+      "decimals": 0,
+      "unit": "deaths",
+      "slips": [
+        {
+          "value": 150,
+          "feedback": "You divided the difference by the ratio. The difference is only the part above the lower rate, so it belongs to the ratio minus 1."
+        },
+        {
+          "value": 640,
+          "feedback": "This is the rate of the manual workers. The other employees have 240 deaths fewer."
+        },
+        {
+          "value": 384,
+          "feedback": "You multiplied the difference by the ratio. The question is which rate, multiplied by 0.6, gives 240."
+        }
+      ],
+      "hints": [
+        "If the lower rate is h, how do you write the higher one with the ratio?",
+        "The difference is h × 1.6 − h."
+      ],
+      "explanation": "If the lower rate is h, the higher one is 1.6 × h, and the difference is 0.6 × h = 240. So h is 240 ÷ 0.6 = 400, and the manual workers have 640. Difference and ratio of the same two rates always contain both of them. You can use this if a report leaves out the level.",
+      "review": "case#reading",
+      "claims": [
+        "C25"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Deaths of babies fall by a third in both groups of a country: from 9 to 6 per 1,000 births among mothers with low education, and from 6 to 4 among mothers with high education. What happens to the two measures?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both stay, because both groups have made the same progress.",
+          "correct": false,
+          "feedback": "The progress is equal in per cent. In points, the first group gained 3 and the second 2, so the difference has changed."
+        },
+        {
+          "id": "b",
+          "text": "The difference falls, and the ratio stays.",
+          "correct": true,
+          "feedback": "Yes. The difference falls from 3 to 2 deaths per 1,000 births, and the ratio is 1.5 both times."
+        },
+        {
+          "id": "c",
+          "text": "The difference stays, and the ratio rises.",
+          "correct": false,
+          "feedback": "This happens if both groups fall by the same number of points. Here, they fall by 3 and by 2."
+        },
+        {
+          "id": "d",
+          "text": "Both fall, because fewer babies die.",
+          "correct": false,
+          "feedback": "The ratio compares both groups with each other. If both fall by the same percentage, it does not notice."
+        }
+      ],
+      "hints": [
+        "Calculate both measures for the beginning and for the end.",
+        "What does a ratio do if numerator and denominator are multiplied by the same number?"
+      ],
+      "explanation": "If both groups fall by the same percentage, numerator and denominator shrink by the same factor, and the ratio stays at 1.5. The difference shrinks by a third like everything else, from 3 to 2. Both numbers are right: the chances have remained as unequal as before, and fewer additional babies die.",
+      "review": "explainer#level",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "In a screening programme, 92 per cent of the women from rich areas and 84 per cent of the women from poor areas take part. How many times as frequent is it among women from poor areas not to take part? Give one decimal.",
+      "answer": 2.0,
+      "tolerance": 0.04,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 0.9,
+          "feedback": "This is the ratio of the shares that take part, 84 ÷ 92. The question counts those who do not."
+        },
+        {
+          "value": 1.1,
+          "feedback": "This is 92 ÷ 84, the ratio of the shares that take part. The question counts those who do not."
+        },
+        {
+          "value": 0.5,
+          "feedback": "You divided the rich by the poor areas. The question asks for the poor compared with the rich areas."
+        },
+        {
+          "value": 8,
+          "feedback": "This is the difference in percentage points. The question asks how many times as frequent it is."
+        }
+      ],
+      "hints": [
+        "Which share of the women does not take part, in each group?",
+        "Which group stands in the numerator?"
+      ],
+      "explanation": "Not taking part: 100 − 84 = 16 per cent in poor and 100 − 92 = 8 per cent in rich areas, and 16 ÷ 8 = 2. For the women who take part, the ratio is 84 ÷ 92 = 0.91, which looks almost equal. The same 8 points are small compared with 92 and large compared with 8. A report should say which side it counts, and why.",
+      "review": "explainer#side",
+      "claims": [
+        "C11",
+        "C12"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "In a city, many people wait more than half a year for a flat. In 2015, it was 30 per cent of those with low and 12 per cent of those with high income. In 2025, it is 18 and 6 per cent. Which sentence belongs in the report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The gap has grown: the ratio rose from 2.5 to 3.0, so people with low income fell further behind.",
+          "correct": false,
+          "feedback": "The ratio is right, and this is half of the picture. The difference fell from 18 to 12 points, and long waiting became rarer in both groups."
+        },
+        {
+          "id": "b",
+          "text": "The gap has shrunk: the difference fell from 18 to 12 points, so the city has become more equal.",
+          "correct": false,
+          "feedback": "The difference is right, and this is half of the picture. Relative to the level, people with low income fell back."
+        },
+        {
+          "id": "c",
+          "text": "Waiting fell to 18 and 6 per cent. The difference fell to 12 points, and the ratio rose to 3.0.",
+          "correct": true,
+          "feedback": "Yes. The sentence gives the level and both measures, and leaves the judgement to the readers."
+        },
+        {
+          "id": "d",
+          "text": "The gap is unchanged: one measure rose and the other one fell, so that they cancel each other out.",
+          "correct": false,
+          "feedback": "The two measures do not cancel each other out. They answer different questions."
+        }
+      ],
+      "hints": [
+        "Calculate both measures for both years.",
+        "What would a reader of each sentence believe about the measure that is missing?"
+      ],
+      "explanation": "The group with low income fell by 12 points or 40 per cent, the group with high income by 6 points or 50 per cent. So the difference shrank and the ratio grew. A sentence with only one of them is true and misleading at the same time. With the shares, readers can check both.",
+      "review": "explainer#summary",
+      "claims": [
+        "C8",
+        "C19"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "In a sample, 36 per cent of 400 boys and 20 per cent of 400 girls play video games every day. Calculate the 95 per cent interval of the difference. What is its lower limit, in percentage points? Give one decimal.",
+      "answer": 9.9,
+      "tolerance": 0.15,
+      "decimals": 1,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 12.9,
+          "feedback": "You went down by one standard error. A 95 per cent interval needs 1.96 of them."
+        },
+        {
+          "value": 7.4,
+          "feedback": "You added the two standard errors. The squared ones add up: the root of 2.40² + 2.00² is 3.12."
+        },
+        {
+          "value": 22.1,
+          "feedback": "This is the upper limit."
+        },
+        {
+          "value": 15.8,
+          "feedback": "You used the variances in place of the standard errors. Take the root of their sum: it is 0.0312, or 3.12 points."
+        }
+      ],
+      "hints": [
+        "What is the standard error of each share?",
+        "The squared standard errors add up. Then go down from the difference by 1.96 standard errors."
+      ],
+      "explanation": "The standard errors are √(0.36 × 0.64 ÷ 400) = 0.024 and √(0.20 × 0.80 ÷ 400) = 0.020. Together: √(0.024² + 0.020²) = 0.0312, or 3.12 points. The interval is 16 ± 1.96 × 3.12, from 9.9 to 22.1 points.",
+      "review": "explainer#intervals",
+      "claims": [
+        "C20"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "The share of young people who finish school rose from 64 to 92 per cent in poor districts and from 80 to 96 per cent in rich ones. A minister says: \"Relative inequality has almost disappeared, the ratio went from 0.80 to 0.96.\" Count the young people who do not finish school. What happens to their ratio, and why do both ratios tell another story?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Calculates the ratio of those who do not finish, poor divided by rich: 36 ÷ 20 = 1.8 and 8 ÷ 4 = 2.0 (or the reverse, 0.56 and 0.50), and says that this inequality grew.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains that the same difference is compared with another level: small next to a share near 100 per cent, large next to a share near 0.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Says that both ratios are correct and that a report should name the side it counts, or show both sides or the difference (16 and 4 points).",
+          "points": 1
+        }
+      ],
+      "model_answer": "Not finishing: 36 against 20 per cent before and 8 against 4 per cent now, so the ratio rose from 1.8 to 2.0. Among those who finish, both shares are close to 100 per cent, and 4 points are little beside 96. Among the others, the same 4 points stand beside 4. Both ratios are right. The minister should say which side is counted, and add that the difference fell from 16 to 4 points.",
+      "hints": [
+        "Subtract each share from 100 and divide again.",
+        "Compare the 4 points of today with 96 and with 4."
+      ],
+      "explanation": "The difference is the same on both sides, 16 points before and 4 points now. A ratio sets it in relation to a level, and the level differs: 96 per cent finish, 4 per cent do not. At a very high level, a ratio near 1 is unavoidable. It is therefore no proof of equal chances.",
+      "review": "explainer#side",
+      "claims": [
+        "C11",
+        "C12",
+        "C13"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A study reports a ratio of 1.5 (95 per cent interval 1.2 to 1.9) for 2005 and of 2.1 (1.7 to 2.6) for 2020. The authors want to know whether relative inequality has grown. What do they need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing more. The intervals overlap, so there is no change.",
+          "correct": false,
+          "feedback": "Two intervals can overlap although the change is larger than chance. The change needs an interval of its own."
+        },
+        {
+          "id": "b",
+          "text": "Nothing more. 2.1 lies outside the interval of 2005, so the gap has grown.",
+          "correct": false,
+          "feedback": "This ignores the uncertainty of 2020. The change needs an interval that contains both."
+        },
+        {
+          "id": "c",
+          "text": "The ratio of the two ratios, with its own interval.",
+          "correct": true,
+          "feedback": "Yes. 2.1 ÷ 1.5 = 1.4, and its interval says whether 1, no change, is possible."
+        },
+        {
+          "id": "d",
+          "text": "The difference of the two differences, because a ratio cannot be tested.",
+          "correct": false,
+          "feedback": "Ratios can be tested on the logarithmic scale. The difference of the differences answers another question, the one on the absolute gap."
+        }
+      ],
+      "hints": [
+        "Which number describes the change of a ratio?",
+        "Which value of this number means \"no change\"?"
+      ],
+      "explanation": "The question is about the change, so the change needs an estimate and an interval. For ratios, it is the ratio of both ratios, 2.1 ÷ 1.5 = 1.4, calculated on the logarithmic scale. A published interval gives the standard error: (ln 1.9 − ln 1.2) ÷ 3.92 = 0.117 for 2005 and (ln 2.6 − ln 1.7) ÷ 3.92 = 0.108 for 2020. The interval of 1.4 then runs from about 1.02 to 1.91. It does not contain 1, so the data fit badly with an unchanged ratio, although the two intervals overlap.",
+      "review": "explainer#intervals",
+      "claims": [
+        "C15",
+        "C14",
+        "C20"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "In region A and in region B, the share of people without a bank account is 10 points higher in the lowest than in the highest group of education. Both regions have the same number of adults. The lowest group holds 40 per cent of them in A and 4 per cent in B. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inequality is the same in both regions, and so is the number of people behind it.",
+          "correct": false,
+          "feedback": "The gap between the two groups is the same. The group behind the 10 points is ten times as large in A."
+        },
+        {
+          "id": "b",
+          "text": "The gap is the same, but it concerns ten times as many people in A.",
+          "correct": true,
+          "feedback": "Yes. Difference and ratio do not contain the sizes of the groups, so a report has to add them."
+        },
+        {
+          "id": "c",
+          "text": "The two regions cannot be compared, because their groups differ in size.",
+          "correct": false,
+          "feedback": "The 10 points can be compared. What is missing is the information on the sizes, and on the groups in between."
+        },
+        {
+          "id": "d",
+          "text": "Inequality is larger in B, because small groups are always further behind.",
+          "correct": false,
+          "feedback": "The 10 points are the same. A small group can be an extreme one, but this does not make the gap larger."
+        }
+      ],
+      "hints": [
+        "Which information does the difference use, and which one does it leave out?",
+        "What does it mean for a group if only 4 of 100 adults belong to it?"
+      ],
+      "explanation": "Difference and ratio treat every group alike, whatever its size. In A, the higher share concerns 40 per cent of the adults, in B only 4 per cent. The lowest group in B may also stand for a more extreme position, because almost everybody has reached a higher level. Therefore, show sizes and values of all groups, or use an index that includes the sizes.",
+      "review": "explainer#groups",
+      "claims": [
+        "C16",
+        "C7"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A public health office asks who has not seen a dentist for three years. In 2008, it was 50 per cent of the adults with low and 20 per cent of those with high income. In 2020, it was 35 and 10 per cent. Write three to four sentences for its report. Take care that nobody can draw a one-sided headline from them.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Gives the level: the shares of both groups in both years, or says that they fell in both groups with numbers.",
+          "points": 1
+        },
+        {
+          "id": "r2",
+          "criterion": "Gives both measures with the right values and units: the difference fell from 30 to 25 percentage points, and the ratio rose from 2.5 to 3.5.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Says which side is counted (not having seen a dentist) and who is compared with whom.",
+          "points": 1
+        },
+        {
+          "id": "r4",
+          "criterion": "Claims no cause and makes no one-sided judgement such as \"inequality has fallen\" without naming the measure.",
+          "points": 1
+        }
+      ],
+      "model_answer": "In 2008, 50 per cent of the adults with low and 20 per cent of those with high income had not seen a dentist for three years. By 2020, the shares fell to 35 and 10 per cent. The difference between both groups became smaller, from 30 to 25 percentage points. Relative to the level, the gap grew: missing visits were 2.5 times as frequent with low as with high income in 2008, and 3.5 times in 2020.",
+      "hints": [
+        "Start with what happened in each group.",
+        "Name both measures with their units, and say in which direction each has moved."
+      ],
+      "explanation": "The group with low income fell by more points, 15 against 10, but by a smaller percentage, 30 against 50. So the difference shrank and the ratio grew. The order level, difference, ratio lets readers understand why both statements hold.",
+      "review": "explainer#summary",
+      "claims": [
+        "C8",
+        "C19",
+        "C34"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A student looks at all pairs of eight levels of education and finds the largest gap in back pain between \"no certificate\" (3 per cent of the adults) and \"doctorate\" (1 per cent). He wants to report this ratio alone, as \"the social gap in back pain\". Name two problems and suggest a better plan.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names two problems, for example: the pair was chosen because of the result, so the gap is exaggerated by chance; both groups are tiny, so the interval is wide and the groups are extreme; 96 per cent of the adults are left out; a ratio alone hides the level.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Suggests a plan that fixes the groups before looking at the result (for example broad low against high education), with difference and ratio and their intervals.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Suggests to show values and sizes of all groups, or to use an index for all groups such as the slope or the relative index of inequality.",
+          "points": 1
+        }
+      ],
+      "model_answer": "First, he chose the pair after seeing the result, so chance makes the gap larger than it is. Second, both groups are tiny: the interval will be wide, and 96 per cent of the adults do not appear. Better: decide before the analysis to compare broad groups, such as low with high education, give the difference and the ratio with intervals, and show the values and sizes of all groups in a table. With eight ordered levels, an index for all groups suits as well.",
+      "hints": [
+        "What would he have reported if another pair had shown the largest gap?",
+        "How many adults does his comparison leave out?"
+      ],
+      "explanation": "With eight levels, there are 28 pairs, and the largest of 28 gaps is large partly by chance. Small outer groups make it worse, because their shares vary more. Groups and measures belong in the protocol. The comparison of two broad groups is easy to understand, and a table of all groups shows what it leaves out.",
+      "review": "explainer#groups",
+      "claims": [
+        "C7",
+        "C16"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Two groups have different shares of an outcome, and both fall by the same number of percentage points. What is always true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The difference stays, and the ratio moves away from 1.",
+          "correct": true,
+          "feedback": "Yes. The same distance now stands beside smaller values."
+        },
+        {
+          "id": "b",
+          "text": "The difference falls, and the ratio stays.",
+          "correct": false,
+          "feedback": "This is the rule for the same decline in per cent."
+        },
+        {
+          "id": "c",
+          "text": "Both stay the same, because both groups have changed alike.",
+          "correct": false,
+          "feedback": "They have changed alike in points. For the lower value, the same points are a larger percentage."
+        },
+        {
+          "id": "d",
+          "text": "It depends on the sizes of the groups.",
+          "correct": false,
+          "feedback": "Difference and ratio do not contain the sizes."
+        }
+      ],
+      "hints": [
+        "Try 30 and 20 per cent, and take 10 points from each.",
+        "What is 30 ÷ 20, and what is 20 ÷ 10?"
+      ],
+      "explanation": "From 30 and 20 to 20 and 10 per cent, the difference stays at 10 points. The ratio rises from 1.5 to 2.0. The group with the lower value loses the larger percentage.",
+      "review": "explainer#level",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "A study finds a ratio of 2.0. The standard error of its logarithm is 0.15. What is the upper limit of the 95 per cent interval of the ratio? Give two decimals.",
+      "answer": 2.68,
+      "tolerance": 0.012,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 2.29,
+          "feedback": "You added 1.96 standard errors to the ratio itself. Add them to its logarithm, and return with the exponential function at the end."
+        },
+        {
+          "value": 2.32,
+          "feedback": "You used one standard error. A 95 per cent interval needs 1.96 of them."
+        },
+        {
+          "value": 1.49,
+          "feedback": "This is the lower limit."
+        },
+        {
+          "value": 1.34,
+          "feedback": "This is the factor exp(0.294). Multiply the ratio by it."
+        }
+      ],
+      "hints": [
+        "On which scale is the standard error given?",
+        "The logarithm of 2 is 0.693."
+      ],
+      "explanation": "On the logarithmic scale, the upper limit is 0.693 + 1.96 × 0.15 = 0.987, and exp(0.987) = 2.68. The lower limit is exp(0.399) = 1.49. The interval reaches further upwards than downwards, because a ratio multiplies.",
+      "review": "explainer#intervals",
+      "claims": [
+        "C14",
+        "C20"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A headline says: \"People in poor areas have twice the risk of a rare disease.\" Which information do you need first to judge how much this matters?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The size of the risk in one of the two groups",
+          "correct": true,
+          "feedback": "Yes. Twice as many can mean 2 and 1 in a million, or 20 and 10 per cent."
+        },
+        {
+          "id": "b",
+          "text": "The p value of the comparison of both groups",
+          "correct": false,
+          "feedback": "It says whether chance could explain the ratio, and nothing about the number of people who are ill."
+        },
+        {
+          "id": "c",
+          "text": "The odds ratio in place of the ratio of the risks",
+          "correct": false,
+          "feedback": "This is one more relative measure. It leaves out the level as well."
+        },
+        {
+          "id": "d",
+          "text": "The number of areas and of people in the study",
+          "correct": false,
+          "feedback": "This helps to judge how certain the result is. How much it matters depends on the level."
+        }
+      ],
+      "hints": [
+        "What does \"twice\" mean for 1 in a million, and what for 1 in 10?"
+      ],
+      "explanation": "A ratio does not show the level. With the risk of one group, you get the other risk and the difference, and so the number of additional people who are ill.",
+      "review": "explainer#level",
+      "claims": [
+        "C34",
+        "C4"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "In the better-off group, 80 per cent have an outcome. What is the largest ratio that the other group can reach, compared with the better-off one? Give two decimals.",
+      "answer": 1.25,
+      "tolerance": 0.004,
+      "decimals": 2,
+      "slips": [
+        {
+          "value": 20,
+          "feedback": "This is the largest possible difference in points."
+        },
+        {
+          "value": 0.8,
+          "feedback": "Turn it round: the other group stands in the numerator."
+        },
+        {
+          "value": 5,
+          "feedback": "This is the ratio for a better-off group with 20 per cent. Use 80 per cent here."
+        }
+      ],
+      "hints": [
+        "Which value can the other group reach at most?"
+      ],
+      "explanation": "No group can have more than 100 per cent, so the ratio ends at 100 ÷ 80 = 1.25. A ratio of 1.2 is therefore small as a number and close to the largest possible one. For a frequent outcome, count the other side as well.",
+      "review": "explainer#side",
+      "claims": [
+        "C13"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A report compares only the lowest and the highest fifth of income. Which question can it not answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many times as frequent is the outcome in the lowest fifth?",
+          "correct": false,
+          "feedback": "This is the ratio of the two groups. The report can answer it."
+        },
+        {
+          "id": "b",
+          "text": "Does the outcome change in even steps, or only at one end?",
+          "correct": true,
+          "feedback": "Yes. The three fifths in the middle do not appear, so the shape of the gradient stays open."
+        },
+        {
+          "id": "c",
+          "text": "How many more of 100 people have the outcome in the lowest fifth?",
+          "correct": false,
+          "feedback": "This is the difference of the two groups. The report can answer it."
+        },
+        {
+          "id": "d",
+          "text": "In which of the two fifths is the outcome more frequent?",
+          "correct": false,
+          "feedback": "The two shares show it. The report can answer it."
+        }
+      ],
+      "hints": [
+        "Which groups are missing?"
+      ],
+      "explanation": "The comparison of the outer groups leaves out 60 per cent of the people. Whether the middle lies near the top or near the bottom matters for policy. A table with all groups shows it, and indices such as the slope index use all groups.",
+      "review": "explainer#groups",
+      "claims": [
+        "C7"
+      ]
+    }
+  ]
+}

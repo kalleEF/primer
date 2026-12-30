@@ -1,0 +1,618 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "Shift workers have a systolic blood pressure of 134 mmHg on average, office workers of 126. Their mean BMI is 28 and 25. With one BMI point more, blood pressure is 1.2 mmHg higher among shift workers and 0.8 mmHg higher among office workers. How large is the composition part, shift minus office workers, with the average coefficient? Give mmHg.",
+      "answer": 3,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "unit": "mmHg",
+      "slips": [
+        {
+          "value": 3.6,
+          "feedback": "This uses the coefficient of the shift workers. Take the average of both."
+        },
+        {
+          "value": 2.4,
+          "feedback": "This uses the coefficient of the office workers. Take the average of both."
+        },
+        {
+          "value": 8,
+          "feedback": "This is the whole gap."
+        },
+        {
+          "value": 5,
+          "feedback": "This is the remaining part, 8 − 3."
+        }
+      ],
+      "hints": [
+        "By how much do the means of the BMI differ?",
+        "The average coefficient is (1.2 + 0.8) ÷ 2."
+      ],
+      "explanation": "The means differ by 3 BMI points, and the average coefficient is 1.0. So 3 × 1.0 = 3.0 mmHg go along with the higher BMI of the shift workers. The other 5.0 mmHg remain at the same BMI.",
+      "review": "explainer#steps",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "In group A, the regression is y = 20 + 3x, and the mean of x is 5. In group B, it is y = 14 + 4x, and the mean of x is 3. How large is the remaining part of the gap A minus B, with the average coefficient?",
+      "answer": 2,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 9,
+          "feedback": "This is the whole gap, 35 − 26. The composition part has to be taken off."
+        },
+        {
+          "value": 7,
+          "feedback": "This is the composition part: 2 × 3.5. The remaining part is the rest of the gap."
+        },
+        {
+          "value": 6,
+          "feedback": "This is the difference of the levels at x = 0. The slopes differ as well, so the lines have another distance at the average of x."
+        },
+        {
+          "value": 3,
+          "feedback": "This uses the coefficient of A. Take the average of both."
+        },
+        {
+          "value": 1,
+          "feedback": "This uses the coefficient of B. Take the average of both."
+        }
+      ],
+      "hints": [
+        "Each regression passes through the means. What are the means of y?",
+        "The gap is 35 − 26 = 9. Which part goes along with x?"
+      ],
+      "explanation": "The means of y are 20 + 3 × 5 = 35 and 14 + 4 × 3 = 26, so the gap is 9. Composition: (5 − 3) × 3.5 = 7. Remaining: 2. You can check it at the average of x, 4: the lines stand at 32 and 30.",
+      "review": "explainer#steps",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Why is it possible to split a gap between two means with two regression lines?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because each line runs through the means of its group",
+          "correct": true,
+          "feedback": "Yes. So the gap is the distance between two points on the two lines, and there is a way from one to the other."
+        },
+        {
+          "id": "b",
+          "text": "Because all people lie on the line of their group",
+          "correct": false,
+          "feedback": "People scatter around the line. Only the point of the means is certain to lie on it."
+        },
+        {
+          "id": "c",
+          "text": "Because both groups have the same slope",
+          "correct": false,
+          "feedback": "The slopes can differ. Then the choice of the coefficients matters."
+        },
+        {
+          "id": "d",
+          "text": "Because the outcome is normally distributed in both groups",
+          "correct": false,
+          "feedback": "The split is arithmetic with means. It needs no normal distribution."
+        }
+      ],
+      "hints": [
+        "Which point of the data does a regression line always contain?"
+      ],
+      "explanation": "A regression with an intercept passes through the point of both means. The two averages are therefore values of the two lines, and the gap can be written as a way along the lines and a step between them.",
+      "review": "explainer#idea",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "People in region A have a lung volume that is 200 ml smaller than in region B. A table lists the contributions to the composition part, A minus B: smoking −150, body height +60, age −40. What does the row of body height say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With equal height, the gap would be about 60 ml larger.",
+          "correct": true,
+          "feedback": "Yes. A contribution against the gap hides a piece of it."
+        },
+        {
+          "id": "b",
+          "text": "People in A are smaller, which makes up 60 ml of the gap.",
+          "correct": false,
+          "feedback": "Smaller people have smaller lungs, so this contribution would have a minus sign, like the gap."
+        },
+        {
+          "id": "c",
+          "text": "Body height is unimportant, because its sign is wrong.",
+          "correct": false,
+          "feedback": "A sign against the gap is no error. The characteristic works in the other direction."
+        },
+        {
+          "id": "d",
+          "text": "Height makes up 30 per cent of the gap.",
+          "correct": false,
+          "feedback": "The row points in the other direction, so it is no share of the gap."
+        }
+      ],
+      "hints": [
+        "The gap is negative. In which direction does a positive row move A?"
+      ],
+      "explanation": "Taller people have larger lungs. If A has taller people, this alone would make its lungs larger. The gap of −200 ml exists in spite of it. With the same height in both regions, A would be about 260 ml behind.",
+      "review": "explainer#several",
+      "claims": [
+        "C6"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "Two colleagues analyse the same gap in sleep between parents and people without children, with the same data and the same variables. In the remaining part, the row of age is −12 minutes in one table and +25 minutes in the other. One of them counts age from 0, the other from 40. Who is right, and what should the report say?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that both calculated correctly: the row of a single variable in the remaining part depends on the point from which the variable is counted.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says where the difference goes: the row of the level (intercept) changes by the same amount in the other direction, so the total stays.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Advises to report the remaining part as a whole, and contributions of single variables only for the composition part.",
+          "points": 2
+        }
+      ],
+      "model_answer": "Both are right, and neither row should be in the report. In the remaining part, the row of age is the difference of the slopes times the average age, and this average depends on where age begins. The row of the level takes up the difference, so the remaining part as a whole is the same in both tables. The report should give this total. Contributions of single variables belong to the composition part, where they do not depend on the zero.",
+      "hints": [
+        "What happens to the average age if you count from 40?",
+        "Compare the sum of the column in both tables."
+      ],
+      "explanation": "This is a well-known trap, because software prints the rows without a warning. An interpretation such as \"age helps parents to sleep\" would depend on a choice that has nothing to do with the people.",
+      "review": "explainer#rows",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "With income as the only characteristic, 5 of 9 points go along with income. With income and education together, the contributions are 3 and 3 points. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the first model, income also stood for some of the education.",
+          "correct": true,
+          "feedback": "Yes. Both go along with each other. The contribution belongs to the model, and it changes when a related variable joins."
+        },
+        {
+          "id": "b",
+          "text": "The first model was calculated wrongly, because the contribution of income must not change.",
+          "correct": false,
+          "feedback": "Both can be correct. A coefficient in a regression always depends on the other variables."
+        },
+        {
+          "id": "c",
+          "text": "Education lowers the income in this study.",
+          "correct": false,
+          "feedback": "The numbers say that both go along with each other, and nothing about a direction."
+        },
+        {
+          "id": "d",
+          "text": "The gap has become smaller, so all contributions are smaller.",
+          "correct": false,
+          "feedback": "The gap is still 9 points. The composition part has grown from 5 to 6."
+        }
+      ],
+      "hints": [
+        "What happens to the coefficient of income if the regression also contains education?"
+      ],
+      "explanation": "In a regression, the coefficient of income compares people with the same values of all other variables. Without education, it also carries differences in education. Therefore, a sentence on a contribution should name the other variables of the model.",
+      "review": "explainer#several",
+      "claims": [
+        "C6"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Tenants have worse health than owners. How much better would the health of the tenants be in the model, if they had the incomes of the owners and income went along with their health as it does now? Which coefficients do you need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Those of the tenants",
+          "correct": true,
+          "feedback": "Yes. The tenants move along their own line."
+        },
+        {
+          "id": "b",
+          "text": "Those of the owners",
+          "correct": false,
+          "feedback": "With them, you describe how much the owners would lose with the incomes of the tenants."
+        },
+        {
+          "id": "c",
+          "text": "The average of both",
+          "correct": false,
+          "feedback": "The average treats both groups alike. This question has a direction."
+        },
+        {
+          "id": "d",
+          "text": "Those of a pooled regression without a variable for the group",
+          "correct": false,
+          "feedback": "Without the group, the coefficient of income takes over a piece of the gap."
+        }
+      ],
+      "hints": [
+        "Whose line stays, and who moves on it?"
+      ],
+      "explanation": "The question keeps the line of the tenants and changes their incomes. So the difference of the incomes is multiplied by the coefficient of the tenants. The answer is still a calculation in the model, and no promise that higher incomes would have this effect.",
+      "review": "explainer#coefficients",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "Women report pain of 4.0 points on average, men of 3.0. Women sleep 6.5 hours, men 7.0. With one hour more sleep, pain is 0.8 points lower among women and 0.4 points lower among men. Which average pain would women have with the sleep of the men and their own coefficient?",
+      "answer": 3.6,
+      "tolerance": 0.04,
+      "decimals": 1,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 3.8,
+          "feedback": "This uses the coefficient of the men."
+        },
+        {
+          "value": 4.4,
+          "feedback": "Mind the direction: more sleep goes along with less pain."
+        },
+        {
+          "value": 3.7,
+          "feedback": "This uses the average coefficient. The question asks for their own one."
+        },
+        {
+          "value": 3.2,
+          "feedback": "Women would sleep half an hour more, not a whole hour."
+        }
+      ],
+      "hints": [
+        "How much more would the women sleep?",
+        "4.0 minus a half hour times 0.8"
+      ],
+      "explanation": "Women would sleep 0.5 hours more. With their own coefficient, this is worth 0.5 × 0.8 = 0.4 points less pain, so 4.0 − 0.4 = 3.6. With this choice, the composition part is 0.4 and the remaining part 0.6 of the gap of 1.0 points.",
+      "review": "explainer#coefficients",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A newspaper writes: \"Income explains 80 per cent of the health gap between the two districts.\" In the article, the authors used the coefficients of the district with the steeper line for income. With the other district, the share would be 35 per cent, with the average 58 per cent. The article mentions this only in an appendix. What do you write to the newspaper?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains that the share depends on the coefficients, and that 35, 58 and 80 per cent are all results of the same data.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says that the choice should follow from the question and be fixed before the results, or that a range should be given.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Corrects \"explains\": the part goes along with income, and the analysis shows no cause.",
+          "points": 2
+        }
+      ],
+      "model_answer": "The 80 per cent depend on a choice. The authors asked what would change if the people of one district had the incomes of the other, and they took the line of the district in which health differs most by income. Seen from the other district, the share is 35 per cent, and with the average of both 58. A fair text would give this range, or say which question the 80 per cent answer. The word \"explains\" is also too strong. The share goes along with the different incomes, and other things that differ with income can stand behind it.",
+      "hints": [
+        "What would the headline be with the coefficients of the other district?",
+        "Which word in the sentence claims too much?"
+      ],
+      "explanation": "The highest number makes the best headline. Therefore it matters whether a choice was made before or after the results were known. If the versions differ this much, the income gap has a different meaning in the two districts, and this is a finding of its own.",
+      "review": "explainer#coefficients",
+      "claims": [
+        "C5",
+        "C10"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "In a company, women report back pain 8 points more often than men. A decomposition gives a composition part of 6 points that go along with the kind of job. The board concludes: \"If women had the jobs of the men, their back pain would fall by 6 points.\" Which assumptions does this sentence need? Name two, and suggest a better sentence.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names one assumption of a causal reading, for example that nothing else that differs between the jobs or the people in them (such as age, training, working hours) stands behind the difference.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Names a second one. Examples: back pain does not itself decide who has which job. Women in the new jobs would have the same pain as the women who do them today.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Words the result as a description, such as \"6 of the 8 points go along with the different jobs\".",
+          "points": 1
+        }
+      ],
+      "model_answer": "The sentence is a forecast. It assumes that the job itself makes the difference, and that nothing else, such as age, training or working hours, stands behind it. It also assumes that pain has not decided who does which job: people with a bad back may have moved to certain jobs. And women who changed would have to fare like the women who already do these jobs. A better sentence is: \"6 of the 8 points go along with the different jobs of women and men. Whether other jobs would lower the pain is open.\"",
+      "hints": [
+        "Could people with back pain have changed their job because of it?",
+        "What else differs between people in different jobs?"
+      ],
+      "explanation": "The method multiplies differences of means by coefficients. If the coefficients are no effects, the result is none either. The assumptions are the same as in every observational study, and the decomposition does not remove them.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C11"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "In a study, women earn 20 per cent less than men. After education, age and profession, 9 of these 20 points remain. Which statement do the numbers support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Women and men who are alike in the three characteristics still differ.",
+          "correct": true,
+          "feedback": "Yes. Discrimination and all characteristics that were not measured can stand in this part."
+        },
+        {
+          "id": "b",
+          "text": "Discrimination of women makes up 9 of the 20 points.",
+          "correct": false,
+          "feedback": "Other characteristics, such as working hours or years in the firm, can stand in this part."
+        },
+        {
+          "id": "c",
+          "text": "The other 11 points are fair, because education, age and profession explain them.",
+          "correct": false,
+          "feedback": "Unequal access to professions would stand in the composition part."
+        },
+        {
+          "id": "d",
+          "text": "The model is wrong, because it should explain everything.",
+          "correct": false,
+          "feedback": "A remaining part is normal. No model contains all characteristics."
+        }
+      ],
+      "hints": [
+        "What else could differ between people with the same education, age and profession?"
+      ],
+      "explanation": "The remaining part is a rest. A longer list of characteristics changes it, in either direction. And the composition part can hide unfair ways to a profession. So neither part is a measure of fairness.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C12"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A team wants to decompose the gap in depression between people with and without work. Which variable makes the composition part hardest to interpret?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Age",
+          "correct": false,
+          "feedback": "Depression does not change anybody's age. The variable comes before the outcome."
+        },
+        {
+          "id": "b",
+          "text": "Sex",
+          "correct": false,
+          "feedback": "It comes before the outcome as well."
+        },
+        {
+          "id": "c",
+          "text": "Visits to a psychiatrist",
+          "correct": true,
+          "feedback": "Yes. The visits are a consequence of the depression, so they \"explain\" it without telling anything about work."
+        },
+        {
+          "id": "d",
+          "text": "Country of birth of the mother",
+          "correct": false,
+          "feedback": "It is settled long before the outcome."
+        }
+      ],
+      "hints": [
+        "Which of the variables could be a result of the depression itself?"
+      ],
+      "explanation": "People with depression see a psychiatrist more often, whatever their work. If the variable is in the model, it takes over a large piece of the gap, and the composition part looks impressive. A characteristic belongs in the model only if it can come before the outcome.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C11"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "In group A, 80 per cent of the people have a partner, in group B 50 per cent. Having a partner goes along with 10 points more well-being in A and 6 points more in B. How large is the contribution of this characteristic to the gap A minus B, with the average coefficient?",
+      "answer": 2.4,
+      "tolerance": 0.04,
+      "decimals": 1,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 3,
+          "feedback": "This uses the coefficient of A."
+        },
+        {
+          "value": 1.8,
+          "feedback": "This uses the coefficient of B."
+        },
+        {
+          "value": 240,
+          "feedback": "The shares count as 0.80 and 0.50, not as 80 and 50."
+        },
+        {
+          "value": 8,
+          "feedback": "This is the average coefficient. Multiply it by the difference of the shares."
+        }
+      ],
+      "hints": [
+        "A characteristic with yes and no has a mean between 0 and 1."
+      ],
+      "explanation": "0.80 − 0.50 = 0.30, and the average coefficient is 8. The contribution is 0.30 × 8 = 2.4 points.",
+      "review": "explainer#several",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Software prints four numbers for a decomposition. Which one can be read without knowing how the variables were coded?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The contribution of income to the composition part",
+          "correct": true,
+          "feedback": "Yes. It stays the same wherever the counting of income begins."
+        },
+        {
+          "id": "b",
+          "text": "The row of income in the remaining part",
+          "correct": false,
+          "feedback": "It depends on the point from which income is counted."
+        },
+        {
+          "id": "c",
+          "text": "The row of the intercept in the remaining part",
+          "correct": false,
+          "feedback": "It is the distance of the lines at the point zero, wherever this lies."
+        },
+        {
+          "id": "d",
+          "text": "The row of the category \"divorced\" in the composition part",
+          "correct": false,
+          "feedback": "It depends on the category that was left out. The sum over all categories does not."
+        }
+      ],
+      "hints": [
+        "Which number is a difference of means times a coefficient, for one variable without categories?"
+      ],
+      "explanation": "A difference of means does not change if all values are shifted, and neither does a slope. So their product stays. All other rows contain a level, or a comparison with a category that somebody has chosen.",
+      "review": "explainer#rows",
+      "claims": [
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Why does a pooled regression for the reference coefficients need a variable for the group?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Without it, the composition part comes out too large.",
+          "correct": true,
+          "feedback": "Yes. The other coefficients take over a piece of the gap. A characteristic that is frequent in one group then also stands for the group itself."
+        },
+        {
+          "id": "b",
+          "text": "Without it, the regression cannot be calculated.",
+          "correct": false,
+          "feedback": "It can be calculated, and this makes the mistake easy to overlook."
+        },
+        {
+          "id": "c",
+          "text": "With it, the remaining part of the gap becomes zero.",
+          "correct": false,
+          "feedback": "The variable takes up the difference between the groups, so that the other coefficients do not have to."
+        },
+        {
+          "id": "d",
+          "text": "Without it, the smaller group does not count in the regression.",
+          "correct": false,
+          "feedback": "People of both groups count in the regression, with or without the variable."
+        }
+      ],
+      "hints": [
+        "What happens to a coefficient if an important variable is missing that goes along with it?"
+      ],
+      "explanation": "If the groups differ in the outcome for reasons that are not in the model, and also in a characteristic, the characteristic stands in for the group. Its coefficient becomes too large in size. With the group in the regression, this does not happen.",
+      "review": "explainer#coefficients",
+      "claims": [
+        "C9"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "An article ends: \"70 per cent of the gap between migrants and other people remained unexplained. We conclude that migrants are treated worse in hospitals.\" The model contained age, sex and education. What is wrong with the conclusion?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that the remaining part contains everything outside age, sex and education, and names an example (such as income, work, language, insurance, time since migration).",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says that treatment in hospitals was not measured, so the study cannot show it, though it remains possible.",
+          "points": 2
+        }
+      ],
+      "model_answer": "The 70 per cent are what remains at the same age, sex and education. Income, work, housing, language or insurance were not in the model, and all of them can stand in this part. Treatment in hospitals may be one of them, but the study has not measured it. The authors can say that most of the gap remains among people of the same age, sex and education, and that further data are needed.",
+      "hints": [
+        "Which characteristics are missing in the model?"
+      ],
+      "explanation": "A rest has no name. Each missing variable is a possible reason, and a conclusion on one of them needs data on it. A longer list of characteristics would also have changed the 70 per cent.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C12"
+      ]
+    }
+  ]
+}

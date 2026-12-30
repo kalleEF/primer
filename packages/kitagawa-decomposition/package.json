@@ -1,0 +1,112 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "kitagawa-decomposition",
+  "version": "1.0.0",
+  "title": "Kitagawa decomposition",
+  "subtitle": "How to split a gap between two rates into a part from who the people are and a part from how the same kind of people fare",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-29",
+  "learner": {
+    "note": "Knows rates, shares and direct age standardisation. Wants to know what a gap between two populations or two years is made of."
+  },
+  "minutes": {
+    "explainer": 26,
+    "toy": 18,
+    "case": 12,
+    "quiz": 28,
+    "practice": 49
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Split a difference between two rates into a composition part and a rate part, by hand and in R."
+    },
+    {
+      "id": "G2",
+      "text": "Say in plain words what each part means, also if the two have different signs."
+    },
+    {
+      "id": "G3",
+      "text": "Show how the result depends on the weights and on the categories."
+    },
+    {
+      "id": "G4",
+      "text": "Judge and correct a statement that rests on a decomposition, and tell description from cause."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Percentage point",
+      "explanation": "The unit of a difference between two percentages. From 20 to 30 per cent is 10 percentage points."
+    },
+    {
+      "term": "Rate within a group",
+      "explanation": "The share of people with the outcome among the members of a group, such as poor health among adults with low education."
+    },
+    {
+      "term": "Direct standardisation",
+      "explanation": "Gives two populations the same composition, such as the same ages, and keeps their own rates within each group. What still differs cannot come from the composition."
+    },
+    {
+      "term": "Bootstrap (for the practice)",
+      "explanation": "Draws many new samples from the people of a study, with replacement, and repeats the calculation. The spread of the results shows how uncertain the estimate is."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar in short before it is needed."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Two parts with averages as weights",
+      "The picture of two lines",
+      "Parts with different signs",
+      "Other weights and the interaction",
+      "The choice of the groups",
+      "Careful wording",
+      "Intervals from a bootstrap"
+    ],
+    "excludes": [
+      {
+        "topic": "Separate parts for several variables",
+        "reason": "This needs extensions by Das Gupta or a regression, which has a primer of its own."
+      },
+      {
+        "topic": "Gaps in life expectancy",
+        "reason": "They need a method that works on life tables."
+      },
+      {
+        "topic": "Effects of policies",
+        "reason": "A decomposition describes. Effects need a causal design."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Oaxaca-Blinder decomposition",
+      "why": "Does the same with regression, for several variables at once and for outcomes on a scale.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Decomposing a gap in life expectancy",
+      "why": "Splits a gap in years of life by age and cause of death.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Unequal exposure and unequal vulnerability",
+      "why": "Asks the same question for a risk: are more people exposed, or does the exposure harm them more?",
+      "relation": "alternative"
+    }
+  ],
+  "open_points": [
+    "The manual of Das Gupta (1993) and the introduction by Wang and colleagues (2000) were read in excerpts. The original article of 1955 was not read. An open copy is a scan without text, and its server did not answer. The formula follows two later articles that were read in full.",
+    "The study on the Nordic countries gives 30 and 37 per cent for women in Norway and Sweden, and in one place in the opposite order. Its Table 1 supports the first order. The primer names both countries together.",
+    "The study on infant deaths gives 14 per cent for Hispanic babies in its results and 17 per cent in its abstract. The primer uses the results.",
+    "The two rows of the real-world example with births before and from 37 weeks on, and the shifts inside these groups, were calculated from the published table by week.",
+    "The intervals of the practice treat people as drawn one by one. The Social Diagnosis draws households, and 438 of the 4,729 people of 2000 took part in 2015 as well. A calculation with whole households from the database gave nearly the same intervals. The data file does not contain the numbers of the households.",
+    "The makers of the Social Diagnosis call their database public and free of charge. A written licence was not found.",
+    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them."
+  ]
+}

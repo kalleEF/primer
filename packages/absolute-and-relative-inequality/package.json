@@ -1,0 +1,110 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "absolute-and-relative-inequality",
+  "version": "1.0.0",
+  "title": "Absolute and relative inequality",
+  "subtitle": "How large a gap between two groups is, in points and as a ratio, and why both can move in opposite directions",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-29",
+  "learner": {
+    "note": "Knows shares, rates and confidence intervals from a first course in statistics. Has not compared differences and ratios systematically, or wants to refresh it."
+  },
+  "minutes": {
+    "explainer": 32,
+    "toy": 18,
+    "case": 13,
+    "quiz": 28,
+    "practice": 45
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Calculate the difference and the ratio of two shares or rates with their intervals, and say what each answers."
+    },
+    {
+      "id": "G2",
+      "text": "Explain why both measures depend on the level and on the side that is counted, and predict how they move."
+    },
+    {
+      "id": "G3",
+      "text": "Judge a trend or a comparison from both views, and word it for a report."
+    },
+    {
+      "id": "G4",
+      "text": "Choose the groups of a comparison before the analysis, and say what two groups leave out."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Percentage point",
+      "explanation": "The unit of a difference between two percentages. A rise from 20 to 30 per cent is 10 percentage points, or 50 per cent."
+    },
+    {
+      "term": "Standard error and 95 per cent interval",
+      "explanation": "The standard error is the typical distance between an estimate from a sample and the true value. A 95 per cent interval reaches about two standard errors to each side."
+    },
+    {
+      "term": "Logarithm and exponential function",
+      "explanation": "The logarithm turns factors into steps: doubling is a step of 0.69 upwards, halving the same step downwards. The exponential function exp() leads back."
+    },
+    {
+      "term": "Regression with a product of two variables (for the practice)",
+      "explanation": "A regression coefficient says how much the outcome changes if a variable rises by 1. The product of two variables lets the coefficient of one depend on the other."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains this grammar in short before it is needed."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Difference and ratio of two shares or rates",
+      "Why both move together or apart",
+      "The side of the outcome that is counted",
+      "Intervals for both measures and for a change",
+      "The choice of groups and what it leaves out",
+      "Arguments for the absolute and the relative view"
+    ],
+    "excludes": [
+      {
+        "topic": "Indices for all groups of a ranking",
+        "reason": "The slope index, the relative index and the concentration index have primers of their own."
+      },
+      {
+        "topic": "Odds ratios",
+        "reason": "They come from logistic models. For frequent outcomes, readers often mistake them for ratios of shares."
+      },
+      {
+        "topic": "Reasons for a gap",
+        "reason": "Both measures describe. What stands behind a gap is a question for decomposition or causal methods."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Slope and relative index of inequality",
+      "why": "Extends the difference and the ratio to all groups of a ranking and to their sizes.",
+      "relation": "next_step"
+    },
+    {
+      "title": "The concentration index",
+      "why": "Asks how far an outcome is concentrated at one end of the ranking.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Kitagawa decomposition",
+      "why": "Splits a difference between two groups into a part from their composition and a part from their rates.",
+      "relation": "next_step"
+    }
+  ],
+  "open_points": [
+    "The experts disagree on whether the absolute or the relative view should guide policy. The primer shows both positions and advises to report both measures with the level.",
+    "The practice treats every person as drawn separately, because the public file of 2023 does not name the sampled areas. For men in 2011/12, the author repeated the calculation with the areas, and the interval of the difference stayed the same (13.8 to 20.0 points).",
+    "In 2023, people could answer on the internet, in 2011/12 interviewers visited everybody. How far this explains a change is not known to the author.",
+    "The notes of Altman and Bland (2003) and of Low and Low (2006) were read in excerpts, the WHO handbook and the methods of both surveys through a tool that returns paraphrases.",
+    "The rates in the real-world example are recalculated from published differences and ratios with two decimals. For Finland, Switzerland, Scotland and Norway, they are exact to about 1 per cent. For the first years of Lithuania, this is not possible, because the authors corrected both measures.",
+    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them."
+  ]
+}

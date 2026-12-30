@@ -78,7 +78,30 @@ export function typeset(root) {
       trust: false,
     });
   }
+  for (const formula of root.querySelectorAll(INLINE)) {
+    const block = formula.parentElement?.closest(BLOCKS);
+    if (block) widths.observe(block);
+  }
 }
+
+/** Formulas in the text, and the blocks of text around them. */
+const INLINE = ".math:not(.display)";
+const BLOCKS = "p, li, dd, label, div";
+
+/**
+ * A formula in the text breaks between its terms, but never inside a root or a bracket. If such a term
+ * is wider than the text, the formula gets a line of its own, on which a finger can move it.
+ */
+const widths = new ResizeObserver((entries) => {
+  for (const { target, contentRect } of entries) {
+    for (const formula of target.querySelectorAll(INLINE)) {
+      if (formula.parentElement?.closest(BLOCKS) !== target) continue;
+      const terms = /** @type {HTMLElement[]} */ ([...formula.querySelectorAll(".katex-html > *")]);
+      const longest = Math.max(0, ...terms.map((term) => term.offsetWidth));
+      formula.classList.toggle("wide", longest > contentRect.width);
+    }
+  }
+});
 
 const SHAPES = {
   right: '<circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-7"/>',

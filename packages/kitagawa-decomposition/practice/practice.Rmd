@@ -1,0 +1,337 @@
+---
+title: "Kitagawa decomposition in practice"
+output: html_document
+---
+
+In Poland, 38 per cent of the people aged 25 to 64 smoked in 2000, and 28 per cent in 2015. Over the same years, many more people finished university. How much of the decline goes along with this new mix of people? You will calculate both parts with averages, look at other weights, and find a gap whose parts pull in opposite directions. The practice takes about 50 minutes. A good place for a break is before "Other weights".
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can write down both parts of the Kitagawa decomposition.
+:::
+
+Two populations differ in the shares of their groups and in the rates within the groups. [With the average of both populations as weights](primer:kitagawa-decomposition#steps), the difference splits into two parts:
+
+- **Composition:** difference of the shares × average rate, added up over the groups.
+- **Rates:** difference of the rates × average share, added up over the groups.
+
+[Together, they give the whole difference.]{.C4} The parts describe the gap and do not say what causes it.
+
+## The data {#data}
+
+[The Social Diagnosis is a panel study of households in Poland with eight rounds from 2000 to 2015.]{.C14} The file `poland.csv` holds the people aged 25 to 64 of the first and the last round, one row per person:
+
+- `year`: 2000 or 2015.
+- `sex` and `age`.
+- `education`: primary, vocational, secondary or tertiary. [Vocational includes basic vocational schools and lower secondary schools, tertiary includes post-secondary schools.]{.C15}
+- `place`: village, town, or large city with 200,000 or more inhabitants.
+- `smokes`: 1 for people who say that they smoke cigarettes, 0 for all others.
+- `weight`: the weight of the person, which makes the sample resemble the population of Poland.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# Show four digits. The calculations keep full precision.
+options(digits = 4)
+
+# One row per person
+poland <- fread("data/poland.csv")
+
+# The levels of education in their order, so that the tables do not sort them by the alphabet
+levels_in_order <- c("primary", "vocational", "secondary", "tertiary")
+poland[, education := factor(education, levels = levels_in_order)]
+poland
+```
+
+## Reading data.table {#grammar}
+
+::: skip
+Skip this section if you can say what `.()`, `keyby`, `:=` and `dcast()` do.
+:::
+
+The grammar of data.table is `table[rows, columns, by]`. Four signs for this practice:
+
+- `.()` collects results in a new table.
+- `keyby` calculates for each group and sorts the result.
+- `:=` adds a column to an existing table.
+- `dcast()` turns the values of one column into columns of their own, so that two years stand side by side.
+
+## Shares and rates {#groups}
+
+Everything that the method needs is a small table: the share and the smoking rate of each group in each year.
+
+```{r groups}
+# People and smokers of each group, counted with the weights
+groups <- poland[, .(
+  people = sum(weight),
+  rate = sum(weight * smokes) / sum(weight)
+), keyby = .(year, education)]
+
+# Share of each group in its year
+groups[, share := people / sum(people), by = year]
+
+# Both years side by side
+wide <- dcast(groups, education ~ year, value.var = c("share", "rate"))
+wide
+
+# Smoking among all: the sum of share times rate
+groups[, .(smoking = sum(share * rate)), keyby = year]
+```
+
+The share of people with tertiary education rose from 18 to 31 per cent. This group smokes least in both years. In three of the four groups, smoking became rarer.
+
+::: check
+Which part do you expect to be larger, the one from the composition or the one from the rates? Compare the changes of the shares with the changes of the rates before you go on.
++++
+The rates fell by 7 to 10 points in the three larger groups. The shares moved most in the first and in the last row, by 10 and 14 points. The rates of these two groups differ by 15 to 28 points. A shift of 10 points between groups that differ by 20 moves the total by only 2 points, so the rate part should be the larger one.
+:::
+
+## Both parts {#parts}
+
+```{r parts}
+# Composition: change of the share times the average rate.
+# Rates: change of the rate times the average share.
+wide[, composition := (share_2015 - share_2000) * (rate_2015 + rate_2000) / 2]
+wide[, rates := (rate_2015 - rate_2000) * (share_2015 + share_2000) / 2]
+
+# Sums in percentage points. The total has to be the change of the smoking rate.
+parts <- wide[, .(
+  composition = 100 * sum(composition),
+  rates = 100 * sum(rates),
+  total = 100 * (sum(composition) + sum(rates))
+)]
+parts
+```
+
+Smoking fell by 9.4 points. Of these, 2.8 go along with the new mix of education, and 6.6 with less smoking among people with the same education. In per cent, this is 30 and 70. The signs are the same, so the percentages can be read safely.
+
+## Other groups {#coarse}
+
+What happens with only two groups, people with tertiary education and all others?
+
+```{r coarse}
+# Two groups: TRUE for people with tertiary education, FALSE for all others
+coarse <- poland[, .(people = sum(weight), rate = sum(weight * smokes) / sum(weight)),
+  keyby = .(year, tertiary = education == "tertiary")]
+coarse[, share := people / sum(people), by = year]
+coarse_wide <- dcast(coarse, tertiary ~ year, value.var = c("share", "rate"))
+
+# The composition part with two groups, in percentage points
+100 * coarse_wide[, sum((share_2015 - share_2000) * (rate_2015 + rate_2000) / 2)]
+```
+
+The composition part shrinks from −2.8 to −2.3 points. The broad group "all others" changed inside. As a share of this group, primary education fell from 22 to 12 per cent, and secondary education rose from 38 to 43. Two groups cannot see this, and count it as a change of the rates.
+
+## How sure are the parts? {#intervals}
+
+The parts are calculated from a sample. An interval comes from the bootstrap: draw people again with replacement, repeat the calculation many times, and see how much the results vary. The block first packs the calculation from above into a function, so that it can be repeated. Then it draws one new sample, and at last 200.
+
+```{r bootstrap}
+# One calculation from the rows of people. population says to which of the two each person belongs.
+split_gap <- function(people) {
+  # Shares and rates of each group in both populations
+  g <- people[, .(n = sum(weight), rate = sum(weight * smokes) / sum(weight)),
+    by = .(population, education)]
+  g[, share := n / sum(n), by = population]
+  w <- dcast(g, education ~ population, value.var = c("share", "rate"))
+
+  # Second minus first population, in points
+  100 * w[, c(
+    composition = sum((share_second - share_first) * (rate_second + rate_first) / 2),
+    rates = sum((rate_second - rate_first) * (share_second + share_first) / 2),
+    total = sum(share_second * rate_second) - sum(share_first * rate_first)
+  )]
+}
+
+# 2000 is the first and 2015 the second population
+trend <- poland[, .(population = fifelse(year == 2000, "first", "second"), education, smokes,
+  weight)]
+split_gap(trend)
+
+# One new sample. For each year (by = population), .N is the number of rows, sample() draws as
+# many row numbers with repetition, and .SD[...] takes these rows.
+set.seed(1)
+new_sample <- trend[, .SD[sample(.N, replace = TRUE)], by = population]
+split_gap(new_sample)
+
+# replicate() repeats this 200 times and puts each result into a column
+draws <- replicate(200, split_gap(trend[, .SD[sample(.N, replace = TRUE)], by = population]))
+
+# The limits: 2.5 per cent of the results lie below, 2.5 per cent above
+apply(draws, 1, quantile, probs = c(0.025, 0.975))
+```
+
+The interval of the composition part runs from about −3.3 to −2.4 points, the one of the rates from about −8.3 to −4.7, and the one of the whole change from about −11.3 to −7.6. All three are clearly below zero.
+
+This simple bootstrap treats people as drawn one by one and both years as separate. The study draws households, and some people took part in both rounds: 438 of the 4,729 in 2000. The file does not hold these numbers. With whole households drawn from the database, the intervals were nearly the same (−3.4 to −2.3, −8.6 to −4.8 and −11.3 to −7.6).
+
+## Other weights {#weights}
+
+::: check
+What changes if you take the smoking rates of 2000 as weights for the composition, in place of the averages? Which question do you then answer?
++++
+You ask how smoking would have changed if every group had kept its rate of 2000 and only the mix of education had changed. The rate part then gets the shares of 2015 as weights, so that both parts still add up to the whole difference.
+:::
+
+```{r other-weights}
+# The composition part with the rates of the first and of the last year
+versions <- wide[, .(
+  with_2000 = 100 * sum((share_2015 - share_2000) * rate_2000),
+  average = 100 * sum(composition),
+  with_2015 = 100 * sum((share_2015 - share_2000) * rate_2015)
+)]
+versions
+```
+
+The composition part lies between −2.2 and −3.5 points. With the rates of 2015, it is larger, because the groups lie further apart in 2015. The conclusion is the same: the larger part belongs to the rates.
+
+## Tasks {#tasks}
+
+Now look at women alone. This chunk makes the same table as above for them.
+
+```{r women-table}
+# Shares and rates of women by year and education
+women <- poland[sex == "female", .(
+  people = sum(weight),
+  rate = sum(weight * smokes) / sum(weight)
+), keyby = .(year, education)]
+women[, share := people / sum(people), by = year]
+women_wide <- dcast(women, education ~ year, value.var = c("share", "rate"))
+women_wide
+```
+
+Split the change from 2000 to 2015, with averages as weights.
+
+```{r women, exercise=TRUE, eval=FALSE}
+# Both parts in percentage points, 2015 minus 2000, with averages as weights
+women_composition <- 100 * women_wide[, sum(____)]
+women_rates <- 100 * women_wide[, sum(____)]
+c(composition = women_composition, rates = women_rates)
+```
+
+How much does the composition part of women depend on the weights? The table `women_wide` helps to understand the result.
+
+```{r women-weights, exercise=TRUE, eval=FALSE}
+# The composition part with the rates of 2000 and with those of 2015
+with_2000 <- 100 * women_wide[, ____]
+with_2015 <- 100 * women_wide[, ____]
+c(with_2000 = with_2000, with_2015 = with_2015)
+```
+
+Now without a template. In 2015, 27.8 per cent smoked in villages and 25.6 per cent in large cities. Split this difference by education, village minus large city, with averages as weights. Store both parts in percentage points in `village_composition` and `village_rates`. Then look at the rates of each group.
+
+How sure is the whole gap? Use the function `split_gap()` from the step "How sure are the parts?" with 200 new samples, and store the two limits of the whole gap in `village_limits`. The function calls the two populations `first` and `second`, and takes the second minus the first.
+
+At last, write two sentences for a report before you open the explanation. They should give both parts in points, avoid percentages of the gap, and claim no cause.
+
+A name such as `large city` has a space, which is a nuisance in the names of columns. Give the places short names before you use `dcast()`.
+
+Fifteen to twenty minutes are normal for this task.
+
+```{r village, exercise=TRUE, eval=FALSE}
+# People in villages and large cities in 2015, their shares and rates by education, and both parts
+village_composition <- NULL
+village_rates <- NULL
+____
+
+# Limits of the whole gap from new samples
+village_limits <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script splits the difference between two populations by one or several variables. It needs one row per person with an outcome (0 and 1, or a number) and weights if you have them. It loads its packages itself, so you can take it along. As delivered, it compares villages with large cities.
+
+- `my_groups` can name several variables. The script then uses every combination that occurs. Each one needs people in both populations.
+- As a rule of thumb, join groups with fewer than about 30 people before you start.
+- The intervals come from a bootstrap of single people. If your sample has clusters, such as households or schools, draw whole clusters. Otherwise the intervals can be too narrow.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+my_file <- "data/poland.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Keep the rows that belong to the question
+own <- own[year == 2015]
+
+# Names of your columns. Without weights: my_weight <- NULL
+my_outcome <- "smokes"
+my_groups <- "education"
+my_weight <- "weight"
+
+# The two populations: the result is the first minus the second one
+my_population <- "place"
+my_two <- c("village", "large city")
+
+# Number of new samples for the intervals
+my_draws <- 200
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+stopifnot(
+  "A name is no column of the table" =
+    all(c(my_outcome, my_groups, my_weight, my_population) %in% names(own)),
+  "One of the two populations does not occur" = all(my_two %in% own[[my_population]])
+)
+
+# A small table with fixed names. Several variables become one group for each combination.
+own <- own[own[[my_population]] %in% my_two]
+dt <- data.table(
+  first = own[[my_population]] == my_two[1],
+  group = as.character(interaction(own[, my_groups, with = FALSE], sep = " / ")),
+  outcome = as.numeric(own[[my_outcome]]),
+  weight = if (is.null(my_weight)) 1 else as.numeric(own[[my_weight]])
+)
+
+# Rows with a missing value in any of the columns are left out and counted
+complete <- complete.cases(own[, c(my_outcome, my_groups, my_weight), with = FALSE])
+c(rows = nrow(dt), complete = sum(complete))
+dt <- dt[complete]
+stopifnot(
+  "Weights have to be positive" = all(dt$weight > 0),
+  "Every group needs people in both populations" = all(table(dt$group, dt$first) > 0),
+
+  # A new sample can miss a very small group, and the intervals would then be wrong
+  "Join groups with fewer than 10 people in one of the two populations" =
+    all(table(dt$group, dt$first) >= 10)
+)
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# Shares and means of the outcome by group, both populations side by side
+sides <- function(people) {
+  g <- people[, .(n = sum(weight), rate = sum(weight * outcome) / sum(weight)),
+    keyby = .(group, first)]
+  g[, share := n / sum(n), by = first]
+  merge(g[first == TRUE, .(group, share_1 = share, rate_1 = rate)],
+    g[first == FALSE, .(group, share_2 = share, rate_2 = rate)], by = "group")
+}
+
+# Both parts with averages, and the composition with the rates of either population
+parts_of <- function(people) {
+  s <- sides(people)
+  s[, c(
+    difference = sum(share_1 * rate_1) - sum(share_2 * rate_2),
+    composition = sum((share_1 - share_2) * (rate_1 + rate_2) / 2),
+    rates = sum((rate_1 - rate_2) * (share_1 + share_2) / 2),
+
+    # Other weights: how much does the choice matter?
+    composition_rates_1 = sum((share_1 - share_2) * rate_1),
+    composition_rates_2 = sum((share_1 - share_2) * rate_2)
+  )]
+}
+
+# The table of the groups comes first
+sides(dt)
+
+# Estimates with intervals from new samples of people, drawn separately in both populations
+set.seed(1)
+draws <- replicate(my_draws,
+  parts_of(dt[, .SD[sample(.N, replace = TRUE)], by = first]))
+result <- cbind(estimate = parts_of(dt), t(apply(draws, 1, quantile, c(0.025, 0.975))))
+round(result, 4)
+```
+
+If both parts have different signs, give them in the unit of the outcome and leave out percentages. If the two last rows lead to different conclusions, show them in the report.

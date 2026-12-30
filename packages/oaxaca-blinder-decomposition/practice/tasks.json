@@ -1,0 +1,166 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "category",
+      "title": "Another category is left out",
+      "goal": "G2",
+      "hints": [
+        "Which category stands first in levels, and which column holds the contributions?",
+        "The first level is left out: high, then medium and low. Both sums use the column of the composition part.",
+        "Write the three names in quotation marks, beginning with high. The two sums differ only in the table they come from."
+      ],
+      "checks": [
+        {
+          "label": "Education, low left out",
+          "value": "education_before",
+          "needs": "a number `education_before` in points of the score",
+          "expected": 0.03419377,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.1995,
+              "feedback": "This is the sum of the remaining part. Take the column composition."
+            },
+            {
+              "value": 0.00379,
+              "feedback": "This is one row only. Add both rows of education."
+            }
+          ]
+        },
+        {
+          "label": "Education, high left out",
+          "value": "education_after",
+          "needs": "a number `education_after` in points of the score",
+          "expected": 0.03419377,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": 0.2036,
+              "feedback": "This is the sum of the remaining part. Take the column composition."
+            }
+          ]
+        }
+      ],
+      "explanation": "Both versions give 0.034 points for education in the composition part. The single rows differ, because each one is a comparison with the category that was left out. In the remaining part, even the sum of the rows changes: from −0.20 to +0.20, and the row of the level takes up the difference. So give the contribution of education as one number, and leave the rows of the remaining part alone.",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "chunk": "borrowed-means",
+      "title": "The means of the other group",
+      "goal": "G3",
+      "hints": [
+        "Whose means do you need, and whose coefficients?",
+        "The means of the employed stand in mean_2, the coefficients of the unemployed in coefficient_1. Multiply them row by row, and add up.",
+        "The blank is a sum() over a product of two columns."
+      ],
+      "checks": [
+        {
+          "label": "Mean with borrowed means",
+          "value": "borrowed",
+          "needs": "a number `borrowed`, the average score",
+          "expected": 1.8233482,
+          "tolerance": 0.005,
+          "slips": [
+            {
+              "value": 1.320208,
+              "feedback": "These are the means of the unemployed with the coefficients of the employed."
+            },
+            {
+              "value": 2.331893,
+              "feedback": "This is the real mean of the unemployed. Use the means of the employed."
+            },
+            {
+              "value": 1.102494,
+              "feedback": "This is the real mean of the employed. Use the coefficients of the unemployed."
+            }
+          ]
+        }
+      ],
+      "explanation": "With the characteristics of the employed and their own coefficients, the model gives the unemployed an average of 1.82 signs of distress in place of 2.33. The difference of 0.51 points is the composition part with the coefficients of the unemployed. The step from 1.82 to 1.10 is the remaining part of this version. One extra mean is all that the method needs.",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "chunk": "women",
+      "title": "Women and men",
+      "goal": "G1",
+      "hints": [
+        "What changes compared with the guided part: the formula, the first group, the second group?",
+        "Use split_gap() with a formula that also contains work, and with the rows of women and of men from the table distress. Then add up the columns composition and remaining.",
+        "The first table holds the rows with sex equal to female, the second one those with male. limits_of() takes the same three inputs as split_gap(), and its row composition holds the two limits."
+      ],
+      "checks": [
+        {
+          "label": "Composition part, women minus men",
+          "value": "women_composition",
+          "needs": "a number `women_composition` in points of the score",
+          "expected": 0.165898,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": -0.165898,
+              "feedback": "The sign is turned round: women minus men."
+            },
+            {
+              "value": 0.3355026,
+              "feedback": "This is the whole gap."
+            }
+          ]
+        },
+        {
+          "label": "Remaining part, women minus men",
+          "value": "women_remaining",
+          "needs": "a number `women_remaining` in points of the score",
+          "expected": 0.1696037,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": -0.1696037,
+              "feedback": "The sign is turned round: women minus men."
+            },
+            {
+              "value": 0.3355026,
+              "feedback": "This is the whole gap."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit of the composition part",
+          "value": "women_limits[[1]]",
+          "needs": "two numbers in `women_limits`",
+          "expected": 0.102,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": 0.01,
+              "feedback": "This is a limit of the remaining part or of income. Take the row composition."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the composition part",
+          "value": "women_limits[[2]]",
+          "needs": "two numbers in `women_limits`",
+          "expected": 0.236,
+          "tolerance": 0.025,
+          "slips": [
+            {
+              "value": 0.31,
+              "feedback": "This is a limit of the remaining part. Take the row composition."
+            }
+          ]
+        }
+      ],
+      "explanation": "Women report 0.34 signs of distress more than men. Half of it, 0.17 points (0.10 to 0.24), goes along with the six characteristics. Almost all of this belongs to work: +0.15 for its two rows together. The single rows, +0.19 and −0.04, depend on the category that is left out, so nobody should read them. Of the women, 21 per cent have neither a job nor look for one, against 6 per cent of the men. The other half of the gap is less certain (about 0.00 to 0.30). A report could say: \"Of the gap of 0.34 points, 0.17 (95 per cent interval 0.10 to 0.24) go along with the measured characteristics, mainly with work.\" Whether work or illness came first stays open.",
+      "claims": [
+        "C11"
+      ]
+    }
+  ]
+}

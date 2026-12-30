@@ -614,6 +614,8 @@ test("no page is wider than the screen of a phone, not even an open cheat sheet"
       const real = await page.evaluate(async () => {
         for (const box of document.querySelectorAll("#page details")) box.setAttribute("open", "");
         await document.fonts.ready;
+        // Long formulas get a line of their own before the next picture is drawn
+        for (let i = 0; i < 2; i++) await new Promise((drawn) => requestAnimationFrame(drawn));
         return document.documentElement.scrollWidth;
       });
       assert.ok(real <= width, `${place} is ${real} pixels wide on a screen of ${width}`);

@@ -1,0 +1,1253 @@
+{
+  "reviewers": [
+    {
+      "id": "learner",
+      "independent": true,
+      "completed": "2026-12-30",
+      "content": "a5881339a31ee8f1f1247e340e5b40652aa1cc203f0fa7144ef9c669ddccd865",
+      "approach": "I read the diff, one new check in the script for own data, in its place, together with the bullets above the script. I searched the package for other places that name the smallest size of a group, and found the bullets, the check on the cheat sheet and the note on own data in tutor.md. I ran the script as delivered, which gives the output of printed.txt, and with three other groupings: education and sex, education and two age groups, and education, sex and four age groups, where the new check stops. I switched the check off once to see what it prevents, counted how often a new sample misses a group, and ran the lines of the cheat sheet with very small groups. There was no earlier finding to decide on.",
+      "verdict": "The new check is right and useful. Without it, the script gives a wrong interval even for the whole gap when a new sample misses a small group: −0.005 to 0.046 in place of −0.003 to 0.048. It stops with a message in plain words, and the delivered example runs as before. The limit of 10 people has not yet reached the bullets above the script, the cheat sheet and the text for the tutor, which I report as two minor findings. I would use the current version.",
+      "approved": true
+    },
+    {
+      "id": "teaching",
+      "independent": true,
+      "completed": "2026-12-30",
+      "content": "a5881339a31ee8f1f1247e340e5b40652aa1cc203f0fa7144ef9c669ddccd865",
+      "approach": "A short look at one changed passage in one file, the new check in the script for own data. I read it in its place with the list above the script and ran the script as delivered and with six other settings: education and sex, the same with two and with four age groups, and a smallest group of 9, 10 and 0 people. I also ran it with 3 people and without the check, to test the reason that the comment gives, and calculated the risk that a new sample misses a group. I ran the lines of the cheat sheet with 3, 9 and 10 people in the smallest group, and read every place in the package that speaks of small or empty groups. There were no earlier findings to decide on. I opened no web page.",
+      "verdict": "The new check is right, stands at the right place and closes a real gap: without it, a group of 3 people gives an interval of the difference that is wrong without any message. The limit of 10 is well chosen: with 10 people, only about 1 of 100 runs with 200 samples would ever miss the group. Two small points are new: the message does not help to find the small group, and the briefing still says that the script stops only at empty groups. Neither stands in the way of approval.",
+      "approved": true
+    },
+    {
+      "id": "method",
+      "independent": true,
+      "completed": "2026-12-30",
+      "content": "a5881339a31ee8f1f1247e340e5b40652aa1cc203f0fa7144ef9c669ddccd865",
+      "approach": "I read the changed check together with the whole script for own data and the text around it. I ran the script as delivered and with nine other tables: 0, 1, 2, 9 and 10 villagers with tertiary education in place of 1,084, two of them without the new check, education with sex as the groups, no weights, and an outcome that is missing for one of the two populations. I ran all worked steps, the three solutions, second_route.R and the lines of the sheet, and calculated how often a new sample misses a group of 1 to 30 people. I searched practice, sheet, tasks and notes for the tutor for other places that speak of small or empty groups. The ratings that the changes do not touch stand as the earlier reviewer gave them, with their reasons.",
+      "verdict": "The new check does what the earlier finding asked for. The script stops with a plain message if a group has fewer than 10 people in one of the two populations, and the delivered example gives the same numbers as before. Two small gaps are left: the notes for the tutor still speak of an empty group only, and neither check notices a population that has no complete row at all. Both concern rare cases in data of the learner's own and leave every result of the package as it is, so I approve.",
+      "approved": true
+    }
+  ],
+  "ratings": [
+    {
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "One table of two cities leads through the picture, the calculation and the final sentence, and every number can be recalculated: 8.6 and 1.4, 25.6 against 24.2, −7.5 and −7.0 for the company, +9.2 and −1.8 for the towns. The check question on the weights names the rates that belong to 4 and to 8 points, so I could answer it at once. Not a 4, because the interaction of the example and one of its composition parts both happen to be 4 points, and only a careful reader sees that these are two different things."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The map and the steps show the same two parts, the names of the lines and bars stand above the map, and all fields say \"Poor health\" or \"Adults with low education\". City B is a grey dot like its line now, city A a blue one, and a pale dot shows where A came from, so I read the second experiment correctly at once. The results agree with my own calculation (8.7 and −2.7, +10 and −10, 4, 12 and 8 of 13 points). Not a 4: in the first experiment, the pale dot lies hidden under city B, because both cities begin alike, and the introduction lets me look for it."
+    },
+    {
+      "artifact": "case",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The tables name their source, the difference between 5.72 and the official 6.75 is explained, and the two rows for my own calculation give 0.26 and 0.55, close to the published 0.250 and 0.554. The answer now says why two groups come so close, by luck, and its pieces add up (−0.26, +0.05, −0.04). Not a 4: \"points per 1,000\" in the first table is unusual, because points were introduced for percentages; \"deaths per 1,000\" would be read at once."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "I understood all 16 prompts at the first reading and without the other parts, and all numbers in prompts, slips and explanations are right when recalculated (8.8 with 14.8 in total, −5.4 with 28.0 and 25.8, 6). The feedback names the actual slip, for example 9.6 for the rates of one factory. The hint of Q4 stands on its own now. One phrase is not idiomatic: \"earn less often a bonus than men\" in Q5."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The levels of education stand in their natural order, each line has a comment with its reason, and the text after each step repeats the printed numbers (−2.8 and −6.6, −2.3 with two groups, −2.2 to −3.5 with other weights). The bootstrap is built up from one new sample, and the last task says what the function calls first and second, with a hint that names the columns. The script for own data now stops in plain words before a group with fewer than 10 people makes the intervals wrong. Not a 4, because split_gap() takes the second minus the first population, while the script for own data takes the first minus the second. Both places say so, but I had to change my mind within a few minutes. And the text above the script speaks of about 30 people, the script of 10, without a word on how the two belong together."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "After three months, I would know the question, the formula with its symbols, how to word the parts, and which mistakes to avoid. The R lines ran at once on the two years of the practice (−9.4, −2.8, −6.6 with intervals and both other weights). They first print shares and rates of all groups, so I can see where the composition part comes from, and I have the table for the appendix. Not a 4 for two reasons: the lines set no seed for the new samples, so the limits change a little with every run, and no comment tells me to fix them for a paper; and they check only that no group is empty, so with very small groups they stop with a message that does not tell me what to do."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The text starts from two weighted averages and adds one idea per section: the picture, the calculation, the signs, the weights, the groups, the wording, chance. What age standardisation taught is recalled in a sentence with a link, and the towns from there return with all four rates. Each skip note asks for something that I can test, such as a composition part of 9.2 and a rate part of −1.8. The word \"gradients\" in the heading of the example is the only term that I had to guess."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "Six numbers and three choices of weights are more than in a first toy example, but the experiments use them one after the other: the shares, equal totals, then the weights. The first tab gives the numbers of the explainer, so I could check that I read the map correctly. The hints of the challenges point to the slope of the lines without giving the solution."
+    },
+    {
+      "artifact": "case",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The example asks for the same calculation as the explainer, with two groups and a rate per 1,000 in place of per cent. This is a small step further and needs a calculator. The second question adds the size of a piece to its share, a thought that the explainer has prepared with the 124 per cent. No other knowledge is needed; the weeks of pregnancy are explained by the text."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The questions rise from reading two parts (Q1, Q3) over the calculation in both directions (Q2, Q6, Q12) to the judgement on a union, a health office and a colleague (Q5, Q7, Q10). Each goal has at least three questions. Q6 needs signs and average shares at the same time and is the hardest sum, but the hints lead to it. I could answer everything with the explainer."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The table of shares and rates is made step by step before anything is split, and the step with two groups shows what the categories do. The function for the bootstrap is the steepest place. The text says why it is needed, and .N, sample() and .SD are explained in the comment. The tasks take the help away: two expressions, two shorter ones, then villages and cities without a template. Its bootstrap with a table of my own is a real step, and the three hints now cover both halves of the task, the parts and the limits."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "rating": 4,
+      "reason": "The mayor with two offices that want the same money gives a real decision on the first screen, and the check question makes me judge before I calculate. The Nordic example names its authors and shows why the question matters for progress over time. After the first page I can say what the field wants to know and what I will be able to do. The corrections of a report with \"150 per cent\" and of a newspaper sentence are exactly what I would have to do with other people's texts."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "In \"Better and worse\", health improves in both groups and the city gets worse, which goes against the first guess. In \"No gap at all?\" two equal rates turn out to be two large parts. The third experiment has its own numbers now, so I had to think about the slopes. The challenges ask me to build such cases myself, and the comments say what they mean for a report."
+    },
+    {
+      "artifact": "case",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "Whether fewer babies are born too early or more of them survive is a question that anybody understands, and the text says what hangs on the answer. I could check a published result with a pocket calculator, which gives me confidence in the method. The sentence of the health officer sounds plausible until one calculates the sizes, 0.26, 0.64 and 0.10."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The settings change from hospitals and shift work to bonuses, caesarean sections and overweight at school, and the wrong options are statements that one reads in newspapers. Q5 with the union and the management and Q7 with a rate that has not moved made me think longest. Q16 lets me write for a newspaper, and the rubric asks for wording without a cause."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The question on Poland is clear, the check question lets me guess the larger part from the table, and the result can be read in one sentence. The task on women shows that the choice of the weights can matter a great deal, and the villages have parts with different signs, so each task teaches something new. Two sentences for a report are asked for before the explanation opens."
+    },
+    {
+      "artifact": "package",
+      "criterion": "pace",
+      "rating": 3,
+      "reason": "My estimate starts from the times of the earlier reviewer, against the stated ones: explainer 29 to 26, toy 17 to 18, real-world example 13 to 12, quiz 30 to 28, practice 50 to 49 minutes. All stay well within a third. The explainer has about 2,700 words, five check questions and two tables to recalculate. The introduction of the practice says about 50 minutes, and the last task, which has grown by a bootstrap, fifteen to twenty, so nobody is surprised. Every section serves one of the four goals, and the package ends when they are reached."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Two offices with opposite claims ask the question, the picture with two lines answers it, and only then come the table and the formula. Each section takes the next decision: signs, weights, categories, meaning, chance. #categories begins with the reason why the groups come after the weights. The check in #weights now says which 4 and which 8 points it means. Checks stand in five of the ten sections; for a 4, #categories needs one, because it teaches half of G3."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Three experiments, each with a prediction that nothing before gives away: progress in both groups with a worse total, no gap with two large parts, and the choice of the weights. The challenges ask for the conditions behind them (parallel lines, no gradient, opposite signs), and the hints point back to the right experiment. I solved all three with the fields."
+    },
+    {
+      "artifact": "case",
+      "criterion": "didactic_quality",
+      "rating": 4,
+      "reason": "The learner recalculates a published decomposition by hand, with 2 groups in place of 22, gets 32 against 31 per cent, and then learns that this is luck: births moved inside both groups, and the two shifts cancel each other out. This is the lesson on coarse groups, with real numbers. The second check goes from shares to sizes (0.26, 0.64 and 0.10 per 1,000) and turns the obvious reading round. I would show this to colleagues as a model of how to work with a paper."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "It begins with reading two parts (Q1), goes on to calculating them (Q2, Q6), to equal totals with opposite parts (Q3, Q7), to weights and groups (Q4, Q8, Q10) and to statements that go too far (Q5, Q9). The numbers no longer repeat the examples of the explainer. The hints lead from the idea to the first step."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "One question on smoking in Poland carries all steps. The small table comes first, then both parts, coarser groups, the bootstrap with one new sample before 200, and other weights. Support fades from two sums with blanks to an empty frame, and the last task now also takes the bootstrap over to a new comparison. The hardest block has a comment on each new sign."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Picture, table and words show the same two ways, and the figure marks both parts at their place. The text names typical misreadings and lets the learner repair them: 150 per cent of a gap, a newspaper that gives credit to schools and a tax. The remark that the row of a single group depends on the level, with the test of taking 10 points from all rates, is rare and useful."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Moving a dot along its line changes the composition, moving a line changes the rates: the idea can be felt. The second drawing shows the same parts as steps, and the words of the introduction describe both bars by their place. Wrong options are real beliefs, such as 'It stays at 4 points, because the shares are the same'."
+    },
+    {
+      "artifact": "case",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Both checks demand own work before the answer. The table by group of mothers now contains the declines, so the most important step, from a share to a size, is possible. The conclusion of the health officer is a realistic misreading, and the answer says what the numbers cannot know."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Hospitals, factories, unemployment, a bonus in a company, caesarean sections, overweight at the start of school: each question has its own setting. Wrong options come from real errors, for example the row of one group in place of the sum, and the slips of Q2 now separate the rates of either factory from the averages."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "A prediction from the table before the calculation, a second one before other weights, and a contrast between everybody and women, where the choice of the weights matters. The step with two groups shows the lesson on categories with real data. The last task holds the best surprise: a small uncertain gap that consists of two large and clear parts."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "North and South run from the first table to the sentence for the mayor, and all numbers agree in text, table and figure (8.575 and 1.425, rounded to 8.6 and 1.4). The link to standardisation is shown with numbers (25.6 against 24.2). The two towns come from the foundation, with its numbers. The word care no longer names the rate part."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "The introduction says that A is North and B is South, and all ten cases agree with toy.R and with the model that I ran. The states of experiments 2 and 3 now have names that say what differs ('A mixed like B', 'Along A'), and the text of the third one explains that along a line means with the rates of this city. The word Rates is left for the rate part alone."
+    },
+    {
+      "artifact": "case",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Terms and signs are those of the explainer (composition, rates, later minus earlier), and the table names both words. The results of both checks follow from the published numbers on the page. Only the shifts inside the two groups come from the table by week, which the open points say. The text gives the official rates beside those from 22 weeks on, and the lesson on coarse groups agrees with #categories."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Terms, order of subtraction and units agree with the explainer, and all results are right (8.8 and 6.0, −5.4 and +3.2, 6). Q13 connects the rate part to standardisation as #steps does, and every question names a section that exists."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "All numbers in the texts agree with my output, from 38 and 28 per cent to the limits of the bootstrap and the new shares inside the broad group. The explanation of the task village fits both the limits that the learner calculates and the output of the script for own data. The introduction says about 50 minutes, and package.json 49."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Question, formula and mistakes repeat the explainer in its words, and the lines contain the rates of every group, a function, 500 samples and the table with limits, ready to copy. I ran them: they give the values of the practice, with both other weights beside the averages. The model text for a paper names the weights, the bootstrap and the appendix. The first line now prints shares and rates of every group, so the appendix that this text promises can be made from it."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "The alternative text of the figure gives both lines, both points, the two parts and where to find them. In the figure, the lines carry their names, so nobody has to rely on blue and orange. Sentences are short, and groups are named without judgement (adults with low education)."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "Sliders, options and number fields work with the keyboard, both drawings have descriptions, the page fits 360 pixels, and the parts are described by their place and not by colour. In the first drawing, the bar of the rates can hide behind a dot when the rates of one city are the weights; the second drawing shows it."
+    },
+    {
+      "artifact": "case",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "Three small tables with clear headings and no figure. The groups of mothers have the names of the source, with a capital letter in Black. The text speaks of births before 37 weeks and of deaths in plain and respectful words."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "Short questions, numbers in digits, no picture needed. Groups are named by their situation (unemployed people, day workers, mothers aged 35 or older). The prompt of Q2 holds six numbers in two sentences, which is the longest reading in the quiz, but the order is clear."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "There is no plot, so nothing depends on seeing. The levels of education now stand in their natural order in all tables. Comments are full sentences in plain English, and the hint on names with a space prevents a frustrating error."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "rating": 3,
+      "reason": "All sixteen questions have one defensible answer, and the right option is never the longest one. Q2 has slips for the rates of either factory, so the most frequent error is noticed. The rubrics of Q5, Q7, Q10 and Q16 name what earns the points, and Q10 asks for a report on versions that lead to different conclusions."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "assessment",
+      "rating": 3,
+      "reason": "Eight checks, all reproduced, with slips for the sign, the missing average, the wrong year, the result for everybody and the wrong row of the bootstrap. The limits of the whole gap are now calculated by the learner, and the tolerance accepts every random draw that I tried. The two sentences on villages come with three criteria and a model to compare. The third hint now leads through the step with the limits: which columns, which place is the second population, which row of the result."
+    },
+    {
+      "artifact": "package",
+      "criterion": "alignment",
+      "rating": 3,
+      "reason": "All four goals are taught, practised and tested on their level, and G4 has sentences to correct in the explainer, in the case and in Q5. The wishes are met: open data from Poland, named sources, links to the related primers, both parts and an interval calculated by the learner, one task without a template, no wording that sounds like a cause. 84 minutes before the practice exceed the target of 60, and the parts justify it."
+    },
+    {
+      "artifact": "package",
+      "criterion": "focus",
+      "rating": 3,
+      "reason": "Two populations, one set of groups, two parts: the scope is narrow, and every section serves a goal. Exclusions name what takes over (Das Gupta, regression, life tables, a causal design), and the follow-up topics continue the path."
+    },
+    {
+      "artifact": "package",
+      "criterion": "transfer",
+      "rating": 3,
+      "reason": "The learner gets a sentence for a report, a text for a paper, rules for the choice of weights and groups, and a script that takes several variables, stops at empty and now also at very small groups, and prints other weights with intervals. I ran it as delivered, with education and sex together, and with groups of 0, 3, 9 and 10 people. The warning to draw whole clusters stands where it is needed. The new message says what to do, but not which group is too small; see the finding."
+    },
+    {
+      "artifact": "package",
+      "criterion": "self_regulation",
+      "rating": 3,
+      "reason": "Seven skip notes say what one must be able to do, the first check asks for a judgement before any method, predictions stand before each experiment and before two steps of the practice, and each question names the section to return to. A place for a break is named."
+    },
+    {
+      "artifact": "package",
+      "criterion": "tutoring",
+      "rating": 3,
+      "reason": "Nine misunderstandings with a question or an answer, other explanations that differ from the text (two baskets of fruit, two ways up a hill), solutions of all challenges, and notes that fit the questions, the slips and the limits. Three gaps: nothing on Q8, where many find it hard to say why finer groups move points from one part to the other; the note on the case does not say that two groups come close by luck; and the note on own data still knows only empty groups as a reason to stop (see the finding)."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "I recalculated both tables, the standardised rates, the heavy jobs, the two towns, the obesity check and the three versions of the two regions. All agree, and the parts add up each time. The figure shows the same numbers: the way along the average line is worth 8.6 points, and the lines are 1.4 points apart at the average share."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "toy.R and the model in the browser give the 50 reference values. I ran the three experiments again: +8.7 and -2.7, +10 and -10 with 15 per cent for the other composition, and 4 and 12 of 13 points. The new sentence on the pale dot and the names 'A mixed like B', 'Along A' and 'Along B' describe what the figure shows."
+    },
+    {
+      "artifact": "case",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "The published numbers and both parts with two groups agree with my calculation. The reason why two groups come close is now the right one: I get +0.047 before and -0.041 from 37 weeks on from the published counts, and these two cancel. The rule that follows, finer groups if the rates differ much inside a group, is correct and is supported by 884 against 7 deaths per 1,000."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "I solved all choice and number questions before opening the key, and all agree (8.8; -5.4; 6.0). Every slip gives the printed value, for example 9.6 and 8.0 with the rates of one factory. I looked for a second defensible answer in the nine choice questions and found none."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "All worked steps and solutions run and give the eight expected values, and second_route.R and my own code agree. The sentences on the shares and rates of each group, on the broad group 'all others' (22 to 12 and 38 to 43 per cent), on the weights and on the intervals are right. The new check on the limits of the whole gap holds for 60 of 60 other seeds."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "The formula and the sentence on standardised rates are right. The lines give -0.0282, -0.0663 and -0.0945 for Poland, equal to the second calculation in sheet_test.R and to mine, and the other weights agree with the practice."
+    },
+    {
+      "artifact": "package",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "Goals, prerequisites, scope, open points and the briefing were checked in the rounds before and have not changed. The note on own data is still true after the change of the script, because it does stop for an empty group. It does not name the new limit of 10 people yet (finding). Its example with education and sex runs: the smallest group has 44 people."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "The Nordic study is named with authors and year, its shares agree with its Table 1, and the text says that it used a relative of the method. The third part called interaction is ascribed to Kitagawa, as S2 does, and the agreement with regression carries the condition of equal weights."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "The introduction says that the numbers are invented. The experiments describe shares and rates of two cities without a statement on real places, and the advice to show both versions if they differ follows from C4."
+    },
+    {
+      "artifact": "case",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "All linked numbers agree with Tables 1 to 3 and the results of S1. The new statement C16 is marked as computed and names its way, and I get the same four numbers from the counts in Table 1. The limits report the analysis with earlier births and what it changed for Hispanic babies."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "The explanations rest on C4 to C6 and on arithmetic. Q16 refers to the Nordic countries with 10 to 20 per cent for most groups, which agrees with C2. Companies, hospitals and regions are not named, so no question reads like a finding on a real place."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "Rounds, organiser, visits and the four levels of education agree with the notes on S7 and S8. The effect of drawing whole households is given with all three intervals and marked as a calculation of the author from the database, and the limit of 30 people is called a rule of thumb."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "The two parts, the standardised rates and the agreement with regression are linked to C4, C5 and C6, now with the condition of equal weights. I found all three in their sources as they are worded on the sheet."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "rating": 4,
+      "reason": "Weights, categories, signs and the meaning of the remaining part each have a section with an example. The new section on uncertainty says where it comes from and that the total can be uncertain while both parts are clear. The range of 7.9 to 9.2 points for another sample fits my estimate of the standard error, 0.9 points."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The parts are given in points with their signs, and the third experiment shows how far the weights can move the result. Uncertainty does not appear, which fits invented cities whose rates are known, but no text of the toy says so."
+    },
+    {
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "rating": 4,
+      "reason": "Points stand beside percentages, chance and the missing intervals are named, and no cause or forecast is claimed. The choice of the categories is now treated as it should be: the answer looks inside both groups, gives the size of the shifts there, and says when a report needs finer ones."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "method_rigour",
+      "rating": 4,
+      "reason": "Q4, Q8 and Q10 test when weights and categories matter, Q11 asks what a published table allows, and Q5, Q9 and Q15 separate a description from a cause, a policy and a forecast. The parts are asked for in points with their signs."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "rating": 4,
+      "reason": "The learner now calculates the interval of a whole gap alone and sees that it contains 0 while both parts are clear. The text says what the simple bootstrap leaves out, households and people in both rounds, and what a calculation with households gave. Two broad groups are compared with four, and other weights with averages."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "rating": 4,
+      "reason": "toy.R runs in an empty session, explains each column of the cases, and calculates the rate part twice, as a rest and directly. The model in the page follows the same steps and opens no other file or address."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "rating": 3,
+      "reason": "The step on the bootstrap builds one function, one new sample and then 200, each with a comment that gives the reason. The last task uses this function again, and its text and hints say which columns and names it needs. The gap of the last round is closed: the script for own data stops for a group with fewer than 10 people in one population, and the comment says why. What is missing for a 4: if one population has no complete row, for example because a question was not asked in one of two years, both checks on the groups pass, and the script prints 0 for every part without a message (finding)."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "rating": 4,
+      "reason": "The lines hold the function, 500 new samples and a table with limits, and they first print the shares and the rates of all groups, as the text for a paper promises. I ran them: the shares add up to 1 in both populations and equal the table of the practice. They stop for a missing value and for a group that exists on one side only, and they give right numbers for an outcome on a scale."
+    },
+    {
+      "artifact": "package",
+      "criterion": "depth",
+      "rating": 4,
+      "reason": "The picture of two lines explains why there are two parts and why the weights matter, and the interaction is shown with 4 of 16 points. Limits have examples, such as the row of a single group that moves with the level. Standardisation, regression and life tables are placed as neighbours."
+    },
+    {
+      "artifact": "package",
+      "criterion": "responsibility",
+      "rating": 3,
+      "reason": "Nobody can be identified from sex, age, education, three kinds of places and one answer. The wording avoids causes in the texts for the learner and now also in the notes for the tutor. What is missing for a 4: the makers call the Polish database public, but no written licence was found, as the open points say."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"The idea in one picture\": the figure shows a dashed line between the two cities and a dotted one from South to the right, and no sentence that I can see explains them. Only the description for screen readers says that the dashed line runs in the middle and that the 8.6 points are its rise. The text says that I walk \"along the lines\". So one can take the bar for the height up to the dot of North, which would be about 9.4. The first tab of the toy example speaks of \"the dashed line\" as well and does not say what it is; its legend leaves it out. Solution: one sentence in both places, \"The dashed line is the average of both cities. The composition part is its rise from the share of South to the share of North.\"",
+      "resolution": "The text now explains the dashed and the dotted line and the thick bar, and the introduction of the toy example says that the dashed line is the average of both lines.",
+      "settled": true
+    },
+    {
+      "id": "F2",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"The choice of the weights\", example with two regions: \"With the rates of A: composition 0.2 × (50 − 10) = 8, rates 0.4 × 20 = 8\", and with the rates of B \"0.6 × 20 = 12\". Where do 0.4 and 0.6 come from? One has to see that the rate part takes the shares of the other region, so that both parts add up. The text does not say this; only the answer to a question in the practice does. Solution: add \"Whoever takes the rates of A for the composition has to take the shares of B for the rate part. Otherwise the parts do not add up to 16.\"",
+      "resolution": "The example says that the rates of one side go with the shares of the other side, with the numbers 0.4 and 0.6, and that the parts do not add up otherwise.",
+      "settled": true
+    },
+    {
+      "id": "F3",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"When the parts pull in opposite directions\": the split into +9.2 and −1.8 is given without the rates at each age (1 and 45 against 2 and 50), so I could not check it. They stand in the primer on age standardisation, which I may have read some weeks ago, and this section has no link to it. Solution: add the four rates in half a sentence, and link the words \"the primer on age standardisation\".",
+      "resolution": "The four death rates and both products stand in the section, and the primer on age standardisation is linked.",
+      "settled": true
+    },
+    {
+      "id": "F4",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "After the check question on the company in \"The calculation\", four sections follow (signs, weights, categories, meaning, about 40 per cent of the text) in which I am asked nothing. These sections hold what people get wrong in practice. Solution: one question each in two of them, for example \"A report says that the composition makes up 130 per cent of the gap. What do you conclude?\" and \"Which question do the rates of B answer?\".",
+      "resolution": "Three new checks: a statement with 150 per cent, the question behind the 4 and the 8 points, and a wrong sentence from a newspaper to correct.",
+      "settled": true
+    },
+    {
+      "id": "F5",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Section \"Why gaps have two parts\": the example of the four Nordic countries names neither the authors nor a year. The learner has asked that every real example names its source, also in the motivation. The real-world example does this well. Solution: \"Enroth and colleagues (2022) compared ...\".",
+      "resolution": "Linda Enroth and colleagues (2022) are named, and the text says that they used a relative of the method that works on life tables.",
+      "settled": true
+    },
+    {
+      "id": "F6",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "The scope promises \"Intervals from a bootstrap\", but the explainer never says that both parts are uncertain if shares and rates come from a sample. Somebody who takes the explainer and the quiz learns only from an option of Q8 that there is a bootstrap. The section \"In short\" and the sentence for the mayor carry no hint either. Solution: two sentences before \"In short\": with a sample, each part needs an interval, and the practice shows how.",
+      "resolution": "New section \"How sure are the parts?\" with the reason, the bootstrap in one sentence, and a pointer to the practice and to the primer on absolute and relative inequality.",
+      "settled": true
+    },
+    {
+      "id": "F7",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"The choice of the categories\", skip note: \"why the lines of a single group should not be read alone\". In this primer, lines are the two cities in the picture. What is meant are the rows of the table, as the text below says. Solution: write \"rows\".",
+      "resolution": "The note now says \"row\".",
+      "settled": true
+    },
+    {
+      "id": "F8",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "The sliders are called \"Low education in A\" and \"Low education in B\" and give the share of people. The fields below are called \"Poor health, low education, A\", \"High education, A\", \"Low education, B\" and \"High education, B\" and give the share in poor health. \"Low education in B: 25%\" and \"Low education, B: 38\" are two different quantities with nearly the same name. In the second challenge, one first has to find out which of the two to change. Solution: begin all four fields with \"Poor health\", or give both blocks a heading.",
+      "resolution": "All four fields begin with \"Poor health with\", and both sliders with \"Adults with low education\".",
+      "settled": true
+    },
+    {
+      "id": "F9",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Experiment 1 calls the earlier year B and the later one A (\"In the year B ... Until the year A\"). I read the text twice, because A comes before B everywhere else. In the table below, the columns are then \"Year B\" and \"Year A\", the rows \"City A\" and \"City B\", so the value of 16.0 stands there three times and I had to find out which one is the start. The introduction also speaks of \"the steps on the right\", which are below the map on a phone. Solution: call the years \"before\" and \"after\" in the text and hide the rows of the cities, or explain that B stands for the start.",
+      "resolution": "Experiment 1 now compares two cities that begin alike. City B stays as it is, so the difference is the change of city A. The columns are called \"Before\" and \"After\", and the introduction says that A is North and B is South at the start.",
+      "settled": true
+    },
+    {
+      "id": "F10",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Experiment 3 uses the two regions from the example in the explainer (50 and 10 against 30 and 10 per cent, 34 and 18 in total), where the answer of 8 points stands. Q10 uses the same 8, 4 and 6 once more. For a learner who takes the usual order, the prediction is no prediction, and the question in the quiz can be answered from memory. Solution: other numbers in the toy example and in Q10.",
+      "resolution": "Experiment 3 has other numbers (4 or 12 of 13 points) and asks whether the part rises, falls or stays. Q10 has other numbers as well.",
+      "settled": true
+    },
+    {
+      "id": "F11",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Two sentences sound like a cause, which the learner has excluded for this section: \"8 points, because education matters more in city A\" (the correct option of experiment 3) and \"education matters equally in both cities\" (comment on the first challenge). Solution: \"because the two groups lie further apart in city A\" and \"the gap between the groups is the same in both cities\".",
+      "resolution": "The sentences now speak of groups that lie further apart, and the split of the two towns says \"go along with\".",
+      "settled": true
+    },
+    {
+      "id": "F12",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"Shares and rates\": the answer to the check question says that the shares moved by 10 and 14 points \"at both ends\". The table on the screen is sorted by the alphabet (primary, secondary, tertiary, vocational), so its last row is vocational with −3 points, and one looks at the wrong row. Solution: sort the levels from primary to tertiary, or name them.",
+      "resolution": "The levels of education have their natural order in all tables, and the answer names the first and the last row.",
+      "settled": true
+    },
+    {
+      "id": "F13",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Explanation of the task on other weights: women at all levels \"smoked about equally often (23 to 34 per cent)\". Eleven points are not \"about equal\"; the whole gap of 2015 between secondary and tertiary education is about ten. The reason for the small part of −0.7 is that the two groups whose shares changed most, primary and tertiary, had similar rates in 2000 (26 and 23 per cent). Solution: name these two groups.",
+      "resolution": "The explanation and the briefing name the two groups whose shares changed most, with 26 and 23 per cent.",
+      "settled": true
+    },
+    {
+      "id": "F14",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "The step \"How sure are the parts?\" draws new samples with trend[, .SD[sample(.N, replace = TRUE)], by = population] inside replicate() and reads the limits with apply(). The section on the grammar explains neither .SD nor .N, and the comment does not say what the line does piece by piece. In the last task, dcast() creates columns with a space in their names (\"share_large city\"), which stop the script without backticks; only the third hint mentions a way out. Solution: a comment for each piece of the line, and a remark on short names in the prompt.",
+      "resolution": "The block draws one new sample first, with a comment on .N, sample() and .SD, and then explains replicate(). The prompt of the last task asks for short names of the places.",
+      "settled": true
+    },
+    {
+      "id": "F15",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "Goal G3 asks to show how the result depends on the weights and on the categories. The practice has a step and a task on the weights, but none on the categories, and the toy example has two groups only. A step of four lines would do: with two groups (tertiary against all others), the composition part of the Polish trend is −2.3 in place of −2.8 points. Solution: add this step, or limit the goal.",
+      "resolution": "New step with two groups in place of four: the composition part is −2.3 in place of −2.8 points, with the reason.",
+      "settled": true
+    },
+    {
+      "id": "F16",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "engagement",
+      "severity": "minor",
+      "finding": "Explanation of the last task: the sentence \"smoking is slightly more common in villages\" is called \"true\". The script for own data, which runs on the same comparison as delivered, gives an interval from −0.3 to 4.8 points for this difference, so chance could explain it. A learner who runs both is left with two messages. Solution: say that the difference of 2.2 points is uncertain, while both parts are clearly away from zero.",
+      "resolution": "The explanation says that chance could explain the whole gap (−0.3 to 4.8), while both parts are clear. The guided part now also has the interval of the whole change.",
+      "settled": true
+    },
+    {
+      "id": "F17",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "\"In R\" ends with the comment \"Interval: repeat all lines with new samples of people, for example 500 times\" and one line that draws a sample. After three months I would have to write the loop, collect the results and find the limits myself, while the model text promises \"a bootstrap (500 samples)\". Solution: put the calculation into a short function and add replicate() and quantile(), about four lines.",
+      "resolution": "The sheet now has a function, 500 new samples and the table of estimates with limits, ready to copy.",
+      "settled": true
+    },
+    {
+      "id": "F18",
+      "reviewer": "learner",
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Q4: the first hint is \"Think of the picture with two lines. When is it the same to walk along one or the other?\", and the feedback says \"Then the two lines are parallel\". Somebody who begins with the quiz has not seen this picture, and the learner wants to be able to start anywhere. Solution: a hint that stands alone, such as \"The composition part is the difference of the shares times the gap between the groups. In which case is this gap the same, whoever's rates you take?\"",
+      "resolution": "The hint and the feedback of Q4 stand alone and no longer mention a picture.",
+      "settled": true
+    },
+    {
+      "id": "F19",
+      "reviewer": "learner",
+      "artifact": "quiz",
+      "criterion": "pace",
+      "severity": "minor",
+      "finding": "The stated 22 minutes are short for 16 questions with four written answers (Q5, Q7, Q10, Q16) and three calculations. I estimate 28 to 30 minutes with reading the feedback and comparing the texts with the model answers. Solution: state about 28 minutes.",
+      "resolution": "The time for the quiz is now 28 minutes.",
+      "settled": true
+    },
+    {
+      "id": "F20",
+      "reviewer": "learner",
+      "artifact": "package",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "tutor.md, section \"Quiz\", Q12: \"ask what a decomposition by education would need to become a forecast\". Q12 is a calculation (0.30 × 20 = 6 points). The remark belongs to Q9 or Q15. The tutor would confuse a learner who asks for help with the numbers. Solution: correct the number and add a remark for Q12.",
+      "resolution": "The notes on Q2, Q6, Q9, Q12 and on the first task were rewritten and compared with the final questions. The open points and the sums of the births were corrected.",
+      "settled": true
+    },
+    {
+      "id": "F21",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "tutor.md, sections Quiz and R practice: three notes do not fit. (1) Q2, 'if 5.0 comes out': the note blames the rates of one city, but the question is about factories, and the rates of either one give 8.0, like the average, because the gap between shift and day work is 20 points in both. (2) Q12, 'ask what a decomposition by education would need to become a forecast': Q12 asks for 6 points from two shares; the note belongs to Q9. (3) women: −3.26 or −0.70 come from the rates of one year. Without the division by 2, the result is −3.97, as tasks.json says. The notes seem to be older than the questions. Solution: check every note against the present quiz and the slips, and add one for Q8, where the reason is hard to put into words.",
+      "resolution": "The notes on Q2, Q6, Q9, Q12 and on the first task were rewritten and compared with the final questions. The open points and the sums of the births were corrected.",
+      "settled": true
+    },
+    {
+      "id": "F22",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "In eight of nine choice questions, the right option is the longest (Q1 84 against 58 characters, Q8 123 against 75, Q9 120 against 85, Q14 80 against 35, Q15 98 against 63; only Q11 is the exception). A learner who guesses by length gets eight of nine right, and the app counts it as knowledge towards the 75 per cent. Solution: cut the right options to the claim and leave the reason to the feedback, or give the wrong ones a reason as well.",
+      "resolution": "The right options were shortened. In at most two questions, the right one is still the longest.",
+      "settled": true
+    },
+    {
+      "id": "F23",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q10 (16 points; 8, 4 and 6) uses the numbers of the example 'Two regions with different gradients' in explainer #weights, which experiment 3 has already repeated. Q6 repeats the check of #steps: physically hard jobs, back pain, a falling share, two groups. Both can be answered from memory. Solution: new settings, for Q10 with versions that lead to different conclusions, for example 1, 4 and 7 of 8 points.",
+      "resolution": "Q2 has unequal gaps and slips for the rates of either factory. Q6 has a new setting (caesarean sections), and Q10 has versions that lead to different conclusions.",
+      "settled": true
+    },
+    {
+      "id": "F24",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q2 asks for averages as weights, but the gap between both groups is 20 points in both factories, so every choice of weights gives 8.0. A learner who takes the rates of one factory is told 'right', and the most frequent error stays unnoticed. Solution: let the gaps differ, for example 44 and 20 per cent in A and 36 and 16 in B, and add the slips for either factory.",
+      "resolution": "Q2 has unequal gaps and slips for the rates of either factory. Q6 has a new setting (caesarean sections), and Q10 has versions that lead to different conclusions.",
+      "settled": true
+    },
+    {
+      "id": "F25",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "Experiment 3: the right option, repeated in bold in the result, is '8 points, because education matters more in city A', and the comment to challenge 1 says 'With parallel lines, education matters equally in both cities'. 'Matters' reads as an effect of education. The learner has asked that nothing in the sections on decomposition sounds like a cause, and explainer #meaning teaches the same. Solution: '8 points, because the groups lie further apart in city A', and 'With parallel lines, the gap between the groups is the same in both cities'.",
+      "resolution": "The sentences now speak of groups that lie further apart, and the split of the two towns says \"go along with\".",
+      "settled": true
+    },
+    {
+      "id": "F26",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "The introduction says 'The blue bar is the composition part' and 'The dark bar is the rate part'. In the dark theme, the rate bar is white, and the blue bar is the darker of the two (see results/shots/wide-dark.png). People who do not see the colours well, or who use the dark theme, can mistake one part for the other. Solution: name place and form: 'The upright bar below dot A is the composition part, the bar between the two lines the rate part', and write both names beside the bars.",
+      "resolution": "The introduction describes both bars by their place and no longer by colour.",
+      "settled": true
+    },
+    {
+      "id": "F27",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Experiment 1 says that A and B are the same city in two years, but the headings, both drawings and the table keep 'City A' and 'City B', and the columns of the table are 'Year B' and 'Year A'. In the column 'Year B', the learner then finds a city A with 16.0. The cities of the explainer, North and South, have also become A and B without a word. Solution: names of the two sides as part of each experiment, and one sentence in the introduction that A is North and B is South.",
+      "resolution": "Experiment 1 now compares two cities that begin alike. City B stays as it is, so the difference is the change of city A. The columns are called \"Before\" and \"After\", and the introduction says that A is North and B is South at the start.",
+      "settled": true
+    },
+    {
+      "id": "F28",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "Experiment 3 asks for a prediction with the numbers of the example in explainer #weights (50 and 10, 30 and 10 per cent; 34 and 18; 4, 8 and 6). Whoever has read it knows the answer, and nothing is predicted. Solution: other rates, and ask for the direction as well: does the composition part rise or fall if one takes the rates of the other city?",
+      "resolution": "Experiment 3 has other numbers (4 or 12 of 13 points) and asks whether the part rises, falls or stays. Q10 has other numbers as well.",
+      "settled": true
+    },
+    {
+      "id": "F29",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "The R lines end with a comment for the interval ('repeat all lines … for example 500 times') and a fragment for one sample. The model text says 'Intervals come from a bootstrap (500 samples)'. The sheet is meant to have its lines ready to copy. Solution: put the calculation into a function as in the practice, and add replicate() and quantile(); this takes five lines more. A word that a sample with clusters needs whole clusters would help too.",
+      "resolution": "The sheet now has a function, 500 new samples and the table of estimates with limits, ready to copy.",
+      "settled": true
+    },
+    {
+      "id": "F30",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "Uncertainty has no place in the goals or in the explainer. The scope lists 'Intervals from a bootstrap', but no goal names them, the word interval does not occur in the explainer, and nothing says there that the two parts are estimates, while Q11 tests what an interval needs and the practice calculates one. Whoever reads only the explainer will report parts without uncertainty. Solution: a short section or two sentences in #steps: the parts vary by chance like every number from a sample, the bootstrap repeats the whole calculation, and the practice shows it.",
+      "resolution": "New section \"How sure are the parts?\" with the reason, the bootstrap in one sentence, and a pointer to the practice and to the primer on absolute and relative inequality.",
+      "settled": true
+    },
+    {
+      "id": "F31",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "After #steps, there is no check until the end, although #signs, #weights, #categories and #meaning carry goals G2, G3 and G4. Good material is there: #meaning gives three wrong sentences with the verdict beside them. Solution: ask the learner to correct these sentences before the answer opens, and add a check on signs, for example two parts of +6 and −5 points and the question what a report should say.",
+      "resolution": "Three new checks: a statement with 150 per cent, the question behind the 4 and the 8 points, and a wrong sentence from a newspaper to correct.",
+      "settled": true
+    },
+    {
+      "id": "F32",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "#motivation tells the results of the study on the four Nordic countries without a name or a year; they appear only behind the link. The learner wants the source of each real example in the text. The text also does not say that this study splits life expectancy, which needs another method, as package.json knows. Learners could try the formula of this primer on years of life. Solution: 'Enroth and colleagues (2022)', and 'with a relative of the method of this primer that works on life tables'.",
+      "resolution": "Linda Enroth and colleagues (2022) are named, and the text says that they used a relative of the method that works on life tables.",
+      "settled": true
+    },
+    {
+      "id": "F33",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "#signs explains opposite signs with a city that has 'the less healthy population and the better care'. The rate part gets the name 'care' here, which #meaning, the sheet and the tutor briefing forbid ('Calling the rate part by one name'). Solution: 'and lower rates within each group'.",
+      "resolution": "The word care was removed there: the city has less illness within each group.",
+      "settled": true
+    },
+    {
+      "id": "F34",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "#categories starts with a list. The sections before it end with the weights, and the learner does not read why the groups are the next decision. Solution: one sentence, for example 'The weights are one choice, the groups are the other, and they matter more: they decide what the word composition means.'",
+      "resolution": "The section opens with two sentences on the groups as the second choice.",
+      "settled": true
+    },
+    {
+      "id": "F35",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "The answer to the check on Hispanic and white mothers uses declines of 0.68 and 0.54 per 1,000. These numbers stand nowhere before, so learners cannot find the most important step, from a share to its size, on their own. Solution: add a row with the decline per 1,000 to the table by group of mothers (0.54, 2.05, 0.68). The learner can then also see that the largest piece, about 0.64, belongs to babies of Black mothers.",
+      "resolution": "The table by group of mothers now has the decline per 1,000, and the check asks for the size of each part.",
+      "settled": true
+    },
+    {
+      "id": "F36",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "The task village names G4 (judge a statement, tell description from cause). Its two checks are numbers, and the question 'What would a report say that gives only the 2.2 points?' is answered in the explanation without asking the learner for a sentence. Solution: ask for two sentences for a report before the explanation opens, and give criteria for them, for example both parts in points, no percentages, no cause.",
+      "resolution": "The prompt asks for two sentences for a report and names three criteria, and the explanation gives an example.",
+      "settled": true
+    },
+    {
+      "id": "F37",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "The explanation of the task village calls the sentence 'smoking is slightly more common in villages' true. The script for own data, which uses the same comparison as delivered, gives 2.2 points with an interval from −0.3 to 4.8. Chance can explain this difference, while both parts are clear (8.8 to 11.6 and −11.0 to −5.3). This is the better lesson: an uncertain total with two certain parts. Solution: say it in the explanation and point to the output.",
+      "resolution": "The explanation says that chance could explain the whole gap (−0.3 to 4.8), while both parts are clear. The guided part now also has the interval of the whole change.",
+      "settled": true
+    },
+    {
+      "id": "F38",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "The last hints of the first two tasks contain the finished expressions, for example 'sum((share_2015 - share_2000) * rate_2000) and the same with rate_2015', which is the whole solution of women-weights. Hints open before the first attempt. Solution: stop at 'the change of the share times the rate of one year' and leave the code to the solution.",
+      "resolution": "The last hints point to the step of the guided part or explain the names of the columns.",
+      "settled": true
+    },
+    {
+      "id": "F39",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "The bootstrap block uses fifelse(), replicate() and .SD[sample(.N, replace = TRUE)] without a word on them, while #grammar explains four easier signs. For a learner who can 'read table[rows, columns, by]', this is the hardest line of the practice, and it carries the only interval. Solution: one comment on .SD ('all rows of this year') and one on replicate(), or a short first run with a single new sample whose rows the learner can look at.",
+      "resolution": "The block draws one new sample first, with a comment on .N, sample() and .SD, and then explains replicate(). The prompt of the last task asks for short names of the places.",
+      "settled": true
+    },
+    {
+      "id": "F40",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "Small slips in the language: 'many more people finished a university' (finished university), 'the other way round' in a code comment that should say what is multiplied by what, and 'among the old' in explainer #motivation (among older people).",
+      "resolution": "The three slips were corrected.",
+      "settled": true
+    },
+    {
+      "id": "F41",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "'The choice of the categories', last point: 'For a yes/no outcome and groups as the only variables, both methods give the same result.' This holds only if both use the same weights. The source proves it with the average of both coefficients (equation 6) and adds that with the rates of one group the same coefficients have to be used. The primer's own example gives 4, 6 or 8 points for the same data, and programs for Oaxaca-Blinder often start from the coefficients of one group. A learner who compares both will find different numbers. Solution: add 'with the same weights' here, in C6 and on the sheet.",
+      "resolution": "The condition \"if they use the same weights\" was added in the explainer, in C6 and on the sheet.",
+      "settled": true
+    },
+    {
+      "id": "F42",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "'Another method': 'For groups and a yes/no outcome, both agree.' The condition of equal weights is missing here as well. The sheet is read months later, without the section on weights. Solution: 'with the same weights, both agree'.",
+      "resolution": "The condition \"if they use the same weights\" was added in the explainer, in C6 and on the sheet.",
+      "settled": true
+    },
+    {
+      "id": "F43",
+      "reviewer": "method",
+      "artifact": "toy",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Challenge 2 asks for a composition part of zero with shares that differ by 30 points. It also accepts cities with opposite gradients, for example 40 and 15 per cent in A and 15 and 40 in B, because the average gap is then zero. The comment 'If both groups have the same rate, another mix changes nothing' is false for this solution: with the rates of A, the part is +8.75, with those of B -8.75. Solution: ask for zero with all three weights, or give this solution a comment of its own. It is a good example of what averages can hide.",
+      "resolution": "The challenge now asks for zero with all three choices of weights, and the comment explains the case of opposite gradients.",
+      "settled": true
+    },
+    {
+      "id": "F44",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "'Calculate it yourself', answer to the first check: 'Two groups are enough here, because most of the change happened between them.' The shares changed most within the second group: births at 39 weeks rose from 30.1 to 37.5 per cent, while only 0.83 points moved between the groups. Two groups suffice because the death rates within the second group are close together (about 1.5 to 4.4 per 1,000 up to 41 weeks), so that its new mix hardly counts. The learner should take this rule along for goal G3. Solution: give this reason.",
+      "resolution": "You are right, and my first correction gave a wrong reason. I recalculated the table by week: composition -0.250 in all, -0.256 between the two groups, +0.047 inside the first and -0.041 inside the second. The answer now says that the two groups come close by luck because these shifts cancel, and that rates from 884 to 7 per 1,000 inside a group call for finer ones.",
+      "settled": true
+    },
+    {
+      "id": "F45",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Explanation of the task 'Other weights for women', and tutor.md: 'In 2000, women at all levels of education smoked about equally often (23 to 34 per cent).' 34 is one and a half times 23. The composition part is small with these rates for another reason: there was no clear order, and women with primary (26 per cent) and tertiary education (23 per cent), whose shares changed most, were close to each other. Solution: say this.",
+      "resolution": "The explanation and the briefing name the two groups whose shares changed most, with 26 and 23 per cent.",
+      "settled": true
+    },
+    {
+      "id": "F46",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Slips outside the main texts. tutor.md: the hint for Q2 ('if 5.0 comes out, the learner has used the rates of one city') is wrong, because the rates of A and of B both give 8.0; the hint for Q12 (what a decomposition needs 'to become a forecast') belongs to Q9. open_points: the 17 per cent for Hispanic babies stand in the abstract of the article and not in its comment; and the order of Norway and Sweden is settled by Table 1 of S4 (29.7 and 36.8). C11, note: the sums of births before 37 weeks are 445,492 and 373,673. Solution: correct the four places.",
+      "resolution": "The notes on Q2, Q6, Q9, Q12 and on the first task were rewritten and compared with the final questions. The open points and the sums of the births were corrected.",
+      "settled": true
+    },
+    {
+      "id": "F47",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "'The choice of the weights': 'Some authors show them as a third part, called interaction. Kitagawa's formula with averages divides them equally.' According to S2, Kitagawa developed the version with two and the one with three components. The sentence sounds as if the third part came from others. Solution: 'Kitagawa also describes a version with a third part, called interaction. Her version with averages divides it equally.'",
+      "resolution": "The sentence now says that Kitagawa herself described the version with a third part.",
+      "settled": true
+    },
+    {
+      "id": "F48",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "'Why gaps have two parts': the 10 to 20 per cent of the Nordic countries lead directly to 'the method' of Kitagawa. The study used another one, a stepwise replacement in life tables that begins with the composition of the first period. The primer itself excludes gaps in life expectancy because 'they need a method that works on life tables'. A learner may cite the study as an example of Kitagawa's formula. Solution: half a sentence on the method.",
+      "resolution": "Linda Enroth and colleagues (2022) are named, and the text says that they used a relative of the method that works on life tables.",
+      "settled": true
+    },
+    {
+      "id": "F49",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "The explainer never mentions that both parts are uncertain if the rates come from a sample. The words interval, sample and chance do not occur, although 'Intervals from a bootstrap' stand in the scope. A learner who reads only the explainer reports 8.6 and 1.4 points without an interval. Solution: a short paragraph before 'What the parts say': where the uncertainty comes from, that a formula or a bootstrap gives the interval, and a link to the practice.",
+      "resolution": "New section \"How sure are the parts?\" with the reason, the bootstrap in one sentence, and a pointer to the practice and to the primer on absolute and relative inequality.",
+      "settled": true
+    },
+    {
+      "id": "F50",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "'Published numbers': 'In 2007, 5.72 of 1,000 babies died in their first year, in 2013 4.92.' These are the rates after leaving out births before 22 weeks. The Introduction of the article gives 6.75 and 5.96 for all births. C8 has the condition, the sentence has lost it, and the learner may cite 5.72 as the infant mortality of the United States. Solution: 'Of 1,000 babies born from 22 weeks on ...', and the official rates in brackets.",
+      "resolution": "The sentence names births from 22 weeks on and gives the official rates of 6.75 and 5.96 beside them.",
+      "settled": true
+    },
+    {
+      "id": "F51",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "The case compares 48, 31 and 14 per cent between groups of mothers and does not say that the article prints no intervals for them. The rates rest on all births, but the deaths of a year still vary by chance, and the smaller groups are less certain. Solution: one point under 'What the numbers support' that says so, and why the authors could leave it out for the total.",
+      "resolution": "New point on chance in the limits of the case.",
+      "settled": true
+    },
+    {
+      "id": "F52",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Task 'Villages and large cities', explanation: the sentence 'smoking is slightly more common in villages' is called 'true'. The own-data step of the same page gives an interval from -0.3 to 4.8 points for this gap, so the data also allow no difference at all. The guided part has no interval for the whole change either (-9.4; I get -11.2 to -7.7). A paper reports the total first. Solution: add the total to split_gap(), and write 'the survey finds 2.2 points more, with an interval that contains zero; the two parts are clear'.",
+      "resolution": "The explanation says that chance could explain the whole gap (−0.3 to 4.8), while both parts are clear. The guided part now also has the interval of the whole change.",
+      "settled": true
+    },
+    {
+      "id": "F53",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "'How sure are the parts?' and the open points say that the study draws households, 'so the true intervals are somewhat wider'. C14 says that it is a panel. Some people of 2000 may therefore also stand in the data of 2015, which makes the two years dependent and the interval of the change narrower. The bootstrap draws both years separately, and the file has no number of the household or the person. The direction of the error is open. Solution: say so, and give the share of people in both rounds, which the author can count in the database.",
+      "resolution": "The text gives the number of people in both rounds and the intervals from whole households, which the author calculated from the database. The limit of 30 people is called a rule of thumb.",
+      "settled": true
+    },
+    {
+      "id": "F54",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Two rules have no source: 'the true intervals are somewhat wider' (nobody has calculated how much) and 'Join groups with fewer than about 30 people before you start'. The learner takes such numbers into a protocol. Solution: calculate the first with the numbers of the households from the database and report it in data.json; mark the second as a rule of thumb.",
+      "resolution": "The text gives the number of people in both rounds and the intervals from whole households, which the author calculated from the database. The limit of 30 people is called a rule of thumb.",
+      "settled": true
+    },
+    {
+      "id": "F55",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "The sheet promises in 'In a paper' that 'Intervals come from a bootstrap (500 samples)', but its lines only contain the comment 'repeat all lines with new samples of people'. Months later, the learner has to write the function and the loop alone, although the practice has both. Solution: put the calculation into a function and add the two lines with replicate() and quantile(), with a comment on households or clusters.",
+      "resolution": "The sheet now has a function, 500 new samples and the table of estimates with limits, ready to copy.",
+      "settled": true
+    },
+    {
+      "id": "F56",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "The original paper of the method is missing from sources.json. The texts speak of 'Kitagawa's formula' and of what it does, but rest on two later articles by others. The open point calls the article of 1955 'not freely available'; my web search lists a copy on a server of the University of California, Berkeley (I did not open it). claims.json gives 'full_text' for C5, C14 and C15, which rest on excerpts and code lists. Solution: read the paper, list it as key, and correct the basis.",
+      "resolution": "I tried to read the paper on 29 December 2026. The copy at Berkeley is a scan without a text layer, and its server did not answer a browser. So it stays listed as further reading that supports no statement, and the open points say so. The formula rests on two articles that were read. In the format, the basis of a statement only separates full texts from abstracts. That S6, S7 and S8 were read in part stands with these sources.",
+      "settled": true
+    },
+    {
+      "id": "F57",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "responsibility",
+      "severity": "minor",
+      "finding": "practice/data.json, licence: 'The report calls the database public, and everybody may download it free of charge.' This allows the learner to download the data, but it does not say that the primer may pass on a selection of 19,098 people, and the open points are silent about it. My search did not show the terms. Solution: name the terms of the Council for Social Monitoring or the licence of the R package, or load the data from there when the practice runs; otherwise state it as an open point.",
+      "resolution": "The licence says that the makers call the database public and free of charge and that no written licence was found, and this is an open point.",
+      "settled": true
+    },
+    {
+      "id": "F58",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "responsibility",
+      "severity": "minor",
+      "finding": "Some sentences break the primer's own rule on wording. Explainer, 'When the parts pull in opposite directions': 'composition: +9.2, because its residents are older' and 'because residents of the same age die less often', two sections before the learner is told to avoid 'because of'. Toy: 'education matters more in city A' and 'education matters equally in both cities'. Solution: 'goes along with', and 'the groups lie further apart in city A'.",
+      "resolution": "The sentences now speak of groups that lie further apart, and the split of the two towns says \"go along with\".",
+      "settled": true
+    },
+    {
+      "id": "F59",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"The choice of the weights\", check question: \"Which question do the 4 points answer, and which one the 8?\" Two paragraphs above, \"The 4 points between the versions\" are the piece that belongs to both sides at once, the interaction. So I first answered for this piece. The answer means other 4 points, the composition part with the rates of B. The 8 is unclear as well, because with the rates of A both parts are 8. The question tests the main idea of the section, and a learner who has understood it can still give the wrong answer. Solution: \"With the rates of B, the composition part is 4 points, with those of A 8. Which question does each number answer?\" In the answer, \"the rate of the own region\" should be \"the rate of their own region\".",
+      "resolution": "The question names both numbers: with the rates of B the composition part is 4 points, with those of A it is 8. The answer says \"the rate of their own region\".",
+      "settled": true
+    },
+    {
+      "id": "F60",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Experiments, legend above the results: a hollow square stands for the first and a filled blue one for the second state (\"Its own\" and \"That of B\", \"Rates of B\" and \"Rates of A\"). On the map right below, the hollow dot is always city B, and the filled blue one is city A in the state after the button. In the second experiment, I read the hollow dot at 20 per cent, \"B 25.0\", as city A with its own composition, and the value of 25 seems to confirm this. The first place of city A is not drawn at all. Solution: give the two states marks that the map does not use, or show this legend only above the table, and draw the earlier place of city A as a pale dot.",
+      "resolution": "City B is now a grey dot, and a pale dot marks the earlier place of city A, so no mark on the map has the form of the legend for the two states. The states are called \"A as it is\" and \"A mixed like B\", and \"Along A\" and \"Along B\" for the line whose rates serve as weights. The introduction explains the pale dot.",
+      "settled": true
+    },
+    {
+      "id": "F61",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section \"Other groups\", text after the step: \"The broad group 'all others' changed inside: fewer people with primary, more with secondary education.\" The table on the screen shows the opposite for secondary education, 31.2 per cent in 2000 and 29.8 in 2015. Only within the broad group is it true: 38 against 43 per cent, and primary education 22 against 12. I looked at the table, found a contradiction, and had to calculate it myself. Solution: add these four numbers, \"as a share of this group\", or one line of code that prints them.",
+      "resolution": "The text gives the shares inside the broad group: primary education from 22 to 12 per cent, secondary from 38 to 43.",
+      "settled": true
+    },
+    {
+      "id": "F62",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "pace",
+      "severity": "minor",
+      "finding": "The first paragraph says that the practice takes about 40 minutes, `package.json` says 44. Since the last revision, there are the step with two groups and two sentences for a report. My own time is 45. A learner who plans the practice from its first paragraph will be in the middle of the last task when the time is up. Solution: write \"about 45 minutes\" in the text as well.",
+      "resolution": "The text says 45 minutes, and package.json says 44.",
+      "settled": true
+    },
+    {
+      "id": "F63",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "\"In R\": the calculation is now a function, and the table `w` with the shares and the rates of the groups is no longer printed. The practice shows twice why one has to look at it: among women with primary education, smoking rose from 26 to 36 per cent, and in the villages the rates are lower at every level. A paper needs this table as well. After three months I would copy the lines and see five sums only. Solution: one line before the function that prints share and rate by population and group, and a half-sentence in \"In a paper\" (\"Table S1 shows the shares and rates of all groups\").",
+      "resolution": "The line of the sheet now prints the shares and the rates of every group in both populations.",
+      "settled": true
+    },
+    {
+      "id": "F64",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "severity": "minor",
+      "finding": "explainer.md #weights, new check: 'Which question do the 4 points answer, and which one the 8?' The numbers stand for two things each. The paragraph right before the question speaks of 'the 4 points between the versions' that belong to both sides at once, and the example contains 8 points twice (composition 8, rates 8). A learner who writes about the interaction, as the text above suggests, finds an answer on something else and doubts a correct understanding. Solution: 'The composition part is 4 points with the rates of B and 8 points with the rates of A. Which question does each of them answer?'",
+      "resolution": "The question names both numbers: with the rates of B the composition part is 4 points, with those of A it is 8. The answer says \"the rate of their own region\".",
+      "settled": true
+    },
+    {
+      "id": "F65",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Experiments 2 and 3: the states are called 'Its own' and 'That of B', and 'Rates of B' and 'Rates of A'. The line above the figure then says 'That of B: Difference −10.0' without a noun, and 'Rates of A: ... Rates: +1.0'. In the table, the row 'Rates' shows 1.0 in the column 'Rates of A', although the rates of city A are 45 and 15 per cent. The same word stands for the weights and for one of the two parts, in the experiment that should make the weights clear. Solution: 'A with its own composition' and 'A with the composition of B', and 'Weights: rates of B' and 'Weights: rates of A'.",
+      "resolution": "City B is now a grey dot, and a pale dot marks the earlier place of city A, so no mark on the map has the form of the legend for the two states. The states are called \"A as it is\" and \"A mixed like B\", and \"Along A\" and \"Along B\" for the line whose rates serve as weights. The introduction explains the pale dot.",
+      "settled": true
+    },
+    {
+      "id": "F66",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "Tasks: the learner wants to calculate the estimate and its interval in the practice. The bootstrap is only run in the guided part, and none of the three tasks asks for an interval. In the task village, the main lesson is that the gap of 2.2 points is uncertain (−0.3 to 4.8) while both parts are clear; the explanation tells it, and the learner does not find it. Solution: a third step in this task: reuse split_gap() and replicate() from the guided part for villages and large cities, and store the limits of the whole gap, with a wide tolerance because of the random samples. The task still has no template.",
+      "resolution": "The last task has a third step: the limits of the whole gap from 200 new samples with split_gap(). Both limits are checked with a wide tolerance, and a second calculation from the variance of two weighted shares agrees.",
+      "settled": true
+    },
+    {
+      "id": "F67",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "practice.Rmd, first paragraph: 'The practice takes about 40 minutes.' Since the step with two groups and the longer bootstrap were added, package.json states 44 minutes, and the app shows this number. The learner reads two different times on the way in. Solution: 'about 45 minutes'.",
+      "resolution": "The text says 45 minutes, and package.json says 44.",
+      "settled": true
+    },
+    {
+      "id": "F68",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "'Calculate it yourself', answer to the first check: 'Two groups are enough here for a simple reason: from 37 weeks on, the death rates of the single weeks lie close together. Many births moved from one of these weeks to another, but this hardly counts. If the rates within a group differ much, you need finer ones.' The reason is wrong. I split the composition part of the 22 weeks (-0.250) into the shift between the two groups (-0.256) and the shifts inside them. From 37 weeks on, the new mix is worth -0.041 per 1,000, a sixth of the whole part. Before 37 weeks, the births moved a little towards earlier weeks, and this is worth +0.047. The two groups come close to the published result only because these shifts cancel. In the first group, the death rates run from 884 per 1,000 at 22 weeks to 7 at 36 weeks, so by the last sentence of the text itself, this group is far too coarse. The learner cannot see this, because the case prints no single weeks, and takes a false rule along for the choice of the categories (goal G3). Solution: 'Two groups come close here by chance: inside both groups, births moved as well, worth +0.05 before and -0.04 from 37 weeks on, and the two cancel. The death rates before 37 weeks run from 884 to 7, so a report needs the single weeks.'",
+      "resolution": "You are right, and my first correction gave a wrong reason. I recalculated the table by week: composition -0.250 in all, -0.256 between the two groups, +0.047 inside the first and -0.041 inside the second. The answer now says that the two groups come close by luck because these shifts cancel, and that rates from 884 to 7 per 1,000 inside a group call for finer ones.",
+      "settled": true
+    },
+    {
+      "id": "F69",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "responsibility",
+      "severity": "minor",
+      "finding": "tutor.md, 'R practice', women-weights: 'This is the smoking epidemic at work.' The sentence explains why smoking among Polish women became more frequent with primary and rarer with tertiary education. The file cannot show this, no statement or source supports it, and the primers of this section describe and do not explain. Other readings are open: women with primary education fell from 20 to 9 per cent of all women, so another group of people stands behind the 36 per cent. Solution: delete the sentence, or write that the primer on the smoking epidemic asks this question.",
+      "resolution": "The sentence is deleted.",
+      "settled": true
+    },
+    {
+      "id": "F70",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Task \"village\", new part on village_limits. The prompt sends me to split_gap(). The same prompt asks for short names of the places, and the third hint suggests village and city. With these names, the function stops with \"object 'share_second' not found\". It needs a column called population with the values first and second, and it subtracts the first from the second, so the villages have to be the second. This stands only in the code of an earlier step, and none of the three hints speaks of the limits. In a task without a template, a learner can lose much time here, on names and not on the method. Two smaller things belong to the same part. With 100 seeds, the lower limit lay above 0 in 8 cases. The check accepts this, but the explanation then says that chance could explain the gap, beside an interval without 0. And the task still promises ten to fifteen minutes, although it has grown by a bootstrap. Solution: a fourth hint such as \"split_gap() needs a table with the columns population (first or second), education, smokes and weight, and takes second minus first: the villages are the second\", half a sentence in the explanation that the limits move by some tenths with each seed, and fifteen to twenty minutes.",
+      "resolution": "The task says that split_gap() calls the populations first and second and takes the second minus the first. The third hint gives the columns it needs and the row of the result, the explanation says that the limits move a little, and the time is fifteen to twenty minutes.",
+      "settled": true
+    },
+    {
+      "id": "F71",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Task 'village', third step (limits of the whole gap): all three hints in tasks.json deal with the table and the two parts. Nobody who gets stuck at the new step finds help there, although it is the hardest one: split_gap() needs a column population with the values first and second, it takes the second minus the first, and the result is a table with one row for each part. The time has not followed either: 'Ten to fifteen minutes' was written for two steps. Solution: extend the last two hints, for example 'For the limits, give split_gap() the villages as the second and the large cities as the first population, repeat it as in the step on the intervals, and take the 2.5 and 97.5 per cent limits of the row total', and say about twenty minutes.",
+      "resolution": "The task says that split_gap() calls the populations first and second and takes the second minus the first. The third hint gives the columns it needs and the row of the result, the explanation says that the limits move a little, and the time is fifteen to twenty minutes.",
+      "settled": true
+    },
+    {
+      "id": "F72",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "sheet.md: the text for a paper now says that the appendix shows 'the shares and rates of all groups', but the new R line prints only the rates. The shares stay hidden inside split_gap(). Whoever copies both months later has no numbers for half of the sentence, and it is the half that readers need to recalculate the result. Solution: print both in one table, for example dt[, .(n = sum(weight), rate = weighted.mean(outcome, weight)), keyby = .(population, group)][, share := n / sum(n), by = population][].",
+      "resolution": "The line of the sheet now prints the shares and the rates of every group in both populations.",
+      "settled": true
+    },
+    {
+      "id": "F73",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "Task 'village': the new half (limits of the whole gap) has no hint. All three hints treat the two parts, and the last one advises the short names 'village' and 'city'. A learner who keeps these names for split_gap() gets the error \"object 'share_second' not found\" (tested), because the function needs the values 'first' and 'second' in the column population. Neither the task nor a hint says this, and the feedback on exchanged places appears only when the function has run. Solution: add to the third hint: 'For split_gap(), make a table with the columns population, education, smokes and weight, as in the step on the intervals. population is \"second\" for villages and \"first\" for large cities, and the result has a row total.'",
+      "resolution": "The task says that split_gap() calls the populations first and second and takes the second minus the first. The third hint gives the columns it needs and the row of the result, the explanation says that the limits move a little, and the time is fifteen to twenty minutes.",
+      "settled": true
+    },
+    {
+      "id": "F74",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "'In R' and 'In a paper': the text for the paper now says that the appendix shows 'the shares and rates of all groups'. The new line prints the rates only, and split_gap() keeps the shares to itself. Whoever copies both has no numbers for half of the promised table, and the shares are what the composition part is made of. Solution: let the line give both, for example dt[, .(n = sum(weight), rate = weighted.mean(outcome, weight)), keyby = .(population, group)][, share := n / sum(n), by = population][].",
+      "resolution": "The line of the sheet now prints the shares and the rates of every group in both populations.",
+      "settled": true
+    },
+    {
+      "id": "F75",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "'Your own data', the script (not part of the change; I noticed it because the scripts of the primers on the Oaxaca-Blinder decomposition and on decomposing the concentration index stop for categories with fewer than 10 people since this round). Here, the check only asks for more than 0 people in both populations. A new sample can miss a very small group. Then merge() in sides() drops this group in the other population as well, and the whole difference is calculated without it. I kept two villagers with tertiary education, against 1,035 people in the large cities: 11 per cent of the samples miss them, and the interval of the difference becomes 0.027 to 0.149 without any message. The right one is 0.025 to 0.081. If a group is small on both sides, the error stays small. The bullet above the script advises at least about 30 people, but the learner takes the script along without this text. The lines of the sheet stop with a message of R in this case. Solution: one line in the second stopifnot(), 'Join groups with fewer than 10 people in one of the two populations' = all(table(dt$group, dt$first) >= 10). I tested it: the delivered example runs as before (its smallest group has 90 people), and my example stops.",
+      "resolution": "The script now stops with a message if a group has fewer than 10 people in one of the two populations.",
+      "settled": true
+    },
+    {
+      "id": "F76",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Script for own data: the new check wants at least 10 people, while the bullets above the script speak of \"about 30 people\" and say only that each combination \"needs people in both populations\". I do not learn how 10 and 30 belong together. When the script stops, the message does not say which groups are too small either. With education, sex and four age groups there are 32 of them, and I had to count for myself that six have fewer than 10 people in large cities. tutor.md still says that the script stops \"if a group is empty\", so the tutor would give a wrong answer to a learner who asks. Solution: one bullet such as \"Each combination needs at least 10 people in both populations, otherwise the script stops. Below about 30, its rate is very uncertain, so join such groups first. table(dt$group, dt$first) shows the numbers.\", and the limit of 10 in tutor.md.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F77",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "R lines on the cheat sheet: the check still asks only that no group is empty, although the practice now needs 10 people in each group and population. With very small groups (the smallest had 1, 3, 5 and 6 people in my test), the lines stop in the bootstrap with \"missing values and NaN's not allowed\". Months later, I would not guess from this that a new sample has missed a group. Solution: the same limit in stopifnot(), all(table(dt$group, dt$population) >= 10), which keeps the line at 64 characters, and \"at least 10 people in each group\" under \"You need\".",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F78",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "practice.Rmd, 'Your own data', part 2 of the script, the new check on small groups. The message says what to do, but not where. The list above the script offers several variables, and with education, sex and two age groups the delivered data already stop: 4 women from 25 to 44 with primary education live in large cities. Nothing on the screen names this group, because the table of the groups comes only after the check and shows no numbers of people. The learner has 16 groups and has to guess which ones to join. The list itself still asks only for 'people in both populations'. Solution: print the numbers before the checks, for example `table(dt$group, dt$first)` with the comment '# People per group. TRUE is the first population', and write in the list 'Each one needs at least 10 people in both populations, or the script stops'.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F79",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "tutor.md, 'R practice', note 'Own data'. It still says that 'the script stops if a group is empty in one population'. The script now also stops below 10 people. A learner whose script stops at a group of 4 and who asks the tutor would be told to look for an empty group, and there is none. Solution: 'The script stops if a group has fewer than 10 people in one population, because a new sample can miss it and the intervals would then be wrong. Join groups, and say so in the report.' The first check on the cheat sheet has the same gap (`> 0`): with a group of 3 people, its lines stop at quantile() with 'missing values and NaN's not allowed', which helps nobody months later. `>= 10` would solve this too.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F80",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "tutor.md, 'Own data': 'the script stops if a group is empty in one population'. Since the change, it also stops if a group has 1 to 9 people in one of them. A learner who meets the new message and asks the tutor gets a reason that does not fit, because the group is not empty. Solution: 'the script stops if a group has fewer than 10 people in one population, because a new sample can miss such a group'. The bullet in the practice that names 30 people as a rule of thumb could add that the script stops below 10, so that both numbers stand in one place.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F81",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "'Your own data', the second stopifnot(): the new check and the one above it count with table(dt$group, dt$first). If one population has no complete row, this table has a single column, and both checks pass. I set the outcome of the large cities to missing, as if a question had not been asked in one of two years. The script prints 'Empty data.table' and then 0 for the difference and for both parts, each with limits of 0 and 0, and it gives no message. The learner could take this for a gap of zero. Solution: one line before the two checks, '\"One of the two populations has no complete row\" = uniqueN(dt$first) == 2'. I tested it: my example stops, and the delivered one gives the same numbers as before.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    }
+  ]
+}

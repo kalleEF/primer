@@ -1,0 +1,43 @@
+{
+  "files": [
+    {
+      "file": "data/poland.csv",
+      "title": "Social Diagnosis, Poland, people aged 25 to 64 in 2000 and 2015",
+      "source": "S7",
+      "licence": "Its makers call the database public and free of charge. No written licence was found. Source: Council for Social Monitoring (2015), Social Diagnosis: integrated database, www.diagnoza.com, copied from the R package Diagnoza on 29 December 2026, a selection of rows and columns.",
+      "retrieved": "2026-12-29",
+      "rows": 19098,
+      "preparation": "Taken from the integrated database of the Social Diagnosis as it stands in the R package Diagnoza (github.com/pbiecek/Diagnoza). Rows: people aged 25 to 64 with an individual weight in the round of 2000 or of 2015, and with answers on education, sex and smoking (56 rows without them were left out). Education is the variable eduk4 with four levels. The size of the place is the variable klasa_miejscowosci: village, town (cities under 200,000), large city (200,000 or more). smokes is 1 for the answer yes to the question \"Do you smoke cigarettes?\". Weights were rounded to three decimals.",
+      "variables": [
+        {
+          "name": "year",
+          "description": "Round of the survey: 2000 or 2015"
+        },
+        {
+          "name": "sex",
+          "description": "female or male"
+        },
+        {
+          "name": "age",
+          "description": "Age in years, 25 to 64"
+        },
+        {
+          "name": "education",
+          "description": "primary (or lower), vocational (basic vocational or lower secondary school), secondary, tertiary (including post-secondary schools)"
+        },
+        {
+          "name": "place",
+          "description": "village, town (under 200,000 inhabitants) or large city (200,000 or more)"
+        },
+        {
+          "name": "smokes",
+          "description": "1 = smokes cigarettes, 0 = does not"
+        },
+        {
+          "name": "weight",
+          "description": "Individual weight of the round"
+        }
+      ]
+    }
+  ]
+}

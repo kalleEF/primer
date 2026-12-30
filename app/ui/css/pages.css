@@ -745,8 +745,14 @@
   cursor: pointer;
 }
 
+.licences {
+  min-width: 0;
+}
+
+/* Some licences are written in lines of several hundred characters */
 .licences > pre {
   max-height: 24rem;
+  white-space: pre-wrap;
   margin-top: 0.75rem;
   padding: 0.9rem 1.1rem;
   overflow: auto;

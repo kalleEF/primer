@@ -1,0 +1,231 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "women",
+      "title": "Smoking among women",
+      "goal": "G1",
+      "hints": [
+        "Which difference belongs to the composition, and with which average do you multiply it?",
+        "Composition: the change of the share times the average rate. Rates: the change of the rate times the average share. The columns are called share_2000, share_2015, rate_2000 and rate_2015.",
+        "The step \"Both parts\" does the same for women and men together. Only the table has another name."
+      ],
+      "checks": [
+        {
+          "label": "Composition part of women",
+          "value": "women_composition",
+          "needs": "a number `women_composition` in percentage points",
+          "expected": -1.983102,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 1.983102,
+              "feedback": "The sign is turned round: 2015 minus 2000."
+            },
+            {
+              "value": -3.966204,
+              "feedback": "The average is missing. Divide the sum of the two rates by 2."
+            },
+            {
+              "value": -2.818566,
+              "feedback": "This is the result for women and men together."
+            },
+            {
+              "value": -4.101863,
+              "feedback": "This is the rate part."
+            }
+          ]
+        },
+        {
+          "label": "Rate part of women",
+          "value": "women_rates",
+          "needs": "a number `women_rates` in percentage points",
+          "expected": -4.101863,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 4.101863,
+              "feedback": "The sign is turned round: 2015 minus 2000."
+            },
+            {
+              "value": -8.203726,
+              "feedback": "The average is missing. Divide the sum of the two shares by 2."
+            },
+            {
+              "value": -6.62786,
+              "feedback": "This is the result for women and men together."
+            },
+            {
+              "value": -1.983102,
+              "feedback": "This is the composition part."
+            }
+          ]
+        }
+      ],
+      "explanation": "Among women, smoking fell by 6.1 points, from 27.5 to 21.5 per cent. 2.0 points go along with the new mix of education, 4.1 with less smoking at the same education. Look at the table: among women with primary education, smoking became more frequent, from 26 to 36 per cent. The rate part is a sum, and it hides this.",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "chunk": "women-weights",
+      "title": "Other weights for women",
+      "goal": "G3",
+      "hints": [
+        "Which rates stay, and what changes?",
+        "Both blanks are sums of the change of the share times a rate. The rate comes from one year only.",
+        "The step \"Other weights\" shows the expression for everybody."
+      ],
+      "checks": [
+        {
+          "label": "With the rates of 2000",
+          "value": "with_2000",
+          "needs": "a number `with_2000` in percentage points",
+          "expected": -0.7043192,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -3.2618849,
+              "feedback": "This is the version with the rates of 2015."
+            },
+            {
+              "value": 0.7043192,
+              "feedback": "The sign is turned round: 2015 minus 2000."
+            },
+            {
+              "value": -1.983102,
+              "feedback": "This is the version with the average rates."
+            }
+          ]
+        },
+        {
+          "label": "With the rates of 2015",
+          "value": "with_2015",
+          "needs": "a number `with_2015` in percentage points",
+          "expected": -3.2618849,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -0.7043192,
+              "feedback": "This is the version with the rates of 2000."
+            },
+            {
+              "value": 3.2618849,
+              "feedback": "The sign is turned round: 2015 minus 2000."
+            },
+            {
+              "value": -1.983102,
+              "feedback": "This is the version with the average rates."
+            }
+          ]
+        }
+      ],
+      "explanation": "The composition part is −0.7 points with the rates of 2000 and −3.3 with those of 2015. The shares of women with primary and with tertiary education changed most. In 2000, these two groups smoked about equally often (26 and 23 per cent), so the new mix was worth little. In 2015, it was 36 against 13 per cent, so the same change of the mix is worth much more. Here, the choice matters, and a report should show the range.",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "chunk": "village",
+      "title": "Villages and large cities",
+      "goal": "G4",
+      "hints": [
+        "Which steps did you use for the two years, and what takes the place of the year?",
+        "Keep the rows of 2015 with village or large city. Calculate people, rate and share by place and education, put both places side by side with dcast(), and calculate both parts. fifelse() gives the places short names first: with \"village\" and \"city\", the columns are called share_village, share_city, rate_village and rate_city.",
+        "For the limits, split_gap() needs a table with the columns population, education, smokes and weight. The population is \"second\" for villages and \"first\" for large cities. Draw new samples with replicate() as in the step on the intervals, and take the 2.5 and 97.5 per cent limits of the row total."
+      ],
+      "checks": [
+        {
+          "label": "Composition part, village minus large city",
+          "value": "village_composition",
+          "needs": "a number `village_composition` in percentage points",
+          "expected": 10.268643,
+          "tolerance": 0.03,
+          "slips": [
+            {
+              "value": -10.268643,
+              "feedback": "The sign is turned round: village minus large city."
+            },
+            {
+              "value": 0.10268643,
+              "feedback": "This is the share. Multiply it by 100 for percentage points."
+            },
+            {
+              "value": 11.639076,
+              "feedback": "This uses the rates of the large cities. Take the average of both."
+            },
+            {
+              "value": 8.898209,
+              "feedback": "This uses the rates of the villages. Take the average of both."
+            }
+          ]
+        },
+        {
+          "label": "Rate part, village minus large city",
+          "value": "village_rates",
+          "needs": "a number `village_rates` in percentage points",
+          "expected": -8.068031,
+          "tolerance": 0.03,
+          "slips": [
+            {
+              "value": 8.068031,
+              "feedback": "The sign is turned round: village minus large city."
+            },
+            {
+              "value": -0.08068031,
+              "feedback": "This is the share. Multiply it by 100 for percentage points."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit of the whole gap",
+          "value": "village_limits[[1]]",
+          "needs": "two numbers in `village_limits`, in percentage points",
+          "expected": -0.33,
+          "tolerance": 0.9,
+          "slips": [
+            {
+              "value": 8.8,
+              "feedback": "This is the interval of the composition part. Take the row total."
+            },
+            {
+              "value": -11,
+              "feedback": "This is the interval of the rate part. Take the row total."
+            },
+            {
+              "value": -4.8,
+              "feedback": "Large city minus village. The villages have to be the second population."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the whole gap",
+          "value": "village_limits[[2]]",
+          "needs": "two numbers in `village_limits`, in percentage points",
+          "expected": 4.75,
+          "tolerance": 0.9,
+          "slips": [
+            {
+              "value": 11.6,
+              "feedback": "This is the interval of the composition part. Take the row total."
+            },
+            {
+              "value": -5.3,
+              "feedback": "This is the interval of the rate part. Take the row total."
+            },
+            {
+              "value": 0.33,
+              "feedback": "Large city minus village. The villages have to be the second population."
+            }
+          ]
+        }
+      ],
+      "explanation": "The gap of 2.2 points consists of +10.3 and −8.1. At every level of education, people in villages smoke less often: 12 against 17 per cent with tertiary and 39 against 53 per cent with primary education. But 55 per cent of the villagers have primary or vocational education, against 17 per cent in large cities. The whole gap is uncertain: its interval runs from about −0.3 to 4.8, so chance could explain it. (Your limits can lie some tenths beside these, because the new samples are drawn at random.) Both parts are clear, with intervals from about 8.8 to 11.6 and from −11.0 to −5.3. A report could say: \"Smoking is about equally common in villages and large cities. Villagers have less schooling, which goes along with 10 points more, and at the same level of education, 8 points fewer of them smoke.\"",
+      "claims": [
+        "C4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Hospital A has 12 deaths per 1,000 patients, hospital B has 7. A decomposition by age gives a composition part of 4 and a rate part of 1. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 of the 5 deaths go along with the higher ages in A.",
+          "correct": true,
+          "feedback": "Yes. The composition part belongs to the different ages, the rate part to patients of the same age."
+        },
+        {
+          "id": "b",
+          "text": "4 of the 5 deaths go along with worse care of the patients in A.",
+          "correct": false,
+          "feedback": "The composition part describes who the patients are. What happens to patients of the same age stands in the rate part."
+        },
+        {
+          "id": "c",
+          "text": "1 of the 5 deaths goes along with the higher ages in A.",
+          "correct": false,
+          "feedback": "This is the rate part. The ages stand in the composition part."
+        },
+        {
+          "id": "d",
+          "text": "Age causes 80 per cent of all deaths in A.",
+          "correct": false,
+          "feedback": "The parts split the difference of 5, and not the 12 deaths. They also show no cause."
+        }
+      ],
+      "hints": [
+        "Which part answers \"Who are the patients?\", and which one \"How do patients of the same age fare?\"",
+        "The parts add up to the difference. How large is it?"
+      ],
+      "explanation": "The difference is 5 deaths per 1,000. The composition part of 4 is what would remain if both hospitals had the same death rates at each age and differed only in the ages of their patients. The rate part of 1 is the difference at equal ages. It can contain care, but also everything else that age does not capture, such as how ill the patients are.",
+      "review": "explainer#idea",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "In factory A, 70 per cent of the staff work in shifts, in factory B 30 per cent. Of the shift workers, 44 per cent (A) and 36 per cent (B) sleep badly, of the day workers 20 and 16 per cent. How large is the composition part of the difference A minus B, with averages as weights? Give percentage points with one decimal.",
+      "answer": 8.8,
+      "tolerance": 0.06,
+      "decimals": 1,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 14.8,
+          "feedback": "This is the whole difference, 36.8 − 22.0 per cent."
+        },
+        {
+          "value": 6,
+          "feedback": "This is the rate part. For the composition part, multiply the differences of the shares by the average rates."
+        },
+        {
+          "value": 9.6,
+          "feedback": "This uses the rates of factory A alone. Take the average of both factories."
+        },
+        {
+          "value": 8,
+          "feedback": "This uses the rates of factory B alone. Take the average of both factories."
+        },
+        {
+          "value": 16,
+          "feedback": "This is the row of the shift workers alone. Add the row of the day workers, whose share is 40 points lower in A."
+        }
+      ],
+      "hints": [
+        "By how much do the shares of both groups differ?",
+        "Calculate the average rate of each group first, then multiply it by the difference of the shares."
+      ],
+      "explanation": "The average rates are 40 per cent for shift and 18 per cent for day work. Shift workers: +0.40 × 40 = 16.0. Day workers: −0.40 × 18 = −7.2. Together 8.8 points. The rate part is 8 × 0.5 + 4 × 0.5 = 6.0 points. The factories have 36.8 and 22.0 per cent, and 8.8 + 6.0 = 14.8.",
+      "review": "explainer#steps",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Two regions have the same share of people with depression, 9 per cent. A decomposition by unemployment gives a composition part of +3 and a rate part of −3 points for region A minus region B. What does this mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The calculation is wrong, because without a gap there is nothing to decompose.",
+          "correct": false,
+          "feedback": "Two parts of the same size with different signs add up to zero. This is a result."
+        },
+        {
+          "id": "b",
+          "text": "A has more unemployed people, and less depression at the same work status.",
+          "correct": true,
+          "feedback": "Yes. The two facts cancel each other out in the total."
+        },
+        {
+          "id": "c",
+          "text": "Region A has fewer unemployed people, and unemployment matters less there.",
+          "correct": false,
+          "feedback": "With fewer unemployed people, the composition part would be negative."
+        },
+        {
+          "id": "d",
+          "text": "Unemployment has nothing to do with depression in these regions.",
+          "correct": false,
+          "feedback": "Then the composition part would be zero, whatever the shares are."
+        }
+      ],
+      "hints": [
+        "What does a positive composition part say about the shares in A?",
+        "What does a negative rate part say about people with the same work status?"
+      ],
+      "explanation": "A positive composition part means that A has more people in the group with the higher rate. A negative rate part means that people of the same group are less often depressed in A. The total of zero hides a burden and an advantage of the same size, and both could be of interest for policy.",
+      "review": "explainer#signs",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "When does the composition part stay the same, whether you take the rates of A, the rates of B or their average?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If the groups lie equally far apart in A and B",
+          "correct": true,
+          "feedback": "Yes. Then a shift of the shares is worth the same number of points everywhere."
+        },
+        {
+          "id": "b",
+          "text": "If both populations have the same rate in total",
+          "correct": false,
+          "feedback": "The total can be equal although the gaps between the groups differ."
+        },
+        {
+          "id": "c",
+          "text": "If both populations have equally many members",
+          "correct": false,
+          "feedback": "The size of the populations does not enter the calculation."
+        },
+        {
+          "id": "d",
+          "text": "If the outcome is yes or no",
+          "correct": false,
+          "feedback": "The weights matter for every kind of outcome."
+        }
+      ],
+      "hints": [
+        "With two groups, the composition part is the difference of the shares times the gap between the groups. Whose gap do you take?"
+      ],
+      "explanation": "The composition part is the difference of the shares times the gap between the groups. If the gap is 20 points in both populations, all weights give the same. The more the gaps differ, the larger the piece that belongs to both sides at once, and the more the choice matters.",
+      "review": "explainer#weights",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "Women in a company earn less often a bonus than men: 30 against 45 per cent. A decomposition by position (manager or not) gives a composition part of 6 and a rate part of 9 points. The union writes: \"9 points are discrimination.\" The management answers: \"6 points are explained and therefore fair.\" Comment on both sentences.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Union: the rate part is the difference between women and men in the same position. It contains everything that position does not cover (such as working hours, department, years in the company) and possibly discrimination, but the analysis cannot show this.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Management: the composition part only says that fewer women are managers. Whether this is fair is another question, because access to these positions can be unequal itself.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Gives a careful wording, for example \"6 of the 15 points go along with position, 9 remain between women and men in the same position\".",
+          "points": 1
+        }
+      ],
+      "model_answer": "Both read more than the numbers show. The 9 points are the gap between women and men in the same position. Discrimination may be in it, and so are working hours, departments and years in the company, because only position was used. The 6 points say that fewer women are managers. This describes the gap and does not make it fair: the way to these positions may be unequal. A correct sentence is: \"Of the 15 points, 6 go along with the different positions of women and men, and 9 remain within the same position.\"",
+      "hints": [
+        "What does the rate part contain besides discrimination?",
+        "Does a characteristic that goes along with a gap make the gap fair?"
+      ],
+      "explanation": "\"Explained\" and \"unexplained\" are names for two sums. The first one can contain unequal chances, the second one harmless reasons that nobody measured. A decomposition shows where to look next: here at promotions, and at differences between people in the same position.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "In a hospital, 20 per cent of the mothers were 35 or older in 2008, and 40 per cent in 2022. Caesarean sections fell from 40 to 36 per cent of the births among them, and from 25 to 19 per cent among younger mothers. How large is the rate part of the change, 2022 minus 2008, with averages as weights? Give percentage points with the sign and one decimal.",
+      "answer": -5.4,
+      "tolerance": 0.06,
+      "decimals": 1,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 3.2,
+          "feedback": "This is the composition part: 0.2 × 38 − 0.2 × 22."
+        },
+        {
+          "value": -2.2,
+          "feedback": "This is the whole change, from 28.0 to 25.8 per cent."
+        },
+        {
+          "value": 5.4,
+          "feedback": "Mind the sign: 2022 minus 2008. The rates have fallen."
+        },
+        {
+          "value": -5,
+          "feedback": "This gives both groups the same weight. Each one counts with its average share."
+        },
+        {
+          "value": -10,
+          "feedback": "You added the changes of both groups. Each one counts with the average share of its group."
+        }
+      ],
+      "hints": [
+        "What are the average shares of both groups?",
+        "Multiply the change of each rate by the average share of its group, and add up."
+      ],
+      "explanation": "The average shares are 30 and 70 per cent: −4 × 0.3 − 6 × 0.7 = −1.2 − 4.2 = −5.4 points. The composition part is +3.2, because there are more older mothers. Together, they give −2.2 points, from 28.0 to 25.8 per cent. The total hides that caesarean sections became much rarer at the same age.",
+      "review": "explainer#steps",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "For ten years, 20 per cent of the children who start school in a city have been overweight. The health office concludes: \"Nothing has changed.\" A decomposition by the education of the parents gives −4 points for the composition and +4 points for the rates. What has happened, and why does the conclusion mislead?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains the composition part: more children now have parents with an education that goes along with less overweight. Alone, this would have lowered the share by 4 points.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains the rate part: at the same education of the parents, overweight has become more frequent, by about 4 points on average.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Says that both changes cancel each other out, so a stable total hides a worsening within the groups that the office should look at.",
+          "points": 1
+        }
+      ],
+      "model_answer": "Two things have changed. The parents are better educated than ten years ago, and children of such parents are overweight less often. This alone would have lowered the share by 4 points. At the same level of education, however, overweight has become more frequent, by 4 points on average. Both changes meet at 20 per cent. The office overlooks that the situation has become worse within the groups, and that a better educated generation of parents hides it.",
+      "hints": [
+        "What would have happened with the new parents and the old rates?",
+        "What does +4 say about children whose parents have the same education?"
+      ],
+      "explanation": "A constant total does not mean constant parts. The rate part asks how children of similar families fare today and then, and here the answer is worse. Without the decomposition, the city would learn this only when the education of the parents stops rising.",
+      "review": "explainer#signs",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A study compares two countries by education. With two levels (low, high), the rate part is 6 points. With six levels, it is 3 points. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Within the two broad levels, the countries have different mixes.",
+          "correct": true,
+          "feedback": "Yes. Finer groups move such differences to the composition part."
+        },
+        {
+          "id": "b",
+          "text": "With more groups, the shares become smaller, so every part becomes smaller.",
+          "correct": false,
+          "feedback": "The two parts still add up to the whole difference. What the rate part loses, the composition part gains."
+        },
+        {
+          "id": "c",
+          "text": "The bootstrap needs more people for six groups.",
+          "correct": false,
+          "feedback": "This concerns the interval. The estimates themselves have changed."
+        },
+        {
+          "id": "d",
+          "text": "Six levels are too many, so the first result is the correct one.",
+          "correct": false,
+          "feedback": "Finer groups cover more of the education. Too few people per group would be a reason to doubt, and nothing here points to it."
+        }
+      ],
+      "hints": [
+        "What can differ between the countries inside the group \"low\"?"
+      ],
+      "explanation": "The group \"low\" may hold mostly people without any certificate in one country and mostly people with a vocational one in the other. Their rates differ, so the average rate of the group differs, although people with the same certificate fare alike. With finer groups, this shows up where it belongs, in the composition.",
+      "review": "explainer#categories",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Smoking fell by 10 points in a country, 3 of them in the composition part (education) and 7 in the rate part. Which sentence may stand in a report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The higher education of the population caused 3 of the 10 points.",
+          "correct": false,
+          "feedback": "The analysis describes. Education goes along with much else that can stand behind both."
+        },
+        {
+          "id": "b",
+          "text": "3 of the 10 points go along with higher education, 7 remain at the same education.",
+          "correct": true,
+          "feedback": "Yes. Both parts are named, and no cause is claimed."
+        },
+        {
+          "id": "c",
+          "text": "Tobacco policy caused 7 of the 10 points.",
+          "correct": false,
+          "feedback": "The rate part contains everything that happened within the groups. The analysis does not know any policy."
+        },
+        {
+          "id": "d",
+          "text": "If education rises further by the same amount, smoking will fall by another 3 points.",
+          "correct": false,
+          "feedback": "This is a forecast. It assumes that people with new certificates will smoke like those who have them today."
+        }
+      ],
+      "hints": [
+        "Which of the sentences could you write without knowing anything about the reasons?"
+      ],
+      "explanation": "The decomposition is a calculation with shares and rates. It shows how much of the change would remain if only one side had changed. Causes, policies and forecasts need further assumptions or another design.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "Two regions differ by 8 points. The composition part is 7 with the rates of region A, 1 with those of region B, and 4 with the average. A colleague reports only the 7: \"Almost the whole gap goes along with education.\" Say which question the 7 and the 1 answer, why they differ, and what you would write in the report.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says which question each version answers: the 7 say how much A would change with the composition of B, the 1 how much B would change with the composition of A.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says why they differ: the gap between the groups is larger in A (steeper line), so the same shift of the shares is worth more there.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Suggests to report the average or the version that fits the question, chosen before the results, and to show the range of 1 to 7, because the versions lead to different conclusions.",
+          "points": 2
+        }
+      ],
+      "model_answer": "The 7 points say how much lower the rate of A would be if A had the composition of B and kept its own rates. The 1 point says how much higher the rate of B would be with the composition of A. They differ because the groups lie much further apart in A, so the same shift of the shares is worth more there. Without a direction in the question, I would give the average of 4 as the main result and add that other weights give 1 to 7. This range is so wide that the sentence of my colleague does not hold: with the rates of B, almost nothing goes along with education.",
+      "hints": [
+        "Whose rates stay, and whose composition changes in each version?",
+        "What would a reader want to know who only sees the 7?"
+      ],
+      "explanation": "All three versions are correct, and each one belongs to a question. The choice should come from the question and not from the result. If all versions lead to the same conclusion, one sentence on the range is enough. Here they do not, so the reader needs both ends.",
+      "review": "explainer#weights",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "An article has a table with the shares of four income groups and the share of ill people in each group, for two years. The authors have not published the data of the people. Which of these can you calculate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both parts of the decomposition, without intervals",
+          "correct": true,
+          "feedback": "Yes. Shares and rates of the groups are all that the formula needs."
+        },
+        {
+          "id": "b",
+          "text": "Only the composition part",
+          "correct": false,
+          "feedback": "Both parts use the same shares and rates."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because a decomposition needs a regression",
+          "correct": false,
+          "feedback": "Kitagawa's method is a sum of products. A regression is only needed for other kinds of variables."
+        },
+        {
+          "id": "d",
+          "text": "Both parts with their intervals",
+          "correct": false,
+          "feedback": "The intervals need the number of people per group at least, and for a survey its design."
+        }
+      ],
+      "hints": [
+        "Which numbers stand in the formula?"
+      ],
+      "explanation": "The formula multiplies differences and averages of shares and rates. With a published table, you can check a claim of an article or ask a new question. For intervals, you need the sizes of the samples or the rows of the people.",
+      "review": "explainer#steps",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "Group 1 makes up 80 per cent of population A and 50 per cent of population B. Its average rate is 30 per cent, the average rate of group 2 is 10 per cent. How large is the composition part, A minus B, in percentage points?",
+      "answer": 6,
+      "tolerance": 0.06,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 9,
+          "feedback": "This is the row of group 1 alone. Group 2 has a share that is 30 points lower in A."
+        },
+        {
+          "value": 12,
+          "feedback": "You added both rows without the sign. The share of group 2 is lower in A."
+        },
+        {
+          "value": 20,
+          "feedback": "This is the gap between the average rates. Multiply it by the difference of the shares."
+        }
+      ],
+      "hints": [
+        "By how many points does the share of each group differ?"
+      ],
+      "explanation": "+0.30 × 30 − 0.30 × 10 = 9 − 3 = 6 points. With two groups, there is a short way: the difference of the shares times the gap between the average rates, 0.30 × 20 = 6.",
+      "review": "explainer#steps",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Which part of a Kitagawa decomposition by age do you know already from age standardisation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The composition part: a difference between two crude rates",
+          "correct": false,
+          "feedback": "The difference between the crude rates is the whole that is split."
+        },
+        {
+          "id": "b",
+          "text": "The rate part: a difference between two standardised rates",
+          "correct": true,
+          "feedback": "Yes. The standard is the average composition of both populations."
+        },
+        {
+          "id": "c",
+          "text": "Both: one part is the SMR of A, and the other the SMR of B",
+          "correct": false,
+          "feedback": "An SMR is a ratio of observed to expected events. The parts are differences."
+        },
+        {
+          "id": "d",
+          "text": "None: the two methods have nothing in common",
+          "correct": false,
+          "feedback": "Both ask what remains if the ages are equal."
+        }
+      ],
+      "hints": [
+        "What remains between two populations if both get the same ages?"
+      ],
+      "explanation": "Direct standardisation gives both populations the same ages. What still differs are the rates at each age, and this is the rate part. The composition part is the rest: the whole difference minus the standardised one.",
+      "review": "explainer#steps",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A decomposition uses five age groups. What stands in the rate part?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the effect of health care",
+          "correct": false,
+          "feedback": "The rate part has no name of its own. It is what the ages do not cover."
+        },
+        {
+          "id": "b",
+          "text": "All differences within the same age group",
+          "correct": true,
+          "feedback": "Yes, also a different mix of ages within a broad group."
+        },
+        {
+          "id": "c",
+          "text": "All differences between the ages of both sides",
+          "correct": false,
+          "feedback": "This is the composition part."
+        },
+        {
+          "id": "d",
+          "text": "The error of the sample alone",
+          "correct": false,
+          "feedback": "Chance adds to both parts. The rate part is an estimate like the other one."
+        }
+      ],
+      "hints": [
+        "Which characteristic was used for the groups, and which ones were not?"
+      ],
+      "explanation": "The rate part compares people of the same age group. Sex, income, habits, care and a different mix of ages within the group can all stand behind it. A finer or another set of groups moves some of it to the composition part.",
+      "review": "explainer#categories",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Which question can a Kitagawa decomposition answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Would fewer people be ill in ten years if the state built more universities?",
+          "correct": false,
+          "feedback": "This asks for the effect of a policy. It needs a causal design."
+        },
+        {
+          "id": "b",
+          "text": "How large would a gap be if both regions had the same mix of education?",
+          "correct": true,
+          "feedback": "Yes. This is the rate part, as an answer to a calculation."
+        },
+        {
+          "id": "c",
+          "text": "Why do people with low education smoke more often?",
+          "correct": false,
+          "feedback": "The method takes these rates as given and does not ask for reasons."
+        },
+        {
+          "id": "d",
+          "text": "Which single person has the highest risk?",
+          "correct": false,
+          "feedback": "The method works with groups. Risks of single people need a prediction model."
+        }
+      ],
+      "hints": [
+        "Which question can be answered with shares and rates alone?"
+      ],
+      "explanation": "The method answers \"what if\" questions within the arithmetic: the same mix with the old rates, or the same rates with the old mix. Whether anybody could bring this about, and what else would change, lies outside.",
+      "review": "explainer#meaning",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "Life expectancy has risen in a country. A decomposition gives 80 per cent to falling mortality within the educational groups and 20 per cent to a better educated population. Say in two or three sentences what each part means, for a newspaper.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains the 80 per cent: people with the same education live longer than before.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains the 20 per cent: there are more people with high education, who live longer, without claiming that education is the cause.",
+          "points": 2
+        }
+      ],
+      "model_answer": "People live longer today, and most of this progress happened at every level of education: somebody with the same schooling can expect more years than before. This accounts for about 80 per cent of the gain. The other 20 per cent go along with a population in which more people have a high education, a group that has always lived longer. The study does not say that the schools themselves gave us these years.",
+      "hints": [
+        "What would have happened if the mix of education had stayed the same?"
+      ],
+      "explanation": "A good text names both parts in plain words and avoids \"because of\". The numbers resemble those of the Nordic countries, where the change of education made up 10 to 20 per cent for most groups.",
+      "review": "explainer#motivation",
+      "claims": [
+        "C2",
+        "C4"
+      ]
+    }
+  ]
+}

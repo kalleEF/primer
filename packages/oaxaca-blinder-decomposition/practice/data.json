@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "file": "data/distress.csv",
+      "title": "National health survey of Spain 2011/12, people aged 25 to 59",
+      "source": "S8",
+      "licence": "Reuse allowed if source and date are named and nothing is distorted (legal notice of the Ministry of Health, Spain). Source: INE, Ministerio de Sanidad, ENSE 2011-2012, from the R package enseResp (changed 3 June 2026), copied 29 December 2026, a selection. The ministry does not support this use.",
+      "retrieved": "2026-12-29",
+      "rows": 11331,
+      "preparation": "Taken from the public files for adults and households (R package enseResp). Rows: people aged 25 to 59 who answered for themselves and gave valid answers to the GHQ-12, on social support, education and work. The GHQ-12 was counted with 0, 0, 1, 1 for its four answers. Work comes from the household file, where several answers were possible: people who gave both work and unemployment were left out. Income is the middle of the stated bracket of the monthly net income of the household. Two values are assumptions of the author: 450 euros for the lowest bracket (550 euros or less) and 4,200 for the highest (more than 3,450). Partner is taken from the type of household. Weights were rounded to one decimal.",
+      "variables": [
+        {
+          "name": "work",
+          "description": "employed, unemployed, or other (retired, in education, at home, unable to work)"
+        },
+        {
+          "name": "distress",
+          "description": "GHQ-12, number of signs of mental distress, 0 to 12"
+        },
+        {
+          "name": "income",
+          "description": "Monthly net income of the household in 1,000 euros, middle of the bracket. Empty if not stated"
+        },
+        {
+          "name": "support",
+          "description": "Perceived social support, 11 to 55, higher is better"
+        },
+        {
+          "name": "partner",
+          "description": "1 = lives with a partner in a household of a couple, 0 = does not"
+        },
+        {
+          "name": "education",
+          "description": "low (up to lower secondary), medium (upper secondary, intermediate vocational), high (higher vocational, university)"
+        },
+        {
+          "name": "sex",
+          "description": "female or male"
+        },
+        {
+          "name": "age",
+          "description": "Age in years, 25 to 59"
+        },
+        {
+          "name": "weight",
+          "description": "Weight of the person, sums to the population"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "decomposing-the-concentration-index",
+  "version": "1.0.0",
+  "title": "Decomposing the concentration index",
+  "subtitle": "How much of an income-related inequality goes along with each characteristic, and why this is no share of a cause",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-29",
+  "learner": {
+    "note": "Can calculate and read a concentration index and knows linear regression. Wants to understand published decompositions and to make one."
+  },
+  "minutes": {
+    "explainer": 25,
+    "toy": 18,
+    "case": 15,
+    "quiz": 28,
+    "practice": 50
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Calculate the contribution of a characteristic from its coefficient, its mean and its own index, by hand and in R."
+    },
+    {
+      "id": "G2",
+      "text": "Explain why a characteristic contributes much, nothing, or against the inequality."
+    },
+    {
+      "id": "G3",
+      "text": "Judge the rest of a decomposition, also if income is one of the characteristics."
+    },
+    {
+      "id": "G4",
+      "text": "Say which question a contribution answers, and argue why it is no share of a cause."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Concentration index",
+      "explanation": "One number for how unequally an outcome is spread over the ranking from poor to rich. Below zero, it is concentrated among poorer people."
+    },
+    {
+      "term": "Rank by income",
+      "explanation": "The place of a person in the line from the poorest (0) to the richest (1)."
+    },
+    {
+      "term": "Linear regression with several variables",
+      "explanation": "Describes the average of an outcome as a level plus a coefficient for each characteristic. For an outcome of yes or no, a coefficient of 0.10 means 10 percentage points."
+    },
+    {
+      "term": "Mean of a characteristic with yes and no",
+      "explanation": "Yes counts as 1 and no as 0. The mean is then the share of people with a yes."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains the other functions in short."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Two ingredients of a contribution",
+      "The calculation by hand",
+      "Contributions against the inequality",
+      "Rows of one variable",
+      "The rest, and income as a characteristic",
+      "The thought experiment behind a contribution",
+      "Associations, and the fixed ranking"
+    ],
+    "excludes": [
+      {
+        "topic": "Decomposing a change over time",
+        "reason": "It joins this method with the Oaxaca-Blinder decomposition and needs more steps."
+      },
+      {
+        "topic": "Regression with the recentred influence function",
+        "reason": "The primer explains why it exists. Its derivation would need a primer of its own."
+      },
+      {
+        "topic": "Versions of the index for yes/no outcomes",
+        "reason": "The primer on the concentration index covers them. Contributions in per cent are the same for most versions."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Oaxaca-Blinder decomposition",
+      "why": "Does the same for a gap between two groups and shows more about the choice of the coefficients.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Inequality aversion and the extended concentration index",
+      "why": "Asks how much weight the poorest people should get in the index itself.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Causal questions in social epidemiology",
+      "why": "Shows what is needed before a contribution may be called an effect.",
+      "relation": "background"
+    }
+  ],
+  "open_points": [
+    "Chapter 13 of the handbook of the World Bank and the working paper from Lund were read in excerpts. The original article of 2003 by Wagstaff, van Doorslaer and Watanabe was not read. Their working paper of 2001 was read in part: the summary and the section on the method.",
+    "The article of Heckley, Gerdtham and Kjellsson in the Journal of Health Economics (2016) is not freely available. The numbers on the Swedish twins come from their working paper, revised in April 2015, and can differ slightly from the article.",
+    "In the real-world example, the version of the index is inferred. The article does not name it. The index calculated from its first table only fits the printed one after division by 1 minus the mean. The shares in one version were calculated by the author of the primer.",
+    "The rows of the real-world example were added up from the published table, so rounding can move them by a tenth of a per cent.",
+    "Which regression suits an outcome of yes or no is disputed. The practice uses the linear model. With its data, a binomial model with identity link gives education 42.0 in place of 42.2 per cent, and a probit model with averaged points 42.3.",
+    "Some authors hold that only the absolute index and the one of Erreygers can strictly be split. The primer splits the relative index, as most studies do, and gives the contributions in per cent as well, which are the same in all versions.",
+    "Income in the practice rests on five brackets with one value each. With other values for the lowest and the highest bracket (550 to 1,000 and 4,400 to 7,000 euros), a reviewer found an index from -0.174 to -0.181.",
+    "The intervals of the practice treat people as drawn one by one. The Spanish survey drew areas and households first, so the true intervals can be wider.",
+    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them."
+  ]
+}
