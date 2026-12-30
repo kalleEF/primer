@@ -4,65 +4,66 @@ Which measure of social position fits my question, and how do I compare gaps by 
 
 ## You need
 
-A reason why the position should matter. Rows of people with an outcome and two or more measures, each with a clear order from low to high.
+A reason. Knowledge: education. Money: income of the household. Relations at work: class. The place: area deprivation. Illness can change job and income, and hardly the certificate. Then rows of people with two measures in order.
 
 ## You get
 
-A choice with a reason, the share of people without a value, and one gap from bottom to top for each measure.
+A choice with a reason, the share of people without a value, one gap from bottom to top for each measure, and the difference of two gaps with its interval.
 
 ## Another method
 
-One measure alone: [slope index of inequality](primer:slope-and-relative-index-of-inequality), with intervals. No data on persons: [area deprivation](primer:area-deprivation).
+One measure alone: [slope index of inequality](primer:slope-and-relative-index-of-inequality). No data on persons: [area deprivation](primer:area-deprivation).
 
 ## Formula
 
 $$r_g = \text{share below group } g + \tfrac{1}{2}\,\text{share of } g, \qquad y = a - b\, r_g$$
 
-$b$ is the gap between the bottom ($r = 0$) and the top ($r = 1$) of the ranking.
+$y$ is the outcome, $a$ its value at the bottom ($r = 0$), and $b$ the gap between bottom and top ($r = 1$). [The ranks take the size of the groups into account.]{C16}
 
 ## In R
 
 ```r
-# dt: rows of people. outcome (0/1 or a number), weight,
-# and measures as numbers that rise from low to high
+# dt: people with outcome, weight, age, female (1/0) and
+# measures as numbers that rise from low to high
 library(data.table)
 m <- c("education", "income")
-# People without a value, for each measure
-colMeans(is.na(dt[, m, with = FALSE]))
-d <- na.omit(dt[, c("outcome", "weight", m), with = FALSE])
+stopifnot(sapply(dt[, m, with = FALSE], is.numeric))
+d <- na.omit(dt)
+c(people = nrow(d), left_out = nrow(dt) - nrow(d))
 # Middle of each group in the ranking from 0 to 1
 middle <- function(x, w) {
   size <- tapply(w, x, sum) / sum(w)
   as.numeric((cumsum(size) - size / 2)[as.character(x)])
 }
-# Gap from bottom to top: each measure alone, then all in one model
+# Gaps in points (times 100) at the same age and sex
 gaps <- function(d) {
   r <- sapply(m, function(k) middle(d[[k]], d$weight))
-  slope <- function(x) -lm.wfit(cbind(1, x), d$outcome, d$weight)$coef[-1]
-  c(alone = apply(r, 2, slope), one_model = slope(r))
+  b <- function(x) -100 * lm.wfit(cbind(1, x, d$age, d$female),
+    d$outcome, d$weight)$coef[1 + seq_len(NCOL(x))]
+  a <- apply(r, 2, b)
+  c(alone = a, second_minus_first = a[[2]] - a[[1]], one_model = b(r))
 }
-gaps(d)
-# Intervals: 500 new samples of people
+# Intervals from new samples of people: 1,000 for a paper
 draws <- replicate(500, gaps(d[sample(.N, replace = TRUE)]))
-apply(draws, 1, quantile, c(0.025, 0.975))
+cbind(gaps(d), t(apply(draws, 1, quantile, c(0.025, 0.975))))
 ```
 
 ## Reading the result
 
-"By [measure], the outcome is *gap* points more frequent at the bottom than at the top. Among people alike in [other measure], it is *gap* points."
+"At the same age and sex, the outcome is *gap* points more frequent at the bottom than at the top by [measure]. By [other measure], the gap is *x* points larger (95 per cent interval *from* to *to*)."
 
 ## Typical mistakes
 
 - [Treating the measures as if one could stand for the other.]{C13}
-- Comparing ends of groups with different sizes.
+- Comparing outer groups of different sizes, or people of different ages.
 - [Using occupation for people who have no job.]{C4}
-- Reading the gap at the same income as the whole gap by education.
+- [Reading the gap at the same income as the whole gap by education.]{C32}
 - Choosing the measure after a look at the results.
 
 ## In a paper
 
-We measured social position by [measure], because [reason]. [Second measure] is shown for comparison. We compared both with the slope index of inequality among people with a value in both (n = …), with intervals from a bootstrap (500 samples). X per cent had no value.
+We measured social position by [measure], because [reason], and show [second measure] for comparison. We compared both with the slope index of inequality at the same age and sex among n people with a value in both. The interval of the difference comes from a bootstrap (1,000 samples). X per cent had no value.
 
 ## References
 
-S1 S2 S3
+S1 S2 S11

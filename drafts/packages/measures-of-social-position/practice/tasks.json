@@ -48,101 +48,160 @@
           ]
         }
       ],
-      "explanation": "Education keeps 25 of its 33 points, occupation 9 of 28 and income 5 of 19. For satisfaction with health, it was the other way round: income kept almost everything. One reason lies in the time. Most smokers begin before they earn money of their own, so education and the family of origin are close to this decision. How satisfied people are with their health today can depend on their present income, and illness can lower it. No measure is the best one for all outcomes.",
+      "explanation": "Education keeps 25 of its 33 points, occupation 9 of 28 and income 5 of 19. For satisfaction with health, it was the other way round: income kept almost everything. Why? The survey cannot say. A possible reason is time: many people may begin to smoke before they earn money of their own. How satisfied people are with their health today can go along with their present income, and illness can lower it. No measure is the best one for all outcomes.",
       "claims": [
         "C2"
       ]
     },
     {
-      "chunk": "generations",
-      "title": "Low education in each generation",
+      "chunk": "left-out",
+      "title": "Whom does a study by occupation leave out?",
       "goal": "G2",
       "hints": [
-        "You need a yes/no question on education and its weighted mean.",
-        "education == \"primary\" is true or false for each person. The second blank is the column with the weights.",
-        "The first blank compares education with the text \"primary\". Two equal signs ask whether both are the same."
+        "Both blanks are weighted means of a yes/no question, times 100.",
+        "education == \"primary\" is true or false for each person, and dissatisfied is 1 or 0 already. weighted.mean() needs the column weight as its second argument.",
+        "Some people have no answer on education or satisfaction. The argument na.rm = TRUE leaves them out of the mean."
       ],
       "checks": [
         {
-          "label": "Primary education, 30-64",
-          "value": "primary[ages == \"30-64\", share]",
-          "needs": "a table `primary` with the columns ages and share",
-          "expected": 0.0952,
-          "tolerance": 0.001,
+          "label": "Primary education, no occupation",
+          "value": "left_out[none == TRUE, primary]",
+          "needs": "a table `left_out` with the columns none, primary and dissatisfied",
+          "expected": 32.246777,
+          "tolerance": 0.02,
           "slips": [
             {
-              "value": 0.1064,
+              "value": 34.624146,
               "feedback": "This share has no weights. Give the column weight as the second argument."
+            },
+            {
+              "value": 8.671707,
+              "feedback": "These are the people with an occupation."
+            },
+            {
+              "value": 0.32246777,
+              "feedback": "Multiply by 100 for per cent."
             }
           ]
         },
         {
-          "label": "Primary education, 65+",
-          "value": "primary[ages == \"65+\", share]",
-          "needs": "a table `primary` with the columns ages and share",
-          "expected": 0.3885,
-          "tolerance": 0.001,
+          "label": "Dissatisfied, no occupation",
+          "value": "left_out[none == TRUE, dissatisfied]",
+          "needs": "a table `left_out` with the columns none, primary and dissatisfied",
+          "expected": 28.518811,
+          "tolerance": 0.02,
           "slips": [
             {
-              "value": 0.4115,
+              "value": 33.257403,
               "feedback": "This share has no weights. Give the column weight as the second argument."
+            },
+            {
+              "value": 21.257405,
+              "feedback": "These are the people with an occupation."
+            },
+            {
+              "value": 0.28518811,
+              "feedback": "Multiply by 100 for per cent."
             }
           ]
         }
       ],
-      "explanation": "Only 2 per cent of the people in their twenties have no more than primary education, 10 per cent of those aged 30 to 64, and 39 per cent from 65 on. The same certificate is the exception in one generation and common in another. A gap between primary and tertiary education therefore means something else at each age. Ranks help here too, if they are calculated within a generation. The primer on measuring education shows how.",
+      "explanation": "The 442 people without a job now or earlier are few, 3 per cent, and they are no random part. 32 per cent of them have only primary education, against 9 per cent of the others. 29 per cent are dissatisfied with their health, against 21. Three quarters are women. A study by occupation leaves them out, and with them many people in a low position and in worse health. So its gap may be too small. For people who care for their family, education is a good choice, because almost everybody has a value. The job of the partner is another way, and it describes the household.",
       "claims": [
-        "C16"
+        "C4"
       ]
     },
     {
       "chunk": "obesity",
-      "title": "Obesity by income in women and men",
+      "title": "Obesity by education and by income",
       "goal": "G3",
       "hints": [
-        "The guided part has a function for gaps, but it uses all people of main. What do you have to change?",
-        "You need one regression for the women and one for the men, each with the rank of income and age. The gap is the slope of the rank with the sign turned round, times 100.",
-        "The function gap_by() can do it if you give it the rows of one sex as d, the rank of income, and age as the only other variable."
+        "The guided part has a function for gaps and an example of the bootstrap. What changes?",
+        "gap_by() takes the outcome, the rank and the other variables. For the interval, repeat this: draw new people, calculate new ranks, calculate both gaps, take the difference.",
+        "A new sample is add_ranks(main[sample(.N, replace = TRUE)]). Give it to gap_by() as d. replicate() repeats the step 100 times, and quantile() finds the two limits."
       ],
       "checks": [
         {
-          "label": "Gap among women",
-          "value": "obesity_women",
-          "needs": "a number `obesity_women` in percentage points",
-          "expected": 7.2866,
-          "tolerance": 0.05,
+          "label": "Gap by education",
+          "value": "obesity_education",
+          "needs": "a number `obesity_education` in percentage points",
+          "expected": 9.3907483,
+          "tolerance": 0.03,
           "slips": [
             {
-              "value": -7.2866,
+              "value": -9.3907483,
               "feedback": "The sign is turned round: positive means more obesity at the bottom."
             },
             {
-              "value": 0.072866,
+              "value": 16.308,
+              "feedback": "This is without age and sex."
+            },
+            {
+              "value": 0.093907483,
               "feedback": "Multiply by 100 for percentage points."
             }
           ]
         },
         {
-          "label": "Gap among men",
-          "value": "obesity_men",
-          "needs": "a number `obesity_men` in percentage points",
-          "expected": -2.9199,
-          "tolerance": 0.05,
+          "label": "Gap by income",
+          "value": "obesity_income",
+          "needs": "a number `obesity_income` in percentage points",
+          "expected": 2.1249516,
+          "tolerance": 0.03,
           "slips": [
             {
-              "value": 2.9199,
+              "value": -2.1249516,
               "feedback": "The sign is turned round: positive means more obesity at the bottom."
             },
             {
-              "value": -0.029199,
+              "value": 3.4766,
+              "feedback": "This is without age and sex."
+            },
+            {
+              "value": 0.021249516,
               "feedback": "Multiply by 100 for percentage points."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit",
+          "value": "obesity_limits[[1]]",
+          "needs": "two numbers in `obesity_limits`, the lower one first",
+          "expected": -10.7,
+          "tolerance": 2,
+          "slips": [
+            {
+              "value": 3.9,
+              "feedback": "The difference is income minus education. The sign is turned round."
+            },
+            {
+              "value": 6.2,
+              "feedback": "This is the interval of one gap. The question is about the difference of both."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit",
+          "value": "obesity_limits[[2]]",
+          "needs": "two numbers in `obesity_limits`, the lower one first",
+          "expected": -3.9,
+          "tolerance": 1.6,
+          "slips": [
+            {
+              "value": 10.7,
+              "feedback": "The difference is income minus education. The sign is turned round."
+            },
+            {
+              "value": 12.9,
+              "feedback": "This is the interval of one gap. The question is about the difference of both."
             }
           ]
         }
       ],
-      "explanation": "Among women, obesity is 7 percentage points more frequent at the bottom of the incomes than at the top. Among men, the gap has the other sign: obesity is about 3 points more frequent at the top. One number for both sexes, 2 points, hides this. A sentence for a report: \"At the same age, obesity was 7 percentage points more frequent at the bottom of the incomes than at the top among women, and 3 points less frequent among men.\" The survey cannot say why, and 3 points are small for a sample of this size. By education, both sexes show more obesity at the bottom. Before you choose a measure, look at the groups for whom it should work.",
+      "explanation": "Obesity goes along with education much more closely than with income: 9.4 against 2.1 points from bottom to top. The difference is about 7 points, and its interval reaches from roughly 4 to 11. For satisfaction with health, it was the other way round. A sentence for a report: \"At the same age and sex, the gap in obesity was 7 percentage points larger by education than by income (95 per cent interval 4 to 11).\" It names the comparison, the size and the uncertainty, and it says nothing about causes. With 100 draws, the limits move by a point or two from run to run. A paper needs 1,000 draws.",
       "claims": [
-        "C2"
+        "C2",
+        "C16"
       ]
     }
   ]

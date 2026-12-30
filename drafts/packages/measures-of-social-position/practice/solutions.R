@@ -7,18 +7,30 @@ smoking_model <- lm(reformulate(c(ranks, "age", "sex"), "smokes"), main, weights
 smoking_together <- -100 * coef(smoking_model)[ranks]
 rbind(alone = smoking_alone, together = smoking_together)
 
-## ---- generations ----
-# Share of people with primary education in each age group
-primary <- people[!is.na(education),
-  .(share = weighted.mean(education == "primary", weight)), keyby = ages]
-primary
+## ---- left-out ----
+# People aged 30 to 64, and a column that is TRUE without a job now or earlier
+adults <- people[ages == "30-64"]
+adults[, none := is.na(occupation)]
+
+# Two shares for people with and without an occupation, in per cent
+left_out <- adults[, .(people = .N,
+  primary = 100 * weighted.mean(education == "primary", weight, na.rm = TRUE),
+  dissatisfied = 100 * weighted.mean(dissatisfied, weight, na.rm = TRUE)), keyby = none]
+left_out
 
 ## ---- obesity ----
-# Gap by income among women, and among men
-gap_in <- function(who) {
-  model <- lm(obese ~ rank_income + age, main[sex == who], weights = weight)
-  -100 * coef(model)[["rank_income"]]
+# Both gaps at the same age and sex
+same <- c("age", "sex")
+obesity_education <- gap_by("obese", "rank_education", same)
+obesity_income <- gap_by("obese", "rank_income", same)
+
+# Difference in one new sample, with new ranks
+one_difference <- function() {
+  again <- add_ranks(main[sample(.N, replace = TRUE)])
+  gap_by("obese", "rank_income", same, again) - gap_by("obese", "rank_education", same, again)
 }
-obesity_women <- gap_in("female")
-obesity_men <- gap_in("male")
-c(women = obesity_women, men = obesity_men)
+
+# Interval from 100 new samples
+set.seed(2)
+obesity_limits <- quantile(replicate(100, one_difference()), c(0.025, 0.975))
+c(obesity_education, obesity_income, obesity_limits)

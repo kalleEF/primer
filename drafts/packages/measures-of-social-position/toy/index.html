@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Measures of social position: toy example</title>
+<title>Two measures, one country: toy example</title>
 <style>
 /* ---------- Shell: colours and type of the Primer application ---------- */
 :root {
@@ -131,6 +131,8 @@ svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: va
 .ends.other { fill: var(--ink-soft); opacity: 0.4; }
 .piece.alone { fill: var(--mark); opacity: 0.6; }
 .piece.same { fill: var(--ink); opacity: 0.8; }
+.before { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.names { margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -144,10 +146,12 @@ svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: va
 <div class="figures">
   <div>
     <h3>Poor health along the ranking by education</h3>
+    <p class="names">Bars: averages of the lowest and the highest group. Dashed: before the change.</p>
     <svg id="education" viewBox="0 0 430 290" role="img"></svg>
   </div>
   <div>
     <h3>Gap between the lowest and the highest group</h3>
+    <p class="names">Alone: a study with this measure only. Both: one model with both. Dashed: before the change.</p>
     <svg id="gaps" viewBox="0 0 430 306" role="img"></svg>
   </div>
 </div>
@@ -349,8 +353,8 @@ function showFields(state) {
 const INTRODUCTION = {
   title: "The figure",
   text: [
-    "The left figure ranks the people of an invented country by education. The curve shows how frequent poor health is at each place, and the two bars are the averages of the lowest and the highest education group. Drag the dot to change the size of both groups.",
-    "The right figure shows the gaps that a study would report: by education, and by income in fifths. For each measure, the left bar stands for a study with this measure alone, the right one for a model with both. You decide what education and income themselves go along with, and how the study measures them.",
+    "The first figure ranks the people of an invented country by education. The curve shows how frequent poor health is at each place. It falls faster near both ends than in between. The two bars are the averages of the lowest and the highest education group. Drag the dot to change the size of both groups.",
+    "The second figure shows the gaps that a study would report: by education, and by income in fifths. You decide what education and income themselves go along with, and how the study measures them.",
   ],
 };
 
@@ -385,7 +389,7 @@ const EXPERIMENTS = [
     before: { now: { ...EQUAL }, labels: ["Fifths"] },
     after: { now: { ...EQUAL, p: 0.05 }, other: { ...EQUAL }, labels: ["Outer 5%", "Fifths"] },
     explanation: [
-      "The curve has not moved. The two bars have wandered to its ends, where poor health is most and least frequent. The gap grows by the factor 1.47, from 9 to 13.3 points.",
+      "The curve has not moved. The two bars have wandered to its ends, where poor health is most and least frequent. The gap grows by the factor 1.47, from 9 to 13.3 points. On an even fall, as in the explainer, it would grow to 10.7. Here, the curve is steep at both ends.",
       "A report could call education the stronger dividing line of the two. The difference comes from the cut alone. This is why measures are compared with groups of the same size, or with the slope index of inequality.",
     ],
   },
@@ -401,7 +405,7 @@ const EXPERIMENTS = [
     after: { now: { ...ERRORS, w: 0.7 }, other: { ...ERRORS }, labels: ["Stated income", "Exact income"] },
     explanation: [
       "Among people who state the same income, those with more education have a higher true income on average. Education now tells something about the money that the stated income has missed, and the model credits 3.7 points to it. Income falls to 5.4.",
-      "So a gap by education at the same income can also mean that income was measured badly. The measure with fewer errors wins.",
+      "So a gap by education at the same income can also mean that income was measured badly. The better measured one takes over points from the other.",
     ],
   },
 ];
@@ -418,7 +422,7 @@ const CHALLENGES = [
     text: "Both measures show at least 8 points when each stands alone, and in one model both fall below 5.",
     solved: (state, values) => values.education >= 7.95 && values.income >= 7.95 && values.sameIncome < 5 && values.sameEducation < 5,
     hint: "The two measures have to be alike. What happens to the numbers of the common model if they share almost everything?",
-    comment: "Most of the inequality now belongs to both measures together, and the model gives it to neither. A reader of the common model alone would take the inequality for small.",
+    comment: "The two numbers together are about as large as each gap alone. But each of them looks small. A reader who sees only one row would take the inequality for small.",
     example: { e: 4.5, i: 4.5, r: 0.9, p: 0.2, w: 1 },
   },
   {
@@ -437,7 +441,7 @@ const ROWS = [
   ["income", "Income alone", "Gap of the fifths", fixed(1)],
   ["sameIncome", "Education, both", "At the same income", fixed(1)],
   ["sameEducation", "Income, both", "At the same education", fixed(1)],
-  ["stretch", "Cut", "Factor compared with fifths", fixed(2)],
+  ["stretch", "Stretch", "Gap by education, times the one of fifths", fixed(2)],
 ];
 const LIVE = ["education", "income", "sameIncome", "sameEducation"];
 
@@ -463,11 +467,17 @@ function drawFigure(view) {
   // Poor health is 20 per cent on average. A step of one standard deviation changes it by this number of points
   const fifth = toyModel.height(0.2).bell / 0.2;
   const slope = (state.e + state.r * state.i) / (2 * fifth);
+  const before = view.other ? toyModel.compute(view.other) : null;
   const map = chart("education", { x: [0, 100], y: [0, 45], xTicks: [0, 20, 40, 60, 80, 100], yTicks: [0, 10, 20, 30, 40], xText: fixed(0), yText: fixed(0), xTitle: "Place in the ranking by education, %", yTitle: "Poor health, %" });
   if (!hiddenEducation) {
     const end = values.education / 2;
     map.bar(0, state.p * 100, Math.max(0, 20 + end), "ends", 0);
     map.bar(100 - state.p * 100, 100, Math.max(0, 20 - end), "ends other", 0);
+    if (before) {
+      const width = view.other.p * 100;
+      map.bar(0, width, Math.max(0, 20 + before.education / 2), "before", 0);
+      map.bar(100 - width, 100, Math.max(0, 20 - before.education / 2), "before", 0);
+    }
     const points = [];
     for (let place = 0.01; place < 0.995; place += 0.01) points.push([place * 100, Math.max(0, 20 - slope * toyModel.height(place).place)]);
     map.line(points, "curve");
@@ -476,19 +486,22 @@ function drawFigure(view) {
     map.dot(state.p * 100, 20 + end, "dot");
     map.grip(state.p * 100, 20 + end, (place) => change({ p: within(place / 100, { min: 0.05, max: 0.4, step: 0.01 }) }), 18);
   }
-  map.show(hiddenEducation ? "The figure appears after your answer." : `Lowest group ${fixed(1)(20 + values.education / 2)}, highest group ${fixed(1)(20 - values.education / 2)} per cent.`);
+  if (hiddenEducation) map.text(50, 22, "The curve appears after your answer.", { anchor: "middle" });
+  map.show(hiddenEducation ? "The figure appears after your answer." : `A curve of poor health falls from left to right. Average of the lowest education group ${fixed(1)(20 + values.education / 2)}, of the highest ${fixed(1)(20 - values.education / 2)} per cent.`);
 
   const high = Math.max(16, Math.ceil(Math.max(values.education, values.income) / 4) * 4 + 2);
   const bars = chart("gaps", { x: [0, 4], y: [Math.min(0, Math.floor(Math.min(values.sameIncome, values.sameEducation))), high], bottom: 62, height: 306, xTicks: [0.55, 1.45, 2.55, 3.45], yTicks: [0, 4, 8, 12, 16, 20, 24, 28].filter((tick) => tick <= high), xText: (at) => (Math.floor(at) % 2 ? "both" : "alone"), yText: fixed(0), yTitle: "Percentage points" });
   bars.add("text", { x: bars.x(1), y: 288, "text-anchor": "middle", class: "value" }, "Education");
   bars.add("text", { x: bars.x(3), y: 288, "text-anchor": "middle", class: "value" }, "Income");
+  const old = before ? [before.education, before.sameIncome, before.income, before.sameEducation] : [];
   const all = [[0.15, 0.95, values.education, "piece alone", hiddenEducation], [1.05, 1.85, values.sameIncome, "piece same", hiddenEducation || hiddenSame], [2.15, 2.95, values.income, "piece alone", false], [3.05, 3.85, values.sameEducation, "piece same", hiddenSame]];
-  for (const [from, to, value, kind, hidden] of all) {
-    if (hidden) continue;
+  all.forEach(([from, to, value, kind, hidden], place) => {
+    if (hidden) return;
     bars.bar(from, to, value, kind, 0);
+    if (before) bars.bar(from, to, old[place], "before", 0);
     bars.text((from + to) / 2, value, fixed(1)(value), { dy: -7 });
-  }
-  bars.show(`Gaps for ${inWords(state)}.${hiddenEducation ? "" : ` Education alone ${fixed(1)(values.education)}`}, income alone ${fixed(1)(values.income)}.`);
+  });
+  bars.show(`Gaps for ${inWords(state)}. Income alone ${fixed(1)(values.income)}.${hiddenEducation ? "" : ` Education alone ${fixed(1)(values.education)}.`}${hiddenEducation || hiddenSame ? "" : ` In one model: education ${fixed(1)(values.sameIncome)}, income ${fixed(1)(values.sameEducation)}.`}`);
   showFields(state);
 }
 </script>

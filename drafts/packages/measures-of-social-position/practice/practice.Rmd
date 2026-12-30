@@ -3,7 +3,7 @@ title: "Three measures of social position in practice"
 output: html_document
 ---
 
-Are people with little education, simple jobs or low incomes less satisfied with their health, and with which measure is the gap largest? You will compare the three measures in a survey from Poland. First you look at who has no value. Then you calculate the gaps in the usual way, put them on the same footing, and place all three in one model. The practice takes about 40 minutes. A good place for a break is before "The same footing".
+Are people with little education, elementary jobs or low incomes less satisfied with their health, and with which measure is the gap largest? You will compare the three measures in a survey from Poland. First you look at who has no value. Then you calculate the gaps in the usual way, put them on the same footing, compare people of the same age, and place all three measures in one model. The practice takes about 50 minutes. A good place for a break is before "The same footing".
 
 ## The method in short {#short}
 
@@ -13,17 +13,18 @@ Skip this section if you can explain what a rank between 0 and 1 is, and why it 
 
 1. Count for each measure how many people have no value. All comparisons use the same people, those with a value in every measure.
 2. Give each group the middle of its place in the ranking. If the lowest group holds 20 per cent of the people, its rank is 0.10.
-3. The slope of a regression on these ranks compares the bottom with the top of the whole population. Such [gaps can be compared between measures](primer:measures-of-social-position#compare), whatever the size of the groups.
+3. The slope of a regression on these ranks compares the bottom with the top of the whole population. It is called the [slope index of inequality](primer:slope-and-relative-index-of-inequality). Such [gaps can be compared between measures](primer:measures-of-social-position#compare), because they depend much less on the size of the groups.
+4. Compare people of the same age and sex, and calculate an interval for the *difference* between two measures.
 
 ## The data {#data}
 
 [The Social Diagnosis is a panel study of households in Poland. In 2015, it asked people in the households about their health, their education and their work.]{.C26} The file `poland.csv` holds the people aged 20 and over:
 
 - `education`: primary, vocational, secondary or tertiary.
-- `job`: group of the current or last job, from managers to elementary jobs. [They correspond to the major groups of the international classification ISCO, which has a skill level for each group.]{.C27}
-- `income`: net income of the household per month in zloty, divided by the number of adult equivalents.
+- `job`: group of the current or last job, from managers to elementary jobs such as cleaners and farm hands. [They correspond to the major groups of the international classification ISCO, which has a skill level for each group.]{.C27}
+- `income`: net income of the household per month in zloty, divided by the number of adult equivalents. A second adult and children count less than one, because they share the flat. The survey uses a scale of its own for this.
 - `dissatisfied`: 1 for people who are dissatisfied with the state of their health.
-- `obese`: 1 with a body mass index of 30 or more. `smokes`: 1 for people who smoke cigarettes.
+- `obese`: 1 with a body mass index of 30 or more, from height and weight as people stated them, so it may understate obesity. `smokes`: 1 for people who smoke cigarettes.
 - `age`, `sex` and `weight`. The weight makes the sample resemble the population.
 
 ```{r load-data}
@@ -38,7 +39,7 @@ people <- fread("data/poland.csv", na.strings = "")
 people[, education := factor(education,
   levels = c("primary", "vocational", "secondary", "tertiary"))]
 
-# Three groups of jobs by skill level: elementary jobs, the large middle, and the upper groups
+# Three groups of jobs by skill level, because skill gives them an order
 upper <- c("managers", "professionals", "technicians")
 people[, occupation := factor(
   fcase(job == "elementary", "elementary", job %in% upper, "upper", !is.na(job), "middle"),
@@ -76,9 +77,9 @@ Occupation. More than a third of them have no current or last job. Many of them 
 From here on, we take people aged 30 to 64 with a value in all three measures.
 
 ```{r same-people}
-# The same people for all three measures
-all_three <- c("education", "occupation", "income", "dissatisfied", "obese", "smokes")
-main <- na.omit(people[ages == "30-64"], cols = all_three)
+# The same people for all three measures and for the outcomes of the tasks
+needed <- c("education", "occupation", "income", "dissatisfied", "obese", "smokes")
+main <- na.omit(people[ages == "30-64"], cols = needed)
 c(before = people[ages == "30-64", .N], after = nrow(main))
 
 # Income fifths: sort by income, add up the weights, and cut the sum into five equal parts
@@ -107,15 +108,20 @@ groups[, .(share_lowest = first(share), share_highest = last(share),
   gap = 100 * (first(dissatisfied) - last(dissatisfied))), by = measure]
 ```
 
-Education shows the largest gap, with 19.9 percentage points, followed by income with 18.5 and occupation with 14.0. But the groups have very different sizes. Only 9 per cent of the people have primary education, while the lowest income fifth holds 20 per cent.
+Education shows the largest gap, with 19.9 percentage points, followed by income with 18.5 and occupation with 14.0. Is education the stronger dividing line, then? Each of these gaps compares two groups and leaves out everybody in between. The groups also differ in size: 9 per cent of the people have primary education, while the lowest income fifth holds 20 per cent.
 
 ## The same footing {#footing}
 
 ```{r ranks}
 # Middle of each group in the ranking from 0 (bottom) to 1 (top)
 rank_of <- function(group, weight) {
+  # Share of all people in each group, in the order of the groups
   size <- tapply(weight, group, sum) / sum(weight)
+
+  # Upper end of each group in the ranking, minus half of the group
   middle <- cumsum(size) - size / 2
+
+  # Each person gets the middle of their own group, found by its name
   as.numeric(middle[as.character(group)])
 }
 
@@ -148,33 +154,64 @@ data.table(measure = ranks,
 ```
 
 ::: check
-The order of the measures has changed. Two things are behind this. Which ones?
+Look at the column `gap`. Education stood before income a moment ago (19.9 against 18.5 points), and now it stands behind it (20.2 against 22.5). Are the sizes of the groups the reason? Use the four ranks of education and the middles of the outer income fifths.
 +++
-First, the size of the groups. On the ranking from bottom to top, income shows the largest gap with 22.5 points, and education has 20.2. Second, age. People with little education are older on average, and older people are less satisfied with their health. At the same age, the gap by education falls to 12.9 points, while the one by income hardly changes. In this survey, satisfaction with health goes along with money more than with certificates.
+No. The middles of the outer education groups lie at 4 and 86 per cent of the ranking, 81 per cent of the way apart. For the income fifths, it is from 10 to 90 per cent, 80 per cent of the way. Both gaps cover nearly the same distance. The reason must be something else, and the next plot shows it.
 :::
+
+```{r shape, fig.width=7, fig.height=4.4, fig.alt="Share of dissatisfied people by place in the ranking. The four points of education fall steeply from 35 to 25 per cent, and then gently to 20 and 15. The five points of the income fifths fall evenly from 32 to 13 per cent. The straight line of education runs about four points below its first point."}
+# Shares of dissatisfied people at the middle of each group: education and income fifths
+by_education <- main[, .(place = first(rank_education),
+  share = 100 * weighted.mean(dissatisfied, weight)), keyby = education]
+by_income <- main[, .(place = weighted.mean(rank_income, weight),
+  share = 100 * weighted.mean(dissatisfied, weight)), keyby = fifth]
+
+# Circles and a solid line for education, triangles and a dashed line for income
+plot(by_education$place, by_education$share, pch = 19, col = "#2446c8", xlim = c(0, 1),
+  ylim = c(0, 40), xlab = "Place in the ranking, 0 = bottom", ylab = "Dissatisfied, per cent")
+abline(lm(100 * dissatisfied ~ rank_education, main, weights = weight), col = "#2446c8")
+points(by_income$place, by_income$share, pch = 17, col = "#b4540a")
+abline(lm(100 * dissatisfied ~ rank_income, main, weights = weight), lty = 2, col = "#b4540a")
+
+# Names of the four levels beside their points, and the meaning of the symbols
+text(by_education$place, by_education$share, by_education$education, pos = c(4, 1, 3, 3),
+  cex = 0.8)
+legend("bottomleft", c("education", "income fifths"), pch = c(19, 17), lty = 1:2,
+  col = c("#2446c8", "#b4540a"), bty = "n")
+```
+
+The small group with primary education stands far out: 35 per cent of them are dissatisfied, ten points more than in the next group. Further up, the fall is gentle. The usual gap is made of the two outer groups, so this point counts fully. The straight line counts people, and only 9 per cent of them stand here, so it hardly bends towards them. By income, the shares fall evenly, and both ways agree. A single number per measure hides such shapes. Show the groups as well.
+
+Now the second column. People with little education are older on average, and older people are less satisfied with their health. At the same age and sex, the gap by education falls to 12.9 points, while the one by income hardly changes (20.6). In this survey, satisfaction with health goes along with money more than with certificates.
 
 ## How sure is the order? {#order}
 
-The three gaps come from a sample. With other people in the survey, they would be somewhat different. The bootstrap imitates this: it draws new samples from our people and repeats the whole calculation, with new ranks each time.
+The gaps come from a sample. With other people in the survey, they would be somewhat different. The bootstrap imitates this: it draws new samples from our people and repeats the whole calculation, with new ranks each time.
 
 ```{r bootstrap}
-# Gaps by education and by income at the same age and sex, in one new sample
+# Gaps by education and income in one new sample: as they are, and at the same age and sex
+both <- c("rank_education", "rank_income")
 one_draw <- function() {
   again <- add_ranks(main[sample(.N, replace = TRUE)])
-  sapply(c("rank_education", "rank_income"), gap_by, outcome = "dissatisfied",
-    others = c("age", "sex"), d = again)
+  c(as_is = sapply(both, gap_by, outcome = "dissatisfied", d = again),
+    same = sapply(both, gap_by, outcome = "dissatisfied", others = c("age", "sex"), d = again))
 }
 
-# 100 new samples. The number in set.seed() makes the result repeatable.
+# 100 new samples are enough to practise, a paper needs 1,000. set.seed() makes them repeatable
 set.seed(1)
 draws <- replicate(100, one_draw())
 
-# 95 per cent of the values lie between these limits: both gaps, and income minus education
-limits <- rbind(draws, difference = draws["rank_income", ] - draws["rank_education", ])
-t(apply(limits, 1, quantile, c(0.025, 0.975)))
+# 95 per cent of the differences, income minus education, lie between these limits
+difference <- rbind(
+  as_is = draws["as_is.rank_income", ] - draws["as_is.rank_education", ],
+  same_age_sex = draws["same.rank_income", ] - draws["same.rank_education", ]
+)
+t(apply(difference, 1, quantile, c(0.025, 0.975)))
 ```
 
-The gap by income is larger than the gap by education in almost every sample, and the interval of the difference lies clearly above zero. A comparison of two measures needs exactly this number. Two single intervals that overlap or do not overlap cannot replace it, because both gaps come from the same people.
+At the same age and sex, the gap by income is 7.7 points larger, and the interval lies clearly above zero. Without age and sex, the difference is 2.3 points, and its interval includes zero. So the new order in the column `gap` is not certain at all.
+
+A comparison of two measures needs exactly this number. Two single intervals that overlap or do not overlap cannot replace it, because both gaps come from the same people. One limit remains: the survey visited whole households, and we draw people one by one. The true intervals are a little wider.
 
 ## All three in one model {#one-model}
 
@@ -203,29 +240,37 @@ smoking_together <- -100 * coef(smoking_model)[ranks]
 rbind(alone = smoking_alone, together = smoking_together)
 ```
 
-What does "low education" mean in each generation? Calculate for each group of `ages` which share of the people has primary education. Use all people with a known education, and the weights.
+Suppose that a study compares people aged 30 to 64 by occupation. Whom does it leave out? Compare people with and without an occupation. Calculate the share with primary education (`primary`) and the share of dissatisfied people (`dissatisfied`), both with weights and in per cent.
 
-```{r generations, exercise=TRUE, eval=FALSE}
-# Share of people with primary education in each age group
-primary <- people[!is.na(education),
-  .(share = weighted.mean(____, ____)), keyby = ages]
-primary
+Before you open the explanation, decide: which measure would you take for a study on people who care for their family?
+
+```{r left-out, exercise=TRUE, eval=FALSE}
+# People aged 30 to 64, and a column that is TRUE without a job now or earlier
+adults <- people[ages == "30-64"]
+adults[, none := is.na(occupation)]
+
+# Two shares for people with and without an occupation, in per cent
+left_out <- adults[, .(people = .N,
+  primary = ____,
+  dissatisfied = ____), keyby = none]
+left_out
 ```
 
-Now without a template. Is obesity more frequent at low incomes? Calculate the gap in `obese` by the rank of income, at the same age, once for women and once for men aged 30 to 64. Keep the ranks that `main` already has. Store the two gaps in `obesity_women` and `obesity_men`, in percentage points, positive if obesity is more frequent at the bottom.
+Now without a template. Does obesity go along with education or with income more closely? Calculate both gaps at the same age and sex, in percentage points (`obesity_education`, `obesity_income`). Then draw 100 new samples, and find the 95 per cent interval of the difference, income minus education (`obesity_limits`). Use the functions and the table `main` of the guided part.
 
-Before you open the explanation, write one sentence for a report about both numbers. Ten minutes are normal for this task.
+Before you open the explanation, write one sentence for a report about the two measures. Ten to fifteen minutes are normal for this task.
 
 ```{r obesity, exercise=TRUE, eval=FALSE}
-# Gap by income among women, and among men
-obesity_women <- NULL
-obesity_men <- NULL
+# Two gaps, and the interval of their difference
+obesity_education <- NULL
+obesity_income <- NULL
+obesity_limits <- NULL
 ____
 ```
 
 ## Your own data {#own}
 
-The script compares any number of measures for one outcome. It needs one row per person. As delivered, it repeats the analysis of this practice.
+The script compares two or more measures for one outcome. It needs one row per person. As delivered, it repeats the comparison of education and income for the same people as in the practice.
 
 - Each measure is a column of numbers that rise from low to high, or of categories whose order you give.
 - Choose the measures before you look at the results, and write down why.
@@ -248,9 +293,12 @@ my_cluster <- NULL
 my_orders <- list(education = c("primary", "vocational", "secondary", "tertiary"))
 
 # Rows for the analysis: change this line or delete it
-own <- own[age >= 30 & age <= 64]
+own <- own[age >= 30 & age <= 64 & !is.na(job) & !is.na(obese) & !is.na(smokes)]
 
-# Number of new samples for the intervals
+# 100 turns a yes/no outcome into percentage points. Take 1 for an outcome on a scale
+my_factor <- 100
+
+# Number of new samples for the intervals. Take 1,000 for a paper
 my_draws <- 200
 
 # ---- 2. Checks: run them as they are ---------------------------------------------------------
@@ -269,7 +317,7 @@ stopifnot("A measure is no number" = all(sapply(own[, my_measures, with = FALSE]
 
 # How many people have no value? The analysis keeps people with all values.
 colMeans(is.na(own[, c(my_outcome, my_measures, my_others), with = FALSE]))
-own <- na.omit(own, cols = c(my_outcome, my_measures, my_others, my_weight))
+own <- na.omit(own, cols = c(my_outcome, my_measures, my_others, my_weight, my_cluster))
 own[, w := if (is.null(my_weight)) 1 else as.numeric(own[[my_weight]])]
 own[, cluster := if (is.null(my_cluster)) seq_len(.N) else own[[my_cluster]]]
 
@@ -289,9 +337,13 @@ gaps <- function(d) {
 
   # Slope of the ranks in a regression, with the sign turned round
   slope <- function(terms) {
-    -coef(lm(reformulate(c(terms, my_others), my_outcome), d, weights = w))[terms]
+    -my_factor * coef(lm(reformulate(c(terms, my_others), my_outcome), d, weights = w))[terms]
   }
-  c(setNames(sapply(ranks, slope), paste(my_measures, "alone")),
+  alone <- sapply(ranks, slope)
+
+  # Each measure alone, the second minus the first one, and all in one model
+  c(setNames(alone, paste(my_measures, "alone")),
+    "second minus first" = unname(alone[2] - alone[1]),
     setNames(slope(ranks), paste(my_measures, "in one model")))
 }
 
@@ -301,7 +353,7 @@ set.seed(1)
 draws <- replicate(my_draws,
   gaps(own[unlist(sample(rows, replace = TRUE), use.names = FALSE)]))
 result <- cbind(gap = gaps(copy(own)), t(apply(draws, 1, quantile, c(0.025, 0.975))))
-round(result, 3)
+round(result, 1)
 ```
 
-The result is in the unit of the outcome: 0.10 means 10 percentage points for an outcome of yes or no.
+Positive numbers mean a higher outcome at the bottom. The row "second minus first" compares the first two measures. Report it with its interval whenever you say that one gap is larger than another.
