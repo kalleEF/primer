@@ -1,0 +1,300 @@
+---
+title: "Multilevel models in practice"
+output: html_document
+---
+
+Does mental distress differ between the neighbourhoods of Spain, and which of them stand out? You will work with 20,646 adults from 2,497 neighbourhoods. First you split the variation into two parts, by hand and with a model. Then you shrink the averages and look at a characteristic of the place. In the tasks, you do the same for exercise, and you test with a second set of people whether shrinkage makes better guesses. The practice takes about 50 minutes.
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can name the steps from the raw averages to a model with characteristics of people and places.
+:::
+
+1. Count the people behind each average.
+2. [Split the variation](primer:multilevel-models#variation) and calculate the intraclass correlation.
+3. [Shrink the averages](primer:multilevel-models#shrinkage) before you show or rank them.
+4. Add characteristics of people and of places, and [read their intervals](primer:multilevel-models#intervals).
+5. Ask which [unmeasured differences between places](primer:multilevel-models#choose) could be left.
+
+## The data {#data}
+
+[The Spanish health survey of 2017 drew 2,500 small areas at random, 15 homes in each, and one adult per home.]{.C16} These areas, called census sections, are our neighbourhoods. The file `adults.csv` holds everybody aged 25 or older who answered the questions on mental distress personally.
+
+- `place`: number of the neighbourhood. `region`: one of 19 regions.
+- `village`: 1 if the municipality has less than 10,000 inhabitants, 0 for larger ones.
+- `distress`: [number of complaints in a questionnaire with twelve questions on mental health in the last weeks]{.C17}, from 0 to 12.
+- `inactive`: 1 for people who do no exercise in their leisure time, 0 for others.
+- `sex`, `age`, `education`. `half`: a random number that splits each neighbourhood into two halves, for a task.
+
+We leave out the weights of the survey. The results describe the people who took part.
+
+```{r load-data}
+# data.table reads and summarises tables, nlme fits multilevel models
+library(data.table)
+library(nlme)
+
+# Show four digits. The calculations keep full precision.
+options(digits = 4)
+adults <- fread("data/adults.csv")
+adults
+```
+
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby` and `:=` do, and what `random = ~1 | place` means.
+:::
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `:=` adds a column. `.N` counts rows.
+- `lme()` fits a multilevel model. The first formula is the regression. `random = ~1 | place` adds a level for each place: the `1` stands for the intercept, and the name after the bar for the groups.
+
+## A first ranking {#ranking}
+
+We begin with what many reports do: one average for each neighbourhood, sorted.
+
+```{r ranking}
+# Number of people and observed average for each neighbourhood
+places <- adults[, .(people = .N, observed = mean(distress)), keyby = .(region, place)]
+places[order(-observed)][1:8]
+
+# How many people stand behind an average?
+places[, .(places = .N, fewest = min(people), average = mean(people), most = max(people))]
+```
+
+The average over all people is 1.4 points. At the top stands a neighbourhood with 7.7 points, but only six people were asked there. None of the eight has more than ten. Should Spain send help to place 1699?
+
+## Two variances by hand {#by-hand}
+
+The averages differ for two reasons: true differences between the places, and chance. We can calculate how much chance to expect. The average of $n$ people wavers with the variance within places, divided by $n$.
+
+```{r by-hand}
+# Variance within: distances from the average of the same place. Each place costs one degree of
+# freedom.
+adults[, own_average := mean(distress), by = place]
+within <- adults[, sum((distress - own_average)^2)] / (nrow(adults) - nrow(places))
+
+# Variance of the observed averages, and the part of it that chance alone would give
+spread <- var(places$observed)
+chance <- places[, mean(within / people)]
+
+# What is left are true differences between the places
+between <- spread - chance
+c(within = within, spread = spread, chance = chance, between = between)
+
+# Share of the variation that lies between places, in per cent
+100 * between / (between + within)
+```
+
+The variance of the observed averages is 1.36, and chance alone would give 0.89. So about two thirds of what a map of these averages would show is chance. True differences exist, too: about 7 per cent of the variation in distress lies between neighbourhoods.
+
+## The same with a model {#model}
+
+A multilevel model does this in one step. It also gives large places more weight and can take in characteristics of people and places. We start with the **empty model**, which holds nothing but an overall average and the levels of the places.
+
+```{r model}
+# The empty model: ~ 1 is the overall average
+empty <- lme(distress ~ 1, random = ~1 | place, data = adults)
+VarCorr(empty)
+
+# The two variances as numbers: getVarCov() gives the one between, sigma() the standard deviation
+# within. Then the intraclass correlation in per cent
+variances <- c(between = getVarCov(empty)[1, 1], within = sigma(empty)^2)
+100 * variances[["between"]] / sum(variances)
+
+# A 95 per cent interval: the limits of the standard deviation between places, turned into shares
+limits <- intervals(empty, which = "var-cov")$reStruct$place
+100 * limits^2 / (limits^2 + variances[["within"]])
+```
+
+The intraclass correlation is 7.4 per cent, with an interval from about 6.5 to 8.4. The interval uses only the uncertainty of the variance between places, because the one within is known very precisely here. Our result by hand was 6.6. It gave a place with one person the same weight as one with sixteen.
+
+Compared with the 1 or 2 per cent of the studies in the primer, 7.4 is a lot. A part may come from the survey itself. If one interviewer visits a whole neighbourhood, the answers there can become more alike.
+
+The model assumes that levels and rest follow normal distributions. Distress does not: 63 per cent have no complaint at all. For averages over thousands of people, this does little harm. For a statement on one single place, be careful.
+
+::: check
+Two people from the same neighbourhood are drawn at random. How strongly do their answers go together?
++++
+Their expected correlation is 0.074, because the intraclass correlation is also the correlation between two people of one place. Knowing the answer of a neighbour hardly helps to guess the other one.
+:::
+
+## Shrink the averages {#shrink}
+
+Now we ask the model where each place probably stands. First the weight, then the estimate.
+
+```{r shrink, fig.alt="Dots for 2,497 neighbourhoods. The observed averages on the horizontal axis go from 0 to nearly 8, the estimates of the model on the vertical axis only from about 0.7 to 3.4."}
+# Overall average, chance in each average, and how much each average counts
+overall <- fixef(empty)[["(Intercept)"]]
+places[, chance := variances[["within"]] / people]
+places[, weight := variances[["between"]] / (variances[["between"]] + chance)]
+places[, estimate := overall + weight * (observed - overall)]
+places[order(-estimate)][1:8]
+
+# The model knows these numbers already: ranef() gives the level of each place. Largest difference:
+places[, max(abs(estimate - overall - ranef(empty)[as.character(place), 1]))]
+
+# Observed averages against estimates. On the dashed line, both would be equal.
+plot(places$observed, places$estimate, pch = 1, cex = places$people / 10, xlim = c(0, 8),
+  ylim = c(0, 8), xlab = "Observed average, points", ylab = "Estimate of the model, points")
+abline(0, 1, lty = 2)
+abline(h = overall, lty = 3)
+```
+
+The six people of place 1699 have an average of 7.7, and the model puts the place at 3.4. With six people, only a third of the distance from the overall average is kept. The place is still first, but its lead has melted. Place 2163 climbs from the sixth to the second position, because ten people stand behind its average. On the other side, the 312 neighbourhoods without a single complaint are lifted to between 0.7 and 1.3. In the figure, larger circles stand for more people. They lie nearer to the dashed line, on which nothing would be shrunken. The dotted line is the overall average.
+
+## A characteristic of the place {#village}
+
+Do people in villages report less distress? `village` belongs to the place: everybody in a neighbourhood has the same value. We compare the ordinary regression with the multilevel model.
+
+```{r village}
+# The same characteristics in both models
+ordinary <- lm(distress ~ village + sex + age, data = adults)
+multilevel <- lme(distress ~ village + sex + age, random = ~1 | place, data = adults)
+
+# Coefficients and standard errors side by side
+data.table(
+  characteristic = names(fixef(multilevel)),
+  ordinary = coef(ordinary), se_ordinary = sqrt(diag(vcov(ordinary))),
+  multilevel = fixef(multilevel), se_multilevel = sqrt(diag(vcov(multilevel)))
+)
+
+# 95 per cent interval for villages in the multilevel model
+intervals(multilevel, which = "fixed")$fixed["village", ]
+```
+
+People in villages report 0.18 points less than people of the same sex and age elsewhere, with an interval from about 0.07 to 0.29. The standard error is 26 per cent larger than in the ordinary regression. For sex and age, both models give nearly the same standard errors, because women and men, young and old live in the same neighbourhoods.
+
+## Tasks {#tasks}
+
+Now it is your turn. How much of the variation in exercise lies between neighbourhoods? Fit the empty model for `inactive` and calculate the variance between places (`between_i`) and the intraclass correlation in per cent (`icc_i`). [For a yes/no outcome, many authors choose a logistic model](primer:multilevel-models#report). Here we stay with `lme()`, so that the variance refers to shares.
+
+```{r exercise, exercise=TRUE, eval=FALSE}
+# The empty model for people who do no exercise
+empty_i <- lme(____, random = ~1 | place, data = adults)
+
+# Both variances, and the share between places in per cent
+variances_i <- c(between = getVarCov(empty_i)[1, 1], within = sigma(empty_i)^2)
+between_i <- ____
+icc_i <- ____
+c(between_i, icc_i)
+```
+
+Does shrinkage really make better guesses? Imagine that the people with `half == 1` are a first survey and those with `half == 2` a second one in the same places. The averages of both are ready. Your part: the guess of the model from the first survey, and then the averages of `first`, `guess` and `second` over all places with 5 points or more in the first survey.
+
+Before you open the explanation, write one sentence: what would a newspaper report about these places after the second survey?
+
+```{r second-survey, exercise=TRUE, eval=FALSE}
+# Averages of both surveys for all places with people in both
+halves <- merge(
+  adults[half == 1, .(people = .N, first = mean(distress)), keyby = place],
+  adults[half == 2, .(second = mean(distress)), keyby = place]
+)
+
+# The empty model knows only the first survey
+model_1 <- lme(distress ~ 1, random = ~1 | place, data = adults[half == 1])
+v <- c(between = getVarCov(model_1)[1, 1], within = sigma(model_1)^2)
+overall_1 <- fixef(model_1)[["(Intercept)"]]
+
+# Your part: the guess of the model for each place
+halves[, guess := ____]
+
+# Places with 5 points or more in the first survey: how many, and their three averages
+top <- halves[____, .(places = .N, first = mean(first), guess = mean(guess), second = mean(second))]
+top
+```
+
+How much information do 20,646 people hold for a comparison of places? Calculate the [design effect](primer:multilevel-models#intervals) for `inactive` with the average number of people per place (`effect`), and the number of independent people that would tell as much (`effective`). Then compare: how many times as large is the standard error of `village` in the multilevel model for `inactive` as in the ordinary one, with sex and age in both (`ratio`)?
+
+```{r worth, exercise=TRUE, eval=FALSE}
+# Average number of people per place
+n <- nrow(adults) / uniqueN(adults$place)
+
+# Your part
+effect <- NULL
+effective <- NULL
+ratio <- NULL
+____
+```
+
+Finally, both kinds of levels in one model. The 19 regions are few and interesting in themselves, so they get fixed levels: `factor(region)` joins the regression. The 2,497 neighbourhoods keep their random levels. Start from the model `multilevel` of the guided part. By how many per cent does the variance between neighbourhoods fall (`fall`)? What is the coefficient of `village` now, with its interval (`village_r`, three numbers in the order of `intervals()`)?
+
+```{r regions, exercise=TRUE, eval=FALSE}
+# The model with fixed levels for the regions
+with_regions <- ____
+
+# Variance between neighbourhoods before and after, and the fall in per cent
+before <- getVarCov(multilevel)[1, 1]
+after <- getVarCov(with_regions)[1, 1]
+fall <- ____
+
+# Lower limit, estimate and upper limit for villages
+village_r <- ____
+c(fall = fall, village_r)
+```
+
+## Your own data {#own}
+
+The script splits the variation of an outcome between and within groups, shrinks the averages of the groups, and fits a model with your characteristics. As delivered, it repeats the analysis above.
+
+- The outcome is a number or 0 and 1. The groups are places, schools, clinics, or the same person at several times.
+- `my_people` are characteristics of people, `my_places` characteristics of groups. Write `NULL` if you have none.
+- With fewer than about ten groups, use fixed levels and no random ones.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+library(nlme)
+my_file <- "data/adults.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Names of your columns
+my_outcome <- "distress"
+my_group <- "place"
+my_people <- c("sex", "age")
+my_places <- "village"
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+used <- c(my_outcome, my_group, my_people, my_places)
+stopifnot("A name is no column of the table" = all(used %in% names(own)))
+stopifnot("The outcome has to be a number" = is.numeric(own[[my_outcome]]))
+
+# Only rows with all answers
+own <- own[complete.cases(own[, used, with = FALSE])]
+own[, `:=`(y = own[[my_outcome]], group = factor(own[[my_group]]))]
+sizes <- own[, .(people = .N), keyby = group]
+stopifnot(
+  "Fewer than 10 groups: use fixed levels, factor(group), in an ordinary regression" =
+    nrow(sizes) >= 10,
+  "Every group has a single row, so nothing can be split" = max(sizes$people) > 1
+)
+
+# Characteristics of groups must have one value within each group
+if (length(my_places)) {
+  values <- own[, lapply(.SD, uniqueN), by = group, .SDcols = my_places]
+  stopifnot("A characteristic in my_places differs within a group" =
+    all(values[, !"group"] == 1))
+}
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# The empty model: variances and intraclass correlation
+own_empty <- lme(y ~ 1, random = ~1 | group, data = own)
+own_v <- c(getVarCov(own_empty)[1, 1], sigma(own_empty)^2)
+data.table(groups = nrow(sizes), people = nrow(own), smallest = min(sizes$people),
+  largest = max(sizes$people), between = own_v[1], within = own_v[2],
+  icc_per_cent = 100 * own_v[1] / sum(own_v))
+
+# Observed and shrunken averages, the largest estimates first
+ranking <- own[, .(people = .N, observed = mean(y)), keyby = group]
+ranking[, weight := own_v[1] / (own_v[1] + own_v[2] / people)]
+ranking[, estimate := fixef(own_empty)[[1]] + weight * (observed - fixef(own_empty)[[1]])]
+ranking[order(-estimate)][1:10]
+
+# The model with characteristics: coefficients with intervals, and what is left between groups
+right_side <- if (length(c(my_people, my_places))) c(my_people, my_places) else "1"
+own_model <- lme(reformulate(right_side, "y"), random = ~1 | group, data = own)
+intervals(own_model, which = "fixed")$fixed
+VarCorr(own_model)
+```
+
+The report names the numbers of groups and people, the smallest and largest group, both variances or the intraclass correlation, and says that the averages are shrunken.

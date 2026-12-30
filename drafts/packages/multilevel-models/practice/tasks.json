@@ -1,0 +1,288 @@
+{
+  "packages": [
+    "data.table",
+    "nlme"
+  ],
+  "tasks": [
+    {
+      "chunk": "exercise",
+      "title": "Exercise between neighbourhoods",
+      "goal": "G1",
+      "hints": [
+        "Which formula gives a model that holds nothing but an overall average?",
+        "Write the outcome on the left of ~ and 1 on the right. variances_i then holds two numbers with the names between and within.",
+        "The first result is one of the two numbers, chosen by its name in double square brackets. The second one divides it by sum() of both, times 100."
+      ],
+      "checks": [
+        {
+          "label": "Variance between places",
+          "value": "between_i",
+          "needs": "a number `between_i`",
+          "expected": 0.0227262,
+          "tolerance": 0.0001,
+          "slips": [
+            {
+              "value": 0.1507521,
+              "feedback": "This is a standard deviation. The variance is its square."
+            },
+            {
+              "value": 0.2122924,
+              "feedback": "This is the variance within places."
+            },
+            {
+              "value": 0.5296983,
+              "feedback": "This is mental distress. Change the outcome to inactive."
+            }
+          ]
+        },
+        {
+          "label": "Intraclass correlation in per cent",
+          "value": "icc_i",
+          "needs": "a number `icc_i` in per cent",
+          "expected": 9.6699552,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": 0.0966996,
+              "feedback": "This is a share. Multiply it by 100."
+            },
+            {
+              "value": 10.7051371,
+              "feedback": "This divides by the variance within. Divide by the sum of both."
+            },
+            {
+              "value": 7.4225,
+              "feedback": "This is mental distress. Change the outcome to inactive."
+            },
+            {
+              "value": 90.3300448,
+              "feedback": "This is the share within places."
+            }
+          ]
+        }
+      ],
+      "explanation": "About 10 per cent of the variation in exercise lies between neighbourhoods, a little more than for distress. Neighbours resemble each other in whether they exercise. The number does not say why. Neighbourhoods can differ in parks and paths, in the age and jobs of their residents, or in their region. A share of 90 per cent within neighbourhoods also means that a programme for a few inactive neighbourhoods would miss most inactive people.",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "chunk": "second-survey",
+      "title": "A second survey in the same places",
+      "goal": "G2",
+      "hints": [
+        "What does the model do with the distance between first and overall_1?",
+        "Calculate the weight as in the guided part, with the variances in v and the column people. The guess is the overall average plus the weight times the distance. The blank in halves[____, ...] is a condition on first.",
+        "Compare first with 5 for the condition. In the formula of the guess, v[[\"between\"]] stands above and below the line, and v[[\"within\"]] is divided by people."
+      ],
+      "checks": [
+        {
+          "label": "First survey",
+          "value": "top$first",
+          "needs": "a table `top` with a column `first`",
+          "expected": 6.2236111,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 6.5115196,
+              "feedback": "These are only places above 5 points. The task says 5 or more."
+            },
+            {
+              "value": 2.1085317,
+              "feedback": "This is the second survey."
+            }
+          ]
+        },
+        {
+          "label": "Guess of the model",
+          "value": "top$guess",
+          "needs": "a table `top` with a column `guess`",
+          "expected": 2.5974992,
+          "tolerance": 0.004,
+          "slips": [
+            {
+              "value": 1.814651,
+              "feedback": "The weight uses the variance within as if there were one person per place. Divide it by people."
+            },
+            {
+              "value": 1.193673,
+              "feedback": "This is the part of the distance that is kept. Add the overall average."
+            },
+            {
+              "value": 1.550496,
+              "feedback": "The weight belongs to the distance from the overall average, and not to the average itself."
+            },
+            {
+              "value": 2.471892,
+              "feedback": "These are the variances and the average of all people. The model should know only the first survey."
+            }
+          ]
+        },
+        {
+          "label": "Second survey",
+          "value": "top$second",
+          "needs": "a table `top` with a column `second`",
+          "expected": 2.1085317,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 6.2236111,
+              "feedback": "This is the first survey."
+            }
+          ]
+        }
+      ],
+      "explanation": "In the first survey, these 84 neighbourhoods had 6.2 points on average. In the second one, they have 2.1. A newspaper might write: \"Distress in the worst neighbourhoods falls by two thirds.\" But nothing has changed, because both surveys took place at the same time. The first averages were high partly by chance, and chance does not repeat itself. The model had guessed 2.6 and came much closer. Over all neighbourhoods, its squared error is 2.06, against 3.57 for the raw averages. Even the overall average, given to everybody, does better than the raw averages (2.17).",
+      "claims": [
+        "C4",
+        "C19"
+      ]
+    },
+    {
+      "chunk": "worth",
+      "title": "What the sample is worth",
+      "goal": "G3",
+      "hints": [
+        "The design effect needs the number of people per place and the intraclass correlation of inactive.",
+        "effect is 1 + (n - 1) times the intraclass correlation as a share. effective divides the number of people by it. For the ratio, fit lm() and lme() with village, sex and age, as in the guided part, and divide the two standard errors of village.",
+        "The standard errors are in the square roots of diag(vcov(model)), with the name village. Divide the one of lme() by the one of lm()."
+      ],
+      "checks": [
+        {
+          "label": "Design effect",
+          "value": "effect",
+          "needs": "a number `effect`",
+          "expected": 1.7028435,
+          "tolerance": 0.003,
+          "slips": [
+            {
+              "value": 1.799543,
+              "feedback": "Subtract 1 from the number of people per place."
+            },
+            {
+              "value": 71.281788,
+              "feedback": "Use the intraclass correlation as a share, not in per cent."
+            },
+            {
+              "value": 1.539488,
+              "feedback": "This is the design effect for distress. Use inactive."
+            }
+          ]
+        },
+        {
+          "label": "Independent people",
+          "value": "effective",
+          "needs": "a number `effective`",
+          "expected": 12124.4262,
+          "tolerance": 25,
+          "slips": [
+            {
+              "value": 35156.915,
+              "feedback": "You have multiplied by the design effect. Divide by it."
+            },
+            {
+              "value": 1466.3709,
+              "feedback": "You have divided the number of places. Divide the number of people."
+            }
+          ]
+        },
+        {
+          "label": "Ratio of the standard errors",
+          "value": "ratio",
+          "needs": "a number `ratio`",
+          "expected": 1.3299565,
+          "tolerance": 0.004,
+          "slips": [
+            {
+              "value": 1.7687842,
+              "feedback": "This is the ratio of the variances. Take the square root."
+            },
+            {
+              "value": 0.7519043,
+              "feedback": "This is the ordinary model divided by the multilevel one. Turn it round."
+            },
+            {
+              "value": 1.2626717,
+              "feedback": "This is the ratio for distress. Use inactive."
+            }
+          ]
+        }
+      ],
+      "explanation": "For a comparison of places, the 20,646 people are worth about 12,100. The standard error of village is 1.33 times as large in the multilevel model, close to the square root of the design effect (1.30). The small rest comes from the places, which do not all have the same number of people. With only 8 people per place, the design is efficient. With 100 people in each of 206 places, the same correlation would leave fewer than 2,000.",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "chunk": "regions",
+      "title": "Fixed levels for regions",
+      "goal": "G4",
+      "hints": [
+        "Which part of the formula of the model multilevel has to grow?",
+        "The new model is the old one with + factor(region) in the first formula. The fall is 100 times (1 minus after divided by before). The last line is the same as in the guided part, with the new model.",
+        "lme() needs the same random part and the same data as before. For the interval, take the row \"village\" of the fixed effects from intervals()."
+      ],
+      "checks": [
+        {
+          "label": "Fall of the variance in per cent",
+          "value": "fall",
+          "needs": "a number `fall` in per cent",
+          "expected": 40.5979065,
+          "tolerance": 0.1,
+          "slips": [
+            {
+              "value": 0.405979,
+              "feedback": "This is a share. Multiply it by 100."
+            },
+            {
+              "value": 59.4020935,
+              "feedback": "This is what is left. The fall is the rest up to 100."
+            },
+            {
+              "value": 68.3442354,
+              "feedback": "This divides by the variance afterwards. Divide by the one before."
+            },
+            {
+              "value": 22.927246,
+              "feedback": "This compares standard deviations. Use the variances."
+            }
+          ]
+        },
+        {
+          "label": "Coefficient of village",
+          "value": "village_r[[\"est.\"]]",
+          "needs": "a row `village_r` of intervals()",
+          "expected": -0.0112034,
+          "tolerance": 0.0005,
+          "slips": [
+            {
+              "value": -0.1799172,
+              "feedback": "This is the model without regions."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit",
+          "value": "village_r[[\"upper\"]]",
+          "needs": "a row `village_r` of intervals()",
+          "expected": 0.0931436,
+          "tolerance": 0.001,
+          "slips": [
+            {
+              "value": -0.0716868,
+              "feedback": "This is the model without regions."
+            },
+            {
+              "value": -0.1155503,
+              "feedback": "This is the lower limit."
+            }
+          ]
+        }
+      ],
+      "explanation": "About 41 per cent of the variance between neighbourhoods lies between the regions. And something else happens: the link with villages disappears. It was −0.18 points and is now −0.01, with an interval from −0.12 to 0.09. Regions with many small municipalities, such as Extremadura and Galicia, report little distress in general. Within a region, people in villages report about as much as others. The random levels alone had not warned us, because they treat the differences between places as unrelated to village. Fixed levels for the regions take out everything that is the same within a region, measured or not.",
+      "claims": [
+        "C8"
+      ]
+    }
+  ]
+}

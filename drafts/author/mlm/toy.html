@@ -1,0 +1,226 @@
+<!--@ style -->
+.seen { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.8; }
+.seen.a { stroke: var(--accent, #b4540a); stroke-width: 2.6; }
+.guess { fill: var(--ink-soft); }
+.guess.a { fill: var(--accent, #b4540a); }
+.guess.b { fill: var(--mark); }
+.seen.b { stroke: var(--mark); stroke-width: 2.6; }
+.pull { stroke: var(--ink-soft); stroke-width: 1.4; fill: none; }
+.pull.a { stroke: var(--accent, #b4540a); stroke-width: 2; }
+.pull.b { stroke: var(--mark); stroke-width: 2; }
+.chance { fill: none; stroke: var(--ink-soft); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.towns { fill: none; stroke: var(--accent, #b4540a); stroke-width: 2.6; }
+.persons { fill: none; stroke: var(--mark); stroke-width: 2.2; }
+.names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names span { display: inline-flex; align-items: center; }
+.names svg { width: 1.6rem; height: 0.8rem; margin: 0 0.35rem 0 0; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>Averages of eight towns</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="seen" cx="8" cy="4.5" r="3.4"/></svg>observed</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="guess" cx="8" cy="4.5" r="3.6"/></svg>model</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="chance" d="M0 1C6 3 10 4 16 4"/></svg>range of chance</span>
+    </p>
+    <svg id="funnel" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+  <div>
+    <h3>How towns and people differ</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="towns" d="M2 9C6 9 6 1 8 1S10 9 14 9"/></svg>true levels of towns</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="persons" d="M0 9C5 9 5 3 8 3S11 9 16 9"/></svg>people within a town</span>
+    </p>
+    <svg id="curves" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+</div>
+<div id="numbers"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // Towns whose residents score 50 points for wellbeing on average. Within each town, people differ
+  // with a standard deviation of 20 points.
+  // people, mean: how many people of town A were asked, and their observed average.
+  // between: standard deviation of the true levels of the towns, in points.
+  defaults: { people: 8, mean: 74, between: 8 },
+  overall: 50,
+  within: 20,
+  // Town B, and five more towns for the figure: [people asked, observed average]
+  townB: [150, 62],
+  others: [[5, 31], [12, 60], [20, 39], [40, 55], [80, 45], [300, 48]],
+
+  // Weight of the observed average of n people
+  weight(n, between) {
+    const differences = between ** 2;
+    return differences / (differences + this.within ** 2 / n);
+  },
+  estimate([n, mean], between) {
+    return this.overall + this.weight(n, between) * (mean - this.overall);
+  },
+
+  compute({ people, mean, between }) {
+    const icc = between ** 2 / (between ** 2 + this.within ** 2);
+    return {
+      icc: 100 * icc,
+      weight: 100 * this.weight(people, between),
+      townA: this.estimate([people, mean], between),
+      townB: this.estimate(this.townB, between),
+      // A study with 25 people from each of 40 towns: 1,000 divided by the design effect
+      worth: 1000 / (1 + 24 * icc),
+    };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "A survey asks people in eight invented towns about their wellbeing, from 0 to 100 points. Each ring is the observed average of a town, and the filled dot shows what a multilevel model makes of it. Towns with few people stand on the left. If all towns were alike, 95 of 100 rings would lie between the dashed lines.",
+    "Town A is small and has the highest observed average. Town B is large. You can drag the ring of town A: up and down for its average, left and right for the number of people. The two curves show how much the true levels of the towns differ, and how much the people within a town.",
+  ],
+};
+
+const START = { people: 8, mean: 74, between: 8 };
+
+const EXPERIMENTS = [
+  {
+    title: "Ask more people",
+    text: "In town A, 8 people have an average of 74 points. The model puts the town at 63.5. Now the survey asks 32 people there, four times as many, and their average is 74 again.",
+    question: "Where does the model put town A now?",
+    options: ["It stays at 63.5", "Near 70, about two thirds of the way that was left", "At 74, because 32 people are enough"],
+    correct: 1,
+    button: "Ask 32 people",
+    hide: ["weight", "townA"],
+    before: { now: { ...START }, labels: ["8 people"] },
+    after: { now: { ...START, people: 32 }, other: { ...START }, labels: ["32", "8 people"] },
+    explanation: [
+      "The estimate moves to 70.1. The observed average now counts with 84 per cent in place of 56, because the average of 32 people wavers less.",
+      "The same 74 points mean something else, depending on how many people stand behind them. Only with very many people does the model take an observed average as it is.",
+    ],
+  },
+  {
+    title: "Towns that are more alike",
+    text: "Back to 8 people. In a second country, the survey finds exactly the same averages in all eight towns. But the towns of this country are known to differ less: the standard deviation of their true levels is 4 points in place of 8.",
+    question: "Town A (observed 74) stood just ahead of town B (observed 62) in the model. Which town stands first now?",
+    options: ["Town A, as before", "Town B", "Both stand at the same place"],
+    correct: 1,
+    button: "Go to the second country",
+    hide: ["icc", "weight", "townA", "townB"],
+    before: { now: { ...START }, labels: ["8 points"] },
+    after: { now: { ...START, between: 4 }, other: { ...START }, labels: ["4 points", "8"] },
+    explanation: [
+      "Town B stands first, with 60.3 against 55.8. No average and no number of people has changed. If towns differ little in general, an extreme average of 8 people is mostly chance, and the pull towards 50 becomes stronger. Town B with its 150 people hardly moves.",
+      "So the estimate for a town also depends on all the others. They teach the model how much towns can differ.",
+    ],
+  },
+  {
+    title: "A small number",
+    text: "A study compares towns with and without a cycling programme. It asks 25 people in each of 40 towns, 1,000 in total. If the towns did not differ at all otherwise, these would count as 1,000 independent people. Now let the true levels differ a little, with a standard deviation of 4 points. The intraclass correlation is then 4 per cent.",
+    question: "How many independent people are the 1,000 people worth for this comparison?",
+    options: ["About 960", "About 750", "About 520"],
+    correct: 2,
+    button: "Let the towns differ a little",
+    hide: ["icc", "worth"],
+    before: { now: { ...START, between: 0 }, labels: ["No difference"] },
+    after: { now: { ...START, between: 4 }, other: { ...START, between: 0 }, labels: ["4 points", "None"] },
+    explanation: [
+      "Only 520. The programme belongs to the town, and the 25 people of a town share its level. Each of the 24 others takes away a little: 1 + 24 × 0.04 is nearly 2, so the study is worth about half.",
+      "An intraclass correlation of 4 per cent looks like nothing. For the comparison of towns, it costs half of the sample.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Give town A an observed average of at least 70 points and a model estimate below 51.",
+    solved: (state, values) => state.mean >= 70 && values.townA < 51,
+    hint: "When would you call an average of 70 points pure chance?",
+    comment: "If towns hardly differ, or if hardly anybody was asked, an unusual average is treated as chance, however unusual it looks.",
+    example: { people: 8, mean: 74, between: 1 },
+  },
+  {
+    text: "Let town A stand ahead of town B in the model, although its observed average is lower than 62.",
+    solved: (state, values) => state.mean < 62 && values.townA > values.townB,
+    hint: "Town A needs a better reason to be believed than town B has. The towns should not differ much.",
+    comment: "Many people can outweigh a slightly higher average. The ranking of the model is no copy of the ranking of the averages.",
+    example: { people: 400, mean: 61, between: 2 },
+  },
+  {
+    text: "Make the 1,000 people of the study in the third experiment worth fewer than 100.",
+    solved: (state, values) => values.worth < 100,
+    hint: "What must be true for the people of a town if a second one tells you nearly nothing new?",
+    comment: "If the people of a town are much alike, further people from the same towns add little. More towns would help.",
+    example: { people: 8, mean: 74, between: 17 },
+  },
+];
+
+const inWords = (state) => `${fixed(0)(state.people)} people with an average of ${fixed(0)(state.mean)} points in town A, and a standard deviation of ${fixed(0)(state.between)} ${state.between === 1 ? "point" : "points"} between the towns`;
+
+const ROWS = [
+  ["townA", "Town A", "Estimate of the model, points", fixed(1)],
+  ["townB", "Town B", "Estimate of the model, points", fixed(1)],
+  ["weight", "Weight", "How much the average of A counts", fixed(0, "%")],
+  ["icc", "Between", "Intraclass correlation", fixed(1, "%")],
+  ["worth", "Worth", "1,000 people from 40 towns, for a comparison of towns", fixed(0)],
+];
+const LIVE = ["townA", "townB", "icc"];
+
+function buildControls() {
+  fields("numbers", [
+    { key: "people", label: "People asked in town A", min: 2, max: 400, step: 1, slider: true },
+    { key: "mean", label: "Observed average of town A", min: 20, max: 80, step: 1, unit: " points", slider: true },
+    { key: "between", label: "Standard deviation between towns", min: 0, max: 20, step: 1, unit: " points", slider: true },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+function drawFigure(view) {
+  const state = view.now;
+  const hidden = secret("townA");
+  const { overall, within, townB, others } = toyModel;
+
+  // Rings and dots: number of people on a logarithmic axis, averages upwards
+  const place = Math.log10;
+  const ticks = [2, 5, 10, 20, 50, 100, 200, 400];
+  const funnel = chart("funnel", { height: 340, x: [place(1.7), place(480)], y: [10, 90], xTicks: ticks.map(place), yTicks: [10, 30, 50, 70, 90], xText: (v) => `${Math.round(10 ** v)}`, yText: fixed(0), xTitle: "People asked", yTitle: "Wellbeing, points" });
+  for (const side of [-1, 1]) {
+    const limit = [];
+    for (let v = place(1.7); v <= place(480) + 1e-9; v += 0.03) {
+      const y = overall + (side * 1.96 * within) / Math.sqrt(10 ** v);
+      if (y >= 10 && y <= 90) limit.push([v, y]);
+    }
+    funnel.line(limit, "chance");
+  }
+  const draw = (town, kind, name) => {
+    const [n, mean] = town;
+    const guess = toyModel.estimate(town, state.between);
+    if (!hidden) {
+      funnel.line([[place(n), mean], [place(n), guess]], `pull ${kind}`);
+      funnel.dot(place(n), guess, `guess ${kind}`, kind ? 6 : 4.5);
+    }
+    funnel.dot(place(n), mean, `seen ${kind}`, kind ? 6 : 4.5);
+    if (name) funnel.text(place(n), mean, name, { dx: kind === "a" && n > 200 ? -13 : 13, dy: -6, anchor: kind === "a" && n > 200 ? "end" : "start" });
+  };
+  others.forEach((town) => draw(town, "", ""));
+  draw(townB, "b", "B");
+  draw([state.people, state.mean], "a", "A");
+  funnel.grip(place(state.people), state.mean, (x, y) => change({ people: within10(10 ** x), mean: Math.round(Math.min(80, Math.max(20, y))) }));
+  funnel.show(`Town A: ${state.people} people, observed average ${state.mean}${hidden ? "" : `, model ${fixed(1)(toyModel.estimate([state.people, state.mean], state.between))}`}. Town B: 150 people, observed average 62${hidden ? "" : `, model ${fixed(1)(toyModel.estimate(townB, state.between))}`}. The average of all towns is 50.`);
+
+  // Curves: both distributions with the same area, the one of the towns cut at the top
+  const curves = chart("curves", { height: 340, x: [0, 100], y: [0, 0.1], xTicks: [0, 20, 40, 60, 80, 100], yTicks: [], xText: fixed(0), xTitle: "Wellbeing, points" });
+  const bell = (sd) => {
+    const points = [];
+    for (let v = 0; v <= 100; v += 0.5) points.push([v, Math.min(0.1, Math.exp(-((v - overall) ** 2) / (2 * sd ** 2)) / (sd * Math.sqrt(2 * Math.PI)))]);
+    return points;
+  };
+  curves.line(bell(within), "persons");
+  if (state.between > 0) curves.line(bell(state.between), "towns");
+  else curves.line([[overall, 0], [overall, 0.1]], "towns");
+  curves.show(`People within a town differ with a standard deviation of 20 points, the true levels of the towns with ${state.between} points.`);
+  showFields(state);
+}
+
+/* Whole numbers of people from 2 to 400 */
+const within10 = (value) => Math.round(Math.min(400, Math.max(2, value)));

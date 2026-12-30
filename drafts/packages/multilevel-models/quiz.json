@@ -1,0 +1,616 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "In a study of 60 clinics, the intraclass correlation of blood sugar is 0.25. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A quarter of the patients have a value that depends on the clinic.",
+          "correct": false,
+          "feedback": "The share refers to the variation, not to people."
+        },
+        {
+          "id": "b",
+          "text": "Two patients of the same clinic have values that correlate with 0.25.",
+          "correct": true,
+          "feedback": "Yes. The share between groups is also the expected correlation of two members."
+        },
+        {
+          "id": "c",
+          "text": "The best clinic has values that are 25 per cent better than the worst one.",
+          "correct": false,
+          "feedback": "The number says nothing about the distance between two clinics."
+        },
+        {
+          "id": "d",
+          "text": "A quarter of the clinics differ from the average of all clinics.",
+          "correct": false,
+          "feedback": "Nearly every clinic differs a little. The number compares two variances."
+        }
+      ],
+      "hints": [
+        "Which two people does the second meaning of the share compare?"
+      ],
+      "explanation": "The variance between clinics is a quarter of the whole variance. This is also the correlation of two patients from one clinic.",
+      "review": "explainer#variation",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "The averages of the schools in a city vary with a standard deviation of 3 points around their overall mean, apart from chance. Within the schools, the pupils vary with a standard deviation of 9 points. What is the intraclass correlation in per cent?",
+      "answer": 10,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "unit": "per cent",
+      "slips": [
+        {
+          "value": 25,
+          "feedback": "These are standard deviations. Square them first, because only variances add up."
+        },
+        {
+          "value": 33,
+          "feedback": "This divides one standard deviation by the other. Square both, and divide by the sum."
+        },
+        {
+          "value": 11,
+          "feedback": "This is the variance between divided by the variance within. Divide by the sum of both."
+        },
+        {
+          "value": 90,
+          "feedback": "This is the share within schools."
+        }
+      ],
+      "hints": [
+        "The share is made of variances.",
+        "The two variances are 9 and 81."
+      ],
+      "explanation": "3² = 9 and 9² = 81. 9 ÷ (9 + 81) = 0.10, or 10 per cent.",
+      "review": "explainer#variation",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "In a region, the average waiting time is 40 days. The variance between hospitals is 25, the variance within hospitals 225. A hospital with 6 patients in the sample has an average of 60 days. Where does the multilevel model put this hospital?",
+      "answer": 48,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "unit": "days",
+      "slips": [
+        {
+          "value": 42,
+          "feedback": "This uses the intraclass correlation as the weight, as if there were only one patient. Divide the variance within by 6 first."
+        },
+        {
+          "value": 60,
+          "feedback": "This is the observed average. Part of the distance is chance."
+        },
+        {
+          "value": 52,
+          "feedback": "This keeps the share of chance. The other share is kept."
+        },
+        {
+          "value": 8,
+          "feedback": "This is the distance that is kept. Add it to the average of the region."
+        }
+      ],
+      "hints": [
+        "How large is the variance of an average of 6 patients?",
+        "Chance: 225 ÷ 6 = 37.5. The weight is 25 ÷ (25 + 37.5)."
+      ],
+      "explanation": "Weight: 25 ÷ (25 + 37.5) = 0.40. The distance is 20 days, and 0.40 × 20 = 8 days are kept. So the estimate is 48 days.",
+      "review": "explainer#shrinkage",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "A ministry ranks 300 villages by the share of children with asthma. The ten highest and the ten lowest are all tiny. What is the best first explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tiny villages have both the worst and the best air in the country.",
+          "correct": false,
+          "feedback": "This would need a cause that works in two directions at once."
+        },
+        {
+          "id": "b",
+          "text": "Doctors in tiny villages are worse at recognising asthma in children.",
+          "correct": false,
+          "feedback": "This could explain one end of the ranking, and not both."
+        },
+        {
+          "id": "c",
+          "text": "In tiny villages, chance moves the share further, in both directions.",
+          "correct": true,
+          "feedback": "Yes. With few children, one case more or less changes the share a lot."
+        },
+        {
+          "id": "d",
+          "text": "Families with ill children move into tiny villages, and healthy ones leave.",
+          "correct": false,
+          "feedback": "This could explain high shares only."
+        }
+      ],
+      "hints": [
+        "What do both ends of the ranking have in common?"
+      ],
+      "explanation": "The spread of an average grows as the number of people falls. A model would pull these villages towards the middle.",
+      "review": "explainer#shrinkage",
+      "claims": [
+        "C4",
+        "C19"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "The mayor of a small town complains: \"Our 12 patients had the longest waiting time of all. Your model moves us to the middle and hides our problem.\" Explain in three or four sentences why the model does this, and what the estimate says about the town.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains that the average of few people contains much chance, so an extreme value is partly luck, and the model keeps only a part of the distance.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says that the model learns from the other towns how much towns differ.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Says that the estimate is no proof that all is well: with 12 patients, nobody can tell yet, and more data would help.",
+          "points": 2
+        }
+      ],
+      "model_answer": "The average of only 12 patients wavers a lot, so the longest waiting time of all is partly bad luck. The model looks at all towns to learn how much they really differ. It then keeps only the part of the distance that chance cannot explain. This makes the estimates better on average over all towns. For this town, it does not mean that there is no problem. It means that 12 patients are too few to tell, and the next step is to look at more patients.",
+      "hints": [
+        "Say first what chance does to an average of 12, and then what the estimate does not say."
+      ],
+      "explanation": "Shrinkage is a statement about what we know. It gives small places a careful estimate and no certificate of good health.",
+      "review": "explainer#shrinkage",
+      "claims": [
+        "C4",
+        "C19"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "A trial tests a new menu in canteens. It includes 30 canteens with 41 guests each, and the intraclass correlation of the outcome is 0.05. How many independent people are the 1,230 guests worth for the comparison of the canteens?",
+      "answer": 410,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "slips": [
+        {
+          "value": 1230,
+          "feedback": "This would be right if guests of one canteen had nothing in common."
+        },
+        {
+          "value": 30,
+          "feedback": "This would be right if all guests of a canteen gave the same answer."
+        },
+        {
+          "value": 403.279,
+          "feedback": "The design effect uses the number of guests minus 1."
+        },
+        {
+          "value": 3,
+          "feedback": "This is the design effect. Divide the number of guests by it."
+        },
+        {
+          "value": 1168.5,
+          "feedback": "This takes 5 per cent away. The loss grows with the number of guests per canteen."
+        }
+      ],
+      "hints": [
+        "How much does each further guest of the same canteen add to the design effect?",
+        "Design effect: 1 + 40 × 0.05."
+      ],
+      "explanation": "The design effect is 1 + 40 × 0.05 = 3. So 1,230 ÷ 3 = 410 independent people. An intraclass correlation of 5 per cent costs two thirds of the sample here.",
+      "review": "explainer#intervals",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A survey asks 50 people in each of 60 towns. An ordinary regression and a multilevel model contain the income of the person and the unemployment rate of the town. Rich and poor people live in every town. Which standard error changes most between the two models?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The one of the unemployment rate, which becomes larger",
+          "correct": true,
+          "feedback": "Yes. For this rate, there are only 60 different values, and people of one town are partly copies of each other."
+        },
+        {
+          "id": "b",
+          "text": "The one of the income of the person, which becomes larger",
+          "correct": false,
+          "feedback": "People with different incomes are compared within the same towns, so the standard error hardly changes."
+        },
+        {
+          "id": "c",
+          "text": "Both by the same factor, because the sample is the same",
+          "correct": false,
+          "feedback": "What counts is whether a characteristic differs within towns or only between them."
+        },
+        {
+          "id": "d",
+          "text": "Neither of them, because both models have the same coefficients",
+          "correct": false,
+          "feedback": "Similar coefficients can have very different standard errors."
+        }
+      ],
+      "hints": [
+        "For which of the two characteristics do all people of a town have the same value?"
+      ],
+      "explanation": "Characteristics of a place are compared between places. There, the number of places counts more than the number of people.",
+      "review": "explainer#intervals",
+      "claims": [
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "\"We found a clear link between the number of parks and depression (p < 0.001). So the neighbourhood is important for depression.\" The intraclass correlation of the neighbourhoods is 0.4 per cent. What is wrong with the second sentence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because the p value is far below the usual limit.",
+          "correct": false,
+          "feedback": "A p value says how well a link can be told from none, and nothing about its size."
+        },
+        {
+          "id": "b",
+          "text": "The p value must be wrong, because it does not fit to 0.4 per cent.",
+          "correct": false,
+          "feedback": "Both fit well together: a small share makes intervals narrow."
+        },
+        {
+          "id": "c",
+          "text": "Parks are a characteristic of places, and these need no p value in a model.",
+          "correct": false,
+          "feedback": "They can be tested like any other characteristic, in a model with places."
+        },
+        {
+          "id": "d",
+          "text": "Knowing the neighbourhood says next to nothing about who is depressed.",
+          "correct": true,
+          "feedback": "Yes. 99.6 per cent of the variation lies among people of the same neighbourhood."
+        }
+      ],
+      "hints": [
+        "What does the share say that the p value does not?"
+      ],
+      "explanation": "The less places differ, the easier a small link with one of their characteristics becomes significant. Report both numbers.",
+      "review": "explainer#intervals",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "Two studies ask whether people in regions with more doctors are healthier. Study A gives each region a random level. Study B gives each region a fixed level of its own. Each region has one number of doctors. Say which study can answer the question, why the other one cannot, and name one weakness of the first.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that study A can answer it, because random levels leave room for a characteristic of the region.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Explains that in study B the fixed levels already contain everything that is the same for all people of a region, so the number of doctors cannot be separated from them.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Names the weakness: unmeasured differences between regions that go along with the number of doctors, such as wealth, can distort the result.",
+          "points": 1
+        }
+      ],
+      "model_answer": "Study A can answer it. The random levels describe how much regions differ, and the number of doctors can stand beside them as a characteristic of the region. In study B, each region has a level of its own. This level already contains everything that all people of the region share, also the number of doctors. The two cannot be told apart. Study A has a price: it treats the levels as unrelated to the number of doctors. If rich regions have more doctors and healthier people for other reasons, the result mixes both.",
+      "hints": [
+        "Does the number of doctors differ among people of the same region?"
+      ],
+      "explanation": "The question decides about the kind of levels. For characteristics of places, random levels are needed, and unmeasured differences between places stay a worry.",
+      "review": "explainer#choose",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "You add the age of the people to a model for the use of hospitals in 80 districts. The variance between districts falls from 12 to 7, the variance within districts hardly changes. What does this say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Age plays a role only for whole districts, and not for the single people who live in them.",
+          "correct": false,
+          "feedback": "Age can also go along with the use of hospitals within districts. This would show in its coefficient."
+        },
+        {
+          "id": "b",
+          "text": "A large part of the differences between districts goes along with their age structure.",
+          "correct": true,
+          "feedback": "Yes. Districts with many old people use hospitals more."
+        },
+        {
+          "id": "c",
+          "text": "The districts have become more alike since the first model was fitted.",
+          "correct": false,
+          "feedback": "The data are the same. Only the model has changed."
+        },
+        {
+          "id": "d",
+          "text": "The model with age is wrong, because a variance cannot become smaller.",
+          "correct": false,
+          "feedback": "It describes what is left, and this can become smaller."
+        }
+      ],
+      "hints": [
+        "What do the variances describe once a characteristic is in the model?"
+      ],
+      "explanation": "With characteristics in the model, the variance between places is what they leave open. Here, 5 of 12 go along with age.",
+      "review": "explainer#model",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A team has data on 8,000 people in four countries and wants to compare blood pressure between education groups. What do you suggest for the countries?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave them out, because four groups cannot bias anything",
+          "correct": false,
+          "feedback": "Four countries can differ a lot. If education differs between them as well, this distorts the comparison."
+        },
+        {
+          "id": "b",
+          "text": "A random level, because the people are grouped in countries here",
+          "correct": false,
+          "feedback": "From four levels, nobody can estimate how much countries differ in general."
+        },
+        {
+          "id": "c",
+          "text": "A separate study for each country, with no common result",
+          "correct": false,
+          "feedback": "This is possible, and it gives away the common comparison."
+        },
+        {
+          "id": "d",
+          "text": "A fixed level for each country, because there are only four",
+          "correct": true,
+          "feedback": "Yes. Education varies within each country, so the fixed levels do no harm to the question."
+        }
+      ],
+      "hints": [
+        "Would you estimate a standard deviation from four numbers?"
+      ],
+      "explanation": "Random levels need enough groups. With few of them, and a characteristic that varies within groups, fixed levels are the simple choice.",
+      "review": "explainer#choose",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "The variance of cholesterol between families is 0.3, the variance within families 0.9. What is the intraclass correlation in per cent?",
+      "answer": 25,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "unit": "per cent",
+      "slips": [
+        {
+          "value": 33,
+          "feedback": "This divides by the variance within. Divide by the sum."
+        },
+        {
+          "value": 75,
+          "feedback": "This is the share within families."
+        }
+      ],
+      "hints": [
+        "What is the whole variance?"
+      ],
+      "explanation": "0.3 ÷ (0.3 + 0.9) = 0.25.",
+      "review": "explainer#variation",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Two clinics have the same observed average, far above the overall one. Clinic A has 5 patients, clinic B 200. Where does the model put them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both at the same place, because the averages are equal",
+          "correct": false,
+          "feedback": "The number of patients decides how much an average counts."
+        },
+        {
+          "id": "b",
+          "text": "A closer to the overall average than B",
+          "correct": true,
+          "feedback": "Yes. The average of 5 patients contains more chance."
+        },
+        {
+          "id": "c",
+          "text": "B closer to the overall average than A",
+          "correct": false,
+          "feedback": "It is the other way round. Many patients protect against the pull."
+        },
+        {
+          "id": "d",
+          "text": "Both at the overall average, because models remove outliers",
+          "correct": false,
+          "feedback": "The model keeps a part of every distance. For B it is nearly all."
+        }
+      ],
+      "hints": [
+        "Which average contains more chance?"
+      ],
+      "explanation": "The fewer people stand behind an average, the stronger the pull.",
+      "review": "explainer#shrinkage",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "You can ask 1,000 people in a study that compares villages. Which plan tells you most about a characteristic of the villages?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 villages with 100 people each",
+          "correct": false,
+          "feedback": "Few villages with many people hold the least information about villages."
+        },
+        {
+          "id": "b",
+          "text": "20 villages with 50 people each",
+          "correct": false,
+          "feedback": "Better than ten, but there is a plan with more villages."
+        },
+        {
+          "id": "c",
+          "text": "100 villages with 10 people each",
+          "correct": true,
+          "feedback": "Yes. The more villages, the fewer people are partly copies of each other."
+        },
+        {
+          "id": "d",
+          "text": "All plans are equal, because 1,000 people are asked",
+          "correct": false,
+          "feedback": "This would only be true if people of one village had nothing in common."
+        }
+      ],
+      "hints": [
+        "What does the design effect do if the number of people per village grows?"
+      ],
+      "explanation": "For a characteristic of places, more places help more than more people per place.",
+      "review": "explainer#intervals",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "Say in two sentences what a random intercept is.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that each group has a level of its own, above or below what the characteristics in the model predict.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says that these levels are seen as draws from a distribution whose variance the model estimates.",
+          "points": 1
+        }
+      ],
+      "model_answer": "Each group has a level of its own, which lies above or below what the characteristics in the model predict. The model sees these levels as draws from a normal distribution around zero and estimates how much they vary.",
+      "hints": [
+        "What does the part u in the formula stand for?"
+      ],
+      "explanation": "One variance describes all levels together. This is what links the groups with each other and leads to shrinkage.",
+      "review": "explainer#model",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Which finding speaks most for a ranking of regions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The regions differ by up to 30 per cent in one year.",
+          "correct": false,
+          "feedback": "Large observed differences can come from chance, above all with few people."
+        },
+        {
+          "id": "b",
+          "text": "The ranking looks nearly the same in the next year.",
+          "correct": true,
+          "feedback": "Yes. Chance does not repeat itself."
+        },
+        {
+          "id": "c",
+          "text": "Every region has at least one very healthy district.",
+          "correct": false,
+          "feedback": "This says nothing about the differences between regions."
+        },
+        {
+          "id": "d",
+          "text": "The regions at the top are the ones that were expected.",
+          "correct": false,
+          "feedback": "Expectations are no test. They may come from last year's ranking."
+        }
+      ],
+      "hints": [
+        "Which finding could chance not produce easily?"
+      ],
+      "explanation": "A second year is the simplest test of a ranking.",
+      "review": "case#lessons",
+      "claims": [
+        "C12"
+      ]
+    }
+  ]
+}

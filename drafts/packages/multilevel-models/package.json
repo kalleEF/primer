@@ -1,0 +1,111 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "multilevel-models",
+  "version": "1.0.0",
+  "title": "Multilevel models",
+  "subtitle": "How much places differ, why small ones should not be trusted in a ranking, and what neighbours do to an interval",
+  "field": "Statistics",
+  "language": "en-GB",
+  "created": "2026-12-30",
+  "learner": {
+    "note": "Knows ordinary regression and has read results of multilevel models, and wants to understand variances, shrunken averages and the choice between random and fixed levels."
+  },
+  "minutes": {
+    "explainer": 26,
+    "toy": 16,
+    "case": 12,
+    "quiz": 26,
+    "practice": 50
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Split the variation of an outcome into a part between and a part within groups, and read the intraclass correlation."
+    },
+    {
+      "id": "G2",
+      "text": "Calculate a shrunken average and explain why it is the better guess for a small group."
+    },
+    {
+      "id": "G3",
+      "text": "Say how much information grouped data hold for a comparison of groups, and which intervals become too narrow without the groups."
+    },
+    {
+      "id": "G4",
+      "text": "Fit and read a model with a random intercept and characteristics of people and groups, and say when fixed levels are the better choice."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Variance and standard deviation",
+      "explanation": "The standard deviation is the typical distance of values from their mean. The variance is its square. Variances of independent parts add up, standard deviations do not."
+    },
+    {
+      "term": "Regression coefficient",
+      "explanation": "How much the outcome changes on average if a variable is one unit higher and the other variables in the model stay the same."
+    },
+    {
+      "term": "Standard error",
+      "explanation": "How far an estimate typically lies from the true value because only a sample was asked. An average of n independent people has the standard error: standard deviation divided by the square root of n."
+    },
+    {
+      "term": "95 per cent interval",
+      "explanation": "A range that shows how much an estimate from a sample can differ by chance. For large samples, it reaches about two standard errors to each side."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Variation between and within groups, and the intraclass correlation",
+      "Shrunken averages and rankings",
+      "Design effect and standard errors",
+      "The random intercept with characteristics of both levels, and the choice between random and fixed levels"
+    ],
+    "excludes": [
+      {
+        "topic": "Random slopes in practice",
+        "reason": "They let a coefficient differ between groups. The text names them. Fitting and checking them needs a primer of its own."
+      },
+      {
+        "topic": "Logistic multilevel models in detail",
+        "reason": "The ideas are the same, and the scale of the variance is another one. The last section says what changes."
+      },
+      {
+        "topic": "Weights of surveys in multilevel models",
+        "reason": "Each level needs weights of its own. This is a special topic of survey statistics."
+      },
+      {
+        "topic": "What a place does to health",
+        "reason": "A share of variation is no effect. The section on place and health asks this question."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Intersectional inequality (MAIHDA)",
+      "why": "Uses the same model with combinations of social groups in the place of neighbourhoods.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Context or composition?",
+      "why": "Asks what differences between places can say about the places themselves.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Fixed effects regression",
+      "why": "Gives each group a level of its own and removes all stable differences between groups.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Hierarchical related regression",
+      "why": "Joins data on people with data on areas in one multilevel model.",
+      "relation": "next_step"
+    }
+  ],
+  "open_points": [
+    "The two teaching sources of the University of Bristol and the open textbook were read through a tool that returns paraphrases. The formula and the numbers of the example were asked for one by one. The Bristol pages name neither authors nor a date.",
+    "The survey counts people of a census section as neighbours. Part of their similarity may come from interviewers, which the public files do not name.",
+    "The practice uses linear models for a skewed score and for a yes/no outcome. Variances and coefficients are easy to read this way. Statements on single neighbourhoods would need a model that fits the outcome better.",
+    "The article on schools translates a kappa of 0.06 into a share of 5 per cent of schools. The primer explains why this is no share. The authors were not asked."
+  ]
+}

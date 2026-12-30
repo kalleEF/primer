@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "file": "data/adults.csv",
+      "title": "Spanish health survey 2017, adults aged 25 or older with their neighbourhood, mental distress and exercise",
+      "source": "S7",
+      "licence": "Reuse allowed if source and date are named and nothing is distorted (legal notice of the Ministry of Health, Spain). Source: INE, Ministerio de Sanidad, ENSE 2017, from the R package enseResp (changed 3 June 2026), copied 29 December 2026, a selection. The ministry does not support this use.",
+      "retrieved": "2026-12-29",
+      "rows": 20646,
+      "preparation": "Taken from the public files of the ENSE 2017 in the R package enseResp. Rows: adults aged 25 or older who answered for themselves (21,444 minus 662 with a proxy) and gave all twelve answers of the GHQ-12 (minus 136). place numbers the census sections from 1 to 2,497 (first five digits of the household number). village is 1 for class 6 of the size of the municipality. distress counts the two unfavourable answers of each of the twelve questions. education: low = up to lower secondary, medium = upper secondary, high = higher vocational or university. inactive is 1 for the answer that leisure time holds no exercise. half splits the people of each neighbourhood at random into two halves of the same size, or with one person of difference.",
+      "variables": [
+        {
+          "name": "region",
+          "description": "Autonomous community or city, 19 in all"
+        },
+        {
+          "name": "place",
+          "description": "Number of the neighbourhood (census section)"
+        },
+        {
+          "name": "village",
+          "description": "1 if the municipality has less than 10,000 inhabitants, 0 if not"
+        },
+        {
+          "name": "sex",
+          "description": "female or male"
+        },
+        {
+          "name": "age",
+          "description": "Age in years"
+        },
+        {
+          "name": "education",
+          "description": "low, medium or high"
+        },
+        {
+          "name": "distress",
+          "description": "Complaints in the General Health Questionnaire with 12 questions, 0 to 12"
+        },
+        {
+          "name": "inactive",
+          "description": "1 if the person does no exercise in leisure time, 0 if not"
+        },
+        {
+          "name": "half",
+          "description": "Random half of the neighbourhood, 1 or 2"
+        }
+      ]
+    }
+  ]
+}
