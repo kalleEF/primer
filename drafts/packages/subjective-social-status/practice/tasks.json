@@ -1,0 +1,266 @@
+{
+  "packages": [
+    "data.table",
+    "survey"
+  ],
+  "tasks": [
+    {
+      "chunk": "top-rung",
+      "title": "Without the highest rung",
+      "goal": "G2",
+      "hints": [
+        "Which condition keeps everybody who does not stand on rung 10?",
+        "The first blank is a condition on rung. The other two are the same names as in the guided part: the rung alone, and the rung together with the three objective measures.",
+        "Use a comparison with 10 for the first blank. For the last one, c() joins \"rung_z\" and the object objective."
+      ],
+      "checks": [
+        {
+          "label": "Rung alone, without rung 10",
+          "value": "alone_2[[\"estimate\"]]",
+          "needs": "`alone_2` as a result of gradient()",
+          "expected": -10.7234177,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -8.0228951,
+              "feedback": "This is the gradient among everybody. Leave out the people on rung 10."
+            },
+            {
+              "value": -9.4694998,
+              "feedback": "You have standardised again. Keep rung_z of the guided part, so that the unit stays the same."
+            },
+            {
+              "value": -7.3159696,
+              "feedback": "This leaves out rung 1. The odd end is rung 10."
+            }
+          ]
+        },
+        {
+          "label": "Beside the measures, without rung 10",
+          "value": "beside_2[[\"estimate\"]]",
+          "needs": "`beside_2` as a result of gradient()",
+          "expected": -6.2326513,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -4.6088653,
+              "feedback": "This is the remainder among everybody. Leave out the people on rung 10."
+            },
+            {
+              "value": -5.5038508,
+              "feedback": "You have standardised again. Keep the columns of the guided part."
+            },
+            {
+              "value": -4.0948015,
+              "feedback": "This leaves out rung 1. The odd end is rung 10."
+            },
+            {
+              "value": -10.7234177,
+              "feedback": "The three objective measures are missing in the model."
+            }
+          ]
+        }
+      ],
+      "explanation": "Without rung 10, the gradient is 10.7 points per standard deviation in place of 8.0, and 6.2 points are left beside the objective measures in place of 4.6. The people at the odd end had made both gradients flatter. Which number belongs into a report? The one with everybody, because the rule was not planned and some people on rung 10 really stand there. The other one belongs beside it, together with the reason. The share that is left hardly changes (57 and 58 per cent).",
+      "claims": [
+        "C10",
+        "C12"
+      ]
+    },
+    {
+      "chunk": "mood",
+      "title": "Add mood",
+      "goal": "G4",
+      "hints": [
+        "Which columns does the model without mood contain, and what has to be added?",
+        "gradient() takes a vector of names. The new one has the rung, the three objective measures and mood. Mood is a category, and the model handles it by itself.",
+        "Extend the vector of the line above by one name in quotation marks."
+      ],
+      "checks": [
+        {
+          "label": "Beside measures and mood",
+          "value": "plus_mood[[\"estimate\"]]",
+          "needs": "`plus_mood` as a result of gradient()",
+          "expected": -3.4155928,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -4.6222779,
+              "feedback": "This is the gradient without mood. Add \"mood\" to the names."
+            },
+            {
+              "value": -6.0468987,
+              "feedback": "The three objective measures are missing. Keep them in the model."
+            }
+          ]
+        }
+      ],
+      "explanation": "With mood in the model, 3.4 of 4.6 points are left. So about a quarter of the remainder is shared with mood. Two stories fit: people in a low mood may have marked a lower rung and rated their health more darkly, or a low place may have gone before the low mood and the poor health. The survey asked everything in one interview and cannot tell them apart. And one question on happiness catches mood only roughly, so the true part could be larger.",
+      "claims": [
+        "C19",
+        "C20"
+      ]
+    },
+    {
+      "chunk": "other-outcome",
+      "title": "A diagnosis in place of a rating",
+      "goal": "G3",
+      "hints": [
+        "Which vector of names gives the rung beside the three objective measures?",
+        "All three results use the design asked and the same names. Only the outcome changes: poor, high_pressure and the new column difference.",
+        "Call gradient() three times with c(\"rung_z\", objective). The third call has \"difference\" as its outcome, and its interval is the answer to the question."
+      ],
+      "checks": [
+        {
+          "label": "Rating of health",
+          "value": "rating[[\"estimate\"]]",
+          "needs": "`rating` as a result of gradient()",
+          "expected": -2.9946686,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -6.5362689,
+              "feedback": "The three objective measures are missing in the model."
+            },
+            {
+              "value": -4.6088653,
+              "feedback": "These are all people. Use only those who were asked about high blood pressure."
+            }
+          ]
+        },
+        {
+          "label": "Diagnosis",
+          "value": "diagnosis[[\"estimate\"]]",
+          "needs": "`diagnosis` as a result of gradient()",
+          "expected": -0.5474305,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -1.4173122,
+              "feedback": "The three objective measures are missing in the model."
+            },
+            {
+              "value": -2.9946686,
+              "feedback": "This is the rating. Change the outcome."
+            }
+          ]
+        },
+        {
+          "label": "Rating minus diagnosis",
+          "value": "gap[[\"estimate\"]]",
+          "needs": "`gap` as a result of gradient()",
+          "expected": -2.4472381,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 2.4472381,
+              "feedback": "Diagnosis minus rating. The task asks for rating minus diagnosis."
+            },
+            {
+              "value": -5.1189567,
+              "feedback": "The three objective measures are missing in the model."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the difference",
+          "value": "gap[[3]]",
+          "needs": "`gap` with estimate, lower and upper limit",
+          "expected": 0.9142176,
+          "tolerance": 0.06,
+          "slips": [
+            {
+              "value": -5.8086938,
+              "feedback": "This is the lower limit."
+            },
+            {
+              "value": 2.3200121,
+              "feedback": "This is the upper limit of the diagnosis. The question is about the difference."
+            }
+          ]
+        }
+      ],
+      "explanation": "Beside the objective measures, the rating differs by 3.0 points per standard deviation (0.3 to 5.7) and the diagnosis by 0.5 points (−2.3 to 3.4). It is tempting to say that only the rating goes along with the ladder. But the difference between the two is 2.4 points, and its interval runs from −0.9 to 5.8. A fair sentence would be: \"In this sample, the ladder went along more closely with rated health than with diagnosed high blood pressure. The data are also compatible with no difference.\" The large meta-analysis had enough studies to show one. And a diagnosis has its own weakness: it needs a visit to a doctor.",
+      "claims": [
+        "C15"
+      ]
+    },
+    {
+      "chunk": "twice",
+      "title": "The same people two years later",
+      "goal": "G1",
+      "hints": [
+        "Which function gives a correlation, and how do you count people whose two answers lie far apart?",
+        "cor() takes the two columns. For the share, compare the size of the difference, without its sign, with 3. For the interval, draw rows with repetition and calculate the correlation again each time.",
+        "abs() removes the sign, and the mean of a comparison is a share. replicate(1000, ...) repeats a line, sample(.N, replace = TRUE) draws rows inside the table, and quantile() with 0.025 and 0.975 gives the limits."
+      ],
+      "checks": [
+        {
+          "label": "Correlation of the two answers",
+          "value": "r_ladder",
+          "needs": "a number `r_ladder`",
+          "expected": 0.3864725,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 0.9215613,
+              "feedback": "This is the correlation of the years of schooling."
+            },
+            {
+              "value": 0.3418259,
+              "feedback": "This is the share of people with the same answer in both years."
+            }
+          ]
+        },
+        {
+          "label": "Moved by three rungs or more",
+          "value": "moved",
+          "needs": "a number `moved` in per cent",
+          "expected": 16.4543524,
+          "tolerance": 0.05,
+          "slips": [
+            {
+              "value": 0.1645435,
+              "feedback": "This is a share. Multiply it by 100."
+            },
+            {
+              "value": 0,
+              "feedback": "Nobody moved? Compare the size of the difference with 3."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit of the correlation",
+          "value": "limits[[1]]",
+          "needs": "two numbers in `limits`, the lower one first",
+          "expected": 0.3158,
+          "tolerance": 0.025,
+          "slips": [
+            {
+              "value": 0.4514,
+              "feedback": "This is the upper limit. The lower one comes first."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the correlation",
+          "value": "limits[[2]]",
+          "needs": "two numbers in `limits`, the lower one first",
+          "expected": 0.4514,
+          "tolerance": 0.025,
+          "slips": [
+            {
+              "value": 0.3158,
+              "feedback": "This is the lower limit. The upper one comes second."
+            }
+          ]
+        }
+      ],
+      "explanation": "The two answers correlate with 0.39 (about 0.32 to 0.45), and Lewis Anderson (2025) found the same value for these people. Only a third of them chose the same rung again, and one in six moved by three rungs or more. Years of schooling reach 0.92. A part of the change may be real, because the pandemic began in between, and the interviews had moved from the living room to the web. But hardly any life moves that far in two years. For the results above, this means: a single answer is a blurred picture of the place that people give themselves, so the true gradient along the ladder is probably steeper than ours.",
+      "claims": [
+        "C11",
+        "C35"
+      ]
+    }
+  ]
+}

@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-30",
-      "content": "3b6299b90297cc10a3221a224a6078f128df568a5958b158870f6c7e4dfb928f",
-      "approach": "I read the brief, the diff, the whole practice, the explainer, the quiz without its key, tasks.json, tutor.md, the cheat sheet and place.md. In a scratch folder I ran all 8 worked steps, recalculated the 2 new feedback values of the task on women together with the age distribution behind each, and ran the script for own data in 8 variants, among them a panel without a cluster, one with a wrong name, and a simulated panel of 1,500 people in 100 areas with the person and with the area as cluster. I answered the 2 changed questions from quiz.md before I opened the key (the diff had already marked the changed options), searched all parts for places that the changes should have reached, and decided on the 2 earlier findings.",
-      "verdict": "All changes do what they should. The step on equal ages now says what by and over mean, the two likely wrong entries of the first task get feedback that names the actual slip, and the script for own data stops when a panel comes without a cluster. Both earlier findings are settled. One small thing is left: the new rule for a panel with sampled areas stands in the practice only, while the cheat sheet and the tutor still name the person. This does not stand in the way of the release.",
+      "content": "afab644953c09ad0bd29f09377cb50feca0a7e1d4759aba11477b57cd75fe223",
+      "approach": "I read the diff (three files) and every changed passage in its place, and searched the package for the same terms and numbers. I took the script for own data out of the practice and ran it as delivered, which gives the output of printed.txt, and with 13 other kinds of data: rounds 9 and 10, the names before and after as text, as a factor and as an ordered factor, one point in time, no weights, missing times, a third year without answers, and a simulated panel with persons, with areas, without a cluster and treated as two samples. I compared some of these runs with the version before the change. I recalculated the eight numbers that the new text for the tutor names for the first task, compared it with the feedback in tasks.json, checked the new comment on the sheet, and decided on the one earlier finding.",
+      "verdict": "The changes do what they were made for: rounds 9 and 10 stand in their order, the output names both points in time, and the sheet and the tutor speak of the drawn areas. The numbers that I recalculated are right, and the delivered script gives the printed results. Three minor findings remain. The first one also belongs to the reviewer of the method: if the time is an ordered factor, the new line gives a wrong change without a message. The delivered script cannot run into this, so I would use the current version.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-30",
-      "content": "3b6299b90297cc10a3221a224a6078f128df568a5958b158870f6c7e4dfb928f",
-      "approach": "I read the three changed files in full, with the text around each of the changed passages, and followed the changes into sheet, briefing, explainer and quiz key. I answered the two changed questions before I opened the key, and compared the length of the options in all eight questions with options. I ran all eight steps, the three solutions and the script for own data in a copy. For the blank `over = ____`, I ran seven entries, two of them the expected errors, and tabulated which ages become equal. The script for own data ran in six variants, three of them with a panel that I had simulated (1,200 people in 60 areas, asked twice).",
-      "verdict": "The changes are small, right and useful. The two likely errors in the step on age now get feedback that says exactly which ages still differ, and the one earlier finding is solved. The comment on `by` and `over` explains the two arguments that a user of data.table would confuse, and a panel without a cluster now stops with a plain message. Two places have not followed: the cheat sheet and the briefing know nothing of a panel with drawn areas, and the briefing does not name the two new typical errors. Neither misleads anybody in the package itself, so I approve it.",
+      "content": "afab644953c09ad0bd29f09377cb50feca0a7e1d4759aba11477b57cd75fe223",
+      "approach": "A short look at three changed files with six changed passages. I read each passage in its place and ran the own-data script as delivered and with 13 other settings: one point in time, no weights, rounds 9 and 10 as numbers and as text, before and after as text and as a factor, a time that is left without rows, missing times, a panel with and without a cluster, decimals and dates. I also ran the older version for comparison. I ran the lines of the cheat sheet with the author's test and twice as a panel, recalculated both new values of the briefing with the ages of all four groups, and simulated a panel with drawn areas (two settings, 300 repetitions each). I searched all files for the old values and for the rule on panels, and decided on the two earlier findings. I opened no web page.",
+      "verdict": "The changes are right and solve both earlier findings. The own script now keeps numbered times in their order; the older one took round 10 as the first time and turned the change round without a word. The heading now names the direction, and the briefing explains the two wrong values that the blank in the first task invites. Two small points are new: a sentence of the briefing gives the wrong direction for one of two errors in a panel, and times with names run backwards without a hint how to turn them. Neither stands in the way of approval.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-30",
-      "content": "3b6299b90297cc10a3221a224a6078f128df568a5958b158870f6c7e4dfb928f",
-      "approach": "I read changes.diff and each changed passage in its place in practice.Rmd, tasks.json and quiz.json, with the explainer, sheet.md, tutor.md, solutions.R and second_route.R beside it. In a scratch copy, I ran the complete practice (8 worked steps, the script for own data, 3 solutions, second route, lines of the sheet). The printed output is identical with results/. I calculated the two new wrong values twice, with svystandardize() and by hand from new weights, and ran the script for own data in ten settings, among them a simulated panel of 1,200 people in 60 areas. I answered Q12 and Q16 before I opened the key, decided on F86, and looked for the changed rules in the other texts of the package.",
-      "verdict": "All changes are right, and F86 is solved: a panel without my_cluster now stops with a message in plain words. The two new wrong values are exactly the errors that the template of the first task allows, and both reworded options leave the key as it is. I approve the package. Two small points in the code remain. The script for own data sorts two points in time as text, which can turn the sign of a change round in the learner's own work, so this one deserves a correction before the release. And the new rule for a panel with drawn areas has not reached the cheat sheet.",
+      "content": "afab644953c09ad0bd29f09377cb50feca0a7e1d4759aba11477b57cd75fe223",
+      "approach": "I read the changed lines of the script for own data, the comment on the sheet and both points in the notes for the tutor, each with the text around it. I ran the script for own data as delivered and with 13 other tables: rounds 9 and 10 as numbers and as text, before and after, a factor with an order of my own, dates, TRUE and FALSE, a year that only people outside the comparison have, a year that only occurs with a missing outcome, missing years, three points in time, one point in time with and without weights, and two without weights. I ran all worked steps, the three solutions, second_route.R and the lines of the sheet, and calculated the values for women and for men by hand as well, without the package survey. In 690 simulated panels with 60 areas of 100 people, I compared the standard error of the change with the person and with the area as the cluster, with and without my_panel. I searched all texts for other places on panels, on the order of two points in time, and on the removed values 0.45 and -2.71. The ratings that the changes do not touch stand as the earlier reviewer gave them, with their reasons.",
+      "verdict": "The changes solve both earlier findings, and no number of the package has moved. Rounds 9 and 10 now keep their order, and for names such as before and after, the last heading shows the direction. The two new values in the notes for the tutor are right. The rule for a panel with drawn areas has reached the sheet and the notes, but in a shortened form: the sheet does not say which of the two goes first, and one sentence for the tutor now fits only half of the rule. Both are small, and the practice itself has the complete rule, so I approve.",
       "approved": true
     }
   ],
@@ -57,13 +57,13 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Each line has a comment that says why it is there, the columns are listed before the data are read, and the text after each step repeats the printed numbers (17.6 points, 14.6 to 20.5; 2.11, 1.84 to 2.41; −3.6 to 4.9; 0.99 to 1.42; with the same ages 17.0 and 1.8, −2.6 to 6.2). The step on equal ages now says what by and over stand for, so I can fill the blank of the first task by thinking, and ~low or ~year get an answer that names what is still unequal. The script for own data stops with a plain message if a panel has no cluster. Not a 4, because I have to take on trust that the fourth coefficient is the change: only the tutor says what the other three are, and the web app has no tutor."
+      "reason": "Each line has a comment that says why it is there, the columns are listed before the data are read, and the text after each step repeats the printed numbers (17.6 points, 14.6 to 20.5; 2.11, 1.84 to 2.41; −3.6 to 4.9; 0.99 to 1.42; with the same ages 17.0 and 1.8, −2.6 to 6.2). The step on equal ages says what by and over stand for, so I can fill the blank of the first task by thinking, and ~low or ~year get an answer that names what is still unequal. The script for own data stops with a plain message if a panel has no cluster, keeps numbers such as 9 and 10 in their order, and names both points in time above the change. Not a 4, because I have to take on trust that the fourth coefficient is the change: only the tutor says what the other three are, and the web app has no tutor. And with names such as before and after, the script tells me that the direction is reversed, but not how I turn it round."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "Read as after three months, it gives me the question, both formulas, the way back to the level, the standard error from a published interval, the table of how both measures move, and R lines that ran at once and gave the numbers of the practice. Symbols and columns are explained on the page. Not a 4 for two reasons: \"These formulas need two independent samples\" follows the published interval, where it has no meaning, and stands before the change between two years, where it matters; and the comment on a panel names the person only, while the practice now says that sampled areas come first."
+      "reason": "Read as after three months, it gives me the question, both formulas, the way back to the level, the standard error from a published interval, the table of how both measures move, and R lines that ran at once and gave the numbers of the practice. Symbols and columns are explained on the page. Not a 4 for two reasons: \"These formulas need two independent samples\" follows the published interval, where it has no meaning, and stands before the change between two years, where it matters; and the comment on a panel now names the drawn areas, but its \"or\" does not say that they come first if a panel has both."
     },
     {
       "artifact": "explainer",
@@ -219,13 +219,13 @@
       "artifact": "practice",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Every number in the texts, the alternative text of the plot and the explanations of the tasks agrees with the output that I produced. The method in short repeats the explainer in a few lines and is enough for somebody who starts here. The step on age uses the method of the linked primer, and sheet, tasks and briefing give the same advice. Only the new rule for a panel with drawn areas stands in the practice alone; see the finding on the sheet."
+      "reason": "Every number in the texts, the alternative text of the plot and the explanations of the tasks agrees with the output that I produced. The method in short repeats the explainer in a few lines and is enough for somebody who starts here. The step on age uses the method of the linked primer, and sheet, tasks and briefing give the same advice. The rule for a panel with drawn areas now stands in practice, sheet and briefing. In the own script, numbered times keep their order, and the heading of the change names both times."
     },
     {
       "artifact": "sheet",
       "criterion": "coherence",
       "rating": 3,
-      "reason": "Ten fields, the same symbols as the explainer, the rule for both kinds of decline, the ten cases, the rate with D cases, the standard error from a published interval and the warning on age, which now recommends the same method as the practice. The R lines run and give the values of the practice. The comment on a panel tells what changes if the same people are asked twice, but not yet what holds if the panel has drawn areas; see the finding."
+      "reason": "Ten fields, the same symbols as the explainer, the rule for both kinds of decline, the ten cases, the rate with D cases, the standard error from a published interval and the warning on age, which recommends the same method as the practice. The R lines run and give the values of the practice. The comment on a panel now names the person or the drawn areas, as the practice does; I ran the lines both ways."
     },
     {
       "artifact": "explainer",
@@ -285,7 +285,7 @@
       "artifact": "package",
       "criterion": "transfer",
       "rating": 3,
-      "reason": "The learner gets a model report, the rule to fix measures, groups and side in the protocol, a text for a paper, and a script that I ran as delivered, for one year without weights and for a panel with persons or areas as clusters. A panel without a cluster now stops with a plain message. For rates there is a standard error and a hint to the right model. For groups of different age, practice, sheet and briefing now name one way with a link to its primer."
+      "reason": "The learner gets a model report, the rule to fix measures, groups and side in the protocol, a text for a paper, and a script that I ran as delivered and with 13 other settings, among them one year, no weights and a panel. Rounds 9 and 10 now stand in the right order. For rates there is a standard error and a hint to the right model. For groups of different age, practice, sheet and briefing name one way with a link to its primer. Times with names such as before and after still run backwards: the heading says so, but nothing says how to turn them; see the finding."
     },
     {
       "artifact": "package",
@@ -297,7 +297,7 @@
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 3,
-      "reason": "Ten misunderstandings with a question for nearly each, explanations that differ from the text (runners, prices, equal steps of the logarithm), solutions of all experiments and challenges, the usual error of the case and the names of the objects. All numbers are right. The notes on the first task give the reasons for five wrong values and a question on the older women, but not yet for the two that the new feedback names; see the finding. The limits agree with the practice."
+      "reason": "Ten misunderstandings with a question for nearly each, explanations that differ from the text (runners, prices, equal steps of the logarithm), solutions of all experiments and challenges, the usual error of the case and the names of the objects. All numbers are right. The notes on the first task now explain five wrong values, among them the two that the blank invites (−0.72 and 1.74), and lead to the four groups with a question. The limits agree with the practice. In the note on own data, one sentence is right for one error and wrong for the other; see the finding."
     },
     {
       "artifact": "explainer",
@@ -327,19 +327,19 @@
       "artifact": "practice",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "All worked steps and the three solutions give the ten expected values, also in second_route.R and in my own code. The step on age standardises: 17.0 points and a change of 1.8 (-2.6 to 6.2) for men, 8.6 points in both years and a change of -0.1 (-4.2 to 4.1) for women. For women, I get the same by hand with new weights, and also the two new wrong values, -0.72 and 1.74. The text speaks of a small rise that disappears and of no clear change, which is what the numbers show."
+      "reason": "All worked steps and the three solutions give the ten expected values, and second_route.R gives them as well. With my own code, I get the same difference, ratio and change with their intervals for the men. The step on age standardises: 17.0 points and a change of 1.8 (-2.6 to 6.2) for men, 8.6 points in both years and a change of -0.1 (-4.2 to 4.1) for women. By hand, with new weights, I get the same, and also the two wrong values, -0.72 and 1.74. The text speaks of a small rise that disappears and of no clear change, which is what the numbers show. The changed script for own data gives the same numbers as before for 2012 and 2023, and now +0.66 and 1.19 for the rounds 9 and 10 as well."
     },
     {
       "artifact": "sheet",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "Both standard errors, the formula for the lower rate, the standard error from a published interval, the change between two years and the table of equal declines are right. For the men of the practice, the R lines give 17.56 points, 2.108, 0.66 points and 1.187, equal to the second calculation in sheet_test.R and to mine. The comment for a panel is right."
+      "reason": "Both standard errors, the formula for the lower rate, the standard error from a published interval, the change between two years and the table of equal declines are right. For the men of the practice, the R lines give 17.56 points, 2.108, 0.66 points and 1.187, equal to the second calculation in sheet_test.R and to mine. The advice for a panel, no strata and the person or the drawn areas, is right in simulated panels, and the lines run with both."
     },
     {
       "artifact": "package",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "Goals, prerequisites, follow-ups and open points are right. tutor.md says which numbers take age into account, explains the values 0.95, 0.45 and -2.71, and lists the objects. I calculated these three and the four shares by age (13, 19, 41 and 20 per cent) and found no deviation. The check itself now reacts to -0.72 and 1.74, and this leaves the notes right."
+      "reason": "Goals, prerequisites, follow-ups and open points are right. tutor.md says which numbers take age into account, explains the values 0.95, -0.72 and 1.74, and lists the objects. I calculated these three and the four shares by age (13, 19, 41 and 20 per cent) and found no deviation. The sentence on an interval that is too wide holds for a forgotten my_panel, which is its subject: in simulated panels with the area as the cluster, the standard error is then 2.12 to 2.33 points in place of 1.56 to 1.85. Beside the new clause on areas, its reference has become unclear (finding)."
     },
     {
       "artifact": "explainer",
@@ -416,14 +416,14 @@
     {
       "artifact": "practice",
       "criterion": "code_transparency",
-      "rating": 3,
-      "reason": "Everything runs from top to bottom in an empty session, also the script for own data alone, for one point in time, without weights and with a panel. The comments give reasons, the new one says what by and over stand for, and a panel without my_cluster now stops with a plain message. What is missing for a 4: the script sorts two points in time as text, so the rounds 9 and 10, or 'before' and 'after', change places, and the change gets the opposite sign without a message."
+      "rating": 4,
+      "reason": "Everything runs from top to bottom in an empty session, also the script for own data alone, for one point in time, without weights and with a panel. The gap of the last round is closed: factor() keeps the rounds 9 and 10 in order, droplevels() removes years without people, and the last heading names both points in time, so that the direction is visible for names as well. The comments give the reason and warn that names stand in the order of the alphabet. In 13 other tables, no number came out wrong without a visible sign, and three points in time stop with a plain message."
     },
     {
       "artifact": "sheet",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The lines stop for an outcome coded 1 and 2, for missing values, for one year and for three years. What is missing for a 4: the comment for a panel names the person as the cluster in every case, while the practice now says that drawn areas come first. In sheet_test.R, 132 men without an education still stay in the table, although the comment promises both answers; this changes no result."
+      "reason": "The lines stop for an outcome coded 1 and 2, for missing values, for one year and for three years, and the comment for a panel now names the drawn areas. What is missing for a 4: 'ids = ~person or the drawn areas' does not say that the areas go first if there are any (finding). In sheet_test.R, 132 men without an education still stay in the table, although the comment promises both answers; this changes no result."
     },
     {
       "artifact": "package",
@@ -1307,7 +1307,7 @@
       "severity": "minor",
       "finding": "Cheat sheet, comment above svydesign(): \"The same people in both years (a panel): ids = ~person, without strata\". The practice now has another rule for a panel that has drawn areas first: name the areas, because everybody belongs to the same area both times. The sheet keeps the person for every panel, and tutor.md does the same (\"my_cluster the number of the person\"). Many panels in public health draw areas first, and months later I would only open the sheet, so I would leave the areas out and could get intervals that are a little too narrow. Solution: one comment such as \"# A panel (same people in both years): no strata, ids = ~person if no areas\" (75 characters, so it fits the page), and in tutor.md \"the number of the person, or the area if areas were drawn as well\".",
       "resolution": "The comment on the sheet now names the person or the drawn areas, and the note for the tutor says the same.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F88",
@@ -1317,7 +1317,7 @@
       "severity": "minor",
       "finding": "sheet.md, 'In R', the comment on a panel, and tutor.md, 'Own data'. The practice now has a second rule: if a panel has drawn areas, `my_cluster` names the areas. The sheet still says only `ids = ~person, without strata`, and the briefing 'the number of the person'. Many household panels draw areas first, and months later the learner has the sheet open and not the practice. With the person in place of the area, the interval ignores the areas and is usually too narrow. Solution: in the sheet 'ids = ~person (or the drawn area), without strata', and the same half sentence in the briefing.",
       "resolution": "The comment on the sheet now names the person or the drawn areas, and the note for the tutor says the same.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F89",
@@ -1327,7 +1327,7 @@
       "severity": "minor",
       "finding": "tutor.md, 'R practice', note on women. It still explains 0.45 and −2.71, the values of a model that the template no longer contains, but not −0.72 (`over = ~low`) and 1.74 (`over = ~year`). These are the two errors that the blank invites, and tasks.json now has feedback for them. A learner who does not understand this feedback and asks the tutor meets a briefing without these values. Solution: name both with their reason and a question, for example 'Which of the four groups still have different ages?'",
       "resolution": "The note on women now explains −0.72 and 1.74 with their reasons and the question that you proposed. The two values of the earlier template are gone.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F90",
@@ -1337,7 +1337,7 @@
       "severity": "minor",
       "finding": "'Your own data', the script (this line is older than the change): time = as.character(own[[my_time]]) turns the two points in time into text, and R sorts text by the alphabet. With years, all is well. Survey rounds 9 and 10 change places, and so do 'before' and 'after' or 'pre' and 'post'. I tested the delivered data with the rounds 9 and 10 in place of 2012 and 2023: under 'Change from the first to the second time', the script prints -0.66 points and a ratio of ratios of 0.84, in place of +0.66 and 1.19. The learner would report a gap that becomes smaller although it grows. The only sign is that the results of round 10 stand above those of round 9. Solution: factor(own[[my_time]]) keeps numbers in their order (tested: +0.66 and 1.19), and a last heading with both values, such as 'Change from 2012 to 2023', shows the direction for names as well. A line my_two_times beside my_two_groups would also do it.",
       "resolution": "The script now keeps numbers in their order with factor(), and the last heading names both points in time, so that the direction is visible for names as well.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F91",
@@ -1347,6 +1347,76 @@
       "severity": "minor",
       "finding": "'In R', the comment 'The same people in both years (a panel): ids = ~person, without strata'. The practice now adds the rule for a panel that has drawn areas as well: name the areas, because everybody belongs to the same area both times. The sheet has not received this rule. Whoever has the areas in cluster and follows the comment replaces them by the person, and the interval can become too narrow. In 120 simulated panels with 60 areas of 100 people and a change that differs between the areas, the standard error of the change is 1.53 points with the person and 1.78 with the area, while the estimates themselves vary by 1.79. With 30 people in each area, it makes little difference. Large household panels usually draw areas first, so this is the common case. Solution: 'a panel: without strata, and ids = ~person if no areas were drawn'. The point 'Own data' in tutor.md names the person only as well.",
       "resolution": "The comment on the sheet now names the person or the drawn areas, and the note for the tutor says the same.",
+      "settled": true
+    },
+    {
+      "id": "F92",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Script for own data, new line time = factor(...): if the column of the time is an ordered factor, the numbers under the heading are not the change that it announces, and no message appears. I tested it with the delivered men and an ordered factor 2012 < 2023: under \"Change from 2012 to 2023\" stand 0.47 points and 1.13 in place of 0.66 and 1.19, because R codes ordered times as −0.71 and +0.71. The version before the change gave the right numbers for the same data. A file that is read with fread() has no ordered factors, so the delivered script is right. But part 1 is there to be changed, and a learner who reads an .rds file with ordered waves would take a wrong number into a paper. Solution: factor(..., ordered = FALSE). With it, I get 0.66 and 1.19, and the line has 98 characters.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F93",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Script for own data, comment above the new heading: it says that names such as before and after stand in the order of the alphabet, and leaves me alone with the result. With these names I get the change from after to before, −0.66 points and a ratio of 0.84. For a report I need the other direction, so I have to turn the sign, take the reciprocal of the ratio and swap the limits, which easily goes wrong. The bullets above the script do not mention the order of the times either. Solution: say what to do, for example \"To turn it round, call them 1 before and 2 after\" (tested, it gives 0.66 and 1.19). The new line with droplevels() has no comment, although the function is new to the learner. Half a sentence is enough: a point in time can disappear together with the rows that have missing values.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F94",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Cheat sheet, new comment above svydesign(): \"~person or the drawn areas\" can be read as a free choice. If a panel has both, the areas have to be named, as the practice says, because the intervals otherwise leave out that people in the same area resemble each other. Months later, I would only open the sheet. Solution: give the order, for example \"# A panel (same people twice): no strata, ids = ~area if drawn, else ~person\" (76 characters, so it fits the page).",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F95",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "tutor.md, 'R practice', note 'Own data'. The new half sentence adds a second rule, and the sentence after it does not fit this rule: 'Otherwise, the interval of the change is usually too wide.' That is right if a panel is treated as two separate samples. If areas were drawn and `my_cluster` holds the person, the intervals are too narrow, as the practice says about drawn areas. In simulated panels (100 areas with 20 persons), the standard error of the gap in one year was 2.17 points with persons, and its true size 2.45 to 2.57; with areas, it was 2.40 to 2.58. For the change, it was 2.57 against 2.82 if the areas have trends of their own. A learner who asks the tutor about this error would hear that the interval is on the safe side, and it is not. Solution: 'Without `my_panel`, the interval of the change is usually too wide. With the person in place of the area, the intervals are usually too narrow.'",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F96",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "practice.Rmd, 'Your own data', script. Times with names run in the order of the alphabet, so before and after, or pre and post, run backwards. I ran it: the heading reads 'Change from after to before', the change is −0.66 in place of 0.66 points, and the ratio of ratios 0.84 in place of 1.19. The heading is an honest warning, but the comment stands in part 3, which 'runs as it is', and no line says what to do. The learner would have to turn the sign, the ratio and both limits by hand, where the course always takes the later value minus the earlier one. Solution: one line in the list above the script or beside `my_time`, for example 'Times with names: set their order first, own[, wave := factor(wave, levels = c(\"before\", \"after\"))]'. The script keeps this order; I tested it. The new line with droplevels() also needs a short comment, as all steps beside it have one: it drops points in time that have no rows left.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F97",
+      "reviewer": "method",
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "'In R', the changed comment '(a panel): no strata, ids = ~person or the drawn areas'. The word 'or' reads like a free choice. The practice has the rule: if the panel has drawn areas as well, name the areas. Months later, a learner whose panel has a column for both, as in many large household panels, can take the person, and the interval of the change can become too narrow. In 120 simulated panels with 60 areas of 100 people and a change that differs between the areas, the standard error is 1.57 points with the person and 1.83 with the area, while the estimates vary by 1.86. Solution, with 76 characters: '# Same people twice (a panel): no strata, ids = ~area if drawn, else ~person'.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F98",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "tutor.md, 'Own data': the new clause 'or the area if areas were drawn as well' is right, but the next sentence, 'Otherwise, the interval of the change is usually too wide', now seems to refer to it as well. It holds if my_panel stays FALSE. If the learner names the person although areas were drawn, the interval tends to be too narrow: in simulated panels whose change differs between the areas, the standard error is 1.57 points in place of 1.64 to 1.85. A tutor who follows the note would tell this learner the opposite. Solution: 'If my_panel stays FALSE, the interval of the change is usually too wide. If my_cluster names the person although areas were drawn, it can be too narrow.'",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
       "settled": false
     }
   ]

@@ -1,0 +1,298 @@
+---
+title: "Subjective social status in practice"
+output: html_document
+---
+
+How much of the ladder is left beside education, job and income? You will work with 6,126 adults in the United States who placed themselves between the top and the bottom of society. First you look at the scale itself and find something odd at its end. Then you compare the gradient in health before and after the objective measures enter the model. In the tasks, you leave out the odd end, add mood, change the outcome, and compare two answers of the same people. The practice takes about 50 minutes.
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can say how to find what is left of a gradient beside other measures.
+:::
+
+1. Find out which end of the scale is the top, and turn the scale if needed.
+2. Look at the people on each rung, above all at both ends.
+3. Calculate the gradient along the ladder among people of the same sex and age.
+4. [Put the objective measures into the model. The coefficient of the ladder is the remainder.](primer:subjective-social-status#left)
+5. [Go through the four readings](primer:subjective-social-status#readings) before you give the remainder a name.
+
+## The data {#data}
+
+[The General Social Survey asks adults in the United States about their lives and opinions. Its data are freely available to all.]{.C33} The file `answers.csv` holds 6,126 people aged 25 or older from five surveys between 2010 and 2018. Another 723 had marked the scale and rated their health, but gave no job, education or income. They were left out.
+
+- `place`: the answer to the [top-bottom question](primer:subjective-social-status#ladder), as the survey stored it. [1 is the top of society, 10 the bottom.]{.C34}
+- `school`: years of schooling. `prestige`: [prestige score](primer:occupational-status-and-prestige) of the present or last job, from 16 to 80.
+- `income`: income of the family in dollars of the year 2000, [divided by the square root of the household size](primer:measuring-income).
+- `health`: own rating, from excellent to poor. `mood`: very happy, pretty happy or not too happy.
+- `high_pressure`: 1 for people who were ever told by a doctor or nurse that they have high blood pressure, 0 for others. Only some people in work were asked. For the others, the cell is empty.
+- `year`, `sex`, `age`, and three columns on how people were chosen: `weight`, `area` and `cluster`.
+
+```{r load-data}
+# data.table reads and summarises tables, survey calculates intervals for surveys
+library(data.table)
+library(survey)
+
+# Show three digits. The calculations keep full precision.
+options(digits = 3)
+answers <- fread("data/answers.csv", na.strings = "")
+answers
+```
+
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby` and `:=` do, and what `svydesign()` needs to know.
+:::
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `:=` adds a column. `.N` counts rows.
+- `svydesign()` stores how people were chosen: areas (`strata`), places within them (`ids`) and weights. `svyglm()` is a regression that uses this knowledge for its intervals.
+- `reformulate()` builds a formula from names, for example `poor ~ ladder + age`.
+
+## Turn the scale {#turn}
+
+A high number should mean a high place, as on the MacArthur ladder. So we turn the scale round.
+
+```{r turn}
+# 1 (top) becomes rung 10, and 10 (bottom) becomes rung 1
+answers[, rung := 11 - place]
+
+# People at each rung in per cent, with the weights of the survey
+answers[, .(people = .N, per_cent = 100 * sum(weight) / sum(answers$weight)), keyby = rung]
+```
+
+More than a third of all people choose rung 6, just above the middle. Only 2 per cent choose the two lowest rungs. The middle is popular, as so often with questions of this kind.
+
+## A look at both ends {#ends}
+
+Next we look at who stands where. The outcome is health that people call fair or poor.
+
+```{r ends, fig.alt="Line with a dot for each rung. The share with fair or poor health falls from 66 per cent on rung 1 to 16 per cent on rung 8 and then rises to 18 and 27 per cent."}
+# The outcome as 0 or 1
+answers[, poor := as.integer(health %in% c("fair", "poor"))]
+
+# Average schooling, middle of the incomes, and per cent with fair or poor health on each rung
+by_rung <- answers[, .(people = .N, school = weighted.mean(school, weight),
+  income = as.numeric(median(income)), poor = 100 * weighted.mean(poor, weight)), keyby = rung]
+by_rung
+
+# The last column as a figure
+plot(by_rung$rung, by_rung$poor, type = "b", pch = 19, ylim = c(0, 70),
+  xlab = "Rung (10 = top)", ylab = "Fair or poor health, per cent")
+```
+
+From rung 1 to rung 8, the share with fair or poor health falls from 66 to 16 per cent. Then it turns round, and on the highest rung, it is 27 per cent. The people there have about as much schooling and income as those on rung 6. Something is wrong with the top.
+
+[In interviews about such a scale, 11 of 36 people mixed up its direction or found it odd that 1 is the top.]{.C10} So a part of the 383 people on rung 10 probably meant the lowest place and chose the smallest number. Others may have thought of their standing among family and friends. The data cannot tell them apart.
+
+::: check
+What does this mix-up do to the gradient along the ladder?
++++
+It makes the gradient flatter. People with a low place and poor health stand at the top and lift the share there. On the other end, a few people who meant the top may stand on rung 1.
+:::
+
+## How much do the objective measures know? {#overlap}
+
+```{r overlap}
+# Income on a logarithmic scale: each doubling counts the same
+answers[, log_income := log(income)]
+
+# Correlations with the weights of the survey
+measures <- answers[, .(rung, school, prestige, log_income)]
+cov.wt(measures, wt = answers$weight, cor = TRUE)$cor
+
+# Share of the differences between the rungs that the three measures explain together
+summary(lm(rung ~ school + prestige + log_income, data = answers, weights = weight))$r.squared
+```
+
+The rung correlates with 0.21 to 0.27 with the three measures, and together they explain 9 per cent of the differences. [In Norway and Australia, it was 26 and 20 per cent for the MacArthur ladder](primer:subjective-social-status#answer), which names money, education and jobs. The top-bottom question leaves open what the top is.
+
+## What is left? {#left}
+
+All four measures get the same unit, one standard deviation. The first model contains only the rung, together with sex, age and year.
+
+```{r alone}
+# Distance from the mean in standard deviations. x: values, w: weights
+standardise <- function(x, w) {
+  distance <- x - weighted.mean(x, w)
+  distance / sqrt(weighted.mean(distance^2, w))
+}
+answers[, rung_z := standardise(rung, weight)]
+answers[, school_z := standardise(school, weight)]
+answers[, job_z := standardise(prestige, weight)]
+answers[, income_z := standardise(log_income, weight)]
+
+# How people were chosen. nest = TRUE: the numbers of the clusters begin again in each area.
+# Some areas have a single cluster. "adjust" compares it with the average of all areas.
+options(survey.lonely.psu = "adjust")
+design <- svydesign(ids = ~cluster, strata = ~area, weights = ~weight, data = answers,
+  nest = TRUE)
+
+# Fair or poor health along the rung, among people of the same sex, age and year. The outcome is
+# 0 or 1, so 100 turns differences of shares into percentage points.
+model <- svyglm(poor ~ rung_z + sex + age + I(age^2) + factor(year), design)
+100 * coef(model)[["rung_z"]]
+100 * confint(model)["rung_z", ]
+```
+
+One standard deviation higher on the ladder goes along with 8.0 points less fair or poor health, with an interval from about 6.6 to 9.4 points. Now the three objective measures join the model. A function saves us from writing everything twice.
+
+```{r beside}
+# Gradient of one measure in percentage points, with its interval. d: a design, outcome and
+# measures: names, show: the measure whose gradient we want
+gradient <- function(d, outcome, measures, show = "rung_z") {
+  adjust <- c("sex", "age", "I(age^2)", "factor(year)")
+  model <- svyglm(reformulate(c(measures, adjust), outcome), d)
+  100 * c(estimate = coef(model)[[show]], confint(model)[show, ])
+}
+
+# The rung alone, and beside the three objective measures
+objective <- c("school_z", "job_z", "income_z")
+rbind(
+  alone = gradient(design, "poor", "rung_z"),
+  beside = gradient(design, "poor", c("rung_z", objective))
+)
+
+# The other gradients in the same model
+sapply(objective, function(m) gradient(design, "poor", c("rung_z", objective), show = m))
+```
+
+Beside education, job and income, 4.6 of 8.0 points are left, with an interval from about 3.2 to 6.0. This is more than half. Income has the steepest gradient of all in this model (8.1 points), and the rung is about as steep as schooling (4.8).
+
+::: check
+A colleague writes: "The remainder of 4.6 points is the harm done by feeling low." What would you answer?
++++
+That is one of four readings. The survey does not know wealth, debts or childhood, so the rung may stand for them. Both answers are ratings, and mood can colour both. And illness can lower the place that people give themselves. The number is a link between two answers of one interview.
+:::
+
+## Tasks {#tasks}
+
+Some people on the highest rung probably meant the lowest one. Calculate both gradients again without rung 10. Keep the unit of all people, so that the numbers can be compared.
+
+```{r top-rung, exercise=TRUE, eval=FALSE}
+# The design without the people on rung 10
+without_top <- subset(design, ____)
+
+# Both gradients, as in the guided part
+alone_2 <- gradient(without_top, "poor", ____)
+beside_2 <- gradient(without_top, "poor", ____)
+rbind(alone_2, beside_2)
+```
+
+Now mood. Add it to the model with the rung and the three objective measures. Eight people gave no mood, so calculate the gradient without mood among the same people first.
+
+```{r mood, exercise=TRUE, eval=FALSE}
+# Only people who told their mood
+with_mood <- subset(design, !is.na(mood))
+
+# The rung beside the objective measures, without and with mood
+no_mood <- gradient(with_mood, "poor", c("rung_z", objective))
+plus_mood <- gradient(with_mood, "poor", ____)
+rbind(no_mood, plus_mood)
+```
+
+A diagnosis is less a matter of mood than a rating. Among the people who were asked about high blood pressure, calculate what is left of the rung beside the three objective measures, once for fair or poor health (`rating`) and once for `high_pressure` (`diagnosis`). Are the two numbers different? For an answer, use the difference between both outcomes as an outcome of its own (`gap`).
+
+Before you open the explanation, write one sentence: what may a report say about the two outcomes?
+
+```{r other-outcome, exercise=TRUE, eval=FALSE}
+# Only people who were asked about high blood pressure
+asked <- subset(design, !is.na(high_pressure))
+
+# Rating, diagnosis, and rating minus diagnosis
+asked <- update(asked, difference = poor - high_pressure)
+rating <- NULL
+diagnosis <- NULL
+gap <- NULL
+____
+```
+
+Finally, how steady is the answer? The file `twice.csv` holds 942 people who marked the scale in 2018 and again in 2020 (`place_2018`, `place_2020`), and told their years of schooling both times (`school_2018`, `school_2020`). [The second interview took place on the web or by telephone.]{.C35} Calculate the correlation between the two answers on the scale (`r_ladder`), the per cent of people who moved by three rungs or more (`moved`), and the interval of the correlation from 1,000 new samples of people (`limits`). No weights are needed.
+
+```{r twice, exercise=TRUE, eval=FALSE}
+# The same people, two years apart
+twice <- fread("data/twice.csv")
+r_ladder <- NULL
+moved <- NULL
+limits <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script compares the gradient along a ladder before and after other measures enter the model. As delivered, it repeats the analysis above.
+
+- `my_ladder` is the answer as it stands in the file. Write "low" into `my_top` if the lowest number is the top, and "high" if the highest one is.
+- `my_measures` are numbers in which more means a better position. Turn categories into numbers first, for example with [ISEI](primer:occupational-status-and-prestige) for occupations, and take the logarithm of an income.
+- `my_mood` is one more column that enters in a last model, a number or a category. Write `NULL` if you have none.
+- The outcome is a number or 0 and 1. For shares, multiply the results by 100.
+- Without weights, areas or clusters, write `NULL`. If people were drawn from clusters, the intervals need them.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+library(survey)
+my_file <- "data/answers.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Outcome as 0 or 1, and incomes on a logarithmic scale
+own[, bad_health := as.integer(health %in% c("fair", "poor"))]
+own[, log_income := log(income)]
+
+# Names of your columns. my_top: is the top the "low" or the "high" number?
+my_ladder <- "place"
+my_top <- "low"
+my_measures <- c("school", "prestige", "log_income")
+my_mood <- "mood"
+my_outcome <- "bad_health"
+my_adjust <- c("sex", "age", "year")
+
+# How people were chosen. Without such columns: NULL
+my_weight <- "weight"
+my_area <- "area"
+my_cluster <- "cluster"
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+used <- c(my_ladder, my_measures, my_mood, my_outcome, my_adjust, my_weight, my_area, my_cluster)
+stopifnot(
+  "A name is no column of the table" = all(used %in% names(own)),
+  "my_top has to be low or high" = my_top %in% c("low", "high")
+)
+is_number <- sapply(own[, c(my_ladder, my_measures, my_outcome), with = FALSE], is.numeric)
+stopifnot("Ladder, measures and outcome have to be numbers" = all(is_number))
+
+# People without an answer on the ladder: how many are they, and does their outcome differ?
+own[, c(people = .N, lapply(.SD, mean, na.rm = TRUE)),
+  keyby = .(no_answer = is.na(own[[my_ladder]])), .SDcols = my_outcome]
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# Only people with all answers, so that all models describe the same people
+own <- own[complete.cases(own[, used, with = FALSE])]
+own[, w := if (is.null(my_weight)) 1 else own[[my_weight]]]
+own[, rung := own[[my_ladder]] * if (my_top == "low") -1 else 1]
+
+# Look at both ends: number of people, average measures and outcome for each answer
+own[, c(people = .N, lapply(.SD, weighted.mean, w)), keyby = c(my_ladder),
+  .SDcols = c(my_measures, my_outcome)]
+
+# Ladder and measures in standard deviations
+in_sd <- function(x, w) (x - weighted.mean(x, w)) /
+  sqrt(weighted.mean((x - weighted.mean(x, w))^2, w))
+own[, c("rung", my_measures) := lapply(.SD, in_sd, w = w), .SDcols = c("rung", my_measures)]
+
+# The design of the survey. Without clusters, each row stands for itself.
+options(survey.lonely.psu = "adjust")
+as_formula <- function(name) if (is.null(name)) NULL else reformulate(name)
+own_design <- svydesign(ids = if (is.null(my_cluster)) ~1 else as_formula(my_cluster),
+  strata = as_formula(my_area), weights = ~w, data = own, nest = TRUE)
+
+# The ladder alone, beside the measures, and beside measures and mood
+ladder_beside <- function(others) {
+  model <- svyglm(reformulate(c("rung", others, my_adjust), my_outcome), own_design)
+  c(people = nrow(own), estimate = coef(model)[["rung"]], confint(model)["rung", ])
+}
+rbind(alone = ladder_beside(NULL), beside = ladder_beside(my_measures),
+  mood_too = if (!is.null(my_mood)) ladder_beside(c(my_measures, my_mood)))
+```
+
+The report names the wording of the question, the direction of the scale, the comparison (country or community), the share without an answer, and the measures in the model.

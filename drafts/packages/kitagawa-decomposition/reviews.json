@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-30",
-      "content": "b22f78492a671daf8c294676ac62f8896c621924c634b40349ef3c9d09b75822",
-      "approach": "I read the brief, the diff, the whole practice, the explainer, tasks.json, tutor.md, the cheat sheet, package.json and place.md. In a scratch folder I ran all 7 worked steps, solved the last task in code of my own with nothing but the names that its text and its 3 hints give, tried the short names of the places in split_gap() on purpose, and repeated the bootstrap of the task with 100 seeds. I ran the R lines of the cheat sheet on the two years of the practice and recalculated both parts from the table that they print now. I searched all parts for places that the changes should have reached, and decided on the 2 earlier findings.",
-      "verdict": "All changes solve what they were made for. The last task now says which population is the first and which the second, the third hint names the four columns and the row of the result, and the promised time is honest. The cheat sheet prints the shares beside the rates, so its lines give what its model text promises for the appendix. Both earlier findings are settled, and I found nothing new that hinders or misleads.",
+      "content": "a5881339a31ee8f1f1247e340e5b40652aa1cc203f0fa7144ef9c669ddccd865",
+      "approach": "I read the diff, one new check in the script for own data, in its place, together with the bullets above the script. I searched the package for other places that name the smallest size of a group, and found the bullets, the check on the cheat sheet and the note on own data in tutor.md. I ran the script as delivered, which gives the output of printed.txt, and with three other groupings: education and sex, education and two age groups, and education, sex and four age groups, where the new check stops. I switched the check off once to see what it prevents, counted how often a new sample misses a group, and ran the lines of the cheat sheet with very small groups. There was no earlier finding to decide on.",
+      "verdict": "The new check is right and useful. Without it, the script gives a wrong interval even for the whole gap when a new sample misses a small group: −0.005 to 0.046 in place of −0.003 to 0.048. It stops with a message in plain words, and the delivered example runs as before. The limit of 10 people has not yet reached the bullets above the script, the cheat sheet and the text for the tutor, which I report as two minor findings. I would use the current version.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-30",
-      "content": "b22f78492a671daf8c294676ac62f8896c621924c634b40349ef3c9d09b75822",
-      "approach": "I read practice.Rmd, tasks.json, the sheet, the briefing and the minutes in package.json in full. I ran all seven steps, the three solutions and the script for own data in a copy and compared the output with the texts. Then I solved the task on villages with code of my own from the text and the three hints, and drew the limits with 300 different seeds, and those of the whole gap alone with 1,500 more. I also ran it with the places the wrong way round. The R lines of the sheet ran with their test.",
-      "verdict": "Both earlier findings are solved. The hardest step of the last task now has a hint that is enough to finish it, the text says which population is subtracted from which, and the stated time is honest. The sheet prints the shares beside the rates, so the appendix that its model text promises can be made. One remark that is no finding: split_gap() takes the second minus the first population, and the script for own data the first minus the second. Both say so where it matters. I approve the package.",
+      "content": "a5881339a31ee8f1f1247e340e5b40652aa1cc203f0fa7144ef9c669ddccd865",
+      "approach": "A short look at one changed passage in one file, the new check in the script for own data. I read it in its place with the list above the script and ran the script as delivered and with six other settings: education and sex, the same with two and with four age groups, and a smallest group of 9, 10 and 0 people. I also ran it with 3 people and without the check, to test the reason that the comment gives, and calculated the risk that a new sample misses a group. I ran the lines of the cheat sheet with 3, 9 and 10 people in the smallest group, and read every place in the package that speaks of small or empty groups. There were no earlier findings to decide on. I opened no web page.",
+      "verdict": "The new check is right, stands at the right place and closes a real gap: without it, a group of 3 people gives an interval of the difference that is wrong without any message. The limit of 10 is well chosen: with 10 people, only about 1 of 100 runs with 200 samples would ever miss the group. Two small points are new: the message does not help to find the small group, and the briefing still says that the script stops only at empty groups. Neither stands in the way of approval.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-30",
-      "content": "b22f78492a671daf8c294676ac62f8896c621924c634b40349ef3c9d09b75822",
-      "approach": "I read changes.diff and each changed passage in its place in package.json, practice.Rmd, tasks.json and sheet.md, with solutions.R, tutor.md and the script for own data beside it. In a scratch copy, I ran the complete practice with the lines of the sheet. The printed output is identical with results/, apart from the random limits of the sheet, which has no seed. I solved the task 'village' from its text and its third hint alone, repeated its interval with 300 other starts and once with 4,000 samples, and tried the two typical errors. I ran the lines of the sheet also with an outcome on a scale, and the script for own data with five other files. I decided on F73 and F74.",
-      "verdict": "The changes solve both open findings. The last task now says what split_gap() needs, and I reached the expected values with the text and the hints alone. The line of the sheet prints the shares that the text for a paper promises. The stated minutes agree everywhere. I approve the package. One small finding does not come from the change: the script for own data lets very small groups pass. The scripts of both neighbours stop for them since this round, and here the interval can be wrong without a message.",
+      "content": "a5881339a31ee8f1f1247e340e5b40652aa1cc203f0fa7144ef9c669ddccd865",
+      "approach": "I read the changed check together with the whole script for own data and the text around it. I ran the script as delivered and with nine other tables: 0, 1, 2, 9 and 10 villagers with tertiary education in place of 1,084, two of them without the new check, education with sex as the groups, no weights, and an outcome that is missing for one of the two populations. I ran all worked steps, the three solutions, second_route.R and the lines of the sheet, and calculated how often a new sample misses a group of 1 to 30 people. I searched practice, sheet, tasks and notes for the tutor for other places that speak of small or empty groups. The ratings that the changes do not touch stand as the earlier reviewer gave them, with their reasons.",
+      "verdict": "The new check does what the earlier finding asked for. The script stops with a plain message if a group has fewer than 10 people in one of the two populations, and the delivered example gives the same numbers as before. Two small gaps are left: the notes for the tutor still speak of an empty group only, and neither check notices a population that has no complete row at all. Both concern rare cases in data of the learner's own and leave every result of the package as it is, so I approve.",
       "approved": true
     }
   ],
@@ -57,13 +57,13 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The levels of education stand in their natural order, each line has a comment with its reason, and the text after each step repeats the printed numbers (−2.8 and −6.6, −2.3 with two groups, −2.2 to −3.5 with other weights). The bootstrap is built up from one new sample, and the last task now says what the function calls first and second, with a hint that names the columns. Not a 4, because split_gap() takes the second minus the first population, while the script for own data takes the first minus the second. Both places say so, but I had to change my mind within a few minutes."
+      "reason": "The levels of education stand in their natural order, each line has a comment with its reason, and the text after each step repeats the printed numbers (−2.8 and −6.6, −2.3 with two groups, −2.2 to −3.5 with other weights). The bootstrap is built up from one new sample, and the last task says what the function calls first and second, with a hint that names the columns. The script for own data now stops in plain words before a group with fewer than 10 people makes the intervals wrong. Not a 4, because split_gap() takes the second minus the first population, while the script for own data takes the first minus the second. Both places say so, but I had to change my mind within a few minutes. And the text above the script speaks of about 30 people, the script of 10, without a word on how the two belong together."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "After three months, I would know the question, the formula with its symbols, how to word the parts, and which mistakes to avoid. The R lines ran at once on the two years of the practice (−9.4, −2.8, −6.6 with intervals and both other weights). They first print shares and rates of all groups, so I can see where the composition part comes from, and I have the table for the appendix. Not a 4, because the lines set no seed for the new samples: the limits change a little with every run, and no comment tells me to fix them for a paper."
+      "reason": "After three months, I would know the question, the formula with its symbols, how to word the parts, and which mistakes to avoid. The R lines ran at once on the two years of the practice (−9.4, −2.8, −6.6 with intervals and both other weights). They first print shares and rates of all groups, so I can see where the composition part comes from, and I have the table for the appendix. Not a 4 for two reasons: the lines set no seed for the new samples, so the limits change a little with every run, and no comment tells me to fix them for a paper; and they check only that no group is empty, so with very small groups they stop with a message that does not tell me what to do."
     },
     {
       "artifact": "explainer",
@@ -285,7 +285,7 @@
       "artifact": "package",
       "criterion": "transfer",
       "rating": 3,
-      "reason": "The learner gets a sentence for a report, a text for a paper, rules for the choice of weights and groups, and a script that takes several variables, stops at empty groups and prints other weights with intervals. I ran it as delivered and with education and sex together. The warning to draw whole clusters stands where it is needed."
+      "reason": "The learner gets a sentence for a report, a text for a paper, rules for the choice of weights and groups, and a script that takes several variables, stops at empty and now also at very small groups, and prints other weights with intervals. I ran it as delivered, with education and sex together, and with groups of 0, 3, 9 and 10 people. The warning to draw whole clusters stands where it is needed. The new message says what to do, but not which group is too small; see the finding."
     },
     {
       "artifact": "package",
@@ -297,7 +297,7 @@
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 3,
-      "reason": "Nine misunderstandings with a question or an answer, other explanations that differ from the text (two baskets of fruit, two ways up a hill), solutions of all challenges, and notes that fit the questions, the slips and the new limits. Two gaps: nothing on Q8, where many find it hard to say why finer groups move points from one part to the other, and the note on the case does not say yet that two groups come close by luck."
+      "reason": "Nine misunderstandings with a question or an answer, other explanations that differ from the text (two baskets of fruit, two ways up a hill), solutions of all challenges, and notes that fit the questions, the slips and the limits. Three gaps: nothing on Q8, where many find it hard to say why finer groups move points from one part to the other; the note on the case does not say that two groups come close by luck; and the note on own data still knows only empty groups as a reason to stop (see the finding)."
     },
     {
       "artifact": "explainer",
@@ -339,7 +339,7 @@
       "artifact": "package",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "I checked goals, prerequisites, scope, open points and the briefing. The hints for Q2, Q6, Q9 and Q12 now fit their questions, 17.15 and 8.575 are right, and the three experiments and challenges of the toy are described with the numbers that it shows."
+      "reason": "Goals, prerequisites, scope, open points and the briefing were checked in the rounds before and have not changed. The note on own data is still true after the change of the script, because it does stop for an empty group. It does not name the new limit of 10 people yet (finding). Its example with education and sex runs: the smallest group has 44 people."
     },
     {
       "artifact": "explainer",
@@ -417,7 +417,7 @@
       "artifact": "practice",
       "criterion": "code_transparency",
       "rating": 3,
-      "reason": "The step on the bootstrap builds one function, one new sample and then 200, each with a comment that gives the reason. The last task uses this function again, and its text and hints now say which columns and names it needs; they were enough for my solution. What is missing for a 4: the script for own data lets a group of one or two people pass. If a new sample misses such a group, merge() drops it in both populations, and the interval can be wrong without a message."
+      "reason": "The step on the bootstrap builds one function, one new sample and then 200, each with a comment that gives the reason. The last task uses this function again, and its text and hints say which columns and names it needs. The gap of the last round is closed: the script for own data stops for a group with fewer than 10 people in one population, and the comment says why. What is missing for a 4: if one population has no complete row, for example because a question was not asked in one of two years, both checks on the groups pass, and the script prints 0 for every part without a message (finding)."
     },
     {
       "artifact": "sheet",
@@ -1187,6 +1187,66 @@
       "severity": "minor",
       "finding": "'Your own data', the script (not part of the change; I noticed it because the scripts of the primers on the Oaxaca-Blinder decomposition and on decomposing the concentration index stop for categories with fewer than 10 people since this round). Here, the check only asks for more than 0 people in both populations. A new sample can miss a very small group. Then merge() in sides() drops this group in the other population as well, and the whole difference is calculated without it. I kept two villagers with tertiary education, against 1,035 people in the large cities: 11 per cent of the samples miss them, and the interval of the difference becomes 0.027 to 0.149 without any message. The right one is 0.025 to 0.081. If a group is small on both sides, the error stays small. The bullet above the script advises at least about 30 people, but the learner takes the script along without this text. The lines of the sheet stop with a message of R in this case. Solution: one line in the second stopifnot(), 'Join groups with fewer than 10 people in one of the two populations' = all(table(dt$group, dt$first) >= 10). I tested it: the delivered example runs as before (its smallest group has 90 people), and my example stops.",
       "resolution": "The script now stops with a message if a group has fewer than 10 people in one of the two populations.",
+      "settled": true
+    },
+    {
+      "id": "F76",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Script for own data: the new check wants at least 10 people, while the bullets above the script speak of \"about 30 people\" and say only that each combination \"needs people in both populations\". I do not learn how 10 and 30 belong together. When the script stops, the message does not say which groups are too small either. With education, sex and four age groups there are 32 of them, and I had to count for myself that six have fewer than 10 people in large cities. tutor.md still says that the script stops \"if a group is empty\", so the tutor would give a wrong answer to a learner who asks. Solution: one bullet such as \"Each combination needs at least 10 people in both populations, otherwise the script stops. Below about 30, its rate is very uncertain, so join such groups first. table(dt$group, dt$first) shows the numbers.\", and the limit of 10 in tutor.md.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F77",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "R lines on the cheat sheet: the check still asks only that no group is empty, although the practice now needs 10 people in each group and population. With very small groups (the smallest had 1, 3, 5 and 6 people in my test), the lines stop in the bootstrap with \"missing values and NaN's not allowed\". Months later, I would not guess from this that a new sample has missed a group. Solution: the same limit in stopifnot(), all(table(dt$group, dt$population) >= 10), which keeps the line at 64 characters, and \"at least 10 people in each group\" under \"You need\".",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F78",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "practice.Rmd, 'Your own data', part 2 of the script, the new check on small groups. The message says what to do, but not where. The list above the script offers several variables, and with education, sex and two age groups the delivered data already stop: 4 women from 25 to 44 with primary education live in large cities. Nothing on the screen names this group, because the table of the groups comes only after the check and shows no numbers of people. The learner has 16 groups and has to guess which ones to join. The list itself still asks only for 'people in both populations'. Solution: print the numbers before the checks, for example `table(dt$group, dt$first)` with the comment '# People per group. TRUE is the first population', and write in the list 'Each one needs at least 10 people in both populations, or the script stops'.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F79",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "minor",
+      "finding": "tutor.md, 'R practice', note 'Own data'. It still says that 'the script stops if a group is empty in one population'. The script now also stops below 10 people. A learner whose script stops at a group of 4 and who asks the tutor would be told to look for an empty group, and there is none. Solution: 'The script stops if a group has fewer than 10 people in one population, because a new sample can miss it and the intervals would then be wrong. Join groups, and say so in the report.' The first check on the cheat sheet has the same gap (`> 0`): with a group of 3 people, its lines stop at quantile() with 'missing values and NaN's not allowed', which helps nobody months later. `>= 10` would solve this too.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F80",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "tutor.md, 'Own data': 'the script stops if a group is empty in one population'. Since the change, it also stops if a group has 1 to 9 people in one of them. A learner who meets the new message and asks the tutor gets a reason that does not fit, because the group is not empty. Solution: 'the script stops if a group has fewer than 10 people in one population, because a new sample can miss such a group'. The bullet in the practice that names 30 people as a rule of thumb could add that the script stops below 10, so that both numbers stand in one place.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
+      "settled": false
+    },
+    {
+      "id": "F81",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "'Your own data', the second stopifnot(): the new check and the one above it count with table(dt$group, dt$first). If one population has no complete row, this table has a single column, and both checks pass. I set the outcome of the large cities to missing, as if a question had not been asked in one of two years. The script prints 'Empty data.table' and then 0 for the difference and for both parts, each with limits of 0 and 0, and it gives no message. The learner could take this for a gap of zero. Solution: one line before the two checks, '\"One of the two populations has no complete row\" = uniqueN(dt$first) == 2'. I tested it: my example stops, and the delivered one gives the same numbers as before.",
+      "resolution": "Not changed in this version, because it concerns no result of the package. The proposed solution is noted for the next version.",
       "settled": false
     }
   ]

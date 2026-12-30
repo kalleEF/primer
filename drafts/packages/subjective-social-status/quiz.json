@@ -1,0 +1,575 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "In a survey, the people of town A stand on rung 5.1 on average, the people of town B on rung 6.0. Town A was asked with the society ladder, town B with the community ladder. What do these numbers show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "People in town B feel better placed in society than those in town A.",
+          "correct": false,
+          "feedback": "Nobody in town B was asked about society."
+        },
+        {
+          "id": "b",
+          "text": "Nothing about the order of the towns, because the questions differ.",
+          "correct": true,
+          "feedback": "Yes. One question compares with the whole country, the other with the people around."
+        },
+        {
+          "id": "c",
+          "text": "Town B has a higher average income or more people with a degree.",
+          "correct": false,
+          "feedback": "The ladder goes along with income only loosely, and here the questions differ as well."
+        },
+        {
+          "id": "d",
+          "text": "Town B has fewer differences between its residents than town A.",
+          "correct": false,
+          "feedback": "An average says nothing about differences, and these two averages have different meanings."
+        }
+      ],
+      "hints": [
+        "With whom do people compare themselves in each of the two questions?"
+      ],
+      "explanation": "Even the same women in Bradford stood one rung higher among their neighbours than in England. A comparison needs the same question for everybody.",
+      "review": "explainer#ladder",
+      "claims": [
+        "C2",
+        "C4"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Four findings on a new ladder question. Which one speaks most clearly against its quality?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rung correlates with income at 0.3 only.",
+          "correct": false,
+          "feedback": "A loose link with income is expected. The ladder should measure more than money."
+        },
+        {
+          "id": "b",
+          "text": "Two thirds of all people choose one of the three middle rungs.",
+          "correct": false,
+          "feedback": "This is usual. It shows that few people feel at the very top or bottom."
+        },
+        {
+          "id": "c",
+          "text": "After ten days, 40 per cent choose a rung that is three or more away.",
+          "correct": true,
+          "feedback": "Yes. Hardly any life changes that much in ten days, so the answers waver."
+        },
+        {
+          "id": "d",
+          "text": "People with the same job stand on very different rungs.",
+          "correct": false,
+          "feedback": "Savings, debts, the past and the future can differ among people with the same job."
+        }
+      ],
+      "hints": [
+        "Which finding has no explanation in the lives of the people?"
+      ],
+      "explanation": "A measure of a feeling may differ from objective measures. It should not differ from itself after a few days.",
+      "review": "explainer#answer",
+      "claims": [
+        "C9",
+        "C11"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "Of 1,000 people with a low income, 800 stand on the lower rungs and 200 on the upper ones. Of 1,000 with a high income, it is 200 and 800. Bad sleep: 30 per cent (low income, lower rungs), 25 (low, upper), 15 (high, lower), 10 (high, upper). How many points of the gap between lower and upper rungs go along with income?",
+      "answer": 9,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 14,
+          "feedback": "This is the gap among everybody. Subtract what is left among people with the same income."
+        },
+        {
+          "value": 5,
+          "feedback": "This is what is left beside income. The question asks for the other part."
+        },
+        {
+          "value": 15,
+          "feedback": "This is the gap between low and high income on the same rungs."
+        }
+      ],
+      "hints": [
+        "First calculate the share on the lower rungs among everybody: 800 people with 30 and 200 with 15 per cent.",
+        "The gap among everybody minus the gap within each income is the part that goes along with income."
+      ],
+      "explanation": "Lower rungs: (800 × 30 + 200 × 15) ÷ 1,000 = 27 per cent. Upper rungs: (200 × 25 + 800 × 10) ÷ 1,000 = 13 per cent. The gap is 14 points. Within each income it is 5 points, so 9 go along with income.",
+      "review": "explainer#left",
+      "claims": [
+        "C12"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "A gradient of 5 points per standard deviation of the ladder is left beside education. The authors add body height to the model. It stays at 5 points, and they write: \"The remainder is robust.\" Why does this say so little?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Height is measured more precisely than education and income.",
+          "correct": false,
+          "feedback": "This would make the test better, if height had anything to do with the question."
+        },
+        {
+          "id": "b",
+          "text": "Height hardly goes along with the ladder, so it could not take anything away.",
+          "correct": true,
+          "feedback": "Yes. Only a measure that goes along with the ladder and with the outcome can change the remainder."
+        },
+        {
+          "id": "c",
+          "text": "A remainder is robust only if at least ten measures leave it unchanged.",
+          "correct": false,
+          "feedback": "The number of measures does not matter. What matters is which ones they are."
+        },
+        {
+          "id": "d",
+          "text": "The gradient should have become steeper with a further measure.",
+          "correct": false,
+          "feedback": "It can move in both directions or stay. No direction is required."
+        }
+      ],
+      "hints": [
+        "What must be true for a measure so that it can take a part of the gradient away?"
+      ],
+      "explanation": "A test is only worth something if it could have failed. Wealth, debts or childhood would be such tests for the ladder.",
+      "review": "explainer#readings",
+      "claims": [
+        "C14"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A team wants to know whether people on low rungs only judge their health more darkly. Which data would tell most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The same questionnaire with ten times as many people",
+          "correct": false,
+          "feedback": "This makes the numbers more precise. The problem stays the same."
+        },
+        {
+          "id": "b",
+          "text": "The community ladder in addition to the society ladder",
+          "correct": false,
+          "feedback": "Both are ratings, and mood can colour both."
+        },
+        {
+          "id": "c",
+          "text": "Diagnoses from hospitals in the two years after the ladder was marked",
+          "correct": true,
+          "feedback": "Yes. The people do not judge this outcome themselves, and it comes later."
+        },
+        {
+          "id": "d",
+          "text": "A second question on how satisfied people are with their health",
+          "correct": false,
+          "feedback": "This is one more rating by the same person."
+        }
+      ],
+      "hints": [
+        "Which outcome does not pass through the judgement of the person?"
+      ],
+      "explanation": "Outcomes that others record keep mood out of one of the two answers. Even then, unmeasured parts of the position can stand behind the rest.",
+      "review": "explainer#tests",
+      "claims": [
+        "C15"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A study follows people over several years. Those who had a stroke place themselves 0.9 rungs lower in the year after it than in the year before. The others do not change. Which of the four readings does this support? What does it mean for studies that ask everybody once? Does it exclude the other readings?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names the reading that health comes first: the illness is followed by a lower rung.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Concludes that in a single survey, a part of the link can come from illness that lowers the rung, so the link is no effect of the rung.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Says that the other readings are not excluded, because several can be true at the same time.",
+          "points": 1
+        }
+      ],
+      "model_answer": "The finding supports the fourth reading, health first. The stroke came before the change on the ladder. In a study that asks everybody once, people after a stroke stand on low rungs and are ill. The link between low rungs and illness then contains cases in which the illness lowered the rung. Such a study cannot call the link an effect of the low place. The other readings are not excluded. Savings may be missing in the model, mood may colour ratings, and a low place may also harm health.",
+      "hints": [
+        "What happened first, and what changed afterwards?"
+      ],
+      "explanation": "Repeated answers show the order of events. This is the strength of data that follow the same people.",
+      "review": "explainer#readings",
+      "claims": [
+        "C18",
+        "C20"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "number",
+      "goal": "G4",
+      "prompt": "200 people are alike in education, job and income, and 100 of them are in a low mood. In a low mood, 70 of 100 choose a lower rung, and 30 per cent have pain, on all rungs alike. In a good mood, 30 of 100 choose a lower rung, and 10 per cent have pain, on all rungs alike. By how many points does pain differ between the lower and the upper rungs?",
+      "answer": 8,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 0,
+          "feedback": "This is the difference within each mood. The question compares all people on the lower rungs with all on the upper ones."
+        },
+        {
+          "value": 20,
+          "feedback": "This is the difference between the two moods."
+        },
+        {
+          "value": 24,
+          "feedback": "This is the share with pain on the lower rungs. Subtract the one on the upper rungs."
+        },
+        {
+          "value": 40,
+          "feedback": "This is the difference in the share of people on the lower rungs."
+        }
+      ],
+      "hints": [
+        "Who stands on the lower rungs? Count both moods.",
+        "On the lower rungs: 70 people with 30 per cent and 30 people with 10 per cent."
+      ],
+      "explanation": "Lower rungs: 21 + 3 = 24 of 100 people have pain. Upper rungs: 9 + 7 = 16 of 100. The difference is 8 points, although rung and pain have nothing to do with each other within a mood.",
+      "review": "explainer#mood",
+      "claims": [
+        "C29"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "In a study, a low mood lowers the chosen rung. The outcome is cholesterol in the blood, and it does not go along with mood at all. What does mood do to the gradient along the ladder?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the gradient steeper, as with every rating.",
+          "correct": false,
+          "feedback": "Cholesterol is no rating here. Mood is linked with only one of the two sides."
+        },
+        {
+          "id": "b",
+          "text": "It turns a gradient into the opposite direction.",
+          "correct": false,
+          "feedback": "For this, mood would have to be linked with cholesterol."
+        },
+        {
+          "id": "c",
+          "text": "It creates a gradient even if there was none.",
+          "correct": false,
+          "feedback": "This needs a link of mood with both sides."
+        },
+        {
+          "id": "d",
+          "text": "It makes the gradient a little flatter, like noise.",
+          "correct": true,
+          "feedback": "Yes. Some people stand lower than their position, and this blurs the differences between the rungs."
+        }
+      ],
+      "hints": [
+        "What is needed so that a third thing links two others?"
+      ],
+      "explanation": "The part that mood adds is the product of its two links. If one of them is zero, nothing is added, and the wavering of the rung remains.",
+      "review": "explainer#mood",
+      "claims": [
+        "C15"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "text",
+      "goal": "G1",
+      "prompt": "A report says: \"Subjective social status was measured with a ladder. People with a low status had pain more often (odds ratio 1.5).\" Name three pieces of information that are missing, and say for each one why a reader needs it.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Asks for the wording or the comparison (country or community, what the top is), because the answers differ.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Asks for the direction of the scale, the rungs that count as low, or the share of people without an answer, with a reason.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Asks which objective measures are in the model, because the meaning of the odds ratio depends on this list.",
+          "points": 2
+        }
+      ],
+      "model_answer": "First, the question itself is missing: did people compare themselves with the country or with their community? The same people choose different rungs. Second, the report does not say which rungs count as low, whether 1 is the bottom, and how many people gave no answer. If many did not want to answer, the result describes the rest. Third, we do not know whether education, job and income are in the model. Without them, 1.5 is the whole link. With them, it is what is left among people who are alike in these measures.",
+      "hints": [
+        "Think of the question, the scale, the people and the model."
+      ],
+      "explanation": "With this information, a reader can compare the study with others and judge which readings are still open.",
+      "review": "explainer#use",
+      "claims": [
+        "C2",
+        "C22"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Along the ladder, beside the objective measures, rated health differs by 6 points (3 to 9) and diagnosed asthma by 2 points (−2 to 6). The authors conclude that the ladder goes along with ratings more closely than with diagnoses. What is missing for this conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An interval for the difference between the two gradients",
+          "correct": true,
+          "feedback": "Yes. That one interval contains zero and the other does not is no test of their difference."
+        },
+        {
+          "id": "b",
+          "text": "A sample with equally many people with and without asthma",
+          "correct": false,
+          "feedback": "The survey describes a population. Equal numbers would not help the comparison."
+        },
+        {
+          "id": "c",
+          "text": "A model without the objective measures for both outcomes",
+          "correct": false,
+          "feedback": "This changes both gradients. It does not compare them."
+        },
+        {
+          "id": "d",
+          "text": "A smaller p value for the gradient of asthma",
+          "correct": false,
+          "feedback": "A p value for one outcome says nothing about the difference between two."
+        }
+      ],
+      "hints": [
+        "Which quantity does the conclusion speak about?"
+      ],
+      "explanation": "The conclusion is about a difference of 4 points. Its interval has to come from the same people, because both outcomes were measured in them.",
+      "review": "case#sex",
+      "claims": [
+        "C32"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "In a data file, 1 is the top of society and 10 the bottom. Mira marked 3. On which rung does she stand if 10 is to be the top?",
+      "answer": 8,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "slips": [
+        {
+          "value": 7,
+          "feedback": "You subtracted from 10. The lowest rung is 1 and not 0, so subtract from 11."
+        },
+        {
+          "value": 3,
+          "feedback": "This is the number in the file. There, a small number means a high place."
+        }
+      ],
+      "hints": [
+        "The top (1) has to become 10, and the bottom (10) has to become 1."
+      ],
+      "explanation": "11 − 3 = 8. Before you turn a scale, check in the data which end goes along with more schooling and income.",
+      "review": "explainer#ladder",
+      "claims": [
+        "C34"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "Along the ladder, back pain differs by 7.5 points per standard deviation. With education, job and income in the model, it is 4.5 points. How many per cent of the gradient are left?",
+      "answer": 60,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "slips": [
+        {
+          "value": 40,
+          "feedback": "This part goes along with the objective measures. The question asks for the rest."
+        },
+        {
+          "value": 3,
+          "feedback": "This is the difference in points. The question asks for per cent of the gradient."
+        },
+        {
+          "value": 167,
+          "feedback": "You divided the wrong way round. The gradient of the ladder alone is the whole."
+        }
+      ],
+      "hints": [
+        "Which of the two numbers is the whole?"
+      ],
+      "explanation": "4.5 ÷ 7.5 = 0.6, so 60 per cent are left. The number belongs to this list of measures. With wealth in the model, it could be smaller.",
+      "review": "explainer#left",
+      "claims": [
+        "C14"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Which finding fits the reading that the ladder is simply a better summary of the social position?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The remainder is larger for ratings than for blood tests.",
+          "correct": false,
+          "feedback": "This fits mood in both answers."
+        },
+        {
+          "id": "b",
+          "text": "The remainder shrinks when savings and debts enter the model.",
+          "correct": true,
+          "feedback": "Yes. Then the ladder had stood for something that the other measures missed."
+        },
+        {
+          "id": "c",
+          "text": "The rung falls after people have become ill.",
+          "correct": false,
+          "feedback": "This fits the reading that health comes first."
+        },
+        {
+          "id": "d",
+          "text": "The remainder stays the same in people who are followed for years.",
+          "correct": false,
+          "feedback": "This fits the feeling itself better, or something else that changes with it."
+        }
+      ],
+      "hints": [
+        "What would happen to a thermometer for poverty once poverty is measured directly?"
+      ],
+      "explanation": "Each reading makes its own prediction. Better objective measures are the test for the first one.",
+      "review": "explainer#readings",
+      "claims": [
+        "C14"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Along the ladder, tiredness differs by 6 points. With a scale of depression in the model, it is 0. Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Depression causes both a low rung and tiredness.",
+          "correct": false,
+          "feedback": "Possible, but the model cannot show it. A low rung could also come first."
+        },
+        {
+          "id": "b",
+          "text": "The place in society has nothing to do with tiredness.",
+          "correct": false,
+          "feedback": "It may be the first step of a chain that runs over depression."
+        },
+        {
+          "id": "c",
+          "text": "People with the same score of depression are equally tired on all rungs.",
+          "correct": true,
+          "feedback": "Yes. This is what the model says, and it says no more."
+        },
+        {
+          "id": "d",
+          "text": "Depression was measured better than the rung.",
+          "correct": false,
+          "feedback": "The result says nothing about the quality of the two measures."
+        }
+      ],
+      "hints": [
+        "What exactly does the model compare?"
+      ],
+      "explanation": "Mood can stand before both answers or between them. The same zero appears in both cases.",
+      "review": "explainer#mood",
+      "claims": [
+        "C28"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "For which question is the ladder a better choice than income?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many households cannot pay for heating?",
+          "correct": false,
+          "feedback": "This asks for money. Income and costs give the answer."
+        },
+        {
+          "id": "b",
+          "text": "Do people who feel left behind use fewer check-ups?",
+          "correct": true,
+          "feedback": "Yes. The question is about how people see their place, and only they can tell."
+        },
+        {
+          "id": "c",
+          "text": "Which districts need more social workers?",
+          "correct": false,
+          "feedback": "Here the deprivation of the area is the usual measure."
+        },
+        {
+          "id": "d",
+          "text": "Would higher benefits go along with better health?",
+          "correct": false,
+          "feedback": "This is about money, and about a change of it."
+        }
+      ],
+      "hints": [
+        "Which question is about a judgement of the people themselves?"
+      ],
+      "explanation": "The ladder measures a view. It is the right tool if the view is the subject.",
+      "review": "explainer#use",
+      "claims": [
+        "C1"
+      ]
+    }
+  ]
+}

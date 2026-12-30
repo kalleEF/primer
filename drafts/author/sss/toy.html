@@ -1,0 +1,233 @@
+<!--@ style -->
+.box { fill: var(--paper); stroke: var(--rule-strong, var(--ink-soft)); stroke-width: 1.5; }
+.box.caught { fill: var(--mark); stroke: none; opacity: 0.22; }
+.arrow { fill: none; stroke: var(--ink-soft); }
+.arrow.mood { stroke: var(--accent, #b4540a); }
+.head { fill: var(--ink-soft); }
+.head.mood { fill: var(--accent, #b4540a); }
+.dot.mood { fill: var(--accent, #b4540a); }
+.along { fill: none; stroke: var(--mark); stroke-width: 3.2; }
+.along.alone { stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 9 4; }
+.along.both { stroke: var(--accent, #b4540a); stroke-width: 2.6; stroke-dasharray: 2 4; }
+#scheme .axis { display: none; }
+.names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names span { display: inline-flex; align-items: center; }
+.names svg { width: 1.6rem; height: 0.8rem; margin: 0 0.35rem 0 0; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>What stands behind the two answers</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="box caught" x="1" y="1" width="14" height="7"/></svg>caught by the measures</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="arrow mood" stroke-width="2.5" d="M0 4.5L16 4.5"/></svg>mood; thicker = stronger</span>
+    </p>
+    <svg id="scheme" viewBox="0 0 430 330" role="img"></svg>
+  </div>
+  <div>
+    <h3>Health along the ladder</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="along alone" d="M0 8L16 1"/></svg>everybody</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="along" d="M0 7L16 2"/></svg>same measures</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="along both" d="M0 6L16 3"/></svg>same measures and mood</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="fit other" d="M0 7L16 2"/></svg>same measures, before a change</span>
+    </p>
+    <svg id="lines" viewBox="0 0 430 330" role="img"></svg>
+  </div>
+</div>
+<div id="numbers"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // An invented town. Each person has a position (education, job, income, savings, past) and a mood.
+  // Both go along with the rung (1 to 10, standard deviation 2) and with the own rating of health
+  // (0 to 100, standard deviation 20). The rung plays no role of its own, unless it comes first.
+  // rung, health: how strongly mood goes along with each answer, as a correlation in per cent.
+  // caught: per cent of the position that the study knows from its objective measures.
+  // first: 0 = mood comes before the rung, 1 = the rung comes before mood. The correlations stay the same.
+  defaults: { rung: 40, health: 50, caught: 64, first: 0 },
+  // Correlation of the position with the rung and with health
+  position: { rung: 0.5, health: 0.4 },
+
+  compute({ rung, health, caught }) {
+    const { rung: a, health: c } = this.position;
+    const [b, d, k] = [rung / 100, health / 100, caught / 100];
+    const unit = 20 / 2;
+    const alone = a * c + b * d;
+    // Beside the measures: the part that they share with both answers is taken out
+    const beside = (alone - k * a * c) / (1 - k * a * a);
+    // Beside the measures and mood: only the part of the position that nobody has measured is left
+    const both = (a * c * (1 - k)) / (1 - k * a * a - b * b);
+    return { alone: unit * alone, beside: unit * beside, both: unit * both, left: (100 * beside) / alone };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "In this invented town, everybody marks a rung from 1 to 10 and rates their own health from 0 to 100. Two things stand behind the answers: the position of a person (education, job, income, savings, past) and the mood. The rung itself does nothing to health. The numbers at the arrows are correlations in per cent.",
+    "The study knows only a part of each position, because it asks for education, job and income. The right picture shows how much better health is with each rung: among everybody, among people with the same objective measures, and among people with the same measures and the same mood. You can move the two round handles on the arrows of mood.",
+  ],
+};
+
+const START = { rung: 40, health: 50, caught: 64, first: 0 };
+
+const EXPERIMENTS = [
+  {
+    title: "A blood test",
+    text: "Beside the objective measures, health is 3.2 points better with each rung. Now the study replaces the own rating of health by a blood test. A test does not care about mood, so the arrow from mood to health goes from 50 to 0.",
+    question: "How much of these 3.2 points is left?",
+    options: ["Nothing", "About a quarter", "About two thirds", "All of it"],
+    correct: 1,
+    button: "Use the blood test",
+    hide: ["alone", "beside", "both", "left"],
+    before: { now: { ...START }, labels: ["Rating"] },
+    after: { now: { ...START, health: 0 }, other: { ...START }, labels: ["Test", "Rating"] },
+    explanation: [
+      "0.9 points are left. The part of mood is gone, because mood links two answers only if it goes along with both of them.",
+      "The rest comes from the position. Education, job and income catch 64 per cent of it. The rung knows something about the other 36 per cent, such as savings or debts, and these go along with the test as well. So even a remainder with a blood test does not show that the feeling itself matters for health.",
+    ],
+  },
+  {
+    title: "Ask for everything",
+    text: "People rate their own health again. This time the study also asks for savings, debts and childhood. It now knows the whole position, 100 in place of 64 per cent.",
+    question: "How much of the 3.2 points is left beside these measures?",
+    options: ["Nothing", "About a third", "About half", "More than three quarters"],
+    correct: 3,
+    button: "Measure the whole position",
+    hide: ["alone", "beside", "both", "left"],
+    before: { now: { ...START }, labels: ["64%"] },
+    after: { now: { ...START, caught: 100 }, other: { ...START }, labels: ["100%", "64%"] },
+    explanation: [
+      "2.7 of 3.2 points are left. Here, most of the remainder came from mood, and no list of objective measures takes it away, however long it is.",
+      "Only beside mood does the gradient vanish now: 0.0 points per rung. In real data, nobody knows the whole position or the whole mood, and so something nearly always remains.",
+    ],
+  },
+  {
+    title: "Turn the arrow",
+    text: "So far, mood came first. In a second town, the rung comes first: people who place themselves lower than others in the same position fall into a low mood, and a low mood harms health. The correlations between the answers are as strong as before.",
+    question: "What happens to the three gradients?",
+    options: ["The gradient of everybody becomes steeper", "The gradient beside measures and mood becomes steeper", "All three stay the same"],
+    correct: 2,
+    button: "Let the rung come first",
+    hide: ["alone", "beside", "both", "left"],
+    before: { now: { ...START }, labels: ["Mood first"] },
+    after: { now: { ...START, first: 1 }, other: { ...START }, labels: ["Rung first", "Mood first"] },
+    explanation: [
+      "All three stay the same, to the last digit. A gradient knows how closely things go together. It does not know what came first.",
+      "In the first town, better places on the ladder would change nothing for health. In the second one, they would help. A single survey gives the same numbers in both towns. An experiment, or the same people asked more than once, could tell them apart.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Let mood go along with the rung at 40 or more, and still let nothing be left beside the measures (less than 0.1 points per rung).",
+    solved: (state, values) => state.rung >= 40 && Math.abs(values.beside) < 0.1,
+    hint: "There are two leaks through which something can remain. Close both of them.",
+    comment: "Mood links two answers only if it goes along with both, and the position leaves nothing over only if it is known completely.",
+    example: { rung: 40, health: 0, caught: 100, first: 0 },
+  },
+  {
+    text: "Let the rung keep at least 95 per cent of its gradient beside the measures.",
+    solved: (state, values) => values.left >= 95,
+    hint: "What would the measures look like if they took nearly nothing away?",
+    comment: "Either the measures catch little of the position, or mood outweighs the position. A large remainder does not say which of the two it is.",
+    example: { rung: 40, health: 50, caught: 12, first: 0 },
+  },
+  {
+    text: "Let the gradient become steeper when mood enters the model: beside measures and mood, it is larger than beside the measures alone.",
+    solved: (state, values) => values.both > values.beside + 0.05,
+    hint: "What is mood for the study if it goes along with only one of the two answers?",
+    comment: "Mood that goes along with the rung alone is noise in the rung. Taking it out makes the rung a cleaner sign of the position, and the gradient grows.",
+    example: { rung: 60, health: 0, caught: 40, first: 0 },
+  },
+];
+
+const inWords = (state) => `mood at ${fixed(0)(state.rung)} per cent with the rung and ${fixed(0)(state.health)} per cent with health, ${fixed(0)(state.caught)} per cent of the position known, and ${state.first ? "the rung" : "mood"} first`;
+
+const ROWS = [
+  ["alone", "Everybody", "Points of health per rung", fixed(1)],
+  ["beside", "Measures", "Per rung, at the same objective measures", fixed(1)],
+  ["both", "Mood too", "Per rung, at the same measures and mood", fixed(1)],
+  ["left", "Left", "Second row in per cent of the first", fixed(0, "%")],
+];
+const LIVE = ["alone", "beside", "both"];
+
+function buildControls() {
+  fields("numbers", [
+    { key: "rung", label: "Mood and the rung", min: 0, max: 70, step: 5, unit: "%", slider: true },
+    { key: "health", label: "Mood and health", min: 0, max: 70, step: 5, unit: "%", slider: true },
+    { key: "caught", label: "Position known to the study", min: 0, max: 100, step: 4, unit: "%", slider: true },
+    { key: "first", label: "What comes first", options: [[0, "mood"], [1, "the rung"]] },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+/* Ends of the arrows in the scheme, on axes from 0 to 100: [from, to] */
+const ARROWS = {
+  positionRung: [[20, 70], [20, 29]],
+  positionHealth: [[32, 70], [68, 29]],
+  moodHealth: [[82, 70], [82, 29]],
+  moodRung: [[70, 70], [34, 29]],
+};
+
+function drawFigure(view) {
+  const state = view.now;
+  const values = toyModel.compute(state);
+  const hidden = secret("beside");
+
+  // Left: two causes above, two answers below, and four arrows as thick as the correlations
+  const scheme = chart("scheme", { height: 330, left: 6, right: 6, top: 6, bottom: 6, x: [0, 100], y: [0, 100] });
+  const arrow = (name, strength, kind, turned) => {
+    if (strength <= 0) return;
+    const [from, to] = turned ? [...ARROWS[name]].reverse() : ARROWS[name];
+    const [x1, y1, x2, y2] = [scheme.x(from[0]), scheme.y(from[1]), scheme.x(to[0]), scheme.y(to[1])];
+    const [length, width] = [Math.hypot(x2 - x1, y2 - y1), 1 + 9 * strength];
+    const [dx, dy] = [(x2 - x1) / length, (y2 - y1) / length];
+    const [size, half] = [9 + width, 5 + 0.8 * width];
+    scheme.add("path", { class: `arrow ${kind}`, "stroke-width": width, d: `M${x1} ${y1}L${x2 - dx * size} ${y2 - dy * size}` });
+    scheme.add("path", { class: `head ${kind}`, d: `M${x2} ${y2}L${x2 - dx * size - dy * half} ${y2 - dy * size + dx * half}L${x2 - dx * size + dy * half} ${y2 - dy * size - dx * half}Z` });
+  };
+  arrow("positionRung", toyModel.position.rung, "", false);
+  arrow("positionHealth", toyModel.position.health, "", false);
+  arrow("moodHealth", state.health / 100, "mood", false);
+  arrow("moodRung", state.rung / 100, "mood", state.first === 1);
+  const box = (x, y, name, below) => {
+    scheme.add("rect", { class: "box", x: scheme.x(x - 18), y: scheme.y(y + 13), width: scheme.x(36) - scheme.x(0), height: scheme.y(0) - scheme.y(26), rx: 6 });
+    scheme.text(x, y, name, { dy: below ? -3 : 5 });
+    if (below) scheme.text(x, y, below, { kind: "note", dy: 15 });
+  };
+  box(20, 84, "Position", `${fixed(0)(state.caught)}% known`);
+  scheme.add("rect", { class: "box caught", x: scheme.x(2), y: scheme.y(97), width: (scheme.x(36) - scheme.x(0)) * (state.caught / 100), height: scheme.y(0) - scheme.y(26), rx: 6 });
+  box(82, 84, "Mood", "");
+  box(20, 15, "Rung", "");
+  box(82, 15, "Health", "");
+  scheme.text(20, 50, "50", { dx: -18, dy: 4 });
+  scheme.text(38, 63, "40", { dx: 6, dy: -6 });
+  // Handles on the arrows of mood: at the box of mood 0, at the answer 70 per cent
+  const handle = (name, key, dx) => {
+    const [from, to] = ARROWS[name];
+    const at = 0.12 + (0.62 * state[key]) / 70;
+    const [px, py] = [from[0] + at * (to[0] - from[0]), from[1] + at * (to[1] - from[1])];
+    scheme.dot(px, py, "dot mood", 8);
+    scheme.text(px, py, `${fixed(0)(state[key])}`, { dx, dy: 5 });
+    scheme.grip(px, py, (_, y) => change({ [key]: within((((y - from[1]) / (to[1] - from[1]) - 0.12) / 0.62) * 70, { min: 0, max: 70, step: 5 }) }), 18);
+  };
+  handle("moodHealth", "health", 24);
+  handle("moodRung", "rung", 24);
+  scheme.show(`Position goes along with the rung at 50 and with health at 40 per cent. Mood goes along with the rung at ${state.rung} and with health at ${state.health} per cent. ${state.first ? "The rung comes before mood." : "Mood comes before the rung."} The study knows ${state.caught} per cent of the position.`);
+
+  // Right: three straight lines through the average person
+  const lines = chart("lines", { height: 330, x: [1, 10], y: [20, 100], xTicks: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], yTicks: [20, 40, 60, 80, 100], xText: fixed(0), yText: fixed(0), xTitle: "Rung", yTitle: "Own health, 0 to 100" });
+  const line = (slope, kind) => lines.line([[1, 60 - 4.5 * slope], [10, 60 + 4.5 * slope]], kind);
+  if (view.other && !hidden) line(toyModel.compute(view.other).beside, "fit other");
+  if (!hidden) {
+    line(values.alone, "along alone");
+    line(values.beside, "along");
+    line(values.both, "along both");
+  }
+  lines.show(hidden ? "The lines are hidden until you answer." : `Points of health per rung: ${fixed(1)(values.alone)} among everybody, ${fixed(1)(values.beside)} at the same measures, ${fixed(1)(values.both)} at the same measures and mood.`);
+  showFields(state);
+}

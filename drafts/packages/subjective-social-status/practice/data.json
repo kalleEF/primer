@@ -1,0 +1,102 @@
+{
+  "files": [
+    {
+      "file": "data/answers.csv",
+      "title": "General Social Survey, United States 2010 to 2018, people aged 25 or older with their place in society, health, education, job and income",
+      "source": "S12",
+      "licence": "NORC calls the data freely available to all and names no licence. Source: Davern et al., General Social Survey 1972-2024, NORC at the University of Chicago, gss.norc.org, copied from the R package gssr on 29 December 2026, a selection of rows and columns.",
+      "retrieved": "2026-12-29",
+      "rows": 6126,
+      "preparation": "Taken from gss_all in the R package gssr, version 0.9. Rows: people aged 25 or older in the surveys of 2010, 2012, 2014, 2016 and 2018 who marked a place on the scale (rank) and rated their health (6,849). Left out: 723 without years of schooling, prestige of the occupation, family income or household size. income is coninc (family income of the year before in dollars of 2000) divided by the square root of hompop, rounded to whole dollars. prestige is prestg10. high_pressure is 1 for the answer yes to hyperten, 0 for no, and empty for people who were not asked. weight is wtssps, rounded to three decimals. area joins the year and vstrat, cluster is vpsu.",
+      "variables": [
+        {
+          "name": "year",
+          "description": "Year of the survey"
+        },
+        {
+          "name": "area",
+          "description": "Stratum of the sample, a number for each year and area"
+        },
+        {
+          "name": "cluster",
+          "description": "Place within the area where people were drawn"
+        },
+        {
+          "name": "weight",
+          "description": "Weight of the person for the adults of the United States"
+        },
+        {
+          "name": "sex",
+          "description": "female or male"
+        },
+        {
+          "name": "age",
+          "description": "Age in years, 89 for 89 or older"
+        },
+        {
+          "name": "place",
+          "description": "Place in society as marked, 1 = top to 10 = bottom"
+        },
+        {
+          "name": "school",
+          "description": "Completed years of schooling, 0 to 20"
+        },
+        {
+          "name": "prestige",
+          "description": "Prestige score of the present or last occupation, 16 to 80"
+        },
+        {
+          "name": "income",
+          "description": "Family income of the year before in dollars of 2000, divided by the square root of the household size"
+        },
+        {
+          "name": "health",
+          "description": "Own rating: excellent, good, fair, poor"
+        },
+        {
+          "name": "mood",
+          "description": "very happy, pretty happy, not too happy, empty if not stated"
+        },
+        {
+          "name": "high_pressure",
+          "description": "1 if ever told by a doctor, nurse or other health professional to have high blood pressure, 0 if not, empty if not asked"
+        }
+      ]
+    },
+    {
+      "file": "data/twice.csv",
+      "title": "General Social Survey, the same people in 2018 and 2020: place in society and schooling",
+      "source": "S12",
+      "licence": "NORC calls the data freely available to all and names no licence. Source: Davern et al., General Social Survey 1972-2024, NORC at the University of Chicago, gss.norc.org, copied from the R package gssr on 29 December 2026, a selection of rows and columns.",
+      "retrieved": "2026-12-29",
+      "rows": 942,
+      "preparation": "Taken from gss_panel20 in the R package gssr: all people of the sample of 2018 who marked a place on the scale (rank) in 2018 and again in 2020. The people have new numbers.",
+      "variables": [
+        {
+          "name": "person",
+          "description": "Number of the person"
+        },
+        {
+          "name": "age_2018",
+          "description": "Age in 2018"
+        },
+        {
+          "name": "place_2018",
+          "description": "Place in society in 2018, 1 = top to 10 = bottom"
+        },
+        {
+          "name": "place_2020",
+          "description": "Place in society in 2020, 1 = top to 10 = bottom"
+        },
+        {
+          "name": "school_2018",
+          "description": "Years of schooling as told in 2018"
+        },
+        {
+          "name": "school_2020",
+          "description": "Years of schooling as told in 2020"
+        }
+      ]
+    }
+  ]
+}
