@@ -1,0 +1,195 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "weights",
+      "title": "Education counts twice",
+      "goal": "G2",
+      "hints": [
+        "What does \"twice the weight\" mean in a sum?",
+        "The new index is a sum of three terms, and one of them is multiplied by 2. Both formulas have the new standardised index, sex and age on the right side.",
+        "Use edu_points, job_points and income_points for the sum. The two models differ only in the outcome on the left of ~: smokes and dissatisfied."
+      ],
+      "checks": [
+        {
+          "label": "Smoking along the new index",
+          "value": "smokes_2",
+          "needs": "a number `smokes_2` in percentage points",
+          "expected": -9.2113971,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -8.7235188,
+              "feedback": "This is the gradient of the usual index. Education has to count twice."
+            },
+            {
+              "value": -8.0755224,
+              "feedback": "Here, income counts twice. The question asks for education."
+            },
+            {
+              "value": -1.3906397,
+              "feedback": "This is the gradient per point. Use the standardised index."
+            }
+          ]
+        },
+        {
+          "label": "Dissatisfaction with health along the new index",
+          "value": "health_2",
+          "needs": "a number `health_2` in percentage points",
+          "expected": -3.3067548,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -3.5067154,
+              "feedback": "This is the gradient of the usual index. Education has to count twice."
+            },
+            {
+              "value": -9.2113971,
+              "feedback": "This is the gradient for smoking. Change the outcome."
+            },
+            {
+              "value": -3.830847,
+              "feedback": "Here, income counts twice. The question asks for education."
+            }
+          ]
+        }
+      ],
+      "explanation": "With double weight for education, the gradient in smoking becomes steeper (−9.2 in place of −8.7 points) and the one in dissatisfaction with health flatter (−3.3 in place of −3.5). No weight is best for both outcomes: smoking goes along with education most closely, dissatisfaction with income. Whoever chooses the weights after a look at the outcome can make a gradient steeper at will. So take the weights of a published index, or show the parts.",
+      "claims": [
+        "C1",
+        "C11"
+      ]
+    },
+    {
+      "chunk": "no-income",
+      "title": "People without an income",
+      "goal": "G4",
+      "hints": [
+        "Which function gives a share with weights, and which rows have an index?",
+        "The first blank is 100 times a weighted mean. The second one keeps the rows of people whose index is not empty.",
+        "Write weighted.mean() with the outcome and the weights. For the rows, use is.na() with an exclamation mark in front."
+      ],
+      "checks": [
+        {
+          "label": "Smokers among people without an income",
+          "value": "by_answer[no_income == TRUE, smokes]",
+          "needs": "a table `by_answer` with the columns `no_income` and `smokes`",
+          "expected": 24.4296774,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": 28.7907467,
+              "feedback": "These are the people with an income. Look at the row TRUE."
+            },
+            {
+              "value": 24.8081841,
+              "feedback": "The weights are missing."
+            },
+            {
+              "value": 0.2442968,
+              "feedback": "This is a share. Multiply it by 100."
+            }
+          ]
+        },
+        {
+          "label": "Gradient along education, people with an index",
+          "value": "slope_index",
+          "needs": "a number `slope_index` in percentage points",
+          "expected": -9.541698,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -9.0803872,
+              "feedback": "This is the gradient among everybody. Keep only people with an index."
+            },
+            {
+              "value": -9.4963987,
+              "feedback": "This uses edu_z, whose unit belongs to another group of people. Keep edu_all_z."
+            },
+            {
+              "value": -9.2248666,
+              "feedback": "These are the people with an income. Some of them have no job and therefore no index."
+            }
+          ]
+        }
+      ],
+      "explanation": "People without an income smoke less often (24 against 29 per cent), and more of them have tertiary education. Among everybody, smoking is 9.1 points less frequent per standard deviation of education, among people with an index 9.5 points. So leaving people out makes the gradient look a little steeper here. In another survey, it can go the other way. A report should show this comparison in one line.",
+      "claims": [
+        "C15"
+      ]
+    },
+    {
+      "chunk": "fill-in",
+      "title": "Fill the gaps",
+      "goal": "G4",
+      "hints": [
+        "Which people have an empty income part but a job, and what do you know about them?",
+        "Take everybody with job points. Fill the empty income points with (edu_points + job_points) / 2, add up, and standardise. For the interval, each new sample has to give both gradients: the one with filled values and the one of the complete cases.",
+        "fifelse(is.na(income_points), ..., income_points) fills only the empty cells. For the complete cases, store a second standardised column that stays empty for the others: lm() leaves out empty rows by itself. Then use replicate() with whole households."
+      ],
+      "checks": [
+        {
+          "label": "Gradient of the filled index",
+          "value": "filled",
+          "needs": "a number `filled` in percentage points",
+          "expected": -8.5372324,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -8.7235188,
+              "feedback": "This is the gradient of the complete cases. The filled people have to be part of it."
+            },
+            {
+              "value": -8.02811,
+              "feedback": "The empty incomes were treated as 0 points. Fill them with the average of the other two parts."
+            },
+            {
+              "value": -8.5659085,
+              "feedback": "This fills the gaps with the average income points of all people. The task asks for the average of the other two parts of the same person."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit, filled minus complete",
+          "value": "limits[[1]]",
+          "needs": "two numbers in `limits`, the lower one first",
+          "expected": -0.165,
+          "tolerance": 0.15,
+          "slips": [
+            {
+              "value": -9.5,
+              "feedback": "This is a limit of the gradient itself. The question asks for the difference between the two gradients."
+            },
+            {
+              "value": -0.536,
+              "feedback": "Complete minus filled. Turn the difference round."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit, filled minus complete",
+          "value": "limits[[2]]",
+          "needs": "two numbers in `limits`, the lower one first",
+          "expected": 0.535,
+          "tolerance": 0.15,
+          "slips": [
+            {
+              "value": -7.5,
+              "feedback": "This is a limit of the gradient itself. The question asks for the difference between the two gradients."
+            },
+            {
+              "value": 0.165,
+              "feedback": "Complete minus filled. Turn the difference round."
+            }
+          ]
+        }
+      ],
+      "explanation": "With the filled index, smoking is 8.5 points less frequent per standard deviation, among the complete cases 8.7 points. The difference of 0.2 points has an interval from about −0.2 to 0.5, so the choice hardly changes the result here. For a methods section: \"For 1,126 people without a stated income, we used the average of their points for education and occupation. The gradient was −8.5 points per standard deviation, against −8.7 among people with complete data.\" The filling pretends that income fits the other two parts in each person. For a paper, an estimate with a random error is the better way, and multiple imputation the usual one.",
+      "claims": [
+        "C15"
+      ]
+    }
+  ]
+}

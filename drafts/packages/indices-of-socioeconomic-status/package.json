@@ -1,0 +1,122 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "indices-of-socioeconomic-status",
+  "version": "1.0.0",
+  "title": "Indices of socioeconomic status",
+  "subtitle": "What one score from education, occupation and income says, what the sum hides, and what to do if a part is missing",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-30",
+  "learner": {
+    "note": "Has read results by low, medium and high socioeconomic status, for example in German health reports, and wants to know what stands behind the score and when its parts say more."
+  },
+  "minutes": {
+    "explainer": 28,
+    "toy": 18,
+    "case": 14,
+    "quiz": 28,
+    "practice": 50
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Calculate the score of a person in an index like the German one, and say where its points and groups come from."
+    },
+    {
+      "id": "G2",
+      "text": "Explain and show what a sum hides: other lives behind the same score, and a fixed exchange between its parts."
+    },
+    {
+      "id": "G3",
+      "text": "Choose between an index and its parts for a question, and compare them fairly."
+    },
+    {
+      "id": "G4",
+      "text": "Find out whether people with a missing part change a gradient, and choose a way to deal with them."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Percentage point",
+      "explanation": "The unit of a difference between two percentages. From 20 to 30 per cent is 10 percentage points."
+    },
+    {
+      "term": "Standard deviation",
+      "explanation": "The typical distance of single values from their mean. It serves as a common unit for scales of different width."
+    },
+    {
+      "term": "Net equivalent income",
+      "explanation": "The income of a household after taxes, divided by a number for its needs, so that households of different size can be compared."
+    },
+    {
+      "term": "Regression coefficient",
+      "explanation": "How much the outcome changes on average if a variable is one unit higher and the other variables in the model stay the same."
+    },
+    {
+      "term": "95 per cent interval",
+      "explanation": "A range that shows how much an estimate from a sample can differ by chance. Narrow means precise."
+    },
+    {
+      "term": "R with data.table (for the practice)",
+      "explanation": "You can run a script and read table[rows, columns, by]. The practice explains the other functions in short."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "The German index: points, sum and groups",
+      "Equal scores from different profiles",
+      "Index against parts: other people, other groups, chance",
+      "Missing income: leave out, fill, estimate"
+    ],
+    "excludes": [
+      {
+        "topic": "How education, income and occupation are measured",
+        "reason": "Each of the three has a primer of its own."
+      },
+      {
+        "topic": "Weights from principal components",
+        "reason": "The primer on indices of area deprivation explains them with places. They work in the same way for people."
+      },
+      {
+        "topic": "Multiple imputation",
+        "reason": "A large topic of its own on missing data. This primer names it as the usual way for a paper."
+      },
+      {
+        "topic": "Which part of social position causes illness",
+        "reason": "This is a causal question. It needs a design for it, and this primer describes."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Subjective social status",
+      "why": "Lets people place themselves on a ladder and asks what this adds to an index.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Missing data and multiple imputation",
+      "why": "Shows how to estimate missing values and carry their uncertainty into the interval.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Indices of area deprivation",
+      "why": "Builds a score for places with domains and weights.",
+      "relation": "alternative"
+    },
+    {
+      "title": "Measures of social position",
+      "why": "Compares education, income, occupation and their combinations in one overview.",
+      "relation": "background"
+    }
+  ],
+  "open_points": [
+    "The two articles on the German index (2013) were read through a tool that returns paraphrases, one of them in an English version. Their tables were read in the same way. The article on the survey of children and adolescents was read in full.",
+    "The points in the practice follow the German index only in part. Education gets points by the average equivalent income, without age and sex. Occupation is the ISEI of the person and not of the household. The groups of income are Polish ones.",
+    "The part of explained variance that chance alone would give is an approximation for measures without any link. It was calculated for this primer and does not stand in the article.",
+    "The article on back pain exchanges two numbers between text and table. The primer shows this and has not asked the authors.",
+    "The lead of income over the index for dissatisfaction with health is small, and its interval lies just above zero.",
+    "The file of the practice does not tell how the households were drawn, so its intervals treat them as a simple random sample.",
+    "The minutes are estimated from the length of the texts and the number of questions and steps. Nobody has measured them."
+  ]
+}

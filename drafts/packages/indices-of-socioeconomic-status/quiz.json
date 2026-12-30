@@ -1,0 +1,574 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "Leyla has the Abitur with vocational training (4.8 points). Her occupation gives 4.7 points, the one of her partner, the main earner, 5.2. The net equivalent income gives 5.5 points. Which score does Leyla get in the German index? Give one decimal.",
+      "answer": 15.5,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 15.0,
+          "feedback": "This takes Leyla's own occupation. The higher value of the respondent and the main earner counts."
+        },
+        {
+          "value": 20.2,
+          "feedback": "This adds both occupations. Only the higher one counts."
+        },
+        {
+          "value": 5.2,
+          "feedback": "This is close to the average of the parts. The index is their sum."
+        }
+      ],
+      "hints": [
+        "Whose occupation counts?"
+      ],
+      "explanation": "For the occupation, the higher value counts: 5.2. The sum is 4.8 + 5.2 + 5.5 = 15.5 points.",
+      "review": "explainer#recipe",
+      "claims": [
+        "C1",
+        "C7"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "Tim and Olga have the same score. Tim has 6.1 points for education, 3.6 for occupation and 3.0 for income. Olga has 3.0 for education and 3.6 for occupation. How many points does she have for income? Give one decimal.",
+      "answer": 6.1,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 3.0,
+          "feedback": "Then her sum would be 9.6, and Tim has 12.7."
+        },
+        {
+          "value": 12.7,
+          "feedback": "This is the sum of all three parts. Subtract her other two."
+        },
+        {
+          "value": 3.1,
+          "feedback": "This is the difference between their points for education. Add it to Tim's 3.0 points for income."
+        }
+      ],
+      "hints": [
+        "First calculate the sum that both have."
+      ],
+      "explanation": "Tim has 6.1 + 3.6 + 3.0 = 12.7 points. Olga reaches it with 12.7 − 3.0 − 3.6 = 6.1 points for income. Each point less in education is made up by a point more in income.",
+      "review": "explainer#hides",
+      "claims": [
+        "C1"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Over ten years, all incomes in a country rise by a third, and many more people finish the Abitur. What happens to the share of people with a low status in the German index?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It falls, because fewer people have a low income than before",
+          "correct": false,
+          "feedback": "This would hold with fixed limits. The limits follow the data."
+        },
+        {
+          "id": "b",
+          "text": "It stays at a fifth, because of how the group is defined",
+          "correct": true,
+          "feedback": "Yes. Low status is the lowest fifth of the people in each survey."
+        },
+        {
+          "id": "c",
+          "text": "It rises, because more people compete for the same good jobs",
+          "correct": false,
+          "feedback": "The share is a matter of definition. It cannot rise."
+        },
+        {
+          "id": "d",
+          "text": "Nobody can say without the data of both surveys",
+          "correct": false,
+          "feedback": "The limits have to be found in the data, but the share is known."
+        }
+      ],
+      "hints": [
+        "How is the low group defined?"
+      ],
+      "explanation": "The groups follow the distribution. The index can show whether the gap in health between the groups changes. It cannot show whether fewer people live in poor conditions.",
+      "review": "explainer#recipe",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Along an index of education and income, the share of people with an unhealthy diet falls evenly from 50 to 40 to 30 per cent. Which conclusion is safe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both education and income go along with diet.",
+          "correct": false,
+          "feedback": "The same three numbers appear if only one of them does."
+        },
+        {
+          "id": "b",
+          "text": "In the middle group, everybody has a risk of about 40 per cent.",
+          "correct": false,
+          "feedback": "The 40 per cent can be a mixture of 50 and 30."
+        },
+        {
+          "id": "c",
+          "text": "At least one of the two parts goes along with diet.",
+          "correct": true,
+          "feedback": "Yes. More cannot be read from the index alone."
+        },
+        {
+          "id": "d",
+          "text": "Education goes along with diet about as closely as income.",
+          "correct": false,
+          "feedback": "Nothing in the three numbers speaks about the two parts."
+        }
+      ],
+      "hints": [
+        "Which worlds could stand behind these three numbers?"
+      ],
+      "explanation": "An even gradient can come from education alone, from income alone, or from both. Only a table by the parts can tell.",
+      "review": "explainer#hides",
+      "claims": [
+        "C11"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "number",
+      "goal": "G4",
+      "prompt": "Of 500 people with little education, 200 are often lonely, of 500 with much education 100. Now 100 people with little education give no income, and 60 of them are often lonely. By how many percentage points does the gap between little and much education shrink if these 100 are left out?",
+      "answer": 5,
+      "tolerance": 0.2,
+      "decimals": 0,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 15,
+          "feedback": "This is the gap that is left. The question asks by how much it shrinks."
+        },
+        {
+          "value": 20,
+          "feedback": "This is the gap among everybody: 40 minus 20 per cent."
+        },
+        {
+          "value": 12,
+          "feedback": "You divided the remaining 140 lonely people by 500. Only 400 people are left in this group."
+        },
+        {
+          "value": 6,
+          "feedback": "You divided by 1,000. The gap compares shares within the two groups."
+        }
+      ],
+      "hints": [
+        "How many people with little education are left, and how many of them are lonely?",
+        "140 of 400 people are left with little education who are often lonely: 35 per cent."
+      ],
+      "explanation": "Among everybody, the gap is 40 − 20 = 20 points. Without the 100 people, 140 of 400 with little education are lonely, or 35 per cent. The gap is 15 points, 5 points smaller.",
+      "review": "explainer#missing",
+      "claims": [
+        "C15"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A health office wants to know whether tooth decay in children goes along more with the parents' knowledge or with their money. Which analysis helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The three status groups of the index, side by side",
+          "correct": false,
+          "feedback": "The index joins both and cannot separate them."
+        },
+        {
+          "id": "b",
+          "text": "The index, with a finer division into ten groups of equal size",
+          "correct": false,
+          "feedback": "More groups do not show which part stands behind them."
+        },
+        {
+          "id": "c",
+          "text": "The index with double weight for the income",
+          "correct": false,
+          "feedback": "A weight is a decision of the office. It does not answer the question."
+        },
+        {
+          "id": "d",
+          "text": "Tooth decay by education and by income, side by side",
+          "correct": true,
+          "feedback": "Yes. Only the parts can show which of them goes along with tooth decay."
+        }
+      ],
+      "hints": [
+        "What does a sum do to the two things that the office wants to tell apart?"
+      ],
+      "explanation": "For questions about reasons or target groups, the makers of the index themselves recommend its parts. Even then, the result shows a link and no proof of a cause.",
+      "review": "explainer#choice",
+      "claims": [
+        "C11"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "A newspaper writes: \"Of people with a low status, 36 per cent sleep badly, with a medium status 28 per cent.\" In the data, sleep goes along with income only, and the index adds education and income. Explain what the 28 per cent hide, and say which table the newspaper should print.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Explains that the medium group mixes people with little money and much education with people with much money and little education (or people with middling values).",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Concludes that the first of these sleep about as badly as the low group and the others about as well as the high group, so the 28 per cent describe neither.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Asks for a table by income, or by income and education together.",
+          "points": 1
+        }
+      ],
+      "model_answer": "The medium group is a mixture. Some have much education and a low income, others little education and a high income. If sleep goes along with income only, the first sleep about as badly as people with a low status, and the second about as well as people with a high status. The 28 per cent are an average that fits neither of them. The newspaper should print the shares by income, best together with education, so that readers see that education makes no difference here.",
+      "hints": [
+        "Which two very different kinds of people can have a medium score?"
+      ],
+      "explanation": "Whenever a middle group is described by one number, ask who is in it.",
+      "review": "explainer#hides",
+      "claims": [
+        "C10"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "Two models explain sick leave with data on 201 people. Model A uses 8 occupational groups, model B one index score. A explains 0.05 of the differences, B 0.04. Which measure goes along with sick leave more closely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Occupation, because it explains more",
+          "correct": false,
+          "feedback": "Seven free numbers explain about 0.035 by chance alone."
+        },
+        {
+          "id": "b",
+          "text": "Neither can be said to lead: A has more free numbers",
+          "correct": true,
+          "feedback": "Yes. By chance alone, A explains about 7 ÷ 200 = 0.035 and B 0.005. Above chance, B is even ahead."
+        },
+        {
+          "id": "c",
+          "text": "The index, because one number is always the better model",
+          "correct": false,
+          "feedback": "No measure wins by its form. Here the chance part has to be taken off first."
+        },
+        {
+          "id": "d",
+          "text": "Both are of no use, because they explain so little",
+          "correct": false,
+          "feedback": "Small shares of explained differences are usual for single people and can still mean large gaps between groups."
+        }
+      ],
+      "hints": [
+        "How much would eight groups explain if they had nothing to do with sick leave?"
+      ],
+      "explanation": "Each free number explains about 1 ÷ (n − 1) by chance. Taken off, 0.015 remain for the occupation and 0.035 for the index, and even this difference would need an interval.",
+      "review": "case#chance",
+      "claims": [
+        "C19"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "In a survey on depression, 25 per cent of the people do not tell their income. The report uses an index and states: \"People without complete information were excluded.\" Write to the authors: why can this change the results, and which two or three things should they show?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that people without an income may differ from the others, for example in depression or in education, so that the gradient among the rest can be too flat or too steep.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Asks for a comparison of people with and without an index (depression, education, age) or for the gradient by education among everybody and among the complete cases.",
+          "points": 2
+        },
+        {
+          "id": "r3",
+          "criterion": "Suggests a way to keep them, such as an estimated income with a random error, or an analysis by education for everybody.",
+          "points": 1
+        }
+      ],
+      "model_answer": "A quarter of the people is a large part. If those who do not tell their income are depressed more often, or if they mostly have little education, the gradient among the others differs from the one in the population. It can be too flat or too steep. Please show how many people with and without an index are depressed, and how old and how educated they are. Please also show the gradient by education twice, for everybody and for the people with an index. If the results differ, an estimated income with a random error would let you keep these people.",
+      "hints": [
+        "Which part of the index is known for nearly everybody?"
+      ],
+      "explanation": "Leaving people out does no harm if they are like the others. The report has to show whether they are.",
+      "review": "explainer#missing",
+      "claims": [
+        "C15"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A team fills missing incomes with the prediction of a regression from education and occupation, without a random error. What is the consequence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The filled incomes are too high on average.",
+          "correct": false,
+          "feedback": "On average, a good prediction is right. The spread is the problem."
+        },
+        {
+          "id": "b",
+          "text": "The filled people have no index and drop out.",
+          "correct": false,
+          "feedback": "They get an index, because the gap is filled."
+        },
+        {
+          "id": "c",
+          "text": "The filled incomes fit the other parts too well.",
+          "correct": true,
+          "feedback": "Yes. All of them lie on the line of the prediction, and unusual profiles disappear."
+        },
+        {
+          "id": "d",
+          "text": "The team cannot use the weights of the survey any more.",
+          "correct": false,
+          "feedback": "Weights have nothing to do with it."
+        }
+      ],
+      "hints": [
+        "What do real people have that a prediction leaves out?"
+      ],
+      "explanation": "Real incomes scatter around any prediction. The random error brings this scatter back. The German survey of 2009 therefore added one.",
+      "review": "explainer#missing",
+      "claims": [
+        "C15"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "In a survey, the gap in smoking is 25 points between low and high education and 18 points between a low and a high index. \"Low education\" holds 7 per cent of the people, \"low index\" 20 per cent. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Smoking goes along more closely with education than with the index.",
+          "correct": false,
+          "feedback": "Perhaps. But the first group is much smaller and more extreme, so the two gaps cannot be compared yet."
+        },
+        {
+          "id": "b",
+          "text": "The two gaps are not comparable, because the groups differ in size.",
+          "correct": true,
+          "feedback": "Yes. A measure that uses the whole distribution, such as the slope index or a gradient per standard deviation, solves this."
+        },
+        {
+          "id": "c",
+          "text": "The index has been calculated wrongly, since it contains education itself.",
+          "correct": false,
+          "feedback": "An index can show a smaller gap than one of its parts without any error."
+        },
+        {
+          "id": "d",
+          "text": "Income and occupation protect people with little education from smoking.",
+          "correct": false,
+          "feedback": "The gaps describe groups. They do not show that anything protects anybody."
+        }
+      ],
+      "hints": [
+        "Would a gap between the lowest 7 and the lowest 20 per cent be the same if both came from the same measure?"
+      ],
+      "explanation": "The smaller and more extreme a group is, the larger its distance from the top can become. Compare measures only with groups of equal size or with a gradient over all people.",
+      "review": "explainer#choice",
+      "claims": [
+        "C12"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "From where do the points for education in the German index come?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From the average earnings of people with this education",
+          "correct": true,
+          "feedback": "Yes. A regression with age and sex gives the averages, and they are put on a scale from 1 to 7."
+        },
+        {
+          "id": "b",
+          "text": "From the number of years that this education usually takes",
+          "correct": false,
+          "feedback": "Years of schooling are another way to order education. The index uses earnings."
+        },
+        {
+          "id": "c",
+          "text": "From the prestige that people give to this education",
+          "correct": false,
+          "feedback": "Prestige is rated for occupations. It plays no role here."
+        },
+        {
+          "id": "d",
+          "text": "From the health of people with this education",
+          "correct": false,
+          "feedback": "Then the index would contain the outcome that it should describe."
+        }
+      ],
+      "hints": [
+        "Which kind of data did the makers use to put a number on a degree?"
+      ],
+      "explanation": "The points follow earnings on the labour market. So even the part for education is close to money.",
+      "review": "explainer#recipe",
+      "claims": [
+        "C2"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "Four groups of 50 people differ in education and income. With little education, 60 per cent rarely do sports, with much education 30 per cent, whatever the income is. An index gives 1 or 2 points for each part. How many per cent rarely do sports among those with 3 points?",
+      "answer": 45,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "slips": [
+        {
+          "value": 60,
+          "feedback": "This is the half with little education. The group with 3 points also holds people with much education."
+        },
+        {
+          "value": 30,
+          "feedback": "This is the half with much education. The group with 3 points also holds people with little education."
+        },
+        {
+          "value": 90,
+          "feedback": "This is the sum of both shares. Take the average of the two equal halves."
+        }
+      ],
+      "hints": [
+        "Which two groups have 3 points?"
+      ],
+      "explanation": "Three points come from little education with a high income or much education with a low income, 50 people each: (60 + 30) ÷ 2 = 45 per cent.",
+      "review": "explainer#hides",
+      "claims": [
+        "C10"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "For which of these tasks is one index the most practical choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To find out why unskilled workers have more back pain",
+          "correct": false,
+          "feedback": "This asks for a reason. The job itself has to be looked at."
+        },
+        {
+          "id": "b",
+          "text": "To choose the group for a course on reading food labels",
+          "correct": false,
+          "feedback": "This needs the part that goes along with the problem, probably education."
+        },
+        {
+          "id": "c",
+          "text": "To show how the social gap in obesity has changed since 2010",
+          "correct": true,
+          "feedback": "Yes. A trend in one number per year is what an index is good for."
+        },
+        {
+          "id": "d",
+          "text": "To decide whether it is money or knowledge that keeps people from screening",
+          "correct": false,
+          "feedback": "The index joins both and cannot separate them."
+        }
+      ],
+      "hints": [
+        "Which task needs a description and no reason?"
+      ],
+      "explanation": "An index is at its best where the question is how large and since when, and at its worst where it is why and for whom.",
+      "review": "explainer#choice",
+      "claims": [
+        "C11"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "How do you find out whether leaving out people without an income has changed a gradient by an index?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Repeat the analysis with a larger sample",
+          "correct": false,
+          "feedback": "A larger sample would lack the same kind of people."
+        },
+        {
+          "id": "b",
+          "text": "Compare the index with the subjective social status",
+          "correct": false,
+          "feedback": "This compares two measures. It says nothing about the missing people."
+        },
+        {
+          "id": "c",
+          "text": "Look at whether the missing people are fewer than 10 per cent",
+          "correct": false,
+          "feedback": "The number alone does not settle it. It depends on how different they are."
+        },
+        {
+          "id": "d",
+          "text": "Compare the gradient by education with and without them",
+          "correct": true,
+          "feedback": "Yes. Education is known for nearly everybody, so both gradients can be calculated."
+        }
+      ],
+      "hints": [
+        "Which measure is known for the people without an income as well?"
+      ],
+      "explanation": "The part that everybody has answered works as a test. If its gradient hardly moves, the missing people have done little harm.",
+      "review": "explainer#missing",
+      "claims": [
+        "C15"
+      ]
+    }
+  ]
+}

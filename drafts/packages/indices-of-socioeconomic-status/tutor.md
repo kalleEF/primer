@@ -1,0 +1,57 @@
+## Misunderstandings
+
+- **"The same score means the same position."** Go back to Anna and Ben. Ask what they could buy, and what they know about health.
+- **"An index is better because it uses more information."** It uses more questions and then forces them into one number. For a single outcome, a part can show more. The practice shows this twice.
+- **"The points are natural."** Somebody chose them. In the German index, the points for education follow earnings {C2}, those for occupation follow ISEI {C3}, and those for income follow the ranks of the incomes {C4}.
+- **"A flat index means no inequality."** Go to the second experiment of the toy example. Two gradients in opposite directions cancel out in the sum.
+- **"The makers of the index and its critics contradict each other."** Less than it seems. Lampert and colleagues recommend the parts for reasons and target groups themselves {C11}.
+- **"If 88 per cent have an index, the rest does not matter."** It depends on who they are. Compare them with the others in the outcome and in education.
+- **"The part with the steepest gradient is the cause."** It goes along with the outcome most closely. Parts borrow gradients from each other, as the third challenge shows.
+
+## Other explanations
+
+- **A decathlon.** Two athletes have the same number of points. One runs fast, the other throws far. For the relay team, the sum is of little use.
+- **A school report.** An average mark of 2.5 can come from even marks or from a 1 in music and a 4 in mathematics. Parents ask for the single marks.
+- **An exchange office.** The points are the exchange rate between education, work and money. Somebody has fixed the rate, and with another one, people change their place.
+
+## Toy example
+
+The state holds three values. `edu` tells how many points more frequent the outcome is with each step less education, among people with the same income, and `inc` the same for income. `close` tells how closely both parts go together, in per cent.
+
+Experiments: 1. Another outcome: from education only to income only, the gradient along the index stays at −6.8. The ones along education and income change places (−8.2 and −3.3). 2. No gradient?: with 8 and −8 points, the index shows 0.0, education −3.9 and income +3.9. The groups run from 14 to 46 per cent. 3. Closer together: at 90 per cent, the index has −8.0 and education −8.2.
+
+Challenges, with a solution each: 10 points for both parts and 20 per cent closeness (index −12.6, both parts −9.8). 10 and −6 points (46 and 14 per cent at 4 points). 11 and 0 points with 70 per cent closeness (income −6.3).
+
+A learner may ask why income has a gradient of −3.3 in the first town although it plays no role. People with a higher income have more education there. This is the point of the third challenge.
+
+## Real-world example
+
+The puzzle is the comparison of measures with different numbers of free values. The rule 1 ÷ (n − 1) for each free number is an average for measures without any link. It is an approximation, and the calculation is by the author of the primer {C19}. An adjusted R² corrects for the same thing.
+
+The text and the table of the article exchange two values (0.02 and 0.01) {C20}. The reason is not known. The authors were not asked.
+
+If a learner asks for a better design, name three things: more people with little education and with manual work, an interval for the differences between the measures, and the income of the household.
+
+## Quiz
+
+- **Q2:** the exchange is point against point, so the difference in one part has to be made up by the others.
+- **Q5:** let the learner write down both groups of people with their numbers before dividing.
+- **Q7:** a good answer names the mixture in the middle group and asks for the table by the parts.
+- **Q9:** the answer needs both: who is missing, and what this does to the gradient.
+- **Q11:** other groups, other people and chance are three separate reasons.
+
+## R practice
+
+- **Points for education:** 1, 2.24, 3.79 and 7.00, from average incomes of 1,247, 1,537, 1,900 and 2,652 złoty.
+- **Who has an index:** 12,623 of 14,331 people (88 per cent). 582 have no job code, 1,173 no income, 47 lack both.
+- **Groups:** smokers 42.0, 29.3 and 15.3 per cent, dissatisfied with health 17.5, 9.8 and 4.5.
+- **Same score (10 to 12 points):** even profiles 26.1 and 9.1 per cent, more education 15.0 and 13.4, more income 32.3 and 7.4. The second group has 201 people.
+- **Gradients:** smoking −8.72 (index), −9.50 (education), −6.91, −5.24. Health −3.51, −2.52, −2.11, −3.98 (income).
+- **weights:** −9.21 and −3.31. Education twice brings the index closer to education.
+- **no-income:** 24.4 per cent of people without an income smoke, against 28.8. Along education, −9.08 for everybody and −9.54 with an index.
+- **fill-in:** −8.54, limits about −0.2 and 0.5. Zero points in place of the average give −8.03, because an empty income is then treated like the lowest one.
+- **Own data:** the most common stop is a level of education without points in `my_points`.
+
+## Limits
+
+The primer explains one national index in detail. Principal components as a way to weights are the topic of the primer on [area deprivation](primer:area-deprivation). It does not say which part causes an outcome. Methods for missing data are only named. The town of the toy example and all numbers without a source are invented.
