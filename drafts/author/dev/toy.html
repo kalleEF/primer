@@ -1,0 +1,197 @@
+<!--@ style -->
+.lower { fill: var(--mark); fill-opacity: 0.35; stroke: var(--mark); stroke-width: 2.4; }
+.higher { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-dasharray: 6 4; }
+.handle { fill: var(--mark); stroke: var(--paper); stroke-width: 1.5; }
+.handle.h { fill: var(--ink); }
+.part { fill: var(--mark); }
+.part.base { fill: var(--ink-soft); }
+.names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names span { display: inline-flex; align-items: center; }
+.names svg { width: 1.6rem; height: 0.9rem; margin: 0 0.35rem 0 0; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>Extra cases as areas</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="lower" x="1" y="1" width="14" height="7"/></svg>lower group</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="higher" x="1" y="1" width="14" height="7"/></svg>higher group, dashed</span>
+    </p>
+    <svg id="areas" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+  <div>
+    <h3>The four parts of the gap</h3>
+    <p class="names"><span>Bars below zero make the gap smaller.</span></p>
+    <svg id="parts" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+</div>
+<div id="numbers"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // Two groups of 100 people each. Without noise at night, 12 people of the lower and 8 of the higher
+  // group sleep badly.
+  // lowShare, highShare: people with noise at night in each group, per cent.
+  // lowAdds, highAdds: how many points the noise adds to the risk of sleeping badly.
+  defaults: { lowShare: 40, highShare: 20, lowAdds: 15, highAdds: 10 },
+  without: { low: 12, high: 8 },
+
+  compute({ lowShare, highShare, lowAdds, highAdds }) {
+    const more = (lowShare - highShare) / 100;
+    const stronger = lowAdds - highAdds;
+    const low = this.without.low + (lowShare / 100) * lowAdds;
+    const high = this.without.high + (highShare / 100) * highAdds;
+    return {
+      low,
+      high,
+      gap: low - high,
+      base: this.without.low - this.without.high,
+      exposure: more * highAdds,
+      effect: (highShare / 100) * stronger,
+      both: more * stronger,
+    };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "Noise at night disturbs sleep. In the lower social group, 40 of 100 people live with it, in the higher one 20. Without noise, 12 and 8 of 100 sleep badly. Noise adds 15 points in the lower group and 10 in the higher one. All numbers are invented, and we assume that the noise is really the cause.",
+    "The rectangles show the extra cases: people with noise from left to right, points that the noise adds from bottom to top. You can drag the upper right corner of each rectangle. The bars split the gap between the groups into four parts.",
+  ],
+};
+
+const START = { lowShare: 40, highShare: 20, lowAdds: 15, highAdds: 10 };
+
+const EXPERIMENTS = [
+  {
+    title: "Equal exposure",
+    text: "The gap in bad sleep is 8 points. A city moves the night traffic out of the streets of the lower group, until only 20 of 100 people live with noise there as well.",
+    question: "Exposure is now equal. How large is the gap?",
+    options: ["0 points", "4 points", "5 points"],
+    correct: 2,
+    button: "Make the exposure equal",
+    hide: ["low", "high", "gap", "exposure", "effect", "both"],
+    before: { now: { ...START }, labels: ["40 of 100"] },
+    after: { now: { ...START, lowShare: 20 }, other: { ...START }, labels: ["20 of 100", "40"] },
+    explanation: [
+      "5 points. The parts \"unequal exposure\" and \"both together\" are gone, 2 points and 1 point. Two others stay: 4 points that were there without any noise, and 1 point because the noise that is left does more harm in the lower group.",
+      "So equal exposure is worth a lot, and it leaves more than half of this gap.",
+    ],
+  },
+  {
+    title: "The same for everybody",
+    text: "Back to the start. Another city gives new windows to 10 of 100 people in both groups. The shares with noise fall from 40 to 30 and from 20 to 10. The difference between the groups stays at 20.",
+    question: "What happens to the gap of 8 points?",
+    options: ["It stays at 8, because the difference in exposure stays", "It shrinks a little", "It grows a little"],
+    correct: 1,
+    button: "Fit the windows",
+    hide: ["low", "high", "gap", "exposure", "effect", "both"],
+    before: { now: { ...START }, labels: ["Before"] },
+    after: { now: { ...START, lowShare: 30, highShare: 10 }, other: { ...START }, labels: ["After", "Before"] },
+    explanation: [
+      "It shrinks to 7.5 points. Ten windows prevent 1.5 cases in the lower group and 1 case in the higher one, because the noise does more harm in the lower group.",
+      "A measure that reaches everybody equally helps more where the effect is stronger. A programme that only the better-off use would do the opposite.",
+    ],
+  },
+  {
+    title: "A part that shrinks by itself",
+    text: "In a third city, only people of the higher group buy new windows. Their share with noise falls from 20 to 5. What the noise adds stays the same in both groups: 15 and 10 points.",
+    question: "What happens to the part \"stronger effect\"?",
+    options: ["It stays at 1 point, because both effects are unchanged", "It grows with the gap", "It falls to a quarter of a point"],
+    correct: 2,
+    button: "Protect the higher group",
+    hide: ["low", "high", "gap", "exposure", "effect", "both"],
+    before: { now: { ...START }, labels: ["20 of 100"] },
+    after: { now: { ...START, highShare: 5 }, other: { ...START }, labels: ["5 of 100", "20"] },
+    explanation: [
+      "It falls to 0.25 points, although the noise harms the lower group as before. This part is the stronger effect times the share of exposed people in the higher group, and that share is now small. The part \"both together\" has grown to 1.75 points in its place, and the gap to 9.5.",
+      "So a small part \"stronger effect\" does not mean that the effects are alike. For that, compare the two effects themselves: 15 against 10 points.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Let the lower group be exposed less often than the higher one, and let the gap still be larger than 8 points.",
+    solved: (state, values) => state.lowShare < state.highShare && values.gap > 8,
+    hint: "A narrow rectangle needs something to make up for it.",
+    comment: "Less exposure and yet more harm. The next primers look at real cases of this pattern, beginning with alcohol.",
+    example: { lowShare: 25, highShare: 30, lowAdds: 40, highAdds: 10 },
+  },
+  {
+    text: "Bring the gap to exactly 4 points while more than 10 of 100 people live with noise in both groups.",
+    solved: (state, values) => Math.abs(values.gap - 4) < 0.05 && state.lowShare > 10 && state.highShare > 10,
+    hint: "Which part is always there? Then the areas of the two rectangles must be equal.",
+    comment: "4 points are the part without noise. The gap comes down to it whenever both areas are equal, even if the groups differ in exposure and effect.",
+    example: { lowShare: 20, highShare: 30, lowAdds: 15, highAdds: 10 },
+  },
+  {
+    text: "Make the part \"both together\" negative while the part \"unequal exposure\" is positive.",
+    solved: (state, values) => values.both < -0.005 && values.exposure > 0.005,
+    hint: "The part \"both together\" multiplies two differences. When is a product negative?",
+    comment: "The lower group is exposed more often, and the noise does less harm there. This can happen if people who are used to strain react less to one more burden.",
+    example: { lowShare: 40, highShare: 20, lowAdds: 6, highAdds: 10 },
+  },
+];
+
+const inWords = (state) => `noise for ${fixed(0)(state.lowShare)} of 100 people in the lower and ${fixed(0)(state.highShare)} in the higher group, which adds ${fixed(0)(state.lowAdds)} and ${fixed(0)(state.highAdds)} points`;
+
+const ROWS = [
+  ["gap", "Gap", "Lower minus higher group, points", fixed(2)],
+  ["base", "Without", "Gap among people without noise", fixed(2)],
+  ["exposure", "Exposure", "More people with noise", fixed(2)],
+  ["effect", "Effect", "Noise does more harm", fixed(2)],
+  ["both", "Both", "Both together", fixed(2)],
+  ["low", "Lower group", "People who sleep badly, per cent", fixed(1)],
+  ["high", "Higher group", "People who sleep badly, per cent", fixed(1)],
+];
+const LIVE = ["low", "high", "gap"];
+
+function buildControls() {
+  fields("numbers", [
+    { key: "lowShare", label: "Lower group: with noise", min: 0, max: 80, step: 1, unit: " of 100", slider: true },
+    { key: "highShare", label: "Higher group: with noise", min: 0, max: 80, step: 1, unit: " of 100", slider: true },
+    { key: "lowAdds", label: "Lower group: noise adds", min: 0, max: 40, step: 1, unit: " points", slider: true },
+    { key: "highAdds", label: "Higher group: noise adds", min: 0, max: 40, step: 1, unit: " points", slider: true },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+const within80 = (value) => Math.round(Math.min(80, Math.max(0, value)));
+const within40 = (value) => Math.round(Math.min(40, Math.max(0, value)));
+
+function drawFigure(view) {
+  const state = view.now;
+  const values = toyModel.compute(state);
+  const hidden = secret("gap");
+
+  // Areas: share of people with noise times the points that the noise adds
+  const areas = chart("areas", { height: 340, x: [0, 80], y: [0, 40], xTicks: [0, 20, 40, 60, 80], yTicks: [0, 10, 20, 30, 40], xText: fixed(0), yText: fixed(0), xTitle: "People with noise, of 100", yTitle: "Points that noise adds" });
+  const box = (share, adds, kind) => areas.add("rect", { x: areas.x(0), y: areas.y(adds), width: areas.x(share) - areas.x(0), height: areas.y(0) - areas.y(adds), class: kind });
+  box(state.lowShare, state.lowAdds, "lower");
+  box(state.highShare, state.highAdds, "higher");
+  areas.dot(state.lowShare, state.lowAdds, "handle", 6);
+  areas.dot(state.highShare, state.highAdds, "handle h", 6);
+  areas.grip(state.highShare, state.highAdds, (x, y) => change({ highShare: within80(x), highAdds: within40(y) }));
+  areas.grip(state.lowShare, state.lowAdds, (x, y) => change({ lowShare: within80(x), lowAdds: within40(y) }));
+  areas.show(`Lower group: ${state.lowShare} of 100 people with noise, which adds ${state.lowAdds} points. Higher group: ${state.highShare} of 100 people, ${state.highAdds} points.`);
+
+  // Bars: the four parts, with a common scale that grows with them
+  const list = [["Without", values.base], ["Exposure", values.exposure], ["Effect", values.effect], ["Both", values.both]];
+  const shown = hidden ? list.slice(0, 1) : list;
+  const top = Math.max(6, Math.ceil(Math.max(...shown.map(([, v]) => v)) / 2) * 2 + 1);
+  const bottom = Math.min(0, Math.floor(Math.min(...shown.map(([, v]) => v)) / 2) * 2 - 1);
+  const step = top - bottom > 24 ? 10 : top - bottom > 12 ? 5 : 2;
+  const ticks = [];
+  for (let v = Math.ceil(bottom / step) * step; v <= top; v += step) ticks.push(v);
+  const parts = chart("parts", { height: 340, x: [0, 4], y: [bottom, top], xTicks: [0.5, 1.5, 2.5, 3.5], yTicks: ticks, xText: (v) => list[Math.floor(v)][0], yText: fixed(0), yTitle: "Points of the gap" });
+  shown.forEach(([, v], i) => {
+    const height = Math.abs(parts.y(0) - parts.y(v));
+    parts.add("rect", { x: parts.x(i + 0.18), y: Math.min(parts.y(0), parts.y(v)), width: parts.x(0.64) - parts.x(0), height: Math.max(1.5, height), class: i ? "part" : "part base" });
+    parts.text(i + 0.5, Math.max(v, 0), fixed(2)(v), { dy: -7, anchor: "middle" });
+  });
+  parts.show(hidden ? "The part without noise is 4 points." : `Parts of the gap: without noise ${fixed(2)(values.base)}, unequal exposure ${fixed(2)(values.exposure)}, stronger effect ${fixed(2)(values.effect)}, both together ${fixed(2)(values.both)} points.`);
+  showFields(state);
+}
