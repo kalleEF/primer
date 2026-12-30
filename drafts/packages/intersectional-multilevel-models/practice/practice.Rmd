@@ -1,0 +1,276 @@
+---
+title: "Intersectional inequality (MAIHDA) in practice"
+output: html_document
+---
+
+Who smokes in Spain? You will cross sex, age, education and place of birth, and compare 48 groups of 16,170 adults. First you measure how much the groups differ. Then you ask whether the four positions simply add up, and find a group of which nearly half smoke every day. In the tasks, you do the same for exercise, calculate the smallest group by hand, and look for the pair of positions behind the exceptions. The practice takes about 50 minutes.
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can say what the two models of a MAIHDA contain and which numbers come from them.
+:::
+
+1. [Cross the positions](primer:intersectional-multilevel-models#strata) and count the people in each stratum.
+2. Fit the empty model with a level for each stratum. It gives the VPC.
+3. [Add the positions as characteristics.](primer:intersectional-multilevel-models#models) The fall of the variance between strata is the PCV.
+4. Look at each stratum: [its sum, its estimate, and the distance with an interval](primer:intersectional-multilevel-models#small).
+5. Say what the numbers [leave open](primer:intersectional-multilevel-models#reading).
+
+## The data {#data}
+
+[The Spanish health survey of 2023 and 2024 drew small areas, homes, and one adult per home at random.]{.C22} The file `adults.csv` holds people aged 25 to 79 who answered for themselves.
+
+- `sex`, `age_group` (25-39, 40-54, 55-64, 65-79), `education` (low, medium, high), `born` (Spain or abroad): the four positions.
+- `smoker`: 1 for people who smoke every day, 0 for others.
+- `inactive`: 1 for people who do no exercise in their leisure time, 0 for others.
+
+We leave out the weights of the survey. The results describe the people who took part.
+
+```{r load-data}
+# data.table reads and summarises tables, nlme fits multilevel models
+library(data.table)
+library(nlme)
+
+# Show four digits. The calculations keep full precision.
+options(digits = 4)
+adults <- fread("data/adults.csv")
+
+# 100 for smokers and 0 for others, so that averages are per cent and differences are points
+adults[, smoking := 100 * smoker]
+adults
+```
+
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby` and `:=` do, and what `random = ~1 | stratum` means.
+:::
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `:=` adds a column. `.N` counts rows. `.GRP` is the running number of a group.
+- `lme()` fits a [multilevel model](primer:multilevel-models). `random = ~1 | stratum` gives each stratum a level of its own. `getVarCov()` returns the variance between, `sigma()` the standard deviation within.
+
+## Build the strata {#build}
+
+```{r strata}
+# A number for each combination of the four positions
+adults[, stratum := .GRP, keyby = .(sex, age_group, education, born)]
+
+# People and share of smokers in each stratum
+strata <- adults[, .(people = .N, observed = mean(smoking)),
+  keyby = .(stratum, sex, age_group, education, born)]
+strata[order(people)][1:6]
+
+# How many strata are there, and how large are they?
+strata[, .(strata = .N, smallest = min(people), median = as.numeric(median(people)),
+  largest = max(people))]
+```
+
+All 2 × 4 × 3 × 2 = 48 combinations occur. The smallest hold 21, 38 and 40 people. All of them are people over 64 who were born abroad. This is typical: the rarest combinations are the ones that a survey knows least about.
+
+## Model 1: how much do the strata differ? {#model-1}
+
+```{r model-1}
+# The empty model: an overall average and a level for each stratum
+model_1 <- lme(smoking ~ 1, random = ~1 | stratum, data = adults)
+between_1 <- getVarCov(model_1)[1, 1]
+within_1 <- sigma(model_1)^2
+
+# VPC in per cent
+c(between = between_1, within = within_1, vpc = 100 * between_1 / (between_1 + within_1))
+
+# Estimates of all strata, the four highest and the four lowest
+strata[, estimate_1 := fixef(model_1)[[1]] + ranef(model_1)[as.character(stratum), 1]]
+strata[order(-estimate_1)][c(1:4, 45:48)]
+```
+
+About 5 per cent of the variation in smoking lies between the strata. This sounds like little. But look at the averages. Among young men with low education who were born in Spain, the model puts the share of daily smokers at 47 per cent. Among young women with high education who were born abroad, it is 5 per cent. Both are true at once. Large differences between averages can go along with a small share, because within every stratum, some people smoke and others do not.
+
+::: check
+Could you guess from the stratum whether a person smokes?
++++
+Only roughly. Even in the highest stratum, more than half do not smoke every day. The VPC of 5 per cent puts this into one number.
+:::
+
+## Model 2: do the positions add up? {#model-2}
+
+```{r model-2}
+# The positions as characteristics, without products
+model_2 <- lme(smoking ~ sex + age_group + education + born, random = ~1 | stratum, data = adults)
+intervals(model_2, which = "fixed")$fixed
+
+# What is left between the strata, and the PCV in per cent
+between_2 <- getVarCov(model_2)[1, 1]
+within_2 <- sigma(model_2)^2
+c(between = between_2, pcv = 100 * (between_1 - between_2) / between_1)
+```
+
+On average over the other positions, men lie 6 points above women, people with low education 10 points above those with high education, and people born abroad 7 points below those born in Spain. Of the differences between the strata, 64 per cent follow the sums of these numbers. The other 36 per cent belong to combinations. This is a lot. [In most studies with this approach, little is left beyond the sums.]{.C23}
+
+## Which strata leave their sums? {#distances}
+
+```{r distances, fig.alt="48 dots with intervals, sorted by their distance from the sum. Most intervals contain zero. One stratum stands out at 13 points above, three lie 7 to 8 points below."}
+# The sum of the positions for each stratum: the prediction without the level of the stratum
+strata[, sum_2 := predict(model_2, newdata = strata, level = 0)]
+
+# Weight of the observed average, distance from the sum, and half the width of its interval
+strata[, weight := between_2 / (between_2 + within_2 / people)]
+strata[, distance := weight * (observed - sum_2)]
+strata[, margin := 1.96 * sqrt(between_2 * (1 - weight))]
+
+# The largest distances in both directions
+setorder(strata, -distance)
+strata[c(1:4, 45:48), .(sex, age_group, education, born, people, observed, sum_2, distance, margin)]
+
+# All distances with their intervals
+plot(1:48, strata$distance, pch = 19, ylim = c(-15, 18), xlab = "Strata, sorted",
+  ylab = "Distance from the sum, points")
+segments(1:48, strata$distance - strata$margin, 1:48, strata$distance + strata$margin)
+abline(h = 0, lty = 2)
+
+# How many intervals leave out zero?
+strata[, sum(abs(distance) > margin)]
+```
+
+Young men with low education born in Spain lie 13 points above their sum: the positions predict 33 per cent, and 48 per cent smoke. On the other side stand older people with low education, women and men. They smoke 8 points less than the sum of their positions predicts.
+
+Look at age and education together. Low education stands at both ends of the list, with the young at the top and the old at the bottom. The second model has a single coefficient for low education, an average over all ages. Perhaps there is no such thing as one gap by education for everybody. You will test this in a task.
+
+One detail in passing: for a few strata, the sum lies close to zero, and for older women with high education who were born abroad, it is even −2 per cent. A linear model does not know that a share cannot be negative. The scale of log odds avoids this. There, a "sum" means something else.
+
+::: check
+Twelve of 48 intervals leave out zero. How many would you expect if all strata lay exactly on their sums?
++++
+None or hardly any. If all strata lay on their sums, the variance in the second model would be close to zero, and the model would pull all distances to zero. With 48 separate tests without shrinkage, one would expect two or three false alarms.
+:::
+
+## Tasks {#tasks}
+
+Do the positions add up for exercise as well? Build the outcome `sitting` as 100 for people who do no exercise and 0 for others. Fit both models, and calculate the VPC of the first one (`vpc_e`) and the PCV (`pcv_e`), both in per cent.
+
+```{r exercise, exercise=TRUE, eval=FALSE}
+# The outcome in per cent
+adults[, sitting := 100 * inactive]
+
+# Both models
+first_e <- lme(____, random = ~1 | stratum, data = adults)
+second_e <- lme(____, random = ~1 | stratum, data = adults)
+
+# Variance between the strata in both, and the two numbers
+b1 <- getVarCov(first_e)[1, 1]
+b2 <- getVarCov(second_e)[1, 1]
+vpc_e <- ____
+pcv_e <- ____
+c(vpc_e, pcv_e)
+```
+
+Now a stratum by hand. In the smallest one, 21 men aged 65 to 79, with medium education and born abroad, 5 people smoke every day. The table gives you the pieces. Calculate the estimate of the first model (`by_1`), the estimate of the second one (`by_2`) and the margin of the distance from the sum (`margin_s`).
+
+Before you open the explanation, write one sentence: which of the two estimates would you report, and why?
+
+```{r smallest, exercise=TRUE, eval=FALSE}
+# The pieces: people, observed share, sum of the positions, average of all strata, and variances
+s <- strata[people == 21]
+n <- s$people
+observed <- s$observed
+sum_s <- s$sum_2
+average <- fixef(model_1)[[1]]
+c(n, observed, sum_s, average, between_1, within_1, between_2, within_2)
+
+# Your part: a weight for each model, then the three numbers
+by_1 <- NULL
+by_2 <- NULL
+margin_s <- NULL
+____
+```
+
+Which pair of positions stands behind the exceptions? Add the product of age group and education to the second model (`age_group:education`), and calculate the PCV again (`pcv_pair`). Then calculate the gap between low and high education in points for the youngest (`gap_young`) and for the oldest age group (`gap_old`), from all people of that age.
+
+```{r pair, exercise=TRUE, eval=FALSE}
+# The second model with one pair of positions
+model_pair <- lme(smoking ~ sex + age_group + education + born + ____,
+  random = ~1 | stratum, data = adults)
+pcv_pair <- ____
+
+# Share of smokers by age group and education, and two gaps: low minus high
+by_age <- dcast(adults, age_group ~ education, value.var = "smoking", fun.aggregate = mean)
+by_age
+gap_young <- by_age[age_group == "25-39", ____]
+gap_old <- by_age[age_group == "65-79", ____]
+c(pcv_pair, gap_young, gap_old)
+```
+
+Finally, a choice of the study. Many surveys are analysed without age among the positions. Build strata from sex, education and place of birth only, and calculate the VPC (`vpc_3`) and the PCV (`pcv_3`) for smoking. What would a reader of this study miss?
+
+```{r without-age, exercise=TRUE, eval=FALSE}
+# Strata from three positions
+adults[, stratum_3 := .GRP, keyby = .(sex, education, born)]
+
+# Your part
+vpc_3 <- NULL
+pcv_3 <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script runs both models for your positions and lists the distances of all strata from their sums. As delivered, it repeats the analysis above.
+
+- The outcome is a number, or 0 and 1. For shares, multiply it by 100 first.
+- `my_positions` are categories. Cut age and income into a few groups before.
+- Strata with fewer than ten people are named at the start. Join categories if there are many.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+library(nlme)
+my_file <- "data/adults.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Outcome as a number, here in per cent, and the names of your columns
+own[, smoking := 100 * smoker]
+my_outcome <- "smoking"
+my_positions <- c("sex", "age_group", "education", "born")
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+used <- c(my_outcome, my_positions)
+stopifnot(
+  "A name is no column of the table" = all(used %in% names(own)),
+  "Two positions are needed at least" = length(my_positions) >= 2
+)
+stopifnot("The outcome has to be a number" = is.numeric(own[[my_outcome]]))
+
+# Only rows with all answers. All positions become categories.
+own <- own[complete.cases(own[, used, with = FALSE])]
+own[, (my_positions) := lapply(.SD, factor), .SDcols = my_positions]
+stopifnot("A position has a single category" =
+  all(own[, sapply(.SD, uniqueN), .SDcols = my_positions] > 1))
+
+# The strata and their size
+own[, y := own[[my_outcome]]]
+own[, stratum := .GRP, keyby = my_positions]
+own_strata <- own[, .(people = .N, observed = mean(y)), keyby = c("stratum", my_positions)]
+stopifnot("Fewer than 10 strata: a table of averages tells you more" = nrow(own_strata) >= 10)
+own_strata[people < 10]
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# Both models, VPC and PCV
+own_1 <- lme(y ~ 1, random = ~1 | stratum, data = own)
+own_2 <- lme(reformulate(my_positions, "y"), random = ~1 | stratum, data = own)
+v1 <- c(getVarCov(own_1)[1, 1], sigma(own_1)^2)
+v2 <- c(getVarCov(own_2)[1, 1], sigma(own_2)^2)
+data.table(strata = nrow(own_strata), people = nrow(own), smallest = min(own_strata$people),
+  vpc = 100 * v1[1] / sum(v1), pcv = 100 * (1 - v2[1] / v1[1]))
+
+# The positions: coefficients with intervals
+intervals(own_2, which = "fixed")$fixed
+
+# Each stratum: sum, estimate, distance from the sum and margin of its interval
+own_strata[, sum := predict(own_2, newdata = own_strata, level = 0)]
+own_strata[, weight := v2[1] / (v2[1] + v2[2] / people)]
+own_strata[, distance := weight * (observed - sum)]
+own_strata[, margin := 1.96 * sqrt(v2[1] * (1 - weight))]
+own_strata[order(-distance)]
+```
+
+The report names the positions, the number and size of the strata, VPC and PCV, the scale of the outcome, and the distances with their intervals.

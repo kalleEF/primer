@@ -1,0 +1,281 @@
+{
+  "packages": [
+    "data.table",
+    "nlme"
+  ],
+  "tasks": [
+    {
+      "chunk": "exercise",
+      "title": "The same for exercise",
+      "goal": "G1",
+      "hints": [
+        "What stands on the right side of a model that holds only an overall average, and what in the second model of the guided part?",
+        "The first blank is sitting ~ 1. The second one has the four positions, joined with +. For the numbers, look at the two lines in which the guided part calculates vpc and pcv.",
+        "VPC: b1 divided by the sum of b1 and sigma(first_e)^2. PCV: the fall from b1 to b2, divided by b1. Multiply both by 100."
+      ],
+      "checks": [
+        {
+          "label": "VPC in per cent",
+          "value": "vpc_e",
+          "needs": "a number `vpc_e` in per cent",
+          "expected": 6.6297947,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 0.066298,
+              "feedback": "This is a share. Multiply it by 100."
+            },
+            {
+              "value": 7.100546,
+              "feedback": "This divides by the variance within only. Divide by the sum of both."
+            },
+            {
+              "value": 5.282,
+              "feedback": "This is smoking. Use sitting as the outcome."
+            }
+          ]
+        },
+        {
+          "label": "PCV in per cent",
+          "value": "pcv_e",
+          "needs": "a number `pcv_e` in per cent",
+          "expected": 93.4747158,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": 0.934747,
+              "feedback": "This is a share. Multiply it by 100."
+            },
+            {
+              "value": 6.525284,
+              "feedback": "This is what is left. The PCV is the part that has disappeared."
+            },
+            {
+              "value": 64.0029,
+              "feedback": "This is smoking. Use sitting as the outcome."
+            }
+          ]
+        }
+      ],
+      "explanation": "The strata differ in exercise about as much as in smoking (6.6 against 5.3 per cent of the variation). But here, 93 per cent of the differences follow the sums. So a sentence such as \"social positions add up in Spain\" would be too general: it holds for exercise, and much less for smoking. The answer belongs to the outcome.",
+      "claims": [
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "chunk": "smallest",
+      "title": "The smallest stratum by hand",
+      "goal": "G3",
+      "hints": [
+        "Where does each model pull the stratum to?",
+        "Each weight is the variance between strata divided by itself plus the variance within divided by n, with the variances of the same model. The first estimate starts from average, the second from sum_s.",
+        "Estimate: starting point plus weight times (observed minus starting point). The margin is 1.96 times the square root of between_2 times (1 minus the second weight)."
+      ],
+      "checks": [
+        {
+          "label": "Estimate of model 1",
+          "value": "by_1",
+          "needs": "a number `by_1`",
+          "expected": 21.6026028,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 23.8095238,
+              "feedback": "This is the observed share."
+            },
+            {
+              "value": 19.27117,
+              "feedback": "This uses the variance within as if there were one person. Divide it by n."
+            },
+            {
+              "value": 20.438919,
+              "feedback": "This uses the variances of the second model."
+            }
+          ]
+        },
+        {
+          "label": "Estimate of model 2",
+          "value": "by_2",
+          "needs": "a number `by_2`",
+          "expected": 14.3540642,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 17.618575,
+              "feedback": "This uses the variances of the first model."
+            },
+            {
+              "value": 3.986005,
+              "feedback": "This is the distance from the sum. Add the sum."
+            },
+            {
+              "value": 10.632619,
+              "feedback": "This uses the variance within as if there were one person. Divide it by n."
+            },
+            {
+              "value": 20.438919,
+              "feedback": "The second model pulls towards sum_s, and not towards the average."
+            }
+          ]
+        },
+        {
+          "label": "Margin of the distance",
+          "value": "margin_s",
+          "needs": "a number `margin_s`",
+          "expected": 9.015891,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 5.853882,
+              "feedback": "Use 1 minus the weight below the root."
+            },
+            {
+              "value": 4.599944,
+              "feedback": "This is the standard deviation. Multiply it by 1.96."
+            },
+            {
+              "value": 81.28629,
+              "feedback": "Take the square root of the product before you multiply by 1.96."
+            }
+          ]
+        }
+      ],
+      "explanation": "The first model says 21.6 per cent, the second one 14.4. Observed were 23.8 per cent, or 5 of 21 men. The second estimate is lower because men over 64 and people born abroad smoke less in all other strata. It is the better guess if you want to know what to expect of further men of this stratum. The distance from the sum is 4.0 points with a margin of 9.0, so the interval goes from −5 to 13. An honest report shows the estimate together with this interval, and says that 21 people were asked.",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "chunk": "pair",
+      "title": "Age and education together",
+      "goal": "G4",
+      "hints": [
+        "Which two columns of by_age does a gap between low and high education need?",
+        "The blank in the model is the product with a colon that the text names. For the PCV, compare the variance between strata of model_pair with between_1. A gap is low - high in one row of by_age.",
+        "pcv_pair has the same form as in the guided part: 100 * (between_1 - getVarCov(model_pair)[1, 1]) / between_1."
+      ],
+      "checks": [
+        {
+          "label": "PCV with the pair",
+          "value": "pcv_pair",
+          "needs": "a number `pcv_pair` in per cent",
+          "expected": 73.845069,
+          "tolerance": 0.03,
+          "slips": [
+            {
+              "value": 0.738451,
+              "feedback": "This is a share. Multiply it by 100."
+            },
+            {
+              "value": 26.154931,
+              "feedback": "This is what is left. The PCV is the part that has disappeared."
+            },
+            {
+              "value": 27.342,
+              "feedback": "This compares with the second model. Compare with the first one."
+            },
+            {
+              "value": 64.0029,
+              "feedback": "This is the model without the pair."
+            }
+          ]
+        },
+        {
+          "label": "Gap among the youngest",
+          "value": "gap_young",
+          "needs": "a number `gap_young` in points",
+          "expected": 21.265825,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": -21.265825,
+              "feedback": "The gap is low minus high."
+            },
+            {
+              "value": 10.802469,
+              "feedback": "This is low minus medium."
+            }
+          ]
+        },
+        {
+          "label": "Gap among the oldest",
+          "value": "gap_old",
+          "needs": "a number `gap_old` in points",
+          "expected": -1.177986,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 1.177986,
+              "feedback": "The gap is low minus high, so it is negative here."
+            },
+            {
+              "value": -3.758651,
+              "feedback": "This is low minus medium."
+            }
+          ]
+        }
+      ],
+      "explanation": "With the pair of age and education, the PCV rises from 64 to 74 per cent. Among people under 40, those with low education smoke 21 points more often than those with high education. Among the oldest, the gap has vanished (−1 point). So \"the gap by education\" does not exist in this country. It has one size for each generation. This is a pattern that has been seen in many countries, and it is the subject of the primer on the smoking epidemic. The MAIHDA had shown where to look. The other 26 per cent belong to further combinations.",
+      "claims": [
+        "C6",
+        "C8"
+      ]
+    },
+    {
+      "chunk": "without-age",
+      "title": "A study without age",
+      "goal": "G4",
+      "hints": [
+        "Which grouping variable belongs after the bar, and which position has to leave the second model?",
+        "Fit two models as in the guided part, with stratum_3 after the bar. The second one holds sex, education and born. Then calculate both numbers from their variances.",
+        "The variances come from getVarCov() and sigma() of the two new models. The formulas are the ones of the guided part."
+      ],
+      "checks": [
+        {
+          "label": "VPC without age",
+          "value": "vpc_3",
+          "needs": "a number `vpc_3` in per cent",
+          "expected": 2.3863754,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 0.0238638,
+              "feedback": "This is a share. Multiply it by 100."
+            },
+            {
+              "value": 5.282365,
+              "feedback": "This is the study with age."
+            }
+          ]
+        },
+        {
+          "label": "PCV without age",
+          "value": "pcv_3",
+          "needs": "a number `pcv_3` in per cent",
+          "expected": 75.9706554,
+          "tolerance": 0.03,
+          "slips": [
+            {
+              "value": 0.759707,
+              "feedback": "This is a share. Multiply it by 100."
+            },
+            {
+              "value": 24.029345,
+              "feedback": "This is what is left."
+            },
+            {
+              "value": 64.0029,
+              "feedback": "This is the study with age."
+            }
+          ]
+        }
+      ],
+      "explanation": "Without age, the VPC falls from 5.3 to 2.4 per cent, and the PCV rises from 64 to 76 per cent. A reader of this study would think that the strata differ little and that their positions mostly add up. The most important exception, the turn of the gap by education between generations, would be invisible, because young and old are mixed in each stratum. The choice of the positions comes before every number.",
+      "claims": [
+        "C3",
+        "C10"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+w <- function(b, s, n) b / (b + s / n)
+cat("explainer: sum", 10 + 8 + 4, 30 - 22, 14 * 1.8, " VPC", 40/400, "PCV", 30/40, "\n")
+cat("small: m1", w(40, 400, 10), 28 + w(40, 400, 10) * 16, " m2", w(10, 400, 10), 20 + w(10, 400, 10) * 24, " margin", sqrt(10 * .8), 1.96 * sqrt(10 * .8), 4.8 - 1.96 * sqrt(8), 4.8 + 1.96 * sqrt(8), "\n")
+cat("strata", 2*3*4, 2*5*4*6*10, 9000/2400, 2*5*4*3*3, 9000/360, 2*5*3*4, "\n")
+cat("Q2", 100*12/80, 100*12/68, 100*sqrt(12)/(sqrt(12)+sqrt(68)), " Q3", 24 - (12 + 9 + 5), " Q6", 40 + w(9, 324, 12)*20, 40 + w(9, 324, 1)*20, " Q12", 100*46/50, "\n")
+cat("case VPC", 43.79/(43.79+269), 8.57/(8.57+269.09), "PCV", (43.79-8.57)/43.79, " 1.96*sd", 1.96*sqrt(43.79), sqrt(269/401), 1.96*sqrt(269/401), " share at the upper end", 28.6/43.79, "\n")
+set.seed(2); m <- replicate(4000, {u <- rnorm(1, 0, sqrt(10)); y <- 20 + u + rnorm(1, 0, sqrt(40)); c(u, y)}); near <- abs(m[2, ] - 30) < 2; cat("simulated distance for averages near 30:", mean(m[1, near]), "expected", 0.2 * 10, " spread", sd(m[1, near]), "expected", sqrt(8), " n", sum(near), "\n")

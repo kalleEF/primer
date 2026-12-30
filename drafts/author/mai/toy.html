@@ -1,0 +1,216 @@
+<!--@ style -->
+.sum { stroke: var(--ink); stroke-width: 2.4; }
+.seen { fill: var(--paper); stroke: var(--accent, #b4540a); stroke-width: 2.6; }
+.guess { fill: var(--ink-soft); }
+.guess.x { fill: var(--accent, #b4540a); }
+.pull { stroke: var(--accent, #b4540a); stroke-width: 2; fill: none; }
+.average { stroke: var(--ink-soft); stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+.first { fill: var(--rule); }
+.second { fill: var(--mark); }
+.names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names span { display: inline-flex; align-items: center; }
+.names svg { width: 1.6rem; height: 0.8rem; margin: 0 0.35rem 0 0; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>Eight groups and their sums</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="sum" d="M1 4.5H15"/></svg>sum</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="guess" cx="8" cy="4.5" r="3.6"/></svg>model</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="seen" cx="8" cy="4.5" r="3.4"/></svg>observed, group X</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="average" d="M0 4.5H16"/></svg>average of all groups</span>
+    </p>
+    <svg id="groups" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+  <div>
+    <h3>Variance between the groups</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="first" x="2" y="0" width="12" height="9"/></svg>model 1</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="second" x="2" y="0" width="12" height="9"/></svg>model 2, with the positions</span>
+    </p>
+    <svg id="variances" viewBox="0 0 430 340" role="img"></svg>
+  </div>
+</div>
+<div id="numbers"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // Eight groups from three positions: woman (W), low education (E), low income (I). The outcome is
+  // strain, from 0 to 100 points. People within a group differ with a standard deviation of 20.
+  // people, mean: how many people of group X (all three positions) were asked, and their average.
+  // spread: how far the groups typically lie away from their sums, in points.
+  defaults: { people: 200, mean: 52, spread: 4 },
+  within: 20,
+  start: 20,
+  points: { W: 3, E: 5, I: 8 },
+  groups: ["none", "W", "E", "I", "WE", "WI", "EI", "X"],
+  // Where the seven other groups lie, in units of the spread
+  places: [0, -0.8, 1.3, 0.7, -1.4, 0.9, -0.7],
+
+  sum(group) {
+    const positions = group === "none" ? "" : group === "X" ? "WEI" : group;
+    return [...positions].reduce((total, position) => total + this.points[position], this.start);
+  },
+  // Variance of the eight sums: for each position, half of the groups have its points
+  sums() {
+    return Object.values(this.points).reduce((total, points) => total + points ** 2 / 4, 0);
+  },
+
+  compute({ people, mean, spread }) {
+    const second = spread ** 2;
+    const first = this.sums() + second;
+    const weight = second / (second + this.within ** 2 / people);
+    const extra = weight * (mean - this.sum("X"));
+    return {
+      estimate: this.sum("X") + extra,
+      extra,
+      margin: 1.96 * Math.sqrt(second * (1 - weight)),
+      pcv: (100 * (first - second)) / first,
+      vpc: (100 * first) / (first + this.within ** 2),
+      // Distance between group X in the model and the group with none of the positions
+      gap: this.sum("X") + extra - this.start,
+    };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "Three positions make eight groups: woman (W), low education (E), low income (I), and all combinations. The outcome is a strain score from 0 to 100. Every group starts at 20 points. Being a woman goes along with 3 more points, low education with 5, low income with 8. The short lines show these sums, the dots what the second model of a MAIHDA makes of each group.",
+    "Group X has all three disadvantages, so its sum is 36. It was observed at 52. You can drag its ring up and down. The other seven groups are large. The bars show the variance between the groups before and after the positions enter the model. The PCV is the part that disappears.",
+  ],
+};
+
+const START = { people: 200, mean: 52, spread: 4 };
+
+const EXPERIMENTS = [
+  {
+    title: "The smallest group",
+    text: "200 people of group X were asked. Their average is 52 points, and the model puts the group at 50.2. Now imagine that only 10 people had been asked, with the same average.",
+    question: "Where does the second model put group X now?",
+    options: ["It stays near 50, because the average is the same", "Near 41, closer to its sum of 36", "Near 28, the average of all groups"],
+    correct: 1,
+    button: "Ask only 10 people",
+    hide: ["estimate", "extra", "margin", "gap"],
+    before: { now: { ...START }, labels: ["200 people"] },
+    after: { now: { ...START, people: 10 }, other: { ...START }, labels: ["10 people", "200"] },
+    explanation: [
+      "Near 41 (40.6). With 10 people, the weight of the observed average falls to 29 per cent. The rest comes from the sum, because the model knows what the three positions go along with in the other seven groups.",
+      "The distance from the sum is now 4.6 points, with a margin of 6.6 to each side. So the most extreme group of the study could lie on its sum, or more than 10 points above it. Nobody can tell from 10 people.",
+    ],
+  },
+  {
+    title: "One exception",
+    text: "Back to 200 people. In another country, the groups typically lie only 2 points away from their sums. The PCV is 86 per cent there. Group X is again observed at 52.",
+    question: "\"86 per cent of the differences are additive.\" Can group X still lie more than 10 points above its sum in the model?",
+    options: ["No, with 86 per cent all groups lie close to their sums", "Yes, the PCV describes all groups together", "Only if group X is very small"],
+    correct: 1,
+    button: "Go to the other country",
+    hide: ["estimate", "extra", "margin", "pcv", "gap"],
+    before: { now: { ...START }, labels: ["4 points"] },
+    after: { now: { ...START, spread: 2 }, other: { ...START }, labels: ["2 points", "4"] },
+    explanation: [
+      "Yes. The model keeps 10.7 points above the sum, with a margin of 2.3. A PCV of 86 per cent and a clear exception fit together, because the PCV is one number for all groups.",
+      "The model has become more doubtful, though: from 14.2 to 10.7 points. If groups rarely leave their sums, it needs stronger evidence for the one that does. So look at the single groups, and at their size.",
+    ],
+  },
+  {
+    title: "Everything adds up",
+    text: "In a third country, every group lies exactly on its sum, group X as well. The PCV is 100 per cent.",
+    question: "How far apart are group X and the group with none of the three positions?",
+    options: ["0 points, because nothing is left between the groups", "4 points, a quarter of the difference before", "16 points, the sum of all three"],
+    correct: 2,
+    button: "Let everything add up",
+    hide: ["estimate", "extra", "margin", "gap", "pcv"],
+    before: { now: { ...START, mean: 36 }, labels: ["4 points"] },
+    after: { now: { ...START, mean: 36, spread: 0 }, other: { ...START, mean: 36 }, labels: ["None", "4 points"] },
+    explanation: [
+      "16 points: 3 + 5 + 8. A PCV of 100 per cent says that the differences follow the sums. It does not say that they are small.",
+      "People in group X carry all three burdens. Whether the combination adds a further part is a question of its own.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Let group X lie at least 8 points above its sum in the model, and yet let the interval of this distance contain zero.",
+    solved: (state, values) => values.extra >= 8 && values.margin > values.extra,
+    hint: "The margin must be larger than the distance. What makes a margin large: many or few people, a small or a large spread?",
+    comment: "A large distance and a wide interval: something may be there, and the data cannot tell. More people in this group would help.",
+    example: { people: 5, mean: 54, spread: 10 },
+  },
+  {
+    text: "Find a PCV below 25 per cent.",
+    solved: (state, values) => values.pcv < 25,
+    hint: "The PCV falls if the positions predict little of the differences between the groups.",
+    comment: "Now most differences belong to the combinations. Such a pattern is rare in studies on health.",
+    example: { people: 200, mean: 52, spread: 9 },
+  },
+  {
+    text: "Bring group X below the group with none of the positions in the model.",
+    solved: (state, values) => values.gap < 0,
+    hint: "The combination would have to lie at least 16 points below its sum. Would a model believe that easily?",
+    comment: "A combination can also lie below its sum. Two disadvantages may share a cause, or a group may have a protection of its own.",
+    example: { people: 400, mean: 15, spread: 8 },
+  },
+];
+
+const inWords = (state) => `${fixed(0)(state.people)} people with an average of ${fixed(0)(state.mean)} points in group X, and a typical distance of ${fixed(0)(state.spread)} ${state.spread === 1 ? "point" : "points"} from the sums`;
+
+const ROWS = [
+  ["estimate", "Group X", "Estimate of model 2, points", fixed(1)],
+  ["extra", "Beyond", "Distance of X from its sum, points", (value) => (value > 0 ? "+" : "") + fixed(1)(value)],
+  ["margin", "Margin", "95% interval of this distance, points to each side", fixed(1)],
+  ["pcv", "PCV", "Part of the differences that follows the sums", fixed(0, "%")],
+  ["gap", "Gap", "Group X minus the group with none, points", fixed(1)],
+  ["vpc", "VPC", "Share of all variation between the groups", fixed(1, "%")],
+];
+const LIVE = ["estimate", "extra", "pcv"];
+
+function buildControls() {
+  fields("numbers", [
+    { key: "people", label: "People asked in group X", min: 5, max: 400, step: 5, slider: true },
+    { key: "mean", label: "Observed average of group X", min: 10, max: 70, step: 1, unit: " points", slider: true },
+    { key: "spread", label: "Typical distance from the sums", min: 0, max: 12, step: 1, unit: " points", slider: true },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+function drawFigure(view) {
+  const state = view.now;
+  const hidden = secret("estimate");
+  const values = toyModel.compute(state);
+  const { groups, places } = toyModel;
+
+  // Groups: sums as short lines, estimates as dots
+  const plot = chart("groups", { height: 340, x: [0, 8], y: [0, 75], xTicks: groups.map((_, i) => i + 0.5), yTicks: [0, 20, 40, 60], xText: (v) => groups[Math.floor(v)], yText: fixed(0), xTitle: "Positions of the group", yTitle: "Strain, points" });
+  plot.line([[0, 28], [8, 28]], "average");
+  groups.forEach((group, i) => {
+    const sum = toyModel.sum(group);
+    if (group !== "X" && !hidden) plot.dot(i + 0.5, sum + places[i] * state.spread, "guess", 5);
+    plot.line([[i + 0.15, sum], [i + 0.85, sum]], "sum");
+  });
+  if (!hidden) {
+    plot.line([[7.5, state.mean], [7.5, values.estimate]], "pull");
+    plot.dot(7.5, values.estimate, "guess x", 6);
+  }
+  plot.dot(7.5, state.mean, "seen", 6);
+  plot.grip(7.5, state.mean, (x, y) => change({ mean: Math.round(Math.min(70, Math.max(10, y))) }));
+  plot.show(`Group X has the sum 36 and was observed at ${state.mean}.${hidden ? "" : ` The model puts it at ${fixed(1)(values.estimate)}.`} The average of all groups is 28.`);
+
+  // Variances between the groups in both models
+  const second = state.spread ** 2;
+  const first = toyModel.sums() + second;
+  const bars = chart("variances", { height: 340, x: [0, 2], y: [0, 180], xTicks: [0.5, 1.5], yTicks: [0, 60, 120, 180], xText: (v) => (v < 1 ? "Model 1" : "Model 2"), yText: fixed(0), yTitle: "Variance, points squared" });
+  const box = (a, b, value, kind) => bars.add("rect", { x: bars.x(a), y: bars.y(value), width: bars.x(b) - bars.x(a), height: Math.max(1.5, bars.y(0) - bars.y(value)), class: kind });
+  box(0.2, 0.8, first, "first");
+  bars.text(0.5, first, fixed(1)(first), { dy: -8, anchor: "middle" });
+  if (!secret("pcv")) {
+    box(1.2, 1.8, second, "second");
+    bars.text(1.5, second, fixed(1)(second), { dy: -8, anchor: "middle" });
+  }
+  bars.show(`Variance between the groups: ${fixed(1)(first)} in the first model${secret("pcv") ? "" : `, ${fixed(1)(second)} in the second`}.`);
+  showFields(state);
+}

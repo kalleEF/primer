@@ -1,0 +1,113 @@
+{
+  "format": "primer-package",
+  "format_version": 5,
+  "id": "intersectional-multilevel-models",
+  "version": "1.0.0",
+  "title": "Intersectional inequality (MAIHDA)",
+  "subtitle": "How much groups differ that cross several social positions, whether the positions add up, and what is left beyond the sum",
+  "field": "Social epidemiology",
+  "language": "en-GB",
+  "created": "2026-12-30",
+  "learner": {
+    "note": "Knows the ideas of a multilevel model and has met the word intersectionality, and wants to read and run an analysis that crosses several social positions."
+  },
+  "minutes": {
+    "explainer": 28,
+    "toy": 18,
+    "case": 12,
+    "quiz": 28,
+    "practice": 50
+  },
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Build strata from social positions, and read how much of the variation lies between them (VPC)."
+    },
+    {
+      "id": "G2",
+      "text": "Split the differences between strata into the sum of the positions and the rest (PCV), and say what each part means."
+    },
+    {
+      "id": "G3",
+      "text": "Calculate the estimate of a small stratum and its distance from the sum with an interval."
+    },
+    {
+      "id": "G4",
+      "text": "Judge a study with crossed positions: choice of positions, small strata, scale, and what the numbers leave open."
+    }
+  ],
+  "prerequisites": [
+    {
+      "term": "Multilevel model",
+      "explanation": "A regression in which each group has a level of its own. The levels are seen as draws from a distribution, and their variance is estimated."
+    },
+    {
+      "term": "Shrinkage",
+      "explanation": "The estimate for a group lies between its observed average and what the model expects. The fewer people a group has, the more it is pulled."
+    },
+    {
+      "term": "Percentage points",
+      "explanation": "The unit for differences between shares. From 10 to 18 per cent is a rise of 8 points."
+    },
+    {
+      "term": "95 per cent interval",
+      "explanation": "A range that shows how much an estimate from a sample can differ by chance."
+    }
+  ],
+  "scope": {
+    "includes": [
+      "Strata from crossed social positions",
+      "The empty model and the share between strata",
+      "The model with positions, and the part that follows their sums",
+      "Estimates and intervals for single strata",
+      "What additive results do and do not say"
+    ],
+    "excludes": [
+      {
+        "topic": "Logistic models step by step",
+        "reason": "The two models are the same, on the scale of log odds. The R package MAIHDA does this for yes/no outcomes."
+      },
+      {
+        "topic": "Discriminatory accuracy with the area under the curve",
+        "reason": "It answers how well strata sort single people. The primer on clinical prediction modelling explains this measure."
+      },
+      {
+        "topic": "The history of intersectionality as a theory",
+        "reason": "The primer takes its question from there. The works of Crenshaw, Collins and others deserve to be read themselves."
+      },
+      {
+        "topic": "Causes of the differences",
+        "reason": "Strata describe. Which conditions make groups ill is asked in the sections on unequal harm and on causes."
+      }
+    ]
+  },
+  "follow_ups": [
+    {
+      "title": "Unequal exposure and unequal vulnerability",
+      "why": "Asks whether groups meet a risk more often, or are harmed more by the same risk.",
+      "relation": "next_step"
+    },
+    {
+      "title": "The smoking epidemic and its gradient",
+      "why": "Shows why the gap in smoking by education differs from generation to generation.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Migration background and what replaces it",
+      "why": "Asks what the place of birth of a person or of the parents stands for.",
+      "relation": "next_step"
+    },
+    {
+      "title": "Absolute and relative inequality",
+      "why": "Shows on which scale a sum is a sum.",
+      "relation": "background"
+    }
+  ],
+  "open_points": [
+    "The article of Crenshaw (1989) was read through a tool that returns paraphrases, from a scanned copy. The facts of the case were asked for with page numbers.",
+    "The commentary by Lizotte and colleagues (2020) is not open and was not read. It is named as further reading and supports no statement.",
+    "The published proportional change in variance of the German study (77.95) does not follow from its published variances (80.4). The authors were not asked.",
+    "The reading of the odd intervals in the German study is a calculation by the author of the primer.",
+    "The practice uses linear models for shares, so that sums are sums of percentage points. A few sums lie near or below zero."
+  ]
+}

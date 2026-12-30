@@ -1,0 +1,39 @@
+{
+  "files": [
+    {
+      "file": "data/adults.csv",
+      "title": "Spanish health survey 2023, adults aged 25 to 79 with sex, age group, education, place of birth, smoking and exercise",
+      "source": "S8",
+      "licence": "Reuse allowed if source and date are named and nothing is distorted (legal notice of the Ministry of Health, Spain). Source: INE, Ministerio de Sanidad, ESdE 2023, from the R package enseResp (changed 3 June 2026), copied 29 December 2026, a selection. The ministry does not support this use.",
+      "retrieved": "2026-12-29",
+      "rows": 16170,
+      "preparation": "Taken from the public files of the ESdE 2023 in the R package enseResp. Rows: adults aged 25 to 79 (17,296) who answered for themselves (minus 270) and gave smoking (minus 84) and education (minus 772). age_group cuts the age in years. education: low = up to lower secondary, medium = upper secondary, high = higher vocational or university. smoker is 1 for people who smoke every day. inactive is 1 for the answer that leisure time holds no exercise. The rows are sorted, so their order says nothing.",
+      "variables": [
+        {
+          "name": "sex",
+          "description": "female or male"
+        },
+        {
+          "name": "age_group",
+          "description": "25-39, 40-54, 55-64 or 65-79 years"
+        },
+        {
+          "name": "education",
+          "description": "low, medium or high"
+        },
+        {
+          "name": "born",
+          "description": "Spain or abroad"
+        },
+        {
+          "name": "smoker",
+          "description": "1 if the person smokes every day, 0 if not"
+        },
+        {
+          "name": "inactive",
+          "description": "1 if the person does no exercise in leisure time, 0 if not"
+        }
+      ]
+    }
+  ]
+}

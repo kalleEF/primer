@@ -1,0 +1,602 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "A study crosses sex (2), five age groups, three income groups and four regions. How many strata does it have, and what is the first thing to look at?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14 strata, and then the average of each stratum",
+          "correct": false,
+          "feedback": "This adds the categories. Crossing multiplies them."
+        },
+        {
+          "id": "b",
+          "text": "120 strata, and then the number of people in each",
+          "correct": true,
+          "feedback": "Yes. 2 × 5 × 3 × 4 = 120, and many of them may be small or empty."
+        },
+        {
+          "id": "c",
+          "text": "120 strata, and then the p value of each of them",
+          "correct": false,
+          "feedback": "The number is right. A p value for each stratum is no first step."
+        },
+        {
+          "id": "d",
+          "text": "60 strata, and then the difference between the sexes",
+          "correct": false,
+          "feedback": "One position is missing in the product."
+        }
+      ],
+      "hints": [
+        "Every category of one position meets every category of the others."
+      ],
+      "explanation": "The number of strata grows by multiplication, and the sample does not grow with it.",
+      "review": "explainer#strata",
+      "claims": [
+        "C3"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "The variance between the strata is 12 in the first model, the variance within strata 68. What is the VPC in per cent?",
+      "answer": 15,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "unit": "per cent",
+      "slips": [
+        {
+          "value": 18,
+          "feedback": "This divides by the variance within only. Divide by the sum of both."
+        },
+        {
+          "value": 85,
+          "feedback": "This is the share within the strata."
+        },
+        {
+          "value": 30,
+          "feedback": "This uses the square roots of both variances. The share is made of the variances themselves."
+        }
+      ],
+      "hints": [
+        "Which part of the whole variance lies between the strata?"
+      ],
+      "explanation": "12 ÷ (12 + 68) = 0.15, or 15 per cent.",
+      "review": "explainer#models",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "Four groups are asked about bad sleep: men with high income 12 per cent, men with low income 21 per cent, women with high income 17 per cent, women with low income 24 per cent. How many points does the last group lie above (+) or below (−) the sum of its positions?",
+      "answer": -2,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 2,
+          "feedback": "The size is right. The group has less than its sum, so the sign is minus."
+        },
+        {
+          "value": 12,
+          "feedback": "This is the distance from men with high income. Compare with the sum."
+        },
+        {
+          "value": 26,
+          "feedback": "This is the sum. Compare the observed share with it."
+        },
+        {
+          "value": -14,
+          "feedback": "You have added the two shares of 21 and 17. Start from 12 and add the two differences."
+        }
+      ],
+      "hints": [
+        "What would women with low income have if both differences simply added up?",
+        "Start at 12 and add 9 for low income and 5 for being a woman."
+      ],
+      "explanation": "Sum: 12 + 9 + 5 = 26 per cent. Observed: 24. The group lies 2 points below its sum. Even so, it has the worst sleep of all four.",
+      "review": "explainer#sum",
+      "claims": [
+        "C6"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "In a MAIHDA on asthma, the PCV is 92 per cent. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The positions add up to 92 per cent of all cases of asthma.",
+          "correct": false,
+          "feedback": "The PCV refers to the variance between strata, and not to cases."
+        },
+        {
+          "id": "b",
+          "text": "92 per cent of the whole variation in asthma lies between the strata.",
+          "correct": false,
+          "feedback": "This would be the VPC."
+        },
+        {
+          "id": "c",
+          "text": "The differences between strata mostly follow the sums.",
+          "correct": true,
+          "feedback": "Yes. 8 per cent of the variance between strata is left in the second model."
+        },
+        {
+          "id": "d",
+          "text": "There is hardly any social inequality in asthma in this country.",
+          "correct": false,
+          "feedback": "Sums of several disadvantages can be large."
+        }
+      ],
+      "hints": [
+        "What is compared: people, cases, or the variance between strata in two models?"
+      ],
+      "explanation": "The PCV compares the variance between strata before and after the positions enter the model.",
+      "review": "explainer#models",
+      "claims": [
+        "C6"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "text",
+      "goal": "G2",
+      "prompt": "A study finds a PCV of 97 per cent. A minister says: \"So there is no intersectional problem. We can cancel the programme for single mothers with low income.\" Answer in three or four sentences.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that a high PCV means that the differences follow the sums, and that the sum of several disadvantages can be large.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Says that a single stratum can be an exception although the PCV is high, or that small strata hide exceptions.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Says that need or the level of the outcome in the group decides about a programme, and not whether something is left beyond the sum.",
+          "points": 1
+        }
+      ],
+      "model_answer": "A PCV of 97 per cent says that the differences between the groups follow the sums of their positions. It does not say that they are small. Single mothers with low income may carry the points of three disadvantages at once and have the worst outcome of all. The number also describes all groups together, so this group could even be an exception. Whether a programme is needed depends on how these women are doing, and not on whether their burden is more than a sum.",
+      "hints": [
+        "What does the PCV say about the size of the gap?"
+      ],
+      "explanation": "Additive disadvantages are disadvantages.",
+      "review": "explainer#reading",
+      "claims": [
+        "C8",
+        "C9"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "In the second model, the variance between strata is 9 and the variance within strata 324. A stratum with 12 people has an average of 60 points. The sum of its positions is 40. Where does the model put the stratum?",
+      "answer": 45,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 60,
+          "feedback": "This is the observed average. With 12 people, much of the distance is chance."
+        },
+        {
+          "value": 41,
+          "feedback": "This uses the variance within as if there were one person. Divide it by 12 first."
+        },
+        {
+          "value": 55,
+          "feedback": "This keeps the share of chance. The other share is kept."
+        },
+        {
+          "value": 5,
+          "feedback": "This is the distance from the sum. Add it to the sum."
+        }
+      ],
+      "hints": [
+        "How large is the variance of an average of 12 people?",
+        "Chance: 324 ÷ 12 = 27. The weight is 9 ÷ (9 + 27)."
+      ],
+      "explanation": "Weight: 9 ÷ 36 = 0.25. Of the distance of 20 points, 5 are kept. Estimate: 40 + 5 = 45.",
+      "review": "explainer#small",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "A stratum with 15 people has the worst average of all. In the first model, it is estimated at 58 points, in the second one at 47. Why do the two estimates differ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The second model uses only the 15 people of the stratum, the first one uses everybody.",
+          "correct": false,
+          "feedback": "Both models use all people. The second one uses even more of what they tell."
+        },
+        {
+          "id": "b",
+          "text": "One pulls towards the average of all, the other towards the sum.",
+          "correct": true,
+          "feedback": "Yes. The second model pulls towards the sum of the positions. The weights differ as well."
+        },
+        {
+          "id": "c",
+          "text": "The first model leaves out small strata, and the second one keeps them.",
+          "correct": false,
+          "feedback": "Both keep all strata."
+        },
+        {
+          "id": "d",
+          "text": "The second model corrects a mistake in the answers of the 15 people.",
+          "correct": false,
+          "feedback": "It leaves the answers as they are, and changes the guess for the stratum."
+        }
+      ],
+      "hints": [
+        "What does each model know about the stratum besides its own 15 people?"
+      ],
+      "explanation": "The second model knows which positions meet in the stratum and what goes along with them elsewhere.",
+      "review": "explainer#small",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "For young women with low income (14 people), the distance from the sum is +6 points (−3 to +15). What should the report say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In this stratum, the three positions simply add up, as the interval with zero shows.",
+          "correct": false,
+          "feedback": "The interval also contains 15 points above the sum."
+        },
+        {
+          "id": "b",
+          "text": "The three positions strengthen each other in this stratum.",
+          "correct": false,
+          "feedback": "The interval contains zero and negative values."
+        },
+        {
+          "id": "c",
+          "text": "The stratum should be left out, because it is too small.",
+          "correct": false,
+          "feedback": "It can stay. Its interval says how little is known."
+        },
+        {
+          "id": "d",
+          "text": "The data fit a pure sum, and also a large extra part.",
+          "correct": true,
+          "feedback": "Yes. With 14 people, the question stays open."
+        }
+      ],
+      "hints": [
+        "Which values does the interval contain?"
+      ],
+      "explanation": "A wide interval is a result, too: it names the group about which more should be asked.",
+      "review": "explainer#small",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "A study crosses sex, education and migration, but not age. People with a history of migration turn out to have less heart disease than others. Name one explanation that has nothing to do with migration itself, and say what the authors could do.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that people with a history of migration may be younger on average, and heart disease rises with age.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Suggests to add age as a further position, to compare people of the same age, or to standardise.",
+          "points": 1
+        }
+      ],
+      "model_answer": "People with a history of migration may be younger than others in the country. Heart disease becomes much more frequent with age, so a younger group has less of it, whatever its living conditions are. The authors could cross age as a further position, or compare people of the same age in another way. If the difference disappears then, the first result described the age of the groups.",
+      "hints": [
+        "In what else could the groups differ that goes along with heart disease?"
+      ],
+      "explanation": "Strata differ in more than the positions that define them. Age is the first candidate for nearly every disease.",
+      "review": "explainer#strata",
+      "claims": [
+        "C19"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Two teams analyse the same survey. Team A finds a PCV of 70 per cent, team B one of 88 per cent. Both have calculated correctly. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of the teams has used a sample from another year.",
+          "correct": false,
+          "feedback": "Both use the same survey."
+        },
+        {
+          "id": "b",
+          "text": "The PCV changes at random each time a model is fitted.",
+          "correct": false,
+          "feedback": "The same model on the same data gives the same number."
+        },
+        {
+          "id": "c",
+          "text": "One team has treated more people as disadvantaged than the other.",
+          "correct": false,
+          "feedback": "The model does not need to know who is disadvantaged."
+        },
+        {
+          "id": "d",
+          "text": "They have crossed other positions or worked on another scale.",
+          "correct": true,
+          "feedback": "Yes. The PCV belongs to the strata and to the scale of the outcome."
+        }
+      ],
+      "hints": [
+        "Which choices are made before the model is fitted?"
+      ],
+      "explanation": "Both numbers can be right. A report has to name the positions, their categories and the scale.",
+      "review": "explainer#reading",
+      "claims": [
+        "C10"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A register holds 6 million people, and the smallest of 40 strata has 9,000 people. The question is only: how high is the average in each stratum? What do you suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only MAIHDA, because all other methods give wrong averages",
+          "correct": false,
+          "feedback": "With so many people, nearly all methods agree."
+        },
+        {
+          "id": "b",
+          "text": "Only a regression with all products and a reference group",
+          "correct": false,
+          "feedback": "It gives the same averages in a less readable way."
+        },
+        {
+          "id": "c",
+          "text": "A plain table of averages with their intervals",
+          "correct": true,
+          "feedback": "Yes. Nothing has to be pulled if every stratum is large."
+        },
+        {
+          "id": "d",
+          "text": "No analysis, because 40 strata are too many for a register",
+          "correct": false,
+          "feedback": "Forty averages are easy to calculate and to show."
+        }
+      ],
+      "hints": [
+        "What is the strength of shrinkage, and is it needed here?"
+      ],
+      "explanation": "The model shows its strength with many small strata. If the split into sum and rest is the question, it is useful in a register as well.",
+      "review": "explainer#alternatives",
+      "claims": [
+        "C12"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "The variance between strata is 50 in the first model and 4 in the second one. What is the PCV in per cent?",
+      "answer": 92,
+      "tolerance": 0.05,
+      "decimals": 0,
+      "unit": "per cent",
+      "slips": [
+        {
+          "value": 8,
+          "feedback": "This is what is left. The PCV is the part that has disappeared."
+        },
+        {
+          "value": 1150,
+          "feedback": "This divides by the variance of the second model. Divide by the first one."
+        }
+      ],
+      "hints": [
+        "Which part of 50 has disappeared?"
+      ],
+      "explanation": "(50 − 4) ÷ 50 = 0.92.",
+      "review": "explainer#models",
+      "claims": [
+        "C6"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "What does a small VPC, for example 2 per cent, say about the strata?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The averages of all strata are nearly equal, so a table is not needed.",
+          "correct": false,
+          "feedback": "Averages can differ clearly although the share is small."
+        },
+        {
+          "id": "b",
+          "text": "The strata are too small to be analysed.",
+          "correct": false,
+          "feedback": "The size of the strata is another matter."
+        },
+        {
+          "id": "c",
+          "text": "The stratum of a person says little about this one person.",
+          "correct": true,
+          "feedback": "Yes. Most of the variation lies among people of the same stratum."
+        },
+        {
+          "id": "d",
+          "text": "The positions do not add up in this study.",
+          "correct": false,
+          "feedback": "This is what the PCV is about."
+        }
+      ],
+      "hints": [
+        "Is the share about groups or about guessing the value of one person?"
+      ],
+      "explanation": "A small share and clear differences between averages often occur together.",
+      "review": "explainer#models",
+      "claims": [
+        "C5"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "In the second model of a MAIHDA, where is a stratum with very few people pulled to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To the average of all people in the study",
+          "correct": false,
+          "feedback": "This is the pull of the first model, apart from the weights."
+        },
+        {
+          "id": "b",
+          "text": "To the average of the largest stratum",
+          "correct": false,
+          "feedback": "No single stratum serves as the norm."
+        },
+        {
+          "id": "c",
+          "text": "To zero, because it counts as missing",
+          "correct": false,
+          "feedback": "It stays in the analysis."
+        },
+        {
+          "id": "d",
+          "text": "To the sum of its own positions",
+          "correct": true,
+          "feedback": "Yes. The model knows the positions from the other strata."
+        }
+      ],
+      "hints": [
+        "What does the second model predict for a stratum that nobody belongs to?"
+      ],
+      "explanation": "The fewer people, the closer the estimate lies to the sum.",
+      "review": "explainer#small",
+      "claims": [
+        "C7"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "Name two things that a high PCV does not say.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Names one point, for example that the inequality is small.",
+          "points": 1
+        },
+        {
+          "id": "r2",
+          "criterion": "Names a second point, for example that no stratum is an exception, that intersectionality is refuted, or that the number would be the same with other positions or on another scale.",
+          "points": 1
+        }
+      ],
+      "model_answer": "It does not say that the differences between the groups are small, because sums can be large. And it does not say that every group lies on its sum, because it is one number for all of them. It also says nothing against the idea of intersectionality, and it would change with other positions or another scale.",
+      "hints": [
+        "Think of the size of the gap, of single strata, of the theory and of the choices of the study."
+      ],
+      "explanation": "The PCV answers one narrow question: how much of the variance between these strata follows the sums on this scale.",
+      "review": "explainer#reading",
+      "claims": [
+        "C8",
+        "C9"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Women in manual work have back pain 8 points more often than the sum of both positions predicts. What is this called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An additive pattern on both scales",
+          "correct": false,
+          "feedback": "Additive means that the group lies on its sum."
+        },
+        {
+          "id": "b",
+          "text": "A share between strata",
+          "correct": false,
+          "feedback": "This is a number about all strata."
+        },
+        {
+          "id": "c",
+          "text": "An interaction, or an extra part",
+          "correct": true,
+          "feedback": "Yes. Something belongs to the combination itself, here on the scale of differences."
+        },
+        {
+          "id": "d",
+          "text": "A pull towards the average",
+          "correct": false,
+          "feedback": "The pull is what the model does with small strata."
+        }
+      ],
+      "hints": [
+        "Is the group on its sum or away from it?"
+      ],
+      "explanation": "On the scale of ratios, the extra part would have another size.",
+      "review": "explainer#sum",
+      "claims": [
+        "C4"
+      ]
+    }
+  ]
+}
