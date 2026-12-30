@@ -35,7 +35,7 @@ stopifnot(!anyNA(dt), all(dt$outcome %in% 0:1), all(dt$weight > 0))
 dt[, .(n = .N, share = weighted.mean(outcome, weight)), keyby = .(year, group)]
 two <- dt[group %in% c("low", "high")]  # your two groups
 two[, worse := as.numeric(group == "low")]  # 1: worse off
-# The same people in both years (a panel): ids = ~person, without strata
+# The same people twice (a panel): no strata, ids = ~person or the drawn areas
 design <- svydesign(ids = ~cluster, strata = ~year, weights = ~weight,
   data = two, nest = TRUE)
 last <- subset(design, year == max(year))

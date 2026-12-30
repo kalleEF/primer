@@ -4,27 +4,27 @@
       "id": "learner",
       "independent": true,
       "completed": "2026-12-30",
-      "content": "9606baccda9a688cc2c6d64dfcd0cd3bd0c9752ee0b0214a99357e1617aa7c87",
-      "approach": "Looked at the changes only, as the task asks. Read the 11 changed files in the diff and every changed passage in its place, together with the whole explainer, example, practice, quiz, sheet and briefing. In a copy, ran the 8 guided steps, the 3 solutions with all 7 checks, the second route and the script for own data, and the lines of the sheet twice: with two variables that are numbers, and with five variables, among them education in three categories. Left out a category in one group to see the new message of split_gap(), and repeated the decomposition with 275 euros for the lowest bracket. Recalculated the new check question, the way back from log odds, and the experiments and challenges of the toy example without a browser. Looked at 4 pictures of the toy example. Decided on the 4 earlier findings.",
-      "verdict": "All four earlier findings are solved. The lines of the sheet now give one number with an interval for each variable, which is what a paper needs, and readers can carry out the test with the log odds themselves. The new check question with the average income is better than the one before, because the row of the slopes becomes exactly 0. Every changed number agrees with my own calculation, and I found no new problem that would hinder the learner. The package can open.",
+      "content": "593924fea16f4961f31733272d7d3376f1b9e724fa320a6f5a51e430f7152453",
+      "approach": "I read the brief, the diff, the whole practice, the explainer, the real-world example, tutor.md, the cheat sheet, tasks.json, package.json and place.md. In a scratch folder I ran all 8 worked steps and the script for own data as delivered, and then with 7 changed data sets: categories with 3, 9 and 10 unemployed people, a category in one group only, a yes/no variable with 4 people as 0/1 and as TRUE/FALSE, and numbers only. For 3 of them I also ran the script without the new check. The quiz has not changed; I still answered its 4 calculations and 8 choices before the key, and all agree. I searched all parts for places that the changes should have reached.",
+      "verdict": "The changes are right and useful. The script for own data now stops with a plain sentence where it used to break off with a message about missing values, the text and the cheat sheet name the same limit of 10 people, and the note of the tutor on education says the same as the real-world example. I found nothing new that hinders or misleads.",
       "approved": true
     },
     {
       "id": "teaching",
       "independent": true,
       "completed": "2026-12-30",
-      "content": "9606baccda9a688cc2c6d64dfcd0cd3bd0c9752ee0b0214a99357e1617aa7c87",
-      "approach": "I read changes.diff and then every changed passage in its place in the package, 11 files in all; no question of the quiz has changed, but I read the quiz for places that the changes should have reached. In a copy, I ran the whole practice (8 steps, 3 solutions, the script for own data) and the R lines of the sheet, also with a variable that has three categories. I tested the new stop of split_gap() with a missing category, and the script for own data and the sheet with a missing and with a rare one. I repeated the interval of the last task with 400 other random numbers. I recalculated the check at 2,200 euros, the log odds and the sums of the case, and the borrowed mean with its slip, compared the pictures of the toy with its code, and ran its model against the eleven reference cases, without a browser.",
-      "verdict": "All four open findings are solved. The check on the zero point now ends with a sentence that is exactly true, split_gap() no longer gives a wrong sum without a word, and the case says what the article shows and what one has to assume. The sheet gives one contribution for each variable, as the text teaches. Two small gaps remain: the script for own data stops at rare categories without telling why, and one note of the tutor is less careful than the page. The package is ready for the learner.",
+      "content": "593924fea16f4961f31733272d7d3376f1b9e724fa320a6f5a51e430f7152453",
+      "approach": "I read the practice, the sheet, the briefing, the case and the explainer in full, because the three changes touch all of them. I ran all eight steps, the three solutions and the script for own data in a copy, and compared the output with the texts. The new check in the script got eight tests: the data as delivered, 0, 4, 9, 10 and 11 unemployed people with high education, a variable of TRUE and FALSE, and a 0/1 variable with 5 people. A ninth run had one variable and no weights. I calculated how often a new sample misses a category of 4, 5 or 10 people, ran the lines of the sheet with their test, and compared the note in the briefing with the answer in the case.",
+      "verdict": "The three changes solve both earlier findings. A learner with a rare category now gets a sentence that names the problem and the way out, in place of an error from quantile(), and the reason stands in the comment above the check. The briefing now repeats the care that the case takes with the education of unemployed women. I found no place that the changes should have reached and did not, and no new problem. I approve the package.",
       "approved": true
     },
     {
       "id": "method",
       "independent": true,
       "completed": "2026-12-30",
-      "content": "9606baccda9a688cc2c6d64dfcd0cd3bd0c9752ee0b0214a99357e1617aa7c87",
-      "approach": "Solved the quiz from quiz.md first, then read changes.diff completely and each of the 11 changed files in its place. Ran all worked steps, the three solutions, the second calculation and the script for own data in a copy: all seven checks pass. Ran the new lines of the cheat sheet with numbers, with categories and with six variables. Repeated the calculation with other values for the outer income brackets, tested the new check of split_gap() with a missing category, and the limits of the last task with 12 other seeds. Compared the changed statements with Table 3 of the French and Tables 1 and 4 of the Swedish article. Ran toy.R, and went through the three experiments in a local browser. Decided on the six findings from before.",
-      "verdict": "All six open findings are solved. The stored values belong to the present data file, the sample behind the Swedish table is described correctly, the assumed incomes are named, and the French example shows its uncertainty. The new lines of the cheat sheet are better than the old ones, because they give one row for each variable. One sentence for the tutor was forgotten when the example changed. The package can open.",
+      "content": "593924fea16f4961f31733272d7d3376f1b9e724fa320a6f5a51e430f7152453",
+      "approach": "I read changes.diff and each changed passage in its place in practice.Rmd, sheet.md and tutor.md, with case.md and Tables 1 and 4 of the article (brydsten2018.txt) beside it. In a scratch copy, I ran the complete practice with the lines of the sheet. The printed output is identical with results/, apart from the random limits of the sheet, which has no seed. I tested the script for own data as delivered and in nine other settings (rare, missing and constant categories, no weights, a negative weight), and the former version of the script with a category of two people. I ran the lines of the sheet with a rare category as well, and decided on F66.",
+      "verdict": "The changes are right. The new check stops the script for own data for every rare category that I tried, with a message in plain words, where the former version stopped with a message of R that is hard to read. Bullet, comment, message and cheat sheet give the same limit of 10 people. The note for the tutor on the minus sign of education now agrees with the page and with the tables of the article, so F66 is settled. I have no new finding and approve the package.",
       "approved": true
     }
   ],
@@ -57,13 +57,13 @@
       "artifact": "practice",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "The first calculation with income alone is done line by line (840 euros, 0.40, 0.34 of 1.23 points), and only then does the function repeat it for five variables. The section on the code explains .SD, %like% and model.matrix(), and the text after each step gives the printed numbers correctly (0.36 with 0.26 to 0.49, −0.71 to −0.55, 0.51 and 0.22). The text now says which two incomes are assumptions, and split_gap() stops with a plain sentence if a category is missing in one group. The figure can be read in black and white. The functions for the bootstrap needed a slow reading, but every piece has a comment."
+      "reason": "The first calculation with income alone is done line by line (840 euros, 0.40, 0.34 of 1.23 points), and only then does the function repeat it for five variables. The section on the code explains .SD, %like% and model.matrix(), and the text after each step gives the printed numbers correctly (0.36 with 0.26 to 0.49, −0.71 to −0.55, 0.51 and 0.22). The text now says which two incomes are assumptions, split_gap() stops with a plain sentence if a category is missing in one group, and the script for own data does the same if a category has fewer than 10 people in one of them. The figure can be read in black and white. The functions for the bootstrap needed a slow reading, but every piece has a comment."
     },
     {
       "artifact": "sheet",
       "criterion": "clarity",
       "rating": 3,
-      "reason": "After three months, I would know the question, the formula, which coefficients answer which question, and which rows I must not read. The R lines give one number with an interval for each variable, also for education with three categories, so the lines and the typical mistakes fit together now. Not a 4, because the rows with_1 and with_2 are explained by a comment inside the function only, and \"Reading the result\" does not mention them."
+      "reason": "After three months, I would know the question, the formula, which coefficients answer which question, and which rows I must not read. The R lines give one number with an interval for each variable, also for education with three categories, so the lines and the typical mistakes fit together. \"You need\" names the smallest size of a category, without which the bootstrap can fail. Not a 4, because the rows with_1 and with_2 are explained by a comment inside the function only, and \"Reading the result\" does not mention them."
     },
     {
       "artifact": "explainer",
@@ -285,7 +285,7 @@
       "artifact": "package",
       "criterion": "transfer",
       "rating": 3,
-      "reason": "The learner gets a table that connects questions with coefficients, a sentence for a report, a text for a paper, and a script that adds up the rows of each variable, gives all limits and shows other coefficients. The two questions before a variable enters the model are good advice. With a category that only a few people of one group have, script and sheet stop without naming the reason; see the finding."
+      "reason": "The learner gets a table that connects questions with coefficients, a sentence for a report, a text for a paper, and a script that adds up the rows of each variable, gives all limits and shows other coefficients. The two questions before a variable enters the model are good advice. If a category has fewer than 10 people in one group, the script now says so and what to do, and the sheet names the same number under 'You need'."
     },
     {
       "artifact": "package",
@@ -297,7 +297,7 @@
       "artifact": "package",
       "criterion": "tutoring",
       "rating": 3,
-      "reason": "Seven misunderstandings with a question or a test, four other explanations (a trip in two stages, a bill), solutions of all challenges, and notes on the usual errors of the case, the quiz and each task. All numbers are right, and the note on a missing category describes the message that appears. One note on the case states as a fact what the page now calls an assumption; see the finding."
+      "reason": "Seven misunderstandings with a question or a test, four other explanations (a trip in two stages, a bill), solutions of all challenges, and notes on the usual errors of the case, the quiz and each task. All numbers are right, and the note on a missing category describes the message that appears. The note on the minus sign of education now takes the same care as the page: the article shows this difference for women and men together only."
     },
     {
       "artifact": "explainer",
@@ -339,7 +339,7 @@
       "artifact": "package",
       "criterion": "correctness",
       "rating": 4,
-      "reason": "I checked goals, prerequisites, scope, open points and the briefing with its numbers: 1.82, 0.51, 2.63 to 2.22 for the level, +0.15 for work, and the three experiments and challenges of the toy. The sentence on the exchanged mean now has its exception."
+      "reason": "Goals, prerequisites, scope, open points and the experiments in the briefing were checked in the round before and have not changed. The numbers of the briefing on the practice (1.82, 0.51, 2.63 to 2.22 for the level, +0.15 for work) agree with the output of my run. The note on the minus sign of education now agrees with the page and with Tables 1 and 4 of the article."
     },
     {
       "artifact": "explainer",
@@ -417,7 +417,7 @@
       "artifact": "practice",
       "criterion": "code_transparency",
       "rating": 4,
-      "reason": "The calculation is first done by hand for income, then packed into functions whose purpose is explained. A category that is missing in one group now stops split_gap() with a message in plain words. The step for own data runs alone, also without weights, and adds up the categories of a variable."
+      "reason": "The calculation is first done by hand for income, then packed into functions whose purpose is explained. A category that is missing in one group stops split_gap() with a message in plain words. The script for own data runs alone, also without weights, and adds up the categories of a variable. It now stops for a category with fewer than 10 people in one group, and the comment gives the reason. I tested this with text, 0/1 and TRUE/FALSE."
     },
     {
       "artifact": "sheet",
@@ -1077,7 +1077,7 @@
       "severity": "minor",
       "finding": "practice.Rmd #own, and the R lines of sheet.md: split_gap() now stops with a clear message if a category is missing in one group, but the script that the learner takes along has no such check. I tried it with the data of the practice. If only four unemployed people have a high education, one of the 200 new samples holds none of them, the regression gives NA, and the script ends with 'missing values and NaN's not allowed if 'na.rm' is FALSE' from quantile(). With five people in the category, this happens in about three of four runs, with ten hardly ever. The lines of the sheet stop in the same way. Nothing leads the learner to the reason, and small groups are common in own data. Solution: count the people of each category in both groups among the checks and stop with a message such as 'Join categories with fewer than about ten people in one of the groups'. Add the same advice to the list above the script and as a comment on the sheet.",
       "resolution": "The script counts the smallest category in both groups and stops with a message in plain words. The bullet above it and the sheet (You need) ask for at least 10 people in each category.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F65",
@@ -1087,7 +1087,7 @@
       "severity": "minor",
       "finding": "tutor.md, Real-world example: 'The sign comes from two facts together: unemployed women have less education, and less education goes along with less reported distress in this model.' Since this round, the case says that the article shows the education of the unemployed only for women and men together, and draws its conclusion with 'If this also holds for women'. A tutor with this note takes back the care that the page teaches at this point. Solution: 'The sign comes from two things together: the unemployed have less education (the article shows this for women and men together), and less education goes along with less reported distress in this model.'",
       "resolution": "The note for the tutor now says that the article shows the difference in education for women and men together only.",
-      "settled": false
+      "settled": true
     },
     {
       "id": "F66",
@@ -1097,7 +1097,7 @@
       "severity": "minor",
       "finding": "tutor.md, 'Real-world example': 'The sign comes from two facts together: unemployed women have less education, and less education goes along with less reported distress in this model.' The example no longer states the first half as a fact. It says that the article shows the education of the unemployed for women and men together (62.0 against 46.8 per cent in Table 1) and concludes for women only under a condition. The change has not reached the notes, so the tutor would contradict the page on just the point that the learner is asked to think about. Solution: 'The sign comes from a product: the difference in education, which the article shows for women and men together only, and a coefficient with the meaning that less education goes along with less reported distress in this model.'",
       "resolution": "The note for the tutor now says that the article shows the difference in education for women and men together only.",
-      "settled": false
+      "settled": true
     }
   ]
 }

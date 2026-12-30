@@ -337,7 +337,8 @@ stopifnot(
 dt <- data.table(
   outcome = as.numeric(own[[my_outcome]]),
   group = as.character(own[[my_group]]),
-  time = if (is.null(my_time)) "all" else as.character(own[[my_time]]),
+  # factor() keeps numbers in their order: round 9 comes before round 10
+  time = factor(if (is.null(my_time)) rep("all", nrow(own)) else own[[my_time]]),
   weight = if (is.null(my_weight)) 1 else as.numeric(own[[my_weight]]),
   cluster = if (is.null(my_cluster)) seq_len(nrow(own)) else own[[my_cluster]]
 )
@@ -346,6 +347,7 @@ dt <- data.table(
 dt <- dt[group %in% my_two_groups]
 rows_before <- nrow(dt)
 dt <- na.omit(dt)
+dt[, time := droplevels(time)]
 c(rows = rows_before, complete = nrow(dt))
 stopifnot(
   # The outcome and the weights
@@ -396,7 +398,9 @@ if (uniqueN(dt$time) == 2) {
     change_in_points = 100 * c(coef(points_model)[[4]], confint(points_model)[4, ]),
     ratio_of_ratios = exp(c(coef(ratio_model)[[4]], confint(ratio_model)[4, ]))
   )
-  cat("\nChange from the first to the second time\n")
+
+  # Names such as before and after stand in the order of the alphabet. The heading shows it.
+  cat("\nChange from", levels(dt$time)[1], "to", levels(dt$time)[2], "\n")
   print(round(change, 2))
 }
 ```

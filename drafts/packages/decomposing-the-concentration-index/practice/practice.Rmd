@@ -273,7 +273,7 @@ The script decomposes the concentration index of an outcome. It needs one row pe
 - For an outcome of yes or no, the script uses a linear model and needs the values 1 and 0. The contributions then add up, and the one of a whole variable does not depend on the category that is left out.
 - The index is the usual, relative one. The contributions in per cent are the same for the other versions.
 - The intervals come from a bootstrap of single people. If your sample has clusters, they can be too narrow. For a paper, take 500 new samples or more.
-- To compare two groups, such as women and men, run the script once for each. Use the line for one group, and take the variable that separates them out of `my_variables`. Store `draws` under two names. The quantiles of `draws_1 - draws_2` are the limits of the difference. This is right for groups of different people.
+- To compare two groups, such as women and men, run the script once for each. Use the line for one group, and take the variable that separates them out of `my_variables`. For the second run, write another number into `set.seed()`, so that both sets of samples are independent. Store `draws` under two names. The quantiles of `draws_1 - draws_2` are the limits of the difference. This is right for groups of different people.
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
 # ---- 1. Your data: change this part ----------------------------------------------------------
@@ -372,6 +372,8 @@ parts_of <- function(rows) {
 
 # Estimates, and intervals from new samples of people
 estimate <- parts_of(seq_len(nrow(base)))
+
+# For a second group, take another number here
 set.seed(1)
 draws <- replicate(my_draws, parts_of(sample(nrow(base), replace = TRUE)))
 round(cbind(estimate, t(apply(draws, 1, quantile, c(0.025, 0.975)))), 3)

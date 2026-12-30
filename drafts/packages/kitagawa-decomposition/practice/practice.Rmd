@@ -292,7 +292,11 @@ c(rows = nrow(dt), complete = sum(complete))
 dt <- dt[complete]
 stopifnot(
   "Weights have to be positive" = all(dt$weight > 0),
-  "Every group needs people in both populations" = all(table(dt$group, dt$first) > 0)
+  "Every group needs people in both populations" = all(table(dt$group, dt$first) > 0),
+
+  # A new sample can miss a very small group, and the intervals would then be wrong
+  "Join groups with fewer than 10 people in one of the two populations" =
+    all(table(dt$group, dt$first) >= 10)
 )
 
 # ---- 3. The analysis: runs as it is ----------------------------------------------------------
