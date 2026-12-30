@@ -1,0 +1,302 @@
+---
+title: "The alcohol harm paradox in practice"
+output: html_document
+---
+
+Do people in lower positions drink more? And does the same drinking go along with more harm among them? No open file answers both questions, so you will use two. First, 13,840 people in Spain tell you how they drink. Then a table from Scotland shows hospital stays and deaths due to alcohol. You will compare people at the same level of drinking and calculate which gap would be left with equal drinking. In the tasks, you look at women, take education as the measure of position, find the interval of a ratio, and ask how much hidden drinking could undo the result. The practice takes about 50 minutes.
+
+## The method in short {#short}
+
+::: skip
+Skip this section if you can say how to find the gap that would be left with equal drinking.
+:::
+
+1. [Describe the drinking with several numbers.](primer:alcohol-harm-paradox#average)
+2. Calculate the harm at each level of drinking, for both groups.
+3. [Compare the groups at the same level.](primer:alcohol-harm-paradox#same)
+4. Give the lower group the drinking of the higher one, and see which gap is left.
+5. Ask how much hidden drinking would undo the result.
+
+## The data {#data}
+
+[The Spanish health survey of 2017 drew homes at random and interviewed one adult in each.]{.C22} The file `spain.csv` holds people aged 25 to 74 who answered for themselves and have low (up to lower secondary) or high education (higher vocational or university).
+
+- `drinker`: never, former (no alcohol in the last 12 months) or current.
+- `grams`: [pure alcohol per day in a usual week. A beer or a glass of wine counts as 10 g.]{.C23} People who drink less than once a week have 0.
+- `binge`: 1 for at least 6 drinks (men) or 5 drinks (women) on one occasion, at least once a month.
+
+The file `scotland.csv` holds a table from the study by Vittal Katikireddi and colleagues (2017). [They followed 50,236 people who had taken part in Scottish health surveys.]{.C24}
+
+- `events`: first hospital stays and deaths wholly due to alcohol. `person_years`: years of observation, added over all people.
+- `position`: the measure of position (area, education, class or income). `group`: the higher or the lower part of the people.
+- `drinking`: none (never or no longer), light, moderate, heavy or excessive. [Excessive starts at 51 units a week for men and 36 for women.]{.C25}
+
+We leave out the weights of the Spanish survey, so its results describe the people who took part.
+
+```{r load-data}
+# data.table reads and summarises tables
+library(data.table)
+
+# Show three digits. The calculations keep full precision.
+options(digits = 3)
+spain <- fread("data/spain.csv")
+scotland <- fread("data/scotland.csv")
+
+# Keep the order of the levels, from none to excessive
+levels_in_order <- c("none", "light", "moderate", "heavy", "excessive")
+scotland[, drinking := factor(drinking, levels_in_order)]
+spain
+```
+
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `dcast()` does, and what `mean(grams > 40)` gives.
+:::
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `:=` adds a column.
+- `mean()` of a comparison gives a share: `mean(grams > 40)` is the share of people with more than 40 grams.
+- `dcast()` turns a long table into a wide one. Here, each group gets a column of its own.
+
+## Who drinks more? {#drinking}
+
+We ask men in Spain, and we ask in four ways.
+
+```{r drinking}
+# Four numbers for each group of men: no alcohol, average, more than 40 g a day, heavy sessions
+men <- spain[sex == "male"]
+men[, .(
+  people = .N,
+  no_alcohol = 100 * mean(drinker != "current"),
+  average = mean(grams),
+  over_40 = 100 * mean(grams > 40),
+  heavy_sessions = 100 * mean(binge)
+), keyby = education]
+```
+
+Each question gets another answer. Men with low education twice as often drink nothing at all, 24 against 12 per cent. Still, their average is higher, 9.7 against 7.7 grams a day. More than 40 grams are almost three times as frequent, 3.6 against 1.3 per cent. And heavy sessions are about equally frequent. A single average would have hidden this mixture.
+
+The groups differ in age, too, and older men drink more often every day. So we compare men of similar age.
+
+```{r age}
+# Share with more than 40 g a day in three age groups, in per cent
+men[, age_group := cut(age, c(24, 39, 54, 74), labels = c("25-39", "40-54", "55-74"))]
+dcast(men[, .(over_40 = 100 * mean(grams > 40)), by = .(age_group, education)],
+  age_group ~ education, value.var = "over_40")
+```
+
+The difference stays in each age group. [Another Spanish survey, with a different questionnaire, found the same mixture among men.]{.C26}
+
+## Harm at each level {#levels}
+
+Now to Scotland. We begin with the area as the measure of position. The lower group lives in the two most deprived fifths of all areas.
+
+```{r levels}
+# Rate per 1,000 person-years, and share of each level in the time of observation
+area <- scotland[position == "area"]
+area[, rate := 1000 * events / person_years]
+area[, share := 100 * person_years / sum(person_years), by = group]
+
+# Both groups side by side, and the ratio of their rates
+both <- dcast(area, drinking ~ group, value.var = c("share", "rate"))
+both[, ratio := rate_lower / rate_higher]
+both
+```
+
+Look at the shares first. The two groups drink much alike. In the lower group, somewhat more people drink nothing, and somewhat fewer drink moderately or heavily. Now look at the rates. At every level, people in more deprived areas have more harm, mostly about twice as much.
+
+::: check
+In the lower group, there are 1.5 events per 1,000 person-years among people who say that they drink nothing. All events are wholly due to alcohol. How is this possible?
++++
+The level "none" also holds people who used to drink. An illness from earlier years can show later. Some answers may also be wrong. And people may have started to drink again after the survey. This is why studies should keep former drinkers apart from people who never drank.
+:::
+
+## The gap with equal drinking {#equal}
+
+How large is the gap in all, and how large would it be if both groups drank alike? We keep the rates of the lower group and give them the shares of the higher one.
+
+```{r equal}
+# Rate of each whole group: the rates of the levels, weighted by the shares
+higher <- both[, sum(share_higher * rate_higher) / 100]
+lower <- both[, sum(share_lower * rate_lower) / 100]
+
+# The lower group with the drinking of the higher group
+lower_equal <- both[, sum(share_higher * rate_lower) / 100]
+c(gap_now = lower - higher, gap_equal = lower_equal - higher)
+```
+
+Here is the surprise. The gap is 1.88 events per 1,000 person-years. With equal drinking, it would be 2.02, a little *more*. The lower group has more people who drink nothing, and this hides a part of the gap.
+
+This holds for the drinking that people have reported, in five broad levels. And the table is not adjusted for age. [In the article, models with age, drinking, smoking and body mass index leave a rate 2.7 times as high in the most deprived fifth as in the least deprived one.]{.C27}
+
+How sure are the two gaps? The events are counts. We let the computer draw new counts around them and calculate everything again.
+
+```{r intervals}
+# Both gaps from the events of the two groups. years_h, years_l: person-years at each level
+years_h <- area[group == "higher"][order(drinking), person_years]
+years_l <- area[group == "lower"][order(drinking), person_years]
+gaps <- function(events_h, events_l) {
+  # Rates at each level, and shares of the levels in each group
+  rate_h <- 1000 * events_h / years_h
+  rate_l <- 1000 * events_l / years_l
+  share_h <- years_h / sum(years_h)
+  share_l <- years_l / sum(years_l)
+
+  # The gap now, and the gap with the drinking of the higher group
+  c(now = sum(share_l * rate_l) - sum(share_h * rate_h),
+    equal = sum(share_h * rate_l) - sum(share_h * rate_h))
+}
+
+# 5,000 new sets of counts: rpois() draws numbers that scatter around the observed ones
+events_h <- area[group == "higher"][order(drinking), events]
+events_l <- area[group == "lower"][order(drinking), events]
+set.seed(1)
+draws <- replicate(5000, gaps(rpois(5, events_h), rpois(5, events_l)))
+apply(draws, 1, quantile, c(0.025, 0.975))
+```
+
+The gap of today lies between 1.6 and 2.2, the one with equal drinking between 1.7 and 2.3. Both are clearly above zero. The small difference between them is not what counts. What counts is that equal drinking would not close the gap.
+
+## Tasks {#tasks}
+
+Back to Spain. How do *women* with low and high education drink? Calculate the four numbers of the guided part (`women_table`, first row high, second row low education). Then calculate the difference in heavy sessions, low minus high, in points (`difference`), and its 95 per cent interval (`limits`).
+
+```{r women, exercise=TRUE, eval=FALSE}
+# The four numbers for women
+women <- spain[sex == "female"]
+women_table <- ____
+women_table
+
+# Difference in heavy sessions with its standard error
+difference <- women_table[2, heavy_sessions] - women_table[1, heavy_sessions]
+p <- women_table$heavy_sessions / 100
+error <- 100 * sqrt(sum(p * (1 - p) / women_table$people))
+limits <- ____
+c(difference, limits)
+```
+
+Take education as the measure of position in Scotland. Calculate the ratio of the rates at each level (`ratios`, from none to excessive). Then calculate the gap now (`gap_now`) and the gap with equal drinking (`gap_equal`).
+
+```{r education, exercise=TRUE, eval=FALSE}
+# Rates and shares for education
+edu <- scotland[position == "education"]
+edu[, rate := 1000 * events / person_years]
+edu[, share := 100 * person_years / sum(person_years), by = group]
+edu_both <- dcast(edu, drinking ~ group, value.var = c("share", "rate"))
+
+# Your part
+ratios <- ____
+gap_now <- ____
+gap_equal <- ____
+```
+
+Among people who drink nothing, the rate of the lower group by education is 2.5 times that of the higher one. How sure is this number? Calculate the 95 per cent interval of the ratio by hand (`limits_none`). The logarithm of a ratio of two rates has the standard error $\sqrt{1/a + 1/b}$, where $a$ and $b$ are the two numbers of events.
+
+```{r ratio, exercise=TRUE, eval=FALSE}
+# Events and person-years of people who drink nothing, lower and higher group
+none <- scotland[position == "education" & drinking == "none"][order(-group)]
+ratio_none <- none[, (events[1] / person_years[1]) / (events[2] / person_years[2])]
+
+# Standard error of the logarithm, and the interval on the scale of the ratio
+error_log <- ____
+limits_none <- ____
+c(ratio_none, limits_none)
+```
+
+Could hidden drinking undo the result for education? Leave out the people who drink nothing, and give each level a plausible amount: 5, 14, 28 and 60 units a week. The model says how fast the rate rises with the units, and how much higher it is in the lower group. Calculate by how many units the rate doubles (`doubling`), and how many units a week the lower group would have to hide (`hidden`).
+
+Before you open the explanation, write down whether you find this amount plausible for a light drinker.
+
+```{r hidden, exercise=TRUE, eval=FALSE}
+# Drinkers only, with an amount for each level
+drinkers <- scotland[position == "education" & drinking != "none"]
+drinkers[, units := c(light = 5, moderate = 14, heavy = 28, excessive = 60)[as.character(drinking)]]
+drinkers[, low := as.integer(group == "lower")]
+
+# A Poisson model for the rate: the offset turns events into events per year
+model <- glm(events ~ units + low, family = poisson, data = drinkers,
+  offset = log(person_years))
+b <- coef(model)
+
+# Your part: b[["units"]] and b[["low"]] are steps on the scale of the logarithm
+doubling <- NULL
+hidden <- NULL
+____
+```
+
+## Your own data {#own}
+
+The script compares harm at the same level of an exposure in two groups and calculates the gap that would be left with equal exposure. As delivered, it repeats the analysis of the areas.
+
+- It takes counts, as here, or one row for each person. In the second case, `events` is 0 or 1, and `years` is the time of observation.
+- Levels need people and time in both groups. Join small levels first.
+- The intervals treat events as independent. They are too narrow if one person can have several events.
+
+```{r own-data, own_data=TRUE, eval=FALSE}
+# ---- 1. Your data: change this part ----------------------------------------------------------
+library(data.table)
+my_file <- "data/scotland.csv"
+own <- fread(my_file, na.strings = c("", "NA"))
+
+# Only needed for the example: one measure of position
+own <- own[position == "area"]
+
+# Names of your columns, the two groups, and the levels in their order
+my_columns <- c(events = "events", years = "person_years", level = "drinking", group = "group")
+my_lower <- "lower"
+my_higher <- "higher"
+my_levels <- c("none", "light", "moderate", "heavy", "excessive")
+
+# ---- 2. Checks: run them as they are ---------------------------------------------------------
+stopifnot("A name is no column of the table" = all(my_columns %in% names(own)))
+own <- own[, my_columns, with = FALSE]
+setnames(own, names(my_columns))
+
+# Only the two groups, and rows without missing values
+own <- own[group %in% c(my_lower, my_higher)][complete.cases(events, years, level)]
+stopifnot(
+  "Both groups need rows in the table" = all(c(my_lower, my_higher) %in% own$group),
+  "A level of the table is missing in my_levels" = all(own$level %in% my_levels),
+  "Events and years must not be negative" = all(own$events >= 0, own$years >= 0)
+)
+
+# Add up to one row for each level and group
+own <- own[, .(events = sum(events), years = sum(years)), by = .(level, group)]
+own[, level := factor(level, my_levels)]
+
+# One row for each level, with the columns events_h, events_l, years_h and years_l
+wide <- dcast(own, level ~ group, value.var = c("events", "years"), fill = 0)
+setnames(wide, sub(paste0("_", my_lower, "$"), "_l", names(wide)))
+setnames(wide, sub(paste0("_", my_higher, "$"), "_h", names(wide)))
+
+# Every level needs time of observation in both groups
+stopifnot("A level has no time of observation in one group" = wide[, all(years_l > 0, years_h > 0)])
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
+# Rates per 1,000 person-years, and ratios with 95 per cent intervals (none without events)
+wide[, `:=`(rate_h = 1000 * events_h / years_h, rate_l = 1000 * events_l / years_l)]
+wide[, ratio := rate_l / rate_h]
+wide[, error := sqrt(1 / events_l + 1 / events_h)]
+wide[, .(level, events_h, events_l, rate_h, rate_l, ratio,
+  from = ratio * exp(-1.96 * error), to = ratio * exp(1.96 * error))]
+
+# The gap now, and the gap if the lower group had the levels of the higher one
+own_gaps <- function(events_h, events_l) wide[, {
+  # Rates at each level, and shares of the levels
+  rates <- list(h = 1000 * events_h / years_h, l = 1000 * events_l / years_l)
+  shares <- list(h = years_h / sum(years_h), l = years_l / sum(years_l))
+
+  # Both gaps
+  c(now = sum(shares$l * rates$l) - sum(shares$h * rates$h),
+    equal = sum(shares$h * rates$l) - sum(shares$h * rates$h))
+}]
+
+# Intervals from 5,000 new sets of counts
+set.seed(1)
+n <- nrow(wide)
+new <- replicate(5000, own_gaps(rpois(n, wide$events_h), rpois(n, wide$events_l)))
+cbind(estimate = own_gaps(wide$events_h, wide$events_l),
+  t(apply(new, 1, quantile, c(0.025, 0.975))))
+```
+
+The report describes the exposure with several numbers, shows events, rates and ratios at each level, and gives the gap with and without equal exposure. It says how the exposure was measured, and how much of it would have to be hidden to undo the result.

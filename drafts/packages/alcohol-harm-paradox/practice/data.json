@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "file": "data/spain.csv",
+      "title": "Spanish health survey 2017, adults aged 25 to 74 with low or high education and their drinking",
+      "source": "S11",
+      "licence": "Reuse allowed if source and date are named and nothing is distorted (legal notice of the Ministry of Health, Spain). Source: INE, Ministerio de Sanidad, ENSE 2017, from the R package enseResp (changed 3 June 2026), copied 29 December 2026, a selection. The ministry does not support this use.",
+      "retrieved": "2026-12-29",
+      "rows": 13840,
+      "preparation": "Taken from the public adult file of the survey. Of 17,804 people aged 25 to 74, those for whom somebody else answered (270) and people with medium education (3,670) were left out, as well as 24 people without an answer on drinking. grams is the average daily amount of the survey's file, rounded to one decimal. The rows are sorted, so their order says nothing.",
+      "variables": [
+        {
+          "name": "sex",
+          "description": "female or male"
+        },
+        {
+          "name": "age",
+          "description": "Age in years"
+        },
+        {
+          "name": "education",
+          "description": "low (up to lower secondary) or high (higher vocational or university)"
+        },
+        {
+          "name": "drinker",
+          "description": "never, former (no alcohol in the last 12 months) or current"
+        },
+        {
+          "name": "grams",
+          "description": "Pure alcohol in grams per day in a usual week, 0 for people who drink less than once a week"
+        },
+        {
+          "name": "binge",
+          "description": "1 if the person had at least 6 (men) or 5 (women) drinks on one occasion at least once a month, 0 if not"
+        }
+      ]
+    },
+    {
+      "file": "data/scotland.csv",
+      "title": "Events wholly due to alcohol and person-years by level of drinking, for two groups by area, education, class and income",
+      "source": "S2",
+      "licence": "CC BY 4.0. Table 3 of Katikireddi et al. (2017), The Lancet Public Health 2(6):e267-e276, with new names for rows and columns.",
+      "retrieved": "2026-12-30",
+      "rows": 40,
+      "preparation": "Read by a script from the open full text of the article. The article joined ten versions of the data in which missing answers were filled in, for its hazard ratios. The numbers of events and person-years are printed in the same table.",
+      "variables": [
+        {
+          "name": "position",
+          "description": "Measure of position: area (deprivation), education, class (occupation) or income"
+        },
+        {
+          "name": "group",
+          "description": "higher or lower part of the people"
+        },
+        {
+          "name": "drinking",
+          "description": "none (never or former), light, moderate, heavy or excessive"
+        },
+        {
+          "name": "events",
+          "description": "First hospital stays and deaths wholly due to alcohol"
+        },
+        {
+          "name": "person_years",
+          "description": "Years of observation, added over all people"
+        }
+      ]
+    }
+  ]
+}

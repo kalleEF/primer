@@ -1,0 +1,269 @@
+{
+  "packages": [
+    "data.table"
+  ],
+  "tasks": [
+    {
+      "chunk": "women",
+      "title": "How do women drink?",
+      "goal": "G2",
+      "hints": [
+        "The guided part has calculated the same four numbers for men.",
+        "Take the lines of the guided part with the table women. For the interval, go 1.96 standard errors down and up from the difference.",
+        "The names of the columns are people, no_alcohol, average, over_40 and heavy_sessions, and keyby = education puts the high group first. c(-1.96, 1.96) * error gives both steps at once."
+      ],
+      "checks": [
+        {
+          "label": "No alcohol, low education",
+          "value": "women_table$no_alcohol[2]",
+          "needs": "a table `women_table` with the names of the guided part, high education first",
+          "expected": 51.2109921,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 25.3861652,
+              "feedback": "This is high education. It belongs in the first row."
+            },
+            {
+              "value": 48.7890079,
+              "feedback": "These are the women who drink. The column holds the others."
+            }
+          ]
+        },
+        {
+          "label": "Average, low education",
+          "value": "women_table$average[2]",
+          "needs": "a table `women_table` with the names of the guided part, high education first",
+          "expected": 1.9250815,
+          "tolerance": 0.002,
+          "slips": [
+            {
+              "value": 3.2743452,
+              "feedback": "This is high education. It belongs in the first row."
+            },
+            {
+              "value": 9.7227317,
+              "feedback": "This is the average of men."
+            }
+          ]
+        },
+        {
+          "label": "Difference in heavy sessions",
+          "value": "difference",
+          "needs": "a number `difference`, low minus high education",
+          "expected": -3.0466082,
+          "tolerance": 0.003,
+          "slips": [
+            {
+              "value": 3.0466082,
+              "feedback": "The sign is turned: low minus high education."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit",
+          "value": "limits[[1]]",
+          "needs": "two numbers in `limits`, the lower one first",
+          "expected": -3.9661924,
+          "tolerance": 0.004,
+          "slips": [
+            {
+              "value": -2.127024,
+              "feedback": "This is the upper limit."
+            },
+            {
+              "value": -3.515804,
+              "feedback": "This is one standard error. Go 1.96 of them down."
+            }
+          ]
+        }
+      ],
+      "explanation": "Women with low education drink less by every measure. Half of them drink nothing, against a quarter of the others. Their average is 1.9 against 3.3 grams a day, and heavy sessions are 3.0 points rarer (2.1 to 4.0). Here, the average hides little, because all numbers point in the same direction. If women with low education have more harm from alcohol, the reason can hardly be the drinking of today. Among men, the picture was mixed.",
+      "claims": [
+        "C1",
+        "C26"
+      ]
+    },
+    {
+      "chunk": "education",
+      "title": "Education as the measure of position",
+      "goal": "G3",
+      "hints": [
+        "What stood in the column ratio of the guided part?",
+        "Divide the two columns with the rates. For the gaps, multiply shares and rates of the levels, add up, and divide by 100, as in the guided part.",
+        "The table edu_both has the columns share_higher, share_lower, rate_higher and rate_lower. For the gap with equal drinking, both sums use share_higher."
+      ],
+      "checks": [
+        {
+          "label": "Ratio among excessive drinkers",
+          "value": "ratios[[5]]",
+          "needs": "five numbers in `ratios`, from none to excessive",
+          "expected": 3.1189046,
+          "tolerance": 0.004,
+          "slips": [
+            {
+              "value": 0.3206254,
+              "feedback": "This is higher divided by lower group."
+            },
+            {
+              "value": 2.1580976,
+              "feedback": "This is the area. Take the table for education."
+            }
+          ]
+        },
+        {
+          "label": "Gap now",
+          "value": "gap_now",
+          "needs": "a number `gap_now`",
+          "expected": 1.6877727,
+          "tolerance": 0.003,
+          "slips": [
+            {
+              "value": 168.77727,
+              "feedback": "The shares are per cent. Divide by 100."
+            },
+            {
+              "value": 1.8778711,
+              "feedback": "This is the area. Take the table for education."
+            }
+          ]
+        },
+        {
+          "label": "Gap with equal drinking",
+          "value": "gap_equal",
+          "needs": "a number `gap_equal`",
+          "expected": 2.1054684,
+          "tolerance": 0.003,
+          "slips": [
+            {
+              "value": 1.6877727,
+              "feedback": "This is the gap now. Give the lower group the shares of the higher one."
+            },
+            {
+              "value": 3.4541507,
+              "feedback": "This is the rate of the lower group. Subtract the rate of the higher group."
+            },
+            {
+              "value": 2.0183907,
+              "feedback": "This is the area. Take the table for education."
+            }
+          ]
+        }
+      ],
+      "explanation": "At every level of drinking, the group with low education has 2.1 to 3.1 times the harm. The gap is 1.7 events per 1,000 person-years. With equal drinking it would be 2.1, a quarter larger. The group with low education drinks less by its own account: more people drink nothing, and fewer drink heavily. So the paradox is even stronger for education than for the area. Age plays a part here, since older people have shorter education on average. The table cannot take this into account.",
+      "claims": [
+        "C8",
+        "C24"
+      ]
+    },
+    {
+      "chunk": "ratio",
+      "title": "How sure is a ratio?",
+      "goal": "G3",
+      "hints": [
+        "How many events stand behind this ratio in each group? Look at the table none.",
+        "Put the two numbers of events into the formula. The interval is calculated on the scale of the logarithm and turned back with exp().",
+        "The middle of the interval is log(ratio_none). From there, go 1.96 standard errors down and up, and put exp() around everything."
+      ],
+      "checks": [
+        {
+          "label": "Lower limit",
+          "value": "limits_none[[1]]",
+          "needs": "two numbers in `limits_none`, the lower one first",
+          "expected": 1.1397971,
+          "tolerance": 0.003,
+          "slips": [
+            {
+              "value": 5.5553944,
+              "feedback": "This is the upper limit."
+            },
+            {
+              "value": 1.6798,
+              "feedback": "This is one standard error. Go 1.96 of them down."
+            },
+            {
+              "value": 1.7244,
+              "feedback": "Calculate on the scale of the logarithm: exp(log(ratio) - 1.96 * error)."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit",
+          "value": "limits_none[[2]]",
+          "needs": "two numbers in `limits_none`, the lower one first",
+          "expected": 5.5553944,
+          "tolerance": 0.012,
+          "slips": [
+            {
+              "value": 1.1397971,
+              "feedback": "This is the lower limit."
+            },
+            {
+              "value": 3.3083,
+              "feedback": "Calculate on the scale of the logarithm: exp(log(ratio) + 1.96 * error)."
+            }
+          ]
+        }
+      ],
+      "explanation": "The interval goes from 1.1 to 5.6. In the higher group, only 7 events happened among people who drink nothing, so the ratio of 2.5 is very unsure. Among light drinkers, with 63 and 203 events, the interval is much narrower (1.6 to 2.7). Single levels of a table seldom carry a conclusion. The pattern over all levels does.",
+      "claims": [
+        "C24"
+      ]
+    },
+    {
+      "chunk": "hidden",
+      "title": "How much would have to be hidden?",
+      "goal": "G4",
+      "hints": [
+        "By how much does the logarithm of the rate rise if the rate doubles?",
+        "Each unit raises the logarithm by b[[\"units\"]]. The lower group lies b[[\"low\"]] higher at the same units. Both questions ask: how many units give a certain rise?",
+        "A doubling is a rise of log(2). Divide the rise that you need by the rise for one unit. This holds for doubling and for hidden."
+      ],
+      "checks": [
+        {
+          "label": "Units for a doubling",
+          "value": "doubling",
+          "needs": "a number `doubling`",
+          "expected": 17.8023082,
+          "tolerance": 0.03,
+          "slips": [
+            {
+              "value": 25.683301,
+              "feedback": "This is a rise of 1 on the logarithm. A doubling is log(2), about 0.69."
+            },
+            {
+              "value": 0.0389358,
+              "feedback": "This is the rise for one unit."
+            }
+          ]
+        },
+        {
+          "label": "Hidden units",
+          "value": "hidden",
+          "needs": "a number `hidden`",
+          "expected": 23.2807196,
+          "tolerance": 0.04,
+          "slips": [
+            {
+              "value": 0.9064535,
+              "feedback": "This is the difference on the scale of the logarithm. Divide it by the rise for one unit."
+            },
+            {
+              "value": 0.0429539,
+              "feedback": "Turn the division round."
+            },
+            {
+              "value": 17.8023082,
+              "feedback": "This is the amount for a doubling. The lower group has 2.5 times the rate."
+            }
+          ]
+        }
+      ],
+      "explanation": "The rate doubles with every 18 units a week. At the same reported amount, it is 2.5 times as high in the group with low education. To account for this, every drinker with low education would have to hide 23 units a week more than the others, about two bottles of wine and a beer. A light drinker who reports 5 units would drink 28 in truth. This is not plausible for a whole group, so hidden drinking alone is hardly the reason. A smaller difference may well add its part. The four amounts are guesses, and other amounts would change the number somewhat.",
+      "claims": [
+        "C9",
+        "C10"
+      ]
+    }
+  ]
+}

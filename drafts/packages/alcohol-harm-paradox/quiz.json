@@ -1,0 +1,578 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "Why does the alcohol harm paradox look like a contradiction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alcohol harms some people and leaves others unharmed.",
+          "correct": false,
+          "feedback": "This is true of every risk. It is no contradiction."
+        },
+        {
+          "id": "b",
+          "text": "People in lower positions drink more than they tell in surveys.",
+          "correct": false,
+          "feedback": "This is one possible way to resolve the paradox."
+        },
+        {
+          "id": "c",
+          "text": "One expects more harm in the group that drinks more on average.",
+          "correct": true,
+          "feedback": "Yes. The expectation is broken, because the group with less alcohol has more harm."
+        },
+        {
+          "id": "d",
+          "text": "Deaths due to alcohol are more frequent than other deaths.",
+          "correct": false,
+          "feedback": "The paradox compares social groups, and not causes of death."
+        }
+      ],
+      "hints": [
+        "Which simple picture does the paradox go against?"
+      ],
+      "explanation": "Without the expectation that harm follows the average amount, there would be no paradox.",
+      "review": "explainer#places",
+      "claims": [
+        "C36"
+      ]
+    },
+    {
+      "id": "Q2",
+      "set": "core",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "At the same amount of alcohol, liver disease is found two years later in patients from poor areas. Which explanation of the paradox does this support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Living conditions and care",
+          "correct": true,
+          "feedback": "Yes. The same drinking does more harm if the illness is found late."
+        },
+        {
+          "id": "b",
+          "text": "Hidden drinking",
+          "correct": false,
+          "feedback": "This would need drinkers who tell less than they drink."
+        },
+        {
+          "id": "c",
+          "text": "The way of drinking",
+          "correct": false,
+          "feedback": "The finding is about the diagnosis, and not about days or amounts."
+        },
+        {
+          "id": "d",
+          "text": "The other direction, from drinking to position",
+          "correct": false,
+          "feedback": "This would need drinkers who move to poor areas."
+        }
+      ],
+      "hints": [
+        "Is the difference in the drinking, or in what happens afterwards?"
+      ],
+      "explanation": "Care is one of the least tested explanations.",
+      "review": "explainer#conditions",
+      "claims": [
+        "C15",
+        "C37"
+      ]
+    },
+    {
+      "id": "Q3",
+      "set": "core",
+      "type": "number",
+      "goal": "G2",
+      "prompt": "In group A, 60 of 100 people drink nothing, and 40 drink 30 units a week. In group B, everybody drinks 12 units. The yearly risk of harm per 1,000 is 1 without alcohol, 2 at 12 units and 5 at 30 units. How many times as much harm does group A have?",
+      "answer": 1.3,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "slips": [
+        {
+          "value": 1.0,
+          "feedback": "The averages are equal, 12 units each. The harm is not, because it rises faster than the amount."
+        },
+        {
+          "value": 2.6,
+          "feedback": "This is the harm in group A per 1,000. Divide it by the harm in group B."
+        },
+        {
+          "value": 2.5,
+          "feedback": "This compares the drinkers of A with group B. The people who drink nothing belong to group A as well."
+        }
+      ],
+      "hints": [
+        "Calculate the harm in group A: 60 people with a risk of 1 and 40 with a risk of 5."
+      ],
+      "explanation": "Group A: 0.6 × 1 + 0.4 × 5 = 2.6. Group B: 2. So 2.6 / 2 = 1.3, although both drink 12 units on average.",
+      "review": "explainer#average",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q4",
+      "set": "core",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "Two groups drink 9 g of alcohol a day on average. Which further number helps most to judge their harm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The average with two more decimals",
+          "correct": false,
+          "feedback": "More digits do not show how the alcohol is spread."
+        },
+        {
+          "id": "b",
+          "text": "The share of people above 60 g a day",
+          "correct": true,
+          "feedback": "Yes. A few extreme drinkers carry much of the harm."
+        },
+        {
+          "id": "c",
+          "text": "The average for men and women together",
+          "correct": false,
+          "feedback": "It hides even more than separate averages."
+        },
+        {
+          "id": "d",
+          "text": "The average in the years before the survey",
+          "correct": false,
+          "feedback": "It can help with former drinking. It does not show the spread."
+        }
+      ],
+      "hints": [
+        "What does an average leave out?"
+      ],
+      "explanation": "Harm rises faster than the amount, so the upper end of the drinking counts most.",
+      "review": "explainer#average",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q5",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "In the higher group, 80 per cent drink. Harm per 1,000 is 1 among people who do not drink and 4 among drinkers. In the lower group, 60 per cent drink, and harm is 2 and 7. How large would the gap be if 80 per cent drank in the lower group as well?",
+      "answer": 2.6,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "unit": "per 1,000",
+      "slips": [
+        {
+          "value": 1.6,
+          "feedback": "This is the gap of today."
+        },
+        {
+          "value": 6.0,
+          "feedback": "This is the harm of the lower group with equal drinking. Subtract the harm of the higher group."
+        },
+        {
+          "value": 1.0,
+          "feedback": "This is how much the gap would grow."
+        }
+      ],
+      "hints": [
+        "First calculate the harm in the higher group: 0.2 × 1 + 0.8 × 4.",
+        "Then the harm in the lower group with 20 per cent who do not drink and 80 per cent who drink."
+      ],
+      "explanation": "Higher group: 0.2 + 3.2 = 3.4. Lower group with equal drinking: 0.2 × 2 + 0.8 × 7 = 6.0. The gap would be 2.6. Today it is 5.0 − 3.4 = 1.6.",
+      "review": "explainer#same",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "id": "Q6",
+      "set": "core",
+      "type": "choice",
+      "goal": "G3",
+      "prompt": "In a study, the lower group has more harm in all. Among people with the same answers on drinking, harm is equal in both groups. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The same amount does more harm in the lower group.",
+          "correct": false,
+          "feedback": "Then harm would differ among people with the same answers."
+        },
+        {
+          "id": "b",
+          "text": "Both groups drink alike, and only the care differs.",
+          "correct": false,
+          "feedback": "Better care would also show among people with the same answers."
+        },
+        {
+          "id": "c",
+          "text": "The lower group hides more of its drinking.",
+          "correct": false,
+          "feedback": "Then people with the same answers would have unequal harm."
+        },
+        {
+          "id": "d",
+          "text": "The gap goes along with different drinking.",
+          "correct": true,
+          "feedback": "Yes. Once people with equal drinking are compared, the gap is gone."
+        }
+      ],
+      "hints": [
+        "What is compared, and what disappears?"
+      ],
+      "explanation": "If the gap goes in a comparison at the same level, it went along with the drinking.",
+      "review": "explainer#same",
+      "claims": [
+        "C8"
+      ]
+    },
+    {
+      "id": "Q7",
+      "set": "core",
+      "type": "number",
+      "goal": "G4",
+      "prompt": "A hazard ratio falls from 2.5 to 1.9 once smoking is taken into account. Which share of the excess risk has gone, in per cent?",
+      "answer": 40,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "unit": "per cent",
+      "slips": [
+        {
+          "value": 24,
+          "feedback": "This is the fall of the whole ratio. Only the part above 1 is excess."
+        },
+        {
+          "value": 60,
+          "feedback": "This is the share that is left."
+        }
+      ],
+      "hints": [
+        "A ratio of 1 means no gap. How large is the part above 1 before and after?"
+      ],
+      "explanation": "The excess falls from 1.5 to 0.9: (1.5 − 0.9) / 1.5 = 40 per cent.",
+      "review": "case#explained",
+      "claims": [
+        "C30",
+        "C31"
+      ]
+    },
+    {
+      "id": "Q8",
+      "set": "core",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "Researchers compare people with the same reported amount of alcohol. The lower group has twice the harm. They write: \"Hidden drinking cannot be the reason, because we have taken drinking into account.\" What is wrong, and how could they check it?",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that they took only the reported amount into account, so people with the same answer can drink different amounts if one group hides more.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Names a check, such as markers of alcohol in the body, detailed questions, or how much would have to be hidden.",
+          "points": 1
+        },
+        {
+          "id": "r3",
+          "criterion": "Judges the plausibility or says that the size of the needed difference decides.",
+          "points": 1
+        }
+      ],
+      "model_answer": "They have only taken into account what people said. If the lower group leaves out more, its members drink more than others with the same answer, and their harm is higher for this reason. The researchers could use markers of alcohol in the blood, or calculate how many units a week would have to be hidden to double the harm. If this is a bottle of wine a day for light drinkers, hidden drinking is hardly the whole reason.",
+      "hints": [
+        "What exactly is equal between the people who are compared?"
+      ],
+      "explanation": "A comparison at the same reported amount cannot tell hidden drinking from a stronger effect.",
+      "review": "explainer#same",
+      "claims": [
+        "C9",
+        "C10"
+      ]
+    },
+    {
+      "id": "Q9",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "Which comparison is least likely to be turned round by the other direction, from drinking to a low position?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By education at age 30, with harm after age 50",
+          "correct": true,
+          "feedback": "Yes. Education was finished long before the harm, and for most people before years of heavy drinking."
+        },
+        {
+          "id": "b",
+          "text": "By income in the year of the hospital stay",
+          "correct": false,
+          "feedback": "Illness and drinking may already have lowered this income."
+        },
+        {
+          "id": "c",
+          "text": "By the area where people lived when they died",
+          "correct": false,
+          "feedback": "Drinkers may have moved to this area late in life."
+        },
+        {
+          "id": "d",
+          "text": "By job, for people who lost it in the last month",
+          "correct": false,
+          "feedback": "The drinking may have cost them the job."
+        }
+      ],
+      "hints": [
+        "Which measure of position is fixed before the drinking can change it?"
+      ],
+      "explanation": "What was measured earlier cannot be a consequence of what came later.",
+      "review": "explainer#direction",
+      "claims": [
+        "C16"
+      ]
+    },
+    {
+      "id": "Q10",
+      "set": "core",
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "A study counts all hospital stays for high blood pressure, falls and liver disease as alcohol-related. It finds a large social gap. What is the main problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "High blood pressure has nothing to do with alcohol.",
+          "correct": false,
+          "feedback": "Alcohol raises blood pressure. It is one cause among several."
+        },
+        {
+          "id": "b",
+          "text": "Hospital stays say nothing about the harm of alcohol.",
+          "correct": false,
+          "feedback": "Stays that are wholly due to alcohol say a lot."
+        },
+        {
+          "id": "c",
+          "text": "Other causes of these illnesses differ as well.",
+          "correct": true,
+          "feedback": "Yes. A part of the gap may have little to do with alcohol."
+        },
+        {
+          "id": "d",
+          "text": "Too few people have such an illness for a clear result.",
+          "correct": false,
+          "feedback": "They are frequent. The study would have many events."
+        }
+      ],
+      "hints": [
+        "Is alcohol the only cause of these illnesses?"
+      ],
+      "explanation": "The wider the outcome, the more it shows the general gap in health.",
+      "review": "case#limits",
+      "claims": [
+        "C32"
+      ]
+    },
+    {
+      "id": "Q11",
+      "set": "core",
+      "type": "text",
+      "goal": "G3",
+      "prompt": "A colleague reads: \"With equal drinking, the gap in deaths due to alcohol would be as large as it is now.\" Explain in three or four sentences what this means. Then name two things that could account for the gap.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that the lower group would still have more deaths if it drank as the higher group does, because its harm at each level of drinking is higher.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Names two of these: companions such as smoking or weight, living conditions or stress, care, hidden drinking.",
+          "points": 2
+        }
+      ],
+      "model_answer": "Suppose people in the lower group drank exactly as people in the higher group do. They would still die of alcohol more often, and the gap would stay the same. The reason is that at each level of drinking, more of them come to harm. This could be due to smoking or poor food that go along with alcohol, or to illnesses that are found and treated later. It could also be that they drink more than they say.",
+      "hints": [
+        "What is made equal in this thought, and what stays different?"
+      ],
+      "explanation": "The sentence speaks about the reported drinking. It does not say what fills the gap.",
+      "review": "explainer#same",
+      "claims": [
+        "C8",
+        "C27"
+      ]
+    },
+    {
+      "id": "Q12",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G1",
+      "prompt": "What does the alcohol harm paradox say about people in lower positions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They drink more, and they have more harm.",
+          "correct": false,
+          "feedback": "This would be no paradox."
+        },
+        {
+          "id": "b",
+          "text": "They drink no more on average, and have more harm.",
+          "correct": true,
+          "feedback": "Yes. More harm with a similar or smaller average amount."
+        },
+        {
+          "id": "c",
+          "text": "They drink more, and they have less harm.",
+          "correct": false,
+          "feedback": "The harm is higher in lower positions."
+        },
+        {
+          "id": "d",
+          "text": "They drink less on average, and they have less harm.",
+          "correct": false,
+          "feedback": "The harm is higher in lower positions."
+        }
+      ],
+      "hints": [
+        "Compare the average amount and the harm."
+      ],
+      "explanation": "It holds for average amounts. Extremes and people who drink nothing are both more frequent in lower positions in many surveys.",
+      "review": "explainer#motivation",
+      "claims": [
+        "C36"
+      ]
+    },
+    {
+      "id": "Q13",
+      "set": "refresh",
+      "type": "choice",
+      "goal": "G2",
+      "prompt": "A group has more people who drink nothing and more who drink extremely much than another group. What do we know about its average?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It must be higher, because of the extreme drinkers.",
+          "correct": false,
+          "feedback": "The people who drink nothing pull it down."
+        },
+        {
+          "id": "b",
+          "text": "It must be lower, because of those who drink nothing.",
+          "correct": false,
+          "feedback": "The extreme drinkers pull it up."
+        },
+        {
+          "id": "c",
+          "text": "It must be equal, because both cancel out.",
+          "correct": false,
+          "feedback": "They cancel out only by chance."
+        },
+        {
+          "id": "d",
+          "text": "It can be higher, lower or equal.",
+          "correct": true,
+          "feedback": "Yes. This is why an average is not enough."
+        }
+      ],
+      "hints": [
+        "Do the two ends pull the average in the same direction?"
+      ],
+      "explanation": "Look at both ends of the drinking before you look at the average.",
+      "review": "explainer#average",
+      "claims": [
+        "C29"
+      ]
+    },
+    {
+      "id": "Q14",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "Harm doubles with every 15 units of alcohol a week. At the same reported amount, the lower group has four times the harm. How many units a week would its drinkers have to hide if this were the only reason?",
+      "answer": 30,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "unit": "units",
+      "slips": [
+        {
+          "value": 15,
+          "feedback": "This gives twice the harm. Four times needs two doublings."
+        },
+        {
+          "value": 60,
+          "feedback": "Four times the harm needs two doublings, and not four steps of 15."
+        }
+      ],
+      "hints": [
+        "How many doublings lead from 1 to 4?"
+      ],
+      "explanation": "Two doublings, 2 × 15 = 30 units a week for each drinker.",
+      "review": "explainer#same",
+      "claims": [
+        "C4"
+      ]
+    },
+    {
+      "id": "Q15",
+      "set": "refresh",
+      "type": "number",
+      "goal": "G4",
+      "prompt": "A ratio of rates falls from 1.8 to 1.6 when body weight is taken into account. Which share of the excess has gone, in per cent?",
+      "answer": 25,
+      "tolerance": 0.5,
+      "decimals": 0,
+      "unit": "per cent",
+      "slips": [
+        {
+          "value": 11,
+          "feedback": "This is the fall of the whole ratio. Count only the part above 1."
+        },
+        {
+          "value": 75,
+          "feedback": "This is the share that is left."
+        }
+      ],
+      "hints": [
+        "How large is the part above 1 at first?"
+      ],
+      "explanation": "The excess falls from 0.8 to 0.6: 0.2 / 0.8 = 25 per cent.",
+      "review": "case#explained",
+      "claims": [
+        "C31"
+      ]
+    },
+    {
+      "id": "Q16",
+      "set": "refresh",
+      "type": "text",
+      "goal": "G4",
+      "prompt": "\"Smoking and weight account for half of the gap.\" Say in two sentences why this does not mean that the social conditions are unimportant.",
+      "rubric": [
+        {
+          "id": "r1",
+          "criterion": "Says that smoking and weight themselves go along with living conditions such as money, stress or work, so they can be a step between position and harm.",
+          "points": 2
+        },
+        {
+          "id": "r2",
+          "criterion": "Adds that half of the gap is left, or that a comparison is no proof of a cause.",
+          "points": 1
+        }
+      ],
+      "model_answer": "People smoke and eat under the conditions in which they live, for example with little money or much stress, so behaviour can be a step on the way from social position to harm. And half of the gap is left after smoking and weight have been taken into account.",
+      "hints": [
+        "Why do people in deprived areas smoke more often?"
+      ],
+      "explanation": "Taking something into account does not say where it comes from.",
+      "review": "case#limits",
+      "claims": [
+        "C19"
+      ]
+    }
+  ]
+}

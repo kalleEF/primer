@@ -1,0 +1,211 @@
+<!--@ style -->
+.glass { fill: var(--ink-soft); }
+.glass.low { fill: var(--mark); }
+.unsaid { fill: var(--paper); stroke: var(--mark); stroke-width: 1.6; stroke-dasharray: 3 2.5; }
+.curve { fill: none; stroke: var(--ink-soft); stroke-width: 2.4; }
+.person { fill: var(--ink-soft); stroke: var(--paper); stroke-width: 1.5; }
+.person.low { fill: var(--mark); }
+.lift { stroke: var(--mark); stroke-width: 1.8; stroke-dasharray: 3 3; }
+.handle { fill: var(--mark); stroke: var(--paper); stroke-width: 1.5; }
+.names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.names span { display: inline-flex; align-items: center; }
+.names svg { width: 1.6rem; height: 0.9rem; margin: 0 0.35rem 0 0; }
+<!--@ places -->
+<div class="legend" id="legend"></div>
+<div class="live" id="live"></div>
+<div class="figures">
+  <div>
+    <h3>Ten people in each group</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="glass low" x="4" y="1" width="8" height="7"/></svg>told in the survey</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="unsaid" x="4" y="1" width="8" height="7"/></svg>not told</span>
+    </p>
+    <svg id="people" viewBox="0 0 430 330" role="img"></svg>
+  </div>
+  <div>
+    <h3>Harm for the same answer</h3>
+    <p class="names">
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="curve" d="M1 8 Q9 7 15 1"/></svg>higher group, for each amount</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="person low" cx="8" cy="4.5" r="3.6"/></svg>drinkers of the lower group</span>
+    </p>
+    <svg id="harm" viewBox="0 0 430 330" role="img"></svg>
+  </div>
+</div>
+<div id="numbers"></div>
+<div class="actions" id="tools"></div>
+<!--@ model -->
+globalThis.toyModel = {
+  // Two groups of ten people. The higher group stays as it is: two people do not drink, and the
+  // average is 14 units a week. For the lower group:
+  // sober: people of ten who do not drink.
+  // average: units a week per person, counted over all ten.
+  // told: share of the real amount that the drinkers tell in a survey, per cent.
+  // factor: how many times as much harm the same amount does.
+  defaults: { sober: 2, average: 14, told: 100, factor: 1 },
+
+  // Harm per 1,000 people and year: 2 without alcohol, doubling with every 20 units a week
+  risk: (units) => 2 * 2 ** (units / 20),
+
+  // Harm in a group of ten people
+  group(sober, average) {
+    const amount = (10 * average) / (10 - sober);
+    return { amount, harm: (sober * this.risk(0) + (10 - sober) * this.risk(amount)) / 10 };
+  },
+
+  compute({ sober, average, told, factor }) {
+    const higher = this.group(2, 14);
+    const lower = this.group(sober, average);
+    const answer = (lower.amount * told) / 100;
+    return {
+      higher: higher.harm,
+      lower: factor * lower.harm,
+      ratio: (factor * lower.harm) / higher.harm,
+      survey: (average * told) / 100,
+      amount: lower.amount,
+      same: (factor * this.risk(lower.amount)) / this.risk(answer),
+    };
+  },
+};
+<!--@ content -->
+const INTRODUCTION = {
+  title: "The figure",
+  text: [
+    "Each bar is one person, and its height shows how much this person drinks in a week. In both groups, two of ten people do not drink, and the average is 14 units. (A unit is 8 g of pure alcohol, about half a pint of beer.) Harm doubles with every 20 units. All numbers are invented.",
+    "The curve in the second figure shows the harm in the higher group for each amount. The dot stands for the drinkers of the lower group. It lies where their answers in a survey put them. You can drag it up. You can also drag the handle on a bar of the lower group.",
+  ],
+};
+
+const START = { sober: 2, average: 14, told: 100, factor: 1 };
+
+const EXPERIMENTS = [
+  {
+    title: "Same average, other people",
+    text: "At the start, the two groups are alike: 14 units on average, and the same harm. Now let seven of ten people in the lower group stop drinking, while the other three drink more, so that the average stays at 14 units.",
+    question: "What happens to the harm in the lower group?",
+    options: ["It stays the same, as the average does", "It rises by about a third", "It falls, because more people do not drink"],
+    correct: 1,
+    button: "Share out the alcohol anew",
+    hide: ["lower", "ratio", "amount"],
+    before: { now: { ...START }, labels: ["2 of 10"] },
+    after: { now: { ...START, sober: 7 }, other: { ...START }, labels: ["7 of 10", "2 of 10"] },
+    explanation: [
+      "It rises from 3.3 to 4.4 cases per 1,000. Three people now drink almost 47 units each, and harm rises faster and faster with the amount. This counts more than the seven people who drink nothing.",
+      "The dot still lies on the curve. People who drink the same have the same harm in both groups. Only the average has hidden who they are.",
+    ],
+  },
+  {
+    title: "The same glass does more harm",
+    text: "Back to two equal groups. Now each amount does twice the harm in the lower group, for example because an illness is found later.",
+    question: "Where does the dot of the lower group go?",
+    options: ["To the right, along the curve", "Nowhere, because nobody drinks more", "Straight up, away from the curve"],
+    correct: 2,
+    button: "Double the harm",
+    hide: ["lower", "ratio", "same"],
+    before: { now: { ...START }, labels: ["Same harm"] },
+    after: { now: { ...START, factor: 2 }, other: { ...START }, labels: ["Double", "Same"] },
+    explanation: [
+      "Straight up. People who drink the same now have twice the harm. This is how a stronger effect shows: in a comparison of people with the same amount.",
+      "In the first experiment, the harm of the whole group grew as well, but the dot stayed on the curve. So the comparison at the same amount can tell the two stories apart.",
+    ],
+  },
+  {
+    title: "What the survey does not hear",
+    text: "Back to two equal groups. In truth, the lower group drinks 28 units on average, and tells the survey only half of it. By their answers, both groups drink 14 units. The same amount does the same harm in both groups.",
+    question: "Where does the dot go now?",
+    options: ["Straight up, as if the same glass did more harm", "To the right, to the amount they really drink", "It stays on the curve, because the harm per glass is equal"],
+    correct: 0,
+    button: "Hide half of the alcohol",
+    hide: ["lower", "ratio", "same"],
+    before: { now: { ...START }, labels: ["All told"] },
+    after: { now: { ...START, average: 28, told: 50 }, other: { ...START }, labels: ["Half told", "All told"] },
+    explanation: [
+      "Straight up, by a factor of 1.8. The survey puts these drinkers at 17.5 units, and their harm belongs to 35.",
+      "The figure looks like the one with a stronger effect. So a comparison at the same reported amount cannot tell a stronger effect from hidden drinking. One has to ask how much would have to be hidden, and whether that is plausible.",
+    ],
+  },
+];
+
+const CHALLENGES = [
+  {
+    text: "Let the lower group drink less than 14 units on average, tell everything, react to alcohol as the higher group does, and still have more harm.",
+    solved: (state, values) => state.average < 14 && state.told === 100 && state.factor < 1.05 && values.ratio > 1.02,
+    hint: "The average can fall while a few people drink a lot.",
+    comment: "This is the paradox in its pure form, and nobody is more vulnerable.",
+    example: { sober: 7, average: 12, told: 100, factor: 1 },
+  },
+  {
+    text: "Each glass does 1.5 times the harm in the lower group. Two of ten people do not drink. How little must the group drink to have the same harm as the higher one? Come within 3 per cent.",
+    solved: (state, values) => Math.abs(state.factor - 1.5) < 0.05 && state.sober === 2 && state.told === 100 && Math.abs(values.ratio - 1) <= 0.03,
+    hint: "Set the factor to 1.5 and lower the average step by step.",
+    comment: "About 3 units in place of 14. Harm that also exists without alcohol is multiplied, too. So drinking a little less does not make up for a stronger effect.",
+    example: { sober: 2, average: 3, told: 100, factor: 1.5 },
+  },
+  {
+    text: "Let the survey find less alcohol in the lower group than the 14 units of the higher one, while in truth the lower group drinks more.",
+    solved: (state, values) => values.survey < 14 && state.average > 14,
+    hint: "Raise the average and lower the share that is told.",
+    comment: "What looks like a paradox is a plain gradient here. For this story, the lower group has to hide more than the higher one.",
+    example: { sober: 2, average: 20, told: 60, factor: 1 },
+  },
+];
+
+const inWords = (state) => `${state.sober} of 10 people who do not drink, ${fixed(0)(state.average)} units on average, ${fixed(0)(state.told)}% told, and ${fixed(1)(state.factor)} times the harm`;
+
+const ROWS = [
+  ["lower", "Lower group", "Harm, cases per 1,000 people", fixed(2)],
+  ["higher", "Higher group", "Harm, cases per 1,000 people", fixed(2)],
+  ["ratio", "Ratio", "Lower divided by higher group", fixed(2)],
+  ["survey", "Survey", "Average that the lower group tells, units", fixed(1)],
+  ["amount", "Drinkers", "Real units per drinker, lower group", fixed(1)],
+  ["same", "Same answer", "Harm of drinkers, lower group divided by the curve", fixed(2)],
+];
+const LIVE = ["lower", "higher", "ratio"];
+
+function buildControls() {
+  fields("numbers", [
+    { key: "sober", label: "Lower group: no alcohol", min: 0, max: 7, step: 1, unit: " of 10", slider: true },
+    { key: "average", label: "Lower group: average", min: 0, max: 28, step: 1, unit: " units", slider: true },
+    { key: "told", label: "Lower group: told", min: 50, max: 100, step: 5, unit: "%", slider: true },
+    { key: "factor", label: "Lower group: harm times", min: 1, max: 3, step: 0.1, slider: true },
+  ]);
+  document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
+}
+
+const limit = (value, low, high, step) => Number((Math.round(Math.min(high, Math.max(low, value)) / step) * step).toFixed(1));
+
+function drawFigure(view) {
+  const state = view.now;
+  const values = toyModel.compute(state);
+  const hidden = secret("lower");
+  const answer = (values.amount * state.told) / 100;
+
+  // Bars: ten people in each group, the part that the survey does not hear is dashed
+  const people = chart("people", { height: 330, x: [0, 21], y: [0, 100], xTicks: [5, 16], yTicks: [0, 20, 40, 60, 80, 100], xText: (v) => (v < 10 ? "Higher group" : "Lower group"), yText: fixed(0), yTitle: "Units a week" });
+  const bar = (place, from, to, kind) => people.add("rect", { x: people.x(place + 0.12), y: people.y(to), width: people.x(0.76) - people.x(0), height: Math.max(1.5, people.y(from) - people.y(to)), class: kind });
+  for (let i = 0; i < 10; i += 1) {
+    bar(i, 0, i < 2 ? 0 : 17.5, "glass");
+    const drinks = i >= state.sober;
+    bar(11 + i, 0, drinks ? answer : 0, "glass low");
+    if (drinks && values.amount - answer > 0.05) bar(11 + i, answer, values.amount, "unsaid");
+  }
+  people.dot(11 + state.sober + 0.5, values.amount, "handle", 5);
+  people.grip(11 + state.sober + 0.5, values.amount, (x, y) => change({ average: limit((Math.max(0, y) * (10 - state.sober)) / 10, 0, 28, 1) }));
+  people.show(`Higher group: 2 people do not drink, 8 drink 17.5 units. Lower group: ${state.sober} do not drink, ${10 - state.sober} drink ${fixed(1)(values.amount)} units and tell ${fixed(1)(answer)}.`);
+
+  // Harm by amount: the curve of the higher group, and the drinkers of the lower group at their answer
+  const harm = state.factor * toyModel.risk(values.amount);
+  const tops = [10, 20, 40, 80, 160];
+  const top = tops.find((value) => value >= harm * 1.08) ?? 160;
+  const right = answer > 58 ? 100 : 60;
+  const picture = chart("harm", { height: 330, x: [0, right], y: [0, top], xTicks: right > 60 ? [0, 20, 40, 60, 80, 100] : [0, 20, 40, 60], yTicks: [0, 1, 2, 3, 4].map((step) => (step * top) / 4), xText: fixed(0), yText: (v) => fixed(top === 10 ? 1 : 0)(v), xTitle: "Units a week, as told", yTitle: "Cases per 1,000 people" });
+  const points = [];
+  for (let units = 0; units <= right; units += 1) if (toyModel.risk(units) <= top) points.push([units, toyModel.risk(units)]);
+  picture.line(points, "curve");
+  if (harm > toyModel.risk(answer) * 1.02) picture.add("line", { x1: picture.x(answer), y1: picture.y(toyModel.risk(answer)), x2: picture.x(answer), y2: picture.y(harm), class: "lift" });
+  picture.dot(17.5, toyModel.risk(17.5), "person", 5);
+  picture.dot(answer, harm, "person low", 7);
+  if (!hidden) picture.text(answer, harm, fixed(1)(harm), { dx: 11, dy: 5, anchor: "start" });
+  picture.grip(answer, harm, (x, y) => change({ factor: limit(Math.max(0, y) / toyModel.risk(values.amount), 1, 3, 0.1) }));
+  picture.show(`The curve rises from 2 cases without alcohol and doubles every 20 units. Drinkers of the lower group tell ${fixed(1)(answer)} units and have ${fixed(1)(harm)} cases per 1,000.`);
+  showFields(state);
+}
