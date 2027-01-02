@@ -3,7 +3,7 @@ title: "Measuring income in practice"
 output: html_document
 ---
 
-How unequal is health in Poland between people with little and with much money? In 2015, a survey asked households for their income of the last month. You will turn it into an income for each person with four rules, form fifths, and compare how many people are dissatisfied with their health at both ends. Then you find out how much of the range between the rules is age. The practice takes about 55 minutes. A good place for a break is before "How sure are the gaps?".
+How unequal is health in Poland between people with little and with much money? In 2015, a survey asked households for their income of the last month. You will turn it into an income for each person with four rules, form fifths, and compare how many people are dissatisfied with their health at both ends. Then you find out how much of the range between the rules is age. The practice takes about 60 minutes. A good place for a break is before "How sure are the gaps?".
 
 ## The method in short {#short}
 
@@ -25,9 +25,13 @@ Skip this section if you can divide a household's income by its needs and form f
 - `income`: [net income of the household in the last month]{.C26}, in zloty. It is empty if the household did not state it.
 - `age` in years, and `sex`.
 - `dissatisfied`: 1 for people who chose one of the three less satisfied of six answers on their health, 0 for others. It is empty for everybody under 16 and for people who were not interviewed.
-- `weight`: makes the sample resemble the population of Poland.
+- `weight`: makes all members of the households together resemble the population of Poland.
+
+Of the people aged 16 or older, 22 per cent were not interviewed, and below the age of 25 it was 37 per cent. The survey has a second weight, only for the people who answered. The fifths need everybody, so we use the first one throughout. With the second one for the answers, the gaps at the same age would be about 1 point smaller.
 
 Another 1,574 households are missing in the file, because their list of members is incomplete. Without it, nobody can calculate their needs.
+
+The overview on [measures of social position](primer:measures-of-social-position) works with the same survey. It looks at people from 30 to 64 and takes the scale of the survey itself, so its numbers by income differ from ours.
 
 ```{r load-data}
 # data.table reads and summarises tables
@@ -130,7 +134,8 @@ fifth_of <- function(x, w) {
 }
 
 # The function for each of the four columns. paste0() makes the names of the new columns:
-# fifth_total, fifth_root, fifth_modified and fifth_per_head
+# fifth_total, fifth_root, fifth_modified and fifth_per_head. The brackets in (new_names) := say
+# that the names stand in this variable.
 rules <- c("total", "root", "modified", "per_head")
 new_names <- paste0("fifth_", rules)
 known[, (new_names) := lapply(.SD, fifth_of, w = weight), .SDcols = rules]
@@ -165,11 +170,12 @@ Total income, square root, modified OECD, per head. In this order, fewer and few
 
 ```{r gaps, fig.width=7, fig.height=4.8, fig.alt="People dissatisfied with their health in each income fifth, four lines for four rules. With total income, the line falls from 42 to 15 per cent, with the square root from 36 to 16, and with the modified scale from 33 to 17. With income per head, it is almost flat at 26 to 28 per cent over four fifths and ends at 21."}
 # Dissatisfied people in each fifth, in per cent
-rates_of <- function(d, rule) {
-  # The fifths are formed from everybody. Then only those count who were asked about their health.
-  d[, fifth := fifth_of(d[[rule]], d$weight)]
-  d[!is.na(dissatisfied), .(rate = 100 * weighted.mean(dissatisfied, weight)),
-    keyby = fifth]$rate
+rates_of <- function(d, rule, from_age = 0) {
+  # The fifths are formed from everybody, in a column of their own. Then only those count who
+  # were asked about their health and have reached the age from_age.
+  d[, this_fifth := fifth_of(d[[rule]], d$weight)]
+  d[!is.na(dissatisfied) & age >= from_age,
+    .(rate = 100 * weighted.mean(dissatisfied, weight)), keyby = this_fifth]$rate
 }
 
 # One column for each rule, and the gaps: first minus fifth row, in percentage points
@@ -184,7 +190,7 @@ matplot(1:5, rates, type = "b", pch = c(17, 1, 19, 4), lty = c(2, 3, 1, 4), col 
 text(1, rates[1, ], c("total", "square root", "modified", "per head"), pos = 2, cex = 0.8)
 ```
 
-The same people with the same answers, and the gap is 27.0, 19.9, 15.6 or 5.5 points. It follows the older people in the lowest fifth. Is the rule really so powerful, or do we see the ages of the people whom it moves?
+The same people with the same answers, and the gap is 27.0, 19.9, 15.6 or 5.5 points. It is larger, the more older people stand in the lowest fifth: 33, 16, 13 and 6 per cent. Is the rule really so powerful, or do we see the ages of the people whom it moves?
 
 ## The same at the same age {#age}
 
@@ -201,7 +207,7 @@ gaps_of <- function(d, rule) {
   # Dissatisfied people in each fifth of each age group
   asked <- d[!is.na(dissatisfied)]
   cells <- asked[, .(rate = 100 * weighted.mean(dissatisfied, weight)),
-    keyby = .(age_group, fifth)]
+    keyby = .(age_group, this_fifth)]
 
   # One gap for each age group, and the average with the sizes of the groups
   by_age <- cells[, .(gap = rate[1] - rate[5]), keyby = age_group]
@@ -214,10 +220,10 @@ gaps <- sapply(rules, function(rule) gaps_of(known, rule))
 gaps
 ```
 
-At the same age, the gaps are 13.8, 16.4, 15.2 and 12.9 points. The range has shrunk from 22 points to less than 4, and total income no longer has the largest gap. So most of what looked like the power of the rule was age: the rules move older people up or down, and older people are often dissatisfied with their health.
+At the same age, the gaps are 13.8, 16.4, 15.2 and 13.0 points. The range has shrunk from 22 points to less than 4, and total income no longer has the largest gap. So most of what looked like the power of the rule was age: the rules move older people up or down, and older people are often dissatisfied with their health.
 
 ::: check
-With total income, the gap shrinks from 27.0 to 13.8 points at the same age. With income per head, it grows from 5.5 to 12.9. Why do the two move in opposite directions?
+With total income, the gap shrinks from 27.0 to 13.8 points at the same age. With income per head, it grows from 5.5 to 13.0. Why do the two move in opposite directions?
 +++
 With total income, a third of the lowest fifth is aged 65 or older, so age adds to the gap. Per head, few older people stand in the lowest fifth and many in the upper ones, because few people live with them. There, age hides a part of the gap. At the same age, both distortions are gone.
 :::
@@ -278,9 +284,23 @@ by_head
 gap_total <- by_total$rate[1] - by_total$rate[5]
 gap_head <- ____
 c(gap_total, gap_head)
+
+# The difference between both gaps, per head minus total, in 200 new samples. rates_of() forms
+# the fifths anew each time.
+set.seed(1)
+older_draws <- replicate(200, {
+  new <- new_sample()
+  total <- rates_of(new, "total", from_age = 65)
+  head <- rates_of(new, "per_head", from_age = 65)
+  ____
+})
+
+# The middle 95 per cent
+older_limits <- quantile(older_draws, c(0.025, 0.975))
+older_limits
 ```
 
-How many people are at risk of poverty? Calculate the line at 60 per cent of the median and the share of people below it: all people, children under 14, and people aged 65 or older who live alone. Do it with the modified scale first, and then with the square root.
+How many people are at risk of poverty? Calculate the line at 60 per cent of the median and the share of people below it: all people, children under 14, and people aged 65 or older who live alone. Do it with the modified scale first, and then with the square root. At last, find the interval for the older people who live alone, with the modified scale.
 
 ```{r risk, exercise=TRUE, eval=FALSE}
 # Weighted median: the first income at which half of all weights is reached
@@ -289,21 +309,28 @@ median_of <- function(x, w) {
   x[order_of_x][cumsum(w[order_of_x]) >= sum(w) / 2][1]
 }
 
-# Line, and people below it in per cent, for one rule
-risk_of <- function(x) {
+# Line, and people below it in per cent, for the people in a table and one rule
+risk_of <- function(d, rule) {
+  x <- d[[rule]]
   line <- ____
   below <- x < line
-  alone_65 <- known$age >= 65 & known$adults + known$children == 1
+  alone_65 <- d$age >= 65 & d$adults + d$children == 1
 
   # Share of the weight that lies below the line, in each group
   c(line = line,
-    all = 100 * weighted.mean(below, known$weight),
+    all = 100 * weighted.mean(below, d$weight),
     children = ____,
-    aged_65_alone = 100 * weighted.mean(below[alone_65], known$weight[alone_65]))
+    aged_65_alone = 100 * weighted.mean(below[alone_65], d$weight[alone_65]))
 }
-risk_modified <- risk_of(known$modified)
+risk_modified <- risk_of(known, "modified")
 risk_root <- ____
 rbind(risk_modified, risk_root)
+
+# Interval for the people aged 65 or older who live alone, modified scale
+set.seed(1)
+risk_draws <- replicate(200, risk_of(____, "modified")[["aged_65_alone"]])
+risk_limits <- quantile(risk_draws, c(0.025, 0.975))
+risk_limits
 ```
 
 Now without a template. The analysis so far left out everybody whose household did not state an income. How many people are they, in per cent of the population? Store the number in `missing_share`. How many of them are dissatisfied with their health, compared with the people with a stated income? Store the difference, missing minus known, in percentage points in `missing_difference`. Then draw 200 new samples of households from `people` and store both limits of this difference in `missing_limits`. Write one sentence on what leaving them out does to the result, before you open the explanation. Are they younger or older than the others?

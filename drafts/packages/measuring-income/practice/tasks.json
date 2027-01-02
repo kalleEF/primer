@@ -8,9 +8,9 @@
       "title": "Older people under two rules",
       "goal": "G3",
       "hints": [
-        "Which column holds the outcome, and which one the weight?",
-        "The second table needs the same calculation with another column after keyby. The chunk function gave it the name fifth_per_head.",
-        "Both tables have five rows, sorted by the fifth. The gap is the first rate minus the fifth one."
+        "Which column holds the outcome, and which one the weight? The second table needs the same calculation with another column after keyby.",
+        "Both tables have five rows, sorted by the fifth. The gap is the first rate minus the fifth one.",
+        "In each new sample, total and head hold five rates. Calculate both gaps from them, and subtract the one by total income from the one per head."
       ],
       "checks": [
         {
@@ -38,15 +38,15 @@
           "label": "Gap by income per head",
           "value": "gap_head",
           "needs": "a number `gap_head` in percentage points",
-          "expected": 19.148526,
+          "expected": 19.192124,
           "tolerance": 0.03,
           "slips": [
             {
-              "value": -19.148526,
+              "value": -19.192124,
               "feedback": "The sign is turned round: lowest minus highest fifth."
             },
             {
-              "value": 5.462,
+              "value": 5.476,
               "feedback": "This is the gap among people of all ages."
             },
             {
@@ -54,9 +54,43 @@
               "feedback": "This is the gap by total income."
             }
           ]
+        },
+        {
+          "label": "Lower limit of the difference",
+          "value": "older_limits[[1]]",
+          "needs": "two numbers in `older_limits`, the lower one first",
+          "expected": -3.8,
+          "tolerance": 2.4,
+          "slips": [
+            {
+              "value": -17.5,
+              "feedback": "The sign is turned round: per head minus total."
+            },
+            {
+              "value": 10.1,
+              "feedback": "This is the interval of one gap. Subtract the gap by total income."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the difference",
+          "value": "older_limits[[2]]",
+          "needs": "two numbers in `older_limits`, the lower one first",
+          "expected": 17.5,
+          "tolerance": 2.4,
+          "slips": [
+            {
+              "value": 3.8,
+              "feedback": "The sign is turned round: per head minus total."
+            },
+            {
+              "value": 27.4,
+              "feedback": "This is the interval of one gap. Subtract the gap by total income."
+            }
+          ]
         }
       ],
-      "explanation": "Among people aged 65 or older, the gap is 12.7 points by total income (95 per cent interval 5 to 21) and 19.1 points per head (10 to 27). Among all ages, the order was the other way round. The difference of 6.4 points is not certain, its interval goes from about −4 to 17. A possible reason lies in the highest fifth of total income. Older people in it live in households of more than four people on average. Much of this money belongs to others or is needed by them, so it says little about the standard of living of the older person.",
+      "explanation": "Among people aged 65 or older, the gap is 12.7 points by total income and 19.2 points per head. Among all ages, the order was the other way round. The difference of 6.5 points is not certain: its interval goes from about −4 to 17. So this survey does not settle which rule shows the larger gap among older people. If the gap per head is larger, a possible reason lies in the highest fifth of total income. Older people in it live in households of more than four people on average. Much of this money belongs to others or is needed by them, so it says little about the standard of living of the older person.",
       "claims": [
         "C4",
         "C6"
@@ -68,8 +102,8 @@
       "goal": "G2",
       "hints": [
         "The line is a part of the median. Which function gives the median?",
-        "The line is 0.6 times the result of median_of(), which takes x and the weights of the table known. The children are the rows with an age under 14.",
-        "For the children, follow the last row: select the same rows in below and in the weights. For the square root, call risk_of() with another column."
+        "The line is 0.6 times the result of median_of(), which takes x and the weights of the people. The children are the rows with an age under 14: follow the last row of c(), and select the same rows in below and in the weights.",
+        "For the square root, call risk_of() with the name of another column. For the interval, each of the 200 rounds needs another sample of households."
       ],
       "checks": [
         {
@@ -107,19 +141,6 @@
           ]
         },
         {
-          "label": "Aged 65 or older and alone, modified scale",
-          "value": "risk_modified[[\"aged_65_alone\"]]",
-          "needs": "four numbers in `risk_modified` with the names line, all, children and aged_65_alone",
-          "expected": 14.802071,
-          "tolerance": 0.05,
-          "slips": [
-            {
-              "value": 25.694524,
-              "feedback": "This is the result with the square root."
-            }
-          ]
-        },
-        {
           "label": "Aged 65 or older and alone, square root",
           "value": "risk_root[[\"aged_65_alone\"]]",
           "needs": "four numbers in `risk_root` with the names line, all, children and aged_65_alone",
@@ -131,9 +152,26 @@
               "feedback": "This is the result with the modified scale."
             }
           ]
+        },
+        {
+          "label": "Aged 65 or older and alone, lower limit",
+          "value": "risk_limits[[1]]",
+          "needs": "two numbers in `risk_limits`, the lower one first",
+          "expected": 12.9,
+          "tolerance": 0.9,
+          "slips": [
+            {
+              "value": 14.802071,
+              "feedback": "You calculated the same people 200 times. Each time needs a new sample, with new_sample()."
+            },
+            {
+              "value": 17.8,
+              "feedback": "This is the upper limit. The lower one comes first."
+            }
+          ]
         }
       ],
-      "explanation": "Of the older people who live alone, 26 per cent are below the line with the square root (95 per cent interval 23 to 29). With the modified scale, it is 15 per cent (13 to 18). Their own income is the same under both rules, because one person counts 1. What moves is the line. The square root divides larger households by less: three adults by 1.73 in place of 2.0. So their incomes rise, and with them the median, from 1,750 to 2,021 zloty, and the line from 1,050 to 1,212. People who live alone stay where they are and fall below it. Of the children, 18.2 per cent are below the line with the modified scale and 17.0 with the square root. The numbers come from one question on last month's income. Official rates use a full year and ask for each source of income, so they can differ.",
+      "explanation": "Of the older people who live alone, 15 per cent are below the line with the modified scale (95 per cent interval 13 to 18). With the square root, it is 26 per cent. Their own income is the same under both rules, because one person counts 1. What moves is the line. The square root divides larger households by less: three adults by 1.73 in place of 2.0. So their incomes rise, and with them the median, from 1,750 to 2,021 zloty, and the line from 1,050 to 1,212. People who live alone stay where they are and fall below it. Of the children, 18.2 per cent are below the line with the modified scale and 17.0 with the square root. The numbers come from one question on last month's income. Official rates use a full year and ask for each source of income, so they can differ.",
       "claims": [
         "C7"
       ]

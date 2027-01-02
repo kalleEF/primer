@@ -4,7 +4,7 @@ How do people with little and with much money differ in health, if households of
 
 ## You need
 
-The disposable income of the household, the number of its members aged 14 or older and under 14, age and an outcome for each person, and weights if there are any. Members of one household need a common number.
+The disposable income of the household, for the last month or a full year. The number of its members aged 14 or older and under 14. Age, outcome and weight for each person, and a common number for each household. For older people also wealth, at least whether they own their home.
 
 ## You get
 
@@ -23,24 +23,24 @@ $e$ equivalised income of each member, $Y$ disposable income of the household, $
 ## In R
 
 ```r
-# dt: one row per person. household, income (net, of the household), adults (14
-# or older), children (under 14), age, outcome (0/1), weight
+# dt: one row per person. household, income (net, of the household; NA and no
+# code for no answer), adults (14+), children, age, outcome (0/1), weight
 library(data.table)
+stopifnot(!anyNA(dt[, .(household, adults, children, age, weight)]))
 dt[, 100 * sum(weight[is.na(income)]) / sum(weight)]  # per cent without income
 dt <- dt[!is.na(income)][, ages := cut(age, c(-1, seq(24, 74, 10), 120))]
-gap <- function(d, e) {
-  # Fifth of each person. Equal incomes share the middle of their range
+gap <- function(d, needs) {  # lowest minus highest fifth, by age, then averaged
+  e <- round(d$income / needs, 2)  # cents, so that equal incomes share a place
   r <- data.table(e, w = d$weight)[, .(w = sum(w)), keyby = e]
   f <- (1 + floor(5 * (cumsum(r$w) - r$w / 2) / sum(r$w)))[match(e, r$e)]
-  # Lowest minus highest fifth in each age group, averaged with the group sizes
   g <- cbind(d, f)[!is.na(outcome), .(w = sum(weight), gap =
     weighted.mean(outcome[f == 1], weight[f == 1]) -
       weighted.mean(outcome[f == 5], weight[f == 5])), by = ages]
   100 * weighted.mean(g$gap, g$w)
 }
 gaps <- function(d) {  # modified OECD scale, square root, and the difference
-  a <- d[, gap(.SD, round(income / (0.5 + 0.5 * adults + 0.3 * children), 2))]
-  b <- d[, gap(.SD, round(income / sqrt(adults + children), 2))]
+  a <- gap(d, 1 + 0.5 * (d$adults - 1) + 0.3 * d$children)
+  b <- gap(d, sqrt(d$adults + d$children))
   c(modified = a, root = b, difference = b - a)
 }
 new <- function() dt[data.table(household = sample(unique(dt$household),

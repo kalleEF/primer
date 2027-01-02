@@ -22,4 +22,6 @@ show("Q12", 2520 / 1.8, 1400, 1e-9); show("Q12 slip: head", 2520 / 3, 840, 1e-9)
 # Toy example: texts
 show("toy: gap, half missing", (10 * 36 + 8 * 8) / 18 - 10, 13.6); show("toy: family back", 1900 * 2.1, 3990, 1e-9); show("toy: line", .6 * 1800, 1080, 1e-9); show("toy: line after the rise", .6 * 1800 * 1.2, 1296, 1e-9); show("toy: couple in work at 0.9", as.numeric(3600 / 1.9 < 1900), 1, 1e-9); show("toy: couple in work at 0.89", as.numeric(3600 / 1.89 < 1900), 0, 1e-9)
 # Practice, from the printed values
-show("practice: range at all ages", 27.028 - 5.462, 22, 0.5); show("practice: range at the same age", 16.37 - 12.94, 3.5, 0.1)
+show("practice: range at all ages", 27.028 - 5.462, 22, 0.5); show("practice: range at the same age", 16.37 - 12.95, 3.4, 0.1)
+show("explainer: gap at the same age", 0.75 * 4 + 0.25 * 10, 5.5, 1e-9); show("Q17", 0.7 * 3 + 0.3 * 13, 6, 1e-9); show("Q17 slip: simple mean", (3 + 13) / 2, 8, 1e-9); show("Q17 slip: sizes exchanged", 0.3 * 3 + 0.7 * 13, 10, 1e-9)
+show("toy: poor health, child 0.5: gap", 8 - 10, -2, 1e-9); show("toy: exhaustion before and after", 10 - 24, -14, 1e-9); show("toy: exhaustion after", 30 - 24, 6, 1e-9); show("tasks: difference for older people", 19.192124 - 12.730044, 6.5, 0.05)

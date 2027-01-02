@@ -4,7 +4,7 @@
 - **"1,429 euros is what each member receives."** Ask what each of the four would have if they moved into four flats: 750 euros. 1,429 is the income with which a person living alone would live about as well.
 - **"The modified OECD scale is the right one."** It is a convention {C29}. Ask what it assumes about sharing, and what the two extremes assume.
 - **"The lowest fifth has become smaller."** Ask how many of 1,000 people belong to it, in a rich and in a poor town. The share below 60 per cent of the median can change {C7}.
-- **"The rule decides how unequal health is."** Ask for the gap within each age group of the invented country: 4 and 10 points under both rules. In the practice, the range shrinks from 22 to less than 4 points at the same age.
+- **"The rule decides how unequal health is."** Ask for the gap within each age group of the invented country: 4 and 10 points under both rules. With a quarter of older people, both rules give 5.5 points at the same age. In the practice, the range shrinks from 22 to less than 4 points.
 - **"With a larger scale, the gap always shrinks."** Ask for an outcome that is frequent in families. In the toy example, exhaustion moves the other way.
 - **"Health differs more per 1,000 euros, so the link is stronger."** Let the learner divide all incomes by two and look at the number {C9}.
 - **"People without an answer are poor."** Ask how one could find out. In the practice, they are 3 years younger on average and dissatisfied with their health less often. Their income stays unknown.
@@ -42,12 +42,13 @@ If the learner reads "8.6 years less because of poverty", ask for the two direct
 - **Q7:** a good answer names wealth or the owned flat, and one more measure. "Income is useless" goes too far {C14}.
 - **Q8:** the direction of the error stays open without knowledge about the 240 people.
 - **Q11:** two weighted averages, then their difference.
+- **Q17:** the average of two gaps, weighted with the sizes of the age groups. If 8 comes out, the sizes were left out.
 
 ## R practice
 
-- **The guided result:** among all ages 27.0, 19.9, 15.6 and 5.5 points (total, root, modified, per head), at the same age 13.8, 16.4, 15.2 and 12.9. The rest of the range was age.
-- **older:** 12.7 points by total income and 19.1 per head, among people aged 65 or older. In the highest fifth of total income, they live in households of more than four people on average, so much of this income is not theirs alone.
-- **risk:** with the modified scale, the line stands at 1,050 zloty, with the square root at 1,212. Older people alone below the line: 14.8 and 25.7 per cent. Their own income is the same under both rules. The median moves, because all larger households are divided by less.
+- **The guided result:** among all ages 27.0, 19.9, 15.6 and 5.5 points (total, root, modified, per head), at the same age 13.8, 16.4, 15.2 and 13.0. The rest of the range was age.
+- **older:** 12.7 points by total income and 19.2 per head, among people aged 65 or older. The difference of 6.5 points has an interval from about −4 to 17, so the order is open. In the highest fifth of total income, they live in households of more than four people on average, so much of this income is not theirs alone.
+- **risk:** with the modified scale, the line stands at 1,050 zloty, with the square root at 1,212. Older people alone below the line: 14.8 per cent (about 13 to 18) and 25.7. Their own income is the same under both rules. The median moves, because all larger households are divided by less.
 - **missing:** 9.4 per cent of the people, 5.7 points less often dissatisfied, limits about −8.6 and −2.7. They are 45 years old on average, the others 48. They differ a little with every seed.
 - **The objects:** `people` (28,772 rows), `home`, `known` (26,380 rows), `places`, the functions `fifth_of()`, `who()`, `rates_of()`, `gaps_of()` and `new_sample()`, `rules`, `rates`, `gaps`, `ids`, `draws`.
 - **Own data:** the script stops if a name is wrong, if weights are not positive, if a household has no adult, or if an age group has nobody in an outer fifth. It cannot notice codes for missing answers, or an income per year in some rows.

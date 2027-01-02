@@ -15,6 +15,20 @@ gap_total <- by_total$rate[1] - by_total$rate[5]
 gap_head <- by_head$rate[1] - by_head$rate[5]
 c(gap_total, gap_head)
 
+# The difference between both gaps, per head minus total, in 200 new samples. rates_of() forms
+# the fifths anew each time.
+set.seed(1)
+older_draws <- replicate(200, {
+  new <- new_sample()
+  total <- rates_of(new, "total", from_age = 65)
+  head <- rates_of(new, "per_head", from_age = 65)
+  (head[1] - head[5]) - (total[1] - total[5])
+})
+
+# The middle 95 per cent
+older_limits <- quantile(older_draws, c(0.025, 0.975))
+older_limits
+
 ## ---- risk ----
 # Weighted median: the first income at which half of all weights is reached
 median_of <- function(x, w) {
@@ -22,21 +36,28 @@ median_of <- function(x, w) {
   x[order_of_x][cumsum(w[order_of_x]) >= sum(w) / 2][1]
 }
 
-# Line, and people below it in per cent, for one rule
-risk_of <- function(x) {
-  line <- 0.6 * median_of(x, known$weight)
+# Line, and people below it in per cent, for the people in a table and one rule
+risk_of <- function(d, rule) {
+  x <- d[[rule]]
+  line <- 0.6 * median_of(x, d$weight)
   below <- x < line
-  alone_65 <- known$age >= 65 & known$adults + known$children == 1
+  alone_65 <- d$age >= 65 & d$adults + d$children == 1
 
   # Share of the weight that lies below the line, in each group
   c(line = line,
-    all = 100 * weighted.mean(below, known$weight),
-    children = 100 * weighted.mean(below[known$age < 14], known$weight[known$age < 14]),
-    aged_65_alone = 100 * weighted.mean(below[alone_65], known$weight[alone_65]))
+    all = 100 * weighted.mean(below, d$weight),
+    children = 100 * weighted.mean(below[d$age < 14], d$weight[d$age < 14]),
+    aged_65_alone = 100 * weighted.mean(below[alone_65], d$weight[alone_65]))
 }
-risk_modified <- risk_of(known$modified)
-risk_root <- risk_of(known$root)
+risk_modified <- risk_of(known, "modified")
+risk_root <- risk_of(known, "root")
 rbind(risk_modified, risk_root)
+
+# Interval for the people aged 65 or older who live alone, modified scale
+set.seed(1)
+risk_draws <- replicate(200, risk_of(new_sample(), "modified")[["aged_65_alone"]])
+risk_limits <- quantile(risk_draws, c(0.025, 0.975))
+risk_limits
 
 ## ---- missing ----
 # Share of the people whose household did not state an income

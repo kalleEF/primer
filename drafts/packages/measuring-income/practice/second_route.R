@@ -8,8 +8,8 @@ known <- people[!is.na(people$income), ]
 size <- known$adults + known$children
 
 # Fifth: weight of all people with less income, plus half of those with the same income
-fifth_by_counting <- function(x) {
-  at <- tapply(known$weight, x, sum)
+fifth_by_counting <- function(x, w = known$weight) {
+  at <- tapply(w, x, sum)
   values <- as.numeric(names(at))
   place <- sapply(values, function(v) sum(at[values < v]) + at[values == v] / 2) / sum(at)
 
@@ -18,16 +18,31 @@ fifth_by_counting <- function(x) {
 }
 
 # Lowest minus highest fifth from 65 on, from a regression with one coefficient per fifth
-gap_old <- function(x) {
-  known$fifth <- fifth_by_counting(x)
-  rows <- known[known$age >= 65, ]
+gap_old <- function(x, w = known$weight) {
+  known$fifth <- fifth_by_counting(x, w)
+  known$w <- w
+  rows <- known[known$age >= 65 & w > 0, ]
 
   # Each coefficient is the mean of one fifth
-  b <- coef(lm(dissatisfied ~ 0 + fifth, data = rows, weights = rows$weight))
+  b <- coef(lm(dissatisfied ~ 0 + fifth, data = rows, weights = rows$w))
   100 * unname(b[1] - b[5])
 }
 gap_total <- gap_old(known$income)
 gap_head <- gap_old(round(known$income / size, 2))
+
+# New samples of households: weights that count how often a household is drawn
+number <- match(known$household, unique(known$household))
+new_weights <- function() {
+  times <- tabulate(sample(max(number), replace = TRUE), max(number))
+  known$weight * times[number]
+}
+
+# Limits of the difference between both gaps
+set.seed(4)
+older <- quantile(replicate(150, {
+  w <- new_weights()
+  gap_old(round(known$income / size, 2), w) - gap_old(known$income, w)
+}), c(0.025, 0.975))
 
 # Weighted median: the median of a long row in which each person stands as often as the weight
 # in thousandths says
@@ -46,6 +61,17 @@ below <- function(x, rows) {
   100 * parts[[2]] / sum(parts)
 }
 alone <- known$age >= 65 & size == 1
+
+# Lower limit for the people who live alone: the median from a table of summed weights
+set.seed(5)
+risk_lower <- quantile(replicate(150, {
+  w <- new_weights()
+  at <- cumsum(tapply(w, modified, sum)) / sum(w)
+  line <- 0.6 * as.numeric(names(at))[which(at >= 0.5)[1]]
+
+  # Weight below the line among these people
+  100 * sum(w[alone & modified < line]) / sum(w[alone])
+}), 0.025)
 
 # People without a stated income: share, and difference as a coefficient of a regression
 people$no_income <- as.numeric(is.na(people$income))
@@ -69,17 +95,17 @@ limits <- difference + c(-1.96, 1.96) * se
 
 # All values in the order of the tasks
 results <- data.table(
-  task = rep(c("older", "risk", "missing"), c(2, 4, 4)),
+  task = rep(c("older", "risk", "missing"), c(4, 4, 4)),
 
   # Names of the checks, as in tasks.json
-  check = c("Gap by total income", "Gap by income per head", "Line, modified scale",
-    "Children, modified scale", "Aged 65 or older and alone, modified scale",
-    "Aged 65 or older and alone, square root", "People without a stated income",
-    "Difference in dissatisfaction", "Lower limit of the difference",
-    "Upper limit of the difference"),
+  check = c("Gap by total income", "Gap by income per head", "Lower limit of the difference",
+    "Upper limit of the difference", "Line, modified scale", "Children, modified scale",
+    "Aged 65 or older and alone, square root", "Aged 65 or older and alone, lower limit",
+    "People without a stated income", "Difference in dissatisfaction",
+    "Lower limit of the difference", "Upper limit of the difference"),
 
   # Values from the steps above
-  value = c(gap_total, gap_head, line_of(modified), below(modified, known$age < 14),
-    below(modified, alone), below(root, alone), share, difference, limits)
+  value = c(gap_total, gap_head, older, line_of(modified), below(modified, known$age < 14),
+    below(root, alone), risk_lower, share, difference, limits)
 )
 results

@@ -278,7 +278,7 @@
       "set": "core",
       "type": "text",
       "goal": "G4",
-      "prompt": "In a survey with 2,000 people, 240 do not state their income. The report says: \"People without information on income were excluded.\" It then compares fifths of the other 1,760. What do you want to know before you trust the comparison, and what would you ask the authors to do?",
+      "prompt": "In a survey with 2,000 people, 240 do not state their income. The report says: \"People without information on income were excluded.\" It then compares fifths of the other 1,760. What do you want to know before you trust the comparison, in which direction could the gap be wrong, and what would you ask the authors to do?",
       "rubric": [
         {
           "id": "r1",
@@ -428,6 +428,43 @@
       ]
     },
     {
+      "id": "Q17",
+      "set": "core",
+      "type": "number",
+      "goal": "G3",
+      "prompt": "In a region, 70 per cent of the people are under 65. With total income, the gap in poor health between the lowest and the highest fifth is 3 points among people under 65 and 13 points among older ones. Among all ages together, it is 14 points. How large is the gap at the same age, if each of the two age groups counts with its size? Give percentage points.",
+      "answer": 6,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 14,
+          "feedback": "This is the gap among all ages together. A part of it is there because the two fifths differ in age."
+        },
+        {
+          "value": 8,
+          "feedback": "This is the simple mean of both gaps. The groups differ in size, so weight them."
+        },
+        {
+          "value": 10,
+          "feedback": "You have exchanged the two sizes: 70 per cent are under 65."
+        },
+        {
+          "value": 11,
+          "feedback": "You subtracted 3 from 14. The gap at the same age is an average of the two gaps."
+        }
+      ],
+      "hints": [
+        "Which two gaps compare people of similar age, and how large are the two groups?"
+      ],
+      "explanation": "0.70 × 3 + 0.30 × 13 = 2.1 + 3.9 = 6 points. Among all ages together, the gap was 14 points. The other 8 points belong to age: with total income, more older people stand in the lowest fifth than in the highest.",
+      "review": "explainer#bottom",
+      "claims": [
+        "C6"
+      ]
+    },
+    {
       "id": "Q12",
       "set": "refresh",
       "type": "number",
@@ -551,7 +588,7 @@
       "set": "refresh",
       "type": "choice",
       "goal": "G4",
-      "prompt": "Two retired teachers have the same pension. One pays rent, the other lives in a flat of her own. Which measure shows the difference between them?",
+      "prompt": "Two retired teachers live alone and have the same pension. One pays rent, the other lives in a flat of her own. Which measure shows the difference between them?",
       "options": [
         {
           "id": "a",
@@ -575,7 +612,7 @@
           "id": "d",
           "text": "Equivalised income",
           "correct": false,
-          "feedback": "Both live alone or with equally many people as far as we know, so it does not differ."
+          "feedback": "Each of them lives alone and counts 1, so it is the same for both."
         }
       ],
       "hints": [

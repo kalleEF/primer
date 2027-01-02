@@ -1,12 +1,12 @@
 ## Question and data {#data}
 
-The explainer began with 8.6 years between poor and rich men in Germany. How were these groups made, and what follows from it for the number? Thomas Lampert, Jens Hoebel and Lars Eric Kroll (2019) at the Robert Koch Institute used the Socio-Economic Panel, a large survey that visits the same households every year. [It covers 83,287 people who took part between 1992 and 2016, and 4,193 of them died in this time.]{C18}
+The explainer began with 8.6 years between men with low and men with high incomes in Germany. How were these groups made, and what follows from it for the number? Thomas Lampert, Jens Hoebel and Lars Eric Kroll (2019) at the Robert Koch Institute used the Socio-Economic Panel, a large survey that visits the same households every year. [It covers 83,287 people who took part between 1992 and 2016, and 4,193 of them died in this time.]{C18}
 
-[The authors calculated how much the risk of dying differs between income groups in the survey. Then they applied these differences to the official life tables.]{C19} The result is the life expectancy at birth: how long somebody would live on average who stays in the same income group for a whole life.
+[The authors calculated how much the risk of dying differs between income groups in the survey. Then they applied these differences to the official life tables.]{C19} A life table gives the risk of dying at each age, and the life expectancy is calculated from these risks. The result is the life expectancy at birth: how long somebody would live on average who stays in the same income group for a whole life.
 
 ## How the groups were formed {#groups}
 
-The measure is the equivalised income: the net income of the household, divided by its needs on the modified OECD scale. [Here, children up to the age of 14 count 0.3, and everybody from 15 on counts 0.5.]{C20} [The median was 1,495 euros a month. The lowest group has less than 60 per cent of it, 897 euros. The highest has 150 per cent or more, 2,243 euros.]{C21}
+The measure is the equivalised income: the net income of the household, divided by its needs on the modified OECD scale. [Here, children up to the age of 14 count 0.3, and everybody from 15 on counts 0.5.]{C20} [The median was 1,495 euros a month. The lowest group has less than 60 per cent of it, 897 euros. The highest has 150 per cent or more, 2,243 euros.]{C21} So these five groups are no fifths, and their sizes differ.
 
 :::check
 A couple with two children aged 6 and 9 has 2,000 euros net a month. In which group are they? Calculate the needs of the household first, then the per cent of the median.

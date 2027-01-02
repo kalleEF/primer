@@ -11,8 +11,8 @@ print(d[, .(people = .N, households = uniqueN(household)), keyby = ok])
 d <- d[ok == TRUE]; d[, `:=`(adults = sum(age >= 14), children = sum(age < 14)), by = household]
 d[, dissatisfied := fcase(interviewed & age >= 16 & sat %in% 4:6, 1L, interviewed & age >= 16 & sat %in% 1:3, 0L)]
 d[, id := .GRP, by = household]; setorder(d, id, -age)
-# income in whole zloty; the weights sum to the number of people, three decimals
-out <- d[, .(household = id, adults, children, income, age, sex, dissatisfied, weight = round(weight, 3))]
+# income rounded to 10 zloty, ages above 90 as 90; the weights sum to the number of people, three decimals
+out <- d[, .(household = id, adults, children, income = 10 * round(income / 10), age = pmin(age, 90), sex, dissatisfied, weight = round(weight, 3))]
 out <- out[weight > 0]
 print(out[, .(.N, households = uniqueN(household), no_income = mean(is.na(income)), asked = sum(!is.na(dissatisfied)), minage = min(age[!is.na(dissatisfied)]))]); print(out[, .(n = .N), keyby = .(household)][, .N, keyby = n])
 fwrite(out, "/home/claude/work/v16/draft/measuring-income/practice/data/households.csv", na = ""); print(file.size("/home/claude/work/v16/draft/measuring-income/practice/data/households.csv"))

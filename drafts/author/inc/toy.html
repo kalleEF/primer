@@ -1,6 +1,7 @@
 <!--@ style -->
 .each { fill: var(--mark); stroke: var(--paper); stroke-width: 1.4; }
 .whole { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.8; }
+.was { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 3 2.4; }
 .step { fill: none; stroke: var(--rule); stroke-width: 2; }
 .border { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 3 3; }
 .fifth { fill: var(--mark); opacity: 0.55; }
@@ -19,9 +20,10 @@
     <p class="names">
       <span><svg viewBox="0 0 30 12" aria-hidden="true"><circle class="whole" cx="15" cy="6" r="4.6"/></svg>income of the household</span>
       <span><svg viewBox="0 0 30 12" aria-hidden="true"><circle class="each" cx="15" cy="6" r="5.4"/></svg>equivalised income of each member</span>
+      <span><svg viewBox="0 0 30 12" aria-hidden="true"><circle class="was" cx="15" cy="6" r="4.8"/></svg>before the change</span>
       <span><svg viewBox="0 0 30 12" aria-hidden="true"><path class="border" d="M15 0V12"/></svg>60 per cent of the median</span>
     </p>
-    <svg id="homes" viewBox="0 0 430 330" role="img"></svg>
+    <svg id="homes" viewBox="0 0 430 350" role="img"></svg>
   </div>
   <div>
     <h3>Health from the lowest to the highest fifth</h3>
@@ -88,7 +90,7 @@ globalThis.toyModel = {
 const INTRODUCTION = {
   title: "The figure",
   text: [
-    "An invented town has five kinds of households, with equally many people in each. In the figure \"Five kinds of households\", the open circle is the income of the household. The blue point is the equivalised income of each member, after the division by the needs of the household. The dashed line stands at 60 per cent of the median.",
+    "An invented town has five kinds of households, with equally many people in each. In the figure \"Five kinds of households\", the open circle is the income of the household. The blue point is the equivalised income of each member, after the division by the needs of the household. Its value stands at the right edge. The dashed line stands at 60 per cent of the median.",
     "The figure \"Health from the lowest to the highest fifth\" sorts all people by this income and cuts the row into fifths. The bars show how many are in poor health in each fifth, and below them stands who they are. Drag the point of the older person alone, or the open circle of the family, or use the fields.",
   ],
 };
@@ -108,6 +110,7 @@ const EXPERIMENTS = [
     explanation: [
       "The members of the family fall from 1,143 to 960 euros and take the last place, below the older person alone with 1,000 euros. The lowest fifth now consists of families, and only 8 per cent of them are in poor health.",
       "Choose exhaustion as the outcome. It is most frequent in families, and the same change of the rule moves this gap the other way, from −14 to +6 points. So a rule has no fixed direction. It depends on who enters the lowest fifth, and on what is frequent among them.",
+      "The two kinds of households differ most in their age. A comparison of people of the same age takes this part away. The practice shows how little can be left of such a change.",
     ],
   },
   {
@@ -167,7 +170,16 @@ const CHALLENGES = [
 ];
 
 const euros = (value) => Math.round(value).toLocaleString("en-GB");
-const inWords = (state) => `${fixed(2)(state.adult)} for each further adult and ${fixed(2)(state.child)} for each child`;
+const rule = (state) => `${fixed(2)(state.adult)} for each further adult and ${fixed(2)(state.child)} for each child`;
+const inWords = (state) => changes(state, {
+  adult: (value) => `${fixed(2)(value)} for each further adult`,
+  child: (value) => `${fixed(2)(value)} for each child`,
+  pension: (value) => `${euros(value)} euros for the older person alone`,
+  family: (value) => `${euros(value)} euros for the family`,
+  rise: (value) => `a rise of all incomes by ${value}%`,
+  stated: (value) => `${value}% of the older people alone in the study`,
+  outcome: () => "exhaustion as the outcome",
+});
 
 const ROWS = [
   ["counts", "Needs of the family", "Single persons", fixed(2)],
@@ -202,22 +214,25 @@ function drawFigure(view) {
   const before = other ? toyModel.compute(other) : null;
 
   // One row for each kind of household
-  const plan = chart("homes", { height: 330, left: 14, right: 14, x: [0, 4800], y: [-0.35, 5], xTicks: [0, 1000, 2000, 3000, 4000], xText: euros, xTitle: "Euros a month" });
-  const list = toyModel.homes(now).map((home) => ({ ...home, each: home.income / (1 + now.adult * (home.adults - 1) + now.child * home.children) }));
+  const plan = chart("homes", { height: 350, left: 14, right: 14, top: 14, x: [0, 4800], y: [-0.2, 5], xTicks: [0, 1000, 2000, 3000, 4000], xText: euros, xTitle: "Euros a month" });
+  const livingIn = (state) => toyModel.homes(state).map((home) => ({ ...home, each: home.income / (1 + state.adult * (home.adults - 1) + state.child * home.children) }));
+  const list = livingIn(now);
+  const was = other ? livingIn(other) : null;
   list.forEach((home, index) => {
-    const level = 4.3 - index;
-    // The line leaves the names and the numbers free
-    plan.line([[values.line, level - 0.12], [values.line, level + 0.2]], "border");
+    // Name and equivalised income stand above the points of each household
+    const level = 4.2 - index;
+    plan.line([[values.line, level - 0.2], [values.line, level + 0.2]], "border");
     plan.line([[home.each, level], [home.income, level]], "step");
     if (home.income - home.each > 1) plan.dot(home.income, level, "whole", 6);
+    if (was && Math.abs(was[index].each - home.each) > 1) plan.dot(was[index].each, level, "was", 7);
     plan.dot(home.each, level, "each", 7);
-    plan.text(0, level, home.name, { anchor: "start", dy: -13, kind: "" });
-    plan.text(home.each, level, euros(home.each), { dy: 22 });
+    plan.text(0, level, home.name, { anchor: "start", dy: -17, kind: "" });
+    plan.text(4800, level, `${euros(home.each)} €`, { anchor: "end", dy: -17 });
   });
   const factor = 1 + now.rise / 100;
-  plan.grip(list[0].income, 4.3, (x) => change({ pension: within(x / factor, { min: 500, max: 3000, step: 10 }) }), 18);
-  plan.grip(list[3].income, 1.3, (x) => change({ family: within(x / factor, { min: 1000, max: 4000, step: 10 }) }), 18);
-  plan.show(`Equivalised income in euros, with ${inWords(now)}: ${list.map((home) => `${home.name} ${euros(home.each)}`).join(", ")}. The line stands at ${euros(values.line)} euros.`);
+  plan.grip(list[0].income, 4.2, (x) => change({ pension: within(x / factor, { min: 500, max: 3000, step: 10 }) }), 18);
+  plan.grip(list[3].income, 1.2, (x) => change({ family: within(x / factor, { min: 1000, max: 4000, step: 10 }) }), 18);
+  plan.show(`Equivalised income in euros, with ${rule(now)}: ${list.map((home) => `${home.name} ${euros(home.each)}`).join(", ")}. The line stands at ${euros(values.line)} euros.`);
 
   // The five fifths, and who stands in them
   const short = ["older, alone", "older, two", "worker", "family", "two in work"];
