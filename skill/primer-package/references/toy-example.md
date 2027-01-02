@@ -26,7 +26,7 @@ The toy example lets the learner form a prediction, test it, and see why it was 
 | `INTRODUCTION` | How to read the figure, in two short paragraphs |
 | `EXPERIMENTS` | Title, situation, question, options, `correct`, button, `before`, `after`, explanation, and in `hide` the values that would give the answer away before the prediction. If the text describes a case that the figure does not show yet, `still` says what it shows until then, and `labels` in `before` names it. |
 | `CHALLENGES` | Task, `solved(state, values)`, a hint for a learner who is stuck, an example that solves it, and a comment that names the idea |
-| `inWords` | The state in words, for the ticks of the challenges |
+| `inWords` | The settings that solved a challenge, in words, for its tick. `changes(state, words)` names only those that differ from the start, so that the note keeps what mattered |
 | `ROWS` | Rows of the table of values |
 | `buildControls`, `drawFigure` | Controls and figure. Controls stay locked until the prediction has been tested. |
 
