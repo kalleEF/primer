@@ -1,6 +1,6 @@
 ## The question {#question}
 
-Type 2 diabetes is more frequent among people with little education and among men. Does it hit some combinations harder than others? If so, prevention should look for exactly these groups. Francesca Färber and colleagues (2024) asked this for Germany, and they used the approach of this primer.
+[Diabetes, mostly of type 2, is more frequent among men and among people with low socioeconomic status.]{C26} Does it hit some combinations harder than others? If so, prevention should look for exactly these groups. Francesca Färber and colleagues (2024) asked this for Germany, and they used the approach of this primer.
 
 ## What they did {#design}
 
@@ -17,14 +17,14 @@ Three positions were crossed: sex, education (low, middle, high) and a history o
 | Variance between strata | 43.79 | 8.57 |
 | Variance within strata | 269.00 | 269.09 |
 
-[From these numbers follow a VPC of 14 per cent and a PCV of about 80 per cent.]{C17} (The article gives 78 per cent.) In the second model, [men had 4 points more than women, and people with low education 11 points more than those with high education. People with a history of migration had 6 points less than others.]{C18} The distances of the twelve strata from their sums all have intervals that contain zero.
+[From these numbers follow a VPC of 14 per cent and a PCV of about 80 per cent.]{C17} (The article gives 78 per cent. The check below shows why.) In the second model, [men had 4 points more than women, and people with low education 11 points more than those with high education. People with a history of migration had 6 points less than others.]{C18} The distances of the twelve strata from their sums all have intervals that contain zero.
 
-The authors conclude that social position goes along with diabetes risk, that the positions mostly add up, and that prevention should address large groups such as men and people with little education.
+From all this, the authors conclude that social position goes along with diabetes risk, that the positions mostly add up, and that prevention should address large groups such as men and people with little education.
 
 ::: check
 Calculate the VPC and the PCV from the table.
 +++
-VPC: 43.79 ÷ (43.79 + 269.00) = 0.14, or 14 per cent. PCV: (43.79 − 8.57) ÷ 43.79 = 0.804, or 80 per cent. The published value is 77.95. The article does not explain the difference. The authors may have used other estimates of the variances than those in the table. For the conclusion, it makes no difference.
+VPC: 43.79 ÷ (43.79 + 269.00) = 0.14, or 14 per cent. PCV: (43.79 − 8.57) ÷ 43.79 = 0.804, or 80 per cent. The published value is 77.95. [You get it if you compare the two shares in place of the two variances: the VPC falls from 14.00 to 3.09 per cent, and this is a fall by 78 per cent.]{C17} The formula of the article names the variances. For the conclusion, the difference does not matter.
 :::
 
 ## Three points to look at twice {#critique}

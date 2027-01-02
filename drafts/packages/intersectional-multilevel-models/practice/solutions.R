@@ -43,6 +43,11 @@ gap_young <- by_age[age_group == "25-39", low - high]
 gap_old <- by_age[age_group == "65-79", low - high]
 c(pcv_pair, gap_young, gap_old)
 
+# The row of the product says how much the gap of the oldest differs from the one of the youngest
+rows <- intervals(model_pair, which = "fixed")$fixed
+change <- rows["age_group65-79:educationlow", ]
+change
+
 ## ---- without-age ----
 # Strata from three positions
 adults[, stratum_3 := .GRP, keyby = .(sex, education, born)]

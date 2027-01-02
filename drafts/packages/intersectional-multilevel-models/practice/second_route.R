@@ -32,10 +32,11 @@ fit <- function(y, x, group) {
     free * log(p$within) + sum(log(1 + n * ratio)) + as.numeric(determinant(p$a)$modulus)
   }
 
-  # Variances and coefficients for the best ratio
+  # Variances, coefficients and standard errors for the best ratio
   ratio <- optimize(criterion, c(0, 1), tol = 1e-12)$minimum
   p <- parts(ratio)
-  list(between = ratio * p$within, within = p$within, b = p$b)
+  list(between = ratio * p$within, within = p$within, b = p$b,
+    se = sqrt(diag(solve(p$a)) * p$within))
 }
 
 # Columns for the positions, and numbers for the strata
@@ -72,6 +73,11 @@ products <- cbind(age * school[, 1], age * school[, 2])
 m3 <- fit(smoke, cbind(x, products), stratum)
 share <- function(a, e) mean(smoke[adults$age_group == a & adults$education == e])
 
+# Upper limit for the third product, the oldest with low education. Degrees of freedom: strata
+# minus coefficients
+last <- ncol(x) + 3
+upper <- m3$b[last] + qt(0.975, 48 - length(m3$b)) * m3$se[last]
+
 # ---- Task 4: without age ------------------------------------------------------------------------
 three <- as.numeric(factor(paste(adults$sex, adults$education, adults$born)))
 t1 <- fit(smoke, one, three)
@@ -82,15 +88,16 @@ vpc <- function(m) 100 * m$between / (m$between + m$within)
 pcv <- function(a, b) 100 * (1 - b$between / a$between)
 results <- data.table(
   # Names of the tasks and of their checks
-  task = rep(c("exercise", "smallest", "pair", "without-age"), c(2, 3, 3, 2)),
+  task = rep(c("exercise", "smallest", "pair", "without-age"), c(2, 3, 4, 2)),
   check = c("VPC in per cent", "PCV in per cent",
     "Estimate of model 1", "Estimate of model 2", "Margin of the distance",
     "PCV with the pair", "Gap among the youngest", "Gap among the oldest",
+    "Upper limit of the change",
     "VPC without age", "PCV without age"),
 
   # Results of the second calculation
   value = c(vpc(e1), pcv(e1, e2), pull(m1, m1$b), pull(m2, sum_s), margin,
     pcv(m1, m3), share("25-39", "low") - share("25-39", "high"),
-    share("65-79", "low") - share("65-79", "high"), vpc(t1), pcv(t1, t2))
+    share("65-79", "low") - share("65-79", "high"), upper, vpc(t1), pcv(t1, t2))
 )
 results

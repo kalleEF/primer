@@ -152,8 +152,8 @@
       "goal": "G4",
       "hints": [
         "Which two columns of by_age does a gap between low and high education need?",
-        "The blank in the model is the product with a colon that the text names. For the PCV, compare the variance between strata of model_pair with between_1. A gap is low - high in one row of by_age.",
-        "pcv_pair has the same form as in the guided part: 100 * (between_1 - getVarCov(model_pair)[1, 1]) / between_1."
+        "The blank in the model is the product with a colon that the text names. For the PCV, compare the variance between strata of model_pair with between_1. A gap is low - high in one row of by_age. The row that you need is the product of the oldest age group and low education.",
+        "pcv_pair has the same form as in the guided part: 100 * (between_1 - getVarCov(model_pair)[1, 1]) / between_1. Copy the name of the row from the printed table, in quotation marks."
       ],
       "checks": [
         {
@@ -214,9 +214,30 @@
               "feedback": "This is low minus medium."
             }
           ]
+        },
+        {
+          "label": "Upper limit of the change",
+          "value": "change[[\"upper\"]]",
+          "needs": "a row `change` of intervals()",
+          "expected": -9.007444,
+          "tolerance": 0.02,
+          "slips": [
+            {
+              "value": -31.823842,
+              "feedback": "This is the lower limit."
+            },
+            {
+              "value": -1.49833,
+              "feedback": "This is the age group from 55 to 64."
+            },
+            {
+              "value": 4.170813,
+              "feedback": "This is medium education."
+            }
+          ]
         }
       ],
-      "explanation": "With the pair of age and education, the PCV rises from 64 to 74 per cent. Among people under 40, those with low education smoke 21 points more often than those with high education. Among the oldest, the gap has vanished (−1 point). So \"the gap by education\" does not exist in this country. It has one size for each generation. This is a pattern that has been seen in many countries, and it is the subject of the primer on the smoking epidemic. The MAIHDA had shown where to look. The other 26 per cent belong to further combinations.",
+      "explanation": "With the pair of age and education, the PCV rises from 64 to 74 per cent. Among people under 40, those with low education smoke 21 points more often than those with high education. Among the oldest, the gap has vanished (−1 point). In the model, the two gaps differ by 20 points, with an interval from 9 to 32, so chance alone is no good explanation. \"The gap by education\" in smoking does not exist in this country. It has another size in each age group. The MAIHDA had shown where to look. The other 26 per cent belong to further combinations.",
       "claims": [
         "C6",
         "C8"

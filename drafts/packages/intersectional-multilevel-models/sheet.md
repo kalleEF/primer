@@ -27,6 +27,7 @@ $\tau_1^2$, $\tau_2^2$ are the variances between strata in both models, $s_j$ is
 library(data.table)
 library(nlme)
 positions <- c("sex", "education", "age_group")
+stopifnot(!anyNA(dt[, c("outcome", positions), with = FALSE]))
 dt[, stratum := .GRP, keyby = positions]
 # Model 1: levels of the strata only. Model 2: with the positions
 m1 <- lme(outcome ~ 1, random = ~1 | stratum, data = dt)

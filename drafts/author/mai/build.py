@@ -26,20 +26,23 @@ p.claim("C6", "definition", "The proportional change in variance is the fall of 
 p.claim("C7", "interpretation", "Shrinkage protects against false-positive results. It can also hide true interactions if strata are small.", [("S1", "section 4.2, What if inequities are mostly additive?"), ("S5", "Shrinkage and the Risk of Dilution")])
 p.claim("C8", "interpretation", "VPC and PCV summarise all strata together. If all strata but one follow the additive effects, the exception is hidden in these measures and shows only when single strata are examined.", [("S1", "section 4.2, What if inequities are mostly additive?")])
 p.claim("C9", "position", "Evans and colleagues write that an outcome without interactions does not disprove intersectionality, because the framework is about experiences within systems of oppression and not about interactions in one outcome.", [("S1", "sections 1 and 4.2")])
-p.claim("C10", "number", "For daily smoking in the data of the practice, the PCV is 64 per cent on the scale of shares and 77 per cent on the scale of log odds.", [("S8", "public file of the survey of 2023")], "computed", "Linear models with lme() of the R package nlme, and logistic models with glmer() of the R package lme4, for the same 16,170 people and 48 strata. Variances between strata: 83.6 and 30.1 (linear), 0.343 and 0.079 (logistic).")
+p.claim("C10", "number", "The same data can give another PCV on another scale. For daily smoking in the survey of the practice, it is 64 per cent on the scale of shares and 77 per cent on the scale of log odds.", [("S8", "public file of the survey of 2023")], "computed", "Linear models with lme() of the R package nlme, and logistic models with glmer() of the R package lme4, for the same 16,170 people and 48 strata. Variances between strata: 83.6 and 30.1 (linear), 0.343 and 0.079 (logistic).")
 p.claim("C11", "position", "Evans and colleagues name as advantages over regression with products: every stratum gets a prediction of its interaction, the choice of the reference group matters less, and the number of coefficients grows slowly.", [("S1", "section 2.4, An improved way to quantify interactions")])
 p.claim("C12", "position", "Mahendran and colleagues found that MAIHDA, random forests and conditional trees gave more accurate averages in small samples. In large samples, all methods but one performed similarly, a simple cross-classification included.", [("S3", "Abstract, and Discussion with Table 5")])
 p.claim("C13", "fact", "The German survey was done by telephone from September to December 2017. The analysis holds 2,253 adults without known diabetes.", [("S2", "Methods, Study design and sample")])
 p.claim("C14", "fact", "The German Diabetes Risk Score goes from 0 to 122 points and predicts the risk of type 2 diabetes within five years. Less than 46 points stand for a risk below 2 per cent, more than 63 points for one above 10 per cent. Its parts are age, waist, height, high blood pressure, smoking, physical activity, coffee, whole grain, meat and diabetes in the family.", [("S2", "Methods, Outcome")])
 p.claim("C15", "number", "The twelve strata hold between 23 people (men with low education and a history of migration) and 494 people (women with middle education and no history of migration).", [("S2", "Table 2")])
 p.claim("C16", "number", "The predicted scores of the first model range from 29.97 points for women with high education and a history of migration to 52.73 points for men with low education and no history of migration.", [("S2", "Table 2")])
-p.claim("C17", "number", "The variance between strata is 43.79 in the first and 8.57 in the second model, the variance within strata 269.00 and 269.09. The article gives a VPC of 14.00 per cent and a PCV of 77.95 per cent. From the published variances, the PCV is 80.4 per cent.", [("S2", "Table 3")], "computed", "VPC: 43.79 / (43.79 + 269.00) = 0.140. PCV: (43.79 - 8.57) / 43.79 = 0.804. The article gives 77.95 without explaining the difference.")
+p.claim("C17", "number", "The variance between strata is 43.79 in the first and 8.57 in the second model, the variance within strata 269.00 and 269.09. The article gives a VPC of 14.00 and 3.09 per cent for the two models, and a PCV of 77.95 per cent. From the published variances, the PCV is 80.4 per cent. The published number is the fall of the VPC in relation to the first VPC.", [("S2", "Table 3")], "computed", "VPC: 43.79 / (43.79 + 269.00) = 0.140. PCV: (43.79 - 8.57) / 43.79 = 0.804. Fall of the VPC: 8.57 / (8.57 + 269.09) = 0.030865 and 43.79 / (43.79 + 269.00) = 0.139998, so 1 - 0.030865 / 0.139998 = 0.7795, the published value.")
 p.claim("C18", "number", "In the second model, men have 4.18 points more than women, people with low education 10.89 points more than those with high education, and people with a history of migration 5.83 points less than others. The intervals of all twelve distances from the sums contain zero.", [("S2", "Table 3, and Results, Fig. 2")])
 p.claim("C19", "fact", "People with a history of migration are younger on average, in the sample and in Germany. When age was added to the models, the coefficient of a history of migration no longer differed from zero.", [("S2", "Results, sensitivity analysis, and Discussion")])
 p.claim("C20", "number", "The 95 per cent interval of the variance between strata is 13.79 to 94.59 in the first and 0.25 to 28.60 in the second model. The authors say that the strata may have been too small to find interactions.", [("S2", "Table 3, and Discussion")])
 p.claim("C21", "number", "The published intervals of the twelve averages reach between 12.5 and 13.8 points to each side, whether a stratum has 23 or 494 people.", [("S2", "Table 2")], "computed", "Half of the distance between the limits for each of the twelve rows. For comparison: 1.96 times the square root of 43.79 is 12.97, and 1.96 times the square root of 269 / 401 is 1.6.")
 p.claim("C22", "fact", "The Spanish health survey of 2023 drew census sections, dwellings and one adult per household at random. Fieldwork went from September 2023 to August 2024.", [("S8", "pp. 8, 9 and 11")])
 p.claim("C23", "interpretation", "Merlo and colleagues write that intersectional effects appear small in most MAIHDA studies if they are reduced to interactions.", [("S5", "Intersectionality Beyond Interaction")])
+p.claim("C25", "number", "Most multilevel studies of people in neighbourhoods, schools or workplaces find a VPC below 5 per cent, and values above 10 per cent are rare.", [("S1", "section 3.1, Presenting and interpreting tables of results")])
+p.claim("C26", "fact", "In Germany and worldwide, more men than women have diabetes, most of it type 2. Low socioeconomic status goes along with a higher risk of it.", [("S2", "Background")])
+p.claim("C27", "number", "In the survey of 2023, 12,705 of the 33,782 households in dwellings that could be surveyed did not take part, or 37.6 per cent.", [("S8", "Evaluation of non-response, Table 2.2, https://ine.es/metodologia/t15/esde23_falta_res.pdf")])
 p.claim("C24", "fact", "The authors of the German study describe a VPC of 14 per cent as rather high in comparison with other MAIHDA studies on health outcomes.", [("S2", "Discussion, second paragraph")])
 
 p.choice("Q1", "core", "G1", "A study crosses sex (2), five age groups, three income groups and four regions. How many strata does it have, and what is the first thing to look at?",
@@ -73,7 +76,7 @@ p.choice("Q4", "core", "G2", "In a MAIHDA on asthma, the PCV is 92 per cent. Whi
   ["What is compared: people, cases, or the variance between strata in two models?"],
   "The PCV compares the variance between strata before and after the positions enter the model.",
   "explainer#models", ["C6"])
-p.text("Q5", "core", "G2", "A study finds a PCV of 97 per cent. A minister says: \"So there is no intersectional problem. We can cancel the programme for single mothers with low income.\" Answer in three or four sentences.",
+p.text("Q5", "core", "G2", "A study finds a PCV of 97 per cent. A minister says: \"So there is no intersectional problem. We can cancel the programme for single mothers with low income.\" Answer in three or four sentences. What does the PCV say about the size of the gap, and what about this one group? What should decide about the programme?",
   [(2, "Says that a high PCV means that the differences follow the sums, and that the sum of several disadvantages can be large."),
    (1, "Says that a single stratum can be an exception although the PCV is high, or that small strata hide exceptions."),
    (1, "Says that need or the level of the outcome in the group decides about a programme, and not whether something is left beyond the sum.")],
@@ -187,12 +190,13 @@ p.task("smallest", "The smallest stratum by hand", "G3",
   ["C7"])
 p.task("pair", "Age and education together", "G4",
   ["Which two columns of by_age does a gap between low and high education need?",
-   "The blank in the model is the product with a colon that the text names. For the PCV, compare the variance between strata of model_pair with between_1. A gap is low - high in one row of by_age.",
-   "pcv_pair has the same form as in the guided part: 100 * (between_1 - getVarCov(model_pair)[1, 1]) / between_1."],
+   "The blank in the model is the product with a colon that the text names. For the PCV, compare the variance between strata of model_pair with between_1. A gap is low - high in one row of by_age. The row that you need is the product of the oldest age group and low education.",
+   "pcv_pair has the same form as in the guided part: 100 * (between_1 - getVarCov(model_pair)[1, 1]) / between_1. Copy the name of the row from the printed table, in quotation marks."],
   [c("PCV with the pair", "pcv_pair", "a number `pcv_pair` in per cent", 73.845069, 0.03, [(0.738451, "This is a share. Multiply it by 100."), (26.154931, "This is what is left. The PCV is the part that has disappeared."), (27.342, "This compares with the second model. Compare with the first one."), (64.0029, "This is the model without the pair.")]),
    c("Gap among the youngest", "gap_young", "a number `gap_young` in points", 21.265825, 0.01, [(-21.265825, "The gap is low minus high."), (10.802469, "This is low minus medium.")]),
-   c("Gap among the oldest", "gap_old", "a number `gap_old` in points", -1.177986, 0.01, [(1.177986, "The gap is low minus high, so it is negative here."), (-3.758651, "This is low minus medium.")])],
-  "With the pair of age and education, the PCV rises from 64 to 74 per cent. Among people under 40, those with low education smoke 21 points more often than those with high education. Among the oldest, the gap has vanished (−1 point). So \"the gap by education\" does not exist in this country. It has one size for each generation. This is a pattern that has been seen in many countries, and it is the subject of the primer on the smoking epidemic. The MAIHDA had shown where to look. The other 26 per cent belong to further combinations.",
+   c("Gap among the oldest", "gap_old", "a number `gap_old` in points", -1.177986, 0.01, [(1.177986, "The gap is low minus high, so it is negative here."), (-3.758651, "This is low minus medium.")]),
+   c("Upper limit of the change", "change[[\"upper\"]]", "a row `change` of intervals()", -9.007444, 0.02, [(-31.823842, "This is the lower limit."), (-1.498330, "This is the age group from 55 to 64."), (4.170813, "This is medium education.")])],
+  "With the pair of age and education, the PCV rises from 64 to 74 per cent. Among people under 40, those with low education smoke 21 points more often than those with high education. Among the oldest, the gap has vanished (−1 point). In the model, the two gaps differ by 20 points, with an interval from 9 to 32, so chance alone is no good explanation. \"The gap by education\" in smoking does not exist in this country. It has another size in each age group. The MAIHDA had shown where to look. The other 26 per cent belong to further combinations.",
   ["C6", "C8"])
 p.task("without-age", "A study without age", "G4",
   ["Which grouping variable belongs after the bar, and which position has to leave the second model?",
@@ -202,7 +206,7 @@ p.task("without-age", "A study without age", "G4",
    c("PCV without age", "pcv_3", "a number `pcv_3` in per cent", 75.9706554, 0.03, [(0.759707, "This is a share. Multiply it by 100."), (24.029345, "This is what is left."), (64.0029, "This is the study with age.")])],
   "Without age, the VPC falls from 5.3 to 2.4 per cent, and the PCV rises from 64 to 76 per cent. A reader of this study would think that the strata differ little and that their positions mostly add up. The most important exception, the turn of the gap by education between generations, would be invisible, because young and old are mixed in each stratum. The choice of the positions comes before every number.",
   ["C3", "C10"])
-for x in p.C: x["checked"] = "2026-12-30"
+for x in p.C: x["checked"] = "2027-01-02" if x["id"] in ("C10", "C17", "C25", "C26", "C27") else "2026-12-30"
 p.write(["data.table", "nlme"])
 def save(n, d): open(D + "/" + n, "w").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
 save("practice/data.json", {"files": [
@@ -211,12 +215,12 @@ save("practice/data.json", {"files": [
   "variables": [{"name": "sex", "description": "female or male"}, {"name": "age_group", "description": "25-39, 40-54, 55-64 or 65-79 years"}, {"name": "education", "description": "low, medium or high"}, {"name": "born", "description": "Spain or abroad"}, {"name": "smoker", "description": "1 if the person smokes every day, 0 if not"}, {"name": "inactive", "description": "1 if the person does no exercise in leisure time, 0 if not"}]}]})
 save("package.json", {"format": "primer-package", "format_version": 5, "id": "intersectional-multilevel-models", "version": "1.0.0", "title": "Intersectional inequality (MAIHDA)", "subtitle": "How much groups differ that cross several social positions, whether the positions add up, and what is left beyond the sum", "field": "Social epidemiology", "language": "en-GB", "created": "2026-12-30",
 "learner": {"note": "Knows the ideas of a multilevel model and has met the word intersectionality, and wants to read and run an analysis that crosses several social positions."},
-"minutes": {"explainer": 28, "toy": 18, "case": 12, "quiz": 28, "practice": 50},
+"minutes": {"explainer": 30, "toy": 18, "case": 14, "quiz": 28, "practice": 55},
 "goals": [{"id": "G1", "text": "Build strata from social positions, and read how much of the variation lies between them (VPC)."}, {"id": "G2", "text": "Split the differences between strata into the sum of the positions and the rest (PCV), and say what each part means."}, {"id": "G3", "text": "Calculate the estimate of a small stratum and its distance from the sum with an interval."}, {"id": "G4", "text": "Judge a study with crossed positions: choice of positions, small strata, scale, and what the numbers leave open."}],
 "prerequisites": [{"term": "Multilevel model", "explanation": "A regression in which each group has a level of its own. The levels are seen as draws from a distribution, and their variance is estimated."}, {"term": "Shrinkage", "explanation": "The estimate for a group lies between its observed average and what the model expects. The fewer people a group has, the more it is pulled."}, {"term": "Percentage points", "explanation": "The unit for differences between shares. From 10 to 18 per cent is a rise of 8 points."}, {"term": "95 per cent interval", "explanation": "A range that shows how much an estimate from a sample can differ by chance."}],
 "scope": {"includes": ["Strata from crossed social positions", "The empty model and the share between strata", "The model with positions, and the part that follows their sums", "Estimates and intervals for single strata", "What additive results do and do not say"], "excludes": [{"topic": "Logistic models step by step", "reason": "The two models are the same, on the scale of log odds. The R package MAIHDA does this for yes/no outcomes."}, {"topic": "Discriminatory accuracy with the area under the curve", "reason": "It answers how well strata sort single people. The primer on clinical prediction modelling explains this measure."}, {"topic": "The history of intersectionality as a theory", "reason": "The primer takes its question from there. The works of Crenshaw, Collins and others deserve to be read themselves."}, {"topic": "Causes of the differences", "reason": "Strata describe. Which conditions make groups ill is asked in the sections on unequal harm and on causes."}]},
 "follow_ups": [{"title": "Unequal exposure and unequal vulnerability", "why": "Asks whether groups meet a risk more often, or are harmed more by the same risk.", "relation": "next_step"}, {"title": "The smoking epidemic and its gradient", "why": "Shows why the gap in smoking by education differs from generation to generation.", "relation": "next_step"}, {"title": "Migration background and what replaces it", "why": "Asks what the place of birth of a person or of the parents stands for.", "relation": "next_step"}, {"title": "Absolute and relative inequality", "why": "Shows on which scale a sum is a sum.", "relation": "background"}],
-"open_points": ["The article of Crenshaw (1989) was read through a tool that returns paraphrases, from a scanned copy. The facts of the case were asked for with page numbers.", "The commentary by Lizotte and colleagues (2020) is not open and was not read. It is named as further reading and supports no statement.", "The published proportional change in variance of the German study (77.95) does not follow from its published variances (80.4). The authors were not asked.", "The reading of the odd intervals in the German study is a calculation by the author of the primer.", "The practice uses linear models for shares, so that sums are sums of percentage points. A few sums lie near or below zero."]})
+"open_points": ["The article of Crenshaw (1989) was read through a tool that returns paraphrases, from a scanned copy. The facts of the case were asked for with page numbers.", "The commentary by Lizotte and colleagues (2020) is not open and was not read. It is named as further reading and supports no statement.", "The published proportional change in variance of the German study (77.95) is the fall of the VPC. From the published variances and the formula of the article, it is 80.4. The authors were not asked.", "The reading of the odd intervals in the German study is a calculation by the author of the primer.", "The practice uses linear models for shares, so that sums are sums of percentage points. A few sums lie near or below zero."]})
 open(D + "/sheet.md", "w").write('''## Question
 
 How much does an outcome differ between groups that cross several social positions, and do the positions simply add up?
@@ -246,6 +250,7 @@ $\\tau_1^2$, $\\tau_2^2$ are the variances between strata in both models, $s_j$ 
 library(data.table)
 library(nlme)
 positions <- c("sex", "education", "age_group")
+stopifnot(!anyNA(dt[, c("outcome", positions), with = FALSE]))
 dt[, stratum := .GRP, keyby = positions]
 # Model 1: levels of the strata only. Model 2: with the positions
 m1 <- lme(outcome ~ 1, random = ~1 | stratum, data = dt)
@@ -286,13 +291,13 @@ S1 S3 S4 S5
 ''')
 open(D + "/tutor.md", "w").write('''## Misunderstandings
 
-- **"Additive means harmless."** Let the learner add up the points of the three positions in the toy example: 16 points without any extra part.
-- **"A PCV of 90 per cent means that 90 per cent of the people ..."** It is about the variance between strata. Go back to the example with 40 and 10.
-- **"No interaction, so intersectionality is wrong."** The theory is about conditions of life and power {C9}. A model tests one outcome on one scale.
+- **"Additive means harmless."** Ask for the sum of the points of the three positions in the toy example: 16 points without any extra part.
+- **"A PCV of 90 per cent means that 90 per cent of the people ..."** It is about the variance between strata. Ask what the 40 and the 10 in the example stand for.
+- **"No interaction, so intersectionality is wrong."** The theory is about conditions of life and power {C9}. A model tests one outcome on one scale. Ask which conditions two women of the same stratum might share that no survey has asked for.
 - **"The model invents values for small groups."** It borrows from people with the same positions. Ask what the learner would guess for a stratum that nobody belongs to.
-- **"The distance from the sum is the effect of being in the group."** It describes. Nothing was assigned, and strata differ in much more than their name.
-- **"The coefficient of low education is the gap by education."** It is an average over the strata. In the practice, the gap is 21 points among the youngest and gone among the oldest.
-- **"More positions are always better."** Each further one multiplies the strata and thins them out.
+- **"The distance from the sum is the effect of being in the group."** It describes. Nothing was assigned, and strata differ in much more than their name. Ask in what else young men with low education differ from others.
+- **"The coefficient of low education is the gap by education."** It is an average over the strata. In the practice, the gap is 21 points among the youngest and gone among the oldest. Ask for whom the 10 points of the second model are right.
+- **"More positions are always better."** Each further one multiplies the strata and thins them out. Ask how many people a stratum holds if ten regions join the practice.
 
 ## Other explanations
 
@@ -312,7 +317,7 @@ The bars show variances, so their unit is points squared. The bar of the second 
 
 ## Real-world example
 
-Its three critical points come from the author of the primer. The first one is also discussed in the article {C19}. The calculation of the odd intervals {C21} is worth doing step by step: half of the width, then 1.96 times the square root of 43.79, then the standard error with 401 people. If a learner says that the study is worthless, point to what it does well: a clear question, both variances published, small strata named as a limit.
+Its three critical points come from the author of the primer. So does the reason for the PCV of 78 per cent: the article compares the shares of 14.00 and 3.09 per cent in place of the variances {C17}. The first one is also discussed in the article {C19}. The calculation of the odd intervals {C21} is worth doing step by step: half of the width, then 1.96 times the square root of 43.79, then the standard error with 401 people. If a learner says that the study is worthless, point to what it does well: a clear question, both variances published, small strata named as a limit.
 
 The article speaks of sex/gender and of a history of migration. The primer uses its categories.
 
@@ -328,12 +333,12 @@ The article speaks of sex/gender and of a history of migration. The primer uses 
 ## R practice
 
 - **Strata:** 48, from 21 to 1,322 people, median 211.
-- **Model 1:** 83.6 between, 1,498 within, VPC 5.3 per cent. Highest 46.8 (young men, low education, Spain), lowest 4.7 (young women, high education, abroad).
+- **Model 1:** 83.6 between, 1,498 within, VPC 5.3 per cent (3.5 to 8.0). Highest 46.8 (young men, low education, Spain), lowest 4.7 (young women, high education, abroad).
 - **Model 2:** men +6.1, low education +10.1, abroad −7.4, 30.1 between, PCV 64 per cent.
 - **Distances:** +13.0 (margin 3.7) for young men with low education born in Spain. −8.2 and −7.6 for older men and women with low education born in Spain. Twelve intervals leave out zero.
 - **exercise:** VPC 6.6, PCV 93.5.
 - **smallest:** 21.6 in the first, 14.4 in the second model, margin 9.0. Sum 10.4, observed 23.8.
-- **pair:** PCV 73.8, gaps 21.3 and −1.2 points. Among older women, the gap has turned round (7.7 against 12.9 per cent).
+- **pair:** PCV 73.8, gaps 21.3 and −1.2 points, change in the model −20.4 (−31.8 to −9.0). Among older women, the gap has turned round (7.7 against 12.9 per cent).
 - **without-age:** 12 strata, VPC 2.4, PCV 76.0.
 - **Own data:** the script stops with fewer than ten strata, with a position of one category, or if the outcome is no number. It lists strata with fewer than ten people.
 

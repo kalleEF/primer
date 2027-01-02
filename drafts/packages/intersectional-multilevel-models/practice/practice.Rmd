@@ -3,7 +3,7 @@ title: "Intersectional inequality (MAIHDA) in practice"
 output: html_document
 ---
 
-Who smokes in Spain? You will cross sex, age, education and place of birth, and compare 48 groups of 16,170 adults. First you measure how much the groups differ. Then you ask whether the four positions simply add up, and find a group of which nearly half smoke every day. In the tasks, you do the same for exercise, calculate the smallest group by hand, and look for the pair of positions behind the exceptions. The practice takes about 50 minutes.
+Who smokes in Spain? You will cross sex, age, education and place of birth, and compare 48 groups of 16,170 adults. First you measure how much the groups differ. Then you ask whether the four positions simply add up, and find a group of which nearly half smoke every day. In the tasks, you do the same for exercise, calculate the smallest group by hand, and look for the pair of positions behind the exceptions. The practice takes about 55 minutes.
 
 ## The method in short {#short}
 
@@ -17,9 +17,23 @@ Skip this section if you can say what the two models of a MAIHDA contain and whi
 4. Look at each stratum: [its sum, its estimate, and the distance with an interval](primer:intersectional-multilevel-models#small).
 5. Say what the numbers [leave open](primer:intersectional-multilevel-models#reading).
 
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby`, `:=`, `.GRP` and `dcast()` do, and what `random = ~1 | stratum` means.
+:::
+
+The package data.table holds the data, the package nlme fits the models.
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `:=` adds a column. `.N` counts rows, and `.GRP` is the running number of a group.
+- `setorder(strata, -distance)` sorts a table, here from the largest to the smallest value. `dcast()` puts groups side by side, one in each column.
+- `lme()` fits a [multilevel model](primer:multilevel-models). `random = ~1 | stratum` gives each stratum a level of its own.
+- The results come out with small functions. `fixef()` gives the coefficients and `ranef()` the levels of the strata. `getVarCov()` gives the variance between the strata, and `sigma()` the standard deviation within them. `intervals()` gives 95 per cent intervals.
+- `predict(model, level = 0)` leaves out the levels of the strata. For the second model, this is the sum of the positions.
+
 ## The data {#data}
 
-[The Spanish health survey of 2023 and 2024 drew small areas, homes, and one adult per home at random.]{.C22} The file `adults.csv` holds people aged 25 to 79 who answered for themselves.
+[The Spanish health survey of 2023 and 2024 drew small areas, homes, and one adult per home at random.]{.C22} [Of the households found there, 38 per cent did not take part.]{.C27} The file `adults.csv` holds 16,170 people aged 25 to 79 who answered for themselves and had no gap in the questions below.
 
 - `sex`, `age_group` (25-39, 40-54, 55-64, 65-79), `education` (low, medium, high), `born` (Spain or abroad): the four positions.
 - `smoker`: 1 for people who smoke every day, 0 for others.
@@ -41,16 +55,9 @@ adults[, smoking := 100 * smoker]
 adults
 ```
 
-## Reading the code {#grammar}
-
-::: skip
-Skip this section if you can say what `keyby` and `:=` do, and what `random = ~1 | stratum` means.
-:::
-
-- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `:=` adds a column. `.N` counts rows. `.GRP` is the running number of a group.
-- `lme()` fits a [multilevel model](primer:multilevel-models). `random = ~1 | stratum` gives each stratum a level of its own. `getVarCov()` returns the variance between, `sigma()` the standard deviation within.
-
 ## Build the strata {#build}
+
+We begin with the crossing: every combination of the four positions gets a number.
 
 ```{r strata}
 # A number for each combination of the four positions
@@ -70,21 +77,26 @@ All 2 × 4 × 3 × 2 = 48 combinations occur. The smallest hold 21, 38 and 40 pe
 
 ## Model 1: how much do the strata differ? {#model-1}
 
+The first model knows nothing about the positions. It only sees 48 groups.
+
 ```{r model-1}
 # The empty model: an overall average and a level for each stratum
 model_1 <- lme(smoking ~ 1, random = ~1 | stratum, data = adults)
 between_1 <- getVarCov(model_1)[1, 1]
 within_1 <- sigma(model_1)^2
 
-# VPC in per cent
+# VPC in per cent, and its 95 per cent interval: the limits of the standard deviation between the
+# strata are squared and turned into shares
 c(between = between_1, within = within_1, vpc = 100 * between_1 / (between_1 + within_1))
+limits <- intervals(model_1, which = "var-cov")$reStruct$stratum
+100 * limits^2 / (limits^2 + within_1)
 
 # Estimates of all strata, the four highest and the four lowest
 strata[, estimate_1 := fixef(model_1)[[1]] + ranef(model_1)[as.character(stratum), 1]]
 strata[order(-estimate_1)][c(1:4, 45:48)]
 ```
 
-About 5 per cent of the variation in smoking lies between the strata. This sounds like little. But look at the averages. Among young men with low education who were born in Spain, the model puts the share of daily smokers at 47 per cent. Among young women with high education who were born abroad, it is 5 per cent. Both are true at once. Large differences between averages can go along with a small share, because within every stratum, some people smoke and others do not.
+About 5 per cent of the variation in smoking lies between the strata, with an interval from 3.5 to 8. This sounds like little. But look at the averages. Among young men with low education who were born in Spain, the model puts the share of daily smokers at 47 per cent. Among young women with high education who were born abroad, it is 5 per cent. Both are true at once. Large differences between averages can go along with a small share, because within every stratum, some people smoke and others do not.
 
 ::: check
 Could you guess from the stratum whether a person smokes?
@@ -93,6 +105,8 @@ Only roughly. Even in the highest stratum, more than half do not smoke every day
 :::
 
 ## Model 2: do the positions add up? {#model-2}
+
+Now the model learns what each position goes along with.
 
 ```{r model-2}
 # The positions as characteristics, without products
@@ -108,6 +122,8 @@ c(between = between_2, pcv = 100 * (between_1 - between_2) / between_1)
 On average over the other positions, men lie 6 points above women, people with low education 10 points above those with high education, and people born abroad 7 points below those born in Spain. Of the differences between the strata, 64 per cent follow the sums of these numbers. The other 36 per cent belong to combinations. This is a lot. [In most studies with this approach, little is left beyond the sums.]{.C23}
 
 ## Which strata leave their sums? {#distances}
+
+The PCV speaks of all strata together. We look at them one by one.
 
 ```{r distances, fig.alt="48 dots with intervals, sorted by their distance from the sum. Most intervals contain zero. One stratum stands out at 13 points above, three lie 7 to 8 points below."}
 # The sum of the positions for each stratum: the prediction without the level of the stratum
@@ -134,7 +150,7 @@ strata[, sum(abs(distance) > margin)]
 
 Young men with low education born in Spain lie 13 points above their sum: the positions predict 33 per cent, and 48 per cent smoke. On the other side stand older people with low education, women and men. They smoke 8 points less than the sum of their positions predicts.
 
-Look at age and education together. Low education stands at both ends of the list, with the young at the top and the old at the bottom. The second model has a single coefficient for low education, an average over all ages. Perhaps there is no such thing as one gap by education for everybody. You will test this in a task.
+Look at age and education together. Low education stands at both ends of the list, with younger people at the top and older ones at the bottom. The second model has a single coefficient for low education, an average over all ages. Perhaps there is no such thing as one gap by education for everybody. You will test this in a task.
 
 One detail in passing: for a few strata, the sum lies close to zero, and for older women with high education who were born abroad, it is even −2 per cent. A linear model does not know that a share cannot be negative. The scale of log odds avoids this. There, a "sum" means something else.
 
@@ -184,7 +200,7 @@ margin_s <- NULL
 ____
 ```
 
-Which pair of positions stands behind the exceptions? Add the product of age group and education to the second model (`age_group:education`), and calculate the PCV again (`pcv_pair`). Then calculate the gap between low and high education in points for the youngest (`gap_young`) and for the oldest age group (`gap_old`), from all people of that age.
+Which pair of positions stands behind the exceptions? Add the product of age group and education to the second model (`age_group:education`), and calculate the PCV again (`pcv_pair`). Then calculate the gap between low and high education in points for the youngest (`gap_young`) and for the oldest age group (`gap_old`), from all people of that age. Do the two gaps differ by more than chance? The model has a row for this difference, so read off its interval (`change`).
 
 ```{r pair, exercise=TRUE, eval=FALSE}
 # The second model with one pair of positions
@@ -198,6 +214,12 @@ by_age
 gap_young <- by_age[age_group == "25-39", ____]
 gap_old <- by_age[age_group == "65-79", ____]
 c(pcv_pair, gap_young, gap_old)
+
+# All coefficients with intervals. The model compares with people aged 25 to 39 and with high
+# education. So the row of a product says by how many points a gap differs from the youngest.
+rows <- intervals(model_pair, which = "fixed")$fixed
+rows
+change <- rows[____, ]
 ```
 
 Finally, a choice of the study. Many surveys are analysed without age among the positions. Build strata from sex, education and place of birth only, and calculate the VPC (`vpc_3`) and the PCV (`pcv_3`) for smoking. What would a reader of this study miss?
@@ -240,8 +262,10 @@ stopifnot(
 )
 stopifnot("The outcome has to be a number" = is.numeric(own[[my_outcome]]))
 
-# Only rows with all answers. All positions become categories.
-own <- own[complete.cases(own[, used, with = FALSE])]
+# Only rows with all answers, and how many are lost. All positions become categories.
+complete <- complete.cases(own[, used, with = FALSE])
+c(rows = nrow(own), with_all_answers = sum(complete))
+own <- own[complete]
 own[, (my_positions) := lapply(.SD, factor), .SDcols = my_positions]
 stopifnot("A position has a single category" =
   all(own[, sapply(.SD, uniqueN), .SDcols = my_positions] > 1))

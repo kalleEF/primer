@@ -134,6 +134,9 @@ svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: va
 .average { stroke: var(--ink-soft); stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
 .first { fill: var(--rule); }
 .second { fill: var(--mark); }
+.seen.before, .guess.before { fill: none; stroke: var(--ink-soft); stroke-width: 1.8; stroke-dasharray: 3 3; }
+.seen.before, .guess.x.before { stroke: var(--accent, #b4540a); }
+.box.before { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 5 4; }
 .names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
 .names span { display: inline-flex; align-items: center; }
 .names svg { width: 1.6rem; height: 0.8rem; margin: 0 0.35rem 0 0; }
@@ -155,6 +158,7 @@ svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: va
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="guess" cx="8" cy="4.5" r="3.6"/></svg>model</span>
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="seen" cx="8" cy="4.5" r="3.4"/></svg>observed, group X</span>
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="average" d="M0 4.5H16"/></svg>average of all groups</span>
+      <span>Dashed outlines: before a change</span>
     </p>
     <svg id="groups" viewBox="0 0 430 340" role="img"></svg>
   </div>
@@ -163,6 +167,7 @@ svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: va
     <p class="names">
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="first" x="2" y="0" width="12" height="9"/></svg>model 1</span>
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="second" x="2" y="0" width="12" height="9"/></svg>model 2, with the positions</span>
+      <span>Dashed: before a change</span>
     </p>
     <svg id="variances" viewBox="0 0 430 340" role="img"></svg>
   </div>
@@ -302,6 +307,14 @@ function drag(event, follow) {
 /* A value inside the range of a field, on one of its steps */
 const within = (value, { min, max, step = 1 }) => Number((Math.round(Math.min(max, Math.max(min, value)) / step) * step).toFixed(6));
 
+/* The settings that differ from the start, in words, for the note after a solved challenge. `words` holds a
+   function for each key of the state, such as { r: (value) => `a correlation of ${fixed(2)(value)}` }. */
+function changes(state, words) {
+  const changed = Object.keys(words).filter((key) => Math.abs(state[key] - toyModel.defaults[key]) > 1e-9);
+  const named = changed.map((key) => words[key](state[key], state));
+  return named.length > 1 ? `${named.slice(0, -1).join(", ")} and ${named.at(-1)}` : (named[0] ?? "the start values");
+}
+
 /* Fields for entries of the state in the element `id`. Each has a `key` and a `label`. A number has `min`, `max`,
    and if needed `step`, `unit` and `slider: true`. A choice has `options: [[value, name], ...]`. `both: true`
    changes the comparison as well: for everything that decides how something is counted or shown. `set` receives
@@ -375,7 +388,6 @@ const EXPERIMENTS = [
     options: ["It stays near 50, because the average is the same", "Near 41, closer to its sum of 36", "Near 28, the average of all groups"],
     correct: 1,
     button: "Ask only 10 people",
-    hide: ["estimate", "extra", "margin", "gap"],
     before: { now: { ...START }, labels: ["200 people"] },
     after: { now: { ...START, people: 10 }, other: { ...START }, labels: ["10 people", "200"] },
     explanation: [
@@ -390,7 +402,6 @@ const EXPERIMENTS = [
     options: ["No, with 86 per cent all groups lie close to their sums", "Yes, the PCV describes all groups together", "Only if group X is very small"],
     correct: 1,
     button: "Go to the other country",
-    hide: ["estimate", "extra", "margin", "pcv", "gap"],
     before: { now: { ...START }, labels: ["4 points"] },
     after: { now: { ...START, spread: 2 }, other: { ...START }, labels: ["2 points", "4"] },
     explanation: [
@@ -405,7 +416,6 @@ const EXPERIMENTS = [
     options: ["0 points, because nothing is left between the groups", "4 points, a quarter of the difference before", "16 points, the sum of all three"],
     correct: 2,
     button: "Let everything add up",
-    hide: ["estimate", "extra", "margin", "gap", "pcv"],
     before: { now: { ...START, mean: 36 }, labels: ["4 points"] },
     after: { now: { ...START, mean: 36, spread: 0 }, other: { ...START, mean: 36 }, labels: ["None", "4 points"] },
     explanation: [
@@ -439,7 +449,11 @@ const CHALLENGES = [
   },
 ];
 
-const inWords = (state) => `${fixed(0)(state.people)} people with an average of ${fixed(0)(state.mean)} points in group X, and a typical distance of ${fixed(0)(state.spread)} ${state.spread === 1 ? "point" : "points"} from the sums`;
+const inWords = (state) => changes(state, {
+  people: (value) => `${fixed(0)(value)} people in group X`,
+  mean: (value) => `an observed average of ${fixed(0)(value)} points`,
+  spread: (value) => `a typical distance of ${fixed(0)(value)} ${value === 1 ? "point" : "points"} from the sums`,
+});
 
 const ROWS = [
   ["estimate", "Group X", "Estimate of model 2, points", fixed(1)],
@@ -449,7 +463,7 @@ const ROWS = [
   ["gap", "Gap", "Group X minus the group with none, points", fixed(1)],
   ["vpc", "VPC", "Share of all variation between the groups", fixed(1, "%")],
 ];
-const LIVE = ["estimate", "extra", "pcv"];
+const LIVE = ["estimate", "extra", "pcv", "gap"];
 
 function buildControls() {
   fields("numbers", [
@@ -462,7 +476,7 @@ function buildControls() {
 
 function drawFigure(view) {
   const state = view.now;
-  const hidden = secret("estimate");
+  const before = view.other;
   const values = toyModel.compute(state);
   const { groups, places } = toyModel;
 
@@ -471,29 +485,36 @@ function drawFigure(view) {
   plot.line([[0, 28], [8, 28]], "average");
   groups.forEach((group, i) => {
     const sum = toyModel.sum(group);
-    if (group !== "X" && !hidden) plot.dot(i + 0.5, sum + places[i] * state.spread, "guess", 5);
+    if (group !== "X" && before && before.spread !== state.spread && places[i] !== 0) plot.dot(i + 0.5, sum + places[i] * before.spread, "guess before", 5);
+    if (group !== "X") plot.dot(i + 0.5, sum + places[i] * state.spread, "guess", 5);
     plot.line([[i + 0.15, sum], [i + 0.85, sum]], "sum");
   });
-  if (!hidden) {
-    plot.line([[7.5, state.mean], [7.5, values.estimate]], "pull");
-    plot.dot(7.5, values.estimate, "guess x", 6);
+  if (before) {
+    const earlier = toyModel.compute(before).estimate;
+    if (before.mean !== state.mean) plot.dot(7.5, before.mean, "seen before", 6);
+    if (Math.abs(earlier - values.estimate) > 0.05) plot.dot(7.5, earlier, "guess x before", 6);
   }
+  plot.line([[7.5, state.mean], [7.5, values.estimate]], "pull");
+  plot.dot(7.5, values.estimate, "guess x", 6);
   plot.dot(7.5, state.mean, "seen", 6);
   plot.grip(7.5, state.mean, (x, y) => change({ mean: Math.round(Math.min(70, Math.max(10, y))) }));
-  plot.show(`Group X has the sum 36 and was observed at ${state.mean}.${hidden ? "" : ` The model puts it at ${fixed(1)(values.estimate)}.`} The average of all groups is 28.`);
+  plot.show(`Group X has the sum 36 and was observed at ${state.mean}. The model puts it at ${fixed(1)(values.estimate)}. The average of all groups is 28.`);
 
   // Variances between the groups in both models
   const second = state.spread ** 2;
   const first = toyModel.sums() + second;
   const bars = chart("variances", { height: 340, x: [0, 2], y: [0, 180], xTicks: [0.5, 1.5], yTicks: [0, 60, 120, 180], xText: (v) => (v < 1 ? "Model 1" : "Model 2"), yText: fixed(0), yTitle: "Variance, points squared" });
   const box = (a, b, value, kind) => bars.add("rect", { x: bars.x(a), y: bars.y(value), width: bars.x(b) - bars.x(a), height: Math.max(1.5, bars.y(0) - bars.y(value)), class: kind });
+  const drawn = before ? before.spread ** 2 : 0;
   box(0.2, 0.8, first, "first");
-  bars.text(0.5, first, fixed(1)(first), { dy: -8, anchor: "middle" });
-  if (!secret("pcv")) {
-    box(1.2, 1.8, second, "second");
-    bars.text(1.5, second, fixed(1)(second), { dy: -8, anchor: "middle" });
+  bars.text(0.5, before ? Math.max(first, toyModel.sums() + drawn) : first, fixed(1)(first), { dy: -8, anchor: "middle" });
+  box(1.2, 1.8, second, "second");
+  bars.text(1.5, Math.max(second, drawn), fixed(1)(second), { dy: -8, anchor: "middle" });
+  if (before && before.spread !== state.spread) {
+    box(0.2, 0.8, toyModel.sums() + drawn, "box before");
+    box(1.2, 1.8, drawn, "box before");
   }
-  bars.show(`Variance between the groups: ${fixed(1)(first)} in the first model${secret("pcv") ? "" : `, ${fixed(1)(second)} in the second`}.`);
+  bars.show(`Variance between the groups: ${fixed(1)(first)} in the first model, ${fixed(1)(second)} in the second.`);
   showFields(state);
 }
 </script>
