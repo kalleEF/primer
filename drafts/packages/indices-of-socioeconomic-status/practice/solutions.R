@@ -20,20 +20,35 @@ change <- replicate(200, {
 quantile(change, c(0.025, 0.975))
 
 ## ---- no-income ----
-# Per cent of smokers among people without (TRUE) and with (FALSE) an empty income
-by_answer <- people[, .(people = .N, smokes = 100 * weighted.mean(smokes, weight)),
-  keyby = .(no_income = is.na(income))]
-by_answer
-
 # Education in standard deviations of everybody
 people[, edu_all_z := standardise(edu_points, weight)]
 
-# Points of smoking per standard deviation, among everybody and among people with an index
-slope_all <- 100 * coef(lm(smokes ~ edu_all_z + sex + age, data = people,
-  weights = weight))[["edu_all_z"]]
-slope_index <- 100 * coef(lm(smokes ~ edu_all_z + sex + age, data = people[!is.na(index)],
-  weights = weight))[["edu_all_z"]]
-c(everybody = slope_all, with_index = slope_index)
+# Four numbers for any table of people: smokers without and with an income (per cent), and the
+# gradient along education among everybody and among people with an index
+four_numbers <- function(d) {
+  # Points of smoking per standard deviation, with sex and age in the model
+  gradient <- function(rows) {
+    100 * coef(lm(smokes ~ edu_all_z + sex + age, data = rows, weights = weight))[["edu_all_z"]]
+  }
+
+  # Two shares in per cent, and two gradients
+  c(without = d[is.na(income), 100 * weighted.mean(smokes, weight)],
+    with = d[!is.na(income), 100 * weighted.mean(smokes, weight)],
+    everybody = gradient(d), with_index = gradient(d[!is.na(index)]))
+}
+numbers <- four_numbers(people)
+numbers
+
+# Limits from 200 new samples of households: smokers without minus with an income, and the
+# gradient of people with an index minus the one of everybody
+all_households <- unique(people$household)
+setkey(people, household)
+set.seed(3)
+draws <- replicate(200,
+  four_numbers(people[.(sample(all_households, replace = TRUE)), allow.cartesian = TRUE]))
+limits_smokers <- quantile(draws["without", ] - draws["with", ], c(0.025, 0.975))
+limits_gradient <- quantile(draws["with_index", ] - draws["everybody", ], c(0.025, 0.975))
+rbind(smokers = limits_smokers, gradient = limits_gradient)
 
 ## ---- fill-in ----
 # Everybody with a job. An empty income part gets the average of the other two parts.

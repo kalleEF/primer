@@ -17,19 +17,19 @@
           "label": "Smoking along the new index",
           "value": "smokes_2",
           "needs": "a number `smokes_2` in percentage points",
-          "expected": -9.2113971,
+          "expected": -9.217031,
           "tolerance": 0.01,
           "slips": [
             {
-              "value": -8.7235188,
+              "value": -8.7309208,
               "feedback": "This is the gradient of the usual index. Education has to count twice."
             },
             {
-              "value": -8.0755224,
+              "value": -8.0858245,
               "feedback": "Here, income counts twice. The question asks for education."
             },
             {
-              "value": -1.3906397,
+              "value": -1.3912318,
               "feedback": "This is the gradient per point. Use the standardised index."
             }
           ]
@@ -38,19 +38,19 @@
           "label": "Dissatisfaction with health along the new index",
           "value": "health_2",
           "needs": "a number `health_2` in percentage points",
-          "expected": -4.18644,
+          "expected": -4.1926803,
           "tolerance": 0.01,
           "slips": [
             {
-              "value": -4.480258,
+              "value": -4.4885297,
               "feedback": "This is the gradient of the usual index. Education has to count twice."
             },
             {
-              "value": -9.2113971,
+              "value": -9.217031,
               "feedback": "This is the gradient for smoking. Change the outcome."
             },
             {
-              "value": -5.002965,
+              "value": -5.0143838,
               "feedback": "Here, income counts twice. The question asks for education."
             }
           ]
@@ -68,20 +68,20 @@
       "goal": "G4",
       "hints": [
         "Which function gives a share with weights, and which rows have an index?",
-        "The first blank is 100 times a weighted mean. The second one keeps the rows of people whose index is not empty.",
-        "Write weighted.mean() with the outcome and the weights. For the rows, use is.na() with an exclamation mark in front."
+        "The first two blanks are the same: 100 times a weighted mean of smokes. The third one keeps the rows of people whose index is not empty.",
+        "Inside d[rows, ...], write weighted.mean() with the outcome and the weights. For the last blank, use d with is.na() and an exclamation mark in front."
       ],
       "checks": [
         {
           "label": "Smokers among people without an income",
-          "value": "by_answer[no_income == TRUE, smokes]",
-          "needs": "a table `by_answer` with the columns `no_income` and `smokes`",
+          "value": "numbers[[\"without\"]]",
+          "needs": "a vector `numbers` with the entry `without` in per cent",
           "expected": 24.4296774,
           "tolerance": 0.02,
           "slips": [
             {
               "value": 28.7907467,
-              "feedback": "These are the people with an income. Look at the row TRUE."
+              "feedback": "These are the people with an income. The entry `without` needs the empty ones."
             },
             {
               "value": 24.8081841,
@@ -95,27 +95,57 @@
         },
         {
           "label": "Gradient along education, people with an index",
-          "value": "slope_index",
-          "needs": "a number `slope_index` in percentage points",
-          "expected": -9.541698,
+          "value": "numbers[[\"with_index\"]]",
+          "needs": "a vector `numbers` with the entry `with_index` in percentage points",
+          "expected": -9.5417959,
           "tolerance": 0.01,
           "slips": [
             {
-              "value": -9.0803872,
+              "value": -9.0804538,
               "feedback": "This is the gradient among everybody. Keep only people with an index."
             },
             {
-              "value": -9.4963987,
+              "value": -9.4964909,
               "feedback": "This uses edu_z, whose unit belongs to another group of people. Keep edu_all_z."
             },
             {
-              "value": -9.2248666,
+              "value": -9.2249286,
               "feedback": "These are the people with an income. Some of them have no job and therefore no index."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit, smokers without minus with an income",
+          "value": "limits_smokers[[1]]",
+          "needs": "two numbers in `limits_smokers`, the lower one first",
+          "expected": -8.15,
+          "tolerance": 1.1,
+          "slips": [
+            {
+              "value": 0.57,
+              "feedback": "People with an income minus those without. Turn the difference round."
+            },
+            {
+              "value": -0.0815,
+              "feedback": "These are shares. Multiply them by 100."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit, smokers without minus with an income",
+          "value": "limits_smokers[[2]]",
+          "needs": "two numbers in `limits_smokers`, the lower one first",
+          "expected": -0.57,
+          "tolerance": 1.1,
+          "slips": [
+            {
+              "value": 8.15,
+              "feedback": "People with an income minus those without. Turn the difference round."
             }
           ]
         }
       ],
-      "explanation": "People without an income smoke less often, 24 against 29 per cent. The difference of 4.4 points has an interval from about 1 to 8. A part of it goes along with education: 38 per cent of them have a tertiary degree, against 31 per cent of the others. Among everybody, smoking is 9.1 points less frequent per standard deviation of education, among people with an index 9.5 points. So leaving people out makes the gradient look a little steeper here, by about 0 to 0.9 points. In another survey, it can go the other way. A report should show this comparison in one line.",
+      "explanation": "People without an income smoke less often, 24 against 29 per cent. The interval of this difference runs from about −8 to −0.5 points. A part of it goes along with education: 38 per cent of them have a tertiary degree, against 31 per cent of the others. Among everybody, smoking is 9.1 points less frequent per standard deviation of education, among people with an index 9.5 points. So leaving people out makes the gradient look a little steeper here, by 0.1 to 0.9 points. In another survey, it can go the other way. A report should show this comparison in one line.",
       "claims": [
         "C15"
       ]
@@ -134,19 +164,19 @@
           "label": "Gradient of the filled index",
           "value": "filled",
           "needs": "a number `filled` in percentage points",
-          "expected": -8.5372324,
+          "expected": -8.5441015,
           "tolerance": 0.01,
           "slips": [
             {
-              "value": -8.7235188,
+              "value": -8.7309208,
               "feedback": "This is the gradient of the complete cases. The filled people have to be part of it."
             },
             {
-              "value": -8.02811,
+              "value": -8.0353233,
               "feedback": "The empty incomes were treated as 0 points. Fill them with the average of the other two parts."
             },
             {
-              "value": -8.5659085,
+              "value": -8.5727346,
               "feedback": "This fills the gaps with the average income points of all people. The task asks for the average of the other two parts of the same person."
             }
           ]
@@ -155,7 +185,7 @@
           "label": "Lower limit, filled minus complete",
           "value": "limits[[1]]",
           "needs": "two numbers in `limits`, the lower one first",
-          "expected": -0.165,
+          "expected": -0.163,
           "tolerance": 0.15,
           "slips": [
             {
@@ -163,7 +193,7 @@
               "feedback": "This is a limit of the gradient itself. The question asks for the difference between the two gradients."
             },
             {
-              "value": -0.536,
+              "value": -0.537,
               "feedback": "Complete minus filled. Turn the difference round."
             }
           ]
@@ -172,7 +202,7 @@
           "label": "Upper limit, filled minus complete",
           "value": "limits[[2]]",
           "needs": "two numbers in `limits`, the lower one first",
-          "expected": 0.535,
+          "expected": 0.537,
           "tolerance": 0.15,
           "slips": [
             {
@@ -180,13 +210,13 @@
               "feedback": "This is a limit of the gradient itself. The question asks for the difference between the two gradients."
             },
             {
-              "value": 0.165,
+              "value": 0.163,
               "feedback": "Complete minus filled. Turn the difference round."
             }
           ]
         }
       ],
-      "explanation": "With the filled index, smoking is 8.5 points less frequent per standard deviation, among the complete cases 8.7 points. The difference of 0.2 points has an interval from about −0.2 to 0.5, so the choice hardly changes the result here. For a methods section: \"For 1,126 people without a stated income, we used the average of their points for education and occupation. The gradient was −8.5 points per standard deviation, against −8.7 among people with complete data.\" The filling pretends that income fits the other two parts in each person. For a paper, an estimate with a random error is the better way, and multiple imputation the usual one.",
+      "explanation": "With the filled index, smoking is 8.5 points less frequent per standard deviation, among the complete cases 8.7 points. The difference of 0.2 points has an interval from about −0.1 to 0.5, so the choice hardly changes the result here. For a methods section: \"For 1,126 people without a stated income, we used the average of their points for education and occupation. The gradient was −8.5 points per standard deviation, against −8.7 among people with complete data.\" The filling pretends that income fits the other two parts in each person. For a paper, an estimate with a random error is the better way, and multiple imputation the usual one.",
       "claims": [
         "C15"
       ]

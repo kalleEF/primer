@@ -150,7 +150,11 @@ const CHALLENGES = [
   },
 ];
 
-const inWords = (state) => `${fixed(0)(state.edu)} points for each step less education, ${fixed(0)(state.inc)} for each step less income, and both parts together at ${fixed(0)(state.close)} per cent`;
+const inWords = (state) => changes(state, {
+  edu: (value) => `${fixed(0)(value)} points for each step less education`,
+  inc: (value) => `${fixed(0)(value)} points for each step less income`,
+  close: (value) => `both parts ${fixed(0)(value)}% together`,
+});
 
 const ROWS = [
   ["alongIndex", "Along the index", "Points per standard deviation", fixed(1)],

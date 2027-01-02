@@ -1,0 +1,17 @@
+# Values of the typical slips in the tasks of the primer on indices (run after data.R)
+library(data.table); options(digits = 8)
+people <- fread("/home/claude/work/v16/draft/indices-of-socioeconomic-status/practice/data/people.csv")
+lev <- people[!is.na(income), .(income = weighted.mean(income, weight)), keyby = education]; lev[, points := 1 + 6 * (income - min(income)) / (max(income) - min(income))]; people[lev, edu_points := i.points, on = "education"]
+people[, job_points := 1 + 6 * (isei - 11) / 78]; line <- people[!is.na(income), .(w = sum(weight)), keyby = income]; line[, place := (cumsum(w) - w / 2) / sum(w)]; line[, points := 1 + (ceiling(13 * place) - 1) / 2]; people[line, income_points := i.points, on = "income"]
+people[, index := edu_points + job_points + income_points]; z <- function(x, w) { d <- x - weighted.mean(x, w, na.rm = TRUE); d / sqrt(weighted.mean(d^2, w, na.rm = TRUE)) }
+k <- people[!is.na(index)]; g <- function(d, y, x, w = TRUE) { d <- copy(d); d[, s := z(x, weight)]; 100 * coef(if (w) lm(reformulate(c("s", "sex", "age"), y), d, weights = weight) else lm(reformulate(c("s", "sex", "age"), y), d))[["s"]] }
+cat("weights, smoking: right", g(k, "smokes", 2 * k$edu_points + k$job_points + k$income_points), " usual index", g(k, "smokes", k$index), " income twice", g(k, "smokes", k$edu_points + k$job_points + 2 * k$income_points), " per point", 100 * coef(lm(smokes ~ I(2 * edu_points + job_points + income_points) + sex + age, k, weights = weight))[[2]], "\n")
+cat("weights, health: right", g(k, "dissatisfied", 2 * k$edu_points + k$job_points + k$income_points), " usual index", g(k, "dissatisfied", k$index), " income twice", g(k, "dissatisfied", k$edu_points + k$job_points + 2 * k$income_points), "\n")
+print(people[, .(people = .N, smokes = 100 * weighted.mean(smokes, weight), unweighted = 100 * mean(smokes), tertiary = 100 * weighted.mean(education == "tertiary", weight)), keyby = .(no_income = is.na(income))])
+people[, e := z(edu_points, weight)]; h <- function(d, x = "e") 100 * coef(lm(reformulate(c(x, "sex", "age"), "smokes"), d, weights = weight))[[x]]
+k[, e := people[!is.na(index), e]]; k[, e2 := z(edu_points, weight)]; cat("gradient: everybody", h(people), " with index", h(people[!is.na(index)]), " edu_z", h(k, "e2"), " with income", h(people[!is.na(income)]), " without income", h(people[is.na(income)]), "\n")
+wj <- people[!is.na(job_points)]; f <- function(x) g(wj, "smokes", x); cat("fill-in: right", f(wj[, edu_points + job_points + fifelse(is.na(income_points), (edu_points + job_points) / 2, income_points)]), " complete", g(k, "smokes", k$index), " zero", f(wj[, edu_points + job_points + fifelse(is.na(income_points), 0, income_points)]), " mean of all", f(wj[, edu_points + job_points + fifelse(is.na(income_points), weighted.mean(income_points, weight, na.rm = TRUE), income_points)]), "\n")
+# all three parts in one model
+for (y in c("smokes", "dissatisfied")) { d <- copy(k); for (v in c("edu_points", "job_points", "income_points")) d[, (v) := z(get(v), weight)]; print(round(100 * coef(lm(reformulate(c("edu_points", "job_points", "income_points", "sex", "age"), y), d, weights = weight))[2:4], 2)) }
+# the same gradient along ISEI with everybody who has a job, as in the primer on status and prestige
+cat("dissatisfied along ISEI: everybody with a job", g(wj, "dissatisfied", wj$isei), " with an index", g(k, "dissatisfied", k$isei), "\n")

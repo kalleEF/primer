@@ -14,6 +14,13 @@
 - **A school report.** An average mark of 2.5 can come from even marks or from a 1 in music and a 4 in mathematics. Parents ask for the single marks.
 - **An exchange office.** The points are the exchange rate between education, work and money. Somebody has fixed the rate, and with another one, people change their place.
 
+Numbers of the explainer, for questions on them:
+
+- **11.9 points twice:** Anna 7.0 + 2.4 + 2.5, Ben 3.0 + 2.4 + 6.5.
+- **Mara:** 3.6 + 3.6 + 4.0 = 11.2, and 9.4 with the 1.8 points of her partner.
+- **40, 30 and 20 per cent in the town:** the 30 is the average of 100 people with little education and high income (40 per cent smoke) and 100 with much education and low income (20 per cent).
+- **From 20 to 17 points:** 120 of 600 people with much education smoke. Without the 100 people who give no income (5 of them smoke), 115 of 500 smoke, or 23 per cent, against 40 per cent of those with little education.
+
 ## Toy example
 
 The state holds three values. `edu` tells how many points more frequent the outcome is with each step less education, among people with the same income, and `inc` the same for income. `close` tells how closely both parts go together, in per cent.
@@ -42,14 +49,14 @@ If a learner asks for a better design, name three things: more people with littl
 
 ## R practice
 
-- **Points for education:** 1, 2.24, 3.79 and 7.00, from average incomes of 1,247, 1,537, 1,900 and 2,652 złoty.
+- **Points for education:** 1, 2.24, 3.79 and 7.00, from average incomes of 1,247, 1,537, 1,900 and 2,653 zloty.
 - **Who has an index:** 12,623 of 14,331 people (88 per cent). 582 have no job code, 1,173 no income, 47 lack both.
-- **Groups:** smokers 42.0, 29.3 and 15.3 per cent, dissatisfied with health 30.1, 19.3 and 12.8.
-- **Same score (10 to 12 points):** even profiles 26.1 and 14.9 per cent, more education 15.0 and 24.5, more income 32.3 and 15.5. The second group has 201 people. Men are 49, 34 and 65 per cent. At the same age and sex, the differences from the even profile are −9.2 and +4.2 points for smoking, +10.9 and −0.8 for health.
-- **Gradients:** smoking −8.72 (index), −9.50 (education), −6.91, −5.24. Health −4.48, −3.10, −2.43, −5.44 (income). With all three parts in one model, education keeps −8.3 for smoking and the other two have −0.7 and −1.4. For health, income keeps −5.3, and the other two have −1.1 and +0.7.
-- **weights:** −9.21 and −4.19. Education twice brings the index closer to education. The change for smoking is −0.5 points (about −0.6 to −0.3).
-- **no-income:** 24.4 per cent of people without an income smoke, against 28.8. Along education, −9.08 for everybody and −9.54 with an index.
-- **fill-in:** −8.54, limits about −0.2 and 0.5. Zero points in place of the average give −8.03, because an empty income is then treated like the lowest one.
+- **Groups:** smokers 42.2, 29.2 and 15.3 per cent, dissatisfied with health 30.1, 19.3 and 12.8.
+- **Same score (10 to 12 points):** even profiles 25.9 and 14.8 per cent, more education 15.0 and 24.7, more income 32.5 and 15.6. The second group has 201 people. Men are 49, 34 and 66 per cent. At the same age and sex, the differences from the even profile are −9.1 and +4.5 points for smoking, +11.0 and −0.8 for health. More income minus more education: 13.6 points (5.9 to 20.5) for smoking and −11.8 (−20.8 to −3.3) for health.
+- **Gradients:** smoking −8.73 (index), −9.50 (education), −6.91, −5.26. Health −4.49, −3.10, −2.43, −5.45 (income). In the primer on status and prestige, the same survey gives −2.22 for health along ISEI. The difference comes from the people without an income, who are missing here. With all three parts in one model, education keeps −8.3 for smoking and the other two have −0.7 and −1.4. For health, income keeps −5.3, and the other two have −1.1 and +0.7.
+- **weights:** −9.22 and −4.19. Education twice brings the index closer to education. The change for smoking is −0.5 points (about −0.6 to −0.3).
+- **no-income:** 24.4 per cent of people without an income smoke, against 28.8, a difference of −4.4 points (about −8 to −0.5). Along education, −9.08 for everybody and −9.54 with an index, a difference of −0.5 (about −0.9 to −0.1).
+- **fill-in:** −8.54, limits of the difference about −0.1 and 0.5. Zero points in place of the average give −8.04, because an empty income is then treated like the lowest one.
 - **Own data:** the most common stop is a level of education without points in `my_points`.
 
 ## Limits

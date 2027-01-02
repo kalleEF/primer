@@ -25,7 +25,7 @@ A high score means a high position. Low status is the lowest fifth of the people
 ```r
 # dt: rows of people. edu, job, inc: points from 1 (low) to 7, outcome (0/1),
 # sex, age, weight, cluster (household)
-library(data.table)
+library(data.table); stopifnot(!anyNA(dt[, !c("edu", "job", "inc")]))
 dt[, index := edu + job + inc]
 # People without an index: how many, and is their outcome another one?
 dt[, .(people = .N, outcome = weighted.mean(outcome, weight)),
