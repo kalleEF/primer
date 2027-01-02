@@ -190,7 +190,7 @@ globalThis.toyModel = {
   // healthy: per cent of the people in good health who have left work, equal in all classes.
   // count: 1 = everybody by the last job, 0 = only people at work.
   // code: 0 = job and position are known, 1 = the job code alone, so that the self-employed count as workers.
-  defaults: { illA: 10, illB: 15, illC: 25, leftA: 30, leftC: 60, healthy: 10, count: 1, code: 0 },
+  defaults: { illA: 12, illB: 18, illC: 30, leftA: 25, leftC: 60, healthy: 10, count: 1, code: 0 },
   people: { A: 300, B: 200, C: 500 },
 
   compute({ illA, illB, illC, leftA, leftC, healthy, count, code }) {
@@ -356,28 +356,27 @@ function showFields(state) {
 const INTRODUCTION = {
   title: "The figure",
   text: [
-    "The first picture shows a town with 1,000 adults. Each column is a group of people by their last job, and its width shows how many they are: 300 managers and professionals, 200 craftspeople with a business of their own, and 500 employed workers. The height shows the share in poor and in good health, and who still has work. The numbers are invented.",
-    "The second picture shows what a survey reports from the town. The bars are the shares in poor health among the people whom it counts. The dashed frames show the shares among everybody, with job and position known. Choose whom the survey counts and what it knows, and change the shares with the fields or by dragging the dots in the first picture: one for the share in poor health, the grey one for those who still have work.",
+    "The figure \"The town\" shows 1,000 adults with invented numbers. Each column is a group of people by their last job, and its width shows how many they are: 300 managers and professionals, 200 craftspeople with a business of their own, and 500 employed workers. The height shows who is in poor or in good health, and who still has work.",
+    "The figure \"What the survey reports\" shows the shares in poor health among the people whom a survey counts. The dashed frames stand for everybody, with job and position known. Choose whom the survey counts and what it knows, and change the town with the fields. You can also drag: the dot on the right of a column moves the share in poor health, the dot on its left the share of them who still have work.",
   ],
 };
 
-const START = { illA: 10, illB: 15, illC: 25, leftA: 30, leftC: 60, healthy: 10, count: 1, code: 0 };
+const START = { illA: 12, illB: 18, illC: 30, leftA: 25, leftC: 60, healthy: 10, count: 1, code: 0 };
 const PENSION = { ...START, count: 0, leftC: 40 };
 
 const EXPERIMENTS = [
   {
     title: "Only people at work",
-    text: "Counted by the last job, 10 per cent of the managers and 25 per cent of the workers are in poor health, a gap of 15 points. Of the managers in poor health, 30 per cent have left work, of the workers in poor health 60 per cent. Now a survey counts only people who have work.",
+    text: "Counted by the last job, 12 per cent of the managers and 30 per cent of the workers are in poor health, a gap of 18 points. Of the managers in poor health, 25 per cent have left work, of the workers in poor health 60 per cent. Now a survey counts only people who have work.",
     question: "Which gap between workers and managers does it report?",
-    options: ["About 15 points, because the classes are the same", "About 5 points", "About 20 points, because work is harder on workers"],
+    options: ["About 18 points, because the classes are the same", "About 6 points", "About 24 points, because work is harder on workers"],
     correct: 1,
     button: "Count people at work",
-    hide: ["gap"],
     before: { now: { ...START }, labels: ["Everybody"] },
     after: { now: { ...START, count: 0 }, other: { ...START }, labels: ["At work", "Everybody"] },
     explanation: [
-      "The survey reports 8.0 and 12.9 per cent, a gap of 4.9 points. Two thirds of the inequality are gone, although nobody's health has changed.",
-      "Both classes lose people in poor health. The class of workers loses twice the share. The people who would have shown the inequality are the ones who are not asked.",
+      "The survey reports 10.2 and 16.0 per cent, a gap of 5.8 points. Two thirds of the inequality are gone, although nobody's health has changed.",
+      "Both classes lose people in poor health, and the class of workers loses more than twice the share. The people who would have shown the inequality are the ones who are not asked.",
     ],
   },
   {
@@ -387,26 +386,24 @@ const EXPERIMENTS = [
     options: ["It stays, because health has stayed the same", "It becomes about half as large", "It disappears, and the workers even look a little healthier"],
     correct: 2,
     button: "Let ten years pass",
-    hide: ["gap"],
     before: { now: { ...PENSION }, labels: ["Before"] },
     after: { now: { ...PENSION, leftC: 80 }, other: { ...PENSION }, labels: ["After", "Before"] },
     explanation: [
-      "The gap falls from 10.2 to −1.1 points. A minister could celebrate this number. Among everybody, 25 per cent of the workers and 10 per cent of the managers are in poor health, as before.",
+      "The gap falls from 12.0 to −1.5 points. A minister could celebrate this number. Among everybody, 30 per cent of the workers and 12 per cent of the managers are in poor health, as before.",
       "A trend among people at work mixes two things: how healthy the people are, and who is still at work. Only the count by the last job separates them.",
     ],
   },
   {
     title: "One code, two classes",
-    text: "This survey counts everybody, but it asks for the job alone. So the 200 craftspeople with a business of their own get the class of the workers. 15 per cent of them are in poor health, against 25 per cent of the employed workers.",
+    text: "This survey counts everybody, but it asks for the job alone. So the 200 craftspeople with a business of their own get the class of the workers. 18 per cent of them are in poor health, against 30 per cent of the employed workers.",
     question: "What happens to the gap between the class of workers and the managers?",
-    options: ["It stays at 15 points, because nobody has changed the job", "It falls, because healthier people join the class", "It rises, because the class becomes larger"],
+    options: ["It stays at 18 points, because nobody has changed the job", "It falls, because healthier people join the class", "It rises, because the class becomes larger"],
     correct: 1,
     button: "Forget the position",
-    hide: ["gap"],
     before: { now: { ...START }, labels: ["Position known"] },
     after: { now: { ...START, code: 1 }, other: { ...START }, labels: ["Job alone", "Position known"] },
     explanation: [
-      "The class of workers now has 700 people, 125 + 30 = 155 of them in poor health. This is 22.1 per cent, and the gap falls from 15 to 12.1 points.",
+      "The class of workers now has 700 people, 150 + 36 = 186 of them in poor health. This is 26.6 per cent, and the gap falls from 18 to 14.6 points.",
       "The self-employed have disappeared from the report as a class of their own. How much a missing question changes depends on how many people it moves, and on how much they differ from their new class.",
     ],
   },
@@ -432,17 +429,17 @@ const CHALLENGES = [
     solved: (state, values) => state.count > 0.5 && state.code > 0.5 && values.gap >= values.real + 2,
     hint: "The gap grows if the people who are moved into the class of workers pull its share up.",
     comment: "A wrong class can hide an inequality or invent one. The direction depends on the health of the people who are moved.",
-    example: { ...START, code: 1, illB: 35 },
+    example: { ...START, code: 1, illB: 40 },
   },
 ];
 
 const inWords = (state) => `${state.count > 0.5 ? "everybody counted" : "only people at work counted"}${state.code > 0.5 ? " by the job alone" : ""}, ${fixed(0)(state.illA)}, ${fixed(0)(state.illB)} and ${fixed(0)(state.illC)} per cent in poor health, and ${fixed(0)(state.leftA)} and ${fixed(0)(state.leftC)} per cent of them without work`;
 
 const ROWS = [
-  ["rateA", "Managers", "Poor health in their class, per cent", fixed(1)],
-  ["rateB", "Self-employed", "Poor health in the class that counts them, per cent", fixed(1)],
-  ["rateC", "Workers", "Poor health in their class, per cent", fixed(1)],
-  ["gap", "Gap", "Workers minus managers, in percentage points", fixed(1)],
+  ["rateA", "Managers", "Poor health in their class", fixed(1, "%")],
+  ["rateB", "Self-employed", "Poor health in the class that counts them", fixed(1, "%")],
+  ["rateC", "Workers", "Poor health in their class", fixed(1, "%")],
+  ["gap", "Gap in points", "Workers minus managers", fixed(1)],
   ["missing", "Not counted", "Adults of the town who are missing in the survey", fixed(0)],
 ];
 const LIVE = ["rateA", "rateC", "gap", "missing"];
@@ -468,7 +465,6 @@ function buildControls() {
 function drawFigure(view) {
   const state = view.now;
   const values = toyModel.compute(state);
-  const hidden = secret("gap");
   const counted = state.count > 0.5;
   const joined = state.code > 0.5;
 
@@ -501,13 +497,11 @@ function drawFigure(view) {
   const report = chart("report", { height: 340, x: [0, 3], y: [0, highest], xTicks: [0.5, 1.5, 2.5], yTicks: Array.from({ length: highest / 10 + 1 }, (_, index) => index * 10), xText: (at) => ["Managers", joined ? "no class" : "Self-empl.", "Workers"][Math.floor(at)], yText: fixed(0), yTitle: "Poor health, %" });
   const bars = [[0, values.rateA, state.illA, true], [1, values.rateB, state.illB, !joined], [2, values.rateC, state.illC, true]];
   for (const [place, value, all, shown] of bars) {
-    if (shown && !hidden) {
-      report.bar(place + 0.2, place + 0.8, value, "rate", 0);
-      report.text(place + 0.5, Math.max(value, all), fixed(1)(value), { dy: -8 });
-    }
+    if (shown) report.bar(place + 0.2, place + 0.8, value, "rate", 0);
     report.bar(place + 0.14, place + 0.86, all, "all", 0);
+    if (shown) report.text(place + 0.5, value, fixed(1)(value), { dy: -8 });
   }
-  report.show(hidden ? "The report of the survey, hidden until you answer." : `The survey reports ${fixed(1)(values.rateA)} per cent among managers and ${fixed(1)(values.rateC)} per cent among workers, a gap of ${fixed(1)(values.gap)} points.`);
+  report.show(`The survey reports ${fixed(1)(values.rateA)} per cent among managers and ${fixed(1)(values.rateC)} per cent among workers, a gap of ${fixed(1)(values.gap)} points.`);
   showFields(state);
 }
 </script>

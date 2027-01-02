@@ -9,8 +9,8 @@
       "goal": "G1",
       "hints": [
         "Which table holds one row for each code and position, and which two columns should be equal?",
-        "The lookup uses the same table as in the step \"From job to class\". For the share, compare class with class_2: true counts as 1 and false as 0.",
-        "The first blank is key_long. The second is a comparison with two equals signs."
+        "The lookup uses the same table as in the step \"From job to class\". For the share, compare the class from the full code with the one from the shorter code: true counts as 1 and false as 0.",
+        "The first blank is the long version of the key. The second is a comparison of two columns with two equals signs."
       ],
       "checks": [
         {
@@ -41,40 +41,71 @@
       "title": "Three classes and one gap",
       "goal": "G2",
       "hints": [
-        "Which classes belong to managers and professionals, and which to the working class?",
-        "fcase() takes pairs: a condition and the name behind it. The gap is one row of the table shares minus another.",
-        "Write class %in% 1:2 and a name for the first pair, and do the same for 3:6 and 7:9. Pick a single number with shares[joined == \"...\", dissatisfied]."
+        "Which classes belong to managers and professionals, and which to the workers?",
+        "fcase() takes pairs: a condition and the name behind it. The gap is a weighted mean among workers minus one among managers and professionals.",
+        "For the first pair, write class %in% 1:2 and a name. In the function, d[joined == \"...\", weighted.mean(dissatisfied, weight)] gives the share in one class."
       ],
       "checks": [
         {
-          "label": "Working class minus managers and professionals",
+          "label": "Workers minus managers and professionals",
           "value": "gap_three",
           "needs": "a number `gap_three` in percentage points",
-          "expected": 1.833554,
+          "expected": 1.652769,
           "tolerance": 0.01,
           "slips": [
             {
-              "value": -1.833554,
-              "feedback": "The sign is turned round: working class minus managers and professionals."
+              "value": -1.652769,
+              "feedback": "The sign is turned round: workers minus managers and professionals."
             },
             {
-              "value": 2.17597,
+              "value": 4.656071,
               "feedback": "This is the intermediate class. Take classes 7 to 9."
             },
             {
-              "value": 0.01833554,
+              "value": 0.01652769,
               "feedback": "This is a share. Give percentage points."
             },
             {
-              "value": 0.3424,
-              "feedback": "This compares the intermediate class with the working class."
+              "value": 3.003302,
+              "feedback": "This compares the intermediate class with the workers."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit of this gap",
+          "value": "limits_three[[1]]",
+          "needs": "two numbers in `limits_three`, the lower one first",
+          "expected": -0.37,
+          "tolerance": 0.7,
+          "slips": [
+            {
+              "value": -3.73,
+              "feedback": "Managers minus workers. The question asks for workers minus managers."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of this gap",
+          "value": "limits_three[[2]]",
+          "needs": "two numbers in `limits_three`, the lower one first",
+          "expected": 3.73,
+          "tolerance": 0.7,
+          "slips": [
+            {
+              "value": 0.37,
+              "feedback": "Managers minus workers. The question asks for workers minus managers."
+            },
+            {
+              "value": 0.0373,
+              "feedback": "These are shares. Give percentage points."
             }
           ]
         }
       ],
-      "explanation": "Among people at work, 6.6 per cent of the working class and 4.8 per cent of the managers and professionals are dissatisfied with their health, a gap of 1.8 points. The intermediate class is no step in between: with 7.0 per cent, it stands above the working class, because the farmers belong to it. This is a reason to show them on their own.",
+      "explanation": "Among people at work, 14.3 per cent of the workers and 12.6 per cent of the managers and professionals are dissatisfied with their health. The gap of 1.7 points has an interval from a little below 0 to almost 4, so a study of people at work can hardly show it. The intermediate class is no step in between. With 17.3 per cent, it stands above the workers. A part of this comes from the farmers: without them, it would be 15.5 per cent. This is a reason to show them on their own.",
       "claims": [
-        "C6"
+        "C6",
+        "C23"
       ]
     },
     {
@@ -83,23 +114,27 @@
       "goal": "G3",
       "hints": [
         "Which value of gaps() tells how much the gap grows? And which rows does it need for men and for women?",
-        "gaps(jobs[sex == \"male\"]) gives three numbers with names. Take the one called difference. For the interval, write a function that returns this number for men minus the one for women.",
-        "Use the function in replicate() with the same new samples of households as in the step on intervals, so that men and women of a household come together."
+        "gaps() also works with a part of the table, for example only the men. It gives three numbers with names, and you need the one called difference. For the interval, write a function that returns this number for men minus the one for women.",
+        "Use your function in replicate() with new_sample(), so that men and women of a household come from the same draw. quantile() gives the limits."
       ],
       "checks": [
         {
           "label": "Growth of the gap among men",
           "value": "men_grows",
           "needs": "a number `men_grows` in percentage points",
-          "expected": 4.648203,
+          "expected": 4.046154,
           "tolerance": 0.01,
           "slips": [
             {
-              "value": 6.697,
+              "value": 5.5561,
               "feedback": "This is the gap among all men. The question asks how much it grows."
             },
             {
-              "value": 2.40016,
+              "value": 1.51,
+              "feedback": "This is the gap among men at work. The question asks how much it grows."
+            },
+            {
+              "value": 1.757868,
               "feedback": "This is the number for women."
             }
           ]
@@ -108,15 +143,19 @@
           "label": "Growth of the gap among women",
           "value": "women_grows",
           "needs": "a number `women_grows` in percentage points",
-          "expected": 2.40016,
+          "expected": 1.757868,
           "tolerance": 0.01,
           "slips": [
             {
-              "value": 4.577,
+              "value": 5.7929,
               "feedback": "This is the gap among all women. The question asks how much it grows."
             },
             {
-              "value": 4.648203,
+              "value": 4.035,
+              "feedback": "This is the gap among women at work. The question asks how much it grows."
+            },
+            {
+              "value": 4.046154,
               "feedback": "This is the number for men."
             }
           ]
@@ -125,15 +164,15 @@
           "label": "Lower limit, men minus women",
           "value": "limits[[1]]",
           "needs": "two numbers in `limits`, the lower one first",
-          "expected": 0.51,
+          "expected": -0.38,
           "tolerance": 0.75,
           "slips": [
             {
-              "value": -3.98,
+              "value": -4.9,
               "feedback": "Women minus men. The question asks for men minus women."
             },
             {
-              "value": 3.48,
+              "value": 2.39,
               "feedback": "This is the interval for men alone. Take the difference between men and women."
             }
           ]
@@ -142,21 +181,17 @@
           "label": "Upper limit, men minus women",
           "value": "limits[[2]]",
           "needs": "two numbers in `limits`, the lower one first",
-          "expected": 3.98,
+          "expected": 4.9,
           "tolerance": 0.75,
           "slips": [
             {
-              "value": -0.51,
+              "value": 0.38,
               "feedback": "Women minus men. The question asks for men minus women."
-            },
-            {
-              "value": 5.95,
-              "feedback": "This is the interval for men alone. Take the difference between men and women."
             }
           ]
         }
       ],
-      "explanation": "If people without work are counted, the gap grows by 4.6 points among men and by 2.4 points among women. The difference of 2.2 points has an interval from about 0.5 to 4.0, so it is clearly above zero, but its size is uncertain. A report could say: \"Among people at work, the gap between workers and managers was about 2 points for men and for women. Counted by the last job, it was 6.7 points among men and 4.6 among women.\" Women are without work for more reasons than men, for example to care for children, and healthy people are among them. This may be one reason, and the file cannot test it.",
+      "explanation": "If people without work are counted, the gap grows by 4.0 points among men and by 1.8 points among women. The difference of 2.3 points has an interval from a little below 0 to almost 5. So men and women may differ here, and this survey cannot show it for certain. A report could say: \"Counted by the last job, the gap between workers and managers was 5.6 points among men and 5.8 among women at the same age. Among people at work, it was 1.5 and 4.0 points. The change was larger among men by 2.3 points (95 per cent interval −0.3 to 4.5).\" Your limits can differ a little with the seed.",
       "claims": [
         "C14"
       ]

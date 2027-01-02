@@ -4,29 +4,37 @@
 library(data.table)
 
 # The people and the key of the practice under the names that the lines expect
-dt <- fread("data/jobs.csv")[, .(job, leads, kind = fifelse(kind == "own business", "own", kind),
-  outcome = dissatisfied, weight)]
+dt <- fread("data/jobs.csv")[, .(job, leads, sex, age, weight, outcome = dissatisfied,
+  kind = fifelse(kind == "own business", "own", kind))]
 key <- fread("data/key.csv")
 
 ## ---- after ----
 # The result of the lines, without the intervals
-result <- both(dt)
+result <- gaps(dt)
 
-# Second calculation: coefficients of a regression on the three classes, in base R
+# Second calculation: one coefficient for each cell in a regression, in base R
 people <- as.data.frame(fread("data/jobs.csv"))
 codes <- as.data.frame(fread("data/key.csv"))
 simple <- codes$employee[match(people$job, codes$job)]
 simple[people$job > 610 & people$job < 614] <- 5
-people$group <- factor(findInterval(simple, c(1, 3, 7)))
-at_work <- lm(dissatisfied ~ group, people, weights = weight, subset = kind != "none")
-everybody <- lm(dissatisfied ~ group, people, weights = weight)
+people$worker <- ifelse(simple > 6, 1, ifelse(simple < 3, 0, NA))
+people$cell <- interaction(people$sex, findInterval(people$age, c(25, 35, 45, 55)))
 
-# The lines of the sheet against the second calculation, and one class with all information
+# Average of the eight coefficients with the shares of the cells among everybody
+size <- tapply(people$weight, people$cell, sum)
+second <- function(rows) {
+  model <- lm(dissatisfied ~ 0 + cell + cell:worker, people[rows, ], weights = weight)
+  100 * sum(coef(model)[9:16] * size) / sum(size)
+}
+at_work <- second(people$kind != "none")
+everybody <- second(rep(TRUE, nrow(people)))
+
+# The lines of the sheet against the second calculation, and two classes read from the key
 results <- data.table(
-  quantity = c("at work, intermediate", "at work, working", "all, intermediate", "all, working",
-    "class of an employed carpenter", "class of a carpenter with 12 employees"),
+  quantity = c("at work", "everybody", "difference", "class of an employed carpenter",
+    "class of a carpenter with 12 employees"),
   value = c(result, dt[job == 711 & position == "employee", class[1]],
     key[job == 711, large_firm]),
-  expected = c(coef(at_work)[2:3], coef(everybody)[2:3], 8, 1)
+  expected = c(at_work, everybody, everybody - at_work, 8, 1)
 )
 results

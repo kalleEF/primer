@@ -25,6 +25,6 @@ d[, leads := fcase(!works, NA_real_, hd5 %in% 4:5, 0, hd5 == 3, hp120, hp119 == 
 cat("entrepreneurs with staff, number unknown", d[hd5 == 3 & works, sum(is.na(leads))], "of", d[hd5 == 3 & works, .N], " with 0:", d[hd5 == 3 & works, sum(leads == 0, na.rm = TRUE)], "\n"); d[hd5 == 3 & works & (is.na(leads) | leads == 0), leads := 1]
 cat("employees: unknown whether they lead", d[kind == "employee", sum(is.na(leads) & is.na(hp119))], " leads, number unknown", d[kind == "employee", sum(is.na(leads) & hp119 == 1, na.rm = TRUE)], " leads 0:", d[kind == "employee" & hp119 == 1, sum(leads == 0, na.rm = TRUE)], "\n")
 d <- d[!(kind == "employee" & is.na(leads))]
-d[, dissatisfied := as.integer(sat %in% 5:6)]
+d[, dissatisfied := as.integer(sat %in% 4:6)]
 out <- d[, .(household = .GRP, sex = fifelse(sex == 1, "male", "female"), age, kind, job = as.integer(job), leads = as.integer(leads), dissatisfied, weight = round(weight, 3)), by = numer_gd][, numer_gd := NULL]
 print(out); print(out[, .N, keyby = kind]); fwrite(out, paste0(D, "jobs.csv")); used <- key[job %in% out$job]; fwrite(key, paste0(D, "key.csv")); print(dim(used)); print(file.size(paste0(D, c("jobs.csv", "key.csv"))))

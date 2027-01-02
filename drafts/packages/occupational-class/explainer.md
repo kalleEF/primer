@@ -30,7 +30,7 @@ In the course on social position, a class stands beside [education](primer:measu
 Skip this section if you can explain the difference between a service relationship and a labour contract.
 :::
 
-A class describes on which terms somebody earns a living. [The first step separates four positions: employers, self-employed people without staff, employees, and people who are shut out of the labour market.]{C3} Most people are employees, so this group has to be divided further. The classification looks at the relation to the employer:
+Anna, Ben and Carla share a job and stand in three classes. So a class has to describe something other than the job. It describes the terms on which somebody earns a living. [The first step separates four positions: employers, self-employed people without staff, employees, and people who are shut out of the labour market.]{C3} Most people are employees, so this group has to be divided further. The classification looks at the relation to the employer:
 
 - **Service relationship.** [Employees offer a service, and the employer pays a salary and adds advantages for later: rises, security and the chance of a career. This fits work that is hard to monitor and that needs knowledge of the firm, such as the work of managers and professionals.]{C4}
 - **Labour contract.** [Employees sell portions of their work, and are paid for what they have made or for the hours. The contract is easily ended and promises nothing for later.]{C4}
@@ -52,7 +52,7 @@ The European Socio-economic Classification (ESeC) turns this idea into [nine cla
 | 8 | skilled workers | working class |
 | 9 | semi-skilled and unskilled workers | working class |
 
-"Salariat" is the technical word for the classes with a service relationship. This primer says "managers and professionals".
+"Salariat" is the technical word for the classes with a service relationship. This primer says "managers and professionals". The working class is called "workers", and this includes people in sales and services.
 
 :::check
 Name one advantage of the service relationship that a survey on this month's pay would miss. Why could it be important for health?
@@ -63,7 +63,7 @@ Security, regular rises or the chance of a career. Two people can earn the same 
 ## From a job to a class {#pieces}
 
 :::skip
-Skip this section if you can name four pieces of information for a class and say which of them can be left out most easily.
+Skip this section if you can look up the class of a cleaner with a business of her own in a key, and say which piece of information can be left out most easily.
 :::
 
 How does a person get into one of these classes? [ESeC needs four pieces of information: the occupation, the employment status, the number of employees in the firm, and whether somebody supervises others.]{C7}
@@ -85,7 +85,7 @@ A key then gives the class for each code and position. [These are six of its 179
 
 The figure follows the row of the carpenters. Each arrow is a position, and each position leads to another class. The colour shows the version with three classes: dark for the working class, medium for the intermediate classes, light for managers and professionals. Doctors are the other extreme. They stand in class 1 in every position.
 
-Many surveys do not ask for all four pieces. How much does this change? [The makers of ESeC compared shorter versions with the complete one. Without the size of the firm, 99 per cent of the people kept their class, and without the question on supervision 88 per cent. With the occupation alone, it was 80 per cent.]{C10} [Statistical offices in Europe later built another scheme for the statistics of the Union, the European Socio-economic Groups (ESeG). It leaves out supervision and the size of the firm on purpose, because supervision had been hard to measure.]{C11}
+Surveys do not always ask for all four pieces. How much does this change? [The makers of ESeC compared shorter versions with the complete one. Without the size of the firm, 99 per cent of the people kept their class, and without the question on supervision 88 per cent. With the occupation alone, it was 80 per cent.]{C10} [Statistical offices in Europe later built another scheme for the statistics of the Union, the European Socio-economic Groups (ESeG). It leaves out supervision and the size of the firm on purpose, because supervision had been hard to measure.]{C11}
 
 Classifications of occupations have versions, and a key fits only one of them. [ISCO-88 was followed by ISCO-08, which is being revised at present. The new version is to be discussed in 2028 and ready for the censuses around 2030.]{C12} So a report names the version of the code, the scheme and the source of the key.
 
@@ -98,7 +98,7 @@ With the full key, she gets class 6 and he gets class 4. From the code alone, th
 ## Whose job counts? {#who}
 
 :::skip
-Skip this section if you can say why a gap between classes becomes smaller if a study only counts people at work.
+Skip this section if you can calculate the share in poor health among people at work from the numbers of those who have left. You should also know what age has to do with it.
 :::
 
 So far, everybody had a job. Many adults have none: they are retired, unemployed, at home with children, or too ill to work. A study that asks for the current job leaves them out. What this does to a comparison shows an example with invented numbers. It takes 100 managers and professionals and 100 workers, and counts everybody by the last job:
@@ -114,6 +114,8 @@ So far, everybody had a job. Many adults have none: they are retired, unemployed
 Among all people, the gap is 15 percentage points. Among those at work, it is not even 4 (11.8 − 8.2 = 3.6). Most of the ill workers have left their jobs, and with them they have left the statistics.
 
 Real data show the same pattern. Jolinda Schram and colleagues (2019) looked at people aged 30 to 59 in 26 European countries, by education. [Among men with a high level of education, those with a chronic illness were in paid work 5 to 13 percentage points less often than the others. With a low level, the difference was 21 to 35 points.]{C13} [Toch-Marquardt and colleagues say it plainly: men without work have a higher mortality than men with work from the same class, and more of them had a manual job. If they are left out, the inequality looks too small.]{C14}
+
+One more check is needed. If people without work are older than the others, a part of the change is age, because illness is more frequent in old age. So compare both ways of counting among people of the same age and sex, or [standardise for age](primer:age-standardisation). In the practice, you will see how much remains.
 
 The remedy is a question on the last job. [In ESeC, most people without work get the class of the last job that was their main one, also retired people. Full-time students stay outside. People who have never worked, or not for six months or more, can form a class of their own.]{C15}
 
@@ -131,7 +133,7 @@ The same gap with people without work, counted by their last job, in both years.
 Skip this section if you can say why "per class lower" is a doubtful sentence.
 :::
 
-Classes carry numbers from 1 to 9, and it is tempting to calculate with them. [Their makers warn against this. The classes are not ordered throughout by one principle, because employment relations differ in kind.]{C17} Is a carpenter with a business of his own above or below a clerk in a large firm? He has no boss, and he has no employer who pays him when he is ill.
+Now everybody has a class, and the classes carry numbers from 1 to 9. It is tempting to calculate with them. [Their makers warn against this. The classes are not ordered throughout by one principle, because employment relations differ in kind.]{C17} Is a carpenter with a business of his own above or below a clerk in a large firm? He has no boss, and he has no employer who pays him when he is ill.
 
 [The British statistical office says the same of its classification, the NS-SEC. The versions with eight and with five classes should not be treated as a scale. Only the version with three classes may be read as a kind of hierarchy, and even there the office recommends methods for groups without an order.]{C18}
 
@@ -159,18 +161,18 @@ First, the classes have no common order: class 5 is no step below class 4. Secon
 Skip this section if you know what sets EGP, ESeC, NS-SEC and ESeG apart.
 :::
 
-Four names turn up most often in European studies. They share the idea and differ in what they need and whom they include.
+This primer follows ESeC. In articles you will meet three other names as well. All four share the idea and differ in what they need and whom they include.
 
 | Scheme | Made for | Needed besides the occupation | Good to know |
 | :-- | :-- | :-- | :-- |
-| EGP, after Erikson, Goldthorpe and Portocarero | [comparisons between countries]{C20} | employment status, supervision | found in many older studies |
+| EGP, after Erikson, Goldthorpe and Portocarero | [comparisons between countries]{C20} | employment status, supervision | [five classes of it in the real-world example]{C20} |
 | ESeC | [comparisons in Europe]{C7} | [status, size of the firm, supervision]{C7} | nine classes, three in short |
 | NS-SEC | [the United Kingdom, since 2001]{C21} | [status and size of the firm]{C21} | uses the British code of occupations |
 | ESeG | [statistics of the European Union]{C11} | [status]{C11} | [retired people and others without work have groups of their own]{C22} |
 
 The last cell deserves a second look. In ESeG, groups 1 to 7 hold people at work and unemployed people with a last job. Retired people and others without work stand in groups 8 and 9. A comparison of groups 1 to 7 is therefore close to a comparison of people at work, with all that you have seen above.
 
-In Germany, no classification is used everywhere. Look for the job code in the data first. With an ISCO code and the employment status, you can use the key of ESeC.
+For data of your own, look for the job code first. With an ISCO code and the employment status, you can use the key of ESeC.
 
 ## In short {#summary}
 
@@ -182,4 +184,4 @@ In Germany, no classification is used everywhere. Look for the job code in the d
 | Order | none throughout; compare with one named class |
 | In the report | scheme, version of the code, source of the key, reference class |
 
-A sentence for a report: "We used the European Socio-economic Classification (three-digit ISCO-08, employment status, size of the firm and supervision). People without work were classified by their last job; for 4 per cent, no job was known. Compared with managers and professionals (classes 1 and 2), the share in poor health was 15 points higher in the working class (7 to 9)."
+A sentence for a report: "We used the European Socio-economic Classification (three-digit ISCO-08, employment status, size of the firm and supervision). People without work were classified by their last job; for 4 per cent, no job was known. At the same age and sex, poor health was 9 points more frequent among workers (classes 7 to 9) than among managers and professionals (1 and 2; 95 per cent interval 6 to 12)."
