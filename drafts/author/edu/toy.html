@@ -38,7 +38,7 @@ globalThis.toyModel = {
   // low, high: per cent of the people with low and with high education. bottom, top: per cent in poor health at the
   // lowest and at the highest place of the row, if nobody had more than low education. gain: points of poor health
   // that each level of education takes away. two: 1 if middle and high education are one group.
-  defaults: { low: 40, high: 20, bottom: 50, top: 20, gain: 0, two: 0 },
+  defaults: { low: 40, high: 20, bottom: 55, top: 15, gain: 0, two: 0 },
 
   compute({ low, high, bottom, top, gain, two }) {
     const [a, c] = [low / 100, high / 100];
@@ -66,12 +66,12 @@ globalThis.toyModel = {
 const INTRODUCTION = {
   title: "The figure",
   text: [
-    "All adults of an invented country stand in a row, from the lowest to the highest starting position. The line shows how many of them are in poor health at each place. The bars are the groups with low, medium and high education: their width is the share of the people, their height the average of the group. Drag the dots on the borders between the groups, or use the fields.",
+    "All adults of an invented country stand in a row, sorted by education, from the place 0 to the place 1. The line shows how many people are in poor health at each place. The bars are the groups with low, medium and high education: their width is the share of the people, their height the average of the group. Drag the dots on the borders between the groups, or use the fields.",
     "The second figure compares the ends in two ways. The gap between certificates is the low group minus the high group. The other number goes from the bottom to the top of the row: it is the fall of a straight line through all groups, from the place 0 to the place 1.",
   ],
 };
 
-const START = { low: 40, high: 20, bottom: 50, top: 20, gain: 0, two: 0 };
+const START = { low: 40, high: 20, bottom: 55, top: 15, gain: 0, two: 0 };
 const MIDDLE = { ...START, low: 40, high: 10 };
 const SCHOOL = { ...START, low: 50, high: 10, gain: 6 };
 
@@ -80,14 +80,14 @@ const EXPERIMENTS = [
     title: "Down and up",
     text: "Here, 40 per cent of the people have low and 10 per cent high education. Thirty years later, it is the other way round: 10 per cent low and 40 per cent high. The medium group stays at 50 per cent, and nobody's health has changed.",
     question: "What happens to the gap between low and high education?",
-    options: ["It grows, because the low group looks less healthy", "It stays at 22.5 points", "It shrinks, because fewer people have low education"],
+    options: ["It grows, because the low group looks less healthy", "It stays at 30 points", "It shrinks, because fewer people have low education"],
     correct: 1,
     button: "Let 30 years pass",
     before: { now: { ...MIDDLE }, labels: ["Before"] },
     after: { now: { ...MIDDLE, low: 10, high: 40 }, other: { ...MIDDLE }, labels: ["After", "Before"] },
     explanation: [
-      "Both outer groups look less healthy: 48.5 in place of 44.0 per cent with low, and 26.0 in place of 21.5 per cent with high education. Both have moved by 4.5 points, so the gap stays.",
-      "On a straight line, only the size of the medium group moves the gap between certificates. Try it: give both outer groups 10 per cent, and the gap is 27 points, although nobody's health has changed.",
+      "Both outer groups look less healthy: 53 in place of 47 per cent with low, and 23 in place of 17 per cent with high education. Both have moved by 6 points, so the gap stays.",
+      "On a straight line, only the size of the medium group moves the gap between certificates. Try it: give both outer groups 10 per cent, and the gap is 36 points, although nobody's health has changed.",
     ],
   },
   {
@@ -100,8 +100,8 @@ const EXPERIMENTS = [
     before: { now: { ...SCHOOL }, labels: ["Before"] },
     after: { now: { ...SCHOOL, low: 20, high: 30 }, other: { ...SCHOOL }, labels: ["After", "Before"] },
     explanation: [
-      "Poor health in the low group rises from 42.5 to 47.0 per cent. Nobody in it has become ill. Its healthier members have moved up, and everybody who moved up has gained.",
-      "From the bottom to the top, the difference is 45.1 points before and 45.9 after. This number hardly moves, and it does not show the progress either. Only the average of the whole country does. A report needs all three.",
+      "Poor health in the low group rises from 45 to 51 per cent. Nobody in it has become ill. Its healthier members have moved up, and everybody who moved up has gained.",
+      "From the bottom to the top, the difference is 55.1 points before and 55.9 after. This number hardly moves, and it does not show the progress either. Only the average of the whole country does. A report needs all three.",
     ],
   },
   {
@@ -114,51 +114,61 @@ const EXPERIMENTS = [
     before: { now: { ...START }, labels: ["Three groups"] },
     after: { now: { ...START, two: 1 }, other: { ...START }, labels: ["Two groups", "Three groups"] },
     explanation: [
-      "The gap falls from 21 to 15 points, because the upper group now also holds people from the centre of the row. Two studies with different categories cannot be compared by such a gap.",
-      "From the bottom to the top, it stays at 30 points. Each group stands at the middle of its places, so its size is taken into account. This works exactly because the line is straight. With a bent line, the categories leave their mark on this number as well.",
+      "The gap falls from 28 to 20 points, because the upper group now also holds people from the centre of the row. Two studies with different categories cannot be compared by such a gap.",
+      "From the bottom to the top, it stays at 40 points. Each group stands at the middle of its places, so its size is taken into account. This works exactly because the line is straight. With a bent line, the categories leave their mark on this number as well.",
     ],
   },
 ];
 
 const CHALLENGES = [
   {
-    text: "Leave everybody's health as it is at the start (from 50 to 20 per cent, no gain from school). Make the gap between certificates at least 27 points, with three groups.",
-    solved: (state, values) => state.bottom === 50 && state.top === 20 && state.gain === 0 && state.two === 0 && values.gap >= 26.95,
+    text: "Leave everybody's health as it is at the start (from 55 to 15 per cent, no gain from school). Make the gap between certificates at least 36 points, with three groups.",
+    solved: (state, values) => state.bottom === 55 && state.top === 15 && state.gain === 0 && state.two === 0 && values.gap >= 35.95,
     hint: "Which group has to become large, so that the other two lie far apart?",
-    comment: "The start had 21 points. Such a rise of 6 points would be a headline, and it comes from the borders of the groups alone.",
+    comment: "The start had 28 points. Such a rise of 8 points would be a headline, and it comes from the borders of the groups alone.",
     example: { ...START, low: 10, high: 10 },
   },
   {
-    text: "Let fewer than 27 per cent of the country be in poor health, against 35 at the start, while the low group stands at more than 47. The line of the starting positions stays from 50 to 20.",
-    solved: (state, values) => state.bottom === 50 && state.top === 20 && values.all < 27 && values.poorLow > 47,
+    text: "Let fewer than 27 per cent of the country be in poor health, against 35 at the start, while the low group stands at more than 52. The fields for the bottom and the top stay at 55 and 15 per cent.",
+    solved: (state, values) => state.bottom === 55 && state.top === 15 && values.all < 27 && values.poorLow > 52,
     hint: "School has to help much, and few people may stay in the low group.",
     comment: "This is the success of a school system, and the numbers of the low group make it look like a failure.",
-    example: { ...START, gain: 10, low: 10, high: 40 },
+    example: { ...START, gain: 7, low: 10, high: 40 },
   },
   {
-    text: "Raise the difference from the bottom to the top to at least 40 points, while the gap between certificates is no larger than the 21 points of the start.",
-    solved: (state, values) => values.ends >= 39.95 && values.gap <= 21.05 && values.gap > 0,
-    hint: "Raise poor health at the bottom. Then move the borders so that the outer groups reach far into the middle.",
+    text: "Raise the difference from the bottom to the top to at least 50 points, while the gap between certificates is no larger than the 28 points of the start.",
+    solved: (state, values) => values.ends >= 49.95 && values.gap <= 28.05 && values.gap > 0,
+    hint: "Raise poor health at the bottom, and lower it at the top. Then move the borders so that the outer groups reach far into the middle.",
     comment: "The trap works in both directions. Here, health has become much more unequal, and the certificates do not show it.",
-    example: { ...START, bottom: 60, low: 50, high: 45 },
+    example: { ...START, bottom: 60, top: 10, low: 45, high: 45 },
   },
 ];
 
-const inWords = (state) => `${fixed(0)(state.low)} per cent with low and ${fixed(0)(state.high)} per cent with high education`;
+const inWords = (state) => changes(state, {
+  low: (value) => `${fixed(0)(value)}% with low education`,
+  high: (value) => `${fixed(0)(value)}% with high education`,
+  bottom: (value) => `${fixed(0)(value)}% in poor health at the bottom`,
+  top: (value) => `${fixed(0)(value)}% at the top`,
+  gain: (value) => `${fixed(1)(value)} points that each level takes away`,
+  two: () => "two groups",
+});
 
 const ROWS = [
-  ["poorLow", "Low", "Poor health, per cent", fixed(1)],
-  ["middle", "Medium", "Poor health, per cent", fixed(1)],
-  ["high", "High", "Poor health, per cent", fixed(1)],
-  ["all", "Country", "Poor health, per cent", fixed(1)],
-  ["gap", "Certificates", "Low minus high, in points", fixed(1)],
-  ["ends", "Bottom to top", "Line from place 0 to 1, points", fixed(1)],
+  ["poorLow", "Low, %", "Poor health of this group", fixed(1)],
+  ["middle", "Medium, %", "Poor health of this group", fixed(1)],
+  ["high", "High, %", "Poor health of this group", fixed(1)],
+  ["all", "Country, %", "Poor health of all", fixed(1)],
+  ["gap", "Certificates, points", "Low minus high", fixed(1)],
+  ["ends", "Bottom to top, points", "Line from the place 0 to 1", fixed(1)],
 ];
 const LIVE = ["gap", "ends", "all"];
 
-/* The medium group keeps at least 5 per cent */
+/* The medium group keeps at least 5 per cent. Nobody can be in poor health less often than never: two levels take
+   away at most what the highest place has */
 const setLow = (value) => change({ low: Math.min(value, 95 - now().high) });
 const setHigh = (value) => change({ high: Math.min(value, 95 - now().low) });
+const setTop = (value) => change({ top: Math.max(value, 2 * now().gain) });
+const setGain = (value) => change({ gain: Math.min(value, now().top / 2) });
 
 function buildControls() {
   fields("groups", [
@@ -168,8 +178,8 @@ function buildControls() {
   ]);
   fields("health", [
     { key: "bottom", label: "Poor health at the bottom", min: 0, max: 60, step: 1, unit: "%" },
-    { key: "top", label: "Poor health at the top", min: 0, max: 60, step: 1, unit: "%" },
-    { key: "gain", label: "Points that each level of education takes away", min: 0, max: 10, step: 1 },
+    { key: "top", label: "Poor health at the top, before school helps", min: 0, max: 60, step: 1, unit: "%", set: setTop },
+    { key: "gain", label: "Points that each level of education takes away", min: 0, max: 10, step: 0.5, set: setGain },
   ]);
   document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
 }
@@ -177,35 +187,37 @@ function buildControls() {
 /* Borders, names and values of the groups in one state */
 function groupsOf(state) {
   const values = toyModel.compute(state);
-  if (state.two > 0.5) return [[0, state.low, values.poorLow, "low"], [state.low, 100, values.high, "high"]];
-  return [[0, state.low, values.poorLow, "low"], [state.low, 100 - state.high, values.middle, "medium"], [100 - state.high, 100, values.high, "high"]];
+  const [first, second] = [state.low / 100, 1 - state.high / 100];
+  if (state.two > 0.5) return [[0, first, values.poorLow, "low"], [first, 1, values.high, "high"]];
+  return [[0, first, values.poorLow, "low"], [first, second, values.middle, "medium"], [second, 1, values.high, "high"]];
 }
 
 function drawFigure(view) {
   const { now, other } = view;
   const values = toyModel.compute(now);
-  const row = chart("row", { height: 320, x: [0, 100], y: [0, 65], xTicks: [0, 25, 50, 75, 100], yTicks: [0, 15, 30, 45, 60], xText: fixed(0), yText: fixed(0), xTitle: "Place in the row, %", yTitle: "Poor health, %" });
+  const row = chart("row", { height: 320, x: [0, 1], y: [0, 65], xTicks: [0, 0.25, 0.5, 0.75, 1], yTicks: [0, 15, 30, 45, 60], xText: (place) => String(place), yText: fixed(0), xTitle: "Place in the row", yTitle: "Poor health, %" });
   const list = groupsOf(now);
   for (const [from, to, value, name] of list) {
     row.bar(from, to, value, `group ${name}`, 0);
     const word = name === "high" && now.two > 0.5 ? "medium and high" : name;
-    if (to - from >= (word === "medium" ? 16 : 12)) row.text((from + to) / 2, 0, word, { dy: -8 });
+    if (to - from >= (word === "medium" ? 0.16 : 0.12)) row.text((from + to) / 2, 0, word, { dy: -8 });
     else row.text((from + to) / 2, value, word, { dy: -26 });
   }
   if (other) for (const [from, to, value] of groupsOf(other)) row.line([[from, 0], [from, value], [to, value], [to, 0]], "earlier");
 
   // People at each place: the starting position minus what their education takes away
-  const levels = [[0, now.low, 0], [now.low, 100 - now.high, 1], [100 - now.high, 100, 2]];
-  const at = (place, level) => now.bottom + ((now.top - now.bottom) * place) / 100 - level * now.gain;
+  const [first, second] = [now.low / 100, 1 - now.high / 100];
+  const levels = [[0, first, 0], [first, second, 1], [second, 1, 2]];
+  const at = (place, level) => now.bottom + (now.top - now.bottom) * place - level * now.gain;
   for (const [from, to, level] of levels) row.line([[from, Math.max(0, at(from, level))], [to, Math.max(0, at(to, level))]], "people");
   for (const [from, to, value] of list) row.text((from + to) / 2, value, fixed(1)(value), { dy: -12 });
 
   // A dot on each border shows where to drag. The area around it is larger
-  row.dot(now.low, 6, "border", 6);
-  if (now.two < 0.5) row.dot(100 - now.high, 6, "border", 6);
-  row.grip(now.low, 6, (x) => setLow(within(x, { min: 5, max: 85, step: 1 })), 18);
-  if (now.two < 0.5) row.grip(100 - now.high, 6, (x) => setHigh(within(100 - x, { min: 5, max: 85, step: 1 })), 18);
-  row.show(`${inWords(now)}. Poor health: ${list.map(([, , value, name]) => `${name} ${fixed(1)(value)}`).join(", ")} per cent.`);
+  row.dot(first, 6, "border", 6);
+  if (now.two < 0.5) row.dot(second, 6, "border", 6);
+  row.grip(first, 6, (x) => setLow(within(100 * x, { min: 5, max: 85, step: 1 })), 18);
+  if (now.two < 0.5) row.grip(second, 6, (x) => setHigh(within(100 - 100 * x, { min: 5, max: 85, step: 1 })), 18);
+  row.show(`${now.low} per cent of the people with low and ${now.high} per cent with high education. Poor health: ${list.map(([, , value, name]) => `${name} ${fixed(1)(value)}`).join(", ")} per cent.`);
 
   // The two numbers as bars, with the earlier ones as dashed outlines
   const most = Math.max(30, Math.ceil(Math.max(values.gap, values.ends, other ? toyModel.compute(other).ends : 0) / 10) * 10 + 5);

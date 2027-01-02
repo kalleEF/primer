@@ -5,16 +5,16 @@ library(data.table)
 
 # ---- 1. The cases -------------------------------------------------------------------------------
 # low, high: per cent of the people with low and with high education. bottom, top: per cent in poor
-# health at both ends of the row. gain: points that each level of education takes away.
+# health at both ends of the row, if nobody had more than low education. gain: points that each level of education takes away.
 # two: 1 if middle and high education are one group.
 cases <- data.table(
   case = c("default", "low 40, high 10", "low 10, high 40", "school helps, before",
     "school helps, after", "two groups", "large middle group", "much school", "steep line"),
-  low = c(40, 40, 10, 50, 20, 40, 10, 10, 50),
+  low = c(40, 40, 10, 50, 20, 40, 10, 10, 45),
   high = c(20, 10, 40, 10, 30, 20, 10, 40, 45),
-  bottom = c(50, 50, 50, 50, 50, 50, 50, 50, 60),
-  top = 20,
-  gain = c(0, 0, 0, 6, 6, 0, 0, 10, 0),
+  bottom = c(55, 55, 55, 55, 55, 55, 55, 55, 60),
+  top = c(15, 15, 15, 15, 15, 15, 15, 15, 10),
+  gain = c(0, 0, 0, 6, 6, 0, 0, 7, 0),
   two = c(0, 0, 0, 0, 0, 1, 0, 0, 0)
 )
 

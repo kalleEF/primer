@@ -4,7 +4,7 @@ How do people with little and with much education differ, and has this changed b
 
 ## You need
 
-The highest certificate from school and training, sorted into levels. The year of birth, an outcome, weights if there are any, and a number for each person or cluster. Adults from the age of 25 or 30 on. For children, the education of the parents.
+The highest certificate from school and training, sorted into levels: low (ISCED 0 to 2), medium (3 and 4: dual training, Abitur), high (5 to 8: Meister, bachelor). The year of birth, an outcome, weights, a number for each person. Adults from 25 or 30 on. For children, the parents.
 
 ## You get
 
@@ -23,16 +23,15 @@ $$\text{rank}_k = \sum_{j<k} s_j + \frac{s_k}{2} \qquad \text{bottom to top} = \
 ## In R
 
 ```r
-# dt: people of one sex. outcome (0/1), level (factor of education),
-# cohort (years of birth), period, weight, id (person or cluster)
+# dt: people of one sex. outcome (0/1), level (factor, lowest first), period
+# (year), cohort (years of birth), weight (above 0), id (person or cluster)
 library(data.table)
-levels(dt$level)  # lowest first? Otherwise the ranking is wrong
+stopifnot(!anyNA(dt), is.numeric(dt$period), table(dt$period, dt$level) > 0)
 gaps <- function(d) {
   # Rank: middle of the range that a level covers in its cohort
   p <- d[, .(w = sum(weight)), keyby = .(cohort, level)]
   p[, rank := (cumsum(w) - w / 2) / sum(w), by = cohort]
   d <- p[d, on = .(cohort, level)][, k := as.integer(level)]
-  # Numbers for each period, then second minus first period
   g <- d[, .(average = weighted.mean(outcome, weight),
     share_lowest = weighted.mean(k == 1, weight),
     certificates = weighted.mean(outcome[k == 1], weight[k == 1]) -
@@ -40,12 +39,13 @@ gaps <- function(d) {
     # Slope index of inequality: the line at 0 minus the line at 1
     bottom_to_top = -lm.wfit(cbind(1, rank), outcome, weight)$coef[[2]]),
     keyby = period]
-  100 * rbind(as.matrix(g[, -1]), change = as.numeric(g[2, -1] - g[1, -1]))
+  m <- 100 * as.matrix(g, rownames = "period")
+  rbind(m, later_minus_earlier = m[2, ] - m[1, ])
 }
 gaps(dt)
-# Interval of the change: samples of persons (or clusters) with all their rows
+# Interval of the change: samples of persons (or clusters), all rows
 one <- function() gaps(dt[.(id = sample(unique(dt$id), replace = TRUE)),
-  on = "id", allow.cartesian = TRUE])["change", ]
+  on = "id", allow.cartesian = TRUE])[3, ]
 apply(replicate(1000, one()), 1, quantile, c(0.025, 0.975))
 ```
 
@@ -56,7 +56,7 @@ apply(replicate(1000, one()), 1, quantile, c(0.025, 0.975))
 ## Typical mistakes
 
 - [Comparing certificates over time without their sizes.]{C3}
-- Ranking all ages together: older people have lower certificates and more illness.
+- Ranking all ages together without age in the model: older people have lower certificates and more illness.
 - Trusting the line alone. If a small group stands far off, show all levels.
 - [Reading a rank as if the people behind it had stayed the same.]{C11}
 - Asking for the school certificate only.

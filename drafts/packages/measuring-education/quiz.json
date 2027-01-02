@@ -5,7 +5,7 @@
       "set": "core",
       "type": "choice",
       "goal": "G1",
-      "prompt": "A study joins surveys from Germany, France and Poland. All of them asked for the highest certificate from school and from training. How should the answers become comparable?",
+      "prompt": "A study joins surveys from Germany, France and Poland. All of them asked for the highest certificate from school and from training. The group with low education should hold the same kind of certificates in each country. How do you sort the answers?",
       "options": [
         {
           "id": "a",
@@ -29,7 +29,7 @@
           "id": "d",
           "text": "By three groups of equal size in each country",
           "correct": false,
-          "feedback": "Then the group \"low\" would mean another certificate in each country. This is a ranking, and it answers another question."
+          "feedback": "Then the group \"low\" would hold other certificates in each country. Groups of equal size are useful for a comparison of places in the ranking."
         }
       ],
       "hints": [
@@ -204,7 +204,7 @@
       "set": "core",
       "type": "text",
       "goal": "G4",
-      "prompt": "A newspaper writes: \"In 1995, 45 per cent of the people without a school certificate smoked, in 2025 it is 58 per cent. Health campaigns do not reach them any more.\" In 1995, 9 per cent of the adults had no certificate, in 2025 it is 4 per cent. Explain what else can stand behind the rise, and what you would calculate.",
+      "prompt": "A newspaper writes: \"In 1995, 45 per cent of the people without a school certificate smoked, in 2025 it is 58 per cent. Health campaigns do not reach them any more.\" In 1995, 9 per cent of the adults had no certificate, in 2025 it is 4 per cent. Explain what else can stand behind the rise, and what you would calculate. Is the sentence on the campaigns shown to be wrong?",
       "rubric": [
         {
           "id": "r1",
@@ -367,7 +367,7 @@
         },
         {
           "id": "b",
-          "text": "The rise is an artefact of the growing number of certificates, as in the study from the United States.",
+          "text": "The rise is an artefact of the growing number of certificates.",
           "correct": false,
           "feedback": "Then the difference from the bottom to the top would have stayed about the same."
         },
@@ -392,6 +392,39 @@
       "claims": [
         "C25",
         "C31"
+      ]
+    },
+    {
+      "id": "Q17",
+      "set": "core",
+      "type": "number",
+      "goal": "G1",
+      "prompt": "A study has asked for certificates only and gives each of them the years that it normally takes: Hauptschule 9, Realschule 10, Abitur 13. A vocational training adds 3 years, a degree 5. In its regression, high blood pressure is 1.5 percentage points less frequent per year. According to this model, how many points lie between people with Realschule and a vocational training and people with the Abitur and a degree?",
+      "answer": 7.5,
+      "tolerance": 0.05,
+      "decimals": 1,
+      "unit": "points",
+      "slips": [
+        {
+          "value": 4.5,
+          "feedback": "You counted the certificates from school only. The training and the degree add years as well."
+        },
+        {
+          "value": 5,
+          "feedback": "This is the difference in years. Each of them stands for 1.5 points."
+        },
+        {
+          "value": 3,
+          "feedback": "You counted the training and the degree only. The certificates from school differ by 3 years as well."
+        }
+      ],
+      "hints": [
+        "How many years does each of the two groups get?"
+      ],
+      "explanation": "Realschule and training make 10 + 3 = 13 years, the Abitur and a degree 13 + 5 = 18. Five years at 1.5 points each make 7.5 points. The model assumes that each of these years goes along with the same step. And the list decides who counts as equal: somebody with the Abitur alone would also get 13 years.",
+      "review": "explainer#years",
+      "claims": [
+        "C10"
       ]
     },
     {
@@ -506,13 +539,13 @@
       "set": "refresh",
       "type": "choice",
       "goal": "G4",
-      "prompt": "A report compares health by certificates in 1995 and 2025. Which additional number should it always give?",
+      "prompt": "A report compares health by certificates in 1995 and 2025. Which additional number shows whether the groups of both years can still be compared with each other?",
       "options": [
         {
           "id": "a",
           "text": "The share of each certificate in both years",
           "correct": true,
-          "feedback": "Yes. Without it, nobody can see whether the groups are still comparable."
+          "feedback": "Yes. It shows whether a certificate means the same part of the population in both years."
         },
         {
           "id": "b",
@@ -530,7 +563,7 @@
           "id": "d",
           "text": "The number of people who took part in both years",
           "correct": false,
-          "feedback": "It says how certain the numbers are. The sizes of the groups stay hidden."
+          "feedback": "A report needs this number as well. It says how certain the results are, and nothing about the sizes of the groups."
         }
       ],
       "hints": [
@@ -547,7 +580,7 @@
       "id": "Q15",
       "set": "refresh",
       "type": "text",
-      "goal": "G1",
+      "goal": "G4",
       "prompt": "You study the health of 12-year-olds by education. Whose education do you use, and what do you do if the two parents have different certificates? Answer in two or three sentences.",
       "rubric": [
         {

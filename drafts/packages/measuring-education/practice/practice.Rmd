@@ -16,6 +16,23 @@ Skip this section if you can calculate the education rank of a certificate, and 
 3. Fit a straight line of the outcome over the rank. Its value at 0 minus its value at 1 is the difference from the bottom to the top, the [slope index of inequality](primer:slope-and-relative-index-of-inequality).
 4. Look at each level as well. If a small group stands far off the line, the line hardly notices it.
 
+## Reading data.table {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby`, `:=`, `cumsum()`, `diff()` and `x[y, z := i.z, on = "k"]` do.
+:::
+
+The grammar of data.table is `table[rows, columns, by]`. The signs of this practice:
+
+- `.()` collects results in a new table, and `.N` is the number of rows.
+- `keyby` calculates for each group and sorts the result.
+- `:=` adds a column to an existing table.
+- `fifelse(year < 2010, "early", "late")` chooses between two values for each row.
+- `born %/% 5` divides and drops the rest. So `5 * (1947 %/% 5)` is 1945, the first year of a cohort of five years.
+- `cumsum()` adds up from the first row to the present one: 1, 2, 3 becomes 1, 3, 6.
+- `people[ranks, rank := i.rank, on = "education"]` looks up, for each person, the value of `rank` in the second table. The `i.` says that the column comes from there.
+- `diff()` subtracts each value from the next one.
+
 ## The data {#data}
 
 [The Social Diagnosis is a panel study of households in Poland with eight rounds between 2000 and 2015.]{.C23} The file `poland.csv` holds the people aged 40 to 59 of four rounds, one row for each person and round:
@@ -54,23 +71,8 @@ poland
 ::: check
 Two of the four levels mix groups that ISCED keeps apart. Which ones, and what is mixed?
 +++
-"Vocational" joins basic vocational schools (ISCED 3, medium) with lower secondary schools (ISCED 2, low). "Tertiary" joins degrees (5 to 8, high) with post-secondary schools (4, medium). The levels have an order, so they can be ranked. A comparison with Eurostat's low, medium and high would be wrong.
+"Vocational" joins basic vocational schools with lower secondary schools, and "tertiary" joins degrees with post-secondary schools. [Vocational schools stand at level 3 of ISCED, lower secondary ones at level 2, and post-secondary ones at level 4.]{.C36} So each of the two levels holds people of two groups: low and medium, or medium and high. The levels have an order, so they can be ranked. A comparison with Eurostat's low, medium and high would be wrong.
 :::
-
-## Reading data.table {#grammar}
-
-::: skip
-Skip this section if you can say what `keyby`, `:=`, `cumsum()`, `diff()` and `x[y, z := i.z, on = "k"]` do.
-:::
-
-The grammar of data.table is `table[rows, columns, by]`. Six signs for this practice:
-
-- `.()` collects results in a new table, and `.N` is the number of rows.
-- `keyby` calculates for each group and sorts the result.
-- `:=` adds a column to an existing table.
-- `cumsum()` adds up from the first row to the present one: 1, 2, 3 becomes 1, 3, 6.
-- `people[ranks, rank := i.rank, on = "education"]` looks up, for each person, the value of `rank` in the second table. The `i.` says that the column comes from there.
-- `diff()` subtracts each value from the next one.
 
 ## Who has which certificate? {#cohorts}
 
@@ -114,7 +116,7 @@ by_level[, .(gap = smoking[1] - smoking[4]), keyby = period]
 
 Smoking became rarer at every level. In the three upper levels, it fell by 7 to 9 points, with primary education only by 1. So the gap grew from 28.6 to 34.3 points. A headline could now say that men with little education were left behind.
 
-Whoever knows the trap will object: primary education has shrunk from 14 to 10 per cent of the men. Is the growth of the gap only a matter of moving borders? This can be calculated.
+One can object that the groups have changed: primary education has shrunk from 14 to 10 per cent of the men. Is the growth of the gap only a matter of moving borders? This can be calculated.
 
 ## A rank in the birth cohort {#places}
 
@@ -160,7 +162,7 @@ outer <- men[education %in% c("primary", "tertiary"), .(
 ), keyby = .(period, education)]
 outer
 
-# way: the part of the row between both levels. gap: primary minus tertiary, in points
+# way: how far both levels stand apart in the ranking. gap: primary minus tertiary, in points
 between <- outer[, .(way = diff(rank), gap = -diff(smoking)), keyby = period]
 
 # From the bottom to the top, calculated by hand from these two levels
@@ -168,7 +170,7 @@ between[, by_hand := gap / way]
 between
 ```
 
-The two levels stand 0.855 of the row apart in the early period, and 0.871 in the late one. If only the borders had moved, the gap would have grown from 28.6 to 28.6 ÷ 0.855 × 0.871 = 29.2 points. So the borders account for half a point of the 5.7.
+The two levels stand 0.855 of the way from 0 to 1 apart in the early period, and 0.871 in the late one. If only the borders had moved, the gap would have grown from 28.6 to 28.6 ÷ 0.855 × 0.871 = 29.2 points. So the borders account for half a point of the 5.7.
 
 ::: check
 Primary education has lost almost a third of its share. Why does this change the way between the two outer levels so little?
@@ -189,7 +191,7 @@ line_late <- lm(100 * smokes ~ rank, men[period == "late"], weights = weight)
 
 This is a surprise. By hand, the difference from the bottom to the top has grown from 33.5 to 39.4 points. By the straight line through all four levels, it has stayed almost the same, 35.4 and 36.0 points. A picture shows why.
 
-```{r picture, fig.width=7, fig.height=4.6, fig.alt="Share of smokers among men by education rank, with a straight line for each period. The late line runs about eight points below the early one, and both are equally steep. In the early period, the point for primary education lies slightly below its line, in the late period clearly above it. The other three points lie close to their lines."}
+```{r picture, fig.width=7, fig.height=4.6, fig.alt="Share of smokers among men by education rank, with a straight line for each period. The late line runs about eight points below the early one, and both are equally steep. In the early period, the point for primary education lies slightly below its line, in the late period clearly above it. The point for vocational education lies slightly above its line in the early period and slightly below it in the late one. The other two lie close to their lines."}
 # Four levels in each period, at their average rank
 four <- men[, .(rank = weighted.mean(rank, weight),
   smoking = 100 * weighted.mean(smokes, weight)), keyby = .(period, education)]
@@ -207,13 +209,13 @@ legend("topright", c("2003 and 2005", "2013 and 2015"), pch = c(19, 17), lty = 1
   col = c("#2446c8", "#b4540a"), bty = "n")
 ```
 
-Three of the four levels lie close to their lines, and both lines are equally steep. Only primary education has changed sides: 2.5 points below the line in the early period, 3 points above it in the late one. It holds 14 and 10 per cent of the men, so the line hardly bends towards it.
+Both lines are equally steep. Primary education has moved most: it stands 2.5 points below the line in the early period and 3 points above it in the late one. It holds 14 and 10 per cent of the men, so the line bends towards it only a little. Vocational education has moved the other way, from 0.9 points above the line to 0.9 below. This is little, but almost half of the men stand here, and it takes back more than half of the pull at the end.
 
-So both numbers are right, and each tells a part. Along the row as a whole, smoking falls as steeply as before. At the very bottom, it has hardly become rarer, while all others smoke less.
+So both numbers are right, and each tells a part. Along the whole ranking, smoking falls as steeply as before. At the very bottom, it has hardly become rarer, while all others smoke less.
 
 ## How sure is the change? {#intervals}
 
-All these numbers come from a sample, and a change contains the uncertainty of two periods. The bootstrap draws new samples of people and repeats everything, also the ranks. For this, the calculation has to stand in functions. The first one gives the ranks, the second one the two gaps.
+All these numbers come from a sample, and a change contains the uncertainty of two periods. The bootstrap draws new samples of people and repeats everything, also the ranks. (The study visited whole households, and we draw people one by one. So the true intervals can be somewhat wider.) For this, the calculation has to stand in functions. The first one gives the ranks, the second one the two gaps.
 
 ```{r functions}
 # Ranks, calculated anew from the people in a table
@@ -268,18 +270,23 @@ A report gives the four levels with their shares, both changes with their interv
 
 ## Tasks {#tasks}
 
-Now women. Calculate both gaps for each period, and then the interval of the change from the bottom to the top. Before you begin, look at the table of the cohorts: what do you expect?
+Now women. Calculate the gap between certificates in both periods. Then find out how much it would have grown if only the borders had moved, as you have seen for men. At last, calculate the change from the bottom to the top and its interval. Before you begin, decide: do you expect that the borders account for much of the growth?
 
 ```{r women, exercise=TRUE, eval=FALSE}
-# Women by period and level: smokers in per cent
+# Women by period and level: average rank, and smokers in per cent
 women <- poland[sex == "female"]
 women_levels <- women[, .(rank = weighted.mean(rank, weight),
   smoking = 100 * weighted.mean(smokes, weight)), keyby = .(period, education)]
 women_levels
 
-# Primary minus tertiary education, in points, for each period
-women_certificates <- women_levels[, .(gap = ____), keyby = period]
-women_certificates
+# How far primary and tertiary education stand apart, and the gap between them in points
+women_gaps <- women_levels[, .(way = rank[4] - rank[1], gap = ____), keyby = period]
+women_gaps
+
+# Growth of the gap if only the borders had moved: the early gap on the way of the late period,
+# minus the early gap
+women_borders <- ____
+women_borders
 
 # From the bottom to the top: the slope of a line, turned round, in points
 women_ends <- women[, .(gap = -100 * coef(lm(____, weights = weight))[[2]]), keyby = period]
@@ -292,21 +299,30 @@ women_limits <- quantile(women_draws["ends", ], probs = c(0.025, 0.975))
 women_limits
 ```
 
-[John Bound and colleagues (2015) compared the lowest quarter of each cohort in the United States.]{.C3} Do the same with the lowest fifth of the men born from 1970 to 1974. The table `one` says how large each level is.
+[John Bound and colleagues (2015) compared the lowest quarter of each cohort in the United States.]{.C3} Do the same with the lowest fifth of the men born from 1970 to 1974. How many of them smoke, and how certain is the number?
 
 ```{r lowest-fifth, exercise=TRUE, eval=FALSE}
-# Smokers by level in this cohort, in per cent
-smoking <- men[cohort == 1970, .(smoking = 100 * weighted.mean(smokes, weight)),
-  keyby = education]
-smoking
+# Smokers in the lowest fifth of the people in a table, in per cent
+fifth_of <- function(people) {
+  parts <- people[, .(weight = sum(weight), smoking = 100 * weighted.mean(smokes, weight)),
+    keyby = education]
+  parts[, share := weight / sum(weight)]
 
-# The lowest fifth holds everybody with primary education and some with vocational education
-from_primary <- one[education == "primary", share]
-from_vocational <- ____
+  # The lowest fifth holds everybody with primary education and some with vocational education
+  from_primary <- parts$share[1]
+  from_vocational <- ____
 
-# Smokers in the lowest fifth, in per cent
-lowest_fifth <- ____
+  # Average of both parts
+  (from_primary * parts$smoking[1] + ____) / 0.2
+}
+cohort_1970 <- men[cohort == 1970]
+lowest_fifth <- fifth_of(cohort_1970)
 lowest_fifth
+
+# Interval from 200 new samples of these men: lower and upper limit
+set.seed(3)
+fifth_limits <- quantile(replicate(200, ____), c(0.025, 0.975))
+fifth_limits
 ```
 
 Now without a template. A colleague uses the years of schooling and fits one straight line for the men of the late period. Store the slope in percentage points per year in `per_year`. Then test the line: calculate, for each level of education, the real share of smokers minus the average value of the line, in points. Store these four numbers in the order of the levels in `misfit`. At last, find the 95 per cent interval of the slope with 200 new samples (`year_limits`). What does the pattern of the misfit say about the straight line? Write one sentence for a report before you open the explanation.
@@ -341,6 +357,9 @@ own <- fread(my_file, na.strings = c("", "NA"))
 own <- own[sex == "female"]
 own[, period := fifelse(year < 2010, "2003 and 2005", "2013 and 2015")]
 
+# The periods in the order of time. The script subtracts the first one from the second one.
+my_periods <- c("2003 and 2005", "2013 and 2015")
+
 # Names of your columns. Without weights: my_weight <- NULL. With one period: make a column.
 my_outcome <- "dissatisfied"
 my_education <- "education"
@@ -374,22 +393,23 @@ dt <- data.table(
   outcome = my_factor * as.numeric(own[[my_outcome]]),
   education = factor(own[[my_education]], levels = my_levels),
   cohort = my_cohort * (own[[my_born]] %/% my_cohort),
-  period = as.character(own[[my_period]]),
+  period = factor(own[[my_period]], levels = my_periods),
   weight = if (is.null(my_weight)) 1 else as.numeric(own[[my_weight]]),
   unit = as.character(own[[my_unit]])
 )
 
-# The script stops with a message if one of these three points is not true
+# The script stops with a message if one of these points is not true
 stopifnot(
   "A level of education is missing in my_levels" = !anyNA(dt$education),
+  "A period is missing in my_periods" = !anyNA(dt$period),
   "Weights have to be positive" = all(dt$weight > 0),
   "Every period needs people in the lowest and in the highest level" =
     all(table(dt$period, dt$education)[, c(1, length(my_levels))] > 0)
 )
 
 # ---- 3. The analysis: runs as it is ----------------------------------------------------------
-# Average of all, size of the lowest level and both gaps for each period, and their changes if
-# there are two
+# Average of all, size of the lowest level and both gaps for each period. With two periods also
+# the changes, second minus first
 gaps_of <- function(d) {
   p <- d[, .(w = sum(weight)), keyby = .(cohort, education)]
   p[, rank := (cumsum(w) - w / 2) / sum(w), by = cohort]

@@ -11,9 +11,9 @@ def vals(s):
     sl = -sum(w * (x - F(1, 2)) * (y - al) for w, x, y in G) / sum(w * (x - F(1, 2)) ** 2 for w, x, _ in G)
     last = G[-1][2]
     return dict(poorLow=lo, middle=up if s["two"] else mi, high=last, all=al, gap=lo - last, ends=sl)
-S = dict(low=40, high=20, bottom=50, top=20, gain=0, two=0); M = {**S, "high": 10}; H = {**S, "low": 50, "high": 10, "gain": 6}
+S = dict(low=40, high=20, bottom=55, top=15, gain=0, two=0); M = {**S, "high": 10}; H = {**S, "low": 50, "high": 10, "gain": 6}
 cases = [("default", S), ("low 40, high 10", M), ("low 10, high 40", {**M, "low": 10, "high": 40}), ("school helps, before", H), ("school helps, after", {**H, "low": 20, "high": 30}),
-         ("two groups", {**S, "two": 1}), ("large middle group", {**S, "low": 10, "high": 10}), ("much school", {**S, "gain": 10, "low": 10, "high": 40}), ("steep line", {**S, "bottom": 60, "low": 50, "high": 45})]
+         ("two groups", {**S, "two": 1}), ("large middle group", {**S, "low": 10, "high": 10}), ("much school", {**S, "gain": 7, "low": 10, "high": 40}), ("steep line", {**S, "bottom": 60, "top": 10, "low": 45, "high": 45})]
 out = [dict(case=n, state=s, values={k: float(v) for k, v in vals(s).items()}) for n, s in cases]
 for c in out: print(c["case"], {k: round(v, 3) for k, v in c["values"].items()})
 json.dump({"tolerance": 1e-9, "cases": out}, open(D, "w"), indent=2)

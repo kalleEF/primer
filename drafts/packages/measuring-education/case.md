@@ -29,15 +29,28 @@ First the shares of the groups and the life expectancy in each of them:
 :::check
 Do the borders between the groups make these gaps grow? Use the rule of the explainer. Without the unknown answers, the shares of low and high education are 45.7 and 25.4 per cent among men in 2001, and 38.1 and 27.8 per cent in 2011.
 +++
-The ranks of low and high are 0.23 and 0.87 in 2001, so 0.645 of the row lies between them. In 2011, they are 0.19 and 0.86, or 0.671 of the row. From the bottom to the top, this makes 5.19 ÷ 0.645 = 8.1 years in 2001 and 6.07 ÷ 0.671 = 9.1 years in 2011. The borders raise the gap a little, to about 5.4 years. The rest of the growth remains. Among women, the same calculation goes from 6.0 to 7.0 years. It is rough, because it puts all ages into one row.
+The ranks of low and high are 0.2285 and 0.873 in 2001, so 0.6445 of the row lies between them. In 2011, they are 0.1905 and 0.861, or 0.6705 of the row. From the bottom to the top, this makes 5.19 ÷ 0.6445 = 8.05 years in 2001 and 6.07 ÷ 0.6705 = 9.05 years in 2011. With the borders of 2011 and everything else as in 2001, the gap would have been 8.05 × 0.6705 = 5.4 years. So the borders add 0.2 years, and the rest of the growth remains. Among women, the same calculation goes from 6.0 to 7.0 years. It is rough, because it puts all ages into one row.
 :::
 
 ## Read it like a reviewer {#reading}
 
 :::check
-Among women, the gap grew by 22 per cent, and the composite index hardly moved. Does the index show that inequality has stayed the same? Test it with the first table of the explainer, in which nobody's health changes: calculate the average distance from the people with a degree, then and now.
+[The people with an unknown education had a lower life expectancy than any other group.]{C33} What happens to the trend of inequality if they are counted as people with low education?
 +++
-Then: 0.50 × 21.0 + 0.40 × 7.5 = 13.5 points. Now: 0.20 × 22.5 + 0.50 × 12.0 = 10.5 points. The index falls, although nobody's health has changed. It counts how far people stand below the highest group, and today more people belong to this group. So the index says how much the population lacks compared with the top. It does not say how unequal the row is. For Belgian women, the first number stood still, and the second one grew.
+The low group looks worse in both years, and more so in 2001, because 8 per cent are added there and 5 per cent in 2011. So inequality starts at a higher level, and its growth becomes smaller. [In the article, the composite index even falls. The authors write that leaving these people out overstates the growth.]{C33}
+:::
+
+:::check
+Among women, the gap grew by 22 per cent, and the composite index hardly moved. Does the index show that inequality has stayed the same? Test it with the invented country of the explainer, in which nobody's health changes. Calculate the average distance from the people with a degree, then and now.
+
+| | Share, then | Poor health, then | Share, now | Poor health, now |
+| :-- | --: | --: | --: | --: |
+| No certificate | 50% | 32.5% | 20% | 37.0% |
+| School certificate | 40% | 19.0% | 50% | 26.5% |
+| Degree | 10% | 11.5% | 30% | 14.5% |
+
++++
+Then: 0.50 × 21.0 + 0.40 × 7.5 = 13.5 points. Now: 0.20 × 22.5 + 0.50 × 12.0 = 10.5 points. The index falls, although nobody's health has changed. It counts how far people stand below the highest group, and today more people belong to this group. So the index says how much the population lacks compared with the top. It does not say how unequal the row is. For Belgian women, the composite index stood still, while the difference from the bottom to the top grew from 6.0 to 7.0 years.
 :::
 
 :::check
@@ -50,7 +63,7 @@ Perhaps, and the groups have changed as well. In 2001, 42 per cent of the men ha
 
 - **One group stood still.** Life expectancy rose in five of the six groups. [Among women with low education, it stayed almost the same, and their years without disability fell by 3.8.]{C32}
 - **Men and women differ.** [Among men, all measures of inequality grew. Among women, the composite index did not change significantly.]{C21}
-- **A few missing answers can turn a trend round.** The main results leave out people whose education is unknown. [Their life expectancy was lower than in any other group. If they are counted as people with low education, the composite index falls between 2001 and 2011. The authors write that leaving them out overstates the growth of inequality.]{C33}
+- **Some answers are missing.** The main results leave out the people whose education is unknown, and this makes the growth look larger.
 - **Two ways of asking.** [In 2001, people filled in a questionnaire. In 2011, the answers were updated from registers.]{C22} Part of a change can come from this.
 - **People who came from abroad are missing.** Nothing here can be said about them.
 - **No cause.** The numbers describe differences between groups. They do not show what more school would do for a person.

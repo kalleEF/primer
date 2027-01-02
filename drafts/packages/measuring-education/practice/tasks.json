@@ -6,22 +6,22 @@
     {
       "chunk": "women",
       "title": "Women",
-      "goal": "G3",
+      "goal": "G2",
       "hints": [
         "Which steps did you use for the men? Only the table changes.",
-        "The gap is the first minus the fourth row of each period. The line is smokes over rank. changes_of() takes a table of people.",
-        "For the interval, changes_of() needs a new sample each time. new_sample() draws one from any table of people."
+        "The gap is primary minus tertiary education, the first minus the fourth number of each period. If only the borders had moved, the gap would grow as much as the way between both levels.",
+        "Divide the early gap by the early way, and multiply it by the late way. The line is smokes over rank. For the interval, changes_of() needs a new sample each time, and new_sample() draws one from any table of people."
       ],
       "checks": [
         {
           "label": "Gap between certificates, late",
-          "value": "women_certificates[period == \"late\", gap]",
-          "needs": "a table `women_certificates` with the columns `period` and `gap`",
+          "value": "women_gaps[period == \"late\", gap]",
+          "needs": "a table `women_gaps` with the columns `period`, `way` and `gap`",
           "expected": 19.14476,
           "tolerance": 0.05,
           "slips": [
             {
-              "value": 6.4896,
+              "value": 6.49,
               "feedback": "This is the early period."
             },
             {
@@ -35,10 +35,27 @@
           ]
         },
         {
+          "label": "Growth by the borders alone",
+          "value": "women_borders",
+          "needs": "a number `women_borders` in percentage points",
+          "expected": 0.155562,
+          "tolerance": 0.01,
+          "slips": [
+            {
+              "value": 6.6456,
+              "feedback": "This is the gap with the new borders. Subtract the early gap."
+            },
+            {
+              "value": -0.1519,
+              "feedback": "The two ways are turned round: divide by the early one, multiply by the late one."
+            }
+          ]
+        },
+        {
           "label": "Bottom to top, late",
           "value": "women_ends[period == \"late\", gap]",
           "needs": "a table `women_ends` with the columns `period` and `gap`",
-          "expected": 20.30322,
+          "expected": 20.30324,
           "tolerance": 0.05,
           "slips": [
             {
@@ -54,31 +71,22 @@
         {
           "label": "Lower limit of the change",
           "value": "women_limits[[1]]",
-          "needs": "two numbers in `women_limits`",
+          "needs": "two numbers in `women_limits`, the lower one first",
           "expected": 0,
           "tolerance": 2.5,
           "slips": [
             {
-              "value": 5.5,
-              "feedback": "This is the interval of the gap between certificates. Take the row ends."
-            }
-          ]
-        },
-        {
-          "label": "Upper limit of the change",
-          "value": "women_limits[[2]]",
-          "needs": "two numbers in `women_limits`",
-          "expected": 16.5,
-          "tolerance": 1.9,
-          "slips": [
+              "value": 8.17411,
+              "feedback": "You calculated the same people 200 times. Each time needs a new sample, with new_sample(women)."
+            },
             {
-              "value": 20.6,
-              "feedback": "This is the interval of the gap between certificates. Take the row ends."
+              "value": 5.5,
+              "feedback": "This is the interval of the gap between certificates. Take the line of draws that is called ends."
             }
           ]
         }
       ],
-      "explanation": "Among women, both numbers have grown: between certificates from 6.5 to 19.1 points, from the bottom to the top from 12.1 to 20.3. The second change of 8.2 points has an interval from about 0 to 16, so a rise is likely, and its size is open. The levels show where it stands. With tertiary education, women smoke much less than before (18 in place of 27 per cent), and with primary education slightly more (37 in place of 33). In between, smoking has fallen by 6 to 7 points. Among women, all levels take part in the change. Among men, it was a single point at the end.",
+      "explanation": "The borders account for 0.2 of the 12.7 points by which the gap between certificates has grown, from 6.5 to 19.1. The outer levels stand 0.80 and 0.82 of the way apart, because tertiary education has grown while primary education has shrunk. From the bottom to the top, the difference has grown as well, from 12.1 to 20.3 points. This change of 8.2 points has an interval from about 0 to 16, so a rise is likely, and its size is open. With tertiary education, women smoke much less than before (18 in place of 27 per cent), and with primary education slightly more (37 in place of 33). In between, smoking has fallen by 6 to 7 points.",
       "claims": [
         "C30"
       ]
@@ -89,8 +97,8 @@
       "goal": "G3",
       "hints": [
         "How much of the lowest 20 per cent is filled by primary education?",
-        "Primary education fills 0.083 of the 0.2. The rest comes from vocational education.",
-        "The average of the fifth weights both levels with their parts: part times smoking for each, added up and divided by 0.2."
+        "Primary education fills 0.083 of the 0.2 in this cohort. The rest comes from vocational education, and its part is multiplied by the smokers of this level.",
+        "parts holds the smokers of the vocational level in its second row. For the interval, give fifth_of() a new sample of cohort_1970 each time."
       ],
       "checks": [
         {
@@ -109,17 +117,30 @@
               "feedback": "This is the simple mean of both levels. Weight them with their parts of the fifth."
             },
             {
-              "value": 46.48,
-              "feedback": "This weights both levels with their whole size. Only a part of vocational education belongs to the fifth."
-            },
-            {
               "value": 0.4980896,
               "feedback": "This is a share. Give per cent."
             }
           ]
+        },
+        {
+          "label": "Lower limit of the fifth",
+          "value": "fifth_limits[[1]]",
+          "needs": "two numbers in `fifth_limits`, the lower one first",
+          "expected": 43.9,
+          "tolerance": 1.6,
+          "slips": [
+            {
+              "value": 49.80896,
+              "feedback": "You calculated the same men 200 times. Each time needs a new sample, with new_sample()."
+            },
+            {
+              "value": 55.6,
+              "feedback": "This is the upper limit. The lower one comes first."
+            }
+          ]
         }
       ],
-      "explanation": "In the lowest fifth, 50 per cent smoke. The bootstrap of the guided part gives an interval from about 44 to 55. With primary education, it is 57 per cent, but this group holds only 8 per cent of the cohort. A fixed fifth can be compared between cohorts and countries. The calculation assumes that people within a level are alike: those with vocational education who fall into the fifth may in fact smoke more than the rest of their level. Novosad and colleagues give ranges for this reason.",
+      "explanation": "In the lowest fifth, 50 per cent smoke (95 per cent interval about 44 to 56). With primary education, it is 57 per cent, but this group holds only 8 per cent of the cohort. A fixed fifth can be compared between cohorts and countries. The calculation assumes that people within a level are alike: those with vocational education who fall into the fifth may in fact smoke more than the rest of their level. Novosad and colleagues give ranges for this reason.",
       "claims": [
         "C28",
         "C30"
@@ -200,7 +221,7 @@
           ]
         }
       ],
-      "explanation": "Each year goes along with 3.4 points fewer smokers on the line (95 per cent interval 2.8 to 4.0). The real numbers lie above the line for primary (+5.0) and tertiary education (+2.4) and below it for secondary education (−4.6). From vocational to secondary education, smoking falls by 12 points within two years of schooling, and from secondary to tertiary by 8 points within more than four. So the years do not go along with equal steps. A sentence for a report: \"Per year of schooling, 3.4 points fewer men smoked (2.8 to 4.0). The relation was no straight line, so we also show the levels.\"",
+      "explanation": "Each year goes along with 3.4 points fewer smokers on the line (95 per cent interval 2.8 to 4.0). The real numbers lie above the line for primary (+5.0) and tertiary education (+2.4) and below it for secondary education (−4.6). From vocational to secondary education, smoking falls by 12 points within two years of schooling, and from secondary to tertiary by 8 points within more than four. So the years do not go along with equal steps. The three misfits are not exact either: new samples give intervals from about 1 to 9, −7 to −2 and 0 to 5 points, so the pattern holds and its size is open. A sentence for a report: \"Per year of schooling, 3.4 points fewer men smoked (2.8 to 4.0). The relation was no straight line, so we also show the levels.\"",
       "claims": [
         "C9",
         "C10"

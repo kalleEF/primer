@@ -1,13 +1,19 @@
 ## ---- women ----
-# Women by period and level: smokers in per cent
+# Women by period and level: average rank, and smokers in per cent
 women <- poland[sex == "female"]
 women_levels <- women[, .(rank = weighted.mean(rank, weight),
   smoking = 100 * weighted.mean(smokes, weight)), keyby = .(period, education)]
 women_levels
 
-# Primary minus tertiary education, in points, for each period
-women_certificates <- women_levels[, .(gap = smoking[1] - smoking[4]), keyby = period]
-women_certificates
+# How far primary and tertiary education stand apart, and the gap between them in points
+women_gaps <- women_levels[, .(way = rank[4] - rank[1], gap = smoking[1] - smoking[4]),
+  keyby = period]
+women_gaps
+
+# Growth of the gap if only the borders had moved: the early gap on the way of the late period,
+# minus the early gap
+women_borders <- women_gaps[, gap[1] / way[1] * way[2] - gap[1]]
+women_borders
 
 # From the bottom to the top: the slope of a line, turned round, in points
 women_ends <- women[, .(gap = -100 * coef(lm(smokes ~ rank, weights = weight))[[2]]),
@@ -21,19 +27,27 @@ women_limits <- quantile(women_draws["ends", ], probs = c(0.025, 0.975))
 women_limits
 
 ## ---- lowest-fifth ----
-# Smokers by level in this cohort, in per cent
-smoking <- men[cohort == 1970, .(smoking = 100 * weighted.mean(smokes, weight)),
-  keyby = education]
-smoking
+# Smokers in the lowest fifth of the people in a table, in per cent
+fifth_of <- function(people) {
+  parts <- people[, .(weight = sum(weight), smoking = 100 * weighted.mean(smokes, weight)),
+    keyby = education]
+  parts[, share := weight / sum(weight)]
 
-# The lowest fifth holds everybody with primary education and some with vocational education
-from_primary <- one[education == "primary", share]
-from_vocational <- 0.2 - from_primary
+  # The lowest fifth holds everybody with primary education and some with vocational education
+  from_primary <- parts$share[1]
+  from_vocational <- 0.2 - from_primary
 
-# Smokers in the lowest fifth, in per cent
-lowest_fifth <- (from_primary * smoking[education == "primary", smoking] +
-  from_vocational * smoking[education == "vocational", smoking]) / 0.2
+  # Average of both parts
+  (from_primary * parts$smoking[1] + from_vocational * parts$smoking[2]) / 0.2
+}
+cohort_1970 <- men[cohort == 1970]
+lowest_fifth <- fifth_of(cohort_1970)
 lowest_fifth
+
+# Interval from 200 new samples of these men: lower and upper limit
+set.seed(3)
+fifth_limits <- quantile(replicate(200, fifth_of(new_sample(cohort_1970))), c(0.025, 0.975))
+fifth_limits
 
 ## ---- years ----
 # Men of the late period with a value for the years of schooling

@@ -43,6 +43,13 @@ women$place <- place_of(women)
 late_certificates <- certificates_of(women[women$late, ])
 late_ends <- ends_of(women[women$late, ])
 
+# Distance between the outer levels in each period, and what it does to the early gap
+way_of <- function(d) {
+  diff(sapply(c(1, 4), function(k) mean_w(d$place[d$level == k], d$weight[d$level == k])))
+}
+borders <- certificates_of(women[!women$late, ]) *
+  (way_of(women[women$late, ]) / way_of(women[!women$late, ]) - 1)
+
 # Jackknife: leave out one of 100 random blocks of people at a time
 set.seed(5)
 people <- unique(women$person)
@@ -65,6 +72,18 @@ smokers <- 100 * sapply(1:4, function(k) mean_w(men$smokes[men$level == k],
 inside <- pmax(0, pmin(size, 0.2 - c(0, cumsum(size)[1:3])))
 fifth <- sum(inside * smokers) / 0.2
 table(row$level[covered <= 0.2])
+
+# Lower limit of the fifth: weights that count how often a person is drawn
+set.seed(8)
+one_fifth <- function() {
+  w <- men$weight * tabulate(sample(nrow(men), replace = TRUE), nrow(men))
+  part <- tapply(w, men$level, sum) / sum(w)
+
+  # Smokers by level in this sample, and the parts of the fifth
+  smoke <- 100 * sapply(1:2, function(k) mean_w(men$smokes[men$level == k], w[men$level == k]))
+  (part[[1]] * smoke[1] + (0.2 - part[[1]]) * smoke[2]) / 0.2
+}
+fifth_lower <- quantile(replicate(400, one_fifth()), 0.025)
 
 # Years of schooling: slope from covariances, and the residuals by level
 late <- poland[poland$sex == "male" & poland$late & !is.na(poland$school), ]
@@ -93,14 +112,16 @@ lower <- quantile(replicate(400, one_slope()), 0.025)
 
 # All values in the order of the tasks
 results <- data.table(
-  task = c(rep("women", 4), "lowest-fifth", rep("years", 4)),
+  task = c(rep("women", 4), rep("lowest-fifth", 2), rep("years", 4)),
 
   # Names of the checks, as in tasks.json
-  check = c("Gap between certificates, late", "Bottom to top, late",
-    "Lower limit of the change", "Upper limit of the change", "Smokers in the lowest fifth",
-    "Points per year of schooling", "Misfit for primary education",
+  check = c("Gap between certificates, late", "Growth by the borders alone",
+    "Bottom to top, late", "Lower limit of the change", "Smokers in the lowest fifth",
+    "Lower limit of the fifth", "Points per year of schooling", "Misfit for primary education",
     "Misfit for secondary education", "Lower limit of the slope"),
-  value = c(late_certificates, late_ends, limits, fifth, 100 * slope, misfit[1], misfit[3],
-    lower)
+
+  # The second calculation of each
+  value = c(late_certificates, borders, late_ends, limits[1], fifth, fifth_lower, 100 * slope,
+    misfit[1], misfit[3], lower)
 )
 results

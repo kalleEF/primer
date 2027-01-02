@@ -7,7 +7,7 @@ library(data.table)
 levels_in_order <- c("primary", "vocational", "secondary", "tertiary")
 dt <- fread("data/poland.csv")[sex == "male", .(outcome = smokes,
   level = factor(education, levels = levels_in_order), cohort = 5 * (born %/% 5),
-  period = fifelse(year < 2010, "early", "late"), weight, id = person)]
+  period = fifelse(year < 2010, 2004, 2014), weight, id = person)]
 
 ## ---- after ----
 # Second calculation: the share of the weight below each person, plus half of their own level
@@ -16,7 +16,7 @@ second[, below := sapply(step, function(k) sum(weight[step < k])), by = cohort]
 second[, same := sum(weight), by = .(cohort, step)]
 second[, place := (below + same / 2) / sum(weight), by = cohort]
 
-# Four numbers for one period, with predictions of a line at both ends of the row
+# Four numbers for one period, with predictions of a line at both ends of the ranking
 numbers_of <- function(d) {
   line <- lm(outcome ~ place, d, weights = weight)
 
@@ -27,8 +27,8 @@ numbers_of <- function(d) {
       d[step == 4, sum(outcome * weight) / sum(weight)],
     -diff(predict(line, data.table(place = 0:1))))
 }
-early <- numbers_of(second[period == "early"])
-late <- numbers_of(second[period == "late"])
+early <- numbers_of(second[period == 2004])
+late <- numbers_of(second[period == 2014])
 
 # The lines of the sheet against the second calculation
 names_of_four <- c("average", "share of the lowest level", "between certificates",
