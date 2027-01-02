@@ -23,7 +23,7 @@ p.claim("C3", "number", "A study in Malmö looked at 43,291 people in 218 neighb
 p.claim("C4", "definition", "The shrinkage factor is the variance between groups, divided by the sum of this variance and the variance within groups divided by the size of the group. Shrinkage is strong if a group has few members, the variance within is large and the variance between is small.", [("S6", "slides on the shrinkage factor"), ("S2", "Methods, Step 2")])
 p.claim("C5", "definition", "The design effect is 1 plus the size of the cluster minus 1, times the intraclass correlation. The number of people divided by the design effect is the effective sample size. For 50 pairs of twins with a correlation of 0.9, the 100 people count like 53 unrelated ones.", [("S3", "section 2.1, On the design effect and the effective sample size")])
 p.claim("C6", "number", "In a teaching example with pupils in schools, girls' schools lie 0.244 above mixed schools in the model with one level (standard error 0.034). In the multilevel model, it is 0.258 (0.117).", [("S6", "slide with the comparison of both models")])
-p.claim("C7", "interpretation", "A paradox: the less relevant a context is for the individual outcome, the easier small associations with one of its characteristics become statistically significant.", [("S3", "Abstract, and Discussion and conclusions")])
+p.claim("C7", "interpretation", "A paradox: if places say little about the outcome of a person, small associations with one of their characteristics become statistically significant more easily.", [("S3", "Abstract, and Discussion and conclusions")])
 p.claim("C8", "fact", "A multilevel model can hold the levels of groups and characteristics of groups together. With dummy variables for the groups, both cannot be separated.", [("S5", "reasons for multilevel models, third reason")])
 p.claim("C9", "definition", "For yes/no outcomes, the intraclass correlation is mostly calculated on the scale of an underlying continuous response. The median odds ratio translates the variance between neighbourhoods into an odds ratio.", [("S2", "Methods, Step 2")])
 p.claim("C10", "fact", "The study used five years of the National Child Measurement Programme (2006/07 to 2010/11) with 57,976 children aged 4 to 5 and 10 to 11 years from 300 primary schools across Devon.", [("S4", "Abstract, Method")])
@@ -36,6 +36,9 @@ p.claim("C16", "fact", "The Spanish health survey of 2017 drew about 2,500 censu
 p.claim("C17", "fact", "The General Health Questionnaire with 12 items asks adults about the last weeks and serves to find a risk of poor mental health.", [("S7", "pp. 35-36")])
 p.claim("C18", "fact", "The function lme() of the R package nlme fits a linear mixed-effects model. The formula after random names the random effects and, after the bar, the groups.", [("S9", "help page of lme")])
 p.claim("C19", "interpretation", "Shrunken values protect against reading too much into the extreme values of very small neighbourhoods. Rankings of neighbourhoods are unreliable, so they need intervals.", [("S2", "Methods, Step 2")])
+
+p.claim("C20", "number", "The Spanish health survey of 2017 found 33,046 households in the dwellings that it had drawn. Of these, 27.8 per cent did not take part. It interviewed 23,090 adults.", [("S7", "pp. 25-26 of the English edition")])
+p.claim("C21", "fact", "On average over all places, the shrunken average lies closer to the true level of a place than its observed average, if levels and answers vary as the model assumes.", [("S6", "slides on the shrinkage factor")], "computed", "Expected squared error of the guess: (1 − w)² times the variance between places plus w² times the variance within divided by the number of people. It is smallest at the weight of C4. The observed average has w = 1.")
 
 p.choice("Q1", "core", "G1", "In a study of 60 clinics, the intraclass correlation of blood sugar is 0.25. Which sentence is right?",
   [("A quarter of the patients have a value that depends on the clinic.", False, "The share refers to the variation, not to people."),
@@ -69,7 +72,7 @@ p.choice("Q4", "core", "G2", "A ministry ranks 300 villages by the share of chil
   ["What do both ends of the ranking have in common?"],
   "The spread of an average grows as the number of people falls. A model would pull these villages towards the middle.",
   "explainer#shrinkage", ["C4", "C19"])
-p.text("Q5", "core", "G2", "The mayor of a small town complains: \"Our 12 patients had the longest waiting time of all. Your model moves us to the middle and hides our problem.\" Explain in three or four sentences why the model does this, and what the estimate says about the town.",
+p.text("Q5", "core", "G2", "The mayor of a small town complains: \"Our 12 patients had the longest waiting time of all. Your model hides our problem in the middle.\" Write three or four sentences. Why does the model do this, what does it learn from the other towns, and what does the estimate say about this one?",
   [(2, "Explains that the average of few people contains much chance, so an extreme value is partly luck, and the model keeps only a part of the distance."),
    (1, "Says that the model learns from the other towns how much towns differ."),
    (2, "Says that the estimate is no proof that all is well: with 12 patients, nobody can tell yet, and more data would help.")],
@@ -96,7 +99,7 @@ p.choice("Q7", "core", "G3", "A survey asks 50 people in each of 60 towns. An or
   "explainer#intervals", ["C5", "C6"])
 p.choice("Q8", "core", "G3", "\"We found a clear link between the number of parks and depression (p < 0.001). So the neighbourhood is important for depression.\" The intraclass correlation of the neighbourhoods is 0.4 per cent. What is wrong with the second sentence?",
   [("Nothing, because the p value is far below the usual limit.", False, "A p value says how well a link can be told from none, and nothing about its size."),
-   ("The p value must be wrong, because it does not fit to 0.4 per cent.", False, "Both fit well together: a small share makes intervals narrow."),
+   ("The p value must be wrong, because it does not go together with 0.4 per cent.", False, "Both fit well together: a small share makes intervals narrow."),
    ("Parks are a characteristic of places, and these need no p value in a model.", False, "They can be tested like any other characteristic, in a model with places."),
    ("Knowing the neighbourhood says next to nothing about who is depressed.", True, "Yes. 99.6 per cent of the variation lies among people of the same neighbourhood.")],
   ["What does the share say that the p value does not?"],
@@ -112,7 +115,7 @@ p.text("Q9", "core", "G4", "Two studies ask whether people in regions with more 
   "explainer#choose", ["C8"])
 p.choice("Q10", "core", "G4", "You add the age of the people to a model for the use of hospitals in 80 districts. The variance between districts falls from 12 to 7, the variance within districts hardly changes. What does this say?",
   [("Age plays a role only for whole districts, and not for the single people who live in them.", False, "Age can also go along with the use of hospitals within districts. This would show in its coefficient."),
-   ("A large part of the differences between districts goes along with their age structure.", True, "Yes. Districts with many old people use hospitals more."),
+   ("A large part of the differences between districts goes along with their age structure.", True, "Yes. Districts with many older people use hospitals more."),
    ("The districts have become more alike since the first model was fitted.", False, "The data are the same. Only the model has changed."),
    ("The model with age is wrong, because a variance cannot become smaller.", False, "It describes what is left, and this can become smaller.")],
   ["What do the variances describe once a characteristic is in the model?"],
@@ -149,14 +152,14 @@ p.choice("Q14", "refresh", "G3", "You can ask 1,000 people in a study that compa
   ["What does the design effect do if the number of people per village grows?"],
   "For a characteristic of places, more places help more than more people per place.",
   "explainer#intervals", ["C5"])
-p.text("Q15", "refresh", "G4", "Say in two sentences what a random intercept is.",
+p.text("Q15", "refresh", "G4", "Say in two sentences what a random intercept is, and what is random about it.",
   [(2, "Says that each group has a level of its own, above or below what the characteristics in the model predict."),
    (1, "Says that these levels are seen as draws from a distribution whose variance the model estimates.")],
   "Each group has a level of its own, which lies above or below what the characteristics in the model predict. The model sees these levels as draws from a normal distribution around zero and estimates how much they vary.",
   ["What does the part u in the formula stand for?"],
   "One variance describes all levels together. This is what links the groups with each other and leads to shrinkage.",
   "explainer#model", ["C8"])
-p.choice("Q16", "refresh", "G1", "Which finding speaks most for a ranking of regions?",
+p.choice("Q16", "refresh", "G1", "An institute ranks the regions of a country by health. Which finding speaks most for trusting the ranking?",
   [("The regions differ by up to 30 per cent in one year.", False, "Large observed differences can come from chance, above all with few people."),
    ("The ranking looks nearly the same in the next year.", True, "Yes. Chance does not repeat itself."),
    ("Every region has at least one very healthy district.", False, "This says nothing about the differences between regions."),
@@ -181,7 +184,7 @@ p.task("second-survey", "A second survey in the same places", "G2",
   [c("First survey", "top$first", "a table `top` with a column `first`", 6.2236111, 0.002, [(6.5115196, "These are only places above 5 points. The task says 5 or more."), (2.1085317, "This is the second survey.")]),
    c("Guess of the model", "top$guess", "a table `top` with a column `guess`", 2.5974992, 0.004, [(1.814651, "The weight uses the variance within as if there were one person per place. Divide it by people."), (1.193673, "This is the part of the distance that is kept. Add the overall average."), (1.550496, "The weight belongs to the distance from the overall average, and not to the average itself."), (2.471892, "These are the variances and the average of all people. The model should know only the first survey.")]),
    c("Second survey", "top$second", "a table `top` with a column `second`", 2.1085317, 0.002, [(6.2236111, "This is the first survey.")])],
-  "In the first survey, these 84 neighbourhoods had 6.2 points on average. In the second one, they have 2.1. A newspaper might write: \"Distress in the worst neighbourhoods falls by two thirds.\" But nothing has changed, because both surveys took place at the same time. The first averages were high partly by chance, and chance does not repeat itself. The model had guessed 2.6 and came much closer. Over all neighbourhoods, its squared error is 2.06, against 3.57 for the raw averages. Even the overall average, given to everybody, does better than the raw averages (2.17).",
+  "In the first survey, these 84 neighbourhoods had 6.2 points on average. In the second one, they have 2.1. A newspaper might write: \"Distress in the worst neighbourhoods falls by two thirds.\" But nothing has changed, because both surveys took place at the same time. The first averages were high partly by chance, and chance does not repeat itself. The model had guessed 2.6 and came much closer. The guess is still a little too high, because the model expects the same spread of answers in every place. Where the first average is high, the answers lie much further apart, so chance is larger there. The last table takes in all neighbourhoods: the squared error of the model is 2.06, against 3.57 for the raw averages. Even the overall average, given to everybody, does better than the raw averages (2.17).",
   ["C4", "C19"])
 p.task("worth", "What the sample is worth", "G3",
   ["The design effect needs the number of people per place and the intraclass correlation of inactive.",
@@ -189,28 +192,28 @@ p.task("worth", "What the sample is worth", "G3",
    "The standard errors are in the square roots of diag(vcov(model)), with the name village. Divide the one of lme() by the one of lm()."],
   [c("Design effect", "effect", "a number `effect`", 1.7028435, 0.003, [(1.799543, "Subtract 1 from the number of people per place."), (71.281788, "Use the intraclass correlation as a share, not in per cent."), (1.539488, "This is the design effect for distress. Use inactive.")]),
    c("Independent people", "effective", "a number `effective`", 12124.4262, 25, [(35156.915, "You have multiplied by the design effect. Divide by it."), (1466.3709, "You have divided the number of places. Divide the number of people.")]),
-   c("Ratio of the standard errors", "ratio", "a number `ratio`", 1.3299565, 0.004, [(1.7687842, "This is the ratio of the variances. Take the square root."), (0.7519043, "This is the ordinary model divided by the multilevel one. Turn it round."), (1.2626717, "This is the ratio for distress. Use inactive.")])],
-  "For a comparison of places, the 20,646 people are worth about 12,100. The standard error of village is 1.33 times as large in the multilevel model, close to the square root of the design effect (1.30). The small rest comes from the places, which do not all have the same number of people. With only 8 people per place, the design is efficient. With 100 people in each of 206 places, the same correlation would leave fewer than 2,000.",
+   c("Ratio of the standard errors", "ratio", "a number `ratio`", 1.3298776, 0.004, [(1.7685745, "This is the ratio of the variances. Take the square root."), (0.7519489, "This is the ordinary model divided by the multilevel one. Turn it round."), (1.2626415, "This is the ratio for distress. Use inactive.")])],
+  "For a comparison of places, the 20,646 people are worth about 12,100. The standard error of village is 1.33 times as large in the multilevel model, close to the square root of the design effect (1.30). The small rest comes from the places, which do not all have the same number of people. With only 8 people per place, the design is efficient. With 100 people in each of 206 places, the design effect would be 1 + 99 × 0.097 = 10.6, and fewer than 2,000 would be left.",
   ["C5"])
 p.task("regions", "Fixed levels for regions", "G4",
   ["Which part of the formula of the model multilevel has to grow?",
    "The new model is the old one with + factor(region) in the first formula. The fall is 100 times (1 minus after divided by before). The last line is the same as in the guided part, with the new model.",
    "lme() needs the same random part and the same data as before. For the interval, take the row \"village\" of the fixed effects from intervals()."],
-  [c("Fall of the variance in per cent", "fall", "a number `fall` in per cent", 40.5979065, 0.1, [(0.405979, "This is a share. Multiply it by 100."), (59.4020935, "This is what is left. The fall is the rest up to 100."), (68.3442354, "This divides by the variance afterwards. Divide by the one before."), (22.927246, "This compares standard deviations. Use the variances.")]),
-   c("Coefficient of village", "village_r[[\"est.\"]]", "a row `village_r` of intervals()", -0.0112034, 0.0005, [(-0.1799172, "This is the model without regions.")]),
-   c("Upper limit", "village_r[[\"upper\"]]", "a row `village_r` of intervals()", 0.0931436, 0.001, [(-0.0716868, "This is the model without regions."), (-0.1155503, "This is the lower limit.")])],
-  "About 41 per cent of the variance between neighbourhoods lies between the regions. And something else happens: the link with villages disappears. It was −0.18 points and is now −0.01, with an interval from −0.12 to 0.09. Regions with many small municipalities, such as Extremadura and Galicia, report little distress in general. Within a region, people in villages report about as much as others. The random levels alone had not warned us, because they treat the differences between places as unrelated to village. Fixed levels for the regions take out everything that is the same within a region, measured or not.",
+  [c("Fall of the variance in per cent", "fall", "a number `fall` in per cent", 40.5998740, 0.1, [(0.4059987, "This is a share. Multiply it by 100."), (59.4001260, "This is what is left. The fall is the rest up to 100."), (68.3498113, "This divides by the variance afterwards. Divide by the one before."), (22.9285228, "This compares standard deviations. Use the variances.")]),
+   c("Coefficient of village", "village_r[[\"est.\"]]", "a row `village_r` of intervals()", -0.0112782, 0.0005, [(-0.1800029, "This is the model without regions.")]),
+   c("Upper limit", "village_r[[\"upper\"]]", "a row `village_r` of intervals()", 0.0930670, 0.001, [(-0.0717744, "This is the model without regions."), (-0.1156233, "This is the lower limit.")])],
+  "About 41 per cent of the variance between neighbourhoods lies between the regions. And something else happens: the link with villages disappears. It was −0.18 points and is now −0.01, with an interval from −0.12 to 0.09. The table of the regions shows why. In Extremadura, more than half of the people live in villages, and people report the least distress of all. In Murcia, hardly anybody does, and people report the most. Within a region, people in villages report about as much as others. The random levels alone had not warned us, because they treat the differences between places as unrelated to village. Fixed levels for the regions take out everything that is the same within a region, measured or not.",
   ["C8"])
-for x in p.C: x["checked"] = "2026-12-30"
+for x in p.C: x["checked"] = "2027-01-02" if x["id"] in ("C7", "C20", "C21") else "2026-12-30"
 p.write(["data.table", "nlme"])
 def save(n, d): open(D + "/" + n, "w").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
 save("practice/data.json", {"files": [
  {"file": "data/adults.csv", "title": "Spanish health survey 2017, adults aged 25 or older with their neighbourhood, mental distress and exercise", "source": "S7", "licence": "Reuse allowed if source and date are named and nothing is distorted (legal notice of the Ministry of Health, Spain). Source: INE, Ministerio de Sanidad, ENSE 2017, from the R package enseResp (changed 3 June 2026), copied 29 December 2026, a selection. The ministry does not support this use.", "retrieved": "2026-12-29", "rows": 20646,
-  "preparation": "Taken from the public files of the ENSE 2017 in the R package enseResp. Rows: adults aged 25 or older who answered for themselves (21,444 minus 662 with a proxy) and gave all twelve answers of the GHQ-12 (minus 136). place numbers the census sections from 1 to 2,497 (first five digits of the household number). village is 1 for class 6 of the size of the municipality. distress counts the two unfavourable answers of each of the twelve questions. education: low = up to lower secondary, medium = upper secondary, high = higher vocational or university. inactive is 1 for the answer that leisure time holds no exercise. half splits the people of each neighbourhood at random into two halves of the same size, or with one person of difference.",
-  "variables": [{"name": "region", "description": "Autonomous community or city, 19 in all"}, {"name": "place", "description": "Number of the neighbourhood (census section)"}, {"name": "village", "description": "1 if the municipality has less than 10,000 inhabitants, 0 if not"}, {"name": "sex", "description": "female or male"}, {"name": "age", "description": "Age in years"}, {"name": "education", "description": "low, medium or high"}, {"name": "distress", "description": "Complaints in the General Health Questionnaire with 12 questions, 0 to 12"}, {"name": "inactive", "description": "1 if the person does no exercise in leisure time, 0 if not"}, {"name": "half", "description": "Random half of the neighbourhood, 1 or 2"}]}]})
+  "preparation": "Taken from the public files of the ENSE 2017 in the R package enseResp. Rows: adults aged 25 or older who answered for themselves (21,444 minus 662 with a proxy) and gave all twelve answers of the GHQ-12 (minus 136). Ages above 90 are written as 90. place numbers the census sections from 1 to 2,497 (first five digits of the household number). village is 1 for class 6 of the size of the municipality. distress counts the two unfavourable answers of each of the twelve questions. education: low = up to lower secondary, medium = upper secondary, high = higher vocational or university. inactive is 1 for the answer that leisure time holds no exercise. half splits the people of each neighbourhood at random into two halves of the same size, or with one person of difference.",
+  "variables": [{"name": "region", "description": "Autonomous community or city, 19 in all"}, {"name": "place", "description": "Number of the neighbourhood (census section)"}, {"name": "village", "description": "1 if the municipality has less than 10,000 inhabitants, 0 if not"}, {"name": "sex", "description": "female or male"}, {"name": "age", "description": "Age in years, 90 for everybody older than that"}, {"name": "education", "description": "low, medium or high"}, {"name": "distress", "description": "Complaints in the General Health Questionnaire with 12 questions, 0 to 12"}, {"name": "inactive", "description": "1 if the person does no exercise in leisure time, 0 if not"}, {"name": "half", "description": "Random half of the neighbourhood, 1 or 2"}]}]})
 save("package.json", {"format": "primer-package", "format_version": 5, "id": "multilevel-models", "version": "1.0.0", "title": "Multilevel models", "subtitle": "How much places differ, why small ones should not be trusted in a ranking, and what neighbours do to an interval", "field": "Statistics", "language": "en-GB", "created": "2026-12-30",
 "learner": {"note": "Knows ordinary regression and has read results of multilevel models, and wants to understand variances, shrunken averages and the choice between random and fixed levels."},
-"minutes": {"explainer": 26, "toy": 16, "case": 12, "quiz": 26, "practice": 50},
+"minutes": {"explainer": 28, "toy": 16, "case": 12, "quiz": 26, "practice": 55},
 "goals": [{"id": "G1", "text": "Split the variation of an outcome into a part between and a part within groups, and read the intraclass correlation."}, {"id": "G2", "text": "Calculate a shrunken average and explain why it is the better guess for a small group."}, {"id": "G3", "text": "Say how much information grouped data hold for a comparison of groups, and which intervals become too narrow without the groups."}, {"id": "G4", "text": "Fit and read a model with a random intercept and characteristics of people and groups, and say when fixed levels are the better choice."}],
 "prerequisites": [{"term": "Variance and standard deviation", "explanation": "The standard deviation is the typical distance of values from their mean. The variance is its square. Variances of independent parts add up, standard deviations do not."}, {"term": "Regression coefficient", "explanation": "How much the outcome changes on average if a variable is one unit higher and the other variables in the model stay the same."}, {"term": "Standard error", "explanation": "How far an estimate typically lies from the true value because only a sample was asked. An average of n independent people has the standard error: standard deviation divided by the square root of n."}, {"term": "95 per cent interval", "explanation": "A range that shows how much an estimate from a sample can differ by chance. For large samples, it reaches about two standard errors to each side."}],
 "scope": {"includes": ["Variation between and within groups, and the intraclass correlation", "Shrunken averages and rankings", "Design effect and standard errors", "The random intercept with characteristics of both levels, and the choice between random and fixed levels"], "excludes": [{"topic": "Random slopes in practice", "reason": "They let a coefficient differ between groups. The text names them. Fitting and checking them needs a primer of its own."}, {"topic": "Logistic multilevel models in detail", "reason": "The ideas are the same, and the scale of the variance is another one. The last section says what changes."}, {"topic": "Weights of surveys in multilevel models", "reason": "Each level needs weights of its own. This is a special topic of survey statistics."}, {"topic": "What a place does to health", "reason": "A share of variation is no effect. The section on place and health asks this question."}]},
@@ -244,11 +247,14 @@ $\\tau^2$ is the variance between groups, $\\sigma^2$ the variance within, $w_j$
 # dt: rows of people with outcome, place, age, sex, and deprivation of the place
 library(data.table)
 library(nlme)
-# 1. Empty model: variances between and within places
+stopifnot(!anyNA(dt[, .(outcome, place, deprivation, age, sex)]))
+# 1. Empty model: variances between and within places, share with interval
 empty <- lme(outcome ~ 1, random = ~1 | place, data = dt)
 between <- getVarCov(empty)[1, 1]
 within <- sigma(empty)^2
 icc <- between / (between + within)
+limits <- intervals(empty, which = "var-cov")$reStruct$place^2
+icc_limits <- limits / (limits + within)
 # 2. Observed and shrunken averages
 overall <- fixef(empty)[[1]]
 places <- dt[, .(n = .N, observed = mean(outcome)), keyby = place]
@@ -264,7 +270,7 @@ intervals(model, which = "fixed")
 
 ## Reading the result
 
-"[x] per cent of the variation in [outcome] lay between [places]. One unit more deprivation went along with *b* points more (interval), among people of the same age and sex."
+"[x] per cent (interval) of the variation in [outcome] lay between [places]. One unit more deprivation went along with *b* points more (interval), among people of the same age and sex."
 
 ## Typical mistakes
 
@@ -275,7 +281,7 @@ intervals(model, which = "fixed")
 
 ## In a paper
 
-We fitted a linear multilevel model with [n] people (level 1) in [k] neighbourhoods (level 2; [smallest] to [largest] people each) and a random intercept (REML, R package nlme). The intraclass correlation was [x] per cent in the empty model and [y] per cent with age, sex and deprivation. Averages of neighbourhoods are shrunken estimates.
+We fitted a linear multilevel model with [n] people (level 1) in [k] neighbourhoods (level 2; [smallest] to [largest] people each) and a random intercept (REML, R package nlme). The intraclass correlation was [x] per cent (95 per cent interval) in the empty model and [y] per cent with age, sex and deprivation. Averages of neighbourhoods are shrunken estimates.
 
 ## References
 
@@ -285,11 +291,11 @@ open(D + "/tutor.md", "w").write('''## Misunderstandings
 
 - **"An intraclass correlation of 2 per cent means that schools do not matter."** It says that schools hardly differ. What all schools do alike does not show up in it. Ask what a trial would have to look like.
 - **"Shrinkage is cheating with the data."** Let the learner guess the average of a second sample of four people from the same place. Nearly everybody pulls it towards the middle.
-- **"The model says that our small place is fine."** It says that few people are too few to tell. Low information and good health look alike in a single number.
-- **"With a multilevel model, all standard errors become larger."** Those of characteristics of places do. Those of characteristics that vary within places hardly change and may become smaller.
-- **"Random effects control for the place."** They let the levels vary, and treat them as unrelated to the exposure. The task `regions` shows what this can miss.
-- **"The intraclass correlation is an effect of the place."** It also contains who lives there, and in surveys perhaps the interviewer.
-- **"More people solve everything."** For a characteristic of places, more people per place soon add nothing. The number of places counts.
+- **"The model says that our small place is fine."** It says that few people are too few to tell. Low information and good health look alike in a single number. Ask what the estimate would be with no patients at all.
+- **"With a multilevel model, all standard errors become larger."** Those of characteristics of places do. Those of characteristics that vary within places hardly change and may become smaller. Ask with whom a woman is compared in the model: with men of her own town, or of other towns?
+- **"Random effects control for the place."** They let the levels vary, and treat them as unrelated to the exposure. The task `regions` shows what this can miss. Ask what the coefficient of smoking would pick up if poorer towns had more smokers.
+- **"The intraclass correlation is an effect of the place."** It also contains who lives there, and in surveys perhaps the interviewer. Ask what would happen to the number if the residents of two streets changed places.
+- **"More people solve everything."** For a characteristic of places, more people per place soon add little. The number of places counts. Ask how much 1,000 further pupils of one school tell about the effect of its canteen.
 
 ## Other explanations
 
@@ -331,10 +337,10 @@ The calculation of 16 to 47 per cent is by the author of the primer {C14}.
 - **Shrink:** place 1699 with 6 people from 7.7 to 3.4. Place 2163 with 10 people from the sixth to the second position. 312 places without complaints go to 0.7 to 1.3.
 - **Village:** −0.19 (standard error 0.044) in the ordinary model, −0.18 (0.055) in the multilevel one.
 - **exercise:** 0.0227 between, 9.7 per cent.
-- **second-survey:** 84 places, 6.2 in the first survey, guess 2.6, second survey 2.1. The guess is still too high, because these places were chosen for their highest averages and the scores are skewed.
+- **second-survey:** 84 places, 6.2 in the first survey, guess 2.6, second survey 2.1. The guess is still too high, because the model takes the variance within places as 6.6 everywhere. Among the places at the top of the first survey, it is about 29. Choosing the highest averages is no reason: in data made from the model itself, guess and second survey agree. Squared errors over all places: 3.57 raw, 2.06 model, 2.17 overall average.
 - **worth:** design effect 1.70, 12,124 people, ratio 1.33.
-- **regions:** the variance falls by 41 per cent, village −0.01 (−0.12 to 0.09).
-- **Own data:** the script stops with fewer than ten groups, if every group has one row, or if a characteristic in `my_places` differs within a group.
+- **regions:** the variance falls by 41 per cent, village −0.01 (−0.12 to 0.09). Extremadura: 55 per cent in villages, 0.6 points. Murcia: 4 per cent, 2.5 points.
+- **Own data:** the script stops with fewer than ten groups, if every group has one row, if a characteristic has one value only, or if one in `my_places` differs within a group. It prints how many rows have all answers, and an interval for the intraclass correlation.
 
 ## Limits
 

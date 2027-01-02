@@ -68,10 +68,20 @@ poland[, cohort := 5 * (born %/% 5)]
 poland
 ```
 
+Two of the four levels join schools that ISCED keeps apart. [Vocational schools stand at level 3 of ISCED, lower secondary ones at level 2, and post-secondary ones at level 4.]{.C36} The years of schooling show how mixed the two levels are. We look at the women.
+
+```{r mixed-levels}
+# Women at both levels: share with at most 9 and with at most 15 years of schooling, in per cent
+poland[sex == "female" & education %in% c("vocational", "tertiary") & !is.na(school), .(
+  up_to_9 = 100 * weighted.mean(school <= 9, weight),
+  up_to_15 = 100 * weighted.mean(school <= 15, weight)
+), keyby = .(education, period)]
+```
+
 ::: check
-By their names, two of the four levels mix groups that ISCED keeps apart. Which ones, and does it matter here?
+Somebody who stopped after lower secondary school has about 9 years of schooling. For which comparison could one of the two mixtures become a problem?
 +++
-"Vocational" names basic vocational and lower secondary schools. [Vocational schools stand at level 3 of ISCED, lower secondary ones at level 2, and post-secondary ones at level 4.]{.C36} But nearly everybody at this level in our file has a basic vocational school, so here the mixture does not matter. "Tertiary" joins degrees with post-secondary schools, and this mixture is real. It has even changed: among women, post-secondary schools made up 37 per cent of the level in the early period and 19 per cent in the late one. (Both facts come from the detailed answers of the survey, which are not in the file.) The levels have an order, so they can be ranked. For a comparison with Eurostat's groups, the medium and the high one could not be told apart.
+At the vocational level, hardly anybody has so few years, so nearly everybody has a basic vocational school. This mixture does no harm. The tertiary level has changed. In the early period, 40 per cent of its women had at most 15 years of schooling, in the late one 24 per cent. If women with a short course smoke more than women with a long one, smoking at this level falls, although nobody has stopped. This is the trap of the whole primer inside one level. It matters when you compare women over time, as in the first task.
 :::
 
 ## Who has which certificate? {#cohorts}

@@ -10,3 +10,4 @@ f <- function(w) (1 - w)^2 * 16 + w^2 * 144 / 4; cat("optimum", optimize(f, c(0,
 # Simulation: correlation of averages of two samples = weight
 set.seed(1); u <- rnorm(2e5, 0, 4); cat("simulated", cor(u + rnorm(2e5, 0, 12 / sqrt(4)), u + rnorm(2e5, 0, 12 / sqrt(4))), "\n")
 cat("206 places of 100:", 20646 / (1 + 99 * .0967), "\n")
+cat("check of the model section", 100 * 12 / 120, 100 * 12 / 102, " design effect with 100 people", 1 + 99 * .097, " households", 100 * (33046 - 23860) / 33046, "\n")

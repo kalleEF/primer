@@ -8,7 +8,7 @@ A **multilevel model** deals with all three. It looks at people and places at th
 
 ## Two kinds of differences {#variation}
 
-Take blood pressure in a city with many neighbourhoods. People differ for two reasons that we can separate. Some neighbourhoods have a higher average than others: this is the variation **between** places. And within each neighbourhood, people differ from their own average: this is the variation **within** places. As variances, the two parts add up to the whole.
+The model begins with a question that no ranking answers: how much do places differ at all? Take blood pressure in a city with many neighbourhoods. People differ for two reasons that we can separate. Some neighbourhoods have a higher average than others: this is the variation **between** places. And within each neighbourhood, people differ from their own average: this is the variation **within** places. As variances, the two parts add up to the whole.
 
 ::: example A city in numbers
 Between the neighbourhoods, averages vary with a standard deviation of 4 mmHg, so the variance between is 4² = 16. Within the neighbourhoods, people vary with a standard deviation of 12 mmHg, so the variance within is 12² = 144. Together, this makes 160. The places hold 16 ÷ 160 = **10 per cent** of the variation, the people in them 90 per cent.
@@ -16,9 +16,9 @@ Between the neighbourhoods, averages vary with a standard deviation of 4 mmHg, s
 
 [This share is called the **intraclass correlation**: the variance between divided by the sum of both variances.]{C2} The name comes from a second meaning. [The number is also the correlation that we expect between two people from the same place.]{C2} With 10 per cent, two neighbours resemble each other a little more than two strangers.
 
-The figure shows two cities with the same total variation. Each dot is a person, each short bar the average of a neighbourhood, and the dashed line the average of the city. On the left, the places hold 5 per cent of the variation, on the right 50 per cent.
+The figure shows two cities with the same total variation. Each dot is a person, each short bar the average of a neighbourhood, and the dashed line the average of the city. In the first city, the places hold 5 per cent of the variation, in the second one 50 per cent.
 
-![Two panels with twelve places each and dots for people. Left: the averages of the places lie close together and the dots overlap widely. Right: the averages lie far apart and the dots of most places hardly overlap.](figures/two_cities.svg)
+![Two cities with twelve places each and dots for people. In the first city, the averages of the places lie close together, and the dots overlap widely. In the second one, the averages lie far apart, and the dots of many places hardly overlap.](figures/two_cities.svg)
 
 How large is it in real life? Juan Merlo and colleagues (2016) looked at 43,291 patients of general practitioners in Malmö in Sweden and at the 218 neighbourhoods in which they lived. [Among people of the same age, sex and income, the intraclass correlation was 1 per cent for the use of psychotropic drugs. For the choice between a private and a public general practitioner, it was close to 60 per cent.]{C3} So the address says next to nothing about who takes such drugs, and a great deal about who sees a private doctor. (Both outcomes are yes or no. The share is then calculated on another scale, see the last section.)
 
@@ -30,7 +30,7 @@ It says that 2 per cent of the differences in weight lie between schools. So kno
 
 ## What the average of a small place is worth {#shrinkage}
 
-Now to the ranking. A neighbourhood with four people in the survey has an average blood pressure of 150, the whole city one of 130. Is this neighbourhood really so high?
+Once we know how much places differ, we can come back to the ranking. A neighbourhood with four people in the survey has an average blood pressure of 150, the whole city one of 130. Is this neighbourhood really so high?
 
 Part of the distance is chance. The average of only four people wavers a lot. The model asks how much of the distance to expect from chance and how much from true differences between places, and keeps only the second part. [The share that is kept is called the shrinkage factor, or weight: the variance between places, divided by the sum of this variance and the variance within places divided by the number of people.]{C4}
 
@@ -48,7 +48,7 @@ This pull towards the average is called **shrinkage**. It feels like cheating at
 [The pull is strong if a place has few people, if people within places differ a lot, and if places differ little.]{C4} It is weak in the opposite case. With no people at all from a place, the best guess is the average of all.
 
 ::: pitfall Fair to the group, hard on the special case
-Shrinkage makes the estimates better on average over all places. For a single one, it can be wrong. A small village with a real problem is pulled towards the average like any other. So a low estimate for a small place means "we cannot tell yet" and never "there is no problem".
+[Shrinkage makes the estimates better on average over all places.]{C21} For a single one, it can be wrong. A small village with a real problem is pulled towards the average like any other. So a low estimate for a small place means "we cannot tell yet" and never "there is no problem".
 :::
 
 ::: check
@@ -59,7 +59,7 @@ The weight also contains the variance between places. In a country whose regions
 
 ## Why the intervals change {#intervals}
 
-People from the same place are partly copies of each other. So a sample of 1,000 people from 40 places tells less than 1,000 people from everywhere. The **design effect** says how much less: [1 plus the number of people per place minus 1, times the intraclass correlation. Dividing the number of people by it gives the effective sample size.]{C5}
+The third problem of the opening was the interval. People from the same place are partly copies of each other. So a sample of 1,000 people from 40 places tells less than 1,000 people from everywhere. The **design effect** says how much less: [1 plus the number of people per place minus 1, times the intraclass correlation. Dividing the number of people by it gives the effective sample size.]{C5}
 
 With 25 people from each of 40 places and an intraclass correlation of 10 per cent, the design effect is 1 + 24 × 0.10 = 3.4. For everything that belongs to a place, such as its deprivation, the 1,000 people are worth 1,000 ÷ 3.4 = **294** independent people. Intervals become wider by the square root of 3.4, or 1.8 times.
 
@@ -81,7 +81,7 @@ The programme belongs to the school, so the children of a school count as partly
 Skip this section if you can write down a regression with a random intercept and say what each part means.
 :::
 
-A multilevel model is a regression with one more piece. For person $i$ in place $j$:
+All of this fits into one equation. A multilevel model is a regression with one more piece. For person $i$ in place $j$:
 
 $$y_{ij} = \beta_0 + \beta_1\, \text{age}_{ij} + \beta_2\, \text{deprivation}_j + u_j + e_{ij}$$
 
@@ -89,9 +89,17 @@ $$y_{ij} = \beta_0 + \beta_1\, \text{age}_{ij} + \beta_2\, \text{deprivation}_j 
 - $u_j$ is the level of the place: how far it lies above or below what age and deprivation predict. The model sees these levels as draws from a normal distribution around zero and estimates their variance. They are called [random effects](primer:fixed-effects-regression#choose), and this version has a **random intercept**.
 - $e_{ij}$ is what is left for each person.
 
-With characteristics in the model, the variances describe what is left between places and within them. If deprivation goes along with a part of the differences between places, the variance of $u_j$ falls. A further step lets a coefficient differ between places as well, for example because age goes along with blood pressure more closely in some of them. This is a random slope.
+With characteristics in the model, the variances describe what is left between places and within them. If deprivation goes along with a part of the differences between places, the variance of $u_j$ falls.
+
+A further step lets a coefficient differ between places as well, for example because age goes along with blood pressure more closely in some of them. This is a random slope.
 
 The places can be schools, hospitals, countries, or the same person at several times. The model needs enough of them. With five countries, nobody can say how much countries differ in general, just as nobody would estimate a standard deviation from five people. Then give each country a level of its own, as in the next section.
+
+::: check
+A model for the reading scores of pupils holds no characteristics. The variance between schools is 12, the variance within them 108. Now the age of the pupils enters. The variance within falls to 90, and the one between stays at 12. What happens to the intraclass correlation? Have the schools become more important?
++++
+It rises from 12 ÷ 120 = 10 per cent to 12 ÷ 102 = 11.8 per cent. The schools differ exactly as much as before. Age has gone along with a part of the differences among pupils, so less is left there, and the same 12 are a larger part of the rest. So compare the variances of two models beside the shares.
+:::
 
 ## Random or fixed levels? {#choose}
 
@@ -99,7 +107,7 @@ The places can be schools, hospitals, countries, or the same person at several t
 Skip this section if you can say what fixed levels remove, and why they leave no room for characteristics of places.
 :::
 
-You could also give each place a level of its own with [fixed effects](primer:fixed-effects-regression). Which one fits depends on the question.
+The model draws the levels of the places from one distribution. You could also give each place a level of its own with [fixed effects](primer:fixed-effects-regression). Which one fits follows from the question.
 
 | Question | Random levels | Fixed levels |
 | :-- | :-- | :-- |
@@ -112,9 +120,11 @@ The last row is the price. The model with random levels treats them as unrelated
 
 ## In a report {#report}
 
-[In R, the function lme of the package nlme fits such models]{C18}, and the package lme4 is another common choice. In a report, name the levels and their numbers: how many people in how many places, and the smallest and largest place. Give both variances or the intraclass correlation, first without and then with characteristics in the model. Show rankings only with intervals, and say that the estimates are shrunken.
+Whichever levels you choose, a reader has to see them. Name the levels and their numbers: how many people in how many places, and the smallest and largest place. Give both variances or the intraclass correlation, first without and then with characteristics in the model. All of these are estimates from a sample, so the intraclass correlation needs an interval like any other number. The practice shows how to get it. Show rankings only with intervals, and say that the estimates are shrunken.
 
-For yes/no outcomes, such as smoking, the usual choice is a logistic multilevel model. [Its intraclass correlation is calculated on another scale, and many authors add a median odds ratio, which translates the variance between places into an odds ratio.]{C9} The ideas of this primer stay the same.
+[In R, the function lme of the package nlme fits such models.]{C18} The package lme4 does so, too.
+
+For yes/no outcomes, such as smoking, there are logistic multilevel models. [Their intraclass correlation is mostly calculated on another scale. A median odds ratio translates the variance between places into an odds ratio.]{C9} The ideas of this primer stay the same.
 
 ::: formal Where the weight comes from
 Let $\bar y_j$ be the observed average of $n_j$ people, $\mu$ the overall average, $\tau^2$ the variance between places and $\sigma^2$ the variance within them. We look for the number $w$ that makes the guess $\mu + w\,(\bar y_j - \mu)$ best on average.

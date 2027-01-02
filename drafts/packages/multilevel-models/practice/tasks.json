@@ -132,7 +132,7 @@
           ]
         }
       ],
-      "explanation": "In the first survey, these 84 neighbourhoods had 6.2 points on average. In the second one, they have 2.1. A newspaper might write: \"Distress in the worst neighbourhoods falls by two thirds.\" But nothing has changed, because both surveys took place at the same time. The first averages were high partly by chance, and chance does not repeat itself. The model had guessed 2.6 and came much closer. Over all neighbourhoods, its squared error is 2.06, against 3.57 for the raw averages. Even the overall average, given to everybody, does better than the raw averages (2.17).",
+      "explanation": "In the first survey, these 84 neighbourhoods had 6.2 points on average. In the second one, they have 2.1. A newspaper might write: \"Distress in the worst neighbourhoods falls by two thirds.\" But nothing has changed, because both surveys took place at the same time. The first averages were high partly by chance, and chance does not repeat itself. The model had guessed 2.6 and came much closer. The guess is still a little too high, because the model expects the same spread of answers in every place. Where the first average is high, the answers lie much further apart, so chance is larger there. The last table takes in all neighbourhoods: the squared error of the model is 2.06, against 3.57 for the raw averages. Even the overall average, given to everybody, does better than the raw averages (2.17).",
       "claims": [
         "C4",
         "C19"
@@ -190,25 +190,25 @@
           "label": "Ratio of the standard errors",
           "value": "ratio",
           "needs": "a number `ratio`",
-          "expected": 1.3299565,
+          "expected": 1.3298776,
           "tolerance": 0.004,
           "slips": [
             {
-              "value": 1.7687842,
+              "value": 1.7685745,
               "feedback": "This is the ratio of the variances. Take the square root."
             },
             {
-              "value": 0.7519043,
+              "value": 0.7519489,
               "feedback": "This is the ordinary model divided by the multilevel one. Turn it round."
             },
             {
-              "value": 1.2626717,
+              "value": 1.2626415,
               "feedback": "This is the ratio for distress. Use inactive."
             }
           ]
         }
       ],
-      "explanation": "For a comparison of places, the 20,646 people are worth about 12,100. The standard error of village is 1.33 times as large in the multilevel model, close to the square root of the design effect (1.30). The small rest comes from the places, which do not all have the same number of people. With only 8 people per place, the design is efficient. With 100 people in each of 206 places, the same correlation would leave fewer than 2,000.",
+      "explanation": "For a comparison of places, the 20,646 people are worth about 12,100. The standard error of village is 1.33 times as large in the multilevel model, close to the square root of the design effect (1.30). The small rest comes from the places, which do not all have the same number of people. With only 8 people per place, the design is efficient. With 100 people in each of 206 places, the design effect would be 1 + 99 × 0.097 = 10.6, and fewer than 2,000 would be left.",
       "claims": [
         "C5"
       ]
@@ -227,23 +227,23 @@
           "label": "Fall of the variance in per cent",
           "value": "fall",
           "needs": "a number `fall` in per cent",
-          "expected": 40.5979065,
+          "expected": 40.599874,
           "tolerance": 0.1,
           "slips": [
             {
-              "value": 0.405979,
+              "value": 0.4059987,
               "feedback": "This is a share. Multiply it by 100."
             },
             {
-              "value": 59.4020935,
+              "value": 59.400126,
               "feedback": "This is what is left. The fall is the rest up to 100."
             },
             {
-              "value": 68.3442354,
+              "value": 68.3498113,
               "feedback": "This divides by the variance afterwards. Divide by the one before."
             },
             {
-              "value": 22.927246,
+              "value": 22.9285228,
               "feedback": "This compares standard deviations. Use the variances."
             }
           ]
@@ -252,11 +252,11 @@
           "label": "Coefficient of village",
           "value": "village_r[[\"est.\"]]",
           "needs": "a row `village_r` of intervals()",
-          "expected": -0.0112034,
+          "expected": -0.0112782,
           "tolerance": 0.0005,
           "slips": [
             {
-              "value": -0.1799172,
+              "value": -0.1800029,
               "feedback": "This is the model without regions."
             }
           ]
@@ -265,21 +265,21 @@
           "label": "Upper limit",
           "value": "village_r[[\"upper\"]]",
           "needs": "a row `village_r` of intervals()",
-          "expected": 0.0931436,
+          "expected": 0.093067,
           "tolerance": 0.001,
           "slips": [
             {
-              "value": -0.0716868,
+              "value": -0.0717744,
               "feedback": "This is the model without regions."
             },
             {
-              "value": -0.1155503,
+              "value": -0.1156233,
               "feedback": "This is the lower limit."
             }
           ]
         }
       ],
-      "explanation": "About 41 per cent of the variance between neighbourhoods lies between the regions. And something else happens: the link with villages disappears. It was −0.18 points and is now −0.01, with an interval from −0.12 to 0.09. Regions with many small municipalities, such as Extremadura and Galicia, report little distress in general. Within a region, people in villages report about as much as others. The random levels alone had not warned us, because they treat the differences between places as unrelated to village. Fixed levels for the regions take out everything that is the same within a region, measured or not.",
+      "explanation": "About 41 per cent of the variance between neighbourhoods lies between the regions. And something else happens: the link with villages disappears. It was −0.18 points and is now −0.01, with an interval from −0.12 to 0.09. The table of the regions shows why. In Extremadura, more than half of the people live in villages, and people report the least distress of all. In Murcia, hardly anybody does, and people report the most. Within a region, people in villages report about as much as others. The random levels alone had not warned us, because they treat the differences between places as unrelated to village. Fixed levels for the regions take out everything that is the same within a region, measured or not.",
       "claims": [
         "C8"
       ]

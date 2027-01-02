@@ -11,6 +11,11 @@
 .chance { fill: none; stroke: var(--ink-soft); stroke-width: 1.3; stroke-dasharray: 5 4; }
 .towns { fill: none; stroke: var(--accent, #b4540a); stroke-width: 2.6; }
 .persons { fill: none; stroke: var(--mark); stroke-width: 2.2; }
+.seen.before, .guess.before { fill: none; stroke-dasharray: 3 3; stroke-width: 1.8; }
+.guess.before { stroke: var(--ink-soft); }
+.guess.a.before { stroke: var(--accent, #b4540a); }
+.guess.b.before { stroke: var(--mark); }
+.towns.before { stroke-dasharray: 5 4; stroke-width: 1.8; }
 .names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
 .names span { display: inline-flex; align-items: center; }
 .names svg { width: 1.6rem; height: 0.8rem; margin: 0 0.35rem 0 0; }
@@ -24,6 +29,7 @@
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="seen" cx="8" cy="4.5" r="3.4"/></svg>observed</span>
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="guess" cx="8" cy="4.5" r="3.6"/></svg>model</span>
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="chance" d="M0 1C6 3 10 4 16 4"/></svg>range of chance</span>
+      <span>Dashed outlines: before a change</span>
     </p>
     <svg id="funnel" viewBox="0 0 430 340" role="img"></svg>
   </div>
@@ -32,6 +38,7 @@
     <p class="names">
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="towns" d="M2 9C6 9 6 1 8 1S10 9 14 9"/></svg>true levels of towns</span>
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="persons" d="M0 9C5 9 5 3 8 3S11 9 16 9"/></svg>people within a town</span>
+      <span>Dashed: before a change</span>
     </p>
     <svg id="curves" viewBox="0 0 430 340" role="img"></svg>
   </div>
@@ -91,7 +98,6 @@ const EXPERIMENTS = [
     options: ["It stays at 63.5", "Near 70, about two thirds of the way that was left", "At 74, because 32 people are enough"],
     correct: 1,
     button: "Ask 32 people",
-    hide: ["weight", "townA"],
     before: { now: { ...START }, labels: ["8 people"] },
     after: { now: { ...START, people: 32 }, other: { ...START }, labels: ["32", "8 people"] },
     explanation: [
@@ -106,7 +112,6 @@ const EXPERIMENTS = [
     options: ["Town A, as before", "Town B", "Both stand at the same place"],
     correct: 1,
     button: "Go to the second country",
-    hide: ["icc", "weight", "townA", "townB"],
     before: { now: { ...START }, labels: ["8 points"] },
     after: { now: { ...START, between: 4 }, other: { ...START }, labels: ["4 points", "8"] },
     explanation: [
@@ -121,7 +126,6 @@ const EXPERIMENTS = [
     options: ["About 960", "About 750", "About 520"],
     correct: 2,
     button: "Let the towns differ a little",
-    hide: ["icc", "worth"],
     before: { now: { ...START, between: 0 }, labels: ["No difference"] },
     after: { now: { ...START, between: 4 }, other: { ...START, between: 0 }, labels: ["4 points", "None"] },
     explanation: [
@@ -155,7 +159,11 @@ const CHALLENGES = [
   },
 ];
 
-const inWords = (state) => `${fixed(0)(state.people)} people with an average of ${fixed(0)(state.mean)} points in town A, and a standard deviation of ${fixed(0)(state.between)} ${state.between === 1 ? "point" : "points"} between the towns`;
+const inWords = (state) => changes(state, {
+  people: (value) => `${fixed(0)(value)} people in town A`,
+  mean: (value) => `an observed average of ${fixed(0)(value)} points`,
+  between: (value) => `a standard deviation of ${fixed(0)(value)} ${value === 1 ? "point" : "points"} between the towns`,
+});
 
 const ROWS = [
   ["townA", "Town A", "Estimate of the model, points", fixed(1)],
@@ -164,7 +172,7 @@ const ROWS = [
   ["icc", "Between", "Intraclass correlation", fixed(1, "%")],
   ["worth", "Worth", "1,000 people from 40 towns, for a comparison of towns", fixed(0)],
 ];
-const LIVE = ["townA", "townB", "icc"];
+const LIVE = ["townA", "townB", "icc", "worth"];
 
 function buildControls() {
   fields("numbers", [
@@ -177,7 +185,7 @@ function buildControls() {
 
 function drawFigure(view) {
   const state = view.now;
-  const hidden = secret("townA");
+  const before = view.other;
   const { overall, within, townB, others } = toyModel;
 
   // Rings and dots: number of people on a logarithmic axis, averages upwards
@@ -192,13 +200,23 @@ function drawFigure(view) {
     }
     funnel.line(limit, "chance");
   }
+
+  // The model before the change as dashed outlines, for towns whose estimate has moved
+  const earlier = (town, kind) => {
+    const guess = toyModel.estimate(town, before.between);
+    if (kind === "a" && (before.people !== state.people || before.mean !== state.mean)) funnel.dot(place(town[0]), town[1], "seen a before", 6);
+    if (Math.abs(guess - toyModel.estimate(kind === "a" ? [state.people, state.mean] : town, state.between)) > 0.05) funnel.dot(place(town[0]), guess, `guess ${kind} before`, kind ? 6 : 4.5);
+  };
+  if (before) {
+    others.forEach((town) => earlier(town, ""));
+    earlier(townB, "b");
+    earlier([before.people, before.mean], "a");
+  }
   const draw = (town, kind, name) => {
     const [n, mean] = town;
     const guess = toyModel.estimate(town, state.between);
-    if (!hidden) {
-      funnel.line([[place(n), mean], [place(n), guess]], `pull ${kind}`);
-      funnel.dot(place(n), guess, `guess ${kind}`, kind ? 6 : 4.5);
-    }
+    funnel.line([[place(n), mean], [place(n), guess]], `pull ${kind}`);
+    funnel.dot(place(n), guess, `guess ${kind}`, kind ? 6 : 4.5);
     funnel.dot(place(n), mean, `seen ${kind}`, kind ? 6 : 4.5);
     if (name) funnel.text(place(n), mean, name, { dx: kind === "a" && n > 200 ? -13 : 13, dy: -6, anchor: kind === "a" && n > 200 ? "end" : "start" });
   };
@@ -206,7 +224,7 @@ function drawFigure(view) {
   draw(townB, "b", "B");
   draw([state.people, state.mean], "a", "A");
   funnel.grip(place(state.people), state.mean, (x, y) => change({ people: within10(10 ** x), mean: Math.round(Math.min(80, Math.max(20, y))) }));
-  funnel.show(`Town A: ${state.people} people, observed average ${state.mean}${hidden ? "" : `, model ${fixed(1)(toyModel.estimate([state.people, state.mean], state.between))}`}. Town B: 150 people, observed average 62${hidden ? "" : `, model ${fixed(1)(toyModel.estimate(townB, state.between))}`}. The average of all towns is 50.`);
+  funnel.show(`Town A: ${state.people} people, observed average ${state.mean}, model ${fixed(1)(toyModel.estimate([state.people, state.mean], state.between))}. Town B: 150 people, observed average 62, model ${fixed(1)(toyModel.estimate(townB, state.between))}. The average of all towns is 50.`);
 
   // Curves: both distributions with the same area, the one of the towns cut at the top
   const curves = chart("curves", { height: 340, x: [0, 100], y: [0, 0.1], xTicks: [0, 20, 40, 60, 80, 100], yTicks: [], xText: fixed(0), xTitle: "Wellbeing, points" });
@@ -216,8 +234,9 @@ function drawFigure(view) {
     return points;
   };
   curves.line(bell(within), "persons");
-  if (state.between > 0) curves.line(bell(state.between), "towns");
-  else curves.line([[overall, 0], [overall, 0.1]], "towns");
+  const levels = (between, kind) => curves.line(between > 0 ? bell(between) : [[overall, 0], [overall, 0.1]], kind);
+  if (before && before.between !== state.between) levels(before.between, "towns before");
+  levels(state.between, "towns");
   curves.show(`People within a town differ with a standard deviation of 20 points, the true levels of the towns with ${state.between} points.`);
   showFields(state);
 }

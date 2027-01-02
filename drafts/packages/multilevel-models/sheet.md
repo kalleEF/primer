@@ -26,11 +26,14 @@ $\tau^2$ is the variance between groups, $\sigma^2$ the variance within, $w_j$ t
 # dt: rows of people with outcome, place, age, sex, and deprivation of the place
 library(data.table)
 library(nlme)
-# 1. Empty model: variances between and within places
+stopifnot(!anyNA(dt[, .(outcome, place, deprivation, age, sex)]))
+# 1. Empty model: variances between and within places, share with interval
 empty <- lme(outcome ~ 1, random = ~1 | place, data = dt)
 between <- getVarCov(empty)[1, 1]
 within <- sigma(empty)^2
 icc <- between / (between + within)
+limits <- intervals(empty, which = "var-cov")$reStruct$place^2
+icc_limits <- limits / (limits + within)
 # 2. Observed and shrunken averages
 overall <- fixef(empty)[[1]]
 places <- dt[, .(n = .N, observed = mean(outcome)), keyby = place]
@@ -46,7 +49,7 @@ intervals(model, which = "fixed")
 
 ## Reading the result
 
-"[x] per cent of the variation in [outcome] lay between [places]. One unit more deprivation went along with *b* points more (interval), among people of the same age and sex."
+"[x] per cent (interval) of the variation in [outcome] lay between [places]. One unit more deprivation went along with *b* points more (interval), among people of the same age and sex."
 
 ## Typical mistakes
 
@@ -57,7 +60,7 @@ intervals(model, which = "fixed")
 
 ## In a paper
 
-We fitted a linear multilevel model with [n] people (level 1) in [k] neighbourhoods (level 2; [smallest] to [largest] people each) and a random intercept (REML, R package nlme). The intraclass correlation was [x] per cent in the empty model and [y] per cent with age, sex and deprivation. Averages of neighbourhoods are shrunken estimates.
+We fitted a linear multilevel model with [n] people (level 1) in [k] neighbourhoods (level 2; [smallest] to [largest] people each) and a random intercept (REML, R package nlme). The intraclass correlation was [x] per cent (95 per cent interval) in the empty model and [y] per cent with age, sex and deprivation. Averages of neighbourhoods are shrunken estimates.
 
 ## References
 

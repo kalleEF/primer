@@ -24,7 +24,7 @@ $$\text{rank}_k = \sum_{j<k} s_j + \frac{s_k}{2} \qquad \text{bottom to top} = \
 
 ```r
 # dt: people of one sex. outcome (0/1), level (factor, lowest first), weight,
-# period (two years), cohort (5 * (born %/% 5)), id (person or cluster)
+# period (2004 and 2014), cohort (5 * (born %/% 5)), id (person or cluster)
 library(data.table); stopifnot(!anyNA(dt), is.numeric(dt$period))
 stopifnot(uniqueN(dt$period) == 2, table(dt$period, dt$level) > 0)
 gaps <- function(d) {

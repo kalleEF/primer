@@ -2,11 +2,11 @@
 
 - **"An intraclass correlation of 2 per cent means that schools do not matter."** It says that schools hardly differ. What all schools do alike does not show up in it. Ask what a trial would have to look like.
 - **"Shrinkage is cheating with the data."** Let the learner guess the average of a second sample of four people from the same place. Nearly everybody pulls it towards the middle.
-- **"The model says that our small place is fine."** It says that few people are too few to tell. Low information and good health look alike in a single number.
-- **"With a multilevel model, all standard errors become larger."** Those of characteristics of places do. Those of characteristics that vary within places hardly change and may become smaller.
-- **"Random effects control for the place."** They let the levels vary, and treat them as unrelated to the exposure. The task `regions` shows what this can miss.
-- **"The intraclass correlation is an effect of the place."** It also contains who lives there, and in surveys perhaps the interviewer.
-- **"More people solve everything."** For a characteristic of places, more people per place soon add nothing. The number of places counts.
+- **"The model says that our small place is fine."** It says that few people are too few to tell. Low information and good health look alike in a single number. Ask what the estimate would be with no patients at all.
+- **"With a multilevel model, all standard errors become larger."** Those of characteristics of places do. Those of characteristics that vary within places hardly change and may become smaller. Ask with whom a woman is compared in the model: with men of her own town, or of other towns?
+- **"Random effects control for the place."** They let the levels vary, and treat them as unrelated to the exposure. The task `regions` shows what this can miss. Ask what the coefficient of smoking would pick up if poorer towns had more smokers.
+- **"The intraclass correlation is an effect of the place."** It also contains who lives there, and in surveys perhaps the interviewer. Ask what would happen to the number if the residents of two streets changed places.
+- **"More people solve everything."** For a characteristic of places, more people per place soon add little. The number of places counts. Ask how much 1,000 further pupils of one school tell about the effect of its canteen.
 
 ## Other explanations
 
@@ -48,10 +48,10 @@ The calculation of 16 to 47 per cent is by the author of the primer {C14}.
 - **Shrink:** place 1699 with 6 people from 7.7 to 3.4. Place 2163 with 10 people from the sixth to the second position. 312 places without complaints go to 0.7 to 1.3.
 - **Village:** −0.19 (standard error 0.044) in the ordinary model, −0.18 (0.055) in the multilevel one.
 - **exercise:** 0.0227 between, 9.7 per cent.
-- **second-survey:** 84 places, 6.2 in the first survey, guess 2.6, second survey 2.1. The guess is still too high, because these places were chosen for their highest averages and the scores are skewed.
+- **second-survey:** 84 places, 6.2 in the first survey, guess 2.6, second survey 2.1. The guess is still too high, because the model takes the variance within places as 6.6 everywhere. Among the places at the top of the first survey, it is about 29. Choosing the highest averages is no reason: in data made from the model itself, guess and second survey agree. Squared errors over all places: 3.57 raw, 2.06 model, 2.17 overall average.
 - **worth:** design effect 1.70, 12,124 people, ratio 1.33.
-- **regions:** the variance falls by 41 per cent, village −0.01 (−0.12 to 0.09).
-- **Own data:** the script stops with fewer than ten groups, if every group has one row, or if a characteristic in `my_places` differs within a group.
+- **regions:** the variance falls by 41 per cent, village −0.01 (−0.12 to 0.09). Extremadura: 55 per cent in villages, 0.6 points. Murcia: 4 per cent, 2.5 points.
+- **Own data:** the script stops with fewer than ten groups, if every group has one row, if a characteristic has one value only, or if one in `my_places` differs within a group. It prints how many rows have all answers, and an interval for the intraclass correlation.
 
 ## Limits
 

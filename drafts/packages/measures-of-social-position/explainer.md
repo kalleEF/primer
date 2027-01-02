@@ -21,9 +21,9 @@ Studies on health inequalities ask who is ill more often or dies earlier, and by
 
 Angelo d'Errico and colleagues (2017) looked at eight cohorts, most of them in Europe, with data on deaths. [Among men, mortality was 36 per cent higher at the lowest education than among people with a degree. Between the lowest and the highest occupational class, the difference was 81 per cent. Among women, education gave 15 and class 16 per cent, and the second number could be chance.]{C1}
 
-Is class the stronger dividing line, then? [The authors warn that the 36 per cent is no reliable average, because the cohorts differ too much. Some of the cohorts kept vocational school apart from the lowest level. There, the same comparison gave 70 per cent.]{C31} [Only three of the six cohorts of men could do this]{C40}, so the people have changed as well. But a part of the contrast may come from the way in which the groups were cut. We will return to this.
+Is class the stronger dividing line, then? [The authors warn that the 36 per cent is no reliable average, because the cohorts differ too much. Some of the cohorts kept vocational school apart from the lowest level. There, the same comparison gave 70 per cent.]{C31} [For men, education could be compared in six of the eight cohorts, and only three of these kept vocational school apart]{C40}, so the people have changed as well. But a part of the contrast may come from the way in which the groups were cut.
 
-[Each measure covers another side of the position of people in a society, and no single one is best for all questions.]{C2} This primer helps you to choose. It shows what the common measures capture, when in life each is settled, why the same health can look more or less unequal with another measure, and how to read a model with several of them. The other primers of this section show how to build each measure well.
+[Each measure covers another side of the position of people in a society, and no single one is best for all questions.]{C2} This primer shows what the common measures capture, when in life each is settled, why the same health can look more or less unequal with another measure, and how to read a model with several of them. The other primers of this section show how to build each measure well.
 
 ## What each measure captures {#families}
 
@@ -31,7 +31,7 @@ Is class the stronger dividing line, then? [The authors warn that the 36 per cen
 Skip this section if you can say in one sentence each what education, class, income and subjective status capture.
 :::
 
-What is it that these measures share, and where do they differ? [Social position is a broad term for the social and economic factors that shape which places people and groups hold in a society.]{C3} Nobody can measure it directly. Each measure takes one side of it:
+What do these measures share? [Social position is a broad term for the social and economic factors that shape which places people and groups hold in a society.]{C3} Each measure takes one side of it:
 
 | Measure | Side of the position | Weak spot |
 | :-- | :-- | :-- |
@@ -94,12 +94,12 @@ The reason lies in the contract, so occupational class comes first: it separates
 
 How many measures does it take to control for social position? [Several can help, say Laura Howe and colleagues (2012), since each can have a link of its own with health.]{C12} Alexander Darin-Mattsson and colleagues (2017) compared four measures for the health of Swedes in old age: education, class, income, and the complexity of the job in late working life. [Income alone told nearly as much about health problems as an index of all four.]{C30} [For difficulty with walking, all four side by side in one model told still more.]{C28} [For studies of the inequalities themselves, the authors ask for a choice guided by theory.]{C30}
 
-So the rule for a disturbing factor is: put the measures side by side into the model, as long as they were settled before the exposure. (Smoking or noise can lower an income.) If you have one measure only, say in the report that a part of the differences in position may be left.
+So the rule for a disturbing factor is: put the measures side by side into the model, [as long as none of them is a consequence of the exposure]{C43}. Smoking, for example, can make people ill, and [illness can lower an income]{C5}. Then take education, which was settled before, or an income from earlier years. If you have one measure only, say in the report that a part of the differences in position may be left.
 
 If no reason comes to mind, say so. Show two or three measures side by side, and choose them before you see the results.
 
 :::pitfall "Socioeconomic status was measured by education"
-[Education, occupation and income are often used as if one could stand for the other.]{C13} They go along with each other only moderately. [Among the Swedes of this study, the correlations of education, class and income lay between 0.38 and 0.51.]{C14} So name the measure: write "inequality by education".
+[Education, occupation and income are often used as if one could stand for the other.]{C13} [Yet among the Swedes of this study, the correlations of education, class and income lay between 0.38 and 0.51.]{C14} So name the measure: write "inequality by education".
 :::
 
 ## People without a value {#missing}
@@ -163,7 +163,7 @@ Measures are tied to age in different ways, education closely and income less so
 :::check
 The men of the cohorts from the beginning again: 36 per cent higher mortality by education, 81 per cent by class. [In most cohorts, 50 to 70 per cent of the people were in the lowest education group.]{C34} What does this mean for the comparison?
 +++
-The lowest education group is very large. Its middle lies at 25 to 35 per cent of the ranking, far from the bottom, so the comparison covers only a part of the way. With vocational school kept apart, the lowest group lies closer to the bottom, and the number was 70 per cent. But it rests on three of the six cohorts, so the cut and the people have changed together. [The classes bring the same problem. Their six cohorts share five with those of education, and between 7 and 67 per cent of the men were in the lowest class.]{C40}
+The lowest education group is very large. Its middle lies at 25 to 35 per cent of the ranking, far from the bottom, so the comparison covers only a part of the way. With vocational school kept apart, the lowest group lies closer to the bottom, and the number was 70 per cent. But it rests on three of the six cohorts, so the cut and the people have changed together. [The classes bring the same problem. Five of their six cohorts are the same as for education, and between 7 and 67 per cent of the men were in the lowest class.]{C40}
 :::
 
 :::check

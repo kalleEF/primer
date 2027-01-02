@@ -29,6 +29,10 @@ top <- halves[first >= 5,
   .(places = .N, first = mean(first), guess = mean(guess), second = mean(second))]
 top
 
+# The average squared distance from the second survey, over all places
+halves[, .(raw = mean((first - second)^2), model = mean((guess - second)^2),
+  overall = mean((overall_1 - second)^2))]
+
 ## ---- worth ----
 # Average number of people per place
 n <- nrow(adults) / uniqueN(adults$place)
@@ -61,3 +65,7 @@ fall <- 100 * (1 - after / before)
 # Lower limit, estimate and upper limit for villages
 village_r <- intervals(with_regions, which = "fixed")$fixed["village", ]
 c(fall = fall, village_r)
+
+# Share of people in villages and average distress for each region
+adults[, .(people = .N, in_villages = mean(village), distress = mean(distress)),
+  keyby = region][order(-in_villages)]

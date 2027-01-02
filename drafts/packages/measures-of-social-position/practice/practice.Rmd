@@ -19,7 +19,7 @@ Skip this section if you can explain what a rank between 0 and 1 is, and why it 
 ## Reading the code {#grammar}
 
 ::: skip
-Skip this section if you can say what `keyby`, `:=`, `fcase()`, `.N` and `reformulate()` do.
+Skip this section if you can say what `keyby`, `:=`, `fcase()`, `.N`, `reformulate()`, `sapply()` and `replicate()` do.
 :::
 
 - `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result.
@@ -231,7 +231,7 @@ together <- lm(reformulate(c(ranks, "age", "sex"), "dissatisfied"), main, weight
 cor(main[, ranks, with = FALSE])
 ```
 
-At the same education and occupation, the bottom and the top of the incomes still differ by 19 points. At the same income and occupation, education shows 2 points, and at the same income and education, occupation shows 2 points as well. The correlations say why the gap by education has fallen so far. Education goes along with occupation (0.61) and with income (0.42), so alone it carries a part of their points.
+At the same education and occupation, the bottom and the top of the incomes still differ by 19 points. At the same income and occupation, education shows 2 points, and at the same income and education, occupation shows 2 points as well. The correlations say why the gap by education has fallen so far. Education goes along with occupation (0.61) and with income (0.42), so alone it carries a part of their points. As in the [example with two measures](primer:measures-of-social-position#together), this part is the correlation times the points: about 0.42 × 19 = 8 points of income, and about 0.61 × 2 = 1 point of occupation. So nearly all of the fall comes from income, although occupation has the higher correlation.
 
 These numbers are not exact either. In 2,000 new samples, they went from about −3 to 7 points for education and for occupation, and from 15 to 23 for income. The script for your own data calculates such limits. This does not make education unimportant: people with more education also have higher incomes, and the model leaves out what goes along with this. And income has a second reading. Poor health can lower it.
 

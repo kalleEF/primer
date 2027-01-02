@@ -40,7 +40,7 @@ If the learner reads "8.6 years less because of poverty", ask for the two direct
 - **Q3:** the median is the income of the person in the middle. It does not move if only the top changes.
 - **Q4:** if 1,260 comes out, the learner took the mean.
 - **Q7:** a good answer names wealth or the owned flat, and one more measure. "Income is useless" goes too far {C14}.
-- **Q8:** the direction of the error stays open without knowledge about the 240 people.
+- **Q8:** the direction of the error follows from the people who are missing. It is too small without ill people with little money or healthy people with much, and too large without healthy people with little, such as students. Accept a direction if the answer names such people, and also the answer that it stays open without knowledge about the 240.
 - **Q11:** two weighted averages, then their difference.
 - **Q17:** the average of two gaps, weighted with the sizes of the age groups. If 8 comes out, the sizes were left out.
 

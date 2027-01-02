@@ -10,5 +10,6 @@ s[, region := names19[region]]; s[, village := as.integer(size_class == 6)]; s[,
 stopifnot(s[, uniqueN(region), by = place][, all(V1 == 1)], s[, uniqueN(village), by = place][, all(V1 == 1)])
 # Two random halves of each neighbourhood
 set.seed(20261230); s[, half := rep(sample(1:2), length.out = .N)[sample.int(.N)], by = place]
-out <- s[order(place, half, age), .(region, place, village, sex, age, education, distress = as.integer(ghq), inactive, half)]
+# Ages above 90 are written as 90
+out <- s[order(place, half, age), .(region, place, village, sex, age = pmin(age, 90L), education, distress = as.integer(ghq), inactive, half)]
 fwrite(out, "/home/claude/work/v16/draft/multilevel-models/practice/data/adults.csv"); print(out); print(file.size("/home/claude/work/v16/draft/multilevel-models/practice/data/adults.csv")); print(out[, .N, keyby = half]); print(out[, .N, keyby = village])

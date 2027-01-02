@@ -7,6 +7,7 @@ cd $W; mkdir -p drafts/packages drafts/author
 rsync -a --delete --exclude '__pycache__' $V/draft/ drafts/packages/
 for a in $V/p/*/; do n=$(basename $a); mkdir -p drafts/author/$n; rsync -a --include '*.py' --include '*.R' --include 'toy.html' --exclude '*' $a drafts/author/$n/; done
 rsync -a --include '*.py' --include '*.sh' --exclude '*' $V/lib/ drafts/author/lib/
+mkdir -p drafts/structure; cp $V/structure2/areas.py $V/structure2/goals.py $V/structure2/make_structure.py $V/structure2/structure_tail.md $V/structure2/structure.md drafts/structure/
 cat > drafts/README.md <<'R'
 # Drafts
 

@@ -42,7 +42,7 @@ The correlation of 0.01 between education and income is striking. The article gi
 - **Q4:** the usual slip takes the outer edges of the groups in place of their middles.
 - **Q5:** accept any measure of the parents with a reason that fits. Income needs a reason beyond a fee, because the check-ups are free.
 - **Q9:** the order in life is the reason. If it is missing, draw the line education, job, income.
-- **Q12:** in one model, the points of a roughly measured income move to education. Too few people with little education in the survey would work the other way.
+- **Q12:** in one model, a part of the gap by a roughly measured income moves to education. The two gaps do not both shrink, because only the income is rough. Missing answers are another problem than wrong ones. Broad brackets alone move little, guesses move more.
 - **Q6:** 15 / 0.625 = 24 and 18 / 0.80 = 22.5.
 - **Q11:** accept any two reasons from the section on gaps.
 

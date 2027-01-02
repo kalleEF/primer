@@ -4,7 +4,7 @@ Many children in England gain too much weight while they are at primary school. 
 
 ## What they did {#design}
 
-In England, a national programme weighs and measures children at the age of 4 to 5 and again at 10 to 11. [The authors used five years of it: 57,976 children in 300 primary schools in the county of Devon.]{C10} The outcome is the body mass index in comparison with children of the same age and sex, in standard deviations.
+To see whether schools stand out, one needs the weight of many children. In England, a national programme weighs and measures them at the age of 4 to 5 and again at 10 to 11. [The authors used five years of it: 57,976 children in 300 primary schools in the county of Devon.]{C10} The outcome is the body mass index in comparison with children of the same age and sex, in standard deviations.
 
 For each year separately, they ranked the schools in three ways:
 
@@ -30,7 +30,7 @@ Probably not. With so little variation between schools, most of the distance of 
 
 ## How stable could a ranking be at best? {#reliability}
 
-We can calculate what to expect. In the first year, there were 10,376 children in 290 schools, about 36 per school, and the intraclass correlation was 0.019. The [weight](primer:multilevel-models#shrinkage) of a school's average is then
+Is 0.10 to 0.23 a bad result, or is it what such a small variation allows? We can calculate what to expect. In the first year, there were 10,376 children in 290 schools, about 36 per school, and the intraclass correlation was 0.019. The [weight](primer:multilevel-models#shrinkage) of a school's average is then
 
 $$\frac{0.019}{0.019 + 0.981/36} = 0.41.$$
 
@@ -46,7 +46,7 @@ A county has the same differences between schools, but 400 children per school. 
 
 ## What the authors conclude {#conclusion}
 
-[They conclude that single primary schools hardly differ in what they do to the weight of their pupils. Rankings are no reliable way to find schools that need money, and prevention has to reach beyond the school gates.]{C15}
+All this left little room for hot spots. [The authors conclude that single primary schools hardly differ in what they do to the weight of their pupils. Rankings are no reliable way to find schools that need money, and prevention has to reach beyond the school gates.]{C15}
 
 The first two points follow from the numbers. The third one needs a second look. A small variation **between** schools does not show that schools cannot do anything. It shows that they did not differ much between 2006 and 2011. If all of them had offered an hour of sport each day, every child might have weighed less, and the intraclass correlation would still be 2 per cent. To learn what a programme can do, you need a trial in which some schools have it and others do not.
 

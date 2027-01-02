@@ -426,23 +426,23 @@
       "set": "core",
       "type": "choice",
       "goal": "G4",
-      "prompt": "In a survey, people give their education in nine levels. For the income, they guess what the whole household gets and tick one of three broad brackets. Education and income go along with each other, and both stand in one model of poor health. What do the rough answers on income do to the two numbers?",
+      "prompt": "In a survey, people give their education in nine levels. For the income, they guess what the whole household gets and tick one of three broad brackets. Education and income go along with each other. One model of poor health gives a gap in points for each of the two. What do the rough answers on income do to these two gaps?",
       "options": [
         {
           "id": "a",
-          "text": "A part of the points of income moves to the row of education.",
+          "text": "A part of the gap by income moves to education.",
           "correct": true,
           "feedback": "Yes. Among people with the same stated income, those with more education have higher true incomes on average, and the model credits this to education."
         },
         {
           "id": "b",
-          "text": "Both numbers shrink by about the same factor.",
+          "text": "Both gaps shrink by about the same factor.",
           "correct": false,
           "feedback": "Only the income is rough. Education is measured well, and it takes over a part of what income has lost."
         },
         {
           "id": "c",
-          "text": "The number of income becomes too large, because brackets exaggerate.",
+          "text": "The gap by income becomes too large, because brackets exaggerate.",
           "correct": false,
           "feedback": "It is the other way round. Rough answers blur the differences between incomes."
         },
@@ -550,29 +550,29 @@
       "set": "refresh",
       "type": "number",
       "goal": "G3",
-      "prompt": "All people of a country stand in a row, sorted by education. A group stands at the middle of the places that its people take. The lowest education group holds 30 per cent of the people, the highest one 20 per cent. How many per cent of the row lie between the middles of these two groups?",
-      "answer": 75,
+      "prompt": "All people of a country stand in a row, sorted by education. A group stands at the middle of the places that its people take. The lowest education group holds 40 per cent of the people, the highest one 20 per cent. How many per cent of the row lie between the middles of these two groups?",
+      "answer": 70,
       "tolerance": 0.5,
       "decimals": 0,
       "unit": "%",
       "slips": [
         {
-          "value": 50,
-          "feedback": "This is the distance between the inner edges, from 30 to 80 per cent. Take the middles."
+          "value": 40,
+          "feedback": "This is the distance between the inner edges, from 40 to 80 per cent. Take the middles."
         },
         {
           "value": 100,
           "feedback": "This is the whole ranking."
         },
         {
-          "value": 25,
+          "value": 30,
           "feedback": "This is the part that is missing at both ends together."
         }
       ],
       "hints": [
-        "The middle of the lowest group lies at 15 per cent."
+        "The middle of the lowest group lies at 20 per cent."
       ],
-      "explanation": "The middles lie at 15 and 90 per cent, so 75 per cent of the ranking lie between them. A gap between these groups shows about three quarters of the way from bottom to top.",
+      "explanation": "The middles lie at 20 and 90 per cent, so 70 per cent of the ranking lie between them. A gap between these groups shows about 70 per cent of the way from bottom to top.",
       "review": "explainer#compare",
       "claims": [
         "C16"

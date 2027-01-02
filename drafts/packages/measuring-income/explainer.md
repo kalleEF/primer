@@ -119,7 +119,7 @@ Now look at the first two rows again. They hold under both rules. Among people u
 
 This is [age standardisation](primer:age-standardisation). Real fifths differ in more than age, so some difference between the rules can remain. The practice shows how much it is in a Polish survey.
 
-What do studies find? [In the Finnish data, it hardly changed the health of each income fifth whether the team took the old or the modified OECD scale or the square root. In the lowest fifth, 7 to 8 per cent were in bad or very bad health with every scale.]{C28} These three scales lie close together. Total income and income per head are the two extremes.
+What do studies find? [In the Finnish data, it hardly changed the health of each income fifth whether the team took the old or the modified OECD scale or the square root. In the lowest fifth, 7 to 8 per cent were in bad or very bad health with every scale.]{C28} These three scales lie close together: [a couple with two children needs 2.7, 2.1 or 2.0 times as much as one adult. With total income and income per head, the two extremes, it is 1 and 4.]{C4}
 
 :::check
 A study uses income per head and finds hardly any difference in health between the lowest and the highest fifth. The authors conclude: "Income is not linked with health in this country." What would you ask them?

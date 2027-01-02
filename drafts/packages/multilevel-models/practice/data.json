@@ -7,7 +7,7 @@
       "licence": "Reuse allowed if source and date are named and nothing is distorted (legal notice of the Ministry of Health, Spain). Source: INE, Ministerio de Sanidad, ENSE 2017, from the R package enseResp (changed 3 June 2026), copied 29 December 2026, a selection. The ministry does not support this use.",
       "retrieved": "2026-12-29",
       "rows": 20646,
-      "preparation": "Taken from the public files of the ENSE 2017 in the R package enseResp. Rows: adults aged 25 or older who answered for themselves (21,444 minus 662 with a proxy) and gave all twelve answers of the GHQ-12 (minus 136). place numbers the census sections from 1 to 2,497 (first five digits of the household number). village is 1 for class 6 of the size of the municipality. distress counts the two unfavourable answers of each of the twelve questions. education: low = up to lower secondary, medium = upper secondary, high = higher vocational or university. inactive is 1 for the answer that leisure time holds no exercise. half splits the people of each neighbourhood at random into two halves of the same size, or with one person of difference.",
+      "preparation": "Taken from the public files of the ENSE 2017 in the R package enseResp. Rows: adults aged 25 or older who answered for themselves (21,444 minus 662 with a proxy) and gave all twelve answers of the GHQ-12 (minus 136). Ages above 90 are written as 90. place numbers the census sections from 1 to 2,497 (first five digits of the household number). village is 1 for class 6 of the size of the municipality. distress counts the two unfavourable answers of each of the twelve questions. education: low = up to lower secondary, medium = upper secondary, high = higher vocational or university. inactive is 1 for the answer that leisure time holds no exercise. half splits the people of each neighbourhood at random into two halves of the same size, or with one person of difference.",
       "variables": [
         {
           "name": "region",
@@ -27,7 +27,7 @@
         },
         {
           "name": "age",
-          "description": "Age in years"
+          "description": "Age in years, 90 for everybody older than that"
         },
         {
           "name": "education",

@@ -17,3 +17,4 @@ show("Q2", (0.12 + 0.58) / 2, 0.35, 0.001); show("Q4", 14 / (0.8 - 0.1), 20, 0.0
 # Q17 and the numbers of the toy example in its texts
 show("Q17", (13 + 3 - 10) * 1.5, 9, 0.001); show("Q17 three of six years", (13 - 10) * 1.5, 4.5, 0.001); show("Q17 all years of the second group", 16 * 1.5, 24, 0.001); show("toy: the steps of the people", 55 - (15 - 2 * 6), 52, 0.001)
 show("toy: low 40, low 10", line(0.05, 55, 15) - line(0.2, 55, 15), 6, 0.001); show("toy: high 10, high 40", line(0.8, 55, 15) - line(0.95, 55, 15), 6, 0.001); show("toy: 10 and 10 per cent", line(.05, 55, 15) - line(.95, 55, 15), 36, 0.001)
+show("Q13 part of the low group 2005", 100 * 8 / 25, 32); show("Q13 part of the low group 2020", 100 * 3 / 25, 12)
