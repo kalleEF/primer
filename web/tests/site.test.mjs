@@ -5,6 +5,7 @@ import { after, test } from "node:test";
 import {
   addProgress,
   completed,
+  findStatement,
   ID,
   isReleased,
   packages,
@@ -583,11 +584,17 @@ test("a source stands beside its passage, with its place directly below the name
 test("the evidence of a passage opens and closes with a finger", async () => {
   const { page, open, end } = await visit("phone");
   await open(`#/package/${ID}/explainer`);
-  await page.locator(".note").first().tap();
   const card = page.locator("#evidence");
-  assert.match(await card.innerText(), /The passage was checked in the full text/);
-  await page.locator(".close-card").tap();
-  await card.waitFor({ state: "hidden" });
+  const notes = new Map([
+    [findStatement(true), /The passage was checked in the full text/],
+    [findStatement(false), /The passage was checked in the parts of the source that were read/],
+  ]);
+  for (const [id, text] of notes) {
+    await page.locator(`.supported[data-claims="${id}"] + .note`).first().tap();
+    assert.match(await card.innerText(), text);
+    await page.locator(".close-card").tap();
+    await card.waitFor({ state: "hidden" });
+  }
   await end();
 });
 

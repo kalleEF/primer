@@ -8,6 +8,7 @@ import { byId, h, rendered, symbol } from "./dom.js";
 
 const BASIS = {
   full_text: "The passage was checked in the full text.",
+  part: "The passage was checked in the parts of the source that were read.",
   abstract: "Only the abstract was available for the check.",
   computed: "Calculated for this package from the named source.",
 };
@@ -165,6 +166,20 @@ export function openCard(ids, anchor, view = openPackage()) {
 }
 
 /**
+ * Says what the check has read. If none of the sources was read in full, the text says so.
+ *
+ * @param {T.Claim} claim
+ * @param {T.Source[]} sources
+ */
+function nameBasis(claim, sources) {
+  if (claim.basis !== "full_text") return BASIS[claim.basis];
+  const inFull = claim.support.some(
+    (place) => sources.find((entry) => entry.id === place.source)?.read === "full_text",
+  );
+  return inFull ? BASIS.full_text : BASIS.part;
+}
+
+/**
  * @param {T.Claim} claim
  * @param {T.Source[]} sources
  */
@@ -192,7 +207,7 @@ function describe(claim, sources) {
       );
     }),
     claim.note ? rendered("div.remark", claim.note) : null,
-    h("p.soft", {}, `${BASIS[claim.basis]} Checked on ${readableDate(claim.checked)}.`),
+    h("p.soft", {}, `${nameBasis(claim, sources)} Checked on ${readableDate(claim.checked)}.`),
     app.package && !inBrowser()
       ? h(
           "div.actions",

@@ -12,6 +12,30 @@ export const TITLE = "The concentration index";
 /** The skill tree and the primers of the site. */
 export const { tree, packages } = JSON.parse(readFileSync(join(SITE, "library.json"), "utf8"));
 
+/**
+ * Statement with a note of its own in the explainer of the main package. Either one of its sources
+ * was read in full, or all of them in part.
+ *
+ * @param {boolean} inFull
+ */
+export function findStatement(inFull) {
+  const entry = packages.find((/** @type {any} */ one) => one.id === ID);
+  const { texts } = JSON.parse(readFileSync(join(SITE, entry.content), "utf8"));
+  const { sources } = JSON.parse(texts["sources.json"]);
+  const complete = new Set(
+    sources
+      .filter((/** @type {any} */ source) => source.read === "full_text")
+      .map((/** @type {any} */ source) => source.id),
+  );
+  const { claims } = JSON.parse(texts["claims.json"]);
+  return claims.find(
+    (/** @type {any} */ { id, basis, support }) =>
+      basis === "full_text" &&
+      texts["explainer.md"].includes(`]{${id}}`) &&
+      support.some((/** @type {any} */ place) => complete.has(place.source)) === inFull,
+  ).id;
+}
+
 /** All sections of the skill tree. @type {any[]} */
 export const sections = tree.areas.flatMap((/** @type {any} */ area) => area.sections);
 

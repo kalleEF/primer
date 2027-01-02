@@ -555,6 +555,35 @@ What builds on it:
     assert!(!alone.contains("## Place in the skill tree"));
 }
 
+/// A passage from an excerpt must not look as if the whole text had been read.
+#[test]
+fn the_tutor_learns_which_sources_were_read_in_part() {
+    let mut package = package();
+    let statement = "- C1: ";
+    let line = |package: &Package| {
+        instructions(package, &Surroundings::default())
+            .lines()
+            .find(|line| line.starts_with(statement))
+            .expect("the statement is there")
+            .to_owned()
+    };
+    let note = "; only parts of the source were read";
+    assert!(!line(&package).contains(note));
+
+    let named: Vec<String> = package
+        .claims
+        .iter()
+        .filter(|claim| claim.id == "C1")
+        .flat_map(|claim| claim.support.iter().map(|support| support.source.clone()))
+        .collect();
+    for source in &mut package.sources {
+        if named.contains(&source.id) {
+            source.read = ReadDepth::Part;
+        }
+    }
+    assert!(line(&package).contains(note));
+}
+
 #[test]
 fn the_teaching_material_is_complete() {
     let package = package();

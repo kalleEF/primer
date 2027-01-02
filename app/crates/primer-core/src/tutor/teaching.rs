@@ -139,7 +139,16 @@ pub fn instructions(package: &Package, surroundings: &Surroundings) -> String {
             places.join("; ")
         );
         match claim.basis {
-            Basis::FullText => {}
+            Basis::FullText => {
+                let in_full = claim.support.iter().any(|support| {
+                    package.sources.iter().any(|source| {
+                        source.id == support.source && source.read == ReadDepth::FullText
+                    })
+                });
+                if !in_full {
+                    out.push_str("; only parts of the source were read");
+                }
+            }
             Basis::Abstract => out.push_str("; only the abstract was read"),
             Basis::Computed => out.push_str("; calculated for this package"),
         }
