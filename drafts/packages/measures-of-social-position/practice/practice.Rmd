@@ -27,6 +27,7 @@ Skip this section if you can say what `keyby`, `:=`, `fcase()`, `.N` and `reform
 - `fcase()` checks conditions one after the other and gives the value behind the first one that is true.
 - `.N` is the number of rows. `main[sample(.N, replace = TRUE)]` draws a new sample of people from the table, in which some occur twice and others not at all.
 - `reformulate(c("rank", "age"), "smokes")` builds the formula `smokes ~ rank + age` from text. This is handy if the same model is fitted for several measures.
+- `sapply(ranks, f, d = main)` calls the function `f` once for each name in `ranks` and collects the results. `replicate(100, f())` repeats a step 100 times.
 
 ## The data {#data}
 
@@ -185,7 +186,7 @@ The small group with primary education stands far out: 35 per cent of them are d
 
 A short calculation shows what this means. Each usual gap covers about 80 per cent of the way, so divide it by this part. By income, this makes 18.4 ÷ 0.80 = 23.0 points from bottom to top, and the line gives nearly the same, 22.5. By education, it makes 19.9 ÷ 0.81 = 24.6 points, and the line gives four points less, 20.2. So with an even fall, both ways agree, and with one small group far out, they do not. A single number per measure hides such shapes. Show the groups as well.
 
-Now the second column. People with little education are older on average, and older people are less satisfied with their health. At the same age and sex, the gap by education falls to 12.9 points, while the one by income hardly changes (20.5). (Ranking people [within their birth cohort](primer:measuring-education#cohort) is the other way to deal with age. Here it gives 12.7 points by education.) In this survey, satisfaction with health goes along with money more than with certificates.
+Now the second column. People with little education are older on average, and older people are less satisfied with their health. At the same age and sex, the gap by education falls to 12.9 points, while the one by income hardly changes (20.5). (Ranking people [within their birth cohort](primer:measuring-education#cohort) is the other way to deal with age. With cohorts of five years, and with age and sex in the model, it gives 12.7 points by education.) In this survey, satisfaction with health goes along with money more than with certificates.
 
 ## How sure is the order? {#order}
 
@@ -230,7 +231,9 @@ together <- lm(reformulate(c(ranks, "age", "sex"), "dissatisfied"), main, weight
 cor(main[, ranks, with = FALSE])
 ```
 
-At the same education and occupation, the bottom and the top of the incomes still differ by 19 points. At the same income and occupation, education shows 2 points, and at the same income and education, occupation shows 2 points as well. These numbers are not exact either: in 400 new samples, they went from about −3 to 7 points for education, −2 to 8 for occupation, and 15 to 22 for income. This does not make education unimportant: people with more education also have higher incomes, and the model leaves out what goes along with this. And income has a second reading. Poor health can lower it.
+At the same education and occupation, the bottom and the top of the incomes still differ by 19 points. At the same income and occupation, education shows 2 points, and at the same income and education, occupation shows 2 points as well. The correlations say why the gap by education has fallen so far. Education goes along with occupation (0.61) and with income (0.42), so alone it carries a part of their points.
+
+These numbers are not exact either. In 2,000 new samples, they went from about −3 to 7 points for education and for occupation, and from 15 to 23 for income. The script for your own data calculates such limits. This does not make education unimportant: people with more education also have higher incomes, and the model leaves out what goes along with this. And income has a second reading. Poor health can lower it.
 
 ## Tasks {#tasks}
 
@@ -313,7 +316,8 @@ my_draws <- 200
 # ---- 2. Checks: run them as they are ---------------------------------------------------------
 stopifnot(
   "A name is no column of the table" =
-    all(c(my_outcome, my_measures, my_others, my_weight, my_cluster) %in% names(own))
+    all(c(my_outcome, my_measures, my_others, my_weight, my_cluster) %in% names(own)),
+  "my_measures needs two names or more" = length(my_measures) >= 2
 )
 
 # Text becomes numbers in the order that you gave

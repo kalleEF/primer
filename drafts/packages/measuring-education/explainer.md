@@ -76,7 +76,7 @@ The list decides who counts as equal, so it belongs in the paper.
 :::
 
 :::check
-A study uses this list, and smoking falls by 3 percentage points per year. According to the model, how do a hairdresser with Hauptschule and a vocational training and a teacher differ? What would you look at before you report it?
+A study uses this list, and smoking falls by 3 percentage points per year. According to the model, how far apart are a teacher and a hairdresser who has Hauptschule and a vocational training? What would you look at before you report it?
 +++
 The hairdresser gets 9 + 3 = 12 years, the teacher 18. This makes 6 × 3 = 18 percentage points. Before reporting it, look at the share of smokers for each certificate. If it falls by a step at one certificate and hardly between the others, the straight line describes neither side well.
 :::
@@ -105,7 +105,7 @@ From 0.10 to 0.85, poor health falls by 22.5 points over 0.75 of the row. For th
 
 Why has the gap grown at all? Many would say that the lowest group has become smaller. But the highest group has become larger, and this brings its average closer to the others. What counts is the group in between. It has grown from 40 to 50 per cent of the people, and so the two outer groups stand further apart.
 
-The difference from the bottom to the top is the [slope index of inequality](primer:slope-and-relative-index-of-inequality). With more than two groups, a regression draws the line through all of them, and each group counts by its size. This works well as long as health falls evenly along the row. If a small group stands far off the line, the regression hardly notices it. Then the calculation with the two outer groups gives another answer, and only the values of all levels tell the story. The practice has such a case. Mortality is another one. [In Finland and the United States, it fell steeply at the bottom of the row and ever more slowly towards the top, over four decades.]{C35}
+The difference from the bottom to the top is the [slope index of inequality](primer:slope-and-relative-index-of-inequality). With more than two groups, a regression draws the line through all of them, and each group counts by its size. This works well as long as health falls evenly along the row. If a small group stands far off the line, the regression hardly notices it. Then the calculation with the two outer groups gives another answer, and only the values of all levels tell the story. The practice has such a case. Mortality is another one. [In Finland and the United States, it fell steeply at the bottom of the row and ever more slowly towards the top, over four decades.]{C35} For mortality, papers therefore fit a line to the logarithm, as the [relative index](primer:slope-and-relative-index-of-inequality) does.
 
 So far, the row held all adults. A study ranks people within their birth cohort, and this place is called the *education rank*. In a ranking of all ages, many people at the bottom are simply older. (Whoever ranks all ages together has to [hold age constant in a model](primer:measures-of-social-position#compare).) [In the EU, 28 per cent of the people aged 55 to 74 had low education in 2025, and 17 per cent of those aged 25 to 54.]{C7} And older people are ill more often for reasons of their own.
 
@@ -132,7 +132,7 @@ Does everybody use ranks, then? No, and for good reasons. Our calculation rests 
 The opposite is possible as well. Perhaps health belongs to the certificate. Reading, calculating and knowledge about the body can be useful whatever the others have learned. Then more certificates are progress, and a ranking hides it: if everybody learns more, nobody's place changes. The literature has both views.
 
 - **For ranks.** [Hendi and colleagues ask studies of trends to take the changing sizes into account. With fifths of education (five groups of equal size along the row), the difference in life expectancy among white Americans grew less than by certificates. It still grew by about three years between the 1980s and the 2000s.]{C25}
-- **Against ranks.** [Françoise Renard and colleagues (2019) warn against indices from ranks if the sizes change over time. In one of their calculations, mortality stays the same at each level, and more people reach the highest one. The difference from the bottom to the top hardly moves, but the ratio of both rises from 2.9 to 3.8, as if inequality had grown. With other shifts, the difference grows as well. They recommend to compare levels and to describe their sizes.]{C31}
+- **Against ranks.** [Françoise Renard and colleagues (2019) warn against indices from ranks if the sizes change over time. In one of their calculations, mortality stays the same at each level, and more people reach the highest one. The difference from the bottom to the top hardly moves, but the value at the bottom divided by the one at the top rises from 2.9 to 3.8, as if inequality had grown. If the sizes change in another way, the difference grows as well. They recommend to compare levels and to describe their sizes.]{C31}
 
 No table of certificates can decide between the two. Two further limits hold for both.
 
@@ -175,6 +175,6 @@ Whichever form you choose, four practical decisions remain before the analysis.
 | Categories | ISCED levels, in three or more groups, with their sizes in the table |
 | Years | only if the outcome changes evenly from year to year, with the list of standard years |
 | Comparison over time or between generations | values of all levels, rank within the birth cohort, average of all |
-| Age | from 25 or 30 on; for children, the parents |
+| Age | from 25 on; for children, the parents |
 
 A sentence for a report, with invented numbers: "The gap in obesity between women with low and with high education grew by 5 points (95 per cent interval 1 to 9). The share with low education fell from 30 to 16 per cent. From the bottom to the top of the ranking within birth cohorts, the difference grew by 2 points (−3 to 7)."

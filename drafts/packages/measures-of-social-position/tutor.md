@@ -22,11 +22,11 @@ Numbers of the explainer, for questions on them:
 
 ## Toy example
 
-`e` and `i` are the points between the lowest and the highest fifth of education among people with the same income, and of income among people with the same education. The page calls them "Education itself" and "Income itself". `r` is the correlation of the two, `p` the share of people in each end group of education, and `w` the correlation of the stated with the true income.
+`e` and `i` are the points between the lowest and the highest fifth of education among people with the same income, and of income among people with the same education. The page calls them "Education itself" and "Income itself". `r` is the correlation of the two, `p` the per cent of the people in each end group of education, and `w` the correlation of the stated with the true income.
 
-Experiments: 1. With `e` = 0, `i` = 10 and `r` = 0.5, education alone shows 5 points. 2. With the outer 5 per cent, 9 points become 13.3. In this figure, poor health falls faster near both ends than along the straight line of the explainer. An even fall would give 9 / 0.80 × 0.95 = 10.7. 3. With `w` = 0.7 and `r` = 0.6, the common model gives education 3.7 points and income 5.4, although education itself goes along with nothing.
+Experiments: 1. With `e` = 0, `i` = 10 and `r` = 0.5, education alone shows 5 points. Whether education is a reason, this cannot tell: if school opens the way to better jobs, the 5 points run along this way, and the 0 of the common model leaves it out. 2. With the outer 5 per cent, 9 points become 13.3. In this figure, poor health falls faster near both ends than along the straight line of the explainer. An even fall would give 9 / 0.80 × 0.95 = 10.7. 3. With `w` = 0.7 and `r` = 0.6, the common model gives education 3.7 points and income 5.4, although education itself goes along with nothing.
 
-Challenges, with a solution each: `e` 0, `i` 10, `r` 0.8, `p` 0.05 (11.8 against 10). Both 4.5 with `r` 0.9 (8.6 alone, 4.5 in one model). Both 5 with `r` 0.5 and `w` 0.6 (6.8 against 2.5).
+Challenges, with a solution each: `e` 0, `i` 10, `r` 0.8, `p` 5 (11.8 against 10). Both 4.5 with `r` 0.9 (8.6 alone, 4.5 in one model). Both 5 with `r` 0.5 and `w` 0.6 (6.8 against 2.5).
 
 ## Real-world example
 
@@ -34,7 +34,7 @@ The first hurdle is the column of the wives: all three measures belong to the hu
 
 Income among the wives is no straight line: 1 at the bottom, 1.36 in the middle, 0.99 at the top. In the article, leaving out income even costs this group most of the fit, and the authors call the differences small.
 
-The correlation of 0.01 between education and income is striking. The article gives no reason, and the primer offers age as one possibility. Education and occupation do go together (0.37), so their rows cannot be read on their own.
+The correlation of 0.01 between education and income is striking. The article gives no reason, and the primer offers age as one possibility. With age in the model, the correlation among people of the same age counts, and the article does not give it. Education and occupation do go together (0.37), so their rows cannot be read on their own.
 
 ## Quiz
 

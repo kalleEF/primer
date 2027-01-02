@@ -39,6 +39,12 @@ Education: the lowest group has its middle at 21.5 per cent of the ranking, the 
 :::
 
 :::check
+[The authors speak of independent effects of the three measures.]{C41} What do you object to the word "independent"?
++++
+All three stand in one model, so each row [answers a question of its own](primer:measures-of-social-position#together). The row of education compares men with the same job and pay. What school has done for both is left out. The row of income compares men with the same school and job, and leaves out what came before the pay. For the size of each inequality, we would need the three measures one by one.
+:::
+
+:::check
 A newspaper writes: "For women, money plays no role in diabetes." It points to the 0.90 and the 0.99. [Among the wives, those in the middle income group had higher odds than those in the lowest one: 1.36, from 1.22 to 1.52.]{C36} Give two reasons why the sentence goes too far.
 +++
 First, the numbers themselves say something else. The 0.90 of the employed women has an interval below 1. Among the wives, the middle group has the most diabetes, so "highest against lowest" hides a difference. Second, the income of an employed woman is her own pay. A woman with a small part-time job can live in a wealthy household. And among women with a pension, the highest group had clearly less diabetes.
@@ -48,6 +54,6 @@ First, the numbers themselves say something else. The 0.90 of the employed women
 
 - **A higher position went along with less diabetes in every group of people.** Which measure shows it, and how clearly, depends on the group.
 - **Many people are missing in the models.** [Education was unknown for a third of the employed men and for half of the wives. The model for employed men rests on 448,061 of 790,996 people.]{C23}
-- **Income stood apart from the other two.** [The correlations were 0.01 for education and income, 0.14 for income and occupation, and 0.37 for education and occupation.]{C24} So the common model takes hardly anything away from income. Education and occupation overlap, and each of them loses a part to the other. One possible reason for the 0.01 is age: young employees have more years of school and lower pay than older ones.
+- **Income stood apart from the other two.** [The correlations were 0.01 for education and income, 0.14 for income and occupation, and 0.37 for education and occupation.]{C24} So education and occupation overlap, and each of them loses a part to the other. For income, the 0.01 tells little. Young employees may have more years of school and lower pay than older ones, and age stands in the model as well. Among people of the same age, the correlation could be higher. [Before age, education and occupation were taken into account, the income groups did not show a gradient at all.]{C42}
 - **An insurance is no country.** [People in lower positions are overrepresented in the AOK.]{C17}
 - **No cause.** Diabetes can also shorten a career. For education, this is less likely, since school lies long before.

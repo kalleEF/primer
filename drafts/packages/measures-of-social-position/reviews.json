@@ -1686,7 +1686,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Section \"Several measures in one model\", second rule: \"A number in the common model is smaller than the gap alone, because the rest already stands in the row of the other measure.\" This is true for the 7 and 4 points of the example, but it stands there as a rule for all models. The data of the practice show the opposite. I took obesity, the outcome of the last task: at the same age and sex, education shows 9.4 points alone and 10.5 in one model with income, while income goes from 2.1 to -2.3. The script for own data prints these rows as soon as somebody writes \"obese\" into the line for the outcome. Who has learnt the rule then looks for an error of their own, and nothing in the package says what a number that grows means. Write \"is usually smaller\", and add one sentence: if the other measure points the other way once both are in the model, the number can also grow. I call this minor, because the rule holds whenever both gaps point the same way, its main message (no shares of one whole) is right, and no number of the package depends on it. It should still be corrected first.",
-      "resolution": "",
+      "resolution": "The sentence now says 'usually smaller', and the next one says when a number is larger: if the other measure points the opposite way in the common model.",
       "settled": false
     },
     {
@@ -1696,7 +1696,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Section \"All three in one model\". The last line of the chunk prints the correlations of the three ranks (0.61, 0.42 and 0.40), and the text below does not say a word about them. I looked for the sentence that belongs to this table. It would be the bridge to the explainer, where the correlation decides how much of its points one measure lends to the other. One sentence is enough, for example: \"Education goes along with occupation (0.61) and income (0.42), so alone it carries a part of their points: this is why its gap falls from 12.9 to 2.0.\" Otherwise leave the table out.",
-      "resolution": "",
+      "resolution": "The text after the chunk uses the correlations: education goes along with occupation (0.61) and income (0.42), so alone it carries a part of their points.",
       "settled": false
     },
     {
@@ -1706,7 +1706,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Section \"Which measure for which question\", paragraph on Swedes in old age: \"Income alone did nearly as well as an index of all four.\" As well at what? The sentence that said it (to describe who would have health problems) was cut in this round, and \"compared four measures for the health of Swedes\" does not replace it. I read the paragraph twice, because its first sentence speaks of controlling for position and its last one of inequalities. Write: \"Income alone told nearly as much about health problems as an index of all four\", and \"all four side by side in one model told still more\".",
-      "resolution": "",
+      "resolution": "The sentence now says that income alone told nearly as much about health problems as an index of all four, and that all four side by side told still more.",
       "settled": false
     },
     {
@@ -1716,7 +1716,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Skip note of \"Several measures in one model\": \"if you can calculate which gap a study finds that knows education alone although income counts as well\". At first I read \"a study finds that ...\", and the sentence broke. A skip note has to be clear to somebody who has not read the section, and this one decides whether the hardest section is read at all. Q2 has the same order of words (\"does a study find that knows\"), but there the numbers help. Write: \"if you can calculate the gap that a study of education alone finds when income counts as well, and say what the gap at the same income leaves out\".",
-      "resolution": "",
+      "resolution": "The note now asks for 'the gap that a study of education alone finds when income counts as well'.",
       "settled": false
     },
     {
@@ -1726,7 +1726,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Third challenge: \"Education and income go along with the same number of points, at least 3 each, in fifths.\" The tick asks for equal sliders \"Education itself\" and \"Income itself\", but the word \"itself\" is missing here, although the first challenge has it. Who makes the two bars \"alone\" equal instead can never solve it: with fifths and equal bars alone, the common model always gives two equal numbers, and the hint on measuring worse does not clear this up. Write \"Education itself and income itself go along with the same number of points\".",
-      "resolution": "",
+      "resolution": "The challenge names 'Education itself and income itself'.",
       "settled": false
     },
     {
@@ -1736,7 +1736,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Explanation of the second task: \"For 442 people, or 4 per cent, no occupation is recorded.\" The table that I had just made shows 442 and 12,566 people, and 442 of 13,008 is 3.4 per cent. The 4 per cent are right only with weights (3.6), and \"two thirds are women\" is also weighted, since 74 per cent of the 442 are women. The text does not say so, and a learner who checks it doubts the own result. Write \"442 people, 4 per cent with weights\", or use the plain shares.",
-      "resolution": "",
+      "resolution": "The explanation gives 442 of 13,008 people and says that the two thirds of women are a share with weights.",
       "settled": false
     },
     {
@@ -1746,7 +1746,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Section \"The same footing\", chunk \"slopes\": sapply(ranks, gap_by, outcome = \"dissatisfied\") is the hardest line of the practice and has no comment on how it works. The names of the ranks go into the second argument of gap_by(), because the first one is already taken by its name. The prerequisites promise that the practice explains the functions, but \"Reading the code\" leaves out sapply() and replicate(), which carry every result from here on. One line in that section would do: \"sapply(ranks, gap_by, outcome = ...) calls gap_by() once for each rank and collects the results.\"",
-      "resolution": "",
+      "resolution": "The section on the code explains sapply() and replicate().",
       "settled": false
     },
     {
@@ -1756,7 +1756,7 @@
       "criterion": "coherence",
       "severity": "serious",
       "finding": "Experiment 1 'Money alone', second paragraph of the explanation: 'Only the sentence \"education is the reason\" would be wrong. In one model, education shows 0 points.' The zero does not show this. In this country, people with more education earn more. If school opens the way to better paid jobs, education is a reason for its 5 points, and they run through income. The common model holds income constant and so leaves this way out. The package itself calls this conclusion a fallacy (C32, Green and Popham) and teaches the opposite in three places: in the check on 'After adjustment for income, education lost its importance' in 'Several measures in one model', in Q8 ('Education may lead to other jobs, and the model holds the job constant'), and in the practice ('This does not make education unimportant'). The learner meets the wrong rule in the first experiment, takes it along for goal G4, and is marked wrong in Q8 for using it. The web app has no tutor who could clear this up. Solution: keep the first two sentences and go on with 'Whether education is a reason, these numbers cannot tell. If school opens the way to better paid jobs, the 5 points run along this way, and the 0 in the common model leaves it out.'",
-      "resolution": "",
+      "resolution": "The explanation now says that these numbers cannot tell whether education is a reason: if school opens the way to better paid jobs, the 5 points run along this way, and the common model leaves it out. The tutor briefing says the same.",
       "settled": false
     },
     {
@@ -1766,7 +1766,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Q12 gives its answer away since the last change. The prompt says that people give nine levels of education, but only guess the income and tick one of three broad brackets. The right option is 'Income was measured more roughly than education', which repeats the prompt. So a learner who does not know what errors do to a common model finds it as well, and the point of the third rule (a part of the points moves to the row of the better measure) is only told in the feedback. Solution: ask for the mechanism, for example 'What does the rough question on income do to the two numbers?', with the options 'A part of the points of income moves to the row of education' (right), 'Both numbers shrink by the same factor', 'The number of income becomes too large' and 'Nothing, as long as everybody answers'. In the same quiz, Q15 uses the very numbers of the skip note of 'Four reasons for different gaps' (30 and 20 per cent). Two other numbers would make it a new case.",
-      "resolution": "",
+      "resolution": "Q12 asks what the rough answers on income do to the two numbers, with the four options that you suggest. The skip note now has other groups than Q15 (40 and 10 per cent).",
       "settled": false
     },
     {
@@ -1776,7 +1776,7 @@
       "criterion": "tutoring",
       "severity": "minor",
       "finding": "tutor.md, 'Toy example': the unit of the end groups is out of date. The briefing calls `p` 'the share of people in each end group' and solves the first challenge with `p` 0.05. Since this round, the slider is called 'People in each end group, %' and goes from 5 to 40, and the page tells the tutor a value of 5. A tutor who reads both would tell the learner to set 0.05, which the slider does not have. Solution: '`p` the per cent of the people in each end group of education' and `p` 5.",
-      "resolution": "",
+      "resolution": "The briefing counts p in per cent, and the solution of the first challenge has the value 5.",
       "settled": false
     },
     {
@@ -1786,7 +1786,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "The sheet leaves out the main lesson of the guided part. Explainer and practice teach that the straight line needs an order and an even fall, that it hardly notices a small group far out (primary education, 35 per cent against 25 in the next group), and that the numbers of all groups belong beside it. The sheet has the formula, the two gaps and their difference, but neither 'You get' nor 'Typical mistakes' mentions this. Somebody who comes back after months reports one number for each measure and hides the shape. The neighbour 'Measuring education' has the line: 'Trusting the line alone. If a small group stands far off, show all levels.' Solution: the same line among the mistakes, and half a sentence that classes without an agreed order do not fit the formula.",
-      "resolution": "",
+      "resolution": "The sheet has a typical mistake on this: trusting the line alone when a small group stands far out. It adds that classes may have no order.",
       "settled": false
     },
     {
@@ -1796,7 +1796,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "Two numbers in the texts do not fit what the learner sees or can calculate. First, the task obesity asks for income minus education, and the learner reads limits of about −10 and −3 on the screen. The explanation speaks of 'about 7 points' with an interval 'from roughly 4 to 11' and does not say that the sign has been turned round. This is the task without a template, so many will look for a mistake of their own. Second, 'All three in one model' gives the interval of occupation as −2 to 8 points. I get −2.5 to 7.0 with 4,000 new samples, and upper limits from 6.5 to 7.2 in six runs of 400. No code stands beside this number, so the learner cannot check it. Solution: 'Income minus education is −7 points, so the gap by education is about 7 points larger (4 to 11)', and 7 in place of 8.",
-      "resolution": "",
+      "resolution": "The explanation gives the sign that the learner sees (−7 points, limits of about −11 and −4) and then turns it into a sentence. The limits of the common model were calculated again with 2,000 samples: −3 to 7 for education and occupation, 15 to 23 for income.",
       "settled": false
     },
     {
@@ -1806,7 +1806,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "The text alternative of the first figure (toy example) always says 'A curve of poor health falls from the lowest to the highest place'. At the start of experiment 1, and whenever both gaps are 0, the line is flat, and the same sentence goes on with 'lowest education group 20.0, of the highest 20.0 per cent'. Somebody who uses a screen reader hears a contradiction at the point where the prediction begins. Solution: 'A flat line at 20 per cent' if both averages are equal.",
-      "resolution": "",
+      "resolution": "The text alternative says 'A flat line of poor health at 20 per cent' when both averages are equal.",
       "settled": false
     },
     {
@@ -1816,7 +1816,7 @@
       "criterion": "transfer",
       "severity": "minor",
       "finding": "'Your own data': with one name in my_measures, the script runs through all new samples and then stops with 'missing values and NaN's not allowed if na.rm is FALSE'. The text above says 'two or more measures', but the line in the script only asks for the names of the columns, and somebody with one measure will try it first. Nothing in the message points to the cause. A wrong name of a column, a category that is missing in my_orders, and a measure of text without an order are all caught with a clear sentence. Solution: one more line in part 2, '\"my_measures needs two names or more\" = length(my_measures) >= 2'.",
-      "resolution": "",
+      "resolution": "The checks of the script stop with 'my_measures needs two names or more'.",
       "settled": false
     },
     {
@@ -1826,7 +1826,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "#motivation, 'These are other men', and the answer to the first check in #compare, 'But it comes from other cohorts'. Table 3 of d'Errico (S3) shows who stands behind the 70 per cent: the men of CoLaus, EPIC-Italy and Gazel. All three are also among the six cohorts behind the 36 per cent, and they hold 29,116 of these 52,849 men. So it is a part of the same men and no other group. tutor.md says it rightly (six cohorts, and three that keep vocational school apart). The learner takes two separate studies from it and would quote the article wrongly. Write 'These are only three of the six cohorts' in #motivation, and 'But it rests on three of the six cohorts, so the cut and the people have changed together' in the check.",
-      "resolution": "",
+      "resolution": "The motivation says that only three of the six cohorts of men could separate vocational school, so the people have changed as well. The answer to the check says that the number rests on three of the six cohorts.",
       "settled": false
     },
     {
@@ -1836,7 +1836,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "#compare, first check (C1, C34). This revision has removed the sentence that the 36 and the 81 per cent come from partly different cohorts. It was true and important. By the Methods of d'Errico, WHIP-retired has no education and the Australian cohort has no occupation. By my count from Table 3, WHIP-retired alone holds 78 per cent of the men with a class (128,399 of 163,747), and the Australian cohort 32 per cent of the men with an education. The whole package teaches to compare the same people, from the first rule of the practice to the key of Q11, and its leading example breaks this rule without a word. Put the sentence back. The last sentence of the answer can become a number as well: in the same table, the lowest class holds between 7 (Whitehall II) and 67 per cent (WHIP-retired) of the men.",
-      "resolution": "",
+      "resolution": "The answer now says that the six cohorts behind the classes share five with those behind education, and that between 7 and 67 per cent of the men were in the lowest class. A new statement (C40) holds the details, checked against Table 3.",
       "settled": false
     },
     {
@@ -1846,7 +1846,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "#limits, 'So the common model takes hardly anything away from income' (after C24). The correlation of 0.01 holds among people of all ages, but age stands in the model too, so the correlation at the same age decides. The next sentences offer age as the reason for the 0.01, and then it is higher at the same age: if education falls with age (-0.35) and income rises with it (0.45), 0.01 among all becomes 0.20 at the same age. The article does not help either. It shows income in the common model only, and its Results say that no gradient by income was seen before the control for age, education and occupation, and one after it. So the learner gets a rule (look at the plain correlation) that fails as soon as a third variable stands in the model. Write that the article does not show income alone, so nobody can say how much the common model changes it, and that the correlation at the same age would be needed.",
-      "resolution": "",
+      "resolution": "The point on income was rewritten. It says that the correlation among people of the same age could be higher, and that the income groups showed no gradient before age, education and occupation were taken into account (new statement C42).",
       "settled": false
     },
     {
@@ -1856,7 +1856,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "#reading, first check, 'Is it fair to compare 0.72 and 0.82?'. The answer treats the sizes of the groups only and closes with 'The order stays'. Both numbers come from one model, and by #together and C32 they do not mean the same kind of comparison: the row of education leaves out what runs through job and pay, the row of income leaves out what came before. A learner who answers this, as the explainer has just taught, finds nothing of it in the answer. The article even speaks of independent effects of the three measures, the reading that Green and Popham warn against, and goal G4 asks to judge how a study used several measures. Add two sentences to the answer, or a check of its own: what would you object to the word 'independent'?",
-      "resolution": "",
+      "resolution": "A check of its own asks what the reader objects to the word 'independent', and the answer says what each row leaves out (new statement C41).",
       "settled": false
     },
     {
@@ -1866,7 +1866,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "#choice, the new rule 'put the measures that you have side by side into the model'. Green and Popham (S11), read in full, give the same advice with a condition: it holds as long as the position is a confounder and does not lie on the way from the exposure to the outcome. An income that was measured after the exposure can lie on this way, for example if noise or smoking has made people ill and poorer. Add 'as long as they were settled before the exposure'. Two smaller points nearby: in #together, 'A number in the common model is smaller than the gap alone' holds if both measures go along with each other and with the outcome in the same direction, so write 'here' or 'usually'. And C28 does not hold the 16 per cent of the index, which 'did better still' compares with the 29.",
-      "resolution": "",
+      "resolution": "The rule has the condition 'as long as they were settled before the exposure'. The sentence on smaller numbers says 'usually'. C28 now holds the 16 per cent of the index.",
       "settled": false
     },
     {
@@ -1876,7 +1876,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "tutor.md, Toy example: the first challenge still has the solution `p` 0.05, and `p` is called the share of people in each end group. The page, toy.R and reference.json count `p` in per cent since this round, and the field goes from 5 to 40. A tutor who passes this on sends the learner to a value that the field does not take. Write `p` 5, and 'the per cent of the people in each end group of education'.",
-      "resolution": "",
+      "resolution": "The briefing counts p in per cent, and the solution of the first challenge has the value 5.",
       "settled": false
     },
     {
@@ -1886,7 +1886,7 @@
       "criterion": "code_transparency",
       "severity": "minor",
       "finding": "#footing and #one-model. Two results in the text have no code and no word on how they were made. 'Here it gives 12.7 points by education' by ranks within the birth cohort: I get 12.7 with five-year cohorts if age and sex stand in the model as well, and 12.0 with the ranks alone. The limits from 400 samples for the common model: with 3,000 samples, I get -3 to 7 for occupation and 15 to 23 for income. Nobody can check or repeat these numbers, in a practice whose other numbers all can be. Add the conditions in half a sentence (five-year cohorts, with age and sex in the model), and say that the script for own data gives the limits of a common model.",
-      "resolution": "",
+      "resolution": "The text names cohorts of five years with age and sex in the model, and says that the script for own data calculates limits of a common model.",
       "settled": false
     }
   ]

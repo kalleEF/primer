@@ -55,11 +55,11 @@ cbind(gaps(d), t(apply(draws, 1, quantile, c(0.025, 0.975))))
 
 ## Typical mistakes
 
-- [Treating the measures as if one could stand for the other.]{C13}
+- [Treating the measures as if one could stand for the other]{C13}, or choosing one after a look at the results.
 - Comparing outer groups of different sizes, or people of different ages.
+- Trusting the line alone. If a small group stands far out, show all groups. [Classes may have no order.]{C39}
 - [Using occupation for people who have no job.]{C4}
 - [Reading the gap at the same income as the whole gap by education.]{C32}
-- Choosing the measure after a look at the results.
 
 ## In a paper
 

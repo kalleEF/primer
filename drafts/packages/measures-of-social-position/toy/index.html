@@ -384,7 +384,7 @@ const EXPERIMENTS = [
     after: { now: { ...MONEY, r: 0.5 }, other: { ...MONEY }, labels: ["Linked", "Not linked"] },
     explanation: [
       "People with more education now have more money, so education carries half of the gap by income: 0.5 × 10 = 5 points.",
-      "The gap by education is real. People with little education are more often ill in this country. Only the sentence \"education is the reason\" would be wrong. In one model, education shows 0 points.",
+      "The gap by education is real. People with little education are more often ill in this country. Whether education is a reason, these numbers cannot tell. If school opens the way to better paid jobs, the 5 points run along this way. The common model holds income constant and leaves it out, so there education shows 0 points.",
     ],
   },
   {
@@ -433,7 +433,7 @@ const CHALLENGES = [
     example: { e: 4.5, i: 4.5, r: 0.9, p: 20, w: 1 },
   },
   {
-    text: "Education and income go along with the same number of points, at least 3 each, in fifths. Still, the common model shows at least twice as many points for education as for income.",
+    text: "Education itself and income itself go along with the same number of points, at least 3 each, in fifths. Still, the common model shows at least twice as many points for education as for income.",
     solved: (state, values) => Math.abs(state.e - state.i) < 0.05 && state.e >= 3 && Math.abs(state.p - 20) < 0.5 && values.sameIncome >= 2 * values.sameEducation,
     hint: "One of the two has to be measured worse than the other.",
     comment: "The model compares measurements. A rough question on income is enough to make education look twice as important.",
@@ -494,7 +494,8 @@ function drawFigure(view) {
   map.text(100 - state.p, 20 - end, `${fixed(1)(20 - end)}%`, { anchor: "end", dx: -6, dy: 16 });
   map.dot(state.p, 20 + end, "dot");
   map.grip(state.p, 20 + end, (place) => change({ p: within(place, { min: 5, max: 40 }) }), 18);
-  map.show(`A curve of poor health falls from the lowest to the highest place. Average of the lowest education group ${fixed(1)(20 + end)}, of the highest ${fixed(1)(20 - end)} per cent.`);
+  const shape = Math.abs(end) < 0.05 ? "A flat line of poor health at 20 per cent." : "A curve of poor health falls from the lowest to the highest place.";
+  map.show(`${shape} Average of the lowest education group ${fixed(1)(20 + end)}, of the highest ${fixed(1)(20 - end)} per cent.`);
 
   const high = Math.max(16, Math.ceil(Math.max(values.education, values.income) / 4) * 4 + 2);
   const bars = chart("gaps", { x: [0, 4], y: [Math.min(0, Math.floor(Math.min(values.sameIncome, values.sameEducation))), high], bottom: 62, height: 306, xTicks: [0.55, 1.45, 2.55, 3.45], yTicks: [0, 4, 8, 12, 16, 20, 24, 28].filter((tick) => tick <= high), xText: (at) => (Math.floor(at) % 2 ? "both" : "alone"), yText: fixed(0), yTitle: "Percentage points" });

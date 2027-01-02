@@ -4,7 +4,7 @@ How do people with little and with much education differ, and has this changed b
 
 ## You need
 
-The highest certificate from school and training, sorted into levels: low (ISCED 0 to 2), medium (3 and 4: dual training, Abitur), high (5 to 8: Meister, bachelor). The year of birth, an outcome, weights, a number for each person. Adults from 25 or 30 on. For children, the parents.
+The highest certificate from school and training, sorted into levels: low (ISCED 0 to 2), medium (3 and 4: dual training, Abitur), high (5 to 8: Meister, bachelor). The year of birth, an outcome, weights, a number for each person. Adults from 25 on. For children, the parents.
 
 ## You get
 
@@ -23,10 +23,10 @@ $$\text{rank}_k = \sum_{j<k} s_j + \frac{s_k}{2} \qquad \text{bottom to top} = \
 ## In R
 
 ```r
-# dt: people of one sex. outcome (0/1), level (factor, lowest first), period
-# (year), cohort (years of birth), weight (above 0), id (person or cluster)
-library(data.table)
-stopifnot(!anyNA(dt), is.numeric(dt$period), table(dt$period, dt$level) > 0)
+# dt: people of one sex. outcome (0/1), level (factor, lowest first), weight,
+# period (two years), cohort (5 * (born %/% 5)), id (person or cluster)
+library(data.table); stopifnot(!anyNA(dt), is.numeric(dt$period))
+stopifnot(uniqueN(dt$period) == 2, table(dt$period, dt$level) > 0)
 gaps <- function(d) {
   # Rank: middle of the range that a level covers in its cohort
   p <- d[, .(w = sum(weight)), keyby = .(cohort, level)]
@@ -45,7 +45,7 @@ gaps <- function(d) {
 gaps(dt)
 # Interval of the change: samples of persons (or clusters), all rows
 one <- function() gaps(dt[.(id = sample(unique(dt$id), replace = TRUE)),
-  on = "id", allow.cartesian = TRUE])[3, ]
+  on = "id", allow.cartesian = TRUE])["later_minus_earlier", ]
 apply(replicate(1000, one()), 1, quantile, c(0.025, 0.975))
 ```
 

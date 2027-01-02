@@ -55,7 +55,7 @@ Another rule in frequent use divides by the square root of the number of people.
 :::check
 A couple without children has 2,700 euros. Calculate the equivalised income with the modified OECD scale, with the square root and per head. Where does the couple stand in comparison with the person living alone on 1,500 euros?
 +++
-With the modified scale, it is 2,700 ÷ 1.5 = 1,800 euros, and with the square root 2,700 ÷ 1.41 = 1,909 euros. So the couple stands higher. Per head, it is 2,700 ÷ 2 = 1,350 euros, and the couple stands lower. The order of two households can depend on the rule alone.
+With the modified scale, it is 2,700 ÷ 1.5 = 1,800 euros, and with the square root 2,700 ÷ √2 = 1,909 euros (√2 is 1.414). So the couple stands higher. Per head, it is 2,700 ÷ 2 = 1,350 euros, and the couple stands lower. The order of two households can depend on the rule alone.
 :::
 
 The figure shows the same for three households. Each line is one household, and its points are the income under the four rules. The line of the person living alone is flat, because one person counts 1 under every rule. The lines of the couple and of the family fall from left to right and cross the flat line.
@@ -99,10 +99,10 @@ The second one. The lowest fifth holds 20 per cent of the people in every town, 
 ## Who stands at the bottom? {#bottom}
 
 :::skip
-Skip this section if you can say who enters the lowest fifth when a study moves from total income to income per head. You should also know what age has to do with it.
+Skip this section if you can say who enters the lowest fifth when a study moves from total income to income per head, and calculate the gap at the same age from the gaps of two age groups.
 :::
 
-With every rule, somebody has to take the last places. Two kinds of people often have little money. [In Finland, people aged 65 or older who live alone had a median income of 17,700 euros a year, and 6 per cent of them were in very good health. For couples with two children, it was 60,700 euros, and 31 per cent.]{C32} If total income sorts the row, the older people fill the lowest fifth. If income per head does, the families move there.
+With every rule, somebody has to take the last places, and two kinds of households change places with the rule. [Karvonen and colleagues (2021) give their median incomes in Finland. People aged 65 or older who lived alone had 17,700 euros a year, and 6 per cent of them were in very good health. Couples with two children had 60,700 euros in total, and 31 per cent were in very good health.]{C32} If total income sorts the row, the older people stand far below the families and fill the lowest fifth. Per head, the families have 60,700 ÷ 4 = 15,200 euros, less than the older people. So they move down there, and they are the healthier group.
 
 What does this do to a gap in health? Here is an invented country:
 
@@ -119,7 +119,7 @@ Now look at the first two rows again. They hold under both rules. Among people u
 
 This is [age standardisation](primer:age-standardisation). Real fifths differ in more than age, so some difference between the rules can remain. The practice shows how much it is in a Polish survey.
 
-What do studies find? [In the data from Finland, the choice between three scales hardly changed the health of each income fifth. In the lowest one, 7 to 8 per cent were in bad or very bad health with every scale.]{C28} These three scales lie close together. Total income and income per head are the two extremes.
+What do studies find? [In the Finnish data, it hardly changed the health of each income fifth whether the team took the old or the modified OECD scale or the square root. In the lowest fifth, 7 to 8 per cent were in bad or very bad health with every scale.]{C28} These three scales lie close together. Total income and income per head are the two extremes.
 
 :::check
 A study uses income per head and finds hardly any difference in health between the lowest and the highest fifth. The authors conclude: "Income is not linked with health in this country." What would you ask them?
@@ -159,7 +159,7 @@ Skip this section if you can name three ways to deal with people who do not stat
 
 Some people are missing from the row altogether, because not everybody wants to state an income. If you leave these people out, you assume that they resemble all others. This can be wrong at both ends, among people with very little and with very much money.
 
-There are two other ways. You can show them as a group of their own, with their health beside the five fifths. This assumes nothing, but the fifths stay incomplete. Or you can estimate their income from their education, job and household. [The Robert Koch Institute does this in its health surveys.]{C17} It assumes that people with the same education, job and household have similar incomes, whether they answer or not. One estimate for each person also looks more certain than it is, so papers use several (*multiple imputation*).
+There are two other ways. You can show them as a group of their own, with their health beside the five fifths. This assumes nothing, but the fifths stay incomplete. Or you can estimate their income from their education, job and household. [The Robert Koch Institute does this in its health surveys.]{C17} This way assumes that people with the same education, job and household have similar incomes, whether they answer or not. One estimate for each person also looks more certain than it is, so papers use several (*multiple imputation*).
 
 Many surveys ask for a range, such as 2,000 to 2,500 euros. Taking the middle of it is simple, but it puts many people on the same euro. [The Robert Koch Institute spreads them over the range with random values.]{C31} The highest range has no upper end, so it needs a value that you choose and report.
 

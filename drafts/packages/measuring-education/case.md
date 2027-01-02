@@ -26,6 +26,8 @@ First the shares of the groups and the life expectancy in each of them:
 | Women, gap | [3.76]{C20} | [4.58]{C20} | [+0.82]{C20} |
 | Women, composite index | [2.32]{C20} | [2.38]{C20} | [+0.05]{C20} |
 
+Some changes differ by 0.01 from the two numbers beside them, because the article rounded after the calculation.
+
 :::check
 Do the borders between the groups make these gaps grow? Use the rule of the explainer. Without the unknown answers, the shares of low and high education are 45.7 and 25.4 per cent among men in 2001, and 38.1 and 27.8 per cent in 2011.
 +++

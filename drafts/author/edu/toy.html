@@ -101,7 +101,7 @@ const EXPERIMENTS = [
     after: { now: { ...SCHOOL, low: 20, high: 30 }, other: { ...SCHOOL }, labels: ["After", "Before"] },
     explanation: [
       "Poor health in the low group rises from 45 to 51 per cent. Nobody in it has become ill. Its healthier members have moved up, and everybody who moved up has gained.",
-      "From the bottom to the top, the difference is 55.1 points before and 55.9 after. This number hardly moves, and it does not show the progress either. Only the average of the whole country does. A report needs all three.",
+      "From the bottom to the top, the difference is 55.1 points before and 55.9 after. (The people now fall in steps, from 55 to 3 per cent. The number follows one straight line through the three groups, so it is a little larger than 52.) It hardly moves, and it does not show the progress either. Only the average of the whole country does. A report needs all three.",
     ],
   },
   {
@@ -165,10 +165,21 @@ const LIVE = ["gap", "ends", "all"];
 
 /* The medium group keeps at least 5 per cent. Nobody can be in poor health less often than never: two levels take
    away at most what the highest place has */
-const setLow = (value) => change({ low: Math.min(value, 95 - now().high) });
-const setHigh = (value) => change({ high: Math.min(value, 95 - now().low) });
-const setTop = (value) => change({ top: Math.max(value, 2 * now().gain) });
-const setGain = (value) => change({ gain: Math.min(value, now().top / 2) });
+// Limits that depend on another field. The message says why a value was changed.
+const limited = (value, limit, reason) => {
+  say(Math.abs(value - limit) > 1e-9 ? reason : "");
+  return limit;
+};
+const share = (value, other) => limited(value, Math.min(value, 95 - other), "At least 5 per cent of the people stay in the medium group.");
+const lowerEnd = (value) => limited(value, Math.max(value, 2 * now().gain), `Two levels of education take away ${fixed(0)(2 * now().gain)} points, so both ends need at least ${fixed(0)(2 * now().gain)} per cent.`);
+const setLow = (value) => change({ low: share(value, now().high) });
+const setHigh = (value) => change({ high: share(value, now().low) });
+const setBottom = (value) => change({ bottom: lowerEnd(value) });
+const setTop = (value) => change({ top: lowerEnd(value) });
+const setGain = (value) => {
+  const end = Math.min(now().bottom, now().top);
+  change({ gain: limited(value, Math.min(value, end / 2), `Two levels take away at most what the lower end has. With ${fixed(0)(end)} per cent there, this is ${fixed(1)(end / 2)} points each.`) });
+};
 
 function buildControls() {
   fields("groups", [
@@ -177,7 +188,7 @@ function buildControls() {
     { key: "high", label: "People with high education", min: 5, max: 85, step: 1, unit: "%", slider: true, set: setHigh },
   ]);
   fields("health", [
-    { key: "bottom", label: "Poor health at the bottom", min: 0, max: 60, step: 1, unit: "%" },
+    { key: "bottom", label: "Poor health at the bottom", min: 0, max: 60, step: 1, unit: "%", set: setBottom },
     { key: "top", label: "Poor health at the top, before school helps", min: 0, max: 60, step: 1, unit: "%", set: setTop },
     { key: "gain", label: "Points that each level of education takes away", min: 0, max: 10, step: 0.5, set: setGain },
   ]);

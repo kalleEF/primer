@@ -40,7 +40,7 @@ The grammar of data.table is `table[rows, columns, by]`. The signs of this pract
 - `person`: a number for each person. About half of the people took part in two or more of these rounds.
 - `year`: 2003, 2005, 2013 or 2015, and `born`: the year of birth, 1945 to 1974.
 - `sex`: male or female.
-- `education`: primary, vocational, secondary or tertiary. [Vocational includes basic vocational and lower secondary schools, tertiary includes post-secondary schools.]{.C24}
+- `education`: primary, vocational, secondary or tertiary. [Vocational stands for basic vocational schools and for lower secondary ones, tertiary includes post-secondary schools.]{.C24}
 - `school`: years of schooling, as the person stated them.
 - `smokes`: 1 for people who smoke cigarettes, 0 for all others.
 - `dissatisfied`: 1 for people who are dissatisfied with the state of their health, 0 for all others.
@@ -69,9 +69,9 @@ poland
 ```
 
 ::: check
-Two of the four levels mix groups that ISCED keeps apart. Which ones, and what is mixed?
+By their names, two of the four levels mix groups that ISCED keeps apart. Which ones, and does it matter here?
 +++
-"Vocational" joins basic vocational schools with lower secondary schools, and "tertiary" joins degrees with post-secondary schools. [Vocational schools stand at level 3 of ISCED, lower secondary ones at level 2, and post-secondary ones at level 4.]{.C36} So each of the two levels holds people of two groups: low and medium, or medium and high. The levels have an order, so they can be ranked. A comparison with Eurostat's low, medium and high would be wrong.
+"Vocational" names basic vocational and lower secondary schools. [Vocational schools stand at level 3 of ISCED, lower secondary ones at level 2, and post-secondary ones at level 4.]{.C36} But nearly everybody at this level in our file has a basic vocational school, so here the mixture does not matter. "Tertiary" joins degrees with post-secondary schools, and this mixture is real. It has even changed: among women, post-secondary schools made up 37 per cent of the level in the early period and 19 per cent in the late one. (Both facts come from the detailed answers of the survey, which are not in the file.) The levels have an order, so they can be ranked. For a comparison with Eurostat's groups, the medium and the high one could not be told apart.
 :::
 
 ## Who has which certificate? {#cohorts}
@@ -209,7 +209,7 @@ legend("topright", c("2003 and 2005", "2013 and 2015"), pch = c(19, 17), lty = 1
   col = c("#2446c8", "#b4540a"), bty = "n")
 ```
 
-Both lines are equally steep. Primary education has moved most: it stands 2.5 points below the line in the early period and 3 points above it in the late one. It holds 14 and 10 per cent of the men, so the line bends towards it only a little. Vocational education has moved the other way, from 0.9 points above the line to 0.9 below. This is little, but almost half of the men stand here, and it takes back more than half of the pull at the end.
+Both lines are equally steep. Primary education has moved most: it stands 2.5 points below the line in the early period and 3 points above it in the late one. This rise at the bottom makes the late line steeper. Vocational education has moved the other way, from 0.9 points above the line to 0.9 below. This makes the line flatter, and because almost half of the men stand there, it outweighs a large part of the rise at the bottom.
 
 So both numbers are right, and each tells a part. Along the whole ranking, smoking falls as steeply as before. At the very bottom, it has hardly become rarer, while all others smoke less.
 

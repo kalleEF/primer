@@ -21,13 +21,13 @@
 
 ## Toy example
 
-`low` and `high` are the shares with low and high education in per cent. `bottom` and `top` give poor health at both ends of the row, if nobody had more than low education. `gain` holds the points that each level takes away (at most half of `top`), and `two` is 1 for two groups in place of three.
+`low` and `high` are the shares with low and high education in per cent. `bottom` and `top` give poor health at both ends of the row, if nobody had more than low education. `gain` holds the points that each level takes away (at most half of the lower end, so that no share falls below zero), and `two` is 1 for two groups in place of three.
 
 Experiments: 1. Low 40 to 10 and high 10 to 40: both outer groups look 6 points less healthy, and the gap stays at 30. 2. School helps by 6 points per level: the country goes from 31.4 to 28.4, the low group from 45 to 51, bottom to top from 55.1 to 55.9. 3. Two groups: the gap falls from 28 to 20, bottom to top stays at 40.
 
 Challenges, with a solution each: 10 per cent in both outer groups (gap 36). Gain 7, low 10, high 40 (country 25.9, low group 53). Bottom 60, top 10, low 45, high 45 (bottom to top 50, gap 27.5).
 
-In the second experiment, the number from the bottom to the top changes a little. With a gain from school, the averages of the groups no longer lie on one straight line.
+In the second experiment, the number from the bottom to the top changes a little. With a gain from school, the averages of the groups no longer lie on one straight line. The people fall in steps from 55 to 3 per cent, and the number follows one line through the three groups.
 
 ## Real-world example
 
@@ -39,13 +39,14 @@ The article mentions a Danish study in which inequality still grew with relative
 
 ## Quiz
 
-- **Q3 and Q13:** the place is the middle of a range. If 0.58 or 0.70 comes out, the learner stopped at a border.
+- **Q3:** the place is the middle of a range. If 0.58 comes out, the learner stopped at a border.
+- **Q13:** let the learner write down both gaps with and without the missing people. The first one is too small by more than the second.
 - **Q4:** 14 points belong to 0.70 of the row. Ask for the whole row.
 - **Q6:** a good answer names the smaller group and leaves the campaign open. "The rise is an illusion" goes too far.
 - **Q7:** many name only people with too low a group. Ask for somebody with the Abitur who never finished anything after it.
 - **Q8:** let the learner write down the ranks: 0.05 and 0.95 against 0.20 and 0.80.
 - **Q12:** the average of the group lies at 0.15, because the line is straight.
-- **Q17:** 13 against 18 years. If 4.5 comes out, the training and the degree were forgotten.
+- **Q17:** 10 against 16 years. If 4.5 comes out, three of the six years are missing.
 
 ## R practice
 

@@ -63,7 +63,7 @@
         },
         {
           "id": "c",
-          "text": "More people have answered the questions of the survey than in the years before.",
+          "text": "The survey has drawn twice as many people in the same way.",
           "correct": false,
           "feedback": "A larger sample makes the results more certain. It does not move them in one direction."
         },
@@ -399,29 +399,29 @@
       "set": "core",
       "type": "number",
       "goal": "G1",
-      "prompt": "A study has asked for certificates only and gives each of them the years that it normally takes: Hauptschule 9, Realschule 10, Abitur 13. A vocational training adds 3 years, a degree 5. In its regression, high blood pressure is 1.5 percentage points less frequent per year. According to this model, how many points lie between people with Realschule and a vocational training and people with the Abitur and a degree?",
-      "answer": 7.5,
+      "prompt": "A study has asked for certificates only and gives each of them the years that it normally takes: Hauptschule 9, Realschule 10, Abitur 13. A vocational training adds 3 years, a degree 5. In its regression, high blood pressure is 1.5 percentage points less frequent per year. According to this model, how many points lie between people with Realschule alone and people with the Abitur and a vocational training?",
+      "answer": 9,
       "tolerance": 0.05,
       "decimals": 1,
       "unit": "points",
       "slips": [
         {
           "value": 4.5,
-          "feedback": "You counted the certificates from school only. The training and the degree add years as well."
+          "feedback": "You counted three of the six years. The Abitur adds three years to the Realschule, and the training adds three more."
         },
         {
-          "value": 5,
+          "value": 6,
           "feedback": "This is the difference in years. Each of them stands for 1.5 points."
         },
         {
-          "value": 3,
-          "feedback": "You counted the training and the degree only. The certificates from school differ by 3 years as well."
+          "value": 24,
+          "feedback": "These are the points for all 16 years of the second group. Subtract the years of the first one."
         }
       ],
       "hints": [
         "How many years does each of the two groups get?"
       ],
-      "explanation": "Realschule and training make 10 + 3 = 13 years, the Abitur and a degree 13 + 5 = 18. Five years at 1.5 points each make 7.5 points. The model assumes that each of these years goes along with the same step. And the list decides who counts as equal: somebody with the Abitur alone would also get 13 years.",
+      "explanation": "Realschule alone makes 10 years, the Abitur and a training 13 + 3 = 16. Six years at 1.5 points each make 9 points. The model assumes that each of these years goes along with the same step. And the list decides who counts as equal: somebody with Realschule and a training would get 13 years, like somebody with the Abitur alone.",
       "review": "explainer#years",
       "claims": [
         "C10"
@@ -505,33 +505,43 @@
     {
       "id": "Q13",
       "set": "refresh",
-      "type": "number",
-      "goal": "G3",
-      "prompt": "A birth cohort is ranked from the lowest (0) to the highest education (1). 30 per cent have high education, the highest group. Which rank does this group get? Give two decimals.",
-      "answer": 0.85,
-      "tolerance": 0.006,
-      "decimals": 2,
-      "slips": [
+      "type": "choice",
+      "goal": "G4",
+      "prompt": "In a survey of 2005, 8 per cent of the people do not state their education, in the one of 2020 it is 3 per cent. Most of them have little education, and they are ill more often than others. The report leaves them out in both years. What does this do to the growth of the gap between low and high education?",
+      "options": [
         {
-          "value": 0.7,
-          "feedback": "This is where the range of the group begins. The rank is the middle of the range."
+          "id": "a",
+          "text": "It looks larger than it is, because the first gap is too small.",
+          "correct": true,
+          "feedback": "Yes. Without these people, the low group looks too healthy, in 2005 more than in 2020."
         },
         {
-          "value": 0.15,
-          "feedback": "You counted from the top. The rank counts from the bottom."
+          "id": "b",
+          "text": "It looks smaller than it is, because the second gap is too small.",
+          "correct": false,
+          "feedback": "Both gaps are too small. But more people are missing in the first survey, so the first gap is further off."
         },
         {
-          "value": 1,
-          "feedback": "This is the end of the range. The rank is the middle."
+          "id": "c",
+          "text": "Nothing, because the same rule holds in both years.",
+          "correct": false,
+          "feedback": "The rule is the same, and the number of missing people is not. So the error changes."
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because the high group has lost hardly anybody.",
+          "correct": false,
+          "feedback": "The low group has lost people who are ill. This is enough to change the gap."
         }
       ],
       "hints": [
-        "The group covers the highest 30 per cent of the cohort."
+        "In which of the two years does the low group look healthier than it is by more?"
       ],
-      "explanation": "Its range goes from 0.70 to 1, and the middle is 0.85.",
-      "review": "explainer#cohort",
+      "explanation": "Ill people with little education are missing in both years, so both gaps are too small, the first one by more. The growth between them is then too large. A report says how many people gave no answer and how healthy they are, and repeats the analysis with all of them in the low group.",
+      "review": "explainer#who",
       "claims": [
-        "C30"
+        "C15",
+        "C33"
       ]
     },
     {

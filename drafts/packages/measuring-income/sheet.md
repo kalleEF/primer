@@ -23,8 +23,8 @@ $e$ equivalised income of each member, $Y$ disposable income of the household, $
 ## In R
 
 ```r
-# dt: one row per person. household, income (net, of the household; NA and no
-# code for no answer), adults (14+), children, age, outcome (0/1), weight
+# dt: one row per person. household, income (net, of the household; NA if not
+# stated, never a code), adults (14+), children, age, outcome (0/1), weight
 library(data.table)
 stopifnot(!anyNA(dt[, .(household, adults, children, age, weight)]))
 dt[, 100 * sum(weight[is.na(income)]) / sum(weight)]  # per cent without income
@@ -33,8 +33,8 @@ gap <- function(d, needs) {  # lowest minus highest fifth, by age, then averaged
   e <- round(d$income / needs, 2)  # cents, so that equal incomes share a place
   r <- data.table(e, w = d$weight)[, .(w = sum(w)), keyby = e]
   f <- (1 + floor(5 * (cumsum(r$w) - r$w / 2) / sum(r$w)))[match(e, r$e)]
-  g <- cbind(d, f)[!is.na(outcome), .(w = sum(weight), gap =
-    weighted.mean(outcome[f == 1], weight[f == 1]) -
+  g <- data.table(d[, .(ages, outcome, weight)], f)[!is.na(outcome), .(
+    w = sum(weight), gap = weighted.mean(outcome[f == 1], weight[f == 1]) -
       weighted.mean(outcome[f == 5], weight[f == 5])), by = ages]
   100 * weighted.mean(g$gap, g$w)
 }
