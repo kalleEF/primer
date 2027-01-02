@@ -15,5 +15,5 @@ d <- merge(P[, .(numer_gd, numer_osoby, sex = plec_all, age = wiek2015, weight =
 d <- d[age >= 25 & age < 65 & weight > 0]; cat("aged 25 to 64", nrow(d), "\n"); d[, works := as.integer(!is.na(now))]; d[, job := fifelse(works == 1, now, last)]
 cat("no job", d[, sum(is.na(job))], "\n"); d <- d[!is.na(job)]; cat("no health", d[, sum(is.na(sat))], "\n"); d <- d[!is.na(sat)]; cat("no education", d[, sum(is.na(edu))], "\n"); d <- d[!is.na(edu)]
 d[job %in% c(227, 228, 229), job := 220]; d[job == 244, job := 240]; d[job == 743, job := 740]; d[job == 939, job := 930]; stopifnot(all(d$job %in% k$job))
-out <- d[, .(household = .GRP, sex = fifelse(sex == 1, "male", "female"), age, education = c("primary", "vocational", "secondary", "tertiary")[edu], job = as.integer(job), works, dissatisfied = as.integer(sat %in% 5:6), weight = round(weight, 3)), by = numer_gd][, numer_gd := NULL]
+out <- d[, .(household = .GRP, sex = fifelse(sex == 1, "male", "female"), age, education = c("primary", "vocational", "secondary", "tertiary")[edu], job = as.integer(job), works, dissatisfied = as.integer(sat %in% 4:6), weight = round(weight, 3)), by = numer_gd][, numer_gd := NULL]
 print(out); print(out[, .N, keyby = education]); fwrite(out, paste0(D, "people.csv")); fwrite(k, paste0(D, "scales.csv")); print(file.size(paste0(D, c("people.csv", "scales.csv"))))

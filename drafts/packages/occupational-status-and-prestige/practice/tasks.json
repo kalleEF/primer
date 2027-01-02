@@ -17,29 +17,29 @@
           "label": "Gradient with the other list",
           "value": "gradient_whole",
           "needs": "a number `gradient_whole` in percentage points",
-          "expected": -1.7823431,
+          "expected": -2.319512,
           "tolerance": 0.01,
           "slips": [
             {
-              "value": -1.8277108,
+              "value": -2.223431,
               "feedback": "This is the gradient with the first list. Use whole_z."
             },
             {
-              "value": -0.10828194,
+              "value": -0.1409163,
               "feedback": "This is the gradient per point. Standardise the scores first."
             },
             {
-              "value": -2.5638683,
+              "value": -3.686642,
               "feedback": "Sex and age are missing in the model."
             },
             {
-              "value": -1.5388827,
+              "value": -2.407293,
               "feedback": "The weights are missing in the model."
             }
           ]
         }
       ],
-      "explanation": "The gradient is −1.78 points per standard deviation, close to the −1.83 points of the first list. For this question, the choice of the list hardly changes the result. It can do so for others: in a study on nurses, 15 points lie between the two lists. A report names the list, so that others can repeat the analysis.",
+      "explanation": "The gradient is −2.3 points per standard deviation, close to the −2.2 points of the first list. The difference of 0.1 points lies between about −0.3 and 0.1, so for this question the choice of the list hardly changes the result. It can do so for others: in a study on nurses, 15 points lie between the two lists. A report names the list, so that others can repeat the analysis.",
       "claims": [
         "C10"
       ]
@@ -79,25 +79,51 @@
           "label": "Gradient among people with the same education",
           "value": "with_education",
           "needs": "a number `with_education` in percentage points",
-          "expected": -0.8540679,
+          "expected": -0.9484899,
           "tolerance": 0.005,
           "slips": [
             {
-              "value": -1.8277108,
+              "value": -2.223431,
               "feedback": "This model does not contain education yet."
             },
             {
-              "value": -0.980958,
+              "value": -1.050888,
               "feedback": "This is the gradient along prestige. Use isei_z."
             },
             {
-              "value": -0.0085407,
+              "value": -0.009484899,
               "feedback": "This is a share. Give percentage points."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit of this gradient",
+          "value": "limits_education[[1]]",
+          "needs": "two numbers in `limits_education`, the lower one first",
+          "expected": -2.03,
+          "tolerance": 0.3,
+          "slips": [
+            {
+              "value": -3.03,
+              "feedback": "This is a limit for the gradient without education. Put education into the formula."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of this gradient",
+          "value": "limits_education[[2]]",
+          "needs": "two numbers in `limits_education`, the lower one first",
+          "expected": 0.12,
+          "tolerance": 0.3,
+          "slips": [
+            {
+              "value": -1.42,
+              "feedback": "This is a limit for the gradient without education. Put education into the formula."
             }
           ]
         }
       ],
-      "explanation": "Primary and tertiary education lie 1.8 standard deviations apart on the status score, and half of all variation in the score lies between the four levels. No wonder: schooling is one of its two ingredients. With education in the model, the gradient falls from −1.8 to −0.9 points. This number compares people with the same education in occupations of different status. For the size of the inequality along the occupations, −1.8 is the answer. Neither number says that education or occupation makes people healthy.",
+      "explanation": "Primary and tertiary education lie 1.8 standard deviations apart on the status score, and half of all variation in the score lies between the four levels. No wonder: schooling is one of its two ingredients. With education in the model, the gradient falls from −2.2 to −0.9 points, with an interval from about −2.0 to 0.1. This number compares people with the same education in occupations of different status. For the size of the inequality along the occupations, −2.2 is the answer. Neither number says that education or occupation makes people healthy.",
       "claims": [
         "C5",
         "C15"
@@ -109,27 +135,27 @@
       "goal": "G3",
       "hints": [
         "Which rows stay, and which function gives both gradients and their difference?",
-        "Make a table without the codes 611 to 613 and give it to gradients(). For the interval, repeat the step with new samples of households, with the households of the new table.",
-        "setkey() has to be used on the new table as well. The limits come from the row difference of the draws, with quantile() and the two probabilities 0.025 and 0.975."
+        "Make a table without the codes 611 to 613 and give it to gradients(). For the interval, repeat the step with new samples, now with the households of the new table.",
+        "setkey() has to be used on the new table as well. The limits come from the row of the draws that is called difference, with quantile() and the two probabilities 0.025 and 0.975."
       ],
       "checks": [
         {
           "label": "Gradient along the status score",
           "value": "gradient_isei",
           "needs": "a number `gradient_isei` in percentage points",
-          "expected": -2.024763,
+          "expected": -2.276002,
           "tolerance": 0.005,
           "slips": [
             {
-              "value": -1.8277108,
+              "value": -2.223431,
               "feedback": "This is the gradient with the farmers."
             },
             {
-              "value": 4.2857411,
+              "value": 43.37239,
               "feedback": "These are the farmers alone. Leave them out."
             },
             {
-              "value": -2.0071856,
+              "value": -2.256243,
               "feedback": "You standardised again. Keep isei_z as it is, so that the unit stays the same."
             }
           ]
@@ -138,15 +164,15 @@
           "label": "Gradient along prestige",
           "value": "gradient_siops",
           "needs": "a number `gradient_siops` in percentage points",
-          "expected": -1.8833538,
+          "expected": -2.30502,
           "tolerance": 0.005,
           "slips": [
             {
-              "value": -1.858801,
+              "value": -2.210153,
               "feedback": "This is the gradient with the farmers."
             },
             {
-              "value": -1.9747719,
+              "value": -2.416906,
               "feedback": "You standardised again. Keep siops_z as it is, so that the unit stays the same."
             }
           ]
@@ -155,16 +181,12 @@
           "label": "Lower limit of the difference",
           "value": "limits[[1]]",
           "needs": "two numbers in `limits`, the lower one first",
-          "expected": -0.436,
-          "tolerance": 0.095,
+          "expected": -0.35,
+          "tolerance": 0.12,
           "slips": [
             {
-              "value": -2.63,
-              "feedback": "This is a limit of the gradient along the status score. Take the row difference."
-            },
-            {
-              "value": -0.155,
-              "feedback": "Prestige minus status score. The question asks for the status score minus prestige."
+              "value": -3.1,
+              "feedback": "This is a limit of a single gradient. Take the row difference."
             }
           ]
         },
@@ -172,21 +194,17 @@
           "label": "Upper limit of the difference",
           "value": "limits[[2]]",
           "needs": "two numbers in `limits`, the lower one first",
-          "expected": 0.155,
-          "tolerance": 0.1,
+          "expected": 0.4,
+          "tolerance": 0.12,
           "slips": [
             {
-              "value": -1.39,
-              "feedback": "This is a limit of the gradient along the status score. Take the row difference."
-            },
-            {
-              "value": 0.436,
-              "feedback": "Prestige minus status score. The question asks for the status score minus prestige."
+              "value": -1.4,
+              "feedback": "This is a limit of a single gradient. Take the row difference."
             }
           ]
         }
       ],
-      "explanation": "Without the farmers, the gradient along the status score is steeper, −2.0 in place of −1.8 points. The one along prestige stays at −1.9. The reason lies in their place: farmers stand near the bottom of the status score. Of the farmers, 12 per cent are dissatisfied with their health, and of the other people there 15 per cent. The difference between both gradients is now −0.14 points, with an interval from about −0.4 to 0.2, so chance could still explain it. A report could say: \"Along both scales, dissatisfaction with health was about 2 points less frequent per standard deviation. The results differed little, with and without farmers.\"",
+      "explanation": "Both gradients are −2.3 points without the farmers, and their difference lies between about −0.35 and 0.4. So the farmers change next to nothing here, although they are nearly a tenth of the people. The reason is their health: 25 per cent of them are dissatisfied. The line of all other people along the status score expects just as many at the farmers' place and age. Somebody who stands on the line does not turn it. Along prestige, one would expect 22 per cent, so farmers lie above that line. But they stand close to the middle of the scale, where a group hardly turns a line. A report could say: \"Along both scales, dissatisfaction with health was 2.2 points less frequent per standard deviation (95 per cent interval 1.4 to 3.0 for both). Without farmers, the results were nearly the same.\"",
       "claims": [
         "C26",
         "C27"

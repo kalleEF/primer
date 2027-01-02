@@ -8,7 +8,7 @@ Rows of people with a job code (without work: the last job), an outcome, sex, ag
 
 ## You get
 
-[The change of the outcome per standard deviation of a scale]{C11}, for two scales, and the difference between both gradients, each with an interval.
+[The change of the outcome per standard deviation of a scale]{C11} at the same age and sex, in percentage points, for two scales, and the difference between both gradients, each with an interval.
 
 ## Another method
 
@@ -23,8 +23,8 @@ $x$ is the score of the job, $\bar x$ its weighted mean and $s$ its standard dev
 ## In R
 
 ```r
-# dt: rows of people. job: ISCO-08, 3 digits, outcome (1/0 or a number), sex,
-# age, weight, cluster. scales: one row per job code with isei and siops
+# dt: rows of people. job: ISCO-08, 3 digits, outcome (0/1), sex, age, weight,
+# cluster (household). scales: one row per job code with isei and siops
 library(data.table)
 stopifnot(dt$job %in% scales$job, !anyNA(dt), dt$weight > 0)
 dt[scales, `:=`(isei = i.isei, siops = i.siops), on = "job"]
@@ -34,22 +34,22 @@ z <- function(x, w) {
   d / sqrt(weighted.mean(d^2, w))
 }
 dt[, `:=`(isei_z = z(isei, weight), siops_z = z(siops, weight))]
-# Gradient per standard deviation along both scales, and their difference
+# Gradients in percentage points per standard deviation, and their difference
 gradients <- function(d) {
-  b <- function(f) coef(lm(f, d, weights = weight))[[2]]
+  b <- function(f) 100 * coef(lm(f, d, weights = weight))[[2]]
   g <- c(b(outcome ~ isei_z + sex + age), b(outcome ~ siops_z + sex + age))
   c(isei = g[1], siops = g[2], difference = g[1] - g[2])
 }
-# Intervals from 500 new samples of whole clusters, such as households
+# Intervals from 1,000 new samples of whole clusters
 setkey(dt, cluster); k <- unique(dt$cluster)
-draws <- replicate(500, gradients(
+draws <- replicate(1000, gradients(
   dt[.(sample(k, replace = TRUE)), allow.cartesian = TRUE]))
 cbind(result = gradients(dt), t(apply(draws, 1, quantile, c(0.025, 0.975))))
 ```
 
 ## Reading the result
 
-"[Outcome] was *x* points less frequent per standard deviation of ISEI (*s* points), among people of the same sex and age. With SIOPS, it was *y* points."
+"Per standard deviation of ISEI (*s* points), [outcome] was *isei* points less frequent among people of the same sex and age (*from* to *to*). With SIOPS, it was *siops* points, a difference of *difference* (*from* to *to*)."
 
 ## Typical mistakes
 

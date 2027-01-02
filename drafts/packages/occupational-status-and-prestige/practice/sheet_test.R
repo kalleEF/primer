@@ -21,7 +21,7 @@ row <- match(people$job, list_of$job)
 second <- sapply(c("isei", "siops"), function(name) {
   people$score <- list_of[row, name]
   spread <- sqrt(cov.wt(people["score"], people$weight, method = "ML")$cov[1, 1])
-  spread * coef(lm(dissatisfied ~ score + sex + age, people, weights = weight))[["score"]]
+  100 * spread * coef(lm(dissatisfied ~ score + sex + age, people, weights = weight))[["score"]]
 })
 
 # The lines of the sheet against the second calculation

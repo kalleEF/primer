@@ -15,8 +15,8 @@ class Panel:
         k = {"fill": SOFT, "stroke": BLUE, "stroke_width": 1.5, **k}
         s.p.append(f'<rect x="{s.x(a0):.1f}" y="{s.y(b1):.1f}" width="{s.x(a1) - s.x(a0):.1f}" height="{s.y(b0) - s.y(b1):.1f}" {s._a(k)}/>')
     def dot(s, a, b, r=5, fill=BLUE, stroke="#ffffff", w=1.5): s.p.append(f'<circle cx="{s.x(a):.1f}" cy="{s.y(b):.1f}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{w}"/>')
-    def text(s, a, b, t, dx=0, dy=0, anchor="start", size=15, fill=INK, weight="400"): s.raw(s.x(a) + dx, s.y(b) + dy, t, anchor, size, fill, weight)
-    def raw(s, x, y, t, anchor="start", size=15, fill=INK, weight="400"): s.p.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" font-weight="{weight}" fill="{fill}">{t}</text>')
+    def text(s, a, b, t, dx=0, dy=0, anchor="start", size=15, fill=INK, weight="400", halo=False): s.raw(s.x(a) + dx, s.y(b) + dy, t, anchor, size, fill, weight, halo)
+    def raw(s, x, y, t, anchor="start", size=15, fill=INK, weight="400", halo=False): s.p.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" font-weight="{weight}" fill="{fill}"' + (' stroke="#ffffff" stroke-width="4" paint-order="stroke"' if halo else "") + f'>{t}</text>')
     def arrow(s, a, b, c, d, color=BLUE, w=2.5):
         X0, Y0, X1, Y1 = s.x(a), s.y(b), s.x(c), s.y(d); an = math.atan2(Y1 - Y0, X1 - X0)
         s.p.append(f'<line x1="{X0:.1f}" y1="{Y0:.1f}" x2="{X1 - 9 * math.cos(an):.1f}" y2="{Y1 - 9 * math.sin(an):.1f}" stroke="{color}" stroke-width="{w}"/>')

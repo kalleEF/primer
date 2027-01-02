@@ -30,7 +30,7 @@ So a scale needs a second look before anybody interprets it. What went into the 
 Skip this section if you can say how SIOPS and ISEI are made, and why farmers stand at different places on them.
 :::
 
-[An occupation stands for several things at once: respect, working conditions, hazards and income.]{C28} No single number can hold all of them. So each scale picks one side, and the two best-known ones pick different sides.
+At the wedding, two scales gave two answers for the same farmer. [An occupation stands for several things at once: respect, working conditions, hazards and income.]{C28} No single number can hold all of them. So each scale picks one side, and the two best-known ones pick different sides.
 
 **Prestige** asks what others think. [In surveys in about 60 countries, people rated the standing of occupations. The averages form the Standard International Occupational Prestige Scale, SIOPS.]{C3} You might expect that every society has a ranking of its own. [In fact, the ratings differ little between societies and over time. This finding is called the Treiman constant, after Donald Treiman.]{C4} The method also has its critics. [People differ in their ratings, and many rate their own occupation higher than others do.]{C4}
 
@@ -56,7 +56,7 @@ It depends on the question. In the eyes of others, farmers stand higher. By educ
 Skip this section if you could make a simple status score for four occupations from their average education and income.
 :::
 
-The second scale needs no survey about respect. You can build a simple one yourself. Take five occupations with the average schooling and the average monthly pay of the people in them. The numbers are invented.
+The status score needs no survey about respect. You can build a simple one yourself. Take five occupations with the average schooling and the average monthly pay of the people in them. The numbers are invented.
 
 | | Schooling, years | Pay, euros | Schooling, 0 to 100 | Pay, 0 to 100 | Score |
 | :-- | --: | --: | --: | --: | --: |
@@ -86,13 +86,13 @@ The scores become 0, 25, 75, 50 and 100. Social workers rise from 50 to 75, and 
 ## Calculating with a score {#use}
 
 :::skip
-Skip this section if you know what "per standard deviation of ISEI" means and when it is better than "per point".
+Skip this section if you can turn 1.5 points per 10 points of SIOPS into a gradient per standard deviation. You should also know why the difference between two gradients needs an interval of its own.
 :::
 
 With a scale, a gradient becomes one number: how much does poor health change per point? For most people, one point of ISEI says nothing. Two units are more useful.
 
 - **Per 10 points** is easy to picture: a cook (25 points) stands 10 points above a cleaner (15).
-- **Per standard deviation** makes scales comparable. SIOPS spreads less than ISEI. [In Poland, the standard deviation was 13 points for SIOPS and 21 for ISEI.]{C11} Ten points of SIOPS are therefore a larger step than ten points of ISEI. Dividing by the standard deviation puts both on an equal footing.
+- **Per standard deviation** makes scales comparable. SIOPS spreads less than ISEI. [In the Polish survey of the practice, the standard deviation is 13 points for SIOPS and 21 for ISEI.]{C11} Ten points of SIOPS are therefore a larger step than ten points of ISEI. Dividing by the standard deviation puts both on an equal footing.
 
 Suppose that poor health falls by 0.09 percentage points with each point of ISEI. With a standard deviation of 21 points, this is 0.09 × 21 = 1.9 points of poor health per standard deviation.
 
@@ -100,7 +100,7 @@ Suppose that poor health falls by 0.09 percentage points with each point of ISEI
 With the weighted mean $\bar x$ and the standard deviation $s$ of a scale, the standardised value is $z = (x - \bar x)/s$. If the regression on $x$ has the slope $b$, the one on $z$ has the slope $b \cdot s$. The standard deviation comes from the people in the study, so a slope per standard deviation also depends on how different their occupations are.
 :::
 
-A gradient from a survey also needs an interval. If you compare two scales, calculate the interval of the difference between both gradients. Both scales describe the same people, so both gradients move together from sample to sample, and two separate intervals say little. The practice shows how to do this.
+Older people have other jobs than younger ones and more illness. So a gradient compares people of the same age and sex, in a regression or with [standardised numbers](primer:age-standardisation). And a gradient from a survey needs an interval. If you compare two scales, calculate the interval of the difference between both gradients. Both scales describe the same people, so both gradients move together from sample to sample, and two separate intervals say little. The practice shows how to do this.
 
 A single number assumes a straight line. Look at groups first, for example five equal ones, and see whether the steps are similar. The [slope index of inequality](primer:slope-and-relative-index-of-inequality) and the [concentration index](primer:concentration-index) go one step further. They use the rank of people on the scale, and the scale only has to give the right order.
 
@@ -118,11 +118,11 @@ Per standard deviation, A finds 1.0 × 2.1 = 2.1 and B 1.5 × 1.3 = 1.95. The tw
 Skip this section if you can say which occupations make the result depend on the scale.
 :::
 
-Since both scales go together so closely, the choice often changes little. [This holds for measures of occupations in general: they correlate highly, whatever theory they come from.]{C13} But a high correlation can hide a group. If one occupation stands at very different places on the two scales, everything that is said about this group depends on the choice.
+Two gradients, one for each scale: how different can they be? Since both scales go together so closely, the choice often changes little. [This holds for measures of occupations in general: they correlate highly, whatever theory they come from.]{C13} But a high correlation can hide a group. If one occupation stands at very different places on the two scales, everything that is said about this group depends on the choice.
 
 Farmers are the clearest case. With ISEI, they stand near the bottom of the population, with SIOPS in the upper middle. Whoever reads "the lowest fifth by occupational status" thinks of cleaners and labourers. In a country with many farms, this fifth is also full of farmers.
 
-Does this change a gradient in health? Not always, and it can go in both directions. The toy example lets you give the farmers good or poor health and watch both gradients. The practice repeats it with real data from Poland. [There, 9 per cent of the people between 25 and 64 sell the products of a farm of their own or did so in their last job.]{C27}
+Does this change a gradient in health? It depends on two things: where the group stands on the scale, and whether its health fits to this place. A group at the end of a scale turns the line if its health is unusual for this end. A group in the middle hardly turns it. The toy example lets you give the farmers good or poor health and watch both gradients. The practice looks at real farmers in Poland. [There, 9 per cent of the people between 25 and 64 sell the products of a farm of their own or did so in their last job.]{C27}
 
 How should you choose, then?
 
@@ -138,7 +138,7 @@ Jan Hovanec and colleagues (2018) did so for lung cancer, with data on 17,021 pa
 Skip this section if you can explain why a gradient by ISEI shrinks when a model adjusts for education, and why this is no proof of anything.
 :::
 
-A status score contains education and income. Prestige goes along with both. What happens if a study puts the scale and the person's education and income into one model?
+One more choice has to be made: which other variables stand in the model? A status score contains education and income. Prestige goes along with both. What happens if a study puts the scale and the person's education and income into one model?
 
 Chioma Nwaru and colleagues (2021) did this step by step for about 97,000 employed people in Sweden. [With age, sex, marital status and earlier sick leave in the model, people in occupations with low prestige had 2.35 times as many days of sick leave as people with high prestige. Education and income brought the factor down to 1.44, and occupational class to 1.01.]{C15}
 
@@ -168,4 +168,4 @@ ISEI is made from the education and the income in each occupation, so it goes al
 | Farmers | in the middle | near the bottom |
 | Fits | questions on respect and recognition | questions on resources, indices |
 
-A sentence for a report: "Occupational status was measured with ISEI-08 (Ganzeboom, list with decimals), assigned by three-digit ISCO-08 codes of the present or last job. Poor health was 1.9 percentage points less frequent per standard deviation (21 points). With SIOPS in place of ISEI, the result was nearly the same. Farmers are the exception, and are shown separately."
+A sentence for a report: "Occupational status was measured with ISEI-08 (Ganzeboom, list with decimals), assigned by three-digit ISCO-08 codes of the present or last job. At the same age and sex, poor health was 3.1 percentage points less frequent per standard deviation (21 points; 95 per cent interval 2.2 to 4.0). With SIOPS, it was 2.9 points, and the difference lies between −0.3 and 0.7. Farmers stand low on ISEI and in the middle of SIOPS, and are shown separately."

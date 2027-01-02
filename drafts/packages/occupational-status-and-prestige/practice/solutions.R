@@ -18,10 +18,16 @@ distance <- levels[education == "tertiary", isei_z] - levels[education == "prima
 distance
 
 # The gradient among people with the same education, sex and age
-model_education <- lm(dissatisfied ~ isei_z + education + sex + age, data = people,
-  weights = weight)
-with_education <- 100 * coef(model_education)[["isei_z"]]
-with_education
+left_over <- function(d) {
+  100 * coef(lm(dissatisfied ~ isei_z + education + sex + age, data = d,
+    weights = weight))[["isei_z"]]
+}
+with_education <- left_over(people)
+
+# The same in 200 new samples, and the limits
+set.seed(2)
+limits_education <- quantile(replicate(200, left_over(new_sample())), c(0.025, 0.975))
+c(gradient = with_education, limits_education)
 
 ## ---- no-farmers ----
 # Everybody except farmers who sell their products

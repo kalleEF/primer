@@ -41,26 +41,37 @@ whole <- fit(columns(whole_z))$slope
 
 # Three columns for four levels of education
 levels <- sapply(c("vocational", "secondary", "tertiary"), function(l) people$education == l)
-education <- fit(columns(isei_z, levels))$slope
+with_levels <- fit(columns(isei_z, levels))
+education <- with_levels$slope
+
+# Error of a slope: the pulls added up within households, because their people are drawn together
+error_of <- function(pull, household) sqrt(sum(tapply(pull, household, sum)^2))
+limits_education <- education + c(-1.96, 1.96) * error_of(with_levels$pull, people$household)
+
+# Distance between two levels of education
 average <- function(level) weighted.mean(isei_z[people$education == level],
   w[people$education == level])
 distance <- average("tertiary") - average("primary")
 
 # Without farmers: both gradients. The error of the difference comes from the difference of the
-# two pulls, added up within households, because people of one household are drawn together.
+# two pulls.
 rows <- !people$job %in% 611:613
 a <- fit(columns(isei_z), rows)
 b <- fit(columns(siops_z), rows)
-by_household <- tapply(a$pull - b$pull, people$household[rows], sum)
-error <- sqrt(sum(by_household^2))
+error <- error_of(a$pull - b$pull, people$household[rows])
 limits <- a$slope - b$slope + c(-1.96, 1.96) * error
 
 # All values in one table, with the names of the tasks and of their checks
 results <- data.table(
-  task = c("second-list", "education", "education", rep("no-farmers", 4)),
+  task = c("second-list", rep("education", 4), rep("no-farmers", 4)),
+
+  # Names of the checks, as in tasks.json
   check = c("Gradient with the other list", "Distance between primary and tertiary education",
-    "Gradient among people with the same education", "Gradient along the status score",
+    "Gradient among people with the same education", "Lower limit of this gradient",
+    "Upper limit of this gradient", "Gradient along the status score",
     "Gradient along prestige", "Lower limit of the difference", "Upper limit of the difference"),
-  value = c(whole, distance, education, a$slope, b$slope, limits)
+
+  # Values from the steps above
+  value = c(whole, distance, education, limits_education, a$slope, b$slope, limits)
 )
 results
