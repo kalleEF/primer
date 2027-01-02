@@ -39,8 +39,11 @@
     "widening-with-age",
     "onset-and-survival",
     "social-relationships-and-health",
+    "estimands",
+    "propensity-scores",
     "inverse-probability-weighting",
     "marginal-structural-models",
+    "regression-to-the-mean",
     "difference-in-differences",
     "staggered-policies",
     "bayesian-thinking",
@@ -276,14 +279,18 @@
                 "causal-diagrams"
               ],
               "after": [
-                "critical-periods-and-accumulation"
+                "critical-periods-and-accumulation",
+                "controlled-direct-effects"
               ]
             },
             {
               "id": "tracking-of-health-behaviours",
               "title": "Tracking of health behaviours",
               "why": "Shows how far smoking, weight or activity stay with people over the years, and what chance adds to the picture.",
-              "builds_on": []
+              "builds_on": [],
+              "after": [
+                "regression-to-the-mean"
+              ]
             },
             {
               "id": "trajectory-groups",
@@ -449,9 +456,10 @@
               "title": "Fixed and time-varying confounding",
               "why": "Shows what to do with confounders that stay and with those that change, when health is both result and cause of income.",
               "builds_on": [
-                "social-position-in-causal-diagrams"
+                "causal-diagrams"
               ],
               "after": [
+                "social-position-in-causal-diagrams",
                 "causation-selection-and-common-causes"
               ]
             },
@@ -483,36 +491,62 @@
         {
           "id": "asking-causal-questions",
           "title": "Asking causal questions",
-          "question": "Which comparison would show an effect, and what stands in its way?",
+          "question": "What exactly is the effect, and which comparison could show it?",
           "primers": [
             {
+              "id": "causal-studies",
+              "title": "Causal studies: which comparison do they make?",
+              "why": "Sorts studies by the comparison they make, and names the hidden cause that would spoil each of them.",
+              "builds_on": [],
+              "overview": true
+            },
+            {
               "id": "causal-diagrams",
-              "title": "Causal diagrams and the choice of confounders",
-              "why": "Show which variables have to be controlled, and which ones must not be.",
+              "title": "Causal diagrams",
+              "why": "Show on which paths two variables go together, and which of these paths adjustment closes or opens.",
+              "builds_on": [],
+              "also": [
+                "Causal diagrams and the choice of confounders"
+              ]
+            },
+            {
+              "id": "estimands",
+              "title": "Potential outcomes and estimands",
+              "why": "Defines an effect as a comparison of two worlds, says for whom it is meant, and names what has to hold before data can show it.",
               "builds_on": []
+            },
+            {
+              "id": "choosing-confounders",
+              "title": "Confounding and what to adjust for",
+              "why": "Turns a diagram, or incomplete knowledge of one, into a list of variables, and shows which ones do harm.",
+              "builds_on": [
+                "causal-diagrams"
+              ],
+              "after": [
+                "purpose-of-a-regression"
+              ]
             },
             {
               "id": "target-trial-emulation",
               "title": "Target trial emulation",
               "why": "Describes the trial that one would like to run, and imitates it with observational data.",
               "builds_on": [
-                "causal-diagrams"
+                "estimands"
+              ],
+              "after": [
+                "choosing-confounders",
+                "randomised-trials"
               ]
             },
             {
-              "id": "unmeasured-confounding",
-              "title": "Unmeasured confounding",
-              "why": "E-values, negative controls and bias analysis show how far a hidden cause could change a result.",
+              "id": "change-and-baseline",
+              "title": "Change and baseline (Lord's paradox)",
+              "why": "Shows why two usual analyses of the same change can give opposite answers, and which one fits the question.",
               "builds_on": [
                 "causal-diagrams"
-              ]
-            },
-            {
-              "id": "mediation-analysis",
-              "title": "Mediation analysis",
-              "why": "Asks how much of an effect runs through a step in between, and which assumptions this takes.",
-              "builds_on": [
-                "g-computation"
+              ],
+              "after": [
+                "regression-to-the-mean"
               ]
             }
           ]
@@ -520,14 +554,41 @@
         {
           "id": "adjusting-for-confounders",
           "title": "Adjusting for measured confounders",
-          "question": "What would the outcome be if everybody had been exposed, or nobody?",
+          "question": "How can people be compared who differ in more than the exposure?",
           "primers": [
+            {
+              "id": "matching",
+              "title": "Matching",
+              "why": "Builds a comparison group that resembles the exposed, and checks the balance before anybody looks at the outcome.",
+              "builds_on": [
+                "estimands",
+                "causal-diagrams"
+              ],
+              "after": [
+                "choosing-confounders"
+              ]
+            },
             {
               "id": "g-computation",
               "title": "G-computation",
               "why": "Turns a regression model into an answer to a what-if question.",
               "builds_on": [
                 "causal-diagrams"
+              ],
+              "after": [
+                "estimands"
+              ]
+            },
+            {
+              "id": "propensity-scores",
+              "title": "Propensity scores",
+              "why": "Compare people who were equally likely to be exposed, and show for whom there is nobody to compare.",
+              "builds_on": [
+                "estimands",
+                "causal-diagrams"
+              ],
+              "after": [
+                "matching"
               ]
             },
             {
@@ -535,19 +596,13 @@
               "title": "Inverse probability weighting",
               "why": "Weights people so that exposed and unexposed resemble each other, as in a trial.",
               "builds_on": [
-                "causal-diagrams"
+                "propensity-scores"
+              ],
+              "after": [
+                "bootstrap"
               ],
               "also": [
                 "Inverse probability weighting and marginal structural models"
-              ]
-            },
-            {
-              "id": "marginal-structural-models",
-              "title": "Marginal structural models",
-              "why": "Estimates the effect of an exposure that changes over time, with weights in place of adjustment.",
-              "builds_on": [
-                "inverse-probability-weighting",
-                "time-varying-confounding"
               ]
             },
             {
@@ -560,42 +615,221 @@
               ]
             },
             {
-              "id": "parametric-g-formula",
-              "title": "The parametric g-formula",
-              "why": "Extends g-computation to exposures and confounders that change over time.",
+              "id": "double-machine-learning",
+              "title": "Double machine learning",
+              "why": "Lets flexible methods deal with many confounders, and splits the sample so that the interval stays honest.",
+              "builds_on": [
+                "doubly-robust-estimation"
+              ],
+              "after": [
+                "penalised-regression",
+                "random-forests-and-boosting"
+              ]
+            },
+            {
+              "id": "shift-interventions",
+              "title": "Shifting an exposure (modified treatment policies)",
+              "why": "Asks what a realistic shift of an exposure would do, where all or nothing is no sensible comparison.",
               "builds_on": [
                 "g-computation"
               ],
-              "also": [
-                "The parametric g-formula for exposures that change over time"
+              "after": [
+                "inverse-probability-weighting",
+                "splines"
               ]
             }
           ]
         },
         {
-          "id": "natural-experiments",
-          "title": "Natural experiments",
-          "question": "Did a policy change anything, although nobody has run a trial?",
+          "id": "exposures-over-time",
+          "title": "Exposures that change over time",
+          "question": "What does a whole history do, when health answers back and people leave or die?",
           "primers": [
+            {
+              "id": "marginal-structural-models",
+              "title": "Marginal structural models",
+              "why": "Estimates the effect of an exposure that changes over time, with weights in place of adjustment.",
+              "builds_on": [
+                "inverse-probability-weighting",
+                "time-varying-confounding"
+              ]
+            },
+            {
+              "id": "parametric-g-formula",
+              "title": "The parametric g-formula",
+              "why": "Extends g-computation to exposures and confounders that change over time.",
+              "builds_on": [
+                "g-computation",
+                "time-varying-confounding"
+              ],
+              "after": [
+                "discrete-time-survival"
+              ],
+              "also": [
+                "The parametric g-formula for exposures that change over time"
+              ]
+            },
+            {
+              "id": "dropout",
+              "title": "Dropout during follow-up",
+              "why": "Weights the people who stay so that they also speak for those who have left, and shows when this fails.",
+              "builds_on": [
+                "inverse-probability-weighting"
+              ],
+              "after": [
+                "survival-curves"
+              ]
+            },
+            {
+              "id": "strategies-over-time",
+              "title": "Strategies over time (clone, censor, weight)",
+              "why": "Compares rules such as start within three months or never, although nobody's rule is known at the start.",
+              "builds_on": [
+                "target-trial-emulation",
+                "inverse-probability-weighting",
+                "survival-curves"
+              ],
+              "after": [
+                "immortal-time-bias",
+                "dropout"
+              ]
+            },
+            {
+              "id": "competing-deaths",
+              "title": "Effects when people die of something else (competing events)",
+              "why": "Tells the total, the direct and the separable effect apart, and shows which one answers the question.",
+              "builds_on": [
+                "estimands",
+                "competing-risks"
+              ],
+              "after": [
+                "controlled-direct-effects"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direct-and-indirect-effects",
+          "title": "Direct and indirect effects",
+          "question": "Through which steps does a cause act, and what would be left without them?",
+          "primers": [
+            {
+              "id": "controlled-direct-effects",
+              "title": "Holding a step fixed (controlled direct effects)",
+              "why": "Asks what would be left of an effect if a step in between were the same for everybody.",
+              "builds_on": [
+                "causal-diagrams"
+              ],
+              "after": [
+                "time-varying-confounding"
+              ]
+            },
+            {
+              "id": "mediation-analysis",
+              "title": "Splitting an effect (natural direct and indirect effects)",
+              "why": "Splits an effect into the part through a step in between and the rest, and names what this takes for granted.",
+              "builds_on": [
+                "controlled-direct-effects",
+                "g-computation"
+              ],
+              "also": [
+                "Mediation analysis"
+              ]
+            },
+            {
+              "id": "causal-decomposition",
+              "title": "Causal decomposition of a gap",
+              "why": "Asks by how much a health gap would shrink if one of its sources were spread equally.",
+              "builds_on": [
+                "g-computation"
+              ],
+              "after": [
+                "oaxaca-blinder-decomposition",
+                "mediation-analysis"
+              ]
+            },
+            {
+              "id": "several-mediators",
+              "title": "Several steps in between (interventional effects)",
+              "why": "Deals with steps that influence each other, by asking what it would do to shift each of them.",
+              "builds_on": [
+                "mediation-analysis"
+              ],
+              "after": [
+                "causal-decomposition"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "before-and-after",
+          "title": "Before and after a change",
+          "question": "What would have happened without the change?",
+          "primers": [
+            {
+              "id": "natural-experiments",
+              "title": "Natural experiments: which design fits?",
+              "why": "Asks what a policy has varied, when and for whom, and which design can use it.",
+              "builds_on": [],
+              "overview": true
+            },
+            {
+              "id": "regression-to-the-mean",
+              "title": "Regression to the mean",
+              "why": "Shows why people chosen for a high value look better the next time, and which comparison group repairs this.",
+              "builds_on": []
+            },
+            {
+              "id": "self-controlled-designs",
+              "title": "Self-controlled designs",
+              "why": "Compare the days after a vaccination or a heat wave with other days of the same person, and show what this cannot replace.",
+              "builds_on": [
+                "fixed-effects-regression"
+              ],
+              "after": [
+                "regression-to-the-mean",
+                "counts-and-rates"
+              ]
+            },
             {
               "id": "interrupted-time-series",
               "title": "Interrupted time series",
               "why": "Compares level and trend before and after a policy that reached everyone at once.",
-              "builds_on": []
+              "builds_on": [
+                "time-series-regression"
+              ],
+              "after": [
+                "regression-to-the-mean"
+              ]
             },
             {
               "id": "difference-in-differences",
               "title": "Difference in differences",
               "why": "Compares the change in places with a new policy with the change in places without it.",
-              "builds_on": []
+              "builds_on": [],
+              "after": [
+                "regression-to-the-mean",
+                "clustered-standard-errors"
+              ]
+            },
+            {
+              "id": "event-studies",
+              "title": "Event studies",
+              "why": "Show an effect month by month around its start, and how far a different trend could explain it.",
+              "builds_on": [
+                "difference-in-differences"
+              ]
             },
             {
               "id": "staggered-policies",
-              "title": "Policies that start at different times",
+              "title": "Policies that start at different times (staggered adoption)",
               "why": "Shows why the usual regression can mislead when places start one after another, and what to use in its place.",
               "builds_on": [
                 "difference-in-differences",
                 "fixed-effects-regression"
+              ],
+              "after": [
+                "event-studies"
               ],
               "also": [
                 "Difference in differences when policies start at different times"
@@ -607,20 +841,192 @@
               "why": "Builds the comparison for one region from a weighted mix of others.",
               "builds_on": [
                 "difference-in-differences"
+              ],
+              "after": [
+                "interrupted-time-series"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "when-chance-or-a-rule-decides",
+          "title": "When chance or a rule decides",
+          "question": "Who is exposed because of a lottery, a gene or a threshold?",
+          "primers": [
+            {
+              "id": "randomised-trials",
+              "title": "Randomised trials: what the lottery secures",
+              "why": "Shows why chance makes groups alike, what it leaves open, and how a trial writes down its question.",
+              "builds_on": [],
+              "after": [
+                "estimands"
+              ]
+            },
+            {
+              "id": "cluster-randomised-trials",
+              "title": "Cluster randomised trials",
+              "why": "Draw lots for schools or villages, and show what this costs in certainty and how to plan for it.",
+              "builds_on": [
+                "randomised-trials",
+                "clustered-standard-errors"
+              ]
+            },
+            {
+              "id": "non-adherence",
+              "title": "Non-adherence in trials",
+              "why": "Tells the effect of being offered something from the effect of taking it.",
+              "builds_on": [
+                "randomised-trials",
+                "estimands"
               ]
             },
             {
               "id": "regression-discontinuity",
               "title": "Regression discontinuity",
               "why": "Uses a threshold that decides who receives a treatment.",
-              "builds_on": []
+              "builds_on": [],
+              "after": [
+                "non-adherence"
+              ]
             },
             {
               "id": "instrumental-variables",
-              "title": "Instrumental variables and Mendelian randomisation",
+              "title": "Instrumental variables",
               "why": "Use something that shifts the exposure and reaches the outcome in no other way.",
               "builds_on": [
                 "causal-diagrams"
+              ],
+              "after": [
+                "non-adherence"
+              ],
+              "also": [
+                "Instrumental variables and Mendelian randomisation"
+              ]
+            },
+            {
+              "id": "mendelian-randomisation",
+              "title": "Mendelian randomisation",
+              "why": "Uses genes, dealt at conception, as an instrument, and tests whether they act in other ways.",
+              "builds_on": [
+                "instrumental-variables"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "whom-an-effect-reaches",
+          "title": "Whom an effect reaches",
+          "question": "Does it differ between people, spread to others, and hold in another population?",
+          "primers": [
+            {
+              "id": "effect-heterogeneity",
+              "title": "Effects that differ between people (subgroup analyses)",
+              "why": "Looks for groups that benefit more, and keeps chance from inventing them.",
+              "builds_on": [
+                "interaction"
+              ],
+              "after": [
+                "randomised-trials"
+              ]
+            },
+            {
+              "id": "causal-forests",
+              "title": "Causal forests",
+              "why": "Let the data propose who benefits most, and test the proposal on other people.",
+              "builds_on": [
+                "effect-heterogeneity",
+                "random-forests-and-boosting"
+              ]
+            },
+            {
+              "id": "spillovers",
+              "title": "Spillovers between people and places",
+              "why": "Measure what an exposure does to others, and show how it spoils a comparison with the town next door.",
+              "builds_on": [
+                "estimands"
+              ],
+              "after": [
+                "cluster-randomised-trials",
+                "difference-in-differences"
+              ]
+            },
+            {
+              "id": "transporting-effects",
+              "title": "Transporting an effect to another population",
+              "why": "Adapts the result of a study to people who are different, and says what has to be alike.",
+              "builds_on": [
+                "g-computation"
+              ],
+              "after": [
+                "inverse-probability-weighting",
+                "effect-heterogeneity"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "testing-a-causal-answer",
+          "title": "Testing a causal answer",
+          "question": "How wrong could the result be?",
+          "primers": [
+            {
+              "id": "collider-bias",
+              "title": "Collider bias",
+              "why": "Shows how choosing people or adjusting for a variable creates an association that does not exist.",
+              "builds_on": [
+                "causal-diagrams"
+              ]
+            },
+            {
+              "id": "immortal-time-bias",
+              "title": "Immortal time bias",
+              "why": "Shows what happens if the clock starts before the treatment: the treated cannot die in the meantime.",
+              "builds_on": [],
+              "after": [
+                "survival-curves"
+              ]
+            },
+            {
+              "id": "unmeasured-confounding",
+              "title": "Hidden confounders: how strong would they have to be?",
+              "why": "Asks how strong a hidden cause would have to be to explain a result, with the E-value and with known confounders as a yardstick.",
+              "builds_on": [],
+              "after": [
+                "causal-diagrams"
+              ],
+              "also": [
+                "Unmeasured confounding"
+              ]
+            },
+            {
+              "id": "negative-controls",
+              "title": "Negative controls",
+              "why": "Test a study with an outcome that the exposure cannot change.",
+              "builds_on": [
+                "causal-diagrams"
+              ]
+            },
+            {
+              "id": "bias-analysis",
+              "title": "Quantitative bias analysis",
+              "why": "Turns doubts about confounding, selection and measurement into a corrected result with an honest interval.",
+              "builds_on": [
+                "unmeasured-confounding"
+              ],
+              "after": [
+                "collider-bias",
+                "measurement-error"
+              ]
+            },
+            {
+              "id": "triangulation",
+              "title": "Triangulation",
+              "why": "Puts finished studies side by side whose errors point in different directions.",
+              "builds_on": [],
+              "after": [
+                "collider-bias",
+                "unmeasured-confounding",
+                "instrumental-variables"
               ]
             }
           ]
@@ -633,36 +1039,82 @@
       "description": "Which model fits which outcome and which structure of the data.",
       "sections": [
         {
-          "id": "outcomes-and-shapes",
-          "title": "Outcomes and shapes",
-          "question": "Which model fits the outcome, and which form does the relation have?",
+          "id": "reading-a-regression",
+          "title": "Reading a regression",
+          "question": "What do I want from a model, and what does its coefficient say?",
           "primers": [
             {
-              "id": "generalised-linear-models",
-              "title": "Generalised linear models and effect measures",
-              "why": "Risk difference, risk ratio, odds ratio or rate ratio: which one answers the question, and which model gives it.",
+              "id": "purpose-of-a-regression",
+              "title": "Describe, predict or explain?",
+              "why": "Shows how the purpose of a regression decides on its variables, its form and the way to read it.",
               "builds_on": []
             },
             {
-              "id": "interaction",
-              "title": "Interaction on two scales",
-              "why": "An effect can differ between groups on the additive scale and be equal on the multiplicative one.",
+              "id": "linear-regression",
+              "title": "Linear regression: what a coefficient says",
+              "why": "Shows which people a coefficient compares, what it means to hold the others constant, and why two similar variables blur each other.",
+              "builds_on": []
+            },
+            {
+              "id": "logarithms-in-regression",
+              "title": "Logarithms in a regression",
+              "why": "Turn differences into per cent, and show how to read such a coefficient and how to come back.",
+              "builds_on": [],
+              "after": [
+                "linear-regression"
+              ]
+            },
+            {
+              "id": "substitution-models",
+              "title": "Substitution models",
+              "why": "Read a coefficient as more of one thing and less of another, when the total stays the same.",
+              "builds_on": [],
+              "after": [
+                "linear-regression"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "models-for-different-outcomes",
+          "title": "Models for different outcomes",
+          "question": "Which model fits the kind of outcome?",
+          "primers": [
+            {
+              "id": "generalised-linear-models",
+              "title": "Generalised linear models",
+              "why": "Show how a link and a distribution make one method fit yes or no, counts and costs.",
+              "builds_on": [],
+              "after": [
+                "linear-regression"
+              ],
+              "also": [
+                "Generalised linear models and effect measures"
+              ]
+            },
+            {
+              "id": "effect-measures",
+              "title": "Odds ratio, risk ratio or risk difference?",
+              "why": "Shows what each of them says, when an odds ratio misleads, and how a model gives the one you need.",
+              "builds_on": [
+                "generalised-linear-models"
+              ],
+              "after": [
+                "absolute-and-relative-inequality"
+              ]
+            },
+            {
+              "id": "counts-and-rates",
+              "title": "Models for counts and rates",
+              "why": "Fit cases per person-year, and deal with more variation and more zeros than expected.",
               "builds_on": [
                 "generalised-linear-models"
               ]
             },
             {
-              "id": "splines",
-              "title": "Splines for curved relations",
-              "why": "Let a curve follow the data without cutting a variable into groups.",
-              "builds_on": [
-                "generalised-linear-models"
-              ]
-            },
-            {
-              "id": "survival-analysis",
-              "title": "Survival analysis and competing risks",
-              "why": "Handles times until an event, people who leave early, and events that prevent each other.",
+              "id": "several-categories",
+              "title": "Models for several categories",
+              "why": "Use every answer from very good to very bad, and handle groups without an order, such as never, former and current smokers.",
               "builds_on": [
                 "generalised-linear-models"
               ]
@@ -673,14 +1125,149 @@
               "why": "Two-part and gamma models deal with many zeros and a few very high values.",
               "builds_on": [
                 "generalised-linear-models"
+              ],
+              "after": [
+                "logarithms-in-regression"
+              ]
+            },
+            {
+              "id": "shares-and-scores",
+              "title": "Models for shares and quality-of-life scores",
+              "why": "Fit outcomes that stop at a limit and pile up there.",
+              "builds_on": [
+                "generalised-linear-models"
+              ],
+              "after": [
+                "cost-data"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beyond-one-slope",
+          "title": "Beyond one slope",
+          "question": "Where does one slope hide something: along a variable, between groups, or at the ends of the outcome?",
+          "primers": [
+            {
+              "id": "splines",
+              "title": "Splines for curved relations",
+              "why": "Let a curve follow the data without cutting a variable into groups.",
+              "builds_on": [],
+              "after": [
+                "linear-regression"
+              ]
+            },
+            {
+              "id": "interaction",
+              "title": "Interaction on two scales",
+              "why": "An effect can differ between groups on the additive scale and be equal on the multiplicative one.",
+              "builds_on": [
+                "effect-measures"
+              ]
+            },
+            {
+              "id": "marginal-effects",
+              "title": "From coefficients to predictions (marginal effects)",
+              "why": "Turns any model into numbers that readers understand: predicted values and average differences.",
+              "builds_on": [
+                "generalised-linear-models"
+              ],
+              "after": [
+                "splines",
+                "interaction"
+              ]
+            },
+            {
+              "id": "quantile-regression",
+              "title": "Quantile regression",
+              "why": "Describes how the lowest or the highest tenth changes, where ordinary regression describes the mean.",
+              "builds_on": [],
+              "after": [
+                "linear-regression"
               ]
             },
             {
               "id": "distributional-regression",
-              "title": "Distributional and quantile regression",
-              "why": "Models the whole distribution of an outcome, where ordinary regression describes its mean.",
+              "title": "Distributional regression (GAMLSS)",
+              "why": "Models mean, spread and skewness at once, and gives the whole distribution for each group.",
               "builds_on": [
                 "generalised-linear-models"
+              ],
+              "also": [
+                "Distributional and quantile regression"
+              ]
+            },
+            {
+              "id": "unconditional-quantile-regression",
+              "title": "Gaps along the whole distribution (unconditional quantiles)",
+              "why": "Splits a difference between two groups at the bottom, in the middle and at the top of the outcome.",
+              "builds_on": [
+                "oaxaca-blinder-decomposition"
+              ],
+              "after": [
+                "quantile-regression"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "time-until-an-event",
+          "title": "Time until an event",
+          "question": "When does it happen, and what about people who are not followed to the end?",
+          "primers": [
+            {
+              "id": "survival-curves",
+              "title": "Survival curves and hazards",
+              "why": "Show how people who leave early still count, and how to read survival and hazard.",
+              "builds_on": []
+            },
+            {
+              "id": "discrete-time-survival",
+              "title": "Discrete-time survival models",
+              "why": "Cuts follow-up into years, so that a logistic regression gives the risk for each of them.",
+              "builds_on": [
+                "survival-curves"
+              ],
+              "after": [
+                "generalised-linear-models"
+              ]
+            },
+            {
+              "id": "cox-regression",
+              "title": "Cox regression",
+              "why": "Compares hazards between groups, with age as the clock if needed, and shows when one ratio cannot tell the story.",
+              "builds_on": [
+                "survival-curves"
+              ],
+              "also": [
+                "Survival analysis and competing risks"
+              ]
+            },
+            {
+              "id": "competing-risks",
+              "title": "Competing risks",
+              "why": "Shows why somebody who dies of another cause is no ordinary missing value.",
+              "builds_on": [
+                "cox-regression"
+              ]
+            },
+            {
+              "id": "multistate-models",
+              "title": "Multistate models",
+              "why": "Follow people between health, disease and death, and give the chance of every step within a year.",
+              "builds_on": [
+                "competing-risks"
+              ],
+              "after": [
+                "counts-and-rates"
+              ]
+            },
+            {
+              "id": "parametric-survival-models",
+              "title": "Parametric survival models and extrapolation",
+              "why": "Describes survival by a curve that goes on after the last observation, and tests how far to trust it.",
+              "builds_on": [
+                "survival-curves"
               ]
             }
           ]
@@ -688,8 +1275,14 @@
         {
           "id": "observations-that-belong-together",
           "title": "Observations that belong together",
-          "question": "What changes if people share a place, or are asked several times?",
+          "question": "What changes if observations share a person, a place or a time?",
           "primers": [
+            {
+              "id": "clustered-standard-errors",
+              "title": "Clustered standard errors",
+              "why": "Show why 30 pupils of one class tell less than 30 separate people, and what to do about it.",
+              "builds_on": []
+            },
             {
               "id": "fixed-effects-regression",
               "title": "Fixed effects regression",
@@ -704,6 +1297,83 @@
               "also": [
                 "Multilevel models for people and places",
                 "Multilevel models with random slopes"
+              ]
+            },
+            {
+              "id": "growth-curves",
+              "title": "Growth curves",
+              "why": "Describe how people change over time, each with a start and a pace of their own.",
+              "builds_on": [
+                "multilevel-models"
+              ]
+            },
+            {
+              "id": "population-averaged-models",
+              "title": "Population-averaged models (GEE)",
+              "why": "Describe the average of a population, where multilevel models speak of a person within a place.",
+              "builds_on": [
+                "generalised-linear-models",
+                "clustered-standard-errors"
+              ],
+              "after": [
+                "multilevel-models"
+              ]
+            },
+            {
+              "id": "time-series-regression",
+              "title": "Time series regression",
+              "why": "Says how many deaths or purchases to expect in a month, from trend, season and the months before.",
+              "builds_on": [],
+              "after": [
+                "counts-and-rates"
+              ]
+            },
+            {
+              "id": "spatial-dependence",
+              "title": "Spatial dependence between areas",
+              "why": "Measures whether neighbouring areas resemble each other, and what this does to a regression.",
+              "builds_on": [],
+              "after": [
+                "multilevel-models"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "building-and-checking-a-model",
+          "title": "Building and checking a model",
+          "question": "Which variables belong in the model, and how far can its result be trusted?",
+          "primers": [
+            {
+              "id": "variable-selection",
+              "title": "Automatic variable selection",
+              "why": "Shows why a computer that picks variables finds too much and is too sure of it.",
+              "builds_on": [],
+              "after": [
+                "purpose-of-a-regression"
+              ]
+            },
+            {
+              "id": "checking-a-regression",
+              "title": "Checking a regression model",
+              "why": "Compares the data with what the model would produce, and finds the people who carry the result.",
+              "builds_on": [
+                "generalised-linear-models"
+              ]
+            },
+            {
+              "id": "bootstrap",
+              "title": "The bootstrap",
+              "why": "Gives an interval for most numbers by drawing new samples from the data, and shows when this fails.",
+              "builds_on": []
+            },
+            {
+              "id": "specification-curve",
+              "title": "Specification curves",
+              "why": "Run all defensible versions of an analysis, and show whether the result hangs on one of them.",
+              "builds_on": [],
+              "after": [
+                "choosing-confounders"
               ]
             }
           ]
@@ -1055,7 +1725,7 @@
               "why": "Predict risks over time when some people leave the study early.",
               "builds_on": [
                 "clinical-prediction-modelling",
-                "survival-analysis"
+                "cox-regression"
               ]
             },
             {
