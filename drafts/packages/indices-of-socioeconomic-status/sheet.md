@@ -8,7 +8,7 @@ Rows of people with points from 1 to 7 for education, occupation and income, an 
 
 ## You get
 
-The outcome in the low, medium and high group, [the change per standard deviation of the index and of each part]{C1}, and the index minus each part with an interval.
+The outcome of people with and without an index. Then the change of the outcome per standard deviation [of the index and of each part]{C1} at the same age and sex, in percentage points, and the index minus each part, with intervals.
 
 ## Another method
 
@@ -23,8 +23,8 @@ A high score means a high position. Low status is the lowest fifth of the people
 ## In R
 
 ```r
-# dt: rows of people. edu, job, inc: points from 1 (low) to 7, outcome (1/0 or
-# a number), sex, age, weight, cluster
+# dt: rows of people. edu, job, inc: points from 1 (low) to 7, outcome (0/1),
+# sex, age, weight, cluster (household)
 library(data.table)
 dt[, index := edu + job + inc]
 # People without an index: how many, and is their outcome another one?
@@ -38,20 +38,20 @@ z <- function(x, w) {
 }
 full[, (m) := lapply(.SD, z, w = weight), .SDcols = m]
 compare <- function(d) {
-  b <- sapply(m, function(v) coef(lm(reformulate(c(v, "sex", "age"),
+  b <- 100 * sapply(m, function(v) coef(lm(reformulate(c(v, "sex", "age"),
     "outcome"), d, weights = weight))[[2]])
   c(b, minus = b[["index"]] - b[-1]) # index minus each part
 }
-# Intervals from 500 new samples of whole clusters, such as households
+# Intervals from 1,000 new samples of whole clusters
 setkey(full, cluster); k <- unique(full$cluster)
-draws <- replicate(500, compare(
+draws <- replicate(1000, compare(
   full[.(sample(k, replace = TRUE)), allow.cartesian = TRUE]))
 cbind(result = compare(full), t(apply(draws, 1, quantile, c(0.025, 0.975))))
 ```
 
 ## Reading the result
 
-"[Outcome] was *x* points less frequent per standard deviation of the index. Along education alone, it was *y* points, a difference of *d* (interval)."
+"At the same age and sex, [outcome] was *index* points less frequent per standard deviation of the index (*from* to *to*). Along education alone, it was *edu* points, a difference of *minus.edu* (*from* to *to*)."
 
 ## Typical mistakes
 
@@ -62,7 +62,7 @@ cbind(result = compare(full), t(apply(draws, 1, quantile, c(0.025, 0.975))))
 
 ## In a paper
 
-Socioeconomic status was measured with an index of education, occupational status and net equivalent income (each 1 to 7 points, following Lampert et al. 2013). The lowest and highest fifth formed the groups of low and high status. We compared gradients per standard deviation of the index and of its parts among the same people, with bootstrap intervals. For [n] people ([x] per cent), a part was missing; the appendix compares them with the others.
+Socioeconomic status was measured with an index of education, occupational status and equivalised income (each 1 to 7 points, following Lampert et al. 2013). The lowest and highest fifth formed the groups of low and high status. We compared gradients per standard deviation of the index and of its parts among the same people, adjusted for age and sex, with intervals from a bootstrap of households. For [n] people ([x] per cent), a part was missing; the appendix compares them with the others.
 
 ## References
 

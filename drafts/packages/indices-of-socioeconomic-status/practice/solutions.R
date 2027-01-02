@@ -10,6 +10,15 @@ model_health <- lm(dissatisfied ~ index_2_z + sex + age, data = complete, weight
 health_2 <- 100 * coef(model_health)[["index_2_z"]]
 c(smokes = smokes_2, health = health_2)
 
+# Smoking along the new index minus the usual one: limits from 200 new samples
+slope <- function(d, formula) 100 * coef(lm(formula, data = d, weights = weight))[[2]]
+set.seed(2)
+change <- replicate(200, {
+  d <- new_sample()
+  slope(d, smokes ~ index_2_z + sex + age) - slope(d, smokes ~ index_z + sex + age)
+})
+quantile(change, c(0.025, 0.975))
+
 ## ---- no-income ----
 # Per cent of smokers among people without (TRUE) and with (FALSE) an empty income
 by_answer <- people[, .(people = .N, smokes = 100 * weighted.mean(smokes, weight)),

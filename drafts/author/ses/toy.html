@@ -74,8 +74,8 @@ globalThis.toyModel = {
 const INTRODUCTION = {
   title: "The figure",
   text: [
-    "In this invented town, a third of the people have little, a third medium and a third much education. The same holds for income. The left picture shows the nine groups. The size of a square stands for the number of people, and the number tells how many per cent of them have an outcome, such as smoking.",
-    "An index gives 1, 2 or 3 points for education and as many for income. The three groups in the other colour all have 4 points. The right picture shows what a reader of the index sees: the average at each score. The dots are the groups behind it. The numbers above give the gradients in percentage points per standard deviation, along the index and along each part.",
+    "In this invented town, a third of the people have little, a third medium and a third much education. The same holds for income. The first figure shows the nine groups. The size of a square stands for the number of people, and the number tells how many per cent of them have an outcome, such as smoking.",
+    "An index gives 1, 2 or 3 points for education and as many for income. The three groups from the upper left to the lower right corner all have 4 points. The figure \"What the index shows\" is what a reader sees: the average at each score. The dots are the groups behind it. The numbers above the figures give the gradients in percentage points per standard deviation, along the index and along each part.",
   ],
 };
 
@@ -89,11 +89,10 @@ const EXPERIMENTS = [
     options: ["It becomes weaker", "It stays the same", "It turns round", "It becomes steeper"],
     correct: 1,
     button: "Switch to the second outcome",
-    hide: ["alongIndex", "alongEducation", "alongIncome", "littleSchooling", "littleIncome"],
     before: { now: { ...START }, labels: ["First"] },
     after: { now: { edu: 0, inc: 10, close: 40 }, other: { ...START }, labels: ["Second", "First"] },
     explanation: [
-      "The gradient along the index is −6.8 points for both outcomes, and the average at each score is the same. In the right picture, the line does not move at all. Only the dots behind it change places.",
+      "The gradient along the index is −6.8 points for both outcomes, and the average at each score is the same. The line in the figure \"What the index shows\" does not move at all. Only the dots behind it change places.",
       "The two outcomes would need very different answers from health policy. Nobody can see this in the index. The gradients along education and income show it at once.",
     ],
   },
@@ -104,7 +103,6 @@ const EXPERIMENTS = [
     options: ["A gradient half as steep as along education", "No gradient at all", "A gradient in the direction of education", "A gradient in the direction of income"],
     correct: 1,
     button: "Show the third outcome",
-    hide: ["alongIndex", "alongEducation", "alongIncome", "littleSchooling", "littleIncome"],
     before: { now: { ...START }, labels: ["First"] },
     after: { now: { edu: 8, inc: -8, close: 40 }, other: { ...START }, labels: ["Third", "First"] },
     explanation: [
@@ -119,7 +117,6 @@ const EXPERIMENTS = [
     options: ["It grows", "It stays the same", "It nearly disappears"],
     correct: 2,
     button: "Go to the second town",
-    hide: ["alongIndex", "alongEducation", "alongIncome", "opposite"],
     before: { now: { ...START }, labels: ["40%"] },
     after: { now: { edu: 10, inc: 0, close: 90 }, other: { ...START }, labels: ["90%", "40%"] },
     explanation: [
@@ -140,7 +137,7 @@ const CHALLENGES = [
   {
     text: "Among the people with 4 points, let the outcome be 30 points or more apart between the two opposite profiles.",
     solved: (state, values) => Math.abs(values.littleSchooling - values.littleIncome) >= 30,
-    hint: "In the right picture, drag the two outer dots at 4 points away from each other.",
+    hint: "In the figure \"What the index shows\", drag the two outer dots at 4 points away from each other.",
     comment: "One score, and lives as different as they can be. The average at 4 points is still 30 per cent.",
     example: { edu: 10, inc: -6, close: 40 },
   },
@@ -156,11 +153,11 @@ const CHALLENGES = [
 const inWords = (state) => `${fixed(0)(state.edu)} points for each step less education, ${fixed(0)(state.inc)} for each step less income, and both parts together at ${fixed(0)(state.close)} per cent`;
 
 const ROWS = [
-  ["alongIndex", "Index", "Points per standard deviation of the index", fixed(1)],
-  ["alongEducation", "Education", "Points per standard deviation of education", fixed(1)],
-  ["alongIncome", "Income", "Points per standard deviation of income", fixed(1)],
-  ["littleSchooling", "More income", "Outcome with little education and high income", fixed(0, "%")],
-  ["littleIncome", "More education", "Outcome with much education and low income", fixed(0, "%")],
+  ["alongIndex", "Along the index", "Points per standard deviation", fixed(1)],
+  ["alongEducation", "Along education", "Points per standard deviation", fixed(1)],
+  ["alongIncome", "Along income", "Points per standard deviation", fixed(1)],
+  ["littleSchooling", "Lower right", "Outcome with little education and high income", fixed(0, "%")],
+  ["littleIncome", "Upper left", "Outcome with much education and low income", fixed(0, "%")],
   ["opposite", "Opposite", "People with one of these two profiles", fixed(0, "%")],
 ];
 const LIVE = ["alongIndex", "alongEducation", "alongIncome"];
@@ -177,9 +174,8 @@ function buildControls() {
 function drawFigure(view) {
   const state = view.now;
   const levels = [1, 2, 3];
-  const hidden = secret("littleSchooling");
 
-  // Left: nine squares, education from bottom to top, income from left to right
+  // First figure: nine squares, education from bottom to top, income from left to right
   const names = { 1: "low", 2: "medium", 3: "high" };
   const grid = chart("grid", { height: 340, left: 66, x: [0.5, 3.5], y: [0.5, 3.5], xTicks: levels, yTicks: levels, xText: (v) => names[v], yText: (v) => ({ 1: "little", 2: "medium", 3: "much" })[v], xTitle: "Income", yTitle: "Education" });
   levels.forEach((e) =>
@@ -188,12 +184,12 @@ function drawFigure(view) {
       const [x, y] = [grid.x(i), grid.y(e)];
       grid.add("rect", { class: "frame", x: x - 42, y: y - 42, width: 84, height: 84 });
       grid.add("rect", { class: e + i === 4 ? "cell same" : "cell", x: x - half, y: y - half, width: 2 * half, height: 2 * half, opacity: 0.3 });
-      if (!hidden) grid.text(i, e, `${fixed(0)(toyModel.share(state, e, i))}%`, { anchor: "middle", dy: 5 });
+      grid.text(i, e, `${fixed(0)(toyModel.share(state, e, i))}%`, { anchor: "middle", dy: 5 });
     }),
   );
-  grid.show(hidden ? "The numbers of the groups are hidden until you answer." : `Per cent with the outcome, from low to high income: ${levels.map((e) => `education ${e}: ${levels.map((i) => fixed(0)(toyModel.share(state, e, i))).join(", ")}`).join("; ")}.`);
+  grid.show(`Per cent with the outcome, from low to high income: ${levels.map((e) => `education ${e}: ${levels.map((i) => fixed(0)(toyModel.share(state, e, i))).join(", ")}`).join("; ")}.`);
 
-  // Right: groups and averages along the index
+  // Second figure: groups and averages along the index
   const line = chart("line", { height: 340, x: [1.6, 6.4], y: [0, 60], xTicks: [2, 3, 4, 5, 6], yTicks: [0, 10, 20, 30, 40, 50, 60], xText: fixed(0), yText: fixed(0), xTitle: "Index, points", yTitle: "Outcome, %" });
   const averages = (s) =>
     [2, 3, 4, 5, 6].map((score) => {
@@ -201,22 +197,20 @@ function drawFigure(view) {
       const n = cells.reduce((sum, [k]) => sum + k, 0);
       return n > 1e-9 ? [score, cells.reduce((sum, [k, y]) => sum + k * y, 0) / n] : null;
     }).filter(Boolean);
-  if (view.other && !hidden) line.line(averages(view.other), "mean before");
-  if (!hidden) {
-    line.line(averages(state), "mean");
-    // Groups with the same score stand side by side, so that none hides another
-    levels.forEach((e) =>
-      levels.forEach((i) => {
-        const place = e + i + (i - e) * 0.13;
-        line.dot(place, toyModel.share(state, e, i), e + i === 4 ? "dot same" : "dot", 5);
-      }),
-    );
-    line.text(4 + 0.26, toyModel.share(state, 1, 3), "little education, high income", { dy: -11, anchor: "middle" });
-    line.text(4 - 0.26, toyModel.share(state, 3, 1), "much education, low income", { dy: 20, anchor: "middle" });
-    // Dragging one of the two outer dots changes the part in which this profile is low
-    line.grip(4 + 0.26, toyModel.share(state, 1, 3), (_, y) => change({ edu: within(y - 30 + now().inc, { min: -12, max: 12, step: 1 }) }), 16);
-    line.grip(4 - 0.26, toyModel.share(state, 3, 1), (_, y) => change({ inc: within(y - 30 + now().edu, { min: -12, max: 12, step: 1 }) }), 16);
-  }
-  line.show(hidden ? "The figure is hidden until you answer." : `Averages from 2 to 6 points: ${averages(state).map(([, y]) => fixed(0)(y)).join(", ")} per cent.`);
+  if (view.other) line.line(averages(view.other), "mean before");
+  line.line(averages(state), "mean");
+  // Groups with the same score stand side by side, so that none hides another
+  levels.forEach((e) =>
+    levels.forEach((i) => {
+      const place = e + i + (i - e) * 0.13;
+      line.dot(place, toyModel.share(state, e, i), e + i === 4 ? "dot same" : "dot", 5);
+    }),
+  );
+  line.text(4 + 0.26, toyModel.share(state, 1, 3), "little education, high income", { dy: -11, anchor: "middle" });
+  line.text(4 - 0.26, toyModel.share(state, 3, 1), "much education, low income", { dy: 20, anchor: "middle" });
+  // Dragging one of the two outer dots changes the part in which this profile is low
+  line.grip(4 + 0.26, toyModel.share(state, 1, 3), (_, y) => change({ edu: within(y - 30 + now().inc, { min: -12, max: 12, step: 1 }) }), 16);
+  line.grip(4 - 0.26, toyModel.share(state, 3, 1), (_, y) => change({ inc: within(y - 30 + now().edu, { min: -12, max: 12, step: 1 }) }), 16);
+  line.show(`Averages from 2 to 6 points: ${averages(state).map(([, y]) => fixed(0)(y)).join(", ")} per cent.`);
   showFields(state);
 }

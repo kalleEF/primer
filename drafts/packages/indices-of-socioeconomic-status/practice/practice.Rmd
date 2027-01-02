@@ -3,7 +3,7 @@ title: "Indices of socioeconomic status in practice"
 output: html_document
 ---
 
-Does one score from education, occupation and income show the social gradient in smoking better than its parts? You will build an index like the one of the German health surveys for 14,331 people in Poland, and look at people with equal scores and different lives. Then you compare the gradients of the index and its parts, and see what happens to people whose income is unknown. The practice takes about 50 minutes. A good place for a break is before "Index or parts?".
+Does one score from education, occupation and income show the social gradient in smoking better than its parts? You will build an index like the one of the German health surveys for 14,331 people in Poland, and look at people with equal scores and different lives. Then you compare the gradients of the index and its parts, and see what happens to people whose income is unknown. The practice takes about 55 minutes. A good place for a break is before "Index or parts?".
 
 ## The method in short {#short}
 
@@ -14,7 +14,7 @@ Skip this section if you can build an index from three parts and compare its gra
 1. [Give points from 1 to 7 for education, for occupation and for income.](primer:indices-of-socioeconomic-status#recipe)
 2. [Add them up. The index runs from 3 to 21.]{.C1}
 3. Form groups: the lowest fifth of the people, the three fifths in the middle, and the highest fifth.
-4. Compare the index with its parts among the same people and in the same unit.
+4. Compare the index with its parts among the same people, [at the same age and sex](primer:age-standardisation), and in the same unit.
 5. Count the people without an index, and look who they are.
 
 ## The data {#data}
@@ -24,7 +24,7 @@ Skip this section if you can build an index from three parts and compare its gra
 - `education`: primary, vocational, secondary or tertiary.
 - `isei`: [the status score of the present or last occupation, from 11 to 89.](primer:occupational-status-and-prestige#idea) Empty for people without a known job.
 - `income`: [net income of the household per month in złoty, divided by its needs.](primer:measuring-income) Empty if the household gave no income.
-- `smokes`: 1 for people who smoke, 0 for others. `dissatisfied`: 1 for people who are dissatisfied with their health.
+- `smokes`: 1 for people who smoke, 0 for others. `dissatisfied`: 1 for people who chose one of the three less satisfied of six answers on their health, 0 for others.
 - `household`, `sex`, `age`, and `weight`, which makes the sample resemble the population.
 
 ```{r load-data}
@@ -105,13 +105,13 @@ people[!is.na(group), .(people = .N, from = min(index), to = max(index),
 
 Of 14,331 people, 12,623 have an index (88 per cent). The others lack a job, an income or both. Keep them in mind, the last task comes back to them.
 
-From the lowest to the highest group, the share of smokers falls from 42 to 15 per cent, and dissatisfaction with health from 17 to 5 per cent. This is the kind of result that a health report shows.
+From the lowest to the highest group, the share of smokers falls from 42 to 15 per cent, and dissatisfaction with health from 30 to 13 per cent. This is the kind of result that a health report shows.
 
 ## The same score, other lives {#profiles}
 
 People with 10 to 12 points stand in the middle of the index. But they get there in different ways. We separate those with at least one and a half points more for education than for income from those with the opposite profile.
 
-```{r profiles, fig.alt="Pairs of bars for three profiles with the same score. Smoking: 26 per cent for even profiles, 15 for more education, 32 for more income. Dissatisfied with health: 9, 13 and 7 per cent."}
+```{r profiles, fig.alt="Pairs of bars for three profiles with the same score. Smoking: 26 per cent for even profiles, 15 for more education, 32 for more income. Dissatisfied with health: 15, 24 and 16 per cent."}
 # People with 10 to 12 points and their profile
 middle <- people[index >= 10 & index <= 12]
 middle[, profile := fcase(
@@ -122,7 +122,7 @@ middle[, profile := fcase(
 
 # Average score and both outcomes for each profile, in per cent
 same_score <- middle[, .(people = .N, index = weighted.mean(index, weight),
-  smokes = 100 * weighted.mean(smokes, weight),
+  men = 100 * weighted.mean(sex == "male", weight), smokes = 100 * weighted.mean(smokes, weight),
   dissatisfied = 100 * weighted.mean(dissatisfied, weight)), keyby = profile]
 same_score
 
@@ -132,7 +132,16 @@ barplot(t(as.matrix(same_score[, .(smokes, dissatisfied)])), beside = TRUE, ylim
   legend.text = c("Smokes", "Dissatisfied with health"), args.legend = list(x = "top"))
 ```
 
-All three groups have 11 points on average. Yet people with more income than education smoke twice as often as those with the opposite profile (32 against 15 per cent). With health, it is the other way round: 7 against 13 per cent are dissatisfied. The middle of the index holds people whose lives differ a lot. The group with more education has 201 people only, so its numbers are uncertain.
+All three groups have 11 points on average. Yet people with more income than education smoke twice as often as those with the opposite profile (32 against 15 per cent). With health, it is the other way round: 16 against 24 per cent are dissatisfied. But look at the column `men`. Two thirds of the people with more income are men, and men smoke more often. So the next step compares people of the same age and sex.
+
+```{r profiles-adjusted}
+# Differences from the even profile at the same age and sex, in percentage points
+middle[, profile := factor(profile, c("even", "more education", "more income"))]
+100 * coef(lm(smokes ~ profile + sex + age, data = middle, weights = weight))[2:3]
+100 * coef(lm(dissatisfied ~ profile + sex + age, data = middle, weights = weight))[2:3]
+```
+
+Between the two profiles, smoking still differs by 4.2 + 9.2 = 13.3 points, and dissatisfaction with health by 10.9 + 0.8 = 11.7 points in the other direction. The middle of the index holds people whose lives differ a lot. The group with more education has 201 people only, so the intervals are wide: about 6 to 21 points for smoking and 3 to 21 for health.
 
 ::: check
 A report writes: "People with a medium status smoke less often than those with a low status." Which people does the sentence describe well, and which badly?
@@ -178,7 +187,7 @@ rbind(smokes = gradients(complete, "smokes"),
   dissatisfied = gradients(complete, "dissatisfied"))
 ```
 
-For smoking, education alone shows a steeper gradient (9.5 points) than the index (8.7). For dissatisfaction with health, income alone does (4.0 against 3.5). The index comes second both times, and nothing in its number tells which part stands behind it.
+For smoking, education alone shows a steeper gradient (9.5 points) than the index (8.7). For dissatisfaction with health, income alone does (5.4 against 4.5). The index comes second both times, and nothing in its number tells which part stands behind it.
 
 ::: check
 The index contains education. How can education alone show a steeper gradient in smoking than the index?
@@ -206,19 +215,19 @@ compare <- function(d) {
 # drawn twice comes in twice, which data.table only does with allow.cartesian = TRUE.
 households <- unique(complete$household)
 setkey(complete, household)
-set.seed(1)
-draws <- replicate(200,
-  compare(complete[.(sample(households, replace = TRUE)), allow.cartesian = TRUE]))
+new_sample <- function() complete[.(sample(households, replace = TRUE)), allow.cartesian = TRUE]
 
-# Estimate, and limits of the middle 95 per cent
+# Estimate, and limits of the middle 95 per cent. A paper needs 1,000 samples.
+set.seed(1)
+draws <- replicate(200, compare(new_sample()))
 cbind(estimate = compare(complete), t(apply(draws, 1, quantile, probs = c(0.025, 0.975))))
 ```
 
-All gradients are negative, so a difference above zero means that the part is steeper than the index. For smoking, education leads by 0.8 points, with an interval from about 0.2 to 1.3. For dissatisfaction with health, income leads by 0.5 points, and the interval from 0.04 to 0.9 lies just above zero. Both leads are small. The message is the change of the leader: for one outcome it is education, for the other income.
+All gradients are negative, so a difference above zero means that the part is steeper than the index. For smoking, education leads by 0.8 points, with an interval from about 0.2 to 1.3. For dissatisfaction with health, income leads by 1.0 points (about 0.4 to 1.6). Both leads are small and clearly above zero. The message is the change of the leader: for one outcome it is education, for the other income. The file does not tell how the households were drawn, so the intervals treat them as a simple random sample.
 
 ## Tasks {#tasks}
 
-In the index, one point of education is worth as much as one point of income. This is a decision. Give education twice the weight, and calculate both gradients with the new index.
+In the index, one point of education is worth as much as one point of income. This is a decision. Give education twice the weight, and calculate both gradients with the new index. The last lines show how sure the change in smoking is.
 
 ```{r weights, exercise=TRUE, eval=FALSE}
 # Education counts twice
@@ -231,6 +240,15 @@ smokes_2 <- 100 * coef(model_smokes)[["index_2_z"]]
 model_health <- lm(____, data = complete, weights = weight)
 health_2 <- 100 * coef(model_health)[["index_2_z"]]
 c(smokes = smokes_2, health = health_2)
+
+# Smoking along the new index minus the usual one: limits from 200 new samples
+slope <- function(d, formula) 100 * coef(lm(formula, data = d, weights = weight))[[2]]
+set.seed(2)
+change <- replicate(200, {
+  d <- new_sample()
+  slope(d, smokes ~ index_2_z + sex + age) - slope(d, smokes ~ index_z + sex + age)
+})
+quantile(change, c(0.025, 0.975))
 ```
 
 Who gives no income? Compare smoking among people with and without this answer. Then calculate the gradient of smoking along education twice: among everybody, and among the people with an index.
@@ -262,16 +280,16 @@ limits <- NULL
 ____
 ```
 
-
 ## Your own data {#own}
 
-The script builds an index from education, a score of the occupation and an income, and compares its gradient with those of the parts. As delivered, it repeats the analysis of smoking.
+The script builds an index from education, a score of the occupation and an income, and compares its gradient with those of the parts. As delivered, it repeats the analysis of smoking, among people of the same sex and age. The points for education are rounded to one decimal there, so twelve people change their group.
 
 - Write the points of your levels of education into `my_points`, between 1 for the lowest and 7 for the highest. State in the report where they come from.
 - The score of the occupation can be ISEI or another scale. Write its lowest and highest possible value into `my_job_range`.
 - Income has to be one number per person, already [divided by the needs of the household](primer:measuring-income). Brackets need a value for each bracket first.
 - People without one of the three parts have no index. The script counts them and compares their outcome with the others. If there are many, fill the gaps with a method for missing data.
 - The index has groups by its distribution in your data. They do not fit the groups of another study.
+- `my_factor` is 100 for an outcome of yes or no. The results are then in percentage points.
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
 # ---- 1. Your data: change this part ----------------------------------------------------------
@@ -294,7 +312,8 @@ my_adjust <- c("sex", "age")
 my_weight <- "weight"
 my_cluster <- "household"
 
-# Number of new samples for the intervals. For a paper: 500 or more
+# 100 for an outcome of 0 and 1, 1 for an outcome on a scale. A paper needs 1,000 draws.
+my_factor <- 100
 my_draws <- 200
 
 # ---- 2. Checks: run them as they are ---------------------------------------------------------
@@ -312,7 +331,8 @@ stopifnot(
 )
 
 # A small table with fixed names. Without weights or clusters, everybody counts once and alone.
-base <- data.table(y = own[[my_outcome]], education = own[[my_education]], job = own[[my_job]],
+base <- data.table(y = my_factor * own[[my_outcome]], education = own[[my_education]],
+  job = own[[my_job]],
   income = own[[my_income]],
   w = if (is.null(my_weight)) 1 else own[[my_weight]],
   cluster = if (is.null(my_cluster)) seq_len(nrow(own)) else own[[my_cluster]])
@@ -362,7 +382,7 @@ clusters <- unique(full$cluster)
 set.seed(1)
 draws <- replicate(my_draws,
   compare(full[.(sample(clusters, replace = TRUE)), allow.cartesian = TRUE]))
-round(cbind(estimate = compare(full), t(apply(draws, 1, quantile, c(0.025, 0.975)))), 4)
+round(cbind(estimate = compare(full), t(apply(draws, 1, quantile, c(0.025, 0.975)))), 1)
 ```
 
 The three last rows hold the index minus each part. The report names the three parts, their points, the household or person to whom they belong, and how many people had no index and why.

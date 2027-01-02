@@ -7,7 +7,7 @@
       "licence": "Its makers call the database public and free of charge. No written licence was found. Source: Council for Social Monitoring (2015), Social Diagnosis: integrated database, www.diagnoza.com, copied from the R package Diagnoza on 29 December 2026, a selection of rows and columns.",
       "retrieved": "2026-12-29",
       "rows": 14331,
-      "preparation": "Taken from the integrated database of the Social Diagnosis as it stands in the R package Diagnoza (github.com/pbiecek/Diagnoza). Rows: people aged 25 to 64 with a weight in the round of 2015 (14,427). Left out: 22 without a level of education and 74 without an answer on smoking or on satisfaction with health. isei is the ISEI-08 (list with decimals) of the present or last job, from the code list isco08-iseisps of the Stata module iscogen (MIT licence, Ben Jann). People with codes that exist only in the Polish version of ISCO-08 got the score of the group with two digits. income is the variable hdoch_m_ekw of the database, rounded to whole złoty. smokes is 1 for the answer 1 to hp43. dissatisfied is 1 for the answers 5 and 6 on satisfaction with one's own health (hp63_04, from 1, very satisfied, to 6, very dissatisfied). The households have new numbers.",
+      "preparation": "Taken from the integrated database of the Social Diagnosis as it stands in the R package Diagnoza (github.com/pbiecek/Diagnoza). Rows: people aged 25 to 64 with a weight in the round of 2015 (14,427). Left out: 22 without a level of education and 74 without an answer on smoking or on satisfaction with health. isei is the ISEI-08 (list with decimals) of the present or last job, from the code list isco08-iseisps of the Stata module iscogen (MIT licence, Ben Jann). People with codes that exist only in the Polish version of ISCO-08 got the score of the group with two digits. income is the variable hdoch_m_ekw of the database, rounded to whole złoty. smokes is 1 for the answer 1 to hp43. dissatisfied is 1 for the answers 4 to 6 on satisfaction with one's own health (hp63_04, from 1, very satisfied, to 6, very dissatisfied) and 0 for 1 to 3. The households have new numbers.",
       "variables": [
         {
           "name": "household",
@@ -31,7 +31,7 @@
         },
         {
           "name": "income",
-          "description": "Net equivalent income of the household in złoty a month, empty if not stated"
+          "description": "Equivalised net income of the household in złoty a month, empty if not stated"
         },
         {
           "name": "smokes",
@@ -39,7 +39,7 @@
         },
         {
           "name": "dissatisfied",
-          "description": "1 dissatisfied with one's own health, 0 not"
+          "description": "1 = rather to very dissatisfied with the state of their health, 0 = rather to very satisfied"
         },
         {
           "name": "weight",

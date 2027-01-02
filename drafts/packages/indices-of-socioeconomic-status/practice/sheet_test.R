@@ -22,7 +22,7 @@ raw <- as.data.frame(dt[!is.na(index)])
 second <- sapply(m, function(v) {
   raw$score <- raw[[v]]
   spread <- sqrt(cov.wt(raw["score"], raw$weight, method = "ML")$cov[1, 1])
-  spread * coef(lm(outcome ~ score + sex + age, raw, weights = weight))[["score"]]
+  100 * spread * coef(lm(outcome ~ score + sex + age, raw, weights = weight))[["score"]]
 })
 
 # The lines of the sheet against the second calculation

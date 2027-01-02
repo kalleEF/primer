@@ -1,6 +1,6 @@
 ## Two lives, one score {#question}
 
-Anna has a master's degree in art history. She sells tickets in a museum and lives on 1,000 euros a month. Ben left school after nine years, learned a trade and leads a workshop as a master craftsman. He has 2,400 euros. Both incomes are already divided by the needs of the household.
+Anna has a master's degree in art history. She sells tickets in a museum and lives on 1,000 euros a month. Ben left school after nine years, learned a trade and leads a workshop as a master craftsman. He has 2,400 euros. Both numbers are equivalised incomes: the money of the household is already divided by its needs.
 
 The German health surveys turn such lives into one number. [They give points for education, for occupation and for income, each from 1 to 7, and add them up.]{C1}
 
@@ -30,19 +30,19 @@ So whoever reads or uses an index should be able to look inside. This primer bui
 ## How the index is made {#recipe}
 
 :::skip
-Skip this section if you know how the index of the Robert Koch Institute turns education, occupation and income into points.
+Skip this section if you can calculate the German index of a person from a degree, two occupations and an income, and say how the groups are formed.
 :::
 
-Each part gets between 1 and 7 points. So the index runs from 3 to 21. The interesting question is where the points come from.
+How do three answers become one number? Each part gets between 1 and 7 points, so the index runs from 3 to 21. The interesting question is where the points come from.
 
 - **Education** belongs to the person. [There are nine combinations of school and training, with points by the average earnings of people with this education. No degree gives 1.0, nine years of school with an apprenticeship 3.0, the Abitur with vocational training 4.8 and a master's degree 7.0.]{C2} Even the points for education therefore look at money.
 - **Occupation** follows [occupational status](primer:occupational-status-and-prestige#recipe). [Each position gets points by its average ISEI: farmers 1.0 to 1.1, unskilled workers 1.3, employees with simple tasks 2.4, employees with qualified tasks 3.6, higher civil servants 6.4.]{C3} [The higher value of the respondent and the main earner counts. For people without work, it is the last occupation.]{C7}
-- **Income** belongs to the household. [The net equivalent incomes are cut into 13 groups of equal size, with steps of half a point.]{C4}
+- **Income** belongs to the household. [The equivalised incomes are cut into 13 groups of equal size, with steps of half a point.]{C4} How they are calculated is the topic of the primer on [income](primer:measuring-income#scale).
 
 In the end, the people are sorted into three groups. [Low is the lowest fifth of the people, medium the three fifths in the middle, and high the highest fifth.]{C8} The limits move with the data. "Low status" always means a fifth of the people, in good times and in bad ones.
 
 :::check
-Mara has an intermediate school certificate and vocational training (3.6 points). She is an employee with qualified tasks, her partner earns more and is a semi-skilled worker (1.8). The net equivalent income is 1,350 euros, which gives 4.0 points. [In 2009, 8.0 to 13.8 points were medium.]{C8} Which score and which group does she get?
+Mara has an intermediate school certificate and vocational training (3.6 points). She is an employee with qualified tasks, her partner earns more and is a semi-skilled worker (1.8). The equivalised income is 1,350 euros, which gives 4.0 points. [In 2009, 8.0 to 13.8 points were medium.]{C8} Which score and which group does she get?
 +++
 For the occupation, the higher value counts, which is her own: 3.6. The sum is 3.6 + 3.6 + 4.0 = 11.2 points, a medium status. If the partner's 1.8 points were taken, it would be 9.4. The rule on whose occupation counts belongs into every report.
 :::
@@ -57,7 +57,11 @@ For the occupation, the higher value counts, which is her own: 3.6. The sum is 3
 Skip this section if you can explain with an example why people with the same score can have very different risks.
 :::
 
-An addition has a silent rule: a point is a point, wherever it comes from. In the first table, Ben's income makes up for Anna's degree, point by point. Nobody has measured that 4 points of income are worth 4 points of education for health. The authors of an index decide this when they choose the points.
+Now you can build the index. What does it leave invisible? An addition has a silent rule: a point is a point, wherever it comes from. The figure draws the first table as two bars of the same length. Each piece is a part of the index, and the number at the end is the sum.
+
+![Two bars of the same length, 11.9 points each. Anna's bar consists of 7.0 points for education, 2.4 for the occupation and 2.5 for income. Ben's bar consists of 3.0 points for education, 2.4 for the occupation and 6.5 for income.](figures/bars.svg)
+
+Ben's income makes up for Anna's degree, point by point. Nobody has measured that 4 points of income are worth 4 points of education for health. The authors of an index decide this when they choose the points.
 
 This would do little harm if people high in one part were high in all. [In the German survey of 2009, the parts correlate between 0.36 and 0.47, and in the survey of children between 0.52 and 0.64.]{C10} So there are many people like Anna and Ben.
 
@@ -82,7 +86,7 @@ The medium group holds two kinds of people. Those with little education and a hi
 Skip this section if you can name a question for which an index is the better measure, and one for which a part is.
 :::
 
-The makers of the German index are clear about its purpose. [Lampert and colleagues recommend it for describing how unequally health is distributed, for trends, and for taking social position into account in analyses of something else. For the reasons behind an inequality and for the choice of target groups, they recommend the parts.]{C11}
+A sum can mislead, and it is practical all the same. When is it the right tool? The makers of the German index are clear about its purpose. [Lampert and colleagues recommend it for describing how unequally health is distributed, for trends, and for taking social position into account in analyses of something else. For the reasons behind an inequality and for the choice of target groups, they recommend the parts.]{C11}
 
 Others go further. Michael Fliesser and colleagues (2018) compared an index with its parts in a study on back pain. [They conclude that the measures should not be used in place of each other, because they go along with health to different degrees.]{C12} You will look at their numbers in the real-world example. [Zaneva and colleagues see arguments on both sides. A mixture can blur several mechanisms, and it can also measure social position with less error than a single question. They ask every study to say what is in the measure, and why.]{C13}
 
@@ -95,7 +99,7 @@ From these positions follows a simple rule. First write down the question, and t
 If you compare an index with its parts, make the comparison fair. Three things can go wrong:
 
 1. **Other people.** The index leaves out everybody without an income. Compare all measures among the same people.
-2. **Other groups.** "Low education" can be 10 or 40 per cent of the people, "low status" is always a fifth. A small group at the very bottom usually shows a larger gap. Gradients per standard deviation avoid this, and so do the [slope index of inequality](primer:slope-and-relative-index-of-inequality) and the [concentration index](primer:concentration-index).
+2. **Other groups.** "Low education" can be 10 or 40 per cent of the people, "low status" is always a fifth. A small group at the very bottom usually shows a larger gap. Gradients per standard deviation among people of the same age and sex avoid this, and so do the [slope index of inequality](primer:slope-and-relative-index-of-inequality) and the [concentration index](primer:concentration-index).
 3. **Chance.** The difference between two gradients has an interval of its own. All measures come from the same people, so each new sample has to give all of them. The practice shows this.
 
 :::check
@@ -107,10 +111,10 @@ Ask how large the groups are: if "low education" holds 8 per cent of the people 
 ## When a part is missing {#missing}
 
 :::skip
-Skip this section if you know three ways to treat a missing income and what each of them assumes.
+Skip this section if you can calculate how a gap changes when people without an income are left out, and name two other ways to treat them.
 :::
 
-An index needs all its parts. Whoever does not tell the income has no score. In practice, this is no small matter. [Of 1,071 people in the study on back pain, 654 had a job and had answered all questions on social position.]{C14}
+So far, everybody had three parts. An index needs all of them, and whoever does not tell the income has no score. In practice, this is no small matter. [Of 1,071 people in the study on back pain, 654 had a job and had answered all questions on social position.]{C14}
 
 There are three common ways to deal with it:
 
@@ -135,4 +139,4 @@ First, the outcome among people with and without complete data: do those who are
 | Fits | reports, trends | reasons, target groups |
 | Loses | everybody without one of the parts | people without this one part only |
 
-A sentence for a report: "Socioeconomic status was measured with an index of education (person), occupational status (household, highest ISEI) and net equivalent income (household), each with 1 to 7 points. The lowest and the highest fifth formed the groups of low and high status. For 12 per cent of the people, a part was missing; they smoked less often than the others. Results for the three parts are shown in the appendix."
+A sentence for a report: "Socioeconomic status was measured with an index of education (person), occupational status (household, highest ISEI) and equivalised income (household), each with 1 to 7 points. The lowest and the highest fifth formed the groups of low and high status. At the same age and sex, poor sleep was 8 points more frequent in the low than in the high group (95 per cent interval 4 to 12). For 7 per cent of the people, a part was missing; they slept badly more often than the others. Results for the three parts are shown in the appendix."

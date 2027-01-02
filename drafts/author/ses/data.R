@@ -13,6 +13,6 @@ cat("no smoking:", d[, sum(is.na(smokes))], " no satisfaction:", d[, sum(is.na(s
 d[, job := fifelse(!is.na(now), now, last)]
 d[job %in% c(227, 228, 229), job := 220]; d[job == 244, job := 240]; d[job == 743, job := 740]; d[job == 939, job := 930]
 d[S, isei := i.isei, on = "job"]; stopifnot(d[!is.na(job), !anyNA(isei)])
-out <- d[, .(household = .GRP, sex = fifelse(sex == 1, "male", "female"), age, education = c("primary", "vocational", "secondary", "tertiary")[edu], isei, income = round(income), smokes = as.integer(smokes == 1), dissatisfied = as.integer(sat %in% 5:6), weight = round(weight, 3)), by = numer_gd][, numer_gd := NULL]
+out <- d[, .(household = .GRP, sex = fifelse(sex == 1, "male", "female"), age, education = c("primary", "vocational", "secondary", "tertiary")[edu], isei, income = round(income), smokes = as.integer(smokes == 1), dissatisfied = as.integer(sat %in% 4:6), weight = round(weight, 3)), by = numer_gd][, numer_gd := NULL]
 print(out); cat("no isei", out[, sum(is.na(isei))], "no income", out[, sum(is.na(income))], "both", out[, sum(is.na(isei) & is.na(income))], "complete", out[, sum(!is.na(isei) & !is.na(income))], "\n")
 print(out[, .N, keyby = income <= 0]); fwrite(out, paste0(D, "people.csv")); print(file.size(paste0(D, "people.csv")))
