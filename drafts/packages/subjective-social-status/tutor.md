@@ -1,12 +1,12 @@
 ## Misunderstandings
 
-- **"The ladder measures income in a cheaper way."** It correlates with income at 0.45 in Germany {C5}. For the rest, people think of other things {C7}, and a part is noise {C9}.
+- **"The ladder measures income in a cheaper way."** It correlates with income at 0.45 in Germany {C5}. Ask which rung a student with rich parents and a pensioner with a paid-off house would choose, both on 1,000 euros. People think of other things as well {C7}, and a part is noise {C9}.
 - **"What is left is the effect of feeling low."** Go through the four readings one by one, and ask what each would predict. The name of a variable is no evidence.
-- **"Mood in the model solves the problem."** Take the two towns of the section on mood. The table of numbers is the same in both, and only the order of events differs.
-- **"The experiment shows that mood plays no role."** It shows that a short sad memory hardly moves the rung {C16}. A lasting low mood was not assigned by chance.
-- **"A low correlation between two years proves a bad question."** Two answers cannot separate noise from a true change {C11}. The answers after one or two weeks are the clearer test {C9}.
-- **"Präg and Nobles contradict each other."** Both find a link beside the objective measures. They differ in how far they go in naming a direction {C19} {C20}.
-- **"Rung 6 is the middle."** On a scale from 1 to 10, the middle lies at 5.5. Many people choose a rung just above it.
+- **"Mood in the model solves the problem."** Ask what the table would look like if the low place came first and the low mood after it. In the two towns of the section on mood, the numbers are the same, and only the order of events differs.
+- **"The experiment shows that mood plays no role."** It shows that a short sad memory hardly moves the rung {C16}. Ask how long such a mood lasts, and how long a depression does. A lasting low mood was not assigned by chance.
+- **"A low correlation between two years proves a bad question."** Ask what can happen in the life of a person within two years. Two answers cannot separate noise from a true change {C11}. The answers after one or two weeks are the clearer test {C9}.
+- **"Präg and Nobles contradict each other."** Ask which numbers they disagree on. Both find a link beside the objective measures. They differ in how far they go in naming a direction {C19} {C20}.
+- **"Rung 6 is the middle."** Ask how many rungs lie below 6 and how many above it. On a scale from 1 to 10, the middle lies at 5.5. Many people choose a rung just above it.
 
 ## Other explanations
 
@@ -43,7 +43,8 @@ The comparison of men and women is a calculation by the author of the primer {C3
 
 - **Rungs:** 37 per cent stand on rung 6. Fair or poor health falls from 66 per cent on rung 1 to 16 on rung 8 and is 27 on rung 10.
 - **Overlap:** correlations 0.21 (school), 0.21 (prestige) and 0.27 (logarithm of income), R² 0.09.
-- **Gradients:** alone −8.0 (−9.4 to −6.6), beside −4.6 (−6.0 to −3.2). In the same model, school −4.8, job −1.0, income −8.1.
+- **Gradients:** alone −8.0 (−9.4 to −6.6), beside −4.6 (−6.0 to −3.2). In the same model, school −4.8, job −1.0, income −8.1. The change is 3.4 points (2.8 to 4.0), and 57 per cent are left (47 to 68). If a learner wonders why the interval of the change is so narrow: both gradients come from the same people and move together.
+- **New samples as weights:** a cluster that is drawn twice gets twice its weight, one that is not drawn gets zero. Some areas have a single cluster. `survey` handles them by the option that was set before.
 - **top-rung:** −10.7 and −6.2 without rung 10. Whoever standardises again gets −9.5 and −5.5, because the spread of the rungs is smaller without the top.
 - **mood:** −4.6 falls to −3.4.
 - **other-outcome:** 1,489 people in work. Rating −3.0, diagnosis −0.5, difference −2.4 (−5.8 to 0.9).

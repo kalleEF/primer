@@ -3,7 +3,7 @@ title: "Subjective social status in practice"
 output: html_document
 ---
 
-How much of the ladder is left beside education, job and income? You will work with 6,126 adults in the United States who placed themselves between the top and the bottom of society. First you look at the scale itself and find something odd at its end. Then you compare the gradient in health before and after the objective measures enter the model. In the tasks, you leave out the odd end, add mood, change the outcome, and compare two answers of the same people. The practice takes about 50 minutes.
+How much of the ladder is left beside education, job and income? You will work with 6,126 adults in the United States who placed themselves between the top and the bottom of society. First you look at the scale itself and find something odd at its end. Then you compare the gradient in health before and after the objective measures enter the model. In the tasks, you leave out the odd end, add mood, change the outcome, and compare two answers of the same people. The practice takes about 55 minutes. A good place for a break is before the tasks.
 
 ## The method in short {#short}
 
@@ -13,7 +13,7 @@ Skip this section if you can say how to find what is left of a gradient beside o
 
 1. Find out which end of the scale is the top, and turn the scale if needed.
 2. Look at the people on each rung, above all at both ends.
-3. Calculate the gradient along the ladder among people of the same sex and age.
+3. Calculate the gradient along the ladder [among people of the same sex and age](primer:age-standardisation).
 4. [Put the objective measures into the model. The coefficient of the ladder is the remainder.](primer:subjective-social-status#left)
 5. [Go through the four readings](primer:subjective-social-status#readings) before you give the remainder a name.
 
@@ -159,6 +159,33 @@ sapply(objective, function(m) gradient(design, "poor", c("rung_z", objective), s
 
 Beside education, job and income, 4.6 of 8.0 points are left, with an interval from about 3.2 to 6.0. This is more than half. Income has the steepest gradient of all in this model (8.1 points), and the rung is about as steep as schooling (4.8).
 
+The two intervals overlap. Does this mean that the change from 8.0 to 4.6 could be chance? Both models describe the same people, so the change needs an interval of its own. The bootstrap draws the clusters of the survey again. In `survey`, each new sample is a new set of weights: a cluster that is drawn twice counts twice.
+
+```{r change}
+# 200 new sets of weights. A paper needs 1,000.
+set.seed(1)
+new_samples <- as.svrepdesign(design, type = "bootstrap", replicates = 200)
+
+# Both gradients, the change, and the part that is left in per cent, for one set of weights w
+both <- function(w, d) {
+  slope <- function(measures) {
+    formula <- reformulate(c(measures, "sex", "age", "I(age^2)", "factor(year)"), "poor")
+    100 * coef(lm(formula, data = d, weights = w))[["rung_z"]]
+  }
+
+  # The rung alone, and beside the three objective measures
+  alone <- slope("rung_z")
+  beside <- slope(c("rung_z", objective))
+  c(alone = alone, beside = beside, change = beside - alone, left = 100 * beside / alone)
+}
+
+# withReplicates() calculates both() for each set, and confint() gives the intervals
+result <- withReplicates(new_samples, both)
+cbind(estimate = coef(result), confint(result))
+```
+
+The change of 3.4 points lies between about 2.8 and 4.0, far from zero. Of the gradient along the ladder, 57 per cent are left, with an interval from 47 to 68 per cent.
+
 ::: check
 A colleague writes: "The remainder of 4.6 points is the harm done by feeling low." What would you answer?
 +++
@@ -220,12 +247,12 @@ ____
 
 ## Your own data {#own}
 
-The script compares the gradient along a ladder before and after other measures enter the model. As delivered, it repeats the analysis above.
+The script compares the gradient along a ladder before and after other measures enter the model. As delivered, it repeats the analysis above for the 6,118 people who told their mood.
 
 - `my_ladder` is the answer as it stands in the file. Write "low" into `my_top` if the lowest number is the top, and "high" if the highest one is.
 - `my_measures` are numbers in which more means a better position. Turn categories into numbers first, for example with [ISEI](primer:occupational-status-and-prestige) for occupations, and take the logarithm of an income.
 - `my_mood` is one more column that enters in a last model, a number or a category. Write `NULL` if you have none.
-- The outcome is a number or 0 and 1. For shares, multiply the results by 100.
+- `my_factor` is 100 for an outcome of 0 and 1. The results are then in percentage points.
 - Without weights, areas or clusters, write `NULL`. If people were drawn from clusters, the intervals need them.
 
 ```{r own-data, own_data=TRUE, eval=FALSE}
@@ -245,7 +272,11 @@ my_top <- "low"
 my_measures <- c("school", "prestige", "log_income")
 my_mood <- "mood"
 my_outcome <- "bad_health"
-my_adjust <- c("sex", "age", "year")
+my_adjust <- c("sex", "age", "I(age^2)", "factor(year)")
+
+# 100 for an outcome of 0 and 1, 1 for an outcome on a scale. A paper needs 1,000 new samples.
+my_factor <- 100
+my_samples <- 200
 
 # How people were chosen. Without such columns: NULL
 my_weight <- "weight"
@@ -253,7 +284,9 @@ my_area <- "area"
 my_cluster <- "cluster"
 
 # ---- 2. Checks: run them as they are ---------------------------------------------------------
-used <- c(my_ladder, my_measures, my_mood, my_outcome, my_adjust, my_weight, my_area, my_cluster)
+# all.vars() finds the names of the columns inside terms such as I(age^2)
+used <- c(my_ladder, my_measures, my_mood, my_outcome, all.vars(reformulate(my_adjust)),
+  my_weight, my_area, my_cluster)
 stopifnot(
   "A name is no column of the table" = all(used %in% names(own)),
   "my_top has to be low or high" = my_top %in% c("low", "high")
@@ -286,13 +319,26 @@ as_formula <- function(name) if (is.null(name)) NULL else reformulate(name)
 own_design <- svydesign(ids = if (is.null(my_cluster)) ~1 else as_formula(my_cluster),
   strata = as_formula(my_area), weights = ~w, data = own, nest = TRUE)
 
-# The ladder alone, beside the measures, and beside measures and mood
-ladder_beside <- function(others) {
-  model <- svyglm(reformulate(c("rung", others, my_adjust), my_outcome), own_design)
-  c(people = nrow(own), estimate = coef(model)[["rung"]], confint(model)["rung", ])
+# The ladder alone, beside the measures, and beside measures and mood, for one set of weights
+gradients <- function(new_weight, d) {
+  slope <- function(others) {
+    formula <- reformulate(c("rung", others, my_adjust), my_outcome)
+    my_factor * coef(lm(formula, data = d, weights = new_weight))[["rung"]]
+  }
+
+  # Both gradients, their difference, and what is left in per cent
+  alone <- slope(NULL)
+  beside <- slope(my_measures)
+  c(alone = alone, beside = beside, change = beside - alone, left = 100 * beside / alone,
+    mood_too = if (!is.null(my_mood)) slope(c(my_measures, my_mood)))
 }
-rbind(alone = ladder_beside(NULL), beside = ladder_beside(my_measures),
-  mood_too = if (!is.null(my_mood)) ladder_beside(c(my_measures, my_mood)))
+
+# Intervals from new samples of the clusters. left: what is left, in per cent
+set.seed(1)
+new_samples <- as.svrepdesign(own_design, type = "bootstrap", replicates = my_samples)
+result <- withReplicates(new_samples, gradients)
+nrow(own)
+round(cbind(estimate = coef(result), confint(result)), 1)
 ```
 
 The report names the wording of the question, the direction of the scale, the comparison (country or community), the share without an answer, and the measures in the model.

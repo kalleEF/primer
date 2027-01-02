@@ -8,7 +8,7 @@ Rows of people with their answer on the ladder, the wording and the direction of
 
 ## You get
 
-The change of the outcome per standard deviation of the ladder, alone and [beside the objective measures]{C12}, each with an interval.
+The outcome on each rung. Then the change of the outcome per standard deviation of the ladder at the same age and sex, in percentage points: alone, [beside the objective measures]{C12}, and the difference of both, with intervals.
 
 ## Another method
 
@@ -24,32 +24,34 @@ $\beta_1$ is what is left of the ladder beside the other measures in the model.
 
 ```r
 # dt: rows of people. ladder (top = high number), school, job, income, outcome
-# (1/0 or a number), sex, age, weight, stratum, cluster
+# (0/1), sex, age, weight, stratum, cluster
 library(data.table)
 library(survey)
 # Look at both ends first: do people at the top have many resources?
 dt[, .(people = .N, school = mean(school), income = median(income + 0),
-  outcome = weighted.mean(outcome, weight)), keyby = ladder]
-z <- function(x, w) {
+  outcome = 100 * weighted.mean(outcome, weight)), keyby = ladder]
+z <- function(x, w) {  # in standard deviations
   d <- x - weighted.mean(x, w)
-  d / sqrt(weighted.mean(d^2, w)) # in standard deviations
+  d / sqrt(weighted.mean(d^2, w))
 }
 dt[, log_income := log(income)]
 m <- c("ladder", "school", "job", "log_income")
 dt[, (m) := lapply(.SD, z, w = weight), .SDcols = m]
-options(survey.lonely.psu = "adjust")
-s <- svydesign(ids = ~cluster, strata = ~stratum, weights = ~weight,
-  data = dt, nest = TRUE)
-alone <- svyglm(outcome ~ ladder + sex + age, s)
-# The coefficient of the ladder is the remainder
-beside <- svyglm(outcome ~ ladder + school + job + log_income + sex + age, s)
-rbind(alone = c(coef(alone)[2], confint(alone)[2, ]),
-  beside = c(coef(beside)[2], confint(beside)[2, ]))
+both <- function(w, d) {  # points per standard deviation of the ladder
+  slope <- function(x) 100 * coef(lm(reformulate(c(x, "sex", "age"),
+    "outcome"), d, weights = w))[["ladder"]]
+  c(alone = slope("ladder"), beside = slope(m), change = slope(m) - slope(m[1]))
+}
+# Intervals from 1,000 new samples of the clusters
+s <- svydesign(~cluster, strata = ~stratum, weights = ~weight, data = dt,
+  nest = TRUE)
+r <- withReplicates(as.svrepdesign(s, "bootstrap", replicates = 1000), both)
+cbind(coef(r), confint(r))
 ```
 
 ## Reading the result
 
-"[Outcome] was *x* points less frequent per standard deviation on the ladder. Among people with the same education, job and income, it was *y* points (interval)."
+"[Outcome] was *alone* points less frequent per standard deviation on the ladder (*from* to *to*). Among people with the same education, job and income, it was *beside* points (*from* to *to*), a change of *change* (*from* to *to*)."
 
 ## Typical mistakes
 
@@ -60,7 +62,7 @@ rbind(alone = c(coef(alone)[2], confint(alone)[2, ]),
 
 ## In a paper
 
-Subjective social status was measured with [the MacArthur ladder, 1 = bottom to 10 = top, compared with people in the country]; [x] per cent gave no answer. We report differences in [outcome] per standard deviation of the ladder, adjusted for sex and age, before and after education, occupational prestige and income entered the model. The data are cross-sectional, so the direction of the link stays open.
+Subjective social status was measured with [the MacArthur ladder, 1 = bottom to 10 = top, compared with people in the country]; [x] per cent gave no answer. We report differences in [outcome] per standard deviation of the ladder, adjusted for sex and age, before and after education, occupational prestige and income entered the model, with intervals from a bootstrap of the clusters. The data are cross-sectional, so the direction of the link stays open.
 
 ## References
 

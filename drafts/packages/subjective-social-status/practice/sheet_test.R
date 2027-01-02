@@ -5,36 +5,48 @@ library(data.table)
 
 # The people of the practice under the names that the lines expect
 answers <- fread("data/answers.csv", na.strings = "")
+
+# Top = high number
 dt <- answers[, .(ladder = 11 - place, school, job = prestige, income, sex, age, weight,
   outcome = as.integer(health %in% c("fair", "poor")), stratum = area, cluster)]
+set.seed(4)
 
 ## ---- after ----
-# The results of the lines
-result <- c(coef(alone)[["ladder"]], coef(beside)[["ladder"]], confint(beside)["ladder", ])
-
 # Second calculation in base R: raw scales in lm(), times the standard deviation of the ladder
 raw <- as.data.frame(answers)
+
+# Outcome, and the scale turned round
 raw$bad <- raw$health %in% c("fair", "poor")
 raw$up <- 11 - raw$place
-spread <- sqrt(cov.wt(raw["up"], raw$weight, method = "ML")$cov[1, 1])
+spread <- 100 * sqrt(cov.wt(raw["up"], raw$weight, method = "ML")$cov[1, 1])
+
+# Both models
 one <- lm(bad ~ up + sex + age, raw, weights = weight)
 all <- lm(bad ~ up + school + prestige + log(income) + sex + age, raw, weights = weight)
 
-# Limits from the sums of the clusters: what each cluster adds to the coefficient of the ladder
-influence <- (model.matrix(all) * raw$weight * resid(all)) %*% summary(all)$cov.unscaled[, "up"]
-total <- data.table(area = raw$area, cluster = raw$cluster, part = drop(influence))[,
+# Standard error of the change from a linear formula: what each person adds to both coefficients
+pull <- function(model) {
+  drop((model.matrix(model) * raw$weight * resid(model)) %*% summary(model)$cov.unscaled[, "up"])
+}
+
+# The difference of both, added up within the clusters
+total <- data.table(area = raw$area, cluster = raw$cluster, part = pull(all) - pull(one))[,
   .(part = sum(part)), by = .(area, cluster)]
-total[, `:=`(n = .N, centre = if (.N > 1) mean(part) else 0), by = area]
-spread_of_b <- sqrt(total[, sum(fifelse(n > 1, n / pmax(n - 1, 1), 1) * (part - centre)^2)])
 
-# Degrees of freedom: clusters minus areas, plus 1, minus the coefficients of the model
-freedom <- nrow(total) - uniqueN(total$area) + 1 - length(coef(all))
-limits <- spread * (coef(all)[["up"]] + c(-1, 1) * qt(0.975, freedom) * spread_of_b)
+# Differences of the clusters from the average of their area
+total[, `:=`(n = .N, centre = mean(part)), by = area]
+error <- spread * sqrt(total[n > 1, sum(n / (n - 1) * (part - centre)^2)])
 
-# The lines of the sheet against the second calculation
+# The lines of the sheet against the second calculation. The bootstrap error of the change has to
+# lie within a fifth of the one from the formula.
+ratio <- unname(SE(r)[3]) / error
+c(ratio = ratio)
+
+# All values in one table
 results <- data.table(
-  quantity = c("ladder alone", "ladder beside", "lower limit", "upper limit"),
-  value = result,
-  expected = c(spread * coef(one)[["up"]], spread * coef(all)[["up"]], limits)
+  quantity = c("ladder alone", "ladder beside", "change", "error of the change is close"),
+  value = c(coef(r), abs(ratio - 1) < 0.2),
+  expected = c(spread * coef(one)[["up"]], spread * coef(all)[["up"]],
+    spread * (coef(all)[["up"]] - coef(one)[["up"]]), 1)
 )
 results

@@ -4,7 +4,7 @@ In Bradford, in the north of England, researchers showed 1,861 pregnant women a 
 
 No statistic of deprivation would have predicted it. In social epidemiology, we usually sort people by what others can count: [education](primer:measuring-education), [income](primer:measuring-income) or [occupation](primer:occupational-class). An [overview of these measures](primer:measures-of-social-position) shows what each of them is good for. They all say where people stand in the eyes of the researcher. The ladder asks where they stand in their own eyes, and this is called **subjective social status**.
 
-Why should health research care? In many studies, people on lower rungs report worse health, even if their education, job and income are the same. Some researchers conclude that the feeling of standing low harms the body. Others suspect that the ladder only collects what the other measures miss, or that people in a low mood give low answers to both questions. This primer shows how to find out what is left of the ladder beside the objective measures, and what this remainder can and cannot mean.
+Why should health research care? [In many studies, people on lower rungs have somewhat worse health, even at the same education, job or income.]{C12} Some researchers conclude that the feeling of standing low harms the body. Others suspect that the ladder only collects what the other measures miss, or that people in a low mood give low answers to both questions. This primer shows how to find out what is left of the ladder beside the objective measures, and what this remainder can and cannot mean.
 
 ## One question, ten rungs {#ladder}
 
@@ -38,7 +38,7 @@ Neither is good for poverty, because both are far too high for one of the most d
 Skip this section if you can say how closely the ladder goes along with education, job and income, and how stable the answers are.
 :::
 
-If people only added up their education, job and income, the ladder would be a cheap copy of an [index](primer:indices-of-socioeconomic-status). It is more than that. Marie Hella Lindberg and colleagues (2021) tried to predict the rung from the three objective measures. [Together, these explained 26 per cent of the differences in Norway and 20 per cent in Australia.]{C6} [In a German survey, the rung correlates with 0.45 with income, with 0.36 with the status of the occupation and with 0.34 with education.]{C5}
+What do people have in mind when they mark a rung? If they only added up their education, job and income, the ladder would be a cheap copy of an [index](primer:indices-of-socioeconomic-status). It is more than that. Marie Hella Lindberg and colleagues (2021) tried to predict the rung from the three objective measures. [Together, these explained 26 per cent of the differences in Norway and 20 per cent in Australia.]{C6} [In a German survey, the rung correlates with 0.45 with income, with 0.36 with the status of the occupation and with 0.34 with education.]{C5}
 
 What makes up the rest? [People may also think of debts, savings, an inheritance or their own house, of the position from which they come, and of what they expect of the future.]{C7} [In Norway, people who called the money situation of their family in childhood very good stood 1.2 rungs higher than those who called it neither good nor bad, at the same education, job and income.]{C8} A student and a pensioner with the same small income can stand far apart on the ladder, and both can be right.
 
@@ -51,6 +51,10 @@ A correlation of 0.45 with income does not show that the ladder measures badly. 
 Noise has a consequence for all later results. If the rung of a person wavers, people on neighbouring rungs become more alike, and every gradient along the ladder looks flatter than it would with a steady answer.
 
 ## What is left beside the objective measures {#left}
+
+::: skip
+Skip this section if you can calculate how much of a gap is left at the same education from a table with two levels, and say what this number depends on.
+:::
 
 The ladder goes along with education, job and income, and these go along with health. A gradient along the ladder is therefore no surprise. The interesting question is what is left if we compare people who are alike in the objective measures.
 
@@ -78,6 +82,10 @@ No. Both numbers are right and answer different questions. The first compares pe
 
 ## Four readings of the remainder {#readings}
 
+::: skip
+Skip this section if you can name four readings of what is left, and what we would expect from each of them.
+:::
+
 Something is left, and the name of the variable tempts us to say what it is: the feeling of standing low. This is one of four readings.
 
 | Reading | The remainder stands for | What we would then expect |
@@ -96,6 +104,10 @@ In the first and the third picture, no arrow leads from the rung to health. The 
 The first reading has a simple test: add more measures. [In the collection of Cundiff and Matthews, studies with two objective measures in the model had 0.07 left, those with three 0.03.]{C14}
 
 ## How mood links two answers {#mood}
+
+::: skip
+Skip this section if you can show with a hundred people how mood alone makes rung and health go together, and say why a model with mood does not settle the question.
+:::
 
 The third reading surprises most people, because it needs no link between status and health at all. Take 100 people who are alike in education, job and income. Half of them are in a low mood.
 
@@ -118,7 +130,11 @@ Standing low could cause depression, and depression could worsen health. Then th
 
 ## What could tell the readings apart {#tests}
 
-Better data can separate the readings a little. Three kinds help most.
+::: skip
+Skip this section if you can say what a blood test, an experiment with mood and a second interview would each tell about the four readings.
+:::
+
+One survey gives one number for four readings. Better data can separate them a little. Three kinds help most.
 
 **Health that nobody has to judge.** Mood colours a rating more than a measurement. [In the collection of Cundiff and Matthews, 0.11 was left for ratings of one's own health, and 0.02 for symptoms and biological measures.]{C15} This fits the third reading. It is no proof, because people may notice changes in their body that no blood test shows.
 
@@ -130,9 +146,15 @@ Researchers draw different conclusions from such results. [Präg sees the ladder
 
 ## Using the ladder {#use}
 
-The ladder is quick, and nearly everybody can answer it, even students, pensioners and people without a job. It is a good choice if your question is about comparison, respect or the feeling of being left behind. It is a poor substitute for income, because it goes along with it only loosely. Nor does the same rung mean the same thing in all groups. [In the collection of Cundiff and Matthews, it correlates with income at 0.46 in White and at 0.17 in Black samples.]{C21}
+::: skip
+Skip this section if you can name five things that a report on the ladder has to state.
+:::
+
+After so many doubts, when should you use the ladder at all? It is quick, and nearly everybody can answer it, even students, pensioners and people without a job. It is a good choice if your question is about comparison, respect or the feeling of being left behind. It is a poor substitute for income, because it goes along with it only loosely. Nor does the same rung mean the same thing in all groups. [In the collection of Cundiff and Matthews, it correlates with income at 0.46 in White and at 0.17 in Black samples.]{C21}
 
 It can hurt, too. [In Bradford, 17 per cent of the women gave no answer to the ladder for England. For the questions just before and after the ladders, it was 3 to 6 per cent.]{C22} A report should therefore name five things: the wording, the comparison (country or community), the direction of the scale, the share without an answer, and the objective measures in the model.
+
+A sentence for a report, with invented numbers: "On the MacArthur ladder for the country (10 = top; 4 per cent gave no answer), poor sleep was 6.1 points less frequent per standard deviation, and 3.9 points at the same education, occupation and income (95 per cent interval 2.3 to 5.5). The change of 2.2 points lies between 1.5 and 2.9."
 
 ::: check
 "People who feel low in society fall ill more often, even with the same income. We should strengthen their self-esteem." Name two things that this conclusion skips.

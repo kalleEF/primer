@@ -51,7 +51,7 @@ It addresses the fourth one, health first. If physical illness lowered the rung 
 
 ## Men and women {#sex}
 
-[Beside the three objective measures, the odds ratio of the ladder is 1.62 (1.26 to 2.09) for men and 1.33 (1.09 to 1.62) for women.]{C31} It is tempting to write that the own place in society weighs more for men. But do the two numbers differ by more than chance?
+[Beside the three objective measures, the odds ratio of the ladder is 1.62 (1.26 to 2.09) for men and 1.33 (1.09 to 1.62) for women.]{C31} It is tempting to write that the place in society weighs more for men. But do the two numbers differ by more than chance?
 
 We can find out from the published intervals. On the scale of the logarithm, the distance between the limits, divided by 3.92, is the standard error: 0.129 for men and 0.101 for women. The difference between the two logarithms is 0.197, with a standard error of $\sqrt{0.129^2 + 0.101^2} = 0.164$. Back on the usual scale, [the odds ratio of men is 1.22 times that of women, with an interval from 0.88 to 1.68]{C32}. The interval contains 1. The survey does not show that men and women differ.
 

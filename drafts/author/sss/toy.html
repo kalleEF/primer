@@ -41,7 +41,7 @@
 <!--@ model -->
 globalThis.toyModel = {
   // An invented town. Each person has a position (education, job, income, savings, past) and a mood.
-  // Both go along with the rung (1 to 10, standard deviation 2) and with the own rating of health
+  // Both go along with the rung (1 to 10, standard deviation 2) and with people's rating of their own health
   // (0 to 100, standard deviation 20). The rung plays no role of its own, unless it comes first.
   // rung, health: how strongly mood goes along with each answer, as a correlation in per cent.
   // caught: per cent of the position that the study knows from its objective measures.
@@ -67,7 +67,7 @@ const INTRODUCTION = {
   title: "The figure",
   text: [
     "In this invented town, everybody marks a rung from 1 to 10 and rates their own health from 0 to 100. Two things stand behind the answers: the position of a person (education, job, income, savings, past) and the mood. The rung itself does nothing to health. The numbers at the arrows are correlations in per cent.",
-    "The study knows only a part of each position, because it asks for education, job and income. The right picture shows how much better health is with each rung: among everybody, among people with the same objective measures, and among people with the same measures and the same mood. You can move the two round handles on the arrows of mood.",
+    "The study knows only a part of each position, because it asks for education, job and income. The figure \"Health along the ladder\" shows how much better health is with each rung: among everybody, among people with the same objective measures, and among people with the same measures and the same mood. You can move the two round handles on the arrows of mood, or use the fields.",
   ],
 };
 
@@ -76,12 +76,11 @@ const START = { rung: 40, health: 50, caught: 64, first: 0 };
 const EXPERIMENTS = [
   {
     title: "A blood test",
-    text: "Beside the objective measures, health is 3.2 points better with each rung. Now the study replaces the own rating of health by a blood test. A test does not care about mood, so the arrow from mood to health goes from 50 to 0.",
+    text: "Beside the objective measures, health is 3.2 points better with each rung. Now the study replaces people's rating of their own health by a blood test. A test does not care about mood, so the arrow from mood to health goes from 50 to 0.",
     question: "How much of these 3.2 points is left?",
     options: ["Nothing", "About a quarter", "About two thirds", "All of it"],
     correct: 1,
     button: "Use the blood test",
-    hide: ["alone", "beside", "both", "left"],
     before: { now: { ...START }, labels: ["Rating"] },
     after: { now: { ...START, health: 0 }, other: { ...START }, labels: ["Test", "Rating"] },
     explanation: [
@@ -96,7 +95,6 @@ const EXPERIMENTS = [
     options: ["Nothing", "About a third", "About half", "More than three quarters"],
     correct: 3,
     button: "Measure the whole position",
-    hide: ["alone", "beside", "both", "left"],
     before: { now: { ...START }, labels: ["64%"] },
     after: { now: { ...START, caught: 100 }, other: { ...START }, labels: ["100%", "64%"] },
     explanation: [
@@ -111,7 +109,6 @@ const EXPERIMENTS = [
     options: ["The gradient of everybody becomes steeper", "The gradient beside measures and mood becomes steeper", "All three stay the same"],
     correct: 2,
     button: "Let the rung come first",
-    hide: ["alone", "beside", "both", "left"],
     before: { now: { ...START }, labels: ["Mood first"] },
     after: { now: { ...START, first: 1 }, other: { ...START }, labels: ["Rung first", "Mood first"] },
     explanation: [
@@ -149,9 +146,9 @@ const inWords = (state) => `mood at ${fixed(0)(state.rung)} per cent with the ru
 
 const ROWS = [
   ["alone", "Everybody", "Points of health per rung", fixed(1)],
-  ["beside", "Measures", "Per rung, at the same objective measures", fixed(1)],
-  ["both", "Mood too", "Per rung, at the same measures and mood", fixed(1)],
-  ["left", "Left", "Second row in per cent of the first", fixed(0, "%")],
+  ["beside", "Same measures", "Points of health per rung", fixed(1)],
+  ["both", "Same mood too", "Points of health per rung", fixed(1)],
+  ["left", "What is left", "Second row in per cent of the first", fixed(0, "%")],
 ];
 const LIVE = ["alone", "beside", "both"];
 
@@ -176,9 +173,8 @@ const ARROWS = {
 function drawFigure(view) {
   const state = view.now;
   const values = toyModel.compute(state);
-  const hidden = secret("beside");
 
-  // Left: two causes above, two answers below, and four arrows as thick as the correlations
+  // First figure: two causes above, two answers below, and four arrows as thick as the correlations
   const scheme = chart("scheme", { height: 330, left: 6, right: 6, top: 6, bottom: 6, x: [0, 100], y: [0, 100] });
   const arrow = (name, strength, kind, turned) => {
     if (strength <= 0) return;
@@ -219,15 +215,13 @@ function drawFigure(view) {
   handle("moodRung", "rung", 24);
   scheme.show(`Position goes along with the rung at 50 and with health at 40 per cent. Mood goes along with the rung at ${state.rung} and with health at ${state.health} per cent. ${state.first ? "The rung comes before mood." : "Mood comes before the rung."} The study knows ${state.caught} per cent of the position.`);
 
-  // Right: three straight lines through the average person
+  // Second figure: three straight lines through the average person
   const lines = chart("lines", { height: 330, x: [1, 10], y: [20, 100], xTicks: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], yTicks: [20, 40, 60, 80, 100], xText: fixed(0), yText: fixed(0), xTitle: "Rung", yTitle: "Own health, 0 to 100" });
   const line = (slope, kind) => lines.line([[1, 60 - 4.5 * slope], [10, 60 + 4.5 * slope]], kind);
-  if (view.other && !hidden) line(toyModel.compute(view.other).beside, "fit other");
-  if (!hidden) {
-    line(values.alone, "along alone");
-    line(values.beside, "along");
-    line(values.both, "along both");
-  }
-  lines.show(hidden ? "The lines are hidden until you answer." : `Points of health per rung: ${fixed(1)(values.alone)} among everybody, ${fixed(1)(values.beside)} at the same measures, ${fixed(1)(values.both)} at the same measures and mood.`);
+  if (view.other) line(toyModel.compute(view.other).beside, "fit other");
+  line(values.alone, "along alone");
+  line(values.beside, "along");
+  line(values.both, "along both");
+  lines.show(`Points of health per rung: ${fixed(1)(values.alone)} among everybody, ${fixed(1)(values.beside)} at the same measures, ${fixed(1)(values.both)} at the same measures and mood.`);
   showFields(state);
 }
