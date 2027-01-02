@@ -31,10 +31,19 @@ left_over <- function(d) {
 }
 with_education <- left_over(people)
 
-# The same in 200 new samples, and the limits
+# 200 new samples: each gives the gradient that is left, and its distance from the one without
+# education
 set.seed(2)
-limits_education <- quantile(replicate(200, left_over(new_sample())), c(0.025, 0.975))
+new_gradients <- replicate(200, {
+  d <- new_sample()
+  c(left = left_over(d), change = left_over(d) - gradients(d)[["isei"]])
+})
+
+# The limits of the gradient that is left, and of the change
+limits_education <- quantile(new_gradients["left", ], c(0.025, 0.975))
+limits_change <- quantile(new_gradients["change", ], c(0.025, 0.975))
 c(gradient = with_education, limits_education)
+c(change = with_education - gradients(people)[["isei"]], limits_change)
 
 ## ---- no-farmers ----
 # Everybody except farmers who sell their products

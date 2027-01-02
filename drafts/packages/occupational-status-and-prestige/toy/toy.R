@@ -16,21 +16,18 @@ occupations <- data.table(
 # ---- 2. The cases -------------------------------------------------------------------------------
 # scale: 0 = prestige, 1 = status score. weight: per cent of the score that comes from schooling.
 # farmers: per cent of the farmers in poor health. counted: 0 if farmers are left out.
-# nurse_pay: pay of the nurses in 1,000 euros a month.
 cases <- data.table(
   case = c("default", "status score", "healthy farmers", "without farmers", "schooling counts most",
-    "average farmers", "very healthy farmers", "pay rise for nurses", "pay alone"),
-  scale = c(0, 1, 1, 1, 1, 1, 1, 1, 1),
-  weight = c(50, 50, 50, 50, 85, 50, 50, 50, 0),
-  farmers = c(30, 30, 10, 30, 30, 18, 7, 30, 30),
-  counted = c(1, 1, 1, 0, 1, 1, 1, 1, 1),
-  nurse_pay = c(2.9, 2.9, 2.9, 2.9, 2.9, 2.9, 2.9, 5, 2.9)
+    "average farmers", "very healthy farmers", "pay alone"),
+  scale = c(0, 1, 1, 1, 1, 1, 1, 1),
+  weight = c(50, 50, 50, 50, 85, 50, 50, 0),
+  farmers = c(30, 30, 10, 30, 30, 18, 7, 30),
+  counted = c(1, 1, 1, 0, 1, 1, 1, 1)
 )
 
-# One row for each occupation in each case, with the values that the case changes
+# One row for each occupation in each case, with the share of farmers that the case changes
 all <- cases[, copy(occupations), by = cases]
 all[name == "Farmer", poor := farmers]
-all[name == "Nurse", pay := nurse_pay]
 
 # ---- 3. The status score ------------------------------------------------------------------------
 # Both ingredients run from 0 (lowest occupation) to 100 (highest): 9 to 19 years of schooling,
@@ -52,8 +49,8 @@ lines <- used[, .(
   spread_prestige = spread(prestige),
   spread_status = spread(status)
 ), by = .(case, scale)]
-lines[, linkPrestige := slope_prestige * spread_prestige]
-lines[, linkStatus := slope_status * spread_status]
+lines[, gradientPrestige := slope_prestige * spread_prestige]
+lines[, gradientStatus := slope_status * spread_status]
 
 # The line of the scale that is shown in the second picture
 lines[, slope := fifelse(scale == 1, slope_status, slope_prestige)]
@@ -62,7 +59,7 @@ lines[, level := fifelse(scale == 1, level_status, level_prestige)]
 # ---- 5. All values in one table -----------------------------------------------------------------
 scores <- all[, .(farmer = status[name == "Farmer"], nurse = status[name == "Nurse"],
   developer = status[name == "Developer"]), by = case]
-results <- scores[lines[, .(case, linkPrestige, linkStatus, slope, level)], on = "case"]
+results <- scores[lines[, .(case, gradientPrestige, gradientStatus, slope, level)], on = "case"]
 results
 
 # melt() turns the columns of results into rows

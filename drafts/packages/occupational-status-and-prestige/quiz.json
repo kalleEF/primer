@@ -46,7 +46,7 @@
       "set": "core",
       "type": "choice",
       "goal": "G1",
-      "prompt": "A team wants to know whether people whose work is little respected sleep worse. The job codes are known. Which scale answers the question best?",
+      "prompt": "A team wants to know whether people whose work is little respected sleep worse. The job codes are known, so each person can get a score on one of two scales (ISEI or SIOPS) or a class (ESeC). Which of them answers the question best?",
       "options": [
         {
           "id": "a",
@@ -141,7 +141,7 @@
         },
         {
           "id": "c",
-          "text": "Occupations with little schooling and little pay",
+          "text": "The occupation with the least schooling and the least pay",
           "correct": false,
           "feedback": "At the bottom of both, they keep 0 points with any weights."
         },
@@ -244,7 +244,7 @@
       "set": "core",
       "type": "text",
       "goal": "G3",
-      "prompt": "In a coastal region, many people are fishermen: their prestige is in the middle, and their status score is close to the lowest. With ISEI, smoking is 20 points more frequent in the lowest than in the highest fifth, with SIOPS 14 points. A newspaper asks which number is true. What do you answer, and what do you look up in the data?",
+      "prompt": "In a coastal region, many people are fishermen. Their prestige (the scale SIOPS) is in the middle, and their status score (the scale ISEI) is close to the lowest. Along ISEI, smoking is 20 percentage points more frequent in the lowest than in the highest fifth, along SIOPS 14. A newspaper asks which number is true. What do you answer, and what do you look up in the data?",
       "rubric": [
         {
           "id": "r1",
@@ -277,7 +277,7 @@
       "set": "core",
       "type": "choice",
       "goal": "G4",
-      "prompt": "Diabetes falls by 1.8 points per standard deviation of ISEI. With people's own education in the model, it falls by 0.8 points. Which sentence is right?",
+      "prompt": "Diabetes falls by 1.8 percentage points per standard deviation of a status score (ISEI). With people's own education in the model, it falls by 0.8 points. Which sentence is right?",
       "options": [
         {
           "id": "a",
@@ -415,7 +415,7 @@
       "hints": [
         "Where do the scores come from?"
       ],
-      "explanation": "Both lists come from the same author and agree for most occupations. A report that names the list spares its readers this riddle.",
+      "explanation": "Both lists come from the same author. They put the occupations into nearly the same order, but for about half of them, the points differ by more than 5. A report that names the list spares its readers this riddle.",
       "review": "explainer#recipe",
       "claims": [
         "C10"

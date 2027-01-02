@@ -133,7 +133,6 @@ svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: va
 .dot.before { fill: var(--ink-soft); opacity: 0.35; }
 .fit { fill: none; stroke: var(--mark); stroke-width: 2.4; }
 .fit.before { stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 5 4; }
-.same { fill: none; stroke: var(--rule-strong, var(--ink-soft)); stroke-width: 1.2; stroke-dasharray: 3 5; }
 .names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
 .names span { display: inline-flex; align-items: center; }
 .names svg { width: 1.4rem; height: 0.8rem; margin: 0 0.35rem 0 0; }
@@ -154,7 +153,6 @@ svg .value { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: va
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="dot" cx="8" cy="4.5" r="4"/></svg>an occupation</span>
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="dot farmer" cx="8" cy="4.5" r="4"/></svg>farmer</span>
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="dot gone" cx="8" cy="4.5" r="3.6"/></svg>left out</span>
-      <span><svg viewBox="0 0 16 9" aria-hidden="true"><path class="same" d="M0 8L16 1"/></svg>equal on both scales</span>
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><circle class="dot before" cx="8" cy="4.5" r="4"/></svg>place before a change</span>
     </p>
     <svg id="map" viewBox="0 0 430 340" role="img"></svg>
@@ -191,16 +189,12 @@ globalThis.toyModel = {
   poor: [26, 30, 22, 19, 14, 11, 8, 6],
   // scale: 0 = prestige, 1 = status score. weight: per cent of the status score that comes from schooling, the rest
   // comes from pay. farmers: per cent of the farmers in poor health. counted: 1 = farmers are in the data.
-  // nursePay: pay of the nurses.
-  defaults: { scale: 0, weight: 50, farmers: 30, counted: 1, nursePay: 2.9 },
+  defaults: { scale: 0, weight: 50, farmers: 30, counted: 1 },
 
   // Both ingredients run from 0 (lowest occupation) to 100 (highest), and the score is their weighted average
-  scores({ weight, nursePay }) {
+  scores({ weight }) {
     const share = (value, low, high) => (100 * (value - low)) / (high - low);
-    return this.schooling.map((years, k) => {
-      const pay = k === 5 ? nursePay : this.pay[k];
-      return (weight * share(years, 9, 19) + (100 - weight) * share(pay, 1.5, 7)) / 100;
-    });
+    return this.schooling.map((years, k) => (weight * share(years, 9, 19) + (100 - weight) * share(this.pay[k], 1.5, 7)) / 100);
   },
 
   compute(state) {
@@ -218,7 +212,7 @@ globalThis.toyModel = {
     const byPrestige = line(this.prestige);
     const byStatus = line(status);
     const chosen = state.scale > 0.5 ? byStatus : byPrestige;
-    return { farmer: status[1], nurse: status[5], developer: status[6], linkPrestige: byPrestige.perSD, linkStatus: byStatus.perSD, slope: chosen.slope, level: chosen.level };
+    return { farmer: status[1], nurse: status[5], developer: status[6], gradientPrestige: byPrestige.perSD, gradientStatus: byStatus.perSD, slope: chosen.slope, level: chosen.level };
   },
 };
 </script>
@@ -372,17 +366,17 @@ function showFields(state) {
 const INTRODUCTION = {
   title: "The figure",
   text: [
-    "The figure \"Two numbers for each occupation\" shows eight occupations. From left to right stands their prestige, as rated in a survey. From bottom to top stands their status score, made from the average schooling and the average pay in each occupation. On the dotted line, both numbers would be equal. The numbers are invented.",
-    "The figure \"Health along the chosen scale\" shows how many people in each occupation are in poor health. The line is a regression with equally many people in each occupation. The first two numbers above the figures give its slope for both scales, in percentage points of poor health per standard deviation. Drag the point of the farmer up or down, or use the fields.",
+    "The figure \"Two numbers for each occupation\" shows eight occupations. From left to right stands their prestige, as rated in a survey. From bottom to top stands their status score, made from the average schooling and the average pay in each occupation. The numbers are invented.",
+    "The figure \"Health along the chosen scale\" shows how many people in each occupation are in poor health. The line is a regression with equally many people in each occupation. The first two numbers above the figures give the gradient along both scales, in percentage points of poor health per standard deviation. Drag the point of the farmer up or down, or use the fields.",
   ],
 };
 
-const START = { scale: 0, weight: 50, farmers: 30, counted: 1, nursePay: 2.9 };
+const START = { scale: 0, weight: 50, farmers: 30, counted: 1 };
 
 const EXPERIMENTS = [
   {
     title: "Another recipe",
-    text: "The status score is made half from schooling and half from pay. Doctors have 19 years of schooling and 7,000 euros a month on average, developers 15 years and 5,000 euros, nurses 16 years and 2,900 euros, clerks 13 years and 2,600 euros. Now schooling is taken out, and only pay counts.",
+    text: "The status score is made half from schooling and half from pay. Doctors have 19 years of schooling and 7,000 euros a month on average, developers 15 years and 5,000 euros, nurses 16 years and 2,900 euros, clerks 13 years and 2,600 euros. Cleaners stand at the lower end of both, with 9 years and 1,500 euros. Now schooling is taken out, and only pay counts.",
     question: "Which of these occupations loses the most points on the status score?",
     options: ["The doctor", "The developer", "The nurse", "The clerk"],
     correct: 2,
@@ -397,8 +391,8 @@ const EXPERIMENTS = [
   {
     title: "Healthy farmers",
     text: "In this country, farmers are the occupation with the poorest health: 30 per cent. Imagine a second country in which only one thing differs. There, farmers are among the healthiest, with 10 per cent in poor health.",
-    question: "Which link with health changes clearly, the one with prestige or the one with the status score?",
-    options: ["Both, by about the same amount", "Only the one with the status score", "Only the one with prestige"],
+    question: "Which gradient changes clearly, the one along prestige or the one along the status score?",
+    options: ["Both, by about the same amount", "Only the one along the status score", "Only the one along prestige"],
     correct: 1,
     button: "Go to the second country",
     before: { now: { ...START, scale: 1 }, labels: ["Ill farmers"] },
@@ -410,40 +404,40 @@ const EXPERIMENTS = [
   },
   {
     title: "Leave them out",
-    text: "Back to the first country, with 30 per cent of the farmers in poor health. The link with the status score (−7.3) is stronger than the one with prestige (−6.1). A reader asks where the difference comes from. The team leaves the farmers out.",
-    question: "What do the two links look like then?",
-    options: ["Nearly equal", "Still as different as before", "Now prestige has the stronger link"],
+    text: "Back to the first country, with 30 per cent of the farmers in poor health. The gradient along the status score (−7.3) is steeper than the one along prestige (−6.1). A reader asks where the difference comes from. The team leaves the farmers out.",
+    question: "What do the two gradients look like then?",
+    options: ["Nearly equal", "Still as different as before", "Now the one along prestige is steeper"],
     correct: 0,
     button: "Leave out the farmers",
     before: { now: { ...START, scale: 1 }, labels: ["With farmers"] },
     after: { now: { ...START, scale: 1, counted: 0 }, other: { ...START, scale: 1 }, labels: ["Without", "With farmers"] },
     explanation: [
       "Without the farmers, poor health falls by 6.4 points per standard deviation on both scales. One occupation out of eight had made nearly the whole difference.",
-      "If two scales give different results, look for the occupations that stand at different places. This is a better answer than calling one of the scales wrong. In a report, the farmers belong into the results, shown on their own.",
+      "If two scales give different results, look for the occupations that stand at different places. This is a better answer than calling one of the scales wrong. In a report, the farmers belong in the results, shown on their own.",
     ],
   },
 ];
 
 const CHALLENGES = [
   {
-    text: "Change the recipe of the status score so that the nurse stands above the developer. The pay stays as it is.",
-    solved: (state, values) => values.nurse > values.developer && Math.abs(state.nursePay - 2.9) < 0.05,
+    text: "Change the recipe of the status score so that the nurse stands above the developer.",
+    solved: (state, values) => values.nurse > values.developer,
     hint: "Nurses have one year more of schooling than developers here, and much less pay.",
     comment: "The order of a status score depends on the weights. Somebody has to choose them, or an algorithm does.",
     example: { ...START, scale: 1, weight: 85 },
   },
   {
-    text: "Let both scales show the same link with health, within 0.2 points. All eight occupations stay in the data, and the recipe stays at 50 per cent.",
-    solved: (state, values) => state.counted > 0.5 && Math.abs(state.weight - 50) < 0.5 && Math.abs(values.linkPrestige - values.linkStatus) <= 0.2,
+    text: "Let both scales show the same gradient, within 0.2 points. All eight occupations stay in the data, and the recipe stays at 50 per cent.",
+    solved: (state, values) => state.counted > 0.5 && Math.abs(state.weight - 50) < 0.5 && Math.abs(values.gradientPrestige - values.gradientStatus) <= 0.2,
     hint: "Which occupation stands at different places on the two scales? Drag its point in the figure on health.",
-    comment: "With about as much poor health as the average of all, farmers fit on both scales. Then nobody would notice that the scales disagree about them.",
+    comment: "The seven other occupations let you expect 15.5 per cent at the farmers' place by prestige, and 21.8 per cent at their place by the status score. With a share between the two, farmers change both gradients by about the same amount. Then nobody would notice that the scales disagree about them.",
     example: { ...START, scale: 1, farmers: 18 },
   },
   {
-    text: "Let the link with the status score be at least 1 point weaker than the one with prestige.",
-    solved: (state, values) => state.counted > 0.5 && Math.abs(values.linkPrestige) - Math.abs(values.linkStatus) >= 1,
-    hint: "The healthier the farmers, the less they fit to the bottom of the status score.",
-    comment: "The same two scales can lead to either result. No scale has the stronger link with health by nature.",
+    text: "Let the gradient along the status score be at least 1 point less steep than the one along prestige.",
+    solved: (state, values) => state.counted > 0.5 && Math.abs(values.gradientPrestige) - Math.abs(values.gradientStatus) >= 1,
+    hint: "The healthier the farmers, the less they fit the bottom of the status score.",
+    comment: "The same two scales can lead to either result. No scale has the steeper gradient by nature.",
     example: { ...START, scale: 1, farmers: 7 },
   },
 ];
@@ -453,17 +447,16 @@ const inWords = (state) => changes(state, {
   weight: (value) => `${fixed(0)(value)}% schooling in the recipe`,
   farmers: (value) => `${fixed(0)(value)}% of the farmers in poor health`,
   counted: () => "the farmers left out",
-  nursePay: (value) => `a pay of ${Math.round(value * 1000).toLocaleString("en-GB")} euros for nurses`,
 });
 
 const ROWS = [
-  ["linkPrestige", "Slope, prestige", "Points of poor health per standard deviation", fixed(1)],
-  ["linkStatus", "Slope, status", "Points of poor health per standard deviation", fixed(1)],
+  ["gradientPrestige", "Gradient, prestige", "Percentage points of poor health per standard deviation", fixed(1)],
+  ["gradientStatus", "Gradient, status", "Percentage points of poor health per standard deviation", fixed(1)],
   ["farmer", "Score, farmer", "Status score, 0 to 100", fixed(0)],
   ["nurse", "Score, nurse", "Status score, 0 to 100", fixed(0)],
   ["developer", "Score, developer", "Status score, 0 to 100", fixed(0)],
 ];
-const LIVE = ["linkPrestige", "linkStatus", "farmer"];
+const LIVE = ["gradientPrestige", "gradientStatus", "farmer", "nurse"];
 
 function buildControls() {
   fields("choices", [
@@ -473,7 +466,6 @@ function buildControls() {
   fields("numbers", [
     { key: "weight", label: "Schooling in the recipe, the rest is pay", min: 0, max: 100, step: 5, unit: "%", slider: true },
     { key: "farmers", label: "Farmers in poor health", min: 0, max: 40, step: 1, unit: "%", slider: true },
-    { key: "nursePay", label: "Pay of nurses, 1,000 euros", min: 1.5, max: 7, step: 0.1, slider: true },
   ]);
   document.getElementById("tools").replaceChildren(element("button", { type: "button", class: "button", id: "restart", onclick: restart }));
 }
@@ -487,10 +479,9 @@ function drawFigure(view) {
   const kind = (k) => (k !== 1 ? "dot" : state.counted > 0.5 ? "dot farmer" : "dot gone");
   // Places of the names, so that they do not cover each other
   const besideMap = [[10, 5, "start"], [10, 5, "start"], [-9, 13, "end"], [-9, 0, "end"], [-9, -9, "end"], [10, 5, "start"], [-9, -5, "end"], [-10, 5, "end"]];
-  const besideLink = [[9, 5, "start"], [9, -9, "start"], [-8, 15, "end"], [-8, 15, "end"], [-9, 7, "end"], [8, 17, "start"], [-7, 19, "end"], [6, -10, "middle"]];
+  const besideLink = [[9, 5, "start"], state.farmers > 24 ? [9, -9, "start"] : [7, 19, "start"], [9, -6, "start"], [9, -6, "start"], [-9, 7, "end"], [8, 17, "start"], [-7, 19, "end"], [6, -10, "middle"]];
 
   const map = chart("map", { height: 340, x: [0, 100], y: [0, 105], xTicks: [0, 25, 50, 75, 100], yTicks: [0, 25, 50, 75, 100], xText: fixed(0), yText: fixed(0), xTitle: "Prestige", yTitle: "Status score" });
-  map.line([[0, 0], [100, 100]], "same");
   // Faint dots show the places before a change of the recipe
   const old = view.other ? toyModel.scores(view.other) : null;
   names.forEach((name, k) => {
@@ -499,7 +490,7 @@ function drawFigure(view) {
     const [dx, dy, anchor] = besideMap[k];
     map.text(prestige[k], status[k], name, { dx, dy, anchor });
   });
-  map.show(`Status score: ${names.map((name, k) => `${name} ${fixed(0)(status[k])}`).join(", ")}.`);
+  map.show(`Prestige and status score of eight occupations: ${names.map((name, k) => `${name} ${prestige[k]} and ${fixed(0)(status[k])}`).join(", ")}.`);
 
   // Health along the chosen scale
   const byStatus = state.scale > 0.5;
@@ -519,7 +510,8 @@ function drawFigure(view) {
     link.text(place[k], poor[k], name, { dx: place[k] > 90 ? 0 : dx, dy, anchor: place[k] > 90 ? "end" : anchor });
   });
   if (state.counted > 0.5) link.grip(place[1], state.farmers, (_, y) => change({ farmers: within(y, { min: 0, max: 40, step: 1 }) }), 18);
-  link.show(`Poor health along ${byStatus ? "the status score" : "prestige"}: ${names.map((name, k) => `${name} ${fixed(0)(poor[k])}`).join(", ")} per cent.`);
+  const shown = names.map((_, k) => k).filter((k) => k !== 1 || state.counted > 0.5);
+  link.show(`Poor health along ${byStatus ? "the status score" : "prestige"}: ${shown.map((k) => `${names[k]} at ${fixed(0)(place[k])} points, ${fixed(0)(poor[k])} per cent`).join("; ")}. The line falls by ${fixed(1)(Math.abs(byStatus ? values.gradientStatus : values.gradientPrestige))} percentage points per standard deviation.`);
   showFields(state);
 }
 </script>

@@ -16,6 +16,8 @@ Skip this section if you can attach a scale to job codes and calculate a gradien
 3. Put the standardised score into a regression of the outcome, together with sex and age. Its coefficient is the gradient [at the same age and sex](primer:age-standardisation).
 4. Do the same with the second scale, and calculate the interval of the difference between both gradients.
 
+The two scales have long names. [ISEI, the International Socio-Economic Index of occupational status, is made from the schooling and the income of the people in an occupation.]{.C5} In this practice, it is the status score. [SIOPS, the Standard International Occupational Prestige Scale, is the average of ratings: people in surveys said how much standing an occupation has.]{.C3} Here, it is the prestige.
+
 ## Reading the code {#grammar}
 
 ::: skip
@@ -151,7 +153,7 @@ One standard deviation higher goes along with 2.2 percentage points less dissati
 ::: check
 Along the line of the status score, how many percentage points lie between a cleaner (15 points) and a software developer (75 points)?
 +++
-60 points are 60 ÷ 21.3 = 2.8 standard deviations. With 2.22 points for each, this makes 6.3 percentage points. With the gradient per 10 points, it is 6 × 1.04 = 6.3, apart from rounding.
+60 points are 60 ÷ 21.3 = 2.8 standard deviations. With 2.22 percentage points for each, this makes 2.8 × 2.22 = 6.2 percentage points. With the gradient per 10 points, it is 6 × 1.04 = 6.2 as well.
 :::
 
 ## How sure are the gradients? {#intervals}
@@ -161,9 +163,12 @@ Both gradients come from the same people. So each new sample has to give both gr
 ```{r intervals}
 # Both gradients and their difference (status score minus prestige), for one table of people
 gradients <- function(d) {
-  slope <- function(formula) 100 * coef(lm(formula, data = d, weights = weight))[[2]]
-  a <- slope(dissatisfied ~ isei_z + sex + age)
-  b <- slope(dissatisfied ~ siops_z + sex + age)
+  along_isei <- lm(dissatisfied ~ isei_z + sex + age, data = d, weights = weight)
+  along_siops <- lm(dissatisfied ~ siops_z + sex + age, data = d, weights = weight)
+
+  # Take the coefficient of each score by its name, in percentage points
+  a <- 100 * coef(along_isei)[["isei_z"]]
+  b <- 100 * coef(along_siops)[["siops_z"]]
   c(isei = a, siops = b, difference = a - b)
 }
 
@@ -227,7 +232,7 @@ limits_lists <- quantile(replicate(200, lists_apart(new_sample())), c(0.025, 0.9
 c(gradient = gradient_whole, difference = lists_apart(people), limits_lists)
 ```
 
-A colleague suggests to add people's own education to the model with `isei_z`. First look how far apart the levels of education stand on the status score. Then calculate the gradient that is left, and its interval.
+A colleague suggests adding people's own education to the model with `isei_z`. First look how far apart the levels of education stand on the status score. Then calculate the gradient that is left, and its interval. The last lines also show how sure the change is.
 
 ```{r education, exercise=TRUE, eval=FALSE}
 # Average status score of each level of education, in standard deviations
@@ -244,15 +249,24 @@ left_over <- function(d) {
 }
 with_education <- left_over(people)
 
-# The same in 200 new samples, and the limits
+# 200 new samples: each gives the gradient that is left, and its distance from the one without
+# education
 set.seed(2)
-limits_education <- quantile(replicate(200, left_over(new_sample())), c(0.025, 0.975))
+new_gradients <- replicate(200, {
+  d <- new_sample()
+  c(left = left_over(d), change = left_over(d) - gradients(d)[["isei"]])
+})
+
+# The limits of the gradient that is left, and of the change
+limits_education <- quantile(new_gradients["left", ], c(0.025, 0.975))
+limits_change <- quantile(new_gradients["change", ], c(0.025, 0.975))
 c(gradient = with_education, limits_education)
+c(change = with_education - gradients(people)[["isei"]], limits_change)
 ```
 
 Now without a template. Leave out the farmers who sell their products (codes 611 to 613). Keep the columns `isei_z` and `siops_z` as they are, so that the units stay the same. Calculate both gradients and store them in `gradient_isei` and `gradient_siops`. Then find the interval of their difference, status score minus prestige, with 200 new samples of households, and store both limits in `limits`. The function `gradients()` helps.
 
-Write two sentences for a report before you open the explanation: what do the farmers change, and how sure is it? Look at the table of occupations for a reason. Ten to fifteen minutes are normal for this task.
+Write two sentences for a report before you open the explanation: do the two scales differ without the farmers, and how sure is it? Look at the table of occupations for a reason why the farmers change so much or so little. Ten to fifteen minutes are normal for this task.
 
 ```{r no-farmers, exercise=TRUE, eval=FALSE}
 # Both gradients without the farmers, and the limits of their difference
@@ -266,7 +280,7 @@ ____
 
 The script gives each job two scores and compares an outcome along both scales, among people of the same sex and age. As delivered, it repeats the analysis of this practice.
 
-- Your job codes have to be ISCO-08 with three digits. Four digits become three with `job %/% 10`. ISCO-88 needs other lists.
+- The delivered list is for ISCO-08 with three digits. Four digits become three with `job %/% 10`, but this throws away detail. [The Stata module iscogen and the R package DIGCLASS hold lists for four digits and for ISCO-88.]{.C35} Put such a list into `scales.csv`, with a column `job` and one column for each scale.
 - Give people without work the code of their last job, and mention in the report how many have none.
 - Put sex and age into `my_adjust`. Education or income in this list would change the question: they are part of what a status score measures.
 - The script compares two columns of `scales.csv`: `isei`, `isei_whole` or `siops`. You can add columns of your own to this file.
@@ -321,7 +335,7 @@ c(rows = nrow(base), complete = sum(complete))
 base <- base[complete]
 
 # ---- 3. The analysis: runs as it is ----------------------------------------------------------
-# Mean and standard deviation of both scales: they belong into the report
+# Mean and standard deviation of both scales: they belong in the report
 spread <- function(x, w) sqrt(weighted.mean((x - weighted.mean(x, w))^2, w))
 base[, .(scale = my_scales, mean = c(weighted.mean(first, w), weighted.mean(second, w)),
   sd = c(spread(first, w), spread(second, w)))]
@@ -333,7 +347,7 @@ base[, second_z := (second - weighted.mean(second, w)) / spread(second, w)]
 # Gradients along both scales and their difference
 gradients <- function(d) {
   slope <- function(score) {
-    coef(lm(reformulate(c(score, my_adjust), response = "y"), data = d, weights = w))[[2]]
+    coef(lm(reformulate(c(score, my_adjust), response = "y"), data = d, weights = w))[[score]]
   }
   result <- c(slope("first_z"), slope("second_z"))
   setNames(c(result, result[1] - result[2]), c(my_scales, "difference"))

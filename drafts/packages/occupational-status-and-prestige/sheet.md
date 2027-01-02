@@ -4,7 +4,7 @@ How does an outcome change along the status or the prestige of occupations, and 
 
 ## You need
 
-Rows of people with a job code (without work: the last job), an outcome, sex, age and weights. The published lists of both scales for the same version of the code.
+People with a job code (without work: the last job), an outcome, sex, age, weights, cluster. The scores: ISEI, made from schooling and income in an occupation, or SIOPS, from ratings of its standing. Both stand in data/scales.csv of the practice, from iscogen.
 
 ## You get
 
@@ -12,7 +12,7 @@ Rows of people with a job code (without work: the last job), an outcome, sex, ag
 
 ## Another method
 
-[Occupational class](primer:occupational-class): groups by employment relations, without an order.
+Which scale? For questions on schooling and money, ISEI. For respect, SIOPS. [Occupational class](primer:occupational-class): groups by employment relations, without an order.
 
 ## Formula
 
@@ -36,8 +36,9 @@ z <- function(x, w) {
 dt[, `:=`(isei_z = z(isei, weight), siops_z = z(siops, weight))]
 # Gradients in percentage points per standard deviation, and their difference
 gradients <- function(d) {
-  b <- function(f) 100 * coef(lm(f, d, weights = weight))[[2]]
-  g <- c(b(outcome ~ isei_z + sex + age), b(outcome ~ siops_z + sex + age))
+  b <- function(score) 100 * coef(lm(reformulate(c(score, "sex", "age"),
+    "outcome"), d, weights = weight))[[score]]
+  g <- c(b("isei_z"), b("siops_z"))
   c(isei = g[1], siops = g[2], difference = g[1] - g[2])
 }
 # Intervals from 1,000 new samples of whole clusters
@@ -49,14 +50,16 @@ cbind(result = gradients(dt), t(apply(draws, 1, quantile, c(0.025, 0.975))))
 
 ## Reading the result
 
-"Per standard deviation of ISEI (*s* points), [outcome] was *isei* points less frequent among people of the same sex and age (*from* to *to*). With SIOPS, it was *siops* points, a difference of *difference* (*from* to *to*)."
+"Per standard deviation of ISEI (*s* points), [outcome] was *isei* percentage points less frequent among people of the same sex and age (*from* to *to*). With SIOPS, it was *siops*, a difference of *difference* (*from* to *to*)."
+
+This is for negative gradients: write them without the minus sign. A positive one means more frequent. A negative difference means a steeper fall along ISEI.
 
 ## Typical mistakes
 
 - Gradients per 10 points compared between scales that spread differently.
 - [ISEI-08 without the name of the list]{C10}, or a list for another version of the job code.
 - [A gradient adjusted for education or income read as the size of the inequality.]{C15}
-- Farmers not looked at. They stand high on one scale and low on the other.
+- Farmers not looked at. They stand in the middle of SIOPS and near the bottom of ISEI.
 
 ## In a paper
 
