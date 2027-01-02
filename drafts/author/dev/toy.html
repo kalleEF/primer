@@ -5,6 +5,7 @@
 .handle.h { fill: var(--ink); }
 .part { fill: var(--mark); }
 .part.base { fill: var(--ink-soft); }
+.was { fill: none; stroke: var(--ink-soft); stroke-width: 1.8; stroke-dasharray: 1.5 4; stroke-linecap: round; }
 .names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
 .names span { display: inline-flex; align-items: center; }
 .names svg { width: 1.6rem; height: 0.9rem; margin: 0 0.35rem 0 0; }
@@ -17,12 +18,13 @@
     <p class="names">
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="lower" x="1" y="1" width="14" height="7"/></svg>lower group</span>
       <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="higher" x="1" y="1" width="14" height="7"/></svg>higher group, dashed</span>
+      <span><svg viewBox="0 0 16 9" aria-hidden="true"><rect class="was" x="1" y="1" width="14" height="7"/></svg>before a change, dotted</span>
     </p>
     <svg id="areas" viewBox="0 0 430 340" role="img"></svg>
   </div>
   <div>
     <h3>The four parts of the gap</h3>
-    <p class="names"><span>Bars below zero make the gap smaller.</span></p>
+    <p class="names"><span>Bars below zero make the gap smaller. Dotted: before a change.</span></p>
     <svg id="parts" viewBox="0 0 430 340" role="img"></svg>
   </div>
 </div>
@@ -72,7 +74,6 @@ const EXPERIMENTS = [
     options: ["0 points", "4 points", "5 points"],
     correct: 2,
     button: "Make the exposure equal",
-    hide: ["low", "high", "gap", "exposure", "effect", "both"],
     before: { now: { ...START }, labels: ["40 of 100"] },
     after: { now: { ...START, lowShare: 20 }, other: { ...START }, labels: ["20 of 100", "40"] },
     explanation: [
@@ -87,7 +88,6 @@ const EXPERIMENTS = [
     options: ["It stays at 8, because the difference in exposure stays", "It shrinks a little", "It grows a little"],
     correct: 1,
     button: "Fit the windows",
-    hide: ["low", "high", "gap", "exposure", "effect", "both"],
     before: { now: { ...START }, labels: ["Before"] },
     after: { now: { ...START, lowShare: 30, highShare: 10 }, other: { ...START }, labels: ["After", "Before"] },
     explanation: [
@@ -102,7 +102,6 @@ const EXPERIMENTS = [
     options: ["It stays at 1 point, because both effects are unchanged", "It grows with the gap", "It falls to a quarter of a point"],
     correct: 2,
     button: "Protect the higher group",
-    hide: ["low", "high", "gap", "exposure", "effect", "both"],
     before: { now: { ...START }, labels: ["20 of 100"] },
     after: { now: { ...START, highShare: 5 }, other: { ...START }, labels: ["5 of 100", "20"] },
     explanation: [
@@ -136,7 +135,12 @@ const CHALLENGES = [
   },
 ];
 
-const inWords = (state) => `noise for ${fixed(0)(state.lowShare)} of 100 people in the lower and ${fixed(0)(state.highShare)} in the higher group, which adds ${fixed(0)(state.lowAdds)} and ${fixed(0)(state.highAdds)} points`;
+const inWords = (state) => changes(state, {
+  lowShare: (value) => `noise for ${fixed(0)(value)} of 100 people in the lower group`,
+  highShare: (value) => `noise for ${fixed(0)(value)} of 100 in the higher group`,
+  lowAdds: (value) => `${fixed(0)(value)} points from the noise in the lower group`,
+  highAdds: (value) => `${fixed(0)(value)} points from the noise in the higher group`,
+});
 
 const ROWS = [
   ["gap", "Gap", "Lower minus higher group, points", fixed(2)],
@@ -165,11 +169,13 @@ const within40 = (value) => Math.round(Math.min(40, Math.max(0, value)));
 function drawFigure(view) {
   const state = view.now;
   const values = toyModel.compute(state);
-  const hidden = secret("gap");
+  const before = view.other;
 
   // Areas: share of people with noise times the points that the noise adds
   const areas = chart("areas", { height: 340, x: [0, 80], y: [0, 40], xTicks: [0, 20, 40, 60, 80], yTicks: [0, 10, 20, 30, 40], xText: fixed(0), yText: fixed(0), xTitle: "People with noise, of 100", yTitle: "Points that noise adds" });
   const box = (share, adds, kind) => areas.add("rect", { x: areas.x(0), y: areas.y(adds), width: areas.x(share) - areas.x(0), height: areas.y(0) - areas.y(adds), class: kind });
+  if (before && (before.lowShare !== state.lowShare || before.lowAdds !== state.lowAdds)) box(before.lowShare, before.lowAdds, "was");
+  if (before && (before.highShare !== state.highShare || before.highAdds !== state.highAdds)) box(before.highShare, before.highAdds, "was");
   box(state.lowShare, state.lowAdds, "lower");
   box(state.highShare, state.highAdds, "higher");
   areas.dot(state.lowShare, state.lowAdds, "handle", 6);
@@ -180,18 +186,21 @@ function drawFigure(view) {
 
   // Bars: the four parts, with a common scale that grows with them
   const list = [["Without", values.base], ["Exposure", values.exposure], ["Effect", values.effect], ["Both", values.both]];
-  const shown = hidden ? list.slice(0, 1) : list;
-  const top = Math.max(6, Math.ceil(Math.max(...shown.map(([, v]) => v)) / 2) * 2 + 1);
-  const bottom = Math.min(0, Math.floor(Math.min(...shown.map(([, v]) => v)) / 2) * 2 - 1);
+  const old = before ? toyModel.compute(before) : values;
+  const earlier = [old.base, old.exposure, old.effect, old.both];
+  const all = [...list.map(([, v]) => v), ...earlier];
+  const top = Math.max(6, Math.ceil(Math.max(...all) / 2) * 2 + 1);
+  const bottom = Math.min(0, Math.floor(Math.min(...all) / 2) * 2 - 1);
   const step = top - bottom > 24 ? 10 : top - bottom > 12 ? 5 : 2;
   const ticks = [];
   for (let v = Math.ceil(bottom / step) * step; v <= top; v += step) ticks.push(v);
   const parts = chart("parts", { height: 340, x: [0, 4], y: [bottom, top], xTicks: [0.5, 1.5, 2.5, 3.5], yTicks: ticks, xText: (v) => list[Math.floor(v)][0], yText: fixed(0), yTitle: "Points of the gap" });
-  shown.forEach(([, v], i) => {
-    const height = Math.abs(parts.y(0) - parts.y(v));
-    parts.add("rect", { x: parts.x(i + 0.18), y: Math.min(parts.y(0), parts.y(v)), width: parts.x(0.64) - parts.x(0), height: Math.max(1.5, height), class: i ? "part" : "part base" });
-    parts.text(i + 0.5, Math.max(v, 0), fixed(2)(v), { dy: -7, anchor: "middle" });
+  const bar = (i, v, kind) => parts.add("rect", { x: parts.x(i + 0.18), y: Math.min(parts.y(0), parts.y(v)), width: parts.x(0.64) - parts.x(0), height: Math.max(1.5, Math.abs(parts.y(0) - parts.y(v))), class: kind });
+  list.forEach(([, v], i) => {
+    bar(i, v, i ? "part" : "part base");
+    if (before && Math.abs(earlier[i] - v) > 0.005) bar(i, earlier[i], "was");
+    parts.text(i + 0.5, Math.max(v, earlier[i], 0), fixed(2)(v), { dy: -7, anchor: "middle" });
   });
-  parts.show(hidden ? "The part without noise is 4 points." : `Parts of the gap: without noise ${fixed(2)(values.base)}, unequal exposure ${fixed(2)(values.exposure)}, stronger effect ${fixed(2)(values.effect)}, both together ${fixed(2)(values.both)} points.`);
+  parts.show(`Parts of the gap: without noise ${fixed(2)(values.base)}, unequal exposure ${fixed(2)(values.exposure)}, stronger effect ${fixed(2)(values.effect)}, both together ${fixed(2)(values.both)} points.`);
   showFields(state);
 }

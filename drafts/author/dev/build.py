@@ -36,6 +36,8 @@ p.claim("C18", "interpretation", "Anderson and colleagues name limits: mental he
 p.claim("C19", "interpretation", "The conclusion of Anderson and colleagues: a stronger effect of stressful events in some groups probably accounts for little of the gap in mental health by education.", [("S3", "Discussion")])
 p.claim("C20", "fact", "The Spanish health surveys of 2006, 2011/12 and 2017 drew census sections, dwellings and one adult per household at random.", [("S8", "section on the sample"), ("S7", "pp. 5-6"), ("S6", "pp. 10-12")])
 p.claim("C23", "number", "In a model with fixed effects in place of changes from year to year, the difference between high and low education was 0.13 points instead of 0.36 (p = 0.100).", [("S3", "Robustness Checks")])
+p.claim("C24", "fact", "Symptoms of depression are more frequent among women and among people with less education. One proposed reason is that these groups react more strongly to stressful events.", [("S3", "Abstract")])
+p.claim("C25", "number", "In the survey of 2011/12, the response was 71 per cent of the households. In the one of 2017, 27.8 per cent of the households did not take part.", [("S7", "p. 21"), ("S6", "p. 26 of the English edition")])
 p.claim("C22", "definition", "In the framework of the World Health Organization's book, differential vulnerability means that the same level of exposure can have different effects in different socioeconomic groups.", [("S4", "p. 6")])
 p.claim("C21", "fact", "Employed people rated the stress of their work from 1 (not stressful at all) to 7 (very stressful) and their satisfaction with it from 1 (not at all) to 7 (very).", [("S9", "code lists of the adult files of 2006, 2011/12 and 2017")])
 
@@ -171,7 +173,7 @@ p.task("satisfaction", "Little satisfaction with work", "G2",
   [c("Part without the exposure", "parts_s[[\"base\"]]", "`parts_s` as a result of four_parts()", 3.2761395, 0.005, [(2.6452141, "This is high stress. Build the column exposed from satisfaction."), (-3.2761395, "The groups are swapped. The lower group comes first."), (2.4616, "Take the values 1 to 3, without 4.")]),
    c("Part of the exposure", "parts_s[[\"exposure\"]]", "`parts_s` as a result of four_parts()", 0.2608486, 0.002, [(-0.2433176, "This is high stress. Build the column exposed from satisfaction."), (-0.2918, "The groups are swapped. The lower group comes first.")]),
    c("Part of the stronger link", "parts_s[[\"effect\"]]", "`parts_s` as a result of four_parts()", 0.1374836, 0.002, [(1.4751595, "This is high stress. Build the column exposed from satisfaction."), (1.3918492, "This is the difference between the two links. The part multiplies it by the share of the higher group.")])],
-  "People with low education are dissatisfied with their work more often (12 against 10 per cent), and the link with distress is about equally strong in both groups. So the parts of the exposure are small: 0.26, 0.14 and 0.03 points. 3.3 of 3.7 points are there among satisfied people. This is the usual picture for a single exposure. High stress with its stronger link is the special case.",
+  "People with low education are dissatisfied with their work more often (12 against 10 per cent). The link with distress is 1.4 points stronger among them, but the interval of this difference goes from −2 to 5 and contains zero. So the parts with the exposure are small: 0.26, 0.14 and 0.03 points. 3.3 of 3.7 points are there among the other people. This is the usual picture for a single exposure. High stress with its stronger link is the special case.",
   ["C3"])
 p.task("what-if", "What would be left of the gap?", "G3",
   ["Go through the four parts. Which of them contain a difference in exposure, and which a difference in the link?",
@@ -201,7 +203,7 @@ p.task("adjusted", "People of the same sex, age and year", "G4",
    c("Part of the stronger link", "adjusted[[3]]", "four numbers in `adjusted`, in the order of the guided part", 1.4802516, 0.004, [(5.6810207, "This is the difference between the links. Multiply it by the share of the higher group."), (1.308085, "Take the share of the higher group.")])],
   "Among people of the same sex, age and year, the picture stays the same: 3.1 points without high stress, −0.2 for the exposure, 1.5 for the stronger link and −0.2 for both. The first part has grown, because the group with low education has more men (57 against 46 per cent), and men report distress less often. So sex and age were not the reason for the stronger link. Money problems, the kind of work or an illness could still be. They are not in the model, and some of them may themselves come from social position.",
   ["C8"])
-for x in p.C: x["checked"] = "2026-12-30"
+for x in p.C: x["checked"] = "2027-01-02" if x["id"] in ("C24", "C25") else "2026-12-30"
 p.write(["data.table"])
 def save(n, d): open(D + "/" + n, "w").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
 save("practice/data.json", {"files": [
@@ -210,7 +212,7 @@ save("practice/data.json", {"files": [
   "variables": [{"name": "year", "description": "Survey: 2006, 2012 (2011/12) or 2017"}, {"name": "sex", "description": "female or male"}, {"name": "age", "description": "Age in years"}, {"name": "education", "description": "low, medium or high"}, {"name": "stress", "description": "Stress at work, 1 = not stressful at all to 7 = very stressful"}, {"name": "satisfaction", "description": "Satisfaction with work, 1 = not at all to 7 = very"}, {"name": "smoker", "description": "1 if the person smokes every day, 0 if not"}, {"name": "distress", "description": "Complaints in the General Health Questionnaire with 12 questions, 0 to 12"}]}]})
 save("package.json", {"format": "primer-package", "format_version": 5, "id": "differential-exposure-and-vulnerability", "version": "1.0.0", "title": "Unequal exposure and unequal vulnerability", "subtitle": "A gap in illness in four parts: more exposure, a stronger effect, both together, and what is there without the exposure", "field": "Social epidemiology", "language": "en-GB", "created": "2026-12-30",
 "learner": {"note": "Has read that some groups are more exposed to a risk or more vulnerable to it, and wants to tell the two apart, put numbers on them, and judge such claims."},
-"minutes": {"explainer": 26, "toy": 18, "case": 12, "quiz": 28, "practice": 50},
+"minutes": {"explainer": 28, "toy": 18, "case": 14, "quiz": 28, "practice": 55},
 "goals": [{"id": "G1", "text": "Tell unequal exposure, a stronger effect and the gap without the exposure apart."}, {"id": "G2", "text": "Calculate the four parts of a gap from a small table, with their intervals in R."}, {"id": "G3", "text": "Say what would be left of a gap if the exposure were removed, made equal or did equal harm."}, {"id": "G4", "text": "Judge a claim of unequal vulnerability: scale, hidden exposure, companions of the exposure, and chance."}],
 "prerequisites": [{"term": "Risk and percentage points", "explanation": "The risk is the share of people who fall ill. From 10 to 22 per cent is a rise of 12 points."}, {"term": "Relative risk", "explanation": "How many times as large a risk is with the exposure as without it. From 10 to 20 per cent is a relative risk of 2."}, {"term": "Confounding", "explanation": "Something else goes along with the exposure and changes the outcome as well, so that the link between the two is no pure effect."}, {"term": "95 per cent interval", "explanation": "A range that shows how much an estimate from a sample can differ by chance."}],
 "scope": {"includes": ["Unequal exposure, unequal vulnerability and the gap without the exposure", "The four parts of a gap for one yes/no exposure", "What would be left if exposure or effect changed", "Scales, and what can look like vulnerability"], "excludes": [{"topic": "Several exposures at the same time", "reason": "Their shares overlap and depend on the order. This is the subject of a primer on correlated exposures."}, {"topic": "Unequal consequences of illness", "reason": "What happens after the diagnosis is asked in the primer on unequal onset and unequal survival."}, {"topic": "Mediation analysis step by step", "reason": "The four parts for causal effects need models and conditions of their own. This primer names them."}, {"topic": "Biological susceptibility", "reason": "Genes and age can make people more susceptible, too. The primer stays with social groups."}]},
@@ -243,6 +245,7 @@ $e$: share exposed, $r_{g0}$: risk without the exposure, $d$: what the exposure 
 ```r
 # dt: rows of people with outcome (0/1), exposure (0/1), lower (1/0)
 library(data.table)
+stopifnot(!anyNA(dt[, .(outcome, exposure, lower)]))
 # Counts in the order: exposure 0/1, and in each of them outcome 0/1
 cells <- function(g) dt[lower == g][CJ(exposure = 0:1, outcome = 0:1),
   on = .(exposure, outcome), .N, by = .EACHI]$N
@@ -284,12 +287,12 @@ S1 S2 S3
 open(D + "/tutor.md", "w").write('''## Misunderstandings
 
 - **"The gap is explained by exposure and vulnerability."** The part without the exposure is missing. Ask what the gap would be if nobody were exposed.
-- **"Equal exposure means equal health."** The parts without the exposure and of the stronger effect stay.
-- **"The part of the stronger effect measures how much more vulnerable a group is."** It also depends on how many people of the higher group are exposed. The third experiment of the toy example shows this. For vulnerability, compare the two effects.
-- **"A negative part is a mistake."** It makes the gap smaller. This happens if the lower group is exposed less often.
+- **"Equal exposure means equal health."** The parts without the exposure and of the stronger effect stay. Ask which of the four parts contain a difference in exposure.
+- **"The part of the stronger effect measures how much more vulnerable a group is."** It also depends on how many people of the higher group are exposed. The third experiment of the toy example shows this. For vulnerability, compare the two effects. Ask what this part would be if nobody of the higher group were exposed.
+- **"A negative part is a mistake."** It makes the gap smaller. This happens if the lower group is exposed less often. Ask what would happen to the gap if both groups were then exposed equally.
 - **"The same relative risk, so nobody is more vulnerable."** On the scale of ratios. Go through the example with 8 and 20 per cent smokers.
-- **"Anderson and colleagues have shown that stress does not harm people with low education."** They show that sudden events raise the symptoms about equally or less. The events are still more frequent there, and lasting burdens are not tested.
-- **"Vulnerable means weak."** The word is about conditions: savings, free time, treatment, work that allows a pause.
+- **"Anderson and colleagues have shown that stress does not harm people with low education."** They show that sudden events raise the symptoms about equally or less. The events are still more frequent there, and lasting burdens are not tested. Ask what drops out when people are compared with themselves.
+- **"Vulnerable means weak."** The word is about conditions: savings, free time, treatment, work that allows a pause. Ask what would help somebody after a job loss.
 
 ## Other explanations
 
@@ -326,7 +329,7 @@ In the first-difference model, the authors also find that symptoms fall when som
 - **Risks:** low education 13.7 without and 27.3 with high stress, high education 11.0 and 19.0.
 - **Parts:** 2.65 (1.7 to 3.7), −0.24, 1.48 (0.8 to 2.1), −0.17. Difference between the links 5.7 (3.1 to 8.1).
 - **Years:** 5.9, 7.2, 4.3 with wide intervals.
-- **satisfaction:** 3.28, 0.26, 0.14, 0.03. Little satisfaction: 12.1 and 9.9 per cent.
+- **satisfaction:** 3.28, 0.26, 0.14, 0.03. Little satisfaction: 12.1 and 9.9 per cent. Difference between the links 1.4 (−2.2 to 4.9).
 - **what-if:** 4.12, 2.65, 2.40. The first number is larger than the gap of today, because the lower group has less high stress.
 - **ratios:** 2.00 and 1.73, ratio of both 1.16 (1.02 to 1.32).
 - **adjusted:** 3.08, −0.21, 1.48, −0.15.
