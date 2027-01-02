@@ -151,7 +151,16 @@ const CHALLENGES = [
   },
 ];
 
-const inWords = (state) => `${state.count > 0.5 ? "everybody counted" : "only people at work counted"}${state.code > 0.5 ? " by the job alone" : ""}, ${fixed(0)(state.illA)}, ${fixed(0)(state.illB)} and ${fixed(0)(state.illC)} per cent in poor health, and ${fixed(0)(state.leftA)} and ${fixed(0)(state.leftC)} per cent of them without work`;
+const inWords = (state) => changes(state, {
+  count: () => "only people at work counted",
+  code: () => "only the job known",
+  illA: (value) => `${fixed(0)(value)}% of the managers in poor health`,
+  illB: (value) => `${fixed(0)(value)}% of the self-employed in poor health`,
+  illC: (value) => `${fixed(0)(value)}% of the workers in poor health`,
+  leftA: (value) => `${fixed(0)(value)}% without work among managers and self-employed people in poor health`,
+  leftC: (value) => `${fixed(0)(value)}% without work among workers in poor health`,
+  healthy: (value) => `${fixed(0)(value)}% without work among people in good health`,
+});
 
 const ROWS = [
   ["rateA", "Managers", "Poor health in their class", fixed(1, "%")],

@@ -13,6 +13,13 @@
 - **A recipe.** A status score is a cake with two ingredients. More of one changes the taste, although the ingredients themselves are the same.
 - **A seesaw.** Somebody who sits in the middle hardly moves it. At the end, the same person tips it. A gradient reacts in this way to the health of a group in the middle or at the end of a scale.
 
+Numbers of the explainer, for questions on them:
+
+- **The wedding:** farmer 44 by prestige and 18 by status score, clerk 42 and 43, cleaner 20 and 15.
+- **The simple score:** waiter 0, electrician 25, social worker 50, sales manager 55, judge 100. With schooling alone: 0, 25, 75, 50, 100.
+- **1.9 points:** 0.09 points for each point of ISEI, times a standard deviation of 21.
+- **Studies A and B:** 1.0 × 2.1 = 2.1 and 1.5 × 1.3 = 1.95 points per standard deviation.
+
 ## Toy example
 
 The state holds five values. `scale` is 0 for prestige and 1 for the status score, and it changes the figure "Health along the chosen scale". `weight` is the per cent of schooling in the recipe. `farmers` is the per cent of farmers in poor health, and `counted` is 0 if they are left out. `nursePay` is the pay of nurses in 1,000 euros.
@@ -44,7 +51,7 @@ If a learner asks what a better analysis of respect would look like: compare peo
 - **Scores:** mean and standard deviation are 39.4 and 21.3 for ISEI, 40.8 and 13.1 for SIOPS. Farmers (613) stand at −1.01 and +0.21.
 - **Five groups:** 25.6, 19.8, 21.2, 17.0 and 15.3 per cent along ISEI, 23.5, 20.8, 19.6, 20.2 and 14.7 along SIOPS.
 - **Gradients:** −2.22 and −2.21 points per standard deviation (both about −3.0 to −1.4), difference −0.01 (about −0.5 to 0.5). The limits change a little with the seed.
-- **second-list:** −2.32, close to the first list (−2.22). The two lists differ for nurses and others, but not for most people.
+- **second-list:** −2.32 against −2.22 with the first list, a difference of −0.10 with limits of about −0.3 and 0.1. For most people, both lists give nearly the same score. Nurses are an exception.
 - **education:** the levels stand at −0.82, −0.66, −0.16 and 0.99, a distance of 1.8 standard deviations between primary and tertiary. With education in the model, the gradient is −0.95, with limits of about −2.0 and 0.1.
 - **no-farmers:** −2.28 and −2.31, difference 0.03 (about −0.35 to 0.4). A common mistake standardises again after leaving the farmers out, which changes the unit (−2.26 and −2.42). Why so little changes: 24.5 per cent of the farmers are dissatisfied, and the line of all others along the status score expects 24.7 per cent at their place and age. Along prestige it expects 21.5, but there farmers stand close to the middle.
 - **An error with `allow.cartesian`:** households that are drawn twice need this setting.

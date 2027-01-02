@@ -4,9 +4,16 @@ people[scales, isei_whole := i.isei_whole, on = "job"]
 people[, whole_z := standardise(isei_whole, weight)]
 
 # Percentage points of dissatisfaction per standard deviation, with sex and age in the model
-model_whole <- lm(dissatisfied ~ whole_z + sex + age, data = people, weights = weight)
-gradient_whole <- 100 * coef(model_whole)[["whole_z"]]
-gradient_whole
+along_whole <- function(d) {
+  100 * coef(lm(dissatisfied ~ whole_z + sex + age, data = d, weights = weight))[["whole_z"]]
+}
+gradient_whole <- along_whole(people)
+
+# This list minus the one with decimals: limits from 200 new samples
+lists_apart <- function(d) along_whole(d) - gradients(d)[["isei"]]
+set.seed(3)
+limits_lists <- quantile(replicate(200, lists_apart(new_sample())), c(0.025, 0.975))
+c(gradient = gradient_whole, difference = lists_apart(people), limits_lists)
 
 ## ---- education ----
 # Average status score of each level of education, in standard deviations

@@ -14,6 +14,11 @@
 - **A photograph of runners.** Whoever takes a picture at the finish sees only those who did not give up. They look fitter than all who started.
 - **Rows and columns.** The key is a table. The job tells the row, the position the column. A missing question means that everybody is read in the same column.
 
+Numbers of the explainer, for questions on them:
+
+- **15 and 3.6 points:** of 100 managers and professionals, 10 are in poor health, and 8 of them still work. Of 100 workers, 25 are in poor health, and 10 of them still work. Everybody in good health works. So 8 of 98 (8.2 per cent) and 10 of 85 (11.8 per cent) are in poor health among people at work.
+- **99, 88 and 80 per cent:** people who keep their class without the size of the firm, without the question on supervision, and with the occupation alone {C10}.
+
 ## Toy example
 
 The state holds the shares in poor health (`illA` managers, `illB` self-employed, `illC` workers), the shares of them who have left work (`leftA` for the first two groups, `leftC`), the share of people in good health who have left (`healthy`), `count` (1 everybody by the last job, 0 people at work) and `code` (1 = the job alone, so the self-employed count as workers).
@@ -44,10 +49,11 @@ The Finnish numbers (25 and 60 per cent) come from an abstract. More is not know
 
 - **Classes at work:** 18, 15, 6, 6, 11, 2, 13, 16 and 13 per cent in classes 1 to 9. Dissatisfied with health: 12.4, 12.9, 15.2, 14.1, 19.6, 21.1, 15.8, 11.6 and 16.1 per cent. Class 6 has 165 people only. Class 8 is 86 per cent men, and men are dissatisfied less often (13 against 16 per cent among people at work).
 - **Without work:** among all ages, the gap between workers and managers is 1.9 points at work and 6.6 among everybody. At the same age and sex, it is 2.8 and 5.7. The limits are about 0.8 to 4.9 and 3.8 to 7.5, for the difference of 2.9 points about 1.8 to 4.3. They change a little with the seed. People without work are 51.5 years old on average, the others 42.2.
+- **Other numbers in the overview:** there, the gap by occupation is 14 points at ages 30 to 64. It compares elementary jobs with an upper group. Here, 18 per cent of the workers of that age have an elementary job, and the others are dissatisfied less often, so the gap between workers and managers is 7 points.
 - **Overlapping intervals:** both gaps come from the same people, so their errors go together. The interval of the difference is the one that counts.
 - **two-digits:** the blanks are `key_long` and `class == class_2`. The armed forces have codes below 100 (11, 21, 31) and no group with two digits in the key, so they are left out.
 - **three-classes:** the shares are 12.6, 17.3 and 14.3 per cent (managers, intermediate, workers), the gap 1.65 with limits of about −0.4 and 3.7. If `fcase()` complains, a comma between condition and name is missing.
-- **men-women:** 4.05 and 1.76, limits about −0.4 and 4.9. A common mistake takes separate samples for men and for women. Couples live in one household, so both should come from the same draw.
+- **men-women:** 4.05 and 1.76. The limits of the difference are −0.2 and 4.5 with the 200 samples of the solution, and −0.5 and 4.9 with 1,500 samples. A common mistake takes separate samples for men and for women. Couples live in one household, so both should come from the same draw.
 - **An error with `allow.cartesian`:** households that are drawn twice need this setting.
 - **Own data:** codes that the key does not know are printed first. Many of them point to ISCO-88 or to a national version. Four digits become three with `job %/% 10`.
 

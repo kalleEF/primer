@@ -298,6 +298,14 @@ function drag(event, follow) {
 /* A value inside the range of a field, on one of its steps */
 const within = (value, { min, max, step = 1 }) => Number((Math.round(Math.min(max, Math.max(min, value)) / step) * step).toFixed(6));
 
+/* The settings that differ from the start, in words, for the note after a solved challenge. `words` holds a
+   function for each key of the state, such as { r: (value) => `a correlation of ${fixed(2)(value)}` }. */
+function changes(state, words) {
+  const changed = Object.keys(words).filter((key) => Math.abs(state[key] - toyModel.defaults[key]) > 1e-9);
+  const named = changed.map((key) => words[key](state[key], state));
+  return named.length > 1 ? `${named.slice(0, -1).join(", ")} and ${named.at(-1)}` : (named[0] ?? "the start values");
+}
+
 /* Fields for entries of the state in the element `id`. Each has a `key` and a `label`. A number has `min`, `max`,
    and if needed `step`, `unit` and `slider: true`. A choice has `options: [[value, name], ...]`. `both: true`
    changes the comparison as well: for everything that decides how something is counted or shown. `set` receives
@@ -433,7 +441,16 @@ const CHALLENGES = [
   },
 ];
 
-const inWords = (state) => `${state.count > 0.5 ? "everybody counted" : "only people at work counted"}${state.code > 0.5 ? " by the job alone" : ""}, ${fixed(0)(state.illA)}, ${fixed(0)(state.illB)} and ${fixed(0)(state.illC)} per cent in poor health, and ${fixed(0)(state.leftA)} and ${fixed(0)(state.leftC)} per cent of them without work`;
+const inWords = (state) => changes(state, {
+  count: () => "only people at work counted",
+  code: () => "only the job known",
+  illA: (value) => `${fixed(0)(value)}% of the managers in poor health`,
+  illB: (value) => `${fixed(0)(value)}% of the self-employed in poor health`,
+  illC: (value) => `${fixed(0)(value)}% of the workers in poor health`,
+  leftA: (value) => `${fixed(0)(value)}% without work among managers and self-employed people in poor health`,
+  leftC: (value) => `${fixed(0)(value)}% without work among workers in poor health`,
+  healthy: (value) => `${fixed(0)(value)}% without work among people in good health`,
+});
 
 const ROWS = [
   ["rateA", "Managers", "Poor health in their class", fixed(1, "%")],

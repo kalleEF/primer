@@ -37,7 +37,8 @@ fit <- function(x, rows = rep(TRUE, nrow(people))) {
 }
 
 # ---- 3. The tasks -------------------------------------------------------------------------------
-whole <- fit(columns(whole_z))$slope
+whole <- fit(columns(whole_z))
+first <- fit(columns(isei_z))
 
 # Three columns for four levels of education
 levels <- sapply(c("vocational", "secondary", "tertiary"), function(l) people$education == l)
@@ -46,6 +47,8 @@ education <- with_levels$slope
 
 # Error of a slope: the pulls added up within households, because their people are drawn together
 error_of <- function(pull, household) sqrt(sum(tapply(pull, household, sum)^2))
+limits_lists <- whole$slope - first$slope +
+  c(-1.96, 1.96) * error_of(whole$pull - first$pull, people$household)
 limits_education <- education + c(-1.96, 1.96) * error_of(with_levels$pull, people$household)
 
 # Distance between two levels of education
@@ -63,15 +66,17 @@ limits <- a$slope - b$slope + c(-1.96, 1.96) * error
 
 # All values in one table, with the names of the tasks and of their checks
 results <- data.table(
-  task = c("second-list", rep("education", 4), rep("no-farmers", 4)),
+  task = c(rep("second-list", 3), rep("education", 4), rep("no-farmers", 4)),
 
   # Names of the checks, as in tasks.json
-  check = c("Gradient with the other list", "Distance between primary and tertiary education",
+  check = c("Gradient with the other list", "Lower limit, this list minus the other",
+    "Upper limit, this list minus the other", "Distance between primary and tertiary education",
     "Gradient among people with the same education", "Lower limit of this gradient",
     "Upper limit of this gradient", "Gradient along the status score",
     "Gradient along prestige", "Lower limit of the difference", "Upper limit of the difference"),
 
   # Values from the steps above
-  value = c(whole, distance, education, limits_education, a$slope, b$slope, limits)
+  value = c(whole$slope, limits_lists, distance, education, limits_education, a$slope, b$slope,
+    limits)
 )
 results

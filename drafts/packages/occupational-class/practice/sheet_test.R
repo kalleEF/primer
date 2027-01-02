@@ -5,7 +5,7 @@ library(data.table)
 
 # The people and the key of the practice under the names that the lines expect
 dt <- fread("data/jobs.csv")[, .(job, leads, sex, age, weight, outcome = dissatisfied,
-  kind = fifelse(kind == "own business", "own", kind))]
+  kind = fifelse(kind == "own business", "own", kind), cluster = household)]
 key <- fread("data/key.csv")
 
 ## ---- after ----

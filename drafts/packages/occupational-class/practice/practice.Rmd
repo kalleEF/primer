@@ -16,6 +16,18 @@ Skip this section if you can derive a class from a job code and a position.
 3. [Give people without work the class of their last job.]{.C15}
 4. Compare each class with one that you name, [at the same age and sex](primer:age-standardisation).
 
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby`, `:=`, `fcase()`, `melt()`, `%in%` and a join with `on` do.
+:::
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `.N` counts rows.
+- `:=` adds or changes a column. `fcase()` checks conditions one after the other and gives the value behind the first one that is true. `fifelse()` chooses between two values.
+- `class %in% 7:9` is true for the classes 7, 8 and 9.
+- `melt()` turns columns into rows. A key with one column for each position becomes a table with one row for each code and position.
+- `jobs[key_long, class := i.class, on = c("job", "position")]` looks up each pair of code and position in the table `key_long` and writes its class into `jobs`. The `i.` says that the class comes from there.
+
 ## The data {#data}
 
 [The Social Diagnosis asked people in Poland about their life and work, for the last time in 2015.]{.C31} The file `jobs.csv` holds 13,489 people aged 25 to 64. Another 592 had no known job, and 346 did not answer a question that is needed here. All of them were left out.
@@ -24,7 +36,9 @@ Skip this section if you can derive a class from a job code and a position.
 - `kind`: employee, own business (also for family members who help there), or none for people without work.
 - `leads`: how many people somebody leads at work. For an own business, this is the number of employees. Empty for people without work.
 - `dissatisfied`: 1 for people who chose one of the three less satisfied of six answers on their health, 0 for others.
-- `household`, `sex`, `age`, and `weight`, which makes the sample resemble the population.
+- `household`, `sex`, `age`, and `weight`, which makes the people who were interviewed resemble the population.
+
+In these households, 29 per cent of the men and 18 per cent of the women aged 25 to 64 were not interviewed. The overview on [measures of social position](primer:measures-of-social-position) works with the same survey. It compares elementary jobs with an upper group at ages 30 to 64, so its numbers by occupation differ from ours.
 
 The file `key.csv` is the key of ESeC: one row for each code and one column for each position.
 
@@ -41,17 +55,6 @@ jobs
 # The key for carpenters, bricklayers and others who build houses
 key[job == 711]
 ```
-
-## Reading the code {#grammar}
-
-::: skip
-Skip this section if you can say what `keyby`, `:=`, `fcase()`, `melt()` and a join with `on` do.
-:::
-
-- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `.N` counts rows.
-- `:=` adds or changes a column. `fcase()` checks conditions one after the other and gives the value behind the first one that is true.
-- `melt()` turns columns into rows. Afterwards, the key has one row for each code and position.
-- `jobs[key_long, class := i.class, on = c("job", "position")]` looks up each pair of code and position in the table `key_long` and writes its class into `jobs`.
 
 ## From job to class {#class}
 
@@ -115,12 +118,15 @@ by_class <- at_work[, .(people = .N, men = 100 * weighted.mean(sex == "male", we
   dissatisfied = 100 * weighted.mean(dissatisfied, weight)), keyby = class]
 by_class
 
+# The same for women and men
+at_work[, .(dissatisfied = 100 * weighted.mean(dissatisfied, weight)), keyby = sex]
+
 # Bars without a line through them, because the classes have no order
 barplot(by_class$dissatisfied, names.arg = by_class$class, ylim = c(0, 25),
   xlab = "Class", ylab = "Dissatisfied with health, per cent", col = "#8898e0")
 ```
 
-Look at skilled workers (class 8). With 11.6 per cent, they seem to be as satisfied with their health as managers and professionals (class 1, 12.4 per cent). Is hard manual work so easy on health? One point is their sex: 86 per cent of class 8 are men, and men are dissatisfied less often. So we have to compare people of the same sex and age. A second point follows now. Class 6 stands out with 21 per cent, but it holds 165 people only, so chance can play a large role.
+Look at skilled workers (class 8). With 11.6 per cent, they seem to be as satisfied with their health as managers and professionals (class 1, 12.4 per cent). Is hard manual work so easy on health? One point is their sex: 86 per cent of class 8 are men, and men are dissatisfied less often than women (13 against 16 per cent). So we have to compare people of the same sex and age. A second point follows now. Class 6 stands out with 21 per cent, but it holds 165 people only, so chance can play a large role.
 
 ## People without work {#without}
 
@@ -207,10 +213,10 @@ households <- unique(jobs$household)
 setkey(jobs, household)
 new_sample <- function() jobs[.(sample(households, replace = TRUE)), allow.cartesian = TRUE]
 
-# Limits of the middle 95 per cent for each row. A paper needs 1,000 samples.
+# The estimates, and the limits of the middle 95 per cent. A paper needs 1,000 samples.
 set.seed(1)
 draws <- replicate(200, gaps(new_sample()))
-t(apply(draws, 1, quantile, probs = c(0.025, 0.975)))
+cbind(estimate = gaps(jobs), t(apply(draws, 1, quantile, probs = c(0.025, 0.975))))
 ```
 
 The gap among people at work has an interval from about 1 to 5 points, the one among everybody from 4 to 8. The two intervals overlap. But both gaps come from the same people, so their difference is known better: 2.9 points, between about 2 and 4 and clearly above zero. The file does not tell how the households were drawn, so the intervals treat them as a simple random sample.

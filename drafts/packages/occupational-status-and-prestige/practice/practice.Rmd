@@ -16,6 +16,19 @@ Skip this section if you can attach a scale to job codes and calculate a gradien
 3. Put the standardised score into a regression of the outcome, together with sex and age. Its coefficient is the gradient [at the same age and sex](primer:age-standardisation).
 4. Do the same with the second scale, and calculate the interval of the difference between both gradients.
 
+## Reading the code {#grammar}
+
+::: skip
+Skip this section if you can say what `keyby`, `:=`, `melt()`, `cumsum()` and a join with `on` do.
+:::
+
+- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `.N` counts rows.
+- `:=` adds or changes a column. With several columns at once, it is written `` `:=`(a = ..., b = ...) ``.
+- `people[scales, isei := i.isei, on = "job"]` looks up each job in the table `scales` and writes its score into `people`. The `i.` stands for the table inside the brackets.
+- `job %in% 611:613` is true for the codes 611, 612 and 613.
+- `melt()` turns columns into rows. Two columns with scores become one column with scores and one with the name of the scale.
+- `cumsum()` adds up from the first row to the present one: 1, 2, 3 becomes 1, 3, 6.
+
 ## The data {#data}
 
 [The Social Diagnosis asked people in Poland about their life and work, for the last time in 2015.]{.C24} The file `people.csv` holds 13,762 people aged 25 to 64. Another 592 had no known job, and 73 did not answer a question that is needed here. All of them were left out.
@@ -24,7 +37,9 @@ Skip this section if you can attach a scale to job codes and calculate a gradien
 - `dissatisfied`: 1 for people who chose one of the three less satisfied of six answers on their health, 0 for others.
 - `education`: primary, vocational, secondary or tertiary.
 - `household`, `sex`, `age`, and `works`: 1 for people who have work now.
-- `weight`: makes the sample resemble the population.
+- `weight`: makes the people who were interviewed resemble the population.
+
+In these households, 29 per cent of the men and 18 per cent of the women of this age were not interviewed. The practice on [occupational class](primer:occupational-class) looks at nearly the same people.
 
 The file `scales.csv` is the list of scores: one row for each job code, with its name and three scores.
 
@@ -45,17 +60,6 @@ people
 # Office clerks, farmers with crops and animals, and cleaners
 scales[job %in% c(411, 613, 911)]
 ```
-
-## Reading the code {#grammar}
-
-::: skip
-Skip this section if you can say what `keyby`, `:=`, `melt()` and a join with `on` do.
-:::
-
-- `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `.N` counts rows.
-- `:=` adds or changes a column. With several columns at once, it is written `` `:=`(a = ..., b = ...) ``.
-- `people[scales, isei := i.isei, on = "job"]` looks up each job in the table `scales` and writes its score into `people`. The `i.` stands for the table inside the brackets.
-- `melt()` turns columns into rows. Two columns with scores become one column with scores and one with the name of the scale.
 
 ## A score for each job {#score}
 
@@ -162,7 +166,6 @@ gradients <- function(d) {
   b <- slope(dissatisfied ~ siops_z + sex + age)
   c(isei = a, siops = b, difference = a - b)
 }
-gradients(people)
 
 # 200 new samples: draw households with repetition, and take all their people. A household that is
 # drawn twice comes in twice, which data.table only does with allow.cartesian = TRUE.
@@ -170,10 +173,10 @@ households <- unique(people$household)
 setkey(people, household)
 new_sample <- function() people[.(sample(households, replace = TRUE)), allow.cartesian = TRUE]
 
-# Limits of the middle 95 per cent for each row. A paper needs 1,000 samples.
+# The estimates, and the limits of the middle 95 per cent. A paper needs 1,000 samples.
 set.seed(1)
 draws <- replicate(200, gradients(new_sample()))
-t(apply(draws, 1, quantile, probs = c(0.025, 0.975)))
+cbind(estimate = gradients(people), t(apply(draws, 1, quantile, probs = c(0.025, 0.975))))
 ```
 
 Both gradients have an interval from about −3.0 to −1.4 points. Their difference is close to zero and lies between about −0.5 and 0.5. So the data show no difference between the two scales, and one of more than half a point would hardly fit them. The file does not tell how the households were drawn, so the intervals treat them as a simple random sample.
@@ -204,7 +207,7 @@ Farmers who sell their products (the first two rows) stand 1.2 to 1.3 standard d
 
 ## Tasks {#tasks}
 
-Suppose that another team has used the list with whole numbers. Does this change the gradient? Look up `isei_whole`, standardise it, and calculate the gradient in percentage points per standard deviation.
+Suppose that another team has used the list with whole numbers. Does this change the gradient? Look up `isei_whole`, standardise it, and calculate the gradient in percentage points per standard deviation. The last lines show how sure the difference between the two lists is.
 
 ```{r second-list, exercise=TRUE, eval=FALSE}
 # Look up the other list and standardise it
@@ -212,9 +215,16 @@ people[scales, isei_whole := ____, on = "job"]
 people[, whole_z := ____]
 
 # Percentage points of dissatisfaction per standard deviation, with sex and age in the model
-model_whole <- lm(____, data = people, weights = weight)
-gradient_whole <- 100 * coef(model_whole)[["whole_z"]]
-gradient_whole
+along_whole <- function(d) {
+  100 * coef(lm(____, data = d, weights = weight))[["whole_z"]]
+}
+gradient_whole <- along_whole(people)
+
+# This list minus the one with decimals: limits from 200 new samples
+lists_apart <- function(d) along_whole(d) - gradients(d)[["isei"]]
+set.seed(3)
+limits_lists <- quantile(replicate(200, lists_apart(new_sample())), c(0.025, 0.975))
+c(gradient = gradient_whole, difference = lists_apart(people), limits_lists)
 ```
 
 A colleague suggests to add people's own education to the model with `isei_z`. First look how far apart the levels of education stand on the status score. Then calculate the gradient that is left, and its interval.
