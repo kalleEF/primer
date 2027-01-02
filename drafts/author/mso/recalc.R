@@ -21,3 +21,14 @@ show("Q11 way of the degree", 0.85 - 0.35, 0.5); show("Q11 income", 20 / 0.9, 22
 # Toy: stretch with a normal distribution, 5 per cent against fifths
 z <- function(p) dnorm(qnorm(p)) / p; show("stretch", z(0.05) / z(0.20), 1.474); show("9 points stretched", 9 * z(0.05) / z(0.20), 13.26, 0.01); show("even fall", 9 / 0.80 * 0.95, 10.69, 0.01)
 w2 <- 0.7; r <- 0.6; rho <- r * w2; b <- solve(matrix(c(1, rho, rho, 1), 2), c(r * 10, w2 * 10)); show("errors: education", b[1], 3.715); show("errors: income", b[2], 5.44)
+# Gaps of the remedy, and the calculations in the practice text
+show("18 over 0.90", 18 / 0.9, 20); show("13.3 over 0.667", (40 / 3) / (2 / 3), 20); show("income, usual gap over the way", 18.4 / 0.80, 23.0, 0.05); show("education, usual gap over the way", 19.9 / 0.81, 24.6, 0.05)
+show("way of education", 100 * (0.8555 - 0.0447), 81.1, 0.05)
+# Q12: three reasons tested with two million people: education and income count equally (10 and 10 points), correlation 0.5
+set.seed(1); n <- 2e6; a <- rnorm(n); b <- 0.5 * a + sqrt(0.75) * rnorm(n); rk <- function(x) (rank(x) - 0.5) / length(x)
+y <- -0.10 * rk(a) - 0.10 * rk(b) + rnorm(n, 0, 0.3)
+two <- function(keep, e, i) { m <- lm.fit(cbind(1, rk(e[keep]), rk(i[keep])), y[keep]); round(-100 * m$coefficients[2:3], 1) }
+nine <- as.numeric(cut(a, quantile(a, (0:9) / 9), include.lowest = TRUE)); three <- as.numeric(cut(b, quantile(b, (0:3) / 3), include.lowest = TRUE)); all <- rep(TRUE, n)
+cat("Q12, education and income in one model. All people, exact:", two(all, a, b), "| nine levels, three brackets:", two(all, nine, three), "| without the lowest 30% of education:", two(a > quantile(a, .3), nine, b), "| without the lowest 30% of income:", two(b > quantile(b, .3), nine, b), "\n")
+most <- as.numeric(cut(b, quantile(b, c(0, 0.08, 0.92, 1)), include.lowest = TRUE)); guess <- 0.6 * b + 0.8 * rnorm(n)
+cat("Q12, brackets with 8, 84 and 8 per cent of the people:", two(all, nine, most), "| three brackets from a guessed income (correlation 0.6):", two(all, nine, as.numeric(cut(guess, quantile(guess, (0:3) / 3), include.lowest = TRUE))), "\n")

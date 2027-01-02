@@ -4,7 +4,7 @@ Which measure of social position fits my question, and how do I compare gaps by 
 
 ## You need
 
-A reason. Knowledge: education. Money: income of the household. Relations at work: class. The place: area deprivation. Illness can change job and income, and hardly the certificate. Then rows of people with two measures in order.
+A reason, because it leads to the measure: education for knowledge, income of the household for money, class for the relations at work, area deprivation for the place. Illness can change job and income. Data: one row per person, with two measures whose values run from low to high.
 
 ## You get
 
@@ -12,7 +12,7 @@ A choice with a reason, the share of people without a value, one gap from bottom
 
 ## Another method
 
-One measure alone: [slope index of inequality](primer:slope-and-relative-index-of-inequality). No data on persons: [area deprivation](primer:area-deprivation).
+One measure alone: [slope index of inequality](primer:slope-and-relative-index-of-inequality). No data on persons: [area deprivation](primer:area-deprivation), which [describes the place and tells little about a single person]{C6}. People without a job: their last job, the job of the partner, or education.
 
 ## Formula
 
@@ -23,12 +23,13 @@ $y$ is the outcome, $a$ its value at the bottom ($r = 0$), and $b$ the gap betwe
 ## In R
 
 ```r
-# dt: people with outcome, weight, age, female (1/0) and
-# measures as numbers that rise from low to high
+# dt: people with outcome, weight, age, female (1/0) and measures,
+# all as numbers, rising from low to high, NA for no answer
 library(data.table)
 m <- c("education", "income")
-stopifnot(sapply(dt[, m, with = FALSE], is.numeric))
-d <- na.omit(dt)
+used <- c("outcome", "weight", "age", "female", m)
+stopifnot(sapply(dt[, used, with = FALSE], is.numeric))
+d <- na.omit(dt[, used, with = FALSE])
 c(people = nrow(d), left_out = nrow(dt) - nrow(d))
 # Middle of each group in the ranking from 0 to 1
 middle <- function(x, w) {

@@ -114,7 +114,7 @@
       "hints": [
         "Begin with the reason: why should people in lower positions get fewer medicines here?"
       ],
-      "explanation": "The measure should lie close to the reason. If the fee is the barrier, the income of the household is the closest. Education can be shown as a second measure. If the gap appeared by education and not by income, the fee would be an unlikely reason.",
+      "explanation": "The measure should lie close to the reason. If the fee is the barrier, the income of the household is the closest. Education can be shown as a second measure. If the gap appeared by education and hardly by income, this would not fit the fee as the reason.",
       "review": "explainer#choice",
       "claims": [
         "C2"
@@ -125,7 +125,7 @@
       "set": "core",
       "type": "number",
       "goal": "G3",
-      "prompt": "Poor sleep falls evenly from 40 per cent at the very bottom of the ranking to 20 per cent at the very top. A study compares the lowest quarter of the people with the highest quarter. How many percentage points does it find?",
+      "prompt": "All people of a country stand in a row, sorted by their income. Poor sleep falls evenly from 40 per cent at the very bottom of this ranking to 20 per cent at the very top. A study compares the lowest quarter of the people with the highest quarter. How many percentage points does it find?",
       "answer": 15,
       "tolerance": 0.2,
       "decimals": 0,
@@ -208,15 +208,15 @@
         },
         {
           "id": "c",
-          "text": "Both gaps are equal, because they come from the same survey.",
+          "text": "Nothing can be said, because the groups have different sizes.",
           "correct": false,
-          "feedback": "The same people can be divided more by one measure than by another."
+          "feedback": "With an even fall, the sizes can be taken into account: divide each gap by the part of the ranking that it covers."
         },
         {
           "id": "d",
-          "text": "Nothing can be said, because the groups have other names.",
+          "text": "Income divides people more, because its groups are smaller and lie further out.",
           "correct": false,
-          "feedback": "The names do not matter here. The places of the groups in the ranking do."
+          "feedback": "Smaller outer groups make a gap look larger. This speaks against a direct comparison, and not for income."
         }
       ],
       "hints": [
@@ -316,7 +316,7 @@
       "set": "core",
       "type": "text",
       "goal": "G4",
-      "prompt": "A table shows for poor health: \"Education alone: 10 points between bottom and top. Education, adjusted for occupation and income: 3 points.\" A colleague asks which number belongs in a report on the size of health inequalities by education. Explain both numbers to her and give your advice.",
+      "prompt": "A table shows for poor health: \"Education alone: 10 points between bottom and top. Education, adjusted for occupation and income: 3 points.\" A colleague asks which number belongs in a report on the size of health inequalities by education. Explain both numbers to her, give your advice, and give a reason for it. Think of the order in which the three measures are settled in life.",
       "rubric": [
         {
           "id": "r1",
@@ -426,7 +426,7 @@
       "set": "core",
       "type": "choice",
       "goal": "G4",
-      "prompt": "In a survey, people give their education in nine levels and tick one of three broad brackets for their income. In one model, education shows a large gap in health and income hardly any. What is a possible reason, besides a stronger role of education?",
+      "prompt": "In a survey, people give their education in nine levels. For the income, they guess what the whole household gets and tick one of three broad brackets. In one model, education shows a large gap in health and income a small one. What is a possible reason, besides a stronger role of education?",
       "options": [
         {
           "id": "a",
@@ -438,7 +438,7 @@
           "id": "b",
           "text": "Nine levels always give larger gaps than three brackets, whatever is measured.",
           "correct": false,
-          "feedback": "The number of groups changes the gap between the ends. In one model on ranks, the roughness of a measure is the point."
+          "feedback": "Not always. What counts is how well the answers separate people with different incomes."
         },
         {
           "id": "c",
@@ -448,15 +448,15 @@
         },
         {
           "id": "d",
-          "text": "People with low income did not take part.",
+          "text": "People with little education did not take part.",
           "correct": false,
-          "feedback": "This could distort both gaps. It would not explain why education takes over."
+          "feedback": "Then the gap by education would lose its lower end and become smaller, and here it is large."
         }
       ],
       "hints": [
         "Take two people in the same income bracket, one with much and one with little education. Who earns more on average?"
       ],
-      "explanation": "The model compares measurements. A bracket hides differences in income, and education can tell something about them. So the points of a badly measured variable partly appear in the row of a well measured one that goes along with it.",
+      "explanation": "The model compares measurements. A bracket hides differences in income, and a guess can land in the wrong bracket. Education can tell something about the income that the answers miss. So the points of a badly measured variable partly appear in the row of a well measured one that goes along with it. Broad brackets alone move little. Wrong guesses move more.",
       "review": "explainer#together",
       "claims": [
         "C35"
@@ -550,7 +550,7 @@
       "set": "refresh",
       "type": "number",
       "goal": "G3",
-      "prompt": "The lowest education group holds 30 per cent of the people, the highest one 20 per cent. How many per cent of the ranking lie between the middles of these two groups?",
+      "prompt": "All people of a country stand in a row, sorted by education. A group stands at the middle of the places that its people take. The lowest education group holds 30 per cent of the people, the highest one 20 per cent. How many per cent of the row lie between the middles of these two groups?",
       "answer": 75,
       "tolerance": 0.5,
       "decimals": 0,

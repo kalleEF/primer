@@ -17,15 +17,15 @@
           "label": "Education in one model",
           "value": "smoking_together[[\"rank_education\"]]",
           "needs": "a vector `smoking_together` with the element rank_education",
-          "expected": 25.1008,
+          "expected": 25.1,
           "tolerance": 0.05,
           "slips": [
             {
-              "value": 33.28,
+              "value": 33.3,
               "feedback": "This is education alone. Use the model with all three ranks."
             },
             {
-              "value": 1.96,
+              "value": 1.97,
               "feedback": "This is the result for dissatisfaction. The outcome is smokes."
             }
           ]
@@ -34,7 +34,7 @@
           "label": "Income in one model",
           "value": "smoking_together[[\"rank_income\"]]",
           "needs": "a vector `smoking_together` with the element rank_income",
-          "expected": 5.1486,
+          "expected": 5.151,
           "tolerance": 0.05,
           "slips": [
             {
@@ -42,13 +42,13 @@
               "feedback": "This is income alone. Use the model with all three ranks."
             },
             {
-              "value": 18.94,
+              "value": 18.93,
               "feedback": "This is the result for dissatisfaction. The outcome is smokes."
             }
           ]
         }
       ],
-      "explanation": "Education keeps 25 of its 33 points, occupation 9 of 28 and income 5 of 19. For satisfaction with health, it was the other way round: income kept almost everything. Why? The survey cannot say. A possible reason is time: many people may begin to smoke before they earn money of their own. How satisfied people are with their health today can go along with their present income, and illness can lower it. No measure is the best one for all outcomes.",
+      "explanation": "Education keeps 25 of its 33 points, occupation 9 of 28 and income 5 of 19. The intervals go from about 19 to 31, from 4 to 15 and from 1 to 9 points. For satisfaction with health, it was the other way round: income kept almost everything. Why? The survey cannot say. A possible reason is time: many people may begin to smoke before they earn money of their own. How satisfied people are with their health today can go along with their present income, and illness can lower it. No measure is the best one for all outcomes.",
       "claims": [
         "C2"
       ]
@@ -106,7 +106,7 @@
           ]
         }
       ],
-      "explanation": "The 442 people without a job now or earlier are few, 3 per cent, and they are no random part. 32 per cent of them have only primary education, against 9 per cent of the others. 29 per cent are dissatisfied with their health, against 21. Three quarters are women. A study by occupation leaves them out, and with them many people in a low position and in worse health. So its gap may be too small. For people who care for their family, education is a good choice, because almost everybody has a value. The job of the partner is another way, and it describes the household.",
+      "explanation": "For 442 people, or 4 per cent, no occupation is recorded. Most of them have never worked, some did not state their job, and 42 are soldiers, for whom the file has no group. They are no random part. 32 per cent of them have only primary education, against 9 per cent of the others. 29 per cent are dissatisfied with their health, against 21. Two thirds are women. A study by occupation leaves them out, and with them many people in a low position and in worse health. So its gap may be too small. For people who care for their family, education is a good choice, because almost everybody has a value. The job of the partner is another way, and it describes the household.",
       "claims": [
         "C4"
       ]
@@ -146,11 +146,11 @@
           "label": "Gap by income",
           "value": "obesity_income",
           "needs": "a number `obesity_income` in percentage points",
-          "expected": 2.1249516,
+          "expected": 2.1239274,
           "tolerance": 0.03,
           "slips": [
             {
-              "value": -2.1249516,
+              "value": -2.1239274,
               "feedback": "The sign is turned round: positive means more obesity at the bottom."
             },
             {
@@ -158,7 +158,7 @@
               "feedback": "This is without age and sex."
             },
             {
-              "value": 0.021249516,
+              "value": 0.021239274,
               "feedback": "Multiply by 100 for percentage points."
             }
           ]

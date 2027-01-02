@@ -2,7 +2,7 @@
 
 Type 2 diabetes is more frequent among people in lower social positions. Batoul Safieddine and colleagues (2020) in Hannover asked two questions. Which measure shows this most clearly? And does the picture differ between people with a job, their partners at home, and pensioners?
 
-[They used the claims data of a large health insurance in Lower Saxony, the AOK, with 2.3 million insured people in 2013 to 2017.]{C17} [Employers report education, occupation and pay to the insurance every year, so all three measures are known for employed people. Spouses without a job were given the values of their partner. For pensioners, only the income was known.]{C18}
+[They used the claims data of a large health insurance in Lower Saxony, the AOK, with 2.3 million insured people in 2013 to 2017.]{C17} [Employers report education, occupation and pay to the insurance every year, so it can know all three measures of employed people, although many values are missing. Spouses without a job were given the values of their partner. For pensioners, only the income was known.]{C18}
 
 | | Lowest group | Highest group |
 | :-- | :-- | :-- |
@@ -35,7 +35,7 @@ They belong to the husbands. Women whose husband has a highly qualified job have
 :::check
 Is it fair to compare 0.72 and 0.82? Calculate how much of the ranking lies between the middle of the lowest and the middle of the highest group, once for education and once for income.
 +++
-Education: the lowest group has its middle at 21.5 per cent of the ranking, the highest one at 92 per cent. The odds ratio covers about 70 per cent of the way. Income: from 5 to 69 per cent, or 64 per cent of the way. So education has a small advantage from the sizes of its groups. Is it enough to turn the order round? With an even fall on the scale of logarithms, 0.72 over 70 per cent of the way makes about 0.63 from bottom to top, and 0.82 over 64 per cent makes about 0.73. The order stays. A slope through all groups would be the better answer, and the article does not show one.
+Education: the lowest group has its middle at 21.5 per cent of the ranking, the highest one at 92 per cent. The odds ratio covers about 70 per cent of the way. Income: from 5 to 69 per cent, or 64 per cent of the way. So education has a small advantage from the sizes of its groups. Is it enough to turn the order round? Odds ratios multiply along the way, so suppose that they fall by the same factor at each step. Then 0.72 over 70.5 per cent of the way becomes 0.72 to the power of 1 ÷ 0.705, which is 0.63 from bottom to top. And 0.82 over 64 per cent becomes 0.82 to the power of 1 ÷ 0.64, which is 0.73. The order stays. A slope through all groups would be the better answer, and the article does not show one.
 :::
 
 :::check

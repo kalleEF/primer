@@ -8,7 +8,7 @@ smoking_together <- -100 * coef(smoking_model)[ranks]
 rbind(alone = smoking_alone, together = smoking_together)
 
 ## ---- left-out ----
-# People aged 30 to 64, and a column that is TRUE without a job now or earlier
+# People aged 30 to 64, and a column that is TRUE if no occupation is recorded
 adults <- people[ages == "30-64"]
 adults[, none := is.na(occupation)]
 
