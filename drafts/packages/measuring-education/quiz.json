@@ -51,15 +51,15 @@
       "options": [
         {
           "id": "a",
-          "text": "People have moved up from low to middle and from middle to high.",
+          "text": "People have moved up from low to medium and from medium to high.",
           "correct": true,
-          "feedback": "Yes. The low group loses its healthier members, and the high group gains people from the middle."
+          "feedback": "Yes. The low group loses its healthier members, and the high group gains people from the medium group."
         },
         {
           "id": "b",
-          "text": "People have moved down from high to middle and from middle to low.",
+          "text": "People have moved down from high to medium and from medium to low.",
           "correct": false,
-          "feedback": "Then both groups would look healthier: the low one gains people from the middle, and the high one loses its least healthy members."
+          "feedback": "Then both groups would look healthier: the low one gains people from the medium group, and the high one loses its least healthy members."
         },
         {
           "id": "c",
@@ -77,10 +77,10 @@
       "hints": [
         "Who leaves the low group, and who enters the high one?"
       ],
-      "explanation": "Those who leave the low group upwards are its healthier members, so the average of the rest becomes worse. In the high group, they are less healthy than the old members, so its average becomes worse as well. The middle group changes at both ends.",
-      "review": "explainer#cohort",
+      "explanation": "Those who leave the low group upwards are its healthier members, so the average of the rest becomes worse. In the high group, they are less healthy than the old members, so its average becomes worse as well. The medium group changes at both ends.",
+      "review": "explainer#question",
       "claims": [
-        "C26"
+        "C27"
       ]
     },
     {
@@ -88,14 +88,14 @@
       "set": "core",
       "type": "number",
       "goal": "G3",
-      "prompt": "In a birth cohort, 12 per cent have low, 46 per cent middle and 42 per cent high education. Which place between 0 and 1 does the middle group get? Give two decimals.",
+      "prompt": "All people of a birth cohort are ranked from the lowest (0) to the highest education (1), and each group gets the middle of its range. 12 per cent have low, 46 per cent medium and 42 per cent high education. Which rank does the medium group get? Give two decimals.",
       "answer": 0.35,
       "tolerance": 0.006,
       "decimals": 2,
       "slips": [
         {
           "value": 0.58,
-          "feedback": "This is the end of its range. The place is the middle between start and end."
+          "feedback": "This is the end of its range. The rank is the middle between start and end."
         },
         {
           "value": 0.23,
@@ -103,20 +103,20 @@
         },
         {
           "value": 0.46,
-          "feedback": "This is the share of the group. Its place is the middle of the range from 0.12 to 0.58."
+          "feedback": "This is the share of the group. Its rank is the middle of the range from 0.12 to 0.58."
         },
         {
           "value": 0.5,
-          "feedback": "This would be the middle of the whole row. The range of the group begins at 0.12."
+          "feedback": "This would be the middle of the whole cohort. The range of the group begins at 0.12."
         }
       ],
       "hints": [
         "Where does the range of this group begin, and where does it end?"
       ],
-      "explanation": "The low group covers 0 to 0.12, and the middle one 0.12 to 0.58. The middle of this range is (0.12 + 0.58) ÷ 2 = 0.35.",
+      "explanation": "The low group covers 0 to 0.12, and the medium one 0.12 to 0.58. The middle of this range is (0.12 + 0.58) ÷ 2 = 0.35.",
       "review": "explainer#cohort",
       "claims": [
-        "C26"
+        "C30"
       ]
     },
     {
@@ -124,7 +124,7 @@
       "set": "core",
       "type": "number",
       "goal": "G3",
-      "prompt": "In a birth cohort, 20 per cent have low and 40 per cent high education. Of these two groups, 45 and 31 per cent sleep badly. How large is the difference from the bottom to the top of the row, estimated from both groups? Give percentage points with one decimal.",
+      "prompt": "In a birth cohort, 20 per cent have low and 40 per cent high education. Of these two groups, 45 and 31 per cent sleep badly, and bad sleep falls evenly from the lowest rank (0) to the highest (1). How large is the difference from the bottom to the top? Give percentage points with one decimal.",
       "answer": 20,
       "tolerance": 0.1,
       "decimals": 1,
@@ -132,11 +132,11 @@
       "slips": [
         {
           "value": 14,
-          "feedback": "This is the gap between the two groups. Their middles are only 0.7 of the row apart."
+          "feedback": "This is the gap between the two groups. Their ranks are only 0.7 apart."
         },
         {
           "value": 9.8,
-          "feedback": "You multiplied by 0.7. The way between the groups is shorter than the whole row, so the whole difference is larger."
+          "feedback": "You multiplied by 0.7. The way between the groups is shorter than the whole way from 0 to 1, so the whole difference is larger."
         },
         {
           "value": 35,
@@ -148,13 +148,13 @@
         }
       ],
       "hints": [
-        "What are the places of both groups?",
-        "The places are 0.10 and 0.80. Which part of the whole row lies between them?"
+        "Each group stands at the middle of its range. Which ranks are these?",
+        "The ranks are 0.10 and 0.80. Which part of the way from 0 to 1 lies between them?"
       ],
-      "explanation": "The places are 0.10 and 0.80, so 0.70 of the row lies between them. Over this way, bad sleep falls by 14 points. For the whole row, this makes 14 ÷ 0.70 = 20 points.",
+      "explanation": "The ranks are 0.10 and 0.80, so 0.70 of the way lies between them. There, bad sleep falls by 14 points. For the whole way, this makes 14 ÷ 0.70 = 20 points.",
       "review": "explainer#cohort",
       "claims": [
-        "C26"
+        "C30"
       ]
     },
     {
@@ -274,40 +274,40 @@
       "set": "core",
       "type": "choice",
       "goal": "G2",
-      "prompt": "In two countries, health is spread in the same way along the row from the lowest to the highest place. In country A, 10 per cent have low and 10 per cent high education. In country B, it is 40 and 40 per cent. Where is the gap between low and high education larger?",
+      "prompt": "In two countries, health falls in the same way from the highest to the lowest education rank. In country A, 10 per cent have low and 10 per cent high education. In country B, it is 40 and 40 per cent. Where is the gap in health between low and high education larger?",
       "options": [
         {
           "id": "a",
-          "text": "In A",
+          "text": "In A, because its two outer groups lie further apart",
           "correct": true,
-          "feedback": "Yes. Its two groups stand at the outer ends of the row, so they lie further apart."
+          "feedback": "Yes. Their middles are 0.05 and 0.95. In B, they are 0.20 and 0.80."
         },
         {
           "id": "b",
           "text": "In B, because more people are in the outer groups",
           "correct": false,
-          "feedback": "Large groups reach far into the middle of the row. This brings their averages closer together."
+          "feedback": "Large groups reach far towards the middle. This brings their averages closer together."
         },
         {
           "id": "c",
-          "text": "Nowhere, because health is spread in the same way",
+          "text": "Nowhere, because health falls in the same way in both",
           "correct": false,
           "feedback": "The people are alike, but the groups are cut in different places."
         },
         {
           "id": "d",
-          "text": "In the country with the larger population",
+          "text": "This depends on which of the countries has more people",
           "correct": false,
           "feedback": "The number of people does not enter the averages."
         }
       ],
       "hints": [
-        "At which places of the row do both groups stand in each country?"
+        "At which ranks do both groups stand in each country?"
       ],
-      "explanation": "In A, the middles of the groups are 0.05 and 0.95, so 0.90 of the row lies between them. In B, they are 0.20 and 0.80, and the way is 0.60. The gap in A is one and a half times as large, although the people of both countries fare alike. The difference from the bottom to the top is the same.",
+      "explanation": "In A, 0.90 of the way from bottom to top lies between the two groups, in B only 0.60. If health falls evenly, the gap in A is one and a half times as large, although the people of both countries fare alike. The difference from the bottom to the top is the same.",
       "review": "explainer#cohort",
       "claims": [
-        "C26"
+        "C30"
       ]
     },
     {
@@ -315,7 +315,7 @@
       "set": "core",
       "type": "choice",
       "goal": "G3",
-      "prompt": "Why is a certificate ranked within the birth cohort, and not among all adults of a survey?",
+      "prompt": "Why do studies rank a certificate within the birth cohort, and not among all adults of a survey?",
       "options": [
         {
           "id": "a",
@@ -325,30 +325,31 @@
         },
         {
           "id": "b",
-          "text": "The levels of two cohorts have different names.",
+          "text": "The survey has too few young people for a ranking of all ages.",
           "correct": false,
-          "feedback": "Names can be translated into common levels. The problem would remain."
+          "feedback": "Splitting the survey into cohorts makes the groups smaller. The reason lies in the generations."
         },
         {
           "id": "c",
-          "text": "Rankings need groups of equal size.",
+          "text": "After it, age has no connection with health any more.",
           "correct": false,
-          "feedback": "The place of a level is the middle of its range, whatever its size is."
+          "feedback": "Older people are still ill more often. The ranking compares each person with others of the same age."
         },
         {
           "id": "d",
-          "text": "Younger people answer more honestly about their certificates.",
+          "text": "Certificates from different years have different names.",
           "correct": false,
-          "feedback": "Nothing points to this, and a ranking would not repair it."
+          "feedback": "Names can be translated into common levels. The problem would remain."
         }
       ],
       "hints": [
         "What differs between a 30-year-old and a 75-year-old besides their health?"
       ],
-      "explanation": "In the EU, 28 per cent of the people aged 55 to 74 and 17 per cent of those aged 25 to 54 had low education in 2025. A person with this level stands at another place in each generation. The rank within the cohort says where people stood among those with whom they went to school and looked for work.",
+      "explanation": "In the EU, 28 per cent of the people aged 55 to 74 and 17 per cent of those aged 25 to 54 had low education in 2025. The same level stands at another place in each generation. The rank within the cohort says where people stood among those with whom they went to school and looked for work.",
       "review": "explainer#cohort",
       "claims": [
-        "C7"
+        "C7",
+        "C34"
       ]
     },
     {
@@ -374,7 +375,7 @@
           "id": "c",
           "text": "Nothing, because the two numbers contradict each other.",
           "correct": false,
-          "feedback": "They answer two questions and point in the same direction. The second one covers the whole row and is therefore larger."
+          "feedback": "They answer two questions and point in the same direction. The second one covers the whole way from 0 to 1 and is therefore larger."
         },
         {
           "id": "d",
@@ -390,7 +391,7 @@
       "review": "explainer#limits",
       "claims": [
         "C25",
-        "C26"
+        "C31"
       ]
     },
     {
@@ -440,7 +441,7 @@
       "set": "refresh",
       "type": "number",
       "goal": "G2",
-      "prompt": "Along the row of a cohort, back pain falls in a straight line from 36 per cent at the bottom to 12 per cent at the top. The low group covers the lowest 30 per cent. How frequent is back pain in it? Give one decimal, in per cent.",
+      "prompt": "In a birth cohort, back pain falls in a straight line from 36 per cent at the lowest education rank (0) to 12 per cent at the highest (1). The low group covers the lowest 30 per cent. How frequent is back pain in it? Give one decimal, in per cent.",
       "answer": 32.4,
       "tolerance": 0.06,
       "decimals": 1,
@@ -448,24 +449,24 @@
       "slips": [
         {
           "value": 36,
-          "feedback": "This is the value at the very bottom. The group reaches up to the place 0.30."
+          "feedback": "This is the value at the very bottom. The group reaches up to 0.30."
         },
         {
           "value": 28.8,
-          "feedback": "This is the value at the border of the group. Its average lies in the middle, at the place 0.15."
+          "feedback": "This is the value at the border of the group. Its average lies in the middle, at 0.15."
         },
         {
           "value": 24,
-          "feedback": "This is the average of the whole row."
+          "feedback": "This is the average of the whole cohort."
         }
       ],
       "hints": [
-        "At which place does the middle of the low group stand?"
+        "At which rank does the low group stand?"
       ],
-      "explanation": "The line falls by 24 points over the whole row. At the place 0.15, it stands at 36 − 0.15 × 24 = 32.4 per cent. If the group shrinks to 10 per cent, its average becomes 36 − 0.05 × 24 = 34.8 per cent, although nobody's back has changed.",
+      "explanation": "The line falls by 24 points over the whole way. At the rank 0.15, it stands at 36 − 0.15 × 24 = 32.4 per cent. If the group shrinks to 10 per cent, its average becomes 36 − 0.05 × 24 = 34.8 per cent, although nobody's back has changed.",
       "review": "explainer#cohort",
       "claims": [
-        "C26"
+        "C30"
       ]
     },
     {
@@ -473,31 +474,31 @@
       "set": "refresh",
       "type": "number",
       "goal": "G3",
-      "prompt": "In a birth cohort, 30 per cent have high education. Which place between 0 and 1 does this group get? Give two decimals.",
+      "prompt": "A birth cohort is ranked from the lowest (0) to the highest education (1). 30 per cent have high education, the highest group. Which rank does this group get? Give two decimals.",
       "answer": 0.85,
       "tolerance": 0.006,
       "decimals": 2,
       "slips": [
         {
           "value": 0.7,
-          "feedback": "This is where the range of the group begins. The place is the middle of the range."
+          "feedback": "This is where the range of the group begins. The rank is the middle of the range."
         },
         {
           "value": 0.15,
-          "feedback": "You counted from the top. The place counts from the bottom."
+          "feedback": "You counted from the top. The rank counts from the bottom."
         },
         {
           "value": 1,
-          "feedback": "This is the end of the range. The place is the middle."
+          "feedback": "This is the end of the range. The rank is the middle."
         }
       ],
       "hints": [
-        "The group covers the highest 30 per cent of the row."
+        "The group covers the highest 30 per cent of the cohort."
       ],
       "explanation": "Its range goes from 0.70 to 1, and the middle is 0.85.",
       "review": "explainer#cohort",
       "claims": [
-        "C26"
+        "C30"
       ]
     },
     {
@@ -527,9 +528,9 @@
         },
         {
           "id": "d",
-          "text": "The number of schools in both years",
+          "text": "The number of people who took part in both years",
           "correct": false,
-          "feedback": "It says nothing about the people who are compared."
+          "feedback": "It says how certain the numbers are. The sizes of the groups stay hidden."
         }
       ],
       "hints": [
@@ -538,7 +539,8 @@
       "explanation": "The sizes cost one line in a table. They tell the reader whether \"without a certificate\" means a quarter of the people or a small group at the edge.",
       "review": "explainer#limits",
       "claims": [
-        "C26"
+        "C26",
+        "C31"
       ]
     },
     {
@@ -586,28 +588,28 @@
           "id": "b",
           "text": "That the lowest places have a higher risk than the others",
           "correct": false,
-          "feedback": "This is exactly what it shows."
+          "feedback": "This is what the line over the ranks shows."
         },
         {
           "id": "c",
-          "text": "How large the difference between both ends of the row is",
+          "text": "How large the difference between the bottom and the top is",
           "correct": false,
-          "feedback": "The slope over the places gives this number."
+          "feedback": "The slope over the ranks gives this number."
         },
         {
           "id": "d",
           "text": "Where a certificate stands in its generation",
           "correct": false,
-          "feedback": "This is the place itself."
+          "feedback": "This is the rank itself."
         }
       ],
       "hints": [
-        "What happens to the places if the whole country gets better certificates?"
+        "What happens to the ranks if the whole country gets better certificates?"
       ],
-      "explanation": "Ranks are relative. A country in which all people learn more keeps its row from 0 to 1. If more school goes along with better health for all, this shows in the average of the whole population. So the average belongs beside every ranking.",
+      "explanation": "Ranks are relative. A country in which all people learn more still has ranks from 0 to 1. If more school goes along with better health for all, this shows in the average of the whole population. So the average belongs beside every ranking.",
       "review": "explainer#limits",
       "claims": [
-        "C11"
+        "C31"
       ]
     }
   ]

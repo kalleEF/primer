@@ -78,15 +78,29 @@ residual <- late$smokes - mean_w(late$smokes, late$weight) - slope * x
 misfit <- 100 * sapply(1:4, function(k) mean_w(residual[late$level == k],
   late$weight[late$level == k]))
 
+# Lower limit of the slope: each person gets a weight for how often a sample would draw them
+set.seed(6)
+numbers <- unique(late$person)
+one_slope <- function() {
+  times <- tabulate(sample(length(numbers), replace = TRUE), length(numbers))
+  w <- late$weight * times[match(late$person, numbers)]
+
+  # Slope from the weighted covariance
+  x <- late$school - mean_w(late$school, w)
+  100 * mean_w(x * late$smokes, w) / mean_w(x^2, w)
+}
+lower <- quantile(replicate(400, one_slope()), 0.025)
+
 # All values in the order of the tasks
 results <- data.table(
-  task = c(rep("women", 4), "lowest-fifth", rep("years", 3)),
+  task = c(rep("women", 4), "lowest-fifth", rep("years", 4)),
 
   # Names of the checks, as in tasks.json
   check = c("Gap between certificates, late", "Bottom to top, late",
     "Lower limit of the change", "Upper limit of the change", "Smokers in the lowest fifth",
     "Points per year of schooling", "Misfit for primary education",
-    "Misfit for secondary education"),
-  value = c(late_certificates, late_ends, limits, fifth, 100 * slope, misfit[1], misfit[3])
+    "Misfit for secondary education", "Lower limit of the slope"),
+  value = c(late_certificates, late_ends, limits, fifth, 100 * slope, misfit[1], misfit[3],
+    lower)
 )
 results

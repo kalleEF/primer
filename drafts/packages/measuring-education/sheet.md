@@ -1,67 +1,70 @@
 ## Question
 
-How do people with little and with much education differ, and has this changed between years or generations?
+How do people with little and with much education differ, and has this changed between two periods?
 
 ## You need
 
-The highest certificate from school and from training, sorted into levels, the year of birth, an outcome, and weights if there are any. Adults from the age of 25 or 30 on. For children, the education of the parents.
+The highest certificate from school and training, sorted into levels. The year of birth, an outcome, weights if there are any, and a number for each person or cluster. Adults from the age of 25 or 30 on. For children, the education of the parents.
 
 ## You get
 
-The size of each level, the gap between the lowest and the highest level, and the gap from the bottom to the top of the birth cohorts.
+For each period: the average of all, the size of the lowest level, the gap between the outer levels, and the slope index of inequality with ranks inside birth cohorts. Then the changes with intervals.
 
 ## Another method
 
-Years of schooling, [if the outcome changes evenly from year to year]{C9}. All rankings, relative gaps and intervals for complex samples: [slope and relative index of inequality](primer:slope-and-relative-index-of-inequality).
+Years of schooling, [if the outcome changes evenly from year to year]{C9}. Relative gaps and complex samples: [slope and relative index of inequality](primer:slope-and-relative-index-of-inequality).
 
 ## Formula
 
-$$\text{place}_k = \sum_{j<k} s_j + \frac{s_k}{2} \qquad \text{bottom to top} = \hat y(0) - \hat y(1)$$
+$$\text{rank}_k = \sum_{j<k} s_j + \frac{s_k}{2} \qquad \text{bottom to top} = \hat y(0) - \hat y(1)$$
 
-$s_k$ share of the level $k$ in its birth cohort, sorted from the lowest level, $\hat y$ the line of the outcome over the place.
+[$s_k$ is the share of the level $k$ in its birth cohort, sorted from the lowest level.]{C30} $\hat y$ is the line of the outcome over the rank.
 
 ## In R
 
 ```r
-# dt: people of one sex. outcome (0/1 or a number), group (level of education as
-# a factor, lowest first), cohort (years of birth), weight
+# dt: people of one sex. outcome (0/1), level (factor of education),
+# cohort (years of birth), period, weight, id (person or cluster)
 library(data.table)
-stopifnot(is.factor(dt$group), !anyNA(dt), all(dt$weight > 0))
+levels(dt$level)  # lowest first? Otherwise the ranking is wrong
 gaps <- function(d) {
-  # Place: middle of the range that a level covers in its cohort
-  p <- d[, .(w = sum(weight)), keyby = .(cohort, group)]
-  p[, place := (cumsum(w) - w / 2) / sum(w), by = cohort]
-  x <- p$place[match(paste(d$cohort, d$group), paste(p$cohort, p$group))]
-  # Average of each level, then the size of the lowest level and both gaps
-  y <- tapply(d$weight * d$outcome, d$group, sum) /
-    tapply(d$weight, d$group, sum)
-  c(share_lowest = d[, sum(weight[group == levels(group)[1]]) / sum(weight)],
-    certificates = y[[1]] - y[[length(y)]],
-    bottom_to_top = -lm.wfit(cbind(1, x), d$outcome, d$weight)$coef[[2]])
+  # Rank: middle of the range that a level covers in its cohort
+  p <- d[, .(w = sum(weight)), keyby = .(cohort, level)]
+  p[, rank := (cumsum(w) - w / 2) / sum(w), by = cohort]
+  d <- p[d, on = .(cohort, level)][, k := as.integer(level)]
+  # Numbers for each period, then second minus first period
+  g <- d[, .(average = weighted.mean(outcome, weight),
+    share_lowest = weighted.mean(k == 1, weight),
+    certificates = weighted.mean(outcome[k == 1], weight[k == 1]) -
+      weighted.mean(outcome[k == max(k)], weight[k == max(k)]),
+    # Slope index of inequality: the line at 0 minus the line at 1
+    bottom_to_top = -lm.wfit(cbind(1, rank), outcome, weight)$coef[[2]]),
+    keyby = period]
+  100 * rbind(as.matrix(g[, -1]), change = as.numeric(g[2, -1] - g[1, -1]))
 }
 gaps(dt)
-# Intervals from 500 new samples of people (with clusters: whole clusters)
-draws <- replicate(500, gaps(dt[sample(.N, replace = TRUE)]))
-apply(draws, 1, quantile, c(0.025, 0.975))
-# Two periods: gaps() and new samples in each of them, then the difference
+# Interval of the change: samples of persons (or clusters) with all their rows
+one <- function() gaps(dt[.(id = sample(unique(dt$id), replace = TRUE)),
+  on = "id", allow.cartesian = TRUE])["change", ]
+apply(replicate(1000, one()), 1, quantile, c(0.025, 0.975))
 ```
 
 ## Reading the result
 
-"Between low and high education, [outcome] differs by *certificates* points. *Share* per cent have low education. From the bottom to the top of the birth cohorts, the difference is *bottom to top* points."
+"The gap in [outcome] between the lowest and the highest level grew by *certificates* points (*from* to *to*). The share of the lowest level fell from *x* to *y* per cent. From the bottom to the top, the change was *bottom_to_top* points (*from* to *to*)."
 
 ## Typical mistakes
 
 - [Comparing certificates over time without their sizes.]{C3}
 - Ranking all ages together: older people have lower certificates and more illness.
+- Trusting the line alone. If a small group stands far off, show all levels.
 - [Reading a rank as if the people behind it had stayed the same.]{C11}
 - Asking for the school certificate only.
-- [Reporting low against high education across countries, although the groups differ in size.]{C7}
 
 ## In a paper
 
-Education was measured by the highest certificate from school and training and grouped by ISCED 2011 into [levels]. We ranked people within five-year birth cohorts and sex, and report the difference between the lowest and the highest level with the size of each level, and the difference from the bottom to the top of the ranking. Intervals come from a bootstrap (500 samples).
+Education was the highest certificate from school and training, in [levels] of ISCED 2011. We ranked people within five-year birth cohorts and sex. We report all levels with their sizes, the gap between the outer levels, and the slope index of inequality, with bootstrap intervals (1,000 samples of persons).
 
 ## References
 
-S1 S2 S3
+S1 S11 S15
