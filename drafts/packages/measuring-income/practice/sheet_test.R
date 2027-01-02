@@ -4,7 +4,7 @@
 library(data.table)
 
 # The people of the practice under the names that the lines expect
-dt <- fread("data/households.csv")[, .(household, income, adults, children,
+dt <- fread("data/households.csv")[, .(household, income, adults, children, age,
   outcome = dissatisfied, weight)]
 
 ## ---- after ----
@@ -13,21 +13,26 @@ dt <- fread("data/households.csv")[, .(household, income, adults, children,
 second <- as.data.frame(dt)
 gap_again <- function(x) {
   at <- tapply(second$weight, x, sum)
-  below <- c(0, cumsum(at)[-length(at)])
-  place <- ((below + at / 2) / sum(at))[as.character(x)]
+  place <- ((cumsum(at) - at / 2) / sum(at))[as.character(x)]
+  d <- cbind(second, low = place < 0.2, high = place >= 0.8)
+  d <- d[!is.na(d$outcome), ]
 
-  # Differences of two group means as the coefficient of a regression
-  ends <- place <= 0.2 | place > 0.8
-  low <- as.numeric(place[ends] <= 0.2)
-  coef(lm(outcome ~ low, data = second[ends, ], weights = second$weight[ends]))[["low"]]
+  # Gap in each age group as the coefficient of a regression, averaged with the weights
+  gaps <- sapply(split(d, d$ages), function(a) {
+    a <- a[a$low | a$high, ]
+    coef(lm(outcome ~ low, data = a, weights = a$weight))[[2]]
+  })
+  100 * sum(gaps * tapply(d$weight, d$ages, sum)) / sum(d$weight)
 }
+modified <- round(second$income / (0.5 + 0.5 * second$adults + 0.3 * second$children), 2)
+root <- round(second$income / sqrt(second$adults + second$children), 2)
 
 # The lines of the sheet against the second calculation
-result <- both(dt)
 results <- data.table(
-  quantity = c("gap with the modified scale", "gap with the square root"),
+  quantity = c("gap with the modified scale", "gap with the square root", "difference"),
   # From the lines of the cheat sheet
-  value = unname(result),
+  value = unname(gaps(dt)),
   # From the second calculation
-  expected = c(gap_again(second$modified), gap_again(second$root))
+  expected = c(gap_again(modified), gap_again(root), gap_again(root) - gap_again(modified))
 )
+results

@@ -9,7 +9,7 @@ d <- h[d, on = "household"]
 d[, ok := .N == stated & !anyNA(age) & !anyNA(weight) & !anyNA(sex) & any(age >= 14), by = household]
 print(d[, .(people = .N, households = uniqueN(household)), keyby = ok])
 d <- d[ok == TRUE]; d[, `:=`(adults = sum(age >= 14), children = sum(age < 14)), by = household]
-d[, dissatisfied := fcase(interviewed & age >= 16 & sat %in% 5:6, 1L, interviewed & age >= 16 & sat %in% 1:4, 0L)]
+d[, dissatisfied := fcase(interviewed & age >= 16 & sat %in% 4:6, 1L, interviewed & age >= 16 & sat %in% 1:3, 0L)]
 d[, id := .GRP, by = household]; setorder(d, id, -age)
 # income in whole zloty; the weights sum to the number of people, three decimals
 out <- d[, .(household = id, adults, children, income, age, sex, dissatisfied, weight = round(weight, 3))]

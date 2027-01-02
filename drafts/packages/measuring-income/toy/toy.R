@@ -1,6 +1,6 @@
 # Measuring income: the toy example in R
 # Run it from top to bottom. Five kinds of households with equally many people, one rule that turns
-# the money of a household into an income for each person, and the health of the five fifths.
+# the money of a household into an equivalised income, and the health of the five fifths.
 library(data.table)
 
 # ---- 1. The cases -------------------------------------------------------------------------------
@@ -10,14 +10,15 @@ library(data.table)
 # outcome: 0 for poor health, 1 for exhaustion.
 cases <- data.table(
   case = c("default", "exhaustion, child 0.3", "exhaustion, child 0.5", "poor health, child 0.5",
-    "all incomes rise", "half do not answer", "higher pension", "rich family", "per head", "total"),
-  adult = c(rep(0.5, 8), 1, 0),
-  child = c(0.3, 0.3, 0.5, 0.5, 0.3, 0.3, 0.3, 0.3, 1, 0),
-  pension = c(rep(1050, 6), 1080, rep(1050, 3)),
-  family = c(rep(2300, 7), 3990, rep(2300, 2)),
-  rise = c(0, 0, 0, 0, 20, 0, 0, 0, 0, 0),
-  stated = c(100, 100, 100, 100, 100, 50, 100, 100, 100, 100),
-  outcome = c(0, 1, 1, 0, 0, 0, 0, 0, 0, 0)
+    "all incomes rise", "half do not answer", "higher pension", "rich family",
+    "worker at the top", "per head", "total"),
+  adult = c(rep(0.5, 8), 1, 1, 0),
+  child = c(0.3, 0.3, 0.5, 0.5, 0.3, 0.3, 0.3, 0.3, 0.3, 1, 0),
+  pension = c(rep(1000, 6), 1080, rep(1000, 4)),
+  family = c(rep(2400, 7), 3990, rep(2400, 3)),
+  rise = c(0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0),
+  stated = c(100, 100, 100, 100, 100, 50, 100, 100, 100, 100, 100),
+  outcome = c(0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0)
 )
 
 # ---- 2. One row for each kind of household --------------------------------------------------------
@@ -32,12 +33,12 @@ homes <- cases[, .(
 ), by = .(case, adult, child, outcome)]
 homes[, rate := fifelse(outcome == 1, tired, poor)]
 
-# Income that counts for each person: the money divided by the needs
+# Equivalised income of each member: the money divided by the needs of the household
 homes[, needs := 1 + adult * (adults - 1) + child * children]
 homes[, each := income / needs]
 
 # ---- 3. The row of all people -------------------------------------------------------------------
-# Sort by the income for each person. Every kind covers a range of places.
+# Sort by equivalised income. Every kind of household covers a range of places.
 setorder(homes, case, each)
 homes[, to := cumsum(weight), by = case]
 homes[, from := to - weight]

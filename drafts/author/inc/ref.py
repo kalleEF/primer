@@ -1,9 +1,9 @@
 import json
 from fractions import Fraction as F
 D = "/home/claude/work/v16/draft/measuring-income/toy/reference.json"
-S = dict(adult=0.5, child=0.3, pension=1050, family=2300, rise=0, stated=100, outcome=0); T = {**S, "outcome": 1}
+S = dict(adult=0.5, child=0.3, pension=1000, family=2400, rise=0, stated=100, outcome=0); T = {**S, "outcome": 1}
 cases = [("default", S), ("exhaustion, child 0.3", T), ("exhaustion, child 0.5", {**T, "child": 0.5}), ("poor health, child 0.5", {**S, "child": 0.5}), ("all incomes rise", {**S, "rise": 20}),
-         ("half do not answer", {**S, "stated": 50}), ("higher pension", {**S, "pension": 1080}), ("rich family", {**S, "family": 3990}), ("per head", {**S, "adult": 1, "child": 1}), ("total", {**S, "adult": 0, "child": 0})]
+         ("half do not answer", {**S, "stated": 50}), ("higher pension", {**S, "pension": 1080}), ("rich family", {**S, "family": 3990}), ("worker at the top", {**S, "adult": 1}), ("per head", {**S, "adult": 1, "child": 1}), ("total", {**S, "adult": 0, "child": 0})]
 def vals(s):
     a, c = F(str(s["adult"])), F(str(s["child"])); r = 1 + F(s["rise"], 100)
     K = [("o", 1, 0, F(s["pension"]), F(s["stated"], 5), (36, 10)), ("p", 2, 0, F(2700), F(20), (28, 8)), ("w", 1, 0, F(1900), F(20), (14, 20)), ("f", 2, 2, F(s["family"]), F(20), (8, 30)), ("c", 2, 0, F(3600), F(20), (10, 24))]

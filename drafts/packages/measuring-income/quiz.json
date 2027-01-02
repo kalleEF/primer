@@ -5,7 +5,7 @@
       "set": "core",
       "type": "number",
       "goal": "G1",
-      "prompt": "A couple lives with three children aged 3, 7 and 15. The household has 4,200 euros net a month. Which income counts for each member with the modified OECD scale? Give whole euros.",
+      "prompt": "A couple lives with three children aged 3, 7 and 15. The household has 4,200 euros net a month. What is the equivalised income of each member with the modified OECD scale? Give whole euros.",
       "answer": 1615,
       "tolerance": 1,
       "decimals": 0,
@@ -171,9 +171,9 @@
         },
         {
           "id": "b",
-          "text": "It becomes rarer, because this happened with poor health in the explainer.",
+          "text": "It becomes rarer, because fewer older people are in this fifth.",
           "correct": false,
-          "feedback": "There, older people were ill. The direction depends on who has the illness."
+          "feedback": "Older people do move up, but asthma is most frequent among children here. The direction depends on who has the illness."
         },
         {
           "id": "c",
@@ -191,7 +191,7 @@
       "hints": [
         "Which households move down if each person counts fully?"
       ],
-      "explanation": "Income per head divides by the number of people. Households with children lose places, and people who live alone gain some. So the lowest fifth holds more children. An illness of children becomes more frequent there, an illness of old age rarer.",
+      "explanation": "Income per head divides by the number of people. Households with children lose places, and people who live alone gain some. So the lowest fifth holds more children. An illness of children becomes more frequent there, an illness of old age rarer. Among children alone, the rule would matter much less.",
       "review": "explainer#bottom",
       "claims": [
         "C4",
@@ -233,7 +233,7 @@
       "hints": [
         "How would the gap of study B look with the rule of study A?"
       ],
-      "explanation": "Income per head moves large households down and people who live alone up. If illness is frequent among older people who live alone, the gap shrinks by this alone. Ask one of the teams for a calculation with the other rule.",
+      "explanation": "Income per head moves large households down and people who live alone up. If illness is frequent among older people who live alone, the gap shrinks by this alone. Ask one of the teams for a calculation with the other rule, and both of them for the gap at the same age.",
       "review": "explainer#bottom",
       "claims": [
         "C5"
@@ -244,7 +244,7 @@
       "set": "core",
       "type": "text",
       "goal": "G4",
-      "prompt": "A study of people aged 70 and older measures social position by the net household income of the last month. What does this number miss at this age? Suggest what the study should ask in addition, and give a reason.",
+      "prompt": "A study of people aged 70 and older measures social position by the net household income of the last month. Name two things that this number misses at this age. Suggest what the study should ask in addition, and give a reason.",
       "rubric": [
         {
           "id": "r1",
@@ -253,7 +253,7 @@
         },
         {
           "id": "r2",
-          "criterion": "Names a second gap, for example the position during working life, the income over many years, or care costs.",
+          "criterion": "Names a second thing, for example the position during working life, the income over many years, or the costs of care.",
           "points": 1
         },
         {
@@ -384,7 +384,7 @@
       "hints": [
         "How many people live in a household of the lowest fifth?"
       ],
-      "explanation": "A fifth of the households is not a fifth of the people. If total income sorts the row, small households gather at the bottom. A statement about the population needs people as the unit: every person gets the income that counts for the household, and every person counts once.",
+      "explanation": "A fifth of the households is not a fifth of the people. If total income sorts the row, small households gather at the bottom. A statement about the population needs people as the unit: every person gets the equivalised income of the household, and every person counts once.",
       "review": "explainer#position",
       "claims": [
         "C6"
@@ -432,7 +432,7 @@
       "set": "refresh",
       "type": "number",
       "goal": "G1",
-      "prompt": "A mother and a father live with a daughter of 5 years on 2,520 euros net a month. Which income counts for each of them with the modified OECD scale? Give whole euros.",
+      "prompt": "A mother and a father live with a daughter of 5 years on 2,520 euros net a month. What is the equivalised income of each of them with the modified OECD scale? Give whole euros.",
       "answer": 1400,
       "tolerance": 1,
       "decimals": 0,
@@ -485,9 +485,9 @@
         },
         {
           "id": "c",
-          "text": "The share of people with less than the median income",
+          "text": "The share of the people who stand in the upper half of the row",
           "correct": false,
-          "feedback": "Half of the people stand below the middle, or nearly half if many incomes are equal."
+          "feedback": "It is 50 per cent by construction. Only the income at which the half begins can change."
         },
         {
           "id": "d",
@@ -538,9 +538,9 @@
         }
       ],
       "hints": [
-        "The own income stays the same under every rule. What happens to the others?"
+        "The income of this person stays the same under every rule. What happens to the others?"
       ],
-      "explanation": "A person who lives alone counts 1 under every rule. What changes is the income that counts for all others. The more a rule divides it, the more households fall behind the person living alone.",
+      "explanation": "A person who lives alone counts 1 under every rule. What changes is the equivalised income of all others. The more a rule divides their money, the more households fall behind the person living alone.",
       "review": "explainer#scale",
       "claims": [
         "C4"
@@ -591,7 +591,7 @@
       "id": "Q16",
       "set": "refresh",
       "type": "choice",
-      "goal": "G1",
+      "goal": "G3",
       "prompt": "Study A reports that poor health falls by 2 points per 1,000 euros of total household income. Study B reports 4 points per 1,000 euros of income per head. What do the two numbers say about which link is stronger?",
       "options": [
         {

@@ -446,7 +446,7 @@
       "criterion": "clarity",
       "severity": "serious",
       "finding": "Closed box \"The rules as formulas\" in \"One household, one common measure\". All commands are written with two backslashes, for example \"e_\\\\text{modified} = \\\\frac{Y}{1 + 0.5\\\\,(A - 1) + 0.3\\\\,K}\" and \"n^\\\\theta\". I rendered them with the library of the app: the main formula and Y / n^theta fail, and the app shows their source code in red. In the last sentences, the Greek letter becomes the word \"theta\" in italics. So the learner who opens the box finds the meaning of Y, A, K and n, and no formula that can be read. The cheat sheet has the same formula with single backslashes, and there it works. Use single backslashes in the whole box, and look at it once in the app.",
-      "resolution": "",
+      "resolution": "The box uses single backslashes. All formulas of the package were rendered with the library of the app.",
       "settled": false
     },
     {
@@ -456,7 +456,7 @@
       "criterion": "clarity",
       "severity": "serious",
       "finding": "Explanation of the task \"At risk of poverty\": \"With the square root, more older people and fewer children would be below the line, because this rule divides couples and people alone by less.\" The result is right (14.8 in place of 11.7 per cent from 65 on, 17.0 in place of 18.2 of the children), but the reason is wrong and contradicts the explainer: a person alone counts 1 under every rule, which is why their line in the figure is flat. It also leads the wrong way, because whoever is divided by less has more and would rise above the line. What happens is this: the square root divides households with several adults by much less, three adults by 1.73 in place of 2.0. Their incomes rise and with them the median, from 1,750 to 2,021 zloty. People who live alone stay where they are and fall behind the line. Among people aged 65 or older who live alone, the share below the line goes from 15 to 26 per cent. To predict such changes is goal G3, so the learner needs the right reason here. Replace the sentence, and perhaps let the learner calculate the two shares.",
-      "resolution": "",
+      "resolution": "The explanation now gives the real reason: the square root divides larger households by less, their incomes and the median rise, and the line moves from 1,050 to 1,212 zloty. People alone stay where they are. The task also asks for the older people who live alone (14.8 and 25.7 per cent).",
       "settled": false
     },
     {
@@ -466,7 +466,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Left figure, all tabs. The figure is there to show who stands below the dashed line. At the start, the older person alone has 1,050 euros, the line stands at 1,080, and the family has 1,095. On the axis from 0 to 5,500, these three lie within a quarter of the width of one point, so both points seem to sit on the line. I only knew from the table that one of them is below it and the other above. None of the points has a number beside it. Choose values further apart, for example 950 and 1,250 euros, and write the income beside each blue point.",
-      "resolution": "",
+      "resolution": "The older person now has 1,000 euros and the family 1,143, with the line at 1,080. The income stands below each blue point, and the line leaves names and numbers free.",
       "settled": false
     },
     {
@@ -476,7 +476,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Tab \"The figure\". \"The left figure\" and \"The right figure\" stand one below the other at 375 pixels; name them by their titles. The first paragraph has a sentence that I read three times: \"what counts for each of its members after the division by the number of single persons that it counts for\". Better: \"The open circle is the income of the household. The blue point is what counts for each member, after the division from the explainer.\" In experiment 1, the table hides \"Lowest fifth\" and \"Gap\" with a question mark, while the bars show 10.0 and 24.0 and the text says -14; experiment 3 does the same with 36.0 and 10.0. And a solved challenge reads \"Solved with each further adult counts 0.50\", which is not a complete sentence.",
-      "resolution": "",
+      "resolution": "The figures are named by their headings, and the first paragraph was rewritten. All values before a change are visible. The kind of household stands below each bar, experiment 1 begins with poor health, and exhaustion is its second step. A solved challenge reads as a sentence.",
       "settled": false
     },
     {
@@ -486,7 +486,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "Skip notes. Only \"What counts as income?\" and \"What one number leaves out\" have one. The wish is that whoever knows a section finds a note, and here the four sections in the middle and near the end are without: the scale, the position, the bottom, and people who do not answer. Somebody who uses the modified OECD scale every week has no hint that the section can be passed. Examples: \"if you can calculate for how many single persons a couple with a child of 15 and one of 7 counts\", and \"if you can say why the share below 60 per cent of the median can be zero and the lowest fifth cannot\".",
-      "resolution": "",
+      "resolution": "Every section has a skip note with a small test. R with data.table and the bootstrap stand among the prerequisites, marked as needed for the practice.",
       "settled": false
     },
     {
@@ -496,7 +496,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Four small places. \"Husbands and wives gave the same income of the wife in 6 per cent of the households\": I needed C11 to see that both were asked about the wife's income and agreed in only 6 per cent; the study has no author or year in the text, unlike all others. \"A third rule in frequent use\" comes after three rules (modified OECD, total, per head). \"One sentence is enough\" is followed by two. In the figure, only the points of the family have numbers, although the check before it asks for the 1,800 and 1,350 of the couple.",
-      "resolution": "",
+      "resolution": "The sentence on Malawi says that both were asked about the income of the wife, and names the authors and the year. The square root is introduced as another rule in frequent use. The report section announces two sentences and a number. The couple has its numbers in the figure.",
       "settled": false
     },
     {
@@ -506,7 +506,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "The word \"needs\". The real-world example says \"Calculate their needs first\", the practice divides \"a household's income by its needs\" and has a variable of this name, and the shared list of terms uses it in the definition of equivalised income. The explainer never introduces it; it speaks of \"how many single persons each household counts for\". Add one sentence to \"One household, one common measure\": \"This sum is called the needs of the household.\"",
-      "resolution": "",
+      "resolution": "The section on scales introduces needs and equivalised income as terms, and case, quiz and practice use them.",
       "settled": false
     },
     {
@@ -516,7 +516,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "Section \"What one number leaves out\". It starts directly with \"Who decides about the money\" and does not say why these five points come now. It is also the longest stretch without a question to the reader. One sentence would link it, such as \"We have placed everybody. What does this place not tell us?\", and a check could ask which of the five points matters most for a study of 75-year-olds. Q7 needs exactly this.",
-      "resolution": "",
+      "resolution": "The section begins with a link to the one before, and each of the five points ends with what to do. A check asks which point matters most for 75-year-olds.",
       "settled": false
     },
     {
@@ -526,7 +526,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "Prerequisites. The list has percentage point, median, weighted average and logarithm. For the practice it takes R as well: running a script and reading table[rows, columns, by]. The list does not say so, and a learner who begins with the practice finds out in the first chunk. Add an entry \"R with data.table (for the practice)\".",
-      "resolution": "",
+      "resolution": "The entry on R with data.table was added.",
       "settled": false
     },
     {
@@ -536,7 +536,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "First check, after the chunk \"fifths\": \"What would change if each household counted once?\" The answer says that the lowest fifth of households \"holds many people who live alone, because their incomes are small\". This fits total income, where 69 per cent of the households in the lowest fifth have one person. The chunk uses the modified scale, and there it is 29 per cent, against 25 of all households. I tried it: the gap would be 11.2 in place of 11.4 points. The rule \"count people\" is right, but the learner should hear that it changes little here and much with total income.",
-      "resolution": "",
+      "resolution": "The answer says that counting households changes little with the modified scale and a lot with total income.",
       "settled": false
     },
     {
@@ -546,7 +546,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "\"Your own data\". The script prints 0.114 for the gap while the practice speaks of 11.4 points, and no sentence says that 0.10 means 10 points. It gives one interval for each rule and none for the difference of two rules, although the text has just shown with \"The difference of 3.5 points has an interval of its own\" that this is the number to look at. Add both.",
-      "resolution": "",
+      "resolution": "The script for own data gives percentage points and the interval of the difference between two rules.",
       "settled": false
     },
     {
@@ -556,7 +556,7 @@
       "criterion": "level",
       "severity": "minor",
       "finding": "Chunks \"function\" and \"gaps\". The line with paste0(), lapply(.SD, fifth_of, w = weight) and .SDcols, and in rates_of() the expression fifth_of(d[[rule]], d$weight)[!is.na(d$dissatisfied)], pack several steps into one line. In the bootstrap, allow.cartesian = TRUE has no comment. Say in a comment why the fifths are formed from everybody first and people without an answer leave afterwards, and what allow.cartesian permits.",
-      "resolution": "",
+      "resolution": "The lines were split and have comments on paste0(), on who forms the fifths and who leaves afterwards, and on allow.cartesian.",
       "settled": false
     },
     {
@@ -566,7 +566,7 @@
       "criterion": "engagement",
       "severity": "minor",
       "finding": "The task on two age groups ends with \"Compare people of similar age, or standardise for age.\" This is the most useful advice of the practice, and the primer on age standardisation is released, but neither the practice nor the explainer links to it. The section \"Who stands at the bottom?\" of the explainer, where the check asks for \"people of similar age\", is a good place for the link.",
-      "resolution": "",
+      "resolution": "Explainer and practice both link to the primer on age standardisation at this place.",
       "settled": false
     },
     {
@@ -576,7 +576,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Second check in \"Published numbers\": \"women gain 4.4 years and men 8.6 years\" from the lowest to the highest group. Nobody gains anything here; two groups differ. The last section says so itself (\"No effect of money\"), and the learner has asked for wording without causes. Write \"the difference is 4.4 years among women and 8.6 among men\".",
-      "resolution": "",
+      "resolution": "The case begins with the known 8.6 years and asks how the groups were made. The answer speaks of differences among women and among men.",
       "settled": false
     },
     {
@@ -586,7 +586,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "Q5, first option: \"It becomes rarer, because this happened with poor health in the explainer.\" A learner may begin with the quiz and then does not know what happened there. The feedback \"There, older people were ill\" has the same problem. Write \"because poor health became rarer with this change in another survey\".",
-      "resolution": "",
+      "resolution": "Q5 has a new example, asthma among children, and each option gives a reason of its own. Q7 asks for two things that the number misses. Q16 belongs to the goal on rules (G3).",
       "settled": false
     },
     {
@@ -596,7 +596,7 @@
       "criterion": "clarity",
       "severity": "minor",
       "finding": "What I missed after three months. both(dt) prints 0.114, but \"Reading the result\" says points; add \"times 100\". In the formula, e is not explained (the income that counts for each member). The text for a paper needs the per cent without a stated income, and the line that removes these people has only a comment; one line of code would give the number. Neither the lines nor the typical mistakes mention age, although the practice showed that the gap per head is 4.0 points for everybody and 7.6 and 13.5 within two age groups. The interval of the difference between both rules is missing as well.",
-      "resolution": "",
+      "resolution": "The lines of the sheet print the share without a stated income, work at the same age, give percentage points and an interval for the difference between both rules. The sheet explains e. Different ages stand among the typical mistakes, and the text for a paper names the standardisation for age.",
       "settled": false
     },
     {
@@ -606,7 +606,7 @@
       "criterion": "assessment",
       "severity": "serious",
       "finding": "Task risk, explanation: 'With the square root, more older people and fewer children would be below the line, because this rule divides couples and people alone by less.' The first half is right (14.8 in place of 11.7 per cent of the people aged 65 or older, 17.0 in place of 18.2 per cent of the children). The reason is wrong and points the other way. Whoever is divided by less has more income and would leave the group below the line. And people who live alone are divided by 1 under both rules, as the explainer stresses ('one person counts 1 under every rule') and Q14 repeats. What happens is this: the square root divides larger households by less (three adults by 1.73 in place of 2.0, a family of four by 2.0 in place of 2.1), so their incomes rise, and with them the median (from 1,750 to 2,021 zloty) and the line (from 1,050 to 1,212). The income of people living alone stays, and more of them fall below the line, 26 in place of 18 per cent. This is the mechanism that goal G3 asks the learner to predict, and the learner reads the wrong version as feedback, alone and without a chance to notice it. Solution: replace the reason with this chain (others rise, the median rises, the line rises, people alone stay), or let the learner calculate the line with the square root and find it.",
-      "resolution": "",
+      "resolution": "The explanation now gives the real reason: the square root divides larger households by less, their incomes and the median rise, and the line moves from 1,050 to 1,212 zloty. People alone stay where they are. The task also asks for the older people who live alone (14.8 and 25.7 per cent).",
       "settled": false
     },
     {
@@ -616,7 +616,7 @@
       "criterion": "accessibility",
       "severity": "serious",
       "finding": "Section 'One household, one common measure', box 'The rules as formulas'. The formula is written with double backslashes ('e_\\\\text{modified} = \\\\frac{Y}{1 + 0.5\\\\,(A - 1) + 0.3\\\\,K}'). I set it with a copy of the formula library that the app uses: it reports an error and shows the raw code in red. In the sentence below the formula, 'Y / n^\\\\theta' fails as well, and in 'with \\\\theta = 0' a line break and the word theta appear in place of the letter. The cheat sheet has the same formulas with single backslashes, and there they appear correctly. The learner who wants to use the rules in a paper opens the only place with the formal definition and finds an error. Solution: single backslashes in the whole box, and a look at the page in the app before the next round.",
-      "resolution": "",
+      "resolution": "The box uses single backslashes. All formulas of the package were rendered with the library of the app.",
       "settled": false
     },
     {
@@ -626,7 +626,7 @@
       "criterion": "didactic_quality",
       "severity": "serious",
       "finding": "Section 'The gap under four rules' concludes: 'The same people with the same answers: the gap is 19.7, 14.8, 11.4 or 4.0 points. The order is the expected one. If a study does not name its rule, its readers cannot judge its gap.' The numbers are right, but most of this range is age. The rules move older people, who are often dissatisfied with their health, into the lowest fifth (33 per cent of it with total income) or out of it (6 per cent with income per head). When I standardise the gaps for age in groups of five years, they are 10.6, 12.1, 11.0 and 9.0 points, and a regression with age and sex gives 12.0, 12.4, 10.9 and 9.0. The expected order is gone, and the rules differ by about 3 points at most in place of 16. The first task shows the role of age for income per head only and ends with 'So the small gap for everybody mixes income with age'. That the large gap with total income is inflated in the same way (14 points in each of the two age groups) is not said, and the own-data script prints three gaps for the ages from 25 to 64 (11.4, 13.0 and 7.6 points) without a comment. Studies in this field compare people of similar age, so the learner leaves with a wrong idea of how much the choice of the rule matters there, and the subtitle ('why the rule for its size decides how unequal health looks') confirms it. Solution: let the task calculate the gaps for all four rules within the two age groups or standardised for age, and draw the conclusion there: for people of all ages, the rule decides mainly how many older people stand at the bottom; at the same age, it matters much less. Adapt the subtitle and the sentence for a report.",
-      "resolution": "",
+      "resolution": "A new section compares all four rules at the same age: the gaps are 13.8, 16.4, 15.2 and 12.9 points in place of 27.0, 19.9, 15.6 and 5.5. The text says that most of the range was age. The explainer prepares this with an invented country of two age groups.",
       "settled": false
     },
     {
@@ -636,7 +636,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "The sheet does not mention age as something to deal with. The explainer asks for 'people of similar age', the case says that its study compares them, and the first task ends with 'Compare people of similar age, or standardise for age'. The R lines, 'Typical mistakes' and 'In a paper' lead to a crude gap over all ages. Three smaller gaps: the lines give 0.11 while 'Reading the result' speaks of points; both rules get an interval, but not their difference, although the practice shows that overlapping intervals mislead ('Both intervals overlap'); and nothing reminds of wealth among older people or of the single month. Solution: a line that limits the outcome to an age range or adds weights for age, 'comparing people of different ages' among the mistakes, a phrase such as '[standardised for age]' in the text for a paper, the factor 100, and the row root minus modified in both().",
-      "resolution": "",
+      "resolution": "The lines of the sheet print the share without a stated income, work at the same age, give percentage points and an interval for the difference between both rules. The sheet explains e. Different ages stand among the typical mistakes, and the text for a paper names the standardisation for age.",
       "settled": false
     },
     {
@@ -646,7 +646,7 @@
       "criterion": "alignment",
       "severity": "minor",
       "finding": "The learner asked for a note at every section that says who can skip it, and for prerequisites that name everything else. In the explainer, only 'What counts as income?' and 'What one number leaves out' have such a note. 'One household, one common measure', 'From euros to a position', 'Who stands at the bottom?' and 'People who do not answer' have none, although a learner who has used the modified OECD scale before could save ten minutes. The prerequisites list percentage points, the median, weighted averages and logarithms, but not R with data.table and not the bootstrap, which the practice uses and the last task demands. Solution: four more skip notes with a small test each, for example 'if you can calculate the equivalised income of a couple with two children', and two more entries with 'for the practice'.",
-      "resolution": "",
+      "resolution": "Every section has a skip note with a small test. R with data.table and the bootstrap stand among the prerequisites, marked as needed for the practice.",
       "settled": false
     },
     {
@@ -656,7 +656,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "Section 'One household, one common measure' explains the equivalence scale, but not the name of its result. The table before it says 'Equivalised disposable income', the check asks for 'the equivalised income', the practice speaks of the 'income that counts for each member', and Q4 uses 'equivalised incomes' without help. The shared terms of the course refer to exactly this section for the definition. Solution: one sentence after the worked example, such as 'The result, 1,429 euros, is called the equivalised income of each member', and the same term in the practice.",
-      "resolution": "",
+      "resolution": "The section on scales introduces needs and equivalised income as terms, and case, quiz and practice use them.",
       "settled": false
     },
     {
@@ -666,7 +666,7 @@
       "criterion": "teaching_practice",
       "severity": "minor",
       "finding": "Section 'Who stands at the bottom?', last sentence of the check: 'The comparison of age groups may hide a link that exists within each of them.' A comparison of age groups would show this link; what hides it is that all ages are thrown together. The sentence stands at the place where the learner first meets the role of age, and it can be read as advice against looking at age groups. Solution: 'A comparison of people of all ages together can hide a link that exists within each age group', with a small example of two age groups.",
-      "resolution": "",
+      "resolution": "The sentence now says that a link within each age group can disappear if all ages are thrown together, and the table of the section shows an example.",
       "settled": false
     },
     {
@@ -676,7 +676,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "Section 'What one number leaves out' begins with the first item of a list ('Who decides about the money.') and does not say why it comes now, although the learner asked for this in each section. The five points are explained one after the other, but for most of them the reader does not learn what to do: ask one person or both, one month or a year, income or wealth. Solution: a sentence that links to the section before (the rule is settled, and the number still hides something), and half a sentence of advice for each point, as the section on missing answers already gives.",
-      "resolution": "",
+      "resolution": "The section begins with a link to the one before, and each of the five points ends with what to do. A check asks which point matters most for 75-year-olds.",
       "settled": false
     },
     {
@@ -686,7 +686,7 @@
       "criterion": "didactic_quality",
       "severity": "minor",
       "finding": "Experiment 1 is the hardest one and comes first. It changes the outcome to exhaustion, introduces a negative gap and then a new rule. The income that counts for the family is hidden before the change ('Family: ?', no filled point), although exactly this value (1,095 euros, just above the 1,050 of the older person) is needed for a reasoned prediction. The fifths are never named: the bars say 'lowest' to 'highest', and the learner has to sort the five points of the left figure in the head to see who stands in which fifth, which is the main idea of G3. Solution: show the value before the change, write the kind of household below or in each bar, and begin with poor health, so that exhaustion becomes the second step.",
-      "resolution": "",
+      "resolution": "The figures are named by their headings, and the first paragraph was rewritten. All values before a change are visible. The kind of household stands below each bar, experiment 1 begins with poor health, and exhaustion is its second step. A solved challenge reads as a sentence.",
       "settled": false
     },
     {
@@ -696,7 +696,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "Challenge 3 speaks of 'the worker who lives alone' and then of 'his income'. The same page speaks of 'the older person', so the worker becomes a man without need. The three results above the figure ('Family: 1,095', 'At risk of poverty: 20.0', 'Gap: 26.0') have no units, and three units meet in one line. Solution: 'this income' in place of 'his income', and euros, per cent and points beside the numbers.",
-      "resolution": "",
+      "resolution": "The challenge speaks of this income. The results above the figure carry euros, per cent and points.",
       "settled": false
     },
     {
@@ -706,7 +706,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "The case asks 'How much shorter is life with a low income?' as if the answer were open, but the first paragraph of the explainer has already given it with the same source (8.6 years among men, 4.4 among women), and the second check asks for these numbers again. In its answer, 'women gain 4.4 years and men 8.6 years' sounds like something that income does, while the limits below say 'No effect of money'. Solution: begin with the known number and ask how it came about ('You have met the 8.6 years. How were these groups made?'), and write 'the difference is 4.4 years among women'.",
-      "resolution": "",
+      "resolution": "The case begins with the known 8.6 years and asks how the groups were made. The answer speaks of differences among women and among men.",
       "settled": false
     },
     {
@@ -716,7 +716,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "The learner asked that nothing in these primers sounds like a cause, unless the text discusses this point. In 'From euros to a position', 'An extra 200 euros change a life on 900 euros more than a life on 6,000 euros' states an effect of money on lives without a source, as the reason for the logarithm. The Swedish study after it shows a curve between income and mortality and no effect. Solution: give the reason in terms of the description, for example 'From 900 to 1,100 euros is a large step in what a household can buy, from 6,000 to 6,200 a small one, and differences in health follow this pattern in many data'.",
-      "resolution": "",
+      "resolution": "The reason for the logarithm is now a statement about what a person can buy, and the sentence after it says that health often follows such a curve.",
       "settled": false
     },
     {
@@ -726,7 +726,7 @@
       "criterion": "assessment",
       "severity": "minor",
       "finding": "Q7 asks 'What does this number miss at this age?' and what the study should ask in addition. The rubric gives a point for 'a second gap', which the question does not ask for, so a complete answer with wealth alone gets 4 of 5 points. In Q5, one option says 'because this happened with poor health in the explainer'; for a learner who begins with the quiz, this option means nothing. Q16 tests amounts per 1,000 euros, which belongs to the position of people (G2) or to comparing rules (G3), but it names G1. Solution: 'Name two things that this number misses', a reason in Q5 that stands alone ('because illness is more frequent among older people'), and another goal for Q16.",
-      "resolution": "",
+      "resolution": "Q5 has a new example, asthma among children, and each option gives a reason of its own. Q7 asks for two things that the number misses. Q16 belongs to the goal on rules (G3).",
       "settled": false
     },
     {
@@ -736,7 +736,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "The figure of the four rules is 720 units wide with letters of 14 to 16 units. At 380 pixels they shrink to about 8 pixels, and the names 'Person alone' and 'Couple' nearly touch. Only the values of the family stand at its points; the couple, on which the check before the figure rests (1,800 and 1,350 euros), has none. Solution: larger letters, values for the couple at the modified scale and per head, and the three names with more distance.",
-      "resolution": "",
+      "resolution": "The figure is narrower with larger letters, the couple has its values at the modified scale and per head, and the three names have more distance.",
       "settled": false
     },
     {
@@ -746,7 +746,7 @@
       "criterion": "coherence",
       "severity": "minor",
       "finding": "Task missing: the explanation says that people without a stated income are dissatisfied with their health 3.5 points less often and adds 'They are younger on average'. It does not connect the two. At the same age and sex, the difference is only about 1.8 points, so half of it goes along with age. This is the same lesson as in the first task, and the learner should not have to guess it. In 'Reading data.table', 'Five signs for this practice' introduces six entries. Solution: half a sentence on age in the explanation, and 'Six signs'.",
-      "resolution": "",
+      "resolution": "The explanation connects both: at the same age and sex, about 3 of the 5.7 points remain. The practice introduces six signs.",
       "settled": false
     },
     {
@@ -756,7 +756,7 @@
       "criterion": "tutoring",
       "severity": "minor",
       "finding": "tutor.md gives an answer but no revealing question for four of the seven misunderstandings: that each member receives 1,429 euros, that the lowest fifth has become smaller, that a larger scale always shrinks the gap, and that people without an answer are poor. It explains the role of age for income per head, but not that the four rules lie close together at the same age, and it does not say why more older people stand below the line with the square root. Solution: one question each (for example 'What would each member get if the family moved into four flats?'), and two lines on age and on the moving line.",
-      "resolution": "",
+      "resolution": "Each misunderstanding has a revealing question. The briefing says that the rules lie close together at the same age, and why the line moves.",
       "settled": false
     },
     {
@@ -766,7 +766,7 @@
       "criterion": "accessibility",
       "severity": "minor",
       "finding": "In the plot of 'The gap under four rules', the names of the four lines stand in a legend at the top right. The lines differ by symbol and dashes, which is good for readers who do not see colours, but they cross between the lowest and the second fifth, and the eye has to travel between legend and lines four times. Solution: write the names beside the points of the lowest fifth, where the lines stand at 26, 22, 19 and 14 per cent, and drop the legend.",
-      "resolution": "",
+      "resolution": "The names stand beside the points of the lowest fifth, and the legend is gone.",
       "settled": false
     },
     {
@@ -776,7 +776,7 @@
       "criterion": "method_rigour",
       "severity": "serious",
       "finding": "#gap: 'the gap is 19.7, 14.8, 11.4 or 4.0 points ... If a study does not name its rule, its readers cannot judge its gap.' The learner takes these four numbers for the power of the rule. Most of it is age. The check before shows that people aged 65 or older fill 33, 16, 13 and 6 per cent of the lowest fifth. At the same age, the four rules give 10.6, 12.2, 11.0 and 9.1 points (direct standardisation with seven age groups; a regression with 13 age groups gives 12.0, 12.4, 10.8 and 9.0). The order changes and the range shrinks from 16 points to 3. The task by-age shows this for income per head alone and never compares the rules again. Nearly every paper on health and income adjusts for age, so the learner would expect a fivefold difference between rules where there is hardly any. Add one step with all four gaps at the same age, and say what is left of the rule then. This would also be the strongest lesson of the primer.",
-      "resolution": "",
+      "resolution": "A new section compares all four rules at the same age: the gaps are 13.8, 16.4, 15.2 and 12.9 points in place of 27.0, 19.9, 15.6 and 5.5. The text says that most of the range was age. The explainer prepares this with an invented country of two age groups.",
       "settled": false
     },
     {
@@ -786,7 +786,7 @@
       "criterion": "correctness",
       "severity": "serious",
       "finding": "tasks.json, explanation of the task risk: 'With the square root, more older people and fewer children would be below the line, because this rule divides couples and people alone by less.' The result is right (14.8 in place of 11.7 per cent, and 17.0 in place of 18.2), the reason is wrong. A person who lives alone is divided by 1 under both rules, as Q14 explains. And whoever is divided by less has a higher income and would leave the poor, not join them. The real reason: the square root divides all larger households by less, their incomes and with them the median rise (from 1,750 to 2,021 zloty), the line moves from 1,050 to 1,212, and people alone stay where they are. This is the central mechanism of the primer, and the learner cannot notice the error. Replace the reason and give the two lines.",
-      "resolution": "",
+      "resolution": "The explanation now gives the real reason: the square root divides larger households by less, their incomes and the median rise, and the line moves from 1,050 to 1,212 zloty. People alone stay where they are. The task also asks for the older people who live alone (14.8 and 25.7 per cent).",
       "settled": false
     },
     {
@@ -796,7 +796,7 @@
       "criterion": "correctness",
       "severity": "serious",
       "finding": "Q13, 'Which of these numbers could fall to zero in a country?' The key wants the share below 60 per cent of the median. The share of people with less than the median income can be zero as well: if six of ten people have 1,500 euros and four have 2,400, the median is 1,500 and nobody has less. The feedback 'or nearly half if many incomes are equal' is false; in the toy town of this package it is 40 per cent. The key itself argues with incomes that lie close together, and if all are equal, both shares are zero. A careful learner has two defensible answers. Replace this option, for example by 'the share of people in the upper half of the row'.",
-      "resolution": "",
+      "resolution": "The option was replaced by the share of people in the upper half of the row, which is fixed.",
       "settled": false
     },
     {
@@ -806,7 +806,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "Tasks by-age and risk. Both report numbers for groups without an interval, and the texts compare the groups. My bootstrap of households gives 7.6 (5.3 to 10.3) from 25 to 64 and 13.5 (6.0 to 21.6) from 65 on; their difference of 6.0 points reaches from -2.4 to 15.0, so the survey does not show that the gap is larger at old age. For the shares below the line: 16.3 (15.6 to 17.8), children 18.2 (16.4 to 20.5), older people 11.7 (10.9 to 13.5). With new_sample() at hand, one of the two tasks can ask for the interval of a difference, and the other explanation can give the limits.",
-      "resolution": "",
+      "resolution": "The task by age groups was replaced by one on older people under two rules. Its explanation gives both intervals and the one of the difference (about -4 to 17 points), and the other tasks have intervals as well.",
       "settled": false
     },
     {
@@ -816,7 +816,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "#data: 'dissatisfied: 1 for people who are dissatisfied with their health, 0 for others.' The scale has six answers, and 4 means rather dissatisfied. Only 5 and 6 count here, so everybody who answered 'rather dissatisfied', 13 per cent of the people asked, stands among the satisfied; data.json says it, the text does not. Measuring education and Measures of social position use the same question of the same survey under the same name and count 4 to 6. There, about twice as many people are dissatisfied, and with that definition the gap with the modified scale would be 15.7 points. A learner who goes through the section finds two results for one question. Use one definition in all three, or name the column differently and say why.",
-      "resolution": "",
+      "resolution": "All three primers now count the answers 4 to 6 as dissatisfied. The text says that these are the three less satisfied of six answers.",
       "settled": false
     },
     {
@@ -826,7 +826,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "#own: 'Incomes in brackets: take the middle of the bracket.' No source is given, and S14, which the author has read in full, describes the opposite for the surveys of the Robert Koch Institute: they explicitly do not take the middle, but draw random values within the interval. The highest bracket has no middle at all. Most health surveys ask for brackets, so this advice will be used. Describe both ways with S14, and say what to do with the open bracket.",
-      "resolution": "",
+      "resolution": "The explainer and the notes on own data describe both ways, with the method of the Robert Koch Institute as source, and say what to do with the open range.",
       "settled": false
     },
     {
@@ -836,7 +836,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "#data. The file leaves out 1,574 of 11,743 households whose list of members is incomplete, 17 per cent of the people by weight. Only data.json says so, while the text says that the weight 'makes the sample resemble the population'. The people left out hardly differ (income per head 1,360 against 1,337 zloty, 12.7 against 13.6 per cent dissatisfied), so one honest sentence is enough. It would also be a good example for the section on missing people.",
-      "resolution": "",
+      "resolution": "The text says that 1,574 households are missing and why. The people in them were compared in the review only, so the text makes no statement on how they differ.",
       "settled": false
     },
     {
@@ -846,7 +846,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "#scale, block 'The rules as formulas'. All commands stand with two backslashes (\\\\text, \\\\frac, \\\\sqrt, \\\\theta). I gave the formulas to the KaTeX file of the app: the display formula and Y / n^theta end in a parse error and appear as red source text, and 'theta = 0' appears as single letters after a line break. The sheet has the same formulas with one backslash, and they work. Remove the second backslash in the whole block.",
-      "resolution": "",
+      "resolution": "The box uses single backslashes. All formulas of the package were rendered with the library of the app.",
       "settled": false
     },
     {
@@ -856,7 +856,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "#limits: the numbers from Austria stand under 'What people do not say'. A reader expects that people hide money, and then the interviews would show more poverty. They show less, 12.2 per cent against 2.5 to 3 points more with registers. The source gives the reason: people with low incomes state more than the registers hold, people with high incomes less. This is the lesson that the learner needs, because it blurs the fifths from both ends. Change the heading and add the sentence.",
-      "resolution": "",
+      "resolution": "The point is now called errors in the answers. It gives the direction at both ends first, and then the numbers from Austria.",
       "settled": false
     },
     {
@@ -866,7 +866,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "#motivation and #position. The explainer says that the rules decide 'how unequal health looks' and takes from S4 only the result per 1,000 euros, which it rightly calls arithmetic. The same article compares health by income fifths under three scales, finds a 'rather small influence' (8, 7 and 8 per cent in bad or very bad health in the lowest fifth), and shows in its Table 2b that the share of ill people in this fifth still differs. The learner should hear both. 'They are a convention' also has a source at hand: S4 says that the scales rest on research on household consumption and are conventions in the end.",
-      "resolution": "",
+      "resolution": "The section on the bottom reports the small influence by income fifth and the share of ill people in this fifth. The sentence on conventions has this source. In tables 2a and 2b, the order of two scales looks exchanged, so the text gives the range over three scales, and the open points say so.",
       "settled": false
     },
     {
@@ -876,7 +876,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "#report. The model sentence for a paper names the scale, the fifths and the missing incomes, but neither age nor an interval, although #bottom asks for people of similar age and the practice shows why. Add 'at the same age' and 'with intervals from a bootstrap of households'.",
-      "resolution": "",
+      "resolution": "The model sentence names the same age, an interval and the second rule.",
       "settled": false
     },
     {
@@ -886,7 +886,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "#limits, 'A relative line': 'The groups follow the median of the country. If all incomes rise alike, nobody changes the group.' The Methodology gives one median, 1,495 euros, for the whole time from 1992 to 2016 and says that this figure was used to define the groups. With one line for 25 years, people would change the group when incomes rise. The article does not say whether incomes were adjusted for prices. The bullet has no claim. Say what the article tells and that it leaves this open.",
-      "resolution": "",
+      "resolution": "The point now says that the article gives one median for 25 years, and that it does not tell whether older incomes were adjusted for prices.",
       "settled": false
     },
     {
@@ -896,7 +896,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "#limits, trend and attrition. The Abstract sums up that the differences have remained 'relatively stable' over 25 years; the case only reports that the gap may have widened. Give both sentences. On attrition, the text ends with 'mortality lower than it is'. The level of mortality comes from the official life tables (C19), so what counts is the difference between the groups. If ill people with low incomes drop out more often, the gap itself may be too small; the article names this uncertainty.",
-      "resolution": "",
+      "resolution": "The case gives both sentences on the trend. On people who drop out, it speaks of the differences between the groups and no longer of the level.",
       "settled": false
     },
     {
@@ -906,7 +906,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "The lines return shares (0.114), and 'Reading the result' asks for points; multiply by 100 or say it in a comment. The first line removes people without a stated income with the comment 'report how many', but nothing prints the number that 'In a paper' needs as [N] per cent. Add one line before the rows are removed.",
-      "resolution": "",
+      "resolution": "The lines of the sheet print the share without a stated income, work at the same age, give percentage points and an interval for the difference between both rules. The sheet explains e. Different ages stand among the typical mistakes, and the text for a paper names the standardisation for age.",
       "settled": false
     },
     {
@@ -916,7 +916,7 @@
       "criterion": "method_rigour",
       "severity": "minor",
       "finding": "Age does not appear on the sheet, neither in the lines nor in 'Typical mistakes' nor in 'In a paper'. The gap between fifths mixes income with age, as the task by-age shows, and most readers will study an outcome that rises with age. Add a mistake ('comparing fifths of different age') and one line for the gap at the same age. The lines also give no interval for the difference between the two rules, which the practice calls the right answer to overlapping intervals.",
-      "resolution": "",
+      "resolution": "The lines of the sheet print the share without a stated income, work at the same age, give percentage points and an interval for the difference between both rules. The sheet explains e. Different ages stand among the typical mistakes, and the text for a paper names the standardisation for age.",
       "settled": false
     },
     {
@@ -926,7 +926,7 @@
       "criterion": "correctness",
       "severity": "minor",
       "finding": "Subtitle: 'why the rule for its size decides how unequal health looks'. In the data of the practice, the rule moves the gap between 4 and 20 points only as long as people of all ages are compared. At the same age it moves it between 9 and 12. 'Changes who stands at the bottom, and can change how unequal health looks' would be true.",
-      "resolution": "",
+      "resolution": "The subtitle now says that the rule changes who stands at the bottom.",
       "settled": false
     },
     {
@@ -936,7 +936,7 @@
       "criterion": "evidence",
       "severity": "minor",
       "finding": "claims.json gives the basis 'full_text' for all 27 claims. The handbook of the Canberra Group (C2 to C6, C10, C12, C14), the page of Eurostat, the chapter of the International Agency for Research on Cancer (C27) and the report on the survey (C25) were read in excerpts or through a tool, as the open points say. Eight claims rest on the handbook alone or mainly. Enter the true basis.",
-      "resolution": "",
+      "resolution": "The sources that were read in part are marked as such, and the open points name them. The app says beside each statement whether the source was read in full or in parts.",
       "settled": false
     },
     {
@@ -946,7 +946,7 @@
       "criterion": "responsibility",
       "severity": "minor",
       "finding": "Open points. data.json says that no written licence for the survey was found, and the neighbour Measuring education tells the learner so in its open points. Here the point is missing, although a selection of 28,772 rows is passed on. Add it.",
-      "resolution": "",
+      "resolution": "The open points say that the makers call the database public and free of charge, and that no written licence was found.",
       "settled": false
     }
   ]

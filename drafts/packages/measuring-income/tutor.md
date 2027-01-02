@@ -1,12 +1,13 @@
 ## Misunderstandings
 
 - **"The family has more money, so it is richer."** Let the learner say how many single persons the household counts for, and what each of them could buy alone.
-- **"1,429 euros is what each member receives."** Nobody receives this sum. It is the income with which a person living alone would live about as well.
-- **"The modified OECD scale is the right one."** It is a convention {C5}. Ask what it assumes about sharing, and what the two extremes assume.
-- **"The lowest fifth has become smaller."** It always holds 20 per cent of the people. The share below 60 per cent of the median can change {C7}.
-- **"With a larger scale, the gap always shrinks."** It depends on the outcome. In the toy example, exhaustion moves the other way.
+- **"1,429 euros is what each member receives."** Ask what each of the four would have if they moved into four flats: 750 euros. 1,429 is the income with which a person living alone would live about as well.
+- **"The modified OECD scale is the right one."** It is a convention {C29}. Ask what it assumes about sharing, and what the two extremes assume.
+- **"The lowest fifth has become smaller."** Ask how many of 1,000 people belong to it, in a rich and in a poor town. The share below 60 per cent of the median can change {C7}.
+- **"The rule decides how unequal health is."** Ask for the gap within each age group of the invented country: 4 and 10 points under both rules. In the practice, the range shrinks from 22 to less than 4 points at the same age.
+- **"With a larger scale, the gap always shrinks."** Ask for an outcome that is frequent in families. In the toy example, exhaustion moves the other way.
 - **"Health differs more per 1,000 euros, so the link is stronger."** Let the learner divide all incomes by two and look at the number {C9}.
-- **"People without an answer are poor."** In the practice, they are younger, live in larger households, and are a little more satisfied with their health.
+- **"People without an answer are poor."** Ask how one could find out. In the practice, they are 3 years younger on average and dissatisfied with their health less often. Their income stays unknown.
 
 ## Other explanations
 
@@ -17,17 +18,19 @@
 
 ## Toy example
 
-The state holds what each further adult and each child counts for (`adult`, `child`), the income of the older person alone and of the family (`pension`, `family`), the rise of all incomes in per cent (`rise`), the per cent of older people alone who answer (`stated`), and `outcome` (0 poor health, 1 exhaustion).
+`adult` and `child` are what each further adult and each child counts for. `pension` and `family` are the incomes of the older person alone and of the family. `rise` is the rise of all incomes in per cent, and `stated` the per cent of older people alone who answer. `outcome` is 0 for poor health and 1 for exhaustion.
 
-Experiments: 1. A child counts 0.5 in place of 0.3: the family falls from 1,095 to 920 euros and takes the last place, and the gap in exhaustion turns from −14 to +6. 2. All incomes rise by 20 per cent: the line moves from 1,080 to 1,296 euros, and 20 per cent stay below it. 3. Half of the older people alone do not answer: the gap in poor health falls from 26 to 13.6 points.
+Experiments: 1. A child counts 0.5 in place of 0.3: the family falls from 1,143 to 960 euros and takes the last place. The gap in poor health turns from 26 to −2, and the one in exhaustion from −14 to +6. 2. All incomes rise by 20 per cent: the line moves from 1,080 to 1,296 euros, and 20 per cent stay below it. 3. Half of the older people alone do not answer: the gap in poor health falls from 26 to 13.6 points.
 
-Challenges, with a solution each: a pension of 1,080 euros or more. A child counts 0.35 or more, with 0.5 for adults. The family has 3,990 euros.
+Challenges, with a solution each: a pension of 1,080 euros or more. Each further adult counts 0.9 or more. The family has 3,990 euros.
 
 If the learner asks why the bars jump: each kind of household is alike in this town, so a whole fifth changes at once. In real data the change is smooth.
 
 ## Real-world example
 
-The groups are per cent of the median, and not fifths. So they differ in size, and all of them could be empty except the middle ones. The article counts everybody from 15 on as 0.5, Eurostat from 14 on.
+The groups are per cent of the median, and not fifths. So they differ in size, and the outer ones could be empty. The article counts everybody from 15 on as 0.5, Eurostat from 14 on.
+
+A life expectancy is built from risks at each age. So the trap of the explainer, older people who move between the ends of the row, cannot change it.
 
 If the learner reads "8.6 years less because of poverty", ask for the two directions, and for how long people stay in a group. If the learner asks why men differ more than women, say that the article describes this and does not explain it.
 
@@ -42,11 +45,12 @@ If the learner reads "8.6 years less because of poverty", ask for the two direct
 
 ## R practice
 
-- **by-age:** 7.6 points from 25 to 64, and 13.5 from 65 on. Both are larger than the 4.0 of everybody, because older people stand in the upper fifths more often if income is counted per head.
-- **risk:** the line stands at 1,050 zloty. Below it are 16.3 per cent of all, 18.2 of the children and 11.7 of the people aged 65 or older. If the line is far off, `known` was not sorted by `modified` first.
-- **missing:** 9.4 per cent of the people, 3.5 points less dissatisfied, limits about −5.7 and −1.3. They differ a little with every seed.
-- **The objects:** `people` (28,772 rows), `home`, `known` (26,380 rows), `places`, the functions `fifth_of()`, `who()`, `rates_of()` and `new_sample()`, `rules`, `rates`, `gaps`, `ids`, `draws`.
-- **Own data:** the script stops if a name is wrong, if weights are not positive, or if a household has no adult. It cannot notice codes for missing answers, or an income per year in some rows.
+- **The guided result:** among all ages 27.0, 19.9, 15.6 and 5.5 points (total, root, modified, per head), at the same age 13.8, 16.4, 15.2 and 12.9. The rest of the range was age.
+- **older:** 12.7 points by total income and 19.1 per head, among people aged 65 or older. In the highest fifth of total income, they live in households of more than four people on average, so much of this income is not theirs alone.
+- **risk:** with the modified scale, the line stands at 1,050 zloty, with the square root at 1,212. Older people alone below the line: 14.8 and 25.7 per cent. Their own income is the same under both rules. The median moves, because all larger households are divided by less.
+- **missing:** 9.4 per cent of the people, 5.7 points less often dissatisfied, limits about −8.6 and −2.7. They are 45 years old on average, the others 48. They differ a little with every seed.
+- **The objects:** `people` (28,772 rows), `home`, `known` (26,380 rows), `places`, the functions `fifth_of()`, `who()`, `rates_of()`, `gaps_of()` and `new_sample()`, `rules`, `rates`, `gaps`, `ids`, `draws`.
+- **Own data:** the script stops if a name is wrong, if weights are not positive, if a household has no adult, or if an age group has nobody in an outer fifth. It cannot notice codes for missing answers, or an income per year in some rows.
 
 ## Limits
 

@@ -4,7 +4,7 @@ Social epidemiology often compares the health of people with little and with muc
 
 The sorting is the difficult part. A person who lives alone has 1,500 euros a month, and a couple with two children has 3,000 euros. Who has the lower income? The family has twice the money, and four people live on it. Surveys mostly ask for the income of a household, while health belongs to persons. So a rule has to turn the money of a household into the position of everybody in it.
 
-The most common rule in Europe places the family below the person who lives alone. Another one, used as well, places them side by side. These rules decide who stands at the bottom of a society, and with it how unequal health looks.
+The most common rule in Europe places the family below the person who lives alone. Another one, used as well, places them side by side. These rules decide who stands at the bottom of a society. They can also change how unequal health looks, and you will see when they do.
 
 This primer follows the money from the household to the position of a person. Then it asks what the number leaves out. How income compares with education and occupation is a topic of the overview on [measures of social position](primer:measures-of-social-position).
 
@@ -30,17 +30,21 @@ The third row needs a new idea, because households differ in size.
 
 ## One household, one common measure {#scale}
 
-Two adults do not need two flats, two fridges and twice the heating. They need more than one person, but less than double. An *equivalence scale* puts this into numbers. [The modified OECD scale counts the first adult as 1.0, each further person aged 14 or older as 0.5, and each child under 14 as 0.3. The income is divided by the sum, and every member of the household gets the result.]{C3}
+:::skip
+Skip this section if you can calculate the equivalised income of a couple with a child of 15 and one of 7, with the modified OECD scale and with the square root.
+:::
+
+Two adults do not need two flats, two fridges and twice the heating. They need more than one person, but less than double. An *equivalence scale* puts this into numbers. [The modified OECD scale counts the first adult as 1.0, each further person aged 14 or older as 0.5, and each child under 14 as 0.3. The income is divided by the sum, and every member of the household gets the result.]{C3} The sum is called the *needs* of the household, and the result the *equivalised income*.
 
 :::example The family and the person living alone
-The couple with two small children counts 1.0 + 0.5 + 0.3 + 0.3 = 2.1. Its 3,000 euros become 3,000 ÷ 2.1 = 1,429 euros. The person who lives alone counts 1.0 and stays at 1,500 euros.
+The needs of the couple with two small children are 1.0 + 0.5 + 0.3 + 0.3 = 2.1. Its 3,000 euros become an equivalised income of 3,000 ÷ 2.1 = 1,429 euros. The person who lives alone counts 1.0 and stays at 1,500 euros.
 
 In words: the family lives about as well as a person alone would live on 1,429 euros. So each member of the family stands a little lower, although the household has twice the money.
 :::
 
-Where do 0.5 and 0.3 come from? They are a convention. Behind them stand two extremes. If a household could share everything, a second person would cost nothing, and total income would be the right measure. If nothing could be shared, each person would need the same as the first, and income per head would be right. Heating is close to the first extreme, and food to the second.
+Where do 0.5 and 0.3 come from? [Such scales rest on research about what households buy. In the end, they are conventions.]{C29} Behind them stand two extremes. If a household could share everything, a second person would cost nothing, and total income would be the right measure. If nothing could be shared, each person would need the same as the first, and income per head would be right. Heating is close to the first extreme, and food to the second.
 
-A third rule in frequent use divides by the square root of the number of people. The table shows how many single persons each household counts for:
+Another rule in frequent use divides by the square root of the number of people. The table shows the needs of three households under each rule:
 
 | | Total | Square root | Modified OECD | Per head |
 | :-- | --: | --: | --: | --: |
@@ -56,19 +60,23 @@ With the modified scale: 2,700 ÷ 1.5 = 1,800 euros, so the couple stands higher
 
 The figure shows the same for three households. Each line is one household, and its points are the income under the four rules. The line of the person living alone is flat, because one person counts 1 under every rule. The lines of the couple and of the family fall from left to right and cross the flat line.
 
-![Income of three households under four rules. The person alone stays at 1,500 euros. The couple has 2,700 euros in total, 1,909 with the square root, 1,800 with the modified OECD scale and 1,350 per head. The family has 3,000 in total, 1,500 with the square root, 1,429 with the modified OECD scale and 750 per head.](figures/rules.svg)
+![Equivalised income of three households under four rules. The person alone stays at 1,500 euros. The couple has 2,700 euros in total, 1,909 with the square root, 1,800 with the modified OECD scale and 1,350 per head. The family has 3,000 in total, 1,500 with the square root, 1,429 with the modified OECD scale and 750 per head.](figures/rules.svg)
 
 Which rule is right? [No single standard has emerged. The handbook of the Canberra Group (2011), written for statistical offices, adds that the OECD recommends no scale for general use, and that the choice affects comparisons of poverty and inequality.]{C5} So choose the rule before you see the results, name it, and repeat the analysis with a second one.
 
 :::formal The rules as formulas
 Let $Y$ be the disposable income of the household, $A$ the number of people aged 14 or older, $K$ the number of children under 14, and $n = A + K$.
 
-$$e_\\text{modified} = \\frac{Y}{1 + 0.5\\,(A - 1) + 0.3\\,K} \\qquad e_\\text{root} = \\frac{Y}{\\sqrt{n}}$$
+$$e_\text{modified} = \frac{Y}{1 + 0.5\,(A - 1) + 0.3\,K} \qquad e_\text{root} = \frac{Y}{\sqrt{n}}$$
 
-The total income, the square root and the income per head belong to one family, $Y / n^\\theta$, with $\\theta = 0$, $0.5$ and $1$. The larger $\\theta$, the less a household is assumed to share.
+$e$ is the equivalised income of each member. The total income, the square root and the income per head belong to one family, $Y / n^\theta$, with $\theta = 0$, $0.5$ and $1$. The larger $\theta$, the less a household is assumed to share.
 :::
 
 ## From euros to a position {#position}
+
+:::skip
+Skip this section if you can say why the share of people below 60 per cent of the median can be zero, and the lowest fifth cannot.
+:::
 
 Now every person has an income that can be compared. Three ways lead from here to a position.
 
@@ -76,7 +84,7 @@ Now every person has an income that can be compared. Three ways lead from here t
 
 **Distance from the middle.** The median is the income of the person in the middle of the row. [In the European Union, people with less than 60 per cent of the median count as at risk of poverty.]{C7} With a median of 1,900 euros, the line is at 1,140 euros. The lowest fifth always holds 20 per cent of the people. The group below this line can be larger or smaller.
 
-**The amount.** A model can also take the euros themselves. Then the form needs a thought. An extra 200 euros change a life on 900 euros more than a life on 6,000 euros. [In Sweden, Johan Rehnberg and Johan Fritzell (2016) followed 801,017 people. Mortality was lower at higher incomes, and the curve became flatter towards the top.]{C8} Many models therefore use the logarithm of income, which counts per cent in place of euros.
+**The amount.** A model can also take the euros themselves. Then the form needs a thought. From 900 to 1,100 euros is a large step in what a person can buy, and from 6,000 to 6,200 a small one. Health often follows such a curve. [In Sweden, Johan Rehnberg and Johan Fritzell (2016) followed 801,017 people. Mortality was lower at higher incomes, and the curve became flatter towards the top.]{C8} Many models therefore use the logarithm of income, which counts per cent in place of euros.
 
 :::pitfall Per 1,000 euros
 [Sakari Karvonen and colleagues (2021) tried 121 scales on data from Finland. The more each further household member counted, the more health differed per 1,000 euros of income.]{C9} One reason is plain arithmetic. If all incomes are divided by two, the same difference in health belongs to half as many euros, so the number per 1,000 euros doubles. Compare scales by fifths, or by per cent of income.
@@ -90,16 +98,33 @@ The second one. The lowest fifth holds 20 per cent of the people in every town, 
 
 ## Who stands at the bottom? {#bottom}
 
-The rule matters most for the lowest group. Think of a town in which two kinds of people have little money. Older people who live alone have low pensions, and many of them are ill. Families with children have more money in total, and most of their members are healthy.
+:::skip
+Skip this section if you can say who enters the lowest fifth when a study moves from total income to income per head. You should also know what age has to do with it.
+:::
 
-If you sort by total income, the older people who live alone fill the lowest fifth. Say 30 per cent of them are in poor health, and 10 per cent of the highest fifth. The gap from the lowest to the highest fifth is 20 points. If you sort by income per head, the families move to the bottom. With 12 per cent in poor health, the gap shrinks to 2 points.
+With every rule, somebody has to take the last places. Two kinds of people often have little money. Older people who live alone have low pensions, and many of them are ill. Families with children have more money in total, and most of their members are healthy. If total income sorts the row, the older people fill the lowest fifth. If income per head does, the families move there.
 
-Nobody has become richer or healthier in between. The rule has changed who is compared. Real fifths are mixtures, so real changes are smaller, and in the practice you will see how large they are in a Polish survey.
+What does this do to a gap in health? Here is an invented country:
+
+| | Lowest fifth | Highest fifth |
+| :-- | --: | --: |
+| Poor health, people under 65 | 10% | 6% |
+| Poor health, people from 65 on | 40% | 30% |
+| Share of people from 65 on, sorted by total income | 60% | 10% |
+| Share of people from 65 on, sorted by income per head | 10% | 40% |
+
+With total income, 0.60 × 40 + 0.40 × 10 = 28.0 per cent of the lowest fifth are in poor health. In the highest fifth, it is 0.10 × 30 + 0.90 × 6 = 8.4 per cent. The gap is **19.6 points**. With income per head, the same calculation gives 13.0 and 15.6 per cent, and a gap of **−2.6 points**. Health seems to be a little worse at the top.
+
+Now look at the first two rows again. They hold under both rules. Among people under 65, the gap is 4 points, and from 65 on it is 10 points. The rule has moved older people from one end of the row to the other, and with them went their illnesses. So a good part of what looks like the work of the rule is age.
+
+Real fifths differ in more than age, so some difference between the rules can remain. To see it, compare people of similar age, or [standardise for age](primer:age-standardisation). In the practice, you will do this with a Polish survey.
+
+What do studies find? [Karvonen and colleagues saw a rather small influence on health by income fifth. In the lowest fifth, 7 to 8 per cent were in bad health with each of three scales. But the people changed: between 30 and 49 per cent of everybody in bad health stood in this fifth, depending on the scale.]{C28}
 
 :::check
 A study uses income per head and finds hardly any difference in health between the lowest and the highest fifth. The authors conclude: "Income is not linked with health in this country." What would you ask them?
 +++
-Who is in the lowest fifth. Per head, large households with children end up there, and children and young parents are mostly healthy. Older people who live alone move up. Ask for the result with a second scale, and for people of similar age. The comparison of age groups may hide a link that exists within each of them.
+Who is in the lowest fifth, and how old they are. Per head, large households with children end up there, and children and young parents are mostly healthy. Older people who live alone move up. Ask for the result among people of similar age, and for a second scale. If all ages are thrown together, a link that exists within each age group can disappear.
 :::
 
 ## What one number leaves out {#limits}
@@ -108,21 +133,35 @@ Who is in the lowest fifth. Per head, large households with children end up ther
 Skip this section if you can name four things about a person's money that the income of the household last month does not show.
 :::
 
-**Who decides about the money.** [The calculation assumes that everybody in the household shares equally, and the handbook of the Canberra Group admits that this may not be entirely true.]{C10} Often one person answers for all. [In a study in Malawi, husbands and wives gave the same income of the wife in 6 per cent of the households.]{C11}
+The rule is settled, and everybody has a place. The number still hides five things.
 
-**The time.** [A full year covers the seasons, while the last month is easier to remember and fits the date of the interview.]{C12} A bad month can push somebody down for a while. A low position over many years is something else, and one interview cannot tell them apart.
+**Who decides about the money.** [The calculation assumes that everybody in the household shares equally, and the handbook of the Canberra Group admits that this may not be entirely true.]{C10} Often one person answers for all. [In a study in Malawi, husbands and wives were asked about the wife's income. They gave the same answer in 6 per cent of the households, report Laura Howe and colleagues (2012).]{C11} If money inside the family matters for your question, ask each adult.
 
-**Wealth.** Two pensioners with 1,300 euros each live differently if one of them owns the flat. [Ilias Kyriopoulos and colleagues (2024) hold that wealth reflects financial security better than income, above all among older people.]{C13} [For the Canberra Group, income is the most important determinant of economic well-being for most people.]{C14} Both can be right, for different ages.
+**The time.** [A full year covers the seasons, while the last month is easier to remember and fits the date of the interview.]{C12} A bad month can push somebody down for a while. A low position over many years is something else. One interview cannot tell them apart, and several years of a panel can.
 
-**What people do not say.** [In Austria, incomes from interviews could be replaced by incomes from registers. In 2010, the share at risk of poverty was 12.2 per cent with the interviews, and 2.5 to 3 points higher with the registers, write Stefan Angel and colleagues (2018).]{C15}
+**Wealth.** Two pensioners with 1,300 euros each live differently if one of them owns the flat. [Ilias Kyriopoulos and colleagues (2024) hold that wealth reflects financial security better than income, above all among older people.]{C13} [The Canberra Group holds that for most people, nothing matters as much for their economic well-being as the income of the household.]{C14} Both can be right, for different ages. In a study of older people, ask at least whether they own their home.
 
-**The other direction.** [Health has an influence on income as well.]{C27} [After a diagnosis of cancer, incomes from work in Germany fell by 26 to 28 per cent within the year, as Diego Hernandez and Michael Schlander (2021) found.]{C16} So a gap in health between income groups describes a link in both directions. It does not tell what more money would do for health.
+**Errors in the answers.** [In Austria, Stefan Angel and colleagues (2018) could compare interviews with registers. People with low incomes tended to state more than the registers hold, and people with high incomes less.]{C30} This blurs the fifths from both ends. [With registers, 2.5 to 3 points more people were at risk of poverty than the 12.2 per cent from the interviews of 2010.]{C15} Use registers if you can link them.
+
+**The other direction.** [Health has an influence on income as well.]{C27} [After a diagnosis of cancer, incomes from work in Germany fell by 26 to 28 per cent within the year, as Diego Hernandez and Michael Schlander (2021) found.]{C16} So a gap in health between income groups describes a link in both directions. It does not tell what more money would do for health. Income from the years before the illness helps to sort this out.
+
+:::check
+A study asks 75-year-olds about their income of the last month and compares their health by fifths. Which of the five points would worry you most, and what would you add to the questionnaire?
++++
+Wealth is a strong candidate. Most people of this age live on a pension, and a paid-off flat or savings make a large difference that the income does not show. One question on the home and one on savings help. The other direction is another good answer: an early retirement because of illness lowers the pension for life. Then ask for the reason and the year of retirement.
+:::
 
 ## People who do not answer {#missing}
 
-Income is a private matter, and some people keep it to themselves. If you leave them out, you assume that they resemble all others. This can be wrong at both ends, among people with very little and with very much money.
+:::skip
+Skip this section if you can name three ways to deal with people who do not state their income, and what each one assumes.
+:::
+
+Some people are missing from the row altogether. Income is a private matter, and not everybody wants to state it. If you leave these people out, you assume that they resemble all others. This can be wrong at both ends, among people with very little and with very much money.
 
 There are three ways to deal with them. You can leave them out and say how many they are. You can show them as a group of their own, with their health beside the five fifths. Or you can estimate their income from their education, job and household. [The Robert Koch Institute does this in its health surveys.]{C17}
+
+Many surveys ask for a range, such as 2,000 to 2,500 euros. Taking the middle of it is simple, but it puts many people on the same euro. [The Robert Koch Institute spreads them over the range with random values.]{C31} The highest range has no upper end, so it needs a value that you choose and report.
 
 :::check
 In a survey, 9 per cent do not state their income. In this group, 30 per cent are in poor health. Among all others, it is 14 per cent. The analysis leaves the 9 per cent out. What happens to the share in poor health, and what may happen to the gap between the fifths?
@@ -132,8 +171,8 @@ With everybody, it is 0.09 × 30 + 0.91 × 14 = 15.4 per cent. Without them, it 
 
 ## In a report {#report}
 
-A reader can only judge an income gradient if the text answers five questions: whose income, before or after tax, for which time, with which scale, and what happened to missing answers. One sentence is enough:
+A reader can only judge an income gradient if the text answers six questions: whose income, before or after tax, for which time, with which scale, at which ages, and what happened to missing answers. Two sentences and a number are enough. This example is invented:
 
-"We used the net household income of the last month, divided by the modified OECD scale, formed fifths of all persons, and repeated the analysis with the square root scale. The 8 per cent without a stated income are shown as a separate group."
+"We divided the net household income of the last month by the modified OECD scale and formed fifths of all persons. The 8 per cent without a stated income are shown as a separate group. At the same age, poor health was 9 points more frequent in the lowest than in the highest fifth (95 per cent interval 6 to 12), and 8 points with the square root scale."
 
 Education asks for other decisions. They are the topic of [measuring education](primer:measuring-education).
