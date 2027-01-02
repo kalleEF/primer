@@ -3,7 +3,7 @@ title: "Occupational class in practice"
 output: html_document
 ---
 
-Does health differ between occupational classes in Poland, and what happens to the gap if people without work are counted as well? You will turn job codes into classes with a key, see whom a missing question moves, and compare health in two ways of counting, at the same age and sex. The practice takes about 55 minutes. A good place for a break is before "People without work".
+Does health differ between occupational classes in Poland, and what happens to the gap if people without work are counted as well? You will turn job codes into classes with a key, see whom a missing question moves, and compare health in two ways of counting, at the same age and sex. The practice takes about 60 minutes. A good place for a break is before "People without work".
 
 ## The method in short {#short}
 
@@ -16,10 +16,24 @@ Skip this section if you can derive a class from a job code and a position.
 3. [Give people without work the class of their last job.]{.C15}
 4. Compare each class with one that you name, [at the same age and sex](primer:age-standardisation).
 
+The key belongs to the European Socio-economic Classification (ESeC). [It has nine classes for people with a job:]{.C6}
+
+| Class | Who belongs to it | Group in this practice |
+| :-- | :-- | :-- |
+| 1 | employers with 10 or more employees, higher managers and professionals | managers |
+| 2 | lower managers and professionals, higher technicians | managers |
+| 3 | intermediate employees, such as office clerks | intermediate |
+| 4 | small employers and self-employed people outside agriculture | intermediate |
+| 5 | small employers and self-employed people in agriculture | farmers |
+| 6 | supervisors and technicians of lower grade | intermediate |
+| 7 | employees in sales and services | workers |
+| 8 | skilled workers | workers |
+| 9 | semi-skilled and unskilled workers | workers |
+
 ## Reading the code {#grammar}
 
 ::: skip
-Skip this section if you can say what `keyby`, `:=`, `fcase()`, `melt()`, `%in%` and a join with `on` do.
+Skip this section if you can say what `keyby`, `:=`, `fcase()`, `melt()`, `%in%`, a join with `on` and `lm()` with `factor()` do.
 :::
 
 - `table[rows, columns, by]` is the grammar of data.table. `keyby` calculates for each group and sorts the result. `.N` counts rows.
@@ -27,6 +41,7 @@ Skip this section if you can say what `keyby`, `:=`, `fcase()`, `melt()`, `%in%`
 - `class %in% 7:9` is true for the classes 7, 8 and 9.
 - `melt()` turns columns into rows. A key with one column for each position becomes a table with one row for each code and position.
 - `jobs[key_long, class := i.class, on = c("job", "position")]` looks up each pair of code and position in the table `key_long` and writes its class into `jobs`. The `i.` says that the class comes from there.
+- `lm(y ~ factor(class) + cell, data, weights = weight)` fits a regression. `factor()` says that the numbers are names, so each class gets a coefficient of its own: its difference from the first class, among people of the same `cell`. `coef()` gives the coefficients.
 
 ## The data {#data}
 
@@ -94,20 +109,27 @@ at_work[key_long, class_short := i.class, on = c("job", short = "position")]
 # With the job code alone, everybody looks like an employee
 at_work[key, class_job := i.employee, on = "job"]
 
+# With the job code alone, everybody gets the most common position of the job in this file
+most_common <- at_work[, .(weight = sum(weight)), by = .(job, position)]
+most_common <- most_common[order(-weight), .(position = position[1]), by = job]
+at_work[most_common, usual := i.position, on = "job"]
+at_work[key_long, class_usual := i.class, on = c("job", usual = "position")]
+
 # Per cent of the people who keep their class
 at_work[, .(without_leading = 100 * weighted.mean(class == class_short, weight),
-  job_alone = 100 * weighted.mean(class == class_job, weight))]
+  all_employees = 100 * weighted.mean(class == class_job, weight),
+  most_common = 100 * weighted.mean(class == class_usual, weight))]
 
-# Who changes the class if the job code stands alone? The larger groups only
+# Who changes the class if everybody is treated as an employee? The larger groups only
 at_work[class != class_job, .(people = .N), keyby = .(class, class_job)][people > 50]
 ```
 
-Without the question on leading others, 98 per cent keep their class. With the job code alone, it is 82 per cent. The largest group that moves are 1,340 farmers. The key takes them for employed skilled workers (class 8), because the code does not say that the farm is their own.
+Without the question on leading others, 98 per cent keep their class. With the job code alone, it is 82 per cent if everybody is treated as an employee. The largest group that moves are 1,340 farmers. The key takes them for employed skilled workers (class 8), because the code does not say that the farm is their own. [The makers of ESeC have a better rule: everybody gets the class of the most common position in the job.]{.C36} For farmers, this is a farm of their own, and 91 per cent of all people keep their class.
 
 ::: check
-The makers of ESeC found 88 per cent without the question on supervision. Why could it be 98 per cent here?
+[The makers of ESeC found 88 per cent without the question on supervision.]{.C10} Why could it be 98 per cent here?
 +++
-Only 8 per cent of the people at work are employees who lead three or more others, and most of them stand in class 1 or 2 anyway: a head of department is a manager by the job code. The question only matters for people who supervise in sales, services and manual work. Its wording plays a role as well. Here, people were asked for a managing function, which a foreman may answer with no.
+Only 8 per cent of the people at work are employees who lead three or more others, and most of them stand in class 1 or 2 anyway: a head of department is a manager by the job code. The question mostly matters for people who supervise in offices, sales, services and manual work. Its wording plays a role as well. Here, people were asked for a managing function, which a foreman may answer with no. And the makers used other data, with the older codes of ISCO-88.
 :::
 
 ## Health among people at work {#health}
@@ -126,7 +148,7 @@ barplot(by_class$dissatisfied, names.arg = by_class$class, ylim = c(0, 25),
   xlab = "Class", ylab = "Dissatisfied with health, per cent", col = "#8898e0")
 ```
 
-Look at skilled workers (class 8). With 11.6 per cent, they seem to be as satisfied with their health as managers and professionals (class 1, 12.4 per cent). Is hard manual work so easy on health? One point is their sex: 86 per cent of class 8 are men, and men are dissatisfied less often than women (13 against 16 per cent). So we have to compare people of the same sex and age. A second point follows now. Class 6 stands out with 21 per cent, but it holds 165 people only, so chance can play a large role.
+Look at skilled workers (class 8). With 11.6 per cent, they seem to be as satisfied with their health as managers and professionals (class 1, 12.4 per cent). Is hard manual work so easy on health? Their sex could be the reason: 86 per cent of class 8 are men, and men are dissatisfied less often than women (13 against 16 per cent). To test this, we have to compare people of the same sex and age, which the last step does. Class 6 stands out with 21 per cent, but it holds 165 people only, so chance can play a large role.
 
 ## People without work {#without}
 
@@ -221,6 +243,31 @@ cbind(estimate = gaps(jobs), t(apply(draws, 1, quantile, probs = c(0.025, 0.975)
 
 The gap among people at work has an interval from about 1 to 5 points, the one among everybody from 4 to 8. The two intervals overlap. But both gaps come from the same people, so their difference is known better: 2.9 points, between about 2 and 4 and clearly above zero. The file does not tell how the households were drawn, so the intervals treat them as a simple random sample.
 
+Two questions from the bars are still open. Which class differs from class 1? And is sex the reason why skilled workers look so healthy? For classes without an order, a table with the difference of each class from a named one fits best. Here it is for people at work, at the same sex and age.
+
+```{r nine-classes}
+# Each class minus class 1, in percentage points: one coefficient for each class
+against_one <- function(people) {
+  model <- lm(100 * dissatisfied ~ factor(class) + cell, people[kind != "none"],
+    weights = weight)
+  coef(model)[2:9]
+}
+
+# The eight differences, and their limits from 200 new samples of households
+set.seed(1)
+draws <- replicate(200, against_one(new_sample()))
+cbind(class = 2:9, estimate = against_one(jobs),
+  t(apply(draws, 1, quantile, probs = c(0.025, 0.975))))
+
+# Classes 1 and 8 by the short rule: per cent who have work, by health (1 = dissatisfied)
+jobs[simple %in% c(1, 8), .(works = 100 * weighted.mean(kind != "none", weight)),
+  keyby = .(simple, dissatisfied)]
+```
+
+Only for farmers (class 5) does the interval lie above zero, and only just. Class 6 has the largest difference, 8 points, and the widest interval.
+
+Skilled workers (class 8) stay close to class 1 at the same sex and age. So their sex is not the reason. The last table points to another one: of the skilled workers who are dissatisfied with their health, 41 per cent have work, and in class 1 it is 74 per cent. Many of those who would show the difference have left the comparison.
+
 ## Tasks {#tasks}
 
 Public files often give the job with two digits only. Suppose that this were the case here. The key holds rows for groups with two digits as well, such as 710 for all building workers. How many people would keep their class?
@@ -240,7 +287,7 @@ same_class <- 100 * civil[, weighted.mean(____, weight)]
 same_class
 ```
 
-Now join the nine classes to three: managers and professionals (1 and 2), intermediate (3 to 6) and workers (7 to 9). Compare health among people at work, with the full key. The last lines draw new samples and give the limits.
+Now join the nine classes to three: managers and professionals (1 and 2), intermediate (3 to 6) and workers (7 to 9). Compare health among people at work, with the full key and without regard to age and sex. The last lines draw new samples and give the limits.
 
 ```{r three-classes, exercise=TRUE, eval=FALSE}
 # Three classes from nine
@@ -281,9 +328,9 @@ ____
 
 The script turns job codes into classes of ESeC and compares an outcome between them, at the same age and sex. As delivered, it repeats the analysis of this practice.
 
-- Your job codes have to be ISCO-08 with three digits. Four digits become three with `job %/% 10`. Codes of ISCO-88 need another key.
+- Your job codes have to be ISCO-08 with three digits. Four digits become three with `job %/% 10`. For ISCO-88, you need another key. [The R package DIGCLASS has one for ISCO-88 (COM), the European version of these codes.]{.C39} Codes of a country have to be translated to ISCO-08 first. [For the German KldB 2010, the statistics of the Federal Employment Agency offer a table.]{.C40}
 - The script needs to know who has a business of their own and how many people somebody leads or employs. If you do not know who leads others, write 0 there and mention it in the report.
-- People without work get the class of their last job, as if they had been employees, and farmers class 5. Without a last job, they are listed as missing.
+- People without work get the class of their last job, as if they had been employees, and farmers class 5. People without a last job, or at work without an answer on their position, are counted and left out.
 - `my_factor` is 100 for an outcome of yes or no. The results are then in percentage points.
 - Classes have no order. The table compares workers and the intermediate class with managers and professionals.
 
@@ -331,22 +378,23 @@ base <- data.table(job = as.integer(own[[my_job]]), kind = own[[my_kind]],
 # Codes that the key does not know. More than a few point to another version of ISCO.
 base[!is.na(job) & !job %in% key$job, .(people = .N), keyby = job]
 
-# Who stays out: no job code, a code without a row in the key, no outcome, or another age
-base[, .(people = .N, no_job = sum(is.na(job)), not_in_key = sum(!is.na(job) & !job %in% key$job),
-  no_outcome = sum(is.na(y)), other_age = sum(grepl("NA", cell)))]
-base <- base[job %in% key$job & !is.na(y) & !grepl("NA", cell)]
-
-# ---- 3. The analysis: runs as it is ----------------------------------------------------------
-# Position and class with all information, for people at work
+# The position, with all information. It stays empty for people without work.
 base[, position := fcase(
-  kind == my_none, NA_character_,
   kind == my_business & leads >= 10, "large_firm",
   kind == my_business & leads >= 1, "small_firm",
-  kind == my_business, "alone",
-  leads >= 3, "supervisor",
-  default = "employee"
+  kind == my_business & leads < 1, "alone",
+  kind != my_none & leads >= 3, "supervisor",
+  kind != my_none & leads < 3, "employee"
 )]
 
+# Who stays out: no job code, a code without a row in the key, no position at work, no outcome,
+# or another age
+base[, no_position := is.na(position) & !kind %in% my_none]
+base[, .(people = .N, no_job = sum(is.na(job)), not_in_key = sum(!is.na(job) & !job %in% key$job),
+  no_position = sum(no_position), no_outcome = sum(is.na(y)), other_age = sum(grepl("NA", cell)))]
+base <- base[job %in% key$job & !no_position & !is.na(y) & !grepl("NA", cell)]
+
+# ---- 3. The analysis: runs as it is ----------------------------------------------------------
 # One row for each code and position, and the class of each person at work
 key_long <- melt(key, id.vars = "job", variable.name = "position", value.name = "class",
   variable.factor = FALSE)
@@ -355,8 +403,8 @@ base[!is.na(position), .(people = .N, outcome = weighted.mean(y, w)), keyby = cl
 
 # Three classes for everybody by the short rule: like an employee, and farmers on their own
 base[key, simple := i.employee, on = "job"]
-base[, group := fcase(job %in% 611:613, "farmers", simple %in% 1:2, "managers",
-  simple %in% 3:6, "intermediate", simple %in% 7:9, "workers")]
+base[, group := fcase(simple == 5 | job %in% 611:613, "farmers", simple %in% 1:2, "managers",
+  simple %in% c(3, 4, 6), "intermediate", simple %in% 7:9, "workers")]
 base[, .(people = .N, at_work = sum(kind != my_none)), keyby = group]
 
 # Every cell of sex and age needs people at work in each group that is compared
@@ -383,4 +431,4 @@ draws <- replicate(my_draws,
 round(cbind(estimate = both(base), t(apply(draws, 1, quantile, c(0.025, 0.975)))), 1)
 ```
 
-The report names the scheme, the version of the job code, the source of the key, how people without work were treated, and how many people had no class.
+The report names the scheme, the version of the job code and the source of the key. It says that the comparison of both ways of counting classes everybody by the job code alone, as an employee, with farmers in class 5. And it gives the number of people without a class.

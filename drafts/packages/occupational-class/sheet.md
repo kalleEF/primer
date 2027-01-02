@@ -4,11 +4,11 @@ Does health differ between occupational classes, and does the gap change if peop
 
 ## You need
 
-Rows of people with a job code (ISCO-08, three digits; without work the last job), own business or employee, number of people led, sex, age, an outcome, weights, cluster, and a key from codes to classes.
+People aged 25 to 64 with a job code (ISCO-08, three digits; without work the last one), employee or own business, people led, sex, age, an outcome, weights, cluster. The key from codes to classes: data/key.csv of the practice, from iscogen.
 
 ## You get
 
-[The class of ESeC for each person]{C7}. Then the gap in the outcome between workers and managers at the same age and sex, among people at work and among everybody, and the difference of both, with intervals.
+[The class of ESeC for people at work]{C7}: [1 and 2 managers and professionals, 3 clerks, 4 small businesses, 5 farmers, 6 supervisors, 7 sales and services, 8 skilled, 9 unskilled workers]{C6}. The gap between workers and managers of the same age and sex, at work and among everybody.
 
 ## Another method
 
@@ -23,22 +23,22 @@ $c$ is a cell of sex and age, $s_c$ its share of all people, and $\bar y$ the we
 ## In R
 
 ```r
-# dt: people with job (ISCO-08, 3 digits; without work: the last one), kind
-# ("employee", "own", "none"), leads, sex, age, outcome (0/1), weight, cluster
-# key: one row per job code, and one column with the class for each position
-library(data.table); stopifnot(dt$job %in% key$job, !anyNA(dt[, !"leads"]))
+# dt: job (ISCO-08, 3 digits; without work the last one), kind ("employee",
+# "own", "none"), leads, sex, age (25 to 64, others stop), outcome (0/1),
+# weight, cluster. key: job, employee, supervisor, alone, small_firm, large_firm
+library(data.table)
+dt[, cell := interaction(sex, cut(age, seq(24, 64, 10)))]
+stopifnot(dt$job %in% key$job, !anyNA(dt[, .(kind, cell, outcome, weight)]))
 dt[, position := fcase(kind == "own" & leads >= 10, "large_firm",
   kind == "own" & leads >= 1, "small_firm", kind == "own", "alone",
   kind == "employee", fifelse(leads >= 3, "supervisor", "employee"))]
-long <- melt(key, "job", variable.name = "position", value.name = "class")
-dt[long, class := i.class, on = c("job", "position")]
-# Short rule for everybody: like an employee, and farmers (611 to 613) in 5
+dt[melt(key, "job"), class := i.value, on = c("job", position = "variable")]
+# The gap counts everybody by the code alone: as an employee, farmers in 5
 dt[key, simple := i.employee, on = "job"][job %in% 611:613, simple := 5L]
-dt[, cell := paste(sex, cut(age, seq(24, 64, 10)))]
 gaps <- function(d) {  # workers (7 to 9) minus managers (1, 2), in points
-  size <- d[, .(w = sum(weight)), keyby = cell]$w
-  y <- function(p, k) p[simple %in% k, .(y = 100 * weighted.mean(outcome,
-    weight)), keyby = cell]$y  # per cent in each cell
+  y <- function(p, k) p[simple %in% k, 100 * tapply(weight * outcome, cell,
+    sum) / tapply(weight, cell, sum)]  # per cent in each cell, NA if empty
+  size <- d[, tapply(weight, cell, sum)]
   gap <- function(p) weighted.mean(y(p, 7:9) - y(p, 1:2), size)
   g <- c(at_work = gap(d[kind != "none"]), everybody = gap(d))
   c(g, difference = g[[2]] - g[[1]])
@@ -63,7 +63,7 @@ cbind(estimate = gaps(dt), t(apply(b, 1, quantile, c(0.025, 0.975))))
 
 ## In a paper
 
-We derived the European Socio-economic Classification (Harrison and Rose 2006) from three-digit ISCO-08 codes, employment status, size of the firm and supervision (three or more people), with the key by Harrison as distributed in iscogen (Jann 2019). People without work were classified by their last job; for [n] people ([x] per cent), no job was known. We compared workers (classes 7 to 9) with managers and professionals (1 and 2) within ten-year age groups and sex, and give intervals from a bootstrap of households.
+For people at work, we derived the European Socio-economic Classification (Harrison and Rose 2006) from three-digit ISCO-08 codes, employment status, size of the firm and supervision (three or more people), with the key by Harrison as distributed in iscogen (Jann 2019). To compare people at work with everybody, we classed all people by the code of their present or last job alone: as employees, and farmers (611 to 613) in class 5. For [n] people ([x] per cent), no job was known. We compared workers (classes 7 to 9) with managers and professionals (1 and 2) within ten-year age groups and sex. Intervals come from a bootstrap of households.
 
 ## References
 

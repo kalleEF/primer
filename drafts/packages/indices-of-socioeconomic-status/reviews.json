@@ -1,0 +1,793 @@
+{
+  "reviewers": [
+    {
+      "id": "learner",
+      "independent": true,
+      "completed": "2027-01-02",
+      "content": "67199e09de8aff7999cb40939be90c6ab2ca2f0a256e332da233bd568ab96ffb",
+      "approach": "I read package.json and then worked through the explainer, the toy example and the case in the order of a learner. I answered 5 check questions in the explainer, 3 in the case, 2 in the practice and 3 predictions before I read on. My answers agree with the package, except for the first check of the practice, which I then tested with the data. I played the toy example in a local browser at 900 and 375 pixels, used all controls and solved the 3 challenges. I answered all 15 quiz questions before opening the key: 13 of 13 closed answers agree, and my 2 texts contain the points of the key. In R, I ran the 10 worked steps of the practice, solved the 3 tasks before opening solutions.R and tasks.json (all values lie within the tolerances), checked the statements of the explanations, ran the script for own data as delivered and with another outcome, no weights and no households, and ran the lines of the cheat sheet, for which I first had to write the points of the three parts myself.",
+      "verdict": "The package teaches well what a sum hides: Anna and Ben, the town with 40, 30 and 20 per cent, and an index without any gradient over groups from 14 to 46 per cent. I can now build the score, compare it fairly with its parts and ask for the people who are missing. I do not approve it yet. The first check of the practice calls a true sentence misleading and says that it 'cannot be right' for two groups, although the tables of the same page show that it is right for both. Two more parts need a change: the toy example shows an income gradient for an outcome in which income 'plays no role' and leaves this unexplained at that place, and the cheat sheet does not say how the points are made. All of this can be solved with a few sentences. The case and one quiz question also use 'explain' in the statistical sense, a word that the learner has rejected for this section.",
+      "approved": false
+    },
+    {
+      "id": "teaching",
+      "independent": true,
+      "completed": "2027-01-02",
+      "content": "67199e09de8aff7999cb40939be90c6ab2ca2f0a256e332da233bd568ab96ffb",
+      "approach": "I read the brief, package.json, the explainer, the case, the quiz first without and then with its key, the practice, the sheet, the tutor briefing, place.md and the claims, in that order. I answered all 15 quiz questions before I opened the key and then checked every option, slip, hint and explanation, and the 3 tasks with their hints, slips and explanations. I ran the 10 worked steps, the 3 solutions, the own-data script (also without weights and clusters) and the lines of the cheat sheet in R, recalculated the typical slips, and calculated the numbers that the answers of the two check questions rest on, by profile, by education, and at the same age and sex. There are no cheat sheets of neighbours in the folder, so I compared with place.md. I played the toy example in a browser at 1,000 and 380 pixels: 3 experiments, 3 challenges, the keyboard, the text alternatives and 9 reference cases. I recalculated the scores of Anna, Ben and Mara, the invented town, the missing incomes, and both tables of the case.",
+      "verdict": "The toy example shows at a glance what a sum hides, the case teaches fair comparison with a real table, and every number that I recalculated was right. One check question in the practice has a wrong answer, which the learner can see from the table before it. And the case uses the word that the learner has asked to avoid, in a heading as well. Both are quickly repaired. The other findings are small: a word on ISEI, links to two neighbours, and the option of Q8.",
+      "approved": false
+    },
+    {
+      "id": "method",
+      "independent": true,
+      "completed": "2027-01-02",
+      "content": "67199e09de8aff7999cb40939be90c6ab2ca2f0a256e332da233bd568ab96ffb",
+      "approach": "I read brief, place.md and all files of the package, solved the 15 quiz questions before I opened the key, and compared all 25 statements with the folder sources/: the articles on back pain, on older people in Sweden and on the German index of 2018 in full, the review on mental health in all parts that the statements use, and the notes of the author (8 statements rest on notes alone). I recalculated the numbers of the texts, the quiz, the tasks and the tutor in Python and base R, and tested the rule for chance with 16,000 simulated studies. In a copy I ran toy.R, the model of the page in Node, all ten worked steps with the three solutions, the step for own data alone and without weights and clusters, second_route.R, and the lines of the cheat sheet with four other tables. Six web searches looked for corrections, newer versions of the index and missing positions. They return titles and addresses only, and I opened no page. No correction or retraction appeared for the articles.",
+      "verdict": "I found no wrong calculation, and the thread from Anna and Ben to the Polish data teaches the limits of a sum very well. The package cannot be approved yet, because the case quotes a Swedish study as support for a position that this study rejects. A source for the right side (Geyer et al. 2006) has to be read and added. The other eleven findings are small, and the most useful of them adds the interval of the low against the high group. For the other roles: explainer, toy, case and quiz add up to 90 minutes and the practice to 55, above the targets of 60 and 30.",
+      "approved": false
+    }
+  ],
+  "ratings": [
+    {
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The two tables and the figure with two bars of equal length carry the argument, and every calculation can be repeated: 11.9 twice, 11.2 for Mara, 40, 30 and 20 per cent, and the fall from 20 to 17 points. Two places made me read twice: the sentence that a model for 'mobility' was improved 'by 29 per cent', and the line below the first table that calls its numbers 'the real points of the survey'."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "clarity",
+      "rating": 2,
+      "reason": "The nine squares and the three sliders are easy to understand. But in the first experiment the text says that income 'plays no role', and the line above the figure shows −3.3 along income. The result even says that the gradients 'show it at once'. The reason comes only in the comment on the third challenge, and the briefing of the tutor expects the question. In the second figure, groups with 4 points stand at 3.7 and 4.3 on the axis without a word about it, and 'go together at 90 in place of 40 per cent' does not say per cent of what. At least the first point needs a sentence before a learner sees it, because the web app has no tutor."
+    },
+    {
+      "artifact": "case",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "Both tables can be read without guessing, and the step from the published numbers to those above chance can be repeated with 1 ÷ 351 for each free number; I got the same eight values. 'Free number' is defined only in the hidden answer of the first check, and the section after it needs the term. The wording with 'explain' is a separate finding."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "Each of the 15 questions has one answer that I could defend, the numbers are easy to calculate with, and the feedback for wrong numbers names the slip (Q2, Q5, Q13). Q8 uses 'explain' four times in the question and its options, which does not fit the learner's wish for this section."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "clarity",
+      "rating": 2,
+      "reason": "All 10 steps ran from top to bottom, and the text repeats the numbers on the screen. But the answer to the first check contradicts the tables. People with a medium score and more income smoke less often than the low group (33 against 42 per cent), and the answer calls the sentence that says so misleading and not right for them. My own correct answer was marked as wrong there. This check has to change before a learner sees it. The comments in the code and the other check are clear."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "rating": 2,
+      "reason": "The lines run, and every column is named. But they begin with finished points for education, occupation and income. To run them on the data of the practice, I had to write six lines for the points first, and nothing on the page tells how. 'A published version of an index' has to be looked up, although building the score is the first goal of the primer. The sentence for the result also ignores the minus signs."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "One new idea per section: points, a silent exchange rate, a choice by the question, missing parts. Equivalised income and the regression coefficient are in the prerequisites. Three terms are not explained and not listed: ISEI, correlation, and the gradient per standard deviation. The primers that explain them are only recommended and may not have been read."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "Two parts with three levels each are a good simplification of the index from the explainer. Each experiment changes one thing, and I could reason out all three answers. The unit 'points per standard deviation' appears on the first screen; I knew it only because I had met it in the primer on occupational status."
+    },
+    {
+      "artifact": "case",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The correction for chance was new to me, and it arrives in small steps: first the question whether the comparison is fair, then a measure without any link, then a table to check. It needs a division and a subtraction. The name ΔR² is explained in one clause, which is enough for the table."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The questions stay with what the explainer and the case have taught and change people, outcomes and numbers. Q8 asks me to apply the correction for chance to another study, which is demanding and fair, because the hint leads to it."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The functions of data.table are explained before they are used, and reformulate(), sapply() and cbind() in a model are explained in comments. There are many steps, and the break is proposed at a good place. The third task has no template; its hints describe the way without giving the code."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "rating": 4,
+      "reason": "Two people with the same 11.9 points and very different lives made me doubt a number that I have used in reading German health reports. After the first page I could say why one score is wanted, what it cannot tell, and that I would learn to look inside. The town in which income plays no role, and the ministry that plans a programme for 'the medium group', show the harm with four numbers. Each section begins with the question that the one before has left open."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The second experiment stays in mind: the index shows no gradient at all, and the groups run from 14 to 46 per cent. I had to commit myself before each result, and the challenges ask for worlds in which the index wins as well, so the example is fair to both sides."
+    },
+    {
+      "artifact": "case",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The question whether 0.04 for the job and 0.02 for the index can be compared made me look at the column that I had skipped. Writing a more careful sentence than the article's 'most important single measure' is close to what I do in reviews. The two numbers that changed places are a useful reminder for my own papers."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "Good distractors made me think twice, for example in Q4, where an even gradient says so little about the two parts, and in Q3, where the size of the low group is a matter of definition. The letter in Q9 is one that I could send."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The change of the leader, education for smoking and income for health, is a result that I want to test with data of my own. The same score with 15 and 33 per cent smokers makes the explainer's idea real. Each task changes one decision that an author of an index has to make."
+    },
+    {
+      "artifact": "package",
+      "criterion": "pace",
+      "rating": 3,
+      "reason": "My times are 29 minutes for the explainer (stated 30), 16 for the toy example (18), 14 for the case (14), 26 for the quiz (28) and 58 for the practice (55), so all lie within a third. The first four parts take 85 minutes and not 60, and the practice 58 and not 30. The ten worked steps are many, but each of them serves one of the goals."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Two lives with the same score open the text and come back in every section. The learner builds the index, sees what it hides in a town with four groups, then asks when to use it, and last what to do with gaps. Each section begins with the question that the one before has left (\"Now you can build the index. What does it leave invisible?\")."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "The steps are well ordered: the same index for two different outcomes, then no gradient at all over groups from 14 to 46 per cent, then a town in which all this hardly matters. The first challenge asks when an index is better than its parts, so the toy does not preach against it."
+    },
+    {
+      "artifact": "case",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Begins with the question of a real study and its table, asks at once whether the comparison is fair, answers with a small calculation, and then looks at a slip in the article and at the people who were taken out. Each section changes how the first table is read."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Starts with one person and the sum (Q1, Q2), goes on to what can be concluded from an index (Q4, Q7), and ends with missing people and unfair comparisons. The refresh questions take new outcomes for the same goals."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Points, sum, groups, profiles, gradients, intervals: each step uses the one before, and row 2 of the table is added up by hand. Support falls from one line to four blanks to a task without a template. Creating the points is shown and never practised."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Strong contrasts (Anna and Ben, index and parts, three ways to treat a gap), an invented town small enough to check by hand, and positions of authors who disagree, resolved by asking for which question each one speaks. Check questions ask for objections and not for definitions."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "teaching_practice",
+      "rating": 4,
+      "reason": "In experiment 1 the line of the index does not move at all, and only the dots behind it change places. In experiment 2 it lies flat over the widest spread. Picture, numbers and text say the same thing in three ways, and every wrong prediction is a belief that people hold. I would show this to colleagues."
+    },
+    {
+      "artifact": "case",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "The learner finds out that 0.04 with five free numbers and 0.02 with one cannot be compared directly, and then rewrites the conclusion of the article with more care. The tool that does this in practice, the adjusted R², is not named."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Slips come from real errors: both occupations added (20.2), the remaining gap in place of its change (15), the wrong denominator (12). Explanations add one thought each, for example that the index cannot show whether fewer people live in poor conditions (Q3)."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "The learner sees twice that the leader changes with the outcome (education for smoking, income for health), and is warned of sex as a reason for a difference before the adjusted numbers come. Overlap and differences are handled by one draw for all measures."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "All numbers were recalculated and are right (11.9 twice, 11.2 and 9.4, 40, 30 and 20, 23 per cent and 17 points). Terms agree with the toy, the case and the practice. ISEI is named without an explanation, and the list of points leaves out the one that Ben needs."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Same terms as the explainer (points, parts, gradient per standard deviation), other numbers. 9 reference cases agree with the R script."
+    },
+    {
+      "artifact": "case",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Both tables are right after recalculation (0.0043, 0.0258, 0.0029 and 0.0172 for pain). The index of the study is named as a forerunner of the German one, and the sample is the same as in \"When a part is missing\"."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Points, rules and limits are those of the explainer and the case (the higher occupation counts, the lowest fifth is low). The review links lead to the right sections."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Every number in the text agrees with my run: 12,623 people, 42 and 15 per cent, 13.6 and 11.8 points, 0.8 (0.2 to 1.3) and 1.0 (0.4 to 1.6). One answer does not fit its own table, which is named under assessment."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "The lines run and give the numbers of the practice, names in the output agree with the sentence under \"Reading the result\", and the mistakes repeat the explainer. The text for a paper speaks of groups that the lines do not form."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "The figure has a text alternative with all six numbers, and every piece of the bars carries its name, so no colour is needed. Odds are explained in a sentence. German terms such as Abitur stay without a word for readers from elsewhere."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "All controls work with the keyboard, both figures have text alternatives with their numbers, results are read aloud and stand in a table. Names stand beside the two dots that matter, and nothing is cut off at 380 pixels. The text alternative of the first figure calls the levels of education 1 to 3 and could say little, medium and much."
+    },
+    {
+      "artifact": "case",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "No figure, two tables with headers, ΔR² explained in words. The people who were taken out are named by their work and without judgement."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "Short prompts, no figures, numbers with units. Groups are described by what they have (little education, a low income) and not by a judgement."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "The plot has a text alternative with all six numbers, and the bars differ in lightness and stand in a fixed order with a legend. Comments explain each step."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "rating": 3,
+      "reason": "15 questions: 9 choices, 4 numbers, 2 free texts. The numbers are right (15.5, 6.1, 5, 45), and each choice has one defensible answer. In Q8, the right option gives a reason that its own explanation goes beyond. Rubrics give points for the mechanism and for what the learner asks for."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "assessment",
+      "rating": 2,
+      "reason": "The three tasks are sound: the solutions reproduce the expected values, slips catch a missing weight, the wrong rows and zero points for a missing income, and the last task has no template. But the check question after \"The same score, other lives\" has a wrong answer: the sentence that it calls misleading is true for all three profiles."
+    },
+    {
+      "artifact": "package",
+      "criterion": "alignment",
+      "rating": 2,
+      "reason": "Each goal is taught and tested on its level; G1 and G3 have no task of their own. One wish is clearly not met: the learner has rejected the word \"explain\" for links in these primers, and the case uses it in a heading and five more times, and Q8 with its feedback as well. Prerequisites leave out the correlation."
+    },
+    {
+      "artifact": "package",
+      "criterion": "focus",
+      "rating": 3,
+      "reason": "Principal components, multiple imputation and causes are excluded with reasons, and the follow-up topics continue the path. The 90 minutes before the practice are above the target of 60, and each part serves a goal. Missing incomes and fair comparisons are also goals of two neighbours."
+    },
+    {
+      "artifact": "package",
+      "criterion": "transfer",
+      "rating": 3,
+      "reason": "\"Index or parts?\" says for which question to take which, the report sentence names whose occupation counts, and the own-data script asks for the points of the learner's own levels, checks them, and counts people without an index."
+    },
+    {
+      "artifact": "package",
+      "criterion": "self_regulation",
+      "rating": 3,
+      "reason": "Opening question without a single right answer, predictions in the toy, the appeal to doubt the table before reading on in the case, skip notes with a concrete test, and two sentences for a methods section before the explanation opens."
+    },
+    {
+      "artifact": "package",
+      "criterion": "tutoring",
+      "rating": 3,
+      "reason": "Seven misunderstandings with a question each, three other explanations (decathlon, school report, exchange office), every number of the explainer, states and solutions of the toy, slips, numbers of the practice beyond the text (three parts in one model), and limits."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "I recalculated every number: 11.9 for Anna and Ben, 11.2 and 9.4 for Mara, the town with 40, 30 and 20 per cent, and the fall of the gap from 20 to 17 points. The points, limits and correlations of the German index agree with the notes and with the article of 2018. Definitions and reasons are right as well. My objections to this part concern sources and the fairness of one comparison."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "The model in index.html and toy.R give the same 54 values as reference.json. The texts fit: −6.8 for both outcomes with −8.2 and −3.3 changing places, a flat index with groups from 14 to 46 per cent, and −8.0 against −8.2 at 90 per cent. Each challenge is solved by its example and not by the start."
+    },
+    {
+      "artifact": "case",
+      "criterion": "correctness",
+      "rating": 3,
+      "reason": "Both tables, the mix-up of 0.01 and 0.02 and the numbers of people agree with the article, and my simulation confirms the rule for chance. One number belongs to other people: the 14.9 points describe the 367 people before the last step, and the text gives them for those who are left after it."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "I solved all 15 questions before I opened the key and got the same answers. The four number keys and the 13 slips are right. In Q8, chance gives 0.035 and 0.005, so \"neither can be said to lead\" is the only option with a right reason. I found no second defensible answer."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "Every printed number and all nine expected values come out with my own code, from the points (2.24 and 3.79) to the gradients (−8.73, −9.50, −4.49, −5.45) and the two profiles (13.6 and −11.8 points). The sentences on the results say what the numbers show. I found no error."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "Formula, range, reading and typical mistakes are right. The lines give −8.73, −9.50, −6.91 and −5.26 and the differences 0.77, −1.82 and −3.47, like my own calculation."
+    },
+    {
+      "artifact": "package",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "Goals, prerequisites, scope, follow-up topics and open points are right. I recalculated the numbers in tutor.md, also those that stand nowhere else: −8.3, −0.7 and −1.4 with all three parts in one model, −2.22 for health along ISEI with everybody who has a job, and −8.04 with zero points for a missing income."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "rating": 3,
+      "reason": "All statements are supported. But three sentences use them for more than they carry or leave a part out: the loss from 1,071 to 654 people mixes missing answers with missing jobs; the Swedish study recommends income alone for exactly the purpose for which it is quoted; and the odds of 3.9 and 3.5 stand without their condition and without an interval."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "The town is called invented on the first page, and no text claims a result about the world. The remark that the parts go together less closely in real surveys agrees with the correlations of C10 (0.36 to 0.64)."
+    },
+    {
+      "artifact": "case",
+      "criterion": "evidence",
+      "rating": 2,
+      "reason": "C12, C14 and C16 to C22 are supported as numbers. But the last section quotes a Swedish study as agreement that the measures are not interchangeable, and this study concludes that, apart from income, they are. A disputed point is thus shown from one side, with a source of the other side. The word \"forerunner\" for the index of the study has no source either."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "The feedback rests on C1, C2, C7, C8, C10 to C12, C15 and C19, which I found in the sources or recalculated. Q6 and Q14 use the recommendation of the makers of the index as it is written."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "C1, C15 and C24 are supported, the file and its preparation are described, and the text says how the points differ from the German ones. All other statements are results of the file."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "C1, C11 and C15 hold as they are worded here, and the text for a paper names the version of the index with its article."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The three rules for a fair comparison (same people, same unit, interval of the difference) are the best part of the text, and the condition for leaving people out is named. The comparison of 29 with 16 per cent breaks a rule that the case teaches: the parts use eight free numbers and the index two."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The model separates two links with the outcome from the link between the parts, and gives slopes per standard deviation for all three measures. The third challenge shows a borrowed gradient. Chance plays no role, which fits an invented town."
+    },
+    {
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "Taking off the part of chance is the right idea and is done correctly, and the conclusion stays careful: job or index, nobody can say. The published values have two decimals, so their rounding is as large as the correction for education and the index. This limit is not named."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "Q4 asks for the only safe conclusion, Q8 for free numbers, Q11 for the size of the groups, Q9 and Q15 for people with missing answers. The explanations say that a link is no proof of a cause."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The gradients, their differences, the two profiles, the other weight, the people without an income and the filled index all have intervals from whole households, and the unknown design is named. The usual result of such an index, the low against the high group, has none, although explainer and cheat sheet promise it."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "rating": 4,
+      "reason": "toy.R runs from top to bottom in an empty session, builds the nine groups with CJ(), explains each column, gives the reason for suppressWarnings(), and ends with all values. The model of the page uses the same names. No outside address is used."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "rating": 3,
+      "reason": "All steps, solutions, the step for own data alone (also without weights and clusters) and second_route.R run without an error and agree with tasks.json. The text warns that rounded points move nine people, which is right. Only slope() in the first task takes the coefficient by its position [[2]] without a word."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "rating": 3,
+      "reason": "The lines agree with the second calculation, print the people without an index first, and stop if age, sex, outcome or weights are missing. A table with other ages works. Points outside 1 to 7 pass without a message, but the first comment names this condition."
+    },
+    {
+      "artifact": "package",
+      "criterion": "depth",
+      "rating": 3,
+      "reason": "The same idea, one score and two lives, comes by hand, in the toy example and in data of 14,331 people, and each time the reader sees why the sum hides it. Limits are shown with the missing incomes. Slope index, concentration index and multiple imputation are named as neighbours. The dispute on interchangeable measures is only half told."
+    },
+    {
+      "artifact": "package",
+      "criterion": "responsibility",
+      "rating": 3,
+      "reason": "The households have new numbers, the makers of the survey call their database public, the texts use no quotations, and goals and texts keep description and cause apart. Against the wish of the learner, the case and a question speak of differences that a measure or chance \"explains\". That no written licence was found stands in data.json only."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "serious",
+      "finding": "Section #profiles, check question: a report writes that people with a medium status 'smoke less often than those with a low status'. I answered that this is true for all three profiles. In the table of section #who, 42 per cent of the low group smoke. Among the people with 10 to 12 points, it is 26 per cent for even profiles, 15 for more education and 33 for more income. At the same age and sex, those with more income are still 12 points below the low group (my bootstrap: 7 to 16). The model answer calls the sentence misleading for people with little education and a high income, compares them with the opposite profile in place of the low group, and ends with 'cannot be right for both'. It is right for both. A learner who uses the tables is told that a correct answer is wrong, at the place where the main idea of the primer meets real data. Solution: test another sentence, for example 'Of people with a medium status, 29 per cent smoke', which describes neither the 15 nor the 33 per cent. Or keep the sentence and answer: 'It is true for all three profiles. But the distance to the low group is 27 points for one and 10 points for another, and the one number for the medium group hides this.'",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F2",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "The learner has rejected the word 'explaining' for this section, because it sounds like a cause. The case uses it in the statistical sense without a comment: 'how much of the differences in pain a measure explains' (#data), 'More free numbers explain more' (first check), the heading 'How much does chance explain?' and 'chance could explain nearly everything' (#chance). Q8 of the quiz says that two models 'explain sick leave' and repeats the word in its options and feedback. Solution: 'which part of the differences in pain goes along with the measure', 'What does chance alone give?', and 'Model A reaches 0.05, B 0.04'. One sentence can then say that articles call this 'explained variance' and that the name says nothing about causes.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F3",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "Three terms are used without an explanation and are not among the prerequisites. ISEI decides on the points for the occupation (#recipe) and stands in the sentence for a report. 'The parts correlate between 0.36 and 0.47' (#hides) needs the correlation, which the neighbour on occupational status lists as a prerequisite. 'Gradients per standard deviation' (#choice, and the first screen of the toy example) are explained in the practice only. The primers that teach these terms are recommended and not required, so a learner may come without them. Solution: half a sentence for each at its first place, for example 'ISEI, a score for occupations made from the schooling and the income of their people', or add correlation and the gradient per standard deviation to the prerequisites.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F4",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section #choice, third bullet: 'In a Swedish study of older people, all parts together improved a model for mobility by 29 per cent, an index by 16.' I did not know what was 29 per cent better, and in a text on social position I first read 'mobility' as moves between classes. The text also leaves out who did the study, as it does for the handbook on cancer in #hides, while it names the authors of all other studies. Solution: name the authors and the year, write 'difficulties with walking and moving', and say what the percentage measures, such as 'the fit of the model with age and sex became 29 per cent better'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F5",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section #question, line below the first table: 'These are the real points of the survey from 2009.' After two short life stories, this sounds as if Anna and Ben had taken part in the survey. Solution: 'Anna and Ben are invented. The points are those that the survey of 2009 gave for such degrees, jobs and incomes.'",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F6",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Experiment 1: the outcome goes along with education only, 'and income plays no role'. Above the figure stands 'Along income: −3.3'. I expected 0 and looked for my mistake. The result says that the gradients along education and income 'show it at once', but two gradients of −8.2 and −3.3 look as if both parts mattered. That income borrows its gradient from education comes only in the comment on the third challenge. The briefing of the tutor foresees this question, and the web app has no tutor. Solution: add to the result of experiment 1: 'Income shows −3.3 although it plays no role, because people with a high income have more education here. The third challenge comes back to this.'",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F7",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Figure 'What the index shows': groups with the same score are drawn side by side, so at 4 points the dots stand at about 3.7, 4.0 and 4.3 on an axis that counts whole points. I asked myself how a group can have 3.7 points. Only a comment in the code says that the dots were moved so that none hides another. Solution: one sentence in the introduction, such as 'Dots side by side at a number have the same score', or light bands for the five scores.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F8",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Experiment 3 and the third slider: both parts 'go together at 90 in place of 40 per cent'. Per cent of what is not said, so I could not connect the number with the 0.36 to 0.64 of the explainer. In the model, the two values are exactly correlations of 0.9 and 0.4. Solution: call the slider 'Correlation of education and income' and write 0.9 and 0.4. Then the sentence that real parts go together 'far less closely' can be checked against the explainer.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F9",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section #chance: 'each free number then explains about 1 ÷ (n − 1)', and a column of the table is headed 'Free numbers'. What a free number is stands only in the hidden answer of the check before. Whoever answers the check in the head and reads on has no definition. Solution: repeat it in the text: 'A measure with six groups has five free numbers, because one group is the reference. The index has one, the slope of its line.'",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F10",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "The fields 'You need' and 'In R' begin with finished points from 1 to 7 for the three parts and send me to 'a published version of an index'. Building the score is the first goal of the primer, and the practice does it in two steps, but the page does not hold these steps. With a degree, an ISEI score and an income in my data, I could not start. Solution: three lines in 'You need' or 'In R': education by the average income of each level, drawn to a line from 1 to 7; occupation as 1 + 6 × (ISEI − 11) ÷ 78; income in 13 equal groups from 1 to 7 in steps of 0.5. Add that the published German points are in Lampert and colleagues (2013).",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F11",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Field 'Reading the result': the lines print −8.7 for the index, −9.5 for education and +0.8 for minus.edu. The sentence says '*index* points less frequent' and 'a difference of *minus.edu*'. Filled in as it stands, it becomes '−8.7 points less frequent', and nobody can see which of the two gradients is steeper. The practice explains that a difference above zero means a steeper part; the page does not. Solution: add 'without the minus sign' and 'a positive difference means that the part is steeper than the index'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F12",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "assessment",
+      "severity": "serious",
+      "finding": "\"The same score, other lives\", check question on the sentence \"People with a medium status smoke less often than those with a low status.\" The answer says that the sentence is misleading for people with little education and a high income, because 33 per cent of them smoke, and that it \"cannot be right for both\" profiles. But in the group with a low status 42 per cent smoke, as the step before has printed. So the sentence is true for people with more income (33), for even profiles (26) and for people with more education (15). It also stays true at the same age and sex, where the three profiles lie 12, 16 and 25 points below the low group. A learner who compares the numbers finds that the answer is wrong, and one who does not learns a wrong conclusion. Solution: let the report write about the average, for example \"Of the people with a medium status, 29 per cent smoke\". Then the answer fits: the number describes even profiles, and it is too low for more income (33) and far too high for more education (15).",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F13",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "The learner has rejected \"explaining\" in these primers, because it sounds like a cause, and place.md has this as a convention. The case uses the word for the gain in R²: \"how much of the differences in pain a measure explains in addition\", the heading \"How much does chance explain?\", \"More free numbers explain more\", \"each free number then explains\", \"chance could explain nearly everything\". Q8 begins with \"Two models explain sick leave\". Solution: \"how much of the differences in pain goes along with a measure in addition\", \"How much would chance alone give?\", and one remark that articles call this \"explained variance\" and mean no cause.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F14",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "The prerequisites do not name the correlation. \"What the sum hides\" says that the parts \"correlate between 0.36 and 0.47\", and this has to be judged as loose or close in order to follow the conclusion. The third experiment of the toy asks the learner to look at correlations as well. The primer on occupational status has an entry that could be taken over. Solution: add it.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F15",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q8: the right option is \"Neither can be said to lead: A has more free numbers\". The feedback then says that the index is ahead above chance, 0.035 against 0.015. A learner who calculates as the case has taught finds the index in front, and the only option for the index has a reason that is plainly false. The right option is saved by the missing interval, which it does not mention. Solution: numbers that are equal after chance is taken off (for example B with 0.02), or the option \"This cannot be read from 0.05 and 0.04, because A has more free numbers\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F16",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "\"How the index is made\" gives the points for occupation \"by its average ISEI\" and does not say what ISEI is. The primer on occupational status comes before this one only as a recommendation, so a learner may not know it. Something that matters for this primer is lost as well: ISEI is itself made from the education and the income in an occupation. So the sum counts both twice, once for the person or household and once for the occupation. Solution: half a sentence on ISEI, and one sentence on this in \"What the sum hides\", with the link that is already there.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F17",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "Two sections treat topics that neighbours have as goals, without a link or a word on the difference. \"Index or parts?\" lists what makes a comparison unfair, which is \"Four reasons for different gaps\" in primer:measures-of-social-position. \"When a part is missing\" treats people who do not state their income, which is \"People who do not answer\" in primer:measuring-income. Solution: a link in both places and half a sentence on what is new here, for example that one missing part removes the whole score.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F18",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "Ben \"leads a workshop as a master craftsman\" and gets 2.4 points for this, as many as Anna for selling tickets. The list in \"How the index is made\" gives 2.4 points for \"employees with simple tasks\" and does not name master craftsmen, although the points of the survey have them with 2.4 (claim C3). A learner will suspect an error in the first table or in their own reading. Solution: add \"master craftsmen 2.4\" to the list, and perhaps say that this is one of the decisions that a sum hides.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F19",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "\"Index or parts?\": \"all parts together improved a model for mobility by 29 per cent, an index by 16\". Nobody can tell from this what was improved and compared with what. By claim C23 it is the fit of the model, compared with a model with age, sex and the source of the data. The study is not named either, here and in the last section of the case (\"in a Swedish study of older people\"), while the learner wants the source of each real example in the text. Solution: name the authors, and write \"the fit of a model with age and sex became 29 per cent better with all parts and 16 per cent better with an index\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F20",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "\"How much does chance explain?\" corrects the gains by hand and calls the coefficients \"free numbers\". It does not say that this is what the adjusted R² does, and that articles speak of parameters or degrees of freedom. Only the tutor briefing has this. The learner writes papers and would look for a word to use and to cite. Solution: one sentence at the end of the section with both terms.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F21",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "\"In a paper\" says that the lowest and the highest fifth formed the groups of low and high status. The lines under \"In R\" do not form these groups, and no result refers to them. Solution: two lines that cut the index at 0.2 and 0.8 of the people and give the outcome in each group, as in the practice, or leave the sentence out.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F22",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "The learner may begin with the quiz. Q1 asks for a score \"in the German index\" without saying which index this is, and Q8 speaks of \"free numbers\", a word that only the case introduces. Solution: in Q1 \"the index of the German health surveys, which adds points for education, occupation and income\", and in Q8 \"more free numbers (coefficients)\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F23",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "Some sentences are not idiomatic and slow down readers, above all those whose first language is not English: \"The rule on whose occupation counts belongs into every report\" (belongs in), \"whoever does not tell the income has no score\" (does not state their income), in Q12 \"From where do the points for education in the German index come?\" (Where do the points come from), and in the practice \"look who they are\" (look at who they are). Abitur deserves two words of explanation, such as \"the certificate for university\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F24",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "evidence",
+      "severity": "serious",
+      "finding": "Case #limits, first point: the measures are not interchangeable in this sample, and \"This fits larger studies\", followed by the Swedish study of older people (C21). The percentages are right, but the study says the opposite. Its abstract reports only minor differences between the measures. Its discussion finds that education, class and complexity of work are statistically interchangeable and that only income keeps a link of its own, and it contrasts this with Geyer and colleagues, who had argued against interchanging them. The learner takes a source of the other side for a confirmation and does not learn that the point is disputed. Solution: name both sides. For \"not interchangeable\", read and cite Geyer et al. 2006 (J Epidemiol Community Health 60:804-810), which both articles in the folder discuss: education was closest to diabetes, income to mortality. Then: \"In a Swedish study of older people, however, the measures differed little, and only income kept a link beside the others.\" The same two sentences would also help in explainer #choice, where the position rests on 352 patients alone.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F25",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Explainer #choice, third bullet (social position as a nuisance). The bullet recommends the index or all parts together and quotes the Swedish study with 29 against 16 per cent. The study gives its own advice for just this purpose: in old age, income alone may be the better choice, because the index did not capture clearly more. The reader does not learn this. Solution: add \"The authors of this study would take income alone for such an adjustment, at least among older people.\"",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F26",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Explainer #choice, third bullet: \"The parts together can do more, because nothing forces a common weight on them\", with 29 against 16 per cent. In this study, the four measures enter with eight free numbers, and the index, cut into three groups, with two. The case of this primer teaches that more free numbers explain more and that such a comparison is not fair. Solution: add half a sentence, for example \"a part of this lead comes from the larger number of groups\", with a link to the section on chance in the case.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F27",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Explainer #missing: \"In practice, this is no small matter\", with 654 of 1,071 people. The article took out people without a job and people with a missing answer in one step and does not say how many belong to each. So the number cannot show how large the problem of missing answers is. For the German index itself, C15 holds better numbers that the text leaves out: after incomes were estimated, 0.4 per cent of the people had no index in 2009 and 3.4 per cent in the examination survey. Solution: use the 12 per cent of the practice (1,708 of 14,331) for the size of the problem and the 0.4 and 3.4 per cent for what an estimate achieves, or say that the 654 also exclude people without a job.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F28",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Explainer #motivation: the odds of 3.9 (men) and 3.5 (women) stand without the condition that C5 names, age in the model, and without an interval. The notes of the author hold no interval either. Solution: look up the intervals in Tables 5 and 6 of the article and write \"at the same age, 3.9 times (from ... to ...)\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F29",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Case #missing, last sentence of the answer: \"On average, they had 14.9 of 21 points\", said of the people who are left after the last step (352). Table 2 of the article gives this mean for 367 people, before the groups with fewer than ten people were removed. Without these people, most of them with little education or simple jobs, the mean is probably a little higher. Solution: \"Before this last step, the average was 14.9 of 21 points.\"",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F30",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Case #data: the index of Winkler and Scheuch is called \"a forerunner of the German index from the explainer\" under C17. Neither C17 nor the article says so; the article calls it a revised version of older recommendations of a German working group. The explainer names Winkler and Stolzenberg for the older index, so the reader meets two pairs of names without a word on how they belong together. Solution: \"an older German index with the same three parts\", or a source for the relation.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F31",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Case #chance. The published gains have two decimals, so each can be off by 0.005. The corrections for education and the index are 0.006 and 0.003, so values such as 0.00 and 0.01 cannot be told apart, and the distance of 0.01 between job and index can be anything from about 0 to 0.02. The conclusion of the case already fits this, but the reason is missing. Solution: one sentence below the table: \"The published numbers are rounded to 0.01, so the last digit of our two columns is uncertain.\"",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F32",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "responsibility",
+      "severity": "minor",
+      "finding": "Case #numbers and #chance, and quiz Q8: a measure or chance \"explains\" a part of the differences, up to the heading \"How much does chance explain?\" and \"Two models explain sick leave\". The learner has rejected this word for the sections on measuring, because it sounds like a cause, and place.md repeats it as a convention. Solution: speak of the part of the differences that goes along with a measure, introduce \"explained variance\" once as the usual technical term with the remark that it means no cause, and rename the heading, for example \"How much comes from chance alone?\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F33",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Practice \"Who has an index?\". The table gives 42, 29 and 15 per cent smokers in the low, medium and high group, and the text calls this the result that a health report shows. But the difference between the low and the high group, the same at equal age and sex, and its interval are never calculated. The explainer ends with such a sentence (8 points, 4 to 12), and the text for a paper on the cheat sheet speaks of both groups, while its R lines never form them. I get 24.7 points for smoking at the same age and sex (21.4 to 28.1). Solution: add the group difference to compare() in \"How sure are we?\", and a line with the groups to the cheat sheet, or take the groups out of its text for a paper.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F34",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "sources.json: S6, the handbook of the IARC, is not marked as key, although C25 rests on it alone, the warning in explainer #hides that a composite measure may hide what single measures show. Solution: set key to true, and say in the open points that the chapter was read through a tool and is known from notes.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F35",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "responsibility",
+      "severity": "minor",
+      "finding": "package.json, open points. data.json says that no written licence was found for the survey and that its makers call it public and free of charge. The learner receives this file and may pass it on, but the open points do not mention it. Solution: one sentence in the open points, with the source that has to be named.",
+      "resolution": "",
+      "settled": false
+    }
+  ]
+}

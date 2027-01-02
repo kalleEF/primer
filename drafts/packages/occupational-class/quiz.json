@@ -5,7 +5,7 @@
       "set": "core",
       "type": "choice",
       "goal": "G1",
-      "prompt": "Mira runs a small restaurant, cooks herself and has four employees. The key says for cooks (code 512): employee 7, supervisor 6, self-employed with up to 9 employees 4, with 10 or more 1. In which class does she stand?",
+      "prompt": "Mira runs a small restaurant, does the cooking herself and has four employees. The key says for cooks (code 512): employee 7, supervisor 6, self-employed with up to 9 employees 4, with 10 or more 1. In which class does she stand?",
       "options": [
         {
           "id": "a",
@@ -84,7 +84,7 @@
       "set": "core",
       "type": "choice",
       "goal": "G2",
-      "prompt": "What do two people in the same class of ESeC have in common?",
+      "prompt": "The European Socio-economic Classification (ESeC) sorts people with a job into nine classes. What do two people in the same class have in common?",
       "options": [
         {
           "id": "a",
@@ -229,7 +229,7 @@
       "hints": [
         "Who is in B and missing in A?"
       ],
-      "explanation": "The studies differ only in the people without work. If the gap is larger with them, poor health must be more frequent among the people without work from the working class. This is the usual pattern in European data.",
+      "explanation": "The studies differ only in the people without work. People in poor health leave the count of study A if they have left work. If this happens more often in the working class than among managers, the gap in A is too small. In 26 European countries, men with a chronic illness were in paid work less often than the others, and the difference was largest with a low level of education.",
       "review": "explainer#who",
       "claims": [
         "C13",
@@ -369,7 +369,7 @@
         },
         {
           "value": 0.77,
-          "feedback": "You divided by the rate of skilled workers. The reference are the managers."
+          "feedback": "You divided by the rate of skilled workers. The managers are the reference."
         },
         {
           "value": 1.86,
@@ -453,7 +453,7 @@
           "points": 2
         }
       ],
-      "model_answer": "In Y, the study knows less than half of the women. Those with depression may have left work more often, and perhaps more so in the lower classes. Then the gap among women at work is too small, and the error is larger in Y than in X. The comparison could show the labour markets more than social inequality. I would ask for both gaps with all women, counted by their last job or by the class of their household, and for the number of women without a known class in each country.",
+      "model_answer": "In Y, the study knows less than half of the women. Those with depression may have left work more often, and perhaps more so in the working class. Then the gap among women at work is too small, and the error is larger in Y than in X. The comparison could show the labour markets more than social inequality. I would ask for both gaps with all women, counted by their last job or by the class of their household, and for the number of women without a known class in each country.",
       "hints": [
         "Which women are missing in Y, and is it the same share as in X?"
       ],
@@ -546,7 +546,7 @@
       "review": "explainer#order",
       "claims": [
         "C17",
-        "C23"
+        "C25"
       ]
     },
     {
@@ -578,7 +578,7 @@
           "id": "d",
           "text": "She belongs to the tenth class of people without work",
           "correct": false,
-          "feedback": "This class is for people who never worked or have been unemployed for a long time."
+          "feedback": "This class is for people who have never worked and for people who have been unemployed for six months or more."
         }
       ],
       "hints": [
@@ -614,7 +614,7 @@
           "id": "c",
           "text": "Look up who is missing in B",
           "correct": true,
-          "feedback": "Yes. If people in poor health from lower classes are missing, the gap in B is too small."
+          "feedback": "Yes. If people in poor health from the working class are missing, the gap in B is too small."
         },
         {
           "id": "d",

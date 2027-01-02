@@ -16,3 +16,7 @@ m <- 36 * .75 / (36 * .75 + 264 * .9); w <- 150 * .4 / (150 * .4 + 350 * .9); sh
 before <- 150 * .6 / (150 * .6 + 350 * .9); after <- 150 * .2 / (150 * .2 + 350 * .9); show("toy: before the pension", 100 * (before - m), 12); show("toy: after", 100 * (after - m), -1.5); show("toy: job alone", 100 * 186 / 700, 26.6); show("toy: gap, job alone", 100 * 186 / 700 - 12, 14.6)
 # Practice: figures in the texts that are differences of printed values
 show("practice: gap everybody, all ages", 21.6 - 15.0, 6.6, 1e-6); show("practice: older by", 51.5 - 42.2, 9.3, 1e-6)
+# Added on 2 January 2027
+show("motivation: ratio in France", 235 / 217, 1.08, 0.0051); show("lowest ratio of manual workers in Europe (Italy)", min(2.57, 2.24, 1.69, 1.99, 2.17, 1.62, 2.36, 2.43), 1.62, 1e-9); show("highest (Finland)", max(2.57, 2.24, 1.69, 1.99, 2.17, 1.62, 2.36, 2.43), 2.57, 1e-9)
+show("toy: self-employed at work", 100 * 36 * .75 / (36 * .75 + 164 * .9), 15.5)
+show("practice: change, men", 5.5561 - 1.5100, 4.05, 0.0051); show("practice: change, women", 5.7929 - 4.0350, 1.76, 0.0051); show("practice: men minus women", 4.0461 - 1.7579, 2.3)

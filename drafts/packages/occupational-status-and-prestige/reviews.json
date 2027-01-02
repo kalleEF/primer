@@ -1,0 +1,863 @@
+{
+  "reviewers": [
+    {
+      "id": "learner",
+      "independent": true,
+      "completed": "2027-01-02",
+      "content": "ec75455af9356a11e90c1666fb75526cdcffc1e0916eeff7aa52b4f4931fd191",
+      "approach": "I read package.json and then worked through the explainer, the toy example and the case in the order of a learner. I answered 5 check questions in the explainer, 3 in the case and 3 predictions before I read on. My answers agree with the package, except for the last check of the case, where I could only guess at the idea of the shared model. I played the toy example in a local browser at 900 and 375 pixels, dragged the farmer's point and solved the 3 challenges. I answered all 16 quiz questions before opening the key: 14 of 14 closed answers agree, and my 2 texts contain the points of the key. In R, I ran the 7 worked steps of the practice, solved the 3 tasks before opening solutions.R and tasks.json (all values lie within the tolerances), recalculated the numbers in the explanations, ran the script for own data as delivered and with another list, no weights and no households, and ran the lines of the cheat sheet. I also recalculated the toy example in R to test the comments of its experiments and challenges.",
+      "verdict": "I approve this package. After the first page I knew why a farmer can stand at 44 on one scale and at 18 on the other, and at the end I could attach a scale to job codes, compare two gradients with an interval and answer an article that adjusts status for education. The path from the wedding to a score of my own and to the farmers in Poland holds together, and every task could be solved. My 11 findings are small: some sentences with two kinds of points, a challenge whose solution hides the farmer under other names, a task that asks for more than its interval can tell, and a cheat sheet that does not say what the two scales are made of. For the reviewers of evidence: the case gives the author's own reading of two numbers that contradict each other (0.75 and 1.22) without calling it a reading.",
+      "approved": true
+    },
+    {
+      "id": "teaching",
+      "independent": true,
+      "completed": "2027-01-02",
+      "content": "ec75455af9356a11e90c1666fb75526cdcffc1e0916eeff7aa52b4f4931fd191",
+      "approach": "I read the brief, package.json, the explainer, the case, the quiz first without and then with its key, the practice, the sheet, the tutor briefing, place.md and the claims, in that order. I answered all 16 quiz questions before I opened the key and then checked every option, slip, hint and explanation, and the 3 tasks with their hints, slips and explanations. I ran the 7 worked steps, the 3 solutions, the own-data script (also without weights and clusters) and the lines of the cheat sheet in R, and recalculated the typical slips, the sizes of the five groups, the reason given for the farmers, and the distance between the two lists of ISEI-08 in scales.csv. There are no cheat sheets of neighbours in the folder, so I compared with place.md. I played the toy example in a browser at 1,000 and 380 pixels: 3 experiments, 3 challenges, the keyboard, the text alternatives, 9 reference cases, and a calculation of my own for the comment on challenge 2. All ratios of the case were recalculated.",
+      "verdict": "A strong primer: one farmer carries the thread from the first table to the last task, and the real-world example teaches how an adjusted ratio can turn round. One statement is wrong and stands in three places: the two published lists of ISEI-08 do not agree for most occupations, as the data file of the package shows. In addition, the cheat sheet does not say what the two scales are and when to take which, and the practice and the quiz leave this out as well, although the learner may start there. All of this can be mended with a few sentences.",
+      "approved": false
+    },
+    {
+      "id": "method",
+      "independent": true,
+      "completed": "2027-01-02",
+      "content": "ec75455af9356a11e90c1666fb75526cdcffc1e0916eeff7aa52b4f4931fd191",
+      "approach": "I read brief, place.md and all files of the package, solved the 16 quiz questions before I opened the key, and compared all 29 statements with the folder sources/: two articles on sick leave in full, the articles on lung cancer and on the German index in all parts that the statements use, and the notes of the author (10 statements rest on notes alone). I recalculated the numbers of the texts, the quiz, the tasks and the tutor in Python and base R, among them both lists of ISEI over 127 occupations and the 127 dots of the figure. In a copy I ran toy.R, the model of the page in Node, all seven worked steps with the three solutions, the step for own data alone and with changed settings, second_route.R, and the lines of the cheat sheet with seven other tables. Seven web searches looked for corrections, for the original article and for newer versions. They return titles and addresses only, and I opened no page. No correction or retraction appeared.",
+      "verdict": "A clear package: the score by hand, the farmers as a thread, and a practice whose results I could reproduce to the last digit. It cannot be approved yet, because one sentence teaches something wrong and returns in the quiz and in the tutor: the two lists of ISEI-08 do not agree in most cases, they only rank the occupations alike. The evidence also needs work: the original article was not read although it can be found, and the larger Swedish study is quoted without its adjusted result. The other findings need single sentences. For the other roles: explainer, toy, case and quiz add up to 92 minutes and the practice to 50, above the targets of 60 and 30.",
+      "approved": false
+    }
+  ],
+  "ratings": [
+    {
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "Both scales, the recipe with five occupations and the step to standard deviations can be followed at the first reading. The figure has two named axes and seven named occupations, and the farmers stand out at the size of a phone as well. I read four places twice: 'point' for the scale and for percentage points in #use, 'dividing' just before a multiplication, the sentence on the odds in #disagree, and 'the company that people keep' in #idea."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "Axes, legends and the line with both slopes are readable at 900 and 375 pixels, and the unit of the slopes is explained at the start. Two gaps: the scores of experiment 1 cannot be recalculated, because the lowest schooling and pay are not given, and at the solution of the second challenge the farmer's point and name lie under the names of two other occupations."
+    },
+    {
+      "artifact": "case",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The table with six groups names its common reference, and the first check shows how to divide two ratios (6.06 by 2.93, 1.68 by 2.25). The explanation why the order turns round is short and clear. One sentence misled me for a moment: 'The model has compared other people' sounds as if other women were in the third line."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "clarity",
+      "rating": 4,
+      "reason": "No finding. I read each of the 16 questions once. Units and decimals are stated, the numbers are easy to calculate with (Q3, Q5, Q10, Q14, Q15), and each wrong option fails for one reason that the feedback names, such as the overlap of intervals in Q6 or the income of one electrician in Q12."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "All 7 steps ran from top to bottom, and the text repeats the numbers that appear. Each new function is explained before it is used, and comments say what ceiling() and cumsum() do in the step with the five groups. Two gaps: somebody who begins here does not learn what the two scales are made of, and the last task asks for something that its interval does not tell."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "rating": 3,
+      "reason": "The formula explains its symbols, the comments name all columns, and when I ran the lines they returned −2.2 along both scales and a difference of 0.0 from −0.5 to 0.5. Three things would cost me time after three months: what the scales measure, where their lists are found, and that the results carry a minus sign while the sentence says 'less frequent'."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "Standard deviation, regression coefficient and correlation are in the prerequisites, and each section adds one idea: two questions, a recipe, a unit, a group out of place, the ingredients inside. The bridge to the primer on classes is short and has a link. The odds are the only term that I lacked. The skip note of #recipe tests less than the section contains."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "Each experiment changes one thing: the recipe, the farmers' health, the farmers themselves. I could reason out all three answers from the texts, without a calculation. That a point at the end of a line turns it more than one in the middle is a sentence in the explainer; here I could see it happen."
+    },
+    {
+      "artifact": "case",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The first two checks need a division and the lesson of section #inside. The third one asks for an idea that the package has not prepared, one model with shared links for women and men, so there I could only guess. It is the last check, and its answer explains the idea."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "The questions transfer the content to new occupations and outcomes: fishermen and smoking, librarians, burnouts. Nothing needed more than the explainer gave. Q7 and Q9 are demanding, and the hints help without giving the answer away."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "level",
+      "rating": 3,
+      "reason": "Somebody who can read data.table gets along with the five points in 'Reading the code'. The first two tasks have short blanks. The third one has no template, and the function gradients() from the worked step was enough to solve it in two ways."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "engagement",
+      "rating": 4,
+      "reason": "The farmer with 44 and 18 points made me guess before I knew a term. The text then names an index from German health reports that I have met myself, and the numbers from Sweden (12.5 to 30.3 per cent) make the gradient worth a question. 'Is the difference by prestige therefore an illusion?' is the question that I had at this point. Each section begins with what the one before has left open."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "I had to choose before each result, and I could not say at once why only one of two gradients reacts to the farmers. The challenges make one scale win and then the other, which teaches that neither of them is the stronger one by nature."
+    },
+    {
+      "artifact": "case",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The order of three groups turns round between two lines of one table, and the article's summary rests on the second of them. Correcting the sentence of a newspaper is something that I may have to do in my work. The section on two analyses with opposite results keeps the doubt alive to the end."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "The questions describe decisions that occur in studies: which scale for a question on respect, why nurses have 69 points in one article and 54 in another, what to tell a physician about two ratios. Two texts ask me to argue."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "engagement",
+      "rating": 3,
+      "reason": "After the toy example I expected the farmers to matter in Poland as well. They hardly do, and the explanation shows why with two numbers (24.5 per cent observed, 24.7 expected), which I could confirm in R. The table of occupations that stand far apart is something that I would use with data of my own."
+    },
+    {
+      "artifact": "package",
+      "criterion": "pace",
+      "rating": 3,
+      "reason": "My times are 32 minutes for the explainer (stated 32), 16 for the toy example (18), 13 for the case (14), 26 for the quiz (28) and 49 for the practice (50), so all lie within a third. The first four parts take 87 minutes and not 60, and the practice 49 and not 30. Every part serves one of the four goals, and the package ends when they are reached."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Opens with one farmer who gets two numbers, asks for a guess, and comes back to this farmer until the last section. A score is made by hand from five occupations before ISEI is explained, and the recipe hides a decision that leads to the next paragraph. Every section ends with a case to judge."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "The three experiments build on each other: the recipe moves the nurse, the health of the farmers turns one line and not the other, and without them both lines agree (−6.4). The challenges then ask for the reverse. The comment on the second challenge gives a reason that is not right."
+    },
+    {
+      "artifact": "case",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "One table, one surprise: the order of the three groups of women turns round between the first and the third line. The learner calculates 2.1 and 0.75, asks what the model has done, rewrites a headline, and meets a second analysis that points the other way. The men stay without a question."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "Moves from what a scale measures (Q1, Q2) to calculating (Q3, Q5) to judging adjusted numbers (Q8, Q9). The refresh questions use new occupations for the same goals."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "didactic_quality",
+      "rating": 3,
+      "reason": "A join, a check for missing codes, one standardised value by hand, then the function, then groups before the line, then the line, then its interval. Each step is explained before it is used for more. The last task repeats the whole chain without a template."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Strong contrasts (farmer and clerk, SIOPS and ISEI, per 10 points and per standard deviation), and four misunderstandings are taken up with an example: a person's own income does not count, a high correlation can hide a group, two lists share a name, an adjusted number is no size of the inequality."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Labels stand beside the dots, old places stay visible as faint dots, and the line before a change is dashed, so the learner sees what has moved. The predictions have plausible wrong answers. The field for the pay of nurses is not needed for any experiment or challenge."
+    },
+    {
+      "artifact": "case",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "The same women and the same list of characteristics give 0.75 and 1.22, and the learner has to say how this can be. This is the best question of the package. The answer does not say that it is the reading of the primer and not of the article."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "Slips follow real errors: the sum without the average (105), the highest value without the lowest (64.3), a division in place of a product (0.5). The two free-text questions ask for an answer to a newspaper and to a friend."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "teaching_practice",
+      "rating": 3,
+      "reason": "The learner looks at groups first and sees why a line is a fair summary. The check on the width of the three intervals (1.6 and 1.0 points) explains why two intervals of the same people cannot be compared by eye. The result for the farmers is left to the last task."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "rating": 2,
+      "reason": "The box on the two lists says that they agree in most cases. The file scales.csv of the same package shows the opposite: 53 per cent of the 127 occupations differ by more than 5 points. The model sentence in \"In short\" names 3.1 points with the standard deviation of the Polish survey, where the practice finds 2.2. Other numbers agree with the parts (44 and 18, 0.89, 2.35, 1.44, 1.01)."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "The model agrees with the R script in 9 reference cases, and farmers stand in the middle by prestige and at the end by status as in the explainer. The explainer and the practice say \"gradient\" where the toy says \"slope\" and \"link\"."
+    },
+    {
+      "artifact": "case",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "The ratios follow from the table (2.1, 0.75, one half), and the numbers fit the explainer. The first line under \"What the numbers support\" does not describe the men in the table."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "coherence",
+      "rating": 2,
+      "reason": "Terms and numbers agree with the explainer. The explanation of Q11 repeats that both lists \"agree for most occupations\", which the list in the practice refutes. This sentence has to change before a learner reads it."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "coherence",
+      "rating": 3,
+      "reason": "Every number in the text agrees with my run: −2.22 and −2.21, −0.5 to 0.5, 1.2 to 1.3 standard deviations, 47.7 and 42.6 per cent of farmers, 24.7 and 21.5 per cent expected. The explanation of the last task gives the reason why farmers change nothing here, and it is right."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "rating": 2,
+      "reason": "The lines run and give the numbers of the practice. But nowhere does the sheet say what the two scales are made from and which one fits which question, and this is the first goal of the primer. \"They stand high on one scale\" disagrees with the explainer, where farmers stand in the middle of SIOPS (0.2 standard deviations above the mean)."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "The text alternative of the figure names where each labelled occupation lies. Farmers are marked by colour and by name. Sentences are short, and words such as odds are explained where they appear."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "All controls work with the keyboard, results are read aloud and stand in a table, every dot carries its name, nothing is cut off at 380 pixels. The prestige of the eight occupations can be read in the picture only."
+    },
+    {
+      "artifact": "case",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "No figure. The table has a header and full descriptions of each line, and the text says with whom everybody is compared."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "Short prompts, no figures, numbers with their units. Groups of people are named by their occupation and without judgement."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "accessibility",
+      "rating": 3,
+      "reason": "The plot has a text alternative with its message and both bumps, and its two lines differ by symbol and by dash, not by colour. Comments explain each step in plain words."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "rating": 3,
+      "reason": "16 questions: 9 choices, 5 numbers, 2 free texts. One defensible answer each, and the numbers are right (52.5, 1.62, 1.25, 60, 0.25). Q6 tests the common error of comparing intervals, Q8 and Q16 the error of reading an adjusted number as the size of the inequality. Rubrics give points for the mechanism and for the request."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "assessment",
+      "rating": 3,
+      "reason": "The solutions reproduce the expected values. Checks test the estimates and the limits, with slips for a missing standardisation, missing weights, a sign, and standardising again without farmers. The last task has no template and asks for two sentences for a report."
+    },
+    {
+      "artifact": "package",
+      "criterion": "alignment",
+      "rating": 2,
+      "reason": "Each goal is taught, practised and tested on its level. Two wishes are not fully met. The practice and the quiz can be the start, but neither says what ISEI and SIOPS stand for and are made from. And the explainer names the German index of socioeconomic status without a link to its primer."
+    },
+    {
+      "artifact": "package",
+      "criterion": "focus",
+      "rating": 3,
+      "reason": "Classes, indices, subjective status and effects are excluded with reasons. The 92 minutes before the practice are above the target of 60. Nearly all of it serves a goal; the pay of nurses in the toy is the exception. Goal G4 stands close to a goal of the overview primer."
+    },
+    {
+      "artifact": "package",
+      "criterion": "transfer",
+      "rating": 3,
+      "reason": "\"How should you choose, then?\" gives three rules, the model text names list, version and standard deviation, and the own-data script prints the occupations that differ most. The advice to shorten four digits to three throws away detail that the published lists have."
+    },
+    {
+      "artifact": "package",
+      "criterion": "self_regulation",
+      "rating": 3,
+      "reason": "Guess at the beginning, predictions in the toy, notes on what can be skipped with a concrete test for each section, and two sentences for a report before the explanation opens."
+    },
+    {
+      "artifact": "package",
+      "criterion": "tutoring",
+      "rating": 2,
+      "reason": "Six misunderstandings, each with a good question (the cleaner who wins the lottery), three other explanations, states of the toy, slips, numbers of the practice, limits, and an honest note on the unexplained 1.22. But it tells the tutor twice that the two lists of ISEI-08 give nearly the same score for most occupations and for most people, and this is wrong."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "rating": 2,
+      "reason": "One statement is wrong: the box in #recipe says that the two lists of ISEI-08 agree in most cases. By the file of the practice, 67 of 127 occupations differ by more than 5 points and only 6 have the same whole number. Everything else that I checked is right: the simple score with both recipes, 13 and 21 points, the correlation of 0.89, the scores of all named occupations, 12.5 and 30.3 per cent, 2.35, 1.44 and 1.01, 1.84 and 1.53."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "The model in index.html and toy.R give the same 63 values as reference.json. The texts fit: nurses fall from 48 to 25 points, clerks lose 10, developers gain 2; with healthy farmers −7.3 becomes −5.1 and −6.1 becomes −5.9; without farmers both are −6.4. Each challenge is solved by its example and not by the start."
+    },
+    {
+      "artifact": "case",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "All 18 ratios, the ten shares of the second study, 97,397 people and the limits of the three groups stand in the articles as printed. The divisions are right (2.07 and 0.75). That high prestige has the most days \"in the third line only\" is true for the three lines that the table shows."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "rating": 3,
+      "reason": "I solved all 16 questions before I opened the key and got the same answers, and all numbers and slips are right. One explanation is wrong: Q11 says that the two lists agree for most occupations. They correlate with 0.96, but more than half of the occupations differ by more than 5 points."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "correctness",
+      "rating": 3,
+      "reason": "All printed results and the eleven expected values come out with my own code, among them −2.22, −2.21, −2.32, −0.95, −2.28 and −2.31. One printed sum is wrong: in the check on cleaners and software developers, 6 × 1.04 is given as 6.3."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "correctness",
+      "rating": 4,
+      "reason": "Formula, unit, reading and text for a paper are right. The lines give −2.22, −2.21 and −0.01 like my own calculation. The sheet also asks for the name of the list, which matters more than the explainer admits."
+    },
+    {
+      "artifact": "package",
+      "criterion": "correctness",
+      "rating": 3,
+      "reason": "Goals, prerequisites, scope and open points are right, and so are the numbers in tutor.md that I recalculated. But tutor.md repeats the wrong sentence on the lists twice: they agree for most occupations, and for most people both give nearly the same score."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "rating": 2,
+      "reason": "All 29 statements are supported, 10 of them by notes of the author only. Three sentences go further than their source: both lists \"agree in most cases\", pairs with the same education and income \"are rare\", and 9 per cent sell the products \"of a farm of their own\". In #inside, the reader sees that the difference by prestige shrinks to 1.01, but not that the larger study from the motivation still finds 1.29 after its own adjustment."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "The first page says that the numbers are invented, and no text claims anything about real occupations. The general sentences on a dot in the middle and at the end of a scale follow from the model, as the second experiment shows."
+    },
+    {
+      "artifact": "case",
+      "criterion": "evidence",
+      "rating": 3,
+      "reason": "C16 to C23 are supported as they are worded. The table prints ratios without intervals and without a word on them. The authors' own reading, that prestige keeps a role of its own, and their second outcome (absence of more than 120 days) are not mentioned, although the case judges exactly this question."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "The feedback rests on C3, C5, C8, C10, C11, C14, C15, C18, C20 and C26, which I found in the sources or recalculated. The wrong sentence in the explanation of Q11 is rated under correctness."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "C10, C24, C26 and C27 are supported, and the origin of both files is named. The texts on the results say no more than the file shows: no difference between the scales, and a number for the size that would still fit."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "evidence",
+      "rating": 4,
+      "reason": "C10, C11 and C15 hold as they are worded here, and the text for a paper names list, codes and method. Nothing on the sheet goes beyond the package."
+    },
+    {
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "Units are explained with care: per point, per 10 points, per standard deviation, and that the last one depends on the people in the study. The straight line is named as an assumption. The sentence for a report uses invented numbers that look like the results of the practice."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The equal weight of all occupations is stated in the text, and slopes are given per standard deviation for both scales. The example shows when a group turns a line and when it does not. Chance plays no role, which fits an invented country."
+    },
+    {
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "The reader learns to divide ratios with a common reference and to ask whom each line compares. The reason for 1.22 against 0.75 is a guess of the author. The open points say so, the answer itself presents it as a fact."
+    },
+    {
+      "artifact": "quiz",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "Q5 and Q15 train the unit, Q6 asks for the interval of the difference, Q8 and Q16 fix what an adjusted number says, and the rubric of Q9 rewards that neither number shows an effect of respect."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "rating": 3,
+      "reason": "Both gradients, their difference, the other list, the gradient with education, and the difference without farmers have intervals from samples of whole households, and the text says that the design is unknown. The fall from −2.2 to −0.9 after adding education has none."
+    },
+    {
+      "artifact": "toy",
+      "criterion": "code_transparency",
+      "rating": 4,
+      "reason": "toy.R runs from top to bottom in an empty session, lists its occupations and cases in two tables, explains why it divides by n, and ends with all values. The model of the page uses the same names. No outside address is used."
+    },
+    {
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "rating": 3,
+      "reason": "All steps, solutions, the step for own data alone (also without weights, without clusters and with the other list) and second_route.R run without an error and agree with tasks.json. Codes without a score are shown before the join. The position [[2]] of the coefficient is never explained."
+    },
+    {
+      "artifact": "sheet",
+      "criterion": "code_transparency",
+      "rating": 3,
+      "reason": "The lines agree with the second calculation. stopifnot() catches unknown codes, empty cells and weights of 0. The regression with sex and age has no fixed age groups, so a table with other ages works as well. Seven other tables (other ages, age groups, unknown codes, codes with four digits, a weight of 0, an outcome of TRUE and FALSE, a code listed twice) gave either a right result or a message. Only the code listed twice passes, and the comment asks for one row per code."
+    },
+    {
+      "artifact": "package",
+      "criterion": "depth",
+      "rating": 3,
+      "reason": "The reader makes a score by hand, sees that the weights are a decision, learns how ISEI takes this decision from the data, and understands why one group can turn a line. The limits are shown with farmers and with adjustment for ingredients. CAMSIS and the earning potential are named as neighbours."
+    },
+    {
+      "artifact": "package",
+      "criterion": "responsibility",
+      "rating": 3,
+      "reason": "The households have new numbers, both score lists are under the MIT licence, the makers of the survey call their database public, and the texts use no quotations. Description and cause are kept apart throughout. That no written licence was found for the survey stands in data.json only."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section #use: 'point' means two things in the same sentences. 'Study B 1.5 points less per 10 points of SIOPS' has percentage points first and points of the scale second, and '1.9 points of poor health' is a third version. In the same section, 'Dividing by the standard deviation' puts both scales on an equal footing, and the next line multiplies by it (0.09 × 21). I had to read both places twice, and this is the calculation that I shall need most. Solution: write 'percentage points' for health and 'points of the scale' for the score throughout the section, and say: 'Dividing the score by its standard deviation multiplies the gradient by it.' The box with the formula then confirms what the text has said.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F2",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "Skip note of section #recipe: it asks only whether I can make a simple score for four occupations. The section also holds the box on the two published lists of ISEI-08, where nurses have 68.7 or 54 points. Q11, the first task of the practice and the sentence for a report need this. Whoever skips the section on the strength of the note misses it. Solution: add to the note: 'and if you know that two lists of ISEI-08 exist', or move the box to section #idea, where the lists are introduced.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F3",
+      "reviewer": "learner",
+      "artifact": "explainer",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Two sentences that I read twice. (1) Section #disagree: 'The odds count the patients for each person without cancer.' Odds are not among the prerequisites, and this sentence does not tell me what to divide. Better: 'The odds are the number of patients divided by the number of people without cancer.' The same paragraph uses ESeC without a reminder; 'the classes from the primer on occupational class' would do. (2) Section #idea: 'the company that people keep' stands in a text on work, where I read 'company' as a firm. Better: 'A third idea looks at whom people marry and have as friends.'",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F4",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Experiment 1: nurses fall from 48 to 25 points, and I wanted to check this with the method of section #recipe. The text gives schooling and pay for four occupations, but not the lowest values (9 years and 1,500 euros, the cleaner), and neither the figure nor the table shows them. So the numbers have to be believed. In the same figure, a dotted line marks where 'both numbers would be equal'. No experiment uses it, and it invites me to compare points of two scales, which section #use has just advised against. Solution: add 'Cleaners stand at the lower end, with 9 years and 1,500 euros', and take the line out or say what it is for.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F5",
+      "reviewer": "learner",
+      "artifact": "toy",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Second challenge: with the status score chosen, the solution lies at about 18 per cent of the farmers in poor health. There the farmer's point and name lie under the names 'Driver' and 'Carpenter', so the point that I am dragging disappears at the moment when the tick comes. The comment says that farmers then 'fit on both scales'. By the numbers of the toy example, the line through the other seven occupations expects 21.8 per cent at the farmers' status score and 15.5 per cent at their prestige, so 18 per cent fits neither; the two slopes are equal because the farmers pull each of them a little. Solution: place the name of the farmer above all others, or move it to the right of its point, and write: 'With about the average of all, the farmers change both slopes by the same amount.'",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F6",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section #numbers, answer to the first check: 'The model has compared other people.' The same women stand behind the first and the third line. What changes is the comparison: the third line compares women who are alike in education, income, class, contract, hours and sector. I first thought that some women had been left out. Solution: 'The third line answers another question: it compares women who are alike in education, income, class and hours.'",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F7",
+      "reviewer": "learner",
+      "artifact": "case",
+      "criterion": "level",
+      "severity": "minor",
+      "finding": "Section #second: the check asks why 0.75 and 1.22 point in opposite directions. The answer needs the idea that one model for women and men gives both the same link with education, income and class. Neither the prerequisites nor the explainer prepare this, so I could only guess. The answer also sounds certain, while the open points of the package say that it is a reading by the author that the article does not discuss. Solution: give the idea as a hint in the question ('The first analysis uses one model for women and men. What does it assume about the link with income?'), and begin the answer with 'A possible reason, which the article does not discuss:'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F8",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Task 'Without the farmers': the text asks 'what do the farmers change, and how sure is it?' The limits that I have to calculate belong to the difference between the two scales among all others (−0.35 to 0.4). They do not tell how sure the change by the farmers is. For that, each new sample has to give the difference with and without them; I did this and got about −0.3 to 0.4. The model sentence in the explanation uses neither interval. Solution: ask 'Do the two scales differ without the farmers, and how sure is it?' and quote the limits in the model sentence, or let the task calculate the change.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F9",
+      "reviewer": "learner",
+      "artifact": "practice",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Section #data: for somebody who begins with the practice, 'isei' is 'the status score' and 'siops' is 'the prestige'. The names behind the letters and what the scores are made of appear nowhere. The explanation of the second task then says that schooling is 'one of its two ingredients', which comes as a surprise. Solution: one clause for each: 'made from the schooling and the income of the people in an occupation' and 'made from ratings of its standing by other people', with the full names of both scales.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F10",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Months later I would use this page to decide which scale fits my question, which is the first goal of the primer. The page does not say what the two scales measure; only the field 'In a paper' connects ISEI with status and SIOPS with prestige. It also asks for 'the published lists' without saying where they are. Solution: two lines in 'You need': 'ISEI: schooling and income of the people in an occupation. SIOPS: ratings of its standing by others', and the hint that data/scales.csv of the practice holds both lists, taken from iscogen.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F11",
+      "reviewer": "learner",
+      "artifact": "sheet",
+      "criterion": "clarity",
+      "severity": "minor",
+      "finding": "Field 'Reading the result': the lines print −2.2, and the sentence says '*isei* points less frequent'. Filled in as it stands, it becomes '−2.2 points less frequent', which turns the meaning round, and the same holds for both limits and for the difference. Under 'Typical mistakes', farmers 'stand high on one scale', while the explainer and the practice place them in the middle of SIOPS (0.2 standard deviations above the mean). Solution: add 'without the minus sign; a positive number means more frequent', say that a negative difference means a steeper gradient along ISEI, and write 'in the middle on one scale and near the bottom on the other'.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F12",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "serious",
+      "finding": "\"How a status score is made\", box \"Two lists with the same name\": \"They agree in most cases, but not in all\", with nurses as the exception. The file scales.csv of the practice shows something else. Of the 127 occupations with three digits, 9 per cent differ by one point or less, 53 per cent by more than 5 points and 15 per cent by more than 10. Drivers of heavy lorries have 26 points in one list and 36 in the other, and they stand in the check question one section earlier. Goal G2 asks the learner to say what the choice of a list changes, so a learner takes away something wrong here. Solution: both lists go together closely (correlation 0.96, as claim C10 says), but most occupations have another number in each, by up to 28 points. So nobody should mix the two lists, and the report names the one that was used. The gradient per standard deviation hardly changes, as the first task shows.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F13",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "coherence",
+      "severity": "serious",
+      "finding": "Q11, explanation: \"Both lists come from the same author and agree for most occupations.\" This is the same wrong statement as in the explainer, and here it also reaches learners who begin with the quiz. By scales.csv, more than half of the occupations differ by more than 5 points. Solution: \"Both lists come from the same author and rank the occupations in nearly the same way, but most occupations have another number in each.\"",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F14",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "tutoring",
+      "severity": "serious",
+      "finding": "tutor.md says that the two lists of ISEI-08 \"agree for most occupations and differ by up to 28 points for a few\", and under second-list \"For most people, both lists give nearly the same score. Nurses are an exception.\" In the survey of the practice, the scores of 48 per cent of the people differ by more than 5 points and those of 15 per cent by more than 10. A tutor who answers a question with this briefing confirms the error. Solution: as in the explainer, and as a reason for the small change of the gradient: the lists rank people alike, and standardising removes the rest.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F15",
+      "reviewer": "teaching",
+      "artifact": "sheet",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "Somebody who opens the sheet after months has one question first: status or prestige? The sheet does not say that SIOPS comes from ratings by others and ISEI from the schooling and the income in an occupation, and not that the first fits questions on respect and the second questions on resources. This is goal G1 and stands in the table of \"In short\". Solution: put it into \"Question\" or \"You need\" in one sentence. In addition, \"Typical mistakes\" says that farmers \"stand high on one scale and low on the other\". In the explainer they stand in the middle of SIOPS. Solution: \"in the middle of one scale and near the bottom of the other\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F16",
+      "reviewer": "teaching",
+      "artifact": "package",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "The learner wants to be able to start with the practice or with the quiz. The practice calls isei \"the status score\" and siops \"the prestige\", and never says what the two numbers are made from or what the abbreviations stand for. Without this, its question (\"Does poor health follow the status of occupations as it follows their prestige?\") and the explanation of the task on education (\"one of its two ingredients\") have no meaning. In the quiz, Q2 offers SIOPS, ISEI and ESeC without their names, and Q7 speaks of prestige and status score in one sentence and of SIOPS and ISEI in the next, without saying which belongs to which. Solution: two sentences under \"The method in short\" of the practice, and one in Q2 or Q7.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F17",
+      "reviewer": "teaching",
+      "artifact": "quiz",
+      "criterion": "assessment",
+      "severity": "minor",
+      "finding": "Q4, last option: \"Occupations with little schooling and little pay\" is marked as wrong, because \"at the bottom of both, they keep 0 points\". But the option does not say that they are at the bottom. An occupation with little of both moves up as well if its place by schooling is a little higher than the one by pay. Solution: \"The occupation with the least schooling and the least pay\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F18",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "Challenge 2, comment: \"With about as much poor health as the average of all, farmers fit on both scales.\" This is not the reason. The average is 15.5 per cent, and the other seven occupations let one expect 15.5 per cent at the farmers' place by prestige, but 21.8 by the status score. With 18 per cent, farmers lie a little above the first line and below the second, and both links happen to change to −6.0. A group with average health at the lower end does not fit there, as \"Where the scales disagree\" says (\"if its health is unusual for this end\"). Solution: \"18 per cent lies between what the two lines expect at the farmers' place. So both links change by about the same amount, and nobody would notice that the scales disagree about them.\"",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F19",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "\"In short\", sentence for a report: 3.1 points per standard deviation, \"21 points\", an interval from 2.2 to 4.0, and a difference between −0.3 and 0.7. The text does not say that these numbers are invented. With the 21 points of the Polish survey and its farmers, they look like the result of the practice, which is 2.2 points (1.4 to 3.0) with a difference between −0.5 and 0.5. A learner who compares will look for an error of their own. Solution: write \"with invented numbers\", and take another standard deviation.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F20",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "alignment",
+      "severity": "minor",
+      "finding": "The learner wants a link wherever a text names a method with a primer of its own. \"Why give occupations a number?\" describes the index of socioeconomic status of the Robert Koch Institute, which is the topic of primer:indices-of-socioeconomic-status, without a link. \"What is already inside\" puts education, income and class into one model with the scale. This is also a goal of the overview primer:measures-of-social-position (\"Several measures in one model\"), and the text neither links to it nor says what is different here. Solution: two links, and half a sentence such as \"here for a score that contains the other measures\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F21",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "\"What the numbers support\": \"A clear gradient in days of sick leave, for women and for men, as long as only age is taken into account\". For men, the table shows a gradient in every line: 3.60, 2.15, 1.00, then 1.93, 1.43, 1.00, and 1.37, 1.17, 1.00 with everything in the model. Only among women does the order turn round. No question asks the learner to look at the three lines for men. Solution: say that the gradient for men gets smaller and stays, and that it turns round for women. This also prepares the last check, which rests on a difference between the sexes.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F22",
+      "reviewer": "teaching",
+      "artifact": "case",
+      "criterion": "didactic_quality",
+      "severity": "minor",
+      "finding": "\"A second analysis, another order\": the answer explains 0.75 against 1.22 by the links that women and men share in one model, and states this as a fact. package.json and tutor.md say that this is a reading by the author of the primer, that the article does not discuss it, and that nobody has tested it. The learner sees only the answer. Solution: begin with \"A likely reason is\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F23",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "\"Where the scales disagree\" says \"By ESeC, the odds of the working class were 1.53 times those of managers and professionals\". The abbreviation appears here for the first time in this primer, without its name, a link or a word on what the working class is. Solution: \"By the European classes of the first primer (ESeC)\", with the link.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F24",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "The text alternative of the first figure lists the status scores only (\"Cleaner 0, Farmer 6, ...\"), and the one of the second figure lists poor health without the places on the scale. The prestige of the eight occupations stands nowhere in words or in the table. So somebody who cannot see the figure misses its message: farmers in the middle by prestige and at the end by status. Solution: give both numbers for each occupation.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F25",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "focus",
+      "severity": "minor",
+      "finding": "The field \"Pay of nurses\" belongs to no experiment, and no challenge needs it. The first challenge even forbids it (\"The pay stays as it is\"). It is one more control to understand on a small screen. Solution: leave it out, or ask for the pay at which nurses reach the developers.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F26",
+      "reviewer": "teaching",
+      "artifact": "toy",
+      "criterion": "coherence",
+      "severity": "minor",
+      "finding": "The toy says \"slope\" in the numbers above the figure and \"link with health\" in the questions, where the explainer, the practice and the quiz say \"gradient\". Three words for one number make readers look for a difference, above all readers whose first language is not English. Solution: \"gradient\" in all places, and \"line\" for the drawing.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F27",
+      "reviewer": "teaching",
+      "artifact": "practice",
+      "criterion": "transfer",
+      "severity": "minor",
+      "finding": "\"Your own data\": \"Four digits become three with job %/% 10. ISCO-88 needs other lists.\" The published lists have a score for each code with four digits, so shortening throws away detail that a study with such codes has, and the text does not say where lists for four digits or for ISCO-88 can be found. sources.json names two places (iscogen and DIGCLASS). Solution: recommend the list with four digits if the data have them, and name one source.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F28",
+      "reviewer": "teaching",
+      "artifact": "explainer",
+      "criterion": "accessibility",
+      "severity": "minor",
+      "finding": "A few sentences are not idiomatic and slow down the reader: \"Make a guess what the two scales ask\" (guess what the two scales ask), \"whether its health fits to this place\" (fits this place), and in the toy \"the farmers belong into the results\" (belong in the results), in the practice \"A colleague suggests to add\" (suggests adding) and \"they belong into the report\" (belong in the report).",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F29",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "correctness",
+      "severity": "serious",
+      "finding": "Explainer #recipe, box \"Two lists with the same name\": the two lists of ISEI-08 \"agree in most cases, but not in all\". The file scales.csv of the practice shows the opposite. Of 127 occupations, 6 have the same whole number, 67 (53 per cent) differ by more than 5 points and 19 by more than 10, among them the lorry drivers of this explainer (25.7 and 36). In the Polish data, 48 per cent of the people have two scores more than 5 points apart. The correlation of 0.96 only says that both lists put the occupations into nearly the same order, which is no agreement. The learner will take scores from both lists for interchangeable. Also, the standard deviations differ (21.3 and 16.5), so the same people show a gradient of −1.04 per 10 points with one list and −1.41 with the other. Solution: \"They put the occupations into nearly the same order (correlation 0.96), but the points themselves differ, by more than 5 for about half of the occupations. So never mix both lists, and compare results from different lists per standard deviation only.\"",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F30",
+      "reviewer": "method",
+      "artifact": "quiz",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Quiz Q11, explanation: \"Both lists come from the same author and agree for most occupations.\" This is the same error as in the explainer (67 of 127 occupations differ by more than 5 points). The key itself is right. Solution: \"Both lists come from the same author and rank the occupations in nearly the same way, but the points differ for many of them, and by 15 for nurses.\"",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F31",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "tutor.md says under Misunderstandings that the two lists \"agree for most occupations and differ by up to 28 points for a few\", and under second-list that for most people both give nearly the same score and nurses are an exception. Both sentences are wrong: 48 per cent of the people in the file have two scores more than 5 points apart, for example builders (25.9 and 34) and lorry drivers (25.7 and 36). The reason why the gradient hardly changes is another one: after standardising, 98 per cent of the people lie within half a standard deviation on both lists. Solution: correct both places with this reason.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F32",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "correctness",
+      "severity": "minor",
+      "finding": "Practice, check after \"The gradient in one number\": \"it is 6 × 1.04 = 6.3, apart from rounding\". 6 × 1.04 is 6.24, and 2.8 × 2.22 is 6.2 as well. A learner who repeats the sum gets 6.2 both times and looks for an error. With more digits the result is 6.25. Solution: write \"about 6.2 percentage points\" in both places.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F33",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Explainer #motivation and #inside. The study with 2.6 million people opens the text with shares that are not adjusted for anything, also not for age and sex, and this is not said. In #inside, only the smaller study answers the question what is left after adjustment, and the last number is 1.01. But the larger study asked the same question: with sex, age, education, country of birth, family, place of living and manual or other work in the model, very low against very high prestige still had an odds ratio of 1.29 (1.27 to 1.32), among men 1.51. Its authors read this as an association of its own. The reader learns of one side only. Solution: add \"without taking age and sex into account\" to the first numbers, and in #inside one sentence with 1.29 and the remark that both studies leave open what stands behind the rest.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F34",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Explainer #inside, second bullet (1.44): \"Such pairs are rare.\" There is no source, and Table 2 of the study speaks against it. Of 46,415 people with secondary education, 47 per cent work in occupations with low and 13 per cent in those with high prestige, so thousands of people share this level of education and differ in prestige. The sentence fits the third bullet, where only 0.2 per cent of the manual workers have an occupation with high prestige. Solution: move the word \"rare\" to the third bullet, and say here that the pairs come mainly from the people with secondary education.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F35",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Explainer #disagree: 9 per cent \"sell the products of a farm of their own or did so in their last job\". The codes 611 to 613 only say that somebody works as a farmer for the market. In the file of the primer on occupational class, 59 of the 1,391 people at work with these codes are employees, others help in the family, and for people without work the position is unknown. Solution: \"9 per cent of the people between 25 and 64 work as farmers who produce for the market, or did so in their last job.\"",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F36",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "sources.json. The original article on ISEI (S13, 1992) is not marked as key and was read as an abstract, and the construction of the score (C8, C9) rests on a portal page alone. The open points say that the article was not available in full, but a web search on 2 January 2027 lists a PDF of it at is.muni.cz. S14 carries a position (C29) without being marked as key, and it is a working paper of 2024; another search lists a PDF of the published version (European Sociological Review 2025) on the page of its first author. Neither was opened by me. For SIOPS, no original work is named at all. Solution: read both articles and check C5, C8, C9 and C29 with them, also whether ISEI-08 uses the income of the person or of the household. Mark S13 and S14 as key, and name the original work on SIOPS.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F37",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "evidence",
+      "severity": "minor",
+      "finding": "Case #numbers and #limits. The table gives 18 ratios and says nothing about their uncertainty, although the article prints an interval for each. They are narrow, about 2 to 4 per cent to each side, so one sentence is enough. In addition, the case says that the role of respect stays open, but not that the authors see it otherwise: they find that prestige keeps a role beside education, income and class. They also have a second outcome, absence of more than 120 days, where men in low prestige keep 1.26 times the odds (1.19 to 1.34) in the full model and women do not. Solution: add the sentence on the intervals, the view of the authors, and this second result to #limits.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F38",
+      "reviewer": "method",
+      "artifact": "case",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Case #second, answer on 1.22 against 0.75. The explanation with the shared model is a guess of the author of the primer. package.json and tutor.md say so, but the answer itself states it as a fact and only adds that the article does not discuss the reason. The web app has no tutor. Solution: begin the answer with \"A likely reason:\" and end it with \"We have not tested this with the data.\"",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F39",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Practice, task \"People with the same education\". The explanation says that the gradient falls from −2.2 to −0.9. Both numbers come from the same people, and the package teaches twice that such a difference needs an interval of its own. Here it has none, although this is the number that a paper would discuss. I get a change of 1.27 points with an interval from 0.5 to 2.1. Solution: let the last lines also give the limits of left_over(d) minus gradients(d)[[\"isei\"]], and name them in the explanation.",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F40",
+      "reviewer": "method",
+      "artifact": "explainer",
+      "criterion": "method_rigour",
+      "severity": "minor",
+      "finding": "Explainer #summary, sentence for a report. It looks like the result of the practice: the same list, the same codes, present or last job, 21 points. But it reports 3.1 points (2.2 to 4.0), and the practice finds 2.2 (1.4 to 3.0). Nothing marks the numbers as invented. Solution: use the numbers of the practice, or write \"with invented numbers\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F41",
+      "reviewer": "method",
+      "artifact": "practice",
+      "criterion": "code_transparency",
+      "severity": "minor",
+      "finding": "Practice, function gradients() and the step for own data, also the cheat sheet: coef(lm(...))[[2]] takes the second coefficient, and no comment says why. It works only as long as the score is the first variable after the tilde. A learner who writes sex or age first gets the wrong coefficient without a message. Solution: take the coefficient by its name, as the first gradient does with [[\"isei_z\"]], or add the comment \"[[2]] is the first variable after the level, the score\".",
+      "resolution": "",
+      "settled": false
+    },
+    {
+      "id": "F42",
+      "reviewer": "method",
+      "artifact": "package",
+      "criterion": "responsibility",
+      "severity": "minor",
+      "finding": "package.json, open points. data.json says that no written licence was found for the survey and that its makers call it public and free of charge. The learner receives this file and may pass it on, but the open points do not mention it. Solution: one sentence in the open points, with the source that has to be named.",
+      "resolution": "",
+      "settled": false
+    }
+  ]
+}

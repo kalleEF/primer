@@ -7,6 +7,7 @@
 .rate { fill: var(--mark); opacity: 0.8; }
 .all { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 5 4; }
 .dot.left { fill: var(--ink-soft); }
+.was { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 3; }
 .edge { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 .names { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
 .names span { display: inline-flex; align-items: center; }
@@ -18,6 +19,7 @@
   <div>
     <h3>The town</h3>
     <p class="names">
+      <span>From bottom to top:</span>
       <span><svg viewBox="0 0 12 9" aria-hidden="true"><rect class="ill" width="12" height="9"/></svg>poor health, at work</span>
       <span><svg viewBox="0 0 12 9" aria-hidden="true"><rect class="ill out" width="12" height="9"/></svg>poor health, no work</span>
       <span><svg viewBox="0 0 12 9" aria-hidden="true"><rect class="well out" width="12" height="9"/></svg>good health, no work</span>
@@ -31,6 +33,7 @@
     <p class="names">
       <span><svg viewBox="0 0 12 9" aria-hidden="true"><rect class="rate" width="12" height="9"/></svg>among those counted</span>
       <span><svg viewBox="0 0 12 9" aria-hidden="true"><rect class="all" x="0.8" y="0.8" width="10.4" height="7.4"/></svg>everybody, with job and position</span>
+      <span><svg viewBox="0 0 12 9" aria-hidden="true"><path class="was" d="M0 4.5h12"/></svg>reported before a change, dotted</span>
     </p>
     <svg id="report" viewBox="0 0 430 340" role="img"></svg>
   </div>
@@ -75,7 +78,7 @@ const INTRODUCTION = {
   title: "The figure",
   text: [
     "The figure \"The town\" shows 1,000 adults with invented numbers. Each column is a group of people by their last job, and its width shows how many they are: 300 managers and professionals, 200 craftspeople with a business of their own, and 500 employed workers. The height shows who is in poor or in good health, and who still has work.",
-    "The figure \"What the survey reports\" shows the shares in poor health among the people whom a survey counts. The dashed frames stand for everybody, with job and position known. Choose whom the survey counts and what it knows, and change the town with the fields. You can also drag: the dot on the right of a column moves the share in poor health, the dot on its left the share of them who still have work.",
+    "The figure \"What the survey reports\" shows the shares in poor health among the people whom a survey counts. The dashed frames stand for everybody, with job and position known. Choose whom the survey counts and what it knows, and change the town with the fields. A dotted line marks what the survey reported before a change. You can also drag: the dot on the right of a column moves the share in poor health. For managers and workers, a dot on the left moves the share of them who still have work.",
   ],
 };
 
@@ -85,7 +88,7 @@ const PENSION = { ...START, count: 0, leftC: 40 };
 const EXPERIMENTS = [
   {
     title: "Only people at work",
-    text: "Counted by the last job, 12 per cent of the managers and 30 per cent of the workers are in poor health, a gap of 18 points. Of the managers in poor health, 25 per cent have left work, of the workers in poor health 60 per cent. Now a survey counts only people who have work.",
+    text: "Counted by the last job, 12 per cent of the managers and 30 per cent of the workers are in poor health, a gap of 18 points. Of the managers in poor health, 25 per cent have left work, and of the workers in poor health 60 per cent. Of the people in good health, 10 per cent have left in every group. Now a survey counts only people who have work.",
     question: "Which gap between workers and managers does it report?",
     options: ["About 18 points, because the classes are the same", "About 6 points", "About 24 points, because work is harder on workers"],
     correct: 1,
@@ -217,17 +220,25 @@ function drawFigure(view) {
     }
   }
   if (joined) town.text(650, 92, "one class by the job code", {});
-  town.show(`The town: ${inWords(state)}.`);
+  const people = (name, ill, left) => `${name}: ${fixed(0)(ill)} per cent in poor health, ${fixed(0)(left)} per cent of them without work`;
+  town.show(`The town, three columns. ${people("Managers and professionals", state.illA, state.leftA)}. ${people("Self-employed", state.illB, state.leftA)}. ${people("Workers", state.illC, state.leftC)}. ${fixed(0)(state.healthy)} per cent of the people in good health are without work.`);
 
   // What the survey reports, with the shares among everybody as dashed frames
   const highest = Math.max(30, Math.ceil(Math.max(values.rateA, values.rateB, values.rateC, state.illA, state.illB, state.illC) / 10) * 10 + (Math.max(values.rateA, values.rateB, values.rateC, state.illA, state.illB, state.illC) % 10 > 8 ? 10 : 0));
-  const report = chart("report", { height: 340, x: [0, 3], y: [0, highest], xTicks: [0.5, 1.5, 2.5], yTicks: Array.from({ length: highest / 10 + 1 }, (_, index) => index * 10), xText: (at) => ["Managers", joined ? "no class" : "Self-empl.", "Workers"][Math.floor(at)], yText: fixed(0), yTitle: "Poor health, %" });
+  const report = chart("report", { height: 340, x: [0, 3], y: [0, highest], xTicks: [0.5, 1.5, 2.5], yTicks: Array.from({ length: highest / 10 + 1 }, (_, index) => index * 10), xText: (at) => ["Managers", joined ? "as workers" : "Self-empl.", "Workers"][Math.floor(at)], yText: fixed(0), yTitle: "Poor health, %" });
   const bars = [[0, values.rateA, state.illA, true], [1, values.rateB, state.illB, !joined], [2, values.rateC, state.illC, true]];
   for (const [place, value, all, shown] of bars) {
     if (shown) report.bar(place + 0.2, place + 0.8, value, "rate", 0);
     report.bar(place + 0.14, place + 0.86, all, "all", 0);
-    if (shown) report.text(place + 0.5, value, fixed(1)(value), { dy: -8 });
+    if (shown) report.text(place + 0.5, value, fixed(1)(value), { dy: value > highest * 0.12 ? 18 : -8 });
   }
-  report.show(`The survey reports ${fixed(1)(values.rateA)} per cent among managers and ${fixed(1)(values.rateC)} per cent among workers, a gap of ${fixed(1)(values.gap)} points.`);
+  // What the survey reported before a change: a dotted line across each column that has moved
+  const before = view.other ? toyModel.compute(view.other) : null;
+  const earlier = before ? [before.rateA, view.other.code > 0.5 ? before.rateC : before.rateB, before.rateC] : [];
+  earlier.forEach((value, place) => {
+    if (Math.abs(value - bars[place][1]) > 0.05) report.line([[place + 0.05, value], [place + 0.95, value]], "was");
+  });
+  const earlierGap = before && Math.abs(before.gap - values.gap) > 0.05 ? ` Before the change, the gap was ${fixed(1)(before.gap)} points.` : "";
+  report.show(`The survey reports ${fixed(1)(values.rateA)} per cent among managers and ${fixed(1)(values.rateC)} per cent among workers, a gap of ${fixed(1)(values.gap)} points.${earlierGap}`);
   showFields(state);
 }
