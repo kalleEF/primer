@@ -142,7 +142,12 @@ const CHALLENGES = [
   },
 ];
 
-const inWords = (state) => `mood at ${fixed(0)(state.rung)} per cent with the rung and ${fixed(0)(state.health)} per cent with health, ${fixed(0)(state.caught)} per cent of the position known, and ${state.first ? "the rung" : "mood"} first`;
+const inWords = (state) => changes(state, {
+  rung: (value) => `mood and rung at ${fixed(0)(value)}%`,
+  health: (value) => `mood and health at ${fixed(0)(value)}%`,
+  caught: (value) => `${fixed(0)(value)}% of the position known`,
+  first: () => "the rung before mood",
+});
 
 const ROWS = [
   ["alone", "Everybody", "Points of health per rung", fixed(1)],

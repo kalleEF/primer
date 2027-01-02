@@ -25,8 +25,7 @@ $\beta_1$ is what is left of the ladder beside the other measures in the model.
 ```r
 # dt: rows of people. ladder (top = high number), school, job, income, outcome
 # (0/1), sex, age, weight, stratum, cluster
-library(data.table)
-library(survey)
+library(data.table); library(survey); stopifnot(!anyNA(dt), dt$income > 0)
 # Look at both ends first: do people at the top have many resources?
 dt[, .(people = .N, school = mean(school), income = median(income + 0),
   outcome = 100 * weighted.mean(outcome, weight)), keyby = ladder]

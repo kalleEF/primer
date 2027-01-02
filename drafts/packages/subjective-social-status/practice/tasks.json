@@ -73,29 +73,63 @@
       "goal": "G4",
       "hints": [
         "Which columns does the model without mood contain, and what has to be added?",
-        "gradient() takes a vector of names. The new one has the rung, the three objective measures and mood. Mood is a category, and the model handles it by itself.",
-        "Extend the vector of the line above by one name in quotation marks."
+        "first and second are vectors of names. Both contain the rung and the three objective measures, and the second one has mood as well. Mood is a category, and the model handles it by itself.",
+        "For first, take the same names as for the second model of the guided part. For second, extend this vector by one name in quotation marks."
       ],
       "checks": [
         {
           "label": "Beside measures and mood",
-          "value": "plus_mood[[\"estimate\"]]",
-          "needs": "`plus_mood` as a result of gradient()",
+          "value": "coef(mood_result)[[\"after\"]]",
+          "needs": "`mood_result` as a result of withReplicates()",
           "expected": -3.4155928,
           "tolerance": 0.01,
           "slips": [
             {
               "value": -4.6222779,
-              "feedback": "This is the gradient without mood. Add \"mood\" to the names."
+              "feedback": "This is the gradient without mood. It belongs to the first model."
             },
             {
               "value": -6.0468987,
-              "feedback": "The three objective measures are missing. Keep them in the model."
+              "feedback": "The three objective measures are missing. Keep them in the second model."
+            }
+          ]
+        },
+        {
+          "label": "Lower limit of the change",
+          "value": "confint(mood_result)[\"change\", 1]",
+          "needs": "`mood_result` with a row for the change",
+          "expected": 0.86,
+          "tolerance": 0.1,
+          "slips": [
+            {
+              "value": -1.56,
+              "feedback": "Without mood minus with mood. first is the model without mood."
+            },
+            {
+              "value": 3.99,
+              "feedback": "The three objective measures are missing in the first model."
+            }
+          ]
+        },
+        {
+          "label": "Upper limit of the change",
+          "value": "confint(mood_result)[\"change\", 2]",
+          "needs": "`mood_result` with a row for the change",
+          "expected": 1.56,
+          "tolerance": 0.1,
+          "slips": [
+            {
+              "value": -0.86,
+              "feedback": "Without mood minus with mood. first is the model without mood."
+            },
+            {
+              "value": 5.23,
+              "feedback": "The three objective measures are missing in the first model."
             }
           ]
         }
       ],
-      "explanation": "With mood in the model, 3.4 of 4.6 points are left. So about a quarter of the remainder is shared with mood. Two stories fit: people in a low mood may have marked a lower rung and rated their health more darkly, or a low place may have gone before the low mood and the poor health. The survey asked everything in one interview and cannot tell them apart. And one question on happiness catches mood only roughly, so the true part could be larger.",
+      "explanation": "With mood in the model, 3.4 of 4.6 points are left. The change of 1.2 points lies between about 0.9 and 1.6, so a part of the remainder, about a quarter, is shared with mood. Two stories fit: people in a low mood may have marked a lower rung and rated their health more darkly, or a low place may have gone before the low mood and the poor health. The survey asked everything in one interview and cannot tell them apart. And one question on happiness catches mood only roughly, so the true part could be larger.",
       "claims": [
         "C19",
         "C20"

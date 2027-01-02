@@ -14,6 +14,12 @@
 - **Two letters by the same hand.** Two answers of the same person share a handwriting. If both are gloomy, this can be the writer and not the subject.
 - **Two witnesses who have talked to each other.** They agree more than two who have never met. A rating of status and a rating of health have talked to each other. A diagnosis has not.
 
+Numbers of the explainer, for questions on them:
+
+- **16 and 6 points in the town:** 290 of 1,000 people on the lower rungs are in fair or poor health, and 130 of 1,000 on the upper ones. Within each level of education, the gap is 6 points (34 − 28 and 14 − 8).
+- **34 and 16 per cent with mood:** on the lower rungs stand 40 people in a low and 10 in a good mood (16 + 1 of 50 in fair or poor health), on the upper ones 10 and 40 (4 + 4 of 50).
+- **0.20 in the formula:** (0.30 − 0.50 × 0.30) ÷ (1 − 0.25).
+
 ## Toy example
 
 The state holds four values. `rung` and `health` are the correlations of mood with the two answers, in per cent. `caught` is the part of the position that the study knows, in per cent. `first` is 0 if mood comes before the rung and 1 if the rung comes before mood. It changes only the arrow.
@@ -46,7 +52,7 @@ The comparison of men and women is a calculation by the author of the primer {C3
 - **Gradients:** alone −8.0 (−9.4 to −6.6), beside −4.6 (−6.0 to −3.2). In the same model, school −4.8, job −1.0, income −8.1. The change is 3.4 points (2.8 to 4.0), and 57 per cent are left (47 to 68). If a learner wonders why the interval of the change is so narrow: both gradients come from the same people and move together.
 - **New samples as weights:** a cluster that is drawn twice gets twice its weight, one that is not drawn gets zero. Some areas have a single cluster. `survey` handles them by the option that was set before.
 - **top-rung:** −10.7 and −6.2 without rung 10. Whoever standardises again gets −9.5 and −5.5, because the spread of the rungs is smaller without the top.
-- **mood:** −4.6 falls to −3.4.
+- **mood:** −4.6 falls to −3.4, a change of 1.2 points (0.8 to 1.6), and 74 per cent are left (63 to 85).
 - **other-outcome:** 1,489 people in work. Rating −3.0, diagnosis −0.5, difference −2.4 (−5.8 to 0.9).
 - **twice:** correlation 0.39 (0.32 to 0.45), 34 per cent on the same rung, 16.5 per cent moved by three or more. Of 55 people who marked the top in 2018, 13 were in the lower half in 2020.
 - **Own data:** the most common slip is the direction. If schooling falls from the bottom to the top in the table of both ends, `my_top` is wrong.

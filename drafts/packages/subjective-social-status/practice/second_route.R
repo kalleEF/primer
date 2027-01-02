@@ -17,9 +17,9 @@ objective <- cbind(in_sd(answers$school), in_sd(answers$prestige), in_sd(log(ans
 years <- sapply(c(2012, 2014, 2016, 2018), function(y) answers$year == y)
 rest <- cbind(1, answers$sex == "male", answers$age, answers$age^2, years)
 
-# Gradient of the rung with its interval. inside: which people count. Everybody else gets the
-# weight 0, so that areas and clusters stay complete.
-slope <- function(y, x, inside) {
+# Gradient of the rung, and what each person adds to it. inside: which people count. Everybody
+# else gets the weight 0, so that areas and clusters stay complete.
+fit <- function(y, x, inside) {
   w <- answers$weight * inside
   y[!inside] <- 0
   x[!inside, ] <- 0
@@ -32,8 +32,12 @@ slope <- function(y, x, inside) {
   inverse <- solve(crossprod(x, w * x))
   b <- drop(inverse %*% crossprod(x, w * y))
 
-  # What each person adds to the coefficient of the rung, summed up for each cluster
-  part <- drop((x * (w * drop(y - x %*% b))) %*% inverse[, 1])
+  # The first column of x is the rung
+  list(b = b[1], part = drop((x * (w * drop(y - x %*% b))) %*% inverse[, 1]), columns = ncol(x))
+}
+
+# Interval of a coefficient, or of a difference between two, from the parts of all people
+limits_of <- function(b, part, columns) {
   total <- data.table(area = answers$area, cluster = answers$cluster, part)[,
     .(part = sum(part)), by = .(area, cluster)]
 
@@ -41,8 +45,14 @@ slope <- function(y, x, inside) {
   total[, `:=`(n = .N, centre = if (.N > 1) mean(part) else 0), by = area]
   variance <- total[, sum(fifelse(n > 1, n / pmax(n - 1, 1), 1) * (part - centre)^2)]
   used <- total[part != 0 | n > 1]
-  freedom <- nrow(used) - uniqueN(used$area) + 1 - ncol(x)
-  100 * (b[1] + c(0, -1, 1) * qt(0.975, freedom) * sqrt(variance))
+  freedom <- nrow(used) - uniqueN(used$area) + 1 - columns
+  100 * (b + c(0, -1, 1) * qt(0.975, freedom) * sqrt(variance))
+}
+
+# Both steps for one model
+slope <- function(y, x, inside) {
+  one <- fit(y, x, inside)
+  limits_of(one$b, one$part, one$columns)
 }
 
 # All tasks: the rung alone or beside the measures, among different people. The age is centred to
@@ -54,6 +64,11 @@ no_top <- answers$place > 1
 # People who told their mood, with two columns for its three answers
 told_mood <- !is.na(answers$mood)
 moods <- cbind(answers$mood %in% "pretty happy", answers$mood %in% "very happy")
+
+# The same people without and with mood in the model, and the interval of the change
+no_mood <- fit(answers$poor, beside, told_mood)
+mood_too <- fit(answers$poor, cbind(beside, moods), told_mood)
+by_mood <- limits_of(mood_too$b - no_mood$b, mood_too$part - no_mood$part, mood_too$columns)
 
 # People who were asked about high blood pressure
 asked <- !is.na(answers$high_pressure)
@@ -77,8 +92,8 @@ results <- rbindlist(list(
   value = c(slope(answers$poor, cbind(rung, centred), no_top)[1],
     slope(answers$poor, beside, no_top)[1])),
   # The second and the third task
-  data.table(task = "mood", check = "Beside measures and mood",
-    value = slope(answers$poor, cbind(beside, moods), told_mood)[1]),
+  data.table(task = "mood", check = c("Beside measures and mood", "Lower limit of the change",
+    "Upper limit of the change"), value = c(100 * mood_too$b, by_mood[2:3])),
   data.table(task = "other-outcome", check = c("Rating of health", "Diagnosis",
     "Rating minus diagnosis", "Upper limit of the difference"),
   value = c(rating[1], diagnosis[1], gap[1], gap[3])),

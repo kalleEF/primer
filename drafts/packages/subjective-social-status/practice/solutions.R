@@ -8,13 +8,13 @@ beside_2 <- gradient(without_top, "poor", c("rung_z", objective))
 rbind(alone_2, beside_2)
 
 ## ---- mood ----
-# Only people who told their mood
-with_mood <- subset(design, !is.na(mood))
+# Only people who told their mood, with their new sets of weights
+with_mood <- subset(new_samples, !is.na(mood))
 
-# The rung beside the objective measures, without and with mood
-no_mood <- gradient(with_mood, "poor", c("rung_z", objective))
-plus_mood <- gradient(with_mood, "poor", c("rung_z", objective, "mood"))
-rbind(no_mood, plus_mood)
+# The rung beside the objective measures, before and after mood enters the model
+mood_result <- withReplicates(with_mood, both, first = c("rung_z", objective),
+  second = c("rung_z", objective, "mood"))
+cbind(estimate = coef(mood_result), confint(mood_result))
 
 ## ---- other-outcome ----
 # Only people who were asked about high blood pressure
